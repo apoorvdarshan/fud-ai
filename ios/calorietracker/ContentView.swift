@@ -1032,9 +1032,10 @@ struct HomeView: View {
     @State private var showCopyFromDaySheet = false
     @State private var pendingContextImage: UIImage?
     @State private var captureImages: [UIImage] = []
+    @AppStorage("food.entry.textDraft") private var textEntryDraft = ""
     @State private var isImportingPhotos = false
     @State private var showMultiPhotoCaptureSheet = false
-    @State private var contextDescription: String = ""
+    @AppStorage("food.entry.photoNote") private var contextDescription = ""
     @State private var showContextSheet = false
     @State private var voiceAssistant = VoiceAssistantController.shared
     @State private var assistantNavigator = VoiceAssistantNavigator.shared
@@ -1514,11 +1515,13 @@ private var dailyStepsTaskKey: String {
             .accessibilityIdentifier("home.add")
             .popover(isPresented: $showTextPopover) {
                 TextFoodInputView(
+                    draft: $textEntryDraft,
                     onCancel: {
                         showTextPopover = false
                     },
                     onSubmit: { description in
                         showTextPopover = false
+                        textEntryDraft = ""
                         currentImage = nil
                         currentImages = []
                         currentEmoji = nil
@@ -1986,6 +1989,9 @@ private var dailyStepsTaskKey: String {
                 )
                 .ignoresSafeArea()
             }
+            .onChange(of: captureImages) { _, images in
+                FoodCaptureArchive.save(images)
+            }
             .onChange(of: capturedImage) { oldValue, newValue in
                 guard let image = newValue else { return }
                 capturedImage = nil
@@ -2029,6 +2035,7 @@ private var dailyStepsTaskKey: String {
                         let labelBarcode = labelScanBarcode.take()
                         showMultiPhotoCaptureSheet = false
                         captureImages = []
+                        contextDescription = ""
                         currentImages = images
                         currentImage = images.first
                         DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
@@ -2043,8 +2050,6 @@ private var dailyStepsTaskKey: String {
                     },
                     onCancel: {
                         showMultiPhotoCaptureSheet = false
-                        captureImages = []
-                        contextDescription = ""
                         labelScanBarcode.clear()
                     }
                 )
@@ -2419,20 +2424,8 @@ private var dailyStepsTaskKey: String {
         let launch: @MainActor @Sendable () -> Void = {
             presentFoodDestination {
                 switch request.action {
-                case .camera:
-                    cameraMode = .snapFoodWithContext
-                    isImportingPhotos = false
-                    captureImages = []
-                    contextDescription = ""
-                    showCamera = true
-                case .photos:
-                    cameraMode = .snapFoodWithContext
-                    isImportingPhotos = true
-                    captureImages = []
-                    contextDescription = ""
-                    selectedPhotoItems = []
-                    mealPhotoLimit = AIProviderSettings.mealPhotoCaptureLimit
-                    showPhotoPicker = true
+                case .camera: performFoodLogMethod(.camera)
+                case .photos: performFoodLogMethod(.photos)
                 case .voice:
                     showVoicePopover = true
                 case .text:
@@ -2932,20 +2925,19 @@ extension HomeView {
 
     func performFoodLogMethod(_ method: FoodLogMethod) {
         switch method {
-        case .camera:
+        case .camera, .photos:
             cameraMode = .snapFoodWithContext
-            isImportingPhotos = false
-            captureImages = []
-            contextDescription = ""
-            showCamera = true
-        case .photos:
-            cameraMode = .snapFoodWithContext
-            isImportingPhotos = true
-            captureImages = []
-            contextDescription = ""
-            selectedPhotoItems = []
+            isImportingPhotos = method == .photos
             mealPhotoLimit = AIProviderSettings.mealPhotoCaptureLimit
-            showPhotoPicker = true
+            if captureImages.isEmpty { captureImages = FoodCaptureArchive.load() }
+            if !captureImages.isEmpty {
+                showMultiPhotoCaptureSheet = true
+            } else if isImportingPhotos {
+                selectedPhotoItems = []
+                showPhotoPicker = true
+            } else {
+                showCamera = true
+            }
         case .barcode:
             showBarcodeScanner = true
         case .voice:

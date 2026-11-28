@@ -294,12 +294,14 @@ DisposableEffect(lifecycleOwner, vm) {
     val pendingCaptureImageBytes by captureDraft.images.collectAsState()
     val captureDraftBusy by captureDraft.busy.collectAsState()
     val captureDraftError by captureDraft.error.collectAsState()
-    var captureNote by rememberSaveable { mutableStateOf("") }
+    val draftPrefs = remember(ctx) { ctx.getSharedPreferences("food-entry-draft", android.content.Context.MODE_PRIVATE) }
+    var captureNote by remember { mutableStateOf(draftPrefs.getString("note", "").orEmpty()) }
     var captureProgressiveMeal by rememberSaveable { mutableStateOf(false) }
 
     fun clearCaptureDraft() {
         captureDraft.clear()
         captureNote = ""
+        draftPrefs.edit().remove("note").apply()
         captureProgressiveMeal = false
     }
     var isImportingPhotos by rememberSaveable { mutableStateOf(false) }
@@ -322,19 +324,22 @@ DisposableEffect(lifecycleOwner, vm) {
         ActivityResultContracts.RequestPermission()
     ) { granted ->
         if (granted) {
-            clearCaptureDraft()
             showCameraCapture = true
         } else {
             vm.clearLabelScanBarcode()
         }
     }
 
-    fun openCamera() {
+    fun openCamera(resume: Boolean = true) {
+        if (resume && (captureDraft.images.value.isNotEmpty() || captureDraft.busy.value)) {
+            isImportingPhotos = false
+            showMultiPhotoCapture = true
+            return
+        }
         isImportingPhotos = false
         if (ContextCompat.checkSelfPermission(ctx, Manifest.permission.CAMERA) ==
             PackageManager.PERMISSION_GRANTED
         ) {
-            clearCaptureDraft()
             showCameraCapture = true
         } else {
             cameraPermission.launch(Manifest.permission.CAMERA)
@@ -365,8 +370,11 @@ DisposableEffect(lifecycleOwner, vm) {
             FoodLogMethod.CAMERA -> openCamera()
             FoodLogMethod.PHOTOS -> {
                 isImportingPhotos = true
-                clearCaptureDraft()
-                photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                if (captureDraft.images.value.isNotEmpty() || captureDraft.busy.value) {
+                    showMultiPhotoCapture = true
+                } else {
+                    photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                }
             }
             FoodLogMethod.BARCODE -> openBarcodeScanner()
             FoodLogMethod.VOICE -> showVoice = true
@@ -415,15 +423,7 @@ DisposableEffect(lifecycleOwner, vm) {
 
         when (request.action) {
             QuickAction.CAMERA -> openCamera()
-            QuickAction.PHOTOS -> {
-                isImportingPhotos = true
-                clearCaptureDraft()
-                photoPicker.launch(
-                    PickVisualMediaRequest(
-                        ActivityResultContracts.PickVisualMedia.ImageOnly
-                    )
-                )
-            }
+            QuickAction.PHOTOS -> performFoodLogMethod(FoodLogMethod.PHOTOS)
             QuickAction.VOICE -> showVoice = true
             QuickAction.TEXT -> showText = true
             QuickAction.BARCODE -> openBarcodeScanner()
@@ -921,8 +921,10 @@ DisposableEffect(lifecycleOwner, vm) {
 
     if (showText) {
         TextInputDialog(
+            initialText = draftPrefs.getString("text", "").orEmpty(),
+            onEdit = { draftPrefs.edit().putString("text", it).apply() },
             onDismiss = { showText = false },
-            onSubmit = { showText = false; vm.analyzeText(it) }
+            onSubmit = { showText = false; draftPrefs.edit().remove("text").apply(); vm.analyzeText(it) }
         )
     }
 
@@ -1074,7 +1076,7 @@ DisposableEffect(lifecycleOwner, vm) {
 
     if (showMultiPhotoCapture && captureDraftBusy && pendingCaptureImageBytes.isEmpty()) {
         AlertDialog(
-            onDismissRequest = { showMultiPhotoCapture = false; clearCaptureDraft(); vm.clearLabelScanBarcode() },
+            onDismissRequest = { showMultiPhotoCapture = false; vm.clearLabelScanBarcode() },
             text = { CircularProgressIndicator() },
             confirmButton = {}
         )
@@ -1093,7 +1095,7 @@ DisposableEffect(lifecycleOwner, vm) {
             photoLimit = mealPhotoLimit,
             isBusy = captureDraftBusy,
             note = captureNote,
-            onNoteChange = { captureNote = it },
+            onNoteChange = { captureNote = it; draftPrefs.edit().putString("note", it).apply() },
             progressiveMeal = captureProgressiveMeal,
             onProgressiveMealChange = { captureProgressiveMeal = it },
             onAddPhoto = {
@@ -1123,7 +1125,6 @@ DisposableEffect(lifecycleOwner, vm) {
             },
             onDismiss = {
                 showMultiPhotoCapture = false
-                clearCaptureDraft()
                 vm.clearLabelScanBarcode()
             }
         )
@@ -1240,7 +1241,8 @@ DisposableEffect(lifecycleOwner, vm) {
                 onPrimary = {
                     if (ui.errorOffersScanLabel) {
                         vm.startLabelScanForFailedBarcode()
-                        openCamera()
+                        clearCaptureDraft()
+                        openCamera(resume = false)
                     } else {
                         vm.retryPendingAnalysis()
                     }
@@ -3135,7 +3137,7 @@ private fun AnalysisResultDialog(
 }
 
 @Composable
-internal fun TextInputDialog(onDismiss: () -> Unit, onSubmit: (String) -> Unit, examples: List<String>? = null) {
+internal fun TextInputDialog(onDismiss: () -> Unit, onSubmit: (String) -> Unit, examples: List<String>? = null, initialText: String = "", onEdit: (String) -> Unit = {}) {
     // Keep the input composable stable so rotating placeholder examples do not drop IME focus.
     val placeholders = examples?.takeIf { it.isNotEmpty() } ?: listOf(
         stringResource(R.string.text_input_placeholder_1),
@@ -3143,7 +3145,7 @@ internal fun TextInputDialog(onDismiss: () -> Unit, onSubmit: (String) -> Unit, 
         stringResource(R.string.text_input_placeholder_3),
         stringResource(R.string.text_input_placeholder_4)
     )
-    var input by rememberSaveable { mutableStateOf("") }
+    var input by rememberSaveable { mutableStateOf(initialText) }
     var placeholderIdx by remember { mutableIntStateOf(0) }
     LaunchedEffect(Unit) {
         while (true) {
@@ -3154,7 +3156,7 @@ internal fun TextInputDialog(onDismiss: () -> Unit, onSubmit: (String) -> Unit, 
     FudGlassDialog(onDismissRequest = onDismiss) {
         FudGlassTextField(
             value = input,
-            onValueChange = { input = it },
+            onValueChange = { input = it; onEdit(it) },
             placeholder = placeholders[placeholderIdx],
             singleLine = false,
             minLines = 3,

@@ -25,9 +25,9 @@ internal class ExerciseLabels(
         if (needle.isEmpty()) return null
         val label = names[item.id]
         return when {
-            label == needle -> 0
-            label?.startsWith(needle) == true -> 1
-            label?.contains(needle) == true -> 2
+            label.equals(needle, ignoreCase = true) -> 0
+            label?.startsWith(needle, ignoreCase = true) == true -> 1
+            label?.contains(needle, ignoreCase = true) == true -> 2
             terms[item.equipment] == needle || terms[item.category] == needle ||
                 item.primaryMuscles.any { terms[it] == needle } -> 4
             else -> null

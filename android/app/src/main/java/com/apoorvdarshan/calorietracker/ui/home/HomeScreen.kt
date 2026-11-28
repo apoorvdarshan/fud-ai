@@ -369,6 +369,7 @@ DisposableEffect(lifecycleOwner, vm) {
     }
 
     fun performFoodLogMethod(method: FoodLogMethod) {
+        pendingCaptureMethod = null
         showAddMenu = false
         addMenuDestination = null
         vm.clearLabelScanBarcode()
@@ -410,6 +411,7 @@ DisposableEffect(lifecycleOwner, vm) {
         ui.error
     ) {
         val request = quickActionRequest ?: return@LaunchedEffect
+        pendingCaptureMethod = null
         if (ui.analyzing || ui.pendingAnalysis != null || ui.error != null) return@LaunchedEffect
 
         showText = false
@@ -813,6 +815,7 @@ DisposableEffect(lifecycleOwner, vm) {
                     .clip(CircleShape)
                     .background(AppColors.Calorie)
                     .clickable {
+                        pendingCaptureMethod = null
                         addMenuDestination = null
                         showAddMenu = true
                     },

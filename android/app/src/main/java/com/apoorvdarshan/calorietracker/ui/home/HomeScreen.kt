@@ -466,6 +466,7 @@ DisposableEffect(lifecycleOwner, vm) {
 
     // The voice assistant opens a logged food's edit sheet here (open_food_entry).
     val voiceUi by container.voiceAssistant.ui.collectAsState()
+    val shortcuts by container.prefs.homeFoodShortcuts.collectAsState(initial = com.apoorvdarshan.calorietracker.models.HomeFoodShortcuts.Default)
     val hideVoiceShortcut by container.prefs.hideVoiceShortcut.collectAsState(initial = false)
     val pendingVoiceEntry by container.navigator.pendingFoodEntry.collectAsState()
     LaunchedEffect(pendingVoiceEntry, allEntries) {
@@ -801,12 +802,22 @@ DisposableEffect(lifecycleOwner, vm) {
                 .navigationBarsPadding()
                 .padding(end = 24.dp, bottom = actionBottom),
             verticalArrangement = Arrangement.spacedBy(actionGap),
-            horizontalAlignment = Alignment.CenterHorizontally
+            horizontalAlignment = Alignment.End
         ) {
             if (!voiceUi.visible && !hideVoiceShortcut) {
                 val mascots by container.prefs.voiceMascotPreferences.collectAsState(initial = com.apoorvdarshan.calorietracker.services.voice.VoiceMascotPreferences())
                 VoiceAssistantButton(onClick = container.voiceAssistant::requestStart, profile = mascots.profile)
             }
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (ui.activeFast == null) {
+                    shortcuts.methods.filterNotNull().forEach { method ->
+                        Box(
+                            Modifier.size(48.dp).clip(CircleShape).background(AppColors.Calorie)
+                                .clickable { performFoodLogMethod(method) },
+                            contentAlignment = Alignment.Center
+                        ) { Icon(method.icon, stringResource(method.titleRes), tint = Color.White) }
+                    }
+                }
             Box {
             Box(
                 modifier = Modifier
@@ -932,6 +943,7 @@ DisposableEffect(lifecycleOwner, vm) {
                     }
                 }
             }
+        }
         }
         }
         }

@@ -1198,6 +1198,7 @@ struct HomeView: View {
     @AppStorage(FastingSettings.notificationEnabledKey) private var fastingGoalNotificationEnabled = true
     /// Observed so + menu edits in Settings refresh Home right away.
     @AppStorage(AddMenuConfig.storageKey) private var addMenuConfigData: Data?
+    @AppStorage(HomeFoodShortcuts.storageKey) private var shortcutRaw = ""
     @AppStorage("hideVoiceShortcut") private var hideVoiceShortcut = false
     @AppStorage("hideBarcodePhoto") private var hideBarcodePhoto = false
     @AppStorage("notificationsEnabled") private var notificationsEnabled = false
@@ -1456,111 +1457,130 @@ private var dailyStepsTaskKey: String {
 
     /// The diary scrolls behind these floating controls and can scroll fully above them.
     private var homeActionBar: some View {
-        VStack(spacing: 12) {
+        VStack(alignment: .trailing, spacing: 12) {
             // The live session uses its own floating controls.
             if !voiceAssistant.isActive, !hideVoiceShortcut {
                 VoiceAssistantHomeButton(controller: voiceAssistant)
             }
-            Menu {
-                if fastingTrackingEnabled {
-                    Section {
-                        if fastingStore.activeSession != nil {
-                            Menu {
-                                Button {
-                                    endFast()
-                                } label: {
-                                    Label("End Fast", systemImage: "stop.fill")
-                                }
-                                Button(role: .destructive) {
-                                    fastingStore.cancelActive()
-                                    notificationManager.cancelFastingGoal()
-                                } label: {
-                                    Label("Cancel Fast", systemImage: "trash")
-                                }
-                            } label: {
-                                Label("Fasting", systemImage: "timer")
-                            }
-                        } else {
-                            Button {
-                                presentFoodDestination {
-                                    showFastingStart = true
-                                }
-                            } label: {
-                                Label("Start Fast", systemImage: "timer")
-                            }
-                        }
-                    }
-                }
-                if waterTrackingEnabled {
-                    Section {
-                        Menu {
-                            waterQuickMenuItems
-                        } label: {
-                            Label("Water", systemImage: "drop.fill")
-                        }
-                    }
-                }
+            HStack(spacing: 10) {
                 if fastingStore.activeSession == nil {
-                    configuredFoodAddMenuContent
+                    ForEach(HomeFoodShortcuts(stored: shortcutRaw).methods.compactMap { $0 }) { method in
+                        Button {
+                            presentFoodDestination { performFoodLogMethod(method) }
+                        } label: {
+                            Image(systemName: method.systemImageName)
+                                .frame(width: 48, height: 48)
+                                .foregroundStyle(.white)
+                                .background(AppColors.calorie, in: Circle())
+                        }
+                        .accessibilityLabel(method.title)
+                    }
                 }
-            } label: {
-                Image(systemName: "plus")
-                    .font(.system(size: 26, weight: .semibold))
-                    .foregroundStyle(.white)
-                    .frame(width: 60, height: 60)
-                    .background(AppColors.calorie, in: Circle())
-            }
-            .menuOrder(.fixed)
-            .accessibilityIdentifier("home.add")
-            .popover(isPresented: $showTextPopover) {
-                TextFoodInputView(
-                    onCancel: {
-                        showTextPopover = false
-                    },
-                    onSubmit: { description in
-                        showTextPopover = false
-                        currentImage = nil
-                        currentImages = []
-                        currentEmoji = nil
-                        currentFoodSource = .textInput
-                        afterLoggingPresentationDismisses {
-                            startTextAnalysis(description)
-                        }
-                    }
-                )
-                .presentationCompactAdaptation(.popover)
-            }
-            .popover(isPresented: $showVoicePopover) {
-                VoiceInputView(
-                    onCancel: {
-                        showVoicePopover = false
-                    },
-                    onSubmit: { description in
-                        showVoicePopover = false
-                        currentImage = nil
-                        currentImages = []
-                        currentEmoji = nil
-                        currentFoodSource = .textInput
-                        afterLoggingPresentationDismisses {
-                            startTextAnalysis(description)
-                        }
-                    }
-                )
-                .presentationCompactAdaptation(.popover)
-            }
-            .popover(isPresented: $showManualPopover) {
-                ManualEntryView(
-                    logDate: logDateForSelectedDay,
-                    onCancel: { showManualPopover = false },
-                    onSave: { entry in
-                        showManualPopover = false
-                        if !foodStore.addEntry(entry) { showFoodLoggingBlocked = true }
-                    }
-                )
-                .presentationCompactAdaptation(.popover)
+                homeAddMenu
             }
         }
         .padding(24)
+    }
+
+    private var homeAddMenu: some View {
+        Menu {
+            if fastingTrackingEnabled {
+                Section {
+                    if fastingStore.activeSession != nil {
+                        Menu {
+                            Button {
+                                endFast()
+                            } label: {
+                                Label("End Fast", systemImage: "stop.fill")
+                            }
+                            Button(role: .destructive) {
+                                fastingStore.cancelActive()
+                                notificationManager.cancelFastingGoal()
+                            } label: {
+                                Label("Cancel Fast", systemImage: "trash")
+                            }
+                        } label: {
+                            Label("Fasting", systemImage: "timer")
+                        }
+                    } else {
+                        Button {
+                            presentFoodDestination {
+                                showFastingStart = true
+                            }
+                        } label: {
+                            Label("Start Fast", systemImage: "timer")
+                        }
+                    }
+                }
+            }
+            if waterTrackingEnabled {
+                Section {
+                    Menu {
+                        waterQuickMenuItems
+                    } label: {
+                        Label("Water", systemImage: "drop.fill")
+                    }
+                }
+            }
+            if fastingStore.activeSession == nil {
+                configuredFoodAddMenuContent
+            }
+        } label: {
+            Image(systemName: "plus")
+                .font(.system(size: 26, weight: .semibold))
+                .foregroundStyle(.white)
+                .frame(width: 60, height: 60)
+                .background(AppColors.calorie, in: Circle())
+        }
+        .menuOrder(.fixed)
+        .accessibilityIdentifier("home.add")
+        .popover(isPresented: $showTextPopover) {
+            TextFoodInputView(
+                onCancel: {
+                    showTextPopover = false
+                },
+                onSubmit: { description in
+                    showTextPopover = false
+                    currentImage = nil
+                    currentImages = []
+                    currentEmoji = nil
+                    currentFoodSource = .textInput
+                    afterLoggingPresentationDismisses {
+                        startTextAnalysis(description)
+                    }
+                }
+            )
+            .presentationCompactAdaptation(.popover)
+        }
+        .popover(isPresented: $showVoicePopover) {
+            VoiceInputView(
+                onCancel: {
+                    showVoicePopover = false
+                },
+                onSubmit: { description in
+                    showVoicePopover = false
+                    currentImage = nil
+                    currentImages = []
+                    currentEmoji = nil
+                    currentFoodSource = .textInput
+                    afterLoggingPresentationDismisses {
+                        startTextAnalysis(description)
+                    }
+                }
+            )
+            .presentationCompactAdaptation(.popover)
+        }
+        .popover(isPresented: $showManualPopover) {
+            ManualEntryView(
+                logDate: logDateForSelectedDay,
+                onCancel: { showManualPopover = false },
+                onSave: { entry in
+                    showManualPopover = false
+                    if !foodStore.addEntry(entry) { showFoodLoggingBlocked = true }
+                }
+            )
+            .presentationCompactAdaptation(.popover)
+        }
     }
 
     var body: some View {

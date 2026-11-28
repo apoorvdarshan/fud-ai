@@ -857,7 +857,7 @@ class PreferencesStore(
         HomeFoodShortcuts.decode(it[Keys.HOME_FOOD_SHORTCUTS])
     }
 
-    suspend fun setHomeFoodShortcut(slot: Int, method: FoodLogMethod) {
+    suspend fun setHomeFoodShortcut(slot: Int, method: FoodLogMethod?) {
         ds.edit { prefs ->
             val current = HomeFoodShortcuts.decode(prefs[Keys.HOME_FOOD_SHORTCUTS])
             prefs[Keys.HOME_FOOD_SHORTCUTS] = current.assigning(slot, method).encode()

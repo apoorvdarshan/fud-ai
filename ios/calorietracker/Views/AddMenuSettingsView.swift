@@ -1,12 +1,30 @@
 import SwiftUI
 
 struct AddMenuSettingsView: View {
+    @AppStorage(HomeFoodShortcuts.storageKey) private var shortcutRaw = ""
     @State private var config = AddMenuSettings.load()
     @State private var editMode: EditMode = .active
     @State private var methodPickerTarget: AddMenuMethodTarget?
 
     var body: some View {
         Form {
+            Section("Home Shortcuts") {
+                ForEach(0..<2) { slot in
+                    Picker("Shortcut \(slot + 1)", selection: Binding(
+                        get: { HomeFoodShortcuts(stored: shortcutRaw).methods[slot] },
+                        set: { choice in
+                            var shortcuts = HomeFoodShortcuts(stored: shortcutRaw)
+                            shortcuts.assign(choice, to: slot)
+                            shortcutRaw = shortcuts.stored
+                        }
+                    )) {
+                        Text("Off").tag(nil as FoodLogMethod?)
+                        ForEach(FoodLogMethod.addMenuCases) { method in
+                            Text(method.title).tag(Optional(method))
+                        }
+                    }
+                }
+            }
             Section {
                 Stepper(
                     value: Binding(

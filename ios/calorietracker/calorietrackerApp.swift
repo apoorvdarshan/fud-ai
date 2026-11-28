@@ -17,6 +17,8 @@ struct calorietrackerApp: App {
     // not retain values loaded from the previous UI test's defaults.
     private let simulatorTestPreparation: Void = SimulatorTestEnvironment.prepare()
     @State private var showMascotCafe = !UserDefaults.standard.bool(forKey: "hasSeenMascotCafeWelcome") && !SimulatorTestEnvironment.isRunningTests
+    @AppStorage(PostUpdatePrompts.shortcutIntroStepKey) private var shortcutIntroStep = 0
+    @State private var showShortcutIntro = false
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var foodStore = FoodStore()
     @State private var weightStore = WeightStore()
@@ -69,6 +71,12 @@ struct calorietrackerApp: App {
         ExerciseCatalogWarmup.startIfNeeded()
     }
 
+    private func presentShortcutIntroIfNeeded() {
+        guard !SimulatorTestEnvironment.isRunningTests, hasCompletedOnboarding,
+              !showMascotCafe, shortcutIntroStep < 2 else { return }
+        showShortcutIntro = true
+    }
+
     private var mainContent: some View {
         ContentView()
             .environment(foodStore)
@@ -118,10 +126,17 @@ struct calorietrackerApp: App {
             }
             .sheet(isPresented: $showMascotCafe, onDismiss: {
                 UserDefaults.standard.set(true, forKey: "hasSeenMascotCafeWelcome")
+                presentShortcutIntroIfNeeded()
             }) {
                 MascotCafeInvite(onWatched: {
                     UserDefaults.standard.set(true, forKey: "hasSeenMascotCafeWelcome")
                 }, finish: { showMascotCafe = false })
+            }
+            .sheet(isPresented: $showShortcutIntro) {
+                ShortcutUpdateIntro(step: $shortcutIntroStep) {
+                    shortcutIntroStep = 2
+                    showShortcutIntro = false
+                }
             }
             .tint(AppColors.calorie)
             .preferredColorScheme(colorScheme)
@@ -130,6 +145,7 @@ struct calorietrackerApp: App {
             }
             .onAppear {
                 guard !SimulatorTestEnvironment.isRunningTests else { return }
+                presentShortcutIntroIfNeeded()
                 AppThemeColor.applyAppIconIfNeeded(for: AppThemeColor.color(for: appThemeColorRaw))
             }
             .onChange(of: appThemeColorRaw) { _, newValue in

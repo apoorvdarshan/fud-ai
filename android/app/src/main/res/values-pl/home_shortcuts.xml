@@ -3,4 +3,5 @@
     <string name="settings_home_food_shortcuts">Skróty na ekranie głównym</string>
     <string name="settings_home_food_shortcut">Skrót %1$d</string>
     <string name="settings_home_food_shortcuts_detail">Na szerszych ekranach widać więcej skrótów.</string>
+    <string name="shortcut_update_body">Na ekranie głównym obok + są teraz Aparat i Głos. W Ustawienia → Menu + → Skróty ekranu głównego możesz wybrać inną czynność lub wyłączyć dowolny skrót.</string>
 </resources>

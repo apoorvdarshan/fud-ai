@@ -1,0 +1,125 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "shortcut_update_body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camera and Voice are now beside + on Home. In Settings → + Menu → Home Shortcuts, choose another action or turn either shortcut off."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أصبح اختصارا الكاميرا والصوت بجوار + في الشاشة الرئيسية. من الإعدادات ← قائمة + ← اختصارات الشاشة الرئيسية، يمكنك اختيار إجراء آخر أو إيقاف أي من الاختصارين."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamera və səs indi əsas ekranda + düyməsinin yanındadır. Parametrlər → + menyusu → Əsas ekran qısayolları bölməsində başqa əməl seçə və ya istənilən qısayolu söndürə bilərsiniz."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na hlavní obrazovce jsou nyní vedle + fotoaparát a hlas. V Nastavení → Nabídka + → Zkratky hlavní obrazovky můžete zvolit jinou akci nebo kteroukoli zkratku vypnout."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamera und Sprache findest du jetzt neben + auf der Startseite. Unter Einstellungen → Menü + → Startseiten-Kurzbefehle kannst du andere Aktionen wählen oder einzelne Kurzbefehle ausschalten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ahora Cámara y Voz están junto a + en Inicio. En Ajustes → Menú + → Atajos de inicio puedes elegir otra acción o desactivar cualquiera de los dos atajos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appareil photo et Voix se trouvent maintenant à côté de + sur l’accueil. Dans Réglages → Menu + → Raccourcis d’accueil, choisissez une autre action ou désactivez l’un ou l’autre des raccourcis."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अब होम पर + के पास कैमरा और आवाज़ के शॉर्टकट हैं। सेटिंग्स → + मेन्यू → होम शॉर्टकट में दूसरी कार्रवाई चुनें या किसी भी शॉर्टकट को बंद करें।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ora Fotocamera e Voce si trovano accanto a + nella schermata Home. In Impostazioni → Menu + → Scorciatoie Home puoi scegliere un’altra azione o disattivare una delle scorciatoie."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ホームの「+」の横にカメラと音声のショートカットが追加されました。「設定」→「+ メニュー」→「ホームのショートカット」で、各ボタンの操作を変更したり、非表示にしたりできます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "홈의 + 옆에 카메라와 음성 바로가기가 생겼습니다. 설정 → + 메뉴 → 홈 바로가기에서 다른 동작을 선택하거나 각 바로가기를 끌 수 있습니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camera en Spraak staan nu naast + op het beginscherm. Kies in Instellingen → Menu + → Snelkoppelingen op het beginscherm een andere actie of schakel een snelkoppeling uit."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na ekranie głównym obok + są teraz Aparat i Głos. W Ustawienia → Menu + → Skróty ekranu głównego możesz wybrać inną czynność lub wyłączyć dowolny skrót."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agora, Câmera e Voz ficam ao lado de + na tela inicial. Em Ajustes → Menu + → Atalhos da tela inicial, escolha outra ação ou desative qualquer um dos atalhos."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camera și vocea sunt acum lângă + pe ecranul principal. În Setări → Meniu + → Scurtături pe ecranul principal, alege altă acțiune sau dezactivează oricare dintre scurtături."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На главном экране рядом с + теперь есть камера и голосовой ввод. В разделе Настройки → Меню + → Ярлыки главного экрана можно выбрать другое действие или отключить любой ярлык."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamera ve Ses artık ana ekranda + düğmesinin yanında. Ayarlar → + Menüsü → Ana Ekran Kısayolları bölümünde başka bir işlem seçebilir veya kısayolları ayrı ayrı kapatabilirsiniz."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На головному екрані поруч із + тепер є камера та голосове введення. У розділі Налаштування → Меню + → Ярлики головного екрана виберіть іншу дію або вимкніть будь-який ярлик."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相机和语音快捷方式现在位于首页的 + 旁边。前往「设置」→「+ 菜单」→「首页快捷方式」，即可更换操作或关闭任一快捷方式。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

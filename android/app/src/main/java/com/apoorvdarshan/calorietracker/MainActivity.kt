@@ -253,6 +253,7 @@ open class MainActivity : AppCompatActivity() {
                         FudAINavHost(
                             container = container,
                             startup = startup,
+                            allowUpdatePrompts = seenIntro && intent.action == Intent.ACTION_MAIN && pendingVoiceLaunch == null && pendingQuickAction == null,
                             onFirstContentReady = onFirstContentReady,
                             quickActionRequest = pendingQuickAction,
                             onQuickActionHandled = { requestID ->

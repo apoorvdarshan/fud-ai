@@ -3,4 +3,5 @@
     <string name="settings_home_food_shortcuts">Snelkoppelingen op het beginscherm</string>
     <string name="settings_home_food_shortcut">Snelkoppeling %1$d</string>
     <string name="settings_home_food_shortcuts_detail">Op bredere schermen verschijnen meer snelkoppelingen.</string>
+    <string name="shortcut_update_body">Camera en Spraak staan nu naast + op het beginscherm. Kies in Instellingen → Menu + → Snelkoppelingen op het beginscherm een andere actie of schakel een snelkoppeling uit.</string>
 </resources>

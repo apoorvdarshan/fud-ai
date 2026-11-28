@@ -3,4 +3,5 @@
     <string name="settings_home_food_shortcuts">होम शॉर्टकट</string>
     <string name="settings_home_food_shortcut">शॉर्टकट %1$d</string>
     <string name="settings_home_food_shortcuts_detail">चौड़ी स्क्रीन पर ज़्यादा शॉर्टकट दिखते हैं।</string>
+    <string name="shortcut_update_body">अब होम पर + के पास कैमरा और आवाज़ के शॉर्टकट हैं। सेटिंग्स → + मेन्यू → होम शॉर्टकट में दूसरी कार्रवाई चुनें या किसी भी शॉर्टकट को बंद करें।</string>
 </resources>

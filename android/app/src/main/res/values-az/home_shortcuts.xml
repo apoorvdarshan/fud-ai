@@ -3,4 +3,5 @@
     <string name="settings_home_food_shortcuts">Əsas ekran qısayolları</string>
     <string name="settings_home_food_shortcut">Qısayol %1$d</string>
     <string name="settings_home_food_shortcuts_detail">Daha geniş ekranlarda daha çox qısayol görünür.</string>
+    <string name="shortcut_update_body">Kamera və səs indi əsas ekranda + düyməsinin yanındadır. Parametrlər → + menyusu → Əsas ekran qısayolları bölməsində başqa əməl seçə və ya istənilən qısayolu söndürə bilərsiniz.</string>
 </resources>

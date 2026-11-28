@@ -6,6 +6,11 @@ struct AddMenuConfigTests {
     @Test func homeShortcutsDefaultSwapAndPersistWithoutDuplicates() {
         var shortcuts = HomeFoodShortcuts(stored: "")
         #expect(shortcuts.methods == [.camera, .voice])
+        shortcuts.assign(.voice, to: 0)
+        #expect(HomeFoodShortcuts(stored: shortcuts.stored).methods == [.voice, .camera])
+        shortcuts.assign(nil, to: 1)
+        shortcuts.assign(.voice, to: 1)
+        #expect(HomeFoodShortcuts(stored: shortcuts.stored).methods == [nil, .voice])
         shortcuts.assign(nil, to: 0)
         shortcuts.assign(nil, to: 1)
         #expect(HomeFoodShortcuts(stored: shortcuts.stored).methods == [nil, nil])

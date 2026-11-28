@@ -19,6 +19,7 @@ struct calorietrackerApp: App {
     @State private var showMascotCafe = !UserDefaults.standard.bool(forKey: "hasSeenMascotCafeWelcome") && !SimulatorTestEnvironment.isRunningTests
     @AppStorage(PostUpdatePrompts.shortcutIntroStepKey) private var shortcutIntroStep = 0
     @State private var showShortcutIntro = false
+    @State private var shortcutLaunchHasPriority = false
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var foodStore = FoodStore()
     @State private var weightStore = WeightStore()
@@ -73,7 +74,7 @@ struct calorietrackerApp: App {
 
     private func presentShortcutIntroIfNeeded() {
         guard !SimulatorTestEnvironment.isRunningTests, hasCompletedOnboarding,
-              !showMascotCafe, shortcutIntroStep < 2 else { return }
+              !shortcutLaunchHasPriority, !showMascotCafe, shortcutIntroStep < 2 else { return }
         showShortcutIntro = true
     }
 
@@ -126,11 +127,19 @@ struct calorietrackerApp: App {
             }
             .sheet(isPresented: $showMascotCafe, onDismiss: {
                 UserDefaults.standard.set(true, forKey: "hasSeenMascotCafeWelcome")
-                presentShortcutIntroIfNeeded()
             }) {
                 MascotCafeInvite(onWatched: {
                     UserDefaults.standard.set(true, forKey: "hasSeenMascotCafeWelcome")
                 }, finish: { showMascotCafe = false })
+            }
+            .task(id: showMascotCafe) {
+                // Let cold-launch URLs and pending widget actions reach Home first.
+                do { try await Task.sleep(for: .seconds(1)) } catch { return }
+                presentShortcutIntroIfNeeded()
+            }
+            .onReceive(NotificationCenter.default.publisher(for: .deferShortcutIntro)) { _ in
+                shortcutLaunchHasPriority = true
+                showShortcutIntro = false
             }
             .sheet(isPresented: $showShortcutIntro) {
                 ShortcutUpdateIntro(step: $shortcutIntroStep) {
@@ -145,7 +154,6 @@ struct calorietrackerApp: App {
             }
             .onAppear {
                 guard !SimulatorTestEnvironment.isRunningTests else { return }
-                presentShortcutIntroIfNeeded()
                 AppThemeColor.applyAppIconIfNeeded(for: AppThemeColor.color(for: appThemeColorRaw))
             }
             .onChange(of: appThemeColorRaw) { _, newValue in

@@ -1,5 +1,9 @@
 import SwiftUI
 
+extension Notification.Name {
+    static let deferShortcutIntro = Notification.Name("FudAI.deferShortcutIntro")
+}
+
 struct ShortcutUpdateIntro: View {
     @Binding var step: Int
     let finish: () -> Void

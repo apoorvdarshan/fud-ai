@@ -3,4 +3,5 @@
     <string name="settings_home_food_shortcuts">Atajos de inicio</string>
     <string name="settings_home_food_shortcut">Atajo %1$d</string>
     <string name="settings_home_food_shortcuts_detail">En pantallas más anchas aparecen más atajos.</string>
+    <string name="shortcut_update_body">Ahora Cámara y Voz están junto a + en Inicio. En Ajustes → Menú + → Atajos de inicio puedes elegir otra acción o desactivar cualquiera de los dos atajos.</string>
 </resources>

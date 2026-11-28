@@ -3,4 +3,5 @@
     <string name="settings_home_food_shortcuts">Raccourcis de l’accueil</string>
     <string name="settings_home_food_shortcut">Raccourci %1$d</string>
     <string name="settings_home_food_shortcuts_detail">Plus de raccourcis s’affichent sur les écrans plus larges.</string>
+    <string name="shortcut_update_body">Appareil photo et Voix se trouvent maintenant à côté de + sur l’accueil. Dans Réglages → Menu + → Raccourcis d’accueil, choisissez une autre action ou désactivez l’un ou l’autre des raccourcis.</string>
 </resources>

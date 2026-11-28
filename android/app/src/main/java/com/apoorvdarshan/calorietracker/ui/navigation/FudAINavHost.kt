@@ -79,6 +79,7 @@ private const val WORKOUT_MODE_V2_DEFAULT_KEY = "mode.diary_default.v2"
 internal fun FudAINavHost(
     container: AppContainer,
     startup: com.apoorvdarshan.calorietracker.data.StartupPreferences,
+    allowUpdatePrompts: Boolean = true,
     onFirstContentReady: () -> Unit = {},
     quickActionRequest: QuickActionRequest? = null,
     onQuickActionHandled: (Long) -> Unit = {},
@@ -415,7 +416,7 @@ internal fun FudAINavHost(
             // a fresh onboarding — those users are marked as "seen" on completion.
             PostUpdatePromptsHost(
                 container = container,
-                enabled = !startOnboarding && container.backgroundServicesEnabled
+                enabled = allowUpdatePrompts && !startOnboarding && container.backgroundServicesEnabled
             )
             // The live voice assistant over every tab (never during onboarding).
             if (currentRoute != null && currentRoute != FudAIRoutes.ONBOARDING) {

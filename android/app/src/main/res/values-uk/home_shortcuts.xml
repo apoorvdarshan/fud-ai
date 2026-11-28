@@ -3,4 +3,5 @@
     <string name="settings_home_food_shortcuts">Швидкі дії на головному екрані</string>
     <string name="settings_home_food_shortcut">Швидка дія %1$d</string>
     <string name="settings_home_food_shortcuts_detail">На ширших екранах відображається більше швидких дій.</string>
+    <string name="shortcut_update_body">На головному екрані поруч із + тепер є камера та голосове введення. У розділі Налаштування → Меню + → Ярлики головного екрана виберіть іншу дію або вимкніть будь-який ярлик.</string>
 </resources>

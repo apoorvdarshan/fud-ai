@@ -3,4 +3,5 @@
     <string name="settings_home_food_shortcuts">Быстрые действия на главном экране</string>
     <string name="settings_home_food_shortcut">Быстрое действие %1$d</string>
     <string name="settings_home_food_shortcuts_detail">На более широких экранах отображается больше быстрых действий.</string>
+    <string name="shortcut_update_body">На главном экране рядом с + теперь есть камера и голосовой ввод. В разделе Настройки → Меню + → Ярлыки главного экрана можно выбрать другое действие или отключить любой ярлык.</string>
 </resources>

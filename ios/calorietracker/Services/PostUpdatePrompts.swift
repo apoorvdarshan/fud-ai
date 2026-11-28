@@ -25,6 +25,7 @@ enum PostUpdatePrompts {
     static let productHuntLaunchPromptSeenKey = "hasSeenProductHuntLaunchPrompt.2026-09-29"
     /// The Live Voice "What's new" pop-up. Set only when it is finished, so a swipe,
     /// a system tear-down or a killed app shows it again on the next launch.
+    static let shortcutIntroStepKey = "updateIntro.homeShortcuts.step"
     static let whatsNewSeenKey = "hasSeenWhatsNew.liveVoice"
 
     static var hasSeenHostedUpsell: Bool {
@@ -50,6 +51,7 @@ enum PostUpdatePrompts {
     /// Called when onboarding completes so a brand-new user is never treated as
     /// an "existing user who just updated".
     static func markAllSeenForFreshInstall() {
+        UserDefaults.standard.set(2, forKey: shortcutIntroStepKey)
         hasSeenHostedUpsell = true
         hasSeenMeetDeveloper = true
         hasSeenWhatsNew = true

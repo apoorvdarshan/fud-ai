@@ -66,6 +66,7 @@ fun PostUpdatePromptsHost(container: AppContainer, enabled: Boolean) {
     val prefs = container.prefs
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    var shortcutStep by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(2) }
     var showMeetDeveloper by remember { mutableStateOf(false) }
     var showHostedUpsell by remember { mutableStateOf(false) }
     var waitingForPaywall by remember { mutableStateOf(false) }
@@ -152,6 +153,11 @@ fun PostUpdatePromptsHost(container: AppContainer, enabled: Boolean) {
         // Let the first frame settle before interrupting.
         delay(2_500)
         if (!prefs.hasCompletedOnboarding.first()) return@LaunchedEffect
+        val pendingStep = prefs.shortcutIntroStep.first()
+        if (pendingStep in 0..1) {
+            if (!container.voiceAssistant.isActive) shortcutStep = pendingStep
+            return@LaunchedEffect
+        }
         if (!prefs.hasSeenWhatsNewLiveVoice.first()) {
             whatsNewAccess = loadWhatsNewAccess(container)
             // A conversation that started meanwhile wins; the pop-up waits for the next launch.
@@ -175,6 +181,15 @@ fun PostUpdatePromptsHost(container: AppContainer, enabled: Boolean) {
         if (waitingForPaywall && hostedPrompt == null) {
             waitingForPaywall = false
             continueToMeetDeveloper(delayMillis = 400)
+        }
+    }
+
+    if (enabled && shortcutStep in 0..1) {
+        ShortcutUpdateDialog(container.billing, shortcutStep) { next ->
+            scope.launch {
+                prefs.setShortcutIntroStep(next)
+                shortcutStep = next
+            }
         }
     }
 

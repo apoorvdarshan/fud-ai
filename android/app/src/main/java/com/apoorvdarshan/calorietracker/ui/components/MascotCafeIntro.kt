@@ -44,6 +44,33 @@ import com.apoorvdarshan.calorietracker.R
 private enum class CafePage { Preview, Video, Community, Tips, Rating }
 
 @Composable
+internal fun ShortcutUpdateDialog(billing: BillingManager, step: Int, advance: (Int) -> Unit) {
+    var tips by rememberSaveable { mutableStateOf(false) }
+    val links = LocalUriHandler.current
+    Dialog(onDismissRequest = { advance(2) }) {
+        Surface(shape = RoundedCornerShape(24.dp)) {
+            Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(stringResource(if (step == 0) R.string.settings_home_food_shortcuts else R.string.about_category_community),
+                    style = MaterialTheme.typography.titleLarge)
+                if (step == 0) {
+                    Text(stringResource(R.string.shortcut_update_body))
+                    TextButton(onClick = { advance(1) }) { Text(stringResource(R.string.action_continue)) }
+                } else {
+                    TextButton(onClick = { links.openUri(FudAILinks.X) }) { Text(stringResource(R.string.about_follow_x)) }
+                    TextButton(onClick = { links.openUri(FudAILinks.INSTAGRAM) }) { Text(stringResource(R.string.about_follow_instagram)) }
+                    TextButton(onClick = { links.openUri(FudAILinks.DISCORD) }) { Text(stringResource(R.string.about_join_discord)) }
+                    if (tips) TipJarRows(billing) else TextButton(onClick = { tips = true }) { Text(stringResource(R.string.tip_jar_title)) }
+                }
+                Button(onClick = { advance(2) }) {
+                    Text(stringResource(if (step == 0) R.string.post_update_product_hunt_not_now else R.string.action_done))
+                }
+            }
+        }
+    }
+}
+
+@Composable
 internal fun MascotCafeIntro(billing: BillingManager, onWatched: () -> Unit, onFinish: () -> Unit) {
     var page by rememberSaveable { mutableStateOf(CafePage.Preview) }
     val links = LocalUriHandler.current

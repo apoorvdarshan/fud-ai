@@ -3,4 +3,5 @@
     <string name="settings_home_food_shortcuts">Comenzi rapide pe ecranul principal</string>
     <string name="settings_home_food_shortcut">Comanda rapidă %1$d</string>
     <string name="settings_home_food_shortcuts_detail">Pe ecranele mai late apar mai multe comenzi rapide.</string>
+    <string name="shortcut_update_body">Camera și vocea sunt acum lângă + pe ecranul principal. În Setări → Meniu + → Scurtături pe ecranul principal, alege altă acțiune sau dezactivează oricare dintre scurtături.</string>
 </resources>

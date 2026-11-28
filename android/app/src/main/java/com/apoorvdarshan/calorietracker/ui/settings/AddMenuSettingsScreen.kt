@@ -62,6 +62,7 @@ fun AddMenuSettingsScreen(
     onBack: () -> Unit
 ) {
     val ui by vm.ui.collectAsState()
+    val shortcuts by vm.container.prefs.homeFoodShortcuts.collectAsState(initial = com.apoorvdarshan.calorietracker.models.HomeFoodShortcuts.Default)
     // The editor keeps empty groups, which the saved menu drops, so it only adopts
     // the saved menu when that changed elsewhere (first load, reset).
     var draft by remember { mutableStateOf(ui.addMenuConfig) }
@@ -156,6 +157,27 @@ fun AddMenuSettingsScreen(
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onBackground
                 )
+            }
+            item {
+                AddMenuSectionCard(title = stringResource(R.string.settings_home_food_shortcuts)) {
+                    shortcuts.methods.forEachIndexed { slot, current ->
+                        var expanded by remember { mutableStateOf(false) }
+                        Box {
+                            TextButton(onClick = { expanded = true }) {
+                                Text(stringResource(R.string.settings_home_food_shortcut, slot + 1) + ": " +
+                                    stringResource(current?.titleRes ?: R.string.voice_off))
+                            }
+                            androidx.compose.material3.DropdownMenu(expanded, { expanded = false }) {
+                                (listOf(null) + FoodLogMethod.AddMenuCases).forEach { method ->
+                                    androidx.compose.material3.DropdownMenuItem(
+                                        text = { Text(stringResource(method?.titleRes ?: R.string.voice_off)) },
+                                        onClick = { vm.setHomeFoodShortcut(slot, method); expanded = false }
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
             }
             item {
                 AddMenuSectionCard(title = stringResource(R.string.settings_add_menu_food_section)) {

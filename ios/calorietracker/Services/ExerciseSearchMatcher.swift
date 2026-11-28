@@ -98,7 +98,13 @@ enum ExerciseSearchMatcher {
     }
 
     nonisolated static func relevance(of item: ExerciseLibraryItem, query: String) -> Int? {
-        relevance(of: item.searchIndex, query: query, exerciseID: item.id)
+        if let rank = relevance(of: item.searchIndex, query: query, exerciseID: item.id) { return rank }
+        let text = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        if let name = ExerciseLabels.current.names[item.id], name.contains(text) {
+            return name == text ? 0 : (name.hasPrefix(text) ? 1 : 2)
+        }
+        let metadata = [item.rawEquipment, item.category] + item.primaryMuscles
+        return metadata.contains { ExerciseLabels.current.terms[$0] == text } ? 4 : nil
     }
 
     nonisolated static func matches(_ item: ExerciseLibraryItem, query: String) -> Bool {

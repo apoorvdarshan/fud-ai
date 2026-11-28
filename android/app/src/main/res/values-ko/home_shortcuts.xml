@@ -3,4 +3,5 @@
     <string name="settings_home_food_shortcuts">홈 바로가기</string>
     <string name="settings_home_food_shortcut">바로가기 %1$d</string>
     <string name="settings_home_food_shortcuts_detail">화면이 넓을수록 더 많은 바로가기가 표시됩니다.</string>
+    <string name="shortcut_update_body">홈의 + 옆에 카메라와 음성 바로가기가 생겼습니다. 설정 → + 메뉴 → 홈 바로가기에서 다른 동작을 선택하거나 각 바로가기를 끌 수 있습니다.</string>
 </resources>

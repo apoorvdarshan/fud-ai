@@ -3,4 +3,5 @@
     <string name="settings_home_food_shortcuts">Kurzbefehle auf der Startseite</string>
     <string name="settings_home_food_shortcut">Kurzbefehl %1$d</string>
     <string name="settings_home_food_shortcuts_detail">Auf breiteren Bildschirmen erscheinen mehr Kurzbefehle.</string>
+    <string name="shortcut_update_body">Kamera und Sprache findest du jetzt neben + auf der Startseite. Unter Einstellungen → Menü + → Startseiten-Kurzbefehle kannst du andere Aktionen wählen oder einzelne Kurzbefehle ausschalten.</string>
 </resources>

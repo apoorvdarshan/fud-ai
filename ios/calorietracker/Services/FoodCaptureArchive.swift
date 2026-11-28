@@ -1,16 +1,25 @@
 import UIKit
 
 /// A single protected, atomic snapshot keeps image order and never enters the diary.
-enum FoodCaptureArchive {
+nonisolated enum FoodCaptureArchive {
+    private static let queue = DispatchQueue(label: "food.capture.archive", qos: .utility)
     private static var url: URL { URL.applicationSupportDirectory.appending(path: "food-capture.plist") }
 
     static func load() -> [UIImage] {
+        queue.sync { readSnapshot() }
+    }
+
+    private static func readSnapshot() -> [UIImage] {
         guard let data = try? Data(contentsOf: url),
               let photos = try? PropertyListDecoder().decode([Data].self, from: data) else { return [] }
         return photos.compactMap { UIImage(data: $0) }
     }
 
     static func save(_ images: [UIImage]) {
+        queue.async { writeSnapshot(images) }
+    }
+
+    private static func writeSnapshot(_ images: [UIImage]) {
         do {
             if images.isEmpty {
                 if FileManager.default.fileExists(atPath: url.path) { try FileManager.default.removeItem(at: url) }

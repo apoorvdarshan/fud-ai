@@ -330,8 +330,14 @@ DisposableEffect(lifecycleOwner, vm) {
         }
     }
 
+    var pendingCaptureMethod by rememberSaveable { mutableStateOf<FoodLogMethod?>(null) }
+
     fun openCamera(resume: Boolean = true) {
-        if (resume && (captureDraft.images.value.isNotEmpty() || captureDraft.busy.value)) {
+        if (resume && captureDraft.busy.value) {
+            pendingCaptureMethod = FoodLogMethod.CAMERA
+            return
+        }
+        if (resume && captureDraft.images.value.isNotEmpty()) {
             isImportingPhotos = false
             showMultiPhotoCapture = true
             return
@@ -370,7 +376,9 @@ DisposableEffect(lifecycleOwner, vm) {
             FoodLogMethod.CAMERA -> openCamera()
             FoodLogMethod.PHOTOS -> {
                 isImportingPhotos = true
-                if (captureDraft.images.value.isNotEmpty() || captureDraft.busy.value) {
+                if (captureDraft.busy.value) {
+                    pendingCaptureMethod = FoodLogMethod.PHOTOS
+                } else if (captureDraft.images.value.isNotEmpty()) {
                     showMultiPhotoCapture = true
                 } else {
                     photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
@@ -384,6 +392,14 @@ DisposableEffect(lifecycleOwner, vm) {
             FoodLogMethod.FREQUENT -> savedMealsTab = SavedTab.FREQUENT
             FoodLogMethod.RECENT -> savedMealsTab = SavedTab.RECENTS
             FoodLogMethod.COPY_FROM_DAY -> showCopyFromDay = true
+        }
+    }
+
+    LaunchedEffect(pendingCaptureMethod, captureDraftBusy) {
+        val method = pendingCaptureMethod ?: return@LaunchedEffect
+        if (!captureDraftBusy) {
+            pendingCaptureMethod = null
+            performFoodLogMethod(method)
         }
     }
 
@@ -1111,6 +1127,9 @@ DisposableEffect(lifecycleOwner, vm) {
             onRemove = { index ->
                 captureDraft.remove(index)
                 if (pendingCaptureImageBytes.size == 1) {
+                    captureNote = ""
+                    draftPrefs.edit().remove("note").apply()
+                    captureProgressiveMeal = false
                     showMultiPhotoCapture = false
                     vm.clearLabelScanBarcode()
                 }

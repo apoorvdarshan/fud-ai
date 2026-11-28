@@ -1030,6 +1030,7 @@ struct HomeView: View {
     @State private var showSiriPhrases = false
     @State private var savedMealsMode: SavedMealsMode?
     @State private var showCopyFromDaySheet = false
+    @State private var sharedImageNote = ""
     @State private var pendingContextImage: UIImage?
     @State private var captureImages: [UIImage] = []
     @AppStorage("food.entry.textDraft") private var textEntryDraft = ""
@@ -2026,6 +2027,7 @@ private var dailyStepsTaskKey: String {
                         guard captureImages.indices.contains(index) else { return }
                         captureImages.remove(at: index)
                         if captureImages.isEmpty {
+                            contextDescription = ""
                             showMultiPhotoCaptureSheet = false
                         }
                     },
@@ -2059,9 +2061,9 @@ private var dailyStepsTaskKey: String {
             .sheet(isPresented: $showContextSheet) {
                 ContextDescriptionSheet(
                     image: pendingContextImage,
-                    description: $contextDescription,
+                    description: $sharedImageNote,
                     onAnalyze: {
-                        let desc = contextDescription
+                        let desc = sharedImageNote
                         let image = pendingContextImage
                         showContextSheet = false
                         pendingContextImage = nil
@@ -2517,7 +2519,7 @@ private var dailyStepsTaskKey: String {
         // A slight delay ensures the view hierarchy is clear before presenting
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
             pendingContextImage = image
-            contextDescription = ""
+            sharedImageNote = ""
             showContextSheet = true
         }
     }

@@ -523,7 +523,7 @@ internal fun WorkoutDiaryScreen(
                     } else {
                         state.splitGroups.forEach { group ->
                             SheetGlassDropdownMenuItem(
-                                label = group.title,
+                                label = LocalExerciseLabels.current.term(group.title),
                                 leadingContent = {
                                     WorkoutMenuGlyph(workoutMenuGlyphAsset(group.title, group.muscles))
                                 },
@@ -1070,7 +1070,7 @@ private fun WorkoutReorderCard(
                     AnimatedExerciseImage(visual, Modifier.fillMaxSize(), animatesFrames = false)
                 }
                 Text(
-                    exercise.name,
+                    LocalExerciseLabels.current.name(exercise.itemId, exercise.name),
                     color = MaterialTheme.colorScheme.onSurface,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold,
@@ -1306,7 +1306,7 @@ private fun WorkoutExerciseCard(
                 }
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                     Text(
-                        exercise.name,
+                        LocalExerciseLabels.current.name(exercise.itemId, exercise.name),
                         color = MaterialTheme.colorScheme.onSurface,
                         fontSize = 16.sp,
                         fontWeight = FontWeight.Bold,

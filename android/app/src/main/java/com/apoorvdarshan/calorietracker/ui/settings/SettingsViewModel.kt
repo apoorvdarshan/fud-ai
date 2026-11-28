@@ -694,7 +694,7 @@ class SettingsViewModel(val container: AppContainer) : ViewModel() {
         }
     }
 
-    fun setHomeFoodShortcut(slot: Int, method: FoodLogMethod) {
+    fun setHomeFoodShortcut(slot: Int, method: FoodLogMethod?) {
         viewModelScope.launch { container.prefs.setHomeFoodShortcut(slot, method) }
     }
 

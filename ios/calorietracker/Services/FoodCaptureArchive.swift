@@ -5,6 +5,10 @@ nonisolated enum FoodCaptureArchive {
     private static let queue = DispatchQueue(label: "food.capture.archive", qos: .utility)
     private static var url: URL { URL.applicationSupportDirectory.appending(path: "food-capture.plist") }
 
+    static var hasSnapshot: Bool {
+        queue.sync { FileManager.default.fileExists(atPath: url.path) }
+    }
+
     static func load() -> [UIImage] {
         queue.sync { readSnapshot() }
     }

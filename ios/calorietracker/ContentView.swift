@@ -1030,6 +1030,8 @@ struct HomeView: View {
     @State private var showSiriPhrases = false
     @State private var savedMealsMode: SavedMealsMode?
     @State private var showCopyFromDaySheet = false
+    @State private var confirmLabelReplacement = false
+    @State private var pendingLabelBarcode: String?
     @State private var sharedImageNote = ""
     @State private var pendingContextImage: UIImage?
     @State private var captureImages: [UIImage] = []
@@ -1589,6 +1591,13 @@ private var dailyStepsTaskKey: String {
 
     var body: some View {
         homeContent
+            .alert(Text("replaceDraft", tableName: "LabelDraft"), isPresented: $confirmLabelReplacement) {
+                Button(role: .destructive) {
+                    startLabelCapture(barcode: pendingLabelBarcode)
+                    pendingLabelBarcode = nil
+                } label: { Text("discardDraft", tableName: "LabelDraft") }
+                Button("Cancel", role: .cancel) { pendingLabelBarcode = nil }
+            }
             .alert(pendingDiaryDeletion?.title ?? "Delete Entry?", isPresented: isDiaryDeletionPresented, presenting: pendingDiaryDeletion) { target in
                 Button("Cancel", role: .cancel) { pendingDiaryDeletion = nil }
                 Button("Delete", role: .destructive) {
@@ -2878,6 +2887,16 @@ private var dailyStepsTaskKey: String {
     @MainActor
     private func openCameraForNutritionLabel(barcode: String?) {
         guard canBeginFoodLogging() else { return }
+        if !captureImages.isEmpty || !contextDescription.isEmpty || FoodCaptureArchive.hasSnapshot {
+            pendingLabelBarcode = barcode
+            confirmLabelReplacement = true
+            return
+        }
+        startLabelCapture(barcode: barcode)
+    }
+
+    private func startLabelCapture(barcode: String?) {
+        FoodCaptureArchive.save([])
         labelScanBarcode.arm(barcode)
         cameraMode = .snapFoodWithContext
         isImportingPhotos = false

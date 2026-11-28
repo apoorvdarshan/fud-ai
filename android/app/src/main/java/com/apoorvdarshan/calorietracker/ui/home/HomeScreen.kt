@@ -1253,7 +1253,23 @@ DisposableEffect(lifecycleOwner, vm) {
         )
     }
 
-    ui.error?.let { err ->
+    var confirmLabelReplacement by rememberSaveable { mutableStateOf(false) }
+    fun startLabelCapture() {
+        vm.startLabelScanForFailedBarcode()
+        clearCaptureDraft()
+        openCamera(resume = false)
+    }
+    if (confirmLabelReplacement && ui.errorOffersScanLabel) {
+        FudGlassDialog(onDismissRequest = { confirmLabelReplacement = false }) {
+            Text(stringResource(R.string.failed_meal_draft_replace))
+            FudGlassDialogActions(
+                primaryText = stringResource(R.string.failed_meal_draft_discard),
+                onPrimary = { confirmLabelReplacement = false; startLabelCapture() },
+                dismissText = stringResource(R.string.action_cancel),
+                onDismiss = { confirmLabelReplacement = false }
+            )
+        }
+    } else ui.error?.let { err ->
         FudGlassDialog(onDismissRequest = { vm.dismissPending() }) {
             Text(
                 stringResource(
@@ -1274,9 +1290,11 @@ DisposableEffect(lifecycleOwner, vm) {
                 ),
                 onPrimary = {
                     if (ui.errorOffersScanLabel) {
-                        vm.startLabelScanForFailedBarcode()
-                        clearCaptureDraft()
-                        openCamera(resume = false)
+                        if (captureDraft.busy.value || captureDraft.images.value.isNotEmpty() || captureNote.isNotEmpty()) {
+                            confirmLabelReplacement = true
+                        } else {
+                            startLabelCapture()
+                        }
                     } else {
                         vm.retryPendingAnalysis()
                     }

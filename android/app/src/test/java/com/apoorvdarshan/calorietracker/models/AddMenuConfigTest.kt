@@ -9,6 +9,10 @@ class AddMenuConfigTest {
     fun homeShortcutsDefaultSwapAndPersistWithoutDuplicates() {
         val shortcuts = HomeFoodShortcuts.decode(null)
         assertEquals(listOf(FoodLogMethod.CAMERA, FoodLogMethod.VOICE), shortcuts.methods)
+        val swapped = shortcuts.assigning(0, FoodLogMethod.VOICE)
+        assertEquals(listOf(FoodLogMethod.VOICE, FoodLogMethod.CAMERA), HomeFoodShortcuts.decode(swapped.encode()).methods)
+        val moved = swapped.assigning(1, null).assigning(1, FoodLogMethod.VOICE)
+        assertEquals(listOf(null, FoodLogMethod.VOICE), HomeFoodShortcuts.decode(moved.encode()).methods)
         val updated = shortcuts.assigning(0, FoodLogMethod.FAVORITES).assigning(1, FoodLogMethod.MANUAL)
         assertEquals(listOf(FoodLogMethod.FAVORITES, FoodLogMethod.MANUAL),
             HomeFoodShortcuts.decode(updated.encode()).methods)

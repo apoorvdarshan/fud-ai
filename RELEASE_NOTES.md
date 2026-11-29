@@ -5,6 +5,14 @@ with early Android summaries reconstructed from the corresponding changes.
 They describe those versions, not necessarily the current product. Tags with the
 same marketing version can share a feature summary while identifying different builds.
 
+## android-v9.0.3
+
+Camera and Voice shortcuts are now beside + on Home. Choose your own actions or hide either button in Settings → + Menu. Unfinished food descriptions, photos, and photo notes are saved when you back out. The workout library now supports Simplified Chinese exercise names and search.
+
+## ios-v9.0.3
+
+Camera and Voice shortcuts are now beside + on Home. Choose your own actions or hide either button in Settings → + Menu. Unfinished food descriptions, photos, and photo notes are saved when you back out. The workout library now supports Simplified Chinese exercise names and search.
+
 ## android-v9.0.2
 
 Meet the Live Voice mascots in a short video. Tap the café preview to watch with sound, or choose Not now to skip it. The Live Voice shortcut now sits above the + menu on Home and Workouts. Brulee is the default. Choose Classic Orb or another mascot in Settings → Voice Assistant. The built-in workout library is also restored.

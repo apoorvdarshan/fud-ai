@@ -301,7 +301,7 @@ DisposableEffect(lifecycleOwner, vm) {
     fun clearCaptureDraft() {
         captureDraft.clear()
         captureNote = ""
-        draftPrefs.edit().remove("note").apply()
+        draftPrefs.edit().remove("note").remove("barcode").apply()
         captureProgressiveMeal = false
     }
     var isImportingPhotos by rememberSaveable { mutableStateOf(false) }
@@ -326,6 +326,7 @@ DisposableEffect(lifecycleOwner, vm) {
         if (granted) {
             showCameraCapture = true
         } else {
+            showMultiPhotoCapture = captureDraft.images.value.isNotEmpty()
             vm.clearLabelScanBarcode()
         }
     }
@@ -1091,6 +1092,9 @@ DisposableEffect(lifecycleOwner, vm) {
         InAppCameraCaptureDialog(
             onCapture = { bytes ->
                 showCameraCapture = false
+                if (captureDraft.images.value.isEmpty()) {
+                    draftPrefs.edit().putString("barcode", vm.pendingLabelBarcode).apply()
+                }
                 captureDraft.append(listOf(bytes))
                 showMultiPhotoCapture = true
             },
@@ -1135,7 +1139,7 @@ DisposableEffect(lifecycleOwner, vm) {
                         photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
                     } else {
                         showMultiPhotoCapture = false
-                        showCameraCapture = true
+                        openCamera(resume = false)
                     }
                 }
             },
@@ -1143,7 +1147,7 @@ DisposableEffect(lifecycleOwner, vm) {
                 captureDraft.remove(index)
                 if (pendingCaptureImageBytes.size == 1) {
                     captureNote = ""
-                    draftPrefs.edit().remove("note").apply()
+                    draftPrefs.edit().remove("note").remove("barcode").apply()
                     captureProgressiveMeal = false
                     showMultiPhotoCapture = false
                     vm.clearLabelScanBarcode()
@@ -1151,10 +1155,11 @@ DisposableEffect(lifecycleOwner, vm) {
             },
             onAnalyze = { note, progressiveMeal ->
                 if (!captureDraft.busy.value) {
+                    val barcode = draftPrefs.getString("barcode", null)
                     val images = captureDraft.images.value
                     clearCaptureDraft()
                     showMultiPhotoCapture = false
-                    vm.analyzePhotos(images, note, progressiveMeal)
+                    vm.analyzePhotos(images, note, progressiveMeal, barcode)
                 }
             },
             onDismiss = {

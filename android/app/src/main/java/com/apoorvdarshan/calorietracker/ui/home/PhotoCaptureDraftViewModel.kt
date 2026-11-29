@@ -46,7 +46,7 @@ internal class PhotoCaptureDraftViewModel(
     private val files: CapturePhotoFiles,
     private val preferences: android.content.SharedPreferences? = null
 ) : ViewModel() {
-    private val mutex = Mutex()
+    private val createdBeforeReset = resetGeneration
     private val _images = MutableStateFlow<List<ByteArray>>(emptyList())
     val images = _images.asStateFlow()
     private val _busy = MutableStateFlow(false)
@@ -69,6 +69,7 @@ internal class PhotoCaptureDraftViewModel(
             beginOp()
             mutex.withLock {
                 try {
+                    if (createdBeforeReset != resetGeneration) return@withLock
                     val restored = withContext(Dispatchers.IO) {
                         filenames().mapNotNull { name -> files.read(name)?.let { name to it } }
                     }
@@ -122,7 +123,7 @@ internal class PhotoCaptureDraftViewModel(
         viewModelScope.launch {
             mutex.withLock {
                 try {
-                    if (generation != sessionGeneration) return@withLock
+                    if (createdBeforeReset != resetGeneration || generation != sessionGeneration) return@withLock
                     val additions = load().filter { it.isNotEmpty() }
                     if (additions.isEmpty()) return@withLock
                     val addedNames = mutableListOf<String>()
@@ -157,6 +158,7 @@ internal class PhotoCaptureDraftViewModel(
         viewModelScope.launch {
             mutex.withLock {
                 try {
+                    if (createdBeforeReset != resetGeneration) return@withLock
                     val names = filenames()
                     if (index !in names.indices) return@withLock
                     saveNames(names.filterIndexed { i, _ -> i != index })
@@ -175,6 +177,7 @@ internal class PhotoCaptureDraftViewModel(
         viewModelScope.launch {
             mutex.withLock {
                 try {
+                    if (createdBeforeReset != resetGeneration) return@withLock
                     val old = filenames()
                     saveNames(emptyList())
                     _images.value = emptyList()
@@ -207,6 +210,19 @@ internal class PhotoCaptureDraftViewModel(
     }
 
     companion object {
+        private val mutex = Mutex()
+        private var resetGeneration = 0L
+
+        suspend fun deleteAll(context: Context) {
+            mutex.withLock {
+                resetGeneration++
+                withContext(Dispatchers.IO) {
+                    context.getSharedPreferences("food-entry-draft", Context.MODE_PRIVATE).edit().clear().commit()
+                    File(context.filesDir, "food-capture-drafts").deleteRecursively()
+                }
+            }
+        }
+
         private const val PHOTO_FILES = "capturePhotoFilenames"
         fun factory(context: Context) = viewModelFactory {
             initializer {

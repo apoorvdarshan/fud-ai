@@ -1017,6 +1017,7 @@ struct HomeView: View {
     }
     @State private var retryRequest: RetryRequest?
     /// Barcode carried from the "Scan Label" prompt into the next label photo (#485).
+    @AppStorage("food.entry.labelBarcode") private var draftLabelBarcode = ""
     @State private var labelScanBarcode = LabelScanBarcodeHandoff()
     /// The in-flight photo/text/barcode analysis behind the analyzing sheet, so Cancel can abort it.
     @State private var analysisTask: Task<Void, Never>?
@@ -2030,6 +2031,7 @@ private var dailyStepsTaskKey: String {
                 currentEmoji = nil
                 mealPhotoLimit = AIProviderSettings.mealPhotoCaptureLimit
 
+                if captureImages.isEmpty { draftLabelBarcode = labelScanBarcode.barcode ?? "" }
                 captureImages.append(image)
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) {
                     showMultiPhotoCaptureSheet = true
@@ -2059,13 +2061,16 @@ private var dailyStepsTaskKey: String {
                         captureImages.remove(at: index)
                         if captureImages.isEmpty {
                             contextDescription = ""
+                            draftLabelBarcode = ""
                             showMultiPhotoCaptureSheet = false
                         }
                     },
                     onAnalyze: { progressiveMeal in
                         let images = captureImages
                         let description = cameraMode == .snapFoodWithContext ? contextDescription : nil
-                        let labelBarcode = labelScanBarcode.take()
+                        let transientBarcode = labelScanBarcode.take()
+                        let labelBarcode = draftLabelBarcode.isEmpty ? transientBarcode : draftLabelBarcode
+                        draftLabelBarcode = ""
                         showMultiPhotoCaptureSheet = false
                         captureImages = []
                         contextDescription = ""
@@ -2898,6 +2903,7 @@ private var dailyStepsTaskKey: String {
     }
 
     private func startLabelCapture(barcode: String?) {
+        draftLabelBarcode = ""
         FoodCaptureArchive.save([])
         labelScanBarcode.arm(barcode)
         cameraMode = .snapFoodWithContext
@@ -6897,6 +6903,7 @@ struct ProfileView: View {
                         strengthWorkoutStore.clearAll()
                         WorkoutRestTimerController.shared.skip()
                         importedHealthWorkoutStore.clearAll()
+                        FoodCaptureArchive.deleteAll()
                         FoodImageStore.shared.deleteAll()
                         notificationManager.cancelAllNotifications()
                         let domain = Bundle.main.bundleIdentifier ?? ""

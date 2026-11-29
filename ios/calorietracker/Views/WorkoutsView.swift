@@ -645,9 +645,9 @@ private struct ExerciseLibraryBrowserView: View {
     private func menuChoice(_ title: String, isSelected: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             if isSelected {
-                Label(title, systemImage: "checkmark")
+                Label(ExerciseLabels.term(title), systemImage: "checkmark")
             } else {
-                Text(title)
+                Text(ExerciseLabels.term(title))
             }
         }
     }
@@ -660,9 +660,9 @@ private struct ExerciseLibraryBrowserView: View {
     ) -> some View {
         Button(action: action) {
             if isSelected {
-                Label(title, systemImage: "checkmark")
+                Label(ExerciseLabels.term(title), systemImage: "checkmark")
             } else {
-                Label(title, image: MuscleGlyphAsset.name(title: title, muscles: muscles))
+                Label(ExerciseLabels.term(title), image: MuscleGlyphAsset.name(title: title, muscles: muscles))
             }
         }
     }
@@ -724,13 +724,13 @@ private struct FilterMenuPill: View {
                 .frame(width: 18)
 
             VStack(alignment: .leading, spacing: 1) {
-                Text(title)
+                Text(ExerciseLabels.term(title))
                     .font(.caption2.weight(.bold))
                     .foregroundStyle(Color.workoutMutedText)
                     .textCase(.uppercase)
                     .lineLimit(1)
 
-                Text(value)
+                Text(ExerciseLabels.term(value))
                     .font(.subheadline.weight(.bold))
                     .foregroundStyle(Color.workoutCharcoal)
                     .lineLimit(1)
@@ -844,7 +844,7 @@ private struct ExerciseLibraryRow: View {
             thumbnail
 
             VStack(alignment: .leading, spacing: 9) {
-                Text(item.name)
+                Text(item.displayName)
                     .font(.headline.weight(.semibold))
                     .foregroundStyle(Color.workoutCharcoal)
                     .lineLimit(2)
@@ -853,13 +853,13 @@ private struct ExerciseLibraryRow: View {
                 ViewThatFits(in: .horizontal) {
                     HStack(spacing: 8) {
                         LibraryTag(title: item.primaryMusclesTitle, systemImage: "scope", tint: Color.workoutMutedText)
-                        LibraryTag(title: item.rawEquipment, systemImage: "dumbbell.fill", tint: Color.workoutMutedText)
-                        LibraryTag(title: item.rawLevel, systemImage: "chart.bar.fill", tint: Color.workoutMutedText)
+                        LibraryTag(title: ExerciseLabels.term(item.rawEquipment), systemImage: "dumbbell.fill", tint: Color.workoutMutedText)
+                        LibraryTag(title: ExerciseLabels.term(item.rawLevel), systemImage: "chart.bar.fill", tint: Color.workoutMutedText)
                     }
 
                     VStack(alignment: .leading, spacing: 5) {
                         LibraryTag(title: item.primaryMusclesTitle, systemImage: "scope", tint: Color.workoutMutedText)
-                        LibraryTag(title: "\(item.rawEquipment) - \(item.rawLevel)", systemImage: "dumbbell.fill", tint: Color.workoutMutedText)
+                        LibraryTag(title: "\(ExerciseLabels.term(item.rawEquipment)) - \(ExerciseLabels.term(item.rawLevel))", systemImage: "dumbbell.fill", tint: Color.workoutMutedText)
                     }
                 }
 
@@ -966,7 +966,7 @@ struct ExerciseLibraryDetailView: View {
             .frame(width: screenWidth, alignment: .top)
         }
         .workoutScreen()
-        .navigationTitle(item.name)
+        .navigationTitle(item.displayName)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.visible, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
@@ -1070,7 +1070,7 @@ struct ExerciseLibraryDetailView: View {
         .clipped()
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("workouts.exercise.visual.\(item.id)")
-        .accessibilityLabel(Text("\(item.name) exercise visual"))
+        .accessibilityLabel(Text("\(item.displayName) exercise visual"))
     }
 }
 
@@ -1090,7 +1090,7 @@ private struct ExerciseImageReportSheet: View {
         NavigationStack {
             Form {
                 Section {
-                    Text(verbatim: item.name).font(.headline)
+                    Text(verbatim: item.displayName).font(.headline)
                     TextField(
                         text: $note,
                         prompt: Text("What looks wrong in the image?", tableName: "ExerciseImageReport"),
@@ -1176,7 +1176,7 @@ private struct ExerciseHeroMetricOverlay: View {
                 .foregroundStyle(labelColor)
                 .lineLimit(1)
 
-            Text(value)
+            Text(ExerciseLabels.term(value))
                 .font(.system(size: valueFontSize, weight: .bold, design: .rounded))
                 .foregroundStyle(Color.workoutCharcoal)
                 .lineLimit(valueLineLimit)

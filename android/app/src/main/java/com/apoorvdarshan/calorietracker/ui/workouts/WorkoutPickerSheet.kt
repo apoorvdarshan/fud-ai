@@ -235,7 +235,9 @@ internal fun WorkoutPickerSheet(
         onDispose { onFilterStateChange(filter) }
     }
 
+    val labels = LocalExerciseLabels.current
     val items = remember(
+        labels,
         repository,
         source,
         debouncedSearch,
@@ -263,7 +265,8 @@ internal fun WorkoutPickerSheet(
             mechanics = filter.mechanic?.let(::setOf).orEmpty(),
             categories = filter.category?.let(::setOf).orEmpty(),
             sort = filter.sort,
-            searchText = debouncedSearch
+            searchText = debouncedSearch,
+            localizedRank = labels::searchRank
         ).filter { item ->
             val matchesSource = source.includes(item.id, savedExerciseIds)
             val matchesContext = request.muscles.isEmpty() ||
@@ -338,7 +341,7 @@ internal fun WorkoutPickerSheet(
                     .focusable()
             ) {
             PickerHeader(
-                title = request.title,
+                title = labels.term(request.title),
                 count = items.size,
                 showCreate = source != WorkoutPickerSource.SAVED,
                 onCreate = onCreateExercise,
@@ -374,61 +377,61 @@ internal fun WorkoutPickerSheet(
                 ) {
                     if (!hidePrimaryFilter) {
                         FilterPill(
-                            title = "Primary",
+                            title = stringResource(R.string.label_primary),
                             icon = Icons.Filled.GpsFixed,
                             selected = filter.primaryMuscle?.let(::setOf).orEmpty(),
-                            emptyDisplay = "All ${muscleOptions.size}",
+                            emptyDisplay = stringResource(R.string.filter_all_count, muscleOptions.size),
                             options = muscleOptions,
                             glyphFor = { muscleGlyphAsset(it) },
                             onSelect = { selected -> updateFilter { it.copy(primaryMuscle = selected.firstOrNull()) } }
                         )
                     }
                     FilterPill(
-                        title = "Secondary",
+                        title = stringResource(R.string.label_secondary),
                         icon = Icons.Filled.GpsFixed,
                         selected = filter.secondaryMuscle?.let(::setOf).orEmpty(),
-                        emptyDisplay = "All",
+                        emptyDisplay = stringResource(R.string.filter_all),
                         options = repository.availableSecondaryMuscles,
                         glyphFor = { muscleGlyphAsset(it) },
                         onSelect = { selected -> updateFilter { it.copy(secondaryMuscle = selected.firstOrNull()) } }
                     )
                     FilterPill(
-                        title = "Equipment",
+                        title = stringResource(R.string.label_equipment),
                         icon = Icons.Filled.FitnessCenter,
                         selected = filter.equipment?.let(::setOf).orEmpty(),
-                        emptyDisplay = "All ${equipmentOptions.size}",
+                        emptyDisplay = stringResource(R.string.filter_all_count, equipmentOptions.size),
                         options = equipmentOptions,
                         onSelect = { selected -> updateFilter { it.copy(equipment = selected.firstOrNull()) } }
                     )
                     FilterPill(
-                        title = "Level",
+                        title = stringResource(R.string.label_level),
                         icon = Icons.Filled.BarChart,
                         selected = filter.level?.let(::setOf).orEmpty(),
-                        emptyDisplay = "All",
+                        emptyDisplay = stringResource(R.string.filter_all),
                         options = repository.availableLevels,
                         onSelect = { selected -> updateFilter { it.copy(level = selected.firstOrNull()) } }
                     )
                     FilterPill(
-                        title = "Force",
+                        title = stringResource(R.string.label_force),
                         icon = Icons.Filled.SwapHoriz,
                         selected = filter.force?.let(::setOf).orEmpty(),
-                        emptyDisplay = "All",
+                        emptyDisplay = stringResource(R.string.filter_all),
                         options = repository.availableForces,
                         onSelect = { selected -> updateFilter { it.copy(force = selected.firstOrNull()) } }
                     )
                     FilterPill(
-                        title = "Mechanic",
+                        title = stringResource(R.string.label_mechanic),
                         icon = Icons.Filled.Settings,
                         selected = filter.mechanic?.let(::setOf).orEmpty(),
-                        emptyDisplay = "All",
+                        emptyDisplay = stringResource(R.string.filter_all),
                         options = repository.availableMechanics,
                         onSelect = { selected -> updateFilter { it.copy(mechanic = selected.firstOrNull()) } }
                     )
                     FilterPill(
-                        title = "Category",
+                        title = stringResource(R.string.label_category),
                         icon = Icons.Filled.Tag,
                         selected = filter.category?.let(::setOf).orEmpty(),
-                        emptyDisplay = "All",
+                        emptyDisplay = stringResource(R.string.filter_all),
                         options = repository.availableCategoriesByCount,
                         onSelect = { selected -> updateFilter { it.copy(category = selected.firstOrNull()) } }
                     )
@@ -520,7 +523,7 @@ internal fun WorkoutPickerSheet(
                                             ) {
                                                 Icon(
                                                     Icons.Filled.Info,
-                                                    contentDescription = "Preview ${item.name}",
+                                                    contentDescription = "Preview ${labels.name(item.id, item.name)}",
                                                     tint = workoutsColors().accent,
                                                     modifier = Modifier.size(20.dp)
                                                 )

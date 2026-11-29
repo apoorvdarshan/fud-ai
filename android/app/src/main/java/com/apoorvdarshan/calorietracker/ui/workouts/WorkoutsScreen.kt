@@ -100,6 +100,16 @@ import kotlinx.coroutines.withContext
 
 @Composable
 fun WorkoutsScreen(container: AppContainer, modifier: Modifier = Modifier) {
+    val resources = androidx.compose.ui.platform.LocalResources.current
+    val locales = androidx.compose.ui.platform.LocalConfiguration.current.locales.toLanguageTags()
+    val labels = remember(resources, locales) { ExerciseLabels.load(resources) }
+    androidx.compose.runtime.CompositionLocalProvider(LocalExerciseLabels provides labels) {
+        WorkoutsContent(container, modifier)
+    }
+}
+
+@Composable
+private fun WorkoutsContent(container: AppContainer, modifier: Modifier) {
     val context = LocalContext.current
     var catalog by remember { mutableStateOf(ExerciseRepository.peek()) }
     LaunchedEffect(Unit) {
@@ -294,8 +304,9 @@ private fun WorkoutLibraryScreen(
     modifier: Modifier = Modifier
 ) {
 
+    val labels = LocalExerciseLabels.current
     val items = remember(
-        repo, vm.debouncedSearch, vm.levels, vm.equipment, vm.primaryMuscles, vm.secondaryMuscles,
+        labels, repo, vm.debouncedSearch, vm.levels, vm.equipment, vm.primaryMuscles, vm.secondaryMuscles,
         vm.forces, vm.mechanics, vm.categories, vm.sort, vm.splitGroupTitles,
         vm.diaryUiState.splitGroups, vm.onlyUserExercises
     ) {
@@ -308,7 +319,8 @@ private fun WorkoutLibraryScreen(
             mechanics = vm.mechanics,
             categories = vm.categories,
             sort = vm.sort,
-            searchText = vm.debouncedSearch
+            searchText = vm.debouncedSearch,
+            localizedRank = labels::searchRank
         ), vm).filter { !vm.onlyUserExercises || UserExercise.isUserExercise(it.id) }
     }
 
@@ -451,7 +463,7 @@ private fun FilterRow(repo: ExerciseRepository, vm: WorkoutsViewModel) {
             onSelect = { vm.onlyUserExercises = it.isNotEmpty() }
         )
         FilterPill(
-            title = "Body Part",
+            title = LocalExerciseLabels.current.term("Body Part"),
             icon = Icons.Filled.GridView,
             selected = vm.splitGroupTitles,
             emptyDisplay = allLabel,
@@ -521,7 +533,8 @@ internal fun FilterPill(
     val colors = workoutsColors()
     var expanded by remember { mutableStateOf(false) }
     val active = selected.isNotEmpty()
-    val value = if (active) selected.first() else emptyDisplay
+    val labels = LocalExerciseLabels.current
+    val value = if (active) labels.term(selected.first()) else emptyDisplay
     val clearLabel = "${stringResource(R.string.filter_all)} $title"
 
     Box {
@@ -565,7 +578,7 @@ internal fun FilterPill(
             options.forEach { option ->
                 val isSel = selected.contains(option)
                 DropdownMenuItem(
-                    text = { Text(option, color = if (isSel) colors.accent else colors.charcoal, fontWeight = if (isSel) FontWeight.Bold else FontWeight.Normal) },
+                    text = { Text(labels.term(option), color = if (isSel) colors.accent else colors.charcoal, fontWeight = if (isSel) FontWeight.Bold else FontWeight.Normal) },
                     onClick = { onSelect(setOf(option)); expanded = false },
                     leadingIcon = glyphFor?.let { fn ->
                         {
@@ -693,18 +706,18 @@ internal fun ExerciseRow(
             AnimatedExerciseImage(visual, Modifier.fillMaxSize(), animatesFrames = false)
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(9.dp)) {
-            Text(item.name, color = colors.charcoal, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(LocalExerciseLabels.current.name(item.id, item.name), color = colors.charcoal, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(5.dp)
             ) {
-                Tag(item.primaryMusclesTitle, Icons.Filled.GpsFixed)
-                Tag(item.equipment, Icons.Filled.FitnessCenter)
-                Tag(item.level, Icons.Filled.BarChart)
+                Tag(LocalExerciseLabels.current.muscles(item.primaryMuscles, "Unspecified"), Icons.Filled.GpsFixed)
+                Tag(LocalExerciseLabels.current.term(item.equipment), Icons.Filled.FitnessCenter)
+                Tag(LocalExerciseLabels.current.term(item.level), Icons.Filled.BarChart)
             }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                 Icon(Icons.Filled.Storage, null, tint = colors.secondaryAccent, modifier = Modifier.size(13.dp))
-                Text(item.databaseMetadataSummary, color = colors.secondaryAccent, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(LocalExerciseLabels.current.summary(item), color = colors.secondaryAccent, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
         trailingContent()

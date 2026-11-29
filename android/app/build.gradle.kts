@@ -151,6 +151,7 @@ android {
     // workout-vector asset task below (manifest only in release, sample in debug).
     sourceSets {
         getByName("main") {
+            res.srcDir("../../ios/calorietracker/Resources/ExerciseLabels")
             assets.srcDirs(
                 "src/main/assets",
                 "../../ios/calorietracker/Resources/WaitingFactsData",

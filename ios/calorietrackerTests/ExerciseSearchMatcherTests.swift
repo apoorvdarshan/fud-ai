@@ -15,6 +15,15 @@ import Testing
         instructions: ["Attach a bar to a high pulley."]
     )
 
+    @Test func bundledChineseLabelsMatchWithoutLosingEnglishSearch() throws {
+        let url = try #require(Bundle.main.url(forResource: "exercise_labels", withExtension: "json"))
+        let labels = try JSONDecoder().decode(ExerciseLabels.self, from: Data(contentsOf: url))
+        let press = ExerciseLibraryItem(id: "JM_Press", name: "JM Press", rawEquipment: "Barbell")
+        #expect(ExerciseSearchMatcher.relevance(of: press, query: "jm 推举", labels: labels) == 0)
+        #expect(ExerciseSearchMatcher.relevance(of: press, query: "杠铃", labels: labels) == 4)
+        #expect(ExerciseSearchMatcher.relevance(of: press, query: "JM Press", labels: labels) == 0)
+    }
+
     @Test func contiguousQueryMatches() {
         #expect(ExerciseSearchMatcher.matches(tricepsPushdown, query: "triceps pushdown"))
     }

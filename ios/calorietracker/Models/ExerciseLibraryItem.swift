@@ -1,5 +1,22 @@
 import Foundation
 
+nonisolated struct ExerciseLabels: Decodable {
+    let names: [String: String]
+    let terms: [String: String]
+
+    static let current: Self = {
+        guard Bundle.main.preferredLocalizations.first?.hasPrefix("zh-Hans") == true,
+              let url = Bundle.main.url(forResource: "exercise_labels", withExtension: "json"),
+              let data = try? Data(contentsOf: url),
+              let labels = try? JSONDecoder().decode(Self.self, from: data) else {
+            return Self(names: [:], terms: [:])
+        }
+        return labels
+    }()
+
+    static func term(_ value: String) -> String { current.terms[value] ?? value }
+}
+
 struct ExerciseLibraryItem: Identifiable, Hashable {
     let id: String
     let name: String
@@ -45,17 +62,20 @@ struct ExerciseLibraryItem: Identifiable, Hashable {
         )
     }
 
+    nonisolated var displayName: String { ExerciseLabels.current.names[id] ?? name }
+
     var primaryMusclesTitle: String {
-        primaryMuscles.isEmpty ? "Unspecified" : primaryMuscles.joined(separator: ", ")
+        primaryMuscles.isEmpty ? "Unspecified" : primaryMuscles.map(ExerciseLabels.term).joined(separator: ", ")
     }
 
     var secondaryMusclesTitle: String {
-        secondaryMuscles.isEmpty ? "None" : secondaryMuscles.joined(separator: ", ")
+        secondaryMuscles.isEmpty ? "None" : secondaryMuscles.map(ExerciseLabels.term).joined(separator: ", ")
     }
 
     var databaseMetadataSummary: String {
         [category, force, mechanic]
             .filter { $0 != "Unspecified" }
+            .map(ExerciseLabels.term)
             .joined(separator: " - ")
             .nilIfEmpty ?? String(localized: "Database metadata")
     }

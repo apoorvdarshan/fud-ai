@@ -615,13 +615,17 @@ viewModelScope.launch {
         }
     }
 
+    val pendingLabelBarcode: String? get() = labelScanBarcode.barcode
+
     fun analyzePhotos(
         imageBytesList: List<ByteArray>,
         note: String? = null,
-        progressiveMeal: Boolean = false
+        progressiveMeal: Boolean = false,
+        draftBarcode: String? = null
     ) {
         // A label photo taken from the barcode prompt keeps that barcode (#485).
-        runPhotoAnalysis(imageBytesList, note, progressiveMeal, labelScanBarcode.take())
+        val transientBarcode = labelScanBarcode.take()
+        runPhotoAnalysis(imageBytesList, note, progressiveMeal, draftBarcode ?: transientBarcode)
     }
 
     private fun runPhotoAnalysis(

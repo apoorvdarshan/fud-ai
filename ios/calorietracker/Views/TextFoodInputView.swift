@@ -2,7 +2,9 @@ import SwiftUI
 import Combine
 
 struct TextFoodInputView: View {
-    @State private var foodDescription = ""
+    var draft: Binding<String>? = nil
+    @State private var temporaryText = ""
+    private var foodDescription: String { draft?.wrappedValue ?? temporaryText }
     @State private var placeholderIndex = 0
     @FocusState private var isFocused: Bool
 
@@ -35,7 +37,7 @@ struct TextFoodInputView: View {
                         .allowsHitTesting(false)
                 }
 
-                TextField("", text: $foodDescription, axis: .vertical)
+                TextField("", text: draft ?? $temporaryText, axis: .vertical)
                     .font(.body)
                     .lineLimit(2...5)
                     .textFieldStyle(.plain)

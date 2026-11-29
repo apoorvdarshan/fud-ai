@@ -387,11 +387,13 @@ struct ContentView: View {
             voiceAssistant.start()
         }
         if let action = QuickActionCoordinator.consumePending() {
+            NotificationCenter.default.post(name: .deferShortcutIntro, object: nil)
             selectedTab = .home
             quickActionRequest = QuickActionRequest(action: action)
             return
         }
         if let method = FoodLogMethodCoordinator.consumePending() {
+            NotificationCenter.default.post(name: .deferShortcutIntro, object: nil)
             selectedTab = .home
             foodLogMethodRequest = FoodLogMethodRequest(method: method)
         }

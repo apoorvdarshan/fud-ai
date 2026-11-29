@@ -3,4 +3,5 @@
     <string name="settings_home_food_shortcuts">主页快捷操作</string>
     <string name="settings_home_food_shortcut">快捷操作 %1$d</string>
     <string name="settings_home_food_shortcuts_detail">屏幕越宽，显示的快捷操作越多。</string>
+    <string name="shortcut_update_body">相机和语音快捷方式现在位于首页的 + 旁边。前往「设置」→「+ 菜单」→「首页快捷方式」，即可更换操作或关闭任一快捷方式。</string>
 </resources>

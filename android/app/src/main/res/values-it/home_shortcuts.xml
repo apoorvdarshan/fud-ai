@@ -3,4 +3,5 @@
     <string name="settings_home_food_shortcuts">Scorciatoie della schermata Home</string>
     <string name="settings_home_food_shortcut">Scorciatoia %1$d</string>
     <string name="settings_home_food_shortcuts_detail">Sui dispositivi con schermi più larghi compaiono più scorciatoie.</string>
+    <string name="shortcut_update_body">Ora Fotocamera e Voce si trovano accanto a + nella schermata Home. In Impostazioni → Menu + → Scorciatoie Home puoi scegliere un’altra azione o disattivare una delle scorciatoie.</string>
 </resources>

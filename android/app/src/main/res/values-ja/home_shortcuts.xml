@@ -3,4 +3,5 @@
     <string name="settings_home_food_shortcuts">ホームのショートカット</string>
     <string name="settings_home_food_shortcut">ショートカット%1$d</string>
     <string name="settings_home_food_shortcuts_detail">画面が広いほど、表示されるショートカットが増えます。</string>
+    <string name="shortcut_update_body">ホームの「+」の横にカメラと音声のショートカットが追加されました。「設定」→「+ メニュー」→「ホームのショートカット」で、各ボタンの操作を変更したり、非表示にしたりできます。</string>
 </resources>

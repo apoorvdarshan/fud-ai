@@ -51,7 +51,8 @@ class ExerciseRepository private constructor(
         mechanics: Set<String> = emptySet(),
         categories: Set<String> = emptySet(),
         sort: ExerciseSort = ExerciseSort.NAME,
-        searchText: String = ""
+        searchText: String = "",
+        localizedRank: ((ExerciseItem, String) -> Int?)? = null
     ): List<ExerciseItem> {
         val rankedItems = exercises.mapNotNull { item ->
             val matchesFilters = (levels.isEmpty() || levels.contains(item.level)) &&
@@ -62,7 +63,10 @@ class ExerciseRepository private constructor(
                 (mechanics.isEmpty() || mechanics.contains(item.mechanic)) &&
                 (categories.isEmpty() || categories.contains(item.category))
             if (!matchesFilters) return@mapNotNull null
-            ExerciseSearch.relevance(item, searchText)?.let { relevance -> item to relevance }
+            val canonical = ExerciseSearch.relevance(item, searchText)
+            val localized = localizedRank?.invoke(item, searchText)
+            val rank = if (canonical != null && localized != null) minOf(canonical, localized) else canonical ?: localized
+            rank?.let { item to it }
         }
         // While searching, closer name matches come first; the chosen sort orders
         // items within the same relevance tier. An empty query ranks everything 0.

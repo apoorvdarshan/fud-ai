@@ -694,7 +694,7 @@ class SettingsViewModel(val container: AppContainer) : ViewModel() {
         }
     }
 
-    fun setHomeFoodShortcut(slot: Int, method: FoodLogMethod) {
+    fun setHomeFoodShortcut(slot: Int, method: FoodLogMethod?) {
         viewModelScope.launch { container.prefs.setHomeFoodShortcut(slot, method) }
     }
 
@@ -1491,6 +1491,7 @@ class SettingsViewModel(val container: AppContainer) : ViewModel() {
             container.cloudBackup.forgetSession()
             com.apoorvdarshan.calorietracker.data.FailedMealDraftStore(container.appContext.noBackupFilesDir).delete()
             container.chatRepository.clear()
+            com.apoorvdarshan.calorietracker.ui.home.PhotoCaptureDraftViewModel.deleteAll(container.appContext)
             container.prefs.clearAll()
             container.keyStore.clearAll(preserveWeeklyChallengeToken = !challengeDeleted)
             container.imageStore.clearAll()

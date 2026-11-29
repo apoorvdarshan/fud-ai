@@ -113,7 +113,7 @@ fun ExerciseDetailScreen(
                 modifier = Modifier.align(Alignment.CenterStart).size(40.dp).clip(CircleShape).clickable { onBack() }.padding(8.dp)
             )
             Text(
-                item.name,
+                LocalExerciseLabels.current.name(item.id, item.name),
                 color = colors.charcoal,
                 fontSize = 17.sp,
                 fontWeight = FontWeight.Bold,
@@ -146,7 +146,7 @@ fun ExerciseDetailScreen(
                 item(key = "herospace") { Spacer(Modifier.height(heroHeight)) }
                 item(key = "instructions") {
                     InstructionSection(
-                        exerciseName = item.name,
+                        exerciseName = LocalExerciseLabels.current.name(item.id, item.name),
                         instructions = item.instructions,
                         modifier = Modifier.padding(horizontal = FlashSpacing.PageInset, vertical = FlashSpacing.SectionGap)
                     )
@@ -255,7 +255,7 @@ private fun ExerciseImageReportDialog(item: ExerciseItem, visual: ExerciseVisual
             verticalArrangement = Arrangement.spacedBy(FlashSpacing.ItemGap)
         ) {
             Text(stringResource(R.string.workout_image_report), style = MaterialTheme.typography.titleLarge)
-            Text(item.name, style = MaterialTheme.typography.titleSmall)
+            Text(LocalExerciseLabels.current.name(item.id, item.name), style = MaterialTheme.typography.titleSmall)
             FudGlassTextField(
                 value = note,
                 onValueChange = { note = ExerciseImageReport.trimNote(it) },
@@ -309,18 +309,19 @@ private fun ExerciseImageReportDialog(item: ExerciseItem, visual: ExerciseVisual
 
 @Composable
 private fun MetricGrid(item: ExerciseItem, modifier: Modifier = Modifier) {
+    val labels = LocalExerciseLabels.current
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            MetricCard(stringResource(R.string.label_level), item.level, Icons.Filled.BarChart, 1, 15.sp, Modifier.weight(1f))
-            MetricCard(stringResource(R.string.label_category), item.category, Icons.Filled.Tag, 1, 15.sp, Modifier.weight(1f))
+            MetricCard(stringResource(R.string.label_level), labels.term(item.level), Icons.Filled.BarChart, 1, 15.sp, Modifier.weight(1f))
+            MetricCard(stringResource(R.string.label_category), labels.term(item.category), Icons.Filled.Tag, 1, 15.sp, Modifier.weight(1f))
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            MetricCard(stringResource(R.string.label_force), item.force, Icons.Filled.SwapHoriz, 1, 15.sp, Modifier.weight(1f))
-            MetricCard(stringResource(R.string.label_mechanic), item.mechanic, Icons.Filled.Settings, 1, 15.sp, Modifier.weight(1f))
+            MetricCard(stringResource(R.string.label_force), labels.term(item.force), Icons.Filled.SwapHoriz, 1, 15.sp, Modifier.weight(1f))
+            MetricCard(stringResource(R.string.label_mechanic), labels.term(item.mechanic), Icons.Filled.Settings, 1, 15.sp, Modifier.weight(1f))
         }
-        MetricCard(stringResource(R.string.label_primary), item.primaryMusclesTitle, Icons.Filled.GpsFixed, 2, 14.sp, Modifier.fillMaxWidth())
-        MetricCard(stringResource(R.string.label_secondary), item.secondaryMusclesTitle, Icons.Filled.GpsFixed, 3, 13.sp, Modifier.fillMaxWidth())
-        MetricCard(stringResource(R.string.label_equipment), item.equipment, Icons.Filled.FitnessCenter, 2, 14.sp, Modifier.fillMaxWidth())
+        MetricCard(stringResource(R.string.label_primary), labels.muscles(item.primaryMuscles, "Unspecified"), Icons.Filled.GpsFixed, 2, 14.sp, Modifier.fillMaxWidth())
+        MetricCard(stringResource(R.string.label_secondary), labels.muscles(item.secondaryMuscles, "None"), Icons.Filled.GpsFixed, 3, 13.sp, Modifier.fillMaxWidth())
+        MetricCard(stringResource(R.string.label_equipment), labels.term(item.equipment), Icons.Filled.FitnessCenter, 2, 14.sp, Modifier.fillMaxWidth())
     }
 }
 

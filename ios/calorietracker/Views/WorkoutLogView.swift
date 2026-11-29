@@ -1206,7 +1206,7 @@ private struct WorkoutLogStatsStrip: View {
                     .minimumScaleFactor(0.7)
             }
 
-            Text(value)
+            Text(ExerciseLabels.term(value))
                 .font(.system(size: 24, weight: .black, design: .rounded))
                 .foregroundStyle(active ? Color.workoutAccent : Color.workoutCharcoal)
                 .contentTransition(.numericText())
@@ -2246,7 +2246,7 @@ private struct WorkoutLogExercisePickerSheet: View {
             HStack(spacing: 9) {
                 if !hidesPrimaryFilter {
                     filterMenu(
-                        title: "Primary",
+                        title: String(localized: "Primary"),
                         value: primaryFilterTitle,
                         systemImage: "scope",
                         isActive: !selectedPrimaryMuscles.isEmpty
@@ -2263,7 +2263,7 @@ private struct WorkoutLogExercisePickerSheet: View {
                 }
 
                 filterMenu(
-                    title: "Secondary",
+                    title: String(localized: "Secondary"),
                     value: selectionTitle(selectedSecondaryMuscles),
                     systemImage: "scope",
                     isActive: !selectedSecondaryMuscles.isEmpty
@@ -2277,7 +2277,7 @@ private struct WorkoutLogExercisePickerSheet: View {
                 }
 
                 filterMenu(
-                    title: "Equipment",
+                    title: String(localized: "Equipment"),
                     value: equipmentFilterTitle,
                     systemImage: "dumbbell.fill",
                     isActive: !selectedEquipment.isEmpty
@@ -2291,7 +2291,7 @@ private struct WorkoutLogExercisePickerSheet: View {
                 }
 
                 filterMenu(
-                    title: "Level",
+                    title: String(localized: "Level"),
                     value: selectionTitle(selectedLevels),
                     systemImage: "chart.bar.fill",
                     isActive: !selectedLevels.isEmpty
@@ -2303,7 +2303,7 @@ private struct WorkoutLogExercisePickerSheet: View {
                 }
 
                 filterMenu(
-                    title: "Force",
+                    title: String(localized: "Force"),
                     value: selectionTitle(selectedForces),
                     systemImage: "arrow.left.arrow.right",
                     isActive: !selectedForces.isEmpty
@@ -2315,7 +2315,7 @@ private struct WorkoutLogExercisePickerSheet: View {
                 }
 
                 filterMenu(
-                    title: "Mechanic",
+                    title: String(localized: "Mechanic"),
                     value: selectionTitle(selectedMechanics),
                     systemImage: "gearshape",
                     isActive: !selectedMechanics.isEmpty
@@ -2327,7 +2327,7 @@ private struct WorkoutLogExercisePickerSheet: View {
                 }
 
                 filterMenu(
-                    title: "Category",
+                    title: String(localized: "Category"),
                     value: selectionTitle(selectedCategories),
                     systemImage: "tag",
                     isActive: !selectedCategories.isEmpty
@@ -2356,15 +2356,15 @@ private struct WorkoutLogExercisePickerSheet: View {
     }
 
     private var equipmentFilterTitle: String {
-        selectedEquipment.isEmpty ? "All \(availableEquipment.count)" : selectionTitle(selectedEquipment)
+        selectedEquipment.isEmpty ? String(localized: "All \(availableEquipment.count)") : selectionTitle(selectedEquipment)
     }
 
     private var primaryFilterTitle: String {
-        selectedPrimaryMuscles.isEmpty ? "All \(contextPrimaryMuscles.count)" : selectionTitle(selectedPrimaryMuscles)
+        selectedPrimaryMuscles.isEmpty ? String(localized: "All \(contextPrimaryMuscles.count)") : selectionTitle(selectedPrimaryMuscles)
     }
 
     private func selectionTitle(_ selection: Set<String>) -> String {
-        if selection.isEmpty { return "All" }
+        if selection.isEmpty { return String(localized: "All") }
         if selection.count == 1 { return selection.first ?? "All" }
         return "\(selection.count) selected"
     }
@@ -2390,9 +2390,9 @@ private struct WorkoutLogExercisePickerSheet: View {
     private func menuChoice(_ title: String, isSelected: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             if isSelected {
-                Label(title, systemImage: "checkmark")
+                Label(ExerciseLabels.term(title), systemImage: "checkmark")
             } else {
-                Text(title)
+                Text(ExerciseLabels.term(title))
             }
         }
     }
@@ -2405,9 +2405,9 @@ private struct WorkoutLogExercisePickerSheet: View {
     ) -> some View {
         Button(action: action) {
             if isSelected {
-                Label(title, systemImage: "checkmark")
+                Label(ExerciseLabels.term(title), systemImage: "checkmark")
             } else {
-                Label(title, image: MuscleGlyphAsset.name(title: title, muscles: muscles))
+                Label(ExerciseLabels.term(title), image: MuscleGlyphAsset.name(title: title, muscles: muscles))
             }
         }
     }
@@ -2482,12 +2482,12 @@ private struct WorkoutLogFilterPill: View {
                 .frame(width: 18)
 
             VStack(alignment: .leading, spacing: 1) {
-                Text(title)
+                Text(ExerciseLabels.term(title))
                     .font(.caption2.weight(.bold))
                     .foregroundStyle(Color.workoutMutedText)
                     .textCase(.uppercase)
                     .lineLimit(1)
-                Text(value)
+                Text(ExerciseLabels.term(value))
                     .font(.subheadline.weight(.bold))
                     .foregroundStyle(Color.workoutCharcoal)
                     .lineLimit(1)
@@ -2543,12 +2543,12 @@ private struct WorkoutLogPickerRow: View {
                     .accessibilityHidden(true)
 
                     VStack(alignment: .leading, spacing: 5) {
-                        Text(item.name)
+                        Text(item.displayName)
                             .font(.headline.weight(.semibold))
                             .foregroundStyle(Color.workoutCharcoal)
                             .lineLimit(2)
 
-                        Text("\(item.primaryMusclesTitle) - \(item.rawEquipment)")
+                        Text("\(item.primaryMusclesTitle) - \(ExerciseLabels.term(item.rawEquipment))")
                             .font(.caption.weight(.semibold))
                             .foregroundStyle(Color.workoutMutedText)
                             .lineLimit(1)
@@ -2565,7 +2565,7 @@ private struct WorkoutLogPickerRow: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("\(item.name), \(item.primaryMusclesTitle), \(item.rawEquipment)")
+            .accessibilityLabel("\(item.displayName), \(item.primaryMusclesTitle), \(ExerciseLabels.term(item.rawEquipment))")
             .accessibilityValue(isSelected ? "Added" : "Not added")
             .accessibilityHint(isSelected ? "Double tap to remove from this day" : "Double tap to add to this day")
 
@@ -2592,7 +2592,7 @@ private struct WorkoutLogPickerRow: View {
                     }
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Preview \(item.name)")
+            .accessibilityLabel("Preview \(item.displayName)")
         }
         .padding(.vertical, 4)
     }

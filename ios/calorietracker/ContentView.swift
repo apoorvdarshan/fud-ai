@@ -387,11 +387,13 @@ struct ContentView: View {
             voiceAssistant.start()
         }
         if let action = QuickActionCoordinator.consumePending() {
+            NotificationCenter.default.post(name: .deferShortcutIntro, object: nil)
             selectedTab = .home
             quickActionRequest = QuickActionRequest(action: action)
             return
         }
         if let method = FoodLogMethodCoordinator.consumePending() {
+            NotificationCenter.default.post(name: .deferShortcutIntro, object: nil)
             selectedTab = .home
             foodLogMethodRequest = FoodLogMethodRequest(method: method)
         }
@@ -1015,6 +1017,7 @@ struct HomeView: View {
     }
     @State private var retryRequest: RetryRequest?
     /// Barcode carried from the "Scan Label" prompt into the next label photo (#485).
+    @AppStorage("food.entry.labelBarcode") private var draftLabelBarcode = ""
     @State private var labelScanBarcode = LabelScanBarcodeHandoff()
     /// The in-flight photo/text/barcode analysis behind the analyzing sheet, so Cancel can abort it.
     @State private var analysisTask: Task<Void, Never>?
@@ -1030,11 +1033,15 @@ struct HomeView: View {
     @State private var showSiriPhrases = false
     @State private var savedMealsMode: SavedMealsMode?
     @State private var showCopyFromDaySheet = false
+    @State private var confirmLabelReplacement = false
+    @State private var pendingLabelBarcode: String?
+    @State private var sharedImageNote = ""
     @State private var pendingContextImage: UIImage?
     @State private var captureImages: [UIImage] = []
+    @AppStorage("food.entry.textDraft") private var textEntryDraft = ""
     @State private var isImportingPhotos = false
     @State private var showMultiPhotoCaptureSheet = false
-    @State private var contextDescription: String = ""
+    @AppStorage("food.entry.photoNote") private var contextDescription = ""
     @State private var showContextSheet = false
     @State private var voiceAssistant = VoiceAssistantController.shared
     @State private var assistantNavigator = VoiceAssistantNavigator.shared
@@ -1198,6 +1205,7 @@ struct HomeView: View {
     @AppStorage(FastingSettings.notificationEnabledKey) private var fastingGoalNotificationEnabled = true
     /// Observed so + menu edits in Settings refresh Home right away.
     @AppStorage(AddMenuConfig.storageKey) private var addMenuConfigData: Data?
+    @AppStorage(HomeFoodShortcuts.storageKey) private var shortcutRaw = ""
     @AppStorage("hideVoiceShortcut") private var hideVoiceShortcut = false
     @AppStorage("hideBarcodePhoto") private var hideBarcodePhoto = false
     @AppStorage("notificationsEnabled") private var notificationsEnabled = false
@@ -1456,115 +1464,143 @@ private var dailyStepsTaskKey: String {
 
     /// The diary scrolls behind these floating controls and can scroll fully above them.
     private var homeActionBar: some View {
-        VStack(spacing: 12) {
+        VStack(alignment: .trailing, spacing: 12) {
             // The live session uses its own floating controls.
             if !voiceAssistant.isActive, !hideVoiceShortcut {
                 VoiceAssistantHomeButton(controller: voiceAssistant)
             }
-            Menu {
-                if fastingTrackingEnabled {
-                    Section {
-                        if fastingStore.activeSession != nil {
-                            Menu {
-                                Button {
-                                    endFast()
-                                } label: {
-                                    Label("End Fast", systemImage: "stop.fill")
-                                }
-                                Button(role: .destructive) {
-                                    fastingStore.cancelActive()
-                                    notificationManager.cancelFastingGoal()
-                                } label: {
-                                    Label("Cancel Fast", systemImage: "trash")
-                                }
-                            } label: {
-                                Label("Fasting", systemImage: "timer")
-                            }
-                        } else {
-                            Button {
-                                presentFoodDestination {
-                                    showFastingStart = true
-                                }
-                            } label: {
-                                Label("Start Fast", systemImage: "timer")
-                            }
-                        }
-                    }
-                }
-                if waterTrackingEnabled {
-                    Section {
-                        Menu {
-                            waterQuickMenuItems
-                        } label: {
-                            Label("Water", systemImage: "drop.fill")
-                        }
-                    }
-                }
+            HStack(spacing: 10) {
                 if fastingStore.activeSession == nil {
-                    configuredFoodAddMenuContent
+                    ForEach(HomeFoodShortcuts(stored: shortcutRaw).methods.compactMap { $0 }) { method in
+                        Button {
+                            presentFoodDestination { performFoodLogMethod(method) }
+                        } label: {
+                            Image(systemName: method.systemImageName)
+                                .frame(width: 48, height: 48)
+                                .foregroundStyle(.white)
+                                .background(AppColors.calorie, in: Circle())
+                        }
+                        .accessibilityLabel(method.title)
+                    }
                 }
-            } label: {
-                Image(systemName: "plus")
-                    .font(.system(size: 26, weight: .semibold))
-                    .foregroundStyle(.white)
-                    .frame(width: 60, height: 60)
-                    .background(AppColors.calorie, in: Circle())
-            }
-            .menuOrder(.fixed)
-            .accessibilityIdentifier("home.add")
-            .popover(isPresented: $showTextPopover) {
-                TextFoodInputView(
-                    onCancel: {
-                        showTextPopover = false
-                    },
-                    onSubmit: { description in
-                        showTextPopover = false
-                        currentImage = nil
-                        currentImages = []
-                        currentEmoji = nil
-                        currentFoodSource = .textInput
-                        afterLoggingPresentationDismisses {
-                            startTextAnalysis(description)
-                        }
-                    }
-                )
-                .presentationCompactAdaptation(.popover)
-            }
-            .popover(isPresented: $showVoicePopover) {
-                VoiceInputView(
-                    onCancel: {
-                        showVoicePopover = false
-                    },
-                    onSubmit: { description in
-                        showVoicePopover = false
-                        currentImage = nil
-                        currentImages = []
-                        currentEmoji = nil
-                        currentFoodSource = .textInput
-                        afterLoggingPresentationDismisses {
-                            startTextAnalysis(description)
-                        }
-                    }
-                )
-                .presentationCompactAdaptation(.popover)
-            }
-            .popover(isPresented: $showManualPopover) {
-                ManualEntryView(
-                    logDate: logDateForSelectedDay,
-                    onCancel: { showManualPopover = false },
-                    onSave: { entry in
-                        showManualPopover = false
-                        if !foodStore.addEntry(entry) { showFoodLoggingBlocked = true }
-                    }
-                )
-                .presentationCompactAdaptation(.popover)
+                homeAddMenu
             }
         }
         .padding(24)
     }
 
+    private var homeAddMenu: some View {
+        Menu {
+            if fastingTrackingEnabled {
+                Section {
+                    if fastingStore.activeSession != nil {
+                        Menu {
+                            Button {
+                                endFast()
+                            } label: {
+                                Label("End Fast", systemImage: "stop.fill")
+                            }
+                            Button(role: .destructive) {
+                                fastingStore.cancelActive()
+                                notificationManager.cancelFastingGoal()
+                            } label: {
+                                Label("Cancel Fast", systemImage: "trash")
+                            }
+                        } label: {
+                            Label("Fasting", systemImage: "timer")
+                        }
+                    } else {
+                        Button {
+                            presentFoodDestination {
+                                showFastingStart = true
+                            }
+                        } label: {
+                            Label("Start Fast", systemImage: "timer")
+                        }
+                    }
+                }
+            }
+            if waterTrackingEnabled {
+                Section {
+                    Menu {
+                        waterQuickMenuItems
+                    } label: {
+                        Label("Water", systemImage: "drop.fill")
+                    }
+                }
+            }
+            if fastingStore.activeSession == nil {
+                configuredFoodAddMenuContent
+            }
+        } label: {
+            Image(systemName: "plus")
+                .font(.system(size: 26, weight: .semibold))
+                .foregroundStyle(.white)
+                .frame(width: 60, height: 60)
+                .background(AppColors.calorie, in: Circle())
+        }
+        .menuOrder(.fixed)
+        .accessibilityIdentifier("home.add")
+        .popover(isPresented: $showTextPopover) {
+            TextFoodInputView(
+                draft: $textEntryDraft,
+                onCancel: {
+                    showTextPopover = false
+                },
+                onSubmit: { description in
+                    showTextPopover = false
+                    textEntryDraft = ""
+                    currentImage = nil
+                    currentImages = []
+                    currentEmoji = nil
+                    currentFoodSource = .textInput
+                    afterLoggingPresentationDismisses {
+                        startTextAnalysis(description)
+                    }
+                }
+            )
+            .presentationCompactAdaptation(.popover)
+        }
+        .popover(isPresented: $showVoicePopover) {
+            VoiceInputView(
+                onCancel: {
+                    showVoicePopover = false
+                },
+                onSubmit: { description in
+                    showVoicePopover = false
+                    currentImage = nil
+                    currentImages = []
+                    currentEmoji = nil
+                    currentFoodSource = .textInput
+                    afterLoggingPresentationDismisses {
+                        startTextAnalysis(description)
+                    }
+                }
+            )
+            .presentationCompactAdaptation(.popover)
+        }
+        .popover(isPresented: $showManualPopover) {
+            ManualEntryView(
+                logDate: logDateForSelectedDay,
+                onCancel: { showManualPopover = false },
+                onSave: { entry in
+                    showManualPopover = false
+                    if !foodStore.addEntry(entry) { showFoodLoggingBlocked = true }
+                }
+            )
+            .presentationCompactAdaptation(.popover)
+        }
+    }
+
     var body: some View {
         homeContent
+            .alert(Text("replaceDraft", tableName: "LabelDraft"), isPresented: $confirmLabelReplacement) {
+                Button(role: .destructive) {
+                    startLabelCapture(barcode: pendingLabelBarcode)
+                    pendingLabelBarcode = nil
+                } label: { Text("discardDraft", tableName: "LabelDraft") }
+                Button("Cancel", role: .cancel) { pendingLabelBarcode = nil }
+            }
             .alert(pendingDiaryDeletion?.title ?? "Delete Entry?", isPresented: isDiaryDeletionPresented, presenting: pendingDiaryDeletion) { target in
                 Button("Cancel", role: .cancel) { pendingDiaryDeletion = nil }
                 Button("Delete", role: .destructive) {
@@ -1986,12 +2022,16 @@ private var dailyStepsTaskKey: String {
                 )
                 .ignoresSafeArea()
             }
+            .onChange(of: captureImages) { _, images in
+                FoodCaptureArchive.save(images)
+            }
             .onChange(of: capturedImage) { oldValue, newValue in
                 guard let image = newValue else { return }
                 capturedImage = nil
                 currentEmoji = nil
                 mealPhotoLimit = AIProviderSettings.mealPhotoCaptureLimit
 
+                if captureImages.isEmpty { draftLabelBarcode = labelScanBarcode.barcode ?? "" }
                 captureImages.append(image)
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) {
                     showMultiPhotoCaptureSheet = true
@@ -2020,15 +2060,20 @@ private var dailyStepsTaskKey: String {
                         guard captureImages.indices.contains(index) else { return }
                         captureImages.remove(at: index)
                         if captureImages.isEmpty {
+                            contextDescription = ""
+                            draftLabelBarcode = ""
                             showMultiPhotoCaptureSheet = false
                         }
                     },
                     onAnalyze: { progressiveMeal in
                         let images = captureImages
                         let description = cameraMode == .snapFoodWithContext ? contextDescription : nil
-                        let labelBarcode = labelScanBarcode.take()
+                        let transientBarcode = labelScanBarcode.take()
+                        let labelBarcode = draftLabelBarcode.isEmpty ? transientBarcode : draftLabelBarcode
+                        draftLabelBarcode = ""
                         showMultiPhotoCaptureSheet = false
                         captureImages = []
+                        contextDescription = ""
                         currentImages = images
                         currentImage = images.first
                         DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
@@ -2043,8 +2088,6 @@ private var dailyStepsTaskKey: String {
                     },
                     onCancel: {
                         showMultiPhotoCaptureSheet = false
-                        captureImages = []
-                        contextDescription = ""
                         labelScanBarcode.clear()
                     }
                 )
@@ -2054,9 +2097,9 @@ private var dailyStepsTaskKey: String {
             .sheet(isPresented: $showContextSheet) {
                 ContextDescriptionSheet(
                     image: pendingContextImage,
-                    description: $contextDescription,
+                    description: $sharedImageNote,
                     onAnalyze: {
-                        let desc = contextDescription
+                        let desc = sharedImageNote
                         let image = pendingContextImage
                         showContextSheet = false
                         pendingContextImage = nil
@@ -2419,20 +2462,8 @@ private var dailyStepsTaskKey: String {
         let launch: @MainActor @Sendable () -> Void = {
             presentFoodDestination {
                 switch request.action {
-                case .camera:
-                    cameraMode = .snapFoodWithContext
-                    isImportingPhotos = false
-                    captureImages = []
-                    contextDescription = ""
-                    showCamera = true
-                case .photos:
-                    cameraMode = .snapFoodWithContext
-                    isImportingPhotos = true
-                    captureImages = []
-                    contextDescription = ""
-                    selectedPhotoItems = []
-                    mealPhotoLimit = AIProviderSettings.mealPhotoCaptureLimit
-                    showPhotoPicker = true
+                case .camera: performFoodLogMethod(.camera)
+                case .photos: performFoodLogMethod(.photos)
                 case .voice:
                     showVoicePopover = true
                 case .text:
@@ -2524,7 +2555,7 @@ private var dailyStepsTaskKey: String {
         // A slight delay ensures the view hierarchy is clear before presenting
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
             pendingContextImage = image
-            contextDescription = ""
+            sharedImageNote = ""
             showContextSheet = true
         }
     }
@@ -2863,6 +2894,17 @@ private var dailyStepsTaskKey: String {
     @MainActor
     private func openCameraForNutritionLabel(barcode: String?) {
         guard canBeginFoodLogging() else { return }
+        if !captureImages.isEmpty || !contextDescription.isEmpty || FoodCaptureArchive.hasSnapshot {
+            pendingLabelBarcode = barcode
+            confirmLabelReplacement = true
+            return
+        }
+        startLabelCapture(barcode: barcode)
+    }
+
+    private func startLabelCapture(barcode: String?) {
+        draftLabelBarcode = ""
+        FoodCaptureArchive.save([])
         labelScanBarcode.arm(barcode)
         cameraMode = .snapFoodWithContext
         isImportingPhotos = false
@@ -2932,20 +2974,19 @@ extension HomeView {
 
     func performFoodLogMethod(_ method: FoodLogMethod) {
         switch method {
-        case .camera:
+        case .camera, .photos:
             cameraMode = .snapFoodWithContext
-            isImportingPhotos = false
-            captureImages = []
-            contextDescription = ""
-            showCamera = true
-        case .photos:
-            cameraMode = .snapFoodWithContext
-            isImportingPhotos = true
-            captureImages = []
-            contextDescription = ""
-            selectedPhotoItems = []
+            isImportingPhotos = method == .photos
             mealPhotoLimit = AIProviderSettings.mealPhotoCaptureLimit
-            showPhotoPicker = true
+            if captureImages.isEmpty { captureImages = FoodCaptureArchive.load() }
+            if !captureImages.isEmpty {
+                showMultiPhotoCaptureSheet = true
+            } else if isImportingPhotos {
+                selectedPhotoItems = []
+                showPhotoPicker = true
+            } else {
+                showCamera = true
+            }
         case .barcode:
             showBarcodeScanner = true
         case .voice:
@@ -6862,6 +6903,7 @@ struct ProfileView: View {
                         strengthWorkoutStore.clearAll()
                         WorkoutRestTimerController.shared.skip()
                         importedHealthWorkoutStore.clearAll()
+                        FoodCaptureArchive.deleteAll()
                         FoodImageStore.shared.deleteAll()
                         notificationManager.cancelAllNotifications()
                         let domain = Bundle.main.bundleIdentifier ?? ""

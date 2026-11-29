@@ -324,6 +324,7 @@ class PreferencesStore(
                 prefs[Keys.HAS_SEEN_HOSTED_UPSELL_PROMPT_V2] = true
                 prefs[Keys.HAS_SEEN_HOSTED_UPSELL_PROMPT_V9] = true
                 prefs[Keys.HAS_SEEN_MEET_DEVELOPER_PROMPT] = true
+                prefs[Keys.SHORTCUT_INTRO_STEP] = 2
                 prefs[Keys.HAS_SEEN_WHATS_NEW_LIVE_VOICE] = true
             }
             prefs[Keys.ONBOARDING_COMPLETED] = value
@@ -350,6 +351,9 @@ class PreferencesStore(
      * The Live Voice "What's new" pop-up. Set only when it is finished, so back, a tap
      * outside or a killed app shows it again on the next launch.
      */
+    val shortcutIntroStep = ds.data.map { it[Keys.SHORTCUT_INTRO_STEP] ?: 0 }
+    suspend fun setShortcutIntroStep(step: Int) { ds.edit { it[Keys.SHORTCUT_INTRO_STEP] = step } }
+
     val hasSeenWhatsNewLiveVoice: Flow<Boolean> = ds.data.map { it[Keys.HAS_SEEN_WHATS_NEW_LIVE_VOICE] ?: false }
     suspend fun setHasSeenWhatsNewLiveVoice(v: Boolean) { ds.edit { it[Keys.HAS_SEEN_WHATS_NEW_LIVE_VOICE] = v } }
 
@@ -857,7 +861,7 @@ class PreferencesStore(
         HomeFoodShortcuts.decode(it[Keys.HOME_FOOD_SHORTCUTS])
     }
 
-    suspend fun setHomeFoodShortcut(slot: Int, method: FoodLogMethod) {
+    suspend fun setHomeFoodShortcut(slot: Int, method: FoodLogMethod?) {
         ds.edit { prefs ->
             val current = HomeFoodShortcuts.decode(prefs[Keys.HOME_FOOD_SHORTCUTS])
             prefs[Keys.HOME_FOOD_SHORTCUTS] = current.assigning(slot, method).encode()
@@ -1943,6 +1947,7 @@ class PreferencesStore(
         val HAS_SEEN_MEET_DEVELOPER_PROMPT = booleanPreferencesKey("hasCompletedMeetDeveloperPrompt")
         val HAS_SEEN_PRODUCT_HUNT_LAUNCH_PROMPT = booleanPreferencesKey("hasSeenProductHuntLaunchPrompt.2026-09-29")
         val PRODUCT_HUNT_LAUNCH_NOTIFICATION_SCHEDULED = booleanPreferencesKey("productHuntLaunchNotificationScheduled.2026-09-29")
+        val SHORTCUT_INTRO_STEP = intPreferencesKey("updateIntro.homeShortcuts.step")
         val HAS_SEEN_WHATS_NEW_LIVE_VOICE = booleanPreferencesKey("hasSeenWhatsNew.liveVoice")
         val HAS_NOTIFIED_WHATS_NEW_LIVE_VOICE = booleanPreferencesKey("hasNotifiedWhatsNew.liveVoice")
         val ADAPTIVE_GOALS_PREVIOUS_TARGETS = stringPreferencesKey("adaptiveGoalsPreviousTargets")

@@ -3,4 +3,5 @@
     <string name="settings_home_food_shortcuts">Atalhos da tela inicial</string>
     <string name="settings_home_food_shortcut">Atalho %1$d</string>
     <string name="settings_home_food_shortcuts_detail">Mais atalhos aparecem em telas mais largas.</string>
+    <string name="shortcut_update_body">Agora, Câmera e Voz ficam ao lado de + na tela inicial. Em Ajustes → Menu + → Atalhos da tela inicial, escolha outra ação ou desative qualquer um dos atalhos.</string>
 </resources>

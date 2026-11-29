@@ -5,12 +5,20 @@ import Testing
 struct AddMenuConfigTests {
     @Test func homeShortcutsDefaultSwapAndPersistWithoutDuplicates() {
         var shortcuts = HomeFoodShortcuts(stored: "")
-        #expect(shortcuts.methods == [.camera, .barcode, .voice, .favorites])
+        #expect(shortcuts.methods == [.camera, .voice])
+        shortcuts.assign(.voice, to: 0)
+        #expect(HomeFoodShortcuts(stored: shortcuts.stored).methods == [.voice, .camera])
+        shortcuts.assign(nil, to: 1)
+        shortcuts.assign(.voice, to: 1)
+        #expect(HomeFoodShortcuts(stored: shortcuts.stored).methods == [nil, .voice])
+        shortcuts.assign(nil, to: 0)
+        shortcuts.assign(nil, to: 1)
+        #expect(HomeFoodShortcuts(stored: shortcuts.stored).methods == [nil, nil])
         shortcuts.assign(.favorites, to: 0)
         shortcuts.assign(.manual, to: 1)
-        #expect(HomeFoodShortcuts(stored: shortcuts.stored).methods == [.favorites, .manual, .voice, .camera])
+        #expect(HomeFoodShortcuts(stored: shortcuts.stored).methods == [.favorites, .manual])
         #expect(HomeFoodShortcuts(stored: "camera,camera,voice,favorites").methods == HomeFoodShortcuts.defaults)
-        #expect(HomeFoodShortcuts(stored: "camera,barcode,text,favorites").methods[2] == .text)
+        #expect(HomeFoodShortcuts(stored: "camera,barcode,text,favorites").methods == [.camera, .barcode])
     }
 
     @Test func defaultMatchesAndroidOrderAndKeepsSiriPhrases() {

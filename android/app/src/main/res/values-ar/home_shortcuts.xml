@@ -3,4 +3,5 @@
     <string name="settings_home_food_shortcuts">اختصارات الشاشة الرئيسية</string>
     <string name="settings_home_food_shortcut">الاختصار %1$d</string>
     <string name="settings_home_food_shortcuts_detail">تظهر اختصارات إضافية على الشاشات الأعرض.</string>
+    <string name="shortcut_update_body">أصبح اختصارا الكاميرا والصوت بجوار + في الشاشة الرئيسية. من الإعدادات ← قائمة + ← اختصارات الشاشة الرئيسية، يمكنك اختيار إجراء آخر أو إيقاف أي من الاختصارين.</string>
 </resources>

@@ -3,4 +3,5 @@
     <string name="settings_home_food_shortcuts">Ana ekran kısayolları</string>
     <string name="settings_home_food_shortcut">Kısayol %1$d</string>
     <string name="settings_home_food_shortcuts_detail">Daha geniş ekranlarda daha fazla kısayol görünür.</string>
+    <string name="shortcut_update_body">Kamera ve Ses artık ana ekranda + düğmesinin yanında. Ayarlar → + Menüsü → Ana Ekran Kısayolları bölümünde başka bir işlem seçebilir veya kısayolları ayrı ayrı kapatabilirsiniz.</string>
 </resources>

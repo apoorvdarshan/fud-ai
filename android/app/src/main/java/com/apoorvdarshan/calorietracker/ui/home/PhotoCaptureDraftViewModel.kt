@@ -43,9 +43,10 @@ internal class CapturePhotoFiles(private val directory: File) {
 /** Retains captured bytes across rotation; saved state contains only small local filenames. */
 internal class PhotoCaptureDraftViewModel(
     private val savedState: SavedStateHandle,
-    private val files: CapturePhotoFiles
+    private val files: CapturePhotoFiles,
+    private val preferences: android.content.SharedPreferences? = null
 ) : ViewModel() {
-    private val mutex = Mutex()
+    private val createdBeforeReset = resetGeneration
     private val _images = MutableStateFlow<List<ByteArray>>(emptyList())
     val images = _images.asStateFlow()
     private val _busy = MutableStateFlow(false)
@@ -68,10 +69,11 @@ internal class PhotoCaptureDraftViewModel(
             beginOp()
             mutex.withLock {
                 try {
+                    if (createdBeforeReset != resetGeneration) return@withLock
                     val restored = withContext(Dispatchers.IO) {
                         filenames().mapNotNull { name -> files.read(name)?.let { name to it } }
                     }
-                    savedState[PHOTO_FILES] = restored.map { it.first }
+                    saveNames(restored.map { it.first })
                     _images.value = restored.map { it.second }
                 } catch (cancelled: CancellationException) {
                     throw cancelled
@@ -121,7 +123,7 @@ internal class PhotoCaptureDraftViewModel(
         viewModelScope.launch {
             mutex.withLock {
                 try {
-                    if (generation != sessionGeneration) return@withLock
+                    if (createdBeforeReset != resetGeneration || generation != sessionGeneration) return@withLock
                     val additions = load().filter { it.isNotEmpty() }
                     if (additions.isEmpty()) return@withLock
                     val addedNames = mutableListOf<String>()
@@ -131,7 +133,7 @@ internal class PhotoCaptureDraftViewModel(
                             withContext(Dispatchers.IO) { addedNames.forEach(files::delete) }
                             return@withLock
                         }
-                        savedState[PHOTO_FILES] = filenames() + addedNames
+                        saveNames(filenames() + addedNames)
                         _images.value += additions
                     } catch (cancelled: CancellationException) {
                         withContext(NonCancellable + Dispatchers.IO) { addedNames.forEach(files::delete) }
@@ -156,9 +158,10 @@ internal class PhotoCaptureDraftViewModel(
         viewModelScope.launch {
             mutex.withLock {
                 try {
+                    if (createdBeforeReset != resetGeneration) return@withLock
                     val names = filenames()
                     if (index !in names.indices) return@withLock
-                    savedState[PHOTO_FILES] = names.filterIndexed { i, _ -> i != index }
+                    saveNames(names.filterIndexed { i, _ -> i != index })
                     _images.value = _images.value.filterIndexed { i, _ -> i != index }
                     withContext(Dispatchers.IO) { files.delete(names[index]) }
                 } finally {
@@ -174,8 +177,9 @@ internal class PhotoCaptureDraftViewModel(
         viewModelScope.launch {
             mutex.withLock {
                 try {
+                    if (createdBeforeReset != resetGeneration) return@withLock
                     val old = filenames()
-                    savedState[PHOTO_FILES] = emptyList<String>()
+                    saveNames(emptyList())
                     _images.value = emptyList()
                     _error.value = null
                     withContext(Dispatchers.IO) { old.forEach(files::delete) }
@@ -187,7 +191,13 @@ internal class PhotoCaptureDraftViewModel(
     }
 
     fun dismissError() { _error.value = null }
-    private fun filenames(): List<String> = savedState[PHOTO_FILES] ?: emptyList()
+    private fun filenames(): List<String> = preferences?.getString(PHOTO_FILES, null)?.split(',')
+        ?.filter(String::isNotEmpty) ?: savedState[PHOTO_FILES] ?: emptyList()
+
+    private fun saveNames(names: List<String>) {
+        savedState[PHOTO_FILES] = names
+        preferences?.edit()?.putString(PHOTO_FILES, names.joinToString(","))?.apply()
+    }
 
     private fun beginOp() {
         pendingOps += 1
@@ -200,11 +210,27 @@ internal class PhotoCaptureDraftViewModel(
     }
 
     companion object {
+        private val mutex = Mutex()
+        private var resetGeneration = 0L
+        // Activity.recreate retains its ViewModelStore. Use a fresh owner key after a wipe.
+        val ownerKey: String? get() = if (resetGeneration == 0L) null else "foodCapture.$resetGeneration"
+
+        suspend fun deleteAll(context: Context) {
+            mutex.withLock {
+                resetGeneration++
+                withContext(Dispatchers.IO) {
+                    context.getSharedPreferences("food-entry-draft", Context.MODE_PRIVATE).edit().clear().commit()
+                    File(context.filesDir, "food-capture-drafts").deleteRecursively()
+                }
+            }
+        }
+
         private const val PHOTO_FILES = "capturePhotoFilenames"
         fun factory(context: Context) = viewModelFactory {
             initializer {
                 PhotoCaptureDraftViewModel(createSavedStateHandle(),
-                    CapturePhotoFiles(File(context.applicationContext.filesDir, "food-capture-drafts")))
+                    CapturePhotoFiles(File(context.applicationContext.filesDir, "food-capture-drafts")),
+                    context.applicationContext.getSharedPreferences("food-entry-draft", Context.MODE_PRIVATE))
             }
         }
     }

@@ -17,6 +17,9 @@ struct calorietrackerApp: App {
     // not retain values loaded from the previous UI test's defaults.
     private let simulatorTestPreparation: Void = SimulatorTestEnvironment.prepare()
     @State private var showMascotCafe = !UserDefaults.standard.bool(forKey: "hasSeenMascotCafeWelcome") && !SimulatorTestEnvironment.isRunningTests
+    @AppStorage(PostUpdatePrompts.shortcutIntroStepKey) private var shortcutIntroStep = 0
+    @State private var showShortcutIntro = false
+    @State private var shortcutLaunchHasPriority = false
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var foodStore = FoodStore()
     @State private var weightStore = WeightStore()
@@ -67,6 +70,12 @@ struct calorietrackerApp: App {
             UserDefaults.standard.removeObject(forKey: "userProfile")
         }
         ExerciseCatalogWarmup.startIfNeeded()
+    }
+
+    private func presentShortcutIntroIfNeeded() {
+        guard !SimulatorTestEnvironment.isRunningTests, hasCompletedOnboarding,
+              !shortcutLaunchHasPriority, !showMascotCafe, shortcutIntroStep < 2 else { return }
+        showShortcutIntro = true
     }
 
     private var mainContent: some View {
@@ -122,6 +131,21 @@ struct calorietrackerApp: App {
                 MascotCafeInvite(onWatched: {
                     UserDefaults.standard.set(true, forKey: "hasSeenMascotCafeWelcome")
                 }, finish: { showMascotCafe = false })
+            }
+            .task(id: showMascotCafe) {
+                // Let cold-launch URLs and pending widget actions reach Home first.
+                do { try await Task.sleep(for: .seconds(1)) } catch { return }
+                presentShortcutIntroIfNeeded()
+            }
+            .onReceive(NotificationCenter.default.publisher(for: .deferShortcutIntro)) { _ in
+                shortcutLaunchHasPriority = true
+                showShortcutIntro = false
+            }
+            .sheet(isPresented: $showShortcutIntro) {
+                ShortcutUpdateIntro(step: $shortcutIntroStep) {
+                    shortcutIntroStep = 2
+                    showShortcutIntro = false
+                }
             }
             .tint(AppColors.calorie)
             .preferredColorScheme(colorScheme)

@@ -212,6 +212,8 @@ internal class PhotoCaptureDraftViewModel(
     companion object {
         private val mutex = Mutex()
         private var resetGeneration = 0L
+        // Activity.recreate retains its ViewModelStore. Use a fresh owner key after a wipe.
+        val ownerKey: String? get() = if (resetGeneration == 0L) null else "foodCapture.$resetGeneration"
 
         suspend fun deleteAll(context: Context) {
             mutex.withLock {

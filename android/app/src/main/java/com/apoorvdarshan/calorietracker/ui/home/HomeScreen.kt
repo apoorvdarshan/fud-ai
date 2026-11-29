@@ -285,7 +285,10 @@ DisposableEffect(lifecycleOwner, vm) {
 
     var showCameraCapture by rememberSaveable { mutableStateOf(false) }
     var showMultiPhotoCapture by rememberSaveable { mutableStateOf(false) }
-    val captureDraft: PhotoCaptureDraftViewModel = viewModel(factory = PhotoCaptureDraftViewModel.factory(ctx))
+    val captureDraft: PhotoCaptureDraftViewModel = viewModel(
+        key = PhotoCaptureDraftViewModel.ownerKey,
+        factory = PhotoCaptureDraftViewModel.factory(ctx)
+    )
     var mealPhotoLimit by rememberSaveable { mutableStateOf(AIProvider.DEFAULT_MEAL_PHOTO_LIMIT) }
     LaunchedEffect(Unit) {
         mealPhotoLimit = container.prefs.mealPhotoCaptureLimit(container.keyStore)

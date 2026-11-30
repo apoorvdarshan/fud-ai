@@ -10,11 +10,11 @@
     "types": "wrangler types worker-configuration.d.ts --include-runtime false"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "5.20261119.1",
-    "fast-check": "4.10.3",
+    "@cloudflare/workers-types": "5.20261125.1",
+    "fast-check": "4.11.0",
     "typescript": "7.0.2",
-    "vitest": "5.1.1",
-    "wrangler": "4.165.0"
+    "vitest": "5.1.2",
+    "wrangler": "4.168.0"
   },
   "overrides": {
     "undici": "7.30.1",

@@ -42,16 +42,35 @@ enum GeminiRequestConfiguration {
         return "low"
     }
 
+    /// Room for thinking on top of the answer cap. Gemini counts thinking tokens against
+    /// `maxOutputTokens`. At `minimal` that hardly matters, but 3.7+ Flash, Pro and every
+    /// Gemini 4 model go no lower than `low` (Gemini 4 cannot switch thinking off), and on a food
+    /// photo they used up the default 1024 tokens before writing any JSON. Both the request and
+    /// its compact retry then ended with `MAX_TOKENS`, so every analysis failed as "truncated
+    /// twice". Gemini bills only the thinking a model actually does, so this is a ceiling, not
+    /// a cost.
+    static let thinkingHeadroomTokens = 8_192
+
+    /// The `maxOutputTokens` to send: the user's answer cap plus room for thinking for models
+    /// whose lowest thinking level still thinks.
+    static func maxOutputTokens(forAnswerTokens answerTokens: Int, thinkingLevel: String?) -> Int {
+        guard answerTokens > 0 else { return answerTokens }
+        guard let thinkingLevel, thinkingLevel != "minimal" else { return answerTokens }
+        return answerTokens + thinkingHeadroomTokens
+    }
+
     /// `generationConfig` for a food-analysis request, or nil when there is nothing to send.
+    /// `maxOutputTokens` is the cap for the answer; thinking headroom is added on top.
     static func generationConfig(model: String, maxOutputTokens: Int, jsonResponse: Bool) -> [String: Any]? {
         var config: [String: Any] = [:]
+        let level = thinkingLevel(for: model)
         if maxOutputTokens > 0 {
-            config["maxOutputTokens"] = maxOutputTokens
+            config["maxOutputTokens"] = Self.maxOutputTokens(forAnswerTokens: maxOutputTokens, thinkingLevel: level)
         }
         if jsonResponse {
             config["responseMimeType"] = "application/json"
         }
-        if let level = thinkingLevel(for: model) {
+        if let level {
             config["thinkingConfig"] = ["thinkingLevel": level]
         }
         return config.isEmpty ? nil : config

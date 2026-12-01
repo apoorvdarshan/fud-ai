@@ -26,8 +26,10 @@ class GeminiClientTest {
     fun minimalThinkingOnlyGoesToModelsThatAcceptIt() {
         listOf("gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-3.6-flash", "gemini-3-flash", "gemini-3-flash-preview")
             .forEach { assertEquals(it, "minimal", GeminiClient.thinkingLevel(it)) }
-        listOf("gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.1-pro-preview", "gemini-3-pro")
-            .forEach { assertEquals(it, "low", GeminiClient.thinkingLevel(it)) }
+        listOf(
+            "gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.1-pro-preview", "gemini-3-pro",
+            "gemini-4-hydrogen", "gemini-4-neon", "gemini-4-argon", "gemini-4-carbon"
+        ).forEach { assertEquals(it, "low", GeminiClient.thinkingLevel(it)) }
         assertEquals("minimal", GeminiClient.thinkingLevel("models/gemini-3.5-flash-lite"))
         assertEquals("minimal", GeminiClient.thinkingLevel(" Gemini-3.5-Flash-Lite "))
     }
@@ -64,9 +66,28 @@ class GeminiClientTest {
     fun proseRequestsSkipJsonMimeTypeAndFlashUsesLowThinking() {
         val json = GeminiClient.GenerationConfig.forFoodAnalysis("gemini-3.8-flash", maxOutputTokens = 512, jsonResponse = false).toJson()!!
 
-        assertEquals(512, json.int("maxOutputTokens"))
+        assertEquals(512 + GeminiClient.THINKING_HEADROOM_TOKENS, json.int("maxOutputTokens"))
         assertFalse("responseMimeType" in json)
         assertEquals("low", json.obj("thinkingConfig").string("thinkingLevel"))
+    }
+
+    @Test
+    fun modelsThatStillThinkAtTheirLowestLevelGetRoomBeforeTheAnswer() {
+        // Gemini counts thinking against maxOutputTokens. At `low`, 3.8 Flash and the Gemini 4
+        // models spent the whole 1024-token default on thinking, so request and compact retry
+        // both ended with MAX_TOKENS and food analysis always failed as "truncated twice".
+        listOf(
+            "gemini-4-hydrogen", "gemini-4-neon", "gemini-4-argon", "gemini-4-carbon",
+            "gemini-3.8-flash", "gemini-flash-latest", "gemini-3.1-pro-preview"
+        ).forEach {
+            val json = GeminiClient.GenerationConfig.forFoodAnalysis(it, 1024, jsonResponse = true).toJson()!!
+            assertEquals(it, 1024 + GeminiClient.THINKING_HEADROOM_TOKENS, json.int("maxOutputTokens"))
+        }
+        // `minimal` and models without a thinking level keep the plain answer cap.
+        listOf("gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-flash-lite-latest", "gemini-2.5-flash").forEach {
+            val json = GeminiClient.GenerationConfig.forFoodAnalysis(it, 1024, jsonResponse = true).toJson()!!
+            assertEquals(it, 1024, json.int("maxOutputTokens"))
+        }
     }
 
     @Test
@@ -193,6 +214,31 @@ class GeminiClientTest {
                     .getValue("parts").jsonArray.first().jsonObject.string("text")
                 assertTrue(retryPrompt.contains("truncated"))
                 assertTrue(retryPrompt.contains("256 tokens"))
+            }
+        }
+    }
+
+    @Test
+    fun gemini4RetryAsksForTheAnswerCapNotTheThinkingLimit() {
+        MockWebServer().use { server ->
+            // Thinking used the whole budget: only a thought part, no answer.
+            server.enqueue(MockResponse().setBody("""{"candidates":[{"content":{"parts":[{"thought":true,"text":"..."}]},"finishReason":"MAX_TOKENS"}]}"""))
+            server.enqueue(MockResponse().setBody("""{"candidates":[{"content":{"parts":[{"text":"{\"name\":\"Dal\"}"}]},"finishReason":"STOP"}]}"""))
+            withClient { client ->
+                val text = runBlocking {
+                    GeminiClient.analyze(
+                        client, server.url("/v1beta").toString().trimEnd('/'), "gemini-4-hydrogen", "key", "Analyze", emptyList(),
+                        generationConfig = GeminiClient.GenerationConfig.forFoodAnalysis("gemini-4-hydrogen", 1024, jsonResponse = true)
+                    )
+                }
+                assertEquals("""{"name":"Dal"}""", text)
+                repeat(2) {
+                    val body = Json.parseToJsonElement(server.takeRequest().body.readUtf8()).jsonObject
+                    assertEquals(1024 + GeminiClient.THINKING_HEADROOM_TOKENS, body.obj("generationConfig").int("maxOutputTokens"))
+                    val prompt = body.getValue("contents").jsonArray.first().jsonObject
+                        .getValue("parts").jsonArray.first().jsonObject.string("text")
+                    if (it == 1) assertTrue(prompt.contains("under 1024 tokens"))
+                }
             }
         }
     }

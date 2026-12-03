@@ -1,5 +1,5 @@
 [versions]
-agp = "9.5.2"
+agp = "9.5.3"
 kotlin = "2.4.10"
 coreKtx = "1.19.1"
 junit = "4.13.2"
@@ -29,9 +29,9 @@ mlkitBarcode = "17.3.0"
 vico = "3.3.1"
 splashscreen = "1.2.0"
 browser = "1.10.0"
-litertLm = "0.19.1"
+litertLm = "0.20.0"
 whisperAndroid = "1.0.0"
-revenuecat = "11.4.1"
+revenuecat = "11.5.0"
 
 [libraries]
 coil-compose = { group = "io.coil-kt", name = "coil-compose", version.ref = "coil" }

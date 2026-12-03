@@ -3,5 +3,5 @@ Pillow==13.0.0
 numpy==2.5.5
 scipy==1.18.1
 opencv-python-headless==5.1.0.95
-rembg==2.0.87
+rembg==2.0.88
 onnxruntime==1.32.0

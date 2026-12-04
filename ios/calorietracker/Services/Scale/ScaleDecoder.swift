@@ -275,12 +275,13 @@ nonisolated enum ScaleDecoder {
         private var qnDivisor: Double = 100
 
         /// The weight in one notification from `characteristic` (short UUID, uppercased).
-        /// `calendar` is the one a scale's time stamp is read in.
-        mutating func decode(_ data: Data, characteristic: String, calendar: Calendar = .current) -> ScaleFrame? {
+        /// `timeZone` is the one a scale's time stamp is read in: the scale's clock
+        /// has none of its own.
+        mutating func decode(_ data: Data, characteristic: String, timeZone: TimeZone = .current) -> ScaleFrame? {
             let d = [UInt8](data)
             switch characteristic {
-            case "2A9D": return ScaleDecoder.standardWeight(d, calendar: calendar)
-            case "2A9C": return ScaleDecoder.standardBodyComposition(d, calendar: calendar)
+            case "2A9D": return ScaleDecoder.standardWeight(d, timeZone: timeZone)
+            case "2A9C": return ScaleDecoder.standardBodyComposition(d, timeZone: timeZone)
             case "FFB2", "FFB3": return ScaleDecoder.icomonConnected(d)
             case "FFE1", "FFF1":
                 if d.count > 10, d[0] == 0x12 { qnDivisor = d[10] == 0x01 ? 100 : 10 }
@@ -293,35 +294,38 @@ nonisolated enum ScaleDecoder {
     /// Bluetooth Weight Measurement: flags, then the weight in 0.005 kg or 0.01 lb,
     /// then the scale's time stamp when flag bit 1 says there is one. The scale
     /// indicates it once the measurement is finished.
-    fileprivate static func standardWeight(_ d: [UInt8], calendar: Calendar) -> ScaleFrame? {
+    fileprivate static func standardWeight(_ d: [UInt8], timeZone: TimeZone) -> ScaleFrame? {
         guard d.count >= 3 else { return nil }
         let raw = Double(le16(d, 1))
         let kg = d[0] & 0x01 != 0 ? raw * 0.01 / poundsPerKilogram : raw * 0.005
-        let stampedAt = d[0] & 0x02 != 0 ? dateTime(d, 3, calendar: calendar) : nil
+        let stampedAt = d[0] & 0x02 != 0 ? dateTime(d, 3, timeZone: timeZone) : nil
         return frame(.bluetoothStandard, kg, true, stampedAt: stampedAt)
     }
 
     /// A Bluetooth Date Time: year (little-endian), month, day, hours, minutes,
     /// seconds, on the scale's own clock. Nil when the scale says it does not know
     /// the date (zeros), or sends one that cannot be a date.
-    private static func dateTime(_ d: [UInt8], _ at: Int, calendar: Calendar) -> Date? {
+    private static func dateTime(_ d: [UInt8], _ at: Int, timeZone: TimeZone) -> Date? {
         guard d.count >= at + 7 else { return nil }
         let year = le16(d, at)
         let month = Int(d[at + 2]), day = Int(d[at + 3])
         let hour = Int(d[at + 4]), minute = Int(d[at + 5]), second = Int(d[at + 6])
         guard (1582...9999).contains(year), (1...12).contains(month), (1...31).contains(day),
               hour < 24, minute < 60, second < 60 else { return nil }
-        return calendar.date(from: DateComponents(year: year, month: month, day: day, hour: hour, minute: minute, second: second))
+        // The year is a Gregorian one whatever calendar the phone is set to.
+        var gregorian = Calendar(identifier: .gregorian)
+        gregorian.timeZone = timeZone
+        return gregorian.date(from: DateComponents(year: year, month: month, day: day, hour: hour, minute: minute, second: second))
     }
 
     /// Bluetooth Body Composition Measurement: the weight is optional and sits after
     /// the fields whose flag bits come before it.
-    fileprivate static func standardBodyComposition(_ d: [UInt8], calendar: Calendar) -> ScaleFrame? {
+    fileprivate static func standardBodyComposition(_ d: [UInt8], timeZone: TimeZone) -> ScaleFrame? {
         guard d.count >= 4 else { return nil }
         let flags = le16(d, 0)
         guard flags & (1 << 10) != 0 else { return nil }   // no weight in this packet
         var offset = 4                                      // flags + body fat percentage
-        let stampedAt = flags & (1 << 1) != 0 ? dateTime(d, offset, calendar: calendar) : nil
+        let stampedAt = flags & (1 << 1) != 0 ? dateTime(d, offset, timeZone: timeZone) : nil
         if flags & (1 << 1) != 0 { offset += 7 }            // time stamp
         if flags & (1 << 2) != 0 { offset += 1 }            // user id
         for bit in 3...9 where flags & (1 << bit) != 0 { offset += 2 }   // basal metabolism … impedance

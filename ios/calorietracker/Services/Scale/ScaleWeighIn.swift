@@ -16,8 +16,9 @@ nonisolated struct ScaleWeighInDetector {
     /// The same value inside this window (which every repeat renews) is one weigh-in.
     static let sameWeighInWindow: TimeInterval = 120
     static let sameWeighInKg = 0.15
-    /// After a reading was taken back, a scale that goes quiet for this long and
-    /// then speaks again is being stepped on again.
+    /// A scale that goes quiet for this long and then speaks again is being stepped
+    /// on again: its value has to hold steady afresh, and a reading that was taken
+    /// back no longer stands in the way of the next one.
     static let newWeighInPause: TimeInterval = 10
 
     private var steadyValue: Double?
@@ -36,14 +37,17 @@ nonisolated struct ScaleWeighInDetector {
     }
 
     mutating func take(_ frame: ScaleFrame, at now: Date) -> Reading? {
-        if lastReadingWithdrawn, let last = lastReported {
-            let wentQuiet = lastFrameAt.map { now.timeIntervalSince($0) >= Self.newWeighInPause } ?? true
-            if wentQuiet || abs(last.kg - frame.weightKg) > Self.sameWeighInKg {
-                lastReported = nil
-                lastReadingWithdrawn = false
-            }
-        }
+        let wentQuiet = lastFrameAt.map { now.timeIntervalSince($0) >= Self.newWeighInPause } ?? true
         lastFrameAt = now
+        if wentQuiet {
+            // The frames counted before the pause say nothing about this weigh-in.
+            steadyValue = nil
+        }
+        if lastReadingWithdrawn, let last = lastReported,
+           wentQuiet || abs(last.kg - frame.weightKg) > Self.sameWeighInKg {
+            lastReported = nil
+            lastReadingWithdrawn = false
+        }
         let finished: Bool
         switch frame.isStable {
         case .some(true):

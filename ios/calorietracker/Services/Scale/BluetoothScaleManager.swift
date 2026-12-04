@@ -97,19 +97,22 @@ final class BluetoothScaleManager: NSObject {
     @ObservationIgnored private var notifications = ScaleDecoder.Notifications()
     @ObservationIgnored private var detector = ScaleWeighInDetector()
     @ObservationIgnored private var heard: [UUID: HeardDevice] = [:]
-    /// What the last connection to the chosen scale found and received, for the
-    /// details a user can copy when the scale connects but no weight is read.
+    /// What the last connection found and received, and the scale it was to, for
+    /// the details a user can copy when the scale connects but no weight is read.
     @ObservationIgnored private var linkNotes = LinkNotes()
+    @ObservationIgnored private var linkNotesScale: UUID?
     @ObservationIgnored private var noticeExpiry: Task<Void, Never>?
     /// True while the question on screen is about a weigh-in the scale's clock
     /// called an old one.
     @ObservationIgnored private var questionIsAboutStoredWeighIn = false
     @ObservationIgnored private var liveWeightExpiry: Task<Void, Never>?
     @ObservationIgnored private var profileWeightBeforeLog: Double?
-    /// A weigh-in whose time stamp did not say "now", waiting to see whether the
-    /// scale follows it with a newer one.
-    @ObservationIgnored private var held: (frame: ScaleFrame, stampedAt: Date)?
+    /// A weigh-in whose time stamp did not say "now", waiting until `until` to see
+    /// whether the scale follows it with a newer one.
+    @ObservationIgnored private var held: (frame: ScaleFrame, stampedAt: Date, until: Date)?
     @ObservationIgnored private var heldPatience: Task<Void, Never>?
+    /// When that wait ends; nil while nothing is held. Read by tests.
+    var heldReadingDeadline: Date? { held?.until }
 
     /// What one device sent during a search, kept for the candidate list and for
     /// the details a user can copy when their scale is not recognised.
@@ -289,6 +292,9 @@ final class BluetoothScaleManager: NSObject {
             giveUp(on: link, "another scale was chosen, or none")
         }
         reconnectAllowedAt = .distantPast
+        // The record of the last connection was the previous scale's.
+        linkNotes = LinkNotes()
+        linkNotesScale = nil
     }
 
     /// A question about a reading, and a reading still waiting to be judged, belong
@@ -367,10 +373,17 @@ final class BluetoothScaleManager: NSObject {
             heldPatience = nil
             held = nil
             take(frame, at: now)
-        } else if held.map({ stampedAt >= $0.stampedAt }) ?? true {
+        } else if let waiting = held {
             // Of several weigh-ins only the one stamped last can be the one happening
-            // now, and only if the scale does not follow it with a newer one.
-            held = (frame, stampedAt)
+            // now. The wait keeps running from the first of them, so a scale that goes
+            // on repeating itself does not put the answer off.
+            if stampedAt >= waiting.stampedAt {
+                held = (frame, stampedAt, waiting.until)
+            }
+        } else {
+            // It may be the weigh-in happening now, unless the scale follows it with a
+            // newer one.
+            held = (frame, stampedAt, now.addingTimeInterval(Self.stampedReadingPatience))
             heldPatience?.cancel()
             heldPatience = Task { [weak self] in
                 try? await Task.sleep(for: .seconds(Self.stampedReadingPatience))
@@ -582,6 +595,7 @@ final class BluetoothScaleManager: NSObject {
         linkHeardAt = .now
         notifications = ScaleDecoder.Notifications()
         linkNotes = LinkNotes()
+        linkNotesScale = peripheral.identifier
         linkNotes.add("connecting to \(peripheral.name ?? "-")")
         peripheral.delegate = self
         central.connect(peripheral, options: nil)
@@ -630,17 +644,20 @@ final class BluetoothScaleManager: NSObject {
     func searchDetails(now: Date = .now) -> String {
         let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?"
         let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "?"
-        var chosen: [String] = []
-        if let scale = pairedScale {
-            let clock = scale.clockAgrees.map { $0 ? "agrees" : "differs" } ?? "-"
-            chosen.append("Chosen scale: name=\(scale.name.isEmpty ? "-" : scale.name) format=\(scale.family.rawValue) clock=\(clock)")
-            chosen += linkNotes.lines
-        }
         return Self.searchDetails(
             heard: Array(heard.values),
             header: "Fud AI \(version) (\(build)) · \(ISO8601DateFormatter().string(from: now))",
-            chosen: chosen
+            chosen: Self.chosenLines(scale: pairedScale, notes: linkNotes, notesScale: linkNotesScale)
         )
+    }
+
+    /// The chosen scale, then what its last connection found and received. A
+    /// record of a connection to any other scale is not about it, and is left out.
+    nonisolated static func chosenLines(scale: PairedScale?, notes: LinkNotes, notesScale: UUID?) -> [String] {
+        guard let scale else { return [] }
+        let clock = scale.clockAgrees.map { $0 ? "agrees" : "differs" } ?? "-"
+        let title = "Chosen scale: name=\(scale.name.isEmpty ? "-" : scale.name) format=\(scale.family.rawValue) clock=\(clock)"
+        return [title] + (notesScale == scale.id ? notes.lines : [])
     }
 
     nonisolated static func searchDetails(heard: [HeardDevice], header: String, chosen: [String] = []) -> String {

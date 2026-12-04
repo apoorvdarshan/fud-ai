@@ -196,33 +196,37 @@ struct ScaleDecoderTests {
     }
 
     @Test func bluetoothStandardTimeStampsAreReadOnTheScalesOwnClock() throws {
-        var utc = Calendar(identifier: .gregorian)
-        utc.timeZone = try #require(TimeZone(identifier: "UTC"))
+        let utc = try #require(TimeZone(identifier: "UTC"))
         let stamp: [UInt8] = [0xEA, 0x07, 12, 5, 23, 4, 9]   // 2026-12-05 23:04:09
-        let expected = try #require(utc.date(from: DateComponents(year: 2026, month: 12, day: 5, hour: 23, minute: 4, second: 9)))
+        // Pinned as an instant: the scale's year is a Gregorian one, whatever
+        // calendar the phone running this is set to.
+        let expected = Date(timeIntervalSince1970: 1_796_511_849)
         var notifications = ScaleDecoder.Notifications()
 
-        #expect(notifications.decode(Data([0x02, 0x86, 0x38] + stamp), characteristic: "2A9D", calendar: utc)?.stampedAt == expected)
-        #expect(notifications.decode(Data([0x00, 0x86, 0x38]), characteristic: "2A9D", calendar: utc)?.stampedAt == nil, "no stamp in the frame")
+        #expect(notifications.decode(Data([0x02, 0x86, 0x38] + stamp), characteristic: "2A9D", timeZone: utc)?.stampedAt == expected)
+        // The scale's clock has no time zone: it is read in the phone's.
+        let kolkata = try #require(TimeZone(identifier: "Asia/Kolkata"))
+        #expect(notifications.decode(Data([0x02, 0x86, 0x38] + stamp), characteristic: "2A9D", timeZone: kolkata)?.stampedAt == expected - 5.5 * 3600)
+        #expect(notifications.decode(Data([0x00, 0x86, 0x38]), characteristic: "2A9D", timeZone: utc)?.stampedAt == nil, "no stamp in the frame")
         // The flag is what counts, not bytes that happen to follow the weight.
-        #expect(notifications.decode(Data([0x04, 0x86, 0x38] + stamp), characteristic: "2A9D", calendar: utc)?.stampedAt == nil)
+        #expect(notifications.decode(Data([0x04, 0x86, 0x38] + stamp), characteristic: "2A9D", timeZone: utc)?.stampedAt == nil)
         // A body composition frame carries it right after the body fat percentage.
         let composition: [UInt8] = [0x02, 0x06, 0xC8, 0x00] + stamp + [0x88, 0x13, 0x86, 0x38]
-        let frame = notifications.decode(Data(composition), characteristic: "2A9C", calendar: utc)
+        let frame = notifications.decode(Data(composition), characteristic: "2A9C", timeZone: utc)
         expect(frame, .bluetoothStandard, 72.35, stable: true)
         #expect(frame?.stampedAt == expected)
 
         // A scale that does not know the date says so with zeros; the weight still counts.
         for unknown: [UInt8] in [[0, 0, 0, 0, 0, 0, 0], [0xEA, 0x07, 0, 5, 23, 4, 9], [0xEA, 0x07, 13, 5, 23, 4, 9], [0xEA, 0x07, 12, 5, 24, 4, 9]] {
-            let undated = notifications.decode(Data([0x02, 0x86, 0x38] + unknown), characteristic: "2A9D", calendar: utc)
+            let undated = notifications.decode(Data([0x02, 0x86, 0x38] + unknown), characteristic: "2A9D", timeZone: utc)
             expect(undated, .bluetoothStandard, 72.35, stable: true)
             #expect(undated?.stampedAt == nil)
         }
-        let cutShort = notifications.decode(Data([0x02, 0x86, 0x38, 0xEA, 0x07, 12]), characteristic: "2A9D", calendar: utc)
+        let cutShort = notifications.decode(Data([0x02, 0x86, 0x38, 0xEA, 0x07, 12]), characteristic: "2A9D", timeZone: utc)
         expect(cutShort, .bluetoothStandard, 72.35, stable: true)
         #expect(cutShort?.stampedAt == nil)
         // Formats without a stamp never claim one.
-        #expect(notifications.decode(Data([0xAC, 0x02, 0x1C, 0x43, 0x00, 0x00, 0xCA, 0x29]), characteristic: "FFB2", calendar: utc)?.stampedAt == nil)
+        #expect(notifications.decode(Data([0xAC, 0x02, 0x1C, 0x43, 0x00, 0x00, 0xCA, 0x29]), characteristic: "FFB2", timeZone: utc)?.stampedAt == nil)
     }
 
     private func ac27(type: UInt8, body: [UInt8]) -> Data {

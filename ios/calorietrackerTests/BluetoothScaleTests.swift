@@ -343,6 +343,37 @@ struct BluetoothScaleTests {
         }
     }
 
+    @Test func aScaleRepeatingItsStampedReadingDoesNotPutTheAnswerOff() throws {
+        let now = Date.now
+        let neverSet = Date(timeIntervalSince1970: 946_684_800)
+        try withStore([WeightEntry(date: now - 86_400, weightKg: 72.9)]) { manager, store in
+            manager.setEnabled(true)
+            manager.pair(standardScale)
+            #expect(manager.heldReadingDeadline == nil)
+            manager.receive(stamped(72.4, neverSet), at: now)
+            let deadline = try #require(manager.heldReadingDeadline)
+            #expect(deadline == now + BluetoothScaleManager.stampedReadingPatience)
+
+            // The scale says it again every second, with a clock that stands still or ticks.
+            for second in 1...7 {
+                manager.receive(stamped(72.4, neverSet), at: now + Double(second))
+                manager.receive(stamped(72.4, neverSet + Double(second)), at: now + Double(second) + 0.5)
+            }
+            #expect(manager.heldReadingDeadline == deadline, "the wait runs from the first one")
+            #expect(store.entries.count == 1)
+
+            manager.stampedReadingPatienceEnded(at: deadline)
+            #expect(store.entries.filter { $0.source == WeightEntry.bluetoothScaleSource }.map(\.weightKg) == [72.4])
+            #expect(manager.heldReadingDeadline == nil)
+
+            // What it goes on repeating is that same weigh-in.
+            manager.receive(stamped(72.4, neverSet + 9), at: now + 9)
+            #expect(manager.heldReadingDeadline == now + 9 + BluetoothScaleManager.stampedReadingPatience)
+            manager.stampedReadingPatienceEnded(at: now + 17)
+            #expect(store.entries.count == 2)
+        }
+    }
+
     @Test func leavingTheAppDecidesAWaitingWeighInThereAndThen() throws {
         let now = Date.now
         try withStore([WeightEntry(date: now - 86_400, weightKg: 72.9)]) { manager, store in
@@ -558,6 +589,24 @@ struct BluetoothScaleTests {
             "Bluetooth scale details", "Fud AI test", "Devices heard: 0",
             "Chosen scale: name=MY_SCALE format=icomonConnected", "connected", "FFB2 0714",
         ])
+    }
+
+    @Test func theCopiedDetailsOnlyCarryTheChosenScalesOwnConnection() {
+        var notes = BluetoothScaleManager.LinkNotes()
+        notes.add("connected")
+        notes.add("FFB2 0714")
+        let connected = BluetoothScaleManager.PairedScale(id: UUID(), name: "MY_SCALE", family: .icomonConnected)
+        let chosenSince = BluetoothScaleManager.PairedScale(id: UUID(), name: "", family: .okok, clockAgrees: true)
+
+        #expect(BluetoothScaleManager.chosenLines(scale: connected, notes: notes, notesScale: connected.id) == [
+            "Chosen scale: name=MY_SCALE format=icomonConnected clock=-", "connected", "FFB2 0714",
+        ])
+        // The record of a connection to the scale chosen before says nothing about this one.
+        #expect(BluetoothScaleManager.chosenLines(scale: chosenSince, notes: notes, notesScale: connected.id) == [
+            "Chosen scale: name=- format=okok clock=agrees",
+        ])
+        #expect(BluetoothScaleManager.chosenLines(scale: connected, notes: notes, notesScale: nil).count == 1)
+        #expect(BluetoothScaleManager.chosenLines(scale: nil, notes: notes, notesScale: connected.id).isEmpty)
     }
 
     @Test func aConnectionsRecordCountsRepeatsAndKeepsItsStartAndItsLatestFrames() {

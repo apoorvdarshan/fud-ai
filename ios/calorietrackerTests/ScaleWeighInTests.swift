@@ -100,6 +100,33 @@ struct ScaleWeighInTests {
         #expect(detector.take(frame(72.4, true), at: start + 6)?.weightKg == 72.4)
     }
 
+    @Test func afterAPauseAValueHasToHoldSteadyInItsOwnRight() {
+        // A scale without a "locked" flag: six steady frames over 2.5 s make a reading.
+        var detector = ScaleWeighInDetector()
+        var reported: [Double] = []
+        for index in 0...6 {
+            if let reading = detector.take(frame(72.3, nil), at: start + Double(index) * 0.5) { reported.append(reading.weightKg) }
+        }
+        #expect(reported == [72.3])
+        detector.withdrawLastReading()
+
+        // One packet at the same weight after the pause is not a steady weigh-in: the
+        // frames counted before the pause say nothing about it.
+        let again = start + 3 + ScaleWeighInDetector.newWeighInPause
+        #expect(detector.take(frame(72.3, nil), at: again) == nil)
+        for index in 1...4 {
+            #expect(detector.take(frame(72.3, nil), at: again + Double(index) * 0.5) == nil)
+        }
+        #expect(detector.take(frame(72.3, nil), at: again + 2.5)?.weightKg == 72.3)
+
+        // The same without anything having been taken back: a lone packet twenty
+        // minutes on, at yesterday's weight, proves nothing either.
+        var plain = ScaleWeighInDetector()
+        for index in 0...6 { _ = plain.take(frame(72.3, nil), at: start + Double(index) * 0.5) }
+        #expect(plain.take(frame(72.3, nil), at: start + 1200) == nil)
+        #expect(plain.take(frame(72.3, nil), at: start + 1200.5) == nil)
+    }
+
     @Test func withoutBeingTakenBackAPauseChangesNothing() {
         var detector = ScaleWeighInDetector()
         #expect(detector.take(frame(72.35, true), at: start) != nil)

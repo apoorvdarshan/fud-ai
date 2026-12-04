@@ -2804,114 +2804,114 @@
         }
       }
     },
-    "Works while Fud AI is open. Fud AI only listens to your scale. It never changes the scale's settings or affects its own app.": {
+    "Works while Fud AI is open. Fud AI only listens to your scale and never changes its settings.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "يعمل ما دام Fud AI مفتوحًا. يكتفي Fud AI بالاستماع إلى ميزانك. لا يغيّر إعدادات الميزان أبدًا ولا يؤثر في تطبيقه."
+            "value": "يعمل ما دام Fud AI مفتوحًا. يكتفي Fud AI بالاستماع إلى ميزانك ولا يغيّر إعداداته أبدًا."
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fud AI açıq ikən işləyir. Fud AI tərəzinizi yalnız dinləyir. O, tərəzinin ayarlarını heç vaxt dəyişmir və onun öz tətbiqinə təsir etmir."
+            "value": "Fud AI açıq ikən işləyir. Fud AI tərəzinizi yalnız dinləyir və onun ayarlarını heç vaxt dəyişmir."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Funguje, když je Fud AI otevřená. Fud AI váze pouze naslouchá. Nikdy nemění její nastavení ani neovlivňuje její vlastní aplikaci."
+            "value": "Funguje, když je Fud AI otevřená. Fud AI váze pouze naslouchá a nikdy nemění její nastavení."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Funktioniert, während Fud AI geöffnet ist. Fud AI hört deiner Waage nur zu. Die Einstellungen der Waage und ihre eigene App bleiben unverändert."
+            "value": "Funktioniert, während Fud AI geöffnet ist. Fud AI hört deiner Waage nur zu und ändert nie ihre Einstellungen."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Funciona mientras Fud AI está abierta. Fud AI solo escucha a tu báscula. Nunca cambia sus ajustes ni afecta a su propia app."
+            "value": "Funciona mientras Fud AI está abierta. Fud AI solo escucha a tu báscula y nunca cambia sus ajustes."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fonctionne tant que Fud AI est ouvert. Fud AI se contente d’écouter votre balance. Il ne modifie jamais ses réglages et n’affecte pas son app."
+            "value": "Fonctionne tant que Fud AI est ouvert. Fud AI se contente d’écouter votre balance et ne modifie jamais ses réglages."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fud AI खुला होने पर काम करता है। Fud AI आपके स्केल को केवल सुनता है। यह स्केल की सेटिंग्स कभी नहीं बदलता और उसके अपने ऐप पर कोई असर नहीं डालता।"
+            "value": "Fud AI खुला होने पर काम करता है। Fud AI आपके स्केल को केवल सुनता है और उसकी सेटिंग्स कभी नहीं बदलता।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Funziona mentre Fud AI è aperta. Fud AI ascolta soltanto la bilancia. Non ne modifica mai le impostazioni e non interferisce con la sua app."
+            "value": "Funziona mentre Fud AI è aperta. Fud AI ascolta soltanto la bilancia e non ne modifica mai le impostazioni."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fud AIを開いている間に動作します。Fud AIは体重計の信号を受け取るだけで、体重計の設定を変えたり、専用アプリに影響したりすることはありません。"
+            "value": "Fud AIを開いている間に動作します。Fud AIは体重計の信号を受け取るだけで、体重計の設定を変えることはありません。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fud AI가 열려 있는 동안 작동합니다. Fud AI는 체중계의 신호를 듣기만 합니다. 체중계 설정을 바꾸거나 전용 앱에 영향을 주지 않습니다."
+            "value": "Fud AI가 열려 있는 동안 작동합니다. Fud AI는 체중계의 신호를 듣기만 하며 체중계 설정을 바꾸지 않습니다."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Werkt zolang Fud AI open is. Fud AI luistert alleen naar je weegschaal. De instellingen van de weegschaal en de eigen app blijven ongemoeid."
+            "value": "Werkt zolang Fud AI open is. Fud AI luistert alleen naar je weegschaal en verandert nooit de instellingen ervan."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Działa, gdy Fud AI jest otwarta. Fud AI tylko nasłuchuje wagi. Nigdy nie zmienia jej ustawień ani nie wpływa na jej własną aplikację."
+            "value": "Działa, gdy Fud AI jest otwarta. Fud AI tylko nasłuchuje wagi i nigdy nie zmienia jej ustawień."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Funciona enquanto o Fud AI está aberto. O Fud AI apenas escuta a balança. Ele nunca altera os ajustes dela nem afeta o app dela."
+            "value": "Funciona enquanto o Fud AI está aberto. O Fud AI apenas escuta a balança e nunca altera os ajustes dela."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Funcționează cât timp Fud AI este deschisă. Fud AI doar ascultă cântarul. Nu îi schimbă niciodată setările și nu îi afectează aplicația."
+            "value": "Funcționează cât timp Fud AI este deschisă. Fud AI doar ascultă cântarul și nu îi schimbă niciodată setările."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Работает, пока Fud AI открыто. Fud AI только слушает весы. Оно никогда не меняет их настройки и не влияет на их приложение."
+            "value": "Работает, пока Fud AI открыто. Fud AI только слушает весы и никогда не меняет их настройки."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fud AI açıkken çalışır. Fud AI tartını yalnızca dinler. Tartının ayarlarını asla değiştirmez ve kendi uygulamasını etkilemez."
+            "value": "Fud AI açıkken çalışır. Fud AI tartını yalnızca dinler ve ayarlarını asla değiştirmez."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Працює, поки Fud AI відкрито. Fud AI лише слухає ваги. Він ніколи не змінює їхні налаштування й не впливає на їхній застосунок."
+            "value": "Працює, поки Fud AI відкрито. Fud AI лише слухає ваги й ніколи не змінює їхні налаштування."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在 Fud AI 打开时有效。Fud AI 只接收体重秤的信号，绝不会更改体重秤的设置，也不会影响它自带的 App。"
+            "value": "在 Fud AI 打开时有效。Fud AI 只接收体重秤的信号，绝不会更改体重秤的设置。"
           }
         }
       }

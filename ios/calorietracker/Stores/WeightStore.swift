@@ -128,7 +128,7 @@ class WeightStore {
     private func rememberDeletion(of deleted: [WeightEntry]) {
         var tombstones = deletionTombstones
         tombstones.append(contentsOf: deleted.map {
-            WeightDeletionTombstone(entryID: $0.id, date: $0.date, weightKg: $0.weightKg)
+            WeightDeletionTombstone(entryID: $0.id, date: $0.date, weightKg: $0.weightKg, source: $0.source)
         })
         guard let data = try? JSONEncoder().encode(tombstones) else { return }
         defaults.set(data, forKey: Self.deletionTombstonesKey)
@@ -218,24 +218,13 @@ class WeightStore {
         )
     }
 
-    /// How far apart a weigh-in read from a Bluetooth scale and another source's
-    /// reading of the same day may be and still be the same weigh-in. A scale's
-    /// own app mirrors each weigh-in into Apple Health rounded its own way (to
-    /// 0.1 kg, or converted from pounds), which the exact match below misses.
-    static let scaleEchoToleranceKg = 0.15
-
     /// True when a reading from another source is a scale weigh-in Fud AI already
-    /// logged from the scale itself: same day, within `scaleEchoToleranceKg`.
-    static func isEchoOfScaleWeighIn(
-        weightKg: Double,
-        date: Date,
-        existing: [WeightEntry],
-        calendar: Calendar = .current
-    ) -> Bool {
+    /// logged from the scale itself: the scale's own app mirroring it into Apple
+    /// Health, which the exact match of the import misses (see `ScaleEcho`).
+    static func isEchoOfScaleWeighIn(weightKg: Double, date: Date, existing: [WeightEntry]) -> Bool {
         existing.contains {
             $0.source == WeightEntry.bluetoothScaleSource
-                && abs($0.weightKg - weightKg) <= scaleEchoToleranceKg
-                && calendar.isDate($0.date, inSameDayAs: date)
+                && ScaleEcho.matches(weightKg: weightKg, date: date, scaleWeightKg: $0.weightKg, scaleDate: $0.date)
         }
     }
 
@@ -255,16 +244,12 @@ class WeightStore {
         // externals already imported, and same-day duplicates within this
         // batch (an entry write + a profile push on the same day).
         var loggedByDay: [Date: [Double]] = [:]
-        // Weigh-ins read from a Bluetooth scale, which other sources' readings of
-        // the same day are matched against more loosely (see `scaleEchoToleranceKg`).
-        var scaleLoggedByDay: [Date: [Double]] = [:]
         for entry in existing {
-            let day = calendar.startOfDay(for: entry.date)
-            loggedByDay[day, default: []].append(entry.weightKg)
-            if entry.source == WeightEntry.bluetoothScaleSource {
-                scaleLoggedByDay[day, default: []].append(entry.weightKg)
-            }
+            loggedByDay[calendar.startOfDay(for: entry.date), default: []].append(entry.weightKg)
         }
+        // Weigh-ins read from a Bluetooth scale, which other sources' readings are
+        // matched against more loosely, and by time rather than by day (see `ScaleEcho`).
+        let scaleLogged = existing.filter { $0.source == WeightEntry.bluetoothScaleSource }
         // Days the history held before this batch; readings from the batch
         // itself don't close a day to its other readings.
         let historyDays = Set(loggedByDay.keys)
@@ -275,7 +260,7 @@ class WeightStore {
             if onlyUnloggedDays && historyDays.contains(day) { continue }
             if loggedByDay[day, default: []].contains(where: { abs($0 - sample.weightKg) < 0.01 }) { continue }
             if sample.fudaiID == nil,
-               scaleLoggedByDay[day, default: []].contains(where: { abs($0 - sample.weightKg) <= scaleEchoToleranceKg }) {
+               isEchoOfScaleWeighIn(weightKg: sample.weightKg, date: sample.date, existing: scaleLogged) {
                 continue
             }
             if tombstones.contains(where: { $0.matches(sample, calendar: calendar) }) { continue }

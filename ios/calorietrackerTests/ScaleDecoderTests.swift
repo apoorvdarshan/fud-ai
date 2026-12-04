@@ -195,6 +195,36 @@ struct ScaleDecoderTests {
         #expect(notifications.decode(Data([0x00, 0x04, 0xC8]), characteristic: "2A9C") == nil, "cut short")
     }
 
+    @Test func bluetoothStandardTimeStampsAreReadOnTheScalesOwnClock() throws {
+        var utc = Calendar(identifier: .gregorian)
+        utc.timeZone = try #require(TimeZone(identifier: "UTC"))
+        let stamp: [UInt8] = [0xEA, 0x07, 12, 5, 23, 4, 9]   // 2026-12-05 23:04:09
+        let expected = try #require(utc.date(from: DateComponents(year: 2026, month: 12, day: 5, hour: 23, minute: 4, second: 9)))
+        var notifications = ScaleDecoder.Notifications()
+
+        #expect(notifications.decode(Data([0x02, 0x86, 0x38] + stamp), characteristic: "2A9D", calendar: utc)?.stampedAt == expected)
+        #expect(notifications.decode(Data([0x00, 0x86, 0x38]), characteristic: "2A9D", calendar: utc)?.stampedAt == nil, "no stamp in the frame")
+        // The flag is what counts, not bytes that happen to follow the weight.
+        #expect(notifications.decode(Data([0x04, 0x86, 0x38] + stamp), characteristic: "2A9D", calendar: utc)?.stampedAt == nil)
+        // A body composition frame carries it right after the body fat percentage.
+        let composition: [UInt8] = [0x02, 0x06, 0xC8, 0x00] + stamp + [0x88, 0x13, 0x86, 0x38]
+        let frame = notifications.decode(Data(composition), characteristic: "2A9C", calendar: utc)
+        expect(frame, .bluetoothStandard, 72.35, stable: true)
+        #expect(frame?.stampedAt == expected)
+
+        // A scale that does not know the date says so with zeros; the weight still counts.
+        for unknown: [UInt8] in [[0, 0, 0, 0, 0, 0, 0], [0xEA, 0x07, 0, 5, 23, 4, 9], [0xEA, 0x07, 13, 5, 23, 4, 9], [0xEA, 0x07, 12, 5, 24, 4, 9]] {
+            let undated = notifications.decode(Data([0x02, 0x86, 0x38] + unknown), characteristic: "2A9D", calendar: utc)
+            expect(undated, .bluetoothStandard, 72.35, stable: true)
+            #expect(undated?.stampedAt == nil)
+        }
+        let cutShort = notifications.decode(Data([0x02, 0x86, 0x38, 0xEA, 0x07, 12]), characteristic: "2A9D", calendar: utc)
+        expect(cutShort, .bluetoothStandard, 72.35, stable: true)
+        #expect(cutShort?.stampedAt == nil)
+        // Formats without a stamp never claim one.
+        #expect(notifications.decode(Data([0xAC, 0x02, 0x1C, 0x43, 0x00, 0x00, 0xCA, 0x29]), characteristic: "FFB2", calendar: utc)?.stampedAt == nil)
+    }
+
     private func ac27(type: UInt8, body: [UInt8]) -> Data {
         var frame: [UInt8] = [0xAC, 0x27] + body + [UInt8](repeating: 0, count: 16 - body.count) + [type]
         // Bit 5 of the last byte is a device flag; only the low five bits are the checksum.
@@ -246,6 +276,19 @@ struct ScaleDecoderTests {
         expect(coarse.decode(Data([0x10, 0x0C, 0xFF, 0x01, 0x02, 0x02, 0xD3, 0x01, 0xF4, 0x01, 0xF0, 0x00]), characteristic: "FFF1"), .qnConnected, 72.3, stable: true)
         expect(coarse.decode(Data([0x10, 0x0C, 0xFF, 0x01, 0x01, 0x02, 0xD3, 0, 0, 0, 0, 0]), characteristic: "FFF1"), .qnConnected, 72.3, stable: nil)
         expect(coarse.decode(Data([0x10, 0x0C, 0xFF, 0x01, 0x00, 0x02, 0xD3, 0, 0, 0, 0, 0]), characteristic: "FFF1"), .qnConnected, 72.3, stable: false)
+    }
+
+    @Test func qnConnectedOnlyRescalesABoardThatAnnouncedTheCoarserUnit() {
+        // A board counting in 0.01 kg is taken at its word, however heavy: 250.00 kg
+        // stays 250 kg instead of turning into a believable 25 kg.
+        var fine = ScaleDecoder.Notifications()
+        expect(fine.decode(Data([0x10, 0x0B, 0x15, 0x61, 0xA8, 0x01, 0, 0, 0, 0]), characteristic: "FFE1"), .qnConnected, 250, stable: true)
+        #expect(fine.decode(Data([0x10, 0x0B, 0x15, 0x75, 0x31, 0x01, 0, 0, 0, 0]), characteristic: "FFE1") == nil, "300.01 kg is past what a person weighs")
+
+        // A board that announced 0.1 kg and then counts in 0.01 kg would read 723.5 kg.
+        var mislabelled = ScaleDecoder.Notifications()
+        #expect(mislabelled.decode(Data([0x12, 0x11, 0xFF, 0, 0, 0, 0, 0, 0, 0, 0x00, 0, 0, 0]), characteristic: "FFE1") == nil)
+        expect(mislabelled.decode(Data([0x10, 0x0B, 0x15, 0x1C, 0x43, 0x01, 0, 0, 0, 0]), characteristic: "FFE1"), .qnConnected, 72.35, stable: true)
     }
 
     @Test func connectedFamilyIsJudgedByAdvertisedServices() {

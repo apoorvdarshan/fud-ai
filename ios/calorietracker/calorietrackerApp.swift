@@ -184,6 +184,8 @@ struct calorietrackerApp: App {
                 strengthWorkoutStore.reloadFromDefaults()
                 importedHealthWorkoutStore.reloadFromDefaults()
                 profileStore.reloadFromDisk()
+                // The Bluetooth scale switch travels with a backup.
+                bluetoothScaleManager.reloadFromDefaults()
                 refreshWidgetSnapshot()
             }
             .task {
@@ -194,17 +196,14 @@ struct calorietrackerApp: App {
         }
         .onChange(of: scenePhase, initial: true) { _, phase in
             VoiceAssistantWindowManager.shared.setSceneActive(phase == .active)
+            // Run for the phase the app starts in too, so a launch that is already in
+            // front is listening without waiting for the next change of phase.
+            listenToScale(inFront: phase != .background, onboarded: hasCompletedOnboarding)
         }
         .onChange(of: scenePhase) { _, newPhase in
             if newPhase == .background && !SimulatorTestEnvironment.isRunningTests {
                 Task { await cloudBackupService.autoBackupIfNeeded() }
             }
-            // The scale is only listened to while the app is in front. "Inactive" still
-            // counts: the Bluetooth permission prompt puts the app there mid-search.
-            if newPhase == .active, hasCompletedOnboarding {
-                bluetoothScaleManager.attach(weightStore: weightStore)
-            }
-            bluetoothScaleManager.setSceneActive(newPhase != .background && hasCompletedOnboarding)
             if newPhase == .active {
                 if !SimulatorTestEnvironment.isRunningTests {
                     Task {
@@ -236,10 +235,7 @@ struct calorietrackerApp: App {
         .onChange(of: hasCompletedOnboarding) { _, completed in
             // Onboarding ends (and Delete All Data begins it again) with the app already
             // in front, so the scene-phase hook above would not hear about it.
-            if completed {
-                bluetoothScaleManager.attach(weightStore: weightStore)
-            }
-            bluetoothScaleManager.setSceneActive(completed && scenePhase != .background)
+            listenToScale(inFront: scenePhase != .background, onboarded: completed)
             if completed {
                 // A welcome-back iCloud restore finished onboarding: its settings,
                 // goal cadence and history came from the backup, so none of the
@@ -277,6 +273,16 @@ struct calorietrackerApp: App {
                 refreshWidgetSnapshot()
             }
         }
+    }
+
+    /// The scale is only listened to while the app is in front and set up.
+    /// "Inactive" still counts as in front: the Bluetooth permission prompt puts
+    /// the app there in the middle of a search.
+    private func listenToScale(inFront: Bool, onboarded: Bool) {
+        if onboarded {
+            bluetoothScaleManager.attach(weightStore: weightStore)
+        }
+        bluetoothScaleManager.setSceneActive(inFront && onboarded)
     }
 
     private func wireUpHealthKit() {

@@ -16,13 +16,34 @@ nonisolated struct ScaleWeighInDetector {
     /// The same value inside this window (which every repeat renews) is one weigh-in.
     static let sameWeighInWindow: TimeInterval = 120
     static let sameWeighInKg = 0.15
+    /// After a reading was taken back, a scale that goes quiet for this long and
+    /// then speaks again is being stepped on again.
+    static let newWeighInPause: TimeInterval = 10
 
     private var steadyValue: Double?
     private var steadySince: Date?
     private var steadyCount = 0
     private var lastReported: (kg: Double, at: Date)?
+    private var lastFrameAt: Date?
+    private var lastReadingWithdrawn = false
+
+    /// The reading just reported was taken back (Undo). The scale may go on
+    /// repeating it, and those repeats still belong to it. The next weigh-in is
+    /// reported even at the same weight: it starts once the scale has gone quiet,
+    /// or once the weight on it has changed.
+    mutating func withdrawLastReading() {
+        lastReadingWithdrawn = lastReported != nil
+    }
 
     mutating func take(_ frame: ScaleFrame, at now: Date) -> Reading? {
+        if lastReadingWithdrawn, let last = lastReported {
+            let wentQuiet = lastFrameAt.map { now.timeIntervalSince($0) >= Self.newWeighInPause } ?? true
+            if wentQuiet || abs(last.kg - frame.weightKg) > Self.sameWeighInKg {
+                lastReported = nil
+                lastReadingWithdrawn = false
+            }
+        }
+        lastFrameAt = now
         let finished: Bool
         switch frame.isStable {
         case .some(true):
@@ -49,7 +70,27 @@ nonisolated struct ScaleWeighInDetector {
             return nil
         }
         lastReported = (frame.weightKg, now)
+        lastReadingWithdrawn = false
         return Reading(weightKg: frame.weightKg, family: frame.family)
+    }
+}
+
+/// Some scales keep the time. They stamp each weigh-in with it and, once a phone
+/// connects, also hand over the weigh-ins they stored while none was listening.
+/// Only the one being taken now is today's weight.
+///
+/// The scale's clock cannot simply be believed: nothing sets it but the scale's
+/// own app, and a battery change can reset it. So a stamp only ever proves one
+/// thing, that a weigh-in is happening now, when it agrees with the phone's clock.
+/// A stamp that disagrees says "stored earlier" only for a scale whose clock has
+/// agreed before.
+nonisolated enum ScaleClock {
+    /// How far a scale's time stamp may sit from the phone's clock and still say
+    /// that the weigh-in is the one happening now.
+    static let tolerance: TimeInterval = 10 * 60
+
+    static func saysNow(_ stampedAt: Date, at now: Date) -> Bool {
+        abs(now.timeIntervalSince(stampedAt)) <= tolerance
     }
 }
 

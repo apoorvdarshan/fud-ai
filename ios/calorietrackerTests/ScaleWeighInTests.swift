@@ -72,6 +72,57 @@ struct ScaleWeighInTests {
         #expect(detector.take(frame(72.3, nil), at: start + 6) == nil)
     }
 
+    @Test func aReadingThatWasTakenBackDoesNotBlockTheNextWeighIn() {
+        var detector = ScaleWeighInDetector()
+        #expect(detector.take(frame(72.35, true), at: start) != nil)
+        detector.withdrawLastReading()
+        // The scale goes on repeating the value that was undone: still that weigh-in.
+        for second in 1...9 {
+            #expect(detector.take(frame(72.35, true), at: start + Double(second)) == nil)
+        }
+        // It goes quiet and then speaks again: stepped on again, at the same weight.
+        let again = start + 9 + ScaleWeighInDetector.newWeighInPause
+        #expect(detector.take(frame(72.35, true), at: again)?.weightKg == 72.35)
+        // Which, like any weigh-in, is reported once.
+        #expect(detector.take(frame(72.35, true), at: again + 1) == nil)
+        #expect(detector.take(frame(72.35, true), at: again + 30) == nil)
+    }
+
+    @Test func afterBeingTakenBackAChangeOfLoadStartsANewWeighInWithoutAPause() {
+        var detector = ScaleWeighInDetector()
+        #expect(detector.take(frame(72.35, true), at: start) != nil)
+        detector.withdrawLastReading()
+        #expect(detector.take(frame(72.35, true), at: start + 1) == nil)
+        #expect(detector.take(frame(72.3, false), at: start + 2) == nil, "settling near the same weight is not a new weigh-in yet")
+        #expect(detector.take(frame(72.35, true), at: start + 3) == nil)
+        // Stepping off and on: the weight on the scale changes, then settles again.
+        #expect(detector.take(frame(28.6, false), at: start + 4) == nil)
+        #expect(detector.take(frame(72.4, true), at: start + 6)?.weightKg == 72.4)
+    }
+
+    @Test func withoutBeingTakenBackAPauseChangesNothing() {
+        var detector = ScaleWeighInDetector()
+        #expect(detector.take(frame(72.35, true), at: start) != nil)
+        // Quiet for half a minute, then the same weight: still inside the window.
+        #expect(detector.take(frame(72.35, true), at: start + 30) == nil)
+        // Taking back when nothing was reported is harmless.
+        var fresh = ScaleWeighInDetector()
+        fresh.withdrawLastReading()
+        #expect(fresh.take(frame(72.35, true), at: start)?.weightKg == 72.35)
+        #expect(fresh.take(frame(72.35, true), at: start + 20) == nil)
+    }
+
+    // MARK: - The scale's own clock
+
+    @Test func aStampNearThePhonesClockSaysNow() {
+        #expect(ScaleClock.saysNow(start, at: start))
+        #expect(ScaleClock.saysNow(start - 9 * 60, at: start), "a clock running a little slow")
+        #expect(ScaleClock.saysNow(start + 9 * 60, at: start), "or a little fast")
+        #expect(!ScaleClock.saysNow(start - 11 * 60, at: start))
+        #expect(!ScaleClock.saysNow(start + 11 * 60, at: start))
+        #expect(!ScaleClock.saysNow(start - day, at: start), "yesterday's weigh-in, or a clock that was never set")
+    }
+
     // MARK: - What to do with a reading
 
     private func decide(_ weightKg: Double, _ entries: [(Date, Double)], profile: Double? = nil) -> ScaleLogDecision {

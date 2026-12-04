@@ -53,17 +53,29 @@ struct BluetoothScaleTests {
 
     @Test func aMirroredScaleWeighInIsNotImportedAgain() {
         let logged = WeightEntry(date: morning, weightKg: 72.35, source: WeightEntry.bluetoothScaleSource)
-        // The scale's app rounds its own way and may stamp the time it synced, hours later.
-        for (weightKg, hoursLater) in [(72.3, 0.0), (72.4, 0.0), (72.35, 6.0), (72.48, 9.0), (72.22, 3.0)] {
-            let sample = WeightHealthSample(weightKg: weightKg, date: morning + hoursLater * 3600, fudaiID: nil)
-            #expect(candidates([sample], existing: [logged]).isEmpty, "\(weightKg) kg, \(hoursLater) h later")
+        // The scale's app rounds its own way, and the time on its copy is its own:
+        // the scale's clock, or the moment the app synced.
+        for (weightKg, minutesLater) in [(72.3, 0.0), (72.4, 1.0), (72.35, -8.0), (72.49, 150.0), (72.22, -170.0), (72.3, 180.0)] {
+            let sample = WeightHealthSample(weightKg: weightKg, date: morning + minutesLater * 60, fudaiID: nil)
+            #expect(candidates([sample], existing: [logged]).isEmpty, "\(weightKg) kg, \(minutesLater) min later")
         }
+    }
+
+    @Test func aMirrorOnTheOtherSideOfMidnightIsStillTheSameWeighIn() throws {
+        let lateEvening = try #require(calendar.date(from: DateComponents(year: 2026, month: 12, day: 5, hour: 23, minute: 56)))
+        let logged = WeightEntry(date: lateEvening, weightKg: 72.35, source: WeightEntry.bluetoothScaleSource)
+        let mirror = WeightHealthSample(weightKg: 72.3, date: lateEvening + 9 * 60, fudaiID: nil)
+        #expect(!calendar.isDate(mirror.date, inSameDayAs: logged.date))
+        #expect(candidates([mirror], existing: [logged]).isEmpty)
     }
 
     @Test func otherReadingsStillComeIn() {
         let logged = WeightEntry(date: morning, weightKg: 72.35, source: WeightEntry.bluetoothScaleSource)
         // Further away than a rounding difference: a real second weigh-in that day.
         #expect(candidates([WeightHealthSample(weightKg: 72.9, date: morning + 3600, fudaiID: nil)], existing: [logged]).count == 1)
+        // The same weight that evening, or just outside the window, is another weigh-in too.
+        #expect(candidates([WeightHealthSample(weightKg: 72.3, date: morning + 13 * 3600, fudaiID: nil)], existing: [logged]).count == 1)
+        #expect(candidates([WeightHealthSample(weightKg: 72.3, date: morning + ScaleEcho.window + 60, fudaiID: nil)], existing: [logged]).count == 1)
         // The next day.
         #expect(candidates([WeightHealthSample(weightKg: 72.3, date: morning + 86_400, fudaiID: nil)], existing: [logged]).count == 1)
         // A weigh-in typed in by hand keeps the exact-value rule it always had.
@@ -93,6 +105,7 @@ struct BluetoothScaleTests {
             ])
             #expect(store.isEchoOfScaleWeighIn(weightKg: 72.3, date: morning + 7200))
             #expect(!store.isEchoOfScaleWeighIn(weightKg: 72.9, date: morning + 7200))
+            #expect(!store.isEchoOfScaleWeighIn(weightKg: 72.3, date: morning + 5 * 3600), "hours later is another weigh-in")
             #expect(!store.isEchoOfScaleWeighIn(weightKg: 73.05, date: morning - 86_400 + 60), "the entry that day was typed in")
             // The source is part of what gets saved.
             let reloaded = WeightStore(observesExternalChanges: false, defaults: defaults, corruptBackupDirectory: backups)
@@ -103,6 +116,12 @@ struct BluetoothScaleTests {
     // MARK: - A weigh-in
 
     private func withStore(_ entries: [WeightEntry], _ body: (BluetoothScaleManager, WeightStore) throws -> Void) throws {
+        try withStore(entries) { manager, store, _ in try body(manager, store) }
+    }
+
+    /// Also hands over the defaults the manager saves to, for tests that look at
+    /// what was saved or stand in for a restore.
+    private func withStore(_ entries: [WeightEntry], _ body: (BluetoothScaleManager, WeightStore, UserDefaults) throws -> Void) throws {
         try withDefaults { defaults in
             let backups = FileManager.default.temporaryDirectory.appendingPathComponent("BluetoothScaleTests-\(UUID().uuidString)", isDirectory: true)
             defer { try? FileManager.default.removeItem(at: backups) }
@@ -110,7 +129,7 @@ struct BluetoothScaleTests {
             store.replaceAllEntries(entries)
             let manager = BluetoothScaleManager(defaults: defaults)
             manager.attach(weightStore: store)
-            try body(manager, store)
+            try body(manager, store, defaults)
         }
     }
 
@@ -144,8 +163,218 @@ struct BluetoothScaleTests {
             #expect(store.entries.count == 1)
             #expect(store.entries.first?.weightKg == 72.9, "the entry that was already there is untouched")
             #expect(manager.notice == nil)
-            // Undo remembers the deletion, so the scale app's copy of it in Health stays out too.
+            // Undo remembers the deletion, so the scale app's copy of it in Health stays
+            // out too, rounded the way that app rounds it.
             #expect(store.isDeletedHealthSample(WeightHealthSample(weightKg: 72.35, date: now + 3600, fudaiID: nil)))
+            #expect(store.isDeletedHealthSample(WeightHealthSample(weightKg: 72.3, date: now + 90, fudaiID: nil)))
+            #expect(store.isDeletedHealthSample(WeightHealthSample(weightKg: 72.4, date: now - 300, fudaiID: nil)))
+            #expect(!store.isDeletedHealthSample(WeightHealthSample(weightKg: 72.3, date: now + 6 * 3600, fudaiID: nil)), "hours later is another weigh-in")
+            #expect(!store.isDeletedHealthSample(WeightHealthSample(weightKg: 72.9, date: now + 90, fudaiID: nil)))
+            let candidates = WeightStore.healthImportCandidates(
+                [WeightHealthSample(weightKg: 72.3, date: now + 90, fudaiID: nil)],
+                existing: store.entries, tombstones: store.deletionTombstones, restoringOwnHistory: false
+            )
+            #expect(candidates.isEmpty, "the import does not bring the undone weigh-in back")
+        }
+    }
+
+    @Test func deletingAWeighInTypedByHandKeepsTheExactRule() {
+        let typed = WeightDeletionTombstone(entryID: UUID(), date: morning, weightKg: 72.35)
+        #expect(typed.matches(WeightHealthSample(weightKg: 72.35, date: morning + 3600, fudaiID: nil), calendar: calendar))
+        #expect(!typed.matches(WeightHealthSample(weightKg: 72.3, date: morning + 90, fudaiID: nil), calendar: calendar))
+        // One saved before sources existed decodes, and behaves the same.
+        let json = #"{"entryID":"\#(UUID().uuidString)","date":\#(morning.timeIntervalSinceReferenceDate),"weightKg":72.35}"#
+        let old = try? JSONDecoder().decode(WeightDeletionTombstone.self, from: Data(json.utf8))
+        #expect(old?.source == nil)
+        #expect(old?.matches(WeightHealthSample(weightKg: 72.3, date: morning + 90, fudaiID: nil), calendar: calendar) == false)
+        // A scale weigh-in's deletion never swallows one of Fud AI's own samples by nearness.
+        let scale = WeightDeletionTombstone(entryID: UUID(), date: morning, weightKg: 72.35, source: WeightEntry.bluetoothScaleSource)
+        #expect(scale.matches(WeightHealthSample(weightKg: 72.3, date: morning + 90, fudaiID: nil), calendar: calendar))
+        #expect(!scale.matches(WeightHealthSample(weightKg: 72.3, date: morning + 90, fudaiID: UUID()), calendar: calendar))
+    }
+
+    @Test func afterUndoWeighingAgainCountsEvenAtTheSameWeight() throws {
+        let now = Date.now
+        try withStore([WeightEntry(date: now - 86_400, weightKg: 72.9)]) { manager, store in
+            manager.receive(frame(72.35, stable: true), at: now)
+            #expect(store.entries.count == 2)
+            manager.undoLoggedReading()
+            #expect(store.entries.count == 1)
+
+            // The scale goes on repeating the value that was just undone.
+            for second in 1...6 {
+                manager.receive(frame(72.35, stable: true), at: now + Double(second))
+            }
+            #expect(store.entries.count == 1, "the scale repeating itself does not overrule Undo")
+            #expect(manager.notice == nil)
+
+            // Stepping off and on again: the load changes, then settles where it was.
+            manager.receive(frame(31.4, stable: false), at: now + 9)
+            manager.receive(frame(72.35, stable: true), at: now + 12)
+            #expect(store.entries.count == 2)
+            #expect(store.entries.contains { $0.source == WeightEntry.bluetoothScaleSource && $0.weightKg == 72.35 })
+        }
+    }
+
+    @Test func aQuestionDoesNotOutliveTheScaleOrTheSwitchItCameFrom() throws {
+        let now = Date.now
+        try withStore([WeightEntry(date: now - 86_400, weightKg: 72.9)]) { manager, store in
+            let scale = BluetoothScaleManager.Candidate(id: UUID(), name: "AAA002", family: .icomonBroadcast, weightKg: nil, signal: -60)
+            manager.setEnabled(true)
+            manager.pair(scale)
+            manager.receive(frame(58.2, stable: true), at: now)
+            #expect(manager.notice == .needsConfirmation(weightKg: 58.2))
+
+            manager.forgetScale()
+            #expect(manager.notice == nil)
+            manager.confirmPendingReading()
+            #expect(store.entries.count == 1, "nothing is logged for a scale that was forgotten")
+
+            manager.pair(scale)
+            manager.receive(frame(95.4, stable: true), at: now + 1)
+            #expect(manager.notice == .needsConfirmation(weightKg: 95.4))
+            manager.setEnabled(false)
+            #expect(manager.notice == nil)
+
+            manager.setEnabled(true)
+            manager.receive(frame(44.1, stable: true), at: now + 2)
+            #expect(manager.notice == .needsConfirmation(weightKg: 44.1))
+            manager.pair(.init(id: UUID(), name: "Another", family: .okok, weightKg: 72.3, signal: -70))
+            #expect(manager.notice == nil, "choosing another scale ends the first one's question")
+            #expect(store.entries.count == 1)
+
+            // A weigh-in that was already logged keeps its Undo.
+            manager.receive(frame(72.6, stable: true), at: now + 3)
+            let logged = try #require(store.entries.first { $0.source == WeightEntry.bluetoothScaleSource })
+            manager.forgetScale()
+            #expect(manager.notice == .logged(entryID: logged.id, weightKg: 72.6))
+            manager.undoLoggedReading()
+            #expect(store.entries.count == 1)
+        }
+    }
+
+    // MARK: - Scales that keep the time
+
+    private func stamped(_ weightKg: Double, _ stampedAt: Date) -> ScaleFrame {
+        ScaleFrame(family: .bluetoothStandard, weightKg: weightKg, isStable: true, stampedAt: stampedAt)
+    }
+
+    private let standardScale = BluetoothScaleManager.Candidate(id: UUID(), name: "Scale", family: .bluetoothStandard, weightKg: nil, signal: -55)
+
+    @Test func weighInsTheScaleStoredEarlierAreNotLoggedAsNow() throws {
+        let now = Date.now
+        try withStore([WeightEntry(date: now - 4 * 86_400, weightKg: 72.9)]) { manager, store, defaults in
+            manager.setEnabled(true)
+            manager.pair(standardScale)
+            // On connecting, the scale hands over three days it stored, then today's.
+            manager.receive(stamped(72.6, now - 3 * 86_400), at: now)
+            manager.receive(stamped(72.1, now - 2 * 86_400), at: now + 0.1)
+            manager.receive(stamped(71.6, now - 86_400), at: now + 0.2)
+            #expect(store.entries.count == 1)
+            #expect(manager.liveWeightKg == nil, "a stored weigh-in is not what the scale shows now")
+            #expect(manager.pairedScale?.clockAgrees == nil)
+
+            manager.receive(stamped(71.9, now - 4), at: now + 0.3)
+            #expect(store.entries.filter { $0.source == WeightEntry.bluetoothScaleSource }.map(\.weightKg) == [71.9])
+            #expect(manager.liveWeightKg == 71.9)
+            #expect(manager.pairedScale?.clockAgrees == true, "its clock agrees with the phone's")
+            #expect(BluetoothScaleManager(defaults: defaults).pairedScale?.clockAgrees == true, "and that is remembered")
+
+            // Nothing is left waiting to be logged later.
+            manager.stampedReadingPatienceEnded(at: now + 9)
+            #expect(store.entries.count == 2)
+        }
+    }
+
+    @Test func aStoredWeighInFromAScaleWhoseClockIsRightIsAskedAbout() throws {
+        let now = Date.now
+        try withStore([WeightEntry(date: now - 4 * 86_400, weightKg: 72.9)]) { manager, store in
+            manager.setEnabled(true)
+            manager.pair(standardScale)
+            manager.receive(stamped(72.0, now - 5), at: now)
+            #expect(store.entries.count == 2)
+            #expect(manager.pairedScale?.clockAgrees == true)
+            manager.dismissNotice()
+
+            // Two days on the scale hands over yesterday's weigh-in and no new one.
+            let later = now + 2 * 86_400
+            manager.receive(stamped(71.4, later - 86_400), at: later)
+            #expect(manager.notice == nil)
+            manager.stampedReadingPatienceEnded(at: later + 8)
+            #expect(manager.notice == .needsConfirmation(weightKg: 71.4))
+            #expect(store.entries.count == 2, "asked about, not logged")
+            manager.dismissNotice()
+            #expect(manager.pairedScale?.clockAgrees == true, "ignoring it changes nothing")
+
+            // Unless the user says it is today's: then the scale's clock was reset (a
+            // battery change), and it is no longer gone by.
+            manager.receive(stamped(71.4, later - 86_400), at: later + 60)
+            manager.stampedReadingPatienceEnded(at: later + 68)
+            manager.confirmPendingReading()
+            #expect(store.entries.count == 3)
+            #expect(manager.pairedScale?.clockAgrees == false)
+            manager.dismissNotice()
+
+            manager.receive(stamped(71.1, later - 86_400 + 300), at: later + 300)
+            manager.stampedReadingPatienceEnded(at: later + 308)
+            #expect(store.entries.count == 4, "from then on its weigh-ins are taken as happening now")
+            #expect(store.entries.contains { $0.weightKg == 71.1 && abs($0.date.timeIntervalSince(later + 308)) < 0.001 })
+        }
+    }
+
+    @Test func aScaleWhoseClockWasNeverSetIsTakenAtItsWord() throws {
+        let now = Date.now
+        let neverSet = Date(timeIntervalSince1970: 946_684_800)   // 1 January 2000
+        try withStore([WeightEntry(date: now - 86_400, weightKg: 72.9)]) { manager, store in
+            manager.setEnabled(true)
+            manager.pair(standardScale)
+            manager.receive(stamped(72.4, neverSet + 500), at: now)
+            #expect(store.entries.count == 1, "it waits for the scale to send a newer one")
+            // Of several, only the one stamped last can be the weigh-in happening now.
+            manager.receive(stamped(72.1, neverSet + 900), at: now + 0.1)
+            manager.receive(stamped(73.3, neverSet + 100), at: now + 0.2)
+            #expect(store.entries.count == 1)
+
+            manager.stampedReadingPatienceEnded(at: now + 8)
+            #expect(store.entries.filter { $0.source == WeightEntry.bluetoothScaleSource }.map(\.weightKg) == [72.1])
+            #expect(manager.pairedScale?.clockAgrees == nil)
+            manager.stampedReadingPatienceEnded(at: now + 20)
+            #expect(store.entries.count == 2)
+        }
+    }
+
+    @Test func leavingTheAppDecidesAWaitingWeighInThereAndThen() throws {
+        let now = Date.now
+        try withStore([WeightEntry(date: now - 86_400, weightKg: 72.9)]) { manager, store in
+            manager.setSceneActive(true)
+            manager.receive(stamped(72.4, Date(timeIntervalSince1970: 946_684_800)), at: now)
+            #expect(store.entries.count == 1)
+            manager.setSceneActive(false)
+            #expect(store.entries.count == 2)
+        }
+    }
+
+    @Test func aRestoredBackupIsPickedUpWithoutARelaunch() throws {
+        let now = Date.now
+        try withStore([WeightEntry(date: now - 86_400, weightKg: 72.9)]) { manager, store, defaults in
+            manager.setEnabled(true)
+            manager.pair(standardScale)
+            manager.receive(frame(58.2, stable: true), at: now)
+            #expect(manager.notice == .needsConfirmation(weightKg: 58.2))
+
+            // A restore rewrites the saved switch underneath the manager.
+            defaults.set(false, forKey: BluetoothScaleManager.enabledKey)
+            manager.reloadFromDefaults()
+            #expect(!manager.isEnabled)
+            #expect(manager.notice == nil)
+            #expect(manager.pairedScale?.id == standardScale.id, "the chosen scale is not part of a backup")
+
+            defaults.set(true, forKey: BluetoothScaleManager.enabledKey)
+            manager.reloadFromDefaults()
+            #expect(manager.isEnabled)
+            manager.reloadFromDefaults()
+            #expect(manager.isEnabled)
+            #expect(store.entries.count == 1)
         }
     }
 

@@ -7,9 +7,9 @@ import UIKit
 /// logs it.
 ///
 /// It only ever listens. Scales that broadcast are read from their advertisements;
-/// the others are connected to and their notifications subscribed to. Nothing is
-/// written to a scale, so its settings, the weigh-ins it stores and its own app
-/// keep working as before.
+/// the others are connected to and their notifications subscribed to. No command
+/// is ever sent to a scale, so its settings stay as they are, and a connected
+/// scale is let go within seconds so its own app can reach it.
 @MainActor
 @Observable
 final class BluetoothScaleManager: NSObject {
@@ -22,6 +22,11 @@ final class BluetoothScaleManager: NSObject {
         let id: UUID
         var name: String
         var family: ScaleFamily
+        /// True once this scale's time stamps have agreed with the phone's clock,
+        /// which is what lets a weigh-in it stored earlier be told from the one
+        /// being taken now (see `ScaleClock`). Nil for a scale that sends no time
+        /// stamp, or whose clock has never agreed.
+        var clockAgrees: Bool? = nil
     }
 
     /// A scale heard during a search.
@@ -68,6 +73,16 @@ final class BluetoothScaleManager: NSObject {
     static let disconnectAfterReading: TimeInterval = 5
     static let reconnectCooldown: TimeInterval = 60
     static let connectionTimeout: TimeInterval = 12
+    /// A connection that has brought no weight for this long is given up, with the
+    /// same wait before the next one. A scale that waits to be asked for its
+    /// weight, or speaks a format that is not read yet, is not kept from its own app.
+    static let silentLinkDeadline: TimeInterval = 30
+    /// However a connection ended, the next one waits at least this long, so a
+    /// scale that drops the link straight away is not connected to over and over.
+    static let retryPause: TimeInterval = 10
+    /// How long a weigh-in whose time stamp does not say "now" waits for the scale
+    /// to follow it with a newer one (see `ScaleClock`).
+    static let stampedReadingPatience: TimeInterval = 8
 
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private weak var weightStore: WeightStore?
@@ -75,7 +90,9 @@ final class BluetoothScaleManager: NSObject {
     @ObservationIgnored private var isSceneActive = false
     @ObservationIgnored private var isScanning = false
     @ObservationIgnored private var link: CBPeripheral?
-    @ObservationIgnored private var linkOpenedAt: Date?
+    /// When the connection last brought a weight (or was opened).
+    @ObservationIgnored private var linkHeardAt = Date.distantPast
+    @ObservationIgnored private var linkWatch: Task<Void, Never>?
     @ObservationIgnored private var reconnectAllowedAt = Date.distantPast
     @ObservationIgnored private var notifications = ScaleDecoder.Notifications()
     @ObservationIgnored private var detector = ScaleWeighInDetector()
@@ -84,8 +101,15 @@ final class BluetoothScaleManager: NSObject {
     /// details a user can copy when the scale connects but no weight is read.
     @ObservationIgnored private var linkNotes = LinkNotes()
     @ObservationIgnored private var noticeExpiry: Task<Void, Never>?
+    /// True while the question on screen is about a weigh-in the scale's clock
+    /// called an old one.
+    @ObservationIgnored private var questionIsAboutStoredWeighIn = false
     @ObservationIgnored private var liveWeightExpiry: Task<Void, Never>?
     @ObservationIgnored private var profileWeightBeforeLog: Double?
+    /// A weigh-in whose time stamp did not say "now", waiting to see whether the
+    /// scale follows it with a newer one.
+    @ObservationIgnored private var held: (frame: ScaleFrame, stampedAt: Date)?
+    @ObservationIgnored private var heldPatience: Task<Void, Never>?
 
     /// What one device sent during a search, kept for the candidate list and for
     /// the details a user can copy when their scale is not recognised.
@@ -145,8 +169,12 @@ final class BluetoothScaleManager: NSObject {
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         isEnabled = defaults.bool(forKey: Self.enabledKey)
-        pairedScale = defaults.data(forKey: Self.pairedScaleKey).flatMap { try? JSONDecoder().decode(PairedScale.self, from: $0) }
+        pairedScale = Self.savedScale(in: defaults)
         super.init()
+    }
+
+    private static func savedScale(in defaults: UserDefaults) -> PairedScale? {
+        defaults.data(forKey: pairedScaleKey).flatMap { try? JSONDecoder().decode(PairedScale.self, from: $0) }
     }
 
     // MARK: - Wiring
@@ -163,6 +191,9 @@ final class BluetoothScaleManager: NSObject {
         isSceneActive = active
         if !active {
             endSearch()
+            // A weigh-in still waiting for a newer one is decided now, not whenever
+            // the app is next in front.
+            stampedReadingPatienceEnded()
             liveWeightKg = nil
         }
         refresh()
@@ -172,13 +203,34 @@ final class BluetoothScaleManager: NSObject {
 
     func setEnabled(_ enabled: Bool) {
         guard isEnabled != enabled else { return }
-        isEnabled = enabled
         defaults.set(enabled, forKey: Self.enabledKey)
+        enabledChanged(to: enabled)
+    }
+
+    private func enabledChanged(to enabled: Bool) {
+        isEnabled = enabled
         if !enabled {
             endSearch()
             liveWeightKg = nil
+            dropUnansweredReadings()
         }
         refresh()
+    }
+
+    /// A restored backup rewrites the saved switch underneath this object. (The
+    /// chosen scale is never part of a backup, but it is read again all the same.)
+    func reloadFromDefaults() {
+        let scale = Self.savedScale(in: defaults)
+        if scale != pairedScale {
+            pairedScale = scale
+            chosenScaleChanged()
+        }
+        let enabled = defaults.bool(forKey: Self.enabledKey)
+        if enabled != isEnabled {
+            enabledChanged(to: enabled)
+        } else {
+            refresh()
+        }
     }
 
     func beginSearch() {
@@ -204,8 +256,7 @@ final class BluetoothScaleManager: NSObject {
 
     func pair(_ candidate: Candidate) {
         remember(PairedScale(id: candidate.id, name: candidate.name, family: candidate.family))
-        detector = ScaleWeighInDetector()
-        reconnectAllowedAt = .distantPast
+        chosenScaleChanged()
         endSearch()
         refresh()
     }
@@ -213,7 +264,7 @@ final class BluetoothScaleManager: NSObject {
     func forgetScale() {
         pairedScale = nil
         defaults.removeObject(forKey: Self.pairedScaleKey)
-        liveWeightKg = nil
+        chosenScaleChanged()
         refresh()
     }
 
@@ -224,9 +275,30 @@ final class BluetoothScaleManager: NSObject {
         isSearching = false
         candidates = []
         heard = [:]
-        liveWeightKg = nil
+        chosenScaleChanged()
         clearNotice()
         refresh()
+    }
+
+    /// Whatever was being worked out about the previous scale ends with it.
+    private func chosenScaleChanged() {
+        detector = ScaleWeighInDetector()
+        liveWeightKg = nil
+        dropUnansweredReadings()
+        if let link {
+            giveUp(on: link, "another scale was chosen, or none")
+        }
+        reconnectAllowedAt = .distantPast
+    }
+
+    /// A question about a reading, and a reading still waiting to be judged, belong
+    /// to the scale and the switch they came from, and end with them. A weigh-in
+    /// that was already logged keeps its Undo.
+    private func dropUnansweredReadings() {
+        if case .needsConfirmation = notice { clearNotice() }
+        heldPatience?.cancel()
+        heldPatience = nil
+        held = nil
     }
 
     // MARK: - Notices
@@ -234,7 +306,11 @@ final class BluetoothScaleManager: NSObject {
     /// Logs the reading the user was asked about.
     func confirmPendingReading() {
         guard case .needsConfirmation(let weightKg) = notice else { return }
+        let wasCalledOld = questionIsAboutStoredWeighIn
         clearNotice()
+        // The user says a weigh-in the scale's clock called an old one is today's,
+        // so that clock is no longer one to go by.
+        if wasCalledOld { setClockAgrees(false) }
         log(weightKg)
     }
 
@@ -245,6 +321,8 @@ final class BluetoothScaleManager: NSObject {
     func undoLoggedReading() {
         guard case .logged(let entryID, let weightKg) = notice else { return }
         clearNotice()
+        // Stepping on again has to count, even at the same weight.
+        detector.withdrawLastReading()
         guard let store = weightStore, let entry = store.entries.first(where: { $0.id == entryID }) else { return }
         store.deleteEntry(entry)
         // The store leaves the profile alone when its last reading is deleted.
@@ -259,15 +337,17 @@ final class BluetoothScaleManager: NSObject {
         noticeExpiry?.cancel()
         noticeExpiry = nil
         notice = nil
+        questionIsAboutStoredWeighIn = false
     }
 
-    private func show(_ newNotice: Notice, for duration: TimeInterval) {
+    private func show(_ newNotice: Notice, for duration: TimeInterval, aboutStoredWeighIn: Bool = false) {
         noticeExpiry?.cancel()
         notice = newNotice
+        questionIsAboutStoredWeighIn = aboutStoredWeighIn
         noticeExpiry = Task { [weak self] in
             try? await Task.sleep(for: .seconds(duration))
             guard !Task.isCancelled, let self, self.notice == newNotice else { return }
-            self.notice = nil
+            self.clearNotice()
         }
     }
 
@@ -276,6 +356,49 @@ final class BluetoothScaleManager: NSObject {
     /// The chosen scale reported a weight. Everything the Bluetooth callbacks hear
     /// from it ends up here; it is not private so tests can stand in for a scale.
     func receive(_ frame: ScaleFrame, at now: Date = .now) {
+        guard let stampedAt = frame.stampedAt else {
+            take(frame, at: now)
+            return
+        }
+        if ScaleClock.saysNow(stampedAt, at: now) {
+            // The weigh-in happening now, so anything still held was stored earlier.
+            setClockAgrees(true)
+            heldPatience?.cancel()
+            heldPatience = nil
+            held = nil
+            take(frame, at: now)
+        } else if held.map({ stampedAt >= $0.stampedAt }) ?? true {
+            // Of several weigh-ins only the one stamped last can be the one happening
+            // now, and only if the scale does not follow it with a newer one.
+            held = (frame, stampedAt)
+            heldPatience?.cancel()
+            heldPatience = Task { [weak self] in
+                try? await Task.sleep(for: .seconds(Self.stampedReadingPatience))
+                guard !Task.isCancelled else { return }
+                self?.stampedReadingPatienceEnded()
+            }
+        }
+    }
+
+    /// The scale sent nothing newer than the weigh-in that was held. Not private so
+    /// tests can end the wait.
+    func stampedReadingPatienceEnded(at now: Date = .now) {
+        heldPatience?.cancel()
+        heldPatience = nil
+        guard let waiting = held else { return }
+        held = nil
+        if pairedScale?.clockAgrees == true {
+            // This scale's clock has agreed with the phone's before, so the weigh-in
+            // was stored earlier, unless the clock has been reset since (a battery
+            // change). Only the user can tell which.
+            askAboutStored(waiting.frame, at: now)
+        } else {
+            // A clock that has never agreed says nothing: taken as happening now.
+            take(waiting.frame, at: now)
+        }
+    }
+
+    private func take(_ frame: ScaleFrame, at now: Date) {
         liveWeightKg = frame.weightKg
         liveWeightExpiry?.cancel()
         liveWeightExpiry = Task { [weak self] in
@@ -288,31 +411,51 @@ final class BluetoothScaleManager: NSObject {
     }
 
     private func finished(_ reading: ScaleWeighInDetector.Reading, at now: Date) {
-        if link != nil {
+        if let peripheral = link {
             reconnectAllowedAt = now.addingTimeInterval(Self.reconnectCooldown)
-            let peripheral = link
             Task { [weak self] in
                 try? await Task.sleep(for: .seconds(Self.disconnectAfterReading))
-                guard let self, let peripheral, self.link === peripheral else { return }
-                self.central?.cancelPeripheralConnection(peripheral)
+                guard let self, self.link === peripheral else { return }
+                self.giveUp(on: peripheral, "let go after the weigh-in")
             }
         }
-        guard let store = weightStore else { return }
-        let weightKg = (reading.weightKg * 100).rounded() / 100
-        let decision = ScaleLogDecision.decide(
-            readingKg: weightKg,
-            at: now,
-            entries: store.entries.map { (date: $0.date, kg: $0.weightKg) },
-            profileKg: UserProfile.load()?.weightKg
-        )
-        switch decision {
-        case .alreadyLogged:
+        let weightKg = Self.toTenGrams(reading.weightKg)
+        switch decision(for: weightKg, at: now) {
+        case .none, .alreadyLogged:
             break
         case .log:
             log(weightKg, at: now)
         case .ask:
             show(.needsConfirmation(weightKg: weightKg), for: Self.confirmationNoticeDuration)
         }
+    }
+
+    private func askAboutStored(_ frame: ScaleFrame, at now: Date) {
+        let weightKg = Self.toTenGrams(frame.weightKg)
+        // A notice already on screen is about something more recent than this.
+        guard notice == nil, let decision = decision(for: weightKg, at: now), decision != .alreadyLogged else { return }
+        show(.needsConfirmation(weightKg: weightKg), for: Self.confirmationNoticeDuration, aboutStoredWeighIn: true)
+    }
+
+    /// Nil without a weight history to decide against.
+    private func decision(for weightKg: Double, at now: Date) -> ScaleLogDecision? {
+        guard let store = weightStore else { return nil }
+        return ScaleLogDecision.decide(
+            readingKg: weightKg,
+            at: now,
+            entries: store.entries.map { (date: $0.date, kg: $0.weightKg) },
+            profileKg: UserProfile.load()?.weightKg
+        )
+    }
+
+    nonisolated static func toTenGrams(_ weightKg: Double) -> Double {
+        (weightKg * 100).rounded() / 100
+    }
+
+    private func setClockAgrees(_ agrees: Bool) {
+        guard var scale = pairedScale, scale.clockAgrees != agrees else { return }
+        scale.clockAgrees = agrees
+        remember(scale)
     }
 
     private func log(_ weightKg: Double, at date: Date = .now) {
@@ -350,8 +493,7 @@ final class BluetoothScaleManager: NSObject {
             }
             isScanning = false
             if let link {
-                central.cancelPeripheralConnection(link)
-                self.link = nil
+                giveUp(on: link, "stopped listening")
             }
         }
     }
@@ -380,7 +522,9 @@ final class BluetoothScaleManager: NSObject {
             // a broadcast has been read, the scale is remembered as one, and is never
             // connected to.
             if paired.family != frame.family {
-                remember(PairedScale(id: paired.id, name: paired.name, family: frame.family))
+                var broadcasting = paired
+                broadcasting.family = frame.family
+                remember(broadcasting)
             }
             receive(frame)
         } else if connectable, paired.family.needsConnection, link == nil, Date.now >= reconnectAllowedAt {
@@ -435,24 +579,48 @@ final class BluetoothScaleManager: NSObject {
     private func open(_ peripheral: CBPeripheral) {
         guard let central else { return }
         link = peripheral
-        linkOpenedAt = .now
+        linkHeardAt = .now
         notifications = ScaleDecoder.Notifications()
         linkNotes = LinkNotes()
         linkNotes.add("connecting to \(peripheral.name ?? "-")")
         peripheral.delegate = self
         central.connect(peripheral, options: nil)
-        Task { [weak self] in
-            try? await Task.sleep(for: .seconds(Self.connectionTimeout))
-            guard let self, self.link === peripheral, peripheral.state != .connected else { return }
-            self.central?.cancelPeripheralConnection(peripheral)
-            self.linkClosed(peripheral, "gave up connecting after \(Int(Self.connectionTimeout)) s")
+        // One watch per connection: first that it opens at all, then that it goes
+        // on bringing weights. A weigh-in that finishes ends it sooner (`finished`).
+        linkWatch?.cancel()
+        linkWatch = Task { [weak self] in
+            var wait = Self.connectionTimeout
+            while true {
+                try? await Task.sleep(for: .seconds(wait))
+                guard !Task.isCancelled, let self, self.link === peripheral else { return }
+                guard peripheral.state == .connected else {
+                    self.giveUp(on: peripheral, "gave up connecting after \(Int(Self.connectionTimeout)) s")
+                    return
+                }
+                let quiet = Date.now.timeIntervalSince(self.linkHeardAt)
+                guard quiet < Self.silentLinkDeadline else {
+                    self.reconnectAllowedAt = Date.now.addingTimeInterval(Self.reconnectCooldown)
+                    self.giveUp(on: peripheral, "no weight for \(Int(Self.silentLinkDeadline)) s")
+                    return
+                }
+                wait = Self.silentLinkDeadline - quiet
+            }
         }
+    }
+
+    /// Lets go of the scale, whatever state the connection is in.
+    private func giveUp(on peripheral: CBPeripheral, _ reason: String) {
+        central?.cancelPeripheralConnection(peripheral)
+        linkClosed(peripheral, reason)
     }
 
     private func linkClosed(_ peripheral: CBPeripheral, _ reason: String) {
         guard link === peripheral else { return }
         linkNotes.add(reason)
         link = nil
+        linkWatch?.cancel()
+        linkWatch = nil
+        reconnectAllowedAt = max(reconnectAllowedAt, Date.now.addingTimeInterval(Self.retryPause))
     }
 
     // MARK: - Details for an unrecognised scale
@@ -464,7 +632,8 @@ final class BluetoothScaleManager: NSObject {
         let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "?"
         var chosen: [String] = []
         if let scale = pairedScale {
-            chosen.append("Chosen scale: name=\(scale.name.isEmpty ? "-" : scale.name) format=\(scale.family.rawValue)")
+            let clock = scale.clockAgrees.map { $0 ? "agrees" : "differs" } ?? "-"
+            chosen.append("Chosen scale: name=\(scale.name.isEmpty ? "-" : scale.name) format=\(scale.family.rawValue) clock=\(clock)")
             chosen += linkNotes.lines
         }
         return Self.searchDetails(
@@ -539,7 +708,9 @@ extension BluetoothScaleManager: CBCentralManagerDelegate {
     nonisolated func centralManagerDidUpdateState(_ central: CBCentralManager) {
         MainActor.assumeIsolated {
             isScanning = false
-            if central.state != .poweredOn { link = nil }
+            if central.state != .poweredOn, let link {
+                linkClosed(link, "Bluetooth is no longer on")
+            }
             refresh()
         }
     }
@@ -564,6 +735,7 @@ extension BluetoothScaleManager: CBCentralManagerDelegate {
         MainActor.assumeIsolated {
             guard link === peripheral else { return }
             linkNotes.add("connected")
+            linkHeardAt = .now
             // Every service is looked at, so the copied details show what the scale
             // offers; only the characteristics that are read get subscribed to.
             peripheral.discoverServices(nil)
@@ -624,6 +796,7 @@ extension BluetoothScaleManager: CBPeripheralDelegate {
             guard link === peripheral else { return }
             linkNotes.add("\(uuid) \(Self.hex(value))")
             guard let frame = notifications.decode(value, characteristic: uuid) else { return }
+            linkHeardAt = .now
             receive(frame)
         }
     }

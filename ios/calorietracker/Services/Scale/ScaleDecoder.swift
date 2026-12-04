@@ -9,6 +9,11 @@ nonisolated struct ScaleFrame: Equatable, Sendable {
     /// `false` while it is still settling, `nil` when the format carries no such
     /// flag (the caller then waits for the value to stop changing).
     let isStable: Bool?
+    /// When the scale says the weigh-in was taken, for the formats that carry the
+    /// scale's own time stamp. The scale's clock has no time zone and may never
+    /// have been set, so this is only compared with the phone's clock, never used
+    /// as the date of an entry (see `ScaleClock`).
+    var stampedAt: Date? = nil
 }
 
 /// The scale families Fud AI can read. Each case is one wire format, not one
@@ -270,11 +275,12 @@ nonisolated enum ScaleDecoder {
         private var qnDivisor: Double = 100
 
         /// The weight in one notification from `characteristic` (short UUID, uppercased).
-        mutating func decode(_ data: Data, characteristic: String) -> ScaleFrame? {
+        /// `calendar` is the one a scale's time stamp is read in.
+        mutating func decode(_ data: Data, characteristic: String, calendar: Calendar = .current) -> ScaleFrame? {
             let d = [UInt8](data)
             switch characteristic {
-            case "2A9D": return ScaleDecoder.standardWeight(d)
-            case "2A9C": return ScaleDecoder.standardBodyComposition(d)
+            case "2A9D": return ScaleDecoder.standardWeight(d, calendar: calendar)
+            case "2A9C": return ScaleDecoder.standardBodyComposition(d, calendar: calendar)
             case "FFB2", "FFB3": return ScaleDecoder.icomonConnected(d)
             case "FFE1", "FFF1":
                 if d.count > 10, d[0] == 0x12 { qnDivisor = d[10] == 0x01 ? 100 : 10 }
@@ -284,29 +290,45 @@ nonisolated enum ScaleDecoder {
         }
     }
 
-    /// Bluetooth Weight Measurement: flags, then the weight in 0.005 kg or 0.01 lb.
-    /// The scale indicates it once the measurement is finished.
-    fileprivate static func standardWeight(_ d: [UInt8]) -> ScaleFrame? {
+    /// Bluetooth Weight Measurement: flags, then the weight in 0.005 kg or 0.01 lb,
+    /// then the scale's time stamp when flag bit 1 says there is one. The scale
+    /// indicates it once the measurement is finished.
+    fileprivate static func standardWeight(_ d: [UInt8], calendar: Calendar) -> ScaleFrame? {
         guard d.count >= 3 else { return nil }
         let raw = Double(le16(d, 1))
         let kg = d[0] & 0x01 != 0 ? raw * 0.01 / poundsPerKilogram : raw * 0.005
-        return frame(.bluetoothStandard, kg, true)
+        let stampedAt = d[0] & 0x02 != 0 ? dateTime(d, 3, calendar: calendar) : nil
+        return frame(.bluetoothStandard, kg, true, stampedAt: stampedAt)
+    }
+
+    /// A Bluetooth Date Time: year (little-endian), month, day, hours, minutes,
+    /// seconds, on the scale's own clock. Nil when the scale says it does not know
+    /// the date (zeros), or sends one that cannot be a date.
+    private static func dateTime(_ d: [UInt8], _ at: Int, calendar: Calendar) -> Date? {
+        guard d.count >= at + 7 else { return nil }
+        let year = le16(d, at)
+        let month = Int(d[at + 2]), day = Int(d[at + 3])
+        let hour = Int(d[at + 4]), minute = Int(d[at + 5]), second = Int(d[at + 6])
+        guard (1582...9999).contains(year), (1...12).contains(month), (1...31).contains(day),
+              hour < 24, minute < 60, second < 60 else { return nil }
+        return calendar.date(from: DateComponents(year: year, month: month, day: day, hour: hour, minute: minute, second: second))
     }
 
     /// Bluetooth Body Composition Measurement: the weight is optional and sits after
     /// the fields whose flag bits come before it.
-    fileprivate static func standardBodyComposition(_ d: [UInt8]) -> ScaleFrame? {
+    fileprivate static func standardBodyComposition(_ d: [UInt8], calendar: Calendar) -> ScaleFrame? {
         guard d.count >= 4 else { return nil }
         let flags = le16(d, 0)
         guard flags & (1 << 10) != 0 else { return nil }   // no weight in this packet
         var offset = 4                                      // flags + body fat percentage
+        let stampedAt = flags & (1 << 1) != 0 ? dateTime(d, offset, calendar: calendar) : nil
         if flags & (1 << 1) != 0 { offset += 7 }            // time stamp
         if flags & (1 << 2) != 0 { offset += 1 }            // user id
         for bit in 3...9 where flags & (1 << bit) != 0 { offset += 2 }   // basal metabolism … impedance
         guard d.count >= offset + 2 else { return nil }
         let raw = Double(le16(d, offset))
         let kg = flags & 0x01 != 0 ? raw * 0.01 / poundsPerKilogram : raw * 0.005
-        return frame(.bluetoothStandard, kg, true)
+        return frame(.bluetoothStandard, kg, true, stampedAt: stampedAt)
     }
 
     /// Fitdays / iComon scales on service FFB0, which speak one of three framings.
@@ -364,15 +386,18 @@ nonisolated enum ScaleDecoder {
             stable = d[5] == 0x01
         }
         var kg = Double(raw) / divisor
-        if kg >= 250 { kg /= 10 }   // a 0.01 kg board that has not announced itself yet
+        // A board that announced 0.1 kg and then counts in 0.01 kg reads ten times
+        // too heavy, and no scale of this kind weighs 250 kg, so that reading is put
+        // right. A board that counts in 0.01 kg is taken at its word.
+        if divisor == 10, kg >= 250 { kg /= 10 }
         return frame(.qnConnected, kg, stable)
     }
 
     // MARK: - Helpers
 
-    private static func frame(_ family: ScaleFamily, _ kg: Double, _ stable: Bool?) -> ScaleFrame? {
+    private static func frame(_ family: ScaleFamily, _ kg: Double, _ stable: Bool?, stampedAt: Date? = nil) -> ScaleFrame? {
         guard kg.isFinite, plausibleKg.contains(kg) else { return nil }
-        return ScaleFrame(family: family, weightKg: (kg * 1000).rounded() / 1000, isStable: stable)
+        return ScaleFrame(family: family, weightKg: (kg * 1000).rounded() / 1000, isStable: stable, stampedAt: stampedAt)
     }
 
     private static func le16(_ d: [UInt8], _ at: Int) -> Int { Int(d[at]) | Int(d[at + 1]) << 8 }

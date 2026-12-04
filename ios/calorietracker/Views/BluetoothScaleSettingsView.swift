@@ -115,7 +115,7 @@ struct BluetoothScaleSettingsView: View {
             .tint(AppColors.calorie)
             .accessibilityIdentifier("bluetoothScale.enabled")
         } footer: {
-            Text("Works while Fud AI is open. Fud AI only listens to your scale. It never changes the scale's settings or affects its own app.", tableName: table)
+            Text("Works while Fud AI is open. Fud AI only listens to your scale and never changes its settings.", tableName: table)
         }
         .listRowBackground(AppColors.appCard)
     }

@@ -319,6 +319,52 @@ struct BluetoothScaleTests {
         #expect(!details.contains("4c00"))
     }
 
+    @Test func searchDetailsEndWithWhatTheChosenScaleSent() {
+        let details = BluetoothScaleManager.searchDetails(
+            heard: [],
+            header: "Fud AI test",
+            chosen: ["Chosen scale: name=MY_SCALE format=icomonConnected", "connected", "FFB2 0714"]
+        )
+        #expect(details.split(separator: "\n").map(String.init) == [
+            "Bluetooth scale details", "Fud AI test", "Devices heard: 0",
+            "Chosen scale: name=MY_SCALE format=icomonConnected", "connected", "FFB2 0714",
+        ])
+    }
+
+    @Test func aConnectionsRecordCountsRepeatsAndKeepsItsStartAndItsLatestFrames() {
+        var notes = BluetoothScaleManager.LinkNotes()
+        notes.add("connected")
+        notes.add("FFB2 0714a2")
+        notes.add("FFB2 0714a2")
+        notes.add("FFB2 0714a2")
+        notes.add("FFB3 0714a3")
+        notes.add("FFB2 0714a2")
+        #expect(notes.lines == ["connected", "FFB2 0714a2 x3", "FFB3 0714a3", "FFB2 0714a2"])
+
+        // A long weigh-in: the start explains the scale, the end holds the settled weight.
+        var long = BluetoothScaleManager.LinkNotes()
+        for index in 0..<500 { long.add("frame \(index)") }
+        let startLimit = BluetoothScaleManager.LinkNotes.startLimit
+        let latestLimit = BluetoothScaleManager.LinkNotes.latestLimit
+        #expect(long.lines.count == startLimit + 1 + latestLimit)
+        #expect(long.lines.first == "frame 0")
+        #expect(long.lines[startLimit - 1] == "frame \(startLimit - 1)")
+        #expect(long.lines[startLimit] == "(\(500 - startLimit - latestLimit) more)")
+        #expect(long.lines[startLimit + 1] == "frame \(500 - latestLimit)")
+        #expect(long.lines.last == "frame 499")
+        long.add("frame 499")
+        long.add("frame 499")
+        #expect(long.lines.last == "frame 499 x3", "the locked value a scale keeps repeating")
+        #expect(long.lines.count == startLimit + 1 + latestLimit)
+    }
+
+    @Test func characteristicPropertiesAreAbbreviated() {
+        #expect(BluetoothScaleManager.propertyLetters([.read, .notify]) == "rn")
+        #expect(BluetoothScaleManager.propertyLetters([.writeWithoutResponse]) == "w")
+        #expect(BluetoothScaleManager.propertyLetters([.write, .indicate]) == "wi")
+        #expect(BluetoothScaleManager.propertyLetters([]) == "")
+    }
+
     // MARK: - Text
 
     @Test func weightsAreShownInTheUsersUnit() {

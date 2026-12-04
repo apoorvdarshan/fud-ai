@@ -80,6 +80,9 @@ final class BluetoothScaleManager: NSObject {
     @ObservationIgnored private var notifications = ScaleDecoder.Notifications()
     @ObservationIgnored private var detector = ScaleWeighInDetector()
     @ObservationIgnored private var heard: [UUID: HeardDevice] = [:]
+    /// What the last connection to the chosen scale found and received, for the
+    /// details a user can copy when the scale connects but no weight is read.
+    @ObservationIgnored private var linkNotes = LinkNotes()
     @ObservationIgnored private var noticeExpiry: Task<Void, Never>?
     @ObservationIgnored private var liveWeightExpiry: Task<Void, Never>?
     @ObservationIgnored private var profileWeightBeforeLog: Double?
@@ -95,6 +98,48 @@ final class BluetoothScaleManager: NSObject {
         var connectable: Bool
         var count = 0
         var decoded = 0
+    }
+
+    /// A short running record of one connection: the services found and the frames
+    /// received. A frame that repeats is counted instead of listed again. A long
+    /// connection keeps its start (what the scale offers and says first) and its
+    /// latest frames (where the settled weight is), and drops the middle.
+    nonisolated struct LinkNotes: Equatable, Sendable {
+        static let startLimit = 60
+        static let latestLimit = 30
+        private var start: [String] = []
+        private var latest: [String] = []
+        private var dropped = 0
+        private var lastLine = ""
+        private var repeats = 1
+
+        var lines: [String] {
+            dropped > 0 ? start + ["(\(dropped) more)"] + latest : start + latest
+        }
+
+        mutating func add(_ line: String) {
+            if line == lastLine, !start.isEmpty {
+                repeats += 1
+                let counted = "\(line) x\(repeats)"
+                if latest.isEmpty {
+                    start[start.count - 1] = counted
+                } else {
+                    latest[latest.count - 1] = counted
+                }
+                return
+            }
+            lastLine = line
+            repeats = 1
+            if start.count < Self.startLimit {
+                start.append(line)
+            } else {
+                latest.append(line)
+                if latest.count > Self.latestLimit {
+                    latest.removeFirst()
+                    dropped += 1
+                }
+            }
+        }
     }
 
     init(defaults: UserDefaults = .standard) {
@@ -392,18 +437,22 @@ final class BluetoothScaleManager: NSObject {
         link = peripheral
         linkOpenedAt = .now
         notifications = ScaleDecoder.Notifications()
+        linkNotes = LinkNotes()
+        linkNotes.add("connecting to \(peripheral.name ?? "-")")
         peripheral.delegate = self
         central.connect(peripheral, options: nil)
         Task { [weak self] in
             try? await Task.sleep(for: .seconds(Self.connectionTimeout))
             guard let self, self.link === peripheral, peripheral.state != .connected else { return }
             self.central?.cancelPeripheralConnection(peripheral)
-            self.link = nil
+            self.linkClosed(peripheral, "gave up connecting after \(Int(Self.connectionTimeout)) s")
         }
     }
 
-    private func linkClosed(_ peripheral: CBPeripheral) {
-        if link === peripheral { link = nil }
+    private func linkClosed(_ peripheral: CBPeripheral, _ reason: String) {
+        guard link === peripheral else { return }
+        linkNotes.add(reason)
+        link = nil
     }
 
     // MARK: - Details for an unrecognised scale
@@ -413,13 +462,19 @@ final class BluetoothScaleManager: NSObject {
     func searchDetails(now: Date = .now) -> String {
         let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?"
         let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "?"
+        var chosen: [String] = []
+        if let scale = pairedScale {
+            chosen.append("Chosen scale: name=\(scale.name.isEmpty ? "-" : scale.name) format=\(scale.family.rawValue)")
+            chosen += linkNotes.lines
+        }
         return Self.searchDetails(
             heard: Array(heard.values),
-            header: "Fud AI \(version) (\(build)) · \(ISO8601DateFormatter().string(from: now))"
+            header: "Fud AI \(version) (\(build)) · \(ISO8601DateFormatter().string(from: now))",
+            chosen: chosen
         )
     }
 
-    nonisolated static func searchDetails(heard: [HeardDevice], header: String) -> String {
+    nonisolated static func searchDetails(heard: [HeardDevice], header: String, chosen: [String] = []) -> String {
         let devices = heard
             .filter { !$0.manufacturerData.hasPrefix("4c00") }
             .sorted { $0.signal > $1.signal }
@@ -432,13 +487,23 @@ final class BluetoothScaleManager: NSObject {
                     + " maker=\(device.manufacturerData) serviceData=\(device.serviceData)"
             )
         }
-        return lines.joined(separator: "\n")
+        return (lines + chosen).joined(separator: "\n")
     }
 
     // MARK: - Helpers
 
     nonisolated static func hex(_ data: Data) -> String {
         data.map { String(format: "%02x", $0) }.joined()
+    }
+
+    /// What a characteristic can do, as letters: r(ead), w(rite), n(otify), i(ndicate).
+    nonisolated static func propertyLetters(_ properties: CBCharacteristicProperties) -> String {
+        var letters = ""
+        if properties.contains(.read) { letters += "r" }
+        if properties.contains(.write) || properties.contains(.writeWithoutResponse) { letters += "w" }
+        if properties.contains(.notify) { letters += "n" }
+        if properties.contains(.indicate) { letters += "i" }
+        return letters
     }
 
     /// "FFB0" for a short Bluetooth UUID however CoreBluetooth spells it; the
@@ -495,32 +560,58 @@ extension BluetoothScaleManager: CBCentralManagerDelegate {
     }
 
     nonisolated func centralManager(_ central: CBCentralManager, didConnect peripheral: CBPeripheral) {
-        peripheral.discoverServices(ScaleDecoder.notifyCharacteristics.keys.map { CBUUID(string: $0) })
+        nonisolated(unsafe) let peripheral = peripheral
+        MainActor.assumeIsolated {
+            guard link === peripheral else { return }
+            linkNotes.add("connected")
+            // Every service is looked at, so the copied details show what the scale
+            // offers; only the characteristics that are read get subscribed to.
+            peripheral.discoverServices(nil)
+        }
     }
 
     nonisolated func centralManager(_ central: CBCentralManager, didFailToConnect peripheral: CBPeripheral, error: Error?) {
+        let reason = "could not connect: \(error?.localizedDescription ?? "no reason given")"
         nonisolated(unsafe) let peripheral = peripheral
-        MainActor.assumeIsolated { linkClosed(peripheral) }
+        MainActor.assumeIsolated { linkClosed(peripheral, reason) }
     }
 
     nonisolated func centralManager(_ central: CBCentralManager, didDisconnectPeripheral peripheral: CBPeripheral, error: Error?) {
+        let reason = "disconnected: \(error?.localizedDescription ?? "by request")"
         nonisolated(unsafe) let peripheral = peripheral
-        MainActor.assumeIsolated { linkClosed(peripheral) }
+        MainActor.assumeIsolated { linkClosed(peripheral, reason) }
     }
 }
 
 extension BluetoothScaleManager: CBPeripheralDelegate {
     nonisolated func peripheral(_ peripheral: CBPeripheral, didDiscoverServices error: Error?) {
-        for service in peripheral.services ?? [] {
-            guard let wanted = ScaleDecoder.notifyCharacteristics[Self.shortUUID(service.uuid)] else { continue }
-            peripheral.discoverCharacteristics(wanted.map { CBUUID(string: $0) }, for: service)
+        let services = peripheral.services ?? []
+        let found = "services: " + services.map { Self.shortUUID($0.uuid) }.joined(separator: ",")
+        nonisolated(unsafe) let peripheral = peripheral
+        MainActor.assumeIsolated {
+            guard link === peripheral else { return }
+            linkNotes.add(found)
+        }
+        for service in services {
+            peripheral.discoverCharacteristics(nil, for: service)
         }
     }
 
     nonisolated func peripheral(_ peripheral: CBPeripheral, didDiscoverCharacteristicsFor service: CBService, error: Error?) {
-        // Subscribing is the only thing ever sent to a scale.
-        for characteristic in service.characteristics ?? []
-        where characteristic.properties.contains(.notify) || characteristic.properties.contains(.indicate) {
+        let serviceUUID = Self.shortUUID(service.uuid)
+        let characteristics = service.characteristics ?? []
+        let found = "\(serviceUUID): " + characteristics.map { "\(Self.shortUUID($0.uuid))[\(Self.propertyLetters($0.properties))]" }.joined(separator: " ")
+        nonisolated(unsafe) let peripheral = peripheral
+        MainActor.assumeIsolated {
+            guard link === peripheral else { return }
+            linkNotes.add(found)
+        }
+        // Subscribing is the only thing ever sent to a scale, and only for the
+        // characteristics whose format is known.
+        let wanted = ScaleDecoder.notifyCharacteristics[serviceUUID] ?? []
+        for characteristic in characteristics
+        where wanted.contains(Self.shortUUID(characteristic.uuid))
+            && (characteristic.properties.contains(.notify) || characteristic.properties.contains(.indicate)) {
             peripheral.setNotifyValue(true, for: characteristic)
         }
     }
@@ -530,7 +621,9 @@ extension BluetoothScaleManager: CBPeripheralDelegate {
         let uuid = Self.shortUUID(characteristic.uuid)
         nonisolated(unsafe) let peripheral = peripheral
         MainActor.assumeIsolated {
-            guard link === peripheral, let frame = notifications.decode(value, characteristic: uuid) else { return }
+            guard link === peripheral else { return }
+            linkNotes.add("\(uuid) \(Self.hex(value))")
+            guard let frame = notifications.decode(value, characteristic: uuid) else { return }
             receive(frame)
         }
     }

@@ -99,6 +99,7 @@ Its Dun & Bradstreet D-U-N-S Number is **311099925**, issued on **28 October 202
 
 ### Health & platform
 - **Apple Health** — bidirectional sync for body measurements, meal nutrition, and calculated workout calories; Siri food/weight logs use the same HealthKit paths, and Energy Burn Goals can estimate calorie targets from active/total energy while macros stay editable
+- **Bluetooth scales (iOS)** — step on your smart scale with Fud AI open and the weight is logged for you, with Undo. Reads Fitdays / iComon, Xiaomi Mi, Renpho / QN, OKOK / Chipsea, Etekcity, Eufy, Yunmai, PICOOC, Sinocare / IFIT and Scale Up scales, plus scales that follow the Bluetooth weight-scale standard. Listen-only: no command is ever sent to the scale, and a connected scale is let go within seconds so its own app can reach it. Weight only, and only while the app is in front; connect-type scales are decoded from published protocol descriptions and are less proven than broadcast ones
 - **Health Connect** — Android sync for nutrition, weight, body fat, and calculated workout calories, with permission reconciliation and backfill support; Energy Burn Goals can use recent energy data for calorie targets; optional read-only import of workouts other apps (Garmin Connect, Coros, Strava, Samsung Health, Fitbit, …) share with Health Connect into Workouts and Progress
 - **Local-only fasting records** — fasting sessions are intentionally not written to Apple Health or Health Connect; eligible OS backup/device transfer may still include them according to device settings
 - **Restore after a reinstall** — on a fresh install or new phone, food, weight, body-fat, and calculated workout-burn records previously written by Fud AI can restore from Apple Health / Health Connect; local workout plans and set details require an OS backup/device transfer
@@ -324,13 +325,18 @@ ios/
     │   ├── RecentsView.swift         # Saved Meals (Recents / Frequent / Favorites)
     │   ├── VoiceInputView.swift      # Native + remote STT routing
     │   ├── HomeComponents.swift      # Week strip, macro cards
-    │   └── ProgressComponents.swift  # Charts, weight history
+    │   ├── ProgressComponents.swift  # Charts, weight history
+    │   └── BluetoothScaleSettingsView.swift # Bluetooth scale settings and the "Logged / Undo" card
     ├── Services/
     │   ├── GeminiService.swift       # Food/label analysis, routes 13 providers
     │   ├── ChatService.swift         # Multi-turn Coach chat, routes 13 providers
     │   ├── SpeechService.swift       # Remote STT router (Gemini / OpenAI / Groq / Deepgram / AssemblyAI)
     │   ├── WeightAnalysisService.swift # Thermodynamic weight-forecast math
     │   ├── KeychainHelper.swift      # iOS Keychain wrapper
+    │   └── Scale/
+    │       ├── ScaleDecoder.swift            # Byte formats of the Bluetooth scale families
+    │       ├── ScaleWeighIn.swift            # When a reading is finished; log, ask, or already logged
+    │       └── BluetoothScaleManager.swift   # Listen-only CoreBluetooth reader for the chosen scale
     └── Stores/
         ├── FoodStore.swift            # Food CRUD + favorites
         ├── WeightStore.swift          # Weight CRUD (auto-syncs profile weight)

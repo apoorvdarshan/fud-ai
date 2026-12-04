@@ -470,6 +470,7 @@ struct LocalizationCatalogTests {
             "calorietracker/LocalModels.xcstrings",
             "calorietracker/WeeklyChallenge.xcstrings",
             "calorietracker/AppShortcuts.xcstrings",
+            "calorietracker/BluetoothScale.xcstrings",
             "FudAIWidgets/Localizable.xcstrings",
             "FudAIWatchApp/Localizable.xcstrings",
             "FudAIWatchWidgets/Localizable.xcstrings",

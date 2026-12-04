@@ -128,7 +128,7 @@ class WeightStore {
     private func rememberDeletion(of deleted: [WeightEntry]) {
         var tombstones = deletionTombstones
         tombstones.append(contentsOf: deleted.map {
-            WeightDeletionTombstone(entryID: $0.id, date: $0.date, weightKg: $0.weightKg)
+            WeightDeletionTombstone(entryID: $0.id, date: $0.date, weightKg: $0.weightKg, source: $0.source)
         })
         guard let data = try? JSONEncoder().encode(tombstones) else { return }
         defaults.set(data, forKey: Self.deletionTombstonesKey)
@@ -218,6 +218,20 @@ class WeightStore {
         )
     }
 
+    /// True when a reading from another source is a scale weigh-in Fud AI already
+    /// logged from the scale itself: the scale's own app mirroring it into Apple
+    /// Health, which the exact match of the import misses (see `ScaleEcho`).
+    static func isEchoOfScaleWeighIn(weightKg: Double, date: Date, existing: [WeightEntry]) -> Bool {
+        existing.contains {
+            $0.source == WeightEntry.bluetoothScaleSource
+                && ScaleEcho.matches(weightKg: weightKg, date: date, scaleWeightKg: $0.weightKg, scaleDate: $0.date)
+        }
+    }
+
+    func isEchoOfScaleWeighIn(weightKg: Double, date: Date) -> Bool {
+        Self.isEchoOfScaleWeighIn(weightKg: weightKg, date: date, existing: entries)
+    }
+
     static func healthImportCandidates(
         _ samples: [WeightHealthSample],
         existing: [WeightEntry],
@@ -233,6 +247,9 @@ class WeightStore {
         for entry in existing {
             loggedByDay[calendar.startOfDay(for: entry.date), default: []].append(entry.weightKg)
         }
+        // Weigh-ins read from a Bluetooth scale, which other sources' readings are
+        // matched against more loosely, and by time rather than by day (see `ScaleEcho`).
+        let scaleLogged = existing.filter { $0.source == WeightEntry.bluetoothScaleSource }
         // Days the history held before this batch; readings from the batch
         // itself don't close a day to its other readings.
         let historyDays = Set(loggedByDay.keys)
@@ -242,6 +259,10 @@ class WeightStore {
             let day = calendar.startOfDay(for: sample.date)
             if onlyUnloggedDays && historyDays.contains(day) { continue }
             if loggedByDay[day, default: []].contains(where: { abs($0 - sample.weightKg) < 0.01 }) { continue }
+            if sample.fudaiID == nil,
+               isEchoOfScaleWeighIn(weightKg: sample.weightKg, date: sample.date, existing: scaleLogged) {
+                continue
+            }
             if tombstones.contains(where: { $0.matches(sample, calendar: calendar) }) { continue }
             if let fudaiID = sample.fudaiID {
                 // Own samples are either already represented or synthetic

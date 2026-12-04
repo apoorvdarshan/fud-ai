@@ -13,6 +13,8 @@
 	</dict>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Connect to an Ollama server running on your local network.</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Fud AI uses Bluetooth to read your weight from your smart scale while the app is open.</string>
 	<key>CFBundleDisplayName</key>
 	<string>$(APP_DISPLAY_NAME)</string>
 	<key>NSHealthShareUsageDescription</key>

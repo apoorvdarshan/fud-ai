@@ -35,6 +35,7 @@ struct calorietrackerApp: App {
     @State private var importedHealthWorkoutStore = ImportedHealthWorkoutStore()
     @State private var weeklyChallengeStore = WeeklyChallengeStore()
     @State private var cloudBackupService = CloudBackupService()
+    @State private var bluetoothScaleManager = BluetoothScaleManager()
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
     @AppStorage("appearanceMode") private var appearanceMode = "system"
     @AppStorage("notificationsEnabled") private var notificationsEnabled = false
@@ -94,6 +95,7 @@ struct calorietrackerApp: App {
             .environment(importedHealthWorkoutStore)
             .environment(weeklyChallengeStore)
             .environment(cloudBackupService)
+            .environment(bluetoothScaleManager)
     }
 
     var body: some Scene {
@@ -197,6 +199,12 @@ struct calorietrackerApp: App {
             if newPhase == .background && !SimulatorTestEnvironment.isRunningTests {
                 Task { await cloudBackupService.autoBackupIfNeeded() }
             }
+            // The scale is only listened to while the app is in front. "Inactive" still
+            // counts: the Bluetooth permission prompt puts the app there mid-search.
+            if newPhase == .active, hasCompletedOnboarding {
+                bluetoothScaleManager.attach(weightStore: weightStore)
+            }
+            bluetoothScaleManager.setSceneActive(newPhase != .background && hasCompletedOnboarding)
             if newPhase == .active {
                 if !SimulatorTestEnvironment.isRunningTests {
                     Task {
@@ -226,6 +234,12 @@ struct calorietrackerApp: App {
             }
         }
         .onChange(of: hasCompletedOnboarding) { _, completed in
+            // Onboarding ends (and Delete All Data begins it again) with the app already
+            // in front, so the scene-phase hook above would not hear about it.
+            if completed {
+                bluetoothScaleManager.attach(weightStore: weightStore)
+            }
+            bluetoothScaleManager.setSceneActive(completed && scenePhase != .background)
             if completed {
                 // A welcome-back iCloud restore finished onboarding: its settings,
                 // goal cadence and history came from the backup, so none of the
@@ -314,6 +328,9 @@ struct calorietrackerApp: App {
                 let deletedInApp = weightStore.isDeletedHealthSample(
                     WeightHealthSample(weightKg: kg, date: date, fudaiID: weightFudaiID)
                 )
+                // A weigh-in Fud AI read from the Bluetooth scale itself, mirrored into
+                // Health by the scale's own app with its own rounding: the same weigh-in.
+                let scaleEcho = weightFudaiID == nil && weightStore.isEchoOfScaleWeighIn(weightKg: kg, date: date)
                 let shouldAdd: Bool
                 if weightFudaiID != nil || deletedInApp {
                     shouldAdd = false
@@ -322,7 +339,7 @@ struct calorietrackerApp: App {
                     let alreadyLogged = weightStore.entries.contains {
                         calendar.isDate($0.date, inSameDayAs: date) && abs($0.weightKg - kg) < 0.01
                     }
-                    shouldAdd = !alreadyLogged
+                    shouldAdd = !alreadyLogged && !scaleEcho
                 }
                 if shouldAdd {
                     weightStore.addEntry(WeightEntry(date: date, weightKg: kg))
@@ -331,7 +348,9 @@ struct calorietrackerApp: App {
                 // from OUTSIDE our app. For our own samples, WeightStore.addEntry / deleteEntry
                 // already syncs profile — updating it here again can revert a just-made edit if
                 // HK hasn't indexed the write yet and returns an older sample of ours.
-                if weightFudaiID == nil, !deletedInApp, abs(profile.weightKg - kg) > 0.01 {
+                // A scale echo is skipped too: the weigh-in Fud AI logged from the scale is the
+                // one the profile already follows, and the mirror only differs by its rounding.
+                if weightFudaiID == nil, !deletedInApp, !scaleEcho, abs(profile.weightKg - kg) > 0.01 {
                     profile.weightKg = kg
                     changed = true
                 }

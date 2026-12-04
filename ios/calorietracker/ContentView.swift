@@ -221,6 +221,10 @@ struct ContentView: View {
 
     var body: some View {
         appTabs
+            // "Logged from your scale" and its Undo, wherever the user is in the app.
+            .overlay(alignment: .top) {
+                ScaleNoticeBanner()
+            }
             .onReceive(NotificationCenter.default.publisher(for: .quickActionRequested)) { _ in
                 consumePendingLaunchRoutes()
             }
@@ -4805,6 +4809,8 @@ struct ProfileView: View {
     @Environment(HealthKitManager.self) private var healthKitManager
     @Environment(WeeklyChallengeStore.self) private var weeklyChallengeStore
     @Environment(CloudBackupService.self) private var cloudBackupService
+    /// Optional: previews and other hosts of this view do not supply it.
+    @Environment(BluetoothScaleManager.self) private var bluetoothScaleManager: BluetoothScaleManager?
     private var profile: UserProfile {
         get { profileStore.profile }
         nonmutating set { profileStore.profile = newValue }
@@ -6576,6 +6582,8 @@ struct ProfileView: View {
                     Text("Reads weight, nutrition, energy, and workouts from Apple Health. Apple Watch and iPhone workouts appear read-only in Workouts and Progress. Fud AI’s calculated diary burns are written separately and excluded from Energy Burn goals.")
                 }
                 .listRowBackground(AppColors.appCard)
+
+                BluetoothScaleSettingsSection()
                 }
 
                 if settingsCategory == .dataManagement {
@@ -6912,6 +6920,7 @@ struct ProfileView: View {
                         // alone, the next background auto-backup would upload this
                         // emptied phone over the user's iCloud backup.
                         cloudBackupService.turnOffAfterDeleteAllData()
+                        bluetoothScaleManager?.resetAfterDeleteAllData()
                         AIProviderSettings.deleteAllData()
                         SpeechSettings.deleteAllData()
                         FoodDataCentralSettings.setAPIKey(nil)

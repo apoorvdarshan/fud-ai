@@ -357,6 +357,125 @@
           }
         }
       }
+    },
+    "NSBluetoothAlwaysUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستخدم Fud AI البلوتوث لقراءة وزنك من ميزانك الذكي أثناء فتح التطبيق."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI tətbiq açıq ikən ağıllı tərəzinizdən çəkinizi oxumaq üçün Bluetooth-dan istifadə edir."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI používá Bluetooth ke čtení vaší hmotnosti z chytré váhy, když je aplikace otevřená."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI verwendet Bluetooth, um dein Gewicht von deiner smarten Waage auszulesen, während die App geöffnet ist."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI uses Bluetooth to read your weight from your smart scale while the app is open."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI usa Bluetooth para leer tu peso desde tu báscula inteligente mientras la app está abierta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI utilise le Bluetooth pour lire votre poids sur votre balance connectée lorsque l’app est ouverte."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ऐप खुला होने पर Fud AI आपके स्मार्ट स्केल से आपका वज़न पढ़ने के लिए ब्लूटूथ का उपयोग करता है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI usa il Bluetooth per leggere il tuo peso dalla bilancia smart mentre l’app è aperta."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AIは、アプリを開いている間にスマート体重計から体重を読み取るためにBluetoothを使用します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI는 앱이 열려 있는 동안 스마트 체중계에서 체중을 읽기 위해 블루투스를 사용합니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI gebruikt Bluetooth om je gewicht van je slimme weegschaal uit te lezen terwijl de app open is."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI używa Bluetooth, aby odczytać Twoją wagę z inteligentnej wagi, gdy aplikacja jest otwarta."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Fud AI usa o Bluetooth para ler seu peso da balança inteligente enquanto o app está aberto."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI folosește Bluetooth pentru a citi greutatea ta de la cântarul inteligent cât timp aplicația este deschisă."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI использует Bluetooth, чтобы считывать ваш вес с умных весов, пока приложение открыто."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI, uygulama açıkken akıllı tartından kilonu okumak için Bluetooth kullanır."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI використовує Bluetooth, щоб зчитувати вашу вагу з розумних ваг, поки застосунок відкрито."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI 会在 App 打开时使用蓝牙从智能体重秤读取你的体重。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

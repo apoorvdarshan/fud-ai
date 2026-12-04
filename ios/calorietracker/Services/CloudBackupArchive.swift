@@ -21,6 +21,9 @@ enum CloudBackupPolicy {
         // Local analysis timing history (#635). It is measured on this device only and
         // must not leave it, so it is never part of a cloud backup.
         "aiAnalysisDurations",
+        // The Bluetooth scale chosen on this phone. Its identifier is only valid on
+        // the device that found it, so another phone has to find the scale itself.
+        BluetoothScaleManager.pairedScaleKey,
     ]
 
     static func include(_ key: String) -> Bool {

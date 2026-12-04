@@ -256,6 +256,41 @@ final class calorietrackerUITests: XCTestCase {
         waitForValue("0", in: toggle)
     }
 
+    /// The simulator has no Bluetooth, so this covers the screen, not a scale: the
+    /// switch is off until asked for, reveals the search, and is remembered.
+    @MainActor
+    func testBluetoothScaleSettingsTurnOnAndStartSearching() {
+        let app = makeApp()
+        app.launch()
+        openSettingsCategory("healthData", in: app)
+        let row = app.buttons["settings.bluetoothScale"]
+        reveal(row, in: app)
+        row.tap()
+
+        let toggle = app.switches["bluetoothScale.enabled"]
+        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
+        waitForValue("0", in: toggle)
+        XCTAssertFalse(app.buttons["bluetoothScale.find"].exists)
+        XCTAssertTrue(app.staticTexts["Fitdays / iComon"].exists, "the supported scales are listed before the feature is on")
+
+        toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        waitForValue("1", in: toggle)
+        let find = app.buttons["bluetoothScale.find"]
+        XCTAssertTrue(find.waitForExistence(timeout: 5))
+        find.tap()
+        XCTAssertTrue(app.staticTexts["Looking for scales…"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Stop Searching"].exists)
+        app.buttons["Stop Searching"].tap()
+        XCTAssertTrue(find.waitForExistence(timeout: 5))
+
+        relaunchPreservingData(app)
+        openSettingsCategory("healthData", in: app)
+        reveal(row, in: app)
+        row.tap()
+        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
+        waitForValue("1", in: toggle)
+    }
+
     @MainActor
     func testChallengesShareTheProgressTab() {
         let app = makeApp()

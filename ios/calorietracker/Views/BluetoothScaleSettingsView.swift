@@ -399,8 +399,14 @@ struct BluetoothScaleWeighInSheet: View {
         .presentationDetents([.medium, .large])
     }
 
+    /// The settings, pushed inside this sheet. A scale chosen there can report a
+    /// weight while that page covers the weigh-in and its card, so the page
+    /// shows the card too.
     private var settings: some View {
         BluetoothScaleSettingsView()
+            .overlay(alignment: .top) {
+                ScaleNoticeBanner(announces: false)
+            }
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") { dismiss() }

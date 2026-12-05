@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.data
 
+import com.apoorvdarshan.calorietracker.models.BodyFatEntry
 import com.apoorvdarshan.calorietracker.models.DeletedScaleWeighIn
 import com.apoorvdarshan.calorietracker.models.WeightEntry
 import com.apoorvdarshan.calorietracker.services.scale.ScaleEcho
@@ -198,5 +199,20 @@ class WeightHistoryImportTest {
         val merged = mergeExternalWeights(listOf(logged), listOf(readBack), emptySet())
         assertEquals(listOf(readBack.copy(source = WeightEntry.BLUETOOTH_SCALE_SOURCE)), merged)
         assertNull("unchanged, it is left exactly as it is", mergeExternalWeights(listOf(logged), listOf(readBack.copy(date = logged.date)), emptySet()))
+    }
+
+    @Test
+    fun theScaleAppsBodyFatForAScaleWeighInStaysOutEvenAfterItIsDeleted() {
+        val mine = BodyFatEntry(date = day, bodyFatFraction = 0.171, source = WeightEntry.BLUETOOTH_SCALE_SOURCE)
+        val theirs = BodyFatEntry(date = day.plusSeconds(90), bodyFatFraction = 0.148)
+        val nextDay = BodyFatEntry(date = day.plusSeconds(86_400), bodyFatFraction = 0.149)
+        // The two formulas never agree, so it is the time that says it is the same weigh-in.
+        assertEquals(listOf(nextDay), withoutScaleBodyFatEchoes(listOf(mine), listOf(theirs, nextDay), emptySet()))
+        // Deleted or undone, its copy still does not come in its place.
+        assertEquals(listOf(nextDay), withoutScaleBodyFatEchoes(emptyList(), listOf(theirs, nextDay), emptySet(), listOf(day)))
+        assertEquals(listOf(theirs, nextDay), withoutScaleBodyFatEchoes(emptyList(), listOf(theirs, nextDay), emptySet()))
+        // Fud AI's own records, and readings already held, are never matched this way.
+        assertEquals(listOf(theirs), withoutScaleBodyFatEchoes(listOf(mine), listOf(theirs), setOf(theirs.id)))
+        assertEquals(listOf(theirs), withoutScaleBodyFatEchoes(listOf(mine, theirs), listOf(theirs), emptySet()))
     }
 }

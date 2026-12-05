@@ -393,6 +393,11 @@ class AppContainer(app: FudAIApp) {
             override suspend fun bodyFats(): List<BodyFatEntry> = prefs.bodyFatEntries.first()
             override suspend fun addBodyFat(entry: BodyFatEntry) = bodyFatRepository.addEntry(entry)
             override suspend fun deleteBodyFat(id: UUID) = bodyFatRepository.deleteEntry(id)
+            override suspend fun profileBodyFat(): Double? = profileRepository.current()?.bodyFatPercentage
+
+            override suspend fun setProfileBodyFat(fraction: Double?) {
+                profileRepository.current()?.let { profileRepository.save(it.copy(bodyFatPercentage = fraction)) }
+            }
         },
         radio = scaleRadio,
     )

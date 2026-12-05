@@ -81,10 +81,17 @@ class BluetoothScaleManagerTest {
         override suspend fun bodyFats(): List<BodyFatEntry> = fats.toList()
         override suspend fun addBodyFat(entry: BodyFatEntry) {
             fats += entry
+            profileFat = entry.bodyFatFraction
         }
 
         override suspend fun deleteBodyFat(id: UUID) {
             fats.removeAll { it.id == id }
+        }
+
+        var profileFat: Double? = null
+        override suspend fun profileBodyFat(): Double? = profileFat
+        override suspend fun setProfileBodyFat(fraction: Double?) {
+            profileFat = fraction
         }
     }
 
@@ -404,6 +411,86 @@ class BluetoothScaleManagerTest {
         settle()
         assertTrue(journal.fats.isEmpty())
         assertTrue(journal.fromScale.isEmpty())
+    }
+
+    @Test
+    fun undoingTheOnlyBodyFatPutsTheProfileBackAsItWas() = scaleTest(listOf(WeightEntry(date = at(-day), weightKg = 69.0))) {
+        enable()
+        pair(fitdaysScale)
+        heard(fitdays(fitdaysFrame(69_470, locked = true)), fitdaysScale.id, at = at(0.0))
+        heard(fitdays(realBodyFrame), fitdaysScale.id, at = at(3.0))
+        assertNotNull("the profile follows the reading", journal.profileFat)
+        manager.undoLoggedReading()
+        settle()
+        assertNull("it held none before, and holds none again", journal.profileFat)
+    }
+
+    @Test
+    fun aBodyMeasurementBelongsToItsOwnWeighInOnly() = scaleTest(listOf(WeightEntry(date = at(-day), weightKg = 69.0))) {
+        enable()
+        pair(fitdaysScale)
+        // Someone else steps on: asked about, and their body is measured.
+        heard(fitdays(fitdaysFrame(54_300, locked = true)), fitdaysScale.id, at = at(0.0))
+        heard(fitdays(realBodyFrame), fitdaysScale.id, at = at(3.0))
+        assertEquals(ScaleNotice.NeedsConfirmation(54.3), state.notice)
+        manager.dismissNotice()
+        // The user steps on in socks a minute later: a weight, and no measurement of theirs.
+        heard(fitdays(fitdaysFrame(69_470, locked = true)), fitdaysScale.id, at = at(60.0))
+        assertEquals(listOf(69.47), journal.fromScale.map { it.weightKg })
+        assertTrue("the other person's measurement is not theirs", journal.fats.isEmpty())
+        // After Undo, weighing again does not reuse what was measured before it either.
+        heard(fitdays(realBodyFrame), fitdaysScale.id, at = at(63.0))
+        assertEquals(1, journal.fats.size)
+        manager.undoLoggedReading()
+        settle()
+        heard(fitdays(fitdaysFrame(30_000, locked = false)), fitdaysScale.id, at = at(70.0))
+        heard(fitdays(fitdaysFrame(69_470, locked = true)), fitdaysScale.id, at = at(90.0))
+        assertTrue(journal.fats.isEmpty())
+    }
+
+    @Test
+    fun undoNeverRemovesAWeightThatWasThereBefore() = scaleTest(listOf(WeightEntry(date = at(-120.0), weightKg = 69.5))) {
+        enable()
+        pair(fitdaysScale)
+        heard(fitdays(fitdaysFrame(69_470, locked = true)), fitdaysScale.id, at = at(0.0))
+        heard(fitdays(realBodyFrame), fitdaysScale.id, at = at(3.0))
+        assertNotNull(state.notice)
+        // Forgetting the scale keeps the card and its Undo.
+        manager.forgetScale()
+        settle()
+        manager.undoLoggedReading()
+        settle()
+        assertEquals("the weight typed in earlier is still there", 1, journal.entries.size)
+        assertTrue(journal.fats.isEmpty())
+    }
+
+    @Test
+    fun aQuestionThatReplacesALoggedWeighInIsNotCalledDone() = scaleTest(listOf(WeightEntry(date = at(-day), weightKg = 69.0))) {
+        var tones = 0
+        manager.completed.onEach { tones += 1 }.launchIn(scope.backgroundScope)
+        enable()
+        pair(fitdaysScale)
+        heard(fitdays(fitdaysFrame(69_470, locked = true)), fitdaysScale.id, at = at(0.0))
+        // Someone else steps on before the first weigh-in's wait is over.
+        heard(fitdays(fitdaysFrame(54_300, locked = true)), fitdaysScale.id, at = at(1.0))
+        assertEquals(ScaleNotice.NeedsConfirmation(54.3), state.notice)
+        scope.advanceTimeBy(BluetoothScaleManager.BODY_MEASUREMENT_PATIENCE_MS + 1)
+        assertFalse(state.weighInComplete)
+        assertEquals(0, tones)
+    }
+
+    @Test
+    fun aConfirmedWeighInAlreadyInTheHistoryStillGivesItsBodyFat() = scaleTest(listOf(WeightEntry(date = at(-day), weightKg = 72.9))) {
+        enable()
+        pair(fitdaysScale)
+        heard(fitdays(fitdaysFrame(58_200, locked = true)), fitdaysScale.id, at = now)
+        heard(fitdays(realBodyFrame), fitdaysScale.id, at = now.plusSeconds(3))
+        journal.entries += WeightEntry(date = now.plusSeconds(20), weightKg = 58.2)
+        now = now.plusSeconds(40)
+        manager.confirmPendingReading()
+        settle()
+        assertTrue(journal.fromScale.isEmpty())
+        assertEquals("the measurement goes with the entry that is there", 1, journal.fats.size)
     }
 
     @Test

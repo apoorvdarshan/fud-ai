@@ -53,6 +53,11 @@ class BodyFatRepository(
         // Remember the deletion first, like WeightRepository.deleteEntry: a Health Connect
         // re-import would otherwise bring back a reading another app wrote.
         prefs.addDeletedBodyFatEntryId(id.toString())
+        // One worked out from a Bluetooth scale is also remembered by its time: the scale
+        // app's own figure for that weigh-in has another id and another value.
+        prefs.bodyFatEntries.first()
+            .firstOrNull { it.id == id && it.source == WeightEntry.BLUETOOTH_SCALE_SOURCE }
+            ?.let { prefs.addDeletedScaleBodyFatTime(it.date.toEpochMilli()) }
         prefs.updateBodyFatEntries { current -> current.filter { it.id != id } }
         syncProfileBodyFatToLatest()
         // Delete the HC record even when sync is off (iOS parity, best-effort) —
@@ -93,8 +98,9 @@ class BodyFatRepository(
         var changed = false
         // Same transaction as the merge, like WeightRepository.importExternalWeights.
         val own = external.mapNotNullTo(HashSet()) { manager.ownRecordId(it.clientRecordId) }
+        val deletedScaleTimes = prefs.deletedScaleBodyFatTimes.first().map(Instant::ofEpochMilli)
         prefs.updateBodyFatEntriesSkippingDeleted { current, deletedIds ->
-            val merged = mergeExternalBodyFats(current, withoutScaleBodyFatEchoes(current, incoming, own), deletedIds)
+            val merged = mergeExternalBodyFats(current, withoutScaleBodyFatEchoes(current, incoming, own, deletedScaleTimes), deletedIds)
             changed = merged != null
             merged ?: current
         }
@@ -109,8 +115,9 @@ class BodyFatRepository(
         val incoming = toEntries(manager, external)
         if (incoming.isEmpty()) return
         val own = external.mapNotNullTo(HashSet()) { manager.ownRecordId(it.clientRecordId) }
+        val deletedScaleTimes = prefs.deletedScaleBodyFatTimes.first().map(Instant::ofEpochMilli)
         prefs.updateBodyFatEntriesSkippingDeleted { current, deletedIds ->
-            addMissingById(current, withoutScaleBodyFatEchoes(current, incoming, own), deletedIds, BodyFatEntry::id)?.sortedBy { it.date } ?: current
+            addMissingById(current, withoutScaleBodyFatEchoes(current, incoming, own, deletedScaleTimes), deletedIds, BodyFatEntry::id)?.sortedBy { it.date } ?: current
         }
     }
 
@@ -176,14 +183,16 @@ class BodyFatRepository(
 internal fun withoutScaleBodyFatEchoes(
     current: List<BodyFatEntry>,
     incoming: List<BodyFatEntry>,
-    ownIds: Set<UUID>
+    ownIds: Set<UUID>,
+    /** When scale readings the user deleted were taken: their copies stay out too. */
+    deletedScaleTimes: List<Instant> = emptyList()
 ): List<BodyFatEntry> {
-    val fromScale = current.filter { it.source == WeightEntry.BLUETOOTH_SCALE_SOURCE }
-    if (fromScale.isEmpty()) return incoming
+    val scaleTimes = current.filter { it.source == WeightEntry.BLUETOOTH_SCALE_SOURCE }.map { it.date } + deletedScaleTimes
+    if (scaleTimes.isEmpty()) return incoming
     val held = current.mapTo(HashSet()) { it.id }
     return incoming.filterNot { entry ->
         entry.id !in held && entry.id !in ownIds &&
-            fromScale.any { Duration.between(it.date, entry.date).abs() <= ScaleBodyFat.echoWindow }
+            scaleTimes.any { Duration.between(it, entry.date).abs() <= ScaleBodyFat.echoWindow }
     }
 }
 

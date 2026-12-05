@@ -94,6 +94,10 @@ interface ScaleJournal {
     suspend fun bodyFats(): List<BodyFatEntry> = emptyList()
     suspend fun addBodyFat(entry: BodyFatEntry) {}
     suspend fun deleteBodyFat(id: UUID) {}
+
+    /** The body fat the profile holds, as a fraction; null when it holds none. */
+    suspend fun profileBodyFat(): Double? = null
+    suspend fun setProfileBodyFat(fraction: Double?) {}
 }
 
 /** The person on the scale, as far as working out body fat needs to know them. */
@@ -175,16 +179,32 @@ class BluetoothScaleManager(
     /** One event when a weigh-in is complete, for the sound that says to step off. */
     val completed: SharedFlow<Unit> = _completed.asSharedFlow()
 
-    private class LoggedWeighIn(val entryId: UUID, val weightKg: Double, val at: Instant, val loggedWeightItself: Boolean)
+    private class LoggedWeighIn(val entryId: UUID, val weightKg: Double, val at: Instant)
+
+    /** The weights this object added itself. Undo takes back only those; a weight that was
+     *  in the history already stays, whatever has happened to the scale since. */
+    private val addedWeights = mutableSetOf<UUID>()
+
+    /** The body fat logged with a weigh-in, and what the profile held before it, by the weigh-in's id. */
+    private class AddedBodyFat(val id: UUID, val fraction: Double, val profileBefore: Double?)
+
+    private val addedBodyFat = mutableMapOf<UUID, AddedBodyFat>()
+
+    /** Weigh-ins whose body fat is settled: logged, or left alone because one was just logged. */
+    private val bodyFatSettled = mutableSetOf<UUID>()
 
     /** The weigh-in last logged from the scale, which a body measurement that follows it belongs to. */
     private var lastLogged: LoggedWeighIn? = null
 
     /** The body measurement last heard, and when. It can also come ahead of the weigh-in being logged. */
-    private var lastImpedance: Pair<Double, Instant>? = null
+    private var lastImpedance: Impedance? = null
 
-    /** The body-fat entry logged for a weigh-in (null id: skipped as a duplicate), by the weigh-in's id. */
-    private var bodyFatFor: Pair<UUID, UUID?>? = null
+    /** What the scale measured, when, and the weight it was showing: the measurement is that weigh-in's. */
+    private class Impedance(val ohms: Double, val at: Instant, val forKg: Double?)
+
+    /** The weight in the scale's last frame. */
+    private var lastHeardKg: Double? = null
+
     private var completion: Job? = null
 
     private var isForeground = false
@@ -409,13 +429,22 @@ class BluetoothScaleManager(
         scope.launch {
             journalLock.withLock {
                 // The question can stand for a while. If the same weigh-in reached the
-                // history meanwhile (typed in, or imported), it is not logged again.
-                if (decision(notice.weightKg, now) != ScaleLogDecision.ALREADY_LOGGED) log(notice.weightKg, now)
+                // history meanwhile (typed in, or imported), it is not logged again, and its
+                // body measurement goes with the entry that is there.
+                if (decision(notice.weightKg, now) != ScaleLogDecision.ALREADY_LOGGED) {
+                    log(notice.weightKg, now)
+                } else {
+                    adoptExistingWeighIn(notice.weightKg, now)
+                }
             }
         }
     }
 
-    fun dismissNotice() = clearNotice()
+    fun dismissNotice() {
+        // A weigh-in the user says is not theirs takes its body measurement with it.
+        if (_state.value.notice is ScaleNotice.NeedsConfirmation) lastImpedance = null
+        clearNotice()
+    }
 
     fun undoLoggedReading() {
         val notice = _state.value.notice as? ScaleNotice.Logged ?: return
@@ -423,17 +452,25 @@ class BluetoothScaleManager(
         // Stepping on again has to count, even at the same weight.
         detector.withdrawLastReading()
         val previousProfileKg = profileWeightBeforeLog
-        val weighIn = lastLogged?.takeIf { it.entryId == notice.entryId }
-        val bodyFatId = bodyFatFor?.takeIf { it.first == notice.entryId }?.second
-        lastLogged = null
-        bodyFatFor = null
+        val bodyFat = addedBodyFat.remove(notice.entryId)
+        val addedWeight = addedWeights.remove(notice.entryId)
+        if (lastLogged?.entryId == notice.entryId) lastLogged = null
+        // What the scale measured belonged to the weigh-in that is being taken back.
+        lastImpedance = null
         scope.launch {
             journalLock.withLock {
                 attempt {
                     // The body fat that was logged with it goes with it.
-                    if (bodyFatId != null) journal.deleteBodyFat(bodyFatId)
+                    if (bodyFat != null) {
+                        journal.deleteBodyFat(bodyFat.id)
+                        // The history leaves the profile alone when its last reading is deleted.
+                        val held = journal.profileBodyFat()
+                        if (journal.bodyFats().isEmpty() && held != null && abs(held - bodyFat.fraction) < 0.0005) {
+                            journal.setProfileBodyFat(bodyFat.profileBefore)
+                        }
+                    }
                     // A weight that was in the history before this weigh-in stays there.
-                    if (weighIn?.loggedWeightItself == false) return@attempt
+                    if (!addedWeight) return@attempt
                     if (journal.weights().none { it.id == notice.entryId }) return@attempt
                     journal.delete(notice.entryId)
                     // The history leaves the profile alone when its last reading is deleted.
@@ -459,6 +496,14 @@ class BluetoothScaleManager(
 
     private fun show(notice: ScaleNotice, forMs: Long, aboutStoredWeighIn: Boolean = false) {
         noticeExpiry?.cancel()
+        val previous = _state.value.notice
+        val sameWeighIn = previous is ScaleNotice.Logged && notice is ScaleNotice.Logged && previous.entryId == notice.entryId
+        if (!sameWeighIn) {
+            // What was said about the weigh-in before this one does not carry over.
+            completion?.cancel()
+            completion = null
+            _state.update { it.copy(loggedBodyFat = null, weighInComplete = false, bodyFatUnreadable = false) }
+        }
         _state.update { it.copy(notice = notice) }
         questionIsAboutStoredWeighIn = aboutStoredWeighIn
         noticeExpiry = scope.launch {
@@ -521,6 +566,7 @@ class BluetoothScaleManager(
     }
 
     private fun take(frame: ScaleFrame, now: Instant) {
+        lastHeardKg = frame.weightKg
         _state.update { it.copy(liveWeightKg = frame.weightKg) }
         liveWeightExpiry?.cancel()
         liveWeightExpiry = scope.launch {
@@ -553,14 +599,7 @@ class BluetoothScaleManager(
                     ScaleLogDecision.ALREADY_LOGGED -> {
                         // The weight is in the history already (typed in, imported, or read a
                         // few minutes ago). The body measurement of this weigh-in still belongs to it.
-                        val existing = attempt { journal.weights() }.orEmpty().firstOrNull {
-                            Duration.between(it.date, now).abs() <= ScaleLogDecision.duplicateWindow &&
-                                abs(it.weightKg - weightKg) <= ScaleLogDecision.DUPLICATE_KG
-                        }
-                        if (existing != null) {
-                            lastLogged = LoggedWeighIn(existing.id, weightKg, now, loggedWeightItself = false)
-                            logBodyFatIfMeasured(now)
-                        }
+                        adoptExistingWeighIn(weightKg, now)
                     }
                     null -> Unit
                 }
@@ -591,15 +630,25 @@ class BluetoothScaleManager(
         if (scale.clockAgrees != agrees) remember(scale.copy(clockAgrees = agrees))
     }
 
+    /** The weigh-in is in the history under another entry. Its body measurement is logged with that one. */
+    private suspend fun adoptExistingWeighIn(weightKg: Double, now: Instant) {
+        val existing = attempt { journal.weights() }.orEmpty().firstOrNull {
+            Duration.between(it.date, now).abs() <= ScaleLogDecision.duplicateWindow &&
+                abs(it.weightKg - weightKg) <= ScaleLogDecision.DUPLICATE_KG
+        } ?: return
+        lastLogged = LoggedWeighIn(existing.id, weightKg, now)
+        logBodyFatIfMeasured(now)
+    }
+
     private suspend fun log(weightKg: Double, date: Instant) {
         val entry = WeightEntry(date = date, weightKg = weightKg, source = WeightEntry.BLUETOOTH_SCALE_SOURCE)
         val previousProfileKg = attempt { journal.profileWeightKg() }
         attempt { journal.add(entry) } ?: return
         profileWeightBeforeLog = previousProfileKg
         _logged.tryEmit(Unit)
-        lastLogged = LoggedWeighIn(entry.id, weightKg, date, loggedWeightItself = true)
+        addedWeights += entry.id
+        lastLogged = LoggedWeighIn(entry.id, weightKg, date)
         show(ScaleNotice.Logged(entry.id, weightKg), LOGGED_NOTICE_MS)
-        _state.update { it.copy(loggedBodyFat = null, weighInComplete = false, bodyFatUnreadable = false) }
         // A scale that sends a body measurement does so within a few seconds. Without
         // one the weigh-in is complete as it is.
         completion?.cancel()
@@ -612,7 +661,7 @@ class BluetoothScaleManager(
 
     /** The chosen scale broadcast its body measurement. Not private so tests can stand in for a scale. */
     fun receiveImpedance(ohms: Double, now: Instant = clock()) {
-        lastImpedance = ohms to now
+        lastImpedance = Impedance(ohms, now, lastHeardKg)
         scope.launch { journalLock.withLock { logBodyFatIfMeasured(now) } }
     }
 
@@ -622,20 +671,26 @@ class BluetoothScaleManager(
      */
     private suspend fun logBodyFatIfMeasured(now: Instant) {
         val weighIn = lastLogged ?: return
-        val (ohms, measuredAt) = lastImpedance ?: return
-        if (bodyFatFor?.first == weighIn.entryId) return
+        val measured = lastImpedance ?: return
+        val ohms = measured.ohms
+        val measuredAt = measured.at
+        if (weighIn.entryId in bodyFatSettled) return
         if (Duration.between(weighIn.at, measuredAt).abs() > ScaleBodyFat.sameWeighIn) return
+        // Measured while the scale showed this weight; another person's, or another visit's, is not this weigh-in's.
+        val forKg = measured.forKg ?: return
+        if (abs(forKg - weighIn.weightKg) > ScaleLogDecision.DUPLICATE_KG) return
         val body = attempt { journal.body() } ?: return
         val fraction = ScaleBodyFat.fraction(body.heightCm, weighIn.weightKg, ohms, body.male, body.trained) ?: return
         // One a weigh-in: a reading typed in or imported in the last minutes stands.
         val recent = attempt { journal.bodyFats() }.orEmpty().any { Duration.between(it.date, now).abs() <= ScaleLogDecision.duplicateWindow }
-        if (recent) {
-            bodyFatFor = weighIn.entryId to null
-            return
-        }
+        // Used once: it is this weigh-in's, and no other's.
+        lastImpedance = null
+        bodyFatSettled += weighIn.entryId
+        if (recent) return
         val entry = BodyFatEntry(date = weighIn.at, bodyFatFraction = fraction, source = WeightEntry.BLUETOOTH_SCALE_SOURCE)
+        val profileBefore = attempt { journal.profileBodyFat() }
         attempt { journal.addBodyFat(entry) } ?: return
-        bodyFatFor = weighIn.entryId to entry.id
+        addedBodyFat[weighIn.entryId] = AddedBodyFat(entry.id, fraction, profileBefore)
         // The card for this weigh-in says so, unless something else is being asked or shown.
         val notice = _state.value.notice
         if (notice is ScaleNotice.NeedsConfirmation || (notice is ScaleNotice.Logged && notice.entryId != weighIn.entryId)) return
@@ -657,7 +712,8 @@ class BluetoothScaleManager(
         completion?.cancel()
         completion = null
         val current = _state.value
-        if (current.weighInComplete || current.notice == null) return
+        // Only a weigh-in that was logged is finished; one still being asked about is not.
+        if (current.weighInComplete || current.notice !is ScaleNotice.Logged) return
         _state.update { it.copy(weighInComplete = true) }
         _completed.tryEmit(Unit)
     }

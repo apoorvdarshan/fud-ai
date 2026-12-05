@@ -360,11 +360,16 @@ class HealthKitManager {
     /// Per-entry overload — used when a BodyFatStore entry is added so the HK
     /// sample can later be deleted by metadata predicate (no fragile date+value
     /// match needed). Mirrors writeWeight(for entry: WeightEntry).
+    static let sourceMetadataKey = "fudai_source"
+
     func writeBodyFat(for entry: BodyFatEntry) {
         guard UserDefaults.standard.bool(forKey: "healthKitEnabled") else { return }
         let type = HKQuantityType(.bodyFatPercentage)
         let quantity = HKQuantity(unit: .percent(), doubleValue: entry.bodyFatFraction)
-        let metadata: [String: Any] = ["fudai_bodyfat_id": entry.id.uuidString]
+        var metadata: [String: Any] = ["fudai_bodyfat_id": entry.id.uuidString]
+        // Where it came from goes along, so a restore from Apple Health still knows a
+        // reading was worked out from a Bluetooth scale.
+        if let source = entry.source { metadata[Self.sourceMetadataKey] = source }
         let sample = HKQuantitySample(type: type, quantity: quantity, start: entry.date, end: entry.date, metadata: metadata)
         healthStore.save(sample) { _, _ in }
     }
@@ -968,16 +973,19 @@ class HealthKitManager {
                     calendar.isDate($0.date, inSameDayAs: date) && abs($0.bodyFatFraction - fraction) < 0.001
                 }
             }
-            for s in samples {
+            // Fud AI's own readings first, so the scale app's copies of a restored scale
+            // reading are recognised whichever comes first in time.
+            let ownFirst = samples.filter { $0.fudaiID != nil } + samples.filter { $0.fudaiID == nil }
+            for s in ownFirst {
                 if isAlreadyLogged(s.date, s.value) { continue }
                 // The scale app's figure for a weigh-in Fud AI read from the scale itself.
                 if s.fudaiID == nil,
-                   BodyFatStore.isEchoOfScaleReading(date: s.date, existing: snapshot, deletedScaleTimes: deletedScaleTimes) {
+                   BodyFatStore.isEchoOfScaleReading(date: s.date, existing: snapshot + newEntries, deletedScaleTimes: deletedScaleTimes) {
                     continue
                 }
                 if let fudaiID = s.fudaiID {
                     guard restoringOwnHistory, !existingIDs.contains(fudaiID) else { continue }
-                    newEntries.append(BodyFatEntry(id: fudaiID, date: s.date, bodyFatFraction: s.value))
+                    newEntries.append(BodyFatEntry(id: fudaiID, date: s.date, bodyFatFraction: s.value, source: s.source))
                 } else {
                     newEntries.append(BodyFatEntry(date: s.date, bodyFatFraction: s.value))
                 }
@@ -1272,7 +1280,7 @@ class HealthKitManager {
     /// chart. Sorted oldest-first so callers can append in chronological order.
     /// Returns nil on query failure (vs [] for genuinely no data) so callers can
     /// leave their one-shot stamps unset and retry later.
-    func fetchAllSamples(_ identifier: HKQuantityTypeIdentifier, unit: HKUnit, fudaiMetadataKey: String?) async -> [(value: Double, date: Date, fudaiID: UUID?)]? {
+    func fetchAllSamples(_ identifier: HKQuantityTypeIdentifier, unit: HKUnit, fudaiMetadataKey: String?) async -> [(value: Double, date: Date, fudaiID: UUID?, source: String?)]? {
         let type = HKQuantityType(identifier)
         let sortDescriptor = NSSortDescriptor(key: HKSampleSortIdentifierStartDate, ascending: true)
         let predicate = HKQuery.predicateForSamples(withStart: nil, end: nil, options: .strictEndDate)
@@ -1283,10 +1291,10 @@ class HealthKitManager {
                     continuation.resume(returning: nil)
                     return
                 }
-                let mapped = samples.map { sample -> (value: Double, date: Date, fudaiID: UUID?) in
+                let mapped = samples.map { sample -> (value: Double, date: Date, fudaiID: UUID?, source: String?) in
                     let idString = fudaiMetadataKey.flatMap { sample.metadata?[$0] as? String }
                     let fudaiID = idString.flatMap(UUID.init(uuidString:))
-                    return (sample.quantity.doubleValue(for: unit), sample.startDate, fudaiID)
+                    return (sample.quantity.doubleValue(for: unit), sample.startDate, fudaiID, sample.metadata?[Self.sourceMetadataKey] as? String)
                 }
                 continuation.resume(returning: mapped)
             }

@@ -31,6 +31,16 @@ class EmpiricalMaintenanceTest {
         EmpiricalMaintenance.estimate(days, weighIns, formula, today)
 
     @Test
+    fun intakeCountsOnlyOverTheDaysTheWeighInsCover() {
+        // Flat weight on 2,400 for three weeks, weighed daily; then eight days on 1,400 with no weigh-in.
+        val days = (1..28).map { back -> EmpiricalMaintenance.Day(today.minusDays(back.toLong()), if (back <= 8) 1_400 else 2_400, true) }
+        val weighIns = (8..28).map { back -> EmpiricalMaintenance.WeighIn(today.minusDays(back.toLong()), 70 + if (back % 2 == 0) 0.2 else -0.2) }
+        val result = estimate(days, weighIns)!!
+        assertTrue("the later diet is not set against the earlier weight", abs(result.caloriesFromDataAlone - 2_400) <= 80)
+        assertEquals(21, result.completeDays)
+    }
+
+    @Test
     fun steadyWeightMeansMaintenanceIsWhatWasEaten() {
         val result = estimate(diary(60, 2_400), scale(60, end = 70.0, weeklyChange = 0.0, noise = 0.3))!!
         assertTrue(abs(result.calories - 2_400) <= 20)

@@ -66,7 +66,7 @@ struct MaintenanceEstimateRow: View {
 
     /// Changes when anything the estimate is worked out from does.
     private var refreshKey: String {
-        "\(foodStore?.entries.count ?? 0)-\(weightStore?.entries.count ?? 0)-\(Int(profile.tdee))-\(profile.effectiveCalories)"
+        "\(foodStore?.entriesRevision ?? 0)-\(EmpiricalMaintenance.signature(of: weightStore?.entries ?? []))-\(Int(profile.tdee))-\(profile.effectiveCalories)"
     }
 
     private var formulaExplanation: Text {

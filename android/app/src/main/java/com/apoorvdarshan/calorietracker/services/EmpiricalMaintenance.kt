@@ -78,8 +78,8 @@ data class EmpiricalMaintenance(
 
             for (window in WINDOWS) {
                 val start = today.minusDays(window.toLong())
-                val complete = days.filter { it.isComplete && !it.date.isBefore(start) && it.date.isBefore(today) }
-                if (complete.size < MINIMUM_COMPLETE_DAYS || complete.size < window * MINIMUM_COVERAGE) continue
+                val inWindow = days.filter { it.isComplete && !it.date.isBefore(start) && it.date.isBefore(today) }
+                if (inWindow.size < MINIMUM_COMPLETE_DAYS) continue
 
                 // One point a day: several weigh-ins on a day are one measurement of it.
                 val points = weighIns
@@ -88,7 +88,14 @@ data class EmpiricalMaintenance(
                     .map { (date, readings) -> ChronoUnit.DAYS.between(start, date).toDouble() to readings.map { it.kg }.average() }
                     .sortedBy { it.first }
                 if (points.size < MINIMUM_WEIGH_IN_DAYS) continue
-                if (points.last().first - points.first().first < max(14.0, window * MINIMUM_WEIGHT_SPAN)) continue
+                val firstX = points.first().first
+                val lastX = points.last().first
+                if (lastX - firstX < max(14.0, window * MINIMUM_WEIGHT_SPAN)) continue
+
+                // Intake and weight have to be about the same days: only the diary between
+                // the first weigh-in and the last counts, and it has to cover those days.
+                val complete = inWindow.filter { ChronoUnit.DAYS.between(start, it.date).toDouble() in firstX..lastX }
+                if (complete.size < MINIMUM_COMPLETE_DAYS || complete.size < (lastX - firstX + 1) * MINIMUM_COVERAGE) continue
 
                 val n = points.size.toDouble()
                 val meanX = points.sumOf { it.first } / n

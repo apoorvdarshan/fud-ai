@@ -32,8 +32,6 @@
     <string name="bluetooth_scale_problem_location_off">Localizarea este oprită. Această versiune de Android are nevoie de ea pornită pentru a găsi dispozitive Bluetooth.</string>
     <string name="bluetooth_scale_body_fat_note">Grăsimea corporală este estimată din ceea ce măsoară cântarul, atunci când trimite acea valoare, și poate diferi de aplicația cântarului.</string>
     <string name="bluetooth_scale_logged_with_body_fat">S-au înregistrat %1$s și %2$s grăsime corporală de pe cântar</string>
-    <string name="bluetooth_scale_trained">Mă antrenez regulat</string>
-    <string name="bluetooth_scale_trained_footer">Grăsimea corporală este estimată din măsurătoarea cântarului cu o formulă pentru majoritatea adulților. Activează opțiunea pentru a folosi una făcută pentru persoanele antrenate, care dă o valoare mai mică.</string>
     <string name="bluetooth_scale_step_off">Gata. Poți coborî.</string>
     <string name="bluetooth_scale_barefoot">Grăsimea corporală nu a putut fi măsurată. Urcă pe cântar cu picioarele goale și uscate.</string>
 </resources>

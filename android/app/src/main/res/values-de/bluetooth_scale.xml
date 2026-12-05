@@ -32,8 +32,6 @@
     <string name="bluetooth_scale_problem_location_off">Der Standort ist aus. Diese Android-Version benötigt ihn eingeschaltet, um Bluetooth-Geräte zu finden.</string>
     <string name="bluetooth_scale_body_fat_note">Der Körperfettanteil wird aus dem geschätzt, was die Waage misst, sofern sie es sendet, und kann von der App der Waage abweichen.</string>
     <string name="bluetooth_scale_logged_with_body_fat">%1$s und %2$s Körperfett von deiner Waage erfasst</string>
-    <string name="bluetooth_scale_trained">Ich trainiere regelmäßig</string>
-    <string name="bluetooth_scale_trained_footer">Der Körperfettanteil wird aus der Messung der Waage mit einer Formel für die meisten Erwachsenen geschätzt. Schalte dies ein, um eine Formel für trainierte Menschen zu verwenden, die einen niedrigeren Wert ergibt.</string>
     <string name="bluetooth_scale_step_off">Fertig. Du kannst absteigen.</string>
     <string name="bluetooth_scale_barefoot">Körperfett konnte nicht gemessen werden. Stell dich mit bloßen, trockenen Füßen auf die Waage.</string>
 </resources>

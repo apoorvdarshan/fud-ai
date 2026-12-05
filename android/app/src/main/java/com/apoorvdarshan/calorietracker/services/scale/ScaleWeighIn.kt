@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.services.scale
 
+import com.apoorvdarshan.calorietracker.models.ActivityLevel
 import java.time.Duration
 import java.time.Instant
 import kotlin.math.abs
@@ -217,6 +218,13 @@ object ScaleEcho {
 object ScaleBodyFat {
     /** A body-fat fraction anyone could have. Outside it the inputs were wrong. */
     val plausible = 0.03..0.60
+
+    /**
+     * Whether someone counts as trained, and so gets the equation built on athletes: the
+     * activity level they already gave says so, with no setting of its own.
+     */
+    fun isTrained(level: ActivityLevel): Boolean =
+        level == ActivityLevel.ACTIVE || level == ActivityLevel.VERY_ACTIVE || level == ActivityLevel.EXTRA_ACTIVE
 
     /** Fat-free mass in kilograms. */
     fun fatFreeMass(heightCm: Double, weightKg: Double, ohms: Double, male: Boolean, trained: Boolean = false): Double {

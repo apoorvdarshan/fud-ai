@@ -32,8 +32,6 @@
     <string name="bluetooth_scale_problem_location_off">Locatie staat uit. Deze Android-versie heeft locatie nodig om Bluetooth-apparaten te vinden.</string>
     <string name="bluetooth_scale_body_fat_note">Lichaamsvet wordt geschat op basis van wat de weegschaal meet, als die dat verstuurt, en kan afwijken van de app van de weegschaal.</string>
     <string name="bluetooth_scale_logged_with_body_fat">%1$s en %2$s lichaamsvet van je weegschaal geregistreerd</string>
-    <string name="bluetooth_scale_trained">Ik train regelmatig</string>
-    <string name="bluetooth_scale_trained_footer">Lichaamsvet wordt geschat uit de meting van de weegschaal met een formule voor de meeste volwassenen. Zet dit aan om een formule voor getrainde mensen te gebruiken, die een lagere waarde geeft.</string>
     <string name="bluetooth_scale_step_off">Klaar. Je kunt afstappen.</string>
     <string name="bluetooth_scale_barefoot">Lichaamsvet kon niet worden gemeten. Ga met blote, droge voeten op de weegschaal staan.</string>
 </resources>

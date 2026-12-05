@@ -32,8 +32,6 @@
     <string name="bluetooth_scale_problem_location_off">Poloha je vypnutá. Tato verze Androidu ji potřebuje zapnutou, aby mohla hledat Bluetooth zařízení.</string>
     <string name="bluetooth_scale_body_fat_note">Tělesný tuk se odhaduje z toho, co váha měří, pokud to odesílá, a může se lišit od vlastní aplikace váhy.</string>
     <string name="bluetooth_scale_logged_with_body_fat">Z váhy zapsáno %1$s a %2$s tělesného tuku</string>
-    <string name="bluetooth_scale_trained">Pravidelně trénuji</string>
-    <string name="bluetooth_scale_trained_footer">Tělesný tuk se odhaduje z měření váhy podle vzorce pro většinu dospělých. Zapnutím použijete vzorec pro trénované lidi, který dává nižší hodnotu.</string>
     <string name="bluetooth_scale_step_off">Hotovo. Můžete sestoupit.</string>
     <string name="bluetooth_scale_barefoot">Tělesný tuk se nepodařilo změřit. Stoupněte si na váhu bosýma, suchýma nohama.</string>
 </resources>

@@ -61,6 +61,7 @@ import com.apoorvdarshan.calorietracker.models.WeightEntry
 import com.apoorvdarshan.calorietracker.services.scale.AndroidScaleRadio
 import com.apoorvdarshan.calorietracker.services.scale.BluetoothScaleManager
 import com.apoorvdarshan.calorietracker.services.scale.ScaleBody
+import com.apoorvdarshan.calorietracker.services.scale.ScaleBodyFat
 import com.apoorvdarshan.calorietracker.services.scale.ScaleJournal
 import com.apoorvdarshan.calorietracker.models.BodyFatEntry
 import com.apoorvdarshan.calorietracker.models.Gender
@@ -385,7 +386,7 @@ class AppContainer(app: FudAIApp) {
                         Gender.FEMALE -> false
                         Gender.OTHER -> null
                     },
-                    trained = prefs.bluetoothScaleTrained.first(),
+                    trained = ScaleBodyFat.isTrained(profile.activityLevel),
                 )
             }
 

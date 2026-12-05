@@ -32,8 +32,6 @@
     <string name="bluetooth_scale_problem_location_off">位置情報がオフです。このバージョンのAndroidでは、Bluetoothデバイスを見つけるためにオンにする必要があります。</string>
     <string name="bluetooth_scale_body_fat_note">体脂肪率は、体重計が測定値を送信する場合にその値から推定され、体重計のアプリとは異なることがあります。</string>
     <string name="bluetooth_scale_logged_with_body_fat">体重計から%1$sと体脂肪率%2$sを記録しました</string>
-    <string name="bluetooth_scale_trained">定期的にトレーニングしている</string>
-    <string name="bluetooth_scale_trained_footer">体脂肪率は、体重計の測定値から一般的な成人向けの式で推定されます。オンにすると、トレーニングをしている人向けの式を使用し、より低い値になります。</string>
     <string name="bluetooth_scale_step_off">完了しました。降りて大丈夫です。</string>
     <string name="bluetooth_scale_barefoot">体脂肪を測定できませんでした。素足で、足を乾かして体重計に乗ってください。</string>
 </resources>

@@ -32,8 +32,6 @@
     <string name="bluetooth_scale_problem_location_off">A localização está desativada. Esta versão do Android precisa dela ativada para encontrar dispositivos Bluetooth.</string>
     <string name="bluetooth_scale_body_fat_note">A gordura corporal é estimada a partir do que a balança mede, quando ela envia isso, e pode ser diferente do app da balança.</string>
     <string name="bluetooth_scale_logged_with_body_fat">%1$s e %2$s de gordura corporal registrados da sua balança</string>
-    <string name="bluetooth_scale_trained">Eu treino regularmente</string>
-    <string name="bluetooth_scale_trained_footer">A gordura corporal é estimada a partir da medição da balança com uma fórmula para a maioria dos adultos. Ative para usar uma fórmula feita para pessoas treinadas, que dá um valor mais baixo.</string>
     <string name="bluetooth_scale_step_off">Pronto. Pode descer.</string>
     <string name="bluetooth_scale_barefoot">Não foi possível medir a gordura corporal. Suba na balança com os pés descalços e secos.</string>
 </resources>

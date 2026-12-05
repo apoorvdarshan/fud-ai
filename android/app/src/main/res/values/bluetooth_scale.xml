@@ -40,8 +40,6 @@
     <string name="bluetooth_scale_problem_location_off">Location is off. This version of Android needs it on to find Bluetooth devices.</string>
     <string name="bluetooth_scale_body_fat_note">Body fat is estimated from what the scale measures, where it sends that, and can differ from the scale\'s own app.</string>
     <string name="bluetooth_scale_logged_with_body_fat">Logged %1$s and %2$s body fat from your scale</string>
-    <string name="bluetooth_scale_trained">I Train Regularly</string>
-    <string name="bluetooth_scale_trained_footer">Body fat is estimated from the scale\'s measurement with a formula for most adults. Turn this on to use one made for trained people, which gives a lower figure.</string>
     <string name="bluetooth_scale_step_off">Done. You can step off.</string>
     <string name="bluetooth_scale_barefoot">Couldn\'t measure body fat. Stand on the scale with bare, dry feet.</string>
 </resources>

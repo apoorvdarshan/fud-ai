@@ -32,8 +32,6 @@
     <string name="bluetooth_scale_problem_location_off">خدمة الموقع متوقفة. يحتاج هذا الإصدار من Android إلى تشغيلها للعثور على أجهزة البلوتوث.</string>
     <string name="bluetooth_scale_body_fat_note">تُقدَّر نسبة الدهون مما يقيسه الميزان إن كان يرسله، وقد تختلف عن تطبيق الميزان نفسه.</string>
     <string name="bluetooth_scale_logged_with_body_fat">تم تسجيل %1$s و%2$s دهون الجسم من ميزانك</string>
-    <string name="bluetooth_scale_trained">أتمرّن بانتظام</string>
-    <string name="bluetooth_scale_trained_footer">تُقدَّر نسبة الدهون من قياس الميزان بمعادلة تناسب معظم البالغين. فعّل هذا الخيار لاستخدام معادلة مخصّصة للمتمرّنين، وهي تعطي نسبة أقل.</string>
     <string name="bluetooth_scale_step_off">تم. يمكنك النزول.</string>
     <string name="bluetooth_scale_barefoot">تعذّر قياس دهون الجسم. قف على الميزان حافي القدمين وبقدمين جافتين.</string>
 </resources>

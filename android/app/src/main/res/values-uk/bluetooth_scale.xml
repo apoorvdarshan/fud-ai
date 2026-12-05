@@ -32,8 +32,6 @@
     <string name="bluetooth_scale_problem_location_off">Геолокацію вимкнено. Цій версії Android вона потрібна, щоб знаходити Bluetooth-пристрої.</string>
     <string name="bluetooth_scale_body_fat_note">Відсоток жиру оцінюється за вимірюванням ваг, якщо вони його передають, і може відрізнятися від застосунку ваг.</string>
     <string name="bluetooth_scale_logged_with_body_fat">Записано з ваг: %1$s і %2$s жиру</string>
-    <string name="bluetooth_scale_trained">Я регулярно тренуюся</string>
-    <string name="bluetooth_scale_trained_footer">Відсоток жиру оцінюється за вимірюванням ваг за формулою для більшості дорослих. Увімкніть, щоб використовувати формулу для тренованих людей: вона дає нижче значення.</string>
     <string name="bluetooth_scale_step_off">Готово. Можна сходити.</string>
     <string name="bluetooth_scale_barefoot">Не вдалося виміряти відсоток жиру. Станьте на ваги босими сухими ногами.</string>
 </resources>

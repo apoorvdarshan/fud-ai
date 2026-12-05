@@ -1806,11 +1806,6 @@ class PreferencesStore(
         ds.edit { if (json == null) it.remove(Keys.BLUETOOTH_SCALE_PAIRED) else it[Keys.BLUETOOTH_SCALE_PAIRED] = json }
     }
 
-    /// True for someone who trains regularly: body fat from the scale is then worked out
-    /// with the equation built on athletes.
-    val bluetoothScaleTrained: Flow<Boolean> = ds.data.map { it[Keys.BLUETOOTH_SCALE_TRAINED] ?: false }
-    suspend fun setBluetoothScaleTrained(v: Boolean) { ds.edit { it[Keys.BLUETOOTH_SCALE_TRAINED] = v } }
-
     /// The one-time introduction of the Bluetooth scale. Set only by its own buttons, so a
     /// killed app shows it again on the next launch.
     val hasSeenBluetoothScaleIntro: Flow<Boolean> = ds.data.map { it[Keys.HAS_SEEN_BLUETOOTH_SCALE_INTRO] ?: false }
@@ -1986,7 +1981,6 @@ class PreferencesStore(
         val DELETED_WEIGHT_ENTRY_IDS = stringPreferencesKey("deletedWeightEntryIds")
         val DELETED_SCALE_WEIGH_INS = stringPreferencesKey("deletedScaleWeighIns")
         val BLUETOOTH_SCALE_ENABLED = booleanPreferencesKey("bluetoothScaleEnabled")
-        val BLUETOOTH_SCALE_TRAINED = booleanPreferencesKey("bluetoothScaleTrained")
         val BLUETOOTH_SCALE_PAIRED = stringPreferencesKey(BLUETOOTH_SCALE_PAIRED_KEY)
         val HAS_SEEN_BLUETOOTH_SCALE_INTRO = booleanPreferencesKey("updateIntro.bluetoothScale.seen")
         val DELETED_BODY_FAT_ENTRY_IDS = stringPreferencesKey("deletedBodyFatEntryIds")

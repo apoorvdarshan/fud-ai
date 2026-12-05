@@ -32,8 +32,6 @@
     <string name="bluetooth_scale_problem_location_off">Lokalizacja jest wyłączona. Ta wersja Androida potrzebuje jej włączonej, aby znajdować urządzenia Bluetooth.</string>
     <string name="bluetooth_scale_body_fat_note">Tkanka tłuszczowa jest szacowana na podstawie pomiaru wagi, jeśli waga go wysyła, i może różnić się od wyniku w aplikacji wagi.</string>
     <string name="bluetooth_scale_logged_with_body_fat">Zapisano %1$s i %2$s tkanki tłuszczowej z wagi</string>
-    <string name="bluetooth_scale_trained">Trenuję regularnie</string>
-    <string name="bluetooth_scale_trained_footer">Tkanka tłuszczowa jest szacowana na podstawie pomiaru wagi według wzoru dla większości dorosłych. Włącz tę opcję, aby użyć wzoru dla osób trenujących, który daje niższy wynik.</string>
     <string name="bluetooth_scale_step_off">Gotowe. Możesz zejść.</string>
     <string name="bluetooth_scale_barefoot">Nie udało się zmierzyć tkanki tłuszczowej. Stań na wadze bosymi, suchymi stopami.</string>
 </resources>

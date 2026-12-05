@@ -37,7 +37,7 @@ class BluetoothScaleResourcesTest {
     @Test
     fun everyLanguageTranslatesEveryStringWithTheSamePlaceholders() {
         val english = strings("values")
-        assertEquals(37, english.size)
+        assertEquals(35, english.size)
         assertTrue(english.keys.all { it.startsWith("bluetooth_scale_") })
         for (folder in languageFolders) {
             val translated = strings(folder)

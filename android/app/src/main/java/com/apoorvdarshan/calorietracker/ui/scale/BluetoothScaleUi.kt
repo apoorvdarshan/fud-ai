@@ -108,10 +108,7 @@ import com.apoorvdarshan.calorietracker.ui.settings.ToggleRow
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import android.media.AudioManager
 import android.media.ToneGenerator
-import androidx.compose.material.icons.outlined.FitnessCenter
-import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 import java.time.Instant
 import java.util.Locale
 
@@ -278,19 +275,6 @@ private fun BluetoothScaleSettingsBody(container: AppContainer, modifier: Modifi
         }
         if (state.isEnabled) {
             MyScaleSection(state, metric, manager, onFind = { withBluetooth { manager.beginSearch() } })
-            val trained by container.prefs.bluetoothScaleTrained.collectAsState(initial = false)
-            val scope = rememberCoroutineScope()
-            WithFooter(stringResource(R.string.bluetooth_scale_trained_footer)) {
-                SectionCard(title = stringResource(R.string.progress_metric_body_fat)) {
-                    ToggleRow(
-                        label = stringResource(R.string.bluetooth_scale_trained),
-                        checked = trained,
-                        icon = Icons.Outlined.FitnessCenter,
-                        switchModifier = Modifier.testTag("bluetoothScale.trained"),
-                        onChange = { on -> scope.launch { container.prefs.setBluetoothScaleTrained(on) } }
-                    )
-                }
-            }
         }
         WithFooter(
             stringResource(R.string.bluetooth_scale_supported_footer) + " " + stringResource(R.string.bluetooth_scale_body_fat_note)

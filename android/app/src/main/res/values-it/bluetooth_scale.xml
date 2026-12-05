@@ -32,8 +32,6 @@
     <string name="bluetooth_scale_problem_location_off">La posizione è disattivata. Questa versione di Android ha bisogno che sia attiva per trovare i dispositivi Bluetooth.</string>
     <string name="bluetooth_scale_body_fat_note">Il grasso corporeo è stimato da ciò che la bilancia misura, quando lo invia, e può differire dall’app della bilancia.</string>
     <string name="bluetooth_scale_logged_with_body_fat">Registrati %1$s e %2$s di grasso corporeo dalla bilancia</string>
-    <string name="bluetooth_scale_trained">Mi alleno regolarmente</string>
-    <string name="bluetooth_scale_trained_footer">Il grasso corporeo è stimato dalla misurazione della bilancia con una formula adatta alla maggior parte degli adulti. Attiva questa opzione per usarne una pensata per chi si allena, che dà un valore più basso.</string>
     <string name="bluetooth_scale_step_off">Fatto. Puoi scendere.</string>
     <string name="bluetooth_scale_barefoot">Impossibile misurare il grasso corporeo. Sali sulla bilancia a piedi nudi e asciutti.</string>
 </resources>

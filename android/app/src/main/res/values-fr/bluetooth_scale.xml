@@ -32,8 +32,6 @@
     <string name="bluetooth_scale_problem_location_off">La localisation est désactivée. Cette version d’Android a besoin qu’elle soit activée pour trouver les appareils Bluetooth.</string>
     <string name="bluetooth_scale_body_fat_note">La masse grasse est estimée à partir de ce que mesure la balance, lorsqu’elle l’envoie, et peut différer de l’app de la balance.</string>
     <string name="bluetooth_scale_logged_with_body_fat">%1$s et %2$s de masse grasse enregistrés depuis votre balance</string>
-    <string name="bluetooth_scale_trained">Je m’entraîne régulièrement</string>
-    <string name="bluetooth_scale_trained_footer">La masse grasse est estimée à partir de la mesure de la balance avec une formule adaptée à la plupart des adultes. Activez cette option pour utiliser une formule conçue pour les personnes entraînées, qui donne un chiffre plus bas.</string>
     <string name="bluetooth_scale_step_off">Terminé. Vous pouvez descendre.</string>
     <string name="bluetooth_scale_barefoot">Impossible de mesurer la masse grasse. Montez sur la balance pieds nus et secs.</string>
 </resources>

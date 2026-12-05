@@ -1,6 +1,9 @@
 package com.apoorvdarshan.calorietracker.data
 
 import com.apoorvdarshan.calorietracker.models.BodyFatEntry
+import com.apoorvdarshan.calorietracker.models.WeightEntry
+import com.apoorvdarshan.calorietracker.services.scale.ScaleBodyFat
+import java.time.Duration
 import com.apoorvdarshan.calorietracker.services.health.ExternalBodyFat
 import com.apoorvdarshan.calorietracker.services.health.HealthConnectManager
 import kotlinx.coroutines.flow.Flow
@@ -50,6 +53,11 @@ class BodyFatRepository(
         // Remember the deletion first, like WeightRepository.deleteEntry: a Health Connect
         // re-import would otherwise bring back a reading another app wrote.
         prefs.addDeletedBodyFatEntryId(id.toString())
+        // One worked out from a Bluetooth scale is also remembered by its time: the scale
+        // app's own figure for that weigh-in has another id and another value.
+        prefs.bodyFatEntries.first()
+            .firstOrNull { it.id == id && it.source == WeightEntry.BLUETOOTH_SCALE_SOURCE }
+            ?.let { prefs.addDeletedScaleBodyFatTime(it.date.toEpochMilli()) }
         prefs.updateBodyFatEntries { current -> current.filter { it.id != id } }
         syncProfileBodyFatToLatest()
         // Delete the HC record even when sync is off (iOS parity, best-effort) —
@@ -89,8 +97,10 @@ class BodyFatRepository(
         if (incoming.isEmpty()) return
         var changed = false
         // Same transaction as the merge, like WeightRepository.importExternalWeights.
+        val own = external.mapNotNullTo(HashSet()) { manager.ownRecordId(it.clientRecordId) }
+        val deletedScaleTimes = prefs.deletedScaleBodyFatTimes.first().map(Instant::ofEpochMilli)
         prefs.updateBodyFatEntriesSkippingDeleted { current, deletedIds ->
-            val merged = mergeExternalBodyFats(current, incoming, deletedIds)
+            val merged = mergeExternalBodyFats(current, withoutScaleBodyFatEchoes(current, incoming, own, deletedScaleTimes), deletedIds)
             changed = merged != null
             merged ?: current
         }
@@ -104,8 +114,10 @@ class BodyFatRepository(
         val manager = health ?: return
         val incoming = toEntries(manager, external)
         if (incoming.isEmpty()) return
+        val own = external.mapNotNullTo(HashSet()) { manager.ownRecordId(it.clientRecordId) }
+        val deletedScaleTimes = prefs.deletedScaleBodyFatTimes.first().map(Instant::ofEpochMilli)
         prefs.updateBodyFatEntriesSkippingDeleted { current, deletedIds ->
-            addMissingById(current, incoming, deletedIds, BodyFatEntry::id)?.sortedBy { it.date } ?: current
+            addMissingById(current, withoutScaleBodyFatEchoes(current, incoming, own, deletedScaleTimes), deletedIds, BodyFatEntry::id)?.sortedBy { it.date } ?: current
         }
     }
 
@@ -162,6 +174,28 @@ class BodyFatRepository(
  * Upserts Health Connect body-fat readings into [current] by id, skipping ids in
  * [deletedIds]. Returns the merged history sorted by date, or null when nothing changed.
  */
+/**
+ * [incoming] without the readings that are a Bluetooth scale weigh-in over again: the
+ * scale app's own body-fat figure for a weigh-in Fud AI worked one out for itself. The two
+ * formulas never agree, so the match is by time alone. Readings already held, and Fud AI's
+ * own records ([ownIds]), are left alone.
+ */
+internal fun withoutScaleBodyFatEchoes(
+    current: List<BodyFatEntry>,
+    incoming: List<BodyFatEntry>,
+    ownIds: Set<UUID>,
+    /** When scale readings the user deleted were taken: their copies stay out too. */
+    deletedScaleTimes: List<Instant> = emptyList()
+): List<BodyFatEntry> {
+    val scaleTimes = current.filter { it.source == WeightEntry.BLUETOOTH_SCALE_SOURCE }.map { it.date } + deletedScaleTimes
+    if (scaleTimes.isEmpty()) return incoming
+    val held = current.mapTo(HashSet()) { it.id }
+    return incoming.filterNot { entry ->
+        entry.id !in held && entry.id !in ownIds &&
+            scaleTimes.any { Duration.between(it, entry.date).abs() <= ScaleBodyFat.echoWindow }
+    }
+}
+
 internal fun mergeExternalBodyFats(
     current: List<BodyFatEntry>,
     incoming: List<BodyFatEntry>,
@@ -173,7 +207,7 @@ internal fun mergeExternalBodyFats(
         if (entry.id.toString() in deletedIds) continue
         val existing = byId[entry.id]
         if (existing == null || abs(existing.bodyFatFraction - entry.bodyFatFraction) > 0.0001 || existing.date != entry.date) {
-            byId[entry.id] = entry
+            byId[entry.id] = if (entry.source == null && existing?.source != null) entry.copy(source = existing.source) else entry
             changed = true
         }
     }

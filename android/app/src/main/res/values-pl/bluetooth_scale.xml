@@ -1,0 +1,37 @@
+<resources>
+    <string name="bluetooth_scale_title">Waga Bluetooth</string>
+    <string name="bluetooth_scale_summary">Stań na wadze, gdy Fud AI jest otwarta, a Twoja waga zapisze się sama, razem z tkanką tłuszczową, jeśli waga ją mierzy.</string>
+    <string name="bluetooth_scale_set_up">Skonfiguruj</string>
+    <string name="bluetooth_scale_enable">Zapisuj wagę z mojej wagi</string>
+    <string name="bluetooth_scale_enable_footer">Działa, gdy Fud AI jest otwarta. Fud AI tylko nasłuchuje wagi i nigdy nie zmienia jej ustawień.</string>
+    <string name="bluetooth_scale_my_scale">Moja waga</string>
+    <string name="bluetooth_scale_find">Znajdź moją wagę</string>
+    <string name="bluetooth_scale_searching">Szukanie wag…</string>
+    <string name="bluetooth_scale_stop">Zatrzymaj wyszukiwanie</string>
+    <string name="bluetooth_scale_wake_hint">Stań na wadze, aby ją wybudzić.</string>
+    <string name="bluetooth_scale_pick_hint">Wybierz tę, która pokazuje taką samą wagę jak wyświetlacz Twojej wagi.</string>
+    <string name="bluetooth_scale_tap_to_use">Stuknij, aby używać tej wagi</string>
+    <string name="bluetooth_scale_ready">Gotowe. Stań na wadze.</string>
+    <string name="bluetooth_scale_forget">Zapomnij tę wagę</string>
+    <string name="bluetooth_scale_standard">Standardowa waga Bluetooth</string>
+    <string name="bluetooth_scale_supported">Obsługiwane wagi</string>
+    <string name="bluetooth_scale_supported_footer">Nie można odczytać wag, które działają tylko przez Wi-Fi lub szyfrują pomiary.</string>
+    <string name="bluetooth_scale_not_listed">Nie ma Twojej wagi na liście?</string>
+    <string name="bluetooth_scale_copy_details">Kopiuj szczegóły wyszukiwania</string>
+    <string name="bluetooth_scale_copied">Skopiowano</string>
+    <string name="bluetooth_scale_details_footer">Uruchom wyszukiwanie, stojąc na wadze, a potem skopiuj szczegóły i wyślij je nam, abyśmy mogli ją dodać. Zawierają nazwy urządzeń Bluetooth w pobliżu.</string>
+    <string name="bluetooth_scale_problem_off">Bluetooth jest wyłączony. Włącz go, aby odczytać wagę.</string>
+    <string name="bluetooth_scale_problem_unauthorized">Fud AI potrzebuje dostępu do Bluetooth, aby odczytać wagę.</string>
+    <string name="bluetooth_scale_problem_unsupported">Na tym urządzeniu nie można używać wag Bluetooth.</string>
+    <string name="bluetooth_scale_from_scale">Z wagi</string>
+    <string name="bluetooth_scale_logged">Zapisano %1$s z Twojej wagi</string>
+    <string name="bluetooth_scale_question">Twoja waga pokazała %1$s. Zapisać?</string>
+    <string name="bluetooth_scale_ignore">Ignoruj</string>
+    <string name="bluetooth_scale_intro_path">Aby to włączyć, przejdź do %1$s i wybierz swoją wagę.</string>
+    <string name="bluetooth_scale_problem_location_permission">Ta wersja Androida potrzebuje uprawnienia do lokalizacji, aby znajdować urządzenia Bluetooth. Fud AI nie korzysta z Twojej lokalizacji.</string>
+    <string name="bluetooth_scale_problem_location_off">Lokalizacja jest wyłączona. Ta wersja Androida potrzebuje jej włączonej, aby znajdować urządzenia Bluetooth.</string>
+    <string name="bluetooth_scale_body_fat_note">Tkanka tłuszczowa jest szacowana na podstawie pomiaru wagi, jeśli waga go wysyła, i może różnić się od wyniku w aplikacji wagi.</string>
+    <string name="bluetooth_scale_logged_with_body_fat">Zapisano %1$s i %2$s tkanki tłuszczowej z wagi</string>
+    <string name="bluetooth_scale_step_off">Gotowe. Możesz zejść.</string>
+    <string name="bluetooth_scale_barefoot">Nie udało się zmierzyć tkanki tłuszczowej. Stań na wadze bosymi, suchymi stopami.</string>
+</resources>

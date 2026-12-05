@@ -247,6 +247,7 @@ import com.apoorvdarshan.calorietracker.ui.navigation.BottomNavScrollPadding
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import com.apoorvdarshan.calorietracker.ui.theme.AppThemeColor
 import com.apoorvdarshan.calorietracker.ui.navigation.FudAIRoutes
+import com.apoorvdarshan.calorietracker.ui.scale.bluetoothScaleSummary
 import com.apoorvdarshan.calorietracker.ui.util.clockTimePattern
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.Dispatchers
@@ -1733,6 +1734,23 @@ fun SettingsScreen(
                     stringResource(R.string.settings_permissions),
                     icon = Icons.Outlined.Link,
                     onClick = ::openHealthConnectAccess
+                )
+            }
+            // Reads the weight straight from a Bluetooth scale; no Health Connect involved.
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                val bluetoothScale by container.bluetoothScale.state.collectAsState()
+                SectionCard {
+                    SettingRow(
+                        stringResource(R.string.bluetooth_scale_title),
+                        bluetoothScaleSummary(bluetoothScale),
+                        icon = Icons.Outlined.MonitorWeight
+                    ) { nav.navigate(FudAIRoutes.BLUETOOTH_SCALE) { launchSingleTop = true } }
+                }
+                Text(
+                    stringResource(R.string.bluetooth_scale_summary),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.58f),
+                    modifier = Modifier.padding(horizontal = 4.dp)
                 )
             }
             }

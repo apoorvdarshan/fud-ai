@@ -1,0 +1,37 @@
+<resources>
+    <string name="bluetooth_scale_title">Bluetooth-weegschaal</string>
+    <string name="bluetooth_scale_summary">Ga op je weegschaal staan terwijl Fud AI open is en je gewicht wordt voor je geregistreerd, met lichaamsvet als je weegschaal dat meet.</string>
+    <string name="bluetooth_scale_set_up">Instellen</string>
+    <string name="bluetooth_scale_enable">Gewicht van mijn weegschaal vastleggen</string>
+    <string name="bluetooth_scale_enable_footer">Werkt zolang Fud AI open is. Fud AI luistert alleen naar je weegschaal en verandert nooit de instellingen ervan.</string>
+    <string name="bluetooth_scale_my_scale">Mijn weegschaal</string>
+    <string name="bluetooth_scale_find">Zoek mijn weegschaal</string>
+    <string name="bluetooth_scale_searching">Weegschalen zoeken…</string>
+    <string name="bluetooth_scale_stop">Stop met zoeken</string>
+    <string name="bluetooth_scale_wake_hint">Ga op je weegschaal staan om hem te activeren.</string>
+    <string name="bluetooth_scale_pick_hint">Kies de weegschaal die hetzelfde gewicht toont als het display van je weegschaal.</string>
+    <string name="bluetooth_scale_tap_to_use">Tik om deze weegschaal te gebruiken</string>
+    <string name="bluetooth_scale_ready">Klaar. Ga op je weegschaal staan.</string>
+    <string name="bluetooth_scale_forget">Vergeet deze weegschaal</string>
+    <string name="bluetooth_scale_standard">Standaard Bluetooth-weegschaal</string>
+    <string name="bluetooth_scale_supported">Ondersteunde weegschalen</string>
+    <string name="bluetooth_scale_supported_footer">Weegschalen die alleen via wifi werken of hun metingen versleutelen, kunnen niet worden uitgelezen.</string>
+    <string name="bluetooth_scale_not_listed">Staat je weegschaal er niet bij?</string>
+    <string name="bluetooth_scale_copy_details">Kopieer zoekgegevens</string>
+    <string name="bluetooth_scale_copied">Gekopieerd</string>
+    <string name="bluetooth_scale_details_footer">Zoek terwijl je op je weegschaal staat, kopieer daarna de gegevens en stuur ze naar ons zodat we hem kunnen toevoegen. Ze bevatten de namen van Bluetooth-apparaten bij jou in de buurt.</string>
+    <string name="bluetooth_scale_problem_off">Bluetooth staat uit. Zet het aan om je weegschaal uit te lezen.</string>
+    <string name="bluetooth_scale_problem_unauthorized">Fud AI heeft Bluetooth-toegang nodig om je weegschaal uit te lezen.</string>
+    <string name="bluetooth_scale_problem_unsupported">Bluetooth-weegschalen kunnen op dit apparaat niet worden gebruikt.</string>
+    <string name="bluetooth_scale_from_scale">Van weegschaal</string>
+    <string name="bluetooth_scale_logged">%1$s vastgelegd van je weegschaal</string>
+    <string name="bluetooth_scale_question">Je weegschaal gaf %1$s aan. Vastleggen?</string>
+    <string name="bluetooth_scale_ignore">Negeer</string>
+    <string name="bluetooth_scale_intro_path">Ga naar %1$s om dit in te schakelen en kies je weegschaal.</string>
+    <string name="bluetooth_scale_problem_location_permission">Deze Android-versie heeft de locatietoestemming nodig om Bluetooth-apparaten te vinden. Fud AI gebruikt je locatie niet.</string>
+    <string name="bluetooth_scale_problem_location_off">Locatie staat uit. Deze Android-versie heeft locatie nodig om Bluetooth-apparaten te vinden.</string>
+    <string name="bluetooth_scale_body_fat_note">Lichaamsvet wordt geschat op basis van wat de weegschaal meet, als die dat verstuurt, en kan afwijken van de app van de weegschaal.</string>
+    <string name="bluetooth_scale_logged_with_body_fat">%1$s en %2$s lichaamsvet van je weegschaal geregistreerd</string>
+    <string name="bluetooth_scale_step_off">Klaar. Je kunt afstappen.</string>
+    <string name="bluetooth_scale_barefoot">Lichaamsvet kon niet worden gemeten. Ga met blote, droge voeten op de weegschaal staan.</string>
+</resources>

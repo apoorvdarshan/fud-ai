@@ -1,0 +1,37 @@
+<resources>
+    <string name="bluetooth_scale_title">Bluetooth Tartı</string>
+    <string name="bluetooth_scale_summary">Fud AI açıkken tartına çık, kilon senin için kaydedilsin; tartın ölçüyorsa vücut yağı da.</string>
+    <string name="bluetooth_scale_set_up">Kur</string>
+    <string name="bluetooth_scale_enable">Kiloyu Tartımdan Kaydet</string>
+    <string name="bluetooth_scale_enable_footer">Fud AI açıkken çalışır. Fud AI tartını yalnızca dinler ve ayarlarını asla değiştirmez.</string>
+    <string name="bluetooth_scale_my_scale">Tartım</string>
+    <string name="bluetooth_scale_find">Tartımı Bul</string>
+    <string name="bluetooth_scale_searching">Tartılar aranıyor…</string>
+    <string name="bluetooth_scale_stop">Aramayı Durdur</string>
+    <string name="bluetooth_scale_wake_hint">Uyandırmak için tartına çık.</string>
+    <string name="bluetooth_scale_pick_hint">Tartının ekranıyla aynı kiloyu göstereni seç.</string>
+    <string name="bluetooth_scale_tap_to_use">Bu tartıyı kullanmak için dokun</string>
+    <string name="bluetooth_scale_ready">Hazır. Tartına çık.</string>
+    <string name="bluetooth_scale_forget">Bu Tartıyı Unut</string>
+    <string name="bluetooth_scale_standard">Standart Bluetooth tartı</string>
+    <string name="bluetooth_scale_supported">Desteklenen Tartılar</string>
+    <string name="bluetooth_scale_supported_footer">Yalnızca Wi-Fi ile çalışan veya ölçümlerini şifreleyen tartılar okunamaz.</string>
+    <string name="bluetooth_scale_not_listed">Tartın Listede Yok mu?</string>
+    <string name="bluetooth_scale_copy_details">Arama Ayrıntılarını Kopyala</string>
+    <string name="bluetooth_scale_copied">Kopyalandı</string>
+    <string name="bluetooth_scale_details_footer">Tartının üzerindeyken arama yap, ardından ayrıntıları kopyalayıp bize gönder; biz de ekleyelim. Ayrıntılar yakınındaki Bluetooth cihazlarının adlarını içerir.</string>
+    <string name="bluetooth_scale_problem_off">Bluetooth kapalı. Tartını okumak için aç.</string>
+    <string name="bluetooth_scale_problem_unauthorized">Fud AI\'ın tartını okuyabilmesi için Bluetooth erişimi gerekiyor.</string>
+    <string name="bluetooth_scale_problem_unsupported">Bu cihazda Bluetooth tartılar kullanılamaz.</string>
+    <string name="bluetooth_scale_from_scale">Tartıdan</string>
+    <string name="bluetooth_scale_logged">Tartından %1$s kaydedildi</string>
+    <string name="bluetooth_scale_question">Tartın %1$s gösterdi. Kaydedilsin mi?</string>
+    <string name="bluetooth_scale_ignore">Yok Say</string>
+    <string name="bluetooth_scale_intro_path">Açmak için %1$s bölümüne git ve tartını seç.</string>
+    <string name="bluetooth_scale_problem_location_permission">Android\'in bu sürümü, Bluetooth cihazlarını bulmak için Konum iznine ihtiyaç duyar. Fud AI konumunu kullanmaz.</string>
+    <string name="bluetooth_scale_problem_location_off">Konum kapalı. Android\'in bu sürümünde Bluetooth cihazlarını bulmak için açık olması gerekir.</string>
+    <string name="bluetooth_scale_body_fat_note">Vücut yağı, tartı gönderdiğinde tartının ölçtüğü değerden tahmin edilir ve tartının kendi uygulamasından farklı olabilir.</string>
+    <string name="bluetooth_scale_logged_with_body_fat">Tartından %1$s ve %2$s vücut yağı kaydedildi</string>
+    <string name="bluetooth_scale_step_off">Tamam. İnebilirsin.</string>
+    <string name="bluetooth_scale_barefoot">Vücut yağı ölçülemedi. Tartıya çıplak ve kuru ayakla çık.</string>
+</resources>

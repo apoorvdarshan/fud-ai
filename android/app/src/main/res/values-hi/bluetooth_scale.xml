@@ -1,0 +1,37 @@
+<resources>
+    <string name="bluetooth_scale_title">ब्लूटूथ स्केल</string>
+    <string name="bluetooth_scale_summary">Fud AI खुला रखकर अपने स्केल पर खड़े हों और आपका वज़न अपने आप दर्ज हो जाएगा, साथ में बॉडी फैट भी, अगर आपका स्केल उसे मापता है।</string>
+    <string name="bluetooth_scale_set_up">सेट अप करें</string>
+    <string name="bluetooth_scale_enable">मेरे स्केल से वज़न दर्ज करें</string>
+    <string name="bluetooth_scale_enable_footer">Fud AI खुला होने पर काम करता है। Fud AI आपके स्केल को केवल सुनता है और उसकी सेटिंग्स कभी नहीं बदलता।</string>
+    <string name="bluetooth_scale_my_scale">मेरा स्केल</string>
+    <string name="bluetooth_scale_find">मेरा स्केल खोजें</string>
+    <string name="bluetooth_scale_searching">स्केल खोजे जा रहे हैं…</string>
+    <string name="bluetooth_scale_stop">खोज रोकें</string>
+    <string name="bluetooth_scale_wake_hint">स्केल को चालू करने के लिए उस पर खड़े हों।</string>
+    <string name="bluetooth_scale_pick_hint">वह स्केल चुनें जो आपके स्केल के डिस्प्ले जितना ही वज़न दिखा रहा हो।</string>
+    <string name="bluetooth_scale_tap_to_use">इस स्केल का उपयोग करने के लिए टैप करें</string>
+    <string name="bluetooth_scale_ready">तैयार। अपने स्केल पर खड़े हों।</string>
+    <string name="bluetooth_scale_forget">यह स्केल भूल जाएँ</string>
+    <string name="bluetooth_scale_standard">स्टैंडर्ड ब्लूटूथ स्केल</string>
+    <string name="bluetooth_scale_supported">समर्थित स्केल</string>
+    <string name="bluetooth_scale_supported_footer">जो स्केल केवल Wi-Fi पर चलते हैं या अपनी रीडिंग एन्क्रिप्ट करते हैं, उन्हें पढ़ा नहीं जा सकता।</string>
+    <string name="bluetooth_scale_not_listed">आपका स्केल सूची में नहीं है?</string>
+    <string name="bluetooth_scale_copy_details">खोज का विवरण कॉपी करें</string>
+    <string name="bluetooth_scale_copied">कॉपी हो गया</string>
+    <string name="bluetooth_scale_details_footer">अपने स्केल पर खड़े होकर खोजें, फिर विवरण कॉपी करके हमें भेजें ताकि हम उसे जोड़ सकें। विवरण में आपके आस-पास के ब्लूटूथ डिवाइस के नाम शामिल होते हैं।</string>
+    <string name="bluetooth_scale_problem_off">ब्लूटूथ बंद है। अपना स्केल पढ़ने के लिए इसे चालू करें।</string>
+    <string name="bluetooth_scale_problem_unauthorized">आपका स्केल पढ़ने के लिए Fud AI को ब्लूटूथ की अनुमति चाहिए।</string>
+    <string name="bluetooth_scale_problem_unsupported">इस डिवाइस पर ब्लूटूथ स्केल का उपयोग नहीं किया जा सकता।</string>
+    <string name="bluetooth_scale_from_scale">स्केल से</string>
+    <string name="bluetooth_scale_logged">आपके स्केल से %1$s दर्ज किया गया</string>
+    <string name="bluetooth_scale_question">आपके स्केल ने %1$s दिखाया। दर्ज करें?</string>
+    <string name="bluetooth_scale_ignore">अनदेखा करें</string>
+    <string name="bluetooth_scale_intro_path">इसे चालू करने के लिए %1$s में जाएँ और अपना स्केल चुनें।</string>
+    <string name="bluetooth_scale_problem_location_permission">Android के इस वर्शन में ब्लूटूथ डिवाइस खोजने के लिए लोकेशन की अनुमति चाहिए। Fud AI आपकी लोकेशन का उपयोग नहीं करता।</string>
+    <string name="bluetooth_scale_problem_location_off">लोकेशन बंद है। Android के इस वर्शन में ब्लूटूथ डिवाइस खोजने के लिए इसे चालू रखना ज़रूरी है।</string>
+    <string name="bluetooth_scale_body_fat_note">बॉडी फैट का अनुमान स्केल के माप से लगाया जाता है, जब स्केल उसे भेजता है, और यह स्केल के अपने ऐप से अलग हो सकता है।</string>
+    <string name="bluetooth_scale_logged_with_body_fat">आपके स्केल से %1$s और %2$s बॉडी फैट दर्ज किया गया</string>
+    <string name="bluetooth_scale_step_off">हो गया। आप उतर सकते हैं।</string>
+    <string name="bluetooth_scale_barefoot">बॉडी फैट नहीं मापा जा सका। स्केल पर नंगे और सूखे पैरों से खड़े हों।</string>
+</resources>

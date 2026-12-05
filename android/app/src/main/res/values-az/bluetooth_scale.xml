@@ -1,0 +1,37 @@
+<resources>
+    <string name="bluetooth_scale_title">Bluetooth Tərəzi</string>
+    <string name="bluetooth_scale_summary">Fud AI açıq olarkən tərəzinin üstünə çıxın, çəkiniz sizin üçün qeyd ediləcək; tərəziniz ölçürsə, bədən yağı da.</string>
+    <string name="bluetooth_scale_set_up">Quraşdır</string>
+    <string name="bluetooth_scale_enable">Çəkini Tərəzimdən Qeyd Et</string>
+    <string name="bluetooth_scale_enable_footer">Fud AI açıq ikən işləyir. Fud AI tərəzinizi yalnız dinləyir və onun ayarlarını heç vaxt dəyişmir.</string>
+    <string name="bluetooth_scale_my_scale">Tərəzim</string>
+    <string name="bluetooth_scale_find">Tərəzimi Tap</string>
+    <string name="bluetooth_scale_searching">Tərəzilər axtarılır…</string>
+    <string name="bluetooth_scale_stop">Axtarışı Dayandır</string>
+    <string name="bluetooth_scale_wake_hint">Oyatmaq üçün tərəziyə çıxın.</string>
+    <string name="bluetooth_scale_pick_hint">Tərəzinizin ekranı ilə eyni çəkini göstərəni seçin.</string>
+    <string name="bluetooth_scale_tap_to_use">Bu tərəzidən istifadə etmək üçün toxunun</string>
+    <string name="bluetooth_scale_ready">Hazırdır. Tərəziyə çıxın.</string>
+    <string name="bluetooth_scale_forget">Bu Tərəzini Unut</string>
+    <string name="bluetooth_scale_standard">Standart Bluetooth tərəzi</string>
+    <string name="bluetooth_scale_supported">Dəstəklənən Tərəzilər</string>
+    <string name="bluetooth_scale_supported_footer">Yalnız Wi-Fi ilə işləyən və ya ölçmələrini şifrələyən tərəziləri oxumaq olmur.</string>
+    <string name="bluetooth_scale_not_listed">Tərəziniz Siyahıda Yoxdur?</string>
+    <string name="bluetooth_scale_copy_details">Axtarış Təfərrüatlarını Kopyala</string>
+    <string name="bluetooth_scale_copied">Kopyalandı</string>
+    <string name="bluetooth_scale_details_footer">Tərəzinin üstündə dayanaraq axtarış edin, sonra təfərrüatları kopyalayıb bizə göndərin ki, onu əlavə edək. Təfərrüatlara yaxınlıqdakı Bluetooth cihazlarının adları daxildir.</string>
+    <string name="bluetooth_scale_problem_off">Bluetooth söndürülüb. Tərəzini oxumaq üçün onu yandırın.</string>
+    <string name="bluetooth_scale_problem_unauthorized">Fud AI-ın tərəzinizi oxuması üçün Bluetooth icazəsi lazımdır.</string>
+    <string name="bluetooth_scale_problem_unsupported">Bu cihazda Bluetooth tərəzilərdən istifadə etmək olmur.</string>
+    <string name="bluetooth_scale_from_scale">Tərəzidən</string>
+    <string name="bluetooth_scale_logged">Tərəzinizdən %1$s qeyd olundu</string>
+    <string name="bluetooth_scale_question">Tərəziniz %1$s göstərdi. Qeyd edilsin?</string>
+    <string name="bluetooth_scale_ignore">Nəzərə Alma</string>
+    <string name="bluetooth_scale_intro_path">Yandırmaq üçün %1$s bölməsinə keçin və tərəzinizi seçin.</string>
+    <string name="bluetooth_scale_problem_location_permission">Android-in bu versiyasında Bluetooth cihazlarını tapmaq üçün Məkan icazəsi lazımdır. Fud AI məkanınızdan istifadə etmir.</string>
+    <string name="bluetooth_scale_problem_location_off">Məkan söndürülüb. Android-in bu versiyasında Bluetooth cihazlarını tapmaq üçün onu yandırmaq lazımdır.</string>
+    <string name="bluetooth_scale_body_fat_note">Bədən yağı tərəzinin ölçdüyü dəyərə əsasən (tərəzi onu göndərirsə) təxmin edilir və tərəzinin öz tətbiqindən fərqlənə bilər.</string>
+    <string name="bluetooth_scale_logged_with_body_fat">Tərəzinizdən %1$s və %2$s bədən yağı qeyd edildi</string>
+    <string name="bluetooth_scale_step_off">Hazırdır. Düşə bilərsiniz.</string>
+    <string name="bluetooth_scale_barefoot">Bədən yağını ölçmək mümkün olmadı. Tərəzinin üstündə ayaqyalın və quru ayaqlarla dayanın.</string>
+</resources>

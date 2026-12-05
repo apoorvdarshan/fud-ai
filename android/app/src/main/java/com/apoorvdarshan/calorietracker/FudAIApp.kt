@@ -57,6 +57,15 @@ import com.apoorvdarshan.calorietracker.services.ondevice.LocalSpeechRuntime
 import com.apoorvdarshan.calorietracker.services.ondevice.LocalModelManager
 import com.apoorvdarshan.calorietracker.services.ondevice.LocalWhisperRuntime
 import com.apoorvdarshan.calorietracker.services.ondevice.RetiredOfflineVoiceFiles
+import com.apoorvdarshan.calorietracker.models.WeightEntry
+import com.apoorvdarshan.calorietracker.services.scale.AndroidScaleRadio
+import com.apoorvdarshan.calorietracker.services.scale.BluetoothScaleManager
+import com.apoorvdarshan.calorietracker.services.scale.ScaleBody
+import com.apoorvdarshan.calorietracker.services.scale.ScaleBodyFat
+import com.apoorvdarshan.calorietracker.services.scale.ScaleJournal
+import com.apoorvdarshan.calorietracker.models.BodyFatEntry
+import com.apoorvdarshan.calorietracker.models.Gender
+import com.apoorvdarshan.calorietracker.services.scale.ScaleSettings
 import com.apoorvdarshan.calorietracker.services.speech.SpeechService
 import com.apoorvdarshan.calorietracker.services.voice.VoiceAssistantController
 import com.apoorvdarshan.calorietracker.services.voice.createVoicePreviewController
@@ -334,6 +343,64 @@ class AppContainer(app: FudAIApp) {
     val foodRepository = FoodRepository(prefs, health, imageStore)
     val weightRepository = WeightRepository(prefs, profileRepository, health)
     val bodyFatRepository = BodyFatRepository(prefs, profileRepository, health)
+
+    /** Bluetooth Low Energy for [bluetoothScale]. Left alone under instrumentation. */
+    val scaleRadio = AndroidScaleRadio(app, usesRadio = app.backgroundServicesEnabled)
+
+    /** Hears the chosen Bluetooth scale while the app is open, and logs the weigh-in. */
+    val bluetoothScale = BluetoothScaleManager(
+        scope = CoroutineScope(
+            SupervisorJob() + Dispatchers.Main.immediate + CoroutineExceptionHandler { _, throwable ->
+                Log.e("AppContainer", "Bluetooth scale task failed", throwable)
+            }
+        ),
+        settings = object : ScaleSettings {
+            override val enabled = prefs.bluetoothScaleEnabled
+            override val pairedScale = prefs.bluetoothScalePaired
+            override suspend fun setEnabled(enabled: Boolean) = prefs.setBluetoothScaleEnabled(enabled)
+            override suspend fun setPairedScale(encoded: String?) = prefs.setBluetoothScalePaired(encoded)
+        },
+        journal = object : ScaleJournal {
+            override suspend fun weights(): List<WeightEntry> = prefs.weightEntries.first()
+            override suspend fun profileWeightKg(): Double? = profileRepository.current()?.weightKg
+
+            override suspend fun add(entry: WeightEntry) {
+                // The same announcement a weigh-in typed in on Progress gets.
+                val goalReached = weightRepository.addEntry(entry) != null
+                if (goalReached && prefs.notificationsEnabled.first() && prefs.goalReachedNotificationsEnabled.first()) {
+                    notifications.showGoalReached()
+                }
+            }
+
+            override suspend fun delete(id: UUID) = weightRepository.deleteEntry(id)
+
+            override suspend fun setProfileWeightKg(weightKg: Double) {
+                profileRepository.current()?.let { profileRepository.save(it.copy(weightKg = weightKg)) }
+            }
+
+            override suspend fun body(): ScaleBody? = profileRepository.current()?.let { profile ->
+                ScaleBody(
+                    heightCm = profile.heightCm,
+                    male = when (profile.gender) {
+                        Gender.MALE -> true
+                        Gender.FEMALE -> false
+                        Gender.OTHER -> null
+                    },
+                    trained = ScaleBodyFat.isTrained(profile.activityLevel),
+                )
+            }
+
+            override suspend fun bodyFats(): List<BodyFatEntry> = prefs.bodyFatEntries.first()
+            override suspend fun addBodyFat(entry: BodyFatEntry) = bodyFatRepository.addEntry(entry)
+            override suspend fun deleteBodyFat(id: UUID) = bodyFatRepository.deleteEntry(id)
+            override suspend fun profileBodyFat(): Double? = profileRepository.current()?.bodyFatPercentage
+
+            override suspend fun setProfileBodyFat(fraction: Double?) {
+                profileRepository.current()?.let { profileRepository.save(it.copy(bodyFatPercentage = fraction)) }
+            }
+        },
+        radio = scaleRadio,
+    )
     val bodyMeasurementRepository = BodyMeasurementRepository(prefs)
     val chatRepository = ChatRepository(prefs)
     val waterRepository = WaterRepository(prefs, health)

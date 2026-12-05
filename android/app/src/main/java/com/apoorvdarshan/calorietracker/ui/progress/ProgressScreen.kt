@@ -142,6 +142,8 @@ import com.apoorvdarshan.calorietracker.models.WeightEntry
 import com.apoorvdarshan.calorietracker.models.WorkoutSession
 import com.apoorvdarshan.calorietracker.ui.home.SheetDatePickerDialog
 import com.apoorvdarshan.calorietracker.ui.navigation.BottomNavScrollPadding
+import com.apoorvdarshan.calorietracker.ui.scale.BluetoothScaleLogButton
+import com.apoorvdarshan.calorietracker.ui.scale.BluetoothScaleWeighInSheet
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import java.time.Instant
 import java.time.LocalDate
@@ -269,6 +271,11 @@ private fun MyProgressContent(container: AppContainer) {
     // the range, so switching 1W / 1M / … always lands on the current window.
     var periodOffset by rememberSaveable(range) { mutableIntStateOf(0) }
     var showAddDialog by remember { mutableStateOf(false) }
+    // "From Scale" is offered while the Bluetooth scale is turned on. The sheet is presented
+    // from here, not from the button: turning the feature off inside it takes the button
+    // away, and the sheet must not go with it.
+    val bluetoothScale by container.bluetoothScale.state.collectAsState()
+    var showScaleWeighIn by rememberSaveable { mutableStateOf(false) }
     var showAddBodyFatDialog by remember { mutableStateOf(false) }
     var showAllWeights by remember { mutableStateOf(false) }
     var showAllBodyFats by remember { mutableStateOf(false) }
@@ -425,14 +432,17 @@ private fun MyProgressContent(container: AppContainer) {
                             latest = ui.entries.maxByOrNull { it.date },
                             goalKg = ui.profile?.goalWeightKg,
                             useMetric = weightMetric,
-                            onLogWeight = { showAddDialog = true }
+                            onLogWeight = { showAddDialog = true },
+                            onLogFromScale = if (bluetoothScale.isEnabled) ({ showScaleWeighIn = true }) else null
                         )
                         ProgressMetric.BODY_FAT -> BodyFatSection(
                             entries = filteredBodyFats,
                             latest = ui.bodyFatEntries.maxByOrNull { it.date }?.bodyFatFraction
                                 ?: ui.profile?.bodyFatPercentage,
                             goalFraction = ui.profile?.goalBodyFatPercentage,
-                            onLogBodyFat = { showAddBodyFatDialog = true }
+                            onLogBodyFat = { showAddBodyFatDialog = true },
+                            // The same weigh-in as on the weight card: it logs both.
+                            onLogFromScale = if (bluetoothScale.isEnabled) ({ showScaleWeighIn = true }) else null
                         )
                         ProgressMetric.WORKOUTS -> Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
                             val showsCalculated = reliableWorkoutBurnSessions.isNotEmpty() || importedWorkouts.isEmpty()
@@ -559,6 +569,9 @@ private fun MyProgressContent(container: AppContainer) {
         ) { kg, day ->
             vm.addWeight(kg, day); showAddDialog = false
         }
+    }
+    if (showScaleWeighIn) {
+        BluetoothScaleWeighInSheet(container = container, onDismiss = { showScaleWeighIn = false })
     }
     if (showAddBodyFatDialog) {
         // Same seeding chain as weight — last entry → profile → 20% fallback.
@@ -847,13 +860,23 @@ private fun WeightSection(
     latest: WeightEntry?,
     goalKg: Double?,
     useMetric: Boolean,
-    onLogWeight: () -> Unit
+    onLogWeight: () -> Unit,
+    /** Opens the weigh-in from the Bluetooth scale; null while that feature is off. */
+    onLogFromScale: (() -> Unit)? = null
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             // iOS .font(.headline) = 17sp semibold rounded.
             Text(stringResource(R.string.progress_weight_section), fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
-            Spacer(Modifier.weight(1f))
+            if (onLogFromScale != null) {
+                // It takes the room the title and Log Weight leave, and shrinks to its icon
+                // where that is not enough for its words.
+                Box(Modifier.weight(1f).padding(horizontal = 12.dp), contentAlignment = Alignment.CenterEnd) {
+                    BluetoothScaleLogButton(onClick = onLogFromScale)
+                }
+            } else {
+                Spacer(Modifier.weight(1f))
+            }
             Row(
                 modifier = Modifier.clickable(onClick = onLogWeight),
                 verticalAlignment = Alignment.CenterVertically
@@ -2237,12 +2260,19 @@ private fun BodyFatSection(
     entries: List<BodyFatEntry>,
     latest: Double?,
     goalFraction: Double?,
-    onLogBodyFat: () -> Unit
+    onLogBodyFat: () -> Unit,
+    onLogFromScale: (() -> Unit)? = null
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.progress_metric_body_fat), fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
-            Spacer(Modifier.weight(1f))
+            if (onLogFromScale != null) {
+                Box(Modifier.weight(1f).padding(horizontal = 12.dp), contentAlignment = Alignment.CenterEnd) {
+                    BluetoothScaleLogButton(onClick = onLogFromScale)
+                }
+            } else {
+                Spacer(Modifier.weight(1f))
+            }
             Row(
                 modifier = Modifier.clickable(onClick = onLogBodyFat),
                 verticalAlignment = Alignment.CenterVertically

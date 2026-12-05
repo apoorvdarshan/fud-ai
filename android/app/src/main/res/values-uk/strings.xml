@@ -805,6 +805,8 @@
     <string name="settings_maintenance_surplus_format_kj">Профіцит: %1$,d кДж/день</string>
     <string name="settings_maintenance_close">Ціль близька до норми підтримки</string>
     <string name="settings_estimated_maintenance_info">Орієнтовна норма підтримки — це калорії, які ви спалюєте у звичайний день: ваш BMR із профілю, помножений на рівень активності. Якщо їсти менше, виникає дефіцит для схуднення; якщо більше — профіцит для набору ваги. Показаний дефіцит або профіцит — це ваша ціль калорій мінус ця оцінка. Це розрахунок за формулою, тож реальні витрати можуть відрізнятися, а перерахунок цілей може встановити ціль на основі записаної їжі, динаміки ваги або виміряних витрат енергії. Це не медична порада.</string>
+    <string name="settings_maintenance_learned_format">За вашими записами їжі та ваги, ±%1$s</string>
+    <string name="settings_estimated_maintenance_learned_info">Стільки, за вашими записами, ви витрачаєте у звичайний день: середнє споживання за останні %1$d дн. мінус те, що пояснюється зміною ваги за ті самі дні, з урахуванням формули з профілю (%2$s). Оцінка уточнюється, коли ви й далі записуєте їжу та вагу.</string>
     <string name="settings_macro_pinned_format">%1$d г</string>
     <string name="settings_macro_auto_format">%1$d г · авто</string>
     <string name="settings_macro_pinned_a11y">Закріплено</string>

@@ -1,15 +1,23 @@
 import SwiftUI
 
-/// Read-only Daily Targets row showing the formula maintenance estimate (BMR × activity) and the
-/// daily deficit or surplus of the calorie target against it. Tapping explains how it's estimated.
+/// Read-only Daily Targets row showing estimated maintenance and the daily deficit or surplus of
+/// the calorie target against it. With enough food and weight logged, maintenance is worked out
+/// from those logs (`EmpiricalMaintenance`); until then it is the formula (BMR × activity).
+/// Tapping explains which, and how.
 struct MaintenanceEstimateRow: View {
     let profile: UserProfile
 
+    @Environment(FoodStore.self) private var foodStore: FoodStore?
+    @Environment(WeightStore.self) private var weightStore: WeightStore?
     @State private var showInfo = false
+    @State private var learned: EmpiricalMaintenance?
     @AppStorage(EnergyUnit.storageKey) private var energyUnit = EnergyUnit.defaultUnit
 
     var body: some View {
-        let breakdown = profile.maintenanceBreakdown
+        let breakdown = MaintenanceBreakdown(
+            maintenanceCalories: learned?.calories ?? profile.maintenanceBreakdown.maintenanceCalories,
+            targetCalories: profile.effectiveCalories
+        )
         Button {
             showInfo = true
         } label: {
@@ -23,6 +31,12 @@ struct MaintenanceEstimateRow: View {
                     balanceText(breakdown)
                         .font(.caption)
                         .foregroundStyle(.secondary)
+                    if let learned {
+                        Text("From your food and weight logs, ±\(energyUnit.format(kcal: learned.margin))")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .accessibilityIdentifier("maintenance.learned")
+                    }
                 }
                 Spacer()
                 Text(energyUnit.format(kcal: breakdown.maintenanceCalories))
@@ -38,9 +52,27 @@ struct MaintenanceEstimateRow: View {
         .alert("Estimated Maintenance", isPresented: $showInfo) {
             Button("OK", role: .cancel) { }
         } message: {
-            Text("Estimated maintenance is the calories you would burn on a typical day: your BMR from your profile multiplied by your activity level. Eating below it is a deficit for losing weight; eating above it is a surplus for gaining. The deficit or surplus shown is your calorie target minus this estimate. It is a formula estimate, so your real burn can differ, and goal recalculation may set your target from your logged food, weight trend or measured energy burn instead. This is not medical advice.")
+            if let learned {
+                Text("This is what your own logs say you burn on a typical day: your average intake over the last \(learned.windowDays) days, less what your weight change over the same days accounts for, weighed against the formula from your profile (\(energyUnit.format(kcal: Int(profile.tdee)))). It sharpens as you keep logging food and weight.")
+            } else {
+                formulaExplanation
+            }
+        }
+        .task(id: refreshKey) {
+            guard let foodStore, let weightStore else { return }
+            learned = EmpiricalMaintenance.estimate(foods: foodStore.entries, weights: weightStore.entries, profile: profile)
         }
     }
+
+    /// Changes when anything the estimate is worked out from does.
+    private var refreshKey: String {
+        "\(foodStore?.entries.count ?? 0)-\(weightStore?.entries.count ?? 0)-\(Int(profile.tdee))-\(profile.effectiveCalories)"
+    }
+
+    private var formulaExplanation: Text {
+        Text("Estimated maintenance is the calories you would burn on a typical day: your BMR from your profile multiplied by your activity level. Eating below it is a deficit for losing weight; eating above it is a surplus for gaining. The deficit or surplus shown is your calorie target minus this estimate. It is a formula estimate, so your real burn can differ, and goal recalculation may set your target from your logged food, weight trend or measured energy burn instead. This is not medical advice.")
+    }
+
 
     private func balanceText(_ breakdown: MaintenanceBreakdown) -> Text {
         let amount = energyUnit.format(kcal: abs(breakdown.dailyDifference))

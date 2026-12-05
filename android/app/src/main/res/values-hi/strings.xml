@@ -765,6 +765,8 @@
     <string name="settings_maintenance_surplus_format_kj">अधिशेष: %1$,d kJ/दिन</string>
     <string name="settings_maintenance_close">लक्ष्य मेंटेनेंस के करीब है</string>
     <string name="settings_estimated_maintenance_info">अनुमानित मेंटेनेंस कैलोरी वे कैलोरी हैं जो आप एक सामान्य दिन में जलाते हैं: आपकी प्रोफ़ाइल से BMR को आपके गतिविधि स्तर से गुणा करके। इससे कम खाने पर वज़न घटाने के लिए घाटा होता है; इससे ज़्यादा खाने पर वज़न बढ़ाने के लिए अधिशेष होता है। दिखाया गया घाटा या अधिशेष आपके कैलोरी लक्ष्य में से यह अनुमान घटाकर निकलता है। यह फ़ॉर्मूले पर आधारित अनुमान है, इसलिए आपकी असली खपत अलग हो सकती है, और लक्ष्य की पुनर्गणना आपके लॉग किए गए भोजन, वज़न के रुझान या मापी गई ऊर्जा खपत के आधार पर लक्ष्य तय कर सकती है। यह चिकित्सा सलाह नहीं है।</string>
+    <string name="settings_maintenance_learned_format">आपके भोजन और वज़न के लॉग से, ±%1$s</string>
+    <string name="settings_estimated_maintenance_learned_info">आपके अपने लॉग के अनुसार आप एक सामान्य दिन में इतना खर्च करते हैं: पिछले %1$d दिनों का आपका औसत सेवन, उन्हीं दिनों में आपके वज़न में आए बदलाव का हिस्सा घटाकर, और आपकी प्रोफ़ाइल के फ़ॉर्मूले (%2$s) के साथ तौलकर। भोजन और वज़न लॉग करते रहने से यह और सटीक होता जाता है।</string>
     <string name="settings_macro_pinned_format">%1$dg</string>
     <string name="settings_macro_auto_format">%1$dg · ऑटो</string>
     <string name="settings_macro_pinned_a11y">पिन किया गया</string>

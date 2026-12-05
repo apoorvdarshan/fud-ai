@@ -1,6 +1,6 @@
 <resources>
     <string name="bluetooth_scale_title">ब्लूटूथ स्केल</string>
-    <string name="bluetooth_scale_summary">Fud AI खुला रखकर अपने स्केल पर खड़े हों, आपका वज़न अपने आप दर्ज हो जाएगा।</string>
+    <string name="bluetooth_scale_summary">Fud AI खुला रखकर अपने स्केल पर खड़े हों और आपका वज़न अपने आप दर्ज हो जाएगा, साथ में बॉडी फैट भी, अगर आपका स्केल उसे मापता है।</string>
     <string name="bluetooth_scale_set_up">सेट अप करें</string>
     <string name="bluetooth_scale_enable">मेरे स्केल से वज़न दर्ज करें</string>
     <string name="bluetooth_scale_enable_footer">Fud AI खुला होने पर काम करता है। Fud AI आपके स्केल को केवल सुनता है और उसकी सेटिंग्स कभी नहीं बदलता।</string>

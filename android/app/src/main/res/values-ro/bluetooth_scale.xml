@@ -1,6 +1,6 @@
 <resources>
     <string name="bluetooth_scale_title">Cântar Bluetooth</string>
-    <string name="bluetooth_scale_summary">Urcă pe cântar cu Fud AI deschisă și greutatea ta este înregistrată pentru tine.</string>
+    <string name="bluetooth_scale_summary">Urcă pe cântar cu Fud AI deschis și greutatea ta este înregistrată pentru tine, împreună cu grăsimea corporală dacă al tău cântar o măsoară.</string>
     <string name="bluetooth_scale_set_up">Configurează</string>
     <string name="bluetooth_scale_enable">Înregistrează greutatea de la cântarul meu</string>
     <string name="bluetooth_scale_enable_footer">Funcționează cât timp Fud AI este deschisă. Fud AI doar ascultă cântarul și nu îi schimbă niciodată setările.</string>

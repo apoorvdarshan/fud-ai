@@ -1,6 +1,6 @@
 <resources>
     <string name="bluetooth_scale_title">Báscula Bluetooth</string>
-    <string name="bluetooth_scale_summary">Súbete a tu báscula con Fud AI abierta y tu peso se registra por ti.</string>
+    <string name="bluetooth_scale_summary">Súbete a tu báscula con Fud AI abierta y tu peso se registra por ti, junto con la grasa corporal si tu báscula la mide.</string>
     <string name="bluetooth_scale_set_up">Configurar</string>
     <string name="bluetooth_scale_enable">Registrar el peso desde mi báscula</string>
     <string name="bluetooth_scale_enable_footer">Funciona mientras Fud AI está abierta. Fud AI solo escucha a tu báscula y nunca cambia sus ajustes.</string>

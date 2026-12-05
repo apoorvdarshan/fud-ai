@@ -1,6 +1,6 @@
 <resources>
     <string name="bluetooth_scale_title">블루투스 체중계</string>
-    <string name="bluetooth_scale_summary">Fud AI를 연 상태로 체중계에 올라서면 체중이 자동으로 기록됩니다.</string>
+    <string name="bluetooth_scale_summary">Fud AI를 연 상태로 체중계에 올라서면 체중이 자동으로 기록되며, 체중계가 측정하는 경우 체지방도 함께 기록됩니다.</string>
     <string name="bluetooth_scale_set_up">설정</string>
     <string name="bluetooth_scale_enable">내 체중계에서 체중 기록</string>
     <string name="bluetooth_scale_enable_footer">Fud AI가 열려 있는 동안 작동합니다. Fud AI는 체중계의 신호를 듣기만 하며 체중계 설정을 바꾸지 않습니다.</string>

@@ -1,6 +1,6 @@
 <resources>
     <string name="bluetooth_scale_title">蓝牙体重秤</string>
-    <string name="bluetooth_scale_summary">打开 Fud AI 后站上体重秤，体重会自动为你记录。</string>
+    <string name="bluetooth_scale_summary">打开 Fud AI 后站上体重秤，体重会自动记录；如果体重秤能测量，体脂也会一并记录。</string>
     <string name="bluetooth_scale_set_up">设置</string>
     <string name="bluetooth_scale_enable">从我的体重秤记录体重</string>
     <string name="bluetooth_scale_enable_footer">在 Fud AI 打开时有效。Fud AI 只接收体重秤的信号，绝不会更改体重秤的设置。</string>

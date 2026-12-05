@@ -1,6 +1,6 @@
 <resources>
     <string name="bluetooth_scale_title">Balance Bluetooth</string>
-    <string name="bluetooth_scale_summary">Montez sur votre balance avec Fud AI ouvert et votre poids est enregistré pour vous.</string>
+    <string name="bluetooth_scale_summary">Montez sur votre balance pendant que Fud AI est ouverte et votre poids est enregistré pour vous, ainsi que la masse grasse si votre balance la mesure.</string>
     <string name="bluetooth_scale_set_up">Configurer</string>
     <string name="bluetooth_scale_enable">Enregistrer le poids depuis ma balance</string>
     <string name="bluetooth_scale_enable_footer">Fonctionne tant que Fud AI est ouvert. Fud AI se contente d’écouter votre balance et ne modifie jamais ses réglages.</string>

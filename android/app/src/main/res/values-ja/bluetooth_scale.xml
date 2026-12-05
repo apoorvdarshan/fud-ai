@@ -1,6 +1,6 @@
 <resources>
     <string name="bluetooth_scale_title">Bluetooth体重計</string>
-    <string name="bluetooth_scale_summary">Fud AIを開いたまま体重計に乗ると、体重が自動で記録されます。</string>
+    <string name="bluetooth_scale_summary">Fud AIを開いたまま体重計に乗ると、体重が自動で記録されます。体重計が測定する場合は体脂肪率も記録されます。</string>
     <string name="bluetooth_scale_set_up">設定する</string>
     <string name="bluetooth_scale_enable">体重計から体重を記録</string>
     <string name="bluetooth_scale_enable_footer">Fud AIを開いている間に動作します。Fud AIは体重計の信号を受け取るだけで、体重計の設定を変えることはありません。</string>

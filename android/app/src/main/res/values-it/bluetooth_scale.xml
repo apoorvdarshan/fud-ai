@@ -1,6 +1,6 @@
 <resources>
     <string name="bluetooth_scale_title">Bilancia Bluetooth</string>
-    <string name="bluetooth_scale_summary">Sali sulla bilancia con Fud AI aperta e il tuo peso viene registrato per te.</string>
+    <string name="bluetooth_scale_summary">Sali sulla bilancia mentre Fud AI è aperta e il tuo peso viene registrato per te, insieme al grasso corporeo se la bilancia lo misura.</string>
     <string name="bluetooth_scale_set_up">Configura</string>
     <string name="bluetooth_scale_enable">Registra il peso dalla mia bilancia</string>
     <string name="bluetooth_scale_enable_footer">Funziona mentre Fud AI è aperta. Fud AI ascolta soltanto la bilancia e non ne modifica mai le impostazioni.</string>

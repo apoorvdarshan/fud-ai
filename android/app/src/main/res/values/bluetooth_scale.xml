@@ -1,7 +1,7 @@
 <resources>
     <!-- Settings › Health &amp; Data › Bluetooth Scale. Shares its words with the iOS app's BluetoothScale.xcstrings. -->
     <string name="bluetooth_scale_title">Bluetooth Scale</string>
-    <string name="bluetooth_scale_summary">Step on your scale while Fud AI is open and your weight is logged for you.</string>
+    <string name="bluetooth_scale_summary">Step on your scale while Fud AI is open and your weight is logged for you, with body fat where your scale measures it.</string>
     <!-- Beside Bluetooth Scale in Settings when no scale has been chosen yet, and the button that goes there. -->
     <string name="bluetooth_scale_set_up">Set Up</string>
     <string name="bluetooth_scale_enable">Log Weight From My Scale</string>

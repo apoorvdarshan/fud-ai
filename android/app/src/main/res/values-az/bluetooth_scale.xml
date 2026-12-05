@@ -15,7 +15,7 @@
     <string name="bluetooth_scale_forget">Bu Tərəzini Unut</string>
     <string name="bluetooth_scale_standard">Standart Bluetooth tərəzi</string>
     <string name="bluetooth_scale_supported">Dəstəklənən Tərəzilər</string>
-    <string name="bluetooth_scale_supported_footer">Yalnız Wi-Fi ilə işləyən və ya ölçmələrini şifrələyən tərəziləri oxumaq olmur. Yalnız çəki oxunur, bədən yağı oxunmur.</string>
+    <string name="bluetooth_scale_supported_footer">Yalnız Wi-Fi ilə işləyən və ya ölçmələrini şifrələyən tərəziləri oxumaq olmur.</string>
     <string name="bluetooth_scale_not_listed">Tərəziniz Siyahıda Yoxdur?</string>
     <string name="bluetooth_scale_copy_details">Axtarış Təfərrüatlarını Kopyala</string>
     <string name="bluetooth_scale_copied">Kopyalandı</string>
@@ -30,4 +30,10 @@
     <string name="bluetooth_scale_intro_path">Yandırmaq üçün %1$s bölməsinə keçin və tərəzinizi seçin.</string>
     <string name="bluetooth_scale_problem_location_permission">Android-in bu versiyasında Bluetooth cihazlarını tapmaq üçün Məkan icazəsi lazımdır. Fud AI məkanınızdan istifadə etmir.</string>
     <string name="bluetooth_scale_problem_location_off">Məkan söndürülüb. Android-in bu versiyasında Bluetooth cihazlarını tapmaq üçün onu yandırmaq lazımdır.</string>
+    <string name="bluetooth_scale_body_fat_note">Bədən yağı tərəzinin ölçdüyü dəyərə əsasən (tərəzi onu göndərirsə) təxmin edilir və tərəzinin öz tətbiqindən fərqlənə bilər.</string>
+    <string name="bluetooth_scale_logged_with_body_fat">Tərəzinizdən %1$s və %2$s bədən yağı qeyd edildi</string>
+    <string name="bluetooth_scale_trained">Mütəmadi məşq edirəm</string>
+    <string name="bluetooth_scale_trained_footer">Bədən yağı tərəzinin ölçməsindən əksər böyüklər üçün olan düsturla təxmin edilir. Məşq edənlər üçün hazırlanmış və daha aşağı nəticə verən düsturdan istifadə etmək üçün bunu yandırın.</string>
+    <string name="bluetooth_scale_step_off">Hazırdır. Düşə bilərsiniz.</string>
+    <string name="bluetooth_scale_barefoot">Bədən yağını ölçmək mümkün olmadı. Tərəzinin üstündə ayaqyalın və quru ayaqlarla dayanın.</string>
 </resources>

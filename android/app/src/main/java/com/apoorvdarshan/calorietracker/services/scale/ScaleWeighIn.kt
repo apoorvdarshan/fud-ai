@@ -203,3 +203,53 @@ object ScaleEcho {
     fun matches(weightKg: Double, date: Instant, scaleWeightKg: Double, scaleDate: Instant): Boolean =
         abs(scaleWeightKg - weightKg) <= TOLERANCE_KG && Duration.between(scaleDate, date).abs() <= window
 }
+
+/**
+ * Body fat worked out from what a scale measures. A scale does not measure fat: it
+ * measures the body's electrical resistance, and its app turns that into a percentage with
+ * a formula of the maker's own. That formula is not published, so this uses ones that are:
+ * Sun et al., "Development of bioelectrical impedance analysis prediction equations for
+ * body composition" (Am J Clin Nutr 2003) for most adults, and for people who train, who
+ * carry more muscle than that allows for, Matias et al., "Fat-free Mass Bioelectrical
+ * Impedance Analysis Predictive Equation for Athletes using a 4-Compartment Model"
+ * (Int J Sports Med 2020). The figure is an estimate and will differ from the scale's own app.
+ */
+object ScaleBodyFat {
+    /** A body-fat fraction anyone could have. Outside it the inputs were wrong. */
+    val plausible = 0.03..0.60
+
+    /** Fat-free mass in kilograms. */
+    fun fatFreeMass(heightCm: Double, weightKg: Double, ohms: Double, male: Boolean, trained: Boolean = false): Double {
+        val index = heightCm * heightCm / ohms
+        return when {
+            trained -> -2.261 + 0.327 * index + 0.525 * weightKg + (if (male) 5.462 else 0.0)
+            male -> -10.68 + 0.65 * index + 0.26 * weightKg + 0.02 * ohms
+            else -> -9.53 + 0.69 * index + 0.17 * weightKg + 0.02 * ohms
+        }
+    }
+
+    /**
+     * The body-fat fraction (0..1), or null when the inputs give one nobody has. [male]
+     * null (no sex given) takes the middle of the two.
+     */
+    fun fraction(heightCm: Double, weightKg: Double, ohms: Double, male: Boolean?, trained: Boolean = false): Double? {
+        if (heightCm <= 0 || weightKg <= 0 || ohms <= 0) return null
+        val lean = if (male != null) {
+            fatFreeMass(heightCm, weightKg, ohms, male, trained)
+        } else {
+            (fatFreeMass(heightCm, weightKg, ohms, true, trained) + fatFreeMass(heightCm, weightKg, ohms, false, trained)) / 2
+        }
+        val fraction = Math.round((1 - lean / weightKg) * 1000) / 1000.0
+        return fraction.takeIf { it in plausible }
+    }
+
+    /**
+     * The scale's own app writes its figure for the same weigh-in to Health Connect, and
+     * the two never agree. Any reading this close in time to one worked out from the scale
+     * is that weigh-in again.
+     */
+    val echoWindow: Duration = Duration.ofHours(3)
+
+    /** How long after a weigh-in its body measurement still belongs to it. */
+    val sameWeighIn: Duration = Duration.ofSeconds(120)
+}

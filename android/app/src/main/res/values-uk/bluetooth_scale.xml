@@ -15,7 +15,7 @@
     <string name="bluetooth_scale_forget">Забути ці ваги</string>
     <string name="bluetooth_scale_standard">Стандартні Bluetooth-ваги</string>
     <string name="bluetooth_scale_supported">Підтримувані ваги</string>
-    <string name="bluetooth_scale_supported_footer">Ваги, які працюють лише через Wi-Fi або шифрують покази, зчитати неможливо. Зчитується лише вага, без відсотка жиру.</string>
+    <string name="bluetooth_scale_supported_footer">Ваги, які працюють лише через Wi-Fi або шифрують покази, зчитати неможливо.</string>
     <string name="bluetooth_scale_not_listed">Ваших ваг немає у списку?</string>
     <string name="bluetooth_scale_copy_details">Скопіювати дані пошуку</string>
     <string name="bluetooth_scale_copied">Скопійовано</string>
@@ -30,4 +30,10 @@
     <string name="bluetooth_scale_intro_path">Щоб увімкнути, відкрийте %1$s і виберіть свої ваги.</string>
     <string name="bluetooth_scale_problem_location_permission">Цій версії Android потрібен дозвіл на доступ до геолокації, щоб знаходити Bluetooth-пристрої. Fud AI не використовує ваше місцезнаходження.</string>
     <string name="bluetooth_scale_problem_location_off">Геолокацію вимкнено. Цій версії Android вона потрібна, щоб знаходити Bluetooth-пристрої.</string>
+    <string name="bluetooth_scale_body_fat_note">Відсоток жиру оцінюється за вимірюванням ваг, якщо вони його передають, і може відрізнятися від застосунку ваг.</string>
+    <string name="bluetooth_scale_logged_with_body_fat">Записано з ваг: %1$s і %2$s жиру</string>
+    <string name="bluetooth_scale_trained">Я регулярно тренуюся</string>
+    <string name="bluetooth_scale_trained_footer">Відсоток жиру оцінюється за вимірюванням ваг за формулою для більшості дорослих. Увімкніть, щоб використовувати формулу для тренованих людей: вона дає нижче значення.</string>
+    <string name="bluetooth_scale_step_off">Готово. Можна сходити.</string>
+    <string name="bluetooth_scale_barefoot">Не вдалося виміряти відсоток жиру. Станьте на ваги босими сухими ногами.</string>
 </resources>

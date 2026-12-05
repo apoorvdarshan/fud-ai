@@ -15,7 +15,7 @@
     <string name="bluetooth_scale_forget">Uită acest cântar</string>
     <string name="bluetooth_scale_standard">Cântar Bluetooth standard</string>
     <string name="bluetooth_scale_supported">Cântare compatibile</string>
-    <string name="bluetooth_scale_supported_footer">Cântarele care funcționează doar prin Wi-Fi sau care își criptează măsurătorile nu pot fi citite. Se citește doar greutatea, nu și grăsimea corporală.</string>
+    <string name="bluetooth_scale_supported_footer">Cântarele care funcționează doar prin Wi-Fi sau care își criptează măsurătorile nu pot fi citite.</string>
     <string name="bluetooth_scale_not_listed">Cântarul tău nu apare?</string>
     <string name="bluetooth_scale_copy_details">Copiază detaliile căutării</string>
     <string name="bluetooth_scale_copied">Copiat</string>
@@ -30,4 +30,10 @@
     <string name="bluetooth_scale_intro_path">Ca să o activezi, mergi la %1$s și alege-ți cântarul.</string>
     <string name="bluetooth_scale_problem_location_permission">Această versiune de Android are nevoie de permisiunea de localizare pentru a găsi dispozitive Bluetooth. Fud AI nu îți folosește locația.</string>
     <string name="bluetooth_scale_problem_location_off">Localizarea este oprită. Această versiune de Android are nevoie de ea pornită pentru a găsi dispozitive Bluetooth.</string>
+    <string name="bluetooth_scale_body_fat_note">Grăsimea corporală este estimată din ceea ce măsoară cântarul, atunci când trimite acea valoare, și poate diferi de aplicația cântarului.</string>
+    <string name="bluetooth_scale_logged_with_body_fat">S-au înregistrat %1$s și %2$s grăsime corporală de pe cântar</string>
+    <string name="bluetooth_scale_trained">Mă antrenez regulat</string>
+    <string name="bluetooth_scale_trained_footer">Grăsimea corporală este estimată din măsurătoarea cântarului cu o formulă pentru majoritatea adulților. Activează opțiunea pentru a folosi una făcută pentru persoanele antrenate, care dă o valoare mai mică.</string>
+    <string name="bluetooth_scale_step_off">Gata. Poți coborî.</string>
+    <string name="bluetooth_scale_barefoot">Grăsimea corporală nu a putut fi măsurată. Urcă pe cântar cu picioarele goale și uscate.</string>
 </resources>

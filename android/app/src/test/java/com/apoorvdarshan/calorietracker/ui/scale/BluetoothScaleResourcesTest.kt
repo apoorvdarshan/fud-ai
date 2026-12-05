@@ -37,7 +37,7 @@ class BluetoothScaleResourcesTest {
     @Test
     fun everyLanguageTranslatesEveryStringWithTheSamePlaceholders() {
         val english = strings("values")
-        assertEquals(31, english.size)
+        assertEquals(37, english.size)
         assertTrue(english.keys.all { it.startsWith("bluetooth_scale_") })
         for (folder in languageFolders) {
             val translated = strings(folder)
@@ -46,7 +46,7 @@ class BluetoothScaleResourcesTest {
                 val value = translated.getValue(key)
                 assertTrue("$folder $key is empty", value.isNotBlank())
                 assertEquals("$folder $key placeholders", placeholders(text), placeholders(value))
-                assertFalse("$folder $key has a stray percent sign", '%' in value.replace("%1\$s", ""))
+                assertFalse("$folder $key has a stray percent sign", '%' in value.replace("%1\$s", "").replace("%2\$s", ""))
             }
             // The brand name is never translated.
             for (key in listOf("bluetooth_scale_summary", "bluetooth_scale_enable_footer", "bluetooth_scale_problem_unauthorized")) {
@@ -56,6 +56,7 @@ class BluetoothScaleResourcesTest {
         assertEquals(listOf("%1\$s"), placeholders(english.getValue("bluetooth_scale_logged")))
         assertEquals(listOf("%1\$s"), placeholders(english.getValue("bluetooth_scale_question")))
         assertEquals(listOf("%1\$s"), placeholders(english.getValue("bluetooth_scale_intro_path")))
+        assertEquals(listOf("%1\$s", "%2\$s"), placeholders(english.getValue("bluetooth_scale_logged_with_body_fat")))
     }
 
     @Test

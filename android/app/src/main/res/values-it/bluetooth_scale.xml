@@ -15,7 +15,7 @@
     <string name="bluetooth_scale_forget">Dimentica questa bilancia</string>
     <string name="bluetooth_scale_standard">Bilancia Bluetooth standard</string>
     <string name="bluetooth_scale_supported">Bilance supportate</string>
-    <string name="bluetooth_scale_supported_footer">Le bilance che funzionano solo via Wi-Fi o che cifrano le misurazioni non possono essere lette. Viene letto solo il peso, non il grasso corporeo.</string>
+    <string name="bluetooth_scale_supported_footer">Le bilance che funzionano solo via Wi-Fi o che cifrano le misurazioni non possono essere lette.</string>
     <string name="bluetooth_scale_not_listed">La bilancia non è in elenco?</string>
     <string name="bluetooth_scale_copy_details">Copia dettagli della ricerca</string>
     <string name="bluetooth_scale_copied">Copiato</string>
@@ -30,4 +30,10 @@
     <string name="bluetooth_scale_intro_path">Per attivarla, vai in %1$s e scegli la tua bilancia.</string>
     <string name="bluetooth_scale_problem_location_permission">Questa versione di Android ha bisogno dell’autorizzazione alla posizione per trovare i dispositivi Bluetooth. Fud AI non usa la tua posizione.</string>
     <string name="bluetooth_scale_problem_location_off">La posizione è disattivata. Questa versione di Android ha bisogno che sia attiva per trovare i dispositivi Bluetooth.</string>
+    <string name="bluetooth_scale_body_fat_note">Il grasso corporeo è stimato da ciò che la bilancia misura, quando lo invia, e può differire dall’app della bilancia.</string>
+    <string name="bluetooth_scale_logged_with_body_fat">Registrati %1$s e %2$s di grasso corporeo dalla bilancia</string>
+    <string name="bluetooth_scale_trained">Mi alleno regolarmente</string>
+    <string name="bluetooth_scale_trained_footer">Il grasso corporeo è stimato dalla misurazione della bilancia con una formula adatta alla maggior parte degli adulti. Attiva questa opzione per usarne una pensata per chi si allena, che dà un valore più basso.</string>
+    <string name="bluetooth_scale_step_off">Fatto. Puoi scendere.</string>
+    <string name="bluetooth_scale_barefoot">Impossibile misurare il grasso corporeo. Sali sulla bilancia a piedi nudi e asciutti.</string>
 </resources>

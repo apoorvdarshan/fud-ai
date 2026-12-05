@@ -15,7 +15,7 @@
     <string name="bluetooth_scale_forget">忘记此体重秤</string>
     <string name="bluetooth_scale_standard">标准蓝牙体重秤</string>
     <string name="bluetooth_scale_supported">支持的体重秤</string>
-    <string name="bluetooth_scale_supported_footer">仅通过 Wi-Fi 工作或对读数加密的体重秤无法读取。只读取体重，不读取体脂。</string>
+    <string name="bluetooth_scale_supported_footer">仅通过 Wi-Fi 工作或对读数加密的体重秤无法读取。</string>
     <string name="bluetooth_scale_not_listed">没有找到你的体重秤？</string>
     <string name="bluetooth_scale_copy_details">拷贝查找详情</string>
     <string name="bluetooth_scale_copied">已拷贝</string>
@@ -30,4 +30,10 @@
     <string name="bluetooth_scale_intro_path">要开启，请前往“%1$s”并选择你的体重秤。</string>
     <string name="bluetooth_scale_problem_location_permission">此版本的 Android 需要位置权限才能查找蓝牙设备。Fud AI 不会使用你的位置。</string>
     <string name="bluetooth_scale_problem_location_off">位置信息已关闭。此版本的 Android 需要打开位置信息才能查找蓝牙设备。</string>
+    <string name="bluetooth_scale_body_fat_note">体脂率根据体重秤发送的测量值估算，可能与体重秤自带 App 的结果不同。</string>
+    <string name="bluetooth_scale_logged_with_body_fat">已从体重秤记录 %1$s 和 %2$s 体脂</string>
+    <string name="bluetooth_scale_trained">我经常训练</string>
+    <string name="bluetooth_scale_trained_footer">体脂率根据体重秤的测量值，用适合大多数成年人的公式估算。打开此项可使用为训练人群制定的公式，得出的数值更低。</string>
+    <string name="bluetooth_scale_step_off">完成，可以下秤了。</string>
+    <string name="bluetooth_scale_barefoot">无法测量体脂。请赤脚并保持双脚干燥站上体重秤。</string>
 </resources>

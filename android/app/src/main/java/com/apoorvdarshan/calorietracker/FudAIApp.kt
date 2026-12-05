@@ -60,7 +60,10 @@ import com.apoorvdarshan.calorietracker.services.ondevice.RetiredOfflineVoiceFil
 import com.apoorvdarshan.calorietracker.models.WeightEntry
 import com.apoorvdarshan.calorietracker.services.scale.AndroidScaleRadio
 import com.apoorvdarshan.calorietracker.services.scale.BluetoothScaleManager
+import com.apoorvdarshan.calorietracker.services.scale.ScaleBody
 import com.apoorvdarshan.calorietracker.services.scale.ScaleJournal
+import com.apoorvdarshan.calorietracker.models.BodyFatEntry
+import com.apoorvdarshan.calorietracker.models.Gender
 import com.apoorvdarshan.calorietracker.services.scale.ScaleSettings
 import com.apoorvdarshan.calorietracker.services.speech.SpeechService
 import com.apoorvdarshan.calorietracker.services.voice.VoiceAssistantController
@@ -373,6 +376,22 @@ class AppContainer(app: FudAIApp) {
             override suspend fun setProfileWeightKg(weightKg: Double) {
                 profileRepository.current()?.let { profileRepository.save(it.copy(weightKg = weightKg)) }
             }
+
+            override suspend fun body(): ScaleBody? = profileRepository.current()?.let { profile ->
+                ScaleBody(
+                    heightCm = profile.heightCm,
+                    male = when (profile.gender) {
+                        Gender.MALE -> true
+                        Gender.FEMALE -> false
+                        Gender.OTHER -> null
+                    },
+                    trained = prefs.bluetoothScaleTrained.first(),
+                )
+            }
+
+            override suspend fun bodyFats(): List<BodyFatEntry> = prefs.bodyFatEntries.first()
+            override suspend fun addBodyFat(entry: BodyFatEntry) = bodyFatRepository.addEntry(entry)
+            override suspend fun deleteBodyFat(id: UUID) = bodyFatRepository.deleteEntry(id)
         },
         radio = scaleRadio,
     )

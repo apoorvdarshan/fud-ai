@@ -2,6 +2,7 @@ package com.apoorvdarshan.calorietracker.services.scale
 
 import com.apoorvdarshan.calorietracker.backup.CloudBackupPolicy
 import com.apoorvdarshan.calorietracker.data.BLUETOOTH_SCALE_PAIRED_KEY
+import com.apoorvdarshan.calorietracker.models.BodyFatEntry
 import com.apoorvdarshan.calorietracker.models.WeightEntry
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -73,6 +74,18 @@ class BluetoothScaleManagerTest {
         }
 
         val fromScale: List<WeightEntry> get() = entries.filter { it.source == WeightEntry.BLUETOOTH_SCALE_SOURCE }
+
+        var who: ScaleBody? = ScaleBody(heightCm = 170.0, male = true, trained = false)
+        val fats = mutableListOf<BodyFatEntry>()
+        override suspend fun body(): ScaleBody? = who
+        override suspend fun bodyFats(): List<BodyFatEntry> = fats.toList()
+        override suspend fun addBodyFat(entry: BodyFatEntry) {
+            fats += entry
+        }
+
+        override suspend fun deleteBodyFat(id: UUID) {
+            fats.removeAll { it.id == id }
+        }
     }
 
     private class Radio : ScaleRadio {
@@ -358,6 +371,99 @@ class BluetoothScaleManagerTest {
         scope.advanceTimeBy(2_000)
         assertNull(state.notice)
         assertEquals("unanswered is not logged", 2, journal.entries.size)
+    }
+
+    // -- Body fat ----------------------------------------------------------------------
+
+    /** What the user's own scale broadcast after 69.47 kg had locked: 528 ohms. */
+    private val realBodyFrame = bytes(0xAC, 0xA0, 0x33, 0x25, 0x2B, 0x5D, 0x85, 0xA0, 0xA2, 0xB0, 0xA0, 0xA2, 0x06, 0xBA)
+
+    @Test
+    fun theBodyMeasurementThatFollowsAWeighInLogsBodyFatWithIt() = scaleTest(listOf(WeightEntry(date = at(-day), weightKg = 69.0))) {
+        var tones = 0
+        manager.completed.onEach { tones += 1 }.launchIn(scope.backgroundScope)
+        enable()
+        pair(fitdaysScale)
+        heard(fitdays(fitdaysFrame(69_470, locked = true)), fitdaysScale.id, at = at(0.0))
+        assertEquals(ScaleNotice.Logged(journal.fromScale.single().id, 69.47), state.notice)
+        assertNull(state.loggedBodyFat)
+        assertFalse("the scale may still follow with its body measurement", state.weighInComplete)
+
+        assertEquals(528.0, ScaleDecoder.impedance(fitdays(realBodyFrame)))
+        // The scale repeats it dozens of times.
+        repeat(20) { heard(fitdays(realBodyFrame), fitdaysScale.id, at = at(3.0 + it * 0.1)) }
+        val fat = journal.fats.single()
+        assertEquals(0.23, fat.bodyFatFraction, 0.002)
+        assertEquals(WeightEntry.BLUETOOTH_SCALE_SOURCE, fat.source)
+        assertEquals(fat.bodyFatFraction, state.loggedBodyFat)
+        assertTrue(state.weighInComplete)
+        assertEquals("one tone for one weigh-in", 1, tones)
+
+        // Undo takes back both.
+        manager.undoLoggedReading()
+        settle()
+        assertTrue(journal.fats.isEmpty())
+        assertTrue(journal.fromScale.isEmpty())
+    }
+
+    @Test
+    fun someoneWhoTrainsGetsTheEquationBuiltOnAthletes() = scaleTest(listOf(WeightEntry(date = at(-day), weightKg = 69.0))) {
+        journal.who = ScaleBody(heightCm = 170.0, male = true, trained = true)
+        enable()
+        pair(fitdaysScale)
+        heard(fitdays(fitdaysFrame(69_470, locked = true)), fitdaysScale.id, at = at(0.0))
+        heard(fitdays(realBodyFrame), fitdaysScale.id, at = at(3.0))
+        assertEquals(0.171, journal.fats.single().bodyFatFraction, 0.002)
+    }
+
+    @Test
+    fun aWeighInWhoseWeightIsAlreadyInTheHistoryStillGivesItsBodyFat() =
+        scaleTest(listOf(WeightEntry(date = at(-120.0), weightKg = 69.5))) {
+            enable()
+            pair(fitdaysScale)
+            heard(fitdays(fitdaysFrame(69_470, locked = true)), fitdaysScale.id, at = at(0.0))
+            assertEquals("the weight is not logged twice", 1, journal.entries.size)
+            heard(fitdays(realBodyFrame), fitdaysScale.id, at = at(3.0))
+            assertEquals(1, journal.fats.size)
+            assertEquals(journal.fats.single().bodyFatFraction, state.loggedBodyFat)
+            // Undo takes back the body fat alone: the weight was there before.
+            manager.undoLoggedReading()
+            settle()
+            assertTrue(journal.fats.isEmpty())
+            assertEquals(1, journal.entries.size)
+        }
+
+    @Test
+    fun bodyFatIsNotDoubledAndAWeighInWithoutOneIsCompleteByItself() = scaleTest(listOf(WeightEntry(date = at(-day), weightKg = 69.0))) {
+        // A body-fat reading from a few minutes ago stands.
+        journal.fats += BodyFatEntry(date = now.minusSeconds(200), bodyFatFraction = 0.15)
+        enable()
+        pair(fitdaysScale)
+        heard(fitdays(fitdaysFrame(69_470, locked = true)), fitdaysScale.id, at = now)
+        heard(fitdays(realBodyFrame), fitdaysScale.id, at = now.plusSeconds(3))
+        assertEquals(1, journal.fats.size)
+        assertNull(state.loggedBodyFat)
+        // No body fat to wait for: complete a few seconds after the weight.
+        assertFalse(state.weighInComplete)
+        scope.advanceTimeBy(BluetoothScaleManager.BODY_MEASUREMENT_PATIENCE_MS + 1)
+        assertTrue(state.weighInComplete)
+    }
+
+    @Test
+    fun aScaleThatCouldNotMeasureThroughSocksSaysSo() = scaleTest(listOf(WeightEntry(date = at(-day), weightKg = 69.0))) {
+        // The same frame with a resistance of zero.
+        val nothing = bytes(0xAC, 0xA0, 0x33, 0x25, 0x2B, 0x5D, 0x85, 0xA0, 0xA0, 0xA0, 0xA0, 0xA0, 0x06, 0xA6)
+        assertNull(ScaleDecoder.impedance(fitdays(nothing)))
+        assertTrue(ScaleDecoder.bodyMeasurementFailed(fitdays(nothing)))
+        assertFalse(ScaleDecoder.bodyMeasurementFailed(fitdays(realBodyFrame)))
+        assertFalse(ScaleDecoder.bodyMeasurementFailed(fitdays(realIdleFrame)))
+        enable()
+        pair(fitdaysScale)
+        heard(fitdays(fitdaysFrame(69_470, locked = true)), fitdaysScale.id, at = at(0.0))
+        heard(fitdays(nothing), fitdaysScale.id, at = at(3.0))
+        assertTrue(state.bodyFatUnreadable)
+        assertTrue(journal.fats.isEmpty())
+        assertTrue(state.weighInComplete)
     }
 
     // -- Hearing a scale ---------------------------------------------------------------

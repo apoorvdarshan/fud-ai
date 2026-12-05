@@ -15,7 +15,7 @@
     <string name="bluetooth_scale_forget">Esquecer esta balança</string>
     <string name="bluetooth_scale_standard">Balança Bluetooth padrão</string>
     <string name="bluetooth_scale_supported">Balanças compatíveis</string>
-    <string name="bluetooth_scale_supported_footer">Balanças que funcionam apenas por Wi-Fi ou que criptografam as leituras não podem ser lidas. Apenas o peso é lido, não a gordura corporal.</string>
+    <string name="bluetooth_scale_supported_footer">Balanças que funcionam apenas por Wi-Fi ou que criptografam as leituras não podem ser lidas.</string>
     <string name="bluetooth_scale_not_listed">Sua balança não aparece?</string>
     <string name="bluetooth_scale_copy_details">Copiar detalhes da busca</string>
     <string name="bluetooth_scale_copied">Copiado</string>
@@ -30,4 +30,10 @@
     <string name="bluetooth_scale_intro_path">Para ativar, vá em %1$s e escolha sua balança.</string>
     <string name="bluetooth_scale_problem_location_permission">Esta versão do Android precisa da permissão de localização para encontrar dispositivos Bluetooth. O Fud AI não usa sua localização.</string>
     <string name="bluetooth_scale_problem_location_off">A localização está desativada. Esta versão do Android precisa dela ativada para encontrar dispositivos Bluetooth.</string>
+    <string name="bluetooth_scale_body_fat_note">A gordura corporal é estimada a partir do que a balança mede, quando ela envia isso, e pode ser diferente do app da balança.</string>
+    <string name="bluetooth_scale_logged_with_body_fat">%1$s e %2$s de gordura corporal registrados da sua balança</string>
+    <string name="bluetooth_scale_trained">Eu treino regularmente</string>
+    <string name="bluetooth_scale_trained_footer">A gordura corporal é estimada a partir da medição da balança com uma fórmula para a maioria dos adultos. Ative para usar uma fórmula feita para pessoas treinadas, que dá um valor mais baixo.</string>
+    <string name="bluetooth_scale_step_off">Pronto. Pode descer.</string>
+    <string name="bluetooth_scale_barefoot">Não foi possível medir a gordura corporal. Suba na balança com os pés descalços e secos.</string>
 </resources>

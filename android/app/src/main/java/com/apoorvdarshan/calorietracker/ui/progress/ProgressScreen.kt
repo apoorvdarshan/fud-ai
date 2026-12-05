@@ -440,7 +440,9 @@ private fun MyProgressContent(container: AppContainer) {
                             latest = ui.bodyFatEntries.maxByOrNull { it.date }?.bodyFatFraction
                                 ?: ui.profile?.bodyFatPercentage,
                             goalFraction = ui.profile?.goalBodyFatPercentage,
-                            onLogBodyFat = { showAddBodyFatDialog = true }
+                            onLogBodyFat = { showAddBodyFatDialog = true },
+                            // The same weigh-in as on the weight card: it logs both.
+                            onLogFromScale = if (bluetoothScale.isEnabled) ({ showScaleWeighIn = true }) else null
                         )
                         ProgressMetric.WORKOUTS -> Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
                             val showsCalculated = reliableWorkoutBurnSessions.isNotEmpty() || importedWorkouts.isEmpty()
@@ -2258,12 +2260,19 @@ private fun BodyFatSection(
     entries: List<BodyFatEntry>,
     latest: Double?,
     goalFraction: Double?,
-    onLogBodyFat: () -> Unit
+    onLogBodyFat: () -> Unit,
+    onLogFromScale: (() -> Unit)? = null
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.progress_metric_body_fat), fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
-            Spacer(Modifier.weight(1f))
+            if (onLogFromScale != null) {
+                Box(Modifier.weight(1f).padding(horizontal = 12.dp), contentAlignment = Alignment.CenterEnd) {
+                    BluetoothScaleLogButton(onClick = onLogFromScale)
+                }
+            } else {
+                Spacer(Modifier.weight(1f))
+            }
             Row(
                 modifier = Modifier.clickable(onClick = onLogBodyFat),
                 verticalAlignment = Alignment.CenterVertically

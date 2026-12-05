@@ -15,7 +15,7 @@
     <string name="bluetooth_scale_forget">Olvidar esta báscula</string>
     <string name="bluetooth_scale_standard">Báscula Bluetooth estándar</string>
     <string name="bluetooth_scale_supported">Básculas compatibles</string>
-    <string name="bluetooth_scale_supported_footer">No se pueden leer las básculas que solo funcionan por Wi-Fi o que cifran sus mediciones. Solo se lee el peso, no la grasa corporal.</string>
+    <string name="bluetooth_scale_supported_footer">No se pueden leer las básculas que solo funcionan por Wi-Fi o que cifran sus mediciones.</string>
     <string name="bluetooth_scale_not_listed">¿No aparece tu báscula?</string>
     <string name="bluetooth_scale_copy_details">Copiar detalles de la búsqueda</string>
     <string name="bluetooth_scale_copied">Copiado</string>
@@ -30,4 +30,10 @@
     <string name="bluetooth_scale_intro_path">Para activarlo, ve a %1$s y elige tu báscula.</string>
     <string name="bluetooth_scale_problem_location_permission">Esta versión de Android necesita el permiso de ubicación para encontrar dispositivos Bluetooth. Fud AI no usa tu ubicación.</string>
     <string name="bluetooth_scale_problem_location_off">La ubicación está desactivada. Esta versión de Android la necesita activada para encontrar dispositivos Bluetooth.</string>
+    <string name="bluetooth_scale_body_fat_note">La grasa corporal se estima a partir de lo que mide la báscula, cuando lo envía, y puede diferir de la app de la báscula.</string>
+    <string name="bluetooth_scale_logged_with_body_fat">Se registraron %1$s y %2$s de grasa corporal desde tu báscula</string>
+    <string name="bluetooth_scale_trained">Entreno con regularidad</string>
+    <string name="bluetooth_scale_trained_footer">La grasa corporal se estima a partir de la medición de la báscula con una fórmula para la mayoría de los adultos. Activa esto para usar una hecha para personas entrenadas, que da una cifra más baja.</string>
+    <string name="bluetooth_scale_step_off">Listo. Ya puedes bajarte.</string>
+    <string name="bluetooth_scale_barefoot">No se pudo medir la grasa corporal. Súbete a la báscula con los pies descalzos y secos.</string>
 </resources>

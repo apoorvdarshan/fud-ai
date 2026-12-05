@@ -15,7 +15,7 @@
     <string name="bluetooth_scale_forget">이 체중계 지우기</string>
     <string name="bluetooth_scale_standard">표준 블루투스 체중계</string>
     <string name="bluetooth_scale_supported">지원되는 체중계</string>
-    <string name="bluetooth_scale_supported_footer">Wi-Fi로만 작동하거나 측정값을 암호화하는 체중계는 읽을 수 없습니다. 체중만 읽으며 체지방은 읽지 않습니다.</string>
+    <string name="bluetooth_scale_supported_footer">Wi-Fi로만 작동하거나 측정값을 암호화하는 체중계는 읽을 수 없습니다.</string>
     <string name="bluetooth_scale_not_listed">체중계가 목록에 없나요?</string>
     <string name="bluetooth_scale_copy_details">검색 세부 정보 복사</string>
     <string name="bluetooth_scale_copied">복사됨</string>
@@ -30,4 +30,10 @@
     <string name="bluetooth_scale_intro_path">켜려면 %1$s 메뉴에서 체중계를 선택하세요.</string>
     <string name="bluetooth_scale_problem_location_permission">이 Android 버전에서는 블루투스 기기를 찾으려면 위치 권한이 필요합니다. Fud AI는 사용자의 위치를 사용하지 않습니다.</string>
     <string name="bluetooth_scale_problem_location_off">위치가 꺼져 있습니다. 이 Android 버전에서는 블루투스 기기를 찾으려면 위치를 켜야 합니다.</string>
+    <string name="bluetooth_scale_body_fat_note">체지방은 체중계가 측정값을 보내는 경우 그 값으로 추정하며, 체중계 자체 앱과 다를 수 있습니다.</string>
+    <string name="bluetooth_scale_logged_with_body_fat">체중계에서 %1$s 및 체지방 %2$s을(를) 기록했습니다</string>
+    <string name="bluetooth_scale_trained">규칙적으로 운동함</string>
+    <string name="bluetooth_scale_trained_footer">체지방은 체중계 측정값을 바탕으로 대부분의 성인에게 맞는 공식으로 추정합니다. 이 옵션을 켜면 운동하는 사람을 위한 공식을 사용하며, 더 낮은 수치가 나옵니다.</string>
+    <string name="bluetooth_scale_step_off">완료되었습니다. 내려오셔도 됩니다.</string>
+    <string name="bluetooth_scale_barefoot">체지방을 측정하지 못했습니다. 마른 맨발로 체중계에 올라서세요.</string>
 </resources>

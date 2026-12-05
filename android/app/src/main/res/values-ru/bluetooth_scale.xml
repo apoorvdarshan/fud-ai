@@ -15,7 +15,7 @@
     <string name="bluetooth_scale_forget">Забыть эти весы</string>
     <string name="bluetooth_scale_standard">Стандартные Bluetooth-весы</string>
     <string name="bluetooth_scale_supported">Поддерживаемые весы</string>
-    <string name="bluetooth_scale_supported_footer">Весы, которые работают только через Wi-Fi или шифруют показания, считать нельзя. Считывается только вес, без процента жира.</string>
+    <string name="bluetooth_scale_supported_footer">Весы, которые работают только через Wi-Fi или шифруют показания, считать нельзя.</string>
     <string name="bluetooth_scale_not_listed">Ваших весов нет в списке?</string>
     <string name="bluetooth_scale_copy_details">Скопировать данные поиска</string>
     <string name="bluetooth_scale_copied">Скопировано</string>
@@ -30,4 +30,10 @@
     <string name="bluetooth_scale_intro_path">Чтобы включить, откройте %1$s и выберите свои весы.</string>
     <string name="bluetooth_scale_problem_location_permission">Этой версии Android нужно разрешение на доступ к геолокации, чтобы находить Bluetooth-устройства. Fud AI не использует ваше местоположение.</string>
     <string name="bluetooth_scale_problem_location_off">Геолокация выключена. Этой версии Android она нужна, чтобы находить Bluetooth-устройства.</string>
+    <string name="bluetooth_scale_body_fat_note">Процент жира оценивается по измерению весов, если они его передают, и может отличаться от приложения весов.</string>
+    <string name="bluetooth_scale_logged_with_body_fat">Записано с весов: %1$s и %2$s жира</string>
+    <string name="bluetooth_scale_trained">Я регулярно тренируюсь</string>
+    <string name="bluetooth_scale_trained_footer">Процент жира оценивается по измерению весов по формуле для большинства взрослых. Включите, чтобы использовать формулу для тренированных людей: она даёт более низкое значение.</string>
+    <string name="bluetooth_scale_step_off">Готово. Можно сходить.</string>
+    <string name="bluetooth_scale_barefoot">Не удалось измерить процент жира. Встаньте на весы босыми сухими ногами.</string>
 </resources>

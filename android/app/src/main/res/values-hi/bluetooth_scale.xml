@@ -15,7 +15,7 @@
     <string name="bluetooth_scale_forget">यह स्केल भूल जाएँ</string>
     <string name="bluetooth_scale_standard">स्टैंडर्ड ब्लूटूथ स्केल</string>
     <string name="bluetooth_scale_supported">समर्थित स्केल</string>
-    <string name="bluetooth_scale_supported_footer">जो स्केल केवल Wi-Fi पर चलते हैं या अपनी रीडिंग एन्क्रिप्ट करते हैं, उन्हें पढ़ा नहीं जा सकता। केवल वज़न पढ़ा जाता है, बॉडी फ़ैट नहीं।</string>
+    <string name="bluetooth_scale_supported_footer">जो स्केल केवल Wi-Fi पर चलते हैं या अपनी रीडिंग एन्क्रिप्ट करते हैं, उन्हें पढ़ा नहीं जा सकता।</string>
     <string name="bluetooth_scale_not_listed">आपका स्केल सूची में नहीं है?</string>
     <string name="bluetooth_scale_copy_details">खोज का विवरण कॉपी करें</string>
     <string name="bluetooth_scale_copied">कॉपी हो गया</string>
@@ -30,4 +30,10 @@
     <string name="bluetooth_scale_intro_path">इसे चालू करने के लिए %1$s में जाएँ और अपना स्केल चुनें।</string>
     <string name="bluetooth_scale_problem_location_permission">Android के इस वर्शन में ब्लूटूथ डिवाइस खोजने के लिए लोकेशन की अनुमति चाहिए। Fud AI आपकी लोकेशन का उपयोग नहीं करता।</string>
     <string name="bluetooth_scale_problem_location_off">लोकेशन बंद है। Android के इस वर्शन में ब्लूटूथ डिवाइस खोजने के लिए इसे चालू रखना ज़रूरी है।</string>
+    <string name="bluetooth_scale_body_fat_note">बॉडी फैट का अनुमान स्केल के माप से लगाया जाता है, जब स्केल उसे भेजता है, और यह स्केल के अपने ऐप से अलग हो सकता है।</string>
+    <string name="bluetooth_scale_logged_with_body_fat">आपके स्केल से %1$s और %2$s बॉडी फैट दर्ज किया गया</string>
+    <string name="bluetooth_scale_trained">मैं नियमित रूप से ट्रेनिंग करता/करती हूँ</string>
+    <string name="bluetooth_scale_trained_footer">बॉडी फैट का अनुमान स्केल के माप से ज़्यादातर वयस्कों के लिए बने फ़ॉर्मूले से लगाया जाता है। ट्रेनिंग करने वालों के लिए बना फ़ॉर्मूला इस्तेमाल करने के लिए इसे चालू करें; वह कम आँकड़ा देता है।</string>
+    <string name="bluetooth_scale_step_off">हो गया। आप उतर सकते हैं।</string>
+    <string name="bluetooth_scale_barefoot">बॉडी फैट नहीं मापा जा सका। स्केल पर नंगे और सूखे पैरों से खड़े हों।</string>
 </resources>

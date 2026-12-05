@@ -106,7 +106,12 @@ import com.apoorvdarshan.calorietracker.ui.navigation.BottomNavScrollPadding
 import com.apoorvdarshan.calorietracker.ui.settings.SectionCard
 import com.apoorvdarshan.calorietracker.ui.settings.ToggleRow
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
+import android.media.AudioManager
+import android.media.ToneGenerator
+import androidx.compose.material.icons.outlined.FitnessCenter
+import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import java.time.Instant
 import java.util.Locale
 
@@ -121,6 +126,9 @@ object BluetoothScaleText {
         } else {
             String.format(Locale.US, "%.1f lbs", kilograms * ScaleDecoder.POUNDS_PER_KILOGRAM)
         }
+
+    /** A body-fat fraction as the app writes one: "17.1%". */
+    fun percent(fraction: Double): String = String.format(Locale.US, "%.1f%%", fraction * 100)
 
     /** One line per brand, without the repeats of formats that share a brand. [standard]
      *  stands for the scales that follow the Bluetooth standard and have no brand to show. */
@@ -270,8 +278,23 @@ private fun BluetoothScaleSettingsBody(container: AppContainer, modifier: Modifi
         }
         if (state.isEnabled) {
             MyScaleSection(state, metric, manager, onFind = { withBluetooth { manager.beginSearch() } })
+            val trained by container.prefs.bluetoothScaleTrained.collectAsState(initial = false)
+            val scope = rememberCoroutineScope()
+            WithFooter(stringResource(R.string.bluetooth_scale_trained_footer)) {
+                SectionCard(title = stringResource(R.string.progress_metric_body_fat)) {
+                    ToggleRow(
+                        label = stringResource(R.string.bluetooth_scale_trained),
+                        checked = trained,
+                        icon = Icons.Outlined.FitnessCenter,
+                        switchModifier = Modifier.testTag("bluetoothScale.trained"),
+                        onChange = { on -> scope.launch { container.prefs.setBluetoothScaleTrained(on) } }
+                    )
+                }
+            }
         }
-        WithFooter(stringResource(R.string.bluetooth_scale_supported_footer)) {
+        WithFooter(
+            stringResource(R.string.bluetooth_scale_supported_footer) + " " + stringResource(R.string.bluetooth_scale_body_fat_note)
+        ) {
             SectionCard(title = stringResource(R.string.bluetooth_scale_supported)) {
                 BluetoothScaleText.supportedNames(stringResource(R.string.bluetooth_scale_standard)).forEachIndexed { index, name ->
                     if (index > 0) HorizontalDivider()
@@ -674,8 +697,35 @@ private fun WeighIn(state: BluetoothScaleState, metric: Boolean, manager: Blueto
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = if (weightKg == null) 0.3f else 1f),
                     modifier = Modifier.testTag("bluetoothScale.weighIn.weight")
                 )
-                // With a weight on the display there is nothing left to ask for.
-                if (weightKg == null) {
+                state.loggedBodyFat?.let { bodyFat ->
+                    Text(
+                        stringResource(R.string.progress_metric_body_fat) + " " + BluetoothScaleText.percent(bodyFat),
+                        fontSize = 20.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.testTag("bluetoothScale.weighIn.bodyFat")
+                    )
+                }
+                if (state.bodyFatUnreadable) {
+                    Text(
+                        stringResource(R.string.bluetooth_scale_barefoot),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = ProblemColor,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.testTag("bluetoothScale.weighIn.barefoot")
+                    )
+                }
+                if (state.weighInComplete) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Icon(Icons.Filled.CheckCircle, null, tint = AppColors.Calorie, modifier = Modifier.size(18.dp))
+                        Text(
+                            stringResource(R.string.bluetooth_scale_step_off),
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.SemiBold,
+                            color = AppColors.Calorie
+                        )
+                    }
+                } else if (weightKg == null) {
+                    // With a weight on the display there is nothing left to ask for.
                     Text(
                         stringResource(if (state.hearsScale) R.string.bluetooth_scale_ready else R.string.bluetooth_scale_wake_hint),
                         style = MaterialTheme.typography.bodyMedium,
@@ -762,6 +812,19 @@ fun BoxScope.ScaleNoticeHost(container: AppContainer) {
     LaunchedEffect(manager) {
         manager.logged.collect { haptic.performHapticFeedback(HapticFeedbackType.Confirm) }
     }
+    // A short tone once the scale has given everything, so the user knows to step off
+    // without looking. It follows the phone's notification volume.
+    LaunchedEffect(manager) {
+        manager.completed.collect {
+            haptic.performHapticFeedback(HapticFeedbackType.Confirm)
+            runCatching {
+                val tone = ToneGenerator(AudioManager.STREAM_NOTIFICATION, 70)
+                tone.startTone(ToneGenerator.TONE_PROP_ACK, 200)
+                delay(400)
+                tone.release()
+            }
+        }
+    }
     // The weigh-in sheet shows the notice itself, and covers this card.
     val notice = state.notice.takeUnless { state.weighInSheetOpen }
     AnimatedContent(
@@ -808,11 +871,19 @@ fun ScaleNoticeCard(notice: ScaleNotice, metric: Boolean, manager: BluetoothScal
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Icon(Icons.Filled.CheckCircle, null, tint = AppColors.Calorie)
+            val bodyFat = manager.state.collectAsState().value.loggedBodyFat
             Text(
-                stringResource(R.string.bluetooth_scale_logged, BluetoothScaleText.weight(notice.weightKg, metric)),
+                if (bodyFat != null) {
+                    stringResource(
+                        R.string.bluetooth_scale_logged_with_body_fat,
+                        BluetoothScaleText.weight(notice.weightKg, metric), BluetoothScaleText.percent(bodyFat)
+                    )
+                } else {
+                    stringResource(R.string.bluetooth_scale_logged, BluetoothScaleText.weight(notice.weightKg, metric))
+                },
                 fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold,
-                maxLines = 2,
+                maxLines = 3,
                 modifier = Modifier.weight(1f)
             )
             CapsuleButton(stringResource(R.string.voice_card_undo), "bluetoothScale.notice.undo", onClick = manager::undoLoggedReading)

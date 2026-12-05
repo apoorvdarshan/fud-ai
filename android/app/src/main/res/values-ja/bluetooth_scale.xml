@@ -15,7 +15,7 @@
     <string name="bluetooth_scale_forget">この体重計の登録を解除</string>
     <string name="bluetooth_scale_standard">標準Bluetooth体重計</string>
     <string name="bluetooth_scale_supported">対応している体重計</string>
-    <string name="bluetooth_scale_supported_footer">Wi-Fiでのみ動作する体重計や、測定値を暗号化する体重計は読み取れません。読み取るのは体重のみで、体脂肪は読み取りません。</string>
+    <string name="bluetooth_scale_supported_footer">Wi-Fiでのみ動作する体重計や、測定値を暗号化する体重計は読み取れません。</string>
     <string name="bluetooth_scale_not_listed">体重計が見つからない場合</string>
     <string name="bluetooth_scale_copy_details">検索の詳細をコピー</string>
     <string name="bluetooth_scale_copied">コピーしました</string>
@@ -30,4 +30,10 @@
     <string name="bluetooth_scale_intro_path">オンにするには、%1$sを開いて体重計を選んでください。</string>
     <string name="bluetooth_scale_problem_location_permission">このバージョンのAndroidでは、Bluetoothデバイスを見つけるために位置情報の許可が必要です。Fud AIが位置情報を使用することはありません。</string>
     <string name="bluetooth_scale_problem_location_off">位置情報がオフです。このバージョンのAndroidでは、Bluetoothデバイスを見つけるためにオンにする必要があります。</string>
+    <string name="bluetooth_scale_body_fat_note">体脂肪率は、体重計が測定値を送信する場合にその値から推定され、体重計のアプリとは異なることがあります。</string>
+    <string name="bluetooth_scale_logged_with_body_fat">体重計から%1$sと体脂肪率%2$sを記録しました</string>
+    <string name="bluetooth_scale_trained">定期的にトレーニングしている</string>
+    <string name="bluetooth_scale_trained_footer">体脂肪率は、体重計の測定値から一般的な成人向けの式で推定されます。オンにすると、トレーニングをしている人向けの式を使用し、より低い値になります。</string>
+    <string name="bluetooth_scale_step_off">完了しました。降りて大丈夫です。</string>
+    <string name="bluetooth_scale_barefoot">体脂肪を測定できませんでした。素足で、足を乾かして体重計に乗ってください。</string>
 </resources>

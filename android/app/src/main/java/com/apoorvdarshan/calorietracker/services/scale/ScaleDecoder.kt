@@ -280,6 +280,40 @@ object ScaleDecoder {
         }
     }
 
+    /** Foot-to-foot resistance of a person. Outside this the scale did not get a reading. */
+    val plausibleOhms = 200.0..1500.0
+
+    /**
+     * The body measurement a Fitdays / iComon "AAA" board broadcasts once the weight has
+     * locked: the resistance between the feet, in ohms. It is the second kind of frame
+     * (A6), with the resistance in its first two bytes. Null for anything else, and for a
+     * value no body has (the scale sends zero when it could not measure, through socks
+     * for instance).
+     */
+    fun impedance(advertisement: ScaleAdvertisement): Double? =
+        bodyMeasurement(advertisement)?.takeIf { it in plausibleOhms }
+
+    /**
+     * True when the scale tried its body measurement and got none: nothing conducts
+     * through socks or shoes, and very dry skin can do the same.
+     */
+    fun bodyMeasurementFailed(advertisement: ScaleAdvertisement): Boolean =
+        bodyMeasurement(advertisement)?.let { it !in plausibleOhms } ?: false
+
+    /** The resistance in a body-measurement frame, whatever it says; null without such a frame. */
+    private fun bodyMeasurement(advertisement: ScaleAdvertisement): Double? {
+        for (record in advertisement.manufacturerData) {
+            val mfg = record.unsigned()
+            if (mfg.size < 14) continue
+            val key = mfg[1]
+            val payload = IntArray(6) { mfg[8 + it] xor key }
+            if (payload[4] != 0xA6) continue
+            if ((payload[0] + payload[1] + payload[2] + payload[3] + payload[4]) and 0x1F != payload[5] and 0x1F) continue
+            return ((payload[0] shl 8) or payload[1]).toDouble()
+        }
+        return null
+    }
+
     /** True when the six bytes after the company identifier are [address] back to front. */
     private fun echoesAddress(mfg: IntArray, address: String?): Boolean {
         val mac = address?.split(":")?.mapNotNull { it.toIntOrNull(16) } ?: return false

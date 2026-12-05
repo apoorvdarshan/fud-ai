@@ -15,7 +15,7 @@
     <string name="bluetooth_scale_forget">Bu Tartıyı Unut</string>
     <string name="bluetooth_scale_standard">Standart Bluetooth tartı</string>
     <string name="bluetooth_scale_supported">Desteklenen Tartılar</string>
-    <string name="bluetooth_scale_supported_footer">Yalnızca Wi-Fi ile çalışan veya ölçümlerini şifreleyen tartılar okunamaz. Yalnızca kilo okunur, vücut yağı okunmaz.</string>
+    <string name="bluetooth_scale_supported_footer">Yalnızca Wi-Fi ile çalışan veya ölçümlerini şifreleyen tartılar okunamaz.</string>
     <string name="bluetooth_scale_not_listed">Tartın Listede Yok mu?</string>
     <string name="bluetooth_scale_copy_details">Arama Ayrıntılarını Kopyala</string>
     <string name="bluetooth_scale_copied">Kopyalandı</string>
@@ -30,4 +30,10 @@
     <string name="bluetooth_scale_intro_path">Açmak için %1$s bölümüne git ve tartını seç.</string>
     <string name="bluetooth_scale_problem_location_permission">Android\'in bu sürümü, Bluetooth cihazlarını bulmak için Konum iznine ihtiyaç duyar. Fud AI konumunu kullanmaz.</string>
     <string name="bluetooth_scale_problem_location_off">Konum kapalı. Android\'in bu sürümünde Bluetooth cihazlarını bulmak için açık olması gerekir.</string>
+    <string name="bluetooth_scale_body_fat_note">Vücut yağı, tartı gönderdiğinde tartının ölçtüğü değerden tahmin edilir ve tartının kendi uygulamasından farklı olabilir.</string>
+    <string name="bluetooth_scale_logged_with_body_fat">Tartından %1$s ve %2$s vücut yağı kaydedildi</string>
+    <string name="bluetooth_scale_trained">Düzenli antrenman yapıyorum</string>
+    <string name="bluetooth_scale_trained_footer">Vücut yağı, tartının ölçümünden çoğu yetişkin için geçerli bir formülle tahmin edilir. Antrenman yapanlar için hazırlanmış ve daha düşük bir değer veren formülü kullanmak için bunu aç.</string>
+    <string name="bluetooth_scale_step_off">Tamam. İnebilirsin.</string>
+    <string name="bluetooth_scale_barefoot">Vücut yağı ölçülemedi. Tartıya çıplak ve kuru ayakla çık.</string>
 </resources>

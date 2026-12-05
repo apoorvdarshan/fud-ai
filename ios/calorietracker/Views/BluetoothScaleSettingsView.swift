@@ -103,7 +103,6 @@ struct BluetoothScaleSettingsView: View {
     @Environment(BluetoothScaleManager.self) private var manager: BluetoothScaleManager?
     @Environment(\.openURL) private var openURL
     @State private var showsCopied = false
-    @AppStorage(ScaleBodyFat.trainedKey) private var trained = false
 
     private let table = BluetoothScaleText.table
 
@@ -113,9 +112,6 @@ struct BluetoothScaleSettingsView: View {
                 enableSection(manager)
                 if manager.isEnabled {
                     scaleSection(manager)
-                }
-                if manager.isEnabled {
-                    bodyFatSection
                 }
                 supportedSection
                 detailsSection(manager)
@@ -282,26 +278,6 @@ struct BluetoothScaleSettingsView: View {
                 }
             }
         }
-    }
-
-    private var bodyFatSection: some View {
-        Section {
-            Toggle(isOn: $trained) {
-                Label {
-                    Text("I Train Regularly", tableName: table)
-                } icon: {
-                    Image(systemName: "figure.strengthtraining.traditional")
-                        .foregroundStyle(AppColors.calorie)
-                }
-            }
-            .tint(AppColors.calorie)
-            .accessibilityIdentifier("bluetoothScale.trained")
-        } header: {
-            Text("Body Fat")
-        } footer: {
-            Text("Body fat is estimated from the scale's measurement with a formula for most adults. Turn this on to use one made for trained people, which gives a lower figure.", tableName: table)
-        }
-        .listRowBackground(AppColors.appCard)
     }
 
     private var supportedSection: some View {

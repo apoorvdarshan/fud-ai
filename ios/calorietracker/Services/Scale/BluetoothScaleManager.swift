@@ -584,7 +584,7 @@ final class BluetoothScaleManager: NSObject {
         let male: Bool? = profile.gender == .male ? true : (profile.gender == .female ? false : nil)
         guard let fraction = ScaleBodyFat.fraction(
             heightCm: profile.heightCm, weightKg: weighIn.weightKg, ohms: measured.ohms, male: male,
-            trained: defaults.bool(forKey: ScaleBodyFat.trainedKey)
+            trained: ScaleBodyFat.isTrained(profile.activityLevel)
         ) else { return }
         // One a weigh-in: a reading typed in or imported in the last minutes stands.
         guard !store.entries.contains(where: { abs($0.date.timeIntervalSince(now)) <= ScaleLogDecision.duplicateWindow }) else {

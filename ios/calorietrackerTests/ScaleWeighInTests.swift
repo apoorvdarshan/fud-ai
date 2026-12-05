@@ -255,6 +255,9 @@ struct ScaleWeighInTests {
         let untrained = try #require(ScaleBodyFat.fraction(heightCm: 170, weightKg: 69.47, ohms: 528, male: true))
         #expect(abs(trained - 0.171) < 0.002)
         #expect(abs(untrained - 0.230) < 0.002)
+        // Who counts as trained comes from the activity level already in the profile.
+        #expect(ScaleBodyFat.isTrained(.active) && ScaleBodyFat.isTrained(.veryActive) && ScaleBodyFat.isTrained(.extraActive))
+        #expect(!ScaleBodyFat.isTrained(.sedentary) && !ScaleBodyFat.isTrained(.light) && !ScaleBodyFat.isTrained(.moderate))
         // More resistance at the same size means less lean mass.
         let higher = try #require(ScaleBodyFat.fraction(heightCm: 175, weightKg: 69.26, ohms: 650, male: true))
         #expect(higher > man)

@@ -169,8 +169,14 @@ nonisolated enum ScaleBodyFat {
     /// A body-fat fraction anyone could have. Outside it the inputs were wrong.
     static let plausible: ClosedRange<Double> = 0.03...0.60
 
-    /// Where the choice of equation is saved: true for someone who trains regularly.
-    static let trainedKey = "bluetoothScaleTrained"
+    /// Whether someone counts as trained, and so gets the equation built on athletes:
+    /// the activity level they already gave says so, with no setting of its own.
+    static func isTrained(_ level: ActivityLevel) -> Bool {
+        switch level {
+        case .active, .veryActive, .extraActive: return true
+        case .sedentary, .light, .moderate: return false
+        }
+    }
 
     /// Fat-free mass in kilograms.
     static func fatFreeMass(heightCm: Double, weightKg: Double, ohms: Double, male: Bool, trained: Bool = false) -> Double {

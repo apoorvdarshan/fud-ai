@@ -1,0 +1,49 @@
+import Foundation
+
+/// The calorie deficit (or surplus) of a period, added up day by day. Fat loss
+/// follows the total, not any one day: about 7,700 kcal for a kilogram. Only days
+/// with something logged count; a day with nothing in the diary is not a day of
+/// eating nothing.
+struct CumulativeEnergyBalance: Equatable {
+    struct Point: Equatable {
+        let date: Date
+        /// Maintenance minus intake, summed up to and including this day. Positive is a deficit.
+        let total: Int
+    }
+
+    let points: [Point]
+    /// The maintenance each day is measured against.
+    let maintenance: Int
+    /// Deficit still needed to get from the current weight to the goal weight, by the
+    /// same arithmetic; nil without a goal weight, when maintaining, or once it is reached.
+    let remainingToGoal: Int?
+
+    /// Positive is a deficit, negative a surplus.
+    var total: Int { points.last?.total ?? 0 }
+    /// What the total amounts to in body fat. Signed like `total`.
+    var equivalentKg: Double { Double(total) / GoalEnergyMath.kilocaloriesPerKilogram }
+    var daysCounted: Int { points.count }
+
+    static func build(
+        dailyCalories: [(date: Date, calories: Int)],
+        maintenance: Int,
+        goal: WeightGoal,
+        currentKg: Double?,
+        goalKg: Double?
+    ) -> CumulativeEnergyBalance {
+        var running = 0
+        let points = dailyCalories
+            .filter { $0.calories > 0 }
+            .sorted { $0.date < $1.date }
+            .map { day -> Point in
+                running += maintenance - day.calories
+                return Point(date: day.date, total: running)
+            }
+        var remaining: Int?
+        if let currentKg, let goalKg, goal != .maintain {
+            let kgToGo = goal == .lose ? currentKg - goalKg : goalKg - currentKg
+            if kgToGo > 0 { remaining = Int((kgToGo * GoalEnergyMath.kilocaloriesPerKilogram).rounded()) }
+        }
+        return CumulativeEnergyBalance(points: points, maintenance: maintenance, remainingToGoal: remaining)
+    }
+}

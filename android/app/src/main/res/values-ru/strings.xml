@@ -727,6 +727,13 @@
     <string name="settings_maintenance_surplus_format_kj">Профицит: %1$,d кДж/день</string>
     <string name="settings_maintenance_close">Цель близка к норме поддержания</string>
     <string name="settings_estimated_maintenance_info">Оценочная норма поддержания — это калории, которые вы сжигаете в обычный день: ваш BMR из профиля, умноженный на уровень активности. Если есть меньше, получается дефицит для снижения веса; если больше — профицит для набора. Показанный дефицит или профицит — это ваша цель по калориям минус эта оценка. Это расчёт по формуле, поэтому реальный расход может отличаться, а пересчёт целей может задать цель на основе записанной еды, динамики веса или измеренного расхода энергии. Это не медицинская рекомендация.</string>
+    <string name="settings_maintenance_learned_format">По вашим записям еды и веса, ±%1$s</string>
+    <string name="progress_total_deficit">Общий дефицит</string>
+    <string name="progress_total_surplus">Общий профицит</string>
+    <string name="progress_balance_fat_format">Около %1$s жира</string>
+    <string name="progress_balance_to_goal_format">Ещё %1$s до целевого веса</string>
+    <string name="progress_balance_footer_format">Суммирует дни с записями еды относительно нормы поддержания %1$s в день.</string>
+    <string name="settings_estimated_maintenance_learned_info">Столько, судя по вашим записям, вы тратите в обычный день: среднее потребление за последние %1$d дн. минус то, что объясняется изменением веса за те же дни, с учётом формулы из профиля (%2$s). Оценка уточняется по мере записи еды и веса.</string>
     <string name="settings_macro_pinned_format">%1$dg</string>
     <string name="settings_macro_auto_format">%1$dg · авто</string>
     <string name="settings_macro_pinned_a11y">Закреплено</string>

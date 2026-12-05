@@ -1,9 +1,11 @@
 package com.apoorvdarshan.calorietracker.data
 
+import com.apoorvdarshan.calorietracker.models.DeletedScaleWeighIn
 import com.apoorvdarshan.calorietracker.models.WeightEntry
 import com.apoorvdarshan.calorietracker.models.WeightGoal
 import com.apoorvdarshan.calorietracker.services.health.ExternalWeight
 import com.apoorvdarshan.calorietracker.services.health.HealthConnectManager
+import com.apoorvdarshan.calorietracker.services.scale.ScaleEcho
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -68,6 +70,11 @@ class WeightRepository(
         // cloud restore, newly granted history) would otherwise bring back a weigh-in
         // another app wrote, since only our own record is deleted below.
         prefs.addDeletedWeightEntryId(id.toString())
+        // A weigh-in read from a Bluetooth scale is also remembered by its time and weight:
+        // the scale app's copy of it in Health Connect has another id and its own rounding.
+        prefs.weightEntries.first()
+            .firstOrNull { it.id == id && it.source == WeightEntry.BLUETOOTH_SCALE_SOURCE }
+            ?.let { prefs.addDeletedScaleWeighIn(DeletedScaleWeighIn(it.date, it.weightKg)) }
         prefs.updateWeightEntries { current -> current.filter { it.id != id } }
         syncProfileWeightToLatest()
         // Delete the HC record even when sync is off (iOS parity, best-effort) —
@@ -113,11 +120,13 @@ class WeightRepository(
         val manager = health ?: return
         val incoming = toEntries(manager, external)
         if (incoming.isEmpty()) return
+        val own = ownIds(manager, external)
         var changed = false
-        // Deleted ids are read inside the merge's transaction: a snapshot taken before it
+        // Deletions are read inside the merge's transaction: a snapshot taken before it
         // could miss a deletion that lands in between and add the reading back.
-        prefs.updateWeightEntriesSkippingDeleted { current, deletedIds ->
-            val merged = mergeExternalWeights(current, incoming, deletedIds)
+        prefs.updateWeightEntriesSkippingDeleted { current, deleted ->
+            val fresh = withoutScaleEchoes(current, incoming, own, deleted.scaleWeighIns)
+            val merged = mergeExternalWeights(current, fresh, deleted.ids)
             changed = merged != null
             merged ?: current
         }
@@ -134,10 +143,16 @@ class WeightRepository(
         val manager = health ?: return
         val incoming = toEntries(manager, external)
         if (incoming.isEmpty()) return
-        prefs.updateWeightEntriesSkippingDeleted { current, deletedIds ->
-            addMissingById(current, incoming, deletedIds, WeightEntry::id)?.sortedBy { it.date } ?: current
+        val own = ownIds(manager, external)
+        prefs.updateWeightEntriesSkippingDeleted { current, deleted ->
+            val fresh = withoutScaleEchoes(current, incoming, own, deleted.scaleWeighIns)
+            addMissingById(current, fresh, deleted.ids, WeightEntry::id)?.sortedBy { it.date } ?: current
         }
     }
+
+    /** The ids of the records in [external] that Fud AI wrote itself. */
+    private fun ownIds(manager: HealthConnectManager, external: List<ExternalWeight>): Set<UUID> =
+        external.mapNotNullTo(HashSet()) { manager.ownRecordId(it.clientRecordId) }
 
     private fun toEntries(manager: HealthConnectManager, external: List<ExternalWeight>): List<WeightEntry> =
         external.map {
@@ -228,9 +243,34 @@ internal fun mergeExternalWeights(
         if (entry.id.toString() in deletedIds) continue
         val existing = byId[entry.id]
         if (existing == null || abs(existing.weightKg - entry.weightKg) > 0.0001 || existing.date != entry.date) {
-            byId[entry.id] = entry
+            // Health Connect does not carry where a reading came from; one that came from
+            // the Bluetooth scale stays marked as such when its own record is read back.
+            byId[entry.id] = if (entry.source == null && existing?.source != null) entry.copy(source = existing.source) else entry
             changed = true
         }
     }
     return if (changed) byId.values.sortedBy { it.date } else null
+}
+
+/**
+ * [incoming] without the readings that are a Bluetooth scale weigh-in over again: another
+ * app's copy of one Fud AI logged from the scale itself, or of one the user then deleted
+ * (see [ScaleEcho]). A reading the history already holds under its id is left alone, so a
+ * correction still upserts, and so are the records Fud AI wrote itself ([ownIds]).
+ */
+internal fun withoutScaleEchoes(
+    current: List<WeightEntry>,
+    incoming: List<WeightEntry>,
+    ownIds: Set<UUID>,
+    deletedScaleWeighIns: List<DeletedScaleWeighIn>
+): List<WeightEntry> {
+    val scaleLogged = current.filter { it.source == WeightEntry.BLUETOOTH_SCALE_SOURCE }
+    if (scaleLogged.isEmpty() && deletedScaleWeighIns.isEmpty()) return incoming
+    val held = current.mapTo(HashSet()) { it.id }
+    return incoming.filterNot { entry ->
+        entry.id !in held && entry.id !in ownIds && (
+            scaleLogged.any { ScaleEcho.matches(entry.weightKg, entry.date, it.weightKg, it.date) } ||
+                deletedScaleWeighIns.any { ScaleEcho.matches(entry.weightKg, entry.date, it.weightKg, it.date) }
+            )
+    }
 }

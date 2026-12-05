@@ -759,6 +759,13 @@
     <string name="settings_maintenance_surplus_format_kj">热量盈余：%1$,d kJ/天</string>
     <string name="settings_maintenance_close">目标接近维持热量</string>
     <string name="settings_estimated_maintenance_info">估算维持热量是你在普通一天中消耗的热量：根据个人资料计算的 BMR（基础代谢率）乘以你的活动水平。吃得低于它就形成减重所需的热量缺口；吃得高于它就形成增重所需的热量盈余。显示的缺口或盈余等于你的热量目标减去这个估算值。这是公式估算，你的实际消耗可能不同，重新计算目标时也可能改为根据你记录的饮食、体重趋势或测得的能量消耗来设定目标。这不是医疗建议。</string>
+    <string name="settings_maintenance_learned_format">根据你的饮食和体重记录，±%1$s</string>
+    <string name="progress_total_deficit">累计缺口</string>
+    <string name="progress_total_surplus">累计盈余</string>
+    <string name="progress_balance_fat_format">约 %1$s 体脂</string>
+    <string name="progress_balance_to_goal_format">距目标体重还差 %1$s</string>
+    <string name="progress_balance_footer_format">累计你记录了饮食的日子，以每天 %1$s 的维持热量为基准。</string>
+    <string name="settings_estimated_maintenance_learned_info">这是根据你自己的记录得出的日常消耗：最近 %1$d 天的平均摄入，减去同期体重变化所对应的部分，并与个人资料公式（%2$s）加权。持续记录饮食和体重会让它更准确。</string>
     <string name="settings_macro_pinned_format">%1$dg</string>
     <string name="settings_macro_auto_format">%1$dg · 自动</string>
     <string name="settings_macro_pinned_a11y">已固定</string>

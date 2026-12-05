@@ -1,0 +1,37 @@
+<resources>
+    <string name="bluetooth_scale_title">Balance Bluetooth</string>
+    <string name="bluetooth_scale_summary">Montez sur votre balance pendant que Fud AI est ouverte et votre poids est enregistré pour vous, ainsi que la masse grasse si votre balance la mesure.</string>
+    <string name="bluetooth_scale_set_up">Configurer</string>
+    <string name="bluetooth_scale_enable">Enregistrer le poids depuis ma balance</string>
+    <string name="bluetooth_scale_enable_footer">Fonctionne tant que Fud AI est ouvert. Fud AI se contente d’écouter votre balance et ne modifie jamais ses réglages.</string>
+    <string name="bluetooth_scale_my_scale">Ma balance</string>
+    <string name="bluetooth_scale_find">Rechercher ma balance</string>
+    <string name="bluetooth_scale_searching">Recherche de balances…</string>
+    <string name="bluetooth_scale_stop">Arrêter la recherche</string>
+    <string name="bluetooth_scale_wake_hint">Montez sur votre balance pour l’activer.</string>
+    <string name="bluetooth_scale_pick_hint">Choisissez celle qui affiche le même poids que l’écran de votre balance.</string>
+    <string name="bluetooth_scale_tap_to_use">Touchez pour utiliser cette balance</string>
+    <string name="bluetooth_scale_ready">Prête. Montez sur votre balance.</string>
+    <string name="bluetooth_scale_forget">Oublier cette balance</string>
+    <string name="bluetooth_scale_standard">Balance Bluetooth standard</string>
+    <string name="bluetooth_scale_supported">Balances compatibles</string>
+    <string name="bluetooth_scale_supported_footer">Les balances qui fonctionnent uniquement en Wi-Fi ou qui chiffrent leurs mesures ne peuvent pas être lues.</string>
+    <string name="bluetooth_scale_not_listed">Balance absente de la liste ?</string>
+    <string name="bluetooth_scale_copy_details">Copier les détails de la recherche</string>
+    <string name="bluetooth_scale_copied">Copié</string>
+    <string name="bluetooth_scale_details_footer">Lancez une recherche en restant sur votre balance, puis copiez les détails et envoyez-les-nous pour que nous puissions l’ajouter. Ils contiennent les noms des appareils Bluetooth à proximité.</string>
+    <string name="bluetooth_scale_problem_off">Le Bluetooth est désactivé. Activez-le pour lire votre balance.</string>
+    <string name="bluetooth_scale_problem_unauthorized">Fud AI a besoin de l’accès au Bluetooth pour lire votre balance.</string>
+    <string name="bluetooth_scale_problem_unsupported">Les balances Bluetooth ne peuvent pas être utilisées sur cet appareil.</string>
+    <string name="bluetooth_scale_from_scale">Depuis la balance</string>
+    <string name="bluetooth_scale_logged">%1$s enregistrés depuis votre balance</string>
+    <string name="bluetooth_scale_question">Votre balance indique %1$s. L’enregistrer ?</string>
+    <string name="bluetooth_scale_ignore">Ignorer</string>
+    <string name="bluetooth_scale_intro_path">Pour l’activer, allez dans %1$s et choisissez votre balance.</string>
+    <string name="bluetooth_scale_problem_location_permission">Cette version d’Android a besoin de l’autorisation de localisation pour trouver les appareils Bluetooth. Fud AI n’utilise pas votre position.</string>
+    <string name="bluetooth_scale_problem_location_off">La localisation est désactivée. Cette version d’Android a besoin qu’elle soit activée pour trouver les appareils Bluetooth.</string>
+    <string name="bluetooth_scale_body_fat_note">La masse grasse est estimée à partir de ce que mesure la balance, lorsqu’elle l’envoie, et peut différer de l’app de la balance.</string>
+    <string name="bluetooth_scale_logged_with_body_fat">%1$s et %2$s de masse grasse enregistrés depuis votre balance</string>
+    <string name="bluetooth_scale_step_off">Terminé. Vous pouvez descendre.</string>
+    <string name="bluetooth_scale_barefoot">Impossible de mesurer la masse grasse. Montez sur la balance pieds nus et secs.</string>
+</resources>

@@ -71921,6 +71921,790 @@
         }
       }
     },
+    "From your food and weight logs, ±%@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من سجلات طعامك ووزنك، ±%@"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qida və çəki qeydlərinizdən, ±%@"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Z vašich záznamů jídla a hmotnosti, ±%@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus deinen Essens- und Gewichtseinträgen, ±%@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Según tus registros de comida y peso, ±%@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D’après vos journaux d’alimentation et de poids, ±%@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके भोजन और वज़न के लॉग से, ±%@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dai tuoi registri di cibo e peso, ±%@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "食事と体重の記録から算出、±%@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "식사 및 체중 기록 기준, ±%@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uit je eet- en gewichtslogboek, ±%@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na podstawie Twoich wpisów jedzenia i wagi, ±%@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Com base nos seus registros de comida e peso, ±%@"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Din jurnalele tale de mâncare și greutate, ±%@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "По вашим записям еды и веса, ±%@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yemek ve kilo kayıtlarından, ±%@"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "За вашими записами їжі та ваги, ±%@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "根据你的饮食和体重记录，±%@"
+          }
+        }
+      }
+    },
+    "This is what your own logs say you burn on a typical day: your average intake over the last %lld days, less what your weight change over the same days accounts for, weighed against the formula from your profile (%@). It sharpens as you keep logging food and weight.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذا ما تقوله سجلاتك عن ما تحرقه في يوم عادي: متوسط ما تناولته خلال آخر %lld يومًا، مطروحًا منه ما يفسّره تغيّر وزنك خلال الأيام نفسها، مع موازنته بمعادلة ملفك الشخصي (%@). يزداد دقةً كلما واصلت تسجيل الطعام والوزن."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu, öz qeydlərinizə görə adi bir gündə yandırdığınız enerjidir: son %lld gündəki orta qəbulunuzdan həmin günlərdəki çəki dəyişikliyinizin izah etdiyi hissə çıxılır və profilinizdəki düsturla (%@) tutuşdurulur. Qida və çəkini qeyd etdikcə daha dəqiq olur."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tolik podle vašich vlastních záznamů spálíte za běžný den: váš průměrný příjem za posledních %lld dní minus to, co vysvětluje změna vaší hmotnosti za stejné dny, zvážené proti vzorci z vašeho profilu (%@). Zpřesňuje se, když dál zapisujete jídlo a hmotnost."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das verbrennst du laut deinen eigenen Einträgen an einem typischen Tag: deine durchschnittliche Aufnahme der letzten %lld Tage, abzüglich dessen, was deine Gewichtsveränderung in denselben Tagen erklärt, abgewogen gegen die Formel aus deinem Profil (%@). Es wird genauer, je länger du Essen und Gewicht einträgst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esto es lo que tus propios registros dicen que quemas en un día normal: tu ingesta media de los últimos %lld días, menos lo que explica tu cambio de peso en esos mismos días, ponderado con la fórmula de tu perfil (%@). Se afina a medida que sigues registrando comida y peso."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C’est ce que vos propres journaux indiquent que vous dépensez un jour normal : votre apport moyen des %lld derniers jours, moins ce qu’explique votre variation de poids sur ces mêmes jours, pondéré par la formule de votre profil (%@). Il s’affine à mesure que vous continuez à enregistrer vos repas et votre poids."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके अपने लॉग के अनुसार आप एक सामान्य दिन में इतना खर्च करते हैं: पिछले %lld दिनों का आपका औसत सेवन, उन्हीं दिनों में आपके वज़न में आए बदलाव का हिस्सा घटाकर, और आपकी प्रोफ़ाइल के फ़ॉर्मूले (%@) के साथ तौलकर। भोजन और वज़न लॉग करते रहने से यह और सटीक होता जाता है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "È ciò che i tuoi registri dicono che bruci in un giorno tipico: il tuo apporto medio degli ultimi %lld giorni, meno quanto è spiegato dalla variazione di peso negli stessi giorni, pesato con la formula del tuo profilo (%@). Diventa più preciso continuando a registrare cibo e peso."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "あなたの記録から見た、通常の1日の消費カロリーです。過去%lld日間の平均摂取量から、同じ期間の体重変化で説明できる分を差し引き、プロフィールの計算式（%@）と重み付けしています。食事と体重を記録し続けるほど精度が上がります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내 기록으로 본 평소 하루 소모량입니다. 최근 %lld일의 평균 섭취량에서 같은 기간 체중 변화로 설명되는 만큼을 빼고, 프로필 공식(%@)과 가중해 계산합니다. 식사와 체중을 계속 기록할수록 더 정확해집니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit verbrand je volgens je eigen logboek op een gewone dag: je gemiddelde inname van de laatste %lld dagen, min wat je gewichtsverandering in diezelfde dagen verklaart, afgewogen tegen de formule uit je profiel (%@). Het wordt nauwkeuriger naarmate je eten en gewicht blijft bijhouden."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tyle według Twoich własnych wpisów spalasz w typowym dniu: Twoje średnie spożycie z ostatnich %lld dni pomniejszone o to, co tłumaczy zmiana Twojej wagi w tych samych dniach, zważone z wzorem z Twojego profilu (%@). Staje się dokładniejsze, gdy dalej zapisujesz jedzenie i wagę."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "É o que seus próprios registros dizem que você gasta em um dia típico: sua ingestão média dos últimos %lld dias, menos o que a sua variação de peso nesses mesmos dias explica, ponderado com a fórmula do seu perfil (%@). Fica mais preciso conforme você continua registrando comida e peso."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atât arată propriile tale jurnale că arzi într-o zi obișnuită: aportul tău mediu din ultimele %lld zile, minus ceea ce explică schimbarea greutății tale în aceleași zile, ponderat cu formula din profilul tău (%@). Devine mai precis pe măsură ce continui să înregistrezi mâncarea și greutatea."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Столько, судя по вашим записям, вы тратите в обычный день: среднее потребление за последние %lld дн. минус то, что объясняется изменением веса за те же дни, с учётом формулы из профиля (%@). Оценка уточняется по мере записи еды и веса."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kendi kayıtlarına göre sıradan bir günde yaktığın miktar: son %lld günün ortalama alımından, aynı günlerdeki kilo değişiminin açıkladığı kısım çıkarılır ve profilindeki formülle (%@) tartılır. Yemek ve kilo kaydetmeyi sürdürdükçe daha isabetli olur."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Стільки, за вашими записами, ви витрачаєте у звичайний день: середнє споживання за останні %lld дн. мінус те, що пояснюється зміною ваги за ті самі дні, з урахуванням формули з профілю (%@). Оцінка уточнюється, коли ви й далі записуєте їжу та вагу."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这是根据你自己的记录得出的日常消耗：最近 %lld 天的平均摄入，减去同期体重变化所对应的部分，并与个人资料公式（%@）加权。持续记录饮食和体重会让它更准确。"
+          }
+        }
+      }
+    },
+    "Total Deficit": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إجمالي العجز"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ümumi kəsir"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Celkový deficit"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gesamtdefizit"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déficit total"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déficit total"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कुल डेफ़िसिट"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deficit totale"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "累計の不足分"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "누적 부족분"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Totaal tekort"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Łączny deficyt"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déficit total"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deficit total"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Общий дефицит"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toplam açık"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загальний дефіцит"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "累计缺口"
+          }
+        }
+      }
+    },
+    "Total Surplus": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إجمالي الفائض"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ümumi artıq"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Celkový přebytek"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gesamtüberschuss"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Superávit total"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Excédent total"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कुल सरप्लस"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Surplus totale"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "累計の超過分"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "누적 초과분"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Totaal overschot"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Łączna nadwyżka"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Superávit total"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Surplus total"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Общий профицит"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toplam fazla"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загальний профіцит"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "累计盈余"
+          }
+        }
+      }
+    },
+    "About %@ of body fat": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نحو %@ من دهون الجسم"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Təxminən %@ bədən yağı"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asi %@ tělesného tuku"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etwa %@ Körperfett"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unos %@ de grasa corporal"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Environ %@ de masse grasse"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लगभग %@ बॉडी फैट"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Circa %@ di grasso corporeo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "体脂肪 約%@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "체지방 약 %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ongeveer %@ lichaamsvet"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Około %@ tkanki tłuszczowej"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerca de %@ de gordura corporal"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aproximativ %@ grăsime corporală"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Около %@ жира"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yaklaşık %@ vücut yağı"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Близько %@ жиру"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "约 %@ 体脂"
+          }
+        }
+      }
+    },
+    "%@ more to reach your goal weight": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ إضافية لبلوغ وزنك المستهدف"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hədəf çəkinizə çatmaq üçün daha %@"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ještě %@ k dosažení cílové hmotnosti"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch %@ bis zu deinem Zielgewicht"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ más para alcanzar tu peso objetivo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encore %@ pour atteindre votre poids cible"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लक्ष्य वज़न तक पहुँचने के लिए %@ और"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ancora %@ per raggiungere il peso obiettivo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目標体重まであと%@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "목표 체중까지 %@ 남음"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog %@ tot je streefgewicht"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeszcze %@ do wagi docelowej"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mais %@ para chegar ao seu peso desejado"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Încă %@ până la greutatea țintă"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ещё %@ до целевого веса"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedef kilona ulaşmak için %@ daha"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ще %@ до цільової ваги"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "距目标体重还差 %@"
+          }
+        }
+      }
+    },
+    "Adds up the days you logged food, against maintenance of %@ a day.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجمع الأيام التي سجّلت فيها طعامك، مقارنةً بسعرات حفاظ قدرها %@ يوميًا."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qida qeyd etdiyiniz günləri gündə %@ saxlama kalorisinə qarşı toplayır."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sčítá dny, kdy jste zapsali jídlo, oproti udržovacímu příjmu %@ denně."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Summiert die Tage, an denen du Essen eingetragen hast, gegenüber einem Erhaltungsbedarf von %@ pro Tag."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suma los días en que registraste comida, frente a un mantenimiento de %@ al día."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Additionne les jours où vous avez enregistré vos repas, par rapport à un maintien de %@ par jour."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जिन दिनों आपने भोजन लॉग किया उन्हें जोड़ता है, प्रतिदिन %@ मेंटेनेंस के मुक़ाबले।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Somma i giorni in cui hai registrato il cibo, rispetto a un mantenimento di %@ al giorno."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "食事を記録した日を、1日%@の維持カロリーと比べて合計しています。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "식사를 기록한 날을 하루 유지 칼로리 %@ 기준으로 합산합니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telt de dagen op waarop je eten hebt gelogd, tegenover een onderhoud van %@ per dag."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sumuje dni, w których zapisano jedzenie, względem zapotrzebowania %@ dziennie."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soma os dias em que você registrou comida, em relação a uma manutenção de %@ por dia."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adună zilele în care ai înregistrat mâncarea, față de o menținere de %@ pe zi."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Суммирует дни с записями еды относительно нормы поддержания %@ в день."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yemek kaydettiğin günleri, günde %@ koruma kalorisine göre toplar."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Підсумовує дні із записами їжі відносно норми підтримання %@ на день."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "累计你记录了饮食的日子，以每天 %@ 的维持热量为基准。"
+          }
+        }
+      }
+    },
     "Estimated Maintenance": {
       "localizations": {
         "ar": {

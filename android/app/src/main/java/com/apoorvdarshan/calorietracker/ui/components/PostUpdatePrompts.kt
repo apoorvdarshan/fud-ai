@@ -47,6 +47,7 @@ import com.apoorvdarshan.calorietracker.services.ProductHuntLaunchReminder
 import com.apoorvdarshan.calorietracker.services.hosted.AiAccessMode
 import com.apoorvdarshan.calorietracker.services.hosted.HostedPrompt
 import com.apoorvdarshan.calorietracker.services.voice.VoiceSettingsSection
+import com.apoorvdarshan.calorietracker.ui.scale.BluetoothScaleIntroDialog
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
@@ -56,13 +57,14 @@ import kotlinx.coroutines.launch
  * One-time prompts for *existing* users the first time they open the app after
  * updating: the Live Voice What's new pop-up (once; it covers Plus/Pro and Meet the
  * developer) or, after it, the optional Hosted Plus/Pro upsell (only once plans are
- * actually purchasable), then Meet the developer, then a Product Hunt vote sheet
- * during the launch day, then arms the launch reminder.
+ * actually purchasable), then Meet the developer, then a Product Hunt vote sheet during
+ * the launch day, then arms the launch reminder. On a launch without the upsell, the
+ * Bluetooth scale introduction comes first (once), and the rest wait for the next launch.
  * Fresh installs never qualify — onboarding marks prompts as seen
  * (see PreferencesStore.setOnboardingCompleted).
  */
 @Composable
-fun PostUpdatePromptsHost(container: AppContainer, enabled: Boolean) {
+fun PostUpdatePromptsHost(container: AppContainer, enabled: Boolean, onOpenBluetoothScale: () -> Unit = {}) {
     val prefs = container.prefs
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -74,6 +76,7 @@ fun PostUpdatePromptsHost(container: AppContainer, enabled: Boolean) {
     var showProductHuntLaunch by remember { mutableStateOf(false) }
     var showWhatsNew by remember { mutableStateOf(false) }
     var whatsNewAccess by remember { mutableStateOf<WhatsNewAccess?>(null) }
+    var showBluetoothScaleIntro by remember { mutableStateOf(false) }
 
     suspend fun armProductHuntReminder(): Boolean =
         container.notifications.scheduleProductHuntLaunchReminderIfNeeded(prefs)
@@ -173,6 +176,12 @@ fun PostUpdatePromptsHost(container: AppContainer, enabled: Boolean) {
             showHostedUpsell = true
             return@LaunchedEffect
         }
+        if (!prefs.hasSeenBluetoothScaleIntro.first()) {
+            // One introduction a launch: the prompts after it wait for the next one. So does
+            // this one while a voice conversation is going on.
+            if (!container.voiceAssistant.isActive) showBluetoothScaleIntro = true
+            return@LaunchedEffect
+        }
         continueToMeetDeveloper(delayMillis = 0)
     }
 
@@ -211,6 +220,23 @@ fun PostUpdatePromptsHost(container: AppContainer, enabled: Boolean) {
                     container.navigator.showSettings(VoiceSettingsSection.AI_PROVIDERS)
                     finishFlow()
                 }
+            }
+        )
+    }
+
+    if (showBluetoothScaleIntro) {
+        // Only its own buttons count as having seen it.
+        BluetoothScaleIntroDialog(
+            onSetUp = {
+                showBluetoothScaleIntro = false
+                scope.launch {
+                    prefs.setHasSeenBluetoothScaleIntro(true)
+                    onOpenBluetoothScale()
+                }
+            },
+            onNotNow = {
+                showBluetoothScaleIntro = false
+                scope.launch { prefs.setHasSeenBluetoothScaleIntro(true) }
             }
         )
     }

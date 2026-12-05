@@ -759,6 +759,13 @@
     <string name="settings_maintenance_surplus_format_kj">カロリー余剰: %1$,d kJ/日</string>
     <string name="settings_maintenance_close">目標は維持カロリーに近い値です</string>
     <string name="settings_estimated_maintenance_info">推定維持カロリーは、普段の1日に消費するカロリーの目安です。プロフィールのBMR（基礎代謝）に活動レベルを掛けて算出します。これより少なく食べると減量のためのカロリー不足、多く食べると増量のためのカロリー余剰になります。表示される不足・余剰は、カロリー目標からこの推定値を引いたものです。計算式による推定のため実際の消費量とは異なる場合があり、目標の再計算では記録した食事、体重の傾向、または測定された消費エネルギーから目標が設定されることもあります。これは医療上のアドバイスではありません。</string>
+    <string name="settings_maintenance_learned_format">食事と体重の記録から算出、±%1$s</string>
+    <string name="progress_total_deficit">累計の不足分</string>
+    <string name="progress_total_surplus">累計の超過分</string>
+    <string name="progress_balance_fat_format">体脂肪 約%1$s</string>
+    <string name="progress_balance_to_goal_format">目標体重まであと%1$s</string>
+    <string name="progress_balance_footer_format">食事を記録した日を、1日%1$sの維持カロリーと比べて合計しています。</string>
+    <string name="settings_estimated_maintenance_learned_info">あなたの記録から見た、通常の1日の消費カロリーです。過去%1$d日間の平均摂取量から、同じ期間の体重変化で説明できる分を差し引き、プロフィールの計算式（%2$s）と重み付けしています。食事と体重を記録し続けるほど精度が上がります。</string>
     <string name="settings_macro_pinned_format">%1$dg</string>
     <string name="settings_macro_auto_format">%1$dg · 自動</string>
     <string name="settings_macro_pinned_a11y">固定</string>

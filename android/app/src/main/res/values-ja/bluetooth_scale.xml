@@ -1,0 +1,37 @@
+<resources>
+    <string name="bluetooth_scale_title">Bluetooth体重計</string>
+    <string name="bluetooth_scale_summary">Fud AIを開いたまま体重計に乗ると、体重が自動で記録されます。体重計が測定する場合は体脂肪率も記録されます。</string>
+    <string name="bluetooth_scale_set_up">設定する</string>
+    <string name="bluetooth_scale_enable">体重計から体重を記録</string>
+    <string name="bluetooth_scale_enable_footer">Fud AIを開いている間に動作します。Fud AIは体重計の信号を受け取るだけで、体重計の設定を変えることはありません。</string>
+    <string name="bluetooth_scale_my_scale">マイ体重計</string>
+    <string name="bluetooth_scale_find">体重計を探す</string>
+    <string name="bluetooth_scale_searching">体重計を探しています…</string>
+    <string name="bluetooth_scale_stop">検索を停止</string>
+    <string name="bluetooth_scale_wake_hint">体重計に乗って電源を入れてください。</string>
+    <string name="bluetooth_scale_pick_hint">体重計のディスプレイと同じ体重が表示されているものを選んでください。</string>
+    <string name="bluetooth_scale_tap_to_use">タップしてこの体重計を使う</string>
+    <string name="bluetooth_scale_ready">準備完了。体重計に乗ってください。</string>
+    <string name="bluetooth_scale_forget">この体重計の登録を解除</string>
+    <string name="bluetooth_scale_standard">標準Bluetooth体重計</string>
+    <string name="bluetooth_scale_supported">対応している体重計</string>
+    <string name="bluetooth_scale_supported_footer">Wi-Fiでのみ動作する体重計や、測定値を暗号化する体重計は読み取れません。</string>
+    <string name="bluetooth_scale_not_listed">体重計が見つからない場合</string>
+    <string name="bluetooth_scale_copy_details">検索の詳細をコピー</string>
+    <string name="bluetooth_scale_copied">コピーしました</string>
+    <string name="bluetooth_scale_details_footer">体重計に乗ったまま検索し、詳細をコピーして送っていただければ、対応を追加できます。詳細には近くにあるBluetoothデバイスの名前が含まれます。</string>
+    <string name="bluetooth_scale_problem_off">Bluetoothがオフです。体重計を読み取るにはオンにしてください。</string>
+    <string name="bluetooth_scale_problem_unauthorized">体重計を読み取るには、Fud AIにBluetoothへのアクセスを許可してください。</string>
+    <string name="bluetooth_scale_problem_unsupported">このデバイスではBluetooth体重計を使用できません。</string>
+    <string name="bluetooth_scale_from_scale">体重計から</string>
+    <string name="bluetooth_scale_logged">体重計から%1$sを記録しました</string>
+    <string name="bluetooth_scale_question">体重計の測定値は%1$sです。記録しますか？</string>
+    <string name="bluetooth_scale_ignore">無視</string>
+    <string name="bluetooth_scale_intro_path">オンにするには、%1$sを開いて体重計を選んでください。</string>
+    <string name="bluetooth_scale_problem_location_permission">このバージョンのAndroidでは、Bluetoothデバイスを見つけるために位置情報の許可が必要です。Fud AIが位置情報を使用することはありません。</string>
+    <string name="bluetooth_scale_problem_location_off">位置情報がオフです。このバージョンのAndroidでは、Bluetoothデバイスを見つけるためにオンにする必要があります。</string>
+    <string name="bluetooth_scale_body_fat_note">体脂肪率は、体重計が測定値を送信する場合にその値から推定され、体重計のアプリとは異なることがあります。</string>
+    <string name="bluetooth_scale_logged_with_body_fat">体重計から%1$sと体脂肪率%2$sを記録しました</string>
+    <string name="bluetooth_scale_step_off">完了しました。降りて大丈夫です。</string>
+    <string name="bluetooth_scale_barefoot">体脂肪を測定できませんでした。素足で、足を乾かして体重計に乗ってください。</string>
+</resources>

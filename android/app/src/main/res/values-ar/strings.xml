@@ -797,6 +797,13 @@
     <string name="settings_maintenance_surplus_format_kj">الفائض: %1$,d kJ/يوم</string>
     <string name="settings_maintenance_close">الهدف قريب من سعرات الحفاظ</string>
     <string name="settings_estimated_maintenance_info">سعرات الحفاظ المقدّرة هي السعرات التي تحرقها في يوم عادي: معدل الأيض الأساسي (BMR) من ملفك الشخصي مضروبًا في مستوى نشاطك. تناول أقل منها يعني عجزًا لخسارة الوزن، وتناول أكثر منها يعني فائضًا لزيادته. العجز أو الفائض المعروض هو هدف السعرات لديك مطروحًا منه هذا التقدير. إنه تقدير بمعادلة، لذا قد يختلف حرقك الفعلي، وقد تحدد إعادة حساب الأهداف هدفك بدلًا من ذلك بناءً على الطعام المسجل أو اتجاه وزنك أو حرق الطاقة المقاس. هذه ليست نصيحة طبية.</string>
+    <string name="settings_maintenance_learned_format">من سجلات طعامك ووزنك، ±%1$s</string>
+    <string name="progress_total_deficit">إجمالي العجز</string>
+    <string name="progress_total_surplus">إجمالي الفائض</string>
+    <string name="progress_balance_fat_format">نحو %1$s من دهون الجسم</string>
+    <string name="progress_balance_to_goal_format">%1$s إضافية لبلوغ وزنك المستهدف</string>
+    <string name="progress_balance_footer_format">يجمع الأيام التي سجّلت فيها طعامك، مقارنةً بسعرات حفاظ قدرها %1$s يوميًا.</string>
+    <string name="settings_estimated_maintenance_learned_info">هذا ما تقوله سجلاتك عن ما تحرقه في يوم عادي: متوسط ما تناولته خلال آخر %1$d يومًا، مطروحًا منه ما يفسّره تغيّر وزنك خلال الأيام نفسها، مع موازنته بمعادلة ملفك الشخصي (%2$s). يزداد دقةً كلما واصلت تسجيل الطعام والوزن.</string>
     <string name="settings_macro_pinned_format">%1$dg</string>
     <string name="settings_macro_auto_format">%1$dg · تلقائي</string>
     <string name="settings_macro_pinned_a11y">مثبّت</string>

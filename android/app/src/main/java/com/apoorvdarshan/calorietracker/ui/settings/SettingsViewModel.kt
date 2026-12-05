@@ -1493,6 +1493,8 @@ class SettingsViewModel(val container: AppContainer) : ViewModel() {
             container.chatRepository.clear()
             com.apoorvdarshan.calorietracker.ui.home.PhotoCaptureDraftViewModel.deleteAll(container.appContext)
             container.prefs.clearAll()
+            // The switch and the chosen scale went with the rest; so does what is on screen about them.
+            container.bluetoothScale.resetAfterDeleteAllData()
             container.keyStore.clearAll(preserveWeeklyChallengeToken = !challengeDeleted)
             container.imageStore.clearAll()
             onComplete()

@@ -4439,6 +4439,13 @@ struct ProgressTabView: View {
                             calorieGoal: userProfile.effectiveCalories
                         )
                         .padding(.horizontal)
+
+                        CumulativeBalanceSection(
+                            dailyCalories: foodRangeStats.dailyCalories,
+                            profile: userProfile,
+                            currentKg: weightStore.entries.max { $0.date < $1.date }?.weightKg ?? userProfile.weightKg
+                        )
+                        .padding(.horizontal)
                         .opacity(isLoadingFoodRangeStats ? 0.45 : 1)
                         .overlay(alignment: .topTrailing) {
                             if isLoadingFoodRangeStats {

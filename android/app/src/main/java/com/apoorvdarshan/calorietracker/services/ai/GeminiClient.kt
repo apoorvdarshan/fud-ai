@@ -37,6 +37,9 @@ object GeminiClient {
      * `generationConfig` for a single-shot food-analysis request. Without it Gemini 3 models
      * default to a high thinking level and free-form text, which on Flash-Lite means long,
      * open-ended generations that keep the analyzing overlay up until the read timeout.
+     *
+     * [maxOutputTokens] is the cap for the answer; [toJson] adds [THINKING_HEADROOM_TOKENS] on top
+     * for models that think at their lowest level (see [maxOutputTokensFor]).
      */
     data class GenerationConfig(
         val maxOutputTokens: Int?,
@@ -45,7 +48,7 @@ object GeminiClient {
     ) {
         fun toJson(): JsonObject? {
             val json = buildJsonObject {
-                maxOutputTokens?.takeIf { it > 0 }?.let { put("maxOutputTokens", it) }
+                maxOutputTokens?.takeIf { it > 0 }?.let { put("maxOutputTokens", maxOutputTokensFor(it, thinkingLevel)) }
                 responseMimeType?.let { put("responseMimeType", it) }
                 thinkingLevel?.let { level -> putJsonObject("thinkingConfig") { put("thinkingLevel", level) } }
             }
@@ -61,6 +64,21 @@ object GeminiClient {
                 )
         }
     }
+
+    /**
+     * Room for thinking on top of the answer cap. Gemini counts thinking tokens against
+     * `maxOutputTokens`. At `minimal` that hardly matters, but 3.7+ Flash, Pro and every Gemini 4
+     * model go no lower than `low` (Gemini 4 cannot switch thinking off), and on a food photo they
+     * used up the default 1024 tokens before writing any JSON. Both the request and its compact
+     * retry then ended with `MAX_TOKENS`, so every analysis failed as "truncated twice". Gemini
+     * bills only the thinking a model actually does, so this is a ceiling, not a cost.
+     */
+    const val THINKING_HEADROOM_TOKENS = 8_192
+
+    /** The `maxOutputTokens` to send: the answer cap plus room for thinking where the model still thinks. */
+    fun maxOutputTokensFor(answerTokens: Int, thinkingLevel: String?): Int =
+        if (answerTokens <= 0 || thinkingLevel == null || thinkingLevel == "minimal") answerTokens
+        else answerTokens + THINKING_HEADROOM_TOKENS
 
     private val geminiModelPattern = Regex("""^gemini-(\d+)(?:\.(\d+))?-(.+)$""")
 

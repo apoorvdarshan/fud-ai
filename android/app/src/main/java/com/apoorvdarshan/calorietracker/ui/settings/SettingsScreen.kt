@@ -189,6 +189,8 @@ import com.apoorvdarshan.calorietracker.models.AIProvider
 import com.apoorvdarshan.calorietracker.models.AutoBalanceMacro
 import com.apoorvdarshan.calorietracker.models.Gender
 import com.apoorvdarshan.calorietracker.models.MaintenanceBreakdown
+import com.apoorvdarshan.calorietracker.services.EmpiricalMaintenance
+import androidx.compose.runtime.produceState
 import com.apoorvdarshan.calorietracker.models.MealSchedule
 import com.apoorvdarshan.calorietracker.models.OptionalNutrient
 import com.apoorvdarshan.calorietracker.models.OptionalNutrientGoals
@@ -245,6 +247,7 @@ import com.apoorvdarshan.calorietracker.ui.navigation.BottomNavScrollPadding
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import com.apoorvdarshan.calorietracker.ui.theme.AppThemeColor
 import com.apoorvdarshan.calorietracker.ui.navigation.FudAIRoutes
+import com.apoorvdarshan.calorietracker.ui.scale.bluetoothScaleSummary
 import com.apoorvdarshan.calorietracker.ui.util.clockTimePattern
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.Dispatchers
@@ -429,6 +432,16 @@ fun SettingsScreen(
     var showHealthEnergyGoalsInfo by remember { mutableStateOf(false) }
     var showAdaptiveGoalsInfo by remember { mutableStateOf(false) }
     var showMaintenanceInfo by remember { mutableStateOf(false) }
+    // Maintenance worked out from the diary and the scale, once there is enough of both;
+    // until then the row shows the formula. Worked out off the main thread.
+    val maintenanceFoods by container.foodRepository.entries.collectAsState(initial = emptyList())
+    val maintenanceWeights by container.weightRepository.entries.collectAsState(initial = emptyList())
+    val learnedMaintenance by produceState<EmpiricalMaintenance?>(null, ui.profile, maintenanceFoods, maintenanceWeights) {
+        val profile = ui.profile
+        value = if (profile == null) null else withContext(Dispatchers.Default) {
+            EmpiricalMaintenance.estimate(profile, maintenanceFoods, maintenanceWeights)
+        }
+    }
     var showCloudEnableConfirm by remember { mutableStateOf(false) }
     var showCloudRestoreChoice by remember { mutableStateOf(false) }
     var showCloudDeleteConfirm by remember { mutableStateOf(false) }
@@ -925,7 +938,10 @@ fun SettingsScreen(
                         onClick = { openGoal(SettingsSheet.CALORIES) }
                     )
                     HorizontalDivider()
-                    MaintenanceEstimateRow(p.maintenanceBreakdown) { showMaintenanceInfo = true }
+                    MaintenanceEstimateRow(
+                        MaintenanceBreakdown(learnedMaintenance?.calories ?: p.maintenanceBreakdown.maintenanceCalories, p.effectiveCalories),
+                        learnedMargin = learnedMaintenance?.margin
+                    ) { showMaintenanceInfo = true }
                     HorizontalDivider()
                     CalorieRangeSettings(vm.container.prefs)
                     HorizontalDivider()
@@ -1720,6 +1736,23 @@ fun SettingsScreen(
                     onClick = ::openHealthConnectAccess
                 )
             }
+            // Reads the weight straight from a Bluetooth scale; no Health Connect involved.
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                val bluetoothScale by container.bluetoothScale.state.collectAsState()
+                SectionCard {
+                    SettingRow(
+                        stringResource(R.string.bluetooth_scale_title),
+                        bluetoothScaleSummary(bluetoothScale),
+                        icon = Icons.Outlined.MonitorWeight
+                    ) { nav.navigate(FudAIRoutes.BLUETOOTH_SCALE) { launchSingleTop = true } }
+                }
+                Text(
+                    stringResource(R.string.bluetooth_scale_summary),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.58f),
+                    modifier = Modifier.padding(horizontal = 4.dp)
+                )
+            }
             }
 
             if (selectedCategory == SettingsCategory.DATA_MANAGEMENT) {
@@ -2209,8 +2242,16 @@ fun SettingsScreen(
     if (showMaintenanceInfo) {
         FudGlassDialog(onDismissRequest = { showMaintenanceInfo = false }) {
             Text(stringResource(R.string.settings_estimated_maintenance), fontSize = 21.sp, fontWeight = FontWeight.Bold)
+            val learned = learnedMaintenance
             Text(
-                stringResource(R.string.settings_estimated_maintenance_info),
+                if (learned != null) {
+                    stringResource(
+                        R.string.settings_estimated_maintenance_learned_info,
+                        learned.windowDays, energyText(ui.profile?.tdee?.toInt() ?: 0)
+                    )
+                } else {
+                    stringResource(R.string.settings_estimated_maintenance_info)
+                },
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.68f)
             )
             FudGlassDialogActions(
@@ -4900,6 +4941,8 @@ private fun LockableGoalRow(
 @Composable
 private fun MaintenanceEstimateRow(
     breakdown: MaintenanceBreakdown,
+    /** How far off the figure may be when it was worked out from the user's own logs; null for the formula. */
+    learnedMargin: Int? = null,
     onClick: () -> Unit
 ) {
     val energyUnit = LocalEnergyUnit.current
@@ -4934,6 +4977,14 @@ private fun MaintenanceEstimateRow(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.58f)
             )
+            if (learnedMargin != null) {
+                Text(
+                    stringResource(R.string.settings_maintenance_learned_format, energyText(learnedMargin)),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.58f),
+                    modifier = Modifier.testTag("settings.maintenance.learned")
+                )
+            }
         }
         Text(
             energyText(breakdown.maintenanceCalories),

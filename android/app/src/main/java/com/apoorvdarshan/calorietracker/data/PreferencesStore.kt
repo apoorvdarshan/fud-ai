@@ -26,6 +26,7 @@ import com.apoorvdarshan.calorietracker.models.TabBarSettings
 import com.apoorvdarshan.calorietracker.models.AIProvider
 import com.apoorvdarshan.calorietracker.models.AutoBalanceMacro
 import com.apoorvdarshan.calorietracker.models.BodyFatEntry
+import com.apoorvdarshan.calorietracker.models.DeletedScaleWeighIn
 import com.apoorvdarshan.calorietracker.models.BodyMeasurement
 import com.apoorvdarshan.calorietracker.models.ChatMessage
 import com.apoorvdarshan.calorietracker.models.FoodEntry
@@ -170,6 +171,19 @@ internal data class StartupPreferences(
     val hideVoiceShortcut: Boolean,
     val voiceMascots: VoiceMascotPreferences,
     val aiAccessMode: AiAccessMode
+)
+
+/**
+ * DataStore key of the Bluetooth scale chosen on this phone. Named here because the Drive
+ * backup leaves it out by name.
+ */
+const val BLUETOOTH_SCALE_PAIRED_KEY = "bluetoothScalePairedScale"
+
+/** What the user deleted from the weight history, as the Health Connect import needs it. */
+class WeightDeletions(
+    val ids: Set<String>,
+    /** Deleted weigh-ins that were read from a Bluetooth scale, by time and weight. */
+    val scaleWeighIns: List<DeletedScaleWeighIn>
 )
 
 class PreferencesStore(
@@ -326,6 +340,7 @@ class PreferencesStore(
                 prefs[Keys.HAS_SEEN_MEET_DEVELOPER_PROMPT] = true
                 prefs[Keys.SHORTCUT_INTRO_STEP] = 2
                 prefs[Keys.HAS_SEEN_WHATS_NEW_LIVE_VOICE] = true
+                prefs[Keys.HAS_SEEN_BLUETOOTH_SCALE_INTRO] = true
             }
             prefs[Keys.ONBOARDING_COMPLETED] = value
         }
@@ -660,7 +675,11 @@ class PreferencesStore(
 
     suspend fun restoreCloudBackupValues(values: Map<String, CloudBackupValue>) {
         ds.edit { prefs ->
+            // The scale chosen on this phone is not part of a backup, and a restore is no
+            // reason to make the user find it again.
+            val pairedScale = prefs[Keys.BLUETOOTH_SCALE_PAIRED]
             prefs.clear()
+            pairedScale?.let { prefs[Keys.BLUETOOTH_SCALE_PAIRED] = it }
             for ((name, value) in values) {
                 if (name in CloudBackupPolicy.excludedKeys) continue
                 when (value.t) {
@@ -1751,14 +1770,46 @@ class PreferencesStore(
     /// and dropping one would let that reading come back.
     suspend fun addDeletedWeightEntryId(id: String) = addDeletedId(Keys.DELETED_WEIGHT_ENTRY_IDS, id)
 
-    /// [updateWeightEntries] with the deleted weight ids read in the same transaction. A
-    /// deletion records its id before removing the entry, so one that lands while an
+    /// [updateWeightEntries] with what the user deleted read in the same transaction. A
+    /// deletion is recorded before the entry is removed, so one that lands while an
     /// import is in flight is either seen here or removes the entry after this write.
     suspend fun updateWeightEntriesSkippingDeleted(
-        transform: (entries: List<WeightEntry>, deletedIds: Set<String>) -> List<WeightEntry>
+        transform: (entries: List<WeightEntry>, deleted: WeightDeletions) -> List<WeightEntry>
     ): List<WeightEntry> = updateJsonListReading(Keys.WEIGHT_ENTRIES, WeightEntry.serializer()) { prefs, current ->
-        transform(current, parseIdList(prefs[Keys.DELETED_WEIGHT_ENTRY_IDS]).toSet())
+        transform(
+            current,
+            WeightDeletions(
+                ids = parseIdList(prefs[Keys.DELETED_WEIGHT_ENTRY_IDS]).toSet(),
+                scaleWeighIns = decodeList(
+                    prefs[Keys.DELETED_SCALE_WEIGH_INS], DeletedScaleWeighIn.serializer(), Keys.DELETED_SCALE_WEIGH_INS.name
+                ).itemsOrEmpty
+            )
+        )
     }
+
+    /// Remembers a deleted weigh-in that was read from a Bluetooth scale by its time and
+    /// weight, so the scale app's copy of it in Health Connect is not imported in its
+    /// place. Never trimmed, like the deleted ids: each one is a deletion made by hand.
+    suspend fun addDeletedScaleWeighIn(deleted: DeletedScaleWeighIn) {
+        updateJsonList(Keys.DELETED_SCALE_WEIGH_INS, DeletedScaleWeighIn.serializer()) { it + deleted }
+    }
+
+    // -- Bluetooth scale ---------------------------------------------------
+    val bluetoothScaleEnabled: Flow<Boolean> = ds.data.map { it[Keys.BLUETOOTH_SCALE_ENABLED] ?: false }
+    suspend fun setBluetoothScaleEnabled(v: Boolean) { ds.edit { it[Keys.BLUETOOTH_SCALE_ENABLED] = v } }
+
+    /// The scale chosen on this phone, as the JSON `BluetoothScaleManager` writes; null when
+    /// none is chosen. Its address means nothing on another phone, so the key is left out of
+    /// Drive backups and kept across a restore (see [restoreCloudBackupValues]).
+    val bluetoothScalePaired: Flow<String?> = ds.data.map { it[Keys.BLUETOOTH_SCALE_PAIRED] }
+    suspend fun setBluetoothScalePaired(json: String?) {
+        ds.edit { if (json == null) it.remove(Keys.BLUETOOTH_SCALE_PAIRED) else it[Keys.BLUETOOTH_SCALE_PAIRED] = json }
+    }
+
+    /// The one-time introduction of the Bluetooth scale. Set only by its own buttons, so a
+    /// killed app shows it again on the next launch.
+    val hasSeenBluetoothScaleIntro: Flow<Boolean> = ds.data.map { it[Keys.HAS_SEEN_BLUETOOTH_SCALE_INTRO] ?: false }
+    suspend fun setHasSeenBluetoothScaleIntro(v: Boolean) { ds.edit { it[Keys.HAS_SEEN_BLUETOOTH_SCALE_INTRO] = v } }
 
     private fun parseIdList(raw: String?): List<String> =
         raw?.split(",")?.filter { it.isNotBlank() } ?: emptyList()
@@ -1781,6 +1832,16 @@ class PreferencesStore(
 
     /// Same as [addDeletedWeightEntryId], for body-fat readings another app wrote.
     suspend fun addDeletedBodyFatEntryId(id: String) = addDeletedId(Keys.DELETED_BODY_FAT_ENTRY_IDS, id)
+
+    /// When the body-fat readings worked out from a Bluetooth scale that the user then
+    /// deleted were taken, in epoch milliseconds. The scale app's own figure for the same
+    /// weigh-in has another id and another value, so the time is what keeps it from being
+    /// imported in the deleted one's place. Never trimmed, like the deleted ids.
+    val deletedScaleBodyFatTimes: Flow<List<Long>> =
+        ds.data.map { prefs -> parseIdList(prefs[Keys.DELETED_SCALE_BODY_FAT_TIMES]).mapNotNull { it.toLongOrNull() } }
+
+    suspend fun addDeletedScaleBodyFatTime(epochMillis: Long) =
+        addDeletedId(Keys.DELETED_SCALE_BODY_FAT_TIMES, epochMillis.toString())
 
     /// Same as [updateWeightEntriesSkippingDeleted], for body-fat readings.
     suspend fun updateBodyFatEntriesSkippingDeleted(
@@ -1928,7 +1989,12 @@ class PreferencesStore(
         val PENDING_NUTRITION_HEALTH_WRITES = stringPreferencesKey("pendingNutritionHealthWrites")
         val IMPORTED_HEALTH_WORKOUTS = stringPreferencesKey("importedHealthWorkoutsV1")
         val DELETED_WEIGHT_ENTRY_IDS = stringPreferencesKey("deletedWeightEntryIds")
+        val DELETED_SCALE_WEIGH_INS = stringPreferencesKey("deletedScaleWeighIns")
+        val BLUETOOTH_SCALE_ENABLED = booleanPreferencesKey("bluetoothScaleEnabled")
+        val BLUETOOTH_SCALE_PAIRED = stringPreferencesKey(BLUETOOTH_SCALE_PAIRED_KEY)
+        val HAS_SEEN_BLUETOOTH_SCALE_INTRO = booleanPreferencesKey("updateIntro.bluetoothScale.seen")
         val DELETED_BODY_FAT_ENTRY_IDS = stringPreferencesKey("deletedBodyFatEntryIds")
+        val DELETED_SCALE_BODY_FAT_TIMES = stringPreferencesKey("deletedScaleBodyFatTimes")
         val CLOUD_BACKUP_ENABLED = booleanPreferencesKey("cloudBackupEnabled")
         val CLOUD_BACKUP_LAST_AT = stringPreferencesKey("cloudBackupLastAt")
         val CLOUD_BACKUP_LAST_HASH = stringPreferencesKey("cloudBackupLastHash")

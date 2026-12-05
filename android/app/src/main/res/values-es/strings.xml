@@ -766,6 +766,13 @@
     <string name="settings_maintenance_surplus_format_kj">Superávit: %1$,d kJ/día</string>
     <string name="settings_maintenance_close">El objetivo está cerca del mantenimiento</string>
     <string name="settings_estimated_maintenance_info">El mantenimiento estimado son las calorías que quemarías en un día típico: tu BMR según tu perfil multiplicado por tu nivel de actividad. Comer por debajo es un déficit para perder peso; comer por encima es un superávit para ganarlo. El déficit o superávit mostrado es tu objetivo de calorías menos esta estimación. Es una estimación por fórmula, así que tu gasto real puede variar, y el recálculo de objetivos puede fijar tu objetivo a partir de tus comidas registradas, tu tendencia de peso o tu gasto energético medido. Esto no es consejo médico.</string>
+    <string name="settings_maintenance_learned_format">Según tus registros de comida y peso, ±%1$s</string>
+    <string name="progress_total_deficit">Déficit total</string>
+    <string name="progress_total_surplus">Superávit total</string>
+    <string name="progress_balance_fat_format">Unos %1$s de grasa corporal</string>
+    <string name="progress_balance_to_goal_format">%1$s más para alcanzar tu peso objetivo</string>
+    <string name="progress_balance_footer_format">Suma los días en que registraste comida, frente a un mantenimiento de %1$s al día.</string>
+    <string name="settings_estimated_maintenance_learned_info">Esto es lo que tus propios registros dicen que quemas en un día normal: tu ingesta media de los últimos %1$d días, menos lo que explica tu cambio de peso en esos mismos días, ponderado con la fórmula de tu perfil (%2$s). Se afina a medida que sigues registrando comida y peso.</string>
     <string name="settings_macro_pinned_format">%1$dg</string>
     <string name="settings_macro_auto_format">%1$dg · auto</string>
     <string name="settings_macro_pinned_a11y">Fijado</string>

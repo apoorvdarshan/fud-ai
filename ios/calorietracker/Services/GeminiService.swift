@@ -720,6 +720,15 @@ struct GeminiService {
             measuredSection = ""
         }
 
+        // Maintenance worked out from the user's own diary and scale. It is arithmetic on the
+        // evidence pack, done here so the model starts from the figure instead of redoing it.
+        let learnedSection: String
+        if let evidence, let learned = EmpiricalMaintenance.estimate(evidence: evidence, formulaCalories: profile.tdee) {
+            learnedSection = "\nDATA-DERIVED MAINTENANCE — \(learned.calories) kcal/day (about ±\(learned.margin)), from the user's own logs over the last \(learned.windowDays) days: average intake on \(learned.completeDays) likely-complete diary days, less the energy in the fitted weight trend (\(String(format: "%+.2f", learned.weeklyChangeKg)) kg/week across \(learned.weighInDays) weigh-in days, 7,700 kcal per kg), weighed against the formula TDEE by the uncertainty of each. The data alone gives \(learned.caloriesFromDataAlone) kcal/day. Treat this as the user's real maintenance and set the calorie target from it for their goal and pace, unless an Energy Burn anchor above is present, in which case reconcile the two and prefer the one better supported. Systematic under-logging would make it read low."
+        } else {
+            learnedSection = ""
+        }
+
         // Optional tape-measure circumferences + derived metrics. Extra signal only — never overrides
         // the formulas. A shrinking waist alongside flat/declining weight implies recomposition.
         let measurementsSection: String
@@ -777,7 +786,7 @@ struct GeminiService {
         - Protein: \(profile.effectiveProtein) g/day
         - Carbs: \(profile.effectiveCarbs) g/day
         - Fat: \(profile.effectiveFat) g/day
-        \(measuredSection)
+        \(measuredSection)\(learnedSection)
         \(measurementsSection)
         \(evidenceSection)
         """

@@ -11,6 +11,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.layout.Column
@@ -1147,7 +1150,12 @@ private fun WhatIfMealImpactDialog(
             )
         },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            // The suggestion can run to many lines; the dialog is only as tall as the
+            // screen, so what does not fit has to be reachable by scrolling.
+            Column(
+                Modifier.verticalScroll(rememberScrollState()).testTag("whatIf.content"),
+                verticalArrangement = Arrangement.spacedBy(14.dp)
+            ) {
                 Text(
                     stringResource(R.string.what_if_subtitle),
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.68f),

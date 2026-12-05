@@ -765,6 +765,13 @@
     <string name="settings_maintenance_surplus_format_kj">Artıq kalori: %1$,d kJ/gün</string>
     <string name="settings_maintenance_close">Hədəf saxlama kalorisinə yaxındır</string>
     <string name="settings_estimated_maintenance_info">Təxmini saxlama kalorisi adi bir gündə yandırdığınız kaloridir: profilinizdəki BMR aktivlik səviyyənizə vurulur. Bundan az yemək arıqlamaq üçün kəsir, çox yemək isə çəki almaq üçün artıq kalori yaradır. Göstərilən kəsir və ya artıq kalori hədəf kalorinizdən bu təxminin çıxılmasıdır. Bu düstur əsaslı təxmindir, ona görə real sərfiniz fərqlənə bilər və hədəflərin yenidən hesablanması hədəfinizi qeyd etdiyiniz qida, çəki meyli və ya ölçülmüş enerji sərfi əsasında təyin edə bilər. Bu tibbi məsləhət deyil.</string>
+    <string name="settings_maintenance_learned_format">Qida və çəki qeydlərinizdən, ±%1$s</string>
+    <string name="progress_total_deficit">Ümumi kəsir</string>
+    <string name="progress_total_surplus">Ümumi artıq</string>
+    <string name="progress_balance_fat_format">Təxminən %1$s bədən yağı</string>
+    <string name="progress_balance_to_goal_format">Hədəf çəkinizə çatmaq üçün daha %1$s</string>
+    <string name="progress_balance_footer_format">Qida qeyd etdiyiniz günləri gündə %1$s saxlama kalorisinə qarşı toplayır.</string>
+    <string name="settings_estimated_maintenance_learned_info">Bu, öz qeydlərinizə görə adi bir gündə yandırdığınız enerjidir: son %1$d gündəki orta qəbulunuzdan həmin günlərdəki çəki dəyişikliyinizin izah etdiyi hissə çıxılır və profilinizdəki düsturla (%2$s) tutuşdurulur. Qida və çəkini qeyd etdikcə daha dəqiq olur.</string>
     <string name="settings_macro_pinned_format">%1$dg</string>
     <string name="settings_macro_auto_format">%1$dg · avto</string>
     <string name="settings_macro_pinned_a11y">Sabitlənmiş</string>

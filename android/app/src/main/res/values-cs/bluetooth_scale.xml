@@ -1,0 +1,37 @@
+<resources>
+    <string name="bluetooth_scale_title">Bluetooth váha</string>
+    <string name="bluetooth_scale_summary">Stoupněte si na váhu, když je Fud AI otevřená, a vaše hmotnost se zapíše za vás, i tělesný tuk, pokud ho váha měří.</string>
+    <string name="bluetooth_scale_set_up">Nastavit</string>
+    <string name="bluetooth_scale_enable">Zaznamenávat hmotnost z mé váhy</string>
+    <string name="bluetooth_scale_enable_footer">Funguje, když je Fud AI otevřená. Fud AI váze pouze naslouchá a nikdy nemění její nastavení.</string>
+    <string name="bluetooth_scale_my_scale">Moje váha</string>
+    <string name="bluetooth_scale_find">Najít mou váhu</string>
+    <string name="bluetooth_scale_searching">Hledání vah…</string>
+    <string name="bluetooth_scale_stop">Zastavit hledání</string>
+    <string name="bluetooth_scale_wake_hint">Stoupněte si na váhu, aby se probudila.</string>
+    <string name="bluetooth_scale_pick_hint">Vyberte tu, která ukazuje stejnou hmotnost jako displej vaší váhy.</string>
+    <string name="bluetooth_scale_tap_to_use">Klepnutím použijete tuto váhu</string>
+    <string name="bluetooth_scale_ready">Připraveno. Stoupněte si na váhu.</string>
+    <string name="bluetooth_scale_forget">Zapomenout tuto váhu</string>
+    <string name="bluetooth_scale_standard">Standardní Bluetooth váha</string>
+    <string name="bluetooth_scale_supported">Podporované váhy</string>
+    <string name="bluetooth_scale_supported_footer">Váhy, které fungují jen přes Wi-Fi nebo svá měření šifrují, nelze přečíst.</string>
+    <string name="bluetooth_scale_not_listed">Vaše váha tu není?</string>
+    <string name="bluetooth_scale_copy_details">Kopírovat podrobnosti hledání</string>
+    <string name="bluetooth_scale_copied">Zkopírováno</string>
+    <string name="bluetooth_scale_details_footer">Spusťte hledání, když stojíte na váze, pak zkopírujte podrobnosti a pošlete nám je, abychom ji mohli přidat. Obsahují názvy Bluetooth zařízení ve vašem okolí.</string>
+    <string name="bluetooth_scale_problem_off">Bluetooth je vypnutý. Zapněte ho, aby šlo váhu přečíst.</string>
+    <string name="bluetooth_scale_problem_unauthorized">Fud AI potřebuje přístup k Bluetooth, aby mohla váhu přečíst.</string>
+    <string name="bluetooth_scale_problem_unsupported">Na tomto zařízení nelze Bluetooth váhy používat.</string>
+    <string name="bluetooth_scale_from_scale">Z váhy</string>
+    <string name="bluetooth_scale_logged">Zaznamenáno %1$s z vaší váhy</string>
+    <string name="bluetooth_scale_question">Vaše váha naměřila %1$s. Zaznamenat?</string>
+    <string name="bluetooth_scale_ignore">Ignorovat</string>
+    <string name="bluetooth_scale_intro_path">Chcete-li ji zapnout, přejděte do %1$s a vyberte svou váhu.</string>
+    <string name="bluetooth_scale_problem_location_permission">Tato verze Androidu potřebuje k hledání Bluetooth zařízení oprávnění k poloze. Fud AI vaši polohu nepoužívá.</string>
+    <string name="bluetooth_scale_problem_location_off">Poloha je vypnutá. Tato verze Androidu ji potřebuje zapnutou, aby mohla hledat Bluetooth zařízení.</string>
+    <string name="bluetooth_scale_body_fat_note">Tělesný tuk se odhaduje z toho, co váha měří, pokud to odesílá, a může se lišit od vlastní aplikace váhy.</string>
+    <string name="bluetooth_scale_logged_with_body_fat">Z váhy zapsáno %1$s a %2$s tělesného tuku</string>
+    <string name="bluetooth_scale_step_off">Hotovo. Můžete sestoupit.</string>
+    <string name="bluetooth_scale_barefoot">Tělesný tuk se nepodařilo změřit. Stoupněte si na váhu bosýma, suchýma nohama.</string>
+</resources>

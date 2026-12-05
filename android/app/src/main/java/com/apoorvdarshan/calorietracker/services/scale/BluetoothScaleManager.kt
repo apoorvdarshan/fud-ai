@@ -453,6 +453,8 @@ class BluetoothScaleManager(
         detector.withdrawLastReading()
         val previousProfileKg = profileWeightBeforeLog
         val bodyFat = addedBodyFat.remove(notice.entryId)
+        // Weighing again may log body fat for this entry afresh.
+        if (bodyFat != null) bodyFatSettled -= notice.entryId
         val addedWeight = addedWeights.remove(notice.entryId)
         if (lastLogged?.entryId == notice.entryId) lastLogged = null
         // What the scale measured belonged to the weigh-in that is being taken back.
@@ -684,12 +686,17 @@ class BluetoothScaleManager(
         // One a weigh-in: a reading typed in or imported in the last minutes stands.
         val recent = attempt { journal.bodyFats() }.orEmpty().any { Duration.between(it.date, now).abs() <= ScaleLogDecision.duplicateWindow }
         // Used once: it is this weigh-in's, and no other's.
-        lastImpedance = null
-        bodyFatSettled += weighIn.entryId
-        if (recent) return
+        if (recent) {
+            lastImpedance = null
+            bodyFatSettled += weighIn.entryId
+            return
+        }
         val entry = BodyFatEntry(date = weighIn.at, bodyFatFraction = fraction, source = WeightEntry.BLUETOOTH_SCALE_SOURCE)
         val profileBefore = attempt { journal.profileBodyFat() }
+        // Settled only once it is saved: a write that failed can be tried again.
         attempt { journal.addBodyFat(entry) } ?: return
+        lastImpedance = null
+        bodyFatSettled += weighIn.entryId
         addedBodyFat[weighIn.entryId] = AddedBodyFat(entry.id, fraction, profileBefore)
         // The card for this weigh-in says so, unless something else is being asked or shown.
         val notice = _state.value.notice

@@ -390,24 +390,24 @@ struct calorietrackerApp: App {
                 // same-day + same-fraction so re-firing the observer can't
                 // duplicate a smart-scale reading we already imported once.
                 let shouldAdd: Bool
+                // The scale app's own figure for a weigh-in Fud AI read from the scale
+                // itself: the same weigh-in, whatever the two formulas say. It stays out
+                // of the history and out of the profile.
+                let scaleEcho = bodyFatFudaiID == nil && bodyFatStore.isEchoOfScaleReading(date: date)
                 if bodyFatFudaiID != nil {
                     shouldAdd = false
                 } else {
                     let calendar = Calendar.current
                     let alreadyLogged = bodyFatStore.entries.contains {
-                        (calendar.isDate($0.date, inSameDayAs: date) && abs($0.bodyFatFraction - bf) < 0.001)
-                            // The scale app's own figure for a weigh-in Fud AI read from the
-                            // scale itself: the same weigh-in, whatever the two formulas say.
-                            || ($0.source == WeightEntry.bluetoothScaleSource
-                                && abs($0.date.timeIntervalSince(date)) <= ScaleBodyFat.echoWindow)
+                        calendar.isDate($0.date, inSameDayAs: date) && abs($0.bodyFatFraction - bf) < 0.001
                     }
-                    shouldAdd = !alreadyLogged
+                    shouldAdd = !alreadyLogged && !scaleEcho
                 }
                 if shouldAdd {
                     bodyFatStore.addEntry(BodyFatEntry(date: date, bodyFatFraction: bf))
                     // BodyFatStore.addEntry already syncs profile.bodyFatPercentage
                     // for any new entry, so no extra profile.save() needed here.
-                } else if bodyFatFudaiID == nil,
+                } else if bodyFatFudaiID == nil, !scaleEcho,
                           profile.bodyFatPercentage == nil || abs((profile.bodyFatPercentage ?? 0) - bf) > 0.001 {
                     // External sample we already had (dedup hit) — but the
                     // profile cache somehow drifted. Realign without creating

@@ -267,6 +267,22 @@ struct ScaleWeighInTests {
         #expect(ScaleBodyFat.fraction(heightCm: 230, weightKg: 45, ohms: 250, male: true) == nil)
     }
 
+    @Test func theScaleAppsBodyFatForAScaleWeighInStaysOutEvenAfterItIsDeleted() {
+        let day = Date(timeIntervalSince1970: 1_796_000_000)
+        let mine = BodyFatEntry(date: day, bodyFatFraction: 0.171, source: WeightEntry.bluetoothScaleSource)
+        let typed = BodyFatEntry(date: day, bodyFatFraction: 0.171)
+        func echo(_ offset: TimeInterval, existing: [BodyFatEntry], deleted: [Date] = []) -> Bool {
+            BodyFatStore.isEchoOfScaleReading(date: day.addingTimeInterval(offset), existing: existing, deletedScaleTimes: deleted)
+        }
+        // The two formulas never agree, so it is the time that says it is the same weigh-in.
+        #expect(echo(90, existing: [mine]))
+        #expect(!echo(86_400, existing: [mine]), "the next day's is another weigh-in")
+        #expect(!echo(90, existing: [typed]), "only readings from the scale are matched this way")
+        // Deleted or undone, its copy still does not come in its place.
+        #expect(echo(90, existing: [], deleted: [day]))
+        #expect(!echo(90, existing: []))
+    }
+
     @Test func aBodyFatEntrySavedBeforeSourcesExistedStillDecodes() throws {
         let json = #"[{"id":"\#(UUID().uuidString)","date":786600000,"bodyFatFraction":0.209}]"#
         let old = try JSONDecoder().decode([BodyFatEntry].self, from: Data(json.utf8))

@@ -111,11 +111,18 @@ final class BluetoothScaleManager: NSObject {
     @ObservationIgnored private var lastLogged: (entryID: UUID, weightKg: Double, at: Date)?
     /// The body measurement last heard. It can also come ahead of the weigh-in
     /// being logged, when that waits for the user's answer.
-    @ObservationIgnored private var lastImpedance: (ohms: Double, at: Date)?
-    @ObservationIgnored private var loggedBodyFatEntry: (id: UUID, forWeighIn: UUID)?
-    /// False when the weigh-in `lastLogged` points at was in the history already, so
-    /// Undo takes back the body fat alone.
-    @ObservationIgnored private var loggedWeightItself = true
+    /// `forKg` is the weight the scale was showing: the measurement is that weigh-in's.
+    @ObservationIgnored private var lastImpedance: (ohms: Double, at: Date, forKg: Double?)?
+    /// The weight in the scale's last frame.
+    @ObservationIgnored private var lastHeardKg: Double?
+    /// The weights this object added itself. Undo takes back only those; a weight
+    /// that was in the history already stays.
+    @ObservationIgnored private var addedWeights: Set<UUID> = []
+    /// The body fat logged with a weigh-in, and what the profile held before it, by
+    /// the weigh-in's id.
+    @ObservationIgnored private var addedBodyFat: [UUID: (id: UUID, fraction: Double, profileBefore: Double?)] = [:]
+    /// Weigh-ins whose body fat is settled: logged, or left alone because one was just logged.
+    @ObservationIgnored private var bodyFatSettled: Set<UUID> = []
     @ObservationIgnored private var central: CBCentralManager?
     @ObservationIgnored private var isSceneActive = false
     @ObservationIgnored private var isScanning = false
@@ -366,11 +373,17 @@ final class BluetoothScaleManager: NSObject {
         if wasCalledOld { setClockAgrees(false) }
         // The question can stand for a while. If the same weigh-in reached the
         // history meanwhile (typed in, or imported), it is not logged again.
-        guard decision(for: weightKg, at: .now) != .alreadyLogged else { return }
+        // Its body measurement goes with the entry that is there.
+        guard decision(for: weightKg, at: .now) != .alreadyLogged else {
+            adoptExistingWeighIn(weightKg, at: .now)
+            return
+        }
         log(weightKg)
     }
 
     func dismissNotice() {
+        // A weigh-in the user says is not theirs takes its body measurement with it.
+        if case .needsConfirmation = notice { lastImpedance = nil }
         clearNotice()
     }
 
@@ -380,13 +393,20 @@ final class BluetoothScaleManager: NSObject {
         // Stepping on again has to count, even at the same weight.
         detector.withdrawLastReading()
         // The body fat that was logged with it goes with it.
-        if let logged = loggedBodyFatEntry, logged.forWeighIn == entryID,
-           let fat = bodyFatStore?.entries.first(where: { $0.id == logged.id }) {
-            bodyFatStore?.deleteEntry(fat)
+        if let logged = addedBodyFat.removeValue(forKey: entryID), let fats = bodyFatStore,
+           let fat = fats.entries.first(where: { $0.id == logged.id }) {
+            fats.deleteEntry(fat)
+            // The store leaves the profile alone when its last reading is deleted.
+            if fats.entries.isEmpty, var profile = UserProfile.load(),
+               let held = profile.bodyFatPercentage, abs(held - logged.fraction) < 0.0005 {
+                profile.bodyFatPercentage = logged.profileBefore
+                profile.save()
+            }
         }
-        loggedBodyFatEntry = nil
-        lastLogged = nil
-        guard loggedWeightItself else { return }
+        if lastLogged?.entryID == entryID { lastLogged = nil }
+        // What the scale measured belonged to the weigh-in that is being taken back.
+        lastImpedance = nil
+        guard addedWeights.remove(entryID) != nil else { return }
         guard let store = weightStore, let entry = store.entries.first(where: { $0.id == entryID }) else { return }
         store.deleteEntry(entry)
         // The store leaves the profile alone when its last reading is deleted.
@@ -411,6 +431,16 @@ final class BluetoothScaleManager: NSObject {
 
     private func show(_ newNotice: Notice, for duration: TimeInterval, aboutStoredWeighIn: Bool = false) {
         noticeExpiry?.cancel()
+        var sameWeighIn = false
+        if case .logged(let previous, _) = notice, case .logged(let next, _) = newNotice { sameWeighIn = previous == next }
+        if !sameWeighIn {
+            // What was said about the weigh-in before this one does not carry over.
+            completion?.cancel()
+            completion = nil
+            loggedBodyFat = nil
+            weighInComplete = false
+            bodyFatUnreadable = false
+        }
         notice = newNotice
         questionIsAboutStoredWeighIn = aboutStoredWeighIn
         noticeExpiry = Task { [weak self] in
@@ -475,6 +505,7 @@ final class BluetoothScaleManager: NSObject {
     }
 
     private func take(_ frame: ScaleFrame, at now: Date) {
+        lastHeardKg = frame.weightKg
         liveWeightKg = frame.weightKg
         liveWeightExpiry?.cancel()
         liveWeightExpiry = Task { [weak self] in
@@ -502,19 +533,23 @@ final class BluetoothScaleManager: NSObject {
         case .alreadyLogged:
             // The weight is in the history already (typed in, imported, or read a few
             // minutes ago). The body measurement of this weigh-in still belongs to it.
-            if let existing = weightStore?.entries.first(where: {
-                abs($0.date.timeIntervalSince(now)) <= ScaleLogDecision.duplicateWindow
-                    && abs($0.weightKg - weightKg) <= ScaleLogDecision.duplicateKg
-            }) {
-                lastLogged = (existing.id, weightKg, now)
-                loggedWeightItself = false
-                logBodyFatIfMeasured(at: now)
-            }
+            adoptExistingWeighIn(weightKg, at: now)
         case .log:
             log(weightKg, at: now)
         case .ask:
             show(.needsConfirmation(weightKg: weightKg), for: Self.confirmationNoticeDuration)
         }
+    }
+
+    /// The weigh-in is in the history under another entry. Its body measurement is
+    /// logged with that one.
+    private func adoptExistingWeighIn(_ weightKg: Double, at now: Date) {
+        guard let existing = weightStore?.entries.first(where: {
+            abs($0.date.timeIntervalSince(now)) <= ScaleLogDecision.duplicateWindow
+                && abs($0.weightKg - weightKg) <= ScaleLogDecision.duplicateKg
+        }) else { return }
+        lastLogged = (existing.id, weightKg, now)
+        logBodyFatIfMeasured(at: now)
     }
 
     private func askAboutStored(_ frame: ScaleFrame, at now: Date) {
@@ -553,24 +588,22 @@ final class BluetoothScaleManager: NSObject {
         guard store.entries.contains(where: { $0.id == entry.id }) else { return }
         AppHaptics.impact(.medium)
         lastLogged = (entry.id, weightKg, date)
-        loggedWeightItself = true
-        loggedBodyFat = nil
-        weighInComplete = false
-        bodyFatUnreadable = false
-        completion?.cancel()
+        addedWeights.insert(entry.id)
+        show(.logged(entryID: entry.id, weightKg: weightKg), for: Self.loggedNoticeDuration)
         completion = Task { [weak self] in
             try? await Task.sleep(for: .seconds(Self.bodyMeasurementPatience))
-            guard !Task.isCancelled else { return }
-            self?.completeWeighIn()
+            guard !Task.isCancelled, let self else { return }
+            // Only this weigh-in's card is called done.
+            guard case .logged(let shown, _) = self.notice, shown == entry.id else { return }
+            self.completeWeighIn()
         }
-        show(.logged(entryID: entry.id, weightKg: weightKg), for: Self.loggedNoticeDuration)
         logBodyFatIfMeasured(at: date)
     }
 
     /// The chosen scale broadcast its body measurement. Not private so tests can
     /// stand in for a scale.
     func receive(impedance ohms: Double, at now: Date = .now) {
-        lastImpedance = (ohms, now)
+        lastImpedance = (ohms, now, lastHeardKg)
         logBodyFatIfMeasured(at: now)
     }
 
@@ -578,8 +611,11 @@ final class BluetoothScaleManager: NSObject {
     /// scale's body measurement for it has been heard. Either can come first.
     private func logBodyFatIfMeasured(at now: Date) {
         guard let store = bodyFatStore, let weighIn = lastLogged, let measured = lastImpedance,
-              loggedBodyFatEntry?.forWeighIn != weighIn.entryID,
+              !bodyFatSettled.contains(weighIn.entryID),
               abs(measured.at.timeIntervalSince(weighIn.at)) <= ScaleBodyFat.sameWeighIn,
+              // Measured while the scale showed this weight; another person's, or
+              // another visit's, is not this weigh-in's.
+              let forKg = measured.forKg, abs(forKg - weighIn.weightKg) <= ScaleLogDecision.duplicateKg,
               let profile = UserProfile.load() else { return }
         let male: Bool? = profile.gender == .male ? true : (profile.gender == .female ? false : nil)
         guard let fraction = ScaleBodyFat.fraction(
@@ -587,13 +623,13 @@ final class BluetoothScaleManager: NSObject {
             trained: ScaleBodyFat.isTrained(profile.activityLevel)
         ) else { return }
         // One a weigh-in: a reading typed in or imported in the last minutes stands.
-        guard !store.entries.contains(where: { abs($0.date.timeIntervalSince(now)) <= ScaleLogDecision.duplicateWindow }) else {
-            loggedBodyFatEntry = (UUID(), weighIn.entryID)
-            return
-        }
+        // Used once: it is this weigh-in's, and no other's.
+        lastImpedance = nil
+        bodyFatSettled.insert(weighIn.entryID)
+        guard !store.entries.contains(where: { abs($0.date.timeIntervalSince(now)) <= ScaleLogDecision.duplicateWindow }) else { return }
         let entry = BodyFatEntry(date: weighIn.at, bodyFatFraction: fraction, source: WeightEntry.bluetoothScaleSource)
         store.addEntry(entry)
-        loggedBodyFatEntry = (entry.id, weighIn.entryID)
+        addedBodyFat[weighIn.entryID] = (entry.id, fraction, profile.bodyFatPercentage)
         // The card that is up for this weigh-in says so, and stays up a little longer.
         if case .logged(let entryID, _) = notice, entryID != weighIn.entryID { return }
         if case .needsConfirmation = notice { return }
@@ -615,7 +651,8 @@ final class BluetoothScaleManager: NSObject {
     private func completeWeighIn() {
         completion?.cancel()
         completion = nil
-        guard !weighInComplete, notice != nil else { return }
+        // Only a weigh-in that was logged is finished; one still being asked about is not.
+        guard !weighInComplete, case .logged = notice else { return }
         weighInComplete = true
         guard !SimulatorTestEnvironment.isRunningTests else { return }
         AudioServicesPlaySystemSound(1057)

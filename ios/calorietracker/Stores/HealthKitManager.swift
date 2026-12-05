@@ -960,6 +960,7 @@ class HealthKitManager {
             let restoringOwnHistory = snapshot.isEmpty || addingMissingOwnSamples
             let existingIDs = Set(snapshot.map(\.id))
             var newEntries: [BodyFatEntry] = []
+            let deletedScaleTimes = BodyFatStore.deletedScaleReadingTimes()
             let isAlreadyLogged: (Date, Double) -> Bool = { date, fraction in
                 snapshot.contains {
                     calendar.isDate($0.date, inSameDayAs: date) && abs($0.bodyFatFraction - fraction) < 0.001
@@ -969,6 +970,11 @@ class HealthKitManager {
             }
             for s in samples {
                 if isAlreadyLogged(s.date, s.value) { continue }
+                // The scale app's figure for a weigh-in Fud AI read from the scale itself.
+                if s.fudaiID == nil,
+                   BodyFatStore.isEchoOfScaleReading(date: s.date, existing: snapshot, deletedScaleTimes: deletedScaleTimes) {
+                    continue
+                }
                 if let fudaiID = s.fudaiID {
                     guard restoringOwnHistory, !existingIDs.contains(fudaiID) else { continue }
                     newEntries.append(BodyFatEntry(id: fudaiID, date: s.date, bodyFatFraction: s.value))

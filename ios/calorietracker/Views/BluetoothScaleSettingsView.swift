@@ -77,7 +77,7 @@ struct BluetoothScaleSettingsSection: View {
                 }
                 .accessibilityIdentifier("settings.bluetoothScale")
             } footer: {
-                Text("Step on your scale while Fud AI is open and your weight is logged for you.", tableName: BluetoothScaleText.table)
+                Text("Step on your scale while Fud AI is open and your weight is logged for you, with body fat where your scale measures it.", tableName: BluetoothScaleText.table)
             }
             .listRowBackground(AppColors.appCard)
         }
@@ -427,7 +427,7 @@ struct BluetoothScaleWeighInSheet: View {
 
         if !manager.isEnabled || manager.pairedScale == nil {
             // Nothing to listen to yet: the way to choose a scale.
-            Text("Step on your scale while Fud AI is open and your weight is logged for you.", tableName: table)
+            Text("Step on your scale while Fud AI is open and your weight is logged for you, with body fat where your scale measures it.", tableName: table)
                 .font(.system(.subheadline, design: .rounded))
                 .foregroundStyle(Color.secondary)
                 .multilineTextAlignment(.center)
@@ -527,7 +527,7 @@ struct BluetoothScaleIntro: View {
                             .foregroundStyle(AppColors.calorie)
                     }
                     .font(.headline)
-                    Text("Step on your scale while Fud AI is open and your weight is logged for you.", tableName: table)
+                    Text("Step on your scale while Fud AI is open and your weight is logged for you, with body fat where your scale measures it.", tableName: table)
                     Text("To turn it on, go to \(BluetoothScaleText.settingsPath) and choose your scale.", tableName: table)
                     NavigationLink {
                         BluetoothScaleSettingsView()

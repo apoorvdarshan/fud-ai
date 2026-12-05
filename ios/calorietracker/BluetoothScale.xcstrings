@@ -2918,114 +2918,114 @@
         }
       }
     },
-    "Step on your scale while Fud AI is open and your weight is logged for you.": {
+    "Step on your scale while Fud AI is open and your weight is logged for you, with body fat where your scale measures it.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "قف على ميزانك وتطبيق Fud AI مفتوح، وسيُسجَّل وزنك تلقائيًا."
+            "value": "قف على ميزانك وتطبيق Fud AI مفتوح، وسيُسجَّل وزنك تلقائيًا، مع دهون الجسم إن كان ميزانك يقيسها."
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fud AI açıq ikən tərəziyə çıxın, çəkiniz sizin üçün qeyd olunsun."
+            "value": "Fud AI açıq olarkən tərəzinin üstünə çıxın, çəkiniz sizin üçün qeyd ediləcək; tərəziniz ölçürsə, bədən yağı da."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stoupněte si na váhu, když je Fud AI otevřená, a vaše hmotnost se zaznamená za vás."
+            "value": "Stoupněte si na váhu, když je Fud AI otevřená, a vaše hmotnost se zapíše za vás, i tělesný tuk, pokud ho váha měří."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Steig auf deine Waage, während Fud AI geöffnet ist, und dein Gewicht wird für dich erfasst."
+            "value": "Steig auf deine Waage, während Fud AI geöffnet ist, und dein Gewicht wird für dich erfasst, dazu das Körperfett, wenn deine Waage es misst."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Súbete a tu báscula con Fud AI abierta y tu peso se registra por ti."
+            "value": "Súbete a tu báscula con Fud AI abierta y tu peso se registra por ti, junto con la grasa corporal si tu báscula la mide."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Montez sur votre balance avec Fud AI ouvert et votre poids est enregistré pour vous."
+            "value": "Montez sur votre balance pendant que Fud AI est ouverte et votre poids est enregistré pour vous, ainsi que la masse grasse si votre balance la mesure."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fud AI खुला रखकर अपने स्केल पर खड़े हों, आपका वज़न अपने आप दर्ज हो जाएगा।"
+            "value": "Fud AI खुला रखकर अपने स्केल पर खड़े हों और आपका वज़न अपने आप दर्ज हो जाएगा, साथ में बॉडी फैट भी, अगर आपका स्केल उसे मापता है।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sali sulla bilancia con Fud AI aperta e il tuo peso viene registrato per te."
+            "value": "Sali sulla bilancia mentre Fud AI è aperta e il tuo peso viene registrato per te, insieme al grasso corporeo se la bilancia lo misura."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fud AIを開いたまま体重計に乗ると、体重が自動で記録されます。"
+            "value": "Fud AIを開いたまま体重計に乗ると、体重が自動で記録されます。体重計が測定する場合は体脂肪率も記録されます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fud AI를 연 상태로 체중계에 올라서면 체중이 자동으로 기록됩니다."
+            "value": "Fud AI를 연 상태로 체중계에 올라서면 체중이 자동으로 기록되며, 체중계가 측정하는 경우 체지방도 함께 기록됩니다."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ga op je weegschaal staan terwijl Fud AI open is en je gewicht wordt voor je vastgelegd."
+            "value": "Ga op je weegschaal staan terwijl Fud AI open is en je gewicht wordt voor je geregistreerd, met lichaamsvet als je weegschaal dat meet."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stań na wadze, gdy Fud AI jest otwarta, a Twoja waga zostanie zapisana za Ciebie."
+            "value": "Stań na wadze, gdy Fud AI jest otwarta, a Twoja waga zapisze się sama, razem z tkanką tłuszczową, jeśli waga ją mierzy."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Suba na balança com o Fud AI aberto e seu peso é registrado para você."
+            "value": "Suba na balança com o Fud AI aberto e seu peso é registrado para você, junto com a gordura corporal se a sua balança medir."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Urcă pe cântar cu Fud AI deschisă și greutatea ta este înregistrată pentru tine."
+            "value": "Urcă pe cântar cu Fud AI deschis și greutatea ta este înregistrată pentru tine, împreună cu grăsimea corporală dacă al tău cântar o măsoară."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Встаньте на весы, пока Fud AI открыто, и ваш вес будет записан за вас."
+            "value": "Встаньте на весы, пока Fud AI открыт, и вес запишется сам, а вместе с ним и процент жира, если весы его измеряют."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fud AI açıkken tartına çık, kilon senin için kaydedilsin."
+            "value": "Fud AI açıkken tartına çık, kilon senin için kaydedilsin; tartın ölçüyorsa vücut yağı da."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Станьте на ваги, поки Fud AI відкрито, і вашу вагу буде записано за вас."
+            "value": "Станьте на ваги, поки Fud AI відкрито, і вага запишеться сама, а разом із нею й відсоток жиру, якщо ваги його вимірюють."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "打开 Fud AI 后站上体重秤，体重会自动为你记录。"
+            "value": "打开 Fud AI 后站上体重秤，体重会自动记录；如果体重秤能测量，体脂也会一并记录。"
           }
         }
       }

@@ -262,6 +262,14 @@ final class calorietrackerUITests: XCTestCase {
     func testBluetoothScaleSettingsTurnOnAndStartSearching() {
         let app = makeApp()
         app.launch()
+        // Off, the Progress weight card says nothing about a scale.
+        let progress = app.tabBars.buttons["Progress"]
+        reveal(progress, in: app)
+        progress.tap()
+        XCTAssertTrue(app.buttons["Log Weight"].waitForExistence(timeout: 5))
+        let scaleInProgress = app.buttons["progress.bluetoothScale"]
+        XCTAssertFalse(scaleInProgress.exists)
+
         openSettingsCategory("healthData", in: app)
         let row = app.buttons["settings.bluetoothScale"]
         reveal(row, in: app)
@@ -282,6 +290,18 @@ final class calorietrackerUITests: XCTestCase {
         XCTAssertTrue(app.buttons["Stop Searching"].exists)
         app.buttons["Stop Searching"].tap()
         XCTAssertTrue(find.waitForExistence(timeout: 5))
+
+        // On, the Progress weight card offers the scale beside Log Weight, and opens its screen.
+        progress.tap()
+        XCTAssertTrue(scaleInProgress.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Log Weight"].exists)
+        scaleInProgress.tap()
+        let done = app.buttons["bluetoothScale.sheet.done"]
+        XCTAssertTrue(done.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Supported Scales"].exists)
+        done.tap()
+        XCTAssertTrue(scaleInProgress.waitForExistence(timeout: 5))
+        XCTAssertTrue(scaleInProgress.isHittable)
 
         relaunchPreservingData(app)
         openSettingsCategory("healthData", in: app)

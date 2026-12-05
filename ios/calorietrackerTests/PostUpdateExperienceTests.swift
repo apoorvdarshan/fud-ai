@@ -9,6 +9,14 @@ struct PostUpdateExperienceTests {
         #expect(!PostUpdatePrompts.shouldOfferHostedUpgrade(hasEntitlement: true, hasPurchasablePlans: true))
     }
 
+    @Test func theBluetoothScaleIntroductionWaitsItsTurnAndShowsOnce() {
+        // The Home shortcuts introduction comes first; one sheet per launch.
+        #expect(!PostUpdatePrompts.shouldIntroduceBluetoothScale(seen: false, shortcutIntroStep: 0))
+        #expect(!PostUpdatePrompts.shouldIntroduceBluetoothScale(seen: false, shortcutIntroStep: 1))
+        #expect(PostUpdatePrompts.shouldIntroduceBluetoothScale(seen: false, shortcutIntroStep: 2))
+        #expect(!PostUpdatePrompts.shouldIntroduceBluetoothScale(seen: true, shortcutIntroStep: 2))
+    }
+
     @Test func failedRefreshKeepsKnownUpdateButConfirmedUpToDateClearsIt() throws {
         let url = try #require(URL(string: "https://apps.apple.com/app/id6758935726"))
         let available = AppUpdateState.available(current: "9.0", latest: "9.1", url: url)

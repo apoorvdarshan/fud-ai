@@ -26,6 +26,30 @@ enum BluetoothScaleText {
         var seen = Set<String>()
         return ScaleFamily.allCases.map { name(of: $0) }.filter { seen.insert($0).inserted }
     }
+
+    /// Why the scale cannot be heard right now; empty when nothing is in the way.
+    static func problem(for availability: BluetoothScaleManager.Availability) -> String {
+        switch availability {
+        case .poweredOff:
+            return String(localized: "Bluetooth is off. Turn it on to read your scale.", table: table)
+        case .unauthorized:
+            return String(localized: "Fud AI needs Bluetooth access to read your scale.", table: table)
+        case .unsupported:
+            return String(localized: "Bluetooth scales can't be used on this device.", table: table)
+        case .unknown, .ready:
+            return ""
+        }
+    }
+
+    /// Where the feature is turned on, in the words the app itself shows:
+    /// "Settings › Health & Data › Bluetooth Scale".
+    static var settingsPath: String {
+        [
+            String(localized: "Settings"),
+            String(localized: "Health & Data"),
+            String(localized: "Bluetooth Scale", table: table),
+        ].joined(separator: " › ")
+    }
 }
 
 /// The Bluetooth scale row in Settings › Health & Data.
@@ -180,7 +204,7 @@ struct BluetoothScaleSettingsView: View {
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
-                if !problemText(manager).isEmpty {
+                if !BluetoothScaleText.problem(for: manager.availability).isEmpty {
                     problemRow(manager)
                 } else {
                     Text("Ready. Step on your scale.", tableName: table)
@@ -235,7 +259,7 @@ struct BluetoothScaleSettingsView: View {
     /// Why the scale cannot be heard right now, with the way out where there is one.
     @ViewBuilder
     private func problemRow(_ manager: BluetoothScaleManager) -> some View {
-        let text = problemText(manager)
+        let text = BluetoothScaleText.problem(for: manager.availability)
         if !text.isEmpty {
             VStack(alignment: .leading, spacing: 6) {
                 Text(verbatim: text)
@@ -253,19 +277,6 @@ struct BluetoothScaleSettingsView: View {
                     .buttonStyle(.borderless)
                 }
             }
-        }
-    }
-
-    private func problemText(_ manager: BluetoothScaleManager) -> String {
-        switch manager.availability {
-        case .poweredOff:
-            return String(localized: "Bluetooth is off. Turn it on to read your scale.", table: table)
-        case .unauthorized:
-            return String(localized: "Fud AI needs Bluetooth access to read your scale.", table: table)
-        case .unsupported:
-            return String(localized: "Bluetooth scales can't be used on this device.", table: table)
-        case .unknown, .ready:
-            return ""
         }
     }
 
@@ -312,9 +323,160 @@ struct BluetoothScaleSettingsView: View {
     }
 }
 
+/// The Bluetooth Scale screen on its own, for the places outside Settings that
+/// open it: the Progress weight card and the one-time introduction.
+struct BluetoothScaleSheet: View {
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            BluetoothScaleSettingsView()
+                .toolbar {
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button("Done") { dismiss() }
+                            .accessibilityIdentifier("bluetoothScale.sheet.done")
+                    }
+                }
+        }
+        // The app-wide card is behind this sheet, so a weigh-in is answered here too.
+        .overlay(alignment: .top) {
+            ScaleNoticeBanner(announces: false)
+        }
+    }
+}
+
+/// In the Progress weight card while the feature is on: says the scale is being
+/// listened to, shows the weight as it is read, and opens the scale's screen.
+struct BluetoothScaleProgressRow: View {
+    @Environment(BluetoothScaleManager.self) private var manager: BluetoothScaleManager?
+    @State private var showsScale = false
+
+    private let table = BluetoothScaleText.table
+
+    var body: some View {
+        if let manager, manager.isEnabled {
+            Button {
+                showsScale = true
+            } label: {
+                HStack(spacing: 10) {
+                    Image(systemName: "scalemass.fill")
+                        .font(.system(size: 17, weight: .semibold))
+                        .foregroundStyle(AppColors.calorie)
+                        .frame(width: 24)
+                        .accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Bluetooth Scale", tableName: table)
+                            .font(.system(.subheadline, design: .rounded, weight: .semibold))
+                            .foregroundStyle(Color.primary)
+                        status(manager)
+                            .font(.system(.caption, design: .rounded))
+                            .multilineTextAlignment(.leading)
+                    }
+                    Spacer(minLength: 8)
+                    if let weightKg = manager.liveWeightKg {
+                        Text(verbatim: BluetoothScaleText.weight(kilograms: weightKg))
+                            .font(.system(.headline, design: .rounded, weight: .semibold))
+                            .monospacedDigit()
+                            .foregroundStyle(AppColors.calorie)
+                    } else {
+                        Image(systemName: "chevron.right")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(Color.secondary)
+                            .accessibilityHidden(true)
+                    }
+                }
+                .padding(.horizontal, 12)
+                .padding(.vertical, 10)
+                .frame(maxWidth: .infinity)
+                .background(
+                    AppColors.calorie.opacity(0.055),
+                    in: RoundedRectangle(cornerRadius: 10, style: .continuous)
+                )
+                .contentShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("progress.bluetoothScale")
+            .sheet(isPresented: $showsScale) {
+                BluetoothScaleSheet()
+            }
+        }
+    }
+
+    /// What stepping on the scale would do right now.
+    @ViewBuilder
+    private func status(_ manager: BluetoothScaleManager) -> some View {
+        let problem = BluetoothScaleText.problem(for: manager.availability)
+        if !problem.isEmpty {
+            Text(verbatim: problem)
+                .foregroundStyle(.orange)
+        } else if manager.pairedScale == nil {
+            Text("Find My Scale", tableName: table)
+                .foregroundStyle(AppColors.calorie)
+        } else {
+            Text("Ready. Step on your scale.", tableName: table)
+                .foregroundStyle(Color.secondary)
+        }
+    }
+}
+
+/// The one-time sheet for people updating to the version that can read a scale:
+/// what it does, where to turn it on, and a way straight there.
+struct BluetoothScaleIntro: View {
+    let finish: () -> Void
+
+    private let table = BluetoothScaleText.table
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    Label {
+                        Text("Log Weight From My Scale", tableName: table)
+                    } icon: {
+                        Image(systemName: "scalemass.fill")
+                            .foregroundStyle(AppColors.calorie)
+                    }
+                    .font(.headline)
+                    Text("Step on your scale while Fud AI is open and your weight is logged for you.", tableName: table)
+                    Text("To turn it on, go to \(BluetoothScaleText.settingsPath) and choose your scale.", tableName: table)
+                    NavigationLink {
+                        BluetoothScaleSettingsView()
+                            .toolbar {
+                                ToolbarItem(placement: .confirmationAction) {
+                                    Button("Done", action: finish)
+                                }
+                            }
+                    } label: {
+                        Label {
+                            Text("Set Up", tableName: table)
+                        } icon: {
+                            Image(systemName: "slider.horizontal.3")
+                                .foregroundStyle(AppColors.calorie)
+                        }
+                    }
+                    .accessibilityIdentifier("bluetoothScale.intro.setUp")
+                }
+            }
+            .navigationTitle(Text("Bluetooth Scale", tableName: table))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Not now", action: finish)
+                        .accessibilityIdentifier("bluetoothScale.intro.notNow")
+                }
+            }
+        }
+        .presentationDetents([.medium, .large])
+        // Only its own buttons count as having seen it.
+        .interactiveDismissDisabled()
+    }
+}
+
 /// The card that slides in at the top after a weigh-in: "Logged … Undo", or a
 /// question when the reading is far from the last known weight.
 struct ScaleNoticeBanner: View {
+    /// False for a second card over a sheet, so VoiceOver hears a weigh-in once.
+    var announces = true
     @Environment(BluetoothScaleManager.self) private var manager: BluetoothScaleManager?
 
     private let table = BluetoothScaleText.table
@@ -336,7 +498,7 @@ struct ScaleNoticeBanner: View {
         }
         .animation(.spring(duration: 0.35), value: manager?.notice)
         .onChange(of: manager?.notice) { _, notice in
-            guard let notice else { return }
+            guard announces, let notice else { return }
             AccessibilityNotification.Announcement(message(for: notice)).post()
         }
     }

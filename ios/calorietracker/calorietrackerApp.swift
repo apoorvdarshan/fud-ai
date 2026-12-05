@@ -20,6 +20,8 @@ struct calorietrackerApp: App {
     @AppStorage(PostUpdatePrompts.shortcutIntroStepKey) private var shortcutIntroStep = 0
     @State private var showShortcutIntro = false
     @State private var shortcutLaunchHasPriority = false
+    @AppStorage(PostUpdatePrompts.bluetoothScaleIntroSeenKey) private var bluetoothScaleIntroSeen = false
+    @State private var showBluetoothScaleIntro = false
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var foodStore = FoodStore()
     @State private var weightStore = WeightStore()
@@ -73,10 +75,18 @@ struct calorietrackerApp: App {
         ExerciseCatalogWarmup.startIfNeeded()
     }
 
-    private func presentShortcutIntroIfNeeded() {
+    /// At most one introduction per launch: the Home shortcuts one until it is
+    /// done, then the Bluetooth scale one.
+    private func presentUpdateIntroIfNeeded() {
         guard !SimulatorTestEnvironment.isRunningTests, hasCompletedOnboarding,
-              !shortcutLaunchHasPriority, !showMascotCafe, shortcutIntroStep < 2 else { return }
-        showShortcutIntro = true
+              !shortcutLaunchHasPriority, !showMascotCafe else { return }
+        if shortcutIntroStep < 2 {
+            showShortcutIntro = true
+        } else if PostUpdatePrompts.shouldIntroduceBluetoothScale(
+            seen: bluetoothScaleIntroSeen, shortcutIntroStep: shortcutIntroStep
+        ) {
+            showBluetoothScaleIntro = true
+        }
     }
 
     private var mainContent: some View {
@@ -137,17 +147,26 @@ struct calorietrackerApp: App {
             .task(id: showMascotCafe) {
                 // Let cold-launch URLs and pending widget actions reach Home first.
                 do { try await Task.sleep(for: .seconds(1)) } catch { return }
-                presentShortcutIntroIfNeeded()
+                presentUpdateIntroIfNeeded()
             }
             .onReceive(NotificationCenter.default.publisher(for: .deferShortcutIntro)) { _ in
                 shortcutLaunchHasPriority = true
                 showShortcutIntro = false
+                showBluetoothScaleIntro = false
             }
             .sheet(isPresented: $showShortcutIntro) {
                 ShortcutUpdateIntro(step: $shortcutIntroStep) {
                     shortcutIntroStep = 2
                     showShortcutIntro = false
                 }
+            }
+            .sheet(isPresented: $showBluetoothScaleIntro) {
+                BluetoothScaleIntro {
+                    bluetoothScaleIntroSeen = true
+                    showBluetoothScaleIntro = false
+                }
+                // This sheet hangs off the window, outside the main content's environment.
+                .environment(bluetoothScaleManager)
             }
             .tint(AppColors.calorie)
             .preferredColorScheme(colorScheme)

@@ -654,6 +654,22 @@ struct BluetoothScaleTests {
         #expect(BluetoothScaleText.supportedNames.contains("Fitdays / iComon"))
     }
 
+    @Test func theWayToTheSettingIsSpelledWithTheAppsOwnWords() {
+        let parts = BluetoothScaleText.settingsPath.components(separatedBy: " › ")
+        #expect(parts.count == 3)
+        #expect(parts.allSatisfy { !$0.isEmpty })
+        #expect(parts.first == String(localized: "Settings"))
+        #expect(parts.last == String(localized: "Bluetooth Scale", table: BluetoothScaleText.table))
+    }
+
+    @Test func eachBluetoothProblemHasItsOwnWordsAndNoProblemHasNone() {
+        #expect(BluetoothScaleText.problem(for: .ready).isEmpty)
+        #expect(BluetoothScaleText.problem(for: .unknown).isEmpty, "not asked yet is not a problem")
+        let problems = [BluetoothScaleManager.Availability.poweredOff, .unauthorized, .unsupported].map(BluetoothScaleText.problem(for:))
+        #expect(problems.allSatisfy { !$0.isEmpty })
+        #expect(Set(problems).count == 3)
+    }
+
     @Test func theBluetoothPermissionTextShipsInTheApp() {
         let text = Bundle.main.object(forInfoDictionaryKey: "NSBluetoothAlwaysUsageDescription") as? String
         #expect(text?.isEmpty == false, "iOS ends the app when Bluetooth is used without this text")
@@ -662,7 +678,7 @@ struct BluetoothScaleTests {
     @Test(.enabled(if: LocalizationCatalogTests.sourceCatalogsAvailable))
     func everyStringShipsInEveryLanguage() throws {
         let strings = try LocalizationCatalogTests.sourceStrings("calorietracker/BluetoothScale.xcstrings")
-        #expect(strings.count >= 27)
+        #expect(strings.count >= 28)
         for (key, entry) in strings {
             let localizations = entry["localizations"] as? [String: Any] ?? [:]
             for language in LocalizationCatalogTests.appLanguages {

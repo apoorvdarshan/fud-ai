@@ -281,6 +281,9 @@ struct WeightChartSection: View {
                 }
             }
 
+            // The other way to log a weight, shown while it is turned on.
+            BluetoothScaleProgressRow()
+
             if weightEntries.isEmpty {
                 emptyState(String(localized: "Log your first weight to see trends"))
             } else {

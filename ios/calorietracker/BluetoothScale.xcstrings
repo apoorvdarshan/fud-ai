@@ -2804,6 +2804,118 @@
         }
       }
     },
+    "To turn it on, go to %@ and choose your scale.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لتشغيله، انتقل إلى %@ واختر ميزانك."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yandırmaq üçün %@ bölməsinə keçin və tərəzinizi seçin."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chcete-li ji zapnout, přejděte do %@ a vyberte svou váhu."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zum Einschalten gehe zu %@ und wähle deine Waage."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para activarlo, ve a %@ y elige tu báscula."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour l’activer, allez dans %@ et choisissez votre balance."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इसे चालू करने के लिए %@ में जाएँ और अपना स्केल चुनें।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per attivarla, vai in %@ e scegli la tua bilancia."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オンにするには、%@を開いて体重計を選んでください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "켜려면 %@ 메뉴에서 체중계를 선택하세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ga naar %@ om dit in te schakelen en kies je weegschaal."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aby to włączyć, przejdź do %@ i wybierz swoją wagę."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para ativar, vá em %@ e escolha sua balança."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ca să o activezi, mergi la %@ și alege-ți cântarul."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чтобы включить, откройте %@ и выберите свои весы."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açmak için %@ bölümüne git ve tartını seç."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Щоб увімкнути, відкрийте %@ і виберіть свої ваги."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要开启，请前往“%@”并选择你的体重秤。"
+          }
+        }
+      }
+    },
     "Works while Fud AI is open. Fud AI only listens to your scale and never changes its settings.": {
       "localizations": {
         "ar": {

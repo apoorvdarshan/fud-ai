@@ -26,6 +26,17 @@ struct EmpiricalMaintenanceTests {
         }
     }
 
+    @Test func intakeCountsOnlyOverTheDaysTheWeighInsCover() throws {
+        // Flat weight on 2,400 for three weeks, weighed daily; then eight days on 1,400 with no weigh-in.
+        let days = (1...28).map { back in EmpiricalMaintenance.Day(date: day(back), calories: back <= 8 ? 1_400 : 2_400, isComplete: true) }
+        let weighIns = (8...28).map { back in EmpiricalMaintenance.WeighIn(date: day(back), kg: 70 + (back % 2 == 0 ? 0.2 : -0.2)) }
+        let estimate = try #require(EmpiricalMaintenance.estimate(
+            days: days, weighIns: weighIns, formulaCalories: 2_400, now: now, calendar: calendar
+        ))
+        #expect(abs(estimate.caloriesFromDataAlone - 2_400) <= 80, "the later diet is not set against the earlier weight")
+        #expect(estimate.completeDays == 21)
+    }
+
     @Test func steadyWeightMeansMaintenanceIsWhatWasEaten() throws {
         let estimate = try #require(EmpiricalMaintenance.estimate(
             days: diary(60, calories: 2_400), weighIns: scale(span: 60, end: 70, weeklyChange: 0, noise: 0.3),

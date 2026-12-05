@@ -71,9 +71,8 @@ struct EmpiricalMaintenance: Equatable {
 
         for window in windows {
             guard let start = calendar.date(byAdding: .day, value: -window, to: today) else { continue }
-            let complete = days.filter { $0.isComplete && $0.date >= start && $0.date < today }
-            guard complete.count >= minimumCompleteDays,
-                  Double(complete.count) >= Double(window) * minimumCoverage else { continue }
+            let inWindow = days.filter { $0.isComplete && $0.date >= start && $0.date < today }
+            guard inWindow.count >= minimumCompleteDays else { continue }
 
             // One point a day: several weigh-ins on a day are one measurement of it.
             let byDay = Dictionary(grouping: weighIns.filter { $0.date >= start && $0.date < tomorrow }) {
@@ -84,6 +83,15 @@ struct EmpiricalMaintenance: Equatable {
             }.sorted { $0.x < $1.x }
             guard points.count >= minimumWeighInDays, let first = points.first, let last = points.last,
                   last.x - first.x >= max(14, Double(window) * minimumWeightSpan) else { continue }
+
+            // Intake and weight have to be about the same days: only the diary between
+            // the first weigh-in and the last counts, and it has to cover those days.
+            let complete = inWindow.filter {
+                let x = calendar.startOfDay(for: $0.date).timeIntervalSince(start) / 86_400
+                return x >= first.x - 0.5 && x <= last.x + 0.5
+            }
+            guard complete.count >= minimumCompleteDays,
+                  Double(complete.count) >= (last.x - first.x + 1) * minimumCoverage else { continue }
 
             let n = Double(points.count)
             let meanX = points.reduce(0) { $0 + $1.x } / n
@@ -133,6 +141,18 @@ struct EmpiricalMaintenance: Equatable {
             weighInDays: best.weighed,
             weeklyChangeKg: (best.slope * 7 * 100).rounded() / 100
         )
+    }
+
+    /// Changes when a weigh-in is added, removed or corrected, for views that work the
+    /// estimate out again when what it is built from changes.
+    static func signature(of weights: [WeightEntry]) -> Int {
+        var hasher = Hasher()
+        for entry in weights {
+            hasher.combine(entry.id)
+            hasher.combine(entry.date)
+            hasher.combine(entry.weightKg)
+        }
+        return hasher.finalize()
     }
 
     /// From an evidence pack already built for a goal calculation.

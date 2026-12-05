@@ -346,18 +346,18 @@ struct BluetoothScaleSheet: View {
 }
 
 /// In the Progress weight card while the feature is on: says the scale is being
-/// listened to, shows the weight as it is read, and opens the scale's screen.
+/// listened to, shows the weight as it is read, and asks for the scale's screen.
+/// The card presents that screen, not this row: turning the feature off in there
+/// takes the row away, and the screen must not go with it.
 struct BluetoothScaleProgressRow: View {
+    let onOpen: () -> Void
     @Environment(BluetoothScaleManager.self) private var manager: BluetoothScaleManager?
-    @State private var showsScale = false
 
     private let table = BluetoothScaleText.table
 
     var body: some View {
         if let manager, manager.isEnabled {
-            Button {
-                showsScale = true
-            } label: {
+            Button(action: onOpen) {
                 HStack(spacing: 10) {
                     Image(systemName: "scalemass.fill")
                         .font(.system(size: 17, weight: .semibold))
@@ -396,9 +396,6 @@ struct BluetoothScaleProgressRow: View {
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("progress.bluetoothScale")
-            .sheet(isPresented: $showsScale) {
-                BluetoothScaleSheet()
-            }
         }
     }
 
@@ -465,6 +462,11 @@ struct BluetoothScaleIntro: View {
                         .accessibilityIdentifier("bluetoothScale.intro.notNow")
                 }
             }
+        }
+        // A scale set up from here can report a weight while this is still open, and
+        // the app-wide card is behind the sheet.
+        .overlay(alignment: .top) {
+            ScaleNoticeBanner(announces: false)
         }
         .presentationDetents([.medium, .large])
         // Only its own buttons count as having seen it.

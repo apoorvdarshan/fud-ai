@@ -259,6 +259,7 @@ struct WeightChartSection: View {
     let onLogWeight: () -> Void
     @AppStorage("weightUnit") private var weightUnitRaw = "lbs"
     @State private var inspectedPoint: TrendPoint?
+    @State private var showsBluetoothScale = false
 
     private var useMetric: Bool { weightUnitRaw == "kg" }
 
@@ -282,7 +283,7 @@ struct WeightChartSection: View {
             }
 
             // The other way to log a weight, shown while it is turned on.
-            BluetoothScaleProgressRow()
+            BluetoothScaleProgressRow { showsBluetoothScale = true }
 
             if weightEntries.isEmpty {
                 emptyState(String(localized: "Log your first weight to see trends"))
@@ -429,6 +430,9 @@ struct WeightChartSection: View {
         }
         .padding()
         .progressCardStyle()
+        .sheet(isPresented: $showsBluetoothScale) {
+            BluetoothScaleSheet()
+        }
     }
 
     /// What actually gets drawn: every entry for short ranges, bucket

@@ -299,6 +299,14 @@ final class calorietrackerUITests: XCTestCase {
         let done = app.buttons["bluetoothScale.sheet.done"]
         XCTAssertTrue(done.waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["Supported Scales"].exists)
+        // Turning the feature off in there takes the row away behind it, not the screen itself.
+        let toggleInSheet = app.switches["bluetoothScale.enabled"]
+        XCTAssertTrue(toggleInSheet.waitForExistence(timeout: 5))
+        toggleInSheet.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        waitForValue("0", in: toggleInSheet)
+        XCTAssertTrue(done.isHittable)
+        toggleInSheet.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        waitForValue("1", in: toggleInSheet)
         done.tap()
         XCTAssertTrue(scaleInProgress.waitForExistence(timeout: 5))
         XCTAssertTrue(scaleInProgress.isHittable)

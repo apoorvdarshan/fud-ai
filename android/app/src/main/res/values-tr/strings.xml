@@ -790,6 +790,11 @@
     <string name="settings_maintenance_close">Hedef koruma kalorisine yakın</string>
     <string name="settings_estimated_maintenance_info">Tahmini koruma kalorisi, tipik bir günde yaktığınız kaloridir: profilinizdeki BMR değerinizin aktivite seviyenizle çarpımı. Bunun altında yemek kilo vermek için açık, üstünde yemek kilo almak için fazla oluşturur. Gösterilen açık veya fazla, kalori hedefinizden bu tahminin çıkarılmasıyla bulunur. Bu bir formül tahminidir; gerçek harcamanız farklı olabilir ve hedef yeniden hesaplaması hedefinizi bunun yerine kaydettiğiniz yiyeceklere, kilo eğiliminize veya ölçülen enerji harcamanıza göre belirleyebilir. Bu tıbbi tavsiye değildir.</string>
     <string name="settings_maintenance_learned_format">Yemek ve kilo kayıtlarından, ±%1$s</string>
+    <string name="progress_total_deficit">Toplam açık</string>
+    <string name="progress_total_surplus">Toplam fazla</string>
+    <string name="progress_balance_fat_format">Yaklaşık %1$s vücut yağı</string>
+    <string name="progress_balance_to_goal_format">Hedef kilona ulaşmak için %1$s daha</string>
+    <string name="progress_balance_footer_format">Yemek kaydettiğin günleri, günde %1$s koruma kalorisine göre toplar.</string>
     <string name="settings_estimated_maintenance_learned_info">Kendi kayıtlarına göre sıradan bir günde yaktığın miktar: son %1$d günün ortalama alımından, aynı günlerdeki kilo değişiminin açıkladığı kısım çıkarılır ve profilindeki formülle (%2$s) tartılır. Yemek ve kilo kaydetmeyi sürdürdükçe daha isabetli olur.</string>
     <string name="settings_macro_pinned_format">%1$dg</string>
     <string name="settings_macro_auto_format">%1$dg · otomatik</string>

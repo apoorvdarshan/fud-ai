@@ -760,6 +760,11 @@
     <string name="settings_maintenance_close">목표가 유지 칼로리에 가깝습니다</string>
     <string name="settings_estimated_maintenance_info">예상 유지 칼로리는 평소 하루에 소모하는 칼로리입니다. 프로필의 BMR(기초대사량)에 활동 수준을 곱해 계산합니다. 이보다 적게 먹으면 체중 감량을 위한 칼로리 적자, 많이 먹으면 체중 증가를 위한 칼로리 잉여가 됩니다. 표시되는 적자 또는 잉여는 칼로리 목표에서 이 추정치를 뺀 값입니다. 공식에 따른 추정치이므로 실제 소모량과 다를 수 있으며, 목표 재계산은 기록한 음식, 체중 추세 또는 측정된 에너지 소모를 바탕으로 목표를 정할 수도 있습니다. 이는 의학적 조언이 아닙니다.</string>
     <string name="settings_maintenance_learned_format">식사 및 체중 기록 기준, ±%1$s</string>
+    <string name="progress_total_deficit">누적 부족분</string>
+    <string name="progress_total_surplus">누적 초과분</string>
+    <string name="progress_balance_fat_format">체지방 약 %1$s</string>
+    <string name="progress_balance_to_goal_format">목표 체중까지 %1$s 남음</string>
+    <string name="progress_balance_footer_format">식사를 기록한 날을 하루 유지 칼로리 %1$s 기준으로 합산합니다.</string>
     <string name="settings_estimated_maintenance_learned_info">내 기록으로 본 평소 하루 소모량입니다. 최근 %1$d일의 평균 섭취량에서 같은 기간 체중 변화로 설명되는 만큼을 빼고, 프로필 공식(%2$s)과 가중해 계산합니다. 식사와 체중을 계속 기록할수록 더 정확해집니다.</string>
     <string name="settings_macro_pinned_format">%1$dg</string>
     <string name="settings_macro_auto_format">%1$dg · 자동</string>

@@ -139,6 +139,8 @@ import com.apoorvdarshan.calorietracker.models.HomeTopNutrient
 import com.apoorvdarshan.calorietracker.models.MacroValueFormatter
 import com.apoorvdarshan.calorietracker.models.OptionalNutrientGoals
 import com.apoorvdarshan.calorietracker.models.WeightEntry
+import com.apoorvdarshan.calorietracker.services.CumulativeEnergyBalance
+import com.apoorvdarshan.calorietracker.services.EmpiricalMaintenance
 import com.apoorvdarshan.calorietracker.models.WorkoutSession
 import com.apoorvdarshan.calorietracker.ui.home.SheetDatePickerDialog
 import com.apoorvdarshan.calorietracker.ui.navigation.BottomNavScrollPadding
@@ -263,6 +265,15 @@ private fun MyProgressContent(container: AppContainer) {
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
     val weightMetric = weightUnit == "kg"
+    // Maintenance from the diary and the scale where there is enough of both, for the
+    // running total of the deficit; the formula otherwise.
+    val allWeights by container.weightRepository.entries.collectAsState(initial = emptyList())
+    val learnedMaintenance by androidx.compose.runtime.produceState<EmpiricalMaintenance?>(null, ui.profile, foods, allWeights) {
+        val profile = ui.profile
+        value = if (profile == null) null else kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+            EmpiricalMaintenance.estimate(profile, foods, allWeights)
+        }
+    }
 
     var range by rememberSaveable { mutableStateOf(TimeRange.WEEK) }
     // Whole windows stepped back from the current one. Session-only and keyed on
@@ -504,6 +515,20 @@ private fun MyProgressContent(container: AppContainer) {
                                     )
                                 }
                             }
+                        }
+                    }
+
+                    val profile = ui.profile
+                    if (profile != null) {
+                        val balance = CumulativeEnergyBalance.build(
+                            dailyCalories = stats.dailyCalories,
+                            maintenance = learnedMaintenance?.calories ?: profile.tdee.toInt(),
+                            goal = profile.goal,
+                            currentKg = ui.entries.maxByOrNull { it.date }?.weightKg ?: profile.weightKg,
+                            goalKg = profile.goalWeightKg
+                        )
+                        if (balance.daysCounted >= 2) {
+                            item { CardSection { CumulativeBalanceSection(balance, weightMetric) } }
                         }
                     }
 
@@ -1431,6 +1456,49 @@ private fun WorkoutHistoryLink(count: Int, onClick: () -> Unit) {
                 modifier = Modifier.size(18.dp)
             )
         }
+    }
+}
+
+/** The period's calorie deficit or surplus added up day by day, with what it amounts to
+ *  in body fat and how much is left to the goal weight. */
+@Composable
+private fun CumulativeBalanceSection(balance: CumulativeEnergyBalance, useMetric: Boolean) {
+    val lineColor = AppColors.Calorie
+    Column(Modifier.testTag("progress.cumulativeBalance"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                stringResource(if (balance.total >= 0) R.string.progress_total_deficit else R.string.progress_total_surplus),
+                fontSize = 17.sp, fontWeight = FontWeight.SemiBold
+            )
+            Spacer(Modifier.weight(1f))
+            Text(energyText(kotlin.math.abs(balance.total)), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = lineColor)
+        }
+        Text(
+            stringResource(R.string.progress_balance_fat_format, formatWeight(kotlin.math.abs(balance.equivalentKg), useMetric)),
+            fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+        )
+        val totals = balance.points.map { it.second }
+        val low = minOf(0, totals.min())
+        val high = maxOf(0, totals.max())
+        val span = maxOf(1, high - low).toFloat()
+        Canvas(Modifier.fillMaxWidth().height(120.dp)) {
+            val step = if (totals.size > 1) size.width / (totals.size - 1) else 0f
+            fun y(value: Int) = size.height - (value - low) / span * size.height
+            // Where the total is nought: above it is a deficit, below a surplus.
+            drawLine(lineColor.copy(alpha = 0.25f), Offset(0f, y(0)), Offset(size.width, y(0)), strokeWidth = 1.dp.toPx())
+            val line = Path()
+            totals.forEachIndexed { index, value ->
+                if (index == 0) line.moveTo(0f, y(value)) else line.lineTo(index * step, y(value))
+            }
+            drawPath(line, lineColor, style = Stroke(width = 2.5.dp.toPx()))
+        }
+        balance.remainingToGoal?.let {
+            Text(stringResource(R.string.progress_balance_to_goal_format, energyText(it)), fontSize = 14.sp, fontWeight = FontWeight.Medium)
+        }
+        Text(
+            stringResource(R.string.progress_balance_footer_format, energyText(balance.maintenance)),
+            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f)
+        )
     }
 }
 

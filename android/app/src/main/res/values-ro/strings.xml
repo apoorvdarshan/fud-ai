@@ -774,6 +774,11 @@
     <string name="settings_maintenance_close">Obiectivul este aproape de menținere</string>
     <string name="settings_estimated_maintenance_info">Menținerea estimată reprezintă caloriile pe care le-ai arde într-o zi obișnuită: BMR-ul din profilul tău înmulțit cu nivelul de activitate. Dacă mănânci sub această valoare, ai un deficit pentru a slăbi; dacă mănânci peste, ai un surplus pentru a lua în greutate. Deficitul sau surplusul afișat este obiectivul tău caloric minus această estimare. Este o estimare pe bază de formulă, așa că arderea ta reală poate diferi, iar recalcularea obiectivelor îți poate stabili obiectivul pe baza alimentelor înregistrate, a tendinței greutății sau a energiei arse măsurate. Aceasta nu este o recomandare medicală.</string>
     <string name="settings_maintenance_learned_format">Din jurnalele tale de mâncare și greutate, ±%1$s</string>
+    <string name="progress_total_deficit">Deficit total</string>
+    <string name="progress_total_surplus">Surplus total</string>
+    <string name="progress_balance_fat_format">Aproximativ %1$s grăsime corporală</string>
+    <string name="progress_balance_to_goal_format">Încă %1$s până la greutatea țintă</string>
+    <string name="progress_balance_footer_format">Adună zilele în care ai înregistrat mâncarea, față de o menținere de %1$s pe zi.</string>
     <string name="settings_estimated_maintenance_learned_info">Atât arată propriile tale jurnale că arzi într-o zi obișnuită: aportul tău mediu din ultimele %1$d zile, minus ceea ce explică schimbarea greutății tale în aceleași zile, ponderat cu formula din profilul tău (%2$s). Devine mai precis pe măsură ce continui să înregistrezi mâncarea și greutatea.</string>
     <string name="settings_macro_pinned_format">%1$dg</string>
     <string name="settings_macro_auto_format">%1$dg · auto</string>

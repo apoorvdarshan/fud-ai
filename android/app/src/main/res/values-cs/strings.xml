@@ -821,6 +821,11 @@
     <string name="settings_maintenance_close">Cíl je blízko udržovacímu příjmu</string>
     <string name="settings_estimated_maintenance_info">Odhadovaný udržovací příjem je počet kalorií, které spálíš v běžný den: tvůj BMR z profilu vynásobený úrovní aktivity. Když jíš méně, vzniká deficit pro hubnutí; když víc, vzniká přebytek pro nabírání. Zobrazený deficit nebo přebytek je tvůj kalorický cíl minus tento odhad. Jde o odhad podle vzorce, takže skutečný výdej se může lišit, a přepočet cílů může nastavit cíl podle zapsaného jídla, trendu váhy nebo naměřeného výdeje energie. Nejde o lékařskou radu.</string>
     <string name="settings_maintenance_learned_format">Z vašich záznamů jídla a hmotnosti, ±%1$s</string>
+    <string name="progress_total_deficit">Celkový deficit</string>
+    <string name="progress_total_surplus">Celkový přebytek</string>
+    <string name="progress_balance_fat_format">Asi %1$s tělesného tuku</string>
+    <string name="progress_balance_to_goal_format">Ještě %1$s k dosažení cílové hmotnosti</string>
+    <string name="progress_balance_footer_format">Sčítá dny, kdy jste zapsali jídlo, oproti udržovacímu příjmu %1$s denně.</string>
     <string name="settings_estimated_maintenance_learned_info">Tolik podle vašich vlastních záznamů spálíte za běžný den: váš průměrný příjem za posledních %1$d dní minus to, co vysvětluje změna vaší hmotnosti za stejné dny, zvážené proti vzorci z vašeho profilu (%2$s). Zpřesňuje se, když dál zapisujete jídlo a hmotnost.</string>
     <string name="settings_macro_pinned_format">%1$d g</string>
     <string name="settings_macro_auto_format">%1$d g · auto</string>

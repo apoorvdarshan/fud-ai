@@ -56,7 +56,8 @@ class BodyFatStore {
     static let deletedScaleReadingTimesKey = "deletedScaleBodyFatTimes"
 
     static func deletedScaleReadingTimes(in defaults: UserDefaults = .standard) -> [Date] {
-        (defaults.array(forKey: deletedScaleReadingTimesKey) as? [Double] ?? []).map(Date.init(timeIntervalSince1970:))
+        // Kept as strings: the backup format carries string arrays, not arrays of numbers.
+        (defaults.stringArray(forKey: deletedScaleReadingTimesKey) ?? []).compactMap(Double.init).map(Date.init(timeIntervalSince1970:))
     }
 
     /// True when a reading from another source is for a weigh-in Fud AI read from
@@ -75,7 +76,7 @@ class BodyFatStore {
         let id = entry.id
         if entries.first(where: { $0.id == id })?.source == WeightEntry.bluetoothScaleSource {
             let times = Self.deletedScaleReadingTimes().map(\.timeIntervalSince1970) + [entry.date.timeIntervalSince1970]
-            UserDefaults.standard.set(times, forKey: Self.deletedScaleReadingTimesKey)
+            UserDefaults.standard.set(times.map { String($0) }, forKey: Self.deletedScaleReadingTimesKey)
         }
         entries.removeAll { $0.id == id }
         saveEntries()

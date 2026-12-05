@@ -395,6 +395,8 @@ final class BluetoothScaleManager: NSObject {
         // The body fat that was logged with it goes with it.
         if let logged = addedBodyFat.removeValue(forKey: entryID), let fats = bodyFatStore,
            let fat = fats.entries.first(where: { $0.id == logged.id }) {
+            // Weighing again may log body fat for this entry afresh.
+            bodyFatSettled.remove(entryID)
             fats.deleteEntry(fat)
             // The store leaves the profile alone when its last reading is deleted.
             if fats.entries.isEmpty, var profile = UserProfile.load(),

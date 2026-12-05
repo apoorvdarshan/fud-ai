@@ -784,6 +784,11 @@
     <string name="settings_maintenance_close">Cel jest bliski utrzymaniu</string>
     <string name="settings_estimated_maintenance_info">Szacowane kalorie na utrzymanie to kalorie, które spalasz w typowy dzień: Twoje BMR z profilu pomnożone przez poziom aktywności. Jedzenie poniżej tej wartości to deficyt pozwalający schudnąć; powyżej — nadwyżka pozwalająca przytyć. Pokazany deficyt lub nadwyżka to Twój cel kaloryczny minus ta szacunkowa wartość. To szacunek oparty na wzorze, więc Twoje rzeczywiste spalanie może się różnić, a przeliczanie celów może ustalić cel na podstawie zapisanych posiłków, trendu wagi lub zmierzonego spalania energii. To nie jest porada medyczna.</string>
     <string name="settings_maintenance_learned_format">Na podstawie Twoich wpisów jedzenia i wagi, ±%1$s</string>
+    <string name="progress_total_deficit">Łączny deficyt</string>
+    <string name="progress_total_surplus">Łączna nadwyżka</string>
+    <string name="progress_balance_fat_format">Około %1$s tkanki tłuszczowej</string>
+    <string name="progress_balance_to_goal_format">Jeszcze %1$s do wagi docelowej</string>
+    <string name="progress_balance_footer_format">Sumuje dni, w których zapisano jedzenie, względem zapotrzebowania %1$s dziennie.</string>
     <string name="settings_estimated_maintenance_learned_info">Tyle według Twoich własnych wpisów spalasz w typowym dniu: Twoje średnie spożycie z ostatnich %1$d dni pomniejszone o to, co tłumaczy zmiana Twojej wagi w tych samych dniach, zważone z wzorem z Twojego profilu (%2$s). Staje się dokładniejsze, gdy dalej zapisujesz jedzenie i wagę.</string>
     <string name="settings_macro_pinned_format">%1$d g</string>
     <string name="settings_macro_auto_format">%1$d g · auto</string>

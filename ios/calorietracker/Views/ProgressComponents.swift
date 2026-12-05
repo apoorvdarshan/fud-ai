@@ -506,6 +506,77 @@ struct WeightChartSection: View {
 
 // MARK: - Calorie Chart Section
 
+/// The period's calorie deficit or surplus added up day by day, with what it
+/// amounts to in body fat and how much is left to the goal weight.
+struct CumulativeBalanceSection: View {
+    let dailyCalories: [(date: Date, calories: Int)]
+    let profile: UserProfile
+    let currentKg: Double?
+    @Environment(FoodStore.self) private var foodStore: FoodStore?
+    @Environment(WeightStore.self) private var weightStore: WeightStore?
+    @AppStorage(EnergyUnit.storageKey) private var energyUnit = EnergyUnit.defaultUnit
+    @AppStorage(WeightUnit.storageKey) private var weightUnit = WeightUnit.kg.rawValue
+    @State private var learned: EmpiricalMaintenance?
+
+    private var balance: CumulativeEnergyBalance {
+        CumulativeEnergyBalance.build(
+            dailyCalories: dailyCalories,
+            maintenance: learned?.calories ?? Int(profile.tdee),
+            goal: profile.goal, currentKg: currentKg, goalKg: profile.goalWeightKg
+        )
+    }
+
+    private func weight(_ kg: Double) -> String {
+        weightUnit == WeightUnit.lbs.rawValue
+            ? (kg * 2.20462).formatted(.number.precision(.fractionLength(1))) + " lb"
+            : kg.formatted(.number.precision(.fractionLength(1))) + " kg"
+    }
+
+    var body: some View {
+        let balance = balance
+        if balance.daysCounted >= 2 {
+            VStack(alignment: .leading, spacing: 12) {
+                HStack {
+                    Text(balance.total >= 0 ? "Total Deficit" : "Total Surplus")
+                        .font(.system(.headline, design: .rounded, weight: .semibold))
+                    Spacer()
+                    Text(energyUnit.format(kcal: abs(balance.total)))
+                        .font(.system(.headline, design: .rounded, weight: .semibold))
+                        .foregroundStyle(AppColors.calorie)
+                        .monospacedDigit()
+                }
+                Text("About \(weight(abs(balance.equivalentKg))) of body fat")
+                    .font(.system(.subheadline, design: .rounded))
+                    .foregroundStyle(.secondary)
+                Chart(balance.points, id: \.date) { point in
+                    AreaMark(x: .value("Day", point.date), y: .value("Total", energyUnit.displayValue(kcal: point.total)))
+                        .foregroundStyle(AppColors.calorie.opacity(0.12))
+                    LineMark(x: .value("Day", point.date), y: .value("Total", energyUnit.displayValue(kcal: point.total)))
+                        .foregroundStyle(AppColors.calorie)
+                        .interpolationMethod(.monotone)
+                }
+                .chartYAxis { AxisMarks(position: .trailing) }
+                .frame(height: 140)
+                .accessibilityIdentifier("progress.cumulativeBalance.chart")
+                if let remaining = balance.remainingToGoal {
+                    Text("\(energyUnit.format(kcal: remaining)) more to reach your goal weight")
+                        .font(.system(.subheadline, design: .rounded, weight: .medium))
+                }
+                Text("Adds up the days you logged food, against maintenance of \(energyUnit.format(kcal: balance.maintenance)) a day.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            .padding()
+            .progressCardStyle()
+            .accessibilityIdentifier("progress.cumulativeBalance")
+            .task(id: "\(foodStore?.entriesRevision ?? 0)-\(EmpiricalMaintenance.signature(of: weightStore?.entries ?? []))-\(Int(profile.tdee))") {
+                guard let foodStore, let weightStore else { return }
+                learned = EmpiricalMaintenance.estimate(foods: foodStore.entries, weights: weightStore.entries, profile: profile)
+            }
+        }
+    }
+}
+
 struct CalorieChartSection: View {
     let dailyCalories: [(date: Date, calories: Int)]
     let calorieGoal: Int

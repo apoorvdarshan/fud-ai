@@ -767,6 +767,11 @@
     <string name="settings_maintenance_close">A meta está próxima da manutenção</string>
     <string name="settings_estimated_maintenance_info">A manutenção estimada são as calorias que você queimaria em um dia típico: sua TMB (BMR) do perfil multiplicada pelo seu nível de atividade. Comer abaixo disso gera um déficit para perder peso; comer acima gera um superávit para ganhar. O déficit ou superávit exibido é sua meta de calorias menos esta estimativa. É uma estimativa por fórmula, então seu gasto real pode ser diferente, e o recálculo de metas pode definir sua meta com base nos alimentos registrados, na tendência de peso ou no gasto energético medido. Isto não é aconselhamento médico.</string>
     <string name="settings_maintenance_learned_format">Com base nos seus registros de comida e peso, ±%1$s</string>
+    <string name="progress_total_deficit">Déficit total</string>
+    <string name="progress_total_surplus">Superávit total</string>
+    <string name="progress_balance_fat_format">Cerca de %1$s de gordura corporal</string>
+    <string name="progress_balance_to_goal_format">Mais %1$s para chegar ao seu peso desejado</string>
+    <string name="progress_balance_footer_format">Soma os dias em que você registrou comida, em relação a uma manutenção de %1$s por dia.</string>
     <string name="settings_estimated_maintenance_learned_info">É o que seus próprios registros dizem que você gasta em um dia típico: sua ingestão média dos últimos %1$d dias, menos o que a sua variação de peso nesses mesmos dias explica, ponderado com a fórmula do seu perfil (%2$s). Fica mais preciso conforme você continua registrando comida e peso.</string>
     <string name="settings_macro_pinned_format">%1$dg</string>
     <string name="settings_macro_auto_format">%1$dg · auto</string>

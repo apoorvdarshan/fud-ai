@@ -767,6 +767,11 @@
     <string name="settings_maintenance_close">L’objectif est proche du maintien</string>
     <string name="settings_estimated_maintenance_info">Le maintien estimé correspond aux calories que vous brûleriez lors d’une journée type : votre métabolisme de base (BMR) issu de votre profil multiplié par votre niveau d’activité. Manger en dessous crée un déficit pour perdre du poids ; manger au-dessus crée un surplus pour en prendre. Le déficit ou le surplus affiché correspond à votre objectif calorique moins cette estimation. C’est une estimation par formule : votre dépense réelle peut différer, et le recalcul des objectifs peut fixer votre objectif à partir de vos repas enregistrés, de votre tendance de poids ou de votre dépense énergétique mesurée. Ceci n’est pas un avis médical.</string>
     <string name="settings_maintenance_learned_format">D’après vos journaux d’alimentation et de poids, ±%1$s</string>
+    <string name="progress_total_deficit">Déficit total</string>
+    <string name="progress_total_surplus">Excédent total</string>
+    <string name="progress_balance_fat_format">Environ %1$s de masse grasse</string>
+    <string name="progress_balance_to_goal_format">Encore %1$s pour atteindre votre poids cible</string>
+    <string name="progress_balance_footer_format">Additionne les jours où vous avez enregistré vos repas, par rapport à un maintien de %1$s par jour.</string>
     <string name="settings_estimated_maintenance_learned_info">C’est ce que vos propres journaux indiquent que vous dépensez un jour normal : votre apport moyen des %1$d derniers jours, moins ce qu’explique votre variation de poids sur ces mêmes jours, pondéré par la formule de votre profil (%2$s). Il s’affine à mesure que vous continuez à enregistrer vos repas et votre poids.</string>
     <string name="settings_macro_pinned_format">%1$d g</string>
     <string name="settings_macro_auto_format">%1$d g · auto</string>

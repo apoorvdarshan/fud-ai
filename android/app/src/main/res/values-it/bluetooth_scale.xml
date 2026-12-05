@@ -1,0 +1,33 @@
+<resources>
+    <string name="bluetooth_scale_title">Bilancia Bluetooth</string>
+    <string name="bluetooth_scale_summary">Sali sulla bilancia con Fud AI aperta e il tuo peso viene registrato per te.</string>
+    <string name="bluetooth_scale_set_up">Configura</string>
+    <string name="bluetooth_scale_enable">Registra il peso dalla mia bilancia</string>
+    <string name="bluetooth_scale_enable_footer">Funziona mentre Fud AI è aperta. Fud AI ascolta soltanto la bilancia e non ne modifica mai le impostazioni.</string>
+    <string name="bluetooth_scale_my_scale">La mia bilancia</string>
+    <string name="bluetooth_scale_find">Trova la mia bilancia</string>
+    <string name="bluetooth_scale_searching">Ricerca di bilance…</string>
+    <string name="bluetooth_scale_stop">Interrompi ricerca</string>
+    <string name="bluetooth_scale_wake_hint">Sali sulla bilancia per attivarla.</string>
+    <string name="bluetooth_scale_pick_hint">Scegli quella che mostra lo stesso peso del display della tua bilancia.</string>
+    <string name="bluetooth_scale_tap_to_use">Tocca per usare questa bilancia</string>
+    <string name="bluetooth_scale_ready">Pronta. Sali sulla bilancia.</string>
+    <string name="bluetooth_scale_forget">Dimentica questa bilancia</string>
+    <string name="bluetooth_scale_standard">Bilancia Bluetooth standard</string>
+    <string name="bluetooth_scale_supported">Bilance supportate</string>
+    <string name="bluetooth_scale_supported_footer">Le bilance che funzionano solo via Wi-Fi o che cifrano le misurazioni non possono essere lette. Viene letto solo il peso, non il grasso corporeo.</string>
+    <string name="bluetooth_scale_not_listed">La bilancia non è in elenco?</string>
+    <string name="bluetooth_scale_copy_details">Copia dettagli della ricerca</string>
+    <string name="bluetooth_scale_copied">Copiato</string>
+    <string name="bluetooth_scale_details_footer">Avvia una ricerca mentre sei sulla bilancia, poi copia i dettagli e inviaceli così possiamo aggiungerla. Includono i nomi dei dispositivi Bluetooth vicini.</string>
+    <string name="bluetooth_scale_problem_off">Il Bluetooth è disattivato. Attivalo per leggere la bilancia.</string>
+    <string name="bluetooth_scale_problem_unauthorized">Fud AI ha bisogno dell’accesso al Bluetooth per leggere la bilancia.</string>
+    <string name="bluetooth_scale_problem_unsupported">Le bilance Bluetooth non possono essere usate su questo dispositivo.</string>
+    <string name="bluetooth_scale_from_scale">Dalla bilancia</string>
+    <string name="bluetooth_scale_logged">%1$s registrati dalla tua bilancia</string>
+    <string name="bluetooth_scale_question">La bilancia ha letto %1$s. Registrarlo?</string>
+    <string name="bluetooth_scale_ignore">Ignora</string>
+    <string name="bluetooth_scale_intro_path">Per attivarla, vai in %1$s e scegli la tua bilancia.</string>
+    <string name="bluetooth_scale_problem_location_permission">Questa versione di Android ha bisogno dell’autorizzazione alla posizione per trovare i dispositivi Bluetooth. Fud AI non usa la tua posizione.</string>
+    <string name="bluetooth_scale_problem_location_off">La posizione è disattivata. Questa versione di Android ha bisogno che sia attiva per trovare i dispositivi Bluetooth.</string>
+</resources>

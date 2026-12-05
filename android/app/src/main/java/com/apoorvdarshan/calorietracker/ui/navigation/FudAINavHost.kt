@@ -49,6 +49,8 @@ import com.apoorvdarshan.calorietracker.ui.home.HomeScreen
 import com.apoorvdarshan.calorietracker.ui.onboarding.OnboardingScreen
 import com.apoorvdarshan.calorietracker.ui.progress.BodyMeasurementsScreen
 import com.apoorvdarshan.calorietracker.ui.progress.ProgressScreen
+import com.apoorvdarshan.calorietracker.ui.scale.BluetoothScaleSettingsScreen
+import com.apoorvdarshan.calorietracker.ui.scale.ScaleNoticeHost
 import com.apoorvdarshan.calorietracker.ui.settings.AllergenSensitivitiesScreen
 import com.apoorvdarshan.calorietracker.ui.settings.CalculationMethodsScreen
 import com.apoorvdarshan.calorietracker.ui.settings.OptionalNutrientGoalsScreen
@@ -410,13 +412,26 @@ internal fun FudAINavHost(
                         foodAnalysis = container.foodAnalysis
                     )
                 }
+                composable(FudAIRoutes.BLUETOOTH_SCALE) {
+                    BluetoothScaleSettingsScreen(container = container, onBack = { nav.popBackStack() })
+                }
                 composable(FudAIRoutes.WORKOUTS) { TabInset { WorkoutsScreen(container = container) } }
             }
             // One-time post-update prompts for existing users; never during (or right after)
             // a fresh onboarding — those users are marked as "seen" on completion.
             PostUpdatePromptsHost(
                 container = container,
-                enabled = allowUpdatePrompts && !startOnboarding && container.backgroundServicesEnabled
+                enabled = allowUpdatePrompts && !startOnboarding && container.backgroundServicesEnabled,
+                onOpenBluetoothScale = {
+                    // Under Settings, so that going back from the scale's screen lands there.
+                    if (nav.current() != FudAIRoutes.SETTINGS) {
+                        nav.navigate(FudAIRoutes.SETTINGS) {
+                            popUpTo(FudAIRoutes.HOME) { saveState = true }
+                            launchSingleTop = true
+                        }
+                    }
+                    nav.navigate(FudAIRoutes.BLUETOOTH_SCALE) { launchSingleTop = true }
+                }
             )
             // The live voice assistant over every tab (never during onboarding).
             if (currentRoute != null && currentRoute != FudAIRoutes.ONBOARDING) {
@@ -425,6 +440,11 @@ internal fun FudAINavHost(
             // Paywall, credits, and out-of-quota UI for Hosted AI, reachable from any screen
             // (including onboarding).
             HostedUiHost(container = container)
+            // "Logged … Undo" after a weigh-in on the Bluetooth scale, over whichever screen
+            // is up, and so above everything else here.
+            if (currentRoute != null && currentRoute != FudAIRoutes.ONBOARDING) {
+                ScaleNoticeHost(container = container)
+            }
         }
     }
     }

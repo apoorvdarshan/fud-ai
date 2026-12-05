@@ -893,6 +893,65 @@ class AppFlowsTest {
     }
 
     @Test
+    fun bluetoothScaleIsTurnedOnInSettingsAndOfferedBesideLogWeight() {
+        launchFresh()
+        // With the feature off, Progress says nothing about a scale.
+        openTab("progress")
+        compose.onNodeWithText(string(R.string.progress_log_weight)).assertIsDisplayed()
+        compose.onNodeWithTag("progress.bluetoothScale").assertDoesNotExist()
+
+        openTab("settings")
+        compose.onNodeWithTag("nav.settings").performClick()
+        waitFor(hasTestTag("settings.category.HEALTH_DATA"))
+        compose.onNodeWithTag("settings.category.HEALTH_DATA").performScrollTo().performClick()
+        val row = hasText(string(R.string.bluetooth_scale_title)) and hasClickAction()
+        waitFor(row)
+        // No scale chosen yet: the row says so.
+        compose.onNode(row).performScrollTo().assert(hasText(string(R.string.bluetooth_scale_set_up)))
+        scrollAboveTabs(row)
+        compose.onNode(row).performClick()
+
+        waitFor(hasTestTag("bluetoothScale.enabled"))
+        compose.onNodeWithTag("nav.settings").assertIsSelected()
+        compose.onNodeWithTag("bluetoothScale.enabled").assertIsOff()
+        compose.onNodeWithTag("bluetoothScale.find").assertDoesNotExist()
+        compose.onNodeWithTag("bluetoothScale.enabled").performClick()
+        awaitPreference(prefs.bluetoothScaleEnabled) { it }
+        waitFor(hasTestTag("bluetoothScale.find"))
+        compose.onNodeWithTag("bluetoothScale.enabled").assertIsOn()
+
+        // A search starts and can be stopped. No radio is involved under test.
+        compose.onNodeWithTag("bluetoothScale.find").performClick()
+        waitFor(hasText(string(R.string.bluetooth_scale_searching)))
+        compose.onNodeWithText(string(R.string.bluetooth_scale_wake_hint)).assertIsDisplayed()
+        compose.onNodeWithTag("bluetoothScale.find").assertDoesNotExist()
+        clickText(R.string.bluetooth_scale_stop)
+        waitFor(hasTestTag("bluetoothScale.find"))
+
+        // Progress now offers the weigh-in beside Log Weight.
+        openTab("progress")
+        waitFor(hasTestTag("progress.bluetoothScale"))
+        compose.onNodeWithText(string(R.string.progress_log_weight)).assertIsDisplayed()
+        compose.onNodeWithTag("progress.bluetoothScale").assertIsDisplayed().performClick()
+        waitFor(hasTestTag("bluetoothScale.weighIn.setUp"))
+        compose.onNodeWithTag("bluetoothScale.weighIn.setUp").assert(hasText(string(R.string.bluetooth_scale_find))).performClick()
+
+        // Its settings open inside the sheet. Turning the feature off there takes the
+        // button on Progress away, and must not take the sheet with it.
+        waitFor(hasTestTag("bluetoothScale.enabled"))
+        compose.onNodeWithTag("bluetoothScale.enabled").assertIsOn().performClick()
+        awaitPreference(prefs.bluetoothScaleEnabled) { !it }
+        waitFor(hasTestTag("bluetoothScale.enabled") and isOff())
+        compose.onNodeWithTag("bluetoothScale.weighIn.done").assertIsDisplayed()
+        compose.onNodeWithTag("bluetoothScale.weighIn.back").performClick()
+        waitFor(hasTestTag("bluetoothScale.weighIn.setUp") and hasText(string(R.string.bluetooth_scale_set_up)))
+        compose.onNodeWithTag("bluetoothScale.weighIn.done").performClick()
+        waitForAbsent(hasTestTag("bluetoothScale.weighIn.done"))
+        waitForAbsent(hasTestTag("progress.bluetoothScale"))
+        compose.onNodeWithText(string(R.string.progress_log_weight)).assertIsDisplayed()
+    }
+
+    @Test
     fun workoutRestTimerSelectsFromAnAnchoredPopup() {
         launchFresh()
         openTab("settings")

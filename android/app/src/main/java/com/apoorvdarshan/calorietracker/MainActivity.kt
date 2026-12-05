@@ -100,6 +100,8 @@ open class MainActivity : AppCompatActivity() {
         super.onStart()
         // A rest that ends while the app is visible is announced in-app, not by notification.
         (application as FudAIApp).container.workoutRestTimer.setAppInForeground(true)
+        // The Bluetooth scale is only listened to while the app is on screen.
+        (application as FudAIApp).container.bluetoothScale.setForeground(true)
         if (!(application as FudAIApp).backgroundServicesEnabled) return
         lifecycleScope.launch {
             // Adaptive Goals auto-runs the full goal calculation about once a week (Energy Burn,
@@ -121,6 +123,7 @@ open class MainActivity : AppCompatActivity() {
     override fun onStop() {
         super.onStop()
         (application as FudAIApp).container.workoutRestTimer.setAppInForeground(false)
+        (application as FudAIApp).container.bluetoothScale.setForeground(false)
         if (!(application as FudAIApp).backgroundServicesEnabled) return
         lifecycleScope.launch {
             runCatching { (application as FudAIApp).container.cloudBackup.autoBackupIfNeeded() }

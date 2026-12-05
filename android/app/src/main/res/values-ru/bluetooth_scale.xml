@@ -1,0 +1,33 @@
+<resources>
+    <string name="bluetooth_scale_title">Bluetooth-весы</string>
+    <string name="bluetooth_scale_summary">Встаньте на весы, пока Fud AI открыто, и ваш вес будет записан за вас.</string>
+    <string name="bluetooth_scale_set_up">Настроить</string>
+    <string name="bluetooth_scale_enable">Записывать вес с моих весов</string>
+    <string name="bluetooth_scale_enable_footer">Работает, пока Fud AI открыто. Fud AI только слушает весы и никогда не меняет их настройки.</string>
+    <string name="bluetooth_scale_my_scale">Мои весы</string>
+    <string name="bluetooth_scale_find">Найти мои весы</string>
+    <string name="bluetooth_scale_searching">Поиск весов…</string>
+    <string name="bluetooth_scale_stop">Остановить поиск</string>
+    <string name="bluetooth_scale_wake_hint">Встаньте на весы, чтобы включить их.</string>
+    <string name="bluetooth_scale_pick_hint">Выберите те, которые показывают тот же вес, что и дисплей ваших весов.</string>
+    <string name="bluetooth_scale_tap_to_use">Нажмите, чтобы использовать эти весы</string>
+    <string name="bluetooth_scale_ready">Готово. Встаньте на весы.</string>
+    <string name="bluetooth_scale_forget">Забыть эти весы</string>
+    <string name="bluetooth_scale_standard">Стандартные Bluetooth-весы</string>
+    <string name="bluetooth_scale_supported">Поддерживаемые весы</string>
+    <string name="bluetooth_scale_supported_footer">Весы, которые работают только через Wi-Fi или шифруют показания, считать нельзя. Считывается только вес, без процента жира.</string>
+    <string name="bluetooth_scale_not_listed">Ваших весов нет в списке?</string>
+    <string name="bluetooth_scale_copy_details">Скопировать данные поиска</string>
+    <string name="bluetooth_scale_copied">Скопировано</string>
+    <string name="bluetooth_scale_details_footer">Запустите поиск, стоя на весах, затем скопируйте данные и отправьте их нам, чтобы мы могли добавить ваши весы. В них есть названия Bluetooth-устройств поблизости.</string>
+    <string name="bluetooth_scale_problem_off">Bluetooth выключен. Включите его, чтобы считать показания весов.</string>
+    <string name="bluetooth_scale_problem_unauthorized">Fud AI нужен доступ к Bluetooth, чтобы считывать показания весов.</string>
+    <string name="bluetooth_scale_problem_unsupported">На этом устройстве нельзя использовать Bluetooth-весы.</string>
+    <string name="bluetooth_scale_from_scale">С весов</string>
+    <string name="bluetooth_scale_logged">Записано %1$s с ваших весов</string>
+    <string name="bluetooth_scale_question">Весы показали %1$s. Записать?</string>
+    <string name="bluetooth_scale_ignore">Игнорировать</string>
+    <string name="bluetooth_scale_intro_path">Чтобы включить, откройте %1$s и выберите свои весы.</string>
+    <string name="bluetooth_scale_problem_location_permission">Этой версии Android нужно разрешение на доступ к геолокации, чтобы находить Bluetooth-устройства. Fud AI не использует ваше местоположение.</string>
+    <string name="bluetooth_scale_problem_location_off">Геолокация выключена. Этой версии Android она нужна, чтобы находить Bluetooth-устройства.</string>
+</resources>

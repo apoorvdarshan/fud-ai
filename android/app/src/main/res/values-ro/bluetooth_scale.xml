@@ -1,0 +1,33 @@
+<resources>
+    <string name="bluetooth_scale_title">Cântar Bluetooth</string>
+    <string name="bluetooth_scale_summary">Urcă pe cântar cu Fud AI deschisă și greutatea ta este înregistrată pentru tine.</string>
+    <string name="bluetooth_scale_set_up">Configurează</string>
+    <string name="bluetooth_scale_enable">Înregistrează greutatea de la cântarul meu</string>
+    <string name="bluetooth_scale_enable_footer">Funcționează cât timp Fud AI este deschisă. Fud AI doar ascultă cântarul și nu îi schimbă niciodată setările.</string>
+    <string name="bluetooth_scale_my_scale">Cântarul meu</string>
+    <string name="bluetooth_scale_find">Găsește cântarul meu</string>
+    <string name="bluetooth_scale_searching">Se caută cântare…</string>
+    <string name="bluetooth_scale_stop">Oprește căutarea</string>
+    <string name="bluetooth_scale_wake_hint">Urcă pe cântar ca să îl pornești.</string>
+    <string name="bluetooth_scale_pick_hint">Alege-l pe cel care arată aceeași greutate ca afișajul cântarului tău.</string>
+    <string name="bluetooth_scale_tap_to_use">Atinge pentru a folosi acest cântar</string>
+    <string name="bluetooth_scale_ready">Gata. Urcă pe cântar.</string>
+    <string name="bluetooth_scale_forget">Uită acest cântar</string>
+    <string name="bluetooth_scale_standard">Cântar Bluetooth standard</string>
+    <string name="bluetooth_scale_supported">Cântare compatibile</string>
+    <string name="bluetooth_scale_supported_footer">Cântarele care funcționează doar prin Wi-Fi sau care își criptează măsurătorile nu pot fi citite. Se citește doar greutatea, nu și grăsimea corporală.</string>
+    <string name="bluetooth_scale_not_listed">Cântarul tău nu apare?</string>
+    <string name="bluetooth_scale_copy_details">Copiază detaliile căutării</string>
+    <string name="bluetooth_scale_copied">Copiat</string>
+    <string name="bluetooth_scale_details_footer">Caută în timp ce stai pe cântar, apoi copiază detaliile și trimite-ni-le ca să îl putem adăuga. Ele includ numele dispozitivelor Bluetooth din apropiere.</string>
+    <string name="bluetooth_scale_problem_off">Bluetooth este oprit. Pornește-l pentru a citi cântarul.</string>
+    <string name="bluetooth_scale_problem_unauthorized">Fud AI are nevoie de acces la Bluetooth pentru a citi cântarul.</string>
+    <string name="bluetooth_scale_problem_unsupported">Cântarele Bluetooth nu pot fi folosite pe acest dispozitiv.</string>
+    <string name="bluetooth_scale_from_scale">De la cântar</string>
+    <string name="bluetooth_scale_logged">S-au înregistrat %1$s de la cântarul tău</string>
+    <string name="bluetooth_scale_question">Cântarul tău a arătat %1$s. Înregistrezi?</string>
+    <string name="bluetooth_scale_ignore">Ignoră</string>
+    <string name="bluetooth_scale_intro_path">Ca să o activezi, mergi la %1$s și alege-ți cântarul.</string>
+    <string name="bluetooth_scale_problem_location_permission">Această versiune de Android are nevoie de permisiunea de localizare pentru a găsi dispozitive Bluetooth. Fud AI nu îți folosește locația.</string>
+    <string name="bluetooth_scale_problem_location_off">Localizarea este oprită. Această versiune de Android are nevoie de ea pornită pentru a găsi dispozitive Bluetooth.</string>
+</resources>

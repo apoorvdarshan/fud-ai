@@ -1,0 +1,33 @@
+<resources>
+    <string name="bluetooth_scale_title">蓝牙体重秤</string>
+    <string name="bluetooth_scale_summary">打开 Fud AI 后站上体重秤，体重会自动为你记录。</string>
+    <string name="bluetooth_scale_set_up">设置</string>
+    <string name="bluetooth_scale_enable">从我的体重秤记录体重</string>
+    <string name="bluetooth_scale_enable_footer">在 Fud AI 打开时有效。Fud AI 只接收体重秤的信号，绝不会更改体重秤的设置。</string>
+    <string name="bluetooth_scale_my_scale">我的体重秤</string>
+    <string name="bluetooth_scale_find">查找我的体重秤</string>
+    <string name="bluetooth_scale_searching">正在查找体重秤…</string>
+    <string name="bluetooth_scale_stop">停止查找</string>
+    <string name="bluetooth_scale_wake_hint">站上体重秤以唤醒它。</string>
+    <string name="bluetooth_scale_pick_hint">选择显示的体重与你的体重秤屏幕一致的那一个。</string>
+    <string name="bluetooth_scale_tap_to_use">轻点以使用此体重秤</string>
+    <string name="bluetooth_scale_ready">已就绪。请站上体重秤。</string>
+    <string name="bluetooth_scale_forget">忘记此体重秤</string>
+    <string name="bluetooth_scale_standard">标准蓝牙体重秤</string>
+    <string name="bluetooth_scale_supported">支持的体重秤</string>
+    <string name="bluetooth_scale_supported_footer">仅通过 Wi-Fi 工作或对读数加密的体重秤无法读取。只读取体重，不读取体脂。</string>
+    <string name="bluetooth_scale_not_listed">没有找到你的体重秤？</string>
+    <string name="bluetooth_scale_copy_details">拷贝查找详情</string>
+    <string name="bluetooth_scale_copied">已拷贝</string>
+    <string name="bluetooth_scale_details_footer">站在体重秤上进行查找，然后拷贝详情并发送给我们，以便我们添加支持。详情中包含你附近蓝牙设备的名称。</string>
+    <string name="bluetooth_scale_problem_off">蓝牙已关闭。请打开蓝牙以读取体重秤。</string>
+    <string name="bluetooth_scale_problem_unauthorized">Fud AI 需要蓝牙权限才能读取你的体重秤。</string>
+    <string name="bluetooth_scale_problem_unsupported">此设备无法使用蓝牙体重秤。</string>
+    <string name="bluetooth_scale_from_scale">从体重秤</string>
+    <string name="bluetooth_scale_logged">已从体重秤记录 %1$s</string>
+    <string name="bluetooth_scale_question">体重秤读数为 %1$s。要记录吗？</string>
+    <string name="bluetooth_scale_ignore">忽略</string>
+    <string name="bluetooth_scale_intro_path">要开启，请前往“%1$s”并选择你的体重秤。</string>
+    <string name="bluetooth_scale_problem_location_permission">此版本的 Android 需要位置权限才能查找蓝牙设备。Fud AI 不会使用你的位置。</string>
+    <string name="bluetooth_scale_problem_location_off">位置信息已关闭。此版本的 Android 需要打开位置信息才能查找蓝牙设备。</string>
+</resources>

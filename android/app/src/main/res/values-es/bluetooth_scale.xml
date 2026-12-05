@@ -1,0 +1,33 @@
+<resources>
+    <string name="bluetooth_scale_title">Báscula Bluetooth</string>
+    <string name="bluetooth_scale_summary">Súbete a tu báscula con Fud AI abierta y tu peso se registra por ti.</string>
+    <string name="bluetooth_scale_set_up">Configurar</string>
+    <string name="bluetooth_scale_enable">Registrar el peso desde mi báscula</string>
+    <string name="bluetooth_scale_enable_footer">Funciona mientras Fud AI está abierta. Fud AI solo escucha a tu báscula y nunca cambia sus ajustes.</string>
+    <string name="bluetooth_scale_my_scale">Mi báscula</string>
+    <string name="bluetooth_scale_find">Buscar mi báscula</string>
+    <string name="bluetooth_scale_searching">Buscando básculas…</string>
+    <string name="bluetooth_scale_stop">Detener búsqueda</string>
+    <string name="bluetooth_scale_wake_hint">Súbete a tu báscula para activarla.</string>
+    <string name="bluetooth_scale_pick_hint">Elige la que muestre el mismo peso que la pantalla de tu báscula.</string>
+    <string name="bluetooth_scale_tap_to_use">Toca para usar esta báscula</string>
+    <string name="bluetooth_scale_ready">Lista. Súbete a tu báscula.</string>
+    <string name="bluetooth_scale_forget">Olvidar esta báscula</string>
+    <string name="bluetooth_scale_standard">Báscula Bluetooth estándar</string>
+    <string name="bluetooth_scale_supported">Básculas compatibles</string>
+    <string name="bluetooth_scale_supported_footer">No se pueden leer las básculas que solo funcionan por Wi-Fi o que cifran sus mediciones. Solo se lee el peso, no la grasa corporal.</string>
+    <string name="bluetooth_scale_not_listed">¿No aparece tu báscula?</string>
+    <string name="bluetooth_scale_copy_details">Copiar detalles de la búsqueda</string>
+    <string name="bluetooth_scale_copied">Copiado</string>
+    <string name="bluetooth_scale_details_footer">Busca mientras estás sobre tu báscula, luego copia los detalles y envíanoslos para que podamos añadirla. Incluyen los nombres de los dispositivos Bluetooth cercanos.</string>
+    <string name="bluetooth_scale_problem_off">Bluetooth está desactivado. Actívalo para leer tu báscula.</string>
+    <string name="bluetooth_scale_problem_unauthorized">Fud AI necesita acceso a Bluetooth para leer tu báscula.</string>
+    <string name="bluetooth_scale_problem_unsupported">Las básculas Bluetooth no se pueden usar en este dispositivo.</string>
+    <string name="bluetooth_scale_from_scale">Desde la báscula</string>
+    <string name="bluetooth_scale_logged">Se registraron %1$s desde tu báscula</string>
+    <string name="bluetooth_scale_question">Tu báscula marcó %1$s. ¿Registrarlo?</string>
+    <string name="bluetooth_scale_ignore">Ignorar</string>
+    <string name="bluetooth_scale_intro_path">Para activarlo, ve a %1$s y elige tu báscula.</string>
+    <string name="bluetooth_scale_problem_location_permission">Esta versión de Android necesita el permiso de ubicación para encontrar dispositivos Bluetooth. Fud AI no usa tu ubicación.</string>
+    <string name="bluetooth_scale_problem_location_off">La ubicación está desactivada. Esta versión de Android la necesita activada para encontrar dispositivos Bluetooth.</string>
+</resources>

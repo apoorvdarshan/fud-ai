@@ -1,0 +1,33 @@
+<resources>
+    <string name="bluetooth_scale_title">Bluetooth-Waage</string>
+    <string name="bluetooth_scale_summary">Steig auf deine Waage, während Fud AI geöffnet ist, und dein Gewicht wird für dich erfasst.</string>
+    <string name="bluetooth_scale_set_up">Einrichten</string>
+    <string name="bluetooth_scale_enable">Gewicht von meiner Waage erfassen</string>
+    <string name="bluetooth_scale_enable_footer">Funktioniert, während Fud AI geöffnet ist. Fud AI hört deiner Waage nur zu und ändert nie ihre Einstellungen.</string>
+    <string name="bluetooth_scale_my_scale">Meine Waage</string>
+    <string name="bluetooth_scale_find">Meine Waage suchen</string>
+    <string name="bluetooth_scale_searching">Waagen werden gesucht …</string>
+    <string name="bluetooth_scale_stop">Suche beenden</string>
+    <string name="bluetooth_scale_wake_hint">Steig auf deine Waage, um sie aufzuwecken.</string>
+    <string name="bluetooth_scale_pick_hint">Wähle die Waage, die dasselbe Gewicht anzeigt wie das Display deiner Waage.</string>
+    <string name="bluetooth_scale_tap_to_use">Tippen, um diese Waage zu verwenden</string>
+    <string name="bluetooth_scale_ready">Bereit. Steig auf deine Waage.</string>
+    <string name="bluetooth_scale_forget">Diese Waage entfernen</string>
+    <string name="bluetooth_scale_standard">Standard-Bluetooth-Waage</string>
+    <string name="bluetooth_scale_supported">Unterstützte Waagen</string>
+    <string name="bluetooth_scale_supported_footer">Waagen, die nur über WLAN funktionieren oder ihre Messwerte verschlüsseln, können nicht ausgelesen werden. Es wird nur das Gewicht ausgelesen, nicht der Körperfettanteil.</string>
+    <string name="bluetooth_scale_not_listed">Waage nicht dabei?</string>
+    <string name="bluetooth_scale_copy_details">Suchdetails kopieren</string>
+    <string name="bluetooth_scale_copied">Kopiert</string>
+    <string name="bluetooth_scale_details_footer">Starte die Suche, während du auf deiner Waage stehst, kopiere dann die Details und sende sie uns, damit wir sie ergänzen können. Sie enthalten die Namen von Bluetooth-Geräten in deiner Nähe.</string>
+    <string name="bluetooth_scale_problem_off">Bluetooth ist aus. Schalte es ein, um deine Waage auszulesen.</string>
+    <string name="bluetooth_scale_problem_unauthorized">Fud AI benötigt Bluetooth-Zugriff, um deine Waage auszulesen.</string>
+    <string name="bluetooth_scale_problem_unsupported">Bluetooth-Waagen können auf diesem Gerät nicht verwendet werden.</string>
+    <string name="bluetooth_scale_from_scale">Von der Waage</string>
+    <string name="bluetooth_scale_logged">%1$s von deiner Waage erfasst</string>
+    <string name="bluetooth_scale_question">Deine Waage hat %1$s gemessen. Erfassen?</string>
+    <string name="bluetooth_scale_ignore">Ignorieren</string>
+    <string name="bluetooth_scale_intro_path">Zum Einschalten gehe zu %1$s und wähle deine Waage.</string>
+    <string name="bluetooth_scale_problem_location_permission">Diese Android-Version benötigt die Standortberechtigung, um Bluetooth-Geräte zu finden. Fud AI verwendet deinen Standort nicht.</string>
+    <string name="bluetooth_scale_problem_location_off">Der Standort ist aus. Diese Android-Version benötigt ihn eingeschaltet, um Bluetooth-Geräte zu finden.</string>
+</resources>

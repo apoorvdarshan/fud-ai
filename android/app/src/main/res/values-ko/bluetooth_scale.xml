@@ -1,0 +1,33 @@
+<resources>
+    <string name="bluetooth_scale_title">블루투스 체중계</string>
+    <string name="bluetooth_scale_summary">Fud AI를 연 상태로 체중계에 올라서면 체중이 자동으로 기록됩니다.</string>
+    <string name="bluetooth_scale_set_up">설정</string>
+    <string name="bluetooth_scale_enable">내 체중계에서 체중 기록</string>
+    <string name="bluetooth_scale_enable_footer">Fud AI가 열려 있는 동안 작동합니다. Fud AI는 체중계의 신호를 듣기만 하며 체중계 설정을 바꾸지 않습니다.</string>
+    <string name="bluetooth_scale_my_scale">내 체중계</string>
+    <string name="bluetooth_scale_find">내 체중계 찾기</string>
+    <string name="bluetooth_scale_searching">체중계 찾는 중…</string>
+    <string name="bluetooth_scale_stop">검색 중지</string>
+    <string name="bluetooth_scale_wake_hint">체중계에 올라서서 전원을 켜세요.</string>
+    <string name="bluetooth_scale_pick_hint">체중계 화면과 같은 체중을 표시하는 항목을 선택하세요.</string>
+    <string name="bluetooth_scale_tap_to_use">탭하여 이 체중계 사용</string>
+    <string name="bluetooth_scale_ready">준비 완료. 체중계에 올라서세요.</string>
+    <string name="bluetooth_scale_forget">이 체중계 지우기</string>
+    <string name="bluetooth_scale_standard">표준 블루투스 체중계</string>
+    <string name="bluetooth_scale_supported">지원되는 체중계</string>
+    <string name="bluetooth_scale_supported_footer">Wi-Fi로만 작동하거나 측정값을 암호화하는 체중계는 읽을 수 없습니다. 체중만 읽으며 체지방은 읽지 않습니다.</string>
+    <string name="bluetooth_scale_not_listed">체중계가 목록에 없나요?</string>
+    <string name="bluetooth_scale_copy_details">검색 세부 정보 복사</string>
+    <string name="bluetooth_scale_copied">복사됨</string>
+    <string name="bluetooth_scale_details_footer">체중계에 올라선 상태에서 검색한 뒤 세부 정보를 복사해 보내 주시면 추가할 수 있습니다. 세부 정보에는 주변 블루투스 기기의 이름이 포함됩니다.</string>
+    <string name="bluetooth_scale_problem_off">블루투스가 꺼져 있습니다. 체중계를 읽으려면 켜세요.</string>
+    <string name="bluetooth_scale_problem_unauthorized">체중계를 읽으려면 Fud AI에 블루투스 접근 권한이 필요합니다.</string>
+    <string name="bluetooth_scale_problem_unsupported">이 기기에서는 블루투스 체중계를 사용할 수 없습니다.</string>
+    <string name="bluetooth_scale_from_scale">체중계에서</string>
+    <string name="bluetooth_scale_logged">체중계에서 %1$s 기록됨</string>
+    <string name="bluetooth_scale_question">체중계가 %1$s을(를) 측정했습니다. 기록할까요?</string>
+    <string name="bluetooth_scale_ignore">무시</string>
+    <string name="bluetooth_scale_intro_path">켜려면 %1$s 메뉴에서 체중계를 선택하세요.</string>
+    <string name="bluetooth_scale_problem_location_permission">이 Android 버전에서는 블루투스 기기를 찾으려면 위치 권한이 필요합니다. Fud AI는 사용자의 위치를 사용하지 않습니다.</string>
+    <string name="bluetooth_scale_problem_location_off">위치가 꺼져 있습니다. 이 Android 버전에서는 블루투스 기기를 찾으려면 위치를 켜야 합니다.</string>
+</resources>

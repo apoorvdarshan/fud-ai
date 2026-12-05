@@ -1,0 +1,41 @@
+<resources>
+    <!-- Settings › Health &amp; Data › Bluetooth Scale. Shares its words with the iOS app's BluetoothScale.xcstrings. -->
+    <string name="bluetooth_scale_title">Bluetooth Scale</string>
+    <string name="bluetooth_scale_summary">Step on your scale while Fud AI is open and your weight is logged for you.</string>
+    <!-- Beside Bluetooth Scale in Settings when no scale has been chosen yet, and the button that goes there. -->
+    <string name="bluetooth_scale_set_up">Set Up</string>
+    <string name="bluetooth_scale_enable">Log Weight From My Scale</string>
+    <string name="bluetooth_scale_enable_footer">Works while Fud AI is open. Fud AI only listens to your scale and never changes its settings.</string>
+    <string name="bluetooth_scale_my_scale">My Scale</string>
+    <string name="bluetooth_scale_find">Find My Scale</string>
+    <string name="bluetooth_scale_searching">Looking for scales…</string>
+    <string name="bluetooth_scale_stop">Stop Searching</string>
+    <string name="bluetooth_scale_wake_hint">Step on your scale to wake it up.</string>
+    <string name="bluetooth_scale_pick_hint">Pick the one showing the same weight as your scale\'s display.</string>
+    <string name="bluetooth_scale_tap_to_use">Tap to use this scale</string>
+    <!-- Status under the chosen scale when Fud AI is listening for it. -->
+    <string name="bluetooth_scale_ready">Ready. Step on your scale.</string>
+    <string name="bluetooth_scale_forget">Forget This Scale</string>
+    <string name="bluetooth_scale_standard">Standard Bluetooth scale</string>
+    <string name="bluetooth_scale_supported">Supported Scales</string>
+    <string name="bluetooth_scale_supported_footer">Scales that work only over Wi-Fi, or that encrypt their readings, can\'t be read. Only weight is read, not body fat.</string>
+    <string name="bluetooth_scale_not_listed">Scale Not Listed?</string>
+    <string name="bluetooth_scale_copy_details">Copy Search Details</string>
+    <string name="bluetooth_scale_copied">Copied</string>
+    <string name="bluetooth_scale_details_footer">Search while standing on your scale, then copy the details and send them to us so we can add it. They include the names of Bluetooth devices near you.</string>
+    <string name="bluetooth_scale_problem_off">Bluetooth is off. Turn it on to read your scale.</string>
+    <string name="bluetooth_scale_problem_unauthorized">Fud AI needs Bluetooth access to read your scale.</string>
+    <string name="bluetooth_scale_problem_unsupported">Bluetooth scales can\'t be used on this device.</string>
+    <!-- Beside Log Weight in Progress, and the title of the weigh-in it opens. -->
+    <string name="bluetooth_scale_from_scale">From Scale</string>
+    <!-- Shown after a weigh-in is saved. %1$s is a weight with its unit, such as 72.4 kg. -->
+    <string name="bluetooth_scale_logged">Logged %1$s from your scale</string>
+    <!-- Asked when a scale reading is far from the last logged weight. %1$s is a weight with its unit, such as 58.2 kg. -->
+    <string name="bluetooth_scale_question">Your scale read %1$s. Log it?</string>
+    <string name="bluetooth_scale_ignore">Ignore</string>
+    <!-- The one-time introduction. %1$s is the way there: Settings › Health &amp; Data › Bluetooth Scale. -->
+    <string name="bluetooth_scale_intro_path">To turn it on, go to %1$s and choose your scale.</string>
+    <!-- Android 11 and older only: a Bluetooth search needs Location there. -->
+    <string name="bluetooth_scale_problem_location_permission">This version of Android needs the Location permission to find Bluetooth devices. Fud AI doesn\'t use your location.</string>
+    <string name="bluetooth_scale_problem_location_off">Location is off. This version of Android needs it on to find Bluetooth devices.</string>
+</resources>

@@ -1,0 +1,33 @@
+<resources>
+    <string name="bluetooth_scale_title">ميزان بلوتوث</string>
+    <string name="bluetooth_scale_summary">قف على ميزانك وتطبيق Fud AI مفتوح، وسيُسجَّل وزنك تلقائيًا.</string>
+    <string name="bluetooth_scale_set_up">إعداد</string>
+    <string name="bluetooth_scale_enable">تسجيل الوزن من ميزاني</string>
+    <string name="bluetooth_scale_enable_footer">يعمل ما دام Fud AI مفتوحًا. يكتفي Fud AI بالاستماع إلى ميزانك ولا يغيّر إعداداته أبدًا.</string>
+    <string name="bluetooth_scale_my_scale">ميزاني</string>
+    <string name="bluetooth_scale_find">البحث عن ميزاني</string>
+    <string name="bluetooth_scale_searching">جارٍ البحث عن موازين…</string>
+    <string name="bluetooth_scale_stop">إيقاف البحث</string>
+    <string name="bluetooth_scale_wake_hint">قف على ميزانك لتشغيله.</string>
+    <string name="bluetooth_scale_pick_hint">اختر الميزان الذي يعرض الوزن نفسه الظاهر على شاشة ميزانك.</string>
+    <string name="bluetooth_scale_tap_to_use">اضغط لاستخدام هذا الميزان</string>
+    <string name="bluetooth_scale_ready">جاهز. قف على ميزانك.</string>
+    <string name="bluetooth_scale_forget">نسيان هذا الميزان</string>
+    <string name="bluetooth_scale_standard">ميزان بلوتوث قياسي</string>
+    <string name="bluetooth_scale_supported">الموازين المدعومة</string>
+    <string name="bluetooth_scale_supported_footer">لا يمكن قراءة الموازين التي تعمل عبر Wi-Fi فقط أو التي تشفّر قراءاتها. يُقرأ الوزن فقط، دون دهون الجسم.</string>
+    <string name="bluetooth_scale_not_listed">ميزانك غير موجود في القائمة؟</string>
+    <string name="bluetooth_scale_copy_details">نسخ تفاصيل البحث</string>
+    <string name="bluetooth_scale_copied">تم النسخ</string>
+    <string name="bluetooth_scale_details_footer">ابحث وأنت واقف على ميزانك، ثم انسخ التفاصيل وأرسلها إلينا لنضيفه. تتضمن التفاصيل أسماء أجهزة البلوتوث القريبة منك.</string>
+    <string name="bluetooth_scale_problem_off">البلوتوث متوقف. شغّله لقراءة ميزانك.</string>
+    <string name="bluetooth_scale_problem_unauthorized">يحتاج Fud AI إلى إذن البلوتوث لقراءة ميزانك.</string>
+    <string name="bluetooth_scale_problem_unsupported">لا يمكن استخدام موازين البلوتوث على هذا الجهاز.</string>
+    <string name="bluetooth_scale_from_scale">من الميزان</string>
+    <string name="bluetooth_scale_logged">تم تسجيل %1$s من ميزانك</string>
+    <string name="bluetooth_scale_question">أظهر ميزانك %1$s. هل تريد تسجيله؟</string>
+    <string name="bluetooth_scale_ignore">تجاهل</string>
+    <string name="bluetooth_scale_intro_path">لتشغيله، انتقل إلى %1$s واختر ميزانك.</string>
+    <string name="bluetooth_scale_problem_location_permission">يحتاج هذا الإصدار من Android إلى إذن الموقع للعثور على أجهزة البلوتوث. لا يستخدم Fud AI موقعك.</string>
+    <string name="bluetooth_scale_problem_location_off">خدمة الموقع متوقفة. يحتاج هذا الإصدار من Android إلى تشغيلها للعثور على أجهزة البلوتوث.</string>
+</resources>

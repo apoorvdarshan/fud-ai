@@ -455,10 +455,13 @@ struct BluetoothScaleWeighInSheet: View {
                 .foregroundStyle(manager.liveWeightKg == nil ? Color.secondary.opacity(0.45) : Color.primary)
                 .contentTransition(.numericText())
                 .accessibilityIdentifier("bluetoothScale.weighIn.weight")
-            Text(manager.hearsScale ? "Ready. Step on your scale." : "Step on your scale to wake it up.", tableName: table)
-                .font(.system(.subheadline, design: .rounded))
-                .foregroundStyle(Color.secondary)
-                .multilineTextAlignment(.center)
+            // With a weight on the display there is nothing left to ask for.
+            if manager.liveWeightKg == nil {
+                Text(manager.hearsScale ? "Ready. Step on your scale." : "Step on your scale to wake it up.", tableName: table)
+                    .font(.system(.subheadline, design: .rounded))
+                    .foregroundStyle(Color.secondary)
+                    .multilineTextAlignment(.center)
+            }
         }
 
         if let notice = manager.notice {

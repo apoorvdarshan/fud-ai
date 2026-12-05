@@ -766,6 +766,8 @@
     <string name="settings_maintenance_surplus_format_kj">Surplus: %1$,d kJ/giorno</string>
     <string name="settings_maintenance_close">L’obiettivo è vicino al mantenimento</string>
     <string name="settings_estimated_maintenance_info">Il mantenimento stimato sono le calorie che bruceresti in una giornata tipo: il tuo BMR dal profilo moltiplicato per il tuo livello di attività. Mangiare meno crea un deficit per perdere peso; mangiare di più crea un surplus per aumentarlo. Il deficit o surplus mostrato è il tuo obiettivo calorico meno questa stima. È una stima basata su una formula, quindi il tuo consumo reale può essere diverso, e il ricalcolo degli obiettivi può impostare il tuo obiettivo in base al cibo registrato, all’andamento del peso o al consumo energetico misurato. Questo non è un consiglio medico.</string>
+    <string name="settings_maintenance_learned_format">Dai tuoi registri di cibo e peso, ±%1$s</string>
+    <string name="settings_estimated_maintenance_learned_info">È ciò che i tuoi registri dicono che bruci in un giorno tipico: il tuo apporto medio degli ultimi %1$d giorni, meno quanto è spiegato dalla variazione di peso negli stessi giorni, pesato con la formula del tuo profilo (%2$s). Diventa più preciso continuando a registrare cibo e peso.</string>
     <string name="settings_macro_pinned_format">%1$dg</string>
     <string name="settings_macro_auto_format">%1$dg · auto</string>
     <string name="settings_macro_pinned_a11y">Fissato</string>

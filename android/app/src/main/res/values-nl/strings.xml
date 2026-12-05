@@ -765,6 +765,8 @@
     <string name="settings_maintenance_surplus_format_kj">Overschot: %1$,d kJ/dag</string>
     <string name="settings_maintenance_close">Doel ligt dicht bij onderhoud</string>
     <string name="settings_estimated_maintenance_info">Geschatte onderhoudsbehoefte is het aantal calorieën dat je op een gemiddelde dag verbrandt: je BMR uit je profiel vermenigvuldigd met je activiteitsniveau. Eet je minder, dan heb je een tekort om af te vallen; eet je meer, dan heb je een overschot om aan te komen. Het getoonde tekort of overschot is je caloriedoel min deze schatting. Het is een schatting op basis van een formule, dus je werkelijke verbruik kan afwijken, en het herberekenen van doelen kan je doel in plaats daarvan baseren op je gelogde voeding, gewichtstrend of gemeten energieverbruik. Dit is geen medisch advies.</string>
+    <string name="settings_maintenance_learned_format">Uit je eet- en gewichtslogboek, ±%1$s</string>
+    <string name="settings_estimated_maintenance_learned_info">Dit verbrand je volgens je eigen logboek op een gewone dag: je gemiddelde inname van de laatste %1$d dagen, min wat je gewichtsverandering in diezelfde dagen verklaart, afgewogen tegen de formule uit je profiel (%2$s). Het wordt nauwkeuriger naarmate je eten en gewicht blijft bijhouden.</string>
     <string name="settings_macro_pinned_format">%1$dg</string>
     <string name="settings_macro_auto_format">%1$dg · auto</string>
     <string name="settings_macro_pinned_a11y">Vastgezet</string>

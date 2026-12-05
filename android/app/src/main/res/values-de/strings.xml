@@ -776,6 +776,8 @@
     <string name="settings_maintenance_surplus_format_kj">Überschuss: %1$,d kJ/Tag</string>
     <string name="settings_maintenance_close">Ziel liegt nahe am Erhaltungsbedarf</string>
     <string name="settings_estimated_maintenance_info">Der geschätzte Erhaltungsbedarf ist die Kalorienmenge, die du an einem typischen Tag verbrennst: dein Grundumsatz (BMR) aus deinem Profil multipliziert mit deinem Aktivitätslevel. Isst du weniger, entsteht ein Defizit zum Abnehmen; isst du mehr, ein Überschuss zum Zunehmen. Das angezeigte Defizit bzw. der Überschuss ist dein Kalorienziel minus diese Schätzung. Es ist eine Formelschätzung, dein tatsächlicher Verbrauch kann abweichen, und die Zielberechnung kann dein Ziel stattdessen aus deinen erfassten Mahlzeiten, deinem Gewichtstrend oder deinem gemessenen Energieverbrauch festlegen. Dies ist keine medizinische Beratung.</string>
+    <string name="settings_maintenance_learned_format">Aus deinen Essens- und Gewichtseinträgen, ±%1$s</string>
+    <string name="settings_estimated_maintenance_learned_info">Das verbrennst du laut deinen eigenen Einträgen an einem typischen Tag: deine durchschnittliche Aufnahme der letzten %1$d Tage, abzüglich dessen, was deine Gewichtsveränderung in denselben Tagen erklärt, abgewogen gegen die Formel aus deinem Profil (%2$s). Es wird genauer, je länger du Essen und Gewicht einträgst.</string>
     <string name="settings_macro_pinned_format">%1$dg</string>
     <string name="settings_macro_auto_format">%1$dg · auto</string>
     <string name="settings_macro_pinned_a11y">Angeheftet</string>

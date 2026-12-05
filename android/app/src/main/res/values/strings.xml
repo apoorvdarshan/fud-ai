@@ -886,6 +886,8 @@
     <string name="settings_maintenance_surplus_format_kj">Surplus: %1$,d kJ/day</string>
     <string name="settings_maintenance_close">Target is close to maintenance</string>
     <string name="settings_estimated_maintenance_info">Estimated maintenance is the calories you would burn on a typical day: your BMR from your profile multiplied by your activity level. Eating below it is a deficit for losing weight; eating above it is a surplus for gaining. The deficit or surplus shown is your calorie target minus this estimate. It is a formula estimate, so your real burn can differ, and goal recalculation may set your target from your logged food, weight trend or measured energy burn instead. This is not medical advice.</string>
+    <string name="settings_maintenance_learned_format">From your food and weight logs, ±%1$s</string>
+    <string name="settings_estimated_maintenance_learned_info">This is what your own logs say you burn on a typical day: your average intake over the last %1$d days, less what your weight change over the same days accounts for, weighed against the formula from your profile (%2$s). It sharpens as you keep logging food and weight.</string>
     <string name="settings_macro_pinned_format">%1$dg</string>
     <string name="settings_macro_auto_format">%1$dg · auto</string>
     <string name="settings_macro_pinned_a11y">Pinned</string>

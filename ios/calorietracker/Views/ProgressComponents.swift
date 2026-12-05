@@ -1474,6 +1474,7 @@ struct BodyFatChartSection: View {
     let currentBodyFatFraction: Double?
     let onLogBodyFat: () -> Void
     @State private var inspectedPoint: TrendPoint?
+    @State private var showsBluetoothScale = false
 
     private func displayPercent(_ fraction: Double) -> Double {
         fraction * 100
@@ -1481,15 +1482,22 @@ struct BodyFatChartSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            HStack {
+            HStack(spacing: 12) {
                 Text("Body Fat")
                     .font(.system(.headline, design: .rounded, weight: .semibold))
-                Spacer()
+                    .layoutPriority(2)
+                Spacer(minLength: 0)
+                // The same weigh-in as on the weight card: it logs both.
+                BluetoothScaleLogButton { showsBluetoothScale = true }
                 Button(action: onLogBodyFat) {
                     Label("Log Body Fat", systemImage: "plus.circle.fill")
                         .font(.system(.subheadline, design: .rounded, weight: .medium))
                         .foregroundStyle(AppColors.calorie)
                 }
+                .layoutPriority(1)
+            }
+            .sheet(isPresented: $showsBluetoothScale) {
+                BluetoothScaleWeighInSheet()
             }
 
             if entries.isEmpty {

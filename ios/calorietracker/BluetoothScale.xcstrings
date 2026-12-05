@@ -337,6 +337,118 @@
         }
       }
     },
+    "Body fat is estimated from what the scale measures, where it sends that, and can differ from the scale's own app.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُقدَّر نسبة الدهون مما يقيسه الميزان إن كان يرسله، وقد تختلف عن تطبيق الميزان نفسه."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bədən yağı tərəzinin ölçdüyü dəyərə əsasən (tərəzi onu göndərirsə) təxmin edilir və tərəzinin öz tətbiqindən fərqlənə bilər."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tělesný tuk se odhaduje z toho, co váha měří, pokud to odesílá, a může se lišit od vlastní aplikace váhy."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Körperfettanteil wird aus dem geschätzt, was die Waage misst, sofern sie es sendet, und kann von der App der Waage abweichen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La grasa corporal se estima a partir de lo que mide la báscula, cuando lo envía, y puede diferir de la app de la báscula."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La masse grasse est estimée à partir de ce que mesure la balance, lorsqu’elle l’envoie, et peut différer de l’app de la balance."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बॉडी फैट का अनुमान स्केल के माप से लगाया जाता है, जब स्केल उसे भेजता है, और यह स्केल के अपने ऐप से अलग हो सकता है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il grasso corporeo è stimato da ciò che la bilancia misura, quando lo invia, e può differire dall’app della bilancia."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "体脂肪率は、体重計が測定値を送信する場合にその値から推定され、体重計のアプリとは異なることがあります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "체지방은 체중계가 측정값을 보내는 경우 그 값으로 추정하며, 체중계 자체 앱과 다를 수 있습니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lichaamsvet wordt geschat op basis van wat de weegschaal meet, als die dat verstuurt, en kan afwijken van de app van de weegschaal."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tkanka tłuszczowa jest szacowana na podstawie pomiaru wagi, jeśli waga go wysyła, i może różnić się od wyniku w aplikacji wagi."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A gordura corporal é estimada a partir do que a balança mede, quando ela envia isso, e pode ser diferente do app da balança."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grăsimea corporală este estimată din ceea ce măsoară cântarul, atunci când trimite acea valoare, și poate diferi de aplicația cântarului."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Процент жира оценивается по измерению весов, если они его передают, и может отличаться от приложения весов."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vücut yağı, tartı gönderdiğinde tartının ölçtüğü değerden tahmin edilir ve tartının kendi uygulamasından farklı olabilir."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відсоток жиру оцінюється за вимірюванням ваг, якщо вони його передають, і може відрізнятися від застосунку ваг."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "体脂率根据体重秤发送的测量值估算，可能与体重秤自带 App 的结果不同。"
+          }
+        }
+      }
+    },
     "Copied": {
       "localizations": {
         "ar": {
@@ -1233,6 +1345,119 @@
         }
       }
     },
+    "Logged %1$@ and %2$@ body fat from your scale": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم تسجيل %1$@ و%2$@ دهون الجسم من ميزانك"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tərəzinizdən %1$@ və %2$@ bədən yağı qeyd edildi"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Z váhy zapsáno %1$@ a %2$@ tělesného tuku"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ und %2$@ Körperfett von deiner Waage erfasst"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se registraron %1$@ y %2$@ de grasa corporal desde tu báscula"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ et %2$@ de masse grasse enregistrés depuis votre balance"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके स्केल से %1$@ और %2$@ बॉडी फैट दर्ज किया गया"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registrati %1$@ e %2$@ di grasso corporeo dalla bilancia"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "体重計から%1$@と体脂肪率%2$@を記録しました"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "체중계에서 %1$@ 및 체지방 %2$@을(를) 기록했습니다"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ en %2$@ lichaamsvet van je weegschaal geregistreerd"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisano %1$@ i %2$@ tkanki tłuszczowej z wagi"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ e %2$@ de gordura corporal registrados da sua balança"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "S-au înregistrat %1$@ și %2$@ grăsime corporală de pe cântar"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Записано с весов: %1$@ и %2$@ жира"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tartından %1$@ ve %2$@ vücut yağı kaydedildi"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Записано з ваг: %1$@ і %2$@ жиру"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已从体重秤记录 %1$@ 和 %2$@ 体脂"
+          }
+        }
+      },
+      "comment": "Shown after a weigh-in that also gave body fat. %1$@ is a weight with its unit, %2$@ a percentage such as 19.7%."
+    },
     "Logged %@ from your scale": {
       "comment": "Shown after a weigh-in is saved. %@ is a weight with its unit, such as 72.4 kg.",
       "localizations": {
@@ -1907,114 +2132,114 @@
         }
       }
     },
-    "Scales that work only over Wi-Fi, or that encrypt their readings, can't be read. Only weight is read, not body fat.": {
+    "Scales that work only over Wi-Fi, or that encrypt their readings, can't be read.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "لا يمكن قراءة الموازين التي تعمل عبر Wi-Fi فقط أو التي تشفّر قراءاتها. يُقرأ الوزن فقط، دون دهون الجسم."
+            "value": "لا يمكن قراءة الموازين التي تعمل عبر Wi-Fi فقط أو التي تشفّر قراءاتها."
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yalnız Wi-Fi ilə işləyən və ya ölçmələrini şifrələyən tərəziləri oxumaq olmur. Yalnız çəki oxunur, bədən yağı oxunmur."
+            "value": "Yalnız Wi-Fi ilə işləyən və ya ölçmələrini şifrələyən tərəziləri oxumaq olmur."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Váhy, které fungují jen přes Wi-Fi nebo svá měření šifrují, nelze přečíst. Čte se pouze hmotnost, ne tělesný tuk."
+            "value": "Váhy, které fungují jen přes Wi-Fi nebo svá měření šifrují, nelze přečíst."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Waagen, die nur über WLAN funktionieren oder ihre Messwerte verschlüsseln, können nicht ausgelesen werden. Es wird nur das Gewicht ausgelesen, nicht der Körperfettanteil."
+            "value": "Waagen, die nur über WLAN funktionieren oder ihre Messwerte verschlüsseln, können nicht ausgelesen werden."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pueden leer las básculas que solo funcionan por Wi-Fi o que cifran sus mediciones. Solo se lee el peso, no la grasa corporal."
+            "value": "No se pueden leer las básculas que solo funcionan por Wi-Fi o que cifran sus mediciones."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les balances qui fonctionnent uniquement en Wi-Fi ou qui chiffrent leurs mesures ne peuvent pas être lues. Seul le poids est lu, pas la masse grasse."
+            "value": "Les balances qui fonctionnent uniquement en Wi-Fi ou qui chiffrent leurs mesures ne peuvent pas être lues."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "जो स्केल केवल Wi-Fi पर चलते हैं या अपनी रीडिंग एन्क्रिप्ट करते हैं, उन्हें पढ़ा नहीं जा सकता। केवल वज़न पढ़ा जाता है, बॉडी फ़ैट नहीं।"
+            "value": "जो स्केल केवल Wi-Fi पर चलते हैं या अपनी रीडिंग एन्क्रिप्ट करते हैं, उन्हें पढ़ा नहीं जा सकता।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le bilance che funzionano solo via Wi-Fi o che cifrano le misurazioni non possono essere lette. Viene letto solo il peso, non il grasso corporeo."
+            "value": "Le bilance che funzionano solo via Wi-Fi o che cifrano le misurazioni non possono essere lette."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wi-Fiでのみ動作する体重計や、測定値を暗号化する体重計は読み取れません。読み取るのは体重のみで、体脂肪は読み取りません。"
+            "value": "Wi-Fiでのみ動作する体重計や、測定値を暗号化する体重計は読み取れません。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wi-Fi로만 작동하거나 측정값을 암호화하는 체중계는 읽을 수 없습니다. 체중만 읽으며 체지방은 읽지 않습니다."
+            "value": "Wi-Fi로만 작동하거나 측정값을 암호화하는 체중계는 읽을 수 없습니다."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Weegschalen die alleen via wifi werken of hun metingen versleutelen, kunnen niet worden uitgelezen. Alleen het gewicht wordt uitgelezen, niet het lichaamsvet."
+            "value": "Weegschalen die alleen via wifi werken of hun metingen versleutelen, kunnen niet worden uitgelezen."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nie można odczytać wag, które działają tylko przez Wi-Fi lub szyfrują pomiary. Odczytywana jest tylko waga, bez tkanki tłuszczowej."
+            "value": "Nie można odczytać wag, które działają tylko przez Wi-Fi lub szyfrują pomiary."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Balanças que funcionam apenas por Wi-Fi ou que criptografam as leituras não podem ser lidas. Apenas o peso é lido, não a gordura corporal."
+            "value": "Balanças que funcionam apenas por Wi-Fi ou que criptografam as leituras não podem ser lidas."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cântarele care funcționează doar prin Wi-Fi sau care își criptează măsurătorile nu pot fi citite. Se citește doar greutatea, nu și grăsimea corporală."
+            "value": "Cântarele care funcționează doar prin Wi-Fi sau care își criptează măsurătorile nu pot fi citite."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Весы, которые работают только через Wi-Fi или шифруют показания, считать нельзя. Считывается только вес, без процента жира."
+            "value": "Весы, которые работают только через Wi-Fi или шифруют показания, считать нельзя."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yalnızca Wi-Fi ile çalışan veya ölçümlerini şifreleyen tartılar okunamaz. Yalnızca kilo okunur, vücut yağı okunmaz."
+            "value": "Yalnızca Wi-Fi ile çalışan veya ölçümlerini şifreleyen tartılar okunamaz."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ваги, які працюють лише через Wi-Fi або шифрують покази, зчитати неможливо. Зчитується лише вага, без відсотка жиру."
+            "value": "Ваги, які працюють лише через Wi-Fi або шифрують покази, зчитати неможливо."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "仅通过 Wi-Fi 工作或对读数加密的体重秤无法读取。只读取体重，不读取体脂。"
+            "value": "仅通过 Wi-Fi 工作或对读数加密的体重秤无法读取。"
           }
         }
       }

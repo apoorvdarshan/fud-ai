@@ -215,4 +215,55 @@ struct ScaleWeighInTests {
         #expect(ScaleLogDecision.allowedChange(lastKg: 70, daysSince: 5_000) == 15)
         #expect(abs(ScaleLogDecision.allowedChange(lastKg: 70, daysSince: -3) - 3) < 0.0001, "a future-dated entry gives no extra room")
     }
+
+    // MARK: - Body fat from the scale's measurement
+
+    @Test func theUsersOwnScaleSendsItsBodyMeasurementAfterTheWeight() {
+        // What the Fitdays "AAA044" broadcast once 69.26 kg had locked.
+        let measured = ScaleAdvertisement(
+            localName: "AAA044",
+            manufacturerData: Data([0xAC, 0xA0, 0x33, 0x25, 0x2B, 0x5D, 0x85, 0xA0, 0xA2, 0xB0, 0xA0, 0xA2, 0x06, 0xBA]),
+            serviceData: [:], serviceUUIDs: ["FFB0"]
+        )
+        #expect(ScaleDecoder.impedance(advertisement: measured) == 528)
+        #expect(ScaleDecoder.decode(advertisement: measured) == nil, "it carries no weight")
+        // The weight frames carry no body measurement.
+        let weighing = ScaleAdvertisement(
+            localName: "AAA044",
+            manufacturerData: Data([0xAC, 0xA0, 0x33, 0x25, 0x2B, 0x5D, 0x85, 0xA0, 0x20, 0x2D, 0xAE, 0x2C, 0x0D, 0xB4]),
+            serviceData: [:], serviceUUIDs: ["FFB0"]
+        )
+        #expect(ScaleDecoder.decode(advertisement: weighing)?.weightKg == 69.26)
+        #expect(ScaleDecoder.impedance(advertisement: weighing) == nil)
+        // Nothing measured (socks), or a broken checksum, is no measurement.
+        var none = [UInt8]([0xAC, 0xA0, 0x33, 0x25, 0x2B, 0x5D, 0x85, 0xA0, 0xA0, 0xA0, 0xA0, 0xA0, 0x06, 0xA6])
+        #expect(ScaleDecoder.impedance(advertisement: ScaleAdvertisement(manufacturerData: Data(none))) == nil)
+        none = [0xAC, 0xA0, 0x33, 0x25, 0x2B, 0x5D, 0x85, 0xA0, 0xA2, 0xB0, 0xA0, 0xA2, 0x06, 0xBB]
+        #expect(ScaleDecoder.impedance(advertisement: ScaleAdvertisement(manufacturerData: Data(none))) == nil)
+    }
+
+    @Test func bodyFatIsWorkedOutFromHeightWeightAndResistance() throws {
+        let man = try #require(ScaleBodyFat.fraction(heightCm: 175, weightKg: 69.26, ohms: 528, male: true))
+        #expect(abs(man - 0.197) < 0.002)
+        let woman = try #require(ScaleBodyFat.fraction(heightCm: 165, weightKg: 60, ohms: 600, male: false))
+        #expect(abs(woman - 0.267) < 0.002)
+        let unsaid = try #require(ScaleBodyFat.fraction(heightCm: 175, weightKg: 69.26, ohms: 528, male: nil))
+        let asWoman = try #require(ScaleBodyFat.fraction(heightCm: 175, weightKg: 69.26, ohms: 528, male: false))
+        #expect(unsaid > man && unsaid < asWoman, "between the two equations")
+        // More resistance at the same size means less lean mass.
+        let higher = try #require(ScaleBodyFat.fraction(heightCm: 175, weightKg: 69.26, ohms: 650, male: true))
+        #expect(higher > man)
+        // Inputs that give a figure nobody has give none.
+        #expect(ScaleBodyFat.fraction(heightCm: 175, weightKg: 69.26, ohms: 0, male: true) == nil)
+        #expect(ScaleBodyFat.fraction(heightCm: 0, weightKg: 69.26, ohms: 528, male: true) == nil)
+        #expect(ScaleBodyFat.fraction(heightCm: 230, weightKg: 45, ohms: 250, male: true) == nil)
+    }
+
+    @Test func aBodyFatEntrySavedBeforeSourcesExistedStillDecodes() throws {
+        let json = #"[{"id":"\#(UUID().uuidString)","date":786600000,"bodyFatFraction":0.209}]"#
+        let old = try JSONDecoder().decode([BodyFatEntry].self, from: Data(json.utf8))
+        #expect(old.first?.source == nil)
+        let entry = BodyFatEntry(bodyFatFraction: 0.197, source: WeightEntry.bluetoothScaleSource)
+        #expect(try JSONDecoder().decode(BodyFatEntry.self, from: JSONEncoder().encode(entry)).source == WeightEntry.bluetoothScaleSource)
+    }
 }

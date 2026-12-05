@@ -10,11 +10,17 @@ struct BodyFatEntry: Identifiable, Codable {
     let date: Date
     /// Stored as a fraction (0.0–1.0), same convention as `UserProfile.bodyFatPercentage`.
     var bodyFatFraction: Double
+    /// Where the reading came from, for the one case that matters afterwards: one
+    /// worked out from a Bluetooth scale's measurement carries
+    /// `WeightEntry.bluetoothScaleSource`, because the scale's own app usually
+    /// writes its own figure for the same weigh-in to Apple Health. Nil otherwise.
+    var source: String? = nil
 
-    init(id: UUID = UUID(), date: Date = .now, bodyFatFraction: Double) {
+    init(id: UUID = UUID(), date: Date = .now, bodyFatFraction: Double, source: String? = nil) {
         self.id = id
         self.date = date
         self.bodyFatFraction = bodyFatFraction
+        self.source = source
     }
 
     /// Convenience for views that prefer 0–100 scale (e.g. "23%").

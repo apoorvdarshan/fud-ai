@@ -285,6 +285,24 @@ nonisolated enum ScaleDecoder {
         }
     }
 
+    /// The body measurement a Fitdays / iComon "AAA" board broadcasts once the weight
+    /// has locked: the resistance between the feet, in ohms. It is the second kind of
+    /// frame (A6), with the resistance in its first two bytes. Nil for anything else,
+    /// and for a value no body has (the scale sends zero when it could not measure,
+    /// through socks for instance).
+    static func impedance(advertisement adv: ScaleAdvertisement) -> Double? {
+        guard let mfg = adv.manufacturerData.map({ [UInt8]($0) }), mfg.count >= 14 else { return nil }
+        let key = mfg[1]
+        let payload = mfg[8..<14].map { $0 ^ key }
+        guard payload[4] == 0xA6,
+              payload[0..<5].reduce(0, { $0 + Int($1) }) & 0x1F == Int(payload[5]) & 0x1F else { return nil }
+        let ohms = Double(Int(payload[0]) << 8 | Int(payload[1]))
+        return plausibleOhms.contains(ohms) ? ohms : nil
+    }
+
+    /// Foot-to-foot resistance of a person. Outside this the scale did not get a reading.
+    static let plausibleOhms: ClosedRange<Double> = 200...1500
+
     /// Scale Up ("da"): flag D0 while measuring, E0 once stable, weight big-endian in 0.01 kg.
     private static func scaleUp(_ mfg: [UInt8], name: String) -> Reading? {
         // The flag byte doubles as the low byte of a company identifier, so other

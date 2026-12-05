@@ -299,7 +299,7 @@ struct calorietrackerApp: App {
     /// the app there in the middle of a search.
     private func listenToScale(inFront: Bool, onboarded: Bool) {
         if onboarded {
-            bluetoothScaleManager.attach(weightStore: weightStore)
+            bluetoothScaleManager.attach(weightStore: weightStore, bodyFatStore: bodyFatStore)
         }
         bluetoothScaleManager.setSceneActive(inFront && onboarded)
     }
@@ -395,7 +395,11 @@ struct calorietrackerApp: App {
                 } else {
                     let calendar = Calendar.current
                     let alreadyLogged = bodyFatStore.entries.contains {
-                        calendar.isDate($0.date, inSameDayAs: date) && abs($0.bodyFatFraction - bf) < 0.001
+                        (calendar.isDate($0.date, inSameDayAs: date) && abs($0.bodyFatFraction - bf) < 0.001)
+                            // The scale app's own figure for a weigh-in Fud AI read from the
+                            // scale itself: the same weigh-in, whatever the two formulas say.
+                            || ($0.source == WeightEntry.bluetoothScaleSource
+                                && abs($0.date.timeIntervalSince(date)) <= ScaleBodyFat.echoWindow)
                     }
                     shouldAdd = !alreadyLogged
                 }

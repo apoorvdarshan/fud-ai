@@ -288,7 +288,10 @@ struct BluetoothScaleSettingsView: View {
         } header: {
             Text("Supported Scales", tableName: table)
         } footer: {
-            Text("Scales that work only over Wi-Fi, or that encrypt their readings, can't be read. Only weight is read, not body fat.", tableName: table)
+            VStack(alignment: .leading, spacing: 6) {
+                Text("Scales that work only over Wi-Fi, or that encrypt their readings, can't be read.", tableName: table)
+                Text("Body fat is estimated from what the scale measures, where it sends that, and can differ from the scale's own app.", tableName: table)
+            }
         }
         .listRowBackground(AppColors.appCard)
     }
@@ -576,9 +579,13 @@ struct ScaleNoticeCard: View {
 
     private static let table = BluetoothScaleText.table
 
-    static func message(for notice: BluetoothScaleManager.Notice) -> String {
+    static func message(for notice: BluetoothScaleManager.Notice, bodyFat: Double? = nil) -> String {
         switch notice {
         case .logged(_, let weightKg):
+            if let bodyFat {
+                let percent = (bodyFat * 100).formatted(.number.precision(.fractionLength(1))) + "%"
+                return String(localized: "Logged \(BluetoothScaleText.weight(kilograms: weightKg)) and \(percent) body fat from your scale", table: table)
+            }
             return String(localized: "Logged \(BluetoothScaleText.weight(kilograms: weightKg)) from your scale", table: table)
         case .needsConfirmation(let weightKg):
             return String(localized: "Your scale read \(BluetoothScaleText.weight(kilograms: weightKg)). Log it?", table: table)
@@ -592,9 +599,9 @@ struct ScaleNoticeCard: View {
                 Image(systemName: "checkmark.circle.fill")
                     .foregroundStyle(AppColors.calorie)
                     .accessibilityHidden(true)
-                Text(verbatim: Self.message(for: notice))
+                Text(verbatim: Self.message(for: notice, bodyFat: manager.loggedBodyFat))
                     .font(.system(.subheadline, design: .rounded, weight: .semibold))
-                    .lineLimit(2)
+                    .lineLimit(3)
                 Spacer(minLength: 0)
                 capsuleButton(Text("Undo"), identifier: "bluetoothScale.notice.undo") {
                     manager.undoLoggedReading()

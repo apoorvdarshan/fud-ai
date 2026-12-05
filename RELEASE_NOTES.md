@@ -5,6 +5,14 @@ with early Android summaries reconstructed from the corresponding changes.
 They describe those versions, not necessarily the current product. Tags with the
 same marketing version can share a feature summary while identifying different builds.
 
+## android-v9.1.0
+
+Bluetooth scales: step on your smart scale with Fud AI open and your weight is logged for you, with body fat where your scale measures it. Turn it on in Settings → Health & Data. Estimated Maintenance now learns from your own food and weight logs, and goal recalculation starts from it. Progress adds a running total of your calorie deficit. Also fixes food analysis ending as truncated on newer Gemini models. The What If suggestion now scrolls when it is long.
+
+## ios-v9.1.0
+
+Bluetooth scales: step on your smart scale with Fud AI open and your weight is logged for you, with body fat where your scale measures it. Turn it on in Settings → Health & Data. Estimated Maintenance now learns from your own food and weight logs, and goal recalculation starts from it. Progress adds a running total of your calorie deficit. Also fixes food analysis ending as truncated on newer Gemini models.
+
 ## android-v9.0.3
 
 Camera and Voice shortcuts are now beside + on Home. Choose your own actions or hide either button in Settings → + Menu. Unfinished food descriptions, photos, and photo notes are saved when you back out. The workout library now supports Simplified Chinese exercise names and search.

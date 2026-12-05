@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.backup
 
+import com.apoorvdarshan.calorietracker.data.BLUETOOTH_SCALE_PAIRED_KEY
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
@@ -45,6 +46,9 @@ object CloudBackupPolicy {
         // Local analysis timing history (#635). It is measured on this device only and
         // must not leave it, so it is never part of a cloud backup.
         "aiAnalysisDurations",
+        // The Bluetooth scale chosen on this phone. Its address is only valid on the
+        // device that found it, so another phone has to find the scale itself.
+        BLUETOOTH_SCALE_PAIRED_KEY,
     )
 
     /** Longest photo file name a backup carries; real ones are a UUID and an extension. */

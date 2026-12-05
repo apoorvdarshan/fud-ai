@@ -337,6 +337,118 @@
         }
       }
     },
+    "Body fat is estimated from the scale's measurement with a formula for most adults. Turn this on to use one made for trained people, which gives a lower figure.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُقدَّر نسبة الدهون من قياس الميزان بمعادلة تناسب معظم البالغين. فعّل هذا الخيار لاستخدام معادلة مخصّصة للمتمرّنين، وهي تعطي نسبة أقل."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bədən yağı tərəzinin ölçməsindən əksər böyüklər üçün olan düsturla təxmin edilir. Məşq edənlər üçün hazırlanmış və daha aşağı nəticə verən düsturdan istifadə etmək üçün bunu yandırın."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tělesný tuk se odhaduje z měření váhy podle vzorce pro většinu dospělých. Zapnutím použijete vzorec pro trénované lidi, který dává nižší hodnotu."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Körperfettanteil wird aus der Messung der Waage mit einer Formel für die meisten Erwachsenen geschätzt. Schalte dies ein, um eine Formel für trainierte Menschen zu verwenden, die einen niedrigeren Wert ergibt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La grasa corporal se estima a partir de la medición de la báscula con una fórmula para la mayoría de los adultos. Activa esto para usar una hecha para personas entrenadas, que da una cifra más baja."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La masse grasse est estimée à partir de la mesure de la balance avec une formule adaptée à la plupart des adultes. Activez cette option pour utiliser une formule conçue pour les personnes entraînées, qui donne un chiffre plus bas."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बॉडी फैट का अनुमान स्केल के माप से ज़्यादातर वयस्कों के लिए बने फ़ॉर्मूले से लगाया जाता है। ट्रेनिंग करने वालों के लिए बना फ़ॉर्मूला इस्तेमाल करने के लिए इसे चालू करें; वह कम आँकड़ा देता है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il grasso corporeo è stimato dalla misurazione della bilancia con una formula adatta alla maggior parte degli adulti. Attiva questa opzione per usarne una pensata per chi si allena, che dà un valore più basso."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "体脂肪率は、体重計の測定値から一般的な成人向けの式で推定されます。オンにすると、トレーニングをしている人向けの式を使用し、より低い値になります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "체지방은 체중계 측정값을 바탕으로 대부분의 성인에게 맞는 공식으로 추정합니다. 이 옵션을 켜면 운동하는 사람을 위한 공식을 사용하며, 더 낮은 수치가 나옵니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lichaamsvet wordt geschat uit de meting van de weegschaal met een formule voor de meeste volwassenen. Zet dit aan om een formule voor getrainde mensen te gebruiken, die een lagere waarde geeft."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tkanka tłuszczowa jest szacowana na podstawie pomiaru wagi według wzoru dla większości dorosłych. Włącz tę opcję, aby użyć wzoru dla osób trenujących, który daje niższy wynik."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A gordura corporal é estimada a partir da medição da balança com uma fórmula para a maioria dos adultos. Ative para usar uma fórmula feita para pessoas treinadas, que dá um valor mais baixo."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grăsimea corporală este estimată din măsurătoarea cântarului cu o formulă pentru majoritatea adulților. Activează opțiunea pentru a folosi una făcută pentru persoanele antrenate, care dă o valoare mai mică."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Процент жира оценивается по измерению весов по формуле для большинства взрослых. Включите, чтобы использовать формулу для тренированных людей: она даёт более низкое значение."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vücut yağı, tartının ölçümünden çoğu yetişkin için geçerli bir formülle tahmin edilir. Antrenman yapanlar için hazırlanmış ve daha düşük bir değer veren formülü kullanmak için bunu aç."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відсоток жиру оцінюється за вимірюванням ваг за формулою для більшості дорослих. Увімкніть, щоб використовувати формулу для тренованих людей: вона дає нижче значення."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "体脂率根据体重秤的测量值，用适合大多数成年人的公式估算。打开此项可使用为训练人群制定的公式，得出的数值更低。"
+          }
+        }
+      }
+    },
     "Body fat is estimated from what the scale measures, where it sends that, and can differ from the scale's own app.": {
       "localizations": {
         "ar": {
@@ -669,6 +781,231 @@
           "stringUnit": {
             "state": "translated",
             "value": "拷贝查找详情"
+          }
+        }
+      }
+    },
+    "Couldn't measure body fat. Stand on the scale with bare, dry feet.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر قياس دهون الجسم. قف على الميزان حافي القدمين وبقدمين جافتين."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bədən yağını ölçmək mümkün olmadı. Tərəzinin üstündə ayaqyalın və quru ayaqlarla dayanın."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tělesný tuk se nepodařilo změřit. Stoupněte si na váhu bosýma, suchýma nohama."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Körperfett konnte nicht gemessen werden. Stell dich mit bloßen, trockenen Füßen auf die Waage."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo medir la grasa corporal. Súbete a la báscula con los pies descalzos y secos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de mesurer la masse grasse. Montez sur la balance pieds nus et secs."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बॉडी फैट नहीं मापा जा सका। स्केल पर नंगे और सूखे पैरों से खड़े हों।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile misurare il grasso corporeo. Sali sulla bilancia a piedi nudi e asciutti."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "体脂肪を測定できませんでした。素足で、足を乾かして体重計に乗ってください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "체지방을 측정하지 못했습니다. 마른 맨발로 체중계에 올라서세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lichaamsvet kon niet worden gemeten. Ga met blote, droge voeten op de weegschaal staan."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się zmierzyć tkanki tłuszczowej. Stań na wadze bosymi, suchymi stopami."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível medir a gordura corporal. Suba na balança com os pés descalços e secos."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grăsimea corporală nu a putut fi măsurată. Urcă pe cântar cu picioarele goale și uscate."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось измерить процент жира. Встаньте на весы босыми сухими ногами."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vücut yağı ölçülemedi. Tartıya çıplak ve kuru ayakla çık."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не вдалося виміряти відсоток жиру. Станьте на ваги босими сухими ногами."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法测量体脂。请赤脚并保持双脚干燥站上体重秤。"
+          }
+        }
+      }
+    },
+    "Done. You can step off.": {
+      "comment": "Shown in the weigh-in sheet, with a sound, once the scale has given everything.",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم. يمكنك النزول."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hazırdır. Düşə bilərsiniz."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hotovo. Můžete sestoupit."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fertig. Du kannst absteigen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listo. Ya puedes bajarte."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminé. Vous pouvez descendre."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हो गया। आप उतर सकते हैं।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fatto. Puoi scendere."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完了しました。降りて大丈夫です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "완료되었습니다. 내려오셔도 됩니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klaar. Je kunt afstappen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gotowe. Możesz zejść."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pronto. Pode descer."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gata. Poți coborî."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Готово. Можно сходить."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamam. İnebilirsin."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Готово. Можна сходити."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完成，可以下秤了。"
           }
         }
       }
@@ -1117,6 +1454,118 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fud AI 需要蓝牙权限才能读取你的体重秤。"
+          }
+        }
+      }
+    },
+    "I Train Regularly": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أتمرّن بانتظام"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mütəmadi məşq edirəm"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pravidelně trénuji"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ich trainiere regelmäßig"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entreno con regularidad"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je m’entraîne régulièrement"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मैं नियमित रूप से ट्रेनिंग करता/करती हूँ"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mi alleno regolarmente"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "定期的にトレーニングしている"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "규칙적으로 운동함"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ik train regelmatig"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trenuję regularnie"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eu treino regularmente"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mă antrenez regulat"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Я регулярно тренируюсь"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düzenli antrenman yapıyorum"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Я регулярно тренуюся"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我经常训练"
           }
         }
       }

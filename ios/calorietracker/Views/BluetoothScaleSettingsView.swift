@@ -103,6 +103,7 @@ struct BluetoothScaleSettingsView: View {
     @Environment(BluetoothScaleManager.self) private var manager: BluetoothScaleManager?
     @Environment(\.openURL) private var openURL
     @State private var showsCopied = false
+    @AppStorage(ScaleBodyFat.trainedKey) private var trained = false
 
     private let table = BluetoothScaleText.table
 
@@ -112,6 +113,9 @@ struct BluetoothScaleSettingsView: View {
                 enableSection(manager)
                 if manager.isEnabled {
                     scaleSection(manager)
+                }
+                if manager.isEnabled {
+                    bodyFatSection
                 }
                 supportedSection
                 detailsSection(manager)
@@ -278,6 +282,26 @@ struct BluetoothScaleSettingsView: View {
                 }
             }
         }
+    }
+
+    private var bodyFatSection: some View {
+        Section {
+            Toggle(isOn: $trained) {
+                Label {
+                    Text("I Train Regularly", tableName: table)
+                } icon: {
+                    Image(systemName: "figure.strengthtraining.traditional")
+                        .foregroundStyle(AppColors.calorie)
+                }
+            }
+            .tint(AppColors.calorie)
+            .accessibilityIdentifier("bluetoothScale.trained")
+        } header: {
+            Text("Body Fat")
+        } footer: {
+            Text("Body fat is estimated from the scale's measurement with a formula for most adults. Turn this on to use one made for trained people, which gives a lower figure.", tableName: table)
+        }
+        .listRowBackground(AppColors.appCard)
     }
 
     private var supportedSection: some View {
@@ -464,8 +488,35 @@ struct BluetoothScaleWeighInSheet: View {
                 .foregroundStyle(manager.liveWeightKg == nil ? Color.secondary.opacity(0.45) : Color.primary)
                 .contentTransition(.numericText())
                 .accessibilityIdentifier("bluetoothScale.weighIn.weight")
-            // With a weight on the display there is nothing left to ask for.
-            if manager.liveWeightKg == nil {
+            if let bodyFat = manager.loggedBodyFat {
+                HStack(spacing: 6) {
+                    Text("Body Fat")
+                    Text(verbatim: (bodyFat * 100).formatted(.number.precision(.fractionLength(1))) + "%")
+                        .fontWeight(.semibold)
+                        .monospacedDigit()
+                }
+                .font(.system(.title3, design: .rounded))
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("bluetoothScale.weighIn.bodyFat")
+            }
+            if manager.bodyFatUnreadable {
+                Text("Couldn't measure body fat. Stand on the scale with bare, dry feet.", tableName: table)
+                    .font(.system(.subheadline, design: .rounded))
+                    .foregroundStyle(.orange)
+                    .multilineTextAlignment(.center)
+                    .accessibilityIdentifier("bluetoothScale.weighIn.barefoot")
+            }
+            if manager.weighInComplete {
+                Label {
+                    Text("Done. You can step off.", tableName: table)
+                } icon: {
+                    Image(systemName: "checkmark.circle.fill")
+                }
+                .font(.system(.subheadline, design: .rounded, weight: .semibold))
+                .foregroundStyle(AppColors.calorie)
+                .accessibilityIdentifier("bluetoothScale.weighIn.done.hint")
+            } else if manager.liveWeightKg == nil {
+                // With a weight on the display there is nothing left to ask for.
                 Text(manager.hearsScale ? "Ready. Step on your scale." : "Step on your scale to wake it up.", tableName: table)
                     .font(.system(.subheadline, design: .rounded))
                     .foregroundStyle(Color.secondary)

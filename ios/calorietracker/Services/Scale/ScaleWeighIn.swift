@@ -160,14 +160,24 @@ nonisolated enum ScaleLogDecision: Equatable, Sendable {
 /// percentage with a formula of the maker's own. That formula is not published,
 /// so this uses one that is: Sun et al., "Development of bioelectrical impedance
 /// analysis prediction equations for body composition" (Am J Clin Nutr 2003).
+/// People who train carry more muscle than that equation allows for, so for them
+/// there is a second one, built on athletes: Matias et al., "Fat-free Mass
+/// Bioelectrical Impedance Analysis Predictive Equation for Athletes using a
+/// 4-Compartment Model" (Int J Sports Med 2020).
 /// The figure is an estimate and will differ from the scale's own app.
 nonisolated enum ScaleBodyFat {
     /// A body-fat fraction anyone could have. Outside it the inputs were wrong.
     static let plausible: ClosedRange<Double> = 0.03...0.60
 
+    /// Where the choice of equation is saved: true for someone who trains regularly.
+    static let trainedKey = "bluetoothScaleTrained"
+
     /// Fat-free mass in kilograms.
-    static func fatFreeMass(heightCm: Double, weightKg: Double, ohms: Double, male: Bool) -> Double {
+    static func fatFreeMass(heightCm: Double, weightKg: Double, ohms: Double, male: Bool, trained: Bool = false) -> Double {
         let index = heightCm * heightCm / ohms
+        if trained {
+            return -2.261 + 0.327 * index + 0.525 * weightKg + (male ? 5.462 : 0)
+        }
         return male
             ? -10.68 + 0.65 * index + 0.26 * weightKg + 0.02 * ohms
             : -9.53 + 0.69 * index + 0.17 * weightKg + 0.02 * ohms
@@ -175,14 +185,14 @@ nonisolated enum ScaleBodyFat {
 
     /// The body-fat fraction (0...1), or nil when the inputs give one nobody has.
     /// `male` nil (no sex given) takes the middle of the two equations.
-    static func fraction(heightCm: Double, weightKg: Double, ohms: Double, male: Bool?) -> Double? {
+    static func fraction(heightCm: Double, weightKg: Double, ohms: Double, male: Bool?, trained: Bool = false) -> Double? {
         guard heightCm > 0, weightKg > 0, ohms > 0 else { return nil }
         let lean: Double
         if let male {
-            lean = fatFreeMass(heightCm: heightCm, weightKg: weightKg, ohms: ohms, male: male)
+            lean = fatFreeMass(heightCm: heightCm, weightKg: weightKg, ohms: ohms, male: male, trained: trained)
         } else {
-            lean = (fatFreeMass(heightCm: heightCm, weightKg: weightKg, ohms: ohms, male: true)
-                + fatFreeMass(heightCm: heightCm, weightKg: weightKg, ohms: ohms, male: false)) / 2
+            lean = (fatFreeMass(heightCm: heightCm, weightKg: weightKg, ohms: ohms, male: true, trained: trained)
+                + fatFreeMass(heightCm: heightCm, weightKg: weightKg, ohms: ohms, male: false, trained: trained)) / 2
         }
         let fraction = ((1 - lean / weightKg) * 1000).rounded() / 1000
         return plausible.contains(fraction) ? fraction : nil

@@ -291,13 +291,23 @@ nonisolated enum ScaleDecoder {
     /// and for a value no body has (the scale sends zero when it could not measure,
     /// through socks for instance).
     static func impedance(advertisement adv: ScaleAdvertisement) -> Double? {
+        bodyMeasurement(adv).flatMap { plausibleOhms.contains($0) ? $0 : nil }
+    }
+
+    /// True when the scale tried its body measurement and got none: nothing
+    /// conducts through socks or shoes, and very dry skin can do the same.
+    static func bodyMeasurementFailed(advertisement adv: ScaleAdvertisement) -> Bool {
+        bodyMeasurement(adv).map { !plausibleOhms.contains($0) } ?? false
+    }
+
+    /// The resistance in a body-measurement frame, whatever it says; nil without such a frame.
+    private static func bodyMeasurement(_ adv: ScaleAdvertisement) -> Double? {
         guard let mfg = adv.manufacturerData.map({ [UInt8]($0) }), mfg.count >= 14 else { return nil }
         let key = mfg[1]
         let payload = mfg[8..<14].map { $0 ^ key }
         guard payload[4] == 0xA6,
               payload[0..<5].reduce(0, { $0 + Int($1) }) & 0x1F == Int(payload[5]) & 0x1F else { return nil }
-        let ohms = Double(Int(payload[0]) << 8 | Int(payload[1]))
-        return plausibleOhms.contains(ohms) ? ohms : nil
+        return Double(Int(payload[0]) << 8 | Int(payload[1]))
     }
 
     /// Foot-to-foot resistance of a person. Outside this the scale did not get a reading.

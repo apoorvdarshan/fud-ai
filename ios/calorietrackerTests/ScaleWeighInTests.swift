@@ -250,6 +250,11 @@ struct ScaleWeighInTests {
         let unsaid = try #require(ScaleBodyFat.fraction(heightCm: 175, weightKg: 69.26, ohms: 528, male: nil))
         let asWoman = try #require(ScaleBodyFat.fraction(heightCm: 175, weightKg: 69.26, ohms: 528, male: false))
         #expect(unsaid > man && unsaid < asWoman, "between the two equations")
+        // Someone who trains gets the equation built on athletes, and a lower figure.
+        let trained = try #require(ScaleBodyFat.fraction(heightCm: 170, weightKg: 69.47, ohms: 528, male: true, trained: true))
+        let untrained = try #require(ScaleBodyFat.fraction(heightCm: 170, weightKg: 69.47, ohms: 528, male: true))
+        #expect(abs(trained - 0.171) < 0.002)
+        #expect(abs(untrained - 0.230) < 0.002)
         // More resistance at the same size means less lean mass.
         let higher = try #require(ScaleBodyFat.fraction(heightCm: 175, weightKg: 69.26, ohms: 650, male: true))
         #expect(higher > man)

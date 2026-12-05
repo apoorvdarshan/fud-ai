@@ -292,6 +292,20 @@ class BluetoothScaleManagerTest {
     }
 
     @Test
+    fun aQuestionAnsweredAfterTheWeighInArrivedAnotherWayLogsNothing() = scaleTest(listOf(WeightEntry(date = at(-day), weightKg = 72.9))) {
+        receive(frame(58.2, true), at(0.0))
+        assertEquals(ScaleNotice.NeedsConfirmation(58.2), state.notice)
+        // While the question stands, Health Connect brings the same weigh-in in.
+        journal.entries += WeightEntry(date = now.plusSeconds(20), weightKg = 58.2)
+        now = now.plusSeconds(40)
+        manager.confirmPendingReading()
+        settle()
+        assertEquals(2, journal.entries.size)
+        assertTrue(journal.fromScale.isEmpty())
+        assertNull(state.notice)
+    }
+
+    @Test
     fun aWeighInAlreadyInTheHistoryIsNotLoggedAgain() =
         // Typed in by hand two minutes ago, or just imported from Health Connect.
         scaleTest(listOf(WeightEntry(date = at(-120.0), weightKg = 72.3))) {

@@ -365,7 +365,13 @@ class BluetoothScaleManager(
         // clock is no longer one to go by.
         if (wasCalledOld) setClockAgrees(false)
         val now = clock()
-        scope.launch { journalLock.withLock { log(notice.weightKg, now) } }
+        scope.launch {
+            journalLock.withLock {
+                // The question can stand for a while. If the same weigh-in reached the
+                // history meanwhile (typed in, or imported), it is not logged again.
+                if (decision(notice.weightKg, now) != ScaleLogDecision.ALREADY_LOGGED) log(notice.weightKg, now)
+            }
+        }
     }
 
     fun dismissNotice() = clearNotice()

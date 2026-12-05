@@ -63,13 +63,36 @@ struct ScaleWeighInTests {
         }
     }
 
-    @Test func aSettlingFrameRestartsTheCount() {
+    @Test func aValueThatMovesRestartsTheCount() {
         var detector = ScaleWeighInDetector()
         for index in 0..<5 {
             #expect(detector.take(frame(72.3, nil), at: start + Double(index)) == nil)
         }
-        #expect(detector.take(frame(72.3, false), at: start + 5) == nil)
+        #expect(detector.take(frame(72.4, nil), at: start + 5) == nil)
         #expect(detector.take(frame(72.3, nil), at: start + 6) == nil)
+    }
+
+    @Test func aScaleThatNeverSaysLockedIsBelievedOnlyForAWhile() {
+        // It has a "locked" flag and goes on saying "settling".
+        var detector = ScaleWeighInDetector()
+        for (index, weightKg) in [41.0, 63.2, 68.9, 69.15].enumerated() {
+            #expect(detector.take(frame(weightKg, false), at: start + Double(index) * 0.4) == nil)
+        }
+        // The value stops moving. Under four seconds of that is still settling.
+        let settled = start + 2
+        for index in 0...7 {
+            #expect(detector.take(frame(69.2, false), at: settled + Double(index) * 0.5) == nil, "\(Double(index) * 0.5) s")
+        }
+        // Four seconds without moving is a finished weigh-in, whatever the flag says.
+        #expect(detector.take(frame(69.2, false), at: settled + 4)?.weightKg == 69.2)
+        // And only one: the scale carries on, and so does the window.
+        #expect(detector.take(frame(69.2, false), at: settled + 4.5) == nil)
+        #expect(detector.take(frame(69.2, true), at: settled + 5) == nil, "the flag arriving late adds nothing")
+
+        // A scale that does lock is not kept waiting for the four seconds.
+        var locking = ScaleWeighInDetector()
+        #expect(locking.take(frame(69.2, false), at: start) == nil)
+        #expect(locking.take(frame(69.2, true), at: start + 0.5)?.weightKg == 69.2)
     }
 
     @Test func aReadingThatWasTakenBackDoesNotBlockTheNextWeighIn() {

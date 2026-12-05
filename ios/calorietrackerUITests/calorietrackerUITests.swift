@@ -291,23 +291,27 @@ final class calorietrackerUITests: XCTestCase {
         app.buttons["Stop Searching"].tap()
         XCTAssertTrue(find.waitForExistence(timeout: 5))
 
-        // On, the Progress weight card offers the scale beside Log Weight, and opens its screen.
+        // On, the Progress weight card has From Scale beside Log Weight. It opens the
+        // weigh-in, which with no scale chosen yet leads to finding one.
         progress.tap()
         XCTAssertTrue(scaleInProgress.waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["Log Weight"].exists)
         scaleInProgress.tap()
-        let done = app.buttons["bluetoothScale.sheet.done"]
+        let done = app.buttons["bluetoothScale.weighIn.done"]
         XCTAssertTrue(done.waitForExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts["Supported Scales"].exists)
-        // Turning the feature off in there takes the row away behind it, not the screen itself.
+        let setUp = app.buttons["bluetoothScale.weighIn.setUp"]
+        XCTAssertTrue(setUp.waitForExistence(timeout: 5))
+        setUp.tap()
+        // Turning the feature off in there takes the button away behind the sheet, not the sheet itself.
         let toggleInSheet = app.switches["bluetoothScale.enabled"]
         XCTAssertTrue(toggleInSheet.waitForExistence(timeout: 5))
+        waitForValue("1", in: toggleInSheet)
         toggleInSheet.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
         waitForValue("0", in: toggleInSheet)
-        XCTAssertTrue(done.isHittable)
+        XCTAssertTrue(toggleInSheet.isHittable)
         toggleInSheet.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
         waitForValue("1", in: toggleInSheet)
-        done.tap()
+        app.buttons["Done"].firstMatch.tap()
         XCTAssertTrue(scaleInProgress.waitForExistence(timeout: 5))
         XCTAssertTrue(scaleInProgress.isHittable)
 

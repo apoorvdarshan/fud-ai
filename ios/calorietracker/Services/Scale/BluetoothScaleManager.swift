@@ -63,6 +63,9 @@ final class BluetoothScaleManager: NSObject {
     private(set) var candidates: [Candidate] = []
     /// The weight the paired scale is showing while someone stands on it.
     private(set) var liveWeightKg: Double?
+    /// True while the chosen scale is being heard: awake and in range, with or
+    /// without anyone on it.
+    private(set) var hearsScale = false
     private(set) var notice: Notice?
 
     /// How long the "Logged" notice and its Undo stay up.
@@ -83,6 +86,9 @@ final class BluetoothScaleManager: NSObject {
     /// How long a weigh-in whose time stamp does not say "now" waits for the scale
     /// to follow it with a newer one (see `ScaleClock`).
     static let stampedReadingPatience: TimeInterval = 8
+    /// How many advertisements of a scale with nobody on it are heard before it
+    /// is offered in a search.
+    static let idleSightingsBeforeOffering = 3
 
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private weak var weightStore: WeightStore?
@@ -113,6 +119,13 @@ final class BluetoothScaleManager: NSObject {
     @ObservationIgnored private var heldPatience: Task<Void, Never>?
     /// When that wait ends; nil while nothing is held. Read by tests.
     var heldReadingDeadline: Date? { held?.until }
+    @ObservationIgnored private var scaleHeardAt = Date.distantPast
+    @ObservationIgnored private var scaleReadAt = Date.distantPast
+    @ObservationIgnored private var presenceWatch: Task<Void, Never>?
+    /// How long after its last advertisement the chosen scale still counts as heard.
+    static let presenceTimeout: TimeInterval = 6
+    /// A weight after this long without one starts a new record of what the scale sent.
+    static let newTraceAfter: TimeInterval = 30
 
     /// What one device sent during a search, kept for the candidate list and for
     /// the details a user can copy when their scale is not recognised.
@@ -125,6 +138,10 @@ final class BluetoothScaleManager: NSObject {
         var connectable: Bool
         var count = 0
         var decoded = 0
+        /// Advertisements with the shape of a known scale format and nobody on the scale.
+        var recognised = 0
+        /// The last advertisement a weight was read from, and that weight.
+        var lastRead = ""
     }
 
     /// A short running record of one connection: the services found and the frames
@@ -287,6 +304,9 @@ final class BluetoothScaleManager: NSObject {
     private func chosenScaleChanged() {
         detector = ScaleWeighInDetector()
         liveWeightKg = nil
+        hearsScale = false
+        scaleHeardAt = .distantPast
+        scaleReadAt = .distantPast
         dropUnansweredReadings()
         if let link {
             giveUp(on: link, "another scale was chosen, or none")
@@ -505,6 +525,7 @@ final class BluetoothScaleManager: NSObject {
                 central.stopScan()
             }
             isScanning = false
+            hearsScale = false
             if let link {
                 giveUp(on: link, "stopped listening")
             }
@@ -522,14 +543,31 @@ final class BluetoothScaleManager: NSObject {
     }
 
     private func heardAdvertisement(from peripheral: CBPeripheral, _ advertisement: ScaleAdvertisement, connectable: Bool, signal: Int) {
+        if heard(advertisement, from: peripheral.identifier, connectable: connectable, signal: signal) {
+            open(peripheral)
+        }
+    }
+
+    /// Everything an advertisement leads to short of opening a connection, which
+    /// needs the peripheral itself: true when the chosen scale should be connected
+    /// to. Not private so tests can stand in for the radio.
+    @discardableResult
+    func heard(_ advertisement: ScaleAdvertisement, from id: UUID, connectable: Bool, signal: Int, at now: Date = .now) -> Bool {
         let frame = ScaleDecoder.decode(advertisement: advertisement)
         let connectedFamily = connectable
             ? ScaleDecoder.connectedFamily(serviceUUIDs: advertisement.serviceUUIDs, localName: advertisement.localName)
             : nil
         if isSearching {
-            note(peripheral.identifier, advertisement, frame: frame, connectedFamily: connectedFamily, connectable: connectable, signal: signal)
+            // A scale that is awake with nobody on it is offered too, so it can be
+            // chosen without standing on it.
+            let idleFamily = frame == nil ? ScaleDecoder.recognise(advertisement: advertisement) : nil
+            note(
+                id, advertisement, frame: frame, idleFamily: idleFamily,
+                connectedFamily: connectedFamily, connectable: connectable, signal: signal
+            )
         }
-        guard isEnabled, let paired = pairedScale, peripheral.identifier == paired.id else { return }
+        guard isEnabled, let paired = pairedScale, id == paired.id else { return false }
+        heardChosenScale(advertisement, frame: frame, at: now)
         if let frame {
             // Some boards advertise a connectable service and still only broadcast. Once
             // a broadcast has been read, the scale is remembered as one, and is never
@@ -539,16 +577,61 @@ final class BluetoothScaleManager: NSObject {
                 broadcasting.family = frame.family
                 remember(broadcasting)
             }
-            receive(frame)
-        } else if connectable, paired.family.needsConnection, link == nil, Date.now >= reconnectAllowedAt {
-            open(peripheral)
+            receive(frame, at: now)
+            return false
         }
+        return connectable && paired.family.needsConnection && link == nil && now >= reconnectAllowedAt
+    }
+
+    /// The chosen scale said something, with or without a weight in it: it is awake
+    /// and in range. What it said is kept for the copied details, a fresh record for
+    /// each weigh-in, so a report shows the latest one whole.
+    private func heardChosenScale(_ advertisement: ScaleAdvertisement, frame: ScaleFrame?, at now: Date) {
+        scaleHeardAt = now
+        if !hearsScale {
+            hearsScale = true
+            presenceWatch?.cancel()
+            presenceWatch = Task { [weak self] in
+                while true {
+                    try? await Task.sleep(for: .seconds(2))
+                    guard !Task.isCancelled, let self, self.hearsScale else { return }
+                    if Date.now.timeIntervalSince(self.scaleHeardAt) > Self.presenceTimeout {
+                        self.hearsScale = false
+                        return
+                    }
+                }
+            }
+        }
+        guard link == nil, let scale = pairedScale else { return }
+        if linkNotesScale != scale.id || (frame != nil && now.timeIntervalSince(scaleReadAt) > Self.newTraceAfter) {
+            linkNotes = LinkNotes()
+            linkNotesScale = scale.id
+        }
+        if frame != nil { scaleReadAt = now }
+        linkNotes.add(Self.traceLine(advertisement, frame: frame))
+    }
+
+    /// One advertisement as a line of the copied details: its bytes, and what was read from them.
+    nonisolated static func traceLine(_ advertisement: ScaleAdvertisement, frame: ScaleFrame?) -> String {
+        var parts = ["adv"]
+        if let data = advertisement.manufacturerData { parts.append(hex(data)) }
+        for (uuid, value) in advertisement.serviceData.sorted(by: { $0.key < $1.key }) {
+            parts.append("\(uuid)=\(hex(value))")
+        }
+        if let frame {
+            let state = frame.isStable.map { $0 ? "locked" : "settling" } ?? "unflagged"
+            parts.append("\(frame.weightKg)kg \(state)")
+        } else {
+            parts.append("-")
+        }
+        return parts.joined(separator: " ")
     }
 
     private func note(
         _ id: UUID,
         _ advertisement: ScaleAdvertisement,
         frame: ScaleFrame?,
+        idleFamily: ScaleFamily?,
         connectedFamily: ScaleFamily?,
         connectable: Bool,
         signal: Int
@@ -563,18 +646,25 @@ final class BluetoothScaleManager: NSObject {
         device.signal = signal
         device.connectable = device.connectable || connectable
         device.count += 1
-        if frame != nil { device.decoded += 1 }
+        if let frame {
+            device.decoded += 1
+            device.lastRead = Self.traceLine(advertisement, frame: frame)
+        }
+        if idleFamily != nil { device.recognised += 1 }
         // Bound what a long search in a busy place can hold on to.
         guard heard[id] != nil || heard.count < 80 else { return }
         heard[id] = device
 
-        // A broadcast has to decode twice before it is offered: one frame from some
-        // other device can look like a scale by chance, two in a row do not.
+        // A broadcast has to be read twice before it is offered: one frame from some
+        // other device can look like a scale by chance, two in a row do not. A scale
+        // with nobody on it has only its shape to go by, so it takes one more.
         let family: ScaleFamily
         if let frame, device.decoded >= 2 {
             family = frame.family
         } else if let connectedFamily {
             family = connectedFamily
+        } else if let idleFamily, device.recognised + device.decoded >= Self.idleSightingsBeforeOffering {
+            family = idleFamily
         } else {
             return
         }
@@ -671,6 +761,7 @@ final class BluetoothScaleManager: NSObject {
                 "\(index + 1). name=\(device.name.isEmpty ? "-" : device.name) signal=\(device.signal) heard=\(device.count) "
                     + "read=\(device.decoded) connectable=\(device.connectable) services=\(device.services.joined(separator: ","))"
                     + " maker=\(device.manufacturerData) serviceData=\(device.serviceData)"
+                    + " idle=\(device.recognised)" + (device.lastRead.isEmpty ? "" : " lastRead=[\(device.lastRead)]")
             )
         }
         return (lines + chosen).joined(separator: "\n")

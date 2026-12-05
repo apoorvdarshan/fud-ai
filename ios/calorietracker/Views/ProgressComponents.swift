@@ -271,19 +271,23 @@ struct WeightChartSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            HStack {
+            HStack(spacing: 12) {
                 Text("Weight")
                     .font(.system(.headline, design: .rounded, weight: .semibold))
-                Spacer()
-                Button(action: onLogWeight) {
-                    Label("Log Weight", systemImage: "plus.circle.fill")
-                        .font(.system(.subheadline, design: .rounded, weight: .medium))
-                        .foregroundStyle(AppColors.calorie)
+                    .layoutPriority(2)
+                // The title and Log Weight take the room they need; From Scale, there
+                // only while the scale is turned on, has what is left for its words.
+                HStack(spacing: 14) {
+                    BluetoothScaleLogButton { showsBluetoothScale = true }
+                    Button(action: onLogWeight) {
+                        Label("Log Weight", systemImage: "plus.circle.fill")
+                            .font(.system(.subheadline, design: .rounded, weight: .medium))
+                            .foregroundStyle(AppColors.calorie)
+                    }
+                    .layoutPriority(1)
                 }
+                .frame(maxWidth: .infinity, alignment: .trailing)
             }
-
-            // The other way to log a weight, shown while it is turned on.
-            BluetoothScaleProgressRow { showsBluetoothScale = true }
 
             if weightEntries.isEmpty {
                 emptyState(String(localized: "Log your first weight to see trends"))
@@ -431,7 +435,7 @@ struct WeightChartSection: View {
         .padding()
         .progressCardStyle()
         .sheet(isPresented: $showsBluetoothScale) {
-            BluetoothScaleSheet()
+            BluetoothScaleWeighInSheet()
         }
     }
 

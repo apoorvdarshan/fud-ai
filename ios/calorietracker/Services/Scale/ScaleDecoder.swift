@@ -89,40 +89,71 @@ nonisolated enum ScaleDecoder {
 
     // MARK: - Advertisements (scales that broadcast)
 
-    /// The weight in an advertisement, or nil when it carries none we can read.
-    static func decode(advertisement adv: ScaleAdvertisement) -> ScaleFrame? {
-        if let frame = xiaomi(adv) { return frame }
-        guard let mfg = adv.manufacturerData.map({ [UInt8]($0) }), mfg.count >= 4 else { return nil }
-        let name = (adv.localName ?? "").trimmingCharacters(in: .whitespaces)
-        let company = UInt16(mfg[0]) | UInt16(mfg[1]) << 8
-        let body = Array(mfg[2...])   // manufacturer data after the company identifier
-        return qnBroadcast(company: company, body: body)
-            ?? etekcity(company: company, body: body, services: adv.serviceUUIDs)
-            ?? okok(company: company, body: body)
-            ?? yunmai(mfg)
-            ?? picooc(mfg, name: name)
-            ?? lefuBroadcast(company: company, body: body, name: name)
-            ?? eufy(company: company, body: body)
-            ?? icomonBroadcast(mfg)
-            ?? scaleUp(mfg, name: name)
+    /// What an advertisement says once its format is recognised, before asking
+    /// whether the weight is one a person could have.
+    private struct Reading {
+        let family: ScaleFamily
+        let kg: Double
+        let stable: Bool?
+        /// True when the format identifies itself (a checksum, a signature, the
+        /// scale's own name or service), so the scale is known for what it is even
+        /// with nobody standing on it.
+        var selfIdentifying = true
     }
 
-    /// Xiaomi Mi Scale (service data 181D, 10 bytes) and Mi Body Composition Scale
-    /// (service data 181B, 13 bytes).
-    private static func xiaomi(_ adv: ScaleAdvertisement) -> ScaleFrame? {
-        if let d = adv.serviceData["181D"].map({ [UInt8]($0) }), d.count == 10 {
-            let control = d[0]
-            guard control & 0x80 == 0 else { return nil }   // weight removed
-            return xiaomiFrame(raw: le16(d, 1), unitByte: control, stable: control & 0x20 != 0)
-        }
-        if let d = adv.serviceData["181B"].map({ [UInt8]($0) }), d.count == 13 {
-            guard d[1] & 0x80 == 0 else { return nil }      // weight removed
-            return xiaomiFrame(raw: le16(d, 11), unitByte: d[0], stable: d[1] & 0x20 != 0)
+    /// The weight in an advertisement, or nil when it carries none we can read.
+    static func decode(advertisement adv: ScaleAdvertisement) -> ScaleFrame? {
+        for reading in readings(in: adv) {
+            if let frame = frame(reading.family, reading.kg, reading.stable) { return frame }
         }
         return nil
     }
 
-    private static func xiaomiFrame(raw: Int, unitByte: UInt8, stable: Bool) -> ScaleFrame? {
+    /// The family of a scale that is awake with nobody on it: its advertisement has
+    /// the shape of a known format, whatever weight it carries. Only formats that
+    /// identify themselves are told apart this way, so that a scale can be chosen
+    /// without standing on it and other devices are not mistaken for one.
+    static func recognise(advertisement adv: ScaleAdvertisement) -> ScaleFamily? {
+        readings(in: adv).first { $0.selfIdentifying }?.family
+    }
+
+    /// Every format the advertisement fits, in the order they are tried.
+    private static func readings(in adv: ScaleAdvertisement) -> [Reading] {
+        var found: [Reading] = []
+        if let reading = xiaomi(adv) { found.append(reading) }
+        guard let mfg = adv.manufacturerData.map({ [UInt8]($0) }), mfg.count >= 4 else { return found }
+        let name = (adv.localName ?? "").trimmingCharacters(in: .whitespaces)
+        let company = UInt16(mfg[0]) | UInt16(mfg[1]) << 8
+        let body = Array(mfg[2...])   // manufacturer data after the company identifier
+        let fits: [Reading?] = [
+            qnBroadcast(company: company, body: body),
+            etekcity(company: company, body: body, services: adv.serviceUUIDs),
+            okok(company: company, body: body),
+            yunmai(mfg),
+            picooc(mfg, name: name),
+            lefuBroadcast(company: company, body: body, name: name),
+            eufy(company: company, body: body),
+            icomonBroadcast(mfg, name: name, services: adv.serviceUUIDs),
+            scaleUp(mfg, name: name),
+        ]
+        return found + fits.compactMap { $0 }
+    }
+
+    /// Xiaomi Mi Scale (service data 181D, 10 bytes) and Mi Body Composition Scale
+    /// (service data 181B, 13 bytes).
+    private static func xiaomi(_ adv: ScaleAdvertisement) -> Reading? {
+        if let d = adv.serviceData["181D"].map({ [UInt8]($0) }), d.count == 10 {
+            let control = d[0]
+            // Bit 7: the weight was taken off. Still this scale, with nothing to read.
+            return xiaomiReading(raw: control & 0x80 == 0 ? le16(d, 1) : 0, unitByte: control, stable: control & 0x20 != 0)
+        }
+        if let d = adv.serviceData["181B"].map({ [UInt8]($0) }), d.count == 13 {
+            return xiaomiReading(raw: d[1] & 0x80 == 0 ? le16(d, 11) : 0, unitByte: d[0], stable: d[1] & 0x20 != 0)
+        }
+        return nil
+    }
+
+    private static func xiaomiReading(raw: Int, unitByte: UInt8, stable: Bool) -> Reading {
         let kg: Double
         if unitByte & 0x01 != 0 {
             kg = Double(raw) / 100 / poundsPerKilogram      // pounds
@@ -131,54 +162,58 @@ nonisolated enum ScaleDecoder {
         } else {
             kg = Double(raw) / 200
         }
-        return frame(.xiaomi, kg, stable)
+        return Reading(family: .xiaomi, kg: kg, stable: stable)
     }
 
     /// Renpho / QN / FITINDEX scales that only broadcast: company FFFF, header AA BB,
     /// status at 15, weight at 17 (little-endian, 0.01 kg).
-    private static func qnBroadcast(company: UInt16, body: [UInt8]) -> ScaleFrame? {
+    private static func qnBroadcast(company: UInt16, body: [UInt8]) -> Reading? {
         guard company == 0xFFFF, body.count >= 19, body[0] == 0xAA, body[1] == 0xBB else { return nil }
         let status = body[15]
         // One model family (FITINDEX FT-26R, marked by 51 0E 03 at 19) latches bit 0
         // instead of bit 5 when the display settles.
         let isFT26R = body.count >= 22 && body[19] == 0x51 && body[20] == 0x0E && body[21] == 0x03
         let stable = status & 0x20 != 0 || (isFT26R && status & 0x01 != 0)
-        return frame(.qnBroadcast, Double(le16(body, 17)) / 100, stable)
+        return Reading(family: .qnBroadcast, kg: Double(le16(body, 17)) / 100, stable: stable)
     }
 
     /// Etekcity Fit 8S: company 06D0 with service FFD0, 20 bytes, weight in grams at 10.
-    private static func etekcity(company: UInt16, body: [UInt8], services: [String]) -> ScaleFrame? {
+    private static func etekcity(company: UInt16, body: [UInt8], services: [String]) -> Reading? {
         guard company == 0x06D0, body.count == 20, services.contains("FFD0") else { return nil }
         let grams = Int(body[10]) | Int(body[11]) << 8 | Int(body[12]) << 16
-        return frame(.etekcityBroadcast, Double(grams) / 1000, body[15] == 0x01)
+        return Reading(family: .etekcityBroadcast, kg: Double(grams) / 1000, stable: body[15] == 0x01)
     }
 
     /// OKOK / Chipsea broadcast scales, four generations told apart by company identifier.
-    private static func okok(company: UInt16, body: [UInt8]) -> ScaleFrame? {
+    /// The two older ones carry no checksum, so they are only known by their weight.
+    private static func okok(company: UInt16, body: [UInt8]) -> Reading? {
         switch company {
         case 0x20CA:
             guard body.count == 19 else { return nil }
             guard body[0..<12].reduce(UInt8(0x20), ^) == body[12] else { return nil }
             let divider: Double = body[6] & 0x04 != 0 ? 100 : 10
-            return frame(.okok, Double(be16(body, 8)) / divider, body[6] & 0x01 != 0)
+            return Reading(family: .okok, kg: Double(be16(body, 8)) / divider, stable: body[6] & 0x01 != 0)
         case 0x11CA:
             guard body.count == 23 else { return nil }
             guard body[0..<16].reduce(UInt8(0xCA ^ 0x11), ^) == body[16] else { return nil }
-            guard let kg = okokWeight(msb: body[3], lsb: body[4], attributes: body[9]) else { return nil }
-            return frame(.okok, kg, nil)
+            return Reading(family: .okok, kg: okokWeight(msb: body[3], lsb: body[4], attributes: body[9]), stable: nil)
         case 0xF0FF:
             guard body.count >= 4 else { return nil }
-            return frame(.okok, Double(le16(body, 2)) / 10, nil)
+            return Reading(family: .okok, kg: Double(le16(body, 2)) / 10, stable: nil, selfIdentifying: false)
         default:
             // Any company identifier whose low byte is C0; the frame embeds the scale's address.
             guard company & 0xFF == 0xC0, body.count >= 13 else { return nil }
-            guard let kg = okokWeight(msb: body[0], lsb: body[1], attributes: body[6]) else { return nil }
-            return frame(.okok, kg, body[6] & 0x01 != 0)
+            return Reading(
+                family: .okok,
+                kg: okokWeight(msb: body[0], lsb: body[1], attributes: body[6]),
+                stable: body[6] & 0x01 != 0,
+                selfIdentifying: false
+            )
         }
     }
 
     /// OKOK weight field: resolution in bits 1-2 and unit in bits 3-4 of `attributes`.
-    private static func okokWeight(msb: UInt8, lsb: UInt8, attributes: UInt8) -> Double? {
+    private static func okokWeight(msb: UInt8, lsb: UInt8, attributes: UInt8) -> Double {
         let divider: Double
         switch (attributes >> 1) & 0x3 {
         case 1: divider = 1
@@ -195,54 +230,67 @@ nonisolated enum ScaleDecoder {
     }
 
     /// Yunmai X: 16 bytes, signature at 6, state at 10, weight at 11 (big-endian, 0.01 kg).
-    private static func yunmai(_ mfg: [UInt8]) -> ScaleFrame? {
+    private static func yunmai(_ mfg: [UInt8]) -> Reading? {
         guard mfg.count == 16 else { return nil }
         let signature = Array(mfg[6...8])
         guard signature == [0x0B, 0x74, 0x17] || signature == [0x06, 0x52, 0x11] else { return nil }
         guard mfg[9...14].reduce(UInt8(0), ^) == mfg[15] else { return nil }
-        return frame(.yunmaiBroadcast, Double(be16(mfg, 11)) / 100, mfg[10] >= 0x02)
+        return Reading(family: .yunmaiBroadcast, kg: Double(be16(mfg, 11)) / 100, stable: mfg[10] >= 0x02)
     }
 
     /// PICOOC Mini Lite ("PICOOC-L"): 16 bytes that sum to FF, weight at 8 in 0.05 kg.
-    private static func picooc(_ mfg: [UInt8], name: String) -> ScaleFrame? {
+    private static func picooc(_ mfg: [UInt8], name: String) -> Reading? {
         guard mfg.count == 16, name.uppercased().hasPrefix("PICOOC") else { return nil }
         guard mfg.reduce(0, { ($0 + Int($1)) & 0xFF }) == 0xFF else { return nil }
-        return frame(.picoocBroadcast, Double(be16(mfg, 8)) / 20, mfg[6] == 0x39)
+        return Reading(family: .picoocBroadcast, kg: Double(be16(mfg, 8)) / 20, stable: mfg[6] == 0x39)
     }
 
     /// Sinocare "Weight Scale" and the Lefu-made IFIT: checksum over 6..15, weight at 9.
-    private static func lefuBroadcast(company: UInt16, body: [UInt8], name: String) -> ScaleFrame? {
+    private static func lefuBroadcast(company: UInt16, body: [UInt8], name: String) -> Reading? {
         guard company == 0xFF64 || company == 0x0000, body.count > 16 else { return nil }
         let known = ["WEIGHT SCALE", "IFIT"]
         guard known.contains(name.uppercased()) else { return nil }
         guard body[6..<16].reduce(UInt8(0), ^) == body[16] else { return nil }
-        return frame(.lefuBroadcast, Double(le16(body, 9)) / 100, nil)
+        return Reading(family: .lefuBroadcast, kg: Double(le16(body, 9)) / 100, stable: nil)
     }
 
     /// Eufy C20: company BC64, weight at 12 (little-endian, 0.01 kg) when flag bit 0 is set.
-    private static func eufy(company: UInt16, body: [UInt8]) -> ScaleFrame? {
+    /// Other Eufy devices share the company identifier, so it is only known by its weight.
+    private static func eufy(company: UInt16, body: [UInt8]) -> Reading? {
         guard company == 0xBC64, body.count >= 14, body[10] & 0x01 != 0 else { return nil }
-        return frame(.eufyBroadcast, Double(le16(body, 12)) / 100, nil)
+        return Reading(family: .eufyBroadcast, kg: Double(le16(body, 12)) / 100, stable: nil, selfIdentifying: false)
     }
 
     /// Fitdays / iComon "AAA" boards: six bytes after the echoed address, XORed with the
-    /// company identifier's high byte. Bit 31 marks the locked value; the low 18 bits are grams.
-    private static func icomonBroadcast(_ mfg: [UInt8]) -> ScaleFrame? {
+    /// company identifier's high byte. Bit 31 marks the locked value; the low 18 bits are
+    /// grams. The scale sends the same frame with a weight of zero while it is awake with
+    /// nobody on it, and a second kind (A6) for the body measurement that follows a weigh-in.
+    private static func icomonBroadcast(_ mfg: [UInt8], name: String, services: [String]) -> Reading? {
         guard mfg.count >= 14 else { return nil }
         let key = mfg[1]
         let payload = mfg[8..<14].map { $0 ^ key }
         guard payload[0..<5].reduce(0, { $0 + Int($1) }) & 0x1F == Int(payload[5]) & 0x1F else { return nil }
-        guard payload[4] == 0xAD else { return nil }   // AD = weight, A6 = impedance
-        let value = UInt32(payload[0]) << 24 | UInt32(payload[1]) << 16 | UInt32(payload[2]) << 8 | UInt32(payload[3])
-        return frame(.icomonBroadcast, Double(value & 0x3FFFF) / 1000, value >> 31 == 1)
+        // A five-bit checksum alone is met by one frame in thirty-two from any device.
+        // With a weight on it the user sees that weight and picks by it; with none,
+        // the scale's own name or service has to say what it is.
+        let named = name.uppercased().hasPrefix("AAA") || services.contains("FFB0")
+        switch payload[4] {
+        case 0xAD:
+            let value = UInt32(payload[0]) << 24 | UInt32(payload[1]) << 16 | UInt32(payload[2]) << 8 | UInt32(payload[3])
+            return Reading(family: .icomonBroadcast, kg: Double(value & 0x3FFFF) / 1000, stable: value >> 31 == 1, selfIdentifying: named)
+        case 0xA6:
+            return Reading(family: .icomonBroadcast, kg: 0, stable: false, selfIdentifying: named)
+        default:
+            return nil
+        }
     }
 
     /// Scale Up ("da"): flag D0 while measuring, E0 once stable, weight big-endian in 0.01 kg.
-    private static func scaleUp(_ mfg: [UInt8], name: String) -> ScaleFrame? {
+    private static func scaleUp(_ mfg: [UInt8], name: String) -> Reading? {
         // The flag byte doubles as the low byte of a company identifier, so other
         // devices can start the same way; the scale's own name settles it.
         guard name.lowercased() == "da", mfg.count == 11, mfg[0] == 0xD0 || mfg[0] == 0xE0 else { return nil }
-        return frame(.scaleUp, Double(be16(mfg, 1)) / 100, mfg[0] == 0xE0)
+        return Reading(family: .scaleUp, kg: Double(be16(mfg, 1)) / 100, stable: mfg[0] == 0xE0)
     }
 
     // MARK: - Notifications (scales that are connected to)

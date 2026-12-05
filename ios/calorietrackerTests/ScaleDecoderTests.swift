@@ -64,6 +64,69 @@ struct ScaleDecoderTests {
         #expect(decode(advertisement(manufacturer: icomon(grams: 0, locked: false))) == nil, "empty platform")
     }
 
+    /// What the user's own scale sent while it was awake with nobody on it
+    /// (Fitdays "AAA044", copied from a phone): a weight frame of zero grams.
+    private let realIdleFrame: [UInt8] = [0xAC, 0xA0, 0x33, 0x25, 0x2B, 0x5D, 0x85, 0xA0, 0xA0, 0x2C, 0xA0, 0xA0, 0x0D, 0xB9]
+
+    @Test func aScaleWithNobodyOnItIsKnownForWhatItIsButCarriesNoWeight() {
+        let idle = advertisement(manufacturer: realIdleFrame, name: "AAA044", services: ["FFB0"])
+        #expect(decode(idle) == nil, "zero grams is not a weigh-in")
+        #expect(ScaleDecoder.recognise(advertisement: idle) == .icomonBroadcast)
+        // Either its name or its service is enough to say what it is.
+        #expect(ScaleDecoder.recognise(advertisement: advertisement(manufacturer: realIdleFrame, name: "AAA044")) == .icomonBroadcast)
+        #expect(ScaleDecoder.recognise(advertisement: advertisement(manufacturer: realIdleFrame, services: ["FFB0"])) == .icomonBroadcast)
+        // Without either, the five-bit checksum is too little to go on.
+        #expect(ScaleDecoder.recognise(advertisement: advertisement(manufacturer: realIdleFrame)) == nil)
+        #expect(ScaleDecoder.recognise(advertisement: advertisement(manufacturer: realIdleFrame, name: "Headphones")) == nil)
+
+        // The body measurement that follows a weigh-in is that scale too, and no weight.
+        let impedance = advertisement(manufacturer: icomon(grams: 500, locked: true, type: 0xA6), name: "AAA044")
+        #expect(decode(impedance) == nil)
+        #expect(ScaleDecoder.recognise(advertisement: impedance) == .icomonBroadcast)
+        // A frame with a weight is recognised as well as read.
+        let weighing = advertisement(manufacturer: icomon(grams: 69_200, locked: true), name: "AAA044")
+        #expect(ScaleDecoder.recognise(advertisement: weighing) == .icomonBroadcast)
+        expect(decode(weighing), .icomonBroadcast, 69.2, stable: true)
+    }
+
+    @Test func otherFormatsThatIdentifyThemselvesAreKnownWhenIdleToo() {
+        let stamp: [UInt8] = [0xEA, 0x07, 12, 5, 23, 0, 0]
+        // Xiaomi with its "weight removed" bit set.
+        let removed = advertisement(serviceData: ["181D": [0xA2, 0x86, 0x38] + stamp])
+        #expect(decode(removed) == nil)
+        #expect(ScaleDecoder.recognise(advertisement: removed) == .xiaomi)
+
+        var okok = [UInt8](repeating: 0, count: 19)
+        okok[6] = 0x05
+        okok[12] = xor(okok[0..<12], seed: 0x20)
+        #expect(decode(advertisement(manufacturer: [0xCA, 0x20] + okok)) == nil)
+        #expect(ScaleDecoder.recognise(advertisement: advertisement(manufacturer: [0xCA, 0x20] + okok)) == .okok)
+
+        var qn = [UInt8](repeating: 0, count: 22)
+        qn[0] = 0xAA; qn[1] = 0xBB
+        #expect(ScaleDecoder.recognise(advertisement: advertisement(manufacturer: [0xFF, 0xFF] + qn)) == .qnBroadcast)
+        #expect(ScaleDecoder.recognise(advertisement: advertisement(manufacturer: [0xE0, 0x00, 0x00, 0, 0] + address, name: "da")) == .scaleUp)
+
+        // Formats with no checksum, name or service of their own are only known by a weight.
+        #expect(ScaleDecoder.recognise(advertisement: advertisement(manufacturer: [0xFF, 0xF0, 0x00, 0x00, 0x00, 0x00])) == nil)
+        var eufy = [UInt8](repeating: 0, count: 19)
+        eufy[10] = 0x01
+        #expect(ScaleDecoder.recognise(advertisement: advertisement(manufacturer: [0x64, 0xBC] + eufy)) == nil)
+        #expect(ScaleDecoder.recognise(advertisement: advertisement(manufacturer: [0x4C, 0x00, 0x10, 0x05, 0x0B, 0x1C, 0x6E, 0x2F, 0x5A])) == nil, "Apple")
+        #expect(ScaleDecoder.recognise(advertisement: advertisement()) == nil)
+    }
+
+    @Test func randomManufacturerDataIsNotTakenForAnIdleScale() {
+        var generator = SystemRandomNumberGenerator()
+        var hits = 0
+        for _ in 0..<100_000 {
+            let length = Int.random(in: 4...28, using: &generator)
+            let bytes = (0..<length).map { _ in UInt8.random(in: 0...255, using: &generator) }
+            if ScaleDecoder.recognise(advertisement: advertisement(manufacturer: bytes, name: "Headphones")) != nil { hits += 1 }
+        }
+        #expect(hits < 60, "\(hits) of 100000 random payloads were taken for a scale")
+    }
+
     // MARK: - OKOK / Chipsea
 
     @Test func okokV20ChecksItsChecksumAndResolution() {

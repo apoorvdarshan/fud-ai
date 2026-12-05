@@ -12,6 +12,11 @@ nonisolated struct ScaleWeighInDetector {
     /// times, over at least this long, before it counts as finished.
     static let steadyFrames = 6
     static let steadyTime: TimeInterval = 2.5
+    /// A scale that has a "locked" flag and goes on saying "settling" is believed
+    /// for a while, and no longer: a value that has not moved for this long is
+    /// finished, whatever the flag says. A board that never sets the flag, or sets
+    /// it somewhere this build does not look, still logs.
+    static let settlingSteadyTime: TimeInterval = 4
     /// A scale keeps repeating its locked value, and people step off and on again.
     /// The same value inside this window (which every repeat renews) is one weigh-in.
     static let sameWeighInWindow: TimeInterval = 120
@@ -53,18 +58,9 @@ nonisolated struct ScaleWeighInDetector {
         case .some(true):
             finished = true
         case .some(false):
-            steadyValue = nil
-            finished = false
+            finished = heldSteady(frame.weightKg, at: now, for: Self.settlingSteadyTime)
         case .none:
-            if let value = steadyValue, let since = steadySince, abs(value - frame.weightKg) < 0.005 {
-                steadyCount += 1
-                finished = steadyCount >= Self.steadyFrames && now.timeIntervalSince(since) >= Self.steadyTime
-            } else {
-                steadyValue = frame.weightKg
-                steadySince = now
-                steadyCount = 1
-                finished = false
-            }
+            finished = heldSteady(frame.weightKg, at: now, for: Self.steadyTime)
         }
         guard finished else { return nil }
         if let last = lastReported,
@@ -76,6 +72,21 @@ nonisolated struct ScaleWeighInDetector {
         lastReported = (frame.weightKg, now)
         lastReadingWithdrawn = false
         return Reading(weightKg: frame.weightKg, family: frame.family)
+    }
+}
+
+extension ScaleWeighInDetector {
+    /// Counts frames that repeat one value. True once it has repeated often enough
+    /// and for at least `time`.
+    fileprivate mutating func heldSteady(_ weightKg: Double, at now: Date, for time: TimeInterval) -> Bool {
+        if let value = steadyValue, let since = steadySince, abs(value - weightKg) < 0.005 {
+            steadyCount += 1
+            return steadyCount >= Self.steadyFrames && now.timeIntervalSince(since) >= time
+        }
+        steadyValue = weightKg
+        steadySince = now
+        steadyCount = 1
+        return false
     }
 }
 

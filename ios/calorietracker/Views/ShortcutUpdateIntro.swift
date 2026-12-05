@@ -1,6 +1,8 @@
 import SwiftUI
 
 extension Notification.Name {
+    /// Posted by a launch that has somewhere to go (a Home shortcut, a shared photo
+    /// or meal). The one-time introductions step aside and wait for a later launch.
     static let deferShortcutIntro = Notification.Name("FudAI.deferShortcutIntro")
 }
 

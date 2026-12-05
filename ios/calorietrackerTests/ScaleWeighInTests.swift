@@ -63,13 +63,36 @@ struct ScaleWeighInTests {
         }
     }
 
-    @Test func aSettlingFrameRestartsTheCount() {
+    @Test func aValueThatMovesRestartsTheCount() {
         var detector = ScaleWeighInDetector()
         for index in 0..<5 {
             #expect(detector.take(frame(72.3, nil), at: start + Double(index)) == nil)
         }
-        #expect(detector.take(frame(72.3, false), at: start + 5) == nil)
+        #expect(detector.take(frame(72.4, nil), at: start + 5) == nil)
         #expect(detector.take(frame(72.3, nil), at: start + 6) == nil)
+    }
+
+    @Test func aScaleThatNeverSaysLockedIsBelievedOnlyForAWhile() {
+        // It has a "locked" flag and goes on saying "settling".
+        var detector = ScaleWeighInDetector()
+        for (index, weightKg) in [41.0, 63.2, 68.9, 69.15].enumerated() {
+            #expect(detector.take(frame(weightKg, false), at: start + Double(index) * 0.4) == nil)
+        }
+        // The value stops moving. Under four seconds of that is still settling.
+        let settled = start + 2
+        for index in 0...7 {
+            #expect(detector.take(frame(69.2, false), at: settled + Double(index) * 0.5) == nil, "\(Double(index) * 0.5) s")
+        }
+        // Four seconds without moving is a finished weigh-in, whatever the flag says.
+        #expect(detector.take(frame(69.2, false), at: settled + 4)?.weightKg == 69.2)
+        // And only one: the scale carries on, and so does the window.
+        #expect(detector.take(frame(69.2, false), at: settled + 4.5) == nil)
+        #expect(detector.take(frame(69.2, true), at: settled + 5) == nil, "the flag arriving late adds nothing")
+
+        // A scale that does lock is not kept waiting for the four seconds.
+        var locking = ScaleWeighInDetector()
+        #expect(locking.take(frame(69.2, false), at: start) == nil)
+        #expect(locking.take(frame(69.2, true), at: start + 0.5)?.weightKg == 69.2)
     }
 
     @Test func aReadingThatWasTakenBackDoesNotBlockTheNextWeighIn() {
@@ -191,5 +214,80 @@ struct ScaleWeighInTests {
         #expect(abs(ScaleLogDecision.allowedChange(lastKg: 120, daysSince: 0) - 4.8) < 0.0001)
         #expect(ScaleLogDecision.allowedChange(lastKg: 70, daysSince: 5_000) == 15)
         #expect(abs(ScaleLogDecision.allowedChange(lastKg: 70, daysSince: -3) - 3) < 0.0001, "a future-dated entry gives no extra room")
+    }
+
+    // MARK: - Body fat from the scale's measurement
+
+    @Test func theUsersOwnScaleSendsItsBodyMeasurementAfterTheWeight() {
+        // What the Fitdays "AAA044" broadcast once 69.26 kg had locked.
+        let measured = ScaleAdvertisement(
+            localName: "AAA044",
+            manufacturerData: Data([0xAC, 0xA0, 0x33, 0x25, 0x2B, 0x5D, 0x85, 0xA0, 0xA2, 0xB0, 0xA0, 0xA2, 0x06, 0xBA]),
+            serviceData: [:], serviceUUIDs: ["FFB0"]
+        )
+        #expect(ScaleDecoder.impedance(advertisement: measured) == 528)
+        #expect(ScaleDecoder.decode(advertisement: measured) == nil, "it carries no weight")
+        // The weight frames carry no body measurement.
+        let weighing = ScaleAdvertisement(
+            localName: "AAA044",
+            manufacturerData: Data([0xAC, 0xA0, 0x33, 0x25, 0x2B, 0x5D, 0x85, 0xA0, 0x20, 0x2D, 0xAE, 0x2C, 0x0D, 0xB4]),
+            serviceData: [:], serviceUUIDs: ["FFB0"]
+        )
+        #expect(ScaleDecoder.decode(advertisement: weighing)?.weightKg == 69.26)
+        #expect(ScaleDecoder.impedance(advertisement: weighing) == nil)
+        // Nothing measured (socks), or a broken checksum, is no measurement.
+        var none = [UInt8]([0xAC, 0xA0, 0x33, 0x25, 0x2B, 0x5D, 0x85, 0xA0, 0xA0, 0xA0, 0xA0, 0xA0, 0x06, 0xA6])
+        #expect(ScaleDecoder.impedance(advertisement: ScaleAdvertisement(manufacturerData: Data(none))) == nil)
+        none = [0xAC, 0xA0, 0x33, 0x25, 0x2B, 0x5D, 0x85, 0xA0, 0xA2, 0xB0, 0xA0, 0xA2, 0x06, 0xBB]
+        #expect(ScaleDecoder.impedance(advertisement: ScaleAdvertisement(manufacturerData: Data(none))) == nil)
+    }
+
+    @Test func bodyFatIsWorkedOutFromHeightWeightAndResistance() throws {
+        let man = try #require(ScaleBodyFat.fraction(heightCm: 175, weightKg: 69.26, ohms: 528, male: true))
+        #expect(abs(man - 0.197) < 0.002)
+        let woman = try #require(ScaleBodyFat.fraction(heightCm: 165, weightKg: 60, ohms: 600, male: false))
+        #expect(abs(woman - 0.267) < 0.002)
+        let unsaid = try #require(ScaleBodyFat.fraction(heightCm: 175, weightKg: 69.26, ohms: 528, male: nil))
+        let asWoman = try #require(ScaleBodyFat.fraction(heightCm: 175, weightKg: 69.26, ohms: 528, male: false))
+        #expect(unsaid > man && unsaid < asWoman, "between the two equations")
+        // Someone who trains gets the equation built on athletes, and a lower figure.
+        let trained = try #require(ScaleBodyFat.fraction(heightCm: 170, weightKg: 69.47, ohms: 528, male: true, trained: true))
+        let untrained = try #require(ScaleBodyFat.fraction(heightCm: 170, weightKg: 69.47, ohms: 528, male: true))
+        #expect(abs(trained - 0.171) < 0.002)
+        #expect(abs(untrained - 0.230) < 0.002)
+        // Who counts as trained comes from the activity level already in the profile.
+        #expect(ScaleBodyFat.isTrained(.active) && ScaleBodyFat.isTrained(.veryActive) && ScaleBodyFat.isTrained(.extraActive))
+        #expect(!ScaleBodyFat.isTrained(.sedentary) && !ScaleBodyFat.isTrained(.light) && !ScaleBodyFat.isTrained(.moderate))
+        // More resistance at the same size means less lean mass.
+        let higher = try #require(ScaleBodyFat.fraction(heightCm: 175, weightKg: 69.26, ohms: 650, male: true))
+        #expect(higher > man)
+        // Inputs that give a figure nobody has give none.
+        #expect(ScaleBodyFat.fraction(heightCm: 175, weightKg: 69.26, ohms: 0, male: true) == nil)
+        #expect(ScaleBodyFat.fraction(heightCm: 0, weightKg: 69.26, ohms: 528, male: true) == nil)
+        #expect(ScaleBodyFat.fraction(heightCm: 230, weightKg: 45, ohms: 250, male: true) == nil)
+    }
+
+    @Test func theScaleAppsBodyFatForAScaleWeighInStaysOutEvenAfterItIsDeleted() {
+        let day = Date(timeIntervalSince1970: 1_796_000_000)
+        let mine = BodyFatEntry(date: day, bodyFatFraction: 0.171, source: WeightEntry.bluetoothScaleSource)
+        let typed = BodyFatEntry(date: day, bodyFatFraction: 0.171)
+        func echo(_ offset: TimeInterval, existing: [BodyFatEntry], deleted: [Date] = []) -> Bool {
+            BodyFatStore.isEchoOfScaleReading(date: day.addingTimeInterval(offset), existing: existing, deletedScaleTimes: deleted)
+        }
+        // The two formulas never agree, so it is the time that says it is the same weigh-in.
+        #expect(echo(90, existing: [mine]))
+        #expect(!echo(86_400, existing: [mine]), "the next day's is another weigh-in")
+        #expect(!echo(90, existing: [typed]), "only readings from the scale are matched this way")
+        // Deleted or undone, its copy still does not come in its place.
+        #expect(echo(90, existing: [], deleted: [day]))
+        #expect(!echo(90, existing: []))
+    }
+
+    @Test func aBodyFatEntrySavedBeforeSourcesExistedStillDecodes() throws {
+        let json = #"[{"id":"\#(UUID().uuidString)","date":786600000,"bodyFatFraction":0.209}]"#
+        let old = try JSONDecoder().decode([BodyFatEntry].self, from: Data(json.utf8))
+        #expect(old.first?.source == nil)
+        let entry = BodyFatEntry(bodyFatFraction: 0.197, source: WeightEntry.bluetoothScaleSource)
+        #expect(try JSONDecoder().decode(BodyFatEntry.self, from: JSONEncoder().encode(entry)).source == WeightEntry.bluetoothScaleSource)
     }
 }

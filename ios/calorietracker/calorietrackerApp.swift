@@ -20,6 +20,8 @@ struct calorietrackerApp: App {
     @AppStorage(PostUpdatePrompts.shortcutIntroStepKey) private var shortcutIntroStep = 0
     @State private var showShortcutIntro = false
     @State private var shortcutLaunchHasPriority = false
+    @AppStorage(PostUpdatePrompts.bluetoothScaleIntroSeenKey) private var bluetoothScaleIntroSeen = false
+    @State private var showBluetoothScaleIntro = false
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var foodStore = FoodStore()
     @State private var weightStore = WeightStore()
@@ -73,10 +75,18 @@ struct calorietrackerApp: App {
         ExerciseCatalogWarmup.startIfNeeded()
     }
 
-    private func presentShortcutIntroIfNeeded() {
+    /// At most one introduction per launch: the Home shortcuts one until it is
+    /// done, then the Bluetooth scale one.
+    private func presentUpdateIntroIfNeeded() {
         guard !SimulatorTestEnvironment.isRunningTests, hasCompletedOnboarding,
-              !shortcutLaunchHasPriority, !showMascotCafe, shortcutIntroStep < 2 else { return }
-        showShortcutIntro = true
+              !shortcutLaunchHasPriority, !showMascotCafe else { return }
+        if shortcutIntroStep < 2 {
+            showShortcutIntro = true
+        } else if PostUpdatePrompts.shouldIntroduceBluetoothScale(
+            seen: bluetoothScaleIntroSeen, shortcutIntroStep: shortcutIntroStep
+        ) {
+            showBluetoothScaleIntro = true
+        }
     }
 
     private var mainContent: some View {
@@ -137,17 +147,26 @@ struct calorietrackerApp: App {
             .task(id: showMascotCafe) {
                 // Let cold-launch URLs and pending widget actions reach Home first.
                 do { try await Task.sleep(for: .seconds(1)) } catch { return }
-                presentShortcutIntroIfNeeded()
+                presentUpdateIntroIfNeeded()
             }
             .onReceive(NotificationCenter.default.publisher(for: .deferShortcutIntro)) { _ in
                 shortcutLaunchHasPriority = true
                 showShortcutIntro = false
+                showBluetoothScaleIntro = false
             }
             .sheet(isPresented: $showShortcutIntro) {
                 ShortcutUpdateIntro(step: $shortcutIntroStep) {
                     shortcutIntroStep = 2
                     showShortcutIntro = false
                 }
+            }
+            .sheet(isPresented: $showBluetoothScaleIntro) {
+                BluetoothScaleIntro {
+                    bluetoothScaleIntroSeen = true
+                    showBluetoothScaleIntro = false
+                }
+                // This sheet hangs off the window, outside the main content's environment.
+                .environment(bluetoothScaleManager)
             }
             .tint(AppColors.calorie)
             .preferredColorScheme(colorScheme)
@@ -280,7 +299,7 @@ struct calorietrackerApp: App {
     /// the app there in the middle of a search.
     private func listenToScale(inFront: Bool, onboarded: Bool) {
         if onboarded {
-            bluetoothScaleManager.attach(weightStore: weightStore)
+            bluetoothScaleManager.attach(weightStore: weightStore, bodyFatStore: bodyFatStore)
         }
         bluetoothScaleManager.setSceneActive(inFront && onboarded)
     }
@@ -371,6 +390,10 @@ struct calorietrackerApp: App {
                 // same-day + same-fraction so re-firing the observer can't
                 // duplicate a smart-scale reading we already imported once.
                 let shouldAdd: Bool
+                // The scale app's own figure for a weigh-in Fud AI read from the scale
+                // itself: the same weigh-in, whatever the two formulas say. It stays out
+                // of the history and out of the profile.
+                let scaleEcho = bodyFatFudaiID == nil && bodyFatStore.isEchoOfScaleReading(date: date)
                 if bodyFatFudaiID != nil {
                     shouldAdd = false
                 } else {
@@ -378,13 +401,13 @@ struct calorietrackerApp: App {
                     let alreadyLogged = bodyFatStore.entries.contains {
                         calendar.isDate($0.date, inSameDayAs: date) && abs($0.bodyFatFraction - bf) < 0.001
                     }
-                    shouldAdd = !alreadyLogged
+                    shouldAdd = !alreadyLogged && !scaleEcho
                 }
                 if shouldAdd {
                     bodyFatStore.addEntry(BodyFatEntry(date: date, bodyFatFraction: bf))
                     // BodyFatStore.addEntry already syncs profile.bodyFatPercentage
                     // for any new entry, so no extra profile.save() needed here.
-                } else if bodyFatFudaiID == nil,
+                } else if bodyFatFudaiID == nil, !scaleEcho,
                           profile.bodyFatPercentage == nil || abs((profile.bodyFatPercentage ?? 0) - bf) > 0.001 {
                     // External sample we already had (dedup hit) — but the
                     // profile cache somehow drifted. Realign without creating

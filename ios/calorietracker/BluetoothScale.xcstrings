@@ -337,6 +337,118 @@
         }
       }
     },
+    "Body fat is estimated from what the scale measures, where it sends that, and can differ from the scale's own app.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُقدَّر نسبة الدهون مما يقيسه الميزان إن كان يرسله، وقد تختلف عن تطبيق الميزان نفسه."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bədən yağı tərəzinin ölçdüyü dəyərə əsasən (tərəzi onu göndərirsə) təxmin edilir və tərəzinin öz tətbiqindən fərqlənə bilər."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tělesný tuk se odhaduje z toho, co váha měří, pokud to odesílá, a může se lišit od vlastní aplikace váhy."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Körperfettanteil wird aus dem geschätzt, was die Waage misst, sofern sie es sendet, und kann von der App der Waage abweichen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La grasa corporal se estima a partir de lo que mide la báscula, cuando lo envía, y puede diferir de la app de la báscula."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La masse grasse est estimée à partir de ce que mesure la balance, lorsqu’elle l’envoie, et peut différer de l’app de la balance."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बॉडी फैट का अनुमान स्केल के माप से लगाया जाता है, जब स्केल उसे भेजता है, और यह स्केल के अपने ऐप से अलग हो सकता है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il grasso corporeo è stimato da ciò che la bilancia misura, quando lo invia, e può differire dall’app della bilancia."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "体脂肪率は、体重計が測定値を送信する場合にその値から推定され、体重計のアプリとは異なることがあります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "체지방은 체중계가 측정값을 보내는 경우 그 값으로 추정하며, 체중계 자체 앱과 다를 수 있습니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lichaamsvet wordt geschat op basis van wat de weegschaal meet, als die dat verstuurt, en kan afwijken van de app van de weegschaal."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tkanka tłuszczowa jest szacowana na podstawie pomiaru wagi, jeśli waga go wysyła, i może różnić się od wyniku w aplikacji wagi."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A gordura corporal é estimada a partir do que a balança mede, quando ela envia isso, e pode ser diferente do app da balança."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grăsimea corporală este estimată din ceea ce măsoară cântarul, atunci când trimite acea valoare, și poate diferi de aplicația cântarului."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Процент жира оценивается по измерению весов, если они его передают, и может отличаться от приложения весов."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vücut yağı, tartı gönderdiğinde tartının ölçtüğü değerden tahmin edilir ve tartının kendi uygulamasından farklı olabilir."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відсоток жиру оцінюється за вимірюванням ваг, якщо вони його передають, і може відрізнятися від застосунку ваг."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "体脂率根据体重秤发送的测量值估算，可能与体重秤自带 App 的结果不同。"
+          }
+        }
+      }
+    },
     "Copied": {
       "localizations": {
         "ar": {
@@ -561,6 +673,231 @@
         }
       }
     },
+    "Couldn't measure body fat. Stand on the scale with bare, dry feet.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر قياس دهون الجسم. قف على الميزان حافي القدمين وبقدمين جافتين."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bədən yağını ölçmək mümkün olmadı. Tərəzinin üstündə ayaqyalın və quru ayaqlarla dayanın."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tělesný tuk se nepodařilo změřit. Stoupněte si na váhu bosýma, suchýma nohama."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Körperfett konnte nicht gemessen werden. Stell dich mit bloßen, trockenen Füßen auf die Waage."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo medir la grasa corporal. Súbete a la báscula con los pies descalzos y secos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de mesurer la masse grasse. Montez sur la balance pieds nus et secs."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बॉडी फैट नहीं मापा जा सका। स्केल पर नंगे और सूखे पैरों से खड़े हों।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile misurare il grasso corporeo. Sali sulla bilancia a piedi nudi e asciutti."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "体脂肪を測定できませんでした。素足で、足を乾かして体重計に乗ってください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "체지방을 측정하지 못했습니다. 마른 맨발로 체중계에 올라서세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lichaamsvet kon niet worden gemeten. Ga met blote, droge voeten op de weegschaal staan."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się zmierzyć tkanki tłuszczowej. Stań na wadze bosymi, suchymi stopami."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível medir a gordura corporal. Suba na balança com os pés descalços e secos."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grăsimea corporală nu a putut fi măsurată. Urcă pe cântar cu picioarele goale și uscate."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось измерить процент жира. Встаньте на весы босыми сухими ногами."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vücut yağı ölçülemedi. Tartıya çıplak ve kuru ayakla çık."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не вдалося виміряти відсоток жиру. Станьте на ваги босими сухими ногами."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法测量体脂。请赤脚并保持双脚干燥站上体重秤。"
+          }
+        }
+      }
+    },
+    "Done. You can step off.": {
+      "comment": "Shown in the weigh-in sheet, with a sound, once the scale has given everything.",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم. يمكنك النزول."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hazırdır. Düşə bilərsiniz."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hotovo. Můžete sestoupit."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fertig. Du kannst absteigen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listo. Ya puedes bajarte."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminé. Vous pouvez descendre."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हो गया। आप उतर सकते हैं।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fatto. Puoi scendere."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完了しました。降りて大丈夫です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "완료되었습니다. 내려오셔도 됩니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klaar. Je kunt afstappen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gotowe. Możesz zejść."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pronto. Pode descer."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gata. Poți coborî."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Готово. Можно сходить."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamam. İnebilirsin."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Готово. Можна сходити."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完成，可以下秤了。"
+          }
+        }
+      }
+    },
     "Find My Scale": {
       "localizations": {
         "ar": {
@@ -781,6 +1118,118 @@
           "stringUnit": {
             "state": "translated",
             "value": "忘记此体重秤"
+          }
+        }
+      }
+    },
+    "From Scale": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من الميزان"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tərəzidən"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Z váhy"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Von der Waage"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desde la báscula"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Depuis la balance"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "स्केल से"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dalla bilancia"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "体重計から"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "체중계에서"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Van weegschaal"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Z wagi"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Da balança"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De la cântar"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "С весов"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tartıdan"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "З ваг"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从体重秤"
           }
         }
       }
@@ -1120,6 +1569,119 @@
           }
         }
       }
+    },
+    "Logged %1$@ and %2$@ body fat from your scale": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم تسجيل %1$@ و%2$@ دهون الجسم من ميزانك"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tərəzinizdən %1$@ və %2$@ bədən yağı qeyd edildi"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Z váhy zapsáno %1$@ a %2$@ tělesného tuku"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ und %2$@ Körperfett von deiner Waage erfasst"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se registraron %1$@ y %2$@ de grasa corporal desde tu báscula"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ et %2$@ de masse grasse enregistrés depuis votre balance"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके स्केल से %1$@ और %2$@ बॉडी फैट दर्ज किया गया"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registrati %1$@ e %2$@ di grasso corporeo dalla bilancia"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "体重計から%1$@と体脂肪率%2$@を記録しました"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "체중계에서 %1$@ 및 체지방 %2$@을(를) 기록했습니다"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ en %2$@ lichaamsvet van je weegschaal geregistreerd"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisano %1$@ i %2$@ tkanki tłuszczowej z wagi"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ e %2$@ de gordura corporal registrados da sua balança"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "S-au înregistrat %1$@ și %2$@ grăsime corporală de pe cântar"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Записано с весов: %1$@ и %2$@ жира"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tartından %1$@ ve %2$@ vücut yağı kaydedildi"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Записано з ваг: %1$@ і %2$@ жиру"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已从体重秤记录 %1$@ 和 %2$@ 体脂"
+          }
+        }
+      },
+      "comment": "Shown after a weigh-in that also gave body fat. %1$@ is a weight with its unit, %2$@ a percentage such as 19.7%."
     },
     "Logged %@ from your scale": {
       "comment": "Shown after a weigh-in is saved. %@ is a weight with its unit, such as 72.4 kg.",
@@ -1795,114 +2357,114 @@
         }
       }
     },
-    "Scales that work only over Wi-Fi, or that encrypt their readings, can't be read. Only weight is read, not body fat.": {
+    "Scales that work only over Wi-Fi, or that encrypt their readings, can't be read.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "لا يمكن قراءة الموازين التي تعمل عبر Wi-Fi فقط أو التي تشفّر قراءاتها. يُقرأ الوزن فقط، دون دهون الجسم."
+            "value": "لا يمكن قراءة الموازين التي تعمل عبر Wi-Fi فقط أو التي تشفّر قراءاتها."
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yalnız Wi-Fi ilə işləyən və ya ölçmələrini şifrələyən tərəziləri oxumaq olmur. Yalnız çəki oxunur, bədən yağı oxunmur."
+            "value": "Yalnız Wi-Fi ilə işləyən və ya ölçmələrini şifrələyən tərəziləri oxumaq olmur."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Váhy, které fungují jen přes Wi-Fi nebo svá měření šifrují, nelze přečíst. Čte se pouze hmotnost, ne tělesný tuk."
+            "value": "Váhy, které fungují jen přes Wi-Fi nebo svá měření šifrují, nelze přečíst."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Waagen, die nur über WLAN funktionieren oder ihre Messwerte verschlüsseln, können nicht ausgelesen werden. Es wird nur das Gewicht ausgelesen, nicht der Körperfettanteil."
+            "value": "Waagen, die nur über WLAN funktionieren oder ihre Messwerte verschlüsseln, können nicht ausgelesen werden."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pueden leer las básculas que solo funcionan por Wi-Fi o que cifran sus mediciones. Solo se lee el peso, no la grasa corporal."
+            "value": "No se pueden leer las básculas que solo funcionan por Wi-Fi o que cifran sus mediciones."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les balances qui fonctionnent uniquement en Wi-Fi ou qui chiffrent leurs mesures ne peuvent pas être lues. Seul le poids est lu, pas la masse grasse."
+            "value": "Les balances qui fonctionnent uniquement en Wi-Fi ou qui chiffrent leurs mesures ne peuvent pas être lues."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "जो स्केल केवल Wi-Fi पर चलते हैं या अपनी रीडिंग एन्क्रिप्ट करते हैं, उन्हें पढ़ा नहीं जा सकता। केवल वज़न पढ़ा जाता है, बॉडी फ़ैट नहीं।"
+            "value": "जो स्केल केवल Wi-Fi पर चलते हैं या अपनी रीडिंग एन्क्रिप्ट करते हैं, उन्हें पढ़ा नहीं जा सकता।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le bilance che funzionano solo via Wi-Fi o che cifrano le misurazioni non possono essere lette. Viene letto solo il peso, non il grasso corporeo."
+            "value": "Le bilance che funzionano solo via Wi-Fi o che cifrano le misurazioni non possono essere lette."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wi-Fiでのみ動作する体重計や、測定値を暗号化する体重計は読み取れません。読み取るのは体重のみで、体脂肪は読み取りません。"
+            "value": "Wi-Fiでのみ動作する体重計や、測定値を暗号化する体重計は読み取れません。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wi-Fi로만 작동하거나 측정값을 암호화하는 체중계는 읽을 수 없습니다. 체중만 읽으며 체지방은 읽지 않습니다."
+            "value": "Wi-Fi로만 작동하거나 측정값을 암호화하는 체중계는 읽을 수 없습니다."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Weegschalen die alleen via wifi werken of hun metingen versleutelen, kunnen niet worden uitgelezen. Alleen het gewicht wordt uitgelezen, niet het lichaamsvet."
+            "value": "Weegschalen die alleen via wifi werken of hun metingen versleutelen, kunnen niet worden uitgelezen."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nie można odczytać wag, które działają tylko przez Wi-Fi lub szyfrują pomiary. Odczytywana jest tylko waga, bez tkanki tłuszczowej."
+            "value": "Nie można odczytać wag, które działają tylko przez Wi-Fi lub szyfrują pomiary."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Balanças que funcionam apenas por Wi-Fi ou que criptografam as leituras não podem ser lidas. Apenas o peso é lido, não a gordura corporal."
+            "value": "Balanças que funcionam apenas por Wi-Fi ou que criptografam as leituras não podem ser lidas."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cântarele care funcționează doar prin Wi-Fi sau care își criptează măsurătorile nu pot fi citite. Se citește doar greutatea, nu și grăsimea corporală."
+            "value": "Cântarele care funcționează doar prin Wi-Fi sau care își criptează măsurătorile nu pot fi citite."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Весы, которые работают только через Wi-Fi или шифруют показания, считать нельзя. Считывается только вес, без процента жира."
+            "value": "Весы, которые работают только через Wi-Fi или шифруют показания, считать нельзя."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yalnızca Wi-Fi ile çalışan veya ölçümlerini şifreleyen tartılar okunamaz. Yalnızca kilo okunur, vücut yağı okunmaz."
+            "value": "Yalnızca Wi-Fi ile çalışan veya ölçümlerini şifreleyen tartılar okunamaz."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ваги, які працюють лише через Wi-Fi або шифрують покази, зчитати неможливо. Зчитується лише вага, без відсотка жиру."
+            "value": "Ваги, які працюють лише через Wi-Fi або шифрують покази, зчитати неможливо."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "仅通过 Wi-Fi 工作或对读数加密的体重秤无法读取。只读取体重，不读取体脂。"
+            "value": "仅通过 Wi-Fi 工作或对读数加密的体重秤无法读取。"
           }
         }
       }
@@ -2356,114 +2918,114 @@
         }
       }
     },
-    "Step on your scale while Fud AI is open and your weight is logged for you.": {
+    "Step on your scale while Fud AI is open and your weight is logged for you, with body fat where your scale measures it.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "قف على ميزانك وتطبيق Fud AI مفتوح، وسيُسجَّل وزنك تلقائيًا."
+            "value": "قف على ميزانك وتطبيق Fud AI مفتوح، وسيُسجَّل وزنك تلقائيًا، مع دهون الجسم إن كان ميزانك يقيسها."
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fud AI açıq ikən tərəziyə çıxın, çəkiniz sizin üçün qeyd olunsun."
+            "value": "Fud AI açıq olarkən tərəzinin üstünə çıxın, çəkiniz sizin üçün qeyd ediləcək; tərəziniz ölçürsə, bədən yağı da."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stoupněte si na váhu, když je Fud AI otevřená, a vaše hmotnost se zaznamená za vás."
+            "value": "Stoupněte si na váhu, když je Fud AI otevřená, a vaše hmotnost se zapíše za vás, i tělesný tuk, pokud ho váha měří."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Steig auf deine Waage, während Fud AI geöffnet ist, und dein Gewicht wird für dich erfasst."
+            "value": "Steig auf deine Waage, während Fud AI geöffnet ist, und dein Gewicht wird für dich erfasst, dazu das Körperfett, wenn deine Waage es misst."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Súbete a tu báscula con Fud AI abierta y tu peso se registra por ti."
+            "value": "Súbete a tu báscula con Fud AI abierta y tu peso se registra por ti, junto con la grasa corporal si tu báscula la mide."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Montez sur votre balance avec Fud AI ouvert et votre poids est enregistré pour vous."
+            "value": "Montez sur votre balance pendant que Fud AI est ouverte et votre poids est enregistré pour vous, ainsi que la masse grasse si votre balance la mesure."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fud AI खुला रखकर अपने स्केल पर खड़े हों, आपका वज़न अपने आप दर्ज हो जाएगा।"
+            "value": "Fud AI खुला रखकर अपने स्केल पर खड़े हों और आपका वज़न अपने आप दर्ज हो जाएगा, साथ में बॉडी फैट भी, अगर आपका स्केल उसे मापता है।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sali sulla bilancia con Fud AI aperta e il tuo peso viene registrato per te."
+            "value": "Sali sulla bilancia mentre Fud AI è aperta e il tuo peso viene registrato per te, insieme al grasso corporeo se la bilancia lo misura."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fud AIを開いたまま体重計に乗ると、体重が自動で記録されます。"
+            "value": "Fud AIを開いたまま体重計に乗ると、体重が自動で記録されます。体重計が測定する場合は体脂肪率も記録されます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fud AI를 연 상태로 체중계에 올라서면 체중이 자동으로 기록됩니다."
+            "value": "Fud AI를 연 상태로 체중계에 올라서면 체중이 자동으로 기록되며, 체중계가 측정하는 경우 체지방도 함께 기록됩니다."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ga op je weegschaal staan terwijl Fud AI open is en je gewicht wordt voor je vastgelegd."
+            "value": "Ga op je weegschaal staan terwijl Fud AI open is en je gewicht wordt voor je geregistreerd, met lichaamsvet als je weegschaal dat meet."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stań na wadze, gdy Fud AI jest otwarta, a Twoja waga zostanie zapisana za Ciebie."
+            "value": "Stań na wadze, gdy Fud AI jest otwarta, a Twoja waga zapisze się sama, razem z tkanką tłuszczową, jeśli waga ją mierzy."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Suba na balança com o Fud AI aberto e seu peso é registrado para você."
+            "value": "Suba na balança com o Fud AI aberto e seu peso é registrado para você, junto com a gordura corporal se a sua balança medir."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Urcă pe cântar cu Fud AI deschisă și greutatea ta este înregistrată pentru tine."
+            "value": "Urcă pe cântar cu Fud AI deschis și greutatea ta este înregistrată pentru tine, împreună cu grăsimea corporală dacă al tău cântar o măsoară."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Встаньте на весы, пока Fud AI открыто, и ваш вес будет записан за вас."
+            "value": "Встаньте на весы, пока Fud AI открыт, и вес запишется сам, а вместе с ним и процент жира, если весы его измеряют."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fud AI açıkken tartına çık, kilon senin için kaydedilsin."
+            "value": "Fud AI açıkken tartına çık, kilon senin için kaydedilsin; tartın ölçüyorsa vücut yağı da."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Станьте на ваги, поки Fud AI відкрито, і вашу вагу буде записано за вас."
+            "value": "Станьте на ваги, поки Fud AI відкрито, і вага запишеться сама, а разом із нею й відсоток жиру, якщо ваги його вимірюють."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "打开 Fud AI 后站上体重秤，体重会自动为你记录。"
+            "value": "打开 Fud AI 后站上体重秤，体重会自动记录；如果体重秤能测量，体脂也会一并记录。"
           }
         }
       }
@@ -2800,6 +3362,118 @@
           "stringUnit": {
             "state": "translated",
             "value": "轻点以使用此体重秤"
+          }
+        }
+      }
+    },
+    "To turn it on, go to %@ and choose your scale.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لتشغيله، انتقل إلى %@ واختر ميزانك."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yandırmaq üçün %@ bölməsinə keçin və tərəzinizi seçin."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chcete-li ji zapnout, přejděte do %@ a vyberte svou váhu."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zum Einschalten gehe zu %@ und wähle deine Waage."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para activarlo, ve a %@ y elige tu báscula."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour l’activer, allez dans %@ et choisissez votre balance."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इसे चालू करने के लिए %@ में जाएँ और अपना स्केल चुनें।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per attivarla, vai in %@ e scegli la tua bilancia."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オンにするには、%@を開いて体重計を選んでください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "켜려면 %@ 메뉴에서 체중계를 선택하세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ga naar %@ om dit in te schakelen en kies je weegschaal."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aby to włączyć, przejdź do %@ i wybierz swoją wagę."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para ativar, vá em %@ e escolha sua balança."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ca să o activezi, mergi la %@ și alege-ți cântarul."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чтобы включить, откройте %@ и выберите свои весы."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açmak için %@ bölümüne git ve tartını seç."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Щоб увімкнути, відкрийте %@ і виберіть свої ваги."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要开启，请前往“%@”并选择你的体重秤。"
           }
         }
       }

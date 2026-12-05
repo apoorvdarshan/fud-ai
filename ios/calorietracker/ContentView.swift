@@ -2356,7 +2356,9 @@ private var dailyStepsTaskKey: String {
                     guard let meals = MealShare.meals(from: url) else { return }
                     activeSheet = nil
                     pendingSharedMeals = meals
+                    makeWayForImport()
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+                        makeWayForImport()
                         activeSheet = .importSharedMeal
                     }
                 }
@@ -2555,13 +2557,23 @@ private var dailyStepsTaskKey: String {
         currentImages = [image]
         currentEmoji = nil
         currentFoodSource = .snapFood
+        makeWayForImport()
 
         // A slight delay ensures the view hierarchy is clear before presenting
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+            makeWayForImport()
             pendingContextImage = image
             sharedImageNote = ""
             showContextSheet = true
         }
+    }
+
+    /// A shared photo or meal is about to open its own sheet, so a one-time
+    /// introduction must not be on screen, or arrive, in its place. Asked twice:
+    /// at once, to clear one already showing, and again just before the sheet, in
+    /// case this ran before the app was listening on a cold launch.
+    private func makeWayForImport() {
+        NotificationCenter.default.post(name: .deferShortcutIntro, object: nil)
     }
 
     private func startAnalysis(image: UIImage, mode: CameraMode, description: String? = nil) {

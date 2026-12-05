@@ -50,8 +50,34 @@ class BodyFatStore {
         syncProfileBodyFatToLatest()
     }
 
+    /// When the readings worked out from a Bluetooth scale that the user then deleted
+    /// were taken. The scale app's own figure for the same weigh-in has another id and
+    /// another value, so the time is what keeps it from being imported in their place.
+    static let deletedScaleReadingTimesKey = "deletedScaleBodyFatTimes"
+
+    static func deletedScaleReadingTimes(in defaults: UserDefaults = .standard) -> [Date] {
+        // Kept as strings: the backup format carries string arrays, not arrays of numbers.
+        (defaults.stringArray(forKey: deletedScaleReadingTimesKey) ?? []).compactMap(Double.init).map(Date.init(timeIntervalSince1970:))
+    }
+
+    /// True when a reading from another source is for a weigh-in Fud AI read from
+    /// the scale itself (still held, or deleted since): the same weigh-in, whatever
+    /// the two formulas say.
+    nonisolated static func isEchoOfScaleReading(date: Date, existing: [BodyFatEntry], deletedScaleTimes: [Date]) -> Bool {
+        let times = existing.filter { $0.source == WeightEntry.bluetoothScaleSource }.map(\.date) + deletedScaleTimes
+        return times.contains { abs($0.timeIntervalSince(date)) <= ScaleBodyFat.echoWindow }
+    }
+
+    func isEchoOfScaleReading(date: Date) -> Bool {
+        Self.isEchoOfScaleReading(date: date, existing: entries, deletedScaleTimes: Self.deletedScaleReadingTimes())
+    }
+
     func deleteEntry(_ entry: BodyFatEntry) {
         let id = entry.id
+        if entries.first(where: { $0.id == id })?.source == WeightEntry.bluetoothScaleSource {
+            let times = Self.deletedScaleReadingTimes().map(\.timeIntervalSince1970) + [entry.date.timeIntervalSince1970]
+            UserDefaults.standard.set(times.map { String($0) }, forKey: Self.deletedScaleReadingTimesKey)
+        }
         entries.removeAll { $0.id == id }
         saveEntries()
         onEntryDeleted?(id)

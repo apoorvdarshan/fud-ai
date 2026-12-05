@@ -253,6 +253,128 @@ struct BluetoothScaleTests {
         }
     }
 
+    // MARK: - Hearing a scale
+
+    /// What the user's own Fitdays scale ("AAA044") sent with nobody on it.
+    private let realIdleFrame = Data([0xAC, 0xA0, 0x33, 0x25, 0x2B, 0x5D, 0x85, 0xA0, 0xA0, 0x2C, 0xA0, 0xA0, 0x0D, 0xB9])
+
+    /// The same scale with a weight on it: the frame it would send for `grams`.
+    private func fitdaysFrame(grams: UInt32, locked: Bool) -> Data {
+        let key: UInt8 = 0xA0
+        let value = (locked ? UInt32(1) << 31 : 0) | grams
+        var payload: [UInt8] = [UInt8(value >> 24), UInt8(value >> 16 & 0xFF), UInt8(value >> 8 & 0xFF), UInt8(value & 0xFF), 0xAD]
+        payload.append(UInt8(payload.reduce(0) { $0 + Int($1) } & 0x1F))
+        return Data([0xAC, key, 0x33, 0x25, 0x2B, 0x5D, 0x85, 0xA0] + payload.map { $0 ^ key })
+    }
+
+    private func fitdays(_ manufacturer: Data) -> ScaleAdvertisement {
+        ScaleAdvertisement(localName: "AAA044", manufacturerData: manufacturer, serviceData: [:], serviceUUIDs: ["FFB0"])
+    }
+
+    @Test func aScaleCanBeChosenWithoutStandingOnIt() throws {
+        try withDefaults { defaults in
+            let manager = BluetoothScaleManager(defaults: defaults)
+            let scale = UUID()
+            manager.setEnabled(true)
+            manager.beginSearch()
+
+            // Awake, nobody on it. One sighting could be anything; three are offered.
+            manager.heard(fitdays(realIdleFrame), from: scale, connectable: false, signal: -61)
+            manager.heard(fitdays(realIdleFrame), from: scale, connectable: false, signal: -61)
+            #expect(manager.candidates.isEmpty)
+            manager.heard(fitdays(realIdleFrame), from: scale, connectable: false, signal: -60)
+            let offered = try #require(manager.candidates.first)
+            #expect(manager.candidates.count == 1)
+            #expect(offered.id == scale)
+            #expect(offered.family == .icomonBroadcast)
+            #expect(offered.name == "AAA044")
+            #expect(offered.weightKg == nil, "nothing to show until someone steps on")
+
+            // Other devices nearby are not offered, however often they are heard.
+            let headphones = ScaleAdvertisement(localName: "AWEI H70", manufacturerData: Data([0x4C, 0x31, 0x41, 0x42, 0xC2, 0x02, 0xB4, 0x60, 0x12, 0x34]))
+            for _ in 0..<10 { manager.heard(headphones, from: UUID(), connectable: true, signal: -40) }
+            #expect(manager.candidates.count == 1)
+
+            // Stepping on shows the weight in the same row.
+            manager.heard(fitdays(fitdaysFrame(grams: 69_150, locked: false)), from: scale, connectable: false, signal: -60)
+            manager.heard(fitdays(fitdaysFrame(grams: 69_200, locked: false)), from: scale, connectable: false, signal: -60)
+            #expect(manager.candidates.first?.weightKg == 69.2)
+            #expect(manager.candidates.count == 1)
+
+            manager.pair(offered)
+            #expect(manager.pairedScale?.id == scale)
+            #expect(!manager.isSearching)
+            #expect(BluetoothScaleManager(defaults: defaults).pairedScale?.id == scale, "chosen once, and kept")
+        }
+    }
+
+    @Test func theChosenScaleIsHeardLoggedAndRecorded() throws {
+        let now = Date.now
+        try withStore([WeightEntry(date: now - 5 * 86_400, weightKg: 67.8)]) { manager, store in
+            let scale = UUID()
+            manager.setEnabled(true)
+            manager.pair(.init(id: scale, name: "AAA044", family: .icomonBroadcast, weightKg: nil, signal: -61))
+            #expect(!manager.hearsScale)
+
+            // Awake with nobody on it: heard, and nothing to log.
+            for second in 0..<3 {
+                #expect(!manager.heard(fitdays(realIdleFrame), from: scale, connectable: false, signal: -61, at: now + Double(second)))
+            }
+            #expect(manager.hearsScale)
+            #expect(manager.liveWeightKg == nil)
+            #expect(store.entries.count == 1)
+
+            // Another scale of the same kind nearby is not this one.
+            manager.heard(fitdays(fitdaysFrame(grams: 81_000, locked: true)), from: UUID(), connectable: false, signal: -50, at: now + 3)
+            #expect(store.entries.count == 1)
+
+            manager.heard(fitdays(fitdaysFrame(grams: 68_900, locked: false)), from: scale, connectable: false, signal: -61, at: now + 4)
+            #expect(manager.liveWeightKg == 68.9)
+            manager.heard(fitdays(fitdaysFrame(grams: 69_200, locked: true)), from: scale, connectable: false, signal: -61, at: now + 5)
+            manager.heard(fitdays(fitdaysFrame(grams: 69_200, locked: true)), from: scale, connectable: false, signal: -61, at: now + 5.5)
+            let logged = store.entries.filter { $0.source == WeightEntry.bluetoothScaleSource }
+            #expect(logged.map(\.weightKg) == [69.2])
+
+            // The copied details carry what the scale sent for that weigh-in, byte for byte.
+            let lines = manager.searchDetails(now: now + 6).split(separator: "\n").map(String.init)
+            let chosen = try #require(lines.firstIndex { $0.hasPrefix("Chosen scale: name=AAA044 format=icomonBroadcast") })
+            #expect(Array(lines[(chosen + 1)...]) == [
+                "adv \(BluetoothScaleManager.hex(fitdaysFrame(grams: 68_900, locked: false))) 68.9kg settling",
+                "adv \(BluetoothScaleManager.hex(fitdaysFrame(grams: 69_200, locked: true))) 69.2kg locked x2",
+            ])
+
+            // Turning the feature off stops the listening, and the hearing with it.
+            manager.setEnabled(false)
+            #expect(!manager.heard(fitdays(fitdaysFrame(grams: 70_000, locked: true)), from: scale, connectable: false, signal: -61, at: now + 400))
+            #expect(store.entries.count == 2)
+        }
+    }
+
+    @Test func aConnectTypeScaleIsAskedForOnlyWhenItIsTheChosenOne() throws {
+        try withDefaults { defaults in
+            let manager = BluetoothScaleManager(defaults: defaults)
+            let scale = UUID()
+            let advertising = ScaleAdvertisement(localName: "MY_SCALE", serviceUUIDs: ["181D"])
+            manager.setEnabled(true)
+            #expect(!manager.heard(advertising, from: scale, connectable: true, signal: -50), "nothing is chosen yet")
+            manager.pair(.init(id: scale, name: "MY_SCALE", family: .bluetoothStandard, weightKg: nil, signal: -50))
+            #expect(manager.heard(advertising, from: scale, connectable: true, signal: -50))
+            #expect(!manager.heard(advertising, from: UUID(), connectable: true, signal: -50), "another scale")
+            #expect(!manager.heard(advertising, from: scale, connectable: false, signal: -50), "not connectable right now")
+        }
+    }
+
+    @Test func oneAdvertisementReadsAsOneLineOfTheCopiedDetails() {
+        let weighing = fitdays(fitdaysFrame(grams: 69_200, locked: true))
+        let frame = ScaleDecoder.decode(advertisement: weighing)
+        #expect(BluetoothScaleManager.traceLine(weighing, frame: frame) == "adv \(BluetoothScaleManager.hex(fitdaysFrame(grams: 69_200, locked: true))) 69.2kg locked")
+        #expect(BluetoothScaleManager.traceLine(fitdays(realIdleFrame), frame: nil) == "adv aca033252b5d85a0a02ca0a00db9 -")
+        let xiaomi = ScaleAdvertisement(serviceData: ["181B": Data([0x02, 0x20])])
+        #expect(BluetoothScaleManager.traceLine(xiaomi, frame: nil) == "adv 181B=0220 -")
+        let unflagged = ScaleFrame(family: .eufyBroadcast, weightKg: 72.3, isStable: nil)
+        #expect(BluetoothScaleManager.traceLine(ScaleAdvertisement(), frame: unflagged) == "adv 72.3kg unflagged")
+    }
+
     // MARK: - Scales that keep the time
 
     private func stamped(_ weightKg: Double, _ stampedAt: Date) -> ScaleFrame {
@@ -574,7 +696,7 @@ struct BluetoothScaleTests {
         )
         let lines = details.split(separator: "\n").map(String.init)
         #expect(lines.prefix(3) == ["Bluetooth scale details", "Fud AI test", "Devices heard: 2"])
-        #expect(lines[3].hasPrefix("1. name=MY_SCALE signal=-50 heard=14 read=2 connectable=true services=FFB0 maker=aca0 serviceData=181B=0220"))
+        #expect(lines[3] == "1. name=MY_SCALE signal=-50 heard=14 read=2 connectable=true services=FFB0 maker=aca0 serviceData=181B=0220 idle=0")
         #expect(lines[4].hasPrefix("2. name=Headphones"))
         #expect(!details.contains("4c00"))
     }
@@ -654,6 +776,22 @@ struct BluetoothScaleTests {
         #expect(BluetoothScaleText.supportedNames.contains("Fitdays / iComon"))
     }
 
+    @Test func theWayToTheSettingIsSpelledWithTheAppsOwnWords() {
+        let parts = BluetoothScaleText.settingsPath.components(separatedBy: " › ")
+        #expect(parts.count == 3)
+        #expect(parts.allSatisfy { !$0.isEmpty })
+        #expect(parts.first == String(localized: "Settings"))
+        #expect(parts.last == String(localized: "Bluetooth Scale", table: BluetoothScaleText.table))
+    }
+
+    @Test func eachBluetoothProblemHasItsOwnWordsAndNoProblemHasNone() {
+        #expect(BluetoothScaleText.problem(for: .ready).isEmpty)
+        #expect(BluetoothScaleText.problem(for: .unknown).isEmpty, "not asked yet is not a problem")
+        let problems = [BluetoothScaleManager.Availability.poweredOff, .unauthorized, .unsupported].map(BluetoothScaleText.problem(for:))
+        #expect(problems.allSatisfy { !$0.isEmpty })
+        #expect(Set(problems).count == 3)
+    }
+
     @Test func theBluetoothPermissionTextShipsInTheApp() {
         let text = Bundle.main.object(forInfoDictionaryKey: "NSBluetoothAlwaysUsageDescription") as? String
         #expect(text?.isEmpty == false, "iOS ends the app when Bluetooth is used without this text")
@@ -662,7 +800,7 @@ struct BluetoothScaleTests {
     @Test(.enabled(if: LocalizationCatalogTests.sourceCatalogsAvailable))
     func everyStringShipsInEveryLanguage() throws {
         let strings = try LocalizationCatalogTests.sourceStrings("calorietracker/BluetoothScale.xcstrings")
-        #expect(strings.count >= 27)
+        #expect(strings.count >= 29)
         for (key, entry) in strings {
             let localizations = entry["localizations"] as? [String: Any] ?? [:]
             for language in LocalizationCatalogTests.appLanguages {

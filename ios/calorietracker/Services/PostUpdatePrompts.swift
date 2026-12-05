@@ -27,6 +27,9 @@ enum PostUpdatePrompts {
     /// a system tear-down or a killed app shows it again on the next launch.
     static let shortcutIntroStepKey = "updateIntro.homeShortcuts.step"
     static let whatsNewSeenKey = "hasSeenWhatsNew.liveVoice"
+    /// The Bluetooth scale introduction. Set only by its own buttons, so a killed
+    /// app shows it again on the next launch.
+    static let bluetoothScaleIntroSeenKey = "updateIntro.bluetoothScale.seen"
 
     static var hasSeenHostedUpsell: Bool {
         get { UserDefaults.standard.bool(forKey: hostedUpsellSeenKey) }
@@ -52,6 +55,7 @@ enum PostUpdatePrompts {
     /// an "existing user who just updated".
     static func markAllSeenForFreshInstall() {
         UserDefaults.standard.set(2, forKey: shortcutIntroStepKey)
+        UserDefaults.standard.set(true, forKey: bluetoothScaleIntroSeenKey)
         hasSeenHostedUpsell = true
         hasSeenMeetDeveloper = true
         hasSeenWhatsNew = true
@@ -74,6 +78,12 @@ enum PostUpdatePrompts {
 
     static func shouldOfferHostedUpgrade(hasEntitlement: Bool, hasPurchasablePlans: Bool) -> Bool {
         !hasEntitlement && hasPurchasablePlans
+    }
+
+    /// The Bluetooth scale introduction is shown once, on a launch that has no
+    /// earlier introduction left to show: one sheet per launch.
+    static func shouldIntroduceBluetoothScale(seen: Bool, shortcutIntroStep: Int) -> Bool {
+        !seen && shortcutIntroStep >= 2
     }
 }
 

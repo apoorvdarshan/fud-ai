@@ -549,9 +549,9 @@ struct CumulativeBalanceSection: View {
                     .font(.system(.subheadline, design: .rounded))
                     .foregroundStyle(.secondary)
                 Chart(balance.points, id: \.date) { point in
-                    AreaMark(x: .value("Day", point.date), y: .value("Total", point.total))
+                    AreaMark(x: .value("Day", point.date), y: .value("Total", energyUnit.displayValue(kcal: point.total)))
                         .foregroundStyle(AppColors.calorie.opacity(0.12))
-                    LineMark(x: .value("Day", point.date), y: .value("Total", point.total))
+                    LineMark(x: .value("Day", point.date), y: .value("Total", energyUnit.displayValue(kcal: point.total)))
                         .foregroundStyle(AppColors.calorie)
                         .interpolationMethod(.monotone)
                 }
@@ -569,7 +569,7 @@ struct CumulativeBalanceSection: View {
             .padding()
             .progressCardStyle()
             .accessibilityIdentifier("progress.cumulativeBalance")
-            .task(id: "\(foodStore?.entries.count ?? 0)-\(weightStore?.entries.count ?? 0)-\(Int(profile.tdee))") {
+            .task(id: "\(foodStore?.entriesRevision ?? 0)-\(EmpiricalMaintenance.signature(of: weightStore?.entries ?? []))-\(Int(profile.tdee))") {
                 guard let foodStore, let weightStore else { return }
                 learned = EmpiricalMaintenance.estimate(foods: foodStore.entries, weights: weightStore.entries, profile: profile)
             }

@@ -552,8 +552,12 @@ struct HostedPaywallView: View {
         .background(.bar)
     }
 
-    /// Someone without a plan can always carry on with their own key, free.
-    private var offersOwnKeyLink: Bool { showsOwnKeyLink && !rc.hasHostedEntitlement }
+    /// Someone without a plan can always carry on with their own key, free. Not shown to
+    /// someone already running on a key of their own that is set up: it would change nothing.
+    private var offersOwnKeyLink: Bool {
+        showsOwnKeyLink && !rc.hasHostedEntitlement
+            && (AIModeSettings.isHosted || !AIProviderSettings.hasUsableOwnProvider)
+    }
 
     // MARK: Small helpers
 

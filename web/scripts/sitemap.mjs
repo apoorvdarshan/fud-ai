@@ -73,21 +73,72 @@ export async function renderSitemap(root = site) {
   ].join("\n");
 }
 
+// robots.txt groups: consecutive User-agent lines share the rules that follow them.
+export function parseRobots(text) {
+  const groups = [];
+  let group = null;
+  let readingAgents = false;
+  for (const raw of text.split(/\r?\n/)) {
+    const field = raw.replace(/#.*/, "").match(/^\s*([A-Za-z-]+)\s*:\s*(.*?)\s*$/);
+    if (!field) continue;
+    const [, name, value] = field;
+    const key = name.toLowerCase();
+    if (key === "user-agent") {
+      if (!readingAgents) groups.push(group = { agents: [], rules: [] });
+      group.agents.push(value.toLowerCase());
+      readingAgents = true;
+      continue;
+    }
+    readingAgents = false;
+    // An empty Disallow allows everything, so it adds no rule.
+    if (group && value && (key === "allow" || key === "disallow")) {
+      group.rules.push({ allow: key === "allow", pattern: value });
+    }
+  }
+  return groups;
+}
+
+// `*` matches any characters and a trailing `$` anchors the end of the path.
+const robotsPattern = (pattern) => {
+  const anchored = pattern.endsWith("$");
+  const body = (anchored ? pattern.slice(0, -1) : pattern)
+    .split("*").map((part) => part.replace(/[.+?^${}()|[\]\\]/g, "\\$&")).join(".*");
+  return new RegExp(`^${body}${anchored ? "$" : ""}`);
+};
+
+// Google's evaluation: a crawler follows the groups that name it, else the `*` groups;
+// the longest matching rule wins, and Allow wins a tie.
+export function robotsAllows(groups, agent, path) {
+  const named = groups.filter((group) => group.agents.includes(agent.toLowerCase()));
+  const rules = (named.length ? named : groups.filter((group) => group.agents.includes("*")))
+    .flatMap((group) => group.rules);
+  let best = null;
+  for (const rule of rules) {
+    if (!robotsPattern(rule.pattern).test(path)) continue;
+    if (!best || rule.pattern.length > best.pattern.length
+      || (rule.pattern.length === best.pattern.length && rule.allow)) best = rule;
+  }
+  return !best || best.allow;
+}
+
 export async function checkSitemap(root = site) {
   const xml = await readFile(new URL("sitemap.xml", root), "utf8");
   if (xml !== await renderSitemap(root)) {
     throw new Error("Stale sitemap.xml; run npm --prefix web run sitemap");
   }
-  const robots = (await readFile(new URL("robots.txt", root), "utf8")).split(/\r?\n/);
-  if (!robots.includes(`Sitemap: ${origin}/sitemap.xml`)) {
+  const robots = await readFile(new URL("robots.txt", root), "utf8");
+  if (!robots.split(/\r?\n/).includes(`Sitemap: ${origin}/sitemap.xml`)) {
     throw new Error("robots.txt does not reference the canonical sitemap");
   }
-  // A Disallow rule (for any crawler) must never cover a page the sitemap asks to index.
-  const blocked = robots.map((line) => line.match(/^Disallow:\s*(\S+)/i)?.[1]).filter(Boolean);
-  for (const [, loc] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
-    const { pathname } = new URL(loc);
-    if (blocked.some((rule) => pathname.startsWith(rule))) {
-      throw new Error(`robots.txt blocks sitemap URL ${pathname}`);
+  // Search crawlers must be able to fetch every page and image the sitemap lists.
+  const groups = parseRobots(robots);
+  for (const [, loc] of xml.matchAll(/<(?:image:)?loc>([^<]+)<\/(?:image:)?loc>/g)) {
+    const url = new URL(loc.replaceAll("&amp;", "&"));
+    if (url.origin !== origin) continue;
+    for (const agent of ["Googlebot", "Bingbot"]) {
+      if (!robotsAllows(groups, agent, url.pathname + url.search)) {
+        throw new Error(`robots.txt blocks sitemap URL ${url.pathname} for ${agent}`);
+      }
     }
   }
 }

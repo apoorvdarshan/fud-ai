@@ -171,11 +171,15 @@ describe("hosted-ai identity and auth", () => {
     expect(harness.calls.filter((c) => c.url.includes("generativelanguage")).length).toBe(3);
   });
 
-  it("keeps transcription with the plans, and stops the free actions at the day's shared budget", async () => {
+  it("keeps Coach and transcription with the plans, and stops the free actions at the day's shared budget", async () => {
     const harness = createHarness({ revenueCat: { plan: "none" } });
     const transcribe = await call(harness, post("/transcribe", { audio: "AAAA", mimeType: "audio/wav" }));
     expect(transcribe.status).toBe(403);
     expect(harness.calls.some((c) => c.url.includes("deepgram"))).toBe(false);
+    const coach = await call(harness, post("/gemini", { requestBody: geminiBody() }));
+    expect(coach.status).toBe(403);
+    await expect(coach.json()).resolves.toMatchObject({ error: "subscription_required", quota: { dailyUsed: 0, dailyLimit: 3 } });
+    expect(harness.calls.some((c) => c.url.includes("generativelanguage"))).toBe(false);
 
     harness.store.freeBudgetUsed.set("2026-09-13", 900);
     const overBudget = await call(harness, post("/generate", { prompt: "hi" }));

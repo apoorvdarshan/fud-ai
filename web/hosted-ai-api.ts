@@ -223,10 +223,12 @@ export async function handleHostedAIRequest(
     const row = await loadVerifiedLedger(ledger, client.userId, client.userIdHash);
     const withoutPlan = row.plan === "none";
     if (withoutPlan) {
-      // Without a plan there are a few free actions, for text and photo analysis
-      // only: transcription is billed by the minute and stays with the plans.
+      // Without a plan there are a few free actions, for one-shot analysis only
+      // (`/generate`: a photo or a description in, an estimate out). Coach runs
+      // several rounds a reply with far larger requests, and transcription is
+      // billed by the minute; both stay with the plans.
       const quota = quotaFromRow(row, now());
-      const freeRoute = subpath === "/generate" || subpath === "/gemini";
+      const freeRoute = subpath === "/generate";
       if (!freeRoute || quota.dailyUsed + ACTION_COST > quota.dailyLimit) {
         throw new HostedAIError(403, "subscription_required", { quota });
       }
@@ -237,6 +239,7 @@ export async function handleHostedAIRequest(
     const prepared = await prepare(request, env);
 
     if (withoutPlan && !(await reserveFreeAction(ledger, env, now()))) {
+      ledger.log?.({ event: "hosted_ai_free_budget_spent", day: utcDayKey(now()) });
       throw new HostedAIError(403, "subscription_required", { quota: quotaFromRow(row, now()), reason: "free_budget_spent" });
     }
 

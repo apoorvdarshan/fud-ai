@@ -124,7 +124,7 @@ The app ships **no proxy secret**. It sends only its RevenueCat app user id (`X-
 ## Free actions and what is sold (9.2)
 
 - **Without a plan:** 3 free hosted actions, once (not per day), for text and photo
-  analysis only (`/generate`, `/gemini`). The Worker counts them on the ledger row
+  analysis only (`/generate`; Coach on `/gemini` needs a plan). The Worker counts them on the ledger row
   under the fixed `usage_day` `free-scans` and reports them as plan `none`,
   `dailyLimit` 3. Transcription and live voice still need a plan. When they are used
   up the Worker answers `403 subscription_required` and the apps show the plans.

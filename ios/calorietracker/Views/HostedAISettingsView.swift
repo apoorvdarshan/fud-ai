@@ -275,6 +275,11 @@ struct HostedPaywallView: View {
             .onChange(of: rc.offerings) { _, _ in
                 reconcileSelection()
             }
+            // The plans on sale follow the active plan (a restore can end Pro while
+            // this sheet is open), so the selection has to follow it too.
+            .onChange(of: rc.activePlan) { _, _ in
+                reconcileSelection()
+            }
             .alert("Purchase", isPresented: Binding(
                 get: { errorMessage != nil },
                 set: { if !$0 { errorMessage = nil } }

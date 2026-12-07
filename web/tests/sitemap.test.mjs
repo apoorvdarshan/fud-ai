@@ -16,9 +16,9 @@ beforeEach(async () => {
 afterEach(async () => { await rm(dir, { recursive: true, force: true }); });
 
 const page = (file, { path = `/${file.slice(0, -5)}`, date = "2026-11-26", title = file,
-  description = `${file} description`, noindex = false } = {}) => writeFile(new URL(file, root), `
+  description = `${file} description`, noindex = false, head = "" } = {}) => writeFile(new URL(file, root), `
     <title>${title}</title><meta name="description" content="${description}">
-    ${noindex ? '<meta name="robots" content="noindex,follow">' : ""}
+    ${noindex ? '<meta name="robots" content="noindex,follow">' : ""}${head}
     <link rel="canonical" href="${origin}${path}">
     <script type="application/ld+json">${JSON.stringify({
       "@graph": [{ "@type": "WebPage", url: origin + path, dateModified: date }],
@@ -62,4 +62,54 @@ it("rejects stale XML or an incorrect robots sitemap URL", async () => {
   await expect(checkSitemap(root)).rejects.toThrow("canonical sitemap");
   await writeFile(robots, `Sitemap: ${origin}/sitemap.xml\n`);
   await expect(checkSitemap(root)).resolves.toBeUndefined();
+});
+
+it("rejects a robots.txt rule that blocks a sitemap URL", async () => {
+  await page("guides/meal.html");
+  await writeFile(new URL("sitemap.xml", root), await renderSitemap(root));
+  const robots = new URL("robots.txt", root);
+  await writeFile(robots, `User-agent: *\nAllow: /\nDisallow: /guides/\n\nSitemap: ${origin}/sitemap.xml\n`);
+  await expect(checkSitemap(root)).rejects.toThrow("blocks sitemap URL /guides/meal");
+  await writeFile(robots, `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${origin}/sitemap.xml\n`);
+  await expect(checkSitemap(root)).resolves.toBeUndefined();
+});
+
+const checkWithRobots = async (rules) => {
+  await page("guides/meal.html");
+  await writeFile(new URL("sitemap.xml", root), await renderSitemap(root));
+  await writeFile(new URL("robots.txt", root), `${rules}\n\nSitemap: ${origin}/sitemap.xml\n`);
+  return checkSitemap(root);
+};
+
+it.each([
+  ["a wildcard", "User-agent: *\nDisallow: /guides/*"],
+  ["an end-anchored path", "User-agent: *\nDisallow: /guides/meal$"],
+  ["a wildcard inside the path", "User-agent: *\nDisallow: /*/meal"],
+  ["a longer Disallow than the Allow", "User-agent: *\nAllow: /guides/\nDisallow: /guides/m"],
+  ["Googlebot's own group", "User-agent: *\nAllow: /\n\nUser-agent: Googlebot\nDisallow: /guides/"],
+  ["a group shared by several crawlers", "User-agent: Bingbot\nUser-agent: Googlebot\nDisallow: /"],
+])("rejects %s rule that blocks a sitemap URL", async (_, rules) => {
+  await expect(checkWithRobots(rules)).rejects.toThrow("blocks sitemap URL /guides/meal");
+});
+
+it.each([
+  ["a more specific Allow", "User-agent: *\nDisallow: /guides/\nAllow: /guides/meal"],
+  ["an Allow that ties a Disallow", "User-agent: *\nDisallow: /guides/\nAllow: /guides/"],
+  ["an end anchor that leaves the page out", "User-agent: *\nDisallow: /guides$"],
+  ["another crawler's group", "User-agent: GPTBot\nDisallow: /"],
+  ["an empty Disallow", "User-agent: *\nDisallow:"],
+  ["a commented-out rule", "User-agent: *\n# Disallow: /guides/"],
+])("accepts %s", async (_, rules) => {
+  await expect(checkWithRobots(rules)).resolves.toBeUndefined();
+});
+
+it("rejects a rule that blocks the homepage's sitemap images", async () => {
+  await mkdir(new URL("assets/", root));
+  await writeFile(new URL("assets/cover.jpg", root), "");
+  await page("index.html", { path: "/", head: `<meta property="og:image" content="${origin}/assets/cover.jpg">` });
+  const xml = await renderSitemap(root);
+  expect(xml).toContain(`<image:loc>${origin}/assets/cover.jpg</image:loc>`);
+  await writeFile(new URL("sitemap.xml", root), xml);
+  await writeFile(new URL("robots.txt", root), `User-agent: *\nDisallow: /assets/\n\nSitemap: ${origin}/sitemap.xml\n`);
+  await expect(checkSitemap(root)).rejects.toThrow("blocks sitemap URL /assets/cover.jpg");
 });

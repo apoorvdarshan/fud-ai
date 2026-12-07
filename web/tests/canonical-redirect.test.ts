@@ -11,6 +11,9 @@ describe("canonical redirect", () => {
       ["https://fud-ai.app/privacy.html", "https://www.fud-ai.app/privacy"],
       ["https://www.fud-ai.app/privacy.html", "https://www.fud-ai.app/privacy"],
       ["https://www.fud-ai.app/index.html", "https://www.fud-ai.app/"],
+      ["https://www.fud-ai.app/index", "https://www.fud-ai.app/"],
+      ["https://www.fud-ai.app/guides/index.html", "https://www.fud-ai.app/guides"],
+      ["https://www.fud-ai.app/guides/index", "https://www.fud-ai.app/guides"],
       ["https://www.fud-ai.app/privacy/", "https://www.fud-ai.app/privacy"],
       ["https://fud-ai.app/free-ai-calorie-tracker/?utm=share", "https://www.fud-ai.app/free-ai-calorie-tracker?utm=share"],
     ];
@@ -26,6 +29,7 @@ describe("canonical redirect", () => {
       "https://www.fud-ai.app/",
       "https://www.fud-ai.app/privacy",
       "https://www.fud-ai.app/privacy?ref=app",
+      "https://www.fud-ai.app/guides/gemini-api-key",
       "https://fud-ai.app/api/discord/interactions",
       "https://fud-ai.app/api/hosted-ai/v1/models",
       "https://fud-ai.app/api/challenge/v1/leaderboard",

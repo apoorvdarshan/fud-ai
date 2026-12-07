@@ -17,6 +17,15 @@ const checkedHref = (href) => {
 };
 const link = ([label, href]) => `<a href="${checkedHref(href)}">${escapeHtml(label)}</a>`;
 const links = (items) => `<ul>${items.map((entry) => `<li>${link(entry)}</li>`).join("\n")}</ul>`;
+// Guide text may use `code` and [label](href) links; everything else is escaped.
+const code = (text) => escapeHtml(text).replace(/`([^`]+)`/g, "<code>$1</code>");
+const inline = (text) => text.split(/(\[[^\]]+\]\([^)\s]+\))/).map((part) => {
+  const [, label, href] = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/) ?? [];
+  return label ? `<a href="${checkedHref(href)}">${code(label)}</a>` : code(part);
+}).join("");
+// A block is a paragraph (string), numbered steps (array), or a bullet list ({ list }).
+const blockText = (block) => typeof block === "string" ? [block]
+  : (Array.isArray(block) ? block : block?.list ?? []).flatMap(blockText);
 const publication = "2026-11-26";
 
 const [style, header, footer] = await readChrome();
@@ -26,19 +35,20 @@ const bySlug = new Map();
 const unique = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 for (const group of collections) {
   if (!unique.test(group.id) || !group.guides.length) throw new Error(`Invalid collection: ${group.id}`);
-  for (const [slug, title, summary, sections, refs = [], related = [], updated = publication] of group.guides) {
-    const content = sections.flat().flat().join(" ");
+  for (const [slug, title, summary, sections, refs = [], related = [], updated = publication, published = publication] of group.guides) {
+    const content = sections.flatMap(blockText).join(" ");
     if (!unique.test(slug) || bySlug.has(slug) || !title || !summary || sections.length < 2 || content.split(/\s+/).length < 65) {
       throw new Error(`Missing, duplicate, or thin guide: ${slug}`);
     }
     if (group.id === "comparisons" && !refs.some(([, href]) => href.startsWith("https://") && !href.includes("fud-ai"))) {
       throw new Error(`Comparison without a third-party source: ${slug}`);
     }
-    bySlug.set(slug, { title, summary, sections, refs, related, group, updated });
+    if (published > updated) throw new Error(`${slug}: published after it was updated`);
+    bySlug.set(slug, { title, summary, sections, refs, related, group, updated, published });
   }
 }
 
-function page({ title, description, path, updated, crumbs, body, article }) {
+function page({ title, description, path, updated, published = publication, crumbs, body, article }) {
   const url = `${origin}${path}`;
   const fullTitle = `${title} | Fud AI`;
   const image = `${origin}/assets/opengraph.jpg?v=20261020`;
@@ -54,7 +64,7 @@ function page({ title, description, path, updated, crumbs, body, article }) {
   }];
   if (article) graph.push({
     "@type": "Article", "@id": `${url}#article`, headline: title, description,
-    datePublished: publication, dateModified: updated, mainEntityOfPage: { "@id": `${url}#webpage` },
+    datePublished: published, dateModified: updated, mainEntityOfPage: { "@id": `${url}#webpage` },
     author: { "@type": "Organization", name: "Fud AI", url: `${origin}/` },
   });
   return `<!doctype html>
@@ -107,10 +117,17 @@ ${footer}
 `;
 }
 
+function block(value) {
+  if (typeof value === "string") return `<p>${inline(value)}</p>`;
+  const [tag, items] = Array.isArray(value) ? ["ol", value] : ["ul", value?.list];
+  if (!Array.isArray(items) || !items.length || items.some((item) => typeof item !== "string")) {
+    throw new Error(`Unsupported guide block: ${JSON.stringify(value)}`);
+  }
+  return `<${tag}>${items.map((item) => `<li>${inline(item)}</li>`).join("\n")}</${tag}>`;
+}
+
 function section([title, ...blocks]) {
-  return `<h2>${escapeHtml(title)}</h2>\n${blocks.map((block) => Array.isArray(block)
-    ? `<ol>${block.map((step) => `<li>${escapeHtml(step)}</li>`).join("\n")}</ol>`
-    : `<p>${escapeHtml(block)}</p>`).join("\n")}`;
+  return `<h2>${escapeHtml(title)}</h2>\n${blocks.map(block).join("\n")}`;
 }
 
 async function writeOwned(file, html) {
@@ -124,7 +141,7 @@ async function writeOwned(file, html) {
 
 await mkdir(output, { recursive: true });
 for (const [slug, guide] of bySlug) {
-  const { title, summary, sections, refs, related, group, updated } = guide;
+  const { title, summary, sections, refs, related, group, updated, published } = guide;
   const choices = related.length ? related : group.guides.map(([key]) => key).filter((key) => key !== slug).slice(0, 3);
   const recommendations = choices.map((key) => {
     if (established[key]) return established[key];
@@ -133,7 +150,7 @@ for (const [slug, guide] of bySlug) {
   });
   const path = `/guides/${slug}`;
   await writeOwned(new URL(`${slug}.html`, output), page({
-    title, description: summary, path, updated, article: true,
+    title, description: summary, path, updated, published, article: true,
     crumbs: [["Home", "/"], ["Guides", "/guides"], [title, path]],
     body: [
       ...sections.map(section),

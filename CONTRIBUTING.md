@@ -206,7 +206,10 @@ topic with concrete steps, a limitation or troubleshooting detail, and useful
 related links. Use official sources when comparing another app. The build
 renders `/guides` and `/guides/<slug>` as static pages; edit the content files,
 not the generated HTML. Supply an updated date on the record when revising a
-guide substantially, then regenerate the sitemap.
+guide substantially, then regenerate the sitemap. Paragraphs and list items can
+use `code` spans and `[label](href)` links, and a `{ list: [...] }` block
+renders a bulleted list. Give a new guide its publication date after the
+updated date on the record.
 
 ## Contact
 

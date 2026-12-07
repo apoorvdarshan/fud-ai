@@ -42,6 +42,25 @@ export const HOSTED_AI_DAILY_LIMITS: Readonly<Record<HostedPlan, number>> = {
   pro: 60,
 };
 
+/**
+ * Hosted actions someone without a plan gets, once: enough to see a photo turn
+ * into calories before the plans are offered. Not a daily allowance.
+ */
+export const HOSTED_AI_FREE_ACTIONS = 3;
+
+/**
+ * The `usage_day` a row without a plan counts its free actions under. It is not
+ * a date, so it never rolls over; ten characters, like every `usage_day`.
+ */
+export const FREE_USAGE_DAY = "free-scans";
+
+/**
+ * Free actions the Worker hands out per UTC day across everyone, unless
+ * `HOSTED_AI_FREE_DAILY_BUDGET` says otherwise. App user ids are anonymous and
+ * cheap to mint, so this is what bounds the cost of someone scripting them.
+ */
+export const DEFAULT_FREE_DAILY_BUDGET = 900;
+
 /** One metered voice block; each block is charged when it starts. */
 export const VOICE_BLOCK_SECONDS = 15;
 
@@ -177,6 +196,11 @@ export interface LedgerStore {
    * (a retry after a write that committed but reported an error) is a no-op.
    */
   refund(userIdHash: string, receipt: SpendReceipt, now: string): Promise<void>;
+  /**
+   * Counts one free action against `day`'s shared budget. Resolves `false`, and
+   * counts nothing, once `cap` free actions have been handed out that day.
+   */
+  reserveFreeAction(day: string, cap: number): Promise<boolean>;
 }
 
 /** Applied-refund markers older than this are pruned by the scheduled job. */
@@ -281,6 +305,19 @@ export class D1LedgerStore implements LedgerStore {
     return (results[0]?.meta?.changes ?? 0) === 1;
   }
 
+  async reserveFreeAction(day: string, cap: number): Promise<boolean> {
+    if (cap <= 0) return false;
+    const row = await this.database
+      .prepare(
+        `INSERT INTO hosted_ai_free_budget (day, used) VALUES (?1, 1)
+         ON CONFLICT(day) DO UPDATE SET used = used + 1 WHERE used < ?2
+         RETURNING used`
+      )
+      .bind(day, cap)
+      .first<{ used: number }>();
+    return row !== null;
+  }
+
   /**
    * The ledger update and the applied-refund marker are written in one D1
    * batch, which runs as a single transaction. The update is conditional on
@@ -351,13 +388,25 @@ export async function sha256Hex(value: string): Promise<string> {
 }
 
 export function quotaFromRow(row: LedgerRow, now: Date): QuotaSnapshot {
+  if (row.plan === "none") {
+    // No plan: the free actions, counted once and for all under a day that never
+    // rolls over. A row that last counted a real day (a plan that has lapsed)
+    // starts them afresh.
+    return {
+      plan: "none",
+      day: FREE_USAGE_DAY,
+      dailyUsed: row.usage_day === FREE_USAGE_DAY ? row.daily_used : 0,
+      dailyLimit: HOSTED_AI_FREE_ACTIONS,
+      creditBank: Math.max(0, row.credits_granted - row.credits_spent),
+    };
+  }
   const day = utcDayKey(now);
   const dailyUsed = row.usage_day === day ? row.daily_used : 0;
   return {
     plan: row.plan,
     day,
     dailyUsed,
-    dailyLimit: row.plan !== "none" && row.trial_expires_at ? 20 : HOSTED_AI_DAILY_LIMITS[row.plan],
+    dailyLimit: row.trial_expires_at ? 20 : HOSTED_AI_DAILY_LIMITS[row.plan],
     creditBank: Math.max(0, row.credits_granted - row.credits_spent),
   };
 }
@@ -545,7 +594,9 @@ export async function spendFromLedger(
     const dailyRemaining = Math.max(0, quota.dailyLimit - quota.dailyUsed);
     const fromDaily = Math.min(dailyRemaining, cost);
     const fromCredits = cost - fromDaily;
-    if (fromCredits > quota.creditBank) {
+    // Credits are spent only while a plan is active; without one there are the free actions and nothing else.
+    const spendableCredits = row.plan === "none" ? 0 : quota.creditBank;
+    if (fromCredits > spendableCredits) {
       return { status: "quota_exceeded", quota };
     }
 

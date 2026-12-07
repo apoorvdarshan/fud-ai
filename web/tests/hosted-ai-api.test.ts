@@ -146,9 +146,55 @@ describe("hosted-ai identity and auth", () => {
       harness,
       post("/generate", { prompt: "hi" }, { Authorization: "Bearer anything", "X-Fud-Plan": "pro" })
     );
-    expect(response.status).toBe(403);
-    await expect(response.json()).resolves.toMatchObject({ error: "subscription_required" });
+    // The header's "pro" counts for nothing: this is someone without a plan, on a free action.
+    expect(response.status).toBe(200);
+    expect(response.headers.get("X-Fud-Quota-Plan")).toBe("none");
+    expect(response.headers.get("X-Fud-Quota-Daily-Limit")).toBe("3");
+  });
+
+  it("gives someone without a plan three free actions, once, and then asks for a plan", async () => {
+    const harness = createHarness({ revenueCat: { plan: "none", credits: [{ product: "credits_50", id: "t1" }] } });
+    for (const used of [1, 2, 3]) {
+      const response = await call(harness, post("/generate", { prompt: "hi" }));
+      expect(response.status).toBe(200);
+      expect(response.headers.get("X-Fud-Quota-Daily-Used")).toBe(String(used));
+    }
+    // The fourth is refused, credits or not, and so is the next day's: this is not a daily allowance.
+    const fourth = await call(harness, post("/generate", { prompt: "hi" }));
+    expect(fourth.status).toBe(403);
+    await expect(fourth.json()).resolves.toMatchObject({
+      error: "subscription_required",
+      quota: { plan: "none", dailyUsed: 3, dailyLimit: 3 },
+    });
+    harness.clock.now = new Date(harness.clock.now.getTime() + 48 * 60 * 60 * 1000);
+    expect((await call(harness, post("/generate", { prompt: "hi" }))).status).toBe(403);
+    expect(harness.calls.filter((c) => c.url.includes("generativelanguage")).length).toBe(3);
+  });
+
+  it("keeps transcription with the plans, and stops the free actions at the day's shared budget", async () => {
+    const harness = createHarness({ revenueCat: { plan: "none" } });
+    const transcribe = await call(harness, post("/transcribe", { audio: "AAAA", mimeType: "audio/wav" }));
+    expect(transcribe.status).toBe(403);
+    expect(harness.calls.some((c) => c.url.includes("deepgram"))).toBe(false);
+
+    harness.store.freeBudgetUsed.set("2026-09-13", 900);
+    const overBudget = await call(harness, post("/generate", { prompt: "hi" }));
+    expect(overBudget.status).toBe(403);
+    await expect(overBudget.json()).resolves.toMatchObject({ error: "subscription_required" });
+
+    // A budget that cannot be read hands out nothing.
+    harness.store.freeBudgetUsed.clear();
+    harness.store.freeBudgetUnavailable = true;
+    expect((await call(harness, post("/generate", { prompt: "hi" }))).status).toBe(403);
     expect(harness.calls.some((c) => c.url.includes("generativelanguage"))).toBe(false);
+  });
+
+  it("starts the daily allowance from nought when someone on free actions subscribes", async () => {
+    const harness = createHarness({ revenueCat: { plan: "none" } });
+    await call(harness, post("/generate", { prompt: "hi" }));
+    harness.revenueCat = { plan: "plus" };
+    const quota = await call(harness, new Request(`${BASE}/quota?refresh=1`, { headers: { "X-Fud-User-Id": USER_ID } }));
+    await expect(quota.json()).resolves.toMatchObject({ quota: { plan: "plus", dailyUsed: 0, dailyLimit: 30 } });
   });
 
   it("verifies entitlements with RevenueCat using the server-side secret", async () => {

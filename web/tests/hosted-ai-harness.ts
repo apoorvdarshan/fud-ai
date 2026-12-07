@@ -33,6 +33,18 @@ export class MemoryLedgerStore implements LedgerStore {
   voiceFailures = 0;
   voiceReceipts = new Map<string, { userIdHash: string; source: "allowance" | "credits" }>();
 
+  freeBudgetUsed = new Map<string, number>();
+  /** When set, `reserveFreeAction` throws, as when the table is not there. */
+  freeBudgetUnavailable = false;
+
+  async reserveFreeAction(day: string, cap: number): Promise<boolean> {
+    if (this.freeBudgetUnavailable) throw new Error("D1_ERROR: no such table: hosted_ai_free_budget");
+    const used = this.freeBudgetUsed.get(day) ?? 0;
+    if (used >= cap) return false;
+    this.freeBudgetUsed.set(day, used + 1);
+    return true;
+  }
+
   async getVoiceSpend(userIdHash: string, receiptId: string): Promise<"allowance" | "credits" | null> {
     const receipt = this.voiceReceipts.get(receiptId);
     return receipt?.userIdHash === userIdHash ? receipt.source : null;

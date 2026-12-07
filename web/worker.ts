@@ -136,7 +136,8 @@ function keepsRequestHost(pathname: string): boolean {
 function canonicalPath(pathname: string): string {
   let path = pathname;
   if (path.length > 1 && path.endsWith("/")) path = path.slice(0, -1);
-  if (path.endsWith("/index.html")) path = path.slice(0, -"/index.html".length) || "/";
+  // The asset layer would answer /index with a temporary 307; make it permanent here.
+  if (path.endsWith("/index.html") || path.endsWith("/index")) path = path.slice(0, path.lastIndexOf("/index")) || "/";
   else if (path.endsWith(".html")) path = path.slice(0, -".html".length);
   return path || "/";
 }

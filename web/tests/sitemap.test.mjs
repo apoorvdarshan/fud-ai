@@ -63,3 +63,13 @@ it("rejects stale XML or an incorrect robots sitemap URL", async () => {
   await writeFile(robots, `Sitemap: ${origin}/sitemap.xml\n`);
   await expect(checkSitemap(root)).resolves.toBeUndefined();
 });
+
+it("rejects a robots.txt rule that blocks a sitemap URL", async () => {
+  await page("guides/meal.html");
+  await writeFile(new URL("sitemap.xml", root), await renderSitemap(root));
+  const robots = new URL("robots.txt", root);
+  await writeFile(robots, `User-agent: *\nAllow: /\nDisallow: /guides/\n\nSitemap: ${origin}/sitemap.xml\n`);
+  await expect(checkSitemap(root)).rejects.toThrow("blocks sitemap URL /guides/meal");
+  await writeFile(robots, `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${origin}/sitemap.xml\n`);
+  await expect(checkSitemap(root)).resolves.toBeUndefined();
+});

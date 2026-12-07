@@ -74,12 +74,21 @@ export async function renderSitemap(root = site) {
 }
 
 export async function checkSitemap(root = site) {
-  if (await readFile(new URL("sitemap.xml", root), "utf8") !== await renderSitemap(root)) {
+  const xml = await readFile(new URL("sitemap.xml", root), "utf8");
+  if (xml !== await renderSitemap(root)) {
     throw new Error("Stale sitemap.xml; run npm --prefix web run sitemap");
   }
-  const robots = await readFile(new URL("robots.txt", root), "utf8");
-  if (!robots.split(/\r?\n/).includes(`Sitemap: ${origin}/sitemap.xml`)) {
+  const robots = (await readFile(new URL("robots.txt", root), "utf8")).split(/\r?\n/);
+  if (!robots.includes(`Sitemap: ${origin}/sitemap.xml`)) {
     throw new Error("robots.txt does not reference the canonical sitemap");
+  }
+  // A Disallow rule (for any crawler) must never cover a page the sitemap asks to index.
+  const blocked = robots.map((line) => line.match(/^Disallow:\s*(\S+)/i)?.[1]).filter(Boolean);
+  for (const [, loc] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    const { pathname } = new URL(loc);
+    if (blocked.some((rule) => pathname.startsWith(rule))) {
+      throw new Error(`robots.txt blocks sitemap URL ${pathname}`);
+    }
   }
 }
 

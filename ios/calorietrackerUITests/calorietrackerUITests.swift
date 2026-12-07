@@ -74,15 +74,21 @@ final class calorietrackerUITests: XCTestCase {
         field.typeText(text)
     }
 
-    /// Types one key at a time and waits for each to show before the next, as a person
-    /// would. `typeText` sends a whole string in one burst; on a slow CI simulator the
-    /// second key of "25" once arrived while SwiftUI was still applying the first edit
-    /// to a workout set and was dropped, so the field read "2".
+    /// Types one key at a time once the keyboard is up, waiting for each key to show
+    /// before the next, at a person's pace. On a slow CI simulator, where the keyboard
+    /// took about 8 seconds to appear, `typeText("25")` sent as one burst left "2" in a
+    /// workout set field; the likely cause is the second key arriving while SwiftUI was
+    /// still applying the first edit. If a key still goes missing at this pace, the test
+    /// fails with what the field shows.
     @MainActor
     private func typeKeyByKey(
-        _ text: String, into field: XCUIElement,
+        _ text: String, into field: XCUIElement, app: XCUIApplication,
         file: StaticString = #filePath, line: UInt = #line
     ) {
+        XCTAssertTrue(
+            app.keyboards.firstMatch.waitForExistence(timeout: 10),
+            "The keyboard never appeared for \(field.identifier)", file: file, line: line
+        )
         var typed = ""
         for character in text {
             typed.append(character)
@@ -453,7 +459,7 @@ final class calorietrackerUITests: XCTestCase {
             XCTAssertLessThanOrEqual(field.frame.maxY, viewportBottom(), "\(placeholder) must be above the dock or keyboard")
             XCTAssertTrue(field.isHittable)
             field.tap()
-            typeKeyByKey(value, into: field)
+            typeKeyByKey(value, into: field, app: app)
             XCTAssertEqual(field.value as? String, value)
             if placeholder == "Reps" {
                 XCTAssertTrue(app.buttons["Skip rest"].waitForExistence(timeout: 5))

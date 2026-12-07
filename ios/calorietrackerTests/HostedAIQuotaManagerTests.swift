@@ -62,6 +62,14 @@ struct HostedAIQuotaManagerTests {
         #expect(!returns(snapshot(plan: .plus, day: "2026-09-13", used: 30, limit: 30, credits: 0)))
     }
 
+    @Test func nobodyIsTreatedAsWithoutAPlanBeforeRevenueCatHasAnswered() {
+        #expect(AIGate.hostedNeedsPlan(isHosted: true, hasLoadedCustomerInfo: true, hasEntitlement: false))
+        // The first moments after launch: a subscriber's plan is not known yet.
+        #expect(!AIGate.hostedNeedsPlan(isHosted: true, hasLoadedCustomerInfo: false, hasEntitlement: false))
+        #expect(!AIGate.hostedNeedsPlan(isHosted: true, hasLoadedCustomerInfo: true, hasEntitlement: true))
+        #expect(!AIGate.hostedNeedsPlan(isHosted: false, hasLoadedCustomerInfo: true, hasEntitlement: false))
+    }
+
     @Test func plusDailyLimitIs30() {
         #expect(HostedAIConstants.dailyLimit(for: .plus) == 30)
     }

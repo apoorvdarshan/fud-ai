@@ -40,9 +40,20 @@ enum AIGate {
         }
     }
 
-    /// Hosted is selected and there is no plan: only the free scans can pay for a request.
+    /// Hosted is selected and RevenueCat has answered that there is no plan: only the
+    /// free scans can pay for a request. Until it has answered (the first moments after
+    /// launch, or offline with nothing cached) this is false, so a subscriber is never
+    /// treated as someone without a plan; the Worker decides then.
     static var hostedNeedsPlan: Bool {
-        AIModeSettings.isHosted && !RevenueCatManager.shared.hasHostedEntitlement
+        hostedNeedsPlan(
+            isHosted: AIModeSettings.isHosted,
+            hasLoadedCustomerInfo: RevenueCatManager.shared.hasLoadedCustomerInfo,
+            hasEntitlement: RevenueCatManager.shared.hasHostedEntitlement
+        )
+    }
+
+    nonisolated static func hostedNeedsPlan(isHosted: Bool, hasLoadedCustomerInfo: Bool, hasEntitlement: Bool) -> Bool {
+        isHosted && hasLoadedCustomerInfo && !hasEntitlement
     }
 
     /// Whether AI goes back to the user's own key: the Worker has just said the free
@@ -61,10 +72,11 @@ enum AIGate {
 
     /// Called with every quota snapshot the Worker sends.
     static func noteQuota(_ snapshot: HostedAIQuotaSnapshot) {
+        // Not before RevenueCat has answered: a subscriber is never moved off hosted.
         if shouldReturnToOwnKey(
             snapshot: snapshot,
             isHosted: AIModeSettings.isHosted,
-            hasEntitlement: RevenueCatManager.shared.hasHostedEntitlement,
+            hasEntitlement: RevenueCatManager.shared.hasHostedEntitlement || !RevenueCatManager.shared.hasLoadedCustomerInfo,
             hasUsableOwnProvider: AIProviderSettings.hasUsableOwnProvider
         ) {
             AIModeSettings.mode = .byok

@@ -2124,6 +2124,8 @@ struct GeminiService {
         var updated = analysis
         updated.requiresServingUnitFallback = false
         guard ServingUnitRepairPolicy.shouldRepair(analysis) else { return updated }
+        // The repair is a second request, and one scan never costs two free scans.
+        guard !(await AIGate.hostedNeedsPlan) else { return updated }
         guard let options = try? await inferServingUnitOptions(
             name: analysis.name,
             servingSizeGrams: analysis.servingSizeGrams,
@@ -2148,6 +2150,8 @@ struct GeminiService {
         var updated = analysis
         updated.requiresServingUnitFallback = false
         guard ServingUnitRepairPolicy.shouldRepair(analysis) else { return updated }
+        // The repair is a second request, and one scan never costs two free scans.
+        guard !(await AIGate.hostedNeedsPlan) else { return updated }
         guard let servingSizeGrams = analysis.servingSizeGrams,
               let options = try? await inferServingUnitOptions(
                 name: analysis.name,

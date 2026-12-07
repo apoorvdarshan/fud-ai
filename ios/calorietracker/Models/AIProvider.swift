@@ -843,6 +843,16 @@ struct AIProviderSettings {
         apiKey(for: selectedProvider)
     }
 
+    /// Whether the selected provider can run on the user's own account as it is set up:
+    /// its key is saved or it needs none, and its endpoint is given where one is required.
+    static var hasUsableOwnProvider: Bool {
+        let provider = selectedProvider
+        if provider.requiresAPIKey, (currentAPIKey ?? "").isEmpty { return false }
+        if provider.requiresCustomEndpoint,
+           (customBaseURL(for: provider) ?? "").trimmingCharacters(in: .whitespaces).isEmpty { return false }
+        return true
+    }
+
     static var currentBaseURL: String {
         customBaseURL(for: selectedProvider) ?? selectedProvider.baseURL
     }

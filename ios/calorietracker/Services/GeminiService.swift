@@ -800,6 +800,11 @@ struct GeminiService {
                 try await compute()
             }
         }
+        // A run the user did not start (weekly Adaptive Goals) is never paid for with
+        // their free scans: without a plan it does not go to hosted at all.
+        if await AIGate.hostedNeedsPlan {
+            throw HostedAIQuotaError.noActiveSubscription
+        }
         return try await compute()
     }
 

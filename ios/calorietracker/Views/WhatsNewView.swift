@@ -497,6 +497,13 @@ private struct WhatsNewPlusOfferPage: View {
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("whatsNew.plusPlans")
             }
+
+            // Trying it sends scans through Fud AI's service instead of straight to their provider.
+            Text("Food photos, voice transcripts, and typed meals are processed through Fud AI's hosted service.")
+                .font(.system(.footnote, design: .rounded))
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 }

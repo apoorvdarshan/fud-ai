@@ -949,7 +949,7 @@ struct OnboardingView: View {
         .sheet(isPresented: $showHostedPaywall) {
             HostedPaywallView(onSubscribed: {
                 aiSubstep = .hosted
-            })
+            }, showsOwnKeyLink: false)
         }
     }
 
@@ -1601,7 +1601,7 @@ struct OnboardingView: View {
             CalculationMethodsView()
         }
         .sheet(isPresented: $showFinalPlans, onDismiss: finishOnboarding) {
-            HostedPaywallView(onSubscribed: { showFinalPlans = false })
+            HostedPaywallView(onSubscribed: { showFinalPlans = false }, showsOwnKeyLink: false)
         }
     }
 

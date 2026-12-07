@@ -62,9 +62,15 @@ struct WaterHealthSyncTests {
         let early = glass(5, 250)
         let gone = UUID()
         let unqueued = glass(30, 750)
-        let operations = WaterHealthSync.operations(pending: [late.id, gone, early.id], entries: [late, unqueued, early])
-        #expect(operations == [.write(early), .write(late), .delete(gone)], "oldest log first, then the removals")
-        #expect(WaterHealthSync.operations(pending: [], entries: [late]).isEmpty)
+        let restoredAway = UUID()
+        let operations = WaterHealthSync.operations(
+            writes: [late.id, restoredAway, early.id], deletes: [gone, early.id], entries: [late, unqueued, early]
+        )
+        #expect(operations == [.write(early), .write(late), .delete(gone)],
+                "oldest log first, then the removals; a write whose log is gone is not a removal, and a log that came back is not removed")
+        #expect(WaterHealthSync.operations(writes: [], deletes: [], entries: [late]).isEmpty)
+        #expect(WaterHealthSync.liveWrites([late.id, restoredAway], entries: [late]) == [late.id])
+        #expect(WaterHealthSync.liveDeletes([gone, late.id], entries: [late]) == [gone])
     }
 
     @Test func aLogThatChangedWhileItWasWrittenStaysQueued() {
@@ -130,15 +136,63 @@ struct WaterHealthSyncTests {
     @Test func aLogDeletedAfterTheSwitchWasTurnedOffStillTakesItsSampleAlong() async {
         let health = FakeWaterHealth()
         let shared = glass(0, 250)
-        let (sync, _) = makeSync(enabled: true, health: health, diary: { [shared] })
-        sync.diaryChanged(from: [], to: [shared])
+        var diary = [shared]
+        let (sync, _) = makeSync(enabled: true, health: health, diary: { diary })
+        sync.diaryChanged(from: [], to: diary)
         await sync.drain()
         sync.setEnabled(false)
 
-        sync.diaryChanged(from: [shared], to: [])
+        diary = []
+        sync.diaryChanged(from: [shared], to: diary)
         await sync.drain()
         #expect(health.written.isEmpty)
-        #expect(sync.pendingIDs.isEmpty, "removed straight away, not queued")
+        #expect(sync.pendingIDs.isEmpty && sync.pendingDeleteIDs.isEmpty)
+    }
+
+    @Test func aRemovalThatFailsWhileTheSwitchIsOffIsRetried() async {
+        let health = FakeWaterHealth()
+        let shared = glass(0, 250)
+        var diary = [shared]
+        let (sync, _) = makeSync(enabled: true, health: health, diary: { diary })
+        sync.diaryChanged(from: [], to: diary)
+        await sync.drain()
+        sync.setEnabled(false)
+
+        health.failingIDs = [shared.id]
+        diary = []
+        sync.diaryChanged(from: [shared], to: diary)
+        await sync.drain()
+        #expect(health.written == [shared], "Health was unavailable")
+        #expect(sync.pendingDeleteIDs == [shared.id], "kept for the next time")
+
+        health.failingIDs = []
+        await sync.drain()
+        #expect(health.written.isEmpty)
+        #expect(sync.pendingDeleteIDs.isEmpty)
+    }
+
+    @Test func aRestoreThatDropsAQueuedLogLeavesHealthAsItIs() async {
+        let health = FakeWaterHealth()
+        let shared = glass(0, 250)
+        var diary = [shared]
+        let (sync, _) = makeSync(enabled: true, health: health, diary: { diary })
+        sync.diaryChanged(from: [], to: diary)
+        await sync.drain()
+
+        // An import changes the log, Health fails, so the write stays queued...
+        let changed = WaterEntry(id: shared.id, date: shared.date, milliliters: 500)
+        health.failingIDs = [shared.id]
+        diary = [changed]
+        sync.diaryChanged(from: [shared], to: diary)
+        await sync.drain()
+        #expect(sync.pendingIDs == [shared.id])
+
+        // ...then an iCloud restore replaces the diary without that log. It is not a deletion.
+        health.failingIDs = []
+        diary = []
+        await sync.drain()
+        #expect(health.written == [shared], "the sample already in Health stays")
+        #expect(sync.pendingIDs.isEmpty && sync.pendingDeleteIDs.isEmpty)
     }
 
     @Test func logsFromBeforeTheSwitchWasOnAreNotWritten() async {

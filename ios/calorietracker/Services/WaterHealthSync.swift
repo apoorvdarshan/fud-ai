@@ -11,10 +11,13 @@ protocol WaterHealthWriter: AnyObject {
 }
 
 /// Writes water logs to Apple Health while its switch is on, the way Android writes them
-/// to Health Connect: every log added, changed by a diary import, or deleted while the
-/// switch is on is queued by ID, and the queue is drained into Health. The queue is kept
-/// in UserDefaults, so a write that fails or is cut short is retried the next time the
-/// app comes to the front.
+/// to Health Connect: every log added or changed by a diary import while the switch is on
+/// is queued for writing by ID, and every log the user deletes is queued for removal; the
+/// queues are drained into Health. They are kept in UserDefaults, so an operation that
+/// fails or is cut short is retried the next time the app comes to the front.
+/// The two are kept apart on purpose: a queued write whose log has gone without being
+/// deleted (an iCloud restore replaced the diary) is dropped, never turned into a removal,
+/// because a restore leaves Health as it is.
 /// Logs from before the switch was turned on are not written; turning it off leaves what
 /// is already in Health there.
 @Observable
@@ -23,6 +26,9 @@ final class WaterHealthSync {
     /// permission belongs to this phone.
     static let enabledKey = "healthKitWaterSyncEnabled"
     static let pendingKey = "healthKitWaterPending"
+    /// Logs the user deleted whose sample still has to come out of Health. Kept, and
+    /// retried, even while the switch is off.
+    static let pendingDeletesKey = "healthKitWaterPendingDeletes"
 
     enum Operation: Equatable {
         case write(WaterEntry)
@@ -50,31 +56,34 @@ final class WaterHealthSync {
             && defaults.bool(forKey: Self.enabledKey)
     }
 
-    var pendingIDs: Set<UUID> {
-        Set((defaults.stringArray(forKey: Self.pendingKey) ?? []).compactMap(UUID.init(uuidString:)))
-    }
+    /// Logs queued to be written.
+    var pendingIDs: Set<UUID> { ids(forKey: Self.pendingKey) }
 
-    /// Turning the switch off drops what was still queued, as Android does.
+    /// Logs the user deleted, queued to have Fud AI's sample removed.
+    var pendingDeleteIDs: Set<UUID> { ids(forKey: Self.pendingDeletesKey) }
+
+    /// Turning the switch off drops the writes still queued, as Android does. Removals
+    /// stay: they take out samples Fud AI has already written.
     func setEnabled(_ enabled: Bool) {
         defaults.set(enabled, forKey: Self.enabledKey)
-        if !enabled { savePending([]) }
+        if !enabled { save([], forKey: Self.pendingKey) }
     }
 
-    /// Called with the water diary before and after each add, delete or import.
+    /// Called with the water diary before and after each add, delete or import made in the
+    /// app. An iCloud restore does not come through here, so it never removes anything.
     func diaryChanged(from before: [WaterEntry], to after: [WaterEntry]) {
-        let changed = Self.changedIDs(before: before, after: after)
-        guard !changed.isEmpty else { return }
-        if isActive {
-            savePending(pendingIDs.union(changed))
-            enqueue { await self.drainOnce() }
-        } else if writer.canWriteWater {
-            // Like weight, body fat and meals, a log deleted after sharing was turned off
-            // still takes its own sample out of Health with it.
-            let removed = Self.removedIDs(before: before, after: after)
-            enqueue {
-                for id in removed { _ = await self.writer.deleteWaterSample(entryID: id) }
-            }
+        let removed = Self.removedIDs(before: before, after: after)
+        let changed = Self.changedIDs(before: before, after: after).subtracting(removed)
+        guard !removed.isEmpty || !changed.isEmpty else { return }
+        // Like weight, body fat and meals, a deleted log takes its own sample out of Health
+        // with it, also when sharing was turned off since.
+        if !removed.isEmpty, isActive || writer.canWriteWater {
+            save(pendingDeleteIDs.union(removed), forKey: Self.pendingDeletesKey)
         }
+        if isActive, !changed.isEmpty {
+            save(pendingIDs.union(changed), forKey: Self.pendingKey)
+        }
+        enqueue { await self.drainOnce() }
     }
 
     /// Writes what is queued, returning once this and every earlier operation are done.
@@ -94,19 +103,32 @@ final class WaterHealthSync {
     }
 
     private func drainOnce() async {
-        guard isActive, writer.canWriteWater else { return }
+        guard writer.canWriteWater else { return }
+        let entries = currentEntries()
+        // Writes whose log is gone without having been deleted (a restore) are dropped, and
+        // removals whose log came back are too: neither should touch Health.
+        save(Self.liveWrites(pendingIDs, entries: entries), forKey: Self.pendingKey)
+        save(Self.liveDeletes(pendingDeleteIDs, entries: entries), forKey: Self.pendingDeletesKey)
         var consecutiveFailures = 0
-        for operation in Self.operations(pending: pendingIDs, entries: currentEntries()) {
-            // The switch may be turned off while a long queue is written.
-            guard isActive else { return }
+        let writes = isActive ? pendingIDs : []
+        for operation in Self.operations(writes: writes, deletes: pendingDeleteIDs, entries: entries) {
             let succeeded: Bool
             switch operation {
-            case .write(let entry): succeeded = await writer.replaceWaterSample(for: entry)
-            case .delete(let id): succeeded = await writer.deleteWaterSample(entryID: id)
+            case .write(let entry):
+                // The switch may be turned off while a long queue is written.
+                guard isActive else { continue }
+                succeeded = await writer.replaceWaterSample(for: entry)
+                if succeeded {
+                    save(Self.pending(pendingIDs, afterCompleting: operation, entries: currentEntries()), forKey: Self.pendingKey)
+                }
+            case .delete:
+                succeeded = await writer.deleteWaterSample(entryID: operationID(operation))
+                if succeeded {
+                    save(Self.pending(pendingDeleteIDs, afterCompleting: operation, entries: currentEntries()), forKey: Self.pendingDeletesKey)
+                }
             }
             if succeeded {
                 consecutiveFailures = 0
-                savePending(Self.pending(pendingIDs, afterCompleting: operation, entries: currentEntries()))
             } else {
                 consecutiveFailures += 1
                 // One failure may be that log alone; two in a row look like Health itself,
@@ -116,11 +138,22 @@ final class WaterHealthSync {
         }
     }
 
-    private func savePending(_ ids: Set<UUID>) {
+    private func operationID(_ operation: Operation) -> UUID {
+        switch operation {
+        case .write(let entry): entry.id
+        case .delete(let id): id
+        }
+    }
+
+    private func ids(forKey key: String) -> Set<UUID> {
+        Set((defaults.stringArray(forKey: key) ?? []).compactMap(UUID.init(uuidString:)))
+    }
+
+    private func save(_ ids: Set<UUID>, forKey key: String) {
         if ids.isEmpty {
-            defaults.removeObject(forKey: Self.pendingKey)
+            defaults.removeObject(forKey: key)
         } else {
-            defaults.set(ids.map(\.uuidString).sorted(), forKey: Self.pendingKey)
+            defaults.set(ids.map(\.uuidString).sorted(), forKey: key)
         }
     }
 
@@ -137,18 +170,28 @@ final class WaterHealthSync {
         Set(before.map(\.id)).subtracting(after.map(\.id))
     }
 
-    /// One operation per queued log, oldest log first: write it as it is now, or remove
-    /// Fud AI's sample once the log is gone. A write replaces the earlier sample, so
-    /// writing the same log again never leaves two.
-    static func operations(pending: Set<UUID>, entries: [WaterEntry]) -> [Operation] {
+    /// Queued writes whose log is still in the diary. One whose log has gone without being
+    /// deleted (an iCloud restore replaced the diary) is dropped, not removed from Health.
+    static func liveWrites(_ writes: Set<UUID>, entries: [WaterEntry]) -> Set<UUID> {
+        writes.intersection(entries.map(\.id))
+    }
+
+    /// Queued removals whose log is still gone. One that came back is written instead.
+    static func liveDeletes(_ deletes: Set<UUID>, entries: [WaterEntry]) -> Set<UUID> {
+        deletes.subtracting(entries.map(\.id))
+    }
+
+    /// The queued writes, oldest log first, then the queued removals. A write replaces the
+    /// earlier sample, so writing the same log again never leaves two.
+    static func operations(writes: Set<UUID>, deletes: Set<UUID>, entries: [WaterEntry]) -> [Operation] {
         let byID = Dictionary(entries.map { ($0.id, $0) }, uniquingKeysWith: { _, last in last })
-        let writes = pending.compactMap { byID[$0] }
+        let writeOperations = writes.compactMap { byID[$0] }
             .sorted { ($0.date, $0.id.uuidString) < ($1.date, $1.id.uuidString) }
             .map(Operation.write)
-        let deletes = pending.filter { byID[$0] == nil }
+        let deleteOperations = deletes.filter { byID[$0] == nil }
             .sorted { $0.uuidString < $1.uuidString }
             .map(Operation.delete)
-        return writes + deletes
+        return writeOperations + deleteOperations
     }
 
     /// The queue after an operation succeeded. The log stays queued when it changed (or

@@ -9,6 +9,8 @@ struct CumulativeEnergyBalance: Equatable {
         let date: Date
         /// Maintenance minus intake, summed up to and including this day. Positive is a deficit.
         let total: Int
+        /// What the total up to this day amounts to in body fat. Signed like `total`.
+        var equivalentKg: Double { Double(total) / GoalEnergyMath.kilocaloriesPerKilogram }
     }
 
     let points: [Point]
@@ -21,8 +23,15 @@ struct CumulativeEnergyBalance: Equatable {
     /// Positive is a deficit, negative a surplus.
     var total: Int { points.last?.total ?? 0 }
     /// What the total amounts to in body fat. Signed like `total`.
-    var equivalentKg: Double { Double(total) / GoalEnergyMath.kilocaloriesPerKilogram }
+    var equivalentKg: Double { points.last?.equivalentKg ?? 0 }
     var daysCounted: Int { points.count }
+
+    /// The counted day closest to `date`, for the line dragged across the chart. Days
+    /// with nothing logged have no point, so a finger over one reads its nearest
+    /// neighbour, the earlier one when it is exactly between two. Nil when nothing is plotted.
+    func point(nearest date: Date) -> Point? {
+        points.min { abs($0.date.timeIntervalSince(date)) < abs($1.date.timeIntervalSince(date)) }
+    }
 
     static func build(
         dailyCalories: [(date: Date, calories: Int)],

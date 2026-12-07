@@ -528,6 +528,8 @@ struct CumulativeBalanceSection: View {
     @AppStorage(EnergyUnit.storageKey) private var energyUnit = EnergyUnit.defaultUnit
     @AppStorage(WeightUnit.storageKey) private var weightUnit = WeightUnit.kg.rawValue
     @State private var learned: EmpiricalMaintenance?
+    /// The day under the finger while it is dragged across the chart.
+    @State private var inspectedDay: Date?
 
     private var balance: CumulativeEnergyBalance {
         CumulativeEnergyBalance.build(
@@ -545,29 +547,79 @@ struct CumulativeBalanceSection: View {
 
     var body: some View {
         let balance = balance
-        if balance.daysCounted >= 2 {
+        if balance.daysCounted >= 2, let latest = balance.points.last {
+            // Looked up in the balance as it is now, so a maintenance estimate that
+            // arrives mid-drag cannot leave the old total on screen.
+            let inspected = balance.points.first { $0.date == inspectedDay }
+
             VStack(alignment: .leading, spacing: 12) {
-                HStack {
-                    Text(balance.total >= 0 ? "Total Deficit" : "Total Surplus")
-                        .font(.system(.headline, design: .rounded, weight: .semibold))
-                    Spacer()
-                    Text(energyUnit.format(kcal: abs(balance.total)))
-                        .font(.system(.headline, design: .rounded, weight: .semibold))
+                // The card is always laid out for the period's total. An inspected day is
+                // drawn over it, so its date cannot wrap the text and move the chart
+                // under the finger.
+                header(for: latest, showsDate: false)
+                    .opacity(inspected == nil ? 1 : 0)
+                    .accessibilityHidden(inspected != nil)
+                    .overlay(alignment: .topLeading) {
+                        if let inspected {
+                            header(for: inspected, showsDate: true)
+                        }
+                    }
+                Chart {
+                    ForEach(balance.points, id: \.date) { point in
+                        AreaMark(x: .value("Day", point.date), y: .value("Total", energyUnit.displayValue(kcal: point.total)))
+                            .foregroundStyle(AppColors.calorie.opacity(0.12))
+                        LineMark(x: .value("Day", point.date), y: .value("Total", energyUnit.displayValue(kcal: point.total)))
+                            .foregroundStyle(AppColors.calorie)
+                            .interpolationMethod(.monotone)
+                    }
+
+                    if let inspected {
+                        RuleMark(x: .value("Selected date", inspected.date))
+                            .foregroundStyle(AppColors.calorie.opacity(0.6))
+                            .lineStyle(StrokeStyle(lineWidth: 1.25, dash: [3, 3]))
+
+                        PointMark(
+                            x: .value("Selected date", inspected.date),
+                            y: .value("Total", energyUnit.displayValue(kcal: inspected.total))
+                        )
+                        .foregroundStyle(.primary)
+                        .symbolSize(115)
+
+                        PointMark(
+                            x: .value("Selected date", inspected.date),
+                            y: .value("Total", energyUnit.displayValue(kcal: inspected.total))
+                        )
                         .foregroundStyle(AppColors.calorie)
-                        .monospacedDigit()
-                }
-                Text("About \(weight(abs(balance.equivalentKg))) of body fat")
-                    .font(.system(.subheadline, design: .rounded))
-                    .foregroundStyle(.secondary)
-                Chart(balance.points, id: \.date) { point in
-                    AreaMark(x: .value("Day", point.date), y: .value("Total", energyUnit.displayValue(kcal: point.total)))
-                        .foregroundStyle(AppColors.calorie.opacity(0.12))
-                    LineMark(x: .value("Day", point.date), y: .value("Total", energyUnit.displayValue(kcal: point.total)))
-                        .foregroundStyle(AppColors.calorie)
-                        .interpolationMethod(.monotone)
+                        .symbolSize(52)
+                    }
                 }
                 .chartYAxis { AxisMarks(position: .trailing) }
                 .frame(height: 140)
+                .chartOverlay { proxy in
+                    GeometryReader { geometry in
+                        let plotFrame = proxy.plotFrame.map { geometry[$0] }
+
+                        Color.clear
+                            .contentShape(Rectangle())
+                            .simultaneousGesture(
+                                DragGesture(minimumDistance: 6)
+                                    .onChanged { value in
+                                        guard abs(value.translation.width) > abs(value.translation.height),
+                                              let plotFrame else { return }
+                                        inspectDay(at: value.location.x - plotFrame.minX, proxy: proxy, in: balance)
+                                    }
+                                    .onEnded { _ in
+                                        withAnimation(.easeOut(duration: 0.16)) {
+                                            inspectedDay = nil
+                                        }
+                                    }
+                            )
+                    }
+                }
+                .animation(.snappy(duration: 0.16), value: inspectedDay)
+                .onChange(of: dailyCalories.map(\.date)) { _, _ in
+                    inspectedDay = nil
+                }
                 .accessibilityIdentifier("progress.cumulativeBalance.chart")
                 if let remaining = balance.remainingToGoal {
                     Text("\(energyUnit.format(kcal: remaining)) more to reach your goal weight")
@@ -585,6 +637,47 @@ struct CumulativeBalanceSection: View {
                 learned = EmpiricalMaintenance.estimate(foods: foodStore.entries, weights: weightStore.entries, profile: profile)
             }
         }
+    }
+
+    /// The card's headline for a running total: the period's, or the total up to the
+    /// day being inspected, which also carries that day's date.
+    private func header(for point: CumulativeEnergyBalance.Point, showsDate: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Text(point.total >= 0 ? "Total Deficit" : "Total Surplus")
+                    .font(.system(.headline, design: .rounded, weight: .semibold))
+                Spacer()
+                Text(energyUnit.format(kcal: abs(point.total)))
+                    .font(.system(.headline, design: .rounded, weight: .semibold))
+                    .foregroundStyle(AppColors.calorie)
+                    .monospacedDigit()
+            }
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                // Beside a date the line shrinks before it would lose its end.
+                Text("About \(weight(abs(point.equivalentKg))) of body fat")
+                    .font(.system(.subheadline, design: .rounded))
+                    .foregroundStyle(.secondary)
+                    .lineLimit(showsDate ? 1 : nil)
+                    .minimumScaleFactor(showsDate ? 0.7 : 1)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                if showsDate {
+                    Text(point.date.formatted(date: .abbreviated, time: .omitted))
+                        .font(.system(.subheadline, design: .rounded, weight: .medium))
+                        .monospacedDigit()
+                        .lineLimit(1)
+                        .layoutPriority(1)
+                }
+            }
+        }
+    }
+
+    private func inspectDay(at plotX: CGFloat, proxy: ChartProxy, in balance: CumulativeEnergyBalance) {
+        guard let date: Date = proxy.value(atX: plotX),
+              let nearest = balance.point(nearest: date),
+              nearest.date != inspectedDay else { return }
+
+        inspectedDay = nearest.date
+        AppHaptics.selection()
     }
 }
 

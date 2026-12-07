@@ -294,6 +294,10 @@ class HealthKitManager {
         dietaryShareTypes.contains { healthStore.authorizationStatus(for: $0) == .sharingAuthorized }
     }
 
+    var canWriteWater: Bool {
+        healthStore.authorizationStatus(for: HKQuantityType(.dietaryWater)) == .sharingAuthorized
+    }
+
     // MARK: - Write Body Measurements
 
     /// Profile-state push (no associated WeightEntry). Tagged with a synthetic UUID for
@@ -380,6 +384,54 @@ class HealthKitManager {
     func deleteBodyFat(entryID: UUID) {
         let predicate = HKQuery.predicateForObjects(withMetadataKey: "fudai_bodyfat_id", operatorType: .equalTo, value: entryID.uuidString)
         healthStore.deleteObjects(of: HKQuantityType(.bodyFatPercentage), predicate: predicate) { _, _, _ in }
+    }
+
+    // MARK: - Water
+
+    private let waterEntryIDKey = "fudai_water_id"
+
+    /// Asks for permission to write water and nothing else. Water sharing has its own
+    /// switch, so turning Apple Health on never asks for it. True only when writing is allowed.
+    func requestWaterWriteAuthorization() async -> Bool {
+        guard HKHealthStore.isHealthDataAvailable() else { return false }
+        do {
+            try await healthStore.requestAuthorization(toShare: [HKQuantityType(.dietaryWater)], read: [])
+        } catch {
+            return false
+        }
+        return canWriteWater
+    }
+
+    /// Deletes before saving, one log at a time (WaterHealthSync runs them in turn), so
+    /// a log written again replaces its sample instead of adding a second one.
+    func replaceWaterSample(for entry: WaterEntry) async -> Bool {
+        guard canWriteWater, await deleteWaterSample(entryID: entry.id) else { return false }
+        let sample = HKQuantitySample(
+            type: HKQuantityType(.dietaryWater),
+            quantity: HKQuantity(unit: .literUnit(with: .milli), doubleValue: Double(entry.milliliters)),
+            start: entry.date,
+            end: entry.date,
+            metadata: [waterEntryIDKey: entry.id.uuidString, HKMetadataKeyWasUserEntered: true]
+        )
+        return await withCheckedContinuation { continuation in
+            healthStore.save(sample) { success, _ in continuation.resume(returning: success) }
+        }
+    }
+
+    /// Matches on the log's ID and on Fud AI as the source, so another app's water is
+    /// never touched, even if it carried the same metadata.
+    func deleteWaterSample(entryID: UUID) async -> Bool {
+        let predicate = NSCompoundPredicate(andPredicateWithSubpredicates: [
+            HKQuery.predicateForObjects(withMetadataKey: waterEntryIDKey, operatorType: .equalTo, value: entryID.uuidString),
+            HKQuery.predicateForObjects(from: .default()),
+        ])
+        return await withCheckedContinuation { continuation in
+            healthStore.deleteObjects(of: HKQuantityType(.dietaryWater), predicate: predicate) { success, _, error in
+                // Nothing to delete is what a log that was never written looks like.
+                let nothingMatched = (error as? HKError)?.code == .errorNoData
+                continuation.resume(returning: success || nothingMatched)
+            }
+        }
     }
 
     // MARK: - Workout Burn
@@ -1712,3 +1764,5 @@ class HealthKitManager {
         observerQueries.removeAll()
     }
 }
+
+extension HealthKitManager: WaterHealthWriter {}

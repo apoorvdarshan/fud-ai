@@ -70,7 +70,7 @@ WIDGETS
 Home Screen Fud AI widgets in Small, Medium, and Large; Protein and Water widgets; calorie/macro Lock Screen widgets; Log Food widget. Apple Watch shows calories, macros, and water when enabled.
 
 OPTIONAL WATER TRACKING
-Off by default. Set a daily goal, quick-log glasses or a custom amount, schedule a reminder, and use the Water widget. Water stays on-device and is not written to Apple Health.
+Off by default. Set a daily goal, quick-log glasses or a custom amount, schedule a reminder, and use the Water widget. Optionally write water logs to Apple Health.
 
 OPTIONAL FASTING TRACKING
 Off by default. Choose a 1–168 hour goal, start/end/cancel from Home +, keep the timer across restarts, optional local alerts, and edit completed sessions. Fasting stays on-device and is not written to Apple Health.
@@ -79,7 +79,7 @@ PRIVACY
 No account required for core tracking, and no ads or behavioral tracking. Your own AI keys stay in Keychain. Challenges are optional and use a display name and aggregate scores, not raw food, water, workout, Health, or weight records. If you use Hosted AI, request content passes through Fud AI's proxy. MIT licensed.
 
 APPLE HEALTH
-Optional sync for nutrition, weight, height, body fat, and calculated workout calories. Daily steps can appear on Home. External samples can auto-import. Apple Watch workouts can import as read-only history. Energy Burn Goals can use active/total energy. Fasting is local-only.
+Optional sync for nutrition, weight, height, body fat, and calculated workout calories, and optional water writes. Daily steps can appear on Home. External samples can auto-import. Apple Watch workouts can import as read-only history. Energy Burn Goals can use active/total energy. Fasting is local-only.
 
 Fud AI is not medical advice — consult a healthcare professional before significant diet changes.
 

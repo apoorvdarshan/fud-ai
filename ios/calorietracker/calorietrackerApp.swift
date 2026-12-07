@@ -35,10 +35,11 @@ struct calorietrackerApp: App {
     @State private var bodyFatStore = BodyFatStore()
     @State private var bodyMeasurementStore = BodyMeasurementStore()
     @State private var notificationManager = NotificationManager()
-    @State private var healthKitManager = HealthKitManager()
+    @State private var healthKitManager: HealthKitManager
     @State private var profileStore = ProfileStore()
     @State private var chatStore = ChatStore()
-    @State private var waterStore = WaterStore()
+    @State private var waterStore: WaterStore
+    @State private var waterHealthSync: WaterHealthSync
     @State private var fastingStore = FastingStore()
     @State private var strengthWorkoutStore = StrengthWorkoutStore()
     @State private var importedHealthWorkoutStore = ImportedHealthWorkoutStore()
@@ -61,6 +62,11 @@ struct calorietrackerApp: App {
     }
 
     init() {
+        let healthKitManager = HealthKitManager()
+        let waterStore = WaterStore()
+        _healthKitManager = State(initialValue: healthKitManager)
+        _waterStore = State(initialValue: waterStore)
+        _waterHealthSync = State(initialValue: WaterHealthSync(writer: healthKitManager, entries: { waterStore.entries }))
         // Tip-jar IAPs are tracked through RevenueCat (public SDK key, safe to ship).
         if !SimulatorTestEnvironment.isRunningTests {
             Purchases.logLevel = .warn
@@ -129,6 +135,7 @@ struct calorietrackerApp: App {
             .environment(profileStore)
             .environment(chatStore)
             .environment(waterStore)
+            .environment(waterHealthSync)
             .environment(fastingStore)
             .environment(strengthWorkoutStore)
             .environment(importedHealthWorkoutStore)
@@ -385,6 +392,9 @@ struct calorietrackerApp: App {
             runBodyMeasurementBackfills()
         }
 
+        // Water logs a failed or interrupted write left queued.
+        Task { [waterHealthSync] in await waterHealthSync.drain() }
+
         healthKitManager.onImportedWorkoutsChanged = { [healthKitManager, importedHealthWorkoutStore] in
             healthKitManager.synchronizeImportedWorkoutsWithHealthKit { workouts, queryStart in
                 importedHealthWorkoutStore.synchronize(with: workouts, queryStart: queryStart)
@@ -583,6 +593,9 @@ struct calorietrackerApp: App {
         waterStore.onEntriesChanged = { [foodStore] in
             guard let profile = UserProfile.load() else { return }
             WidgetSnapshotWriter.publish(foods: foodStore.entries, profile: profile)
+        }
+        waterStore.onDiaryEdited = { [waterHealthSync] before, after in
+            waterHealthSync.diaryChanged(from: before, to: after)
         }
         fastingStore.onSessionsChanged = { [notificationManager, fastingStore] in
             let enabled = UserDefaults.standard.bool(forKey: "notificationsEnabled")

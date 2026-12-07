@@ -124,7 +124,11 @@ export function canonicalRedirect(request: Request): Response | null {
 }
 
 function keepsRequestHost(pathname: string): boolean {
-  return pathname === "/api"
+  // robots.txt must answer on fud-ai.app too, where /api/ keeps its host: Cloudflare's
+  // managed robots.txt replaces a redirected robots.txt with only its own rules, so a
+  // redirect to www would hide this file's Disallow: /api/ from crawlers of the apex.
+  return pathname === "/robots.txt"
+    || pathname === "/api"
     || pathname.startsWith("/api/")
     || pathname === "/m"
     || pathname.startsWith("/m/")

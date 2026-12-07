@@ -30,6 +30,7 @@ describe("canonical redirect", () => {
       "https://www.fud-ai.app/privacy",
       "https://www.fud-ai.app/privacy?ref=app",
       "https://www.fud-ai.app/guides/gemini-api-key",
+      "https://fud-ai.app/robots.txt",
       "https://fud-ai.app/api/discord/interactions",
       "https://fud-ai.app/api/hosted-ai/v1/models",
       "https://fud-ai.app/api/challenge/v1/leaderboard",

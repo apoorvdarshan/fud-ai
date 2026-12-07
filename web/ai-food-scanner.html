@@ -78,7 +78,7 @@
       "name": "Which AI does the food scanner use?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It uses the image-capable model you choose under AI Access. Options include remote providers, compatible local endpoints, and on-device models on supported devices. You can also configure a fallback."
+        "text": "It uses the image-capable model you choose under AI Providers & Fallbacks. Options include remote providers, compatible local endpoints, and on-device models on supported devices. You can also configure a fallback."
       }
     },
     {
@@ -167,7 +167,7 @@
 
       <h2>Choose the AI that does the scanning</h2>
       <p>Choose an image-capable model from a provider such as Google Gemini, OpenAI, or Anthropic, or use a compatible on-device model where supported. A configured fallback can retry failed requests. Custom AI instructions can include context such as your region or preferred brands.</p>
-      <p>Use <a href="/free-ai-calorie-tracker">Bring Your Own Key</a> without a Fud AI subscription; provider rates and limits may apply. New to API keys? <a href="/guides/gemini-api-key">Get a free Gemini API key</a> and paste it in Settings → AI Access. If you’d rather not manage a key, the app offers 3 free hosted AI scans when you have no plan, and the optional paid <a href="/#plans">Plus plan</a> on iOS and Android after that.</p>
+      <p>Use <a href="/free-ai-calorie-tracker">Bring Your Own Key</a> without a Fud AI subscription; provider rates and limits may apply. New to API keys? <a href="/guides/gemini-api-key">Get a free Gemini API key</a> and paste it in Settings → AI Providers &amp; Fallbacks. If you’d rather not manage a key, the app offers 3 free hosted AI scans when you have no plan, and the optional paid <a href="/#plans">Plus plan</a> on iOS and Android after that.</p>
 
       <h2>Private by design</h2>
       <p>Your photos, food log, and nutrition history are stored locally on your phone. In BYOK mode, a scan goes directly from your device to the AI provider you configured — Fud AI has no server in the middle and never sees your API key, which lives in the iOS Keychain or Android <code>EncryptedSharedPreferences</code>. There is no in-app analytics or tracking, and the whole app is <a href="/open-source-calorie-tracker">open source</a> so you can verify that. The <a href="/privacy">Privacy Policy</a> lists every request the app can make.</p>
@@ -178,7 +178,7 @@
       <p>Yes. Barcode lookup does not need an AI key. For AI photo estimates, Fud AI does not charge for Bring Your Own Key, although your provider may. Without a plan, you can try 3 free hosted AI scans with no key; the <a href="/#plans">Plus plan</a> is an optional paid alternative.</p>
 
       <h3>Which AI does the food scanner use?</h3>
-      <p>It uses the image-capable model you choose under AI Access. Options include remote providers, compatible local endpoints, and on-device models on supported devices. You can also configure a fallback.</p>
+      <p>It uses the image-capable model you choose under AI Providers &amp; Fallbacks. Options include remote providers, compatible local endpoints, and on-device models on supported devices. You can also configure a fallback.</p>
 
       <h3>Can the AI meal scanner handle a whole plate or several dishes?</h3>
       <p>Yes. You can take or import up to 10 photos in one session and add a note such as "shared the fries". The photos are sent together as separate images in a single analysis, and the AI returns a nutrition estimate you can adjust on the Review Food screen before logging.</p>

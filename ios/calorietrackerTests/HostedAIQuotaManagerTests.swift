@@ -70,6 +70,12 @@ struct HostedAIQuotaManagerTests {
         #expect(!AIGate.hostedNeedsPlan(isHosted: false, hasLoadedCustomerInfo: true, hasEntitlement: false))
     }
 
+    @Test func proIsOnSaleOnlyToSomeoneWhoHasIt() {
+        #expect(RevenueCatManager.offeredPlans(activePlan: .none) == [.plus])
+        #expect(RevenueCatManager.offeredPlans(activePlan: .plus) == [.plus])
+        #expect(RevenueCatManager.offeredPlans(activePlan: .pro) == [.plus, .pro])
+    }
+
     @Test func plusDailyLimitIs30() {
         #expect(HostedAIConstants.dailyLimit(for: .plus) == 30)
     }

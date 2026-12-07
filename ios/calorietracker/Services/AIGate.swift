@@ -56,6 +56,28 @@ enum AIGate {
         isHosted && hasLoadedCustomerInfo && !hasEntitlement
     }
 
+    /// Whether the user's own provider can take over as it is set up: the key or
+    /// endpoint it needs is saved, and a model that runs on the phone is still downloaded.
+    static var ownProviderReady: Bool {
+        guard AIProviderSettings.hasUsableOwnProvider else { return false }
+        let provider = AIProviderSettings.selectedProvider
+        if provider.localGemmaVariant != nil {
+            return Gemma4LocalModelManager.manager(for: provider).isDownloaded
+        }
+        return true
+    }
+
+    /// Whether work the user did not start (weekly Adaptive Goals) may go to hosted:
+    /// only with a plan RevenueCat has confirmed, so it never spends a free scan.
+    /// RevenueCat is given the chance to answer first, so a subscriber's run in the
+    /// first moments after launch is not skipped.
+    static func hostedPlanConfirmedForAutomaticWork() async -> Bool {
+        if !RevenueCatManager.shared.hasLoadedCustomerInfo {
+            _ = await RevenueCatManager.shared.refreshCustomerInfo()
+        }
+        return RevenueCatManager.shared.hasLoadedCustomerInfo && RevenueCatManager.shared.hasHostedEntitlement
+    }
+
     /// Whether AI goes back to the user's own key: the Worker has just said the free
     /// scans of someone without a plan are used up, and their own provider is set up.
     /// Their next scan then simply runs on their key. Without one, hosted stays
@@ -77,7 +99,7 @@ enum AIGate {
             snapshot: snapshot,
             isHosted: AIModeSettings.isHosted,
             hasEntitlement: RevenueCatManager.shared.hasHostedEntitlement || !RevenueCatManager.shared.hasLoadedCustomerInfo,
-            hasUsableOwnProvider: AIProviderSettings.hasUsableOwnProvider
+            hasUsableOwnProvider: ownProviderReady
         ) {
             AIModeSettings.mode = .byok
         }

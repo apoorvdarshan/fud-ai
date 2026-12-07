@@ -556,7 +556,7 @@ struct HostedPaywallView: View {
     /// someone already running on a key of their own that is set up: it would change nothing.
     private var offersOwnKeyLink: Bool {
         showsOwnKeyLink && !rc.hasHostedEntitlement
-            && (AIModeSettings.isHosted || !AIProviderSettings.hasUsableOwnProvider)
+            && (AIModeSettings.isHosted || !AIGate.ownProviderReady)
     }
 
     // MARK: Small helpers
@@ -582,7 +582,9 @@ struct HostedPaywallView: View {
                 let isSubscription = product.productCategory == .subscription
                     || HostedAIConstants.subscriptionProductIDs.contains(product.productIdentifier)
                 if isSubscription {
-                    if let period = HostedBillingPeriod(package: package) {
+                    // Only the plans on sale to this user: a period that just a hidden
+                    // plan offers must not appear in the toggle with no card under it.
+                    if rc.offeredPlans.contains(plan), let period = HostedBillingPeriod(package: package) {
                         result.subscriptions[plan, default: [:]][period] = package
                     }
                 } else if HostedAIConstants.creditAmount(for: product.productIdentifier) != nil {

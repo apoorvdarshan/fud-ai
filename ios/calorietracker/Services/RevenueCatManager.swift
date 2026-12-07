@@ -36,9 +36,17 @@ final class RevenueCatManager: NSObject {
     }
 
     var hasEligibleYearlyTrial: Bool {
-        ["plus", "pro"].contains { plan in
-            offerings?.offering(identifier: plan)?.availablePackages.contains(where: hasThreeDayTrial) == true
+        offeredPlans.contains { plan in
+            offerings?.offering(identifier: plan.rawValue)?.availablePackages.contains(where: hasThreeDayTrial) == true
         }
+    }
+
+    /// The plans on sale to this user: Plus, and Pro only for someone who has it.
+    /// Pro is no longer sold, so a Pro package alone is nothing anyone else can buy.
+    var offeredPlans: [HostedPlan] { Self.offeredPlans(activePlan: activePlan) }
+
+    nonisolated static func offeredPlans(activePlan: HostedPlan) -> [HostedPlan] {
+        activePlan == .pro ? [.plus, .pro] : [.plus]
     }
 
     var hasHostedEntitlement: Bool { activePlan != .none }
@@ -52,7 +60,7 @@ final class RevenueCatManager: NSObject {
     /// "Plans are unavailable right now." card.
     var hasPurchasableHostedPlans: Bool {
         guard let offerings else { return false }
-        for plan in [HostedPlan.plus, .pro] {
+        for plan in offeredPlans {
             guard let packages = offerings.offering(identifier: plan.rawValue)?.availablePackages else { continue }
             if packages.contains(where: { package in
                 let product = package.storeProduct

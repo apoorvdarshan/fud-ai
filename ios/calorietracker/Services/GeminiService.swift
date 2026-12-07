@@ -801,8 +801,8 @@ struct GeminiService {
             }
         }
         // A run the user did not start (weekly Adaptive Goals) is never paid for with
-        // their free scans: without a plan it does not go to hosted at all.
-        if await AIGate.hostedNeedsPlan {
+        // their free scans: it goes to hosted only with a confirmed plan.
+        if AIModeSettings.isHosted, !(await AIGate.hostedPlanConfirmedForAutomaticWork()) {
             throw HostedAIQuotaError.noActiveSubscription
         }
         return try await compute()

@@ -41,6 +41,35 @@ struct HostedAIQuotaManagerTests {
         #expect(manager.freeActionsRemaining == 3)
     }
 
+    @Test func whenTheFreeScansEndAnOwnKeyTakesOverAndOnlyThen() {
+        func returns(
+            _ snapshot: HostedAIQuotaSnapshot, hosted: Bool = true, entitled: Bool = false, ownKey: Bool = true
+        ) -> Bool {
+            AIGate.shouldReturnToOwnKey(
+                snapshot: snapshot, isHosted: hosted, hasEntitlement: entitled, hasUsableOwnProvider: ownKey
+            )
+        }
+        let free = HostedAIConstants.freeUsageDay
+        let usedUp = snapshot(plan: .none, day: free, used: 3, limit: 3, credits: 0)
+        #expect(returns(usedUp))
+        // Without a key of their own they stay on hosted and are offered the plans.
+        #expect(!returns(usedUp, ownKey: false))
+        // Scans still left (a Coach refusal says so too), a subscriber, or BYOK already: nothing changes.
+        #expect(!returns(snapshot(plan: .none, day: free, used: 2, limit: 3, credits: 0)))
+        #expect(!returns(usedUp, entitled: true))
+        #expect(!returns(usedUp, hosted: false))
+        // A plan that has run out of its day's actions is not the free scans ending.
+        #expect(!returns(snapshot(plan: .plus, day: "2026-09-13", used: 30, limit: 30, credits: 0)))
+    }
+
+    @Test func nobodyIsTreatedAsWithoutAPlanBeforeRevenueCatHasAnswered() {
+        #expect(AIGate.hostedNeedsPlan(isHosted: true, hasLoadedCustomerInfo: true, hasEntitlement: false))
+        // The first moments after launch: a subscriber's plan is not known yet.
+        #expect(!AIGate.hostedNeedsPlan(isHosted: true, hasLoadedCustomerInfo: false, hasEntitlement: false))
+        #expect(!AIGate.hostedNeedsPlan(isHosted: true, hasLoadedCustomerInfo: true, hasEntitlement: true))
+        #expect(!AIGate.hostedNeedsPlan(isHosted: false, hasLoadedCustomerInfo: true, hasEntitlement: false))
+    }
+
     @Test func plusDailyLimitIs30() {
         #expect(HostedAIConstants.dailyLimit(for: .plus) == 30)
     }

@@ -42,11 +42,26 @@ struct SpeechService {
         }
     }
 
+    /// Hosted transcription needs a plan. Someone in hosted mode without one (on the
+    /// free scans) keeps their own speech provider when it is set up; with none, the
+    /// request goes to hosted and the plans are offered.
+    nonisolated static func usesHostedTranscription(
+        isHosted: Bool, isLocalBatch: Bool, needsPlan: Bool, ownProviderUsable: Bool
+    ) -> Bool {
+        isHosted && !isLocalBatch && !(needsPlan && ownProviderUsable)
+    }
+
     /// Transcribe an audio file using the selected batch provider, with an optional
     /// independently configured remote STT fallback.
     static func transcribe(audioURL: URL, capturedProvider: SpeechProvider? = nil) async throws -> String {
         let provider = capturedProvider ?? SpeechSettings.selectedProvider
-        if AIModeSettings.isHosted && !provider.isLocalBatch {
+        let ownProviderUsable = !provider.requiresAPIKey || !(SpeechSettings.apiKey(for: provider) ?? "").isEmpty
+        if usesHostedTranscription(
+            isHosted: AIModeSettings.isHosted,
+            isLocalBatch: provider.isLocalBatch,
+            needsPlan: await AIGate.hostedNeedsPlan,
+            ownProviderUsable: ownProviderUsable
+        ) {
             guard let audioData = try? Data(contentsOf: audioURL) else {
                 throw SpeechError.fileReadFailed
             }

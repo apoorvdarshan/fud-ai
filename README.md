@@ -418,7 +418,7 @@ MIT License. See [LICENSE](LICENSE).
 
 ## Support the Project
 
-Fud AI is free with your own API key (BYOK), open source, and privacy-first — no ads. Plus/Pro hosted AI is optional. If it helps you, consider supporting development (the in-app Tip Jar is under Settings → Support Fud AI on iOS and Android) — every bit keeps this project alive.
+Fud AI is free with your own API key (BYOK), open source, and privacy-first — no ads. Hosted AI is optional: 3 free scans to try it with no key, then the Plus plan. If it helps you, consider supporting development (the in-app Tip Jar is under Settings → Support Fud AI on iOS and Android) — every bit keeps this project alive.
 
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-ff5e5b?logo=kofi)](https://ko-fi.com/apoorvdarshan)
 [![Discord](https://img.shields.io/badge/Discord-%2Fask-5865F2?logo=discord&logoColor=white)](https://discord.gg/Py4VrFctP3)

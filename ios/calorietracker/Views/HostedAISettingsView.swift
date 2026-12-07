@@ -215,6 +215,9 @@ struct HostedPaywallView: View {
 
     @Environment(\.dismiss) private var dismiss
     var onSubscribed: (() -> Void)? = nil
+    /// The way out to an own key under the purchase button. Onboarding leaves it out:
+    /// the choice was just made there, and Settings is not on screen yet.
+    var showsOwnKeyLink = true
     @State private var rc = RevenueCatManager.shared
     @State private var purchasingID: String?
     @State private var errorMessage: String?
@@ -502,6 +505,25 @@ struct HostedPaywallView: View {
                 .opacity(ctaDetail.isEmpty ? 0 : 1)
                 .accessibilityHidden(ctaDetail.isEmpty)
 
+            // Always in the tree (see the crash notes above); collapsed for a subscriber.
+            Button {
+                AIModeSettings.mode = .byok
+                dismiss()
+                VoiceAssistantNavigator.shared.show(.settings, settingsSection: .aiProviders)
+            } label: {
+                Text("Use my own AI key instead (free)")
+                    .font(.system(.footnote, design: .rounded, weight: .semibold))
+                    .foregroundStyle(AppColors.calorie)
+                    .frame(maxWidth: .infinity)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .disabled(isBusy || !offersOwnKeyLink)
+            .frame(height: offersOwnKeyLink ? nil : 0)
+            .opacity(offersOwnKeyLink ? 1 : 0)
+            .accessibilityHidden(!offersOwnKeyLink)
+            .accessibilityIdentifier("hostedPaywall.useOwnKey")
+
             HStack(spacing: 6) {
                 Button {
                     Task { await restore() }
@@ -529,6 +551,9 @@ struct HostedPaywallView: View {
         .padding(.bottom, 6)
         .background(.bar)
     }
+
+    /// Someone without a plan can always carry on with their own key, free.
+    private var offersOwnKeyLink: Bool { showsOwnKeyLink && !rc.hasHostedEntitlement }
 
     // MARK: Small helpers
 

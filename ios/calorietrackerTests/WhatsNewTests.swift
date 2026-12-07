@@ -9,6 +9,26 @@ struct WhatsNewTests {
         #expect(WhatsNewPages.pages(access: WhatsNewAccess(canBuyPlans: false, needsLiveVoiceSetup: false)) == everyone)
     }
 
+    @Test func thePlusEditionOffersPlusOnlyToSomeoneWhoCanBuyIt() {
+        let canBuy = WhatsNewAccess(canBuyPlans: true, needsLiveVoiceSetup: false)
+        let subscribed = WhatsNewAccess(canBuyPlans: false, needsLiveVoiceSetup: false)
+        #expect(WhatsNewPages.pages(access: canBuy, edition: .plus) == [.plusOffer, .support, .developer])
+        #expect(WhatsNewPages.pages(access: subscribed, edition: .plus) == [.support, .developer])
+        #expect(WhatsNewPages.pages(access: nil, edition: .plus) == [.support, .developer])
+    }
+
+    @Test func thePlusIntroductionWaitsItsTurnAndYearlyIsOfferedOncePerPlanPeriod() {
+        #expect(PostUpdatePrompts.shouldIntroducePlus(seen: false, bluetoothScaleIntroSeen: true, shortcutIntroStep: 2))
+        #expect(!PostUpdatePrompts.shouldIntroducePlus(seen: false, bluetoothScaleIntroSeen: false, shortcutIntroStep: 2))
+        #expect(!PostUpdatePrompts.shouldIntroducePlus(seen: false, bluetoothScaleIntroSeen: true, shortcutIntroStep: 1))
+        #expect(!PostUpdatePrompts.shouldIntroducePlus(seen: true, bluetoothScaleIntroSeen: true, shortcutIntroStep: 2))
+        let expiry = Date(timeIntervalSince1970: 1_800_000_000)
+        #expect(PostUpdatePrompts.shouldOfferYearly(endingExpiry: expiry, shownFor: 0))
+        #expect(!PostUpdatePrompts.shouldOfferYearly(endingExpiry: expiry, shownFor: expiry.timeIntervalSince1970))
+        #expect(PostUpdatePrompts.shouldOfferYearly(endingExpiry: expiry.addingTimeInterval(30 * 86_400), shownFor: expiry.timeIntervalSince1970))
+        #expect(!PostUpdatePrompts.shouldOfferYearly(endingExpiry: nil, shownFor: 0))
+    }
+
     @Test func gettingLiveVoiceFollowsTheVideo() {
         let expected: [WhatsNewPage] = [.liveVoice, .access, .support, .developer]
         #expect(WhatsNewPages.pages(access: WhatsNewAccess(canBuyPlans: true, needsLiveVoiceSetup: false)) == expected)

@@ -2,7 +2,7 @@
 <!-- Hosted AI (Plus/Pro), Google Play billing, and the tip jar. -->
 <resources>
     <!-- Errors -->
-    <string name="hosted_error_subscription_required">ホスト型AIを使うにはPlusまたはProに登録するか、設定 → AIアクセスでBYOKに切り替えてください。</string>
+    <string name="hosted_error_subscription_required">無料スキャンを使い切りました。Plusに登録するか、設定 → AIアクセスで自分のキーに切り替えてください。</string>
     <string name="hosted_error_quota_exceeded">本日のホスト型AIアクションを使い切りました。クレジットを購入するか、アップグレードするか、BYOKに切り替えてください。</string>
     <string name="hosted_error_rate_limited">ホスト型AIが混み合っています。少し待ってからもう一度お試しください。</string>
     <string name="hosted_error_unavailable">ホスト型AIは一時的に利用できません。しばらくしてからもう一度お試しください。</string>
@@ -23,6 +23,7 @@
     <string name="hosted_plan_none">なし</string>
     <string name="hosted_plan_plus">Plus</string>
     <string name="hosted_plan_pro">Pro</string>
+    <string name="hosted_free_scans_left_label">無料スキャンの残り</string>
     <string name="hosted_today_label">今日（UTC）</string>
     <string name="hosted_today_value">%1$d / %2$d</string>
     <string name="hosted_credits_label">クレジット</string>
@@ -39,6 +40,7 @@
     <!-- Paywall -->
     <string name="hosted_paywall_title">ホスト型AI</string>
     <string name="hosted_paywall_subtitle">モデルはFud AIが動かします。APIキーも設定も不要です。</string>
+    <string name="hosted_free_scans_left_format">無料スキャンの残り: %1$d</string>
     <string name="hosted_period_monthly">月額</string>
     <string name="hosted_period_yearly">年額</string>
     <string name="hosted_save_percent">%d%%お得</string>
@@ -61,6 +63,7 @@
     <string name="hosted_switch_note">新しいプランは次回の更新時に開始されます。それまでは現在のプランを引き続き利用できます。</string>
     <string name="hosted_disclosure">%1$s %2$s · Google Playで解約するまで自動更新されます。</string>
     <string name="hosted_optional_note">任意 — 自分のAPIキーを使えばFud AIは無料のままです。</string>
+    <string name="hosted_use_own_key">自分のAIキーを使う（無料）</string>
     <string name="hosted_terms">利用規約</string>
     <string name="hosted_privacy">プライバシー</string>
     <string name="hosted_close">閉じる</string>
@@ -95,13 +98,12 @@
     <string name="hosted_upsell_keep">BYOKのまま（無料）</string>
 
     <!-- Onboarding: Hosted path -->
-    <string name="onboarding_ai_hosted_subtitle">PlusまたはProに登録してホスト型AIを利用 — APIキーは不要です。設定からいつでもBYOKに切り替えられます。</string>
+    <string name="onboarding_ai_hosted_subtitle">Fud AIがAIを代わりに実行します。APIキーの設定は不要です。設定からいつでも自分のキーに切り替えられます。</string>
     <string name="onboarding_ai_hosted_active">有効なプラン：%s</string>
-    <string name="onboarding_ai_hosted_inactive">PlusまたはProに登録すると、自分のキーなしでホスト型AIを使えます。</string>
+    <string name="onboarding_ai_hosted_inactive">Fud AIを試せる無料のAIスキャンが3回あります。その後はPlusを選ぶか、設定で自分のキーに切り替えてください。アプリの機能は何もロックされません。</string>
     <string name="onboarding_ai_hosted_use_byok">代わりにBYOKを使う</string>
     <string name="onboarding_ai_hosted_notice_analysis_body">食事の写真、音声の文字起こし、入力した食事はFud AIのホスト型サービスで処理されます。</string>
     <string name="onboarding_ai_hosted_notice_local_body">食事記録、体重の履歴、体脂肪の履歴はこのデバイスに保存されたままです。</string>
-    <string name="onboarding_ai_hosted_cta_subscribe">登録して続ける</string>
 
     <!-- Tip jar (Google Play) -->
     <string name="tip_jar_title">チップを送る</string>

@@ -329,10 +329,10 @@
     <string name="onboarding_ai_byok_subtitle">Kendi yapay zeka sağlayıcı anahtarınızı ekleyin — Gemini, OpenAI, Groq ve daha fazlası desteklenir.</string>
     <string name="onboarding_ai_byok_card_title">Kendi Anahtarınızı Getirin</string>
     <string name="onboarding_ai_byok_card_subtitle">Sonsuza dek ücretsiz — kendi anahtarınızla sınırsız. Gemini, OpenAI, Groq ve daha fazlası.</string>
-    <string name="onboarding_ai_byok_badge">Önerilen</string>
-    <string name="onboarding_ai_hosted_card_title">Barındırılan Yapay Zeka</string>
-    <string name="onboarding_ai_hosted_card_subtitle">Günlük yapay zeka krediyle Plus veya Pro planları — API anahtarı gerekmez.</string>
-    <string name="onboarding_ai_hosted_badge">Yakında</string>
+    <string name="onboarding_ai_byok_badge">Ücretsiz</string>
+    <string name="onboarding_ai_hosted_card_title">Ücretsiz başla</string>
+    <string name="onboarding_ai_hosted_card_subtitle">Hiçbir kurulum olmadan 3 ücretsiz AI taraması. Sonrasında yapay zekâyı senin için Plus çalıştırır.</string>
+    <string name="onboarding_ai_hosted_badge">Önerilen</string>
     <string name="onboarding_provider_title">Yapay Zekanızı Kurun</string>
     <string name="onboarding_provider_subtitle">Kendi yapay zeka sağlayıcı anahtarınızı ekleyin — uygulama ücretsiz kalır.</string>
     <string name="onboarding_provider_recommended_title">Önerilen: Google Gemini</string>

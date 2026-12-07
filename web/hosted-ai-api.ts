@@ -41,6 +41,8 @@ import {
   type LedgerStore,
   type QuotaSnapshot,
   type SpendReceipt,
+  DEFAULT_FREE_DAILY_BUDGET,
+  utcDayKey,
 } from "./hosted-ai-ledger";
 import {
   createWebSocketPair,
@@ -219,16 +221,32 @@ export async function handleHostedAIRequest(
 
     // Entitlement first: an unverified id never gets its body parsed.
     const row = await loadVerifiedLedger(ledger, client.userId, client.userIdHash);
-    if (row.plan === "none") {
-      throw new HostedAIError(403, "subscription_required", { quota: quotaFromRow(row, now()) });
+    const withoutPlan = row.plan === "none";
+    if (withoutPlan) {
+      // Without a plan there are a few free actions, for one-shot analysis only
+      // (`/generate`: a photo or a description in, an estimate out). Coach runs
+      // several rounds a reply with far larger requests, and transcription is
+      // billed by the minute; both stay with the plans.
+      const quota = quotaFromRow(row, now());
+      const freeRoute = subpath === "/generate";
+      if (!freeRoute || quota.dailyUsed + ACTION_COST > quota.dailyLimit) {
+        throw new HostedAIError(403, "subscription_required", { quota });
+      }
     }
 
     // Provider configuration and body validation complete before the ledger
     // is touched, so 4xx/503 validation failures never depend on a refund.
     const prepared = await prepare(request, env);
 
+    if (withoutPlan && !(await reserveFreeAction(ledger, env, now()))) {
+      ledger.log?.({ event: "hosted_ai_free_budget_spent", day: utcDayKey(now()) });
+      throw new HostedAIError(403, "subscription_required", { quota: quotaFromRow(row, now()), reason: "free_budget_spent" });
+    }
+
     const spend = await spendFromLedger(ledger, client.userIdHash, row, ACTION_COST);
     if (spend.status === "quota_exceeded") {
+      // Someone without a plan is asked to choose one, not to buy credits.
+      if (withoutPlan) throw new HostedAIError(403, "subscription_required", { quota: spend.quota });
       throw new HostedAIError(402, "quota_exceeded", { quota: spend.quota }, quotaHeaders(spend.quota));
     }
 
@@ -260,6 +278,21 @@ function isUnbilledUpstreamFailure(error: unknown): boolean {
   if (error instanceof UpstreamError) return error.upstreamStatus !== 200;
   const name = error instanceof Error ? error.name : "";
   return name !== "TimeoutError" && name !== "AbortError";
+}
+
+/**
+ * Takes one free action from today's shared budget. A budget that cannot be read
+ * (storage down, table not there yet) hands out nothing.
+ */
+async function reserveFreeAction(ledger: LedgerContext, env: HostedAIEnv, at: Date): Promise<boolean> {
+  const configured = Number.parseInt((env as { HOSTED_AI_FREE_DAILY_BUDGET?: string }).HOSTED_AI_FREE_DAILY_BUDGET ?? "", 10);
+  const cap = Number.isFinite(configured) && configured >= 0 ? configured : DEFAULT_FREE_DAILY_BUDGET;
+  try {
+    return await ledger.store.reserveFreeAction(utcDayKey(at), cap);
+  } catch (error) {
+    ledger.log?.({ event: "hosted_ai_free_budget_unavailable", message: error instanceof Error ? error.message : String(error) });
+    return false;
+  }
 }
 
 function buildLedgerContext(

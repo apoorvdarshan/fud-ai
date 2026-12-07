@@ -7606,7 +7606,9 @@ struct ProfileView: View {
 
         // Also recompute the optional "Other Nutrients" (fiber, sugar, sodium, …) via AI,
         // falling back to the standard defaults when AI is unavailable. These live in a
-        // separate store from the calorie/macro goals.
+        // separate store from the calorie/macro goals. It is a second request, so on the
+        // free scans it is left out: one Recalculate never costs two of them.
+        if await MainActor.run(body: { AIGate.hostedNeedsPlan }) { return }
         do {
             let suggested = try await GeminiService.suggestOptionalNutrientGoals(
                 profile: profile,

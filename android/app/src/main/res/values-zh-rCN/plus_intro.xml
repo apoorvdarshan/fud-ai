@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The one-time Plus introduction for existing users, and the note about yearly. -->
+<resources>
+    <string name="plus_intro_title">无需密钥试用 Fud AI</string>
+    <string name="plus_intro_body">Fud AI 可以为你运行 AI。先试用 3 次免费扫描，喜欢再选择 Plus。你自己的密钥仍像以前一样免费使用。</string>
+    <string name="plus_intro_try_free">试用 3 次免费扫描</string>
+    <string name="plus_intro_see_plans">查看 Plus 方案</string>
+    <string name="renewal_offer_title">你的 Plus 方案即将结束</string>
+    <string name="renewal_offer_body">你的月付方案已关闭续订。如果想继续使用 Plus，年付方案每月更便宜。</string>
+    <string name="renewal_offer_see_yearly">查看年付</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The one-time Plus introduction for existing users, and the note about yearly. -->
+<resources>
+    <string name="plus_intro_title">جرّب Fud AI بلا مفتاح</string>
+    <string name="plus_intro_body">يستطيع Fud AI تشغيل الذكاء الاصطناعي عنك. جرّب 3 عمليات مسح مجانية ثم اختر Plus إن أعجبك. مفتاحك الخاص يبقى يعمل مجانًا كما كان.</string>
+    <string name="plus_intro_try_free">جرّب 3 عمليات مسح مجانية</string>
+    <string name="plus_intro_see_plans">عرض خطط Plus</string>
+    <string name="renewal_offer_title">خطة Plus توشك على الانتهاء</string>
+    <string name="renewal_offer_body">التجديد متوقف لخطتك الشهرية. الخطة السنوية أقل تكلفة شهريًا إن أردت الاحتفاظ بـ Plus.</string>
+    <string name="renewal_offer_see_yearly">عرض السنوية</string>
+</resources>

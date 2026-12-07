@@ -371,10 +371,10 @@
     <string name="onboarding_ai_byok_subtitle">Add your own AI provider key — Gemini, OpenAI, Groq, and more are supported.</string>
     <string name="onboarding_ai_byok_card_title">Bring Your Own Key</string>
     <string name="onboarding_ai_byok_card_subtitle">Free forever — unlimited on your key. Gemini, OpenAI, Groq &amp; more.</string>
-    <string name="onboarding_ai_byok_badge">Recommended</string>
-    <string name="onboarding_ai_hosted_card_title">Hosted AI</string>
-    <string name="onboarding_ai_hosted_card_subtitle">Plus (30/day) or Pro (60/day) — subscribe in-app, optional credit packs.</string>
-    <string name="onboarding_ai_hosted_badge">Convenient</string>
+    <string name="onboarding_ai_byok_badge">Free</string>
+    <string name="onboarding_ai_hosted_card_title">Start Free</string>
+    <string name="onboarding_ai_hosted_card_subtitle">3 free AI scans with nothing to set up. After that, Plus runs the AI for you.</string>
+    <string name="onboarding_ai_hosted_badge">Recommended</string>
     <string name="onboarding_provider_title">Set Up Your AI</string>
     <string name="onboarding_provider_subtitle">Add your own AI provider key — the app stays free.</string>
     <string name="onboarding_provider_recommended_title">Recommended: Google Gemini</string>

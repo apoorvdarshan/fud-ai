@@ -351,10 +351,10 @@
     <string name="onboarding_ai_byok_subtitle">自分のAIプロバイダーキーを追加 — Gemini、OpenAI、Groqなどに対応。</string>
     <string name="onboarding_ai_byok_card_title">自分のキーを使う</string>
     <string name="onboarding_ai_byok_card_subtitle">永久無料 — 自分のキーで無制限。Gemini、OpenAI、Groqなど。</string>
-    <string name="onboarding_ai_byok_badge">おすすめ</string>
-    <string name="onboarding_ai_hosted_card_title">ホスト型AI</string>
-    <string name="onboarding_ai_hosted_card_subtitle">Plus（1日30回）またはPro（1日60回）— アプリ内で登録、クレジットパックも任意で追加可能。</string>
-    <string name="onboarding_ai_hosted_badge">便利</string>
+    <string name="onboarding_ai_byok_badge">無料</string>
+    <string name="onboarding_ai_hosted_card_title">無料で始める</string>
+    <string name="onboarding_ai_hosted_card_subtitle">設定不要で無料のAIスキャンが3回。その後はPlusがAIを代わりに実行します。</string>
+    <string name="onboarding_ai_hosted_badge">おすすめ</string>
     <string name="onboarding_provider_title">AIをセットアップ</string>
     <string name="onboarding_provider_subtitle">自分のAIプロバイダーキーを追加 — アプリは無料のままです。</string>
     <string name="onboarding_provider_recommended_title">おすすめ：Google Gemini</string>

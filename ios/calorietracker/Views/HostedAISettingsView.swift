@@ -29,7 +29,8 @@ struct HostedAISettingsView: View {
                     }
                 }
                 .onChange(of: aiMode) { _, newValue in
-                    if newValue == .hosted && !rc.hasHostedEntitlement {
+                    // Without a plan, hosted runs on the free scans while any are left.
+                    if newValue == .hosted && !rc.hasHostedEntitlement && quotaManager.freeActionsRemaining == 0 {
                         aiMode = .byok
                         showPaywall = true
                     } else {
@@ -43,11 +44,16 @@ struct HostedAISettingsView: View {
             if aiMode == .hosted {
                 Section {
                     LabeledContent("Plan", value: rc.activePlan.displayName)
+                    if !rc.hasHostedEntitlement {
+                        LabeledContent("Free scans left", value: "\(quotaManager.freeActionsRemaining)")
+                    }
                     if let end = rc.trialEndsAt {
                         LabeledContent("Trial ends", value: end.formatted(date: .abbreviated, time: .shortened))
                     }
-                    LabeledContent("Today (UTC)", value: "\(quota.dailyUsed)/\(quota.dailyLimit)")
-                    LabeledContent("Credit bank", value: "\(quota.creditBank)")
+                    if rc.hasHostedEntitlement {
+                        LabeledContent("Today (UTC)", value: "\(quota.dailyUsed)/\(quota.dailyLimit)")
+                        LabeledContent("Credit bank", value: "\(quota.creditBank)")
+                    }
                 } header: {
                     Text("Hosted Plan")
                 } footer: {
@@ -73,7 +79,7 @@ struct HostedAISettingsView: View {
         .task {
             await rc.refreshCustomerInfo()
             await rc.loadOfferings()
-            if rc.hasHostedEntitlement {
+            if rc.hasHostedEntitlement || aiMode == .hosted {
                 await quotaManager.refresh()
             }
         }
@@ -209,6 +215,9 @@ struct HostedPaywallView: View {
 
     @Environment(\.dismiss) private var dismiss
     var onSubscribed: (() -> Void)? = nil
+    /// The way out to an own key under the purchase button. Onboarding leaves it out:
+    /// the choice was just made there, and Settings is not on screen yet.
+    var showsOwnKeyLink = true
     @State private var rc = RevenueCatManager.shared
     @State private var purchasingID: String?
     @State private var errorMessage: String?
@@ -258,16 +267,17 @@ struct HostedPaywallView: View {
             .task {
                 await rc.loadOfferings()
                 didFinishInitialLoad = true
-                // Subscribers opening this sheet are here to upgrade; start them on Pro.
-                if rc.activePlan == .plus {
-                    selectedPlan = .pro
-                }
                 reconcileSelection()
             }
             .onChange(of: selectedPeriod) { _, _ in
                 reconcileSelection()
             }
             .onChange(of: rc.offerings) { _, _ in
+                reconcileSelection()
+            }
+            // The plans on sale follow the active plan (a restore can end Pro while
+            // this sheet is open), so the selection has to follow it too.
+            .onChange(of: rc.activePlan) { _, _ in
                 reconcileSelection()
             }
             .alert("Purchase", isPresented: Binding(
@@ -309,6 +319,11 @@ struct HostedPaywallView: View {
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
+                if !rc.hasHostedEntitlement, HostedAIQuotaManager.shared.freeActionsRemaining > 0 {
+                    Text("Free scans left: \(HostedAIQuotaManager.shared.freeActionsRemaining)")
+                        .font(.system(.footnote, design: .rounded, weight: .semibold))
+                        .foregroundStyle(AppColors.calorie)
+                }
             }
         }
         .frame(maxWidth: .infinity)
@@ -329,7 +344,8 @@ struct HostedPaywallView: View {
                     if let package = package(for: .plus) {
                         planCard(plan: .plus, package: package)
                     }
-                    if let package = package(for: .pro) {
+                    // Pro is no longer sold. Someone who has it still sees their plan.
+                    if rc.activePlan == .pro, let package = package(for: .pro) {
                         planCard(plan: .pro, package: package)
                     }
                 }
@@ -494,6 +510,25 @@ struct HostedPaywallView: View {
                 .opacity(ctaDetail.isEmpty ? 0 : 1)
                 .accessibilityHidden(ctaDetail.isEmpty)
 
+            // Always in the tree (see the crash notes above); collapsed for a subscriber.
+            Button {
+                AIModeSettings.mode = .byok
+                dismiss()
+                VoiceAssistantNavigator.shared.show(.settings, settingsSection: .aiProviders)
+            } label: {
+                Text("Use my own AI key instead (free)")
+                    .font(.system(.footnote, design: .rounded, weight: .semibold))
+                    .foregroundStyle(AppColors.calorie)
+                    .frame(maxWidth: .infinity)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .disabled(isBusy || !offersOwnKeyLink)
+            .frame(height: offersOwnKeyLink ? nil : 0)
+            .opacity(offersOwnKeyLink ? 1 : 0)
+            .accessibilityHidden(!offersOwnKeyLink)
+            .accessibilityIdentifier("hostedPaywall.useOwnKey")
+
             HStack(spacing: 6) {
                 Button {
                     Task { await restore() }
@@ -522,6 +557,13 @@ struct HostedPaywallView: View {
         .background(.bar)
     }
 
+    /// Someone without a plan can always carry on with their own key, free. Not shown to
+    /// someone already running on a key of their own that is set up: it would change nothing.
+    private var offersOwnKeyLink: Bool {
+        showsOwnKeyLink && !rc.hasHostedEntitlement
+            && (AIModeSettings.isHosted || !AIGate.ownProviderReady)
+    }
+
     // MARK: Small helpers
 
     private func creditTitle(for product: StoreProduct) -> String {
@@ -545,7 +587,9 @@ struct HostedPaywallView: View {
                 let isSubscription = product.productCategory == .subscription
                     || HostedAIConstants.subscriptionProductIDs.contains(product.productIdentifier)
                 if isSubscription {
-                    if let period = HostedBillingPeriod(package: package) {
+                    // Only the plans on sale to this user: a period that just a hidden
+                    // plan offers must not appear in the toggle with no card under it.
+                    if rc.offeredPlans.contains(plan), let period = HostedBillingPeriod(package: package) {
                         result.subscriptions[plan, default: [:]][period] = package
                     }
                 } else if HostedAIConstants.creditAmount(for: product.productIdentifier) != nil {
@@ -575,7 +619,7 @@ struct HostedPaywallView: View {
 
     /// Plans that render a card for the selected period, in display order.
     private var visiblePlans: [HostedPlan] {
-        Self.plans.filter { package(for: $0) != nil }
+        Self.plans.filter { ($0 != .pro || rc.activePlan == .pro) && package(for: $0) != nil }
     }
 
     private var selectedPackage: Package? {

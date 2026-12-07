@@ -1,9 +1,13 @@
 package com.apoorvdarshan.calorietracker.services.hosted
 
+import com.apoorvdarshan.calorietracker.ui.hosted.offersOwnKeyLink
 import com.apoorvdarshan.calorietracker.ui.hosted.yearlySavingsPercent
+import com.apoorvdarshan.calorietracker.ui.navigation.FudAIRoutes
 import com.revenuecat.purchases.models.Period
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class BillingRulesTest {
@@ -17,6 +21,58 @@ class BillingRulesTest {
         assertEquals(PlanChange.SWITCH, planChange(plusMonthly, HostedPlan.PLUS, BillingPeriod.YEARLY))
         val proYearly = HostedEntitlement(HostedPlan.PRO, "pro", "yearly", isPlayStore = true, loaded = true)
         assertEquals(PlanChange.SWITCH, planChange(proYearly, HostedPlan.PLUS, BillingPeriod.YEARLY))
+    }
+
+    @Test
+    fun proIsOfferedOnlyToSomeoneWhoHasIt() {
+        for (active in HostedPlan.entries) assertTrue(isPlanOffered(HostedPlan.PLUS, active))
+        assertFalse(isPlanOffered(HostedPlan.PRO, HostedPlan.NONE))
+        assertFalse(isPlanOffered(HostedPlan.PRO, HostedPlan.PLUS))
+        assertTrue(isPlanOffered(HostedPlan.PRO, HostedPlan.PRO))
+    }
+
+    @Test
+    fun onlyAPaidPlusMonthlyPlanThatWillNotRenewIsEnding() {
+        val plus = HostedPlan.PLUS
+        assertTrue(isEndingMonthlyPlan(plus, BillingPeriod.MONTHLY, willRenew = false, isTrial = false))
+        assertFalse(isEndingMonthlyPlan(plus, BillingPeriod.MONTHLY, willRenew = true, isTrial = false))
+        assertFalse(isEndingMonthlyPlan(plus, BillingPeriod.YEARLY, willRenew = false, isTrial = false))
+        assertFalse(isEndingMonthlyPlan(plus, BillingPeriod.MONTHLY, willRenew = false, isTrial = true))
+        // A plan whose period is unknown (a promotional grant) is never called monthly.
+        assertFalse(isEndingMonthlyPlan(plus, null, willRenew = false, isTrial = false))
+        // The note says "Plus" and leads to the Plus plans; Pro is no longer sold.
+        assertFalse(isEndingMonthlyPlan(HostedPlan.PRO, BillingPeriod.MONTHLY, willRenew = false, isTrial = false))
+        assertFalse(isEndingMonthlyPlan(HostedPlan.NONE, BillingPeriod.MONTHLY, willRenew = false, isTrial = false))
+        // Nothing is ending until RevenueCat says so.
+        assertNull(HostedEntitlement(loaded = true).endingMonthlyPlanExpiry)
+        assertNull(plusMonthly.endingMonthlyPlanExpiry)
+    }
+
+    @Test
+    fun thePaywallOffersAnOwnKeyOnlyWhereItChangesSomething() {
+        fun offers(
+            route: String? = FudAIRoutes.HOME,
+            hasPlan: Boolean = false,
+            isHosted: Boolean = true,
+            ownKey: Boolean = false
+        ) = offersOwnKeyLink(route, hasPlan, isHosted, ownProviderUsable = ownKey)
+
+        // On hosted without a plan: always, whether or not a key is saved yet.
+        assertTrue(offers())
+        assertTrue(offers(ownKey = true))
+        assertTrue(offers(route = FudAIRoutes.SETTINGS))
+        assertTrue(offers(route = FudAIRoutes.COACH))
+        // On a key of their own that is not set up, it leads to where it can be.
+        assertTrue(offers(isHosted = false, ownKey = false))
+        // Someone whose own key already works came to look at the plans: it would change nothing.
+        assertFalse(offers(isHosted = false, ownKey = true))
+        // A subscriber is here to change plans, not to leave.
+        assertFalse(offers(hasPlan = true))
+        assertFalse(offers(hasPlan = true, isHosted = false))
+        // In onboarding the choice was just made, and Settings is not on screen yet.
+        assertFalse(offers(route = FudAIRoutes.ONBOARDING))
+        assertFalse(offers(route = FudAIRoutes.ONBOARDING, isHosted = false))
+        assertFalse(offers(route = null))
     }
 
     @Test

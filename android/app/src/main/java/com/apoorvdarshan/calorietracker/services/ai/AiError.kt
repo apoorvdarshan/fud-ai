@@ -30,7 +30,7 @@ enum class AiErrorKind(val messageRes: Int, val defaultMessage: String) {
     PHOTO_LIMIT(R.string.ai_error_photo_limit, "The selected AI provider accepts at most 3 photos per request. Keep your selection to that many photos."),
 
     // Hosted AI (Plus/Pro). The Worker meters and verifies; these map its error codes.
-    HOSTED_SUBSCRIPTION_REQUIRED(R.string.hosted_error_subscription_required, "Subscribe to Plus or Pro to use Hosted AI, or switch to BYOK in Settings → AI Access."),
+    HOSTED_SUBSCRIPTION_REQUIRED(R.string.hosted_error_subscription_required, "Your free scans are used up. Subscribe to Plus, or switch to your own key in Settings → AI Access."),
     HOSTED_QUOTA_EXCEEDED(R.string.hosted_error_quota_exceeded, "You're out of hosted AI actions for today. Buy credits, upgrade, or switch to BYOK."),
     HOSTED_RATE_LIMITED(R.string.hosted_error_rate_limited, "Hosted AI is busy. Please wait a moment and try again."),
     HOSTED_UNAVAILABLE(R.string.hosted_error_unavailable, "Hosted AI is temporarily unavailable. Please try again shortly."),

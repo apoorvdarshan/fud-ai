@@ -800,6 +800,11 @@ struct GeminiService {
                 try await compute()
             }
         }
+        // A run the user did not start (weekly Adaptive Goals) is never paid for with
+        // their free scans: it goes to hosted only with a confirmed plan.
+        if AIModeSettings.isHosted, !(await AIGate.hostedPlanConfirmedForAutomaticWork()) {
+            throw HostedAIQuotaError.noActiveSubscription
+        }
         return try await compute()
     }
 
@@ -2119,6 +2124,8 @@ struct GeminiService {
         var updated = analysis
         updated.requiresServingUnitFallback = false
         guard ServingUnitRepairPolicy.shouldRepair(analysis) else { return updated }
+        // The repair is a second request, and one scan never costs two free scans.
+        guard !(await AIGate.hostedNeedsPlan) else { return updated }
         guard let options = try? await inferServingUnitOptions(
             name: analysis.name,
             servingSizeGrams: analysis.servingSizeGrams,
@@ -2143,6 +2150,8 @@ struct GeminiService {
         var updated = analysis
         updated.requiresServingUnitFallback = false
         guard ServingUnitRepairPolicy.shouldRepair(analysis) else { return updated }
+        // The repair is a second request, and one scan never costs two free scans.
+        guard !(await AIGate.hostedNeedsPlan) else { return updated }
         guard let servingSizeGrams = analysis.servingSizeGrams,
               let options = try? await inferServingUnitOptions(
                 name: analysis.name,

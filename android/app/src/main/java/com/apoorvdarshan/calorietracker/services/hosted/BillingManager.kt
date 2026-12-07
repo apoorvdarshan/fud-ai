@@ -46,14 +46,27 @@ data class HostedEntitlement(
     val basePlanId: String? = null,
     val isPlayStore: Boolean = false,
     val managementUrl: String? = null,
-    /** False until the first CustomerInfo arrived (cached or fetched). */
     val trialEndsAt: java.util.Date? = null,
     val trialWillRenew: Boolean = false,
-    val loaded: Boolean = false
+    /** False until the first CustomerInfo arrived (cached or fetched). */
+    val loaded: Boolean = false,
+    /** When a Plus monthly plan whose renewal was turned off runs out; null otherwise. */
+    val endingMonthlyPlanExpiry: java.util.Date? = null
 ) {
     val isEntitled: Boolean get() = plan != HostedPlan.NONE
     val activePeriod: BillingPeriod? get() = periodFromIdentifier(basePlanId)
 }
+
+/**
+ * A paid Plus monthly plan that will not renew: the one whose owner is told about yearly.
+ * Not Pro, which is no longer sold: the note and the plans it leads to are about Plus.
+ */
+fun isEndingMonthlyPlan(plan: HostedPlan, period: BillingPeriod?, willRenew: Boolean, isTrial: Boolean): Boolean =
+    plan == HostedPlan.PLUS && period == BillingPeriod.MONTHLY && !willRenew && !isTrial
+
+/** Pro is no longer sold. Someone who has it still sees their plan. */
+fun isPlanOffered(plan: HostedPlan, activePlan: HostedPlan): Boolean =
+    plan != HostedPlan.PRO || activePlan == HostedPlan.PRO
 
 data class PlanOption(val plan: HostedPlan, val period: BillingPeriod, val pkg: Package) {
     val product: StoreProduct get() = pkg.product
@@ -72,6 +85,10 @@ data class HostedCatalog(val plans: List<PlanOption>, val creditPacks: List<Pack
     val periods: List<BillingPeriod> get() = BillingPeriod.entries.filter { p -> plans.any { it.period == p } }
     fun option(plan: HostedPlan, period: BillingPeriod): PlanOption? =
         plans.firstOrNull { it.plan == plan && it.period == period }
+
+    /** The plans on sale to someone whose active plan is [activePlan] (see [isPlanOffered]). */
+    fun offeredTo(activePlan: HostedPlan): HostedCatalog =
+        copy(plans = plans.filter { isPlanOffered(it.plan, activePlan) })
 }
 
 sealed interface OfferingsState {
@@ -197,11 +214,15 @@ class BillingManager(
         return next
     }
 
+    /** The loaded catalog, narrowed to the plans on sale to this user. */
+    private val offeredCatalog: HostedCatalog?
+        get() = (offerings.value as? OfferingsState.Loaded)?.catalog?.offeredTo(entitlement.value.plan)
+
     val hasPurchasablePlans: Boolean
-        get() = (offerings.value as? OfferingsState.Loaded)?.catalog?.hasPurchasablePlans == true
+        get() = offeredCatalog?.hasPurchasablePlans == true
 
     val hasEligibleYearlyTrial: Boolean
-        get() = (offerings.value as? OfferingsState.Loaded)?.catalog?.plans?.any { it.hasThreeDayTrial } == true
+        get() = offeredCatalog?.plans?.any { it.hasThreeDayTrial } == true
 
     suspend fun purchasePlan(activity: Activity, option: PlanOption): PurchaseOutcome = guarded {
         val current = _entitlement.value
@@ -291,15 +312,20 @@ class BillingManager(
             plus != null -> HostedPlan.PLUS
             else -> HostedPlan.NONE
         }
+        val basePlanId = active?.productPlanIdentifier ?: active?.productIdentifier?.substringAfter(':', "")?.ifEmpty { null }
+        val isTrial = active?.periodType == com.revenuecat.purchases.PeriodType.TRIAL
         _entitlement.value = HostedEntitlement(
             plan = plan,
             subscriptionId = active?.productIdentifier?.substringBefore(':'),
-            basePlanId = active?.productPlanIdentifier ?: active?.productIdentifier?.substringAfter(':', "")?.ifEmpty { null },
+            basePlanId = basePlanId,
             isPlayStore = active?.store == Store.PLAY_STORE,
             managementUrl = info.managementURL?.toString(),
-            trialEndsAt = active?.takeIf { it.periodType == com.revenuecat.purchases.PeriodType.TRIAL }?.expirationDate,
+            trialEndsAt = active?.takeIf { isTrial }?.expirationDate,
             trialWillRenew = active?.willRenew == true,
-            loaded = true
+            loaded = true,
+            endingMonthlyPlanExpiry = active
+                ?.takeIf { isEndingMonthlyPlan(plan, periodFromIdentifier(basePlanId), it.willRenew, isTrial) }
+                ?.expirationDate
         )
         // A plan change or a new consumable (e.g. a pending purchase that just
         // completed) means the Worker ledger changed: re-verify it now.

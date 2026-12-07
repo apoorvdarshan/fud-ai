@@ -18,6 +18,8 @@ import com.apoorvdarshan.calorietracker.data.fudaiDataStore
 import com.apoorvdarshan.calorietracker.services.hosted.*
 import com.apoorvdarshan.calorietracker.testing.FudAITestState
 import com.apoorvdarshan.calorietracker.ui.components.HostedUpdateInviteHost
+import com.apoorvdarshan.calorietracker.ui.navigation.AppNavigator
+import com.apoorvdarshan.calorietracker.ui.onboarding.FinalPlansOffer
 import com.apoorvdarshan.calorietracker.ui.onboarding.OnboardingViewModel
 import com.revenuecat.purchases.Package
 import com.revenuecat.purchases.PackageType
@@ -89,6 +91,10 @@ class TrialOfferUiTest {
         every { container.prefs } returns prefs
         every { container.billing } returns billing
         every { container.hostedUi } returns router
+        // The paywall shows the free scans that are left; nothing is fetched for it.
+        every { container.hostedQuota } returns actual.hostedQuota
+        // No screen is up in these tests, so the paywall offers no way out to Settings.
+        every { container.navigator } returns AppNavigator()
         every { container.keyStore } returns actual.keyStore
         every { container.voiceAssistant.isActive } returns false
         catalog(eligible = true)
@@ -109,23 +115,32 @@ class TrialOfferUiTest {
         compose.onNodeWithText(text(R.string.hosted_upsell_cta)).performClick()
         assertTrialPaywall("₹6,800.00", 2)
         screenshot("existing-user-plus-trial-paywall")
-        compose.onNodeWithText(text(R.string.hosted_plan_pro)).performClick()
-        assertTrialPaywall("₹17,100.00", 5)
+        // Pro is no longer sold: only someone who has it still sees its card.
+        compose.onNodeWithText(text(R.string.hosted_plan_pro)).assertDoesNotExist()
         assertTrue(runBlocking { prefs.hasSeenHostedUpsellPrompt.first() })
     }
 
-    @Test fun newUserHostedOnboardingActionOpensTrialPaywall() {
+    @Test fun newUserStartingFreeIsOfferedThePlansOnlyAsOnboardingEnds() {
         runBlocking { prefs.clearAll() }
         render()
-        // The production action behind onboarding's Hosted AI card opens the same router.
+        // The production actions behind onboarding's Start Free card and its last button
+        // use the same router.
+        lateinit var vm: OnboardingViewModel
         instrumentation.runOnMainSync {
-            val vm = OnboardingViewModel(container)
+            vm = OnboardingViewModel(container)
             viewModels.put("onboarding", vm)
             vm.selectHostedSetup()
         }
+        compose.waitForIdle()
+        // Starting free needs no plan, so nothing is offered yet.
+        assertNull(router.prompt.value)
+        instrumentation.runOnMainSync { vm.finish {} }
         assertTrialPaywall("₹6,800.00", 2)
         compose.onNodeWithText(text(R.string.hosted_upsell_cta)).assertDoesNotExist()
         screenshot("new-user-trial-paywall")
+        // Closing the plans, bought or not, lets onboarding go on into the app.
+        compose.runOnIdle { router.dismiss() }
+        compose.waitUntil(5_000) { vm.ui.value.finalPlans == FinalPlansOffer.CLOSED }
     }
 
     @Test fun freshOnboardingCompletionDoesNotShowAnExistingUserPopup() {
@@ -188,7 +203,9 @@ class TrialOfferUiTest {
         settlePrompt()
         assertNoInvite()
         compose.runOnIdle { router.show(HostedPrompt.Paywall) }
-        waitFor(R.string.hosted_cta_upgrade)
+        // Plus is the only plan on sale, and it is the one they have.
+        waitFor(R.string.hosted_cta_current)
+        compose.onNodeWithText(text(R.string.hosted_plan_pro)).assertDoesNotExist()
         compose.onNodeWithText(text(R.string.hosted_trial_cta)).assertDoesNotExist()
     }
 

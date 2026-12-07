@@ -309,10 +309,10 @@
     <string name="onboarding_ai_byok_subtitle">Добавь свой ключ провайдера ИИ — поддерживаются Gemini, OpenAI, Groq и другие.</string>
     <string name="onboarding_ai_byok_card_title">Свой ключ</string>
     <string name="onboarding_ai_byok_card_subtitle">Бесплатно навсегда — без лимитов на твоём ключе. Gemini, OpenAI, Groq и другие.</string>
-    <string name="onboarding_ai_byok_badge">Рекомендуется</string>
-    <string name="onboarding_ai_hosted_card_title">Хостинг ИИ</string>
-    <string name="onboarding_ai_hosted_card_subtitle">Plus (30 в день) или Pro (60 в день) — подписка в приложении, пакеты кредитов по желанию.</string>
-    <string name="onboarding_ai_hosted_badge">Удобно</string>
+    <string name="onboarding_ai_byok_badge">Бесплатно</string>
+    <string name="onboarding_ai_hosted_card_title">Начать бесплатно</string>
+    <string name="onboarding_ai_hosted_card_subtitle">3 бесплатных ИИ-сканирования без какой-либо настройки. Дальше ИИ за вас запускает Plus.</string>
+    <string name="onboarding_ai_hosted_badge">Рекомендуется</string>
     <string name="onboarding_provider_title">Настрой свой ИИ</string>
     <string name="onboarding_provider_subtitle">Добавь свой ключ провайдера ИИ — приложение остаётся бесплатным.</string>
     <string name="onboarding_provider_recommended_title">Рекомендуется: Google Gemini</string>

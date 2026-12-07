@@ -36,11 +36,23 @@ enum class OnboardingStep {
     BUILDING_PLAN, PLAN_READY
 }
 
-/** Android onboarding AI step: honest BYOK-first choice, then key setup or a Plus/Pro plan. */
+/**
+ * Android onboarding AI step: the choice between Start Free and Bring Your Own Key, then
+ * the hosted start (a few free scans, no plan needed) or key setup.
+ */
 enum class OnboardingAiPhase {
     CHOICE,
     BYOK,
     HOSTED
+}
+
+/** The plans offered once, as onboarding ends, to someone starting on the free scans. */
+enum class FinalPlansOffer {
+    NOT_SHOWN,
+    SHOWING,
+
+    /** Closed, bought or not: onboarding goes on into the app. */
+    CLOSED
 }
 
 data class OnboardingState(
@@ -73,6 +85,7 @@ data class OnboardingState(
     val acceptedTerms: Boolean = false,
     /** RevenueCat reports an active Plus or Pro plan. */
     val hostedEntitled: Boolean = false,
+    val finalPlans: FinalPlansOffer = FinalPlansOffer.NOT_SHOWN,
     val submitting: Boolean = false,
     /** Manual overrides applied on the Plan Ready step. Null = use formula default. */
     val customCalories: Int? = null,
@@ -88,26 +101,42 @@ data class OnboardingState(
         get() = !aiProvider.requiresApiKey || apiKey.trim().isNotEmpty()
 
     /** AI is required for goal calculation, so BYOK users must enter an API key before leaving
-     *  the provider step (Ollama needs none). All other steps advance freely. */
+     *  the provider step (Ollama needs none). Starting free needs neither a key nor a plan.
+     *  All other steps advance freely. */
     val canAdvance: Boolean get() = when (step) {
         OnboardingStep.PROVIDER -> when (aiPhase) {
             OnboardingAiPhase.CHOICE -> false
             OnboardingAiPhase.BYOK -> byokSetupComplete
-            OnboardingAiPhase.HOSTED -> hostedEntitled
+            OnboardingAiPhase.HOSTED -> true
         }
         else -> true
     }
 
     /** When returning to the provider step, reopen the path the user already set up. */
     fun aiPhaseForProviderStep(): OnboardingAiPhase = when {
-        aiPhase == OnboardingAiPhase.HOSTED && hostedEntitled -> OnboardingAiPhase.HOSTED
+        aiPhase == OnboardingAiPhase.HOSTED -> OnboardingAiPhase.HOSTED
         byokSetupComplete -> OnboardingAiPhase.BYOK
         else -> OnboardingAiPhase.CHOICE
     }
 
-    /** How AI calls are powered once the user leaves the provider step. */
+    /** How AI calls are powered once onboarding is finished. */
     val accessMode: AiAccessMode
         get() = if (aiPhase == OnboardingAiPhase.HOSTED) AiAccessMode.HOSTED else AiAccessMode.BYOK
+
+    /**
+     * How AI calls are powered while onboarding is still running. Someone starting on the
+     * free scans is switched to hosted only when onboarding ends, so working out the plan
+     * does not use one of them up.
+     */
+    val planBuildingAccessMode: AiAccessMode
+        get() = if (aiPhase == OnboardingAiPhase.HOSTED && hostedEntitled) AiAccessMode.HOSTED else AiAccessMode.BYOK
+
+    /** Start Free without a plan: the free scans are what will pay for their hosted requests. */
+    val startsOnFreeScans: Boolean
+        get() = aiPhase == OnboardingAiPhase.HOSTED && !hostedEntitled
+
+    /** Someone starting on the free scans is offered the plans as onboarding ends. */
+    val offersPlansAtEnd: Boolean get() = startsOnFreeScans
 
     fun buildProfile(): UserProfile = UserProfile(
         gender = gender,
@@ -148,10 +177,12 @@ class OnboardingViewModel(private val container: AppContainer) : ViewModel() {
         }
     }
 
-    /** Hosted AI card: open the hosted path, and the paywall right away if there is no plan yet. */
+    /**
+     * Start Free card: open the hosted path. Starting needs no key and no payment; the
+     * plans are offered once, as onboarding ends (see [finish]).
+     */
     fun selectHostedSetup() {
         _ui.value = _ui.value.copy(aiPhase = OnboardingAiPhase.HOSTED)
-        if (!_ui.value.hostedEntitled) container.hostedUi.show(HostedPrompt.Paywall)
         viewModelScope.launch { container.billing.refreshCustomerInfo() }
     }
 
@@ -252,12 +283,18 @@ class OnboardingViewModel(private val container: AppContainer) : ViewModel() {
 
     /** Building Plan step: compute calorie + macro targets with AI (forecast is null for a new
      *  user). On success seeds the custom targets the Plan Ready screen shows; on failure leaves
-     *  them null so the formula values are used. Calls [onDone] either way. */
+     *  them null so the formula values are used. Calls [onDone] either way. The step runs on
+     *  its own, so on Hosted AI it never spends a free scan. */
     fun buildPlanWithAI(onDone: () -> Unit) {
         viewModelScope.launch {
             val state = _ui.value
             val result = runCatching {
-                container.foodAnalysis.calculateGoals(state.buildProfile(), heightMetric = state.heightMetric, weightMetric = state.weightMetric)
+                container.foodAnalysis.calculateGoals(
+                    state.buildProfile(),
+                    heightMetric = state.heightMetric,
+                    weightMetric = state.weightMetric,
+                    automatic = true
+                )
             }.getOrNull()
             if (result != null) {
                 val carbs = maxOf(0, (result.calories - result.protein * 4 - result.fat * 9) / 4)
@@ -276,10 +313,11 @@ class OnboardingViewModel(private val container: AppContainer) : ViewModel() {
         if (_ui.value.step == OnboardingStep.PLAN_READY) return
         val nextStep = OnboardingStep.values().getOrNull(_ui.value.step.ordinal + 1) ?: return
         if (_ui.value.step == OnboardingStep.PROVIDER) {
-            // Persist the AI mode before BUILDING_PLAN, whose goal calculation must
-            // go through the path the user just chose.
+            // Persist the AI mode before BUILDING_PLAN, whose goal calculation goes through
+            // it. Someone starting on the free scans stays on BYOK until onboarding ends
+            // (see OnboardingState.planBuildingAccessMode).
             viewModelScope.launch {
-                container.prefs.setAiAccessMode(_ui.value.accessMode)
+                container.prefs.setAiAccessMode(_ui.value.planBuildingAccessMode)
                 _ui.value = _ui.value.copy(step = nextStep)
             }
             return
@@ -575,6 +613,27 @@ class OnboardingViewModel(private val container: AppContainer) : ViewModel() {
             container.importedHealthWorkoutRepository.workouts.first().size
     )
 
+    /**
+     * The last button. Someone starting on the free scans without a plan is offered the
+     * plans once here; the screen completes onboarding when they are closed, bought or not
+     * ([FinalPlansOffer.CLOSED]). Everyone else completes right away.
+     */
+    fun finish(onDone: () -> Unit) {
+        val state = _ui.value
+        if (state.finalPlans == FinalPlansOffer.SHOWING) return
+        if (state.finalPlans == FinalPlansOffer.NOT_SHOWN && state.offersPlansAtEnd) {
+            _ui.value = state.copy(finalPlans = FinalPlansOffer.SHOWING)
+            container.hostedUi.show(HostedPrompt.Paywall)
+            viewModelScope.launch {
+                // Credits can follow a purchase in the same sheet; wait until nothing is up.
+                container.hostedUi.prompt.first { it == null }
+                _ui.update { it.copy(finalPlans = FinalPlansOffer.CLOSED) }
+            }
+            return
+        }
+        complete(onDone)
+    }
+
     fun complete(onDone: () -> Unit) {
         viewModelScope.launch {
             _ui.value = _ui.value.copy(submitting = true)
@@ -596,10 +655,16 @@ class OnboardingViewModel(private val container: AppContainer) : ViewModel() {
             if (state.apiKey.isNotBlank()) {
                 container.keyStore.setApiKey(state.aiProvider, state.apiKey.trim())
             }
-            // Hosted users keep the default on-device speech recognizer (free); a remote
-            // speech provider would need a BYOK key.
-            if (state.accessMode == AiAccessMode.BYOK) {
-                container.prefs.setInitialSpeechProviderForAIProvider(state.aiProvider)
+            // With their own key, voice logging starts on the speech provider that matches it.
+            // Hosted transcription needs a plan, so someone starting on the free scans logs by
+            // voice with the phone's own recognizer; setting it here also keeps the matching
+            // migration from moving them to a remote provider they have no key for. A hosted
+            // subscriber is left to that migration, as before.
+            when {
+                state.accessMode == AiAccessMode.BYOK ->
+                    container.prefs.setInitialSpeechProviderForAIProvider(state.aiProvider)
+                state.startsOnFreeScans ->
+                    container.prefs.setInitialSpeechProviderForAIProvider(null)
             }
             // New installs start with Energy Burn on, and Adaptive Goals on unless the
             // user hand-tuned their plan (adaptive would overwrite it). Existing users are

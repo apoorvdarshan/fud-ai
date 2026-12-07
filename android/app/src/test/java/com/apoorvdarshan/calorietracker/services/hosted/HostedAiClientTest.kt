@@ -93,6 +93,135 @@ class HostedAiClientTest {
     }
 
     @Test
+    fun aFreeScanCountsDownFromTheResponseHeaders() = runBlocking {
+        server.enqueue(
+            MockResponse().setResponseCode(200).setBody("""{"text":"ok"}""")
+                .addHeader("X-Fud-Quota-Plan", "none")
+                .addHeader("X-Fud-Quota-Day", "free-scans")
+                .addHeader("X-Fud-Quota-Daily-Used", "1")
+                .addHeader("X-Fud-Quota-Daily-Limit", "3")
+                .addHeader("X-Fud-Quota-Credits", "0")
+        )
+        assertEquals(3, quota.freeActionsRemaining)
+        assertEquals("ok", client.generate("hi", emptyList(), null, jsonResponse = false))
+        assertEquals(2, quota.freeActionsRemaining)
+    }
+
+    @Test
+    fun usedUpFreeScansReachTheStoreFromTheErrorBody() = runBlocking {
+        // The Worker sends no quota headers with this answer, only the body.
+        server.enqueue(
+            MockResponse().setResponseCode(403)
+                .setBody("""{"error":"subscription_required","quota":{"plan":"none","day":"free-scans","dailyUsed":3,"dailyLimit":3,"creditBank":0}}""")
+        )
+        val error = expectHosted { client.generate("hi", emptyList(), null, jsonResponse = false) }
+        assertEquals(AiErrorKind.HOSTED_SUBSCRIPTION_REQUIRED, error.kind)
+        assertTrue(error.kind.isHostedPaywallTrigger)
+        assertEquals(0, quota.freeActionsRemaining)
+        // From here on the gate stops the next request before it is sent.
+        val access = HostedAiAccess(client, { HostedEntitlement(loaded = true) }) { quota.freeActionsRemaining }
+        try {
+            access.requireEntitlement()
+            fail("expected the gate to stop the request")
+        } catch (stopped: AiError.Hosted) {
+            assertEquals(AiErrorKind.HOSTED_SUBSCRIPTION_REQUIRED, stopped.kind)
+        }
+        assertEquals(1, server.requestCount)
+    }
+
+    @Test
+    fun transcriptionWithoutAPlanKeepsTheFreeScansThatAreLeft() = runBlocking {
+        // Transcription stays with the plans; the body still says how many free scans remain.
+        server.enqueue(
+            MockResponse().setResponseCode(403)
+                .setBody("""{"error":"subscription_required","quota":{"plan":"none","day":"free-scans","dailyUsed":1,"dailyLimit":3,"creditBank":0}}""")
+        )
+        val audio = java.io.File.createTempFile("clip", ".wav").apply { writeBytes(byteArrayOf(1, 2, 3)) }
+        try {
+            val error = expectHosted { client.transcribe(audio, "audio/wav", "en") }
+            assertEquals(AiErrorKind.HOSTED_SUBSCRIPTION_REQUIRED, error.kind)
+            assertEquals(2, quota.freeActionsRemaining)
+        } finally {
+            audio.delete()
+        }
+    }
+
+    @Test
+    fun coachWithoutAPlanIsRefusedAndLeavesTheFreeScansAlone() = runBlocking {
+        // Coach needs a plan even while free scans are left; the refusal says how many.
+        server.enqueue(
+            MockResponse().setResponseCode(403)
+                .setBody("""{"error":"subscription_required","quota":{"plan":"none","day":"free-scans","dailyUsed":1,"dailyLimit":3,"creditBank":0}}""")
+        )
+        val error = expectHosted { client.gemini("""{"contents":"x"}""") }
+        assertEquals("/api/hosted-ai/v1/gemini", server.takeRequest().path)
+        assertEquals(AiErrorKind.HOSTED_SUBSCRIPTION_REQUIRED, error.kind)
+        assertEquals(2, quota.freeActionsRemaining)
+        // The plans are shown, and a scan is still let through afterwards.
+        val router = HostedUiRouter()
+        assertTrue(router.handle(error))
+        assertEquals(HostedPrompt.Paywall, router.prompt.value)
+        HostedAiAccess(client, { HostedEntitlement(loaded = true) }) { quota.freeActionsRemaining }.requireEntitlement()
+    }
+
+    @Test
+    fun anAutomaticRunWithoutAPlanNeverReachesTheWorker() = runBlocking {
+        val access = HostedAiAccess(client, { HostedEntitlement(loaded = true) }) { quota.freeActionsRemaining }
+        // What the AI services do for every hosted request: the gate, then the Worker.
+        suspend fun calculateGoals(automatic: Boolean): String {
+            access.requireEntitlement(automatic)
+            return access.client.generate("goals", emptyList(), null, jsonResponse = true)
+        }
+
+        // The weekly Adaptive Goals run: stopped here, with all three scans still left.
+        val stopped = expectHosted { calculateGoals(automatic = true) }
+        assertEquals(AiErrorKind.HOSTED_SUBSCRIPTION_REQUIRED, stopped.kind)
+        assertEquals(0, server.requestCount)
+        assertEquals(3, quota.freeActionsRemaining)
+
+        // Recalculate, tapped by the user, goes out and uses one.
+        server.enqueue(
+            MockResponse().setResponseCode(200).setBody("""{"text":"{}"}""")
+                .addHeader("X-Fud-Quota-Plan", "none")
+                .addHeader("X-Fud-Quota-Day", "free-scans")
+                .addHeader("X-Fud-Quota-Daily-Used", "1")
+                .addHeader("X-Fud-Quota-Daily-Limit", "3")
+                .addHeader("X-Fud-Quota-Credits", "0")
+        )
+        assertEquals("{}", calculateGoals(automatic = false))
+        assertEquals(1, server.requestCount)
+        assertEquals(2, quota.freeActionsRemaining)
+    }
+
+    @Test
+    fun anAutomaticRunStartedBeforeRevenueCatHasAnsweredGoesToTheWorker() = runBlocking {
+        // The first moments after launch: a subscriber's plan is not known on the phone yet.
+        var entitlement = HostedEntitlement(loaded = false)
+        val access = HostedAiAccess(client, { entitlement }) { quota.freeActionsRemaining }
+        suspend fun weeklyRun(): String {
+            access.requireEntitlement(automatic = true)
+            return access.client.generate("goals", emptyList(), null, jsonResponse = true)
+        }
+
+        // The Worker knows it, runs the request and counts it against the plan.
+        server.enqueue(
+            MockResponse().setResponseCode(200).setBody("""{"text":"{}"}""")
+                .addHeader("X-Fud-Quota-Plan", "plus")
+                .addHeader("X-Fud-Quota-Day", "2026-12-07")
+                .addHeader("X-Fud-Quota-Daily-Used", "1")
+                .addHeader("X-Fud-Quota-Daily-Limit", "30")
+                .addHeader("X-Fud-Quota-Credits", "0")
+        )
+        assertEquals("{}", weeklyRun())
+        assertEquals(1, server.requestCount)
+
+        // Had RevenueCat answered that there is no plan, the same run would stay on the phone.
+        entitlement = HostedEntitlement(loaded = true)
+        assertEquals(AiErrorKind.HOSTED_SUBSCRIPTION_REQUIRED, expectHosted { weeklyRun() }.kind)
+        assertEquals(1, server.requestCount)
+    }
+
+    @Test
     fun subscriptionRequiredIsDistinctFromOtherForbiddenErrors() {
         assertEquals(AiErrorKind.HOSTED_SUBSCRIPTION_REQUIRED, HostedAiClient.errorFor(403, "subscription_required").kind)
         assertEquals(AiErrorKind.HOSTED_FAILED, HostedAiClient.errorFor(403, "other").kind)

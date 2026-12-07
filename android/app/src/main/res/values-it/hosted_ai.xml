@@ -2,7 +2,7 @@
 <!-- Hosted AI (Plus/Pro), Google Play billing, and the tip jar. -->
 <resources>
     <!-- Errors -->
-    <string name="hosted_error_subscription_required">Abbonati a Plus o Pro per usare l\'IA ospitata, oppure passa a BYOK in Impostazioni → Accesso IA.</string>
+    <string name="hosted_error_subscription_required">Hai esaurito le scansioni gratuite. Abbonati a Plus o passa alla tua chiave in Impostazioni → Accesso IA.</string>
     <string name="hosted_error_quota_exceeded">Hai esaurito le azioni di IA ospitata per oggi. Acquista crediti, potenzia il piano o passa a BYOK.</string>
     <string name="hosted_error_rate_limited">L\'IA ospitata è occupata. Attendi un momento e riprova.</string>
     <string name="hosted_error_unavailable">L\'IA ospitata è temporaneamente non disponibile. Riprova tra poco.</string>
@@ -23,6 +23,7 @@
     <string name="hosted_plan_none">Nessuno</string>
     <string name="hosted_plan_plus">Plus</string>
     <string name="hosted_plan_pro">Pro</string>
+    <string name="hosted_free_scans_left_label">Scansioni gratuite rimaste</string>
     <string name="hosted_today_label">Oggi (UTC)</string>
     <string name="hosted_today_value">%1$d / %2$d</string>
     <string name="hosted_credits_label">Crediti</string>
@@ -39,6 +40,7 @@
     <!-- Paywall -->
     <string name="hosted_paywall_title">IA ospitata</string>
     <string name="hosted_paywall_subtitle">Ai modelli pensa Fud AI. Nessuna chiave API, nessuna configurazione.</string>
+    <string name="hosted_free_scans_left_format">Scansioni gratuite rimaste: %1$d</string>
     <string name="hosted_period_monthly">Mensile</string>
     <string name="hosted_period_yearly">Annuale</string>
     <string name="hosted_save_percent">Risparmia il %d%%</string>
@@ -61,6 +63,7 @@
     <string name="hosted_switch_note">Il nuovo piano inizia al prossimo rinnovo. Fino ad allora mantieni il piano attuale.</string>
     <string name="hosted_disclosure">%1$s %2$s · Si rinnova automaticamente finché non annulli da Google Play.</string>
     <string name="hosted_optional_note">Facoltativo — Fud AI resta gratuito con la tua chiave API.</string>
+    <string name="hosted_use_own_key">Usa la mia chiave IA (gratis)</string>
     <string name="hosted_terms">Termini</string>
     <string name="hosted_privacy">Privacy</string>
     <string name="hosted_close">Chiudi</string>
@@ -95,13 +98,12 @@
     <string name="hosted_upsell_keep">Mantieni BYOK (gratis)</string>
 
     <!-- Onboarding: Hosted path -->
-    <string name="onboarding_ai_hosted_subtitle">Abbonati a Plus o Pro per l\'IA ospitata — nessuna chiave API necessaria. Passa a BYOK quando vuoi in Impostazioni.</string>
+    <string name="onboarding_ai_hosted_subtitle">Fud AI esegue l’IA per te, senza chiavi API da configurare. Puoi passare alla tua chiave in qualsiasi momento dalle Impostazioni.</string>
     <string name="onboarding_ai_hosted_active">Piano attivo: %s</string>
-    <string name="onboarding_ai_hosted_inactive">Abbonati a Plus o Pro per usare l\'IA ospitata senza una chiave tua.</string>
+    <string name="onboarding_ai_hosted_inactive">Hai 3 scansioni IA gratuite per provare Fud AI. Poi scegli Plus o passa alla tua chiave nelle Impostazioni. Nulla nell’app è bloccato.</string>
     <string name="onboarding_ai_hosted_use_byok">Usa invece BYOK</string>
     <string name="onboarding_ai_hosted_notice_analysis_body">Le foto del cibo, le trascrizioni vocali e i pasti digitati vengono elaborati dal servizio ospitato di Fud AI.</string>
     <string name="onboarding_ai_hosted_notice_local_body">Il tuo diario alimentare, lo storico del peso e quello della massa grassa restano su questo dispositivo.</string>
-    <string name="onboarding_ai_hosted_cta_subscribe">Abbonati per continuare</string>
 
     <!-- Tip jar (Google Play) -->
     <string name="tip_jar_title">Lascia una mancia</string>

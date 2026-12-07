@@ -2,7 +2,7 @@
 <!-- Hosted AI (Plus/Pro), Google Play billing, and the tip jar. -->
 <resources>
     <!-- Errors -->
-    <string name="hosted_error_subscription_required">Abonniere Plus oder Pro, um gehostete KI zu nutzen, oder wechsle unter Einstellungen → KI-Zugang zu BYOK.</string>
+    <string name="hosted_error_subscription_required">Deine kostenlosen Scans sind aufgebraucht. Abonniere Plus oder wechsle unter Einstellungen → KI-Zugang zu deinem eigenen Schlüssel.</string>
     <string name="hosted_error_quota_exceeded">Deine gehosteten KI-Aktionen für heute sind aufgebraucht. Kaufe Credits, mach ein Upgrade oder wechsle zu BYOK.</string>
     <string name="hosted_error_rate_limited">Die gehostete KI ist gerade ausgelastet. Bitte warte einen Moment und versuche es erneut.</string>
     <string name="hosted_error_unavailable">Die gehostete KI ist vorübergehend nicht verfügbar. Bitte versuche es gleich noch einmal.</string>
@@ -23,6 +23,7 @@
     <string name="hosted_plan_none">Keiner</string>
     <string name="hosted_plan_plus">Plus</string>
     <string name="hosted_plan_pro">Pro</string>
+    <string name="hosted_free_scans_left_label">Verbleibende kostenlose Scans</string>
     <string name="hosted_today_label">Heute (UTC)</string>
     <string name="hosted_today_value">%1$d / %2$d</string>
     <string name="hosted_credits_label">Credits</string>
@@ -39,6 +40,7 @@
     <!-- Paywall -->
     <string name="hosted_paywall_title">Gehostete KI</string>
     <string name="hosted_paywall_subtitle">Fud AI betreibt die Modelle. Keine API-Schlüssel, keine Einrichtung.</string>
+    <string name="hosted_free_scans_left_format">Verbleibende kostenlose Scans: %1$d</string>
     <string name="hosted_period_monthly">Monatlich</string>
     <string name="hosted_period_yearly">Jährlich</string>
     <string name="hosted_save_percent">Spare %d%%</string>
@@ -61,6 +63,7 @@
     <string name="hosted_switch_note">Der neue Plan beginnt mit deiner nächsten Verlängerung. Bis dahin behältst du deinen aktuellen Plan.</string>
     <string name="hosted_disclosure">%1$s %2$s · Verlängert sich automatisch, bis du in Google Play kündigst.</string>
     <string name="hosted_optional_note">Optional — Fud AI bleibt mit deinem eigenen API-Schlüssel kostenlos.</string>
+    <string name="hosted_use_own_key">Stattdessen eigenen KI-Schlüssel verwenden (kostenlos)</string>
     <string name="hosted_terms">Bedingungen</string>
     <string name="hosted_privacy">Datenschutz</string>
     <string name="hosted_close">Schließen</string>
@@ -95,13 +98,12 @@
     <string name="hosted_upsell_keep">BYOK behalten (kostenlos)</string>
 
     <!-- Onboarding: Hosted path -->
-    <string name="onboarding_ai_hosted_subtitle">Abonniere Plus oder Pro für gehostete KI — kein API-Schlüssel nötig. Wechsle jederzeit in den Einstellungen zu BYOK.</string>
+    <string name="onboarding_ai_hosted_subtitle">Fud AI führt die KI für dich aus, ohne dass du einen API-Schlüssel einrichten musst. In den Einstellungen kannst du jederzeit zu deinem eigenen Schlüssel wechseln.</string>
     <string name="onboarding_ai_hosted_active">Aktiver Plan: %s</string>
-    <string name="onboarding_ai_hosted_inactive">Abonniere Plus oder Pro, um gehostete KI ohne eigenen Schlüssel zu nutzen.</string>
+    <string name="onboarding_ai_hosted_inactive">Du erhältst 3 kostenlose KI-Scans, um Fud AI auszuprobieren. Danach wählst du Plus oder wechselst in den Einstellungen zu deinem eigenen Schlüssel. In der App ist nichts gesperrt.</string>
     <string name="onboarding_ai_hosted_use_byok">Stattdessen BYOK nutzen</string>
     <string name="onboarding_ai_hosted_notice_analysis_body">Essensfotos, Sprachtranskripte und eingetippte Mahlzeiten werden über den gehosteten Dienst von Fud AI verarbeitet.</string>
     <string name="onboarding_ai_hosted_notice_local_body">Dein Ernährungstagebuch, dein Gewichtsverlauf und dein Körperfettverlauf bleiben auf diesem Gerät.</string>
-    <string name="onboarding_ai_hosted_cta_subscribe">Abonnieren und fortfahren</string>
 
     <!-- Tip jar (Google Play) -->
     <string name="tip_jar_title">Trinkgeld geben</string>

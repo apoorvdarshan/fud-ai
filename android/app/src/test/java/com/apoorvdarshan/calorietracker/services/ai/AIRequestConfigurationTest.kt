@@ -1,8 +1,14 @@
 package com.apoorvdarshan.calorietracker.services.ai
 
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.mutablePreferencesOf
+import androidx.datastore.preferences.core.stringPreferencesKey
+import com.apoorvdarshan.calorietracker.data.PreferencesStore
 import com.apoorvdarshan.calorietracker.models.AIProvider
 import com.apoorvdarshan.calorietracker.models.SpeechProvider
+import com.apoorvdarshan.calorietracker.services.hosted.hostedNeedsPlan
 import com.apoorvdarshan.calorietracker.services.speech.GeminiAudioClient
+import com.apoorvdarshan.calorietracker.services.speech.SpeechService
 import java.util.concurrent.TimeUnit
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonArray
@@ -10,8 +16,11 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import okhttp3.OkHttpClient
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class AIRequestConfigurationTest {
@@ -277,6 +286,81 @@ class AIRequestConfigurationTest {
             SpeechProvider.DEEPGRAM,
             SpeechProvider.migratedV7Selection(AIProvider.GEMINI, SpeechProvider.DEEPGRAM)
         )
+    }
+
+    @Test
+    fun someoneStartingOnTheFreeScansLogsByVoiceOnThePhoneAndKeepsThatAfterTheMigration() {
+        val speech = stringPreferencesKey("selectedSpeechProvider")
+        val primaryAi = stringPreferencesKey("selectedAIProvider")
+        val onboarded = booleanPreferencesKey("hasCompletedOnboarding")
+
+        // No key of their own, so no remote speech provider; hosted transcription needs a plan.
+        val startingFree = mutablePreferencesOf(primaryAi to AIProvider.GEMINI.name)
+        PreferencesStore.applyInitialSpeechProvider(null, startingFree)
+        assertEquals(SpeechProvider.NATIVE.name, startingFree[speech])
+        startingFree[onboarded] = true
+        PreferencesStore.applyMatchingSpeechProviderMigration(startingFree)
+        assertEquals(SpeechProvider.NATIVE.name, startingFree[speech])
+
+        // Left unset, the migration that runs once onboarding is done would move them to the
+        // provider matching an AI provider they never set up.
+        val unset = mutablePreferencesOf(primaryAi to AIProvider.GEMINI.name, onboarded to true)
+        PreferencesStore.applyMatchingSpeechProviderMigration(unset)
+        assertEquals(SpeechProvider.GEMINI.name, unset[speech])
+
+        // With their own key the default is the provider that matches it, as before.
+        val ownKey = mutablePreferencesOf(primaryAi to AIProvider.OPENAI.name)
+        PreferencesStore.applyInitialSpeechProvider(AIProvider.OPENAI, ownKey)
+        assertEquals(SpeechProvider.OPENAI.name, ownKey[speech])
+        val noMatch = mutablePreferencesOf(primaryAi to AIProvider.ANTHROPIC.name)
+        PreferencesStore.applyInitialSpeechProvider(AIProvider.ANTHROPIC, noMatch)
+        assertEquals(SpeechProvider.NATIVE.name, noMatch[speech])
+    }
+
+    @Test
+    fun theSpeechFallbackNeverEndsUpOnTheProviderJustSelected() {
+        val fallback = stringPreferencesKey("selectedSpeechFallbackProvider")
+        // Groq is the fallback when none was chosen; selecting Groq moves it elsewhere.
+        val prefs = mutablePreferencesOf()
+        PreferencesStore.applyInitialSpeechProvider(AIProvider.GROQ, prefs)
+        assertNotEquals(SpeechProvider.GROQ.name, prefs[fallback])
+        assertTrue(SpeechProvider.remoteProviders.any { it.name == prefs[fallback] })
+        // The phone's own recognizer collides with nothing.
+        val startingFree = mutablePreferencesOf()
+        PreferencesStore.applyInitialSpeechProvider(null, startingFree)
+        assertNull(startingFree[fallback])
+    }
+
+    @Test
+    fun hostedTranscriptionIsForPlansAndAnOwnSpeechProviderIsKeptWithoutOne() {
+        fun hosted(isHosted: Boolean = true, local: Boolean = false, needsPlan: Boolean, own: Boolean) =
+            SpeechService.usesHostedTranscription(
+                isHosted = isHosted, isLocal = local, needsPlan = needsPlan, ownProviderUsable = own
+            )
+        assertTrue("a subscriber gets hosted transcription", hosted(needsPlan = false, own = true))
+        assertTrue(hosted(needsPlan = false, own = false))
+        assertFalse("on the free scans, their own speech key keeps working", hosted(needsPlan = true, own = true))
+        assertTrue("with none, the request goes to hosted and the plans are offered", hosted(needsPlan = true, own = false))
+        assertFalse(hosted(isHosted = false, needsPlan = false, own = true))
+        assertFalse(hosted(isHosted = false, needsPlan = false, own = false))
+        assertFalse("on-device models never leave the phone", hosted(local = true, needsPlan = false, own = true))
+        assertFalse(hosted(local = true, needsPlan = true, own = false))
+    }
+
+    @Test
+    fun untilRevenueCatHasAnsweredARecordingGoesToHostedTranscription() {
+        // Someone in hosted mode whose own speech provider is set up, as the service decides it.
+        fun hosted(loaded: Boolean, isEntitled: Boolean) = SpeechService.usesHostedTranscription(
+            isHosted = true,
+            isLocal = false,
+            needsPlan = hostedNeedsPlan(isHosted = true, loaded = loaded, isEntitled = isEntitled),
+            ownProviderUsable = true
+        )
+        // The first moments after launch: this may be a subscriber, and the Worker decides.
+        assertTrue(hosted(loaded = false, isEntitled = false))
+        assertTrue(hosted(loaded = true, isEntitled = true))
+        // Only the answer that there is no plan hands the recording to their own provider.
+        assertFalse(hosted(loaded = true, isEntitled = false))
     }
 
     @Test

@@ -105,8 +105,21 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
-/** One page of the Live Voice "What's new" pop-up (iOS WhatsNewSheet parity). */
-enum class WhatsNewPage { LIVE_VOICE, ACCESS, SUPPORT, DEVELOPER }
+/** One page of a "What's new" pop-up (iOS WhatsNewSheet parity). */
+enum class WhatsNewPage {
+    LIVE_VOICE, ACCESS, SUPPORT, DEVELOPER,
+
+    /** The free scans and Plus, for someone who has been using their own key. */
+    PLUS_OFFER
+}
+
+/** Which one-time pop-up this is. */
+enum class WhatsNewEdition {
+    LIVE_VOICE,
+
+    /** Plus with free scans to try it, then how to support and follow Fud AI. */
+    PLUS
+}
 
 /** What the access page can offer, from the subscription and the saved keys. */
 data class WhatsNewAccess(
@@ -121,9 +134,15 @@ object WhatsNewPages {
      * @param access null when the subscription couldn't be checked. The access page is then
      *   left out, so a subscriber is never asked to subscribe.
      */
-    fun pages(access: WhatsNewAccess?): List<WhatsNewPage> = buildList {
-        add(WhatsNewPage.LIVE_VOICE)
-        if (access != null && (access.canBuyPlans || access.needsLiveVoiceSetup)) add(WhatsNewPage.ACCESS)
+    fun pages(access: WhatsNewAccess?, edition: WhatsNewEdition = WhatsNewEdition.LIVE_VOICE): List<WhatsNewPage> = buildList {
+        when (edition) {
+            WhatsNewEdition.LIVE_VOICE -> {
+                add(WhatsNewPage.LIVE_VOICE)
+                if (access != null && (access.canBuyPlans || access.needsLiveVoiceSetup)) add(WhatsNewPage.ACCESS)
+            }
+            // A subscriber, or someone whose plans could not be loaded, is not offered them.
+            WhatsNewEdition.PLUS -> if (access?.canBuyPlans == true) add(WhatsNewPage.PLUS_OFFER)
+        }
         add(WhatsNewPage.SUPPORT)
         add(WhatsNewPage.DEVELOPER)
     }
@@ -164,18 +183,21 @@ suspend fun loadWhatsNewAccess(container: AppContainer): WhatsNewAccess? {
 }
 
 /**
- * The one-time pop-up existing users see after the Live Voice update. Back and taps outside
- * are ignored and only Close on the last page (or Add an API Key) finishes it, so a killed app
- * shows it again on the next launch.
+ * A one-time pop-up existing users see after an update: Live Voice, or Plus and its free
+ * scans ([edition]). Back and taps outside are ignored and only Close on the last page (or
+ * Add an API Key, or [onTryFree] on the Plus page) finishes it, so a killed app shows it
+ * again on the next launch.
  */
 @Composable
 fun WhatsNewDialog(
     container: AppContainer,
     access: WhatsNewAccess?,
     onClose: () -> Unit,
-    onAddKey: () -> Unit
+    onAddKey: () -> Unit,
+    edition: WhatsNewEdition = WhatsNewEdition.LIVE_VOICE,
+    onTryFree: () -> Unit = {}
 ) {
-    val pages = remember(access) { WhatsNewPages.pages(access) }
+    val pages = remember(access, edition) { WhatsNewPages.pages(access, edition) }
     val pagerState = rememberPagerState { pages.size }
     val scope = rememberCoroutineScope()
     // The demo starts with sound unless the phone is on silent or vibrate.
@@ -228,6 +250,10 @@ fun WhatsNewDialog(
                                 onAddKey = onAddKey
                             )
                         }
+                        WhatsNewPage.PLUS_OFFER -> PlusOfferPage(
+                            onTryFree = onTryFree,
+                            onPlans = { container.hostedUi.show(HostedPrompt.Paywall) }
+                        )
                         WhatsNewPage.SUPPORT -> SupportPage(container)
                         WhatsNewPage.DEVELOPER -> DeveloperPage()
                     }
@@ -481,6 +507,39 @@ private val PROVIDER_LOGOS = listOf(
     R.drawable.provider_qwen
 )
 
+// -- Plus, with free scans to try it -------------------------------------------
+
+@Composable
+private fun PlusOfferPage(onTryFree: () -> Unit, onPlans: () -> Unit) {
+    PageColumn {
+        Image(
+            painterResource(R.drawable.ic_logo),
+            contentDescription = null,
+            modifier = Modifier.size(72.dp)
+        )
+        PageTitle(stringResource(R.string.plus_intro_title))
+        PageBody(stringResource(R.string.plus_intro_body))
+        Spacer(Modifier.height(4.dp))
+        FudGlassPrimaryButton(text = "", onClick = onTryFree) {
+            Icon(Icons.Filled.AutoAwesome, contentDescription = null, tint = Color.White, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(8.dp))
+            Text(stringResource(R.string.plus_intro_try_free), color = Color.White, fontWeight = FontWeight.SemiBold)
+        }
+        SecondaryButton(
+            text = stringResource(R.string.plus_intro_see_plans),
+            onClick = onPlans,
+            modifier = Modifier.fillMaxWidth()
+        )
+        // Trying it sends scans through Fud AI's service instead of straight to their provider.
+        Text(
+            stringResource(R.string.onboarding_ai_hosted_notice_analysis_body),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
+            textAlign = TextAlign.Center
+        )
+    }
+}
+
 // -- Page 3: support -----------------------------------------------------------
 
 @Composable
@@ -653,7 +712,7 @@ private fun DeveloperPage() {
                 .clip(RoundedCornerShape(16.dp))
                 .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
         ) {
-            SocialRow(Icons.Filled.AlternateEmail, stringResource(R.string.about_follow_x), "@apoorvdarshan") { open(FudAILinks.X) }
+            SocialRow(Icons.Filled.AlternateEmail, stringResource(R.string.about_follow_x), FudAILinks.SOCIAL_HANDLE) { open(FudAILinks.X) }
             Box(
                 Modifier
                     .padding(start = 52.dp)
@@ -661,7 +720,7 @@ private fun DeveloperPage() {
                     .height(0.5.dp)
                     .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f))
             )
-            SocialRow(Icons.Filled.CameraAlt, stringResource(R.string.about_follow_instagram), "@apoorvcodes") { open(FudAILinks.INSTAGRAM) }
+            SocialRow(Icons.Filled.CameraAlt, stringResource(R.string.about_follow_instagram), FudAILinks.SOCIAL_HANDLE) { open(FudAILinks.INSTAGRAM) }
         }
         Column(
             Modifier

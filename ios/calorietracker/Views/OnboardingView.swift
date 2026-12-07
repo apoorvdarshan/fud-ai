@@ -66,6 +66,8 @@ struct OnboardingView: View {
     /// Step 11 sub-flow: pick Hosted vs BYOK, then complete the chosen path.
     @State private var aiSubstep: OnboardingAISubstep = .choice
     @State private var showHostedPaywall = false
+    @State private var showFinalPlans = false
+    @State private var didOfferPlans = false
     @State private var showMissingAPIKeyAlert = false
     @State private var rc = RevenueCatManager.shared
 
@@ -947,7 +949,7 @@ struct OnboardingView: View {
         .sheet(isPresented: $showHostedPaywall) {
             HostedPaywallView(onSubscribed: {
                 aiSubstep = .hosted
-            })
+            }, showsOwnKeyLink: false)
         }
     }
 
@@ -986,35 +988,31 @@ struct OnboardingView: View {
         case .byok:
             String(localized: "Add your own AI provider key — Gemini, OpenAI, Groq, and more are supported.")
         case .hosted:
-            String(localized: "Subscribe to Plus or Pro for hosted AI — no API key needed. Switch to BYOK anytime in Settings.")
+            String(localized: "Fud AI runs the AI for you, with no API key to set up. Switch to your own key anytime in Settings.")
         }
     }
 
     private var aiChoiceSection: some View {
         VStack(spacing: 12) {
+            // Starting needs no key and no payment: a few free scans, then the plans.
+            aiChoiceCard(
+                icon: "bolt.horizontal.circle.fill",
+                title: String(localized: "Start Free"),
+                subtitle: String(localized: "3 free AI scans with nothing to set up. After that, Plus runs the AI for you."),
+                badge: String(localized: "Recommended"),
+                highlight: true
+            ) {
+                withAnimation(.snappy) { aiSubstep = .hosted }
+            }
+
             aiChoiceCard(
                 icon: "key.fill",
                 title: String(localized: "Bring Your Own Key"),
                 subtitle: String(localized: "Free forever — unlimited on your key. Gemini, OpenAI, Groq & more."),
-                badge: String(localized: "Recommended"),
-                highlight: true
-            ) {
-                withAnimation(.snappy) { aiSubstep = .byok }
-            }
-
-            aiChoiceCard(
-                icon: "bolt.horizontal.circle.fill",
-                title: String(localized: "Hosted AI"),
-                subtitle: String(
-                    localized: "Plus (30/day) or Pro (60/day) — subscribe in-app, optional credit packs."
-                ),
-                badge: String(localized: "Convenient"),
+                badge: String(localized: "Free"),
                 highlight: false
             ) {
-                withAnimation(.snappy) { aiSubstep = .hosted }
-                if !rc.hasHostedEntitlement {
-                    showHostedPaywall = true
-                }
+                withAnimation(.snappy) { aiSubstep = .byok }
             }
         }
     }
@@ -1091,7 +1089,7 @@ struct OnboardingView: View {
                     Spacer()
                 }
             } else {
-                Text("Subscribe to Plus or Pro to use hosted AI without bringing your own key.")
+                Text("You get 3 free AI scans to try Fud AI. After that, pick Plus or switch to your own key in Settings. Nothing in the app is locked.")
                     .font(.system(.subheadline, design: .rounded))
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -1183,9 +1181,7 @@ struct OnboardingView: View {
                     .padding(.horizontal, 24)
             }
             Button {
-                if aiSubstep == .hosted, !rc.hasHostedEntitlement {
-                    showHostedPaywall = true
-                } else if aiSubstep == .byok, !byokFieldsReady {
+                if aiSubstep == .byok, !byokFieldsReady {
                     showMissingAPIKeyAlert = true
                 } else {
                     completeAIChoiceAndAdvance()
@@ -1215,11 +1211,7 @@ struct OnboardingView: View {
     }
 
     private var aiProviderContinueLabel: String {
-        if aiSubstep == .hosted, !rc.hasHostedEntitlement {
-            String(localized: "Subscribe to Continue")
-        } else {
-            String(localized: "Accept & Continue")
-        }
+        String(localized: "Accept & Continue")
     }
 
     /// BYOK fields that must be set before leaving the step. Terms-only is enough
@@ -1356,7 +1348,9 @@ struct OnboardingView: View {
     private func completeAIChoiceAndAdvance() {
         aiConsentGiven = true
         acceptedTermsAndPrivacy = true
-        AIModeSettings.mode = aiSubstep == .hosted ? .hosted : .byok
+        // Someone starting on the free scans is switched to hosted when onboarding ends,
+        // so working out the plan does not use one of them up.
+        AIModeSettings.mode = (aiSubstep == .hosted && rc.hasHostedEntitlement) ? .hosted : .byok
         withAnimation(.snappy) { step += 1 }
     }
 
@@ -1583,25 +1577,14 @@ struct OnboardingView: View {
             // post-plan rating screen was removed; onboarding rating pressure
             // is App Review rejection bait).
             Button {
-                var editedProfile = profile
-                editedProfile.customCalories = editedCalories
-                editedProfile.customProtein = editedProtein
-                editedProfile.customFat = editedFat
-                editedProfile.customCarbs = editedCarbs
-                editedProfile.autoBalanceMacro = .carbs
-                editedProfile.save()
-                SpeechSettings.setInitialProvider(matching: byokProvider)
-                // Seed only new users; keep the legacy fallback and saved choices intact.
-                if !hasCompletedOnboarding,
-                   UserDefaults.standard.object(forKey: FoodLogSortOrder.storageKey) == nil {
-                    UserDefaults.standard.set(
-                        FoodLogSortOrder.latestMealsFirst.rawValue,
-                        forKey: FoodLogSortOrder.storageKey
-                    )
+                // The plans are offered once, as onboarding ends. Closing them goes on
+                // into the app with the free scans.
+                if aiSubstep == .hosted, !rc.hasHostedEntitlement, !didOfferPlans {
+                    didOfferPlans = true
+                    showFinalPlans = true
+                    return
                 }
-                // Fresh installs must never see the "existing user" post-update prompts.
-                PostUpdatePrompts.markAllSeenForFreshInstall()
-                hasCompletedOnboarding = true
+                finishOnboarding()
             } label: {
                 Text("Let's get started!")
                     .font(.system(.body, design: .rounded, weight: .semibold))
@@ -1617,6 +1600,36 @@ struct OnboardingView: View {
         .sheet(isPresented: $showCalculationSources) {
             CalculationMethodsView()
         }
+        .sheet(isPresented: $showFinalPlans, onDismiss: finishOnboarding) {
+            HostedPaywallView(onSubscribed: { showFinalPlans = false }, showsOwnKeyLink: false)
+        }
+    }
+
+    /// Saves the plan and enters the app.
+    private func finishOnboarding() {
+        var editedProfile = profile
+        editedProfile.customCalories = editedCalories
+        editedProfile.customProtein = editedProtein
+        editedProfile.customFat = editedFat
+        editedProfile.customCarbs = editedCarbs
+        editedProfile.autoBalanceMacro = .carbs
+        editedProfile.save()
+        // Hosted transcription needs a plan, so someone starting on the free scans
+        // logs by voice with the phone's own recognizer.
+        let startsOnFreeScans = aiSubstep == .hosted && !rc.hasHostedEntitlement
+        SpeechSettings.setInitialProvider(matching: startsOnFreeScans ? nil : byokProvider)
+        // Seed only new users; keep the legacy fallback and saved choices intact.
+        if !hasCompletedOnboarding,
+           UserDefaults.standard.object(forKey: FoodLogSortOrder.storageKey) == nil {
+            UserDefaults.standard.set(
+                FoodLogSortOrder.latestMealsFirst.rawValue,
+                forKey: FoodLogSortOrder.storageKey
+            )
+        }
+        // Fresh installs must never see the "existing user" post-update prompts.
+        PostUpdatePrompts.markAllSeenForFreshInstall()
+        if aiSubstep == .hosted { AIModeSettings.mode = .hosted }
+        hasCompletedOnboarding = true
     }
 
     private func editableMacroCard(label: String, value: Int, unit: String, gradientColors: [Color], field: EditableField) -> some View {

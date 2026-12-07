@@ -31,6 +31,23 @@ enum PostUpdatePrompts {
     /// app shows it again on the next launch.
     static let bluetoothScaleIntroSeenKey = "updateIntro.bluetoothScale.seen"
 
+    /// The Plus introduction (free scans, support, follow). Set only when it is
+    /// finished, so a killed app shows it again on the next launch.
+    static let plusIntroSeenKey = "updateIntro.plus.seen"
+    /// The expiry of the monthly plan the "switch to yearly" note was last shown for.
+    static let renewalOfferShownForKey = "renewalOffer.shownForExpiry"
+
+    /// The Plus introduction comes after the Bluetooth scale one: one sheet per launch.
+    static func shouldIntroducePlus(seen: Bool, bluetoothScaleIntroSeen: Bool, shortcutIntroStep: Int) -> Bool {
+        !seen && bluetoothScaleIntroSeen && shortcutIntroStep >= 2
+    }
+
+    /// Someone who turned off a monthly plan's renewal is told about yearly once per plan period.
+    static func shouldOfferYearly(endingExpiry: Date?, shownFor: Double) -> Bool {
+        guard let endingExpiry else { return false }
+        return abs(endingExpiry.timeIntervalSince1970 - shownFor) > 1
+    }
+
     static var hasSeenHostedUpsell: Bool {
         get { UserDefaults.standard.bool(forKey: hostedUpsellSeenKey) }
         set { UserDefaults.standard.set(newValue, forKey: hostedUpsellSeenKey) }
@@ -56,6 +73,7 @@ enum PostUpdatePrompts {
     static func markAllSeenForFreshInstall() {
         UserDefaults.standard.set(2, forKey: shortcutIntroStepKey)
         UserDefaults.standard.set(true, forKey: bluetoothScaleIntroSeenKey)
+        UserDefaults.standard.set(true, forKey: plusIntroSeenKey)
         hasSeenHostedUpsell = true
         hasSeenMeetDeveloper = true
         hasSeenWhatsNew = true

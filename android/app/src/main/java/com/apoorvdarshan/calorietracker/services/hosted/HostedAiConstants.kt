@@ -15,6 +15,16 @@ object HostedAiConstants {
     /** The Worker caps each Coach tool result at 64 KiB of JSON; stay under it with room for the wrapper. */
     const val MAX_TOOL_RESULT_CHARS = 60_000
 
+    /**
+     * Hosted actions someone without a plan gets, once, for one-shot analysis (a photo or
+     * a description in, an estimate out). Coach, transcription and live voice need a plan.
+     * Matches the Worker's `HOSTED_AI_FREE_ACTIONS`; the Worker is what enforces it.
+     */
+    const val FREE_ACTIONS = 3
+
+    /** The "day" the Worker counts free actions under. It is not a date and never rolls over. */
+    const val FREE_USAGE_DAY = "free-scans"
+
     const val PLUS_ENTITLEMENT = "plus"
     const val PRO_ENTITLEMENT = "pro"
     const val PLUS_OFFERING = "plus"

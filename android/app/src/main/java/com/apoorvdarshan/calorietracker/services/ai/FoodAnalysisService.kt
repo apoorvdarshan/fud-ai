@@ -98,7 +98,12 @@ class FoodAnalysisService(
         return com.apoorvdarshan.calorietracker.models.WorkoutTextDraft.parse(callAi(prompt, emptyList()), library)
     }
 
-    suspend fun estimateOptionalNutrientGoals(profile: UserProfile?): OptionalNutrientGoals {
+    /**
+     * @param automatic true when the user did not ask for this themselves (it follows a goal
+     *   recalculation): on the free scans Hosted AI then leaves it out rather than spend
+     *   another one on it.
+     */
+    suspend fun estimateOptionalNutrientGoals(profile: UserProfile?, automatic: Boolean): OptionalNutrientGoals {
         val profileContext = profile?.let {
             """
                 Profile:
@@ -137,7 +142,7 @@ class FoodAnalysisService(
             - Potassium, calcium, iron, magnesium, zinc, vitamins, folate, and omega-3 should use practical daily targets, not food-log intake.
             - Use integers only.
         """.trimIndent()
-        return FoodJsonParser.parseOptionalNutrientGoals(callAi(prompt, imageBytes = null))
+        return FoodJsonParser.parseOptionalNutrientGoals(callAi(prompt, imageBytes = null, automatic = automatic))
     }
 
     suspend fun suggestHealthEnergyGoals(
@@ -208,11 +213,17 @@ class FoodAnalysisService(
      * app's formulas, the profile, and a completeness-aware privacy-safe evidence pack so the
      * model can use longer-term real signals without treating partial diary days as true intake.
      * A thrown error leaves the caller's existing goals unchanged.
+     *
+     * @param automatic true for a run the user did not start themselves (Adaptive Goals,
+     *   onboarding's plan): Hosted AI then does not spend a free action on it, and for
+     *   someone without a plan the run fails here like any unavailable provider. False for
+     *   Recalculate.
      */
     suspend fun calculateGoals(
         profile: UserProfile,
         heightMetric: Boolean,
         weightMetric: Boolean,
+        automatic: Boolean,
         measuredTdee: Int? = null,
         measurement: BodyMeasurement? = null,
         evidence: GoalEvidence? = null
@@ -304,7 +315,7 @@ class FoodAnalysisService(
             $measurementsSection
             $evidenceSection
         """.trimIndent()
-        return FoodJsonParser.parseGoalCalculation(callAi(prompt, imageBytes = null), profile)
+        return FoodJsonParser.parseGoalCalculation(callAi(prompt, imageBytes = null, automatic = automatic), profile)
     }
 
     suspend fun suggestMealWhatIf(
@@ -597,14 +608,16 @@ class FoodAnalysisService(
         imageBytes: ByteArray?,
         aminoAcidInstruction: String? = null,
         progress: AnalysisProgressReporter? = null,
-        kind: AnalysisDurationEstimate.Kind = AnalysisDurationEstimate.Kind.TEXT
+        kind: AnalysisDurationEstimate.Kind = AnalysisDurationEstimate.Kind.TEXT,
+        automatic: Boolean = false
     ): String {
         return callAi(
             prompt,
             imageBytes?.let { listOf(it) }.orEmpty(),
             aminoAcidInstruction = aminoAcidInstruction,
             progress = progress,
-            kind = kind
+            kind = kind,
+            automatic = automatic
         )
     }
 
@@ -614,6 +627,9 @@ class FoodAnalysisService(
      * prose. Pass false for the few plain-English prompts.
      * @param aminoAcidInstruction food analyses pass the amino acid keys to request; they are
      * added only while the opt-in setting is on (#491), read in the same settings snapshot.
+     * @param automatic true for a request the user did not start themselves. Hosted AI does
+     * not spend a free action on one: for someone without a plan it fails before any network
+     * call (see [HostedAiAccess.requireEntitlement]).
      */
     private suspend fun callAi(
         prompt: String,
@@ -621,7 +637,8 @@ class FoodAnalysisService(
         jsonResponse: Boolean = true,
         aminoAcidInstruction: String? = null,
         progress: AnalysisProgressReporter? = null,
-        kind: AnalysisDurationEstimate.Kind = AnalysisDurationEstimate.Kind.TEXT
+        kind: AnalysisDurationEstimate.Kind = AnalysisDurationEstimate.Kind.TEXT,
+        automatic: Boolean = false
     ): String {
         // Load settings + preprocess images in parallel. A chain of DataStore `.first()` calls
         // used to queue behind cold-start migrations and stall the analyzing overlay before any
@@ -647,7 +664,7 @@ class FoodAnalysisService(
         if (settings.accessMode == AiAccessMode.HOSTED && hosted != null) {
             // Hosted AI (Plus/Pro): the Worker picks the model and meters the call.
             // No BYOK key, fallback chain, or on-device model is involved.
-            hosted.requireEntitlement()
+            hosted.requireEntitlement(automatic)
             if (uploadImages.size > HostedAiConstants.MAX_IMAGES) {
                 throw AiError.Hosted(AiErrorKind.HOSTED_TOO_MANY_IMAGES, "too_many_images")
             }
@@ -863,7 +880,9 @@ class FoodAnalysisService(
             - Do not include g, gram, or grams as an option.
         """.trimIndent()
         return FoodJsonParser.parseServingUnitOptions(
-            callAi(prompt, imageBytes, progress = progress, kind = kind),
+            // A follow-up the user did not ask for: on the free scans it is left out rather
+            // than cost a second one.
+            callAi(prompt, imageBytes, progress = progress, kind = kind, automatic = true),
             servingSizeGrams
         )
     }

@@ -114,7 +114,8 @@ class ChatService(
 
         if (hosted != null && prefs.aiAccessMode.first() == AiAccessMode.HOSTED) {
             // Hosted Coach: same Gemini tool loop, sent through the Worker's /gemini
-            // allow-list. Every round is one metered action; no BYOK fallback.
+            // allow-list. Every round is one metered action; no BYOK fallback. Coach needs
+            // a plan: on the free scans the Worker refuses it, and the plans are shown.
             hosted.requireEntitlement()
             proposals?.reset()
             return runGeminiToolLoop(

@@ -43,6 +43,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -54,6 +55,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -75,11 +77,13 @@ import com.apoorvdarshan.calorietracker.services.hosted.PlanOption
 import com.apoorvdarshan.calorietracker.services.hosted.PurchaseOutcome
 import com.apoorvdarshan.calorietracker.services.hosted.RestoreOutcome
 import com.apoorvdarshan.calorietracker.services.hosted.planChange
+import com.apoorvdarshan.calorietracker.services.voice.VoiceSettingsSection
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialog
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialogActions
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassPrimaryButton
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassSurface
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassTextButton
+import com.apoorvdarshan.calorietracker.ui.navigation.FudAIRoutes
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import com.revenuecat.purchases.models.StoreProduct
 import kotlinx.coroutines.launch
@@ -95,12 +99,42 @@ fun HostedUiHost(container: AppContainer) {
     val router = container.hostedUi
     val prompt by router.prompt.collectAsState()
     val entitlement by container.billing.entitlement.collectAsState()
+    val route by container.navigator.currentRoute.collectAsState()
     val scope = rememberCoroutineScope()
+    // The way out to an own key, see offersOwnKeyLink. Whether that key works matters only
+    // to someone already on it, so it is read only for their paywall, and only where the
+    // link could show at all; until it has been read, the link stays out.
+    val mode by container.prefs.aiAccessMode.collectAsState(initial = null)
+    val hasPlan = entitlement.isEntitled
+    val onPaywall = prompt == HostedPrompt.Paywall || prompt == HostedPrompt.YearlyPlans
+    val readsOwnKey = onPaywall && mode == AiAccessMode.BYOK &&
+        offersOwnKeyLink(route, hasPlan, isHosted = false, ownProviderUsable = false)
+    val ownProviderUsable by produceState<Boolean?>(initialValue = null, readsOwnKey) {
+        value = if (readsOwnKey) container.ownProviderUsable() else null
+    }
+    val useOwnKey: (() -> Unit)? = if (
+        offersOwnKeyLink(
+            route,
+            hasPlan,
+            isHosted = mode == AiAccessMode.HOSTED,
+            ownProviderUsable = ownProviderUsable ?: true
+        )
+    ) {
+        {
+            scope.launch { container.prefs.setAiAccessMode(AiAccessMode.BYOK) }
+            router.dismiss()
+            container.navigator.showSettings(VoiceSettingsSection.AI_PROVIDERS)
+        }
+    } else {
+        null
+    }
     when (prompt) {
-        HostedPrompt.Paywall -> HostedPaywallSheet(
+        HostedPrompt.Paywall, HostedPrompt.YearlyPlans -> HostedPaywallSheet(
             container = container,
             onDismiss = router::dismiss,
-            onOpenCredits = { router.show(HostedPrompt.Credits) }
+            onOpenCredits = { router.show(HostedPrompt.Credits) },
+            initialPeriod = BillingPeriod.YEARLY.takeIf { prompt == HostedPrompt.YearlyPlans },
+            onUseOwnKey = useOwnKey
         )
         HostedPrompt.Credits -> HostedCreditsSheet(
             container = container,
@@ -120,6 +154,21 @@ fun HostedUiHost(container: AppContainer) {
         null -> Unit
     }
 }
+
+/**
+ * Whether the paywall offers the way out to an own key: to someone without a plan, where it
+ * changes something and can end in Settings. Someone already running on a key of their own
+ * that is set up, who opened the paywall to look at the plans, is not offered it. Onboarding
+ * leaves it out: the choice was just made there, and Settings is not on screen yet ([route]
+ * is the screen behind the paywall, null before there is one).
+ */
+internal fun offersOwnKeyLink(
+    route: String?,
+    hasPlan: Boolean,
+    isHosted: Boolean,
+    ownProviderUsable: Boolean
+): Boolean =
+    !hasPlan && (isHosted || !ownProviderUsable) && route != null && route != FudAIRoutes.ONBOARDING
 
 /** Yearly savings vs 12× monthly, only when both prices share a currency and it is at least 5%. */
 fun yearlySavingsPercent(monthlyMicros: Long, monthlyCurrency: String, yearlyMicros: Long, yearlyCurrency: String): Int? {
@@ -158,21 +207,29 @@ private fun planName(plan: HostedPlan): String = when (plan) {
     HostedPlan.NONE -> stringResource(R.string.hosted_plan_none)
 }
 
+/**
+ * [initialPeriod] opens the sheet on that billing period instead of the subscriber's own.
+ * [onUseOwnKey] is the way out under the purchase button: carry on with their own key,
+ * free. Null leaves it out (see [offersOwnKeyLink]).
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HostedPaywallSheet(
     container: AppContainer,
     onDismiss: () -> Unit,
-    onOpenCredits: () -> Unit
+    onOpenCredits: () -> Unit,
+    initialPeriod: BillingPeriod? = null,
+    onUseOwnKey: (() -> Unit)? = null
 ) {
     val billing = container.billing
     val entitlement by billing.entitlement.collectAsState()
     val offerings by billing.offerings.collectAsState()
+    val quota by container.hostedQuota.snapshot.collectAsState()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
-    var period by rememberSaveable { mutableStateOf<BillingPeriod?>(null) }
+    var period by rememberSaveable { mutableStateOf(initialPeriod) }
     var plan by rememberSaveable { mutableStateOf<HostedPlan?>(null) }
     var purchasing by remember { mutableStateOf(false) }
     var restoring by remember { mutableStateOf(false) }
@@ -183,18 +240,25 @@ fun HostedPaywallSheet(
         billing.loadOfferings()
     }
 
-    val catalog = (offerings as? OfferingsState.Loaded)?.catalog?.takeIf { it.hasPurchasablePlans }
-    // The user's picks, snapped to what the store actually offers (yearly preferred;
-    // subscribers start on Pro, so a Plus subscriber sees the upgrade first).
+    // Pro is no longer sold. Someone who has it still sees their plan.
+    val catalog = (offerings as? OfferingsState.Loaded)?.catalog
+        ?.offeredTo(entitlement.plan)
+        ?.takeIf { it.hasPurchasablePlans }
+    // The user's picks, snapped to what the store actually offers (yearly preferred).
     val selected: PlanOption? = catalog?.let { c ->
         val periods = c.periods
         val resolvedPeriod = period?.takeIf { it in periods }
             ?: entitlement.activePeriod?.takeIf { it in periods }
             ?: BillingPeriod.YEARLY.takeIf { it in periods }
             ?: periods.first()
-        val preferredPlan = plan ?: if (entitlement.isEntitled) HostedPlan.PRO else HostedPlan.PLUS
-        c.option(preferredPlan, resolvedPeriod) ?: c.plans.first { it.period == resolvedPeriod }
+        c.option(plan ?: HostedPlan.PLUS, resolvedPeriod) ?: c.plans.first { it.period == resolvedPeriod }
     }
+    // Shown only once RevenueCat has said there is no plan, so a subscriber never sees it.
+    val freeScansLeft = remember(quota, entitlement) {
+        container.hostedQuota.freeActionsRemaining.takeIf { entitlement.loaded && !entitlement.isEntitled && it > 0 }
+    }
+    // Not while a purchase or a restore is running.
+    val ownKeyLinkEnabled = !purchasing && !restoring
 
     val successTitle = stringResource(R.string.hosted_purchase_success_title)
     val successBody = stringResource(R.string.hosted_purchase_success_body)
@@ -265,7 +329,7 @@ fun HostedPaywallSheet(
                     .padding(horizontal = 20.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                PaywallHero()
+                PaywallHero(freeScansLeft = freeScansLeft)
                 when {
                     catalog != null && selected != null -> {
                         if (catalog.periods.size > 1) {
@@ -302,9 +366,13 @@ fun HostedPaywallSheet(
                     restoring = restoring,
                     onPurchase = { purchase(selected) },
                     onRestore = ::restore,
-                    onOpenUrl = context::openUrl
+                    onOpenUrl = context::openUrl,
+                    onUseOwnKey = onUseOwnKey,
+                    useOwnKeyEnabled = ownKeyLinkEnabled
                 )
             } else {
+                // No plans to buy right now is when the way out matters most.
+                onUseOwnKey?.let { OwnKeyLink(enabled = ownKeyLinkEnabled, onClick = it) }
                 LegalLinks(restoring = restoring, onRestore = ::restore, onOpenUrl = context::openUrl)
             }
         }
@@ -318,8 +386,9 @@ fun HostedPaywallSheet(
     }
 }
 
+/** [freeScansLeft] is the count to show someone without a plan, or null to leave the line out. */
 @Composable
-private fun PaywallHero() {
+private fun PaywallHero(freeScansLeft: Int?) {
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Image(painter = painterResource(R.drawable.ic_logo), contentDescription = null, modifier = Modifier.size(64.dp))
         Text(stringResource(R.string.hosted_paywall_title), fontSize = 26.sp, fontWeight = FontWeight.Bold)
@@ -329,6 +398,15 @@ private fun PaywallHero() {
             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
             textAlign = TextAlign.Center
         )
+        if (freeScansLeft != null) {
+            Text(
+                stringResource(R.string.hosted_free_scans_left_format, freeScansLeft),
+                fontSize = 13.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = AppColors.Calorie,
+                textAlign = TextAlign.Center
+            )
+        }
     }
 }
 
@@ -480,7 +558,9 @@ private fun PurchaseBar(
     restoring: Boolean,
     onPurchase: () -> Unit,
     onRestore: () -> Unit,
-    onOpenUrl: (String) -> Unit
+    onOpenUrl: (String) -> Unit,
+    onUseOwnKey: (() -> Unit)?,
+    useOwnKeyEnabled: Boolean
 ) {
     val perUnit = stringResource(if (option.period == BillingPeriod.MONTHLY) R.string.hosted_per_month else R.string.hosted_per_year)
     val trial = change == PlanChange.NEW && option.hasThreeDayTrial
@@ -519,8 +599,27 @@ private fun PurchaseBar(
             SmallCenteredText(stringResource(R.string.hosted_disclosure, option.product.price.formatted, perUnit))
         }
         SmallCenteredText(stringResource(R.string.hosted_optional_note))
+        onUseOwnKey?.let { OwnKeyLink(enabled = useOwnKeyEnabled, onClick = it) }
         LegalLinks(restoring = restoring, onRestore = onRestore, onOpenUrl = onOpenUrl, padded = false)
     }
+}
+
+/** The free way on for someone without a plan: their own AI key. */
+@Composable
+private fun OwnKeyLink(enabled: Boolean, onClick: () -> Unit) {
+    Text(
+        stringResource(R.string.hosted_use_own_key),
+        fontSize = 14.sp,
+        fontWeight = FontWeight.SemiBold,
+        color = AppColors.Calorie.copy(alpha = if (enabled) 1f else 0.4f),
+        textAlign = TextAlign.Center,
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(10.dp))
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .padding(horizontal = 12.dp, vertical = 10.dp)
+            .testTag("hostedPaywall.useOwnKey")
+    )
 }
 
 @Composable

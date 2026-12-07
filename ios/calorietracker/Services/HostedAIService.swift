@@ -140,6 +140,7 @@ enum HostedAIService {
 
         if let snapshot = HostedAIQuotaManager.snapshot(fromHeaders: http.allHeaderFields) {
             await HostedAIQuotaManager.shared.apply(snapshot)
+            await AIGate.noteQuota(snapshot)
         }
 
         if (200...299).contains(http.statusCode) {
@@ -151,6 +152,7 @@ enum HostedAIService {
         if let quotaJSON = json["quota"] as? [String: Any],
            let snapshot = HostedAIQuotaSnapshot(json: quotaJSON) {
             await HostedAIQuotaManager.shared.apply(snapshot)
+            await AIGate.noteQuota(snapshot)
         }
 
         switch http.statusCode {

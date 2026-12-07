@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The one-time Plus introduction for existing users, and the note about yearly. -->
+<resources>
+    <string name="plus_intro_title">Fud AI’yi anahtarsız dene</string>
+    <string name="plus_intro_body">Fud AI yapay zekâyı senin için çalıştırabilir. 3 ücretsiz taramayı dene, beğenirsen Plus’ı seç. Kendi anahtarın eskisi gibi ücretsiz çalışmaya devam eder.</string>
+    <string name="plus_intro_try_free">3 ücretsiz taramayı dene</string>
+    <string name="plus_intro_see_plans">Plus planlarını gör</string>
+    <string name="renewal_offer_title">Plus planın sona eriyor</string>
+    <string name="renewal_offer_body">Aylık planının yenilemesi kapalı. Plus’ı sürdürmek istersen yıllık plan aylık bazda daha ucuz.</string>
+    <string name="renewal_offer_see_yearly">Yıllık planı gör</string>
+</resources>

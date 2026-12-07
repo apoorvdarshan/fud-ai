@@ -62,18 +62,23 @@ internal fun AiAccessSettings(container: AppContainer) {
     var restoring by remember { mutableStateOf(false) }
     var restoreMessage by remember { mutableStateOf<String?>(null) }
 
+    // Read here so the numbers below follow every snapshot the Worker reports.
+    val freeScansLeft = remember(snapshot) { container.hostedQuota.freeActionsRemaining }
+
     LaunchedEffect(Unit) {
         billing.refreshCustomerInfo()
         billing.loadOfferings()
     }
-    LaunchedEffect(entitlement.isEntitled) {
-        if (entitlement.isEntitled) container.hostedQuota.refresh()
+    // Without a plan, hosted mode still has numbers to show: the free scans.
+    LaunchedEffect(entitlement.isEntitled, mode) {
+        if (entitlement.isEntitled || mode == AiAccessMode.HOSTED) container.hostedQuota.refresh()
     }
 
     fun selectMode(target: AiAccessMode) {
         if (target == mode) return
-        if (target == AiAccessMode.HOSTED && !entitlement.isEntitled) {
-            // Hosted needs a plan first; the paywall switches the mode after a purchase.
+        if (target == AiAccessMode.HOSTED && !entitlement.isEntitled && freeScansLeft == 0) {
+            // Without a plan, hosted runs on the free scans while any are left. After that
+            // it needs a plan; the paywall switches the mode after a purchase.
             router.show(HostedPrompt.Paywall)
             return
         }
@@ -97,18 +102,24 @@ internal fun AiAccessSettings(container: AppContainer) {
             val today = container.hostedQuota.snapshotFor(plan)
             SectionCard {
                 InfoRow(stringResource(R.string.hosted_plan_label), planLabel(plan))
+                if (!entitlement.isEntitled) {
+                    HorizontalDivider()
+                    InfoRow(stringResource(R.string.hosted_free_scans_left_label), freeScansLeft.toString())
+                }
                 entitlement.trialEndsAt?.let { end ->
                     InfoRow(stringResource(R.string.hosted_trial_ends), java.text.DateFormat.getDateTimeInstance().format(end))
                 }
-                if (plan != HostedPlan.NONE) {
+                // The daily allowance and the credits are a plan's; credits are spent only
+                // while one is active.
+                if (entitlement.isEntitled) {
                     HorizontalDivider()
                     InfoRow(
                         stringResource(R.string.hosted_today_label),
                         stringResource(R.string.hosted_today_value, today.dailyUsed, today.dailyLimit)
                     )
+                    HorizontalDivider()
+                    InfoRow(stringResource(R.string.hosted_credits_label), (snapshot?.creditBank ?: 0).toString())
                 }
-                HorizontalDivider()
-                InfoRow(stringResource(R.string.hosted_credits_label), (snapshot?.creditBank ?: 0).toString())
             }
             Footer(stringResource(R.string.hosted_usage_footer))
         }

@@ -353,10 +353,10 @@
     <string name="onboarding_ai_byok_subtitle">Adaugă propria cheie de furnizor AI — Gemini, OpenAI, Groq și altele sunt suportate.</string>
     <string name="onboarding_ai_byok_card_title">Adu propria cheie</string>
     <string name="onboarding_ai_byok_card_subtitle">Gratuit pentru totdeauna — nelimitat pe cheia ta. Gemini, OpenAI, Groq și altele.</string>
-    <string name="onboarding_ai_byok_badge">Recomandat</string>
-    <string name="onboarding_ai_hosted_card_title">AI găzduit</string>
-    <string name="onboarding_ai_hosted_card_subtitle">Plus (30/zi) sau Pro (60/zi) — abonare în aplicație, pachete de credite opționale.</string>
-    <string name="onboarding_ai_hosted_badge">Comod</string>
+    <string name="onboarding_ai_byok_badge">Gratuit</string>
+    <string name="onboarding_ai_hosted_card_title">Începe gratuit</string>
+    <string name="onboarding_ai_hosted_card_subtitle">3 scanări AI gratuite fără nicio configurare. Apoi Plus rulează AI-ul pentru tine.</string>
+    <string name="onboarding_ai_hosted_badge">Recomandat</string>
     <string name="onboarding_provider_title">Configurează-ți AI-ul</string>
     <string name="onboarding_provider_subtitle">Adaugă propria cheie de furnizor AI — aplicația rămâne gratuită.</string>
     <string name="onboarding_provider_recommended_title">Recomandat: Google Gemini</string>

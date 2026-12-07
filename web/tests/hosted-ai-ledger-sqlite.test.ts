@@ -49,7 +49,7 @@ function database(migrations: string[]): DatabaseSync {
   return db;
 }
 
-const ALL_MIGRATIONS = ["0002_hosted_ai_ledger.sql", "0003_hosted_ai_refunds.sql", "0004_hosted_ai_voice.sql", "0005_hosted_ai_voice_spends.sql", "0006_hosted_ai_trials.sql"];
+const ALL_MIGRATIONS = ["0002_hosted_ai_ledger.sql", "0003_hosted_ai_refunds.sql", "0004_hosted_ai_voice.sql", "0005_hosted_ai_voice_spends.sql", "0006_hosted_ai_trials.sql", "0008_hosted_ai_free_budget.sql"];
 const HASH = "a".repeat(64);
 const NOW = new Date("2026-09-13T12:00:00.000Z");
 
@@ -58,6 +58,28 @@ function context(store: D1LedgerStore, now: () => Date = () => NOW): LedgerConte
 }
 
 describe("hosted AI ledger on SQLite (D1 schema and queries)", () => {
+  it("counts free actions against a day's shared budget and stops at the cap", async () => {
+    const store = new D1LedgerStore(sqliteD1(database(ALL_MIGRATIONS)));
+    expect(await store.reserveFreeAction("2026-09-13", 2)).toBe(true);
+    expect(await store.reserveFreeAction("2026-09-13", 2)).toBe(true);
+    expect(await store.reserveFreeAction("2026-09-13", 2)).toBe(false);
+    expect(await store.reserveFreeAction("2026-09-14", 2)).toBe(true);
+    expect(await store.reserveFreeAction("2026-09-14", 0)).toBe(false);
+  });
+
+  it("counts the free actions of a row without a plan under a day that never rolls over", async () => {
+    const store = new D1LedgerStore(sqliteD1(database(ALL_MIGRATIONS)));
+    const ledger: LedgerContext = { store, now: () => NOW, verify: async () => ({ plan: "none", creditsGranted: 50 }) };
+    let row = await store.upsertEntitlement(HASH, { plan: "none", creditsGranted: 50 }, NOW.toISOString());
+    for (let used = 1; used <= 3; used += 1) {
+      const spend = await spendFromLedger(ledger, HASH, row, 1);
+      expect(spend.status).toBe("spent");
+      row = (await store.get(HASH))!;
+      expect(row).toMatchObject({ usage_day: "free-scans", daily_used: used, credits_spent: 0 });
+    }
+    expect((await spendFromLedger(ledger, HASH, row, 1)).status).toBe("quota_exceeded");
+  });
+
   it("0004 adds the voice counters with defaults and keeps existing rows readable", async () => {
     const db = database(ALL_MIGRATIONS.slice(0, 2));
     db.prepare(

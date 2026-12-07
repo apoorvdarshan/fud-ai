@@ -51,6 +51,7 @@ import com.apoorvdarshan.calorietracker.services.hosted.HostedAiAccess
 import com.apoorvdarshan.calorietracker.services.hosted.HostedAiClient
 import com.apoorvdarshan.calorietracker.services.hosted.HostedQuotaStore
 import com.apoorvdarshan.calorietracker.services.hosted.HostedUiRouter
+import com.apoorvdarshan.calorietracker.services.hosted.OwnKeyReturn
 import com.apoorvdarshan.calorietracker.services.hosted.SharedPreferencesQuotaPersistence
 import com.apoorvdarshan.calorietracker.services.ondevice.LocalGemmaRuntime
 import com.apoorvdarshan.calorietracker.services.ondevice.LocalSpeechRuntime
@@ -459,13 +460,39 @@ class AppContainer(app: FudAIApp) {
             Log.e("AppContainer", "Hosted AI background task failed", throwable)
         }
     )
-    val hostedQuota: HostedQuotaStore = HostedQuotaStore(SharedPreferencesQuotaPersistence(app), hostedScope) { refresh ->
+    val hostedQuota: HostedQuotaStore = HostedQuotaStore(
+        persistence = SharedPreferencesQuotaPersistence(app),
+        scope = hostedScope,
+        onReported = { snapshot -> hostedScope.launch { ownKeyReturn.note(snapshot) } }
+    ) { refresh ->
         hostedAiClient.fetchQuota(refresh)
     }
     val billing = BillingManager(hostedScope, hostedQuota)
     val hostedAiClient = HostedAiClient(userId = billing::appUserId, quota = hostedQuota)
-    val hostedAccess = HostedAiAccess(hostedAiClient) { billing.entitlement.value }
+    val hostedAccess = HostedAiAccess(
+        client = hostedAiClient,
+        entitlement = { billing.entitlement.value },
+        freeActionsRemaining = { hostedQuota.freeActionsRemaining }
+    )
     val hostedUi = HostedUiRouter()
+
+    /** When the free scans end, someone whose own provider is set up goes back to it quietly. */
+    private val ownKeyReturn = OwnKeyReturn(
+        needsPlan = { hostedAccess.needsPlan(isHosted = prefs.aiAccessMode.first() == AiAccessMode.HOSTED) },
+        ownProviderUsable = ::ownProviderUsable,
+        useOwnKey = { prefs.setAiAccessMode(AiAccessMode.BYOK) }
+    )
+
+    /** Whether the AI provider selected for the user's own key can run as it is set up. */
+    suspend fun ownProviderUsable(): Boolean {
+        val own = prefs.foodAiCallSettings(forImages = true)
+        return own.provider.isUsableWith(
+            apiKey = keyStore.apiKey(own.provider),
+            baseUrl = own.baseUrl,
+            model = own.model,
+            localModelReady = localModels::isExecutable
+        )
+    }
 
     val foodAnalysis by lazy { FoodAnalysisService(prefs, keyStore, localGemma = localGemma, hosted = hostedAccess) }
     val chatService by lazy { ChatService(prefs, keyStore, localGemma = localGemma, hosted = hostedAccess) }
@@ -832,6 +859,10 @@ class AppContainer(app: FudAIApp) {
      * Silent and non-destructive on AI failure (keeps existing goals; marks checked so it does not
      * retry on every app open). Returned targets are validated against the same formula references
      * and plausibility bounds used by manual recalculation.
+     *
+     * @param force the run that follows turning Adaptive Goals on in Settings. That one the user
+     *   started by hand; the weekly run is the app's own, so on Hosted AI it is not paid for
+     *   with the free scans: for someone without a plan it is stopped before any request.
      */
     suspend fun refreshAdaptiveGoalsIfNeeded(force: Boolean = false): AdaptiveGoalResult? {
         if (adaptiveGoalsRefreshInFlight) return null
@@ -859,6 +890,10 @@ class AppContainer(app: FudAIApp) {
                     profile = profile,
                     heightMetric = heightMetric,
                     weightMetric = weightMetric,
+                    // The weekly run is not started by the user: for someone without a plan
+                    // Hosted AI fails it before any request, and no free scan is spent.
+                    // Until RevenueCat has answered, the Worker decides.
+                    automatic = !force,
                     measuredTdee = context.measuredTdee,
                     measurement = bodyMeasurementRepository.latestSnapshot(),
                     evidence = context.evidence

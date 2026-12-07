@@ -351,11 +351,13 @@ struct SpeechSettings {
 
     /// Called when onboarding completes. This establishes the matching default
     /// and marks the migration so later Primary AI changes never force STT again.
+    /// With no primary AI of the user's own (they start on the free hosted scans,
+    /// with no key for a remote speech provider), it is the phone's own recognizer.
     static func setInitialProvider(
-        matching primaryAI: AIProvider,
+        matching primaryAI: AIProvider?,
         defaults: UserDefaults = .standard
     ) {
-        let provider = SpeechProvider.matchingPrimaryAIProvider(primaryAI) ?? .nativeIOS
+        let provider = primaryAI.flatMap(SpeechProvider.matchingPrimaryAIProvider) ?? .nativeIOS
         defaults.set(provider.rawValue, forKey: providerKey)
         resolveFallbackCollision(with: provider, defaults: defaults)
         defaults.set(currentMatchingProviderMigrationVersion, forKey: matchingProviderMigrationVersionKey)

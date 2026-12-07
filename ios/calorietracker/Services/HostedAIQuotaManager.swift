@@ -44,6 +44,18 @@ final class HostedAIQuotaManager {
     /// Latest known numbers for `plan`, rolled over to zero daily usage when
     /// the cached snapshot belongs to an earlier UTC day.
     func snapshot(plan: HostedPlan, now: Date = Date()) -> HostedAIQuotaSnapshot {
+        if plan == .none {
+            // Without a plan the numbers are the free actions, counted once and for
+            // all: no day to roll over. Until the Worker has said otherwise, all are left.
+            if let cached, cached.plan == .none, cached.day == HostedAIConstants.freeUsageDay { return cached }
+            return HostedAIQuotaSnapshot(
+                plan: .none,
+                day: HostedAIConstants.freeUsageDay,
+                dailyUsed: 0,
+                dailyLimit: HostedAIConstants.freeActions,
+                creditBank: cached?.creditBank ?? 0
+            )
+        }
         let today = Self.utcDayKey(for: now)
         guard let cached, cached.plan == plan else {
             return HostedAIQuotaSnapshot(
@@ -63,6 +75,9 @@ final class HostedAIQuotaManager {
             creditBank: cached.creditBank
         )
     }
+
+    /// Free hosted actions left for someone without a plan, as last reported by the Worker.
+    var freeActionsRemaining: Int { snapshot(plan: .none).dailyRemaining }
 
     /// Records the snapshot returned by the Worker (response headers or `/quota`).
     func apply(_ snapshot: HostedAIQuotaSnapshot) {

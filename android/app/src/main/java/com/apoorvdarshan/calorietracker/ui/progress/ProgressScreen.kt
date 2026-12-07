@@ -1301,6 +1301,20 @@ private fun downsampleTrend(points: List<TrendPoint>, maxPoints: Int = 60): List
 
 /** Catmull-Rom smoothed path through [points] — same curve the iOS charts
  *  get from interpolationMethod(.catmullRom). */
+/** The points joined by straight lines, in order. */
+private fun straightPath(points: List<Offset>): Path = Path().apply {
+    points.forEachIndexed { index, point -> if (index == 0) moveTo(point.x, point.y) else lineTo(point.x, point.y) }
+}
+
+/** [straightPath] closed down (or up) to [baseY], for the shading under the line. */
+private fun straightAreaPath(points: List<Offset>, baseY: Float): Path = straightPath(points).apply {
+    if (points.isNotEmpty()) {
+        lineTo(points.last().x, baseY)
+        lineTo(points.first().x, baseY)
+        close()
+    }
+}
+
 private fun smoothTrendPath(points: List<Offset>): Path {
     val path = Path()
     if (points.isEmpty()) return path
@@ -1555,7 +1569,13 @@ private fun CumulativeBalanceChart(balance: CumulativeEnergyBalance, selection: 
     val high = maxOf(0.0, values.max())
     val pad = maxOf((high - low) * 0.1, 1.0)
     val ticks = remember(low, high) {
-        niceAxisTicks(if (low < 0.0) low - pad else 0.0, if (high > 0.0) high + pad else 0.0, count = 5, coverBounds = true)
+        if (low == 0.0 && high == 0.0) {
+            // Every day exactly at maintenance: a range around nought, so nought sits in
+            // the middle with labels above and below it.
+            niceAxisTicks(-100.0, 100.0, count = 5, coverBounds = true)
+        } else {
+            niceAxisTicks(if (low < 0.0) low - pad else 0.0, if (high > 0.0) high + pad else 0.0, count = 5, coverBounds = true)
+        }
     }
     val yMin = ticks.first()
     val yMax = ticks.last().takeIf { it > yMin } ?: (yMin + 1.0)
@@ -1645,8 +1665,10 @@ private fun CumulativeBalanceChart(balance: CumulativeEnergyBalance, selection: 
                 val offsets = values.indices.map { Offset(balance.xOf(it, w), y(values[it])) }
                 clipRect {
                     // The wash runs from the line to nought, so a surplus shades below it.
-                    drawPath(smoothTrendAreaPath(offsets, zeroY), lineColor.copy(alpha = 0.08f))
-                    drawPath(smoothTrendPath(offsets), lineColor, style = Stroke(width = 6f))
+                    // Straight segments: the days are spaced by date, and a smoothed curve
+                    // could bend back across a long gap and show two totals for one date.
+                    drawPath(straightAreaPath(offsets, zeroY), lineColor.copy(alpha = 0.08f))
+                    drawPath(straightPath(offsets), lineColor, style = Stroke(width = 6f))
                     if (showsDots) offsets.forEach { drawCircle(lineColor, radius = 6f, center = it) }
                     selectedIndex?.let(offsets::getOrNull)?.let { point ->
                         drawLine(

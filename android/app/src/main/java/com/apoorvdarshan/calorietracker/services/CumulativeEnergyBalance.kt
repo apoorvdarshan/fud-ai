@@ -24,10 +24,55 @@ data class CumulativeEnergyBalance(
     val total: Int get() = points.lastOrNull()?.second ?: 0
 
     /** What the total amounts to in body fat. Signed like [total]. */
-    val equivalentKg: Double get() = total / GoalEnergyMath.KILOCALORIES_PER_KILOGRAM
+    val equivalentKg: Double get() = equivalentKg(total)
     val daysCounted: Int get() = points.size
 
+    /** Days from the first logged day to the last, at least 1 so a chart has a width to share. */
+    private val spanDays: Long
+        get() = maxOf(1L, (points.lastOrNull()?.first?.toEpochDay() ?: 0L) - (points.firstOrNull()?.first?.toEpochDay() ?: 0L))
+
+    /**
+     * Where the day at [index] sits across a chart [width] wide: by its date, so days with
+     * nothing logged leave their gap. A single day sits in the middle.
+     */
+    fun xOf(index: Int, width: Float): Float {
+        if (points.size < 2) return width / 2f
+        val first = points.first().first.toEpochDay()
+        return ((points[index].first.toEpochDay() - first).toDouble() / spanDays * width).toFloat()
+    }
+
+    /** The logged day nearest [date] (the earlier one on a tie); null without any. */
+    fun indexNearest(date: LocalDate): Int? = indexNearestEpochDay(date.toEpochDay().toDouble())
+
+    /** The logged day nearest [x] on a chart [width] wide, placed as [xOf] places them. */
+    fun indexNearest(x: Float, width: Float): Int? {
+        if (points.isEmpty()) return null
+        if (points.size < 2 || width <= 0f) return 0
+        val fraction = (x / width).toDouble().coerceIn(0.0, 1.0)
+        return indexNearestEpochDay(points.first().first.toEpochDay() + fraction * spanDays)
+    }
+
+    private fun indexNearestEpochDay(day: Double): Int? {
+        if (points.isEmpty()) return null
+        // Points are in date order: find the first on or after the day, then compare it
+        // with the one before.
+        var low = 0
+        var high = points.size
+        while (low < high) {
+            val mid = (low + high) / 2
+            if (points[mid].first.toEpochDay() < day) low = mid + 1 else high = mid
+        }
+        if (low == 0) return 0
+        if (low == points.size) return points.size - 1
+        val before = day - points[low - 1].first.toEpochDay()
+        val after = points[low].first.toEpochDay() - day
+        return if (after < before) low else low - 1
+    }
+
     companion object {
+        /** What a running total amounts to in body fat. Signed like the total. */
+        fun equivalentKg(total: Int): Double = total / GoalEnergyMath.KILOCALORIES_PER_KILOGRAM
+
         fun build(
             dailyCalories: List<Pair<LocalDate, Int>>,
             maintenance: Int,

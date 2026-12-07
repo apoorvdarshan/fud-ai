@@ -136,7 +136,7 @@ See `docs/HOSTED_AI_REVENUECAT.md` for the RevenueCat + App Store Connect checkl
 
 **Subscriptions:**
 - `com.apoorvdarshan.calorietracker.plus.monthly` (~$8.99)
-- `com.apoorvdarshan.calorietracker.plus.yearly` (~$69.99)
+- `com.apoorvdarshan.calorietracker.plus.yearly` (~$39.99)
 - `com.apoorvdarshan.calorietracker.pro.monthly` (~$19.99)
 - `com.apoorvdarshan.calorietracker.pro.yearly` (~$179.99)
 

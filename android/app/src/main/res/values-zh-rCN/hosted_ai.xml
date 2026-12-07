@@ -111,6 +111,7 @@
     <string name="tip_proteinshake">蛋白奶昔</string>
     <string name="tip_lunch">午餐</string>
     <string name="tip_feast">大餐</string>
+    <string name="tip_supporter">支持者</string>
     <string name="tip_thanks_title">谢谢你！</string>
     <string name="tip_thanks_body">你的支持让 Fud AI 对所有人保持免费。</string>
     <string name="tip_unavailable">暂时无法留小费。</string>

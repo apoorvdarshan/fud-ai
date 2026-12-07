@@ -30,6 +30,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
@@ -562,13 +563,20 @@ private fun SupportPage(container: AppContainer) {
     }
 
     PageColumn {
-        Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        // Five 44 dp icons need 276 dp; in a narrower window they shrink to fit instead of clipping.
+        Row(
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterHorizontally)
+        ) {
             for (tier in TIP_TIERS) {
                 Image(
                     bitmap = ImageBitmap.imageResource(tier.icon),
                     contentDescription = null,
                     filterQuality = FilterQuality.None,
-                    modifier = Modifier.size(44.dp)
+                    modifier = Modifier
+                        .weight(1f, fill = false)
+                        .widthIn(max = 44.dp)
+                        .aspectRatio(1f)
                 )
             }
         }

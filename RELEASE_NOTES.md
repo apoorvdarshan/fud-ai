@@ -5,6 +5,14 @@ with early Android summaries reconstructed from the corresponding changes.
 They describe those versions, not necessarily the current product. Tags with the
 same marketing version can share a feature summary while identifying different builds.
 
+## android-v9.2.0
+
+Try Fud AI with no key: up to 3 free AI scans while that day's free allowance lasts, then the Plus plan runs the AI for you. Your own key stays free and unlimited, and yearly Plus now costs less. The Total Deficit chart in Progress now shows dates and values, and you can drag across it to read any day's total. A new Supporter tip joins the tip jar.
+
+## ios-v9.2.0
+
+Try Fud AI with no key: up to 3 free AI scans while that day's free allowance lasts, then the Plus plan runs the AI for you. Your own key stays free and unlimited, and yearly Plus now costs less. Drag across the Total Deficit chart in Progress to read any day's running total. Water you log can now be written to Apple Health (Settings → Health & Data). A new Supporter tip joins the tip jar.
+
 ## android-v9.1.0
 
 Bluetooth scales: step on your smart scale with Fud AI open and your weight is logged for you, with body fat where your scale measures it. Turn it on in Settings → Health & Data. Estimated Maintenance now learns from your own food and weight logs, and goal recalculation starts from it. Progress adds a running total of your calorie deficit. Also fixes food analysis ending as truncated on newer Gemini models. The What If suggestion now scrolls when it is long.

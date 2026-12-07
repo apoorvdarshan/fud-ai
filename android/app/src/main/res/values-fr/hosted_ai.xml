@@ -111,6 +111,7 @@
     <string name="tip_proteinshake">Shake protéiné</string>
     <string name="tip_lunch">Déjeuner</string>
     <string name="tip_feast">Festin</string>
+    <string name="tip_supporter">Soutien</string>
     <string name="tip_thanks_title">Merci !</string>
     <string name="tip_thanks_body">Ton soutien permet à Fud AI de rester gratuit pour tous.</string>
     <string name="tip_unavailable">Les pourboires sont indisponibles pour le moment.</string>

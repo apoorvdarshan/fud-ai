@@ -111,6 +111,7 @@
     <string name="tip_proteinshake">Batido de proteínas</string>
     <string name="tip_lunch">Almuerzo</string>
     <string name="tip_feast">Festín</string>
+    <string name="tip_supporter">Colaborador</string>
     <string name="tip_thanks_title">¡Gracias!</string>
     <string name="tip_thanks_body">Tu apoyo mantiene Fud AI gratis para todos.</string>
     <string name="tip_unavailable">Las propinas no están disponibles en este momento.</string>

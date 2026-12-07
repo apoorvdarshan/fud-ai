@@ -171,6 +171,18 @@
       "play": {
         "product_id": "tip_feast"
       }
+    },
+    {
+      "id": "com.apoorvdarshan.calorietracker.tip.supporter",
+      "tier": "supporter",
+      "suggested_price_usd": "19.99",
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "play": {
+        "product_id": "tip_supporter"
+      }
     }
   ]
 }

@@ -1,6 +1,6 @@
 # App Store Listing
 
-App Store listing source for Fud AI 9.1.0 on iPhone, iPad, and Apple Watch. App Store Connect is the source of truth for submission status.
+App Store listing source for Fud AI 9.2.0 on iPhone, iPad, and Apple Watch. App Store Connect is the source of truth for submission status.
 
 ## App Name
 ```
@@ -9,17 +9,17 @@ Fud AI - Calorie Tracker
 
 ## Subtitle (30 chars max)
 ```
-Macros, AI Coach & Workouts
+Food Scanner & Macro Counter
 ```
 
 ## Promotional Text (170 chars max)
 ```
-Tap the orb to log a meal by voice, use the calendar to revisit a day, or open Progress to follow your nutrition and workouts.
+New: up to 3 free AI scans, no key needed. Snap a meal to get calories and macros. Your own AI key stays free and unlimited, and yearly Plus now costs less.
 ```
 
 ## Keywords (100 chars max)
 ```
-calorie,tracker,nutrition,macro,AI,food,scanner,fasting,protein,weight,bodyfat,health,fitness,meal
+nutrition,protein,diet,weight,loss,photo,barcode,fasting,keto,meal,diary,workout,water,carb,bodyfat
 ```
 
 ## Category
@@ -40,13 +40,13 @@ Tap the orb on Home and tell Brulee what you ate or ask how you're tracking agai
 
 Nutrition includes custom goals plus caffeine, creatine, and other performance compounds. Optional fasting adds timers, editable history, goals, alerts, and Coach context. Apple Watch can log water; import Watch workouts from HealthKit when Health is enabled.
 
-Free, open source, privacy-first. BYOK stays free forever; optional Plus/Pro hosted AI is a convenience. No ads; optional tips support development.
+Free, open source, privacy-first. Try up to 3 free AI scans with no key; your own AI key stays free and unlimited, or choose the optional Plus plan. No ads; optional tips support development.
 
 LOG MEALS
 Use Camera or Photos (up to 10 images and a note), Barcode, Voice, Text, Manual Entry, Saved Meals, Copy from Day, Siri, or the Log Food widget. Choose which food actions appear in Home +.
 
 AI ACCESS
-Bring Your Own Key supports Gemini, OpenAI, Claude, Grok, Groq, OpenRouter, Together AI, Hugging Face, Fireworks AI, DeepInfra, Mistral, Alibaba Qwen, Ollama, or any OpenAI-compatible endpoint. Keys stay in iOS Keychain. Optional Plus/Pro hosted AI is available without your own key.
+Bring Your Own Key supports Gemini, OpenAI, Claude, Grok, Groq, OpenRouter, Together AI, Hugging Face, Fireworks AI, DeepInfra, Mistral, Alibaba Qwen, Ollama, or any OpenAI-compatible endpoint. Keys stay in iOS Keychain. Or start with up to 3 free AI scans, then optional Plus, with no key.
 
 6 SPEECH-TO-TEXT OPTIONS
 Native iOS, Gemini Audio, OpenAI Whisper, Groq, Deepgram, and AssemblyAI, with selectable language handling.
@@ -89,9 +89,9 @@ Source: https://github.com/apoorvdarshan/fud-ai
 
 ```
 
-## What's New (v9.1.0)
+## What's New (v9.2.0)
 ```
-Bluetooth scales: step on your smart scale with Fud AI open and your weight is logged for you, with body fat where your scale measures it. Turn it on in Settings → Health & Data. Estimated Maintenance now learns from your own food and weight logs, and goal recalculation starts from it. Progress adds a running total of your calorie deficit. Also fixes food analysis ending as truncated on newer Gemini models.
+Try Fud AI with no key: up to 3 free AI scans while that day's free allowance lasts, then the Plus plan runs the AI for you. Your own key stays free and unlimited, and yearly Plus now costs less. Drag across the Total Deficit chart in Progress to read any day's running total. Water you log can now be written to Apple Health (Settings → Health & Data). A new Supporter tip joins the tip jar.
 ```
 
 ## Privacy URL
@@ -145,21 +145,21 @@ See `docs/HOSTED_AI_REVENUECAT.md` for the RevenueCat + App Store Connect checkl
 - `com.apoorvdarshan.calorietracker.credits.150` ($4.99)
 - `com.apoorvdarshan.calorietracker.credits.400` ($9.99)
 
-**Tips (unchanged on iOS):** `…tip.snack`, `…tip.proteinshake`, `…tip.lunch`, `…tip.feast`
+**Tips:** `…tip.snack`, `…tip.proteinshake`, `…tip.lunch`, `…tip.feast`, `…tip.supporter`
 
-Free forever = full app + BYOK. Hosted AI is optional on iOS; no free hosted quota.
+Free forever = full app + BYOK. Hosted AI is optional: up to 3 free hosted scans once without a plan, while the shared daily free allowance lasts, then Plus. Pro is no longer offered to new subscribers.
 
 ## Reviewer Notes
 ```
-Fud AI 9.1.0 supports iPhone and iPad, with a companion Apple Watch app. The app uses bottom tabs and a shared diary date for its week strip and calendar.
+Fud AI 9.2.0 supports iPhone and iPad, with a companion Apple Watch app. The app uses bottom tabs and a shared diary date for its week strip and calendar.
 
-Onboarding: There is no Fud AI account or required purchase. At the AI setup step, choose Bring Your Own AI and Google Gemini, keep the default model, and paste the review key from App Review Information into the in-app API Key field before continuing. This is a provider key, not a Fud AI account password. If the app is already set up, find the same options in Settings → AI Access.
+Onboarding: There is no Fud AI account or required purchase. The AI setup step offers Start Free (up to 3 free AI scans on Fud AI's hosted service with no key, while that day's shared free allowance lasts; after them the app offers the Plus plan or your own key) and Bring Your Own Key. To review with your own key, choose Bring Your Own Key and Google Gemini, keep the default model, and paste the review key from App Review Information into the in-app API Key field before continuing. This is a provider key, not a Fud AI account password. If the app is already set up, choose Bring Your Own Key in Settings → AI Access, then select Google Gemini and paste the key in Settings → AI Providers & Fallbacks.
 
 Core review path: After onboarding, use Home → + → Manual Entry or Barcode to log a meal. Neither feature sends an AI request. Open the food diary and Progress to see the result. The app has no ads and does not request tracking.
 
 AI review path: Try photo or text meal analysis, or open the orb on Home to try Brulee Live Voice after granting microphone access. Live Voice uses a separate live model and requires provider access to that model. For example, say “I had a bowl of oatmeal and a banana.”
 
-Optional purchases: Plus/Pro Hosted AI subscriptions and credit packs are available from AI Access or the Hosted AI onboarding path; the Tip Jar is optional and unlocks nothing. Core tracking and the bring-your-own-key option do not require a subscription.
+Optional purchases: the Plus Hosted AI subscription is available from AI Access, the end of onboarding, or after the free scans, and credit packs from AI Access once a plan is active; the Tip Jar (Snack, Protein Shake, Lunch, Feast and the new Supporter tip in Settings → Support Fud AI) is optional and unlocks nothing. Core tracking and the bring-your-own-key option do not require a subscription.
 
 Optional Weekly Challenge: Open Progress and select Weekly Challenge. Participation requires confirming age 18+ and accepting the Community Rules. Leaderboards receive a public display name and aggregate scores, not raw meal, workout, or Apple Health records. Participants can report or block other users and leave to delete their remote challenge data.
 

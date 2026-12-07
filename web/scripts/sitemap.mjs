@@ -9,6 +9,28 @@ const escapeXml = (text) => text.replace(/[&<>"']/g, (char) =>
 // and localized landing pages.
 export const pageDirectories = ["guides", "pt-br"];
 
+const decodeAttribute = (value) => value.replace(/&(amp|quot|apos|lt|gt|#39);/g, (_, entity) =>
+  ({ amp: "&", quot: '"', apos: "'", lt: "<", gt: ">", "#39": "'" })[entity]);
+
+// The hreflang alternates a page declares: <link> tags whose rel includes
+// "alternate", with attributes in any order and quoted either way (or not at all).
+// Language codes are compared case-insensitively.
+export function hreflangLinks(html) {
+  const links = [];
+  for (const [, attributeText] of html.matchAll(/<link\b((?:[^>"']|"[^"]*"|'[^']*')*)>/gi)) {
+    const attributes = new Map();
+    for (const [, name, double, single, bare] of attributeText.matchAll(
+      /([^\s"'>/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g)) {
+      const key = name.toLowerCase();
+      if (!attributes.has(key)) attributes.set(key, decodeAttribute(double ?? single ?? bare ?? ""));
+    }
+    if (attributes.has("hreflang") && attributes.get("rel")?.toLowerCase().split(/\s+/).includes("alternate")) {
+      links.push({ language: attributes.get("hreflang").toLowerCase(), href: attributes.get("href") ?? "" });
+    }
+  }
+  return links;
+}
+
 // Index the public HTML pages, not error pages, meal shares, or .html aliases.
 // Source lastmod from the page's WebPage schema rather than the build clock.
 export async function renderSitemap(root = site) {
@@ -42,9 +64,16 @@ export async function renderSitemap(root = site) {
       if (!value || seen.has(value)) throw new Error(`${name}: missing or duplicate title/description`);
       seen.add(value);
     }
-    const languages = [...html.matchAll(/<link rel="alternate" href="([^"]+)" hreflang="([^"]+)">/g)]
-      .map(([, href, language]) => `${language} ${href}`).sort().join("\n");
-    if (languages) alternates.set(canonical, languages);
+    const languages = hreflangLinks(html);
+    if (languages.length) {
+      if (!languages.some(({ href }) => href === canonical)) {
+        throw new Error(`${name}: hreflang alternates must include the page itself`);
+      }
+      alternates.set(canonical, {
+        set: languages.map(({ language, href }) => `${language} ${href}`).sort().join("\n"),
+        hrefs: languages.map(({ href }) => href),
+      });
+    }
 
     const schemas = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
       .flatMap((match) => {
@@ -73,11 +102,12 @@ export async function renderSitemap(root = site) {
       "  </url>",
     ].join("\n") });
   }
-  // Search engines ignore hreflang links that aren't returned: every language
-  // version must be an indexed page that lists the same set of alternates.
-  for (const [url, languages] of alternates) {
-    for (const href of languages.split("\n").map((line) => line.slice(line.indexOf(" ") + 1))) {
-      if (alternates.get(href) !== languages) throw new Error(`${url}: hreflang alternates differ on ${href}`);
+  // Search engines ignore hreflang links that aren't returned. Each page lists itself
+  // (checked above), and every language version must be an indexed page that lists
+  // the same set, so each one links back to all the others.
+  for (const [url, { set, hrefs }] of alternates) {
+    for (const href of hrefs) {
+      if (alternates.get(href)?.set !== set) throw new Error(`${url}: hreflang alternates differ on ${href}`);
     }
   }
   entries.sort((a, b) => a.path.localeCompare(b.path, "en"));

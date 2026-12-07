@@ -530,6 +530,13 @@ private fun PlusOfferPage(onTryFree: () -> Unit, onPlans: () -> Unit) {
             onClick = onPlans,
             modifier = Modifier.fillMaxWidth()
         )
+        // Trying it sends scans through Fud AI's service instead of straight to their provider.
+        Text(
+            stringResource(R.string.onboarding_ai_hosted_notice_analysis_body),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
+            textAlign = TextAlign.Center
+        )
     }
 }
 

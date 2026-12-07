@@ -63,6 +63,7 @@
     <string name="hosted_switch_note">El nuevo plan empieza en tu próxima renovación. Hasta entonces mantienes tu plan actual.</string>
     <string name="hosted_disclosure">%1$s %2$s · Se renueva automáticamente hasta que canceles en Google Play.</string>
     <string name="hosted_optional_note">Opcional — Fud AI sigue siendo gratis con tu propia clave API.</string>
+    <string name="hosted_use_own_key">Usar mi propia clave de IA (gratis)</string>
     <string name="hosted_terms">Términos</string>
     <string name="hosted_privacy">Privacidad</string>
     <string name="hosted_close">Cerrar</string>

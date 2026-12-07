@@ -8,22 +8,33 @@ import kotlinx.coroutines.flow.asStateFlow
 
 /**
  * What the AI services need to route a request through Hosted AI. The client-side
- * gate only short-circuits a known non-subscriber whose free actions are used up;
- * the Worker is the authority and meters every call (including background ones like
- * Adaptive Goals).
+ * gate only short-circuits a known non-subscriber, when the free actions are used up
+ * or the request is the app's own work; the Worker is the authority and meters every
+ * call that reaches it.
  */
 class HostedAiAccess(
     val client: HostedAiClient,
     private val entitlement: () -> HostedEntitlement,
     private val freeActionsRemaining: () -> Int
 ) {
+    /** RevenueCat reports a Plus/Pro plan. False while it has not answered yet. */
+    val hasPlan: Boolean get() = entitlement().isEntitled
+
     /**
-     * Throws when RevenueCat has answered, there is no Plus/Pro plan, and none of the
-     * free actions are left. While any are, the Worker has the last word on them.
+     * Throws when the request may not go to the Worker. With a Plus/Pro plan it always may.
+     * Without one, what the user starts themselves is stopped here once RevenueCat has
+     * answered and none of the free actions are left. While any are, the Worker has the
+     * last word: it spends them on one-shot analysis only, and answers Coach,
+     * transcription and live voice with "subscription required".
+     *
+     * @param automatic work the user did not start themselves (the weekly Adaptive Goals
+     *   run, a follow-up request). It never spends a free action, so unless RevenueCat
+     *   has confirmed a plan it is stopped here, before any network call.
      */
-    fun requireEntitlement() {
+    fun requireEntitlement(automatic: Boolean = false) {
         val current = entitlement()
-        if (current.loaded && !current.isEntitled && freeActionsRemaining() <= 0) {
+        if (current.isEntitled) return
+        if (automatic || (current.loaded && freeActionsRemaining() <= 0)) {
             throw AiError.Hosted(AiErrorKind.HOSTED_SUBSCRIPTION_REQUIRED, "subscription_required")
         }
     }

@@ -63,6 +63,7 @@
     <string name="hosted_switch_note">नया प्लान आपके अगले रिन्यूअल पर शुरू होगा। तब तक आपका मौजूदा प्लान जारी रहेगा।</string>
     <string name="hosted_disclosure">%1$s %2$s · Google Play में रद्द करने तक अपने-आप रिन्यू होता है।</string>
     <string name="hosted_optional_note">वैकल्पिक — अपनी API कुंजी के साथ Fud AI मुफ़्त रहता है।</string>
+    <string name="hosted_use_own_key">इसके बजाय अपनी AI key इस्तेमाल करें (मुफ़्त)</string>
     <string name="hosted_terms">शर्तें</string>
     <string name="hosted_privacy">गोपनीयता</string>
     <string name="hosted_close">बंद करें</string>

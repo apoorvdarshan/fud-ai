@@ -63,6 +63,7 @@
     <string name="hosted_switch_note">Le nouveau forfait démarre à ton prochain renouvellement. Tu conserves ton forfait actuel d’ici là.</string>
     <string name="hosted_disclosure">%1$s %2$s · Renouvellement automatique jusqu’à résiliation dans Google Play.</string>
     <string name="hosted_optional_note">Facultatif — Fud AI reste gratuit avec ta propre clé API.</string>
+    <string name="hosted_use_own_key">Utiliser ma propre clé IA (gratuit)</string>
     <string name="hosted_terms">Conditions</string>
     <string name="hosted_privacy">Confidentialité</string>
     <string name="hosted_close">Fermer</string>

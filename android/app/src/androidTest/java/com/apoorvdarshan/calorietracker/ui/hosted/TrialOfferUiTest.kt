@@ -18,6 +18,7 @@ import com.apoorvdarshan.calorietracker.data.fudaiDataStore
 import com.apoorvdarshan.calorietracker.services.hosted.*
 import com.apoorvdarshan.calorietracker.testing.FudAITestState
 import com.apoorvdarshan.calorietracker.ui.components.HostedUpdateInviteHost
+import com.apoorvdarshan.calorietracker.ui.navigation.AppNavigator
 import com.apoorvdarshan.calorietracker.ui.onboarding.FinalPlansOffer
 import com.apoorvdarshan.calorietracker.ui.onboarding.OnboardingViewModel
 import com.revenuecat.purchases.Package
@@ -92,6 +93,8 @@ class TrialOfferUiTest {
         every { container.hostedUi } returns router
         // The paywall shows the free scans that are left; nothing is fetched for it.
         every { container.hostedQuota } returns actual.hostedQuota
+        // No screen is up in these tests, so the paywall offers no way out to Settings.
+        every { container.navigator } returns AppNavigator()
         every { container.keyStore } returns actual.keyStore
         every { container.voiceAssistant.isActive } returns false
         catalog(eligible = true)

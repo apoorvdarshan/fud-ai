@@ -35,8 +35,8 @@ class HostedAiAccessTest {
         quota.nextRequestSequence()
     )
 
-    private fun blocked(): AiError.Hosted? = try {
-        access.requireEntitlement()
+    private fun blocked(automatic: Boolean = false): AiError.Hosted? = try {
+        access.requireEntitlement(automatic)
         null
     } catch (e: AiError.Hosted) {
         e
@@ -62,6 +62,40 @@ class HostedAiAccessTest {
             "Your free scans are used up. Subscribe to Plus, or switch to your own key in Settings → AI Access.",
             error?.message
         )
+    }
+
+    @Test
+    fun automaticWorkNeverRunsOnTheFreeScans() {
+        // All three are left, and still the app's own work does not go to the Worker.
+        assertEquals(AiErrorKind.HOSTED_SUBSCRIPTION_REQUIRED, blocked(automatic = true)?.kind)
+        freeScansUsed(1)
+        assertEquals("subscription_required", blocked(automatic = true)?.code)
+        freeScansUsed(3)
+        assertTrue(blocked(automatic = true) != null)
+        // What the user starts by hand may still use one while any are left.
+        freeScansUsed(2)
+        assertNull(blocked())
+        assertFalse(access.hasPlan)
+    }
+
+    @Test
+    fun automaticWorkRunsOnAPlan() {
+        freeScansUsed(3)
+        entitlement = HostedEntitlement(HostedPlan.PLUS, "plus", "monthly", isPlayStore = true, loaded = true)
+        assertNull(blocked(automatic = true))
+        assertTrue(access.hasPlan)
+        entitlement = HostedEntitlement(HostedPlan.PRO, "pro", "yearly", isPlayStore = true, loaded = true)
+        assertNull(blocked(automatic = true))
+    }
+
+    @Test
+    fun automaticWorkWaitsUntilRevenueCatHasConfirmedAPlan() {
+        // Not knowing is not a plan: the Worker would spend a free scan on it.
+        entitlement = HostedEntitlement(loaded = false)
+        assertEquals(AiErrorKind.HOSTED_SUBSCRIPTION_REQUIRED, blocked(automatic = true)?.kind)
+        assertFalse(access.hasPlan)
+        // By hand, the Worker is asked.
+        assertNull(blocked())
     }
 
     @Test

@@ -63,6 +63,7 @@
     <string name="hosted_switch_note">Der neue Plan beginnt mit deiner nächsten Verlängerung. Bis dahin behältst du deinen aktuellen Plan.</string>
     <string name="hosted_disclosure">%1$s %2$s · Verlängert sich automatisch, bis du in Google Play kündigst.</string>
     <string name="hosted_optional_note">Optional — Fud AI bleibt mit deinem eigenen API-Schlüssel kostenlos.</string>
+    <string name="hosted_use_own_key">Stattdessen eigenen KI-Schlüssel verwenden (kostenlos)</string>
     <string name="hosted_terms">Bedingungen</string>
     <string name="hosted_privacy">Datenschutz</string>
     <string name="hosted_close">Schließen</string>

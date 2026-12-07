@@ -63,6 +63,7 @@
     <string name="hosted_switch_note">Noul plan începe la următoarea reînnoire. Până atunci îți păstrezi planul actual.</string>
     <string name="hosted_disclosure">%1$s %2$s · Se reînnoiește automat până când anulezi din Google Play.</string>
     <string name="hosted_optional_note">Opțional — Fud AI rămâne gratuit cu propria ta cheie API.</string>
+    <string name="hosted_use_own_key">Folosește propria cheie AI (gratuit)</string>
     <string name="hosted_terms">Termeni</string>
     <string name="hosted_privacy">Confidențialitate</string>
     <string name="hosted_close">Închide</string>

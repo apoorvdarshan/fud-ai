@@ -33,8 +33,11 @@ class HostedQuotaStoreTest {
     private fun store(
         persistence: QuotaSnapshotPersistence = MemoryPersistence(),
         now: Instant = Instant.parse("2026-10-08T12:00:00Z"),
+        onReported: (HostedQuotaSnapshot) -> Unit = {},
         fetch: suspend (Boolean) -> HostedQuotaSnapshot = { snapshot() }
-    ) = HostedQuotaStore(persistence, CoroutineScope(SupervisorJob() + Dispatchers.Default), { now }, fetch)
+    ) = HostedQuotaStore(
+        persistence, CoroutineScope(SupervisorJob() + Dispatchers.Default), { now }, onReported = onReported, fetch = fetch
+    )
 
     @Test
     fun headersNeedAllFiveFieldsAndAreCaseInsensitive() {
@@ -199,6 +202,27 @@ class HostedQuotaStoreTest {
         assertTrue(isNewerDay(snapshot(day = "2026-10-09"), snapshot()))
         assertFalse(isNewerDay(snapshot(), snapshot()))
         assertFalse(isNewerDay(snapshot("pro", day = "2026-10-09"), snapshot()))
+    }
+
+    @Test
+    fun everySnapshotThatIsKeptIsReportedAndTheSavedOneIsNot() = runBlocking {
+        val reported = mutableListOf<HostedQuotaSnapshot>()
+        // One saved by an earlier launch is old news.
+        val persistence = MemoryPersistence(HostedQuotaSnapshot.encode(freeScans(used = 3)))
+        val quota = store(persistence, onReported = { reported += it }) { freeScans(used = 3) }
+        assertEquals(emptyList<HostedQuotaSnapshot>(), reported)
+
+        val first = quota.nextRequestSequence()
+        val second = quota.nextRequestSequence()
+        quota.apply(freeScans(used = 3), second)
+        // The same numbers again are still the Worker speaking.
+        assertEquals(listOf(freeScans(used = 3)), reported)
+        // A response that arrives too late is dropped, and so not reported.
+        quota.apply(freeScans(used = 2), first)
+        assertEquals(1, reported.size)
+        // What a refresh fetches is reported like any other.
+        quota.refresh().getOrThrow()
+        assertEquals(listOf(freeScans(used = 3), freeScans(used = 3)), reported)
     }
 
     @Test

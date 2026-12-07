@@ -1532,6 +1532,8 @@ class SettingsViewModel(val container: AppContainer) : ViewModel() {
                     profile = current,
                     heightMetric = heightMetric,
                     weightMetric = weightMetric,
+                    // Started by hand, so without a plan it may use a free scan.
+                    automatic = false,
                     measuredTdee = context.measuredTdee,
                     measurement = container.bodyMeasurementRepository.latestSnapshot(),
                     evidence = context.evidence
@@ -1600,8 +1602,10 @@ class SettingsViewModel(val container: AppContainer) : ViewModel() {
                 today = LocalDate.now()
             )?.let { container.prefs.setAdaptiveGoalsLastCheckDay(it) }
             // Also AI-refresh the optional Other Nutrients; keep existing values on failure.
+            // The user asked for one recalculation, so this second request is the app's
+            // own: on the free scans it is skipped rather than spend another one.
             try {
-                val goals = container.foodAnalysis.estimateOptionalNutrientGoals(next)
+                val goals = container.foodAnalysis.estimateOptionalNutrientGoals(next, automatic = true)
                 container.prefs.setOptionalNutrientGoals(goals)
                 _ui.value = _ui.value.copy(optionalNutrientGoals = goals)
             } catch (_: Throwable) { /* keep existing nutrient goals */ }

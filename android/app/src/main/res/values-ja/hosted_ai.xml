@@ -63,6 +63,7 @@
     <string name="hosted_switch_note">新しいプランは次回の更新時に開始されます。それまでは現在のプランを引き続き利用できます。</string>
     <string name="hosted_disclosure">%1$s %2$s · Google Playで解約するまで自動更新されます。</string>
     <string name="hosted_optional_note">任意 — 自分のAPIキーを使えばFud AIは無料のままです。</string>
+    <string name="hosted_use_own_key">自分のAIキーを使う（無料）</string>
     <string name="hosted_terms">利用規約</string>
     <string name="hosted_privacy">プライバシー</string>
     <string name="hosted_close">閉じる</string>

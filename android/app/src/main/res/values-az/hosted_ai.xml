@@ -63,6 +63,7 @@
     <string name="hosted_switch_note">Yeni plan növbəti yenilənmədə başlayır. O vaxta qədər cari planınız qüvvədə qalır.</string>
     <string name="hosted_disclosure">%1$s %2$s · Google Play-də ləğv edənə qədər avtomatik yenilənir.</string>
     <string name="hosted_optional_note">İstəyə bağlı — Fud AI öz API açarınızla pulsuz qalır.</string>
+    <string name="hosted_use_own_key">Öz AI açarımdan istifadə et (pulsuz)</string>
     <string name="hosted_terms">Şərtlər</string>
     <string name="hosted_privacy">Məxfilik</string>
     <string name="hosted_close">Bağla</string>

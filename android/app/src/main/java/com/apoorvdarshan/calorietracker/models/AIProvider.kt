@@ -250,6 +250,25 @@ enum class AIProvider {
     val requiresApiKey: Boolean get() = this != OLLAMA && localModelId == null
     val requiresCustomEndpoint: Boolean get() = this == CUSTOM_OPENAI
     val requiresCustomModelName: Boolean get() = this == CUSTOM_OPENAI
+
+    /**
+     * Whether this provider can run on the user's own account as it is set up: its key is
+     * saved or it needs none, and its endpoint and model are given where it has no presets
+     * of its own. An on-device model has to be on the phone.
+     */
+    fun isUsableWith(
+        apiKey: String?,
+        baseUrl: String?,
+        model: String?,
+        localModelReady: (LocalModelId) -> Boolean
+    ): Boolean {
+        localModelId?.let { return localModelReady(it) }
+        if (requiresApiKey && apiKey.isNullOrBlank()) return false
+        if (requiresCustomEndpoint && baseUrl.isNullOrBlank()) return false
+        if (requiresCustomModelName && model.isNullOrBlank()) return false
+        return true
+    }
+
     val usesConfigurableRequestTimeout: Boolean get() = this == OLLAMA || this == CUSTOM_OPENAI
     val supportsCustomModelName: Boolean
         get() = this == OPENROUTER || this == HUGGING_FACE || this == CUSTOM_OPENAI

@@ -16,8 +16,9 @@ object HostedAiConstants {
     const val MAX_TOOL_RESULT_CHARS = 60_000
 
     /**
-     * Hosted actions someone without a plan gets, once. Matches the Worker's
-     * `HOSTED_AI_FREE_ACTIONS`; the Worker is what enforces it.
+     * Hosted actions someone without a plan gets, once, for one-shot analysis (a photo or
+     * a description in, an estimate out). Coach, transcription and live voice need a plan.
+     * Matches the Worker's `HOSTED_AI_FREE_ACTIONS`; the Worker is what enforces it.
      */
     const val FREE_ACTIONS = 3
 

@@ -108,6 +108,16 @@ class OnboardingStateTest {
     }
 
     @Test
+    fun onlyStartFreeWithoutAPlanStartsOnTheFreeScans() {
+        // It decides the speech default: hosted transcription needs a plan.
+        val startingFree = OnboardingState(aiPhase = OnboardingAiPhase.HOSTED)
+        assertTrue(startingFree.startsOnFreeScans)
+        assertFalse(startingFree.copy(hostedEntitled = true).startsOnFreeScans)
+        assertFalse(OnboardingState(aiPhase = OnboardingAiPhase.BYOK, apiKey = "k").startsOnFreeScans)
+        assertFalse(OnboardingState(aiPhase = OnboardingAiPhase.CHOICE).startsOnFreeScans)
+    }
+
+    @Test
     fun thePlansAreOfferedAtTheEndOnlyToSomeoneStartingFreeWithoutAPlan() {
         val startingFree = OnboardingState(step = OnboardingStep.PLAN_READY, aiPhase = OnboardingAiPhase.HOSTED)
         assertTrue(startingFree.offersPlansAtEnd)

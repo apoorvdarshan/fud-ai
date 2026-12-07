@@ -50,16 +50,19 @@ data class HostedEntitlement(
     val trialWillRenew: Boolean = false,
     /** False until the first CustomerInfo arrived (cached or fetched). */
     val loaded: Boolean = false,
-    /** When a monthly plan whose renewal was turned off runs out; null otherwise. */
+    /** When a Plus monthly plan whose renewal was turned off runs out; null otherwise. */
     val endingMonthlyPlanExpiry: java.util.Date? = null
 ) {
     val isEntitled: Boolean get() = plan != HostedPlan.NONE
     val activePeriod: BillingPeriod? get() = periodFromIdentifier(basePlanId)
 }
 
-/** A paid monthly plan that will not renew: the one whose owner is told about yearly. */
-fun isEndingMonthlyPlan(period: BillingPeriod?, willRenew: Boolean, isTrial: Boolean): Boolean =
-    period == BillingPeriod.MONTHLY && !willRenew && !isTrial
+/**
+ * A paid Plus monthly plan that will not renew: the one whose owner is told about yearly.
+ * Not Pro, which is no longer sold: the note and the plans it leads to are about Plus.
+ */
+fun isEndingMonthlyPlan(plan: HostedPlan, period: BillingPeriod?, willRenew: Boolean, isTrial: Boolean): Boolean =
+    plan == HostedPlan.PLUS && period == BillingPeriod.MONTHLY && !willRenew && !isTrial
 
 /** Pro is no longer sold. Someone who has it still sees their plan. */
 fun isPlanOffered(plan: HostedPlan, activePlan: HostedPlan): Boolean =
@@ -321,7 +324,7 @@ class BillingManager(
             trialWillRenew = active?.willRenew == true,
             loaded = true,
             endingMonthlyPlanExpiry = active
-                ?.takeIf { isEndingMonthlyPlan(periodFromIdentifier(basePlanId), it.willRenew, isTrial) }
+                ?.takeIf { isEndingMonthlyPlan(plan, periodFromIdentifier(basePlanId), it.willRenew, isTrial) }
                 ?.expirationDate
         )
         // A plan change or a new consumable (e.g. a pending purchase that just

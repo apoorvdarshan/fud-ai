@@ -38,9 +38,18 @@ class SpeechService(
      */
     suspend fun transcribeRecordedAudio(audio: File, capturedProvider: SpeechProvider? = null): String {
         val provider = capturedProvider ?: prefs.selectedSpeechProvider.first()
-        // Local recorded providers stay local; remote providers go through Hosted AI.
-        if (hosted != null && provider.localModelId == null &&
-            prefs.aiAccessMode.first() == AiAccessMode.HOSTED
+        // Local recorded providers stay local; remote providers go through Hosted AI, unless
+        // there is no plan and the user's own provider is set up (see usesHostedTranscription).
+        val isHosted = hosted != null && prefs.aiAccessMode.first() == AiAccessMode.HOSTED
+        val isLocal = provider.localModelId != null
+        val needsPlan = isHosted && !hosted.hasPlan
+        if (hosted != null && usesHostedTranscription(
+                isHosted = isHosted,
+                isLocal = isLocal,
+                needsPlan = needsPlan,
+                // The saved key is read only when it decides something.
+                ownProviderUsable = needsPlan && !isLocal && isUsableRecordedProvider(provider)
+            )
         ) {
             return try {
                 hosted.requireEntitlement()
@@ -139,5 +148,19 @@ class SpeechService(
         SpeechProvider.LOCAL_PARAKEET, SpeechProvider.LOCAL_QWEN3_ASR ->
             localSpeech?.isReady(checkNotNull(provider.localModelId)) == true
         else -> !keyStore.speechApiKey(provider).isNullOrEmpty()
+    }
+
+    companion object {
+        /**
+         * Hosted transcription needs a plan. Someone in hosted mode without one (on the free
+         * scans) keeps their own speech provider when it is set up; with none, the request
+         * goes to hosted and the plans are offered. A model on the phone never goes there.
+         */
+        fun usesHostedTranscription(
+            isHosted: Boolean,
+            isLocal: Boolean,
+            needsPlan: Boolean,
+            ownProviderUsable: Boolean
+        ): Boolean = isHosted && !isLocal && !(needsPlan && ownProviderUsable)
     }
 }

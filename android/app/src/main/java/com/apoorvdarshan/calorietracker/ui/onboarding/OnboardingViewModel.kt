@@ -131,9 +131,12 @@ data class OnboardingState(
     val planBuildingAccessMode: AiAccessMode
         get() = if (aiPhase == OnboardingAiPhase.HOSTED && hostedEntitled) AiAccessMode.HOSTED else AiAccessMode.BYOK
 
-    /** Someone starting on the free scans without a plan is offered the plans as onboarding ends. */
-    val offersPlansAtEnd: Boolean
+    /** Start Free without a plan: the free scans are what will pay for their hosted requests. */
+    val startsOnFreeScans: Boolean
         get() = aiPhase == OnboardingAiPhase.HOSTED && !hostedEntitled
+
+    /** Someone starting on the free scans is offered the plans as onboarding ends. */
+    val offersPlansAtEnd: Boolean get() = startsOnFreeScans
 
     fun buildProfile(): UserProfile = UserProfile(
         gender = gender,
@@ -280,12 +283,18 @@ class OnboardingViewModel(private val container: AppContainer) : ViewModel() {
 
     /** Building Plan step: compute calorie + macro targets with AI (forecast is null for a new
      *  user). On success seeds the custom targets the Plan Ready screen shows; on failure leaves
-     *  them null so the formula values are used. Calls [onDone] either way. */
+     *  them null so the formula values are used. Calls [onDone] either way. The step runs on
+     *  its own, so on Hosted AI it never spends a free scan. */
     fun buildPlanWithAI(onDone: () -> Unit) {
         viewModelScope.launch {
             val state = _ui.value
             val result = runCatching {
-                container.foodAnalysis.calculateGoals(state.buildProfile(), heightMetric = state.heightMetric, weightMetric = state.weightMetric)
+                container.foodAnalysis.calculateGoals(
+                    state.buildProfile(),
+                    heightMetric = state.heightMetric,
+                    weightMetric = state.weightMetric,
+                    automatic = true
+                )
             }.getOrNull()
             if (result != null) {
                 val carbs = maxOf(0, (result.calories - result.protein * 4 - result.fat * 9) / 4)
@@ -646,10 +655,16 @@ class OnboardingViewModel(private val container: AppContainer) : ViewModel() {
             if (state.apiKey.isNotBlank()) {
                 container.keyStore.setApiKey(state.aiProvider, state.apiKey.trim())
             }
-            // Hosted users keep the default on-device speech recognizer (free); a remote
-            // speech provider would need a BYOK key.
-            if (state.accessMode == AiAccessMode.BYOK) {
-                container.prefs.setInitialSpeechProviderForAIProvider(state.aiProvider)
+            // With their own key, voice logging starts on the speech provider that matches it.
+            // Hosted transcription needs a plan, so someone starting on the free scans logs by
+            // voice with the phone's own recognizer; setting it here also keeps the matching
+            // migration from moving them to a remote provider they have no key for. A hosted
+            // subscriber is left to that migration, as before.
+            when {
+                state.accessMode == AiAccessMode.BYOK ->
+                    container.prefs.setInitialSpeechProviderForAIProvider(state.aiProvider)
+                state.startsOnFreeScans ->
+                    container.prefs.setInitialSpeechProviderForAIProvider(null)
             }
             // New installs start with Energy Burn on, and Adaptive Goals on unless the
             // user hand-tuned their plan (adaptive would overwrite it). Existing users are

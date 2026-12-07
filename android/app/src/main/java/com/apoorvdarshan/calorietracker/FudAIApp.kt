@@ -51,6 +51,7 @@ import com.apoorvdarshan.calorietracker.services.hosted.HostedAiAccess
 import com.apoorvdarshan.calorietracker.services.hosted.HostedAiClient
 import com.apoorvdarshan.calorietracker.services.hosted.HostedQuotaStore
 import com.apoorvdarshan.calorietracker.services.hosted.HostedUiRouter
+import com.apoorvdarshan.calorietracker.services.hosted.OwnKeyReturn
 import com.apoorvdarshan.calorietracker.services.hosted.SharedPreferencesQuotaPersistence
 import com.apoorvdarshan.calorietracker.services.ondevice.LocalGemmaRuntime
 import com.apoorvdarshan.calorietracker.services.ondevice.LocalSpeechRuntime
@@ -459,7 +460,11 @@ class AppContainer(app: FudAIApp) {
             Log.e("AppContainer", "Hosted AI background task failed", throwable)
         }
     )
-    val hostedQuota: HostedQuotaStore = HostedQuotaStore(SharedPreferencesQuotaPersistence(app), hostedScope) { refresh ->
+    val hostedQuota: HostedQuotaStore = HostedQuotaStore(
+        persistence = SharedPreferencesQuotaPersistence(app),
+        scope = hostedScope,
+        onReported = { snapshot -> hostedScope.launch { ownKeyReturn.note(snapshot) } }
+    ) { refresh ->
         hostedAiClient.fetchQuota(refresh)
     }
     val billing = BillingManager(hostedScope, hostedQuota)
@@ -470,6 +475,25 @@ class AppContainer(app: FudAIApp) {
         freeActionsRemaining = { hostedQuota.freeActionsRemaining }
     )
     val hostedUi = HostedUiRouter()
+
+    /** When the free scans end, someone whose own provider is set up goes back to it quietly. */
+    private val ownKeyReturn = OwnKeyReturn(
+        mode = { prefs.aiAccessMode.first() },
+        hasPlan = { billing.entitlement.value.isEntitled },
+        ownProviderUsable = ::ownProviderUsable,
+        useOwnKey = { prefs.setAiAccessMode(AiAccessMode.BYOK) }
+    )
+
+    /** Whether the AI provider selected for the user's own key can run as it is set up. */
+    private suspend fun ownProviderUsable(): Boolean {
+        val own = prefs.foodAiCallSettings(forImages = true)
+        return own.provider.isUsableWith(
+            apiKey = keyStore.apiKey(own.provider),
+            baseUrl = own.baseUrl,
+            model = own.model,
+            localModelReady = localModels::isExecutable
+        )
+    }
 
     val foodAnalysis by lazy { FoodAnalysisService(prefs, keyStore, localGemma = localGemma, hosted = hostedAccess) }
     val chatService by lazy { ChatService(prefs, keyStore, localGemma = localGemma, hosted = hostedAccess) }
@@ -836,6 +860,10 @@ class AppContainer(app: FudAIApp) {
      * Silent and non-destructive on AI failure (keeps existing goals; marks checked so it does not
      * retry on every app open). Returned targets are validated against the same formula references
      * and plausibility bounds used by manual recalculation.
+     *
+     * @param force the run that follows turning Adaptive Goals on in Settings. That one the user
+     *   started by hand; the weekly run is the app's own, so on Hosted AI it needs a plan and
+     *   never spends one of the free scans.
      */
     suspend fun refreshAdaptiveGoalsIfNeeded(force: Boolean = false): AdaptiveGoalResult? {
         if (adaptiveGoalsRefreshInFlight) return null
@@ -863,6 +891,9 @@ class AppContainer(app: FudAIApp) {
                     profile = profile,
                     heightMetric = heightMetric,
                     weightMetric = weightMetric,
+                    // The weekly run is not started by the user: without a plan Hosted AI
+                    // fails it before any request, and no free scan is spent.
+                    automatic = !force,
                     measuredTdee = context.measuredTdee,
                     measurement = bodyMeasurementRepository.latestSnapshot(),
                     evidence = context.evidence

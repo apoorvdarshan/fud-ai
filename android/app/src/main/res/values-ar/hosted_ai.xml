@@ -63,6 +63,7 @@
     <string name="hosted_switch_note">تبدأ الخطة الجديدة عند التجديد التالي. تحتفظ بخطتك الحالية حتى ذلك الحين.</string>
     <string name="hosted_disclosure">%1$s %2$s · يتجدد تلقائيًا حتى تلغيه من Google Play.</string>
     <string name="hosted_optional_note">اختياري — يبقى Fud AI مجانيًا مع مفتاح API الخاص بك.</string>
+    <string name="hosted_use_own_key">استخدام مفتاح الذكاء الاصطناعي الخاص بي (مجانًا)</string>
     <string name="hosted_terms">الشروط</string>
     <string name="hosted_privacy">الخصوصية</string>
     <string name="hosted_close">إغلاق</string>

@@ -63,6 +63,7 @@
     <string name="hosted_switch_note">新方案将在下次续订时生效。在此之前，你仍保留当前方案。</string>
     <string name="hosted_disclosure">%1$s %2$s · 自动续订，直到你在 Google Play 中取消。</string>
     <string name="hosted_optional_note">可选 — 使用你自己的 API 密钥，Fud AI 依然免费。</string>
+    <string name="hosted_use_own_key">改用我自己的 AI 密钥（免费）</string>
     <string name="hosted_terms">条款</string>
     <string name="hosted_privacy">隐私</string>
     <string name="hosted_close">关闭</string>

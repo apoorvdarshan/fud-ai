@@ -97,11 +97,14 @@ class SharedPreferencesQuotaPersistence(context: Context) : QuotaSnapshotPersist
  * - Concurrent refreshes share one request. A forced refresh (after a purchase
  *   or restore) is only satisfied by a forced request that *started after* the
  *   caller arrived, so it always reflects the new transaction.
+ * - [onReported] hears every snapshot the Worker sends that is kept, the same numbers
+ *   again included; the one saved from an earlier launch is not reported.
  */
 class HostedQuotaStore(
     private val persistence: QuotaSnapshotPersistence,
     private val scope: CoroutineScope,
     private val now: () -> Instant = Instant::now,
+    private val onReported: (HostedQuotaSnapshot) -> Unit = {},
     private val fetch: suspend (refresh: Boolean) -> HostedQuotaSnapshot
 ) {
     private val _snapshot = MutableStateFlow(persistence.load()?.let(HostedQuotaSnapshot::decode))
@@ -125,6 +128,7 @@ class HostedQuotaStore(
             _snapshot.value = snapshot
         }
         persistence.save(HostedQuotaSnapshot.encode(snapshot))
+        onReported(snapshot)
     }
 
     /**

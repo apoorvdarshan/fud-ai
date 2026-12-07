@@ -59,6 +59,10 @@ class PlusStringsTest {
         for (folder in folders) {
             val hosted = strings(folder, "hosted_ai.xml")
             assertTrue("$folder label", hosted.getValue("hosted_free_scans_left_label").isNotBlank())
+            // The way out on the paywall, and where the introduction says a hosted scan goes.
+            val ownKey = hosted.getValue("hosted_use_own_key")
+            assertTrue("$folder $ownKey", ownKey.isNotBlank() && '%' !in ownKey && !pro.containsMatchIn(ownKey))
+            assertTrue("$folder keeps Fud AI", "Fud AI" in hosted.getValue("onboarding_ai_hosted_notice_analysis_body"))
             val format = hosted.getValue("hosted_free_scans_left_format")
             assertTrue("$folder $format", "%1\$d" in format && '%' !in format.replace("%1\$d", ""))
             // The texts that used to ask for a subscription first.
@@ -92,6 +96,7 @@ class PlusStringsTest {
     fun noUnescapedApostrophesOrQuotes() {
         val rewritten = listOf(
             "hosted_free_scans_left_label", "hosted_free_scans_left_format", "hosted_error_subscription_required",
+            "hosted_use_own_key",
             "onboarding_ai_hosted_subtitle", "onboarding_ai_hosted_inactive", "onboarding_ai_hosted_card_title",
             "onboarding_ai_hosted_card_subtitle", "onboarding_ai_hosted_badge", "onboarding_ai_byok_badge"
         )

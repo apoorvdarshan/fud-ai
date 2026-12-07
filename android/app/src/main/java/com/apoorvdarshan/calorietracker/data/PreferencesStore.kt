@@ -1128,35 +1128,7 @@ class PreferencesStore(
      * step can establish the new-user default.
      */
     suspend fun migrateMatchingSpeechProviderIfNeeded() {
-        ds.edit { prefs ->
-            if ((prefs[Keys.MATCHING_SPEECH_PROVIDER_MIGRATION_VERSION] ?: 0)
-                >= MATCHING_SPEECH_PROVIDER_MIGRATION_VERSION ||
-                prefs[Keys.ONBOARDING_COMPLETED] != true
-            ) {
-                return@edit
-            }
-
-            val currentSpeech = storedSpeechProvider(prefs[Keys.SELECTED_SPEECH_PROVIDER])
-                ?: SpeechProvider.NATIVE
-            val primaryAI = storedAIProvider(prefs[Keys.SELECTED_AI_PROVIDER])
-                ?: AIProvider.GEMINI
-            val migratedSpeech = SpeechProvider.migratedV7Selection(primaryAI, currentSpeech)
-            if (migratedSpeech != currentSpeech) {
-                migratedSpeech.let { matched ->
-                    prefs[Keys.SELECTED_SPEECH_PROVIDER] = matched.name
-                    val fallback = storedSpeechProvider(prefs[Keys.SPEECH_FALLBACK_PROVIDER])
-                        ?: SpeechProvider.GROQ
-                    if (fallback == matched) {
-                        SpeechProvider.remoteProviders.firstOrNull { it != matched }?.let { alternate ->
-                            prefs[Keys.SPEECH_FALLBACK_PROVIDER] = alternate.name
-                        }
-                    }
-                }
-            }
-
-            prefs[Keys.MATCHING_SPEECH_PROVIDER_MIGRATION_VERSION] =
-                MATCHING_SPEECH_PROVIDER_MIGRATION_VERSION
-        }
+        ds.edit { prefs -> applyMatchingSpeechProviderMigration(prefs) }
     }
 
     /**
@@ -1198,28 +1170,15 @@ class PreferencesStore(
         }
     }
 
-    /** New-user default applied exactly once when onboarding completes. */
-    suspend fun setInitialSpeechProviderForAIProvider(provider: AIProvider) {
-        ds.edit { prefs ->
-            val speech = SpeechProvider.matchingPrimaryAIProvider(provider) ?: SpeechProvider.NATIVE
-            prefs[Keys.SELECTED_SPEECH_PROVIDER] = speech.name
-            val fallback = storedSpeechProvider(prefs[Keys.SPEECH_FALLBACK_PROVIDER])
-                ?: SpeechProvider.GROQ
-            if (fallback == speech) {
-                SpeechProvider.remoteProviders.firstOrNull { it != speech }?.let { alternate ->
-                    prefs[Keys.SPEECH_FALLBACK_PROVIDER] = alternate.name
-                }
-            }
-            prefs[Keys.MATCHING_SPEECH_PROVIDER_MIGRATION_VERSION] =
-                MATCHING_SPEECH_PROVIDER_MIGRATION_VERSION
-        }
+    /**
+     * New-user default applied exactly once when onboarding completes. With no AI provider of
+     * the user's own (they start on the free hosted scans, with no key for a remote speech
+     * provider), it is the phone's own recognizer. Either way the matching migration is
+     * marked done, so it never moves the choice afterwards.
+     */
+    suspend fun setInitialSpeechProviderForAIProvider(provider: AIProvider?) {
+        ds.edit { prefs -> applyInitialSpeechProvider(provider, prefs) }
     }
-
-    private fun storedAIProvider(rawValue: String?): AIProvider? =
-        AIProvider.values().firstOrNull { it.name == rawValue }
-
-    private fun storedSpeechProvider(rawValue: String?): SpeechProvider? =
-        SpeechProvider.values().firstOrNull { it.name == rawValue }
 
     /** Splits the fallback role's base URL off the shared per-provider key exactly once.
      *  The fallback config historically read the same `customBaseURL_` entry as the primary,
@@ -2137,6 +2096,55 @@ class PreferencesStore(
             qwenWorkspace = prefs[Keys.QWEN_LIVE_WORKSPACE].orEmpty(),
             geminiBargeIn = prefs[Keys.GEMINI_BARGE_IN] ?: false
         )
+
+        private fun storedAIProvider(rawValue: String?): AIProvider? =
+            AIProvider.values().firstOrNull { it.name == rawValue }
+
+        private fun storedSpeechProvider(rawValue: String?): SpeechProvider? =
+            SpeechProvider.values().firstOrNull { it.name == rawValue }
+
+        /** Keeps the speech fallback different from [speech], the provider just selected. */
+        private fun resolveSpeechFallbackCollision(speech: SpeechProvider, prefs: MutablePreferences) {
+            val fallback = storedSpeechProvider(prefs[Keys.SPEECH_FALLBACK_PROVIDER])
+                ?: SpeechProvider.GROQ
+            if (fallback == speech) {
+                SpeechProvider.remoteProviders.firstOrNull { it != speech }?.let { alternate ->
+                    prefs[Keys.SPEECH_FALLBACK_PROVIDER] = alternate.name
+                }
+            }
+        }
+
+        /** [migrateMatchingSpeechProviderIfNeeded] on the preferences themselves. Pure for tests. */
+        internal fun applyMatchingSpeechProviderMigration(prefs: MutablePreferences) {
+            if ((prefs[Keys.MATCHING_SPEECH_PROVIDER_MIGRATION_VERSION] ?: 0)
+                >= MATCHING_SPEECH_PROVIDER_MIGRATION_VERSION ||
+                prefs[Keys.ONBOARDING_COMPLETED] != true
+            ) {
+                return
+            }
+
+            val currentSpeech = storedSpeechProvider(prefs[Keys.SELECTED_SPEECH_PROVIDER])
+                ?: SpeechProvider.NATIVE
+            val primaryAI = storedAIProvider(prefs[Keys.SELECTED_AI_PROVIDER])
+                ?: AIProvider.GEMINI
+            val migratedSpeech = SpeechProvider.migratedV7Selection(primaryAI, currentSpeech)
+            if (migratedSpeech != currentSpeech) {
+                prefs[Keys.SELECTED_SPEECH_PROVIDER] = migratedSpeech.name
+                resolveSpeechFallbackCollision(migratedSpeech, prefs)
+            }
+
+            prefs[Keys.MATCHING_SPEECH_PROVIDER_MIGRATION_VERSION] =
+                MATCHING_SPEECH_PROVIDER_MIGRATION_VERSION
+        }
+
+        /** [setInitialSpeechProviderForAIProvider] on the preferences themselves. Pure for tests. */
+        internal fun applyInitialSpeechProvider(provider: AIProvider?, prefs: MutablePreferences) {
+            val speech = provider?.let(SpeechProvider::matchingPrimaryAIProvider) ?: SpeechProvider.NATIVE
+            prefs[Keys.SELECTED_SPEECH_PROVIDER] = speech.name
+            resolveSpeechFallbackCollision(speech, prefs)
+            prefs[Keys.MATCHING_SPEECH_PROVIDER_MIGRATION_VERSION] =
+                MATCHING_SPEECH_PROVIDER_MIGRATION_VERSION
+        }
 
         private const val TAG = "PreferencesStore"
         private const val CUSTOM_BASE_URL_PREFIX = "customBaseURL_"

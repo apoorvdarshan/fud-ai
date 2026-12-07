@@ -63,6 +63,7 @@
     <string name="hosted_switch_note">Новий тариф почне діяти з наступного продовження. До того часу в тебе залишається поточний тариф.</string>
     <string name="hosted_disclosure">%1$s %2$s · Продовжується автоматично, доки не скасуєш у Google Play.</string>
     <string name="hosted_optional_note">Необов’язково — Fud AI залишається безкоштовним із власним ключем API.</string>
+    <string name="hosted_use_own_key">Використати власний ключ ШІ (безкоштовно)</string>
     <string name="hosted_terms">Умови</string>
     <string name="hosted_privacy">Конфіденційність</string>
     <string name="hosted_close">Закрити</string>

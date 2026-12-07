@@ -54,6 +54,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -75,11 +76,13 @@ import com.apoorvdarshan.calorietracker.services.hosted.PlanOption
 import com.apoorvdarshan.calorietracker.services.hosted.PurchaseOutcome
 import com.apoorvdarshan.calorietracker.services.hosted.RestoreOutcome
 import com.apoorvdarshan.calorietracker.services.hosted.planChange
+import com.apoorvdarshan.calorietracker.services.voice.VoiceSettingsSection
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialog
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialogActions
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassPrimaryButton
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassSurface
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassTextButton
+import com.apoorvdarshan.calorietracker.ui.navigation.FudAIRoutes
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import com.revenuecat.purchases.models.StoreProduct
 import kotlinx.coroutines.launch
@@ -95,13 +98,24 @@ fun HostedUiHost(container: AppContainer) {
     val router = container.hostedUi
     val prompt by router.prompt.collectAsState()
     val entitlement by container.billing.entitlement.collectAsState()
+    val route by container.navigator.currentRoute.collectAsState()
     val scope = rememberCoroutineScope()
+    val useOwnKey: (() -> Unit)? = if (offersOwnKeyLink(route, hasPlan = entitlement.isEntitled)) {
+        {
+            scope.launch { container.prefs.setAiAccessMode(AiAccessMode.BYOK) }
+            router.dismiss()
+            container.navigator.showSettings(VoiceSettingsSection.AI_PROVIDERS)
+        }
+    } else {
+        null
+    }
     when (prompt) {
         HostedPrompt.Paywall, HostedPrompt.YearlyPlans -> HostedPaywallSheet(
             container = container,
             onDismiss = router::dismiss,
             onOpenCredits = { router.show(HostedPrompt.Credits) },
-            initialPeriod = BillingPeriod.YEARLY.takeIf { prompt == HostedPrompt.YearlyPlans }
+            initialPeriod = BillingPeriod.YEARLY.takeIf { prompt == HostedPrompt.YearlyPlans },
+            onUseOwnKey = useOwnKey
         )
         HostedPrompt.Credits -> HostedCreditsSheet(
             container = container,
@@ -121,6 +135,14 @@ fun HostedUiHost(container: AppContainer) {
         null -> Unit
     }
 }
+
+/**
+ * Whether the paywall offers the way out to an own key: to someone without a plan, where it
+ * can end in Settings. Onboarding leaves it out: the choice was just made there, and Settings
+ * is not on screen yet ([route] is the screen behind the paywall, null before there is one).
+ */
+internal fun offersOwnKeyLink(route: String?, hasPlan: Boolean): Boolean =
+    !hasPlan && route != null && route != FudAIRoutes.ONBOARDING
 
 /** Yearly savings vs 12× monthly, only when both prices share a currency and it is at least 5%. */
 fun yearlySavingsPercent(monthlyMicros: Long, monthlyCurrency: String, yearlyMicros: Long, yearlyCurrency: String): Int? {
@@ -159,14 +181,19 @@ private fun planName(plan: HostedPlan): String = when (plan) {
     HostedPlan.NONE -> stringResource(R.string.hosted_plan_none)
 }
 
-/** [initialPeriod] opens the sheet on that billing period instead of the subscriber's own. */
+/**
+ * [initialPeriod] opens the sheet on that billing period instead of the subscriber's own.
+ * [onUseOwnKey] is the way out under the purchase button: carry on with their own key,
+ * free. Null leaves it out (see [offersOwnKeyLink]).
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HostedPaywallSheet(
     container: AppContainer,
     onDismiss: () -> Unit,
     onOpenCredits: () -> Unit,
-    initialPeriod: BillingPeriod? = null
+    initialPeriod: BillingPeriod? = null,
+    onUseOwnKey: (() -> Unit)? = null
 ) {
     val billing = container.billing
     val entitlement by billing.entitlement.collectAsState()
@@ -204,6 +231,8 @@ fun HostedPaywallSheet(
     val freeScansLeft = remember(quota, entitlement) {
         container.hostedQuota.freeActionsRemaining.takeIf { entitlement.loaded && !entitlement.isEntitled && it > 0 }
     }
+    // Not while a purchase or a restore is running.
+    val ownKeyLinkEnabled = !purchasing && !restoring
 
     val successTitle = stringResource(R.string.hosted_purchase_success_title)
     val successBody = stringResource(R.string.hosted_purchase_success_body)
@@ -311,9 +340,13 @@ fun HostedPaywallSheet(
                     restoring = restoring,
                     onPurchase = { purchase(selected) },
                     onRestore = ::restore,
-                    onOpenUrl = context::openUrl
+                    onOpenUrl = context::openUrl,
+                    onUseOwnKey = onUseOwnKey,
+                    useOwnKeyEnabled = ownKeyLinkEnabled
                 )
             } else {
+                // No plans to buy right now is when the way out matters most.
+                onUseOwnKey?.let { OwnKeyLink(enabled = ownKeyLinkEnabled, onClick = it) }
                 LegalLinks(restoring = restoring, onRestore = ::restore, onOpenUrl = context::openUrl)
             }
         }
@@ -499,7 +532,9 @@ private fun PurchaseBar(
     restoring: Boolean,
     onPurchase: () -> Unit,
     onRestore: () -> Unit,
-    onOpenUrl: (String) -> Unit
+    onOpenUrl: (String) -> Unit,
+    onUseOwnKey: (() -> Unit)?,
+    useOwnKeyEnabled: Boolean
 ) {
     val perUnit = stringResource(if (option.period == BillingPeriod.MONTHLY) R.string.hosted_per_month else R.string.hosted_per_year)
     val trial = change == PlanChange.NEW && option.hasThreeDayTrial
@@ -538,8 +573,27 @@ private fun PurchaseBar(
             SmallCenteredText(stringResource(R.string.hosted_disclosure, option.product.price.formatted, perUnit))
         }
         SmallCenteredText(stringResource(R.string.hosted_optional_note))
+        onUseOwnKey?.let { OwnKeyLink(enabled = useOwnKeyEnabled, onClick = it) }
         LegalLinks(restoring = restoring, onRestore = onRestore, onOpenUrl = onOpenUrl, padded = false)
     }
+}
+
+/** The free way on for someone without a plan: their own AI key. */
+@Composable
+private fun OwnKeyLink(enabled: Boolean, onClick: () -> Unit) {
+    Text(
+        stringResource(R.string.hosted_use_own_key),
+        fontSize = 14.sp,
+        fontWeight = FontWeight.SemiBold,
+        color = AppColors.Calorie.copy(alpha = if (enabled) 1f else 0.4f),
+        textAlign = TextAlign.Center,
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(10.dp))
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .padding(horizontal = 12.dp, vertical = 10.dp)
+            .testTag("hostedPaywall.useOwnKey")
+    )
 }
 
 @Composable

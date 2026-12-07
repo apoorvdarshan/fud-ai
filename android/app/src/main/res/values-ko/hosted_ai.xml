@@ -63,6 +63,7 @@
     <string name="hosted_switch_note">새 요금제는 다음 갱신일부터 시작됩니다. 그때까지는 현재 요금제가 유지됩니다.</string>
     <string name="hosted_disclosure">%1$s %2$s · Google Play에서 취소할 때까지 자동으로 갱신됩니다.</string>
     <string name="hosted_optional_note">선택 사항 — 내 API 키를 사용하면 Fud AI는 계속 무료입니다.</string>
+    <string name="hosted_use_own_key">내 AI 키 사용하기(무료)</string>
     <string name="hosted_terms">이용약관</string>
     <string name="hosted_privacy">개인정보 처리방침</string>
     <string name="hosted_close">닫기</string>

@@ -63,6 +63,7 @@
     <string name="hosted_switch_note">Nový plán začne při příštím obnovení. Do té doby ti zůstane aktuální plán.</string>
     <string name="hosted_disclosure">%1$s %2$s · Obnovuje se automaticky, dokud ho nezrušíš v Google Play.</string>
     <string name="hosted_optional_note">Volitelné — s vlastním API klíčem zůstává Fud AI zdarma.</string>
+    <string name="hosted_use_own_key">Použít vlastní klíč AI (zdarma)</string>
     <string name="hosted_terms">Podmínky</string>
     <string name="hosted_privacy">Soukromí</string>
     <string name="hosted_close">Zavřít</string>

@@ -63,6 +63,7 @@
     <string name="hosted_switch_note">Het nieuwe abonnement gaat in bij je volgende verlenging. Tot die tijd houd je je huidige abonnement.</string>
     <string name="hosted_disclosure">%1$s %2$s · Wordt automatisch verlengd tot je opzegt in Google Play.</string>
     <string name="hosted_optional_note">Optioneel — Fud AI blijft gratis met je eigen API-sleutel.</string>
+    <string name="hosted_use_own_key">Mijn eigen AI-sleutel gebruiken (gratis)</string>
     <string name="hosted_terms">Voorwaarden</string>
     <string name="hosted_privacy">Privacy</string>
     <string name="hosted_close">Sluiten</string>

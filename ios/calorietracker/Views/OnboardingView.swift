@@ -1607,26 +1607,29 @@ struct OnboardingView: View {
 
     /// Saves the plan and enters the app.
     private func finishOnboarding() {
-                var editedProfile = profile
-                editedProfile.customCalories = editedCalories
-                editedProfile.customProtein = editedProtein
-                editedProfile.customFat = editedFat
-                editedProfile.customCarbs = editedCarbs
-                editedProfile.autoBalanceMacro = .carbs
-                editedProfile.save()
-                SpeechSettings.setInitialProvider(matching: byokProvider)
-                // Seed only new users; keep the legacy fallback and saved choices intact.
-                if !hasCompletedOnboarding,
-                   UserDefaults.standard.object(forKey: FoodLogSortOrder.storageKey) == nil {
-                    UserDefaults.standard.set(
-                        FoodLogSortOrder.latestMealsFirst.rawValue,
-                        forKey: FoodLogSortOrder.storageKey
-                    )
-                }
-                // Fresh installs must never see the "existing user" post-update prompts.
-                PostUpdatePrompts.markAllSeenForFreshInstall()
-                if aiSubstep == .hosted { AIModeSettings.mode = .hosted }
-                hasCompletedOnboarding = true
+        var editedProfile = profile
+        editedProfile.customCalories = editedCalories
+        editedProfile.customProtein = editedProtein
+        editedProfile.customFat = editedFat
+        editedProfile.customCarbs = editedCarbs
+        editedProfile.autoBalanceMacro = .carbs
+        editedProfile.save()
+        // Hosted transcription needs a plan, so someone starting on the free scans
+        // logs by voice with the phone's own recognizer.
+        let startsOnFreeScans = aiSubstep == .hosted && !rc.hasHostedEntitlement
+        SpeechSettings.setInitialProvider(matching: startsOnFreeScans ? nil : byokProvider)
+        // Seed only new users; keep the legacy fallback and saved choices intact.
+        if !hasCompletedOnboarding,
+           UserDefaults.standard.object(forKey: FoodLogSortOrder.storageKey) == nil {
+            UserDefaults.standard.set(
+                FoodLogSortOrder.latestMealsFirst.rawValue,
+                forKey: FoodLogSortOrder.storageKey
+            )
+        }
+        // Fresh installs must never see the "existing user" post-update prompts.
+        PostUpdatePrompts.markAllSeenForFreshInstall()
+        if aiSubstep == .hosted { AIModeSettings.mode = .hosted }
+        hasCompletedOnboarding = true
     }
 
     private func editableMacroCard(label: String, value: Int, unit: String, gradientColors: [Color], field: EditableField) -> some View {

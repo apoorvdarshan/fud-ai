@@ -299,6 +299,32 @@ struct AIRequestConfigurationTests {
         #expect(defaults.string(forKey: "selectedSpeechProvider") == SpeechProvider.nativeIOS.rawValue)
     }
 
+    @Test func someoneStartingOnTheFreeScansLogsByVoiceOnThePhoneAndKeepsThatAfterTheMigration() throws {
+        let suiteName = "AIRequestConfigurationTests.freeScansSpeech.\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suiteName))
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        // No key of their own, so no remote speech provider; hosted transcription needs a plan.
+        SpeechSettings.setInitialProvider(matching: nil, defaults: defaults)
+        #expect(defaults.string(forKey: "selectedSpeechProvider") == SpeechProvider.nativeIOS.rawValue)
+        defaults.set(true, forKey: "hasCompletedOnboarding")
+        SpeechSettings.migrateMatchingPrimaryProviderIfNeeded(defaults: defaults)
+        #expect(defaults.string(forKey: "selectedSpeechProvider") == SpeechProvider.nativeIOS.rawValue)
+    }
+
+    @Test func hostedTranscriptionIsForPlansAndAnOwnSpeechProviderIsKeptWithoutOne() {
+        func hosted(isHosted: Bool = true, local: Bool = false, needsPlan: Bool, own: Bool) -> Bool {
+            SpeechService.usesHostedTranscription(
+                isHosted: isHosted, isLocalBatch: local, needsPlan: needsPlan, ownProviderUsable: own
+            )
+        }
+        #expect(hosted(needsPlan: false, own: true), "a subscriber gets hosted transcription")
+        #expect(!hosted(needsPlan: true, own: true), "on the free scans, their own speech key keeps working")
+        #expect(hosted(needsPlan: true, own: false), "with none, the request goes to hosted and the plans are offered")
+        #expect(!hosted(isHosted: false, needsPlan: false, own: true))
+        #expect(!hosted(local: true, needsPlan: false, own: true), "on-device models never leave the phone")
+    }
+
     @Test func fallbackBaseURLIsStoredSeparatelyFromPrimary() {
         let provider = AIProvider.ollama
         let defaults = UserDefaults.standard

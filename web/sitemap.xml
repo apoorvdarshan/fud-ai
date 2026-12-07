@@ -2,18 +2,18 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.fud-ai.app/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <image:image><image:loc>https://www.fud-ai.app/assets/opengraph.jpg?v=20261020</image:loc></image:image>
     <image:image><image:loc>https://www.fud-ai.app/assets/screenshots/home.webp</image:loc></image:image>
     <image:image><image:loc>https://www.fud-ai.app/assets/screenshots/live-voice.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.fud-ai.app/ai-food-scanner</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://www.fud-ai.app/free-ai-calorie-tracker</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://www.fud-ai.app/guides</loc>
@@ -269,7 +269,7 @@
   </url>
   <url>
     <loc>https://www.fud-ai.app/open-source-calorie-tracker</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://www.fud-ai.app/privacy</loc>
@@ -281,6 +281,6 @@
   </url>
   <url>
     <loc>https://www.fud-ai.app/vs-cal-ai</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
 </urlset>

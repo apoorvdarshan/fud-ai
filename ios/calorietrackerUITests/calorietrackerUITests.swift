@@ -93,10 +93,12 @@ final class calorietrackerUITests: XCTestCase {
         for character in text {
             typed.append(character)
             field.typeText(String(character))
+            // The field's accessibility value can trail the screen by several seconds
+            // on a busy CI simulator (it read "25" about 6 seconds after the key).
             let shown = XCTNSPredicateExpectation(
                 predicate: NSPredicate(format: "value == %@", typed), object: field
             )
-            guard XCTWaiter().wait(for: [shown], timeout: 5) == .completed else {
+            guard XCTWaiter().wait(for: [shown], timeout: 15) == .completed else {
                 XCTFail(
                     "Typed \"\(typed)\" but the field shows \(String(describing: field.value))",
                     file: file, line: line

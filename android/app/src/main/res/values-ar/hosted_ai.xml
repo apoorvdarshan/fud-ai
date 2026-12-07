@@ -2,7 +2,7 @@
 <!-- Hosted AI (Plus/Pro), Google Play billing, and the tip jar. -->
 <resources>
     <!-- Errors -->
-    <string name="hosted_error_subscription_required">اشترك في Plus أو Pro لاستخدام الذكاء الاصطناعي المستضاف، أو انتقل إلى BYOK من الإعدادات ← الوصول إلى الذكاء الاصطناعي.</string>
+    <string name="hosted_error_subscription_required">انتهت عمليات المسح المجانية. اشترك في Plus أو انتقل إلى مفتاحك الخاص من الإعدادات ← الوصول إلى الذكاء الاصطناعي.</string>
     <string name="hosted_error_quota_exceeded">نفدت إجراءات الذكاء الاصطناعي المستضاف لهذا اليوم. اشترِ أرصدة أو قم بالترقية أو انتقل إلى BYOK.</string>
     <string name="hosted_error_rate_limited">الذكاء الاصطناعي المستضاف مشغول. يرجى الانتظار قليلًا ثم المحاولة مرة أخرى.</string>
     <string name="hosted_error_unavailable">الذكاء الاصطناعي المستضاف غير متاح مؤقتًا. يرجى المحاولة مرة أخرى بعد قليل.</string>
@@ -23,6 +23,7 @@
     <string name="hosted_plan_none">لا توجد</string>
     <string name="hosted_plan_plus">Plus</string>
     <string name="hosted_plan_pro">Pro</string>
+    <string name="hosted_free_scans_left_label">عمليات المسح المجانية المتبقية</string>
     <string name="hosted_today_label">اليوم (UTC)</string>
     <string name="hosted_today_value">%1$d / %2$d</string>
     <string name="hosted_credits_label">الأرصدة</string>
@@ -39,6 +40,7 @@
     <!-- Paywall -->
     <string name="hosted_paywall_title">الذكاء الاصطناعي المستضاف</string>
     <string name="hosted_paywall_subtitle">يشغّل Fud AI النماذج نيابةً عنك. بلا مفاتيح API ولا إعداد.</string>
+    <string name="hosted_free_scans_left_format">عمليات المسح المجانية المتبقية: %1$d</string>
     <string name="hosted_period_monthly">شهري</string>
     <string name="hosted_period_yearly">سنوي</string>
     <string name="hosted_save_percent">وفّر %d%%</string>
@@ -95,13 +97,12 @@
     <string name="hosted_upsell_keep">الإبقاء على BYOK (مجاني)</string>
 
     <!-- Onboarding: Hosted path -->
-    <string name="onboarding_ai_hosted_subtitle">اشترك في Plus أو Pro للحصول على الذكاء الاصطناعي المستضاف — لا حاجة لمفتاح API. يمكنك الانتقال إلى BYOK في أي وقت من الإعدادات.</string>
+    <string name="onboarding_ai_hosted_subtitle">يشغّل Fud AI الذكاء الاصطناعي عنك دون إعداد مفتاح API. يمكنك الانتقال إلى مفتاحك الخاص في أي وقت من الإعدادات.</string>
     <string name="onboarding_ai_hosted_active">الخطة النشطة: %s</string>
-    <string name="onboarding_ai_hosted_inactive">اشترك في Plus أو Pro لاستخدام الذكاء الاصطناعي المستضاف دون إحضار مفتاحك الخاص.</string>
+    <string name="onboarding_ai_hosted_inactive">تحصل على 3 عمليات مسح مجانية لتجربة Fud AI. بعدها اختر Plus أو انتقل إلى مفتاحك الخاص من الإعدادات. لا شيء في التطبيق مقفل.</string>
     <string name="onboarding_ai_hosted_use_byok">استخدام BYOK بدلًا من ذلك</string>
     <string name="onboarding_ai_hosted_notice_analysis_body">تتم معالجة صور الطعام ونصوص التسجيلات الصوتية والوجبات المكتوبة عبر خدمة Fud AI المستضافة.</string>
     <string name="onboarding_ai_hosted_notice_local_body">يبقى سجل طعامك وسجل وزنك وسجل نسبة الدهون في جسمك على هذا الجهاز.</string>
-    <string name="onboarding_ai_hosted_cta_subscribe">اشترك للمتابعة</string>
 
     <!-- Tip jar (Google Play) -->
     <string name="tip_jar_title">اترك إكرامية</string>

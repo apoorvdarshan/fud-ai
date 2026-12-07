@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The one-time Plus introduction for existing users, and the note about yearly. -->
+<resources>
+    <string name="plus_intro_title">बिना key के Fud AI आज़माएँ</string>
+    <string name="plus_intro_body">Fud AI आपके लिए AI चला सकता है। 3 मुफ़्त स्कैन आज़माएँ, फिर पसंद आए तो Plus चुनें। आपकी अपनी key पहले की तरह मुफ़्त काम करती रहेगी।</string>
+    <string name="plus_intro_try_free">3 मुफ़्त स्कैन आज़माएँ</string>
+    <string name="plus_intro_see_plans">Plus प्लान देखें</string>
+    <string name="renewal_offer_title">आपका Plus प्लान खत्म हो रहा है</string>
+    <string name="renewal_offer_body">आपके मासिक प्लान का रिन्यूअल बंद है। अगर आप Plus रखना चाहते हैं, तो वार्षिक प्लान प्रति माह सस्ता पड़ता है।</string>
+    <string name="renewal_offer_see_yearly">वार्षिक देखें</string>
+</resources>

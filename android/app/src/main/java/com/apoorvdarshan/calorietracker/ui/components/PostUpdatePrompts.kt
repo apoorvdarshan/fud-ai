@@ -52,6 +52,23 @@ import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlin.math.abs
+
+/** When the one-time prompts are due. Pure, so the order can be tested (iOS `PostUpdatePrompts`). */
+object PostUpdatePromptRules {
+    /** The Plus introduction comes after the Bluetooth scale one: one pop-up per launch. */
+    fun shouldIntroducePlus(seen: Boolean, bluetoothScaleIntroSeen: Boolean, shortcutIntroStep: Int): Boolean =
+        !seen && bluetoothScaleIntroSeen && shortcutIntroStep >= 2
+
+    /**
+     * Someone who turned off a monthly plan's renewal is told about yearly once per plan
+     * period: [shownForMillis] is the expiry the note was last shown for.
+     */
+    fun shouldOfferYearly(endingExpiryMillis: Long?, shownForMillis: Long?): Boolean {
+        if (endingExpiryMillis == null) return false
+        return shownForMillis == null || abs(endingExpiryMillis - shownForMillis) > 1_000
+    }
+}
 
 /**
  * One-time prompts for *existing* users the first time they open the app after
@@ -59,7 +76,10 @@ import kotlinx.coroutines.launch
  * developer) or, after it, the optional Hosted Plus/Pro upsell (only once plans are
  * actually purchasable), then Meet the developer, then a Product Hunt vote sheet during
  * the launch day, then arms the launch reminder. On a launch without the upsell, the
- * Bluetooth scale introduction comes first (once), and the rest wait for the next launch.
+ * Bluetooth scale introduction comes first (once), then on a later launch the Plus
+ * introduction (once), then the note about yearly for someone whose monthly plan is
+ * running out (once per plan period); each is the only pop-up of its launch, and the rest
+ * wait for the next one.
  * Fresh installs never qualify — onboarding marks prompts as seen
  * (see PreferencesStore.setOnboardingCompleted).
  */
@@ -77,6 +97,12 @@ fun PostUpdatePromptsHost(container: AppContainer, enabled: Boolean, onOpenBluet
     var showWhatsNew by remember { mutableStateOf(false) }
     var whatsNewAccess by remember { mutableStateOf<WhatsNewAccess?>(null) }
     var showBluetoothScaleIntro by remember { mutableStateOf(false) }
+    var showPlusIntro by remember { mutableStateOf(false) }
+    var plusIntroAccess by remember { mutableStateOf<WhatsNewAccess?>(null) }
+    var showYearlyOffer by remember { mutableStateOf(false) }
+
+    /** Nothing new is put over a voice conversation or an open paywall. */
+    fun canInterrupt() = !container.voiceAssistant.isActive && container.hostedUi.prompt.value == null
 
     suspend fun armProductHuntReminder(): Boolean =
         container.notifications.scheduleProductHuntLaunchReminderIfNeeded(prefs)
@@ -151,6 +177,26 @@ fun PostUpdatePromptsHost(container: AppContainer, enabled: Boolean, onOpenBluet
         }
     }
 
+    /** The Plus introduction ends on the same developer page, which covers Meet the developer. */
+    suspend fun finishPlusIntro(reachedEnd: Boolean) {
+        prefs.setHasSeenPlusIntro(true)
+        if (reachedEnd) prefs.setHasSeenMeetDeveloperPrompt(true)
+    }
+
+    /**
+     * The expiry of a monthly plan whose renewal is off, while its owner has not been told
+     * about yearly for this plan period. A failed RevenueCat refresh says nothing about the
+     * plan, so nothing is shown then.
+     */
+    suspend fun endingPlanToMention(): Long? {
+        val billing = container.billing
+        if (!billing.isAvailable || !billing.refreshCustomerInfo()) return null
+        val ending = billing.entitlement.value.endingMonthlyPlanExpiry?.time
+        return ending?.takeIf {
+            PostUpdatePromptRules.shouldOfferYearly(it, prefs.renewalOfferShownForExpiry.first())
+        }
+    }
+
     LaunchedEffect(enabled) {
         if (!enabled) return@LaunchedEffect
         // Let the first frame settle before interrupting.
@@ -176,10 +222,30 @@ fun PostUpdatePromptsHost(container: AppContainer, enabled: Boolean, onOpenBluet
             showHostedUpsell = true
             return@LaunchedEffect
         }
-        if (!prefs.hasSeenBluetoothScaleIntro.first()) {
+        val bluetoothScaleIntroSeen = prefs.hasSeenBluetoothScaleIntro.first()
+        if (!bluetoothScaleIntroSeen) {
             // One introduction a launch: the prompts after it wait for the next one. So does
             // this one while a voice conversation is going on.
             if (!container.voiceAssistant.isActive) showBluetoothScaleIntro = true
+            return@LaunchedEffect
+        }
+        if (PostUpdatePromptRules.shouldIntroducePlus(
+                seen = prefs.hasSeenPlusIntro.first(),
+                bluetoothScaleIntroSeen = bluetoothScaleIntroSeen,
+                shortcutIntroStep = pendingStep
+            )
+        ) {
+            plusIntroAccess = loadWhatsNewAccess(container)
+            // Alone on its launch too; when it cannot be shown now it waits for the next one.
+            if (canInterrupt()) showPlusIntro = true
+            return@LaunchedEffect
+        }
+        val endingPlanExpiry = endingPlanToMention()
+        if (endingPlanExpiry != null) {
+            if (canInterrupt()) {
+                prefs.setRenewalOfferShownForExpiry(endingPlanExpiry)
+                showYearlyOffer = true
+            }
             return@LaunchedEffect
         }
         continueToMeetDeveloper(delayMillis = 0)
@@ -238,6 +304,38 @@ fun PostUpdatePromptsHost(container: AppContainer, enabled: Boolean, onOpenBluet
                 showBluetoothScaleIntro = false
                 scope.launch { prefs.setHasSeenBluetoothScaleIntro(true) }
             }
+        )
+    }
+
+    if (showPlusIntro) {
+        // Only its own buttons count as having seen it, so a killed app shows it again.
+        WhatsNewDialog(
+            container = container,
+            access = plusIntroAccess,
+            edition = WhatsNewEdition.PLUS,
+            onClose = {
+                showPlusIntro = false
+                scope.launch { finishPlusIntro(reachedEnd = true) }
+            },
+            onAddKey = {},
+            onTryFree = {
+                showPlusIntro = false
+                scope.launch {
+                    // Their own key stays saved; this only says who runs the AI.
+                    prefs.setAiAccessMode(AiAccessMode.HOSTED)
+                    finishPlusIntro(reachedEnd = false)
+                }
+            }
+        )
+    }
+
+    if (showYearlyOffer) {
+        YearlyOfferDialog(
+            onSeeYearly = {
+                showYearlyOffer = false
+                container.hostedUi.show(HostedPrompt.YearlyPlans)
+            },
+            onNotNow = { showYearlyOffer = false }
         )
     }
 
@@ -305,6 +403,29 @@ private fun HostedUpsellDialog(onSeePlans: () -> Unit, onKeepByok: () -> Unit) {
             onPrimary = onSeePlans,
             dismissText = stringResource(R.string.hosted_upsell_keep),
             onDismiss = onKeepByok
+        )
+    }
+}
+
+/** For someone who turned off a monthly plan's renewal: yearly costs less per month. */
+@Composable
+private fun YearlyOfferDialog(onSeeYearly: () -> Unit, onNotNow: () -> Unit) {
+    FudGlassDialog(onDismissRequest = onNotNow) {
+        Text(
+            text = stringResource(R.string.renewal_offer_title),
+            style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.Bold
+        )
+        Text(
+            text = stringResource(R.string.renewal_offer_body),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f)
+        )
+        FudGlassDialogActions(
+            primaryText = stringResource(R.string.renewal_offer_see_yearly),
+            onPrimary = onSeeYearly,
+            dismissText = stringResource(R.string.post_update_product_hunt_not_now),
+            onDismiss = onNotNow
         )
     }
 }

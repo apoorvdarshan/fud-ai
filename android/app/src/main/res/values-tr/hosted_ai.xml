@@ -2,7 +2,7 @@
 <!-- Hosted AI (Plus/Pro), Google Play billing, and the tip jar. -->
 <resources>
     <!-- Errors -->
-    <string name="hosted_error_subscription_required">Barındırılan yapay zekâyı kullanmak için Plus veya Pro\'ya abone olun ya da Ayarlar → Yapay Zekâ Erişimi\'nden BYOK\'a geçin.</string>
+    <string name="hosted_error_subscription_required">Ücretsiz taramaların bitti. Plus’a abone ol veya Ayarlar → AI Erişimi’nden kendi anahtarına geç.</string>
     <string name="hosted_error_quota_exceeded">Bugünlük barındırılan yapay zekâ işlemleriniz bitti. Kredi satın alın, yükseltin veya BYOK\'a geçin.</string>
     <string name="hosted_error_rate_limited">Barındırılan yapay zekâ meşgul. Lütfen biraz bekleyip tekrar deneyin.</string>
     <string name="hosted_error_unavailable">Barındırılan Yapay Zekâ geçici olarak kullanılamıyor. Lütfen birazdan tekrar deneyin.</string>
@@ -23,6 +23,7 @@
     <string name="hosted_plan_none">Yok</string>
     <string name="hosted_plan_plus">Plus</string>
     <string name="hosted_plan_pro">Pro</string>
+    <string name="hosted_free_scans_left_label">Kalan ücretsiz taramalar</string>
     <string name="hosted_today_label">Bugün (UTC)</string>
     <string name="hosted_today_value">%1$d / %2$d</string>
     <string name="hosted_credits_label">Krediler</string>
@@ -39,6 +40,7 @@
     <!-- Paywall -->
     <string name="hosted_paywall_title">Barındırılan Yapay Zeka</string>
     <string name="hosted_paywall_subtitle">Modelleri Fud AI çalıştırır. API anahtarı gerekmez, kurulum yok.</string>
+    <string name="hosted_free_scans_left_format">Kalan ücretsiz taramalar: %1$d</string>
     <string name="hosted_period_monthly">Aylık</string>
     <string name="hosted_period_yearly">Yıllık</string>
     <string name="hosted_save_percent">%%%d tasarruf edin</string>
@@ -95,13 +97,12 @@
     <string name="hosted_upsell_keep">BYOK ile devam et (ücretsiz)</string>
 
     <!-- Onboarding: Hosted path -->
-    <string name="onboarding_ai_hosted_subtitle">Barındırılan yapay zekâ için Plus veya Pro\'ya abone olun — API anahtarı gerekmez. Ayarlar\'dan istediğiniz zaman kendi anahtarınızı (BYOK) kullanmaya geçebilirsiniz.</string>
+    <string name="onboarding_ai_hosted_subtitle">Fud AI yapay zekâyı senin için çalıştırır, API anahtarı kurmana gerek yok. İstediğin zaman Ayarlar’dan kendi anahtarına geçebilirsin.</string>
     <string name="onboarding_ai_hosted_active">Etkin plan: %s</string>
-    <string name="onboarding_ai_hosted_inactive">Kendi anahtarınızı eklemeden barındırılan yapay zekâyı kullanmak için Plus veya Pro\'ya abone olun.</string>
+    <string name="onboarding_ai_hosted_inactive">Fud AI’yi denemen için 3 ücretsiz AI taraması veriyoruz. Sonrasında Plus’ı seç veya Ayarlar’dan kendi anahtarına geç. Uygulamada hiçbir şey kilitli değil.</string>
     <string name="onboarding_ai_hosted_use_byok">Bunun yerine Kendi Anahtarını Kullan</string>
     <string name="onboarding_ai_hosted_notice_analysis_body">Yemek fotoğrafları, ses dökümleri ve yazılan öğünler Fud AI\'ın barındırılan hizmeti üzerinden işlenir.</string>
     <string name="onboarding_ai_hosted_notice_local_body">Yiyecek kaydınız, kilo geçmişiniz ve vücut yağı geçmişiniz bu cihazda kalır.</string>
-    <string name="onboarding_ai_hosted_cta_subscribe">Devam Etmek İçin Abone Olun</string>
 
     <!-- Tip jar (Google Play) -->
     <string name="tip_jar_title">Bahşiş Bırak</string>

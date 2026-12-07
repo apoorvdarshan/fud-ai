@@ -352,10 +352,10 @@
     <string name="onboarding_ai_byok_subtitle">Voeg je eigen AI-providersleutel toe — Gemini, OpenAI, Groq en meer worden ondersteund.</string>
     <string name="onboarding_ai_byok_card_title">Breng je eigen sleutel</string>
     <string name="onboarding_ai_byok_card_subtitle">Voor altijd gratis — onbeperkt op jouw sleutel. Gemini, OpenAI, Groq &amp; meer.</string>
-    <string name="onboarding_ai_byok_badge">Aanbevolen</string>
-    <string name="onboarding_ai_hosted_card_title">Gehoste AI</string>
-    <string name="onboarding_ai_hosted_card_subtitle">Plus (30/dag) of Pro (60/dag) — abonneer in de app, optionele creditpakketten.</string>
-    <string name="onboarding_ai_hosted_badge">Handig</string>
+    <string name="onboarding_ai_byok_badge">Gratis</string>
+    <string name="onboarding_ai_hosted_card_title">Gratis beginnen</string>
+    <string name="onboarding_ai_hosted_card_subtitle">3 gratis AI-scans zonder iets in te stellen. Daarna voert Plus de AI voor je uit.</string>
+    <string name="onboarding_ai_hosted_badge">Aanbevolen</string>
     <string name="onboarding_provider_title">Stel je AI in</string>
     <string name="onboarding_provider_subtitle">Voeg je eigen AI-providersleutel toe — de app blijft gratis.</string>
     <string name="onboarding_provider_recommended_title">Aanbevolen: Google Gemini</string>

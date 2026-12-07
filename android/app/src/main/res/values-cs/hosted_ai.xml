@@ -2,7 +2,7 @@
 <!-- Hosted AI (Plus/Pro), Google Play billing, and the tip jar. -->
 <resources>
     <!-- Errors -->
-    <string name="hosted_error_subscription_required">Pro používání hostované AI si předplať Plus nebo Pro, nebo přepni na BYOK v Nastavení → Přístup k AI.</string>
+    <string name="hosted_error_subscription_required">Bezplatné skeny jsou vyčerpány. Předplaťte si Plus, nebo v Nastavení → Přístup k AI přepněte na vlastní klíč.</string>
     <string name="hosted_error_quota_exceeded">Na dnešek ti došly akce hostované AI. Kup si kredity, přejdi na vyšší plán nebo přepni na BYOK.</string>
     <string name="hosted_error_rate_limited">Hostovaná AI je vytížená. Chvíli počkej a zkus to znovu.</string>
     <string name="hosted_error_unavailable">Hostovaná AI je dočasně nedostupná. Zkus to prosím za chvíli.</string>
@@ -23,6 +23,7 @@
     <string name="hosted_plan_none">Žádný</string>
     <string name="hosted_plan_plus">Plus</string>
     <string name="hosted_plan_pro">Pro</string>
+    <string name="hosted_free_scans_left_label">Zbývající bezplatné skeny</string>
     <string name="hosted_today_label">Dnes (UTC)</string>
     <string name="hosted_today_value">%1$d / %2$d</string>
     <string name="hosted_credits_label">Kredity</string>
@@ -39,6 +40,7 @@
     <!-- Paywall -->
     <string name="hosted_paywall_title">Hostovaná AI</string>
     <string name="hosted_paywall_subtitle">Modely provozuje Fud AI. Žádné API klíče, žádné nastavování.</string>
+    <string name="hosted_free_scans_left_format">Zbývající bezplatné skeny: %1$d</string>
     <string name="hosted_period_monthly">Měsíčně</string>
     <string name="hosted_period_yearly">Ročně</string>
     <string name="hosted_save_percent">Ušetři %d%%</string>
@@ -95,13 +97,12 @@
     <string name="hosted_upsell_keep">Zůstat u BYOK (zdarma)</string>
 
     <!-- Onboarding: Hosted path -->
-    <string name="onboarding_ai_hosted_subtitle">Předplať si Plus nebo Pro a používej hostovanou AI — bez API klíče. Na BYOK můžeš kdykoli přepnout v Nastavení.</string>
+    <string name="onboarding_ai_hosted_subtitle">Fud AI spouští AI za vás, bez nastavování klíče API. Na vlastní klíč můžete kdykoli přepnout v Nastavení.</string>
     <string name="onboarding_ai_hosted_active">Aktivní plán: %s</string>
-    <string name="onboarding_ai_hosted_inactive">Předplať si Plus nebo Pro a používej hostovanou AI bez vlastního klíče.</string>
+    <string name="onboarding_ai_hosted_inactive">Na vyzkoušení Fud AI máte 3 bezplatné AI skeny. Potom si vyberte Plus, nebo v Nastavení přepněte na vlastní klíč. Nic v aplikaci není zamčené.</string>
     <string name="onboarding_ai_hosted_use_byok">Použít raději BYOK</string>
     <string name="onboarding_ai_hosted_notice_analysis_body">Fotky jídla, přepisy hlasu a napsaná jídla se zpracovávají přes hostovanou službu Fud AI.</string>
     <string name="onboarding_ai_hosted_notice_local_body">Tvůj deník jídel, historie váhy a historie tělesného tuku zůstávají v tomto zařízení.</string>
-    <string name="onboarding_ai_hosted_cta_subscribe">Předplatit a pokračovat</string>
 
     <!-- Tip jar (Google Play) -->
     <string name="tip_jar_title">Nechat spropitné</string>

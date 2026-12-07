@@ -2,7 +2,7 @@
 <!-- Hosted AI (Plus/Pro), Google Play billing, and the tip jar. -->
 <resources>
     <!-- Errors -->
-    <string name="hosted_error_subscription_required">Abonneer je op Plus of Pro om Gehoste AI te gebruiken, of schakel over naar BYOK in Instellingen → AI-toegang.</string>
+    <string name="hosted_error_subscription_required">Je gratis scans zijn op. Abonneer je op Plus of schakel over naar je eigen sleutel in Instellingen → AI-toegang.</string>
     <string name="hosted_error_quota_exceeded">Je gehoste AI-acties voor vandaag zijn op. Koop credits, upgrade of schakel over naar BYOK.</string>
     <string name="hosted_error_rate_limited">Gehoste AI is druk. Wacht even en probeer het opnieuw.</string>
     <string name="hosted_error_unavailable">Gehoste AI is tijdelijk niet beschikbaar. Probeer het zo opnieuw.</string>
@@ -23,6 +23,7 @@
     <string name="hosted_plan_none">Geen</string>
     <string name="hosted_plan_plus">Plus</string>
     <string name="hosted_plan_pro">Pro</string>
+    <string name="hosted_free_scans_left_label">Resterende gratis scans</string>
     <string name="hosted_today_label">Vandaag (UTC)</string>
     <string name="hosted_today_value">%1$d / %2$d</string>
     <string name="hosted_credits_label">Credits</string>
@@ -39,6 +40,7 @@
     <!-- Paywall -->
     <string name="hosted_paywall_title">Gehoste AI</string>
     <string name="hosted_paywall_subtitle">Fud AI draait de modellen. Geen API-sleutels, geen configuratie.</string>
+    <string name="hosted_free_scans_left_format">Resterende gratis scans: %1$d</string>
     <string name="hosted_period_monthly">Maandelijks</string>
     <string name="hosted_period_yearly">Jaarlijks</string>
     <string name="hosted_save_percent">Bespaar %d%%</string>
@@ -95,13 +97,12 @@
     <string name="hosted_upsell_keep">BYOK houden (gratis)</string>
 
     <!-- Onboarding: Hosted path -->
-    <string name="onboarding_ai_hosted_subtitle">Abonneer je op Plus of Pro voor gehoste AI — geen API-sleutel nodig. Je kunt altijd overschakelen naar BYOK in Instellingen.</string>
+    <string name="onboarding_ai_hosted_subtitle">Fud AI voert de AI voor je uit, zonder dat je een API-sleutel hoeft in te stellen. Je kunt in Instellingen altijd overschakelen naar je eigen sleutel.</string>
     <string name="onboarding_ai_hosted_active">Actief abonnement: %s</string>
-    <string name="onboarding_ai_hosted_inactive">Abonneer je op Plus of Pro om gehoste AI te gebruiken zonder je eigen sleutel.</string>
+    <string name="onboarding_ai_hosted_inactive">Je krijgt 3 gratis AI-scans om Fud AI te proberen. Kies daarna Plus of schakel in Instellingen over naar je eigen sleutel. Niets in de app is vergrendeld.</string>
     <string name="onboarding_ai_hosted_use_byok">Liever BYOK gebruiken</string>
     <string name="onboarding_ai_hosted_notice_analysis_body">Voedselfoto’s, spraaktranscripties en getypte maaltijden worden verwerkt via de gehoste dienst van Fud AI.</string>
     <string name="onboarding_ai_hosted_notice_local_body">Je voedingslogboek, gewichtsgeschiedenis en vetpercentagegeschiedenis blijven op dit apparaat.</string>
-    <string name="onboarding_ai_hosted_cta_subscribe">Abonneren om door te gaan</string>
 
     <!-- Tip jar (Google Play) -->
     <string name="tip_jar_title">Geef een fooi</string>

@@ -352,10 +352,10 @@
     <string name="onboarding_ai_byok_subtitle">Füge deinen eigenen KI-Anbieter-Schlüssel hinzu — Gemini, OpenAI, Groq und mehr werden unterstützt.</string>
     <string name="onboarding_ai_byok_card_title">Eigenen Schlüssel mitbringen</string>
     <string name="onboarding_ai_byok_card_subtitle">Für immer kostenlos — unbegrenzt mit deinem Schlüssel. Gemini, OpenAI, Groq &amp; mehr.</string>
-    <string name="onboarding_ai_byok_badge">Empfohlen</string>
-    <string name="onboarding_ai_hosted_card_title">Gehostete KI</string>
-    <string name="onboarding_ai_hosted_card_subtitle">Plus (30/Tag) oder Pro (60/Tag) — Abo direkt in der App, optionale Credit-Pakete.</string>
-    <string name="onboarding_ai_hosted_badge">Bequem</string>
+    <string name="onboarding_ai_byok_badge">Kostenlos</string>
+    <string name="onboarding_ai_hosted_card_title">Kostenlos starten</string>
+    <string name="onboarding_ai_hosted_card_subtitle">3 kostenlose KI-Scans ohne Einrichtung. Danach führt Plus die KI für dich aus.</string>
+    <string name="onboarding_ai_hosted_badge">Empfohlen</string>
     <string name="onboarding_provider_title">Richte deine KI ein</string>
     <string name="onboarding_provider_subtitle">Füge deinen eigenen KI-Anbieter-Schlüssel hinzu — die App bleibt kostenlos.</string>
     <string name="onboarding_provider_recommended_title">Empfohlen: Google Gemini</string>

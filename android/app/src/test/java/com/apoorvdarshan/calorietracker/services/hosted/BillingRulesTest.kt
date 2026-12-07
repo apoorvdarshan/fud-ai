@@ -3,7 +3,9 @@ package com.apoorvdarshan.calorietracker.services.hosted
 import com.apoorvdarshan.calorietracker.ui.hosted.yearlySavingsPercent
 import com.revenuecat.purchases.models.Period
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class BillingRulesTest {
@@ -17,6 +19,27 @@ class BillingRulesTest {
         assertEquals(PlanChange.SWITCH, planChange(plusMonthly, HostedPlan.PLUS, BillingPeriod.YEARLY))
         val proYearly = HostedEntitlement(HostedPlan.PRO, "pro", "yearly", isPlayStore = true, loaded = true)
         assertEquals(PlanChange.SWITCH, planChange(proYearly, HostedPlan.PLUS, BillingPeriod.YEARLY))
+    }
+
+    @Test
+    fun proIsOfferedOnlyToSomeoneWhoHasIt() {
+        for (active in HostedPlan.entries) assertTrue(isPlanOffered(HostedPlan.PLUS, active))
+        assertFalse(isPlanOffered(HostedPlan.PRO, HostedPlan.NONE))
+        assertFalse(isPlanOffered(HostedPlan.PRO, HostedPlan.PLUS))
+        assertTrue(isPlanOffered(HostedPlan.PRO, HostedPlan.PRO))
+    }
+
+    @Test
+    fun onlyAPaidMonthlyPlanThatWillNotRenewIsEnding() {
+        assertTrue(isEndingMonthlyPlan(BillingPeriod.MONTHLY, willRenew = false, isTrial = false))
+        assertFalse(isEndingMonthlyPlan(BillingPeriod.MONTHLY, willRenew = true, isTrial = false))
+        assertFalse(isEndingMonthlyPlan(BillingPeriod.YEARLY, willRenew = false, isTrial = false))
+        assertFalse(isEndingMonthlyPlan(BillingPeriod.MONTHLY, willRenew = false, isTrial = true))
+        // A plan whose period is unknown (a promotional grant) is never called monthly.
+        assertFalse(isEndingMonthlyPlan(null, willRenew = false, isTrial = false))
+        // Nothing is ending until RevenueCat says so.
+        assertNull(HostedEntitlement(loaded = true).endingMonthlyPlanExpiry)
+        assertNull(plusMonthly.endingMonthlyPlanExpiry)
     }
 
     @Test

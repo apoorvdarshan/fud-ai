@@ -2,7 +2,7 @@
 <!-- Hosted AI (Plus/Pro), Google Play billing, and the tip jar. -->
 <resources>
     <!-- Errors -->
-    <string name="hosted_error_subscription_required">Оформи Plus или Pro, чтобы пользоваться Хостингом ИИ, или переключись на BYOK в разделе Настройки → Доступ к ИИ.</string>
+    <string name="hosted_error_subscription_required">Бесплатные сканирования закончились. Оформите Plus или переключитесь на свой ключ в Настройки → Доступ к ИИ.</string>
     <string name="hosted_error_quota_exceeded">Действия Хостинга ИИ на сегодня закончились. Купи кредиты, повысь тариф или переключись на BYOK.</string>
     <string name="hosted_error_rate_limited">Хостинг ИИ перегружен. Подожди немного и попробуй снова.</string>
     <string name="hosted_error_unavailable">Хостинг ИИ временно недоступен. Попробуй ещё раз чуть позже.</string>
@@ -23,6 +23,7 @@
     <string name="hosted_plan_none">Нет</string>
     <string name="hosted_plan_plus">Plus</string>
     <string name="hosted_plan_pro">Pro</string>
+    <string name="hosted_free_scans_left_label">Осталось бесплатных сканирований</string>
     <string name="hosted_today_label">Сегодня (UTC)</string>
     <string name="hosted_today_value">%1$d / %2$d</string>
     <string name="hosted_credits_label">Кредиты</string>
@@ -39,6 +40,7 @@
     <!-- Paywall -->
     <string name="hosted_paywall_title">Хостинг ИИ</string>
     <string name="hosted_paywall_subtitle">Модели запускает Fud AI. Без ключей API и без настройки.</string>
+    <string name="hosted_free_scans_left_format">Осталось бесплатных сканирований: %1$d</string>
     <string name="hosted_period_monthly">Ежемесячно</string>
     <string name="hosted_period_yearly">Ежегодно</string>
     <string name="hosted_save_percent">Экономия %d%%</string>
@@ -95,13 +97,12 @@
     <string name="hosted_upsell_keep">Оставить BYOK (бесплатно)</string>
 
     <!-- Onboarding: Hosted path -->
-    <string name="onboarding_ai_hosted_subtitle">Оформи Plus или Pro для Хостинга ИИ — ключ API не нужен. Переключиться на BYOK можно в любой момент в Настройках.</string>
+    <string name="onboarding_ai_hosted_subtitle">Fud AI запускает ИИ за вас, настраивать ключ API не нужно. В любой момент можно переключиться на свой ключ в Настройках.</string>
     <string name="onboarding_ai_hosted_active">Активный тариф: %s</string>
-    <string name="onboarding_ai_hosted_inactive">Оформи Plus или Pro, чтобы пользоваться Хостингом ИИ без собственного ключа.</string>
+    <string name="onboarding_ai_hosted_inactive">У вас есть 3 бесплатных ИИ-сканирования, чтобы попробовать Fud AI. Затем выберите Plus или переключитесь на свой ключ в Настройках. В приложении ничего не заблокировано.</string>
     <string name="onboarding_ai_hosted_use_byok">Использовать BYOK</string>
     <string name="onboarding_ai_hosted_notice_analysis_body">Фото еды, расшифровки голоса и введённые блюда обрабатываются через хостинг-сервис Fud AI.</string>
     <string name="onboarding_ai_hosted_notice_local_body">Дневник питания, история веса и история процента жира остаются на этом устройстве.</string>
-    <string name="onboarding_ai_hosted_cta_subscribe">Оформить подписку и продолжить</string>
 
     <!-- Tip jar (Google Play) -->
     <string name="tip_jar_title">Оставить чаевые</string>

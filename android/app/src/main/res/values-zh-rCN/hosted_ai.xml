@@ -2,7 +2,7 @@
 <!-- Hosted AI (Plus/Pro), Google Play billing, and the tip jar. -->
 <resources>
     <!-- Errors -->
-    <string name="hosted_error_subscription_required">订阅 Plus 或 Pro 即可使用托管 AI，也可以在“设置 → AI 接入”中切换到 BYOK。</string>
+    <string name="hosted_error_subscription_required">免费扫描次数已用完。请订阅 Plus，或在“设置 → AI 访问”中切换为自己的密钥。</string>
     <string name="hosted_error_quota_exceeded">今天的托管 AI 次数已用完。可以购买点数、升级方案，或切换到 BYOK。</string>
     <string name="hosted_error_rate_limited">托管 AI 正忙，请稍候再试。</string>
     <string name="hosted_error_unavailable">托管 AI 暂时不可用，请稍后再试。</string>
@@ -23,6 +23,7 @@
     <string name="hosted_plan_none">无</string>
     <string name="hosted_plan_plus">Plus</string>
     <string name="hosted_plan_pro">Pro</string>
+    <string name="hosted_free_scans_left_label">剩余免费扫描</string>
     <string name="hosted_today_label">今日（UTC）</string>
     <string name="hosted_today_value">%1$d / %2$d</string>
     <string name="hosted_credits_label">点数</string>
@@ -39,6 +40,7 @@
     <!-- Paywall -->
     <string name="hosted_paywall_title">托管 AI</string>
     <string name="hosted_paywall_subtitle">由 Fud AI 运行模型。无需 API 密钥，无需设置。</string>
+    <string name="hosted_free_scans_left_format">剩余免费扫描：%1$d</string>
     <string name="hosted_period_monthly">按月</string>
     <string name="hosted_period_yearly">按年</string>
     <string name="hosted_save_percent">节省 %d%%</string>
@@ -95,13 +97,12 @@
     <string name="hosted_upsell_keep">继续使用 BYOK（免费）</string>
 
     <!-- Onboarding: Hosted path -->
-    <string name="onboarding_ai_hosted_subtitle">订阅 Plus 或 Pro 即可使用托管 AI — 无需 API 密钥。可随时在设置中切换到 BYOK。</string>
+    <string name="onboarding_ai_hosted_subtitle">Fud AI 为你运行 AI，无需设置 API 密钥。你可以随时在设置中切换为自己的密钥。</string>
     <string name="onboarding_ai_hosted_active">当前方案：%s</string>
-    <string name="onboarding_ai_hosted_inactive">订阅 Plus 或 Pro，无需自带密钥即可使用托管 AI。</string>
+    <string name="onboarding_ai_hosted_inactive">你有 3 次免费 AI 扫描来试用 Fud AI。之后可选择 Plus，或在设置中切换为自己的密钥。应用内没有任何功能被锁定。</string>
     <string name="onboarding_ai_hosted_use_byok">改用 BYOK</string>
     <string name="onboarding_ai_hosted_notice_analysis_body">食物照片、语音转录和输入的餐食会通过 Fud AI 的托管服务处理。</string>
     <string name="onboarding_ai_hosted_notice_local_body">你的饮食记录、体重历史和体脂历史都保留在本设备上。</string>
-    <string name="onboarding_ai_hosted_cta_subscribe">订阅以继续</string>
 
     <!-- Tip jar (Google Play) -->
     <string name="tip_jar_title">留个小费</string>

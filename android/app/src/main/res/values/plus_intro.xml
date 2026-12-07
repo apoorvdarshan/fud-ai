@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The one-time Plus introduction for existing users, and the note about yearly. -->
+<resources>
+    <string name="plus_intro_title">Try Fud AI Without a Key</string>
+    <string name="plus_intro_body">Fud AI can run the AI for you. Try 3 free scans, then choose Plus if you like it. Your own key keeps working, free, as before.</string>
+    <string name="plus_intro_try_free">Try 3 Free Scans</string>
+    <string name="plus_intro_see_plans">See Plus Plans</string>
+    <string name="renewal_offer_title">Your Plus plan is ending</string>
+    <string name="renewal_offer_body">Renewal is off for your monthly plan. Yearly costs less per month if you want to keep Plus.</string>
+    <string name="renewal_offer_see_yearly">See Yearly</string>
+</resources>

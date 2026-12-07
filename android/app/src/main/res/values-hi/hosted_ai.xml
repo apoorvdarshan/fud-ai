@@ -2,7 +2,7 @@
 <!-- Hosted AI (Plus/Pro), Google Play billing, and the tip jar. -->
 <resources>
     <!-- Errors -->
-    <string name="hosted_error_subscription_required">होस्टेड AI इस्तेमाल करने के लिए Plus या Pro की सदस्यता लें, या सेटिंग्स → AI एक्सेस में BYOK पर स्विच करें।</string>
+    <string name="hosted_error_subscription_required">आपके मुफ़्त स्कैन खत्म हो गए हैं। Plus सब्सक्राइब करें, या सेटिंग्स → AI एक्सेस में अपनी key पर स्विच करें।</string>
     <string name="hosted_error_quota_exceeded">आज के लिए आपके होस्टेड AI एक्शन खत्म हो गए हैं। क्रेडिट खरीदें, अपग्रेड करें या BYOK पर स्विच करें।</string>
     <string name="hosted_error_rate_limited">होस्टेड AI अभी व्यस्त है। कृपया थोड़ी देर रुककर फिर से कोशिश करें।</string>
     <string name="hosted_error_unavailable">होस्टेड AI अस्थायी रूप से उपलब्ध नहीं है। कृपया कुछ देर में फिर से कोशिश करें।</string>
@@ -23,6 +23,7 @@
     <string name="hosted_plan_none">कोई नहीं</string>
     <string name="hosted_plan_plus">Plus</string>
     <string name="hosted_plan_pro">Pro</string>
+    <string name="hosted_free_scans_left_label">बचे हुए मुफ़्त स्कैन</string>
     <string name="hosted_today_label">आज (UTC)</string>
     <string name="hosted_today_value">%1$d / %2$d</string>
     <string name="hosted_credits_label">क्रेडिट</string>
@@ -39,6 +40,7 @@
     <!-- Paywall -->
     <string name="hosted_paywall_title">होस्टेड AI</string>
     <string name="hosted_paywall_subtitle">मॉडल Fud AI चलाता है। न API कुंजी, न कोई सेटअप।</string>
+    <string name="hosted_free_scans_left_format">बचे हुए मुफ़्त स्कैन: %1$d</string>
     <string name="hosted_period_monthly">मासिक</string>
     <string name="hosted_period_yearly">वार्षिक</string>
     <string name="hosted_save_percent">%d%% बचाएँ</string>
@@ -95,13 +97,12 @@
     <string name="hosted_upsell_keep">BYOK रखें (मुफ़्त)</string>
 
     <!-- Onboarding: Hosted path -->
-    <string name="onboarding_ai_hosted_subtitle">होस्टेड AI के लिए Plus या Pro की सदस्यता लें — किसी API कुंजी की ज़रूरत नहीं। सेटिंग्स में कभी भी BYOK पर स्विच करें।</string>
+    <string name="onboarding_ai_hosted_subtitle">Fud AI आपके लिए AI चलाता है, कोई API key सेट करने की ज़रूरत नहीं। सेटिंग्स में कभी भी अपनी key पर स्विच करें।</string>
     <string name="onboarding_ai_hosted_active">सक्रिय प्लान: %s</string>
-    <string name="onboarding_ai_hosted_inactive">अपनी कुंजी लाए बिना होस्टेड AI इस्तेमाल करने के लिए Plus या Pro की सदस्यता लें।</string>
+    <string name="onboarding_ai_hosted_inactive">Fud AI आज़माने के लिए आपको 3 मुफ़्त AI स्कैन मिलते हैं। उसके बाद Plus चुनें या सेटिंग्स में अपनी key पर स्विच करें। ऐप में कुछ भी लॉक नहीं है।</string>
     <string name="onboarding_ai_hosted_use_byok">इसके बजाय BYOK इस्तेमाल करें</string>
     <string name="onboarding_ai_hosted_notice_analysis_body">खाने की फ़ोटो, आवाज़ के ट्रांसक्रिप्ट और टाइप किए गए भोजन Fud AI की होस्टेड सेवा से प्रोसेस होते हैं।</string>
     <string name="onboarding_ai_hosted_notice_local_body">आपका फ़ूड लॉग, वज़न इतिहास और बॉडी-फ़ैट इतिहास इसी डिवाइस पर रहते हैं।</string>
-    <string name="onboarding_ai_hosted_cta_subscribe">जारी रखने के लिए सदस्यता लें</string>
 
     <!-- Tip jar (Google Play) -->
     <string name="tip_jar_title">टिप दें</string>

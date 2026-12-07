@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The one-time Plus introduction for existing users, and the note about yearly. -->
+<resources>
+    <string name="plus_intro_title">Essayez Fud AI sans clé</string>
+    <string name="plus_intro_body">Fud AI peut exécuter l’IA pour vous. Essayez 3 scans gratuits, puis choisissez Plus si cela vous plaît. Votre propre clé continue de fonctionner, gratuitement, comme avant.</string>
+    <string name="plus_intro_try_free">Essayer 3 scans gratuits</string>
+    <string name="plus_intro_see_plans">Voir les formules Plus</string>
+    <string name="renewal_offer_title">Votre formule Plus se termine</string>
+    <string name="renewal_offer_body">Le renouvellement de votre formule mensuelle est désactivé. La formule annuelle coûte moins cher par mois si vous souhaitez garder Plus.</string>
+    <string name="renewal_offer_see_yearly">Voir l’annuel</string>
+</resources>

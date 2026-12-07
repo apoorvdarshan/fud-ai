@@ -8,17 +8,22 @@ import kotlinx.coroutines.flow.asStateFlow
 
 /**
  * What the AI services need to route a request through Hosted AI. The client-side
- * gate only short-circuits a known non-subscriber; the Worker is the authority
- * and meters every call (including background ones like Adaptive Goals).
+ * gate only short-circuits a known non-subscriber whose free actions are used up;
+ * the Worker is the authority and meters every call (including background ones like
+ * Adaptive Goals).
  */
 class HostedAiAccess(
     val client: HostedAiClient,
-    private val entitlement: () -> HostedEntitlement
+    private val entitlement: () -> HostedEntitlement,
+    private val freeActionsRemaining: () -> Int
 ) {
-    /** Throws when RevenueCat has answered and there is no Plus/Pro plan. */
+    /**
+     * Throws when RevenueCat has answered, there is no Plus/Pro plan, and none of the
+     * free actions are left. While any are, the Worker has the last word on them.
+     */
     fun requireEntitlement() {
         val current = entitlement()
-        if (current.loaded && !current.isEntitled) {
+        if (current.loaded && !current.isEntitled && freeActionsRemaining() <= 0) {
             throw AiError.Hosted(AiErrorKind.HOSTED_SUBSCRIPTION_REQUIRED, "subscription_required")
         }
     }
@@ -26,6 +31,8 @@ class HostedAiAccess(
 
 sealed interface HostedPrompt {
     data object Paywall : HostedPrompt
+    /** The paywall opened on the yearly plans, for someone whose monthly plan is running out. */
+    data object YearlyPlans : HostedPrompt
     data object Credits : HostedPrompt
     data object OutOfQuota : HostedPrompt
 }

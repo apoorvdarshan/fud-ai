@@ -353,10 +353,10 @@
     <string name="onboarding_ai_byok_subtitle">Ajoute ta propre clé de fournisseur IA — Gemini, OpenAI, Groq et plus sont pris en charge.</string>
     <string name="onboarding_ai_byok_card_title">Apporte ta propre clé</string>
     <string name="onboarding_ai_byok_card_subtitle">Gratuit pour toujours — illimité sur ta clé. Gemini, OpenAI, Groq et plus.</string>
-    <string name="onboarding_ai_byok_badge">Recommandé</string>
-    <string name="onboarding_ai_hosted_card_title">IA hébergée</string>
-    <string name="onboarding_ai_hosted_card_subtitle">Plus (30/jour) ou Pro (60/jour) — abonnement dans l’app, packs de crédits en option.</string>
-    <string name="onboarding_ai_hosted_badge">Pratique</string>
+    <string name="onboarding_ai_byok_badge">Gratuit</string>
+    <string name="onboarding_ai_hosted_card_title">Commencer gratuitement</string>
+    <string name="onboarding_ai_hosted_card_subtitle">3 scans IA gratuits sans rien configurer. Ensuite, Plus exécute l’IA pour vous.</string>
+    <string name="onboarding_ai_hosted_badge">Recommandé</string>
     <string name="onboarding_provider_title">Configure ton IA</string>
     <string name="onboarding_provider_subtitle">Ajoute ta propre clé de fournisseur IA — l\'app reste gratuite.</string>
     <string name="onboarding_provider_recommended_title">Recommandé : Google Gemini</string>

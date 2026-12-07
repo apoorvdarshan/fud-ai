@@ -356,10 +356,10 @@
     <string name="onboarding_ai_byok_subtitle">أضف مفتاح مزود الذكاء الاصطناعي الخاص بك — Gemini وOpenAI وGroq والمزيد مدعومة.</string>
     <string name="onboarding_ai_byok_card_title">أحضر مفتاحك الخاص</string>
     <string name="onboarding_ai_byok_card_subtitle">مجاني للأبد — غير محدود على مفتاحك. Gemini وOpenAI وGroq والمزيد.</string>
-    <string name="onboarding_ai_byok_badge">موصى به</string>
-    <string name="onboarding_ai_hosted_card_title">الذكاء الاصطناعي المستضاف</string>
-    <string name="onboarding_ai_hosted_card_subtitle">Plus (30/يوم) أو Pro (60/يوم) — اشترك داخل التطبيق، مع حزم أرصدة اختيارية.</string>
-    <string name="onboarding_ai_hosted_badge">مريح</string>
+    <string name="onboarding_ai_byok_badge">مجاني</string>
+    <string name="onboarding_ai_hosted_card_title">ابدأ مجانًا</string>
+    <string name="onboarding_ai_hosted_card_subtitle">3 عمليات مسح مجانية بالذكاء الاصطناعي دون أي إعداد. بعدها يشغّل Plus الذكاء الاصطناعي عنك.</string>
+    <string name="onboarding_ai_hosted_badge">موصى به</string>
     <string name="onboarding_provider_title">إعداد الذكاء الاصطناعي الخاص بك</string>
     <string name="onboarding_provider_subtitle">أضف مفتاح مزود الذكاء الاصطناعي الخاص بك — التطبيق يبقى مجانيًا.</string>
     <string name="onboarding_provider_recommended_title">موصى به: Google Gemini</string>

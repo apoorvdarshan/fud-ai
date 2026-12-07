@@ -97,10 +97,11 @@ fun HostedUiHost(container: AppContainer) {
     val entitlement by container.billing.entitlement.collectAsState()
     val scope = rememberCoroutineScope()
     when (prompt) {
-        HostedPrompt.Paywall -> HostedPaywallSheet(
+        HostedPrompt.Paywall, HostedPrompt.YearlyPlans -> HostedPaywallSheet(
             container = container,
             onDismiss = router::dismiss,
-            onOpenCredits = { router.show(HostedPrompt.Credits) }
+            onOpenCredits = { router.show(HostedPrompt.Credits) },
+            initialPeriod = BillingPeriod.YEARLY.takeIf { prompt == HostedPrompt.YearlyPlans }
         )
         HostedPrompt.Credits -> HostedCreditsSheet(
             container = container,
@@ -158,21 +159,24 @@ private fun planName(plan: HostedPlan): String = when (plan) {
     HostedPlan.NONE -> stringResource(R.string.hosted_plan_none)
 }
 
+/** [initialPeriod] opens the sheet on that billing period instead of the subscriber's own. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HostedPaywallSheet(
     container: AppContainer,
     onDismiss: () -> Unit,
-    onOpenCredits: () -> Unit
+    onOpenCredits: () -> Unit,
+    initialPeriod: BillingPeriod? = null
 ) {
     val billing = container.billing
     val entitlement by billing.entitlement.collectAsState()
     val offerings by billing.offerings.collectAsState()
+    val quota by container.hostedQuota.snapshot.collectAsState()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
-    var period by rememberSaveable { mutableStateOf<BillingPeriod?>(null) }
+    var period by rememberSaveable { mutableStateOf(initialPeriod) }
     var plan by rememberSaveable { mutableStateOf<HostedPlan?>(null) }
     var purchasing by remember { mutableStateOf(false) }
     var restoring by remember { mutableStateOf(false) }
@@ -183,17 +187,22 @@ fun HostedPaywallSheet(
         billing.loadOfferings()
     }
 
-    val catalog = (offerings as? OfferingsState.Loaded)?.catalog?.takeIf { it.hasPurchasablePlans }
-    // The user's picks, snapped to what the store actually offers (yearly preferred;
-    // subscribers start on Pro, so a Plus subscriber sees the upgrade first).
+    // Pro is no longer sold. Someone who has it still sees their plan.
+    val catalog = (offerings as? OfferingsState.Loaded)?.catalog
+        ?.offeredTo(entitlement.plan)
+        ?.takeIf { it.hasPurchasablePlans }
+    // The user's picks, snapped to what the store actually offers (yearly preferred).
     val selected: PlanOption? = catalog?.let { c ->
         val periods = c.periods
         val resolvedPeriod = period?.takeIf { it in periods }
             ?: entitlement.activePeriod?.takeIf { it in periods }
             ?: BillingPeriod.YEARLY.takeIf { it in periods }
             ?: periods.first()
-        val preferredPlan = plan ?: if (entitlement.isEntitled) HostedPlan.PRO else HostedPlan.PLUS
-        c.option(preferredPlan, resolvedPeriod) ?: c.plans.first { it.period == resolvedPeriod }
+        c.option(plan ?: HostedPlan.PLUS, resolvedPeriod) ?: c.plans.first { it.period == resolvedPeriod }
+    }
+    // Shown only once RevenueCat has said there is no plan, so a subscriber never sees it.
+    val freeScansLeft = remember(quota, entitlement) {
+        container.hostedQuota.freeActionsRemaining.takeIf { entitlement.loaded && !entitlement.isEntitled && it > 0 }
     }
 
     val successTitle = stringResource(R.string.hosted_purchase_success_title)
@@ -265,7 +274,7 @@ fun HostedPaywallSheet(
                     .padding(horizontal = 20.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                PaywallHero()
+                PaywallHero(freeScansLeft = freeScansLeft)
                 when {
                     catalog != null && selected != null -> {
                         if (catalog.periods.size > 1) {
@@ -318,8 +327,9 @@ fun HostedPaywallSheet(
     }
 }
 
+/** [freeScansLeft] is the count to show someone without a plan, or null to leave the line out. */
 @Composable
-private fun PaywallHero() {
+private fun PaywallHero(freeScansLeft: Int?) {
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Image(painter = painterResource(R.drawable.ic_logo), contentDescription = null, modifier = Modifier.size(64.dp))
         Text(stringResource(R.string.hosted_paywall_title), fontSize = 26.sp, fontWeight = FontWeight.Bold)
@@ -329,6 +339,15 @@ private fun PaywallHero() {
             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
             textAlign = TextAlign.Center
         )
+        if (freeScansLeft != null) {
+            Text(
+                stringResource(R.string.hosted_free_scans_left_format, freeScansLeft),
+                fontSize = 13.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = AppColors.Calorie,
+                textAlign = TextAlign.Center
+            )
+        }
     }
 }
 

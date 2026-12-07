@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The one-time Plus introduction for existing users, and the note about yearly. -->
+<resources>
+    <string name="plus_intro_title">키 없이 Fud AI 사용해 보기</string>
+    <string name="plus_intro_body">Fud AI가 AI를 대신 실행할 수 있습니다. 무료 스캔 3회를 사용해 보고 마음에 들면 Plus를 선택하세요. 내 키는 이전처럼 무료로 계속 작동합니다.</string>
+    <string name="plus_intro_try_free">무료 스캔 3회 사용해 보기</string>
+    <string name="plus_intro_see_plans">Plus 플랜 보기</string>
+    <string name="renewal_offer_title">Plus 플랜이 곧 종료됩니다</string>
+    <string name="renewal_offer_body">월간 플랜의 갱신이 꺼져 있습니다. Plus를 유지하려면 연간 플랜이 월 기준으로 더 저렴합니다.</string>
+    <string name="renewal_offer_see_yearly">연간 보기</string>
+</resources>

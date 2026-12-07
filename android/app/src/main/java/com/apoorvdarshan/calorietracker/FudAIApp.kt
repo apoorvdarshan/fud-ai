@@ -464,7 +464,11 @@ class AppContainer(app: FudAIApp) {
     }
     val billing = BillingManager(hostedScope, hostedQuota)
     val hostedAiClient = HostedAiClient(userId = billing::appUserId, quota = hostedQuota)
-    val hostedAccess = HostedAiAccess(hostedAiClient) { billing.entitlement.value }
+    val hostedAccess = HostedAiAccess(
+        client = hostedAiClient,
+        entitlement = { billing.entitlement.value },
+        freeActionsRemaining = { hostedQuota.freeActionsRemaining }
+    )
     val hostedUi = HostedUiRouter()
 
     val foodAnalysis by lazy { FoodAnalysisService(prefs, keyStore, localGemma = localGemma, hosted = hostedAccess) }

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The one-time Plus introduction for existing users, and the note about yearly. -->
+<resources>
+    <string name="plus_intro_title">Vyzkoušejte Fud AI bez klíče</string>
+    <string name="plus_intro_body">Fud AI může spouštět AI za vás. Vyzkoušejte 3 bezplatné skeny a pak si vyberte Plus, pokud se vám bude líbit. Váš vlastní klíč funguje dál, zdarma jako dosud.</string>
+    <string name="plus_intro_try_free">Vyzkoušet 3 skeny zdarma</string>
+    <string name="plus_intro_see_plans">Zobrazit plány Plus</string>
+    <string name="renewal_offer_title">Váš plán Plus končí</string>
+    <string name="renewal_offer_body">Obnovování měsíčního plánu je vypnuté. Pokud si chcete Plus ponechat, roční plán vyjde měsíčně levněji.</string>
+    <string name="renewal_offer_see_yearly">Zobrazit roční</string>
+</resources>

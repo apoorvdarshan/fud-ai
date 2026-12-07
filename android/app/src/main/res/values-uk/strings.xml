@@ -331,10 +331,10 @@
     <string name="onboarding_ai_byok_subtitle">Додай свій ключ провайдера ШІ — підтримуються Gemini, OpenAI, Groq та інші.</string>
     <string name="onboarding_ai_byok_card_title">Свій ключ</string>
     <string name="onboarding_ai_byok_card_subtitle">Безкоштовно назавжди — без обмежень на твоєму ключі. Gemini, OpenAI, Groq та інші.</string>
-    <string name="onboarding_ai_byok_badge">Рекомендовано</string>
-    <string name="onboarding_ai_hosted_card_title">Хостинг ШІ</string>
-    <string name="onboarding_ai_hosted_card_subtitle">Plus (30/день) або Pro (60/день) — підписка в застосунку, пакети кредитів за бажанням.</string>
-    <string name="onboarding_ai_hosted_badge">Зручно</string>
+    <string name="onboarding_ai_byok_badge">Безкоштовно</string>
+    <string name="onboarding_ai_hosted_card_title">Почати безкоштовно</string>
+    <string name="onboarding_ai_hosted_card_subtitle">3 безкоштовні ШІ-сканування без жодних налаштувань. Далі ШІ за вас запускає Plus.</string>
+    <string name="onboarding_ai_hosted_badge">Рекомендовано</string>
     <string name="onboarding_provider_title">Налаштуй свій ШІ</string>
     <string name="onboarding_provider_subtitle">Додай свій ключ провайдера ШІ — застосунок залишається безкоштовним.</string>
     <string name="onboarding_provider_recommended_title">Рекомендовано: Google Gemini</string>

@@ -2,7 +2,7 @@
 <!-- Hosted AI (Plus/Pro), Google Play billing, and the tip jar. -->
 <resources>
     <!-- Errors -->
-    <string name="hosted_error_subscription_required">Abonează-te la Plus sau Pro pentru a folosi AI găzduit sau treci la BYOK din Setări → Acces AI.</string>
+    <string name="hosted_error_subscription_required">Scanările gratuite s-au terminat. Abonează-te la Plus sau treci la propria cheie din Setări → Acces AI.</string>
     <string name="hosted_error_quota_exceeded">Ai epuizat acțiunile AI găzduit pentru azi. Cumpără credite, fă upgrade sau treci la BYOK.</string>
     <string name="hosted_error_rate_limited">AI găzduit este ocupat. Așteaptă puțin și încearcă din nou.</string>
     <string name="hosted_error_unavailable">AI găzduit este temporar indisponibil. Încearcă din nou în curând.</string>
@@ -23,6 +23,7 @@
     <string name="hosted_plan_none">Niciunul</string>
     <string name="hosted_plan_plus">Plus</string>
     <string name="hosted_plan_pro">Pro</string>
+    <string name="hosted_free_scans_left_label">Scanări gratuite rămase</string>
     <string name="hosted_today_label">Azi (UTC)</string>
     <string name="hosted_today_value">%1$d / %2$d</string>
     <string name="hosted_credits_label">Credite</string>
@@ -39,6 +40,7 @@
     <!-- Paywall -->
     <string name="hosted_paywall_title">AI găzduit</string>
     <string name="hosted_paywall_subtitle">Fud AI rulează modelele. Fără chei API, fără configurare.</string>
+    <string name="hosted_free_scans_left_format">Scanări gratuite rămase: %1$d</string>
     <string name="hosted_period_monthly">Lunar</string>
     <string name="hosted_period_yearly">Anual</string>
     <string name="hosted_save_percent">Economisești %d%%</string>
@@ -95,13 +97,12 @@
     <string name="hosted_upsell_keep">Păstrează BYOK (gratuit)</string>
 
     <!-- Onboarding: Hosted path -->
-    <string name="onboarding_ai_hosted_subtitle">Abonează-te la Plus sau Pro pentru AI găzduit — fără cheie API. Treci oricând la BYOK din Setări.</string>
+    <string name="onboarding_ai_hosted_subtitle">Fud AI rulează AI-ul pentru tine, fără să configurezi o cheie API. Poți trece oricând la propria cheie din Setări.</string>
     <string name="onboarding_ai_hosted_active">Plan activ: %s</string>
-    <string name="onboarding_ai_hosted_inactive">Abonează-te la Plus sau Pro ca să folosești AI găzduit fără propria ta cheie.</string>
+    <string name="onboarding_ai_hosted_inactive">Primești 3 scanări AI gratuite ca să încerci Fud AI. Apoi alege Plus sau treci la propria cheie din Setări. Nimic din aplicație nu este blocat.</string>
     <string name="onboarding_ai_hosted_use_byok">Folosește BYOK</string>
     <string name="onboarding_ai_hosted_notice_analysis_body">Fotografiile cu mâncare, transcrierile vocale și mesele tastate sunt procesate prin serviciul găzduit Fud AI.</string>
     <string name="onboarding_ai_hosted_notice_local_body">Jurnalul alimentar, istoricul greutății și istoricul grăsimii corporale rămân pe acest dispozitiv.</string>
-    <string name="onboarding_ai_hosted_cta_subscribe">Abonează-te pentru a continua</string>
 
     <!-- Tip jar (Google Play) -->
     <string name="tip_jar_title">Lasă un bacșiș</string>

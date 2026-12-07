@@ -2,7 +2,7 @@
 <!-- Hosted AI (Plus/Pro), Google Play billing, and the tip jar. -->
 <resources>
     <!-- Errors -->
-    <string name="hosted_error_subscription_required">Wykup Plus lub Pro, aby korzystać z Hostowanego AI, albo przełącz się na BYOK w Ustawieniach → Dostęp do AI.</string>
+    <string name="hosted_error_subscription_required">Darmowe skany zostały wykorzystane. Zasubskrybuj Plus lub przełącz się na własny klucz w Ustawienia → Dostęp do AI.</string>
     <string name="hosted_error_quota_exceeded">Dzisiejszy limit akcji hostowanego AI został wyczerpany. Kup kredyty, przejdź na wyższy plan lub przełącz się na BYOK.</string>
     <string name="hosted_error_rate_limited">Hostowane AI jest teraz obciążone. Poczekaj chwilę i spróbuj ponownie.</string>
     <string name="hosted_error_unavailable">Hostowane AI jest chwilowo niedostępne. Spróbuj ponownie za chwilę.</string>
@@ -23,6 +23,7 @@
     <string name="hosted_plan_none">Brak</string>
     <string name="hosted_plan_plus">Plus</string>
     <string name="hosted_plan_pro">Pro</string>
+    <string name="hosted_free_scans_left_label">Pozostałe darmowe skany</string>
     <string name="hosted_today_label">Dziś (UTC)</string>
     <string name="hosted_today_value">%1$d / %2$d</string>
     <string name="hosted_credits_label">Kredyty</string>
@@ -39,6 +40,7 @@
     <!-- Paywall -->
     <string name="hosted_paywall_title">Hostowane AI</string>
     <string name="hosted_paywall_subtitle">Fud AI uruchamia modele za ciebie. Bez kluczy API, bez konfiguracji.</string>
+    <string name="hosted_free_scans_left_format">Pozostałe darmowe skany: %1$d</string>
     <string name="hosted_period_monthly">Miesięcznie</string>
     <string name="hosted_period_yearly">Rocznie</string>
     <string name="hosted_save_percent">Oszczędź %d%%</string>
@@ -95,13 +97,12 @@
     <string name="hosted_upsell_keep">Zostań przy BYOK (za darmo)</string>
 
     <!-- Onboarding: Hosted path -->
-    <string name="onboarding_ai_hosted_subtitle">Wykup Plus lub Pro, aby korzystać z hostowanego AI — bez klucza API. W każdej chwili możesz przełączyć się na BYOK w Ustawieniach.</string>
+    <string name="onboarding_ai_hosted_subtitle">Fud AI uruchamia AI za Ciebie, bez konfigurowania klucza API. W Ustawieniach możesz w każdej chwili przełączyć się na własny klucz.</string>
     <string name="onboarding_ai_hosted_active">Aktywny plan: %s</string>
-    <string name="onboarding_ai_hosted_inactive">Wykup Plus lub Pro, aby korzystać z hostowanego AI bez własnego klucza.</string>
+    <string name="onboarding_ai_hosted_inactive">Masz 3 darmowe skany AI, aby wypróbować Fud AI. Potem wybierz Plus lub przełącz się na własny klucz w Ustawieniach. Nic w aplikacji nie jest zablokowane.</string>
     <string name="onboarding_ai_hosted_use_byok">Użyj zamiast tego BYOK</string>
     <string name="onboarding_ai_hosted_notice_analysis_body">Zdjęcia jedzenia, transkrypcje głosowe i wpisane posiłki są przetwarzane przez hostowaną usługę Fud AI.</string>
     <string name="onboarding_ai_hosted_notice_local_body">Twój dziennik jedzenia, historia wagi i historia tkanki tłuszczowej zostają na tym urządzeniu.</string>
-    <string name="onboarding_ai_hosted_cta_subscribe">Subskrybuj, aby kontynuować</string>
 
     <!-- Tip jar (Google Play) -->
     <string name="tip_jar_title">Zostaw napiwek</string>

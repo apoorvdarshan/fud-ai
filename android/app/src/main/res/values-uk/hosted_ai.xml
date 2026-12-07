@@ -2,7 +2,7 @@
 <!-- Hosted AI (Plus/Pro), Google Play billing, and the tip jar. -->
 <resources>
     <!-- Errors -->
-    <string name="hosted_error_subscription_required">Оформи Plus або Pro, щоб користуватися Хостингом ШІ, або перейди на BYOK у розділі Налаштування → Доступ до ШІ.</string>
+    <string name="hosted_error_subscription_required">Безкоштовні сканування вичерпано. Оформіть Plus або перейдіть на власний ключ у Налаштування → Доступ до ШІ.</string>
     <string name="hosted_error_quota_exceeded">На сьогодні дії Хостингу ШІ вичерпано. Купи кредити, покращ тариф або перейди на BYOK.</string>
     <string name="hosted_error_rate_limited">Хостинг ШІ зараз перевантажений. Зачекай трохи й спробуй ще раз.</string>
     <string name="hosted_error_unavailable">Хостинг ШІ тимчасово недоступний. Спробуй ще раз трохи згодом.</string>
@@ -23,6 +23,7 @@
     <string name="hosted_plan_none">Немає</string>
     <string name="hosted_plan_plus">Plus</string>
     <string name="hosted_plan_pro">Pro</string>
+    <string name="hosted_free_scans_left_label">Залишилося безкоштовних сканувань</string>
     <string name="hosted_today_label">Сьогодні (UTC)</string>
     <string name="hosted_today_value">%1$d / %2$d</string>
     <string name="hosted_credits_label">Кредити</string>
@@ -39,6 +40,7 @@
     <!-- Paywall -->
     <string name="hosted_paywall_title">Хостинг ШІ</string>
     <string name="hosted_paywall_subtitle">Моделі запускає Fud AI. Без ключів API і без налаштувань.</string>
+    <string name="hosted_free_scans_left_format">Залишилося безкоштовних сканувань: %1$d</string>
     <string name="hosted_period_monthly">Щомісяця</string>
     <string name="hosted_period_yearly">Щороку</string>
     <string name="hosted_save_percent">Економія %d%%</string>
@@ -95,13 +97,12 @@
     <string name="hosted_upsell_keep">Залишити BYOK (безкоштовно)</string>
 
     <!-- Onboarding: Hosted path -->
-    <string name="onboarding_ai_hosted_subtitle">Оформи Plus або Pro для Хостингу ШІ — ключ API не потрібен. Перейти на BYOK можна будь-коли в Налаштуваннях.</string>
+    <string name="onboarding_ai_hosted_subtitle">Fud AI запускає ШІ за вас, налаштовувати ключ API не потрібно. Будь-коли можна перейти на власний ключ у Налаштуваннях.</string>
     <string name="onboarding_ai_hosted_active">Активний тариф: %s</string>
-    <string name="onboarding_ai_hosted_inactive">Оформи Plus або Pro, щоб користуватися Хостингом ШІ без власного ключа.</string>
+    <string name="onboarding_ai_hosted_inactive">Ви маєте 3 безкоштовні ШІ-сканування, щоб спробувати Fud AI. Потім оберіть Plus або перейдіть на власний ключ у Налаштуваннях. У застосунку нічого не заблоковано.</string>
     <string name="onboarding_ai_hosted_use_byok">Використовувати BYOK</string>
     <string name="onboarding_ai_hosted_notice_analysis_body">Фото їжі, голосові розшифровки та введені страви обробляються через хостинг-сервіс Fud AI.</string>
     <string name="onboarding_ai_hosted_notice_local_body">Твій журнал харчування, історія ваги та історія відсотка жиру залишаються на цьому пристрої.</string>
-    <string name="onboarding_ai_hosted_cta_subscribe">Підписатися й продовжити</string>
 
     <!-- Tip jar (Google Play) -->
     <string name="tip_jar_title">Залишити чайові</string>

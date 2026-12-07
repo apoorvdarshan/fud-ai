@@ -165,6 +165,11 @@ fun OnboardingScreen(container: AppContainer, onComplete: () -> Unit) {
         withFrameNanos { }
         vm.checkReturningUserSignal()
     }
+    // The plans are offered once, as onboarding ends. Closing them, bought or not, goes on
+    // into the app with the free scans.
+    LaunchedEffect(ui.finalPlans) {
+        if (ui.finalPlans == FinalPlansOffer.CLOSED) vm.complete(onComplete)
+    }
 
     Column(
         Modifier
@@ -352,9 +357,9 @@ fun OnboardingScreen(container: AppContainer, onComplete: () -> Unit) {
                 Spacer(Modifier.height(54.dp + 36.dp + 24.dp))
             }
             OnboardingStep.PLAN_READY -> {
-                // Final step — completes onboarding directly (the old Rate-fud
-                // review step was removed; store-rating pressure in onboarding
-                // is rejection bait on both stores).
+                // Final step — completes onboarding (the old Rate-fud review step was
+                // removed; store-rating pressure in onboarding is rejection bait on
+                // both stores). Someone starting on the free scans sees the plans first.
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -367,7 +372,7 @@ fun OnboardingScreen(container: AppContainer, onComplete: () -> Unit) {
                                 listOf(AppColors.CalorieStart, AppColors.CalorieEnd)
                             )
                         )
-                        .clickable { vm.complete(onComplete) },
+                        .clickable { vm.finish(onComplete) },
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
@@ -385,9 +390,9 @@ fun OnboardingScreen(container: AppContainer, onComplete: () -> Unit) {
                 if (showContinue) {
                     val onByok = ui.step == OnboardingStep.PROVIDER &&
                         ui.aiPhase == OnboardingAiPhase.BYOK
+                    // Starting free needs no plan: accepting the terms is enough to go on.
                     val onHosted = ui.step == OnboardingStep.PROVIDER &&
                         ui.aiPhase == OnboardingAiPhase.HOSTED
-                    val waitingForPlan = onHosted && !ui.hostedEntitled
                     val waitingForByokKey = onByok && ui.acceptedTerms && !ui.byokSetupComplete
                     Column(
                         modifier = Modifier
@@ -410,11 +415,7 @@ fun OnboardingScreen(container: AppContainer, onComplete: () -> Unit) {
                         }
                         Button(
                             onClick = {
-                                when {
-                                    waitingForByokKey -> showMissingApiKey = true
-                                    waitingForPlan -> vm.showHostedPlans()
-                                    else -> vm.next()
-                                }
+                                if (waitingForByokKey) showMissingApiKey = true else vm.next()
                             },
                             enabled = if (onByok || onHosted) ui.acceptedTerms else ui.canAdvance,
                             shape = RoundedCornerShape(28.dp),
@@ -427,10 +428,7 @@ fun OnboardingScreen(container: AppContainer, onComplete: () -> Unit) {
                                 .height(54.dp)
                         ) {
                             Text(
-                                stringResource(
-                                    if (waitingForPlan) R.string.onboarding_ai_hosted_cta_subscribe
-                                    else R.string.action_continue
-                                ),
+                                stringResource(R.string.action_continue),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.SemiBold
                             )
@@ -1436,25 +1434,26 @@ private fun ProviderStepHeader(phase: OnboardingAiPhase) {
 @Composable
 private fun AiAccessChoiceSection(onSelectByok: () -> Unit, onSelectHosted: (() -> Unit)?) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
-        AiAccessChoiceCard(
-            icon = Icons.Filled.Star,
-            title = stringResource(R.string.onboarding_ai_byok_card_title),
-            subtitle = stringResource(R.string.onboarding_ai_byok_card_subtitle),
-            badge = stringResource(R.string.onboarding_ai_byok_badge),
-            highlighted = true,
-            onClick = onSelectByok
-        )
-        // Hidden when this build has no billing key (plans could never load).
+        // Starting needs no key and no payment: a few free scans, then the plans. Hidden
+        // when this build has no billing key (the free scans are counted per billing id).
         if (onSelectHosted != null) {
             AiAccessChoiceCard(
                 icon = Icons.Outlined.AutoAwesome,
                 title = stringResource(R.string.onboarding_ai_hosted_card_title),
                 subtitle = stringResource(R.string.onboarding_ai_hosted_card_subtitle),
                 badge = stringResource(R.string.onboarding_ai_hosted_badge),
-                highlighted = false,
+                highlighted = true,
                 onClick = onSelectHosted
             )
         }
+        AiAccessChoiceCard(
+            icon = Icons.Filled.Star,
+            title = stringResource(R.string.onboarding_ai_byok_card_title),
+            subtitle = stringResource(R.string.onboarding_ai_byok_card_subtitle),
+            badge = stringResource(R.string.onboarding_ai_byok_badge),
+            highlighted = onSelectHosted == null,
+            onClick = onSelectByok
+        )
     }
 }
 

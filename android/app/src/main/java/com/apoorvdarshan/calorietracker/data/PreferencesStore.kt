@@ -341,6 +341,7 @@ class PreferencesStore(
                 prefs[Keys.SHORTCUT_INTRO_STEP] = 2
                 prefs[Keys.HAS_SEEN_WHATS_NEW_LIVE_VOICE] = true
                 prefs[Keys.HAS_SEEN_BLUETOOTH_SCALE_INTRO] = true
+                prefs[Keys.HAS_SEEN_PLUS_INTRO] = true
             }
             prefs[Keys.ONBOARDING_COMPLETED] = value
         }
@@ -1811,6 +1812,19 @@ class PreferencesStore(
     val hasSeenBluetoothScaleIntro: Flow<Boolean> = ds.data.map { it[Keys.HAS_SEEN_BLUETOOTH_SCALE_INTRO] ?: false }
     suspend fun setHasSeenBluetoothScaleIntro(v: Boolean) { ds.edit { it[Keys.HAS_SEEN_BLUETOOTH_SCALE_INTRO] = v } }
 
+    /// The one-time Plus introduction (free scans, support, follow). Set only when it is
+    /// finished with its own buttons, so a killed app shows it again on the next launch.
+    val hasSeenPlusIntro: Flow<Boolean> = ds.data.map { it[Keys.HAS_SEEN_PLUS_INTRO] ?: false }
+    suspend fun setHasSeenPlusIntro(v: Boolean) { ds.edit { it[Keys.HAS_SEEN_PLUS_INTRO] = v } }
+
+    /// The expiry (epoch milliseconds) of the monthly plan the "switch to yearly" note was
+    /// last shown for; null when it never was.
+    val renewalOfferShownForExpiry: Flow<Long?> =
+        ds.data.map { it[Keys.RENEWAL_OFFER_SHOWN_FOR_EXPIRY]?.toLongOrNull() }
+    suspend fun setRenewalOfferShownForExpiry(epochMillis: Long) {
+        ds.edit { it[Keys.RENEWAL_OFFER_SHOWN_FOR_EXPIRY] = epochMillis.toString() }
+    }
+
     private fun parseIdList(raw: String?): List<String> =
         raw?.split(",")?.filter { it.isNotBlank() } ?: emptyList()
 
@@ -1993,6 +2007,9 @@ class PreferencesStore(
         val BLUETOOTH_SCALE_ENABLED = booleanPreferencesKey("bluetoothScaleEnabled")
         val BLUETOOTH_SCALE_PAIRED = stringPreferencesKey(BLUETOOTH_SCALE_PAIRED_KEY)
         val HAS_SEEN_BLUETOOTH_SCALE_INTRO = booleanPreferencesKey("updateIntro.bluetoothScale.seen")
+        val HAS_SEEN_PLUS_INTRO = booleanPreferencesKey("updateIntro.plus.seen")
+        // Epoch milliseconds as a string: a Drive backup carries no long values.
+        val RENEWAL_OFFER_SHOWN_FOR_EXPIRY = stringPreferencesKey("renewalOffer.shownForExpiry")
         val DELETED_BODY_FAT_ENTRY_IDS = stringPreferencesKey("deletedBodyFatEntryIds")
         val DELETED_SCALE_BODY_FAT_TIMES = stringPreferencesKey("deletedScaleBodyFatTimes")
         val CLOUD_BACKUP_ENABLED = booleanPreferencesKey("cloudBackupEnabled")

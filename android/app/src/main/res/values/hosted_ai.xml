@@ -2,7 +2,7 @@
 <!-- Hosted AI (Plus/Pro), Google Play billing, and the tip jar. -->
 <resources>
     <!-- Errors -->
-    <string name="hosted_error_subscription_required">Subscribe to Plus or Pro to use Hosted AI, or switch to BYOK in Settings → AI Access.</string>
+    <string name="hosted_error_subscription_required">Your free scans are used up. Subscribe to Plus, or switch to your own key in Settings → AI Access.</string>
     <string name="hosted_error_quota_exceeded">You’re out of hosted AI actions for today. Buy credits, upgrade, or switch to BYOK.</string>
     <string name="hosted_error_rate_limited">Hosted AI is busy. Please wait a moment and try again.</string>
     <string name="hosted_error_unavailable">Hosted AI is temporarily unavailable. Please try again shortly.</string>
@@ -23,6 +23,7 @@
     <string name="hosted_plan_none">None</string>
     <string name="hosted_plan_plus">Plus</string>
     <string name="hosted_plan_pro">Pro</string>
+    <string name="hosted_free_scans_left_label">Free scans left</string>
     <string name="hosted_today_label">Today (UTC)</string>
     <string name="hosted_today_value">%1$d / %2$d</string>
     <string name="hosted_credits_label">Credits</string>
@@ -39,6 +40,7 @@
     <!-- Paywall -->
     <string name="hosted_paywall_title">Hosted AI</string>
     <string name="hosted_paywall_subtitle">Fud AI runs the models. No API keys, no setup.</string>
+    <string name="hosted_free_scans_left_format">Free scans left: %1$d</string>
     <string name="hosted_period_monthly">Monthly</string>
     <string name="hosted_period_yearly">Yearly</string>
     <string name="hosted_save_percent">Save %d%%</string>
@@ -95,13 +97,12 @@
     <string name="hosted_upsell_keep">Keep BYOK (free)</string>
 
     <!-- Onboarding: Hosted path -->
-    <string name="onboarding_ai_hosted_subtitle">Subscribe to Plus or Pro for hosted AI — no API key needed. Switch to BYOK anytime in Settings.</string>
+    <string name="onboarding_ai_hosted_subtitle">Fud AI runs the AI for you, with no API key to set up. Switch to your own key anytime in Settings.</string>
     <string name="onboarding_ai_hosted_active">Active plan: %s</string>
-    <string name="onboarding_ai_hosted_inactive">Subscribe to Plus or Pro to use hosted AI without bringing your own key.</string>
+    <string name="onboarding_ai_hosted_inactive">You get 3 free AI scans to try Fud AI. After that, pick Plus or switch to your own key in Settings. Nothing in the app is locked.</string>
     <string name="onboarding_ai_hosted_use_byok">Use BYOK instead</string>
     <string name="onboarding_ai_hosted_notice_analysis_body">Food photos, voice transcripts, and typed meals are processed through Fud AI’s hosted service.</string>
     <string name="onboarding_ai_hosted_notice_local_body">Your food log, weight history, and body-fat history stay on this device.</string>
-    <string name="onboarding_ai_hosted_cta_subscribe">Subscribe to Continue</string>
 
     <!-- Tip jar (Google Play) -->
     <string name="tip_jar_title">Leave a Tip</string>

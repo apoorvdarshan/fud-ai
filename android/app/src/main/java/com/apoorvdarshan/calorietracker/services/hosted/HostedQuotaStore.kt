@@ -30,6 +30,10 @@ data class HostedQuotaSnapshot(
     val dailyRemaining: Int get() = (dailyLimit - dailyUsed).coerceAtLeast(0)
     val availableActions: Int get() = dailyRemaining + creditBank
 
+    /** The free actions of someone without a plan, counted under a day that is not a date. */
+    val isFreeScans: Boolean
+        get() = plan == HostedPlan.NONE.wireValue && day == HostedAiConstants.FREE_USAGE_DAY
+
     companion object {
         private val json = Json { ignoreUnknownKeys = true }
 
@@ -52,11 +56,20 @@ data class HostedQuotaSnapshot(
     }
 
     private fun isValid(): Boolean =
-        HostedPlan.fromWire(plan) != null && DAY_PATTERN.matches(day) &&
+        HostedPlan.fromWire(plan) != null && (DAY_PATTERN.matches(day) || isFreeScans) &&
             dailyUsed >= 0 && dailyLimit >= 0 && creditBank >= 0
 }
 
 private val DAY_PATTERN = Regex("""\d{4}-\d{2}-\d{2}""")
+
+/**
+ * Whether [snapshot] reports a later UTC day of the plan [current] is on, which lets a
+ * response that arrives late still replace it. A different plan says nothing about which
+ * is newer, and the free actions have no day at all ("free-scans" sorts after every
+ * date), so those are left to the request sequence.
+ */
+internal fun isNewerDay(snapshot: HostedQuotaSnapshot, current: HostedQuotaSnapshot): Boolean =
+    snapshot.plan == current.plan && !snapshot.isFreeScans && !current.isFreeScans && snapshot.day > current.day
 
 /** Persists the last snapshot outside DataStore, so cloud backups never carry another device's ledger. */
 interface QuotaSnapshotPersistence {
@@ -107,23 +120,35 @@ class HostedQuotaStore(
     fun apply(snapshot: HostedQuotaSnapshot, sequence: Long) {
         synchronized(applyLock) {
             val current = _snapshot.value
-            val newerDay = current == null || snapshot.day > current.day
-            if (sequence < lastAppliedSequence && !newerDay) return
+            if (sequence < lastAppliedSequence && current != null && !isNewerDay(snapshot, current)) return
             lastAppliedSequence = maxOf(lastAppliedSequence, sequence)
             _snapshot.value = snapshot
         }
         persistence.save(HostedQuotaSnapshot.encode(snapshot))
     }
 
-    /** What to show for [plan] right now, rolling the daily pool over at UTC midnight. */
+    /**
+     * What to show for [plan] right now, rolling the daily pool over at UTC midnight.
+     * Without a plan the numbers are the free actions, counted once and for all: there is
+     * no day to roll over, and until the Worker has said otherwise all of them are left.
+     */
     fun snapshotFor(plan: HostedPlan): HostedQuotaSnapshot {
-        val today = HostedQuotaSnapshot.utcDayKey(now())
         val cached = _snapshot.value
+        if (plan == HostedPlan.NONE) {
+            if (cached != null && cached.isFreeScans) return cached
+            return HostedQuotaSnapshot(
+                plan.wireValue, HostedAiConstants.FREE_USAGE_DAY, 0, HostedAiConstants.FREE_ACTIONS, cached?.creditBank ?: 0
+            )
+        }
+        val today = HostedQuotaSnapshot.utcDayKey(now())
         if (cached == null || cached.plan != plan.wireValue) {
             return HostedQuotaSnapshot(plan.wireValue, today, 0, plan.dailyLimit, cached?.creditBank ?: 0)
         }
         return if (cached.day == today) cached else cached.copy(day = today, dailyUsed = 0)
     }
+
+    /** Free hosted actions left for someone without a plan, as last reported by the Worker. */
+    val freeActionsRemaining: Int get() = snapshotFor(HostedPlan.NONE).dailyRemaining
 
     private class Run(val id: Long, val forced: Boolean, val result: Deferred<Result<HostedQuotaSnapshot>>)
 

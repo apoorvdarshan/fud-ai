@@ -2,7 +2,7 @@
 <!-- Hosted AI (Plus/Pro), Google Play billing, and the tip jar. -->
 <resources>
     <!-- Errors -->
-    <string name="hosted_error_subscription_required">Suscríbete a Plus o Pro para usar la IA alojada, o cambia a BYOK en Ajustes → Acceso a IA.</string>
+    <string name="hosted_error_subscription_required">Has usado tus escaneos gratis. Suscríbete a Plus o cambia a tu propia clave en Ajustes → Acceso a la IA.</string>
     <string name="hosted_error_quota_exceeded">Ya no te quedan acciones de IA alojada por hoy. Compra créditos, mejora tu plan o cambia a BYOK.</string>
     <string name="hosted_error_rate_limited">La IA alojada está ocupada. Espera un momento y vuelve a intentarlo.</string>
     <string name="hosted_error_unavailable">La IA alojada no está disponible temporalmente. Vuelve a intentarlo en breve.</string>
@@ -23,6 +23,7 @@
     <string name="hosted_plan_none">Ninguno</string>
     <string name="hosted_plan_plus">Plus</string>
     <string name="hosted_plan_pro">Pro</string>
+    <string name="hosted_free_scans_left_label">Escaneos gratis restantes</string>
     <string name="hosted_today_label">Hoy (UTC)</string>
     <string name="hosted_today_value">%1$d / %2$d</string>
     <string name="hosted_credits_label">Créditos</string>
@@ -39,6 +40,7 @@
     <!-- Paywall -->
     <string name="hosted_paywall_title">IA alojada</string>
     <string name="hosted_paywall_subtitle">Fud AI ejecuta los modelos. Sin claves API, sin configuración.</string>
+    <string name="hosted_free_scans_left_format">Escaneos gratis restantes: %1$d</string>
     <string name="hosted_period_monthly">Mensual</string>
     <string name="hosted_period_yearly">Anual</string>
     <string name="hosted_save_percent">Ahorra %d%%</string>
@@ -95,13 +97,12 @@
     <string name="hosted_upsell_keep">Seguir con BYOK (gratis)</string>
 
     <!-- Onboarding: Hosted path -->
-    <string name="onboarding_ai_hosted_subtitle">Suscríbete a Plus o Pro para usar la IA alojada — sin clave API. Cambia a BYOK cuando quieras en Ajustes.</string>
+    <string name="onboarding_ai_hosted_subtitle">Fud AI ejecuta la IA por ti, sin configurar ninguna clave de API. Puedes cambiar a tu propia clave cuando quieras en Ajustes.</string>
     <string name="onboarding_ai_hosted_active">Plan activo: %s</string>
-    <string name="onboarding_ai_hosted_inactive">Suscríbete a Plus o Pro para usar la IA alojada sin traer tu propia clave.</string>
+    <string name="onboarding_ai_hosted_inactive">Tienes 3 escaneos de IA gratis para probar Fud AI. Después, elige Plus o cambia a tu propia clave en Ajustes. Nada en la app está bloqueado.</string>
     <string name="onboarding_ai_hosted_use_byok">Usar BYOK en su lugar</string>
     <string name="onboarding_ai_hosted_notice_analysis_body">Las fotos de comida, las transcripciones de voz y las comidas escritas se procesan a través del servicio alojado de Fud AI.</string>
     <string name="onboarding_ai_hosted_notice_local_body">Tu registro de comidas, tu historial de peso y tu historial de grasa corporal se quedan en este dispositivo.</string>
-    <string name="onboarding_ai_hosted_cta_subscribe">Suscribirse para continuar</string>
 
     <!-- Tip jar (Google Play) -->
     <string name="tip_jar_title">Dejar una propina</string>

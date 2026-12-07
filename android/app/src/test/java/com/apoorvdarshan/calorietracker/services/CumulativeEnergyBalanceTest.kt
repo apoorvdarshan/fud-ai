@@ -41,4 +41,50 @@ class CumulativeEnergyBalanceTest {
         val empty = CumulativeEnergyBalance.build(emptyList(), 2_400, WeightGoal.LOSE, 70.0, 65.0)
         assertTrue(empty.total == 0 && empty.points.isEmpty())
     }
+
+    // Logged on the 1st, 2nd, 5th and 11th: a gap of two days and one of five.
+    private val gappy = CumulativeEnergyBalance.build(
+        listOf(day(0, 2_000), day(1, 2_600), day(4, 1_900), day(10, 2_100)), 2_400, WeightGoal.LOSE, 70.0, 65.0
+    )
+
+    @Test
+    fun theNearestLoggedDayToADate() {
+        assertEquals(0, gappy.indexNearest(start))
+        assertEquals("before the first", 0, gappy.indexNearest(start.minusDays(3)))
+        assertEquals("after the last", 3, gappy.indexNearest(start.plusDays(40)))
+        assertEquals(1, gappy.indexNearest(start.plusDays(2)))
+        assertEquals("the 4th is nearer the 5th", 2, gappy.indexNearest(start.plusDays(3)))
+        assertEquals("a tie goes to the earlier day", 2, gappy.indexNearest(start.plusDays(7)))
+        assertEquals(3, gappy.indexNearest(start.plusDays(8)))
+        val none = CumulativeEnergyBalance.build(emptyList(), 2_400, WeightGoal.LOSE, null, null)
+        assertNull(none.indexNearest(start))
+        assertNull(none.indexNearest(10f, 100f))
+    }
+
+    @Test
+    fun daysArePlacedByDateAndTheNearestOneIsFoundFromAnXPosition() {
+        // Ten days across 100 px: 10 px a day.
+        assertEquals(listOf(0f, 10f, 40f, 100f), gappy.points.indices.map { gappy.xOf(it, 100f) })
+        assertEquals(0, gappy.indexNearest(0f, 100f))
+        assertEquals(1, gappy.indexNearest(24f, 100f))
+        assertEquals(2, gappy.indexNearest(26f, 100f))
+        assertEquals(2, gappy.indexNearest(69f, 100f))
+        assertEquals(3, gappy.indexNearest(71f, 100f))
+        assertEquals("past either edge", 0, gappy.indexNearest(-30f, 100f))
+        assertEquals(3, gappy.indexNearest(130f, 100f))
+        // Each point's own x finds it again.
+        gappy.points.indices.forEach { assertEquals(it, gappy.indexNearest(gappy.xOf(it, 320f), 320f)) }
+    }
+
+    @Test
+    fun anInspectedDayReadsItsOwnRunningTotal() {
+        assertEquals(listOf(400, 200, 700, 1_000), gappy.points.map { it.second })
+        val day = gappy.indexNearest(start.plusDays(1))!!
+        assertEquals(200, gappy.points[day].second)
+        assertEquals(200 / 7_700.0, CumulativeEnergyBalance.equivalentKg(gappy.points[day].second), 0.0001)
+        // A surplus on a day keeps its sign, so the header can say so.
+        val turning = CumulativeEnergyBalance.build(listOf(day(0, 3_000), day(1, 1_800)), 2_400, WeightGoal.LOSE, 70.0, 65.0)
+        assertEquals(listOf(-600, 0), turning.points.map { it.second })
+        assertTrue(CumulativeEnergyBalance.equivalentKg(-600) < 0)
+    }
 }

@@ -195,8 +195,9 @@ final class calorietrackerUITests: XCTestCase {
         reveal(viewMore, in: app)
         viewMore.swipeRight()
         XCTAssertFalse(details.exists)
-        reveal(today, in: app)
-        XCTAssertFalse(today.isSelected)
+        // On the first day of the week, yesterday is in the previous week: the strip
+        // turns to it and today's button is off screen. So it is checked, not revealed.
+        XCTAssertFalse(today.exists && today.isSelected)
         reveal(viewMore, in: app)
         viewMore.swipeLeft()
         XCTAssertFalse(details.exists)

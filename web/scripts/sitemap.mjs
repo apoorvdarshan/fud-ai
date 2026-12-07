@@ -5,21 +5,28 @@ const origin = "https://www.fud-ai.app";
 const escapeXml = (text) => text.replace(/[&<>"']/g, (char) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[char]);
 
+// Folders whose pages are published under /<folder>/<page>: the generated guides
+// and localized landing pages.
+export const pageDirectories = ["guides", "pt-br"];
+
 // Index the public HTML pages, not error pages, meal shares, or .html aliases.
 // Source lastmod from the page's WebPage schema rather than the build clock.
 export async function renderSitemap(root = site) {
   const entries = [];
   const titles = new Set();
   const descriptions = new Set();
+  const alternates = new Map();
   const files = (await readdir(root, { withFileTypes: true }))
     .filter((file) => file.isFile() && file.name.endsWith(".html"))
     .map((file) => file.name);
-  const guides = await readdir(new URL("guides/", root)).catch((error) => {
-    if (error.code !== "ENOENT") throw error;
-    return [];
-  });
-  for (const name of guides) {
-    if (name.endsWith(".html")) files.push(`guides/${name}`);
+  for (const directory of pageDirectories) {
+    const names = await readdir(new URL(`${directory}/`, root)).catch((error) => {
+      if (error.code !== "ENOENT") throw error;
+      return [];
+    });
+    for (const name of names) {
+      if (name.endsWith(".html")) files.push(`${directory}/${name}`);
+    }
   }
   for (const name of files) {
     const html = await readFile(new URL(name, root), "utf8");
@@ -35,6 +42,9 @@ export async function renderSitemap(root = site) {
       if (!value || seen.has(value)) throw new Error(`${name}: missing or duplicate title/description`);
       seen.add(value);
     }
+    const languages = [...html.matchAll(/<link rel="alternate" href="([^"]+)" hreflang="([^"]+)">/g)]
+      .map(([, href, language]) => `${language} ${href}`).sort().join("\n");
+    if (languages) alternates.set(canonical, languages);
 
     const schemas = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
       .flatMap((match) => {
@@ -62,6 +72,13 @@ export async function renderSitemap(root = site) {
       ...images.map((url) => `    <image:image><image:loc>${escapeXml(url)}</image:loc></image:image>`),
       "  </url>",
     ].join("\n") });
+  }
+  // Search engines ignore hreflang links that aren't returned: every language
+  // version must be an indexed page that lists the same set of alternates.
+  for (const [url, languages] of alternates) {
+    for (const href of languages.split("\n").map((line) => line.slice(line.indexOf(" ") + 1))) {
+      if (alternates.get(href) !== languages) throw new Error(`${url}: hreflang alternates differ on ${href}`);
+    }
   }
   entries.sort((a, b) => a.path.localeCompare(b.path, "en"));
   return [

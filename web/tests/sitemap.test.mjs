@@ -35,6 +35,38 @@ it("includes canonical nested guides and skips noindex utility pages", async () 
   expect(xml).toContain("<lastmod>2026-11-26</lastmod>");
 });
 
+it("includes localized pages under pt-br/ at their canonical paths", async () => {
+  await mkdir(new URL("pt-br/", root));
+  await page("pt-br/contador.html");
+  expect(await renderSitemap(root)).toContain(`<loc>${origin}/pt-br/contador</loc>`);
+  await page("pt-br/contador.html", { path: "/contador" });
+  await expect(renderSitemap(root)).rejects.toThrow("pt-br/contador.html: expected canonical");
+});
+
+const hreflang = (pairs) => pairs.map(([language, path]) =>
+  `<link rel="alternate" href="${origin}${path}" hreflang="${language}">`).join("\n");
+const languagePair = [["en", "/free"], ["pt-BR", "/pt-br/gratis"], ["x-default", "/free"]];
+
+it("accepts language versions that list each other with the same hreflang set", async () => {
+  await mkdir(new URL("pt-br/", root));
+  await page("free.html", { head: hreflang(languagePair) });
+  await page("pt-br/gratis.html", { head: hreflang(languagePair) });
+  const xml = await renderSitemap(root);
+  expect(xml).toContain(`<loc>${origin}/free</loc>`);
+  expect(xml).toContain(`<loc>${origin}/pt-br/gratis</loc>`);
+});
+
+it.each([
+  ["doesn't link back", { head: hreflang([["en", "/free"], ["x-default", "/free"]]) }],
+  ["lists a different set", { head: hreflang([["en", "/free"], ["pt-BR", "/pt-br/gratis"]]) }],
+  ["is not indexed", { head: hreflang(languagePair), noindex: true }],
+])("rejects an hreflang alternate that %s", async (_, options) => {
+  await mkdir(new URL("pt-br/", root));
+  await page("free.html", { head: hreflang(languagePair) });
+  await page("pt-br/gratis.html", options);
+  await expect(renderSitemap(root)).rejects.toThrow("hreflang alternates differ");
+});
+
 it.each(["2026-02-31", "2026-99-04"])("rejects invalid calendar date %s", async (date) => {
   await page("guides/meal.html", { date });
   await expect(renderSitemap(root)).rejects.toThrow("invalid WebPage dateModified");

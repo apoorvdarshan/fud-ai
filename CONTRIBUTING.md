@@ -211,6 +211,11 @@ use `code` spans and `[label](href)` links, and a `{ list: [...] }` block
 renders a bulleted list. Give a new guide its publication date after the
 updated date on the record.
 
+Localized landing pages live in `web/pt-br/` and are served as
+`/pt-br/<page>`. Link each language version to the others, and to an English
+`x-default`, with `hreflang` alternates; the sitemap build fails when the
+versions don't list the same set.
+
 ## Contact
 
 If you want to chat before opening a big PR, or you hit a wall and need help:

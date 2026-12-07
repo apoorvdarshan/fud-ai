@@ -1,6 +1,6 @@
 import { access, readFile, readdir } from "node:fs/promises";
 import { syncChrome } from "./sync-chrome.mjs";
-import { checkSitemap } from "./sitemap.mjs";
+import { checkSitemap, pageDirectories } from "./sitemap.mjs";
 
 const requiredFiles = [
   "404.html",
@@ -29,7 +29,9 @@ await checkSitemap();
 
 // Check internal assets and anchors on each public HTML page, not just home.
 const htmlFiles = requiredFiles.filter((name) => name.endsWith(".html"));
-htmlFiles.push(...(await readdir("guides")).filter((name) => name.endsWith(".html")).map((name) => `guides/${name}`));
+for (const directory of pageDirectories) {
+  htmlFiles.push(...(await readdir(directory)).filter((name) => name.endsWith(".html")).map((name) => `${directory}/${name}`));
+}
 const documents = new Map(await Promise.all(htmlFiles.map(async (name) => [name, await readFile(name, "utf8")])));
 for (const [name, html] of documents) {
   if (!html.includes('href="/flash.css?')) throw new Error(`${name} does not load the Flash theme`);

@@ -7,6 +7,7 @@ const pages = [
   "free-ai-calorie-tracker.html",
   "open-source-calorie-tracker.html",
   "privacy.html",
+  "pt-br/contador-de-calorias-com-ia-gratis.html",
   "terms.html",
   "vs-cal-ai.html",
 ];

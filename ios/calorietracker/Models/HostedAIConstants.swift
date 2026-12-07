@@ -57,6 +57,14 @@ enum HostedAIConstants {
         "com.apoorvdarshan.calorietracker.tip.feast",
     ]
 
+    // MARK: - Free actions
+
+    /// Hosted actions someone without a plan gets, once. Matches the Worker's
+    /// `HOSTED_AI_FREE_ACTIONS`; the Worker is what enforces it.
+    static let freeActions = 3
+    /// The "day" the Worker counts free actions under. It is not a date and never rolls over.
+    static let freeUsageDay = "free-scans"
+
     // MARK: - Daily limits
 
     static let plusDailyLimit = 30
@@ -151,7 +159,7 @@ enum HostedAIQuotaError: LocalizedError, Equatable {
         case .notHostedMode:
             return nil
         case .noActiveSubscription:
-            return String(localized: "Subscribe to Plus or Pro to use Hosted AI, or switch to BYOK in Settings → AI Access.")
+            return String(localized: "Your free scans are used up. Subscribe to Plus, or switch to your own key in Settings → AI Access.")
         case .quotaExceeded:
             return String(localized: "You're out of hosted AI actions for today. Buy credits, upgrade, or switch to BYOK.")
         case .rateLimited:

@@ -22,6 +22,8 @@ final class RevenueCatManager: NSObject {
     private(set) var lastError: String?
     private(set) var trialEligibility: [String: IntroEligibility] = [:]
     private(set) var trialEndsAt: Date?
+    /// When a monthly plan whose renewal was turned off runs out; nil otherwise.
+    private(set) var endingMonthlyPlanExpiry: Date?
 
     func hasThreeDayTrial(_ package: Package) -> Bool {
         let product = package.storeProduct
@@ -175,6 +177,10 @@ final class RevenueCatManager: NSObject {
             ?? info.entitlements[HostedAIConstants.plusEntitlementID].flatMap { $0.isActive ? $0 : nil }
         trialEndsAt = active?.periodType == .trial ? active?.expirationDate : nil
         updateTrialReminder(end: active?.willRenew == true ? trialEndsAt : nil)
+        let isMonthly = [HostedAIConstants.plusMonthlyProductID, HostedAIConstants.proMonthlyProductID]
+            .contains(active?.productIdentifier ?? "")
+        endingMonthlyPlanExpiry = (active?.willRenew == false && isMonthly && active?.periodType != .trial)
+            ? active?.expirationDate : nil
         hasProEntitlement = info.entitlements[HostedAIConstants.proEntitlementID]?.isActive == true
         hasPlusEntitlement = info.entitlements[HostedAIConstants.plusEntitlementID]?.isActive == true
         if hasProEntitlement {

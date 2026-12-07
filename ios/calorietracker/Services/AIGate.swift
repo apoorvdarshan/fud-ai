@@ -33,7 +33,9 @@ enum AIModeSettings {
 enum AIGate {
     static func requireHostedEntitlement() throws {
         guard AIModeSettings.isHosted else { return }
-        guard RevenueCatManager.shared.hasHostedEntitlement else {
+        // Without a plan there are a few free actions; the Worker has the last word on them.
+        guard RevenueCatManager.shared.hasHostedEntitlement
+                || HostedAIQuotaManager.shared.freeActionsRemaining > 0 else {
             throw HostedAIQuotaError.noActiveSubscription
         }
     }

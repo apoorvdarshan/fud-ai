@@ -26,6 +26,21 @@ struct HostedAIQuotaManagerTests {
         ISO8601DateFormatter().date(from: iso)!
     }
 
+    @Test func withoutAPlanTheNumbersAreTheFreeScansAndNeverRollOver() {
+        let (manager, _) = makeManager()
+        // Until the Worker has said otherwise, all three are left.
+        #expect(manager.freeActionsRemaining == 3)
+        manager.apply(snapshot(plan: .none, day: HostedAIConstants.freeUsageDay, used: 2, limit: 3, credits: 0))
+        #expect(manager.freeActionsRemaining == 1)
+        // Days later the count is the same: this is not a daily allowance.
+        #expect(manager.snapshot(plan: .none, now: date("2027-01-01T00:00:00Z")).dailyRemaining == 1)
+        manager.apply(snapshot(plan: .none, day: HostedAIConstants.freeUsageDay, used: 3, limit: 3, credits: 0))
+        #expect(manager.freeActionsRemaining == 0)
+        // A plan's numbers are not mistaken for the free scans.
+        manager.apply(snapshot(plan: .plus))
+        #expect(manager.freeActionsRemaining == 3)
+    }
+
     @Test func plusDailyLimitIs30() {
         #expect(HostedAIConstants.dailyLimit(for: .plus) == 30)
     }

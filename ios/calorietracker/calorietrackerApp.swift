@@ -22,6 +22,13 @@ struct calorietrackerApp: App {
     @State private var shortcutLaunchHasPriority = false
     @AppStorage(PostUpdatePrompts.bluetoothScaleIntroSeenKey) private var bluetoothScaleIntroSeen = false
     @State private var showBluetoothScaleIntro = false
+    @AppStorage(PostUpdatePrompts.plusIntroSeenKey) private var plusIntroSeen = false
+    @State private var showPlusIntro = false
+    @State private var plusIntroAccess: WhatsNewAccess?
+    @State private var plusIntroPage = 0
+    @AppStorage(PostUpdatePrompts.renewalOfferShownForKey) private var renewalOfferShownFor = 0.0
+    @State private var showYearlyOffer = false
+    @State private var showYearlyPlans = false
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var foodStore = FoodStore()
     @State private var weightStore = WeightStore()
@@ -86,6 +93,28 @@ struct calorietrackerApp: App {
             seen: bluetoothScaleIntroSeen, shortcutIntroStep: shortcutIntroStep
         ) {
             showBluetoothScaleIntro = true
+        } else {
+            Task { await presentPlusPromptsIfNeeded() }
+        }
+    }
+
+    /// The Plus introduction once, and after it the note about yearly for someone
+    /// whose monthly plan is running out.
+    private func presentPlusPromptsIfNeeded() async {
+        if PostUpdatePrompts.shouldIntroducePlus(
+            seen: plusIntroSeen, bluetoothScaleIntroSeen: bluetoothScaleIntroSeen, shortcutIntroStep: shortcutIntroStep
+        ) {
+            plusIntroAccess = await WhatsNewAccessCheck.current()
+            guard !showShortcutIntro, !showBluetoothScaleIntro, !shortcutLaunchHasPriority else { return }
+            plusIntroPage = 0
+            showPlusIntro = true
+            return
+        }
+        guard await RevenueCatManager.shared.refreshCustomerInfo() else { return }
+        let ending = RevenueCatManager.shared.endingMonthlyPlanExpiry
+        if PostUpdatePrompts.shouldOfferYearly(endingExpiry: ending, shownFor: renewalOfferShownFor), let ending {
+            renewalOfferShownFor = ending.timeIntervalSince1970
+            showYearlyOffer = true
         }
     }
 
@@ -153,6 +182,7 @@ struct calorietrackerApp: App {
                 shortcutLaunchHasPriority = true
                 showShortcutIntro = false
                 showBluetoothScaleIntro = false
+                showPlusIntro = false
             }
             .sheet(isPresented: $showShortcutIntro) {
                 ShortcutUpdateIntro(step: $shortcutIntroStep) {
@@ -167,6 +197,33 @@ struct calorietrackerApp: App {
                 }
                 // This sheet hangs off the window, outside the main content's environment.
                 .environment(bluetoothScaleManager)
+            }
+            .sheet(isPresented: $showPlusIntro) {
+                WhatsNewSheet(
+                    access: plusIntroAccess,
+                    selection: $plusIntroPage,
+                    onClose: {
+                        plusIntroSeen = true
+                        showPlusIntro = false
+                    },
+                    onAddKey: {},
+                    edition: .plus,
+                    onTryFree: {
+                        // Their own key stays saved; this only says who runs the AI.
+                        AIModeSettings.mode = .hosted
+                        plusIntroSeen = true
+                        showPlusIntro = false
+                    }
+                )
+            }
+            .alert("Your Plus plan is ending", isPresented: $showYearlyOffer) {
+                Button("See Yearly") { showYearlyPlans = true }
+                Button("Not now", role: .cancel) {}
+            } message: {
+                Text("Renewal is off for your monthly plan. Yearly costs less per month if you want to keep Plus.")
+            }
+            .sheet(isPresented: $showYearlyPlans) {
+                HostedPaywallView()
             }
             .tint(AppColors.calorie)
             .preferredColorScheme(colorScheme)

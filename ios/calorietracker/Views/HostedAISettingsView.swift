@@ -29,7 +29,8 @@ struct HostedAISettingsView: View {
                     }
                 }
                 .onChange(of: aiMode) { _, newValue in
-                    if newValue == .hosted && !rc.hasHostedEntitlement {
+                    // Without a plan, hosted runs on the free scans while any are left.
+                    if newValue == .hosted && !rc.hasHostedEntitlement && quotaManager.freeActionsRemaining == 0 {
                         aiMode = .byok
                         showPaywall = true
                     } else {
@@ -43,11 +44,16 @@ struct HostedAISettingsView: View {
             if aiMode == .hosted {
                 Section {
                     LabeledContent("Plan", value: rc.activePlan.displayName)
+                    if !rc.hasHostedEntitlement {
+                        LabeledContent("Free scans left", value: "\(quotaManager.freeActionsRemaining)")
+                    }
                     if let end = rc.trialEndsAt {
                         LabeledContent("Trial ends", value: end.formatted(date: .abbreviated, time: .shortened))
                     }
-                    LabeledContent("Today (UTC)", value: "\(quota.dailyUsed)/\(quota.dailyLimit)")
-                    LabeledContent("Credit bank", value: "\(quota.creditBank)")
+                    if rc.hasHostedEntitlement {
+                        LabeledContent("Today (UTC)", value: "\(quota.dailyUsed)/\(quota.dailyLimit)")
+                        LabeledContent("Credit bank", value: "\(quota.creditBank)")
+                    }
                 } header: {
                     Text("Hosted Plan")
                 } footer: {
@@ -73,7 +79,7 @@ struct HostedAISettingsView: View {
         .task {
             await rc.refreshCustomerInfo()
             await rc.loadOfferings()
-            if rc.hasHostedEntitlement {
+            if rc.hasHostedEntitlement || aiMode == .hosted {
                 await quotaManager.refresh()
             }
         }
@@ -258,10 +264,6 @@ struct HostedPaywallView: View {
             .task {
                 await rc.loadOfferings()
                 didFinishInitialLoad = true
-                // Subscribers opening this sheet are here to upgrade; start them on Pro.
-                if rc.activePlan == .plus {
-                    selectedPlan = .pro
-                }
                 reconcileSelection()
             }
             .onChange(of: selectedPeriod) { _, _ in
@@ -309,6 +311,11 @@ struct HostedPaywallView: View {
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
+                if !rc.hasHostedEntitlement, HostedAIQuotaManager.shared.freeActionsRemaining > 0 {
+                    Text("Free scans left: \(HostedAIQuotaManager.shared.freeActionsRemaining)")
+                        .font(.system(.footnote, design: .rounded, weight: .semibold))
+                        .foregroundStyle(AppColors.calorie)
+                }
             }
         }
         .frame(maxWidth: .infinity)
@@ -329,7 +336,8 @@ struct HostedPaywallView: View {
                     if let package = package(for: .plus) {
                         planCard(plan: .plus, package: package)
                     }
-                    if let package = package(for: .pro) {
+                    // Pro is no longer sold. Someone who has it still sees their plan.
+                    if rc.activePlan == .pro, let package = package(for: .pro) {
                         planCard(plan: .pro, package: package)
                     }
                 }
@@ -575,7 +583,7 @@ struct HostedPaywallView: View {
 
     /// Plans that render a card for the selected period, in display order.
     private var visiblePlans: [HostedPlan] {
-        Self.plans.filter { package(for: $0) != nil }
+        Self.plans.filter { ($0 != .pro || rc.activePlan == .pro) && package(for: $0) != nil }
     }
 
     private var selectedPackage: Package? {

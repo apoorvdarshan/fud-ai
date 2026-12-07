@@ -11,6 +11,15 @@ nonisolated enum WhatsNewPage: Hashable, Sendable {
     case access
     case support
     case developer
+    /// The free scans and Plus, for someone who has been using their own key.
+    case plusOffer
+}
+
+/// Which one-time pop-up this is.
+nonisolated enum WhatsNewEdition: Sendable {
+    case liveVoice
+    /// Plus with free scans to try it, then how to support and follow Fud AI.
+    case plus
 }
 
 /// What the access page can offer, from the subscription and the saved keys.
@@ -24,7 +33,11 @@ nonisolated struct WhatsNewAccess: Equatable, Sendable {
 nonisolated enum WhatsNewPages {
     /// - Parameter access: nil when the subscription couldn't be checked. The access page is
     ///   then left out, so a subscriber is never asked to subscribe.
-    static func pages(access: WhatsNewAccess?) -> [WhatsNewPage] {
+    static func pages(access: WhatsNewAccess?, edition: WhatsNewEdition = .liveVoice) -> [WhatsNewPage] {
+        if edition == .plus {
+            // A subscriber, or someone whose plans could not be loaded, is not offered them.
+            return (access?.canBuyPlans == true ? [.plusOffer] : []) + [.support, .developer]
+        }
         var pages: [WhatsNewPage] = [.liveVoice]
         if let access, access.canBuyPlans || access.needsLiveVoiceSetup {
             pages.append(.access)
@@ -141,12 +154,15 @@ struct WhatsNewSheet: View {
     @Binding var selection: Int
     var onClose: () -> Void
     var onAddKey: () -> Void
+    var edition: WhatsNewEdition = .liveVoice
+    /// "Try 3 Free Scans" on the Plus page.
+    var onTryFree: () -> Void = {}
 
     @State private var muted = false
     @State private var showPlans = false
     @Environment(\.scenePhase) private var scenePhase
 
-    private var pages: [WhatsNewPage] { WhatsNewPages.pages(access: access) }
+    private var pages: [WhatsNewPage] { WhatsNewPages.pages(access: access, edition: edition) }
     private var isLast: Bool { selection >= pages.count - 1 }
 
     var body: some View {
@@ -173,13 +189,14 @@ struct WhatsNewSheet: View {
         .sheet(isPresented: $showPlans) {
             HostedPaywallView()
         }
-        .onAppear { WhatsNewAudio.apply(.followingSilentSwitch) }
-        .onDisappear { WhatsNewAudio.end() }
+        // Only the Live Voice edition plays a video.
+        .onAppear { if edition == .liveVoice { WhatsNewAudio.apply(.followingSilentSwitch) } }
+        .onDisappear { if edition == .liveVoice { WhatsNewAudio.end() } }
         .onChange(of: selection) { _, page in
             if page != 0 { muted = true }
         }
         .onChange(of: muted) { _, isMuted in
-            WhatsNewAudio.apply(isMuted ? .muted : .on)
+            if edition == .liveVoice { WhatsNewAudio.apply(isMuted ? .muted : .on) }
         }
         .onChange(of: scenePhase) { _, phase in
             // Leaving the app turns the sound back off, so other audio is never held up.
@@ -201,6 +218,8 @@ struct WhatsNewSheet: View {
                     onAddKey: onAddKey
                 )
             }
+        case .plusOffer:
+            WhatsNewPlusOfferPage(onTryFree: onTryFree, onPlans: { showPlans = true })
         case .support:
             WhatsNewSupportPage()
         case .developer:
@@ -436,6 +455,47 @@ private struct WhatsNewAccessPage: View {
                     .padding(.top, 4)
                     .accessibilityHidden(true)
                 }
+            }
+        }
+    }
+}
+
+// MARK: - Plus, with free scans to try it
+
+private struct WhatsNewPlusOfferPage: View {
+    var onTryFree: () -> Void
+    var onPlans: () -> Void
+
+    var body: some View {
+        WhatsNewPageScroll {
+            Image("onboardingLogo")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 72, height: 72)
+                .accessibilityHidden(true)
+
+            VStack(spacing: 8) {
+                Text("Try Fud AI Without a Key")
+                    .font(.system(.title2, design: .rounded, weight: .bold))
+                    .accessibilityAddTraits(.isHeader)
+                Text("Fud AI can run the AI for you. Try 3 free scans, then choose Plus if you like it. Your own key keeps working, free, as before.")
+                    .font(.system(.body, design: .rounded))
+                    .foregroundStyle(.secondary)
+            }
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
+
+            VStack(spacing: 10) {
+                Button(action: onTryFree) {
+                    WhatsNewButtonLabel(title: "Try 3 Free Scans", systemImage: "sparkles", prominent: true)
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("whatsNew.tryFree")
+                Button(action: onPlans) {
+                    WhatsNewButtonLabel(title: "See Plus Plans", prominent: false)
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("whatsNew.plusPlans")
             }
         }
     }

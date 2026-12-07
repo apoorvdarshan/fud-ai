@@ -13368,6 +13368,1686 @@
         }
       }
     },
+    "Your free scans are used up. Subscribe to Plus, or switch to your own key in Settings → AI Access.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انتهت عمليات المسح المجانية. اشترك في Plus أو انتقل إلى مفتاحك الخاص من الإعدادات ← الوصول إلى الذكاء الاصطناعي."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulsuz skanlarınız bitdi. Plus-a abunə olun və ya Ayarlar → AI girişi bölməsində öz açarınıza keçin."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bezplatné skeny jsou vyčerpány. Předplaťte si Plus, nebo v Nastavení → Přístup k AI přepněte na vlastní klíč."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine kostenlosen Scans sind aufgebraucht. Abonniere Plus oder wechsle unter Einstellungen → KI-Zugang zu deinem eigenen Schlüssel."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Has usado tus escaneos gratis. Suscríbete a Plus o cambia a tu propia clave en Ajustes → Acceso a la IA."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vos scans gratuits sont épuisés. Abonnez-vous à Plus ou passez à votre propre clé dans Réglages → Accès à l’IA."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके मुफ़्त स्कैन खत्म हो गए हैं। Plus सब्सक्राइब करें, या सेटिंग्स → AI एक्सेस में अपनी key पर स्विच करें।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hai esaurito le scansioni gratuite. Abbonati a Plus o passa alla tua chiave in Impostazioni → Accesso IA."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無料スキャンを使い切りました。Plusに登録するか、設定 → AIアクセスで自分のキーに切り替えてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "무료 스캔을 모두 사용했습니다. Plus를 구독하거나 설정 → AI 액세스에서 내 키로 전환하세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je gratis scans zijn op. Abonneer je op Plus of schakel over naar je eigen sleutel in Instellingen → AI-toegang."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Darmowe skany zostały wykorzystane. Zasubskrybuj Plus lub przełącz się na własny klucz w Ustawienia → Dostęp do AI."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seus scans grátis acabaram. Assine o Plus ou mude para sua própria chave em Ajustes → Acesso à IA."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scanările gratuite s-au terminat. Abonează-te la Plus sau treci la propria cheie din Setări → Acces AI."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Бесплатные сканирования закончились. Оформите Plus или переключитесь на свой ключ в Настройки → Доступ к ИИ."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ücretsiz taramaların bitti. Plus’a abone ol veya Ayarlar → AI Erişimi’nden kendi anahtarına geç."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Безкоштовні сканування вичерпано. Оформіть Plus або перейдіть на власний ключ у Налаштування → Доступ до ШІ."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "免费扫描次数已用完。请订阅 Plus，或在“设置 → AI 访问”中切换为自己的密钥。"
+          }
+        }
+      }
+    },
+    "Fud AI runs the AI for you, with no API key to set up. Switch to your own key anytime in Settings.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يشغّل Fud AI الذكاء الاصطناعي عنك دون إعداد مفتاح API. يمكنك الانتقال إلى مفتاحك الخاص في أي وقت من الإعدادات."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI süni intellekti sizin yerinizə işlədir, API açarı qurmağa ehtiyac yoxdur. İstənilən vaxt Ayarlarda öz açarınıza keçə bilərsiniz."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI spouští AI za vás, bez nastavování klíče API. Na vlastní klíč můžete kdykoli přepnout v Nastavení."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI führt die KI für dich aus, ohne dass du einen API-Schlüssel einrichten musst. In den Einstellungen kannst du jederzeit zu deinem eigenen Schlüssel wechseln."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI ejecuta la IA por ti, sin configurar ninguna clave de API. Puedes cambiar a tu propia clave cuando quieras en Ajustes."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI exécute l’IA pour vous, sans clé API à configurer. Vous pouvez passer à votre propre clé à tout moment dans les Réglages."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI आपके लिए AI चलाता है, कोई API key सेट करने की ज़रूरत नहीं। सेटिंग्स में कभी भी अपनी key पर स्विच करें।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI esegue l’IA per te, senza chiavi API da configurare. Puoi passare alla tua chiave in qualsiasi momento dalle Impostazioni."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AIがAIを代わりに実行します。APIキーの設定は不要です。設定からいつでも自分のキーに切り替えられます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI가 AI를 대신 실행하므로 API 키를 설정할 필요가 없습니다. 설정에서 언제든지 내 키로 전환할 수 있습니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI voert de AI voor je uit, zonder dat je een API-sleutel hoeft in te stellen. Je kunt in Instellingen altijd overschakelen naar je eigen sleutel."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI uruchamia AI za Ciebie, bez konfigurowania klucza API. W Ustawieniach możesz w każdej chwili przełączyć się na własny klucz."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Fud AI executa a IA para você, sem configurar chave de API. Você pode mudar para sua própria chave quando quiser em Ajustes."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI rulează AI-ul pentru tine, fără să configurezi o cheie API. Poți trece oricând la propria cheie din Setări."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI запускает ИИ за вас, настраивать ключ API не нужно. В любой момент можно переключиться на свой ключ в Настройках."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI yapay zekâyı senin için çalıştırır, API anahtarı kurmana gerek yok. İstediğin zaman Ayarlar’dan kendi anahtarına geçebilirsin."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI запускає ШІ за вас, налаштовувати ключ API не потрібно. Будь-коли можна перейти на власний ключ у Налаштуваннях."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI 为你运行 AI，无需设置 API 密钥。你可以随时在设置中切换为自己的密钥。"
+          }
+        }
+      }
+    },
+    "Start Free": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ابدأ مجانًا"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulsuz başla"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Začít zdarma"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kostenlos starten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empezar gratis"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commencer gratuitement"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मुफ़्त शुरू करें"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inizia gratis"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無料で始める"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "무료로 시작"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gratis beginnen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zacznij za darmo"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Começar grátis"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Începe gratuit"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Начать бесплатно"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ücretsiz başla"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Почати безкоштовно"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "免费开始"
+          }
+        }
+      }
+    },
+    "3 free AI scans with nothing to set up. After that, Plus runs the AI for you.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 عمليات مسح مجانية بالذكاء الاصطناعي دون أي إعداد. بعدها يشغّل Plus الذكاء الاصطناعي عنك."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heç nə qurmadan 3 pulsuz AI skanı. Sonra Plus süni intellekti sizin yerinizə işlədir."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 bezplatné AI skeny bez jakéhokoli nastavování. Potom AI za vás spouští Plus."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 kostenlose KI-Scans ohne Einrichtung. Danach führt Plus die KI für dich aus."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 escaneos de IA gratis sin configurar nada. Después, Plus ejecuta la IA por ti."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 scans IA gratuits sans rien configurer. Ensuite, Plus exécute l’IA pour vous."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बिना किसी सेटअप के 3 मुफ़्त AI स्कैन। उसके बाद Plus आपके लिए AI चलाता है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 scansioni IA gratuite senza configurare nulla. Poi Plus esegue l’IA per te."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定不要で無料のAIスキャンが3回。その後はPlusがAIを代わりに実行します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "설정 없이 무료 AI 스캔 3회. 그 후에는 Plus가 AI를 대신 실행합니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 gratis AI-scans zonder iets in te stellen. Daarna voert Plus de AI voor je uit."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 darmowe skany AI bez żadnej konfiguracji. Potem AI uruchamia za Ciebie Plus."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 scans de IA grátis sem configurar nada. Depois, o Plus executa a IA para você."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 scanări AI gratuite fără nicio configurare. Apoi Plus rulează AI-ul pentru tine."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 бесплатных ИИ-сканирования без какой-либо настройки. Дальше ИИ за вас запускает Plus."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiçbir kurulum olmadan 3 ücretsiz AI taraması. Sonrasında yapay zekâyı senin için Plus çalıştırır."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 безкоштовні ШІ-сканування без жодних налаштувань. Далі ШІ за вас запускає Plus."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 次免费 AI 扫描，无需任何设置。之后由 Plus 为你运行 AI。"
+          }
+        }
+      }
+    },
+    "Free": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مجاني"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulsuz"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zdarma"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kostenlos"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gratis"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gratuit"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मुफ़्त"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gratis"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無料"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "무료"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gratis"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Za darmo"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grátis"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gratuit"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Бесплатно"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ücretsiz"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Безкоштовно"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "免费"
+          }
+        }
+      }
+    },
+    "You get 3 free AI scans to try Fud AI. After that, pick Plus or switch to your own key in Settings. Nothing in the app is locked.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحصل على 3 عمليات مسح مجانية لتجربة Fud AI. بعدها اختر Plus أو انتقل إلى مفتاحك الخاص من الإعدادات. لا شيء في التطبيق مقفل."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI-ni sınamaq üçün 3 pulsuz AI skanı alırsınız. Sonra Plus seçin və ya Ayarlarda öz açarınıza keçin. Tətbiqdə heç nə kilidli deyil."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na vyzkoušení Fud AI máte 3 bezplatné AI skeny. Potom si vyberte Plus, nebo v Nastavení přepněte na vlastní klíč. Nic v aplikaci není zamčené."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du erhältst 3 kostenlose KI-Scans, um Fud AI auszuprobieren. Danach wählst du Plus oder wechselst in den Einstellungen zu deinem eigenen Schlüssel. In der App ist nichts gesperrt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tienes 3 escaneos de IA gratis para probar Fud AI. Después, elige Plus o cambia a tu propia clave en Ajustes. Nada en la app está bloqueado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous disposez de 3 scans IA gratuits pour essayer Fud AI. Ensuite, choisissez Plus ou passez à votre propre clé dans les Réglages. Rien n’est verrouillé dans l’app."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI आज़माने के लिए आपको 3 मुफ़्त AI स्कैन मिलते हैं। उसके बाद Plus चुनें या सेटिंग्स में अपनी key पर स्विच करें। ऐप में कुछ भी लॉक नहीं है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hai 3 scansioni IA gratuite per provare Fud AI. Poi scegli Plus o passa alla tua chiave nelle Impostazioni. Nulla nell’app è bloccato."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AIを試せる無料のAIスキャンが3回あります。その後はPlusを選ぶか、設定で自分のキーに切り替えてください。アプリの機能は何もロックされません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI를 체험할 수 있는 무료 AI 스캔 3회가 제공됩니다. 그 후에는 Plus를 선택하거나 설정에서 내 키로 전환하세요. 앱에서 잠긴 기능은 없습니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je krijgt 3 gratis AI-scans om Fud AI te proberen. Kies daarna Plus of schakel in Instellingen over naar je eigen sleutel. Niets in de app is vergrendeld."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masz 3 darmowe skany AI, aby wypróbować Fud AI. Potem wybierz Plus lub przełącz się na własny klucz w Ustawieniach. Nic w aplikacji nie jest zablokowane."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você tem 3 scans de IA grátis para experimentar o Fud AI. Depois, escolha o Plus ou mude para sua própria chave em Ajustes. Nada no app fica bloqueado."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primești 3 scanări AI gratuite ca să încerci Fud AI. Apoi alege Plus sau treci la propria cheie din Setări. Nimic din aplicație nu este blocat."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У вас есть 3 бесплатных ИИ-сканирования, чтобы попробовать Fud AI. Затем выберите Plus или переключитесь на свой ключ в Настройках. В приложении ничего не заблокировано."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI’yi denemen için 3 ücretsiz AI taraması veriyoruz. Sonrasında Plus’ı seç veya Ayarlar’dan kendi anahtarına geç. Uygulamada hiçbir şey kilitli değil."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ви маєте 3 безкоштовні ШІ-сканування, щоб спробувати Fud AI. Потім оберіть Plus або перейдіть на власний ключ у Налаштуваннях. У застосунку нічого не заблоковано."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你有 3 次免费 AI 扫描来试用 Fud AI。之后可选择 Plus，或在设置中切换为自己的密钥。应用内没有任何功能被锁定。"
+          }
+        }
+      }
+    },
+    "Free scans left": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عمليات المسح المجانية المتبقية"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qalan pulsuz skanlar"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zbývající bezplatné skeny"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbleibende kostenlose Scans"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escaneos gratis restantes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scans gratuits restants"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बचे हुए मुफ़्त स्कैन"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scansioni gratuite rimaste"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無料スキャンの残り"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "남은 무료 스캔"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resterende gratis scans"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pozostałe darmowe skany"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scans grátis restantes"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scanări gratuite rămase"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Осталось бесплатных сканирований"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalan ücretsiz taramalar"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Залишилося безкоштовних сканувань"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "剩余免费扫描"
+          }
+        }
+      }
+    },
+    "Free scans left: %lld": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عمليات المسح المجانية المتبقية: %lld"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qalan pulsuz skanlar: %lld"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zbývající bezplatné skeny: %lld"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbleibende kostenlose Scans: %lld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escaneos gratis restantes: %lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scans gratuits restants : %lld"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बचे हुए मुफ़्त स्कैन: %lld"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scansioni gratuite rimaste: %lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無料スキャンの残り: %lld"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "남은 무료 스캔: %lld"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resterende gratis scans: %lld"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pozostałe darmowe skany: %lld"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scans grátis restantes: %lld"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scanări gratuite rămase: %lld"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Осталось бесплатных сканирований: %lld"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalan ücretsiz taramalar: %lld"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Залишилося безкоштовних сканувань: %lld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "剩余免费扫描：%lld"
+          }
+        }
+      }
+    },
+    "Try Fud AI Without a Key": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جرّب Fud AI بلا مفتاح"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI-ni açarsız sınayın"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vyzkoušejte Fud AI bez klíče"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI ohne Schlüssel testen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prueba Fud AI sin clave"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Essayez Fud AI sans clé"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बिना key के Fud AI आज़माएँ"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prova Fud AI senza chiave"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キーなしでFud AIを試す"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "키 없이 Fud AI 사용해 보기"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Probeer Fud AI zonder sleutel"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wypróbuj Fud AI bez klucza"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Experimente o Fud AI sem chave"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Încearcă Fud AI fără cheie"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Попробуйте Fud AI без ключа"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI’yi anahtarsız dene"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Спробуйте Fud AI без ключа"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无需密钥试用 Fud AI"
+          }
+        }
+      }
+    },
+    "Fud AI can run the AI for you. Try 3 free scans, then choose Plus if you like it. Your own key keeps working, free, as before.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستطيع Fud AI تشغيل الذكاء الاصطناعي عنك. جرّب 3 عمليات مسح مجانية ثم اختر Plus إن أعجبك. مفتاحك الخاص يبقى يعمل مجانًا كما كان."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI süni intellekti sizin yerinizə işlədə bilər. 3 pulsuz skanı sınayın, bəyənsəniz Plus seçin. Öz açarınız əvvəlki kimi pulsuz işləyir."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI může spouštět AI za vás. Vyzkoušejte 3 bezplatné skeny a pak si vyberte Plus, pokud se vám bude líbit. Váš vlastní klíč funguje dál, zdarma jako dosud."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI kann die KI für dich ausführen. Teste 3 kostenlose Scans und wähle Plus, wenn es dir gefällt. Dein eigener Schlüssel funktioniert weiterhin kostenlos wie bisher."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI puede ejecutar la IA por ti. Prueba 3 escaneos gratis y elige Plus si te gusta. Tu propia clave sigue funcionando, gratis, como antes."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI peut exécuter l’IA pour vous. Essayez 3 scans gratuits, puis choisissez Plus si cela vous plaît. Votre propre clé continue de fonctionner, gratuitement, comme avant."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI आपके लिए AI चला सकता है। 3 मुफ़्त स्कैन आज़माएँ, फिर पसंद आए तो Plus चुनें। आपकी अपनी key पहले की तरह मुफ़्त काम करती रहेगी।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI può eseguire l’IA per te. Prova 3 scansioni gratuite, poi scegli Plus se ti piace. La tua chiave continua a funzionare, gratis, come prima."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AIがAIを代わりに実行できます。無料スキャンを3回試して、気に入ったらPlusを選んでください。自分のキーはこれまでどおり無料で使えます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI가 AI를 대신 실행할 수 있습니다. 무료 스캔 3회를 사용해 보고 마음에 들면 Plus를 선택하세요. 내 키는 이전처럼 무료로 계속 작동합니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI kan de AI voor je uitvoeren. Probeer 3 gratis scans en kies daarna Plus als het bevalt. Je eigen sleutel blijft gratis werken, net als voorheen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI może uruchamiać AI za Ciebie. Wypróbuj 3 darmowe skany, a potem wybierz Plus, jeśli Ci się spodoba. Twój własny klucz działa dalej, za darmo, jak dotąd."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Fud AI pode executar a IA para você. Experimente 3 scans grátis e escolha o Plus se gostar. Sua própria chave continua funcionando, grátis, como antes."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI poate rula AI-ul pentru tine. Încearcă 3 scanări gratuite, apoi alege Plus dacă îți place. Propria ta cheie funcționează în continuare, gratuit, ca până acum."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI может запускать ИИ за вас. Попробуйте 3 бесплатных сканирования и выберите Plus, если понравится. Ваш собственный ключ продолжает работать бесплатно, как и раньше."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI yapay zekâyı senin için çalıştırabilir. 3 ücretsiz taramayı dene, beğenirsen Plus’ı seç. Kendi anahtarın eskisi gibi ücretsiz çalışmaya devam eder."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI може запускати ШІ за вас. Спробуйте 3 безкоштовні сканування й оберіть Plus, якщо сподобається. Ваш власний ключ і далі працює безкоштовно, як раніше."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI 可以为你运行 AI。先试用 3 次免费扫描，喜欢再选择 Plus。你自己的密钥仍像以前一样免费使用。"
+          }
+        }
+      }
+    },
+    "Try 3 Free Scans": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جرّب 3 عمليات مسح مجانية"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 pulsuz skanı sına"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vyzkoušet 3 skeny zdarma"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 kostenlose Scans testen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Probar 3 escaneos gratis"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Essayer 3 scans gratuits"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 मुफ़्त स्कैन आज़माएँ"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prova 3 scansioni gratuite"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無料スキャンを3回試す"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "무료 스캔 3회 사용해 보기"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 gratis scans proberen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wypróbuj 3 darmowe skany"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Experimentar 3 scans grátis"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Încearcă 3 scanări gratuite"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Попробовать 3 сканирования"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 ücretsiz taramayı dene"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Спробувати 3 сканування"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "试用 3 次免费扫描"
+          }
+        }
+      }
+    },
+    "See Plus Plans": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عرض خطط Plus"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus planlarına bax"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zobrazit plány Plus"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus-Tarife ansehen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver planes Plus"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voir les formules Plus"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus प्लान देखें"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vedi i piani Plus"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plusプランを見る"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus 플랜 보기"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus-abonnementen bekijken"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zobacz plany Plus"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver planos Plus"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vezi planurile Plus"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Посмотреть планы Plus"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus planlarını gör"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Переглянути плани Plus"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看 Plus 方案"
+          }
+        }
+      }
+    },
+    "Your Plus plan is ending": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خطة Plus توشك على الانتهاء"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus planınız bitir"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Váš plán Plus končí"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Plus-Tarif endet"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu plan Plus está por terminar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre formule Plus se termine"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपका Plus प्लान खत्म हो रहा है"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo piano Plus sta per terminare"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plusプランがまもなく終了します"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus 플랜이 곧 종료됩니다"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je Plus-abonnement loopt af"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twój plan Plus dobiega końca"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu plano Plus está terminando"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planul tău Plus se încheie"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ваш план Plus заканчивается"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus planın sona eriyor"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ваш план Plus закінчується"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的 Plus 方案即将结束"
+          }
+        }
+      }
+    },
+    "See Yearly": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عرض السنوية"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İlliyə bax"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zobrazit roční"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jahrestarif ansehen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver anual"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voir l’annuel"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "वार्षिक देखें"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vedi annuale"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "年額を見る"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연간 보기"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jaarlijks bekijken"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zobacz roczny"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver anual"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vezi anual"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Посмотреть годовой"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yıllık planı gör"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Переглянути річний"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看年付"
+          }
+        }
+      }
+    },
+    "Renewal is off for your monthly plan. Yearly costs less per month if you want to keep Plus.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التجديد متوقف لخطتك الشهرية. الخطة السنوية أقل تكلفة شهريًا إن أردت الاحتفاظ بـ Plus."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aylıq planınızın yenilənməsi söndürülüb. Plus-u saxlamaq istəsəniz, illik plan ayda daha ucuz başa gəlir."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obnovování měsíčního plánu je vypnuté. Pokud si chcete Plus ponechat, roční plán vyjde měsíčně levněji."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Verlängerung deines Monatstarifs ist deaktiviert. Der Jahrestarif kostet pro Monat weniger, falls du Plus behalten möchtest."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La renovación de tu plan mensual está desactivada. El plan anual cuesta menos al mes si quieres conservar Plus."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le renouvellement de votre formule mensuelle est désactivé. La formule annuelle coûte moins cher par mois si vous souhaitez garder Plus."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके मासिक प्लान का रिन्यूअल बंद है। अगर आप Plus रखना चाहते हैं, तो वार्षिक प्लान प्रति माह सस्ता पड़ता है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il rinnovo del tuo piano mensile è disattivato. Il piano annuale costa meno al mese se vuoi mantenere Plus."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "月額プランの自動更新がオフになっています。Plusを続ける場合は、年額プランのほうが月あたりの料金が安くなります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "월간 플랜의 갱신이 꺼져 있습니다. Plus를 유지하려면 연간 플랜이 월 기준으로 더 저렴합니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De verlenging van je maandabonnement staat uit. Het jaarabonnement kost per maand minder als je Plus wilt houden."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odnawianie planu miesięcznego jest wyłączone. Plan roczny kosztuje mniej miesięcznie, jeśli chcesz zachować Plus."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A renovação do seu plano mensal está desativada. O plano anual custa menos por mês se você quiser manter o Plus."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reînnoirea planului tău lunar este dezactivată. Planul anual costă mai puțin pe lună dacă vrei să păstrezi Plus."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Продление месячного плана отключено. Годовой план обходится дешевле в месяц, если вы хотите сохранить Plus."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aylık planının yenilemesi kapalı. Plus’ı sürdürmek istersen yıllık plan aylık bazda daha ucuz."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поновлення місячного плану вимкнено. Річний план коштує менше на місяць, якщо ви хочете зберегти Plus."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的月付方案已关闭续订。如果想继续使用 Plus，年付方案每月更便宜。"
+          }
+        }
+      }
+    },
     "Accept & Continue": {
       "comment": "A button that lets the user accept the app's Terms of Service and Privacy Policy.",
       "isCommentAutoGenerated": true,

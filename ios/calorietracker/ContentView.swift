@@ -4830,6 +4830,7 @@ struct ProfileView: View {
     @Environment(CloudBackupService.self) private var cloudBackupService
     /// Optional: previews and other hosts of this view do not supply it.
     @Environment(BluetoothScaleManager.self) private var bluetoothScaleManager: BluetoothScaleManager?
+    @Environment(WaterHealthSync.self) private var waterHealthSync: WaterHealthSync?
     private var profile: UserProfile {
         get { profileStore.profile }
         nonmutating set { profileStore.profile = newValue }
@@ -4856,6 +4857,7 @@ struct ProfileView: View {
     @AppStorage(WaterSettings.dailyGoalKey) private var waterDailyGoal = WaterSettings.defaultDailyGoalMl
     @AppStorage(WaterSettings.unitKey) private var waterUnitRaw = WaterUnit.defaultUnit.rawValue
     @AppStorage(WaterQuickAddPresets.key) private var waterQuickAddPresetsRaw = ""
+    @AppStorage(WaterHealthSync.enabledKey) private var waterHealthSyncEnabled = false
     @AppStorage(FastingSettings.enabledKey) private var fastingTrackingEnabled = false
     @AppStorage(FastingSettings.defaultGoalMinutesKey) private var fastingDefaultGoalMinutes = FastingSettings.defaultGoalMinutes
 
@@ -4903,6 +4905,7 @@ struct ProfileView: View {
     @State private var showDefaultGramsInfo = false
     @State private var showAdaptiveGoalsInfo = false
     @State private var showEnergyBurnInfo = false
+    @State private var showWaterHealthDenied = false
     @State private var energyBurnToggleReverting = false
     @State private var isRecalculatingGoals = false
     @State private var isApplyingAdaptiveGoals = false
@@ -6602,6 +6605,25 @@ struct ProfileView: View {
                 }
                 .listRowBackground(AppColors.appCard)
 
+                if healthKitEnabled && waterTrackingEnabled {
+                    Section {
+                        Toggle(isOn: $waterHealthSyncEnabled) {
+                            Label {
+                                Text("Write Water to Apple Health")
+                            } icon: {
+                                Image(systemName: "drop.fill")
+                                    .foregroundStyle(.blue)
+                            }
+                        }
+                        .onChange(of: waterHealthSyncEnabled) { _, enabled in
+                            handleWaterHealthSyncToggle(enabled)
+                        }
+                    } footer: {
+                        Text("Writes new or changed Fud AI water logs, including changes from diary imports, and removes a log's water from Apple Health when you delete it here. Turning this off does not remove water already in Apple Health.")
+                    }
+                    .listRowBackground(AppColors.appCard)
+                }
+
                 BluetoothScaleSettingsSection()
                 }
 
@@ -6870,6 +6892,11 @@ struct ProfileView: View {
                 Button("OK", role: .cancel) { }
             } message: {
                 Text("When on, Fud AI uses Apple Health’s recent measured-energy window as your maintenance anchor when calculating goals instead of the formula estimate: measured total energy when enough days are available; otherwise, average measured active energy + formula BMR. No AI is used to read your burn. Requires Apple Health. Works with the Recalculate button and with Adaptive Goals.")
+            }
+            .alert("Apple Health", isPresented: $showWaterHealthDenied) {
+                Button("OK", role: .cancel) { }
+            } message: {
+                Text("Fud AI can't write water to Apple Health. Allow Water for Fud AI in the Health app, then try again.")
             }
             .alert(adaptiveGoalAlertTitle, isPresented: $showAdaptiveGoalAlert) {
                 Button("OK", role: .cancel) { }
@@ -7682,6 +7709,22 @@ struct ProfileView: View {
             }
         } else {
             healthKitManager.stopObserver()
+        }
+    }
+
+    private func handleWaterHealthSyncToggle(_ enabled: Bool) {
+        guard enabled else {
+            waterHealthSync?.setEnabled(false)
+            return
+        }
+        Task {
+            if await healthKitManager.requestWaterWriteAuthorization() {
+                waterHealthSync?.setEnabled(true)
+                await waterHealthSync?.drain()
+            } else {
+                waterHealthSyncEnabled = false
+                showWaterHealthDenied = true
+            }
         }
     }
 

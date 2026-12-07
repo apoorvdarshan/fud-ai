@@ -148,6 +148,9 @@ struct WaterEntry: Codable, Identifiable, Equatable {
 final class WaterStore {
     private(set) var entries: [WaterEntry] = []
     var onEntriesChanged: (() -> Void)?
+    /// The diary before and after a log was added, deleted or imported, for Apple Health.
+    /// Not called for an iCloud restore or Delete All Data, which leave Health as it is.
+    var onDiaryEdited: ((_ before: [WaterEntry], _ after: [WaterEntry]) -> Void)?
     private let entriesBlob: PersistedBlobGuard
 
     /// True while an unreadable blob is on disk without a backup copy.
@@ -186,17 +189,21 @@ final class WaterStore {
         guard !isPersistenceBlocked else { return nil }
         if let existing = entries.first(where: { $0.id == id }) { return existing }
         let entry = WaterEntry(id: id, date: date, milliliters: milliliters)
+        let before = entries
         entries.append(entry)
         save()
         onEntriesChanged?()
+        onDiaryEdited?(before, entries)
         return entry
     }
 
     func delete(id: UUID) {
         guard !isPersistenceBlocked else { return }
+        let before = entries
         entries.removeAll { $0.id == id }
         save()
         onEntriesChanged?()
+        onDiaryEdited?(before, entries)
     }
 
     func reloadFromDefaults() {
@@ -206,9 +213,11 @@ final class WaterStore {
 
     func replaceEntriesFromImport(_ imported: [WaterEntry]) {
         guard !isPersistenceBlocked else { return }
+        let before = entries
         entries = imported
         save()
         onEntriesChanged?()
+        onDiaryEdited?(before, entries)
     }
 
     func clear() {

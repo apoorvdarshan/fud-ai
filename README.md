@@ -87,7 +87,7 @@ Its Dun & Bradstreet D-U-N-S Number is **311099925**, issued on **28 October 202
 - **Adaptive Goals** — weekly calorie correction from observed weight trend; pinned macros stay pinned and unlocked macros auto-balance. On by default for new installs (stays off if you hand-edit your plan during onboarding)
 - **Six activity levels** — Sedentary, Light, Moderate, Active, Very Active, and Extra Active use work and training descriptions instead of step-count requirements
 - **Custom meal times** — choose when Breakfast, Lunch, Dinner, and Snack begin; the app uses those boundaries for automatic meal grouping
-- **Optional water tracking** — off by default; set any practical daily goal, quick-log one to three glasses or a custom amount, see progress below calories, and optionally schedule a local reminder
+- **Optional water tracking** — off by default; set any practical daily goal, quick-log one to three glasses or a custom amount, see progress below calories, optionally schedule a local reminder, and optionally write water logs to Apple Health / Health Connect behind their own switch
 - **Optional fasting tracking** — off by default; choose a 1–168 hour goal, start/end/cancel from the Home + menu, keep an active timer through app restarts, optionally receive a local goal alert, and edit or delete completed sessions without changing nutrition totals
 
 ### Workouts
@@ -282,7 +282,7 @@ All values can be manually overridden in Settings, with a **Recalculate Goals** 
 | **Storage** | UserDefaults (local JSON), Keychain (API keys) |
 | **AI** | `GeminiService` for food + label analysis, `ChatService` for multi-turn Coach chat, both route across all 13 providers |
 | **Speech** | Native `SFSpeechRecognizer` / Android `SpeechRecognizer` or remote providers via `SpeechService` (m4a upload) |
-| **Health** | HealthKit / Health Connect read-write paths for body measurements, meal nutrition, and calculated workout calories, with UUID-tagged samples for safe delete |
+| **Health** | HealthKit / Health Connect read-write paths for body measurements, meal nutrition, calculated workout calories, and opt-in water writes, with UUID-tagged samples for safe delete |
 | **Pattern** | `@Observable` + `.environment()`, main actor isolation |
 | **Localization** | `Localizable.xcstrings` (String Catalog), 18 iOS languages, auto-selected by iPhone's system language |
 | **Dependencies** | Native platform frameworks; detailed app data and API keys remain local, with only opt-in Weekly Challenge profile/aggregate fields sent to Fud AI |
@@ -345,7 +345,7 @@ ios/
         ├── NotificationManager.swift  # Local notification scheduler, including optional water reminders
         ├── WaterStore.swift           # Local water entries and daily goal
         ├── StrengthWorkoutStore.swift # Local workout diary, sets, and burn history
-        └── HealthKitManager.swift     # Apple Health bridge (body + nutrition + workout burn)
+        └── HealthKitManager.swift     # Apple Health bridge (body + nutrition + workout burn + water)
 ```
 
 ## Build & Run

@@ -281,6 +281,25 @@ struct LocalizationCatalogTests {
         #expect(russian.localizedString(forKey: "%@ kJ", value: nil, table: nil) == "%@ кДж")
     }
 
+    @Test func waterHealthSyncIsTranslatedInEveryLanguage() throws {
+        let missing = "\u{0}missing"
+        let keys = [
+            "Write Water to Apple Health",
+            "Writes new or changed Fud AI water logs, including changes from diary imports, and removes a log's water from Apple Health when you delete it here. Turning this off does not remove water already in Apple Health.",
+            "Fud AI can't write water to Apple Health. Allow Water for Fud AI in the Health app, then try again.",
+        ]
+        for language in Self.appLanguages {
+            let bundle = try Self.languageBundle(language, in: .main)
+            for key in keys {
+                let translation = bundle.localizedString(forKey: key, value: missing, table: nil)
+                #expect(translation != missing, "\(language) is missing \(key)")
+                if key.contains("Fud AI") {
+                    #expect(translation.contains("Fud AI"), "\(language) translated the app name in \(key)")
+                }
+            }
+        }
+    }
+
     @Test func shareExtensionAlertIsTranslatedInEveryLanguage() throws {
         let share = try Self.embeddedExtension("calorietrackerShare")
         for language in Self.appLanguages {

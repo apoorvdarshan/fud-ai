@@ -198380,6 +198380,342 @@
         }
       }
     },
+    "Write Water to Apple Health": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كتابة الماء في Apple Health"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suyu Apple Health-ə yaz"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisovat vodu do Apple Health"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wasser in Apple Health schreiben"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escribir agua en Apple Health"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écrire l’eau dans Apple Health"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पानी Apple Health में लिखें"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrivi l’acqua in Apple Health"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "水分をApple Healthに書き込む"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Health에 물 기록하기"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Water naar Apple Health schrijven"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisuj wodę w Apple Health"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gravar água no Apple Health"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrie apa în Apple Health"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Записывать воду в Apple Health"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suyu Apple Sağlık'a yaz"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Записувати воду в Apple Health"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将饮水写入 Apple Health"
+          }
+        }
+      }
+    },
+    "Writes new or changed Fud AI water logs, including changes from diary imports, and removes a log's water from Apple Health when you delete it here. Turning this off does not remove water already in Apple Health.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يكتب سجلات الماء الجديدة أو المعدّلة في Fud AI، بما فيها التغييرات من استيراد اليوميات، ويحذف ماء السجل من Apple Health عند حذفه هنا. إيقاف هذا الخيار لا يحذف الماء الموجود بالفعل في Apple Health."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI-dakı yeni və ya dəyişdirilmiş su qeydlərini, gündəlik idxalından gələn dəyişikliklər daxil olmaqla, yazır və qeydi burada sildikdə onun suyunu Apple Health-dən silir. Bunu söndürmək Apple Health-də artıq olan suyu silmir."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisuje nové nebo změněné záznamy vody z Fud AI, včetně změn z importu deníku, a když záznam smažeš tady, odebere jeho vodu z Apple Health. Vypnutím se voda, která už v Apple Health je, neodstraní."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schreibt neue oder geänderte Wassereinträge aus Fud AI, auch Änderungen aus Tagebuch-Importen, und entfernt das Wasser eines Eintrags aus Apple Health, wenn du ihn hier löschst. Das Ausschalten entfernt kein Wasser, das bereits in Apple Health ist."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escribe los registros de agua nuevos o modificados de Fud AI, incluidos los cambios de las importaciones del diario, y quita el agua de un registro de Apple Health cuando lo eliminas aquí. Desactivarlo no quita el agua que ya está en Apple Health."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistre les entrées d’eau nouvelles ou modifiées de Fud AI, y compris les changements issus des imports du journal, et retire l’eau d’une entrée d’Apple Health quand tu la supprimes ici. Désactiver cette option ne retire pas l’eau déjà présente dans Apple Health."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI के नए या बदले गए पानी के लॉग, डायरी इम्पोर्ट से हुए बदलावों सहित, लिखता है, और जब आप यहाँ कोई लॉग हटाते हैं तो उसका पानी Apple Health से हटा देता है। इसे बंद करने से Apple Health में पहले से मौजूद पानी नहीं हटता।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrive i registri d’acqua nuovi o modificati di Fud AI, comprese le modifiche dalle importazioni del diario, e rimuove l’acqua di un registro da Apple Health quando lo elimini qui. Disattivarlo non rimuove l’acqua già presente in Apple Health."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AIで新しく記録した水分や変更した水分（日記のインポートによる変更を含む）を書き込み、ここで記録を削除するとその水分をApple Healthからも削除します。オフにしても、すでにApple Healthにある水分は削除されません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI에서 새로 추가하거나 변경한 물 기록(일기 가져오기로 인한 변경 포함)을 기록하고, 여기서 기록을 삭제하면 해당 물을 Apple Health에서도 삭제해요. 이 옵션을 꺼도 이미 Apple Health에 있는 물은 삭제되지 않아요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schrijft nieuwe of gewijzigde waterregistraties uit Fud AI weg, ook wijzigingen uit dagboekimports, en haalt het water van een registratie uit Apple Health als je die hier verwijdert. Uitzetten verwijdert geen water dat al in Apple Health staat."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisuje nowe lub zmienione wpisy wody z Fud AI, w tym zmiany z importu dziennika, i usuwa wodę wpisu z Apple Health, gdy usuniesz go tutaj. Wyłączenie nie usuwa wody, która jest już w Apple Health."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grava os registros de água novos ou alterados do Fud AI, incluindo mudanças de importações do diário, e remove a água de um registro do Apple Health quando você o exclui aqui. Desativar não remove a água que já está no Apple Health."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrie înregistrările de apă noi sau modificate din Fud AI, inclusiv modificările din importurile jurnalului, și elimină apa unei înregistrări din Apple Health când o ștergi aici. Dezactivarea nu elimină apa aflată deja în Apple Health."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Записывает новые и изменённые записи воды из Fud AI, включая изменения из импорта дневника, и удаляет воду записи из Apple Health, когда вы удаляете её здесь. Отключение не удаляет воду, которая уже есть в Apple Health."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI'daki yeni veya değiştirilmiş su kayıtlarını, günlük içe aktarmalarından gelen değişiklikler dahil, yazar ve bir kaydı burada sildiğinizde suyunu Apple Sağlık'tan kaldırır. Bunu kapatmak Apple Sağlık'ta zaten bulunan suyu kaldırmaz."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Записує нові та змінені записи води з Fud AI, зокрема зміни з імпорту щоденника, і видаляє воду запису з Apple Health, коли ви видаляєте його тут. Вимкнення не видаляє воду, яка вже є в Apple Health."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "写入 Fud AI 中新增或更改的饮水记录（包括日记导入带来的更改），并在你于此处删除记录时，从 Apple Health 中移除其饮水。关闭此选项不会移除已在 Apple Health 中的饮水。"
+          }
+        }
+      }
+    },
+    "Fud AI can't write water to Apple Health. Allow Water for Fud AI in the Health app, then try again.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يستطيع Fud AI كتابة الماء في Apple Health. اسمح لـ Fud AI بالماء في تطبيق الصحة، ثم حاول مرة أخرى."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI suyu Apple Health-ə yaza bilmir. Health tətbiqində Fud AI üçün Su icazəsini verin, sonra yenidən cəhd edin."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI nemůže zapisovat vodu do Apple Health. V aplikaci Zdraví povol pro Fud AI Vodu a zkus to znovu."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI kann kein Wasser in Apple Health schreiben. Erlaube Fud AI in der Health-App „Wasser“ und versuche es dann erneut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI no puede escribir agua en Apple Health. Permite «Agua» para Fud AI en la app Salud y vuelve a intentarlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI ne peut pas enregistrer l’eau dans Apple Health. Autorise « Eau » pour Fud AI dans l’app Santé, puis réessaie."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI, Apple Health में पानी नहीं लिख सकता। स्वास्थ्य ऐप में Fud AI के लिए पानी की अनुमति दें, फिर दोबारा कोशिश करें।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI non può scrivere l’acqua in Apple Health. Consenti «Acqua» per Fud AI nell’app Salute, poi riprova."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AIはApple Healthに水分を書き込めません。ヘルスケアAppでFud AIに「水分」を許可してから、もう一度お試しください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI가 Apple Health에 물을 기록할 수 없어요. 건강 앱에서 Fud AI의 '물'을 허용한 뒤 다시 시도해 주세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI kan geen water naar Apple Health schrijven. Sta 'Water' toe voor Fud AI in de Gezondheid-app en probeer het opnieuw."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI nie może zapisywać wody w Apple Health. Zezwól Fud AI na „Wodę” w aplikacji Zdrowie i spróbuj ponownie."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Fud AI não pode gravar água no Apple Health. Permita “Água” para o Fud AI no app Saúde e tente de novo."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI nu poate scrie apa în Apple Health. Permite „Apă” pentru Fud AI în aplicația Sănătate, apoi încearcă din nou."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI не может записывать воду в Apple Health. Разрешите Fud AI доступ к «Воде» в приложении «Здоровье» и повторите попытку."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI, Apple Sağlık'a su yazamıyor. Sağlık uygulamasında Fud AI için Su iznini verin, ardından tekrar deneyin."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI не може записувати воду в Apple Health. Дозвольте Fud AI доступ до «Води» в програмі «Здоровʼя» і спробуйте ще раз."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI 无法将饮水写入 Apple Health。请在“健康”App 中允许 Fud AI 写入“水”，然后重试。"
+          }
+        }
+      }
+    },
     "Couldn't connect to Apple Health. You can try again later in Settings.": {
       "localizations": {
         "ar": {

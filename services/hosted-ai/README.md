@@ -1,6 +1,6 @@
 # Fud AI Hosted Path (Cloudflare Worker)
 
-Optional **Plus / Pro** subscriptions route food, coach, workout, and goal AI through a Fud-operated proxy instead of the user's BYOK keys. Free users stay on BYOK forever — there is no free hosted quota.
+Optional **Plus** subscriptions (and **Pro**, kept for existing subscribers) route food, coach, workout, and goal AI through a Fud-operated proxy instead of the user's BYOK keys. Without a plan, a user gets up to 3 free hosted food analyses once (`HOSTED_AI_FREE_ACTIONS`, `/generate` only), while the shared daily free budget (`HOSTED_AI_FREE_DAILY_BUDGET`) lasts; Coach, transcription and live voice need a plan. BYOK stays free and unlimited.
 
 Implementation lives in `web/hosted-ai-api.ts` (routing/handlers), `web/hosted-ai-ledger.ts` (RevenueCat verification + D1 usage ledger), `web/hosted-ai-gemini-request.ts` (request allow-list), and `web/hosted-ai-live.ts` (voice assistant relay). It is mounted from the main `fud-ai.app` worker at `/api/hosted-ai/v1/*`.
 

@@ -59,7 +59,7 @@ Website screenshots live in `web/assets/screenshots/` and are also used by the R
 
 ## First-Run Setup (both platforms)
 
-Go to **Settings → AI Access** in the running app. In BYOK mode, paste an API key for any of the 13 supported providers (Gemini, OpenAI, Claude, Grok, Groq, OpenRouter, Together AI, Hugging Face, Fireworks AI, DeepInfra, Mistral, Ollama for local, or any custom OpenAI-compatible endpoint). A free Gemini key from [aistudio.google.com/apikey](https://aistudio.google.com/apikey) is the fastest way to get started. Keys are stored in iOS Keychain (iOS) or EncryptedSharedPreferences/AES-256 (Android). Food-description analysis for text, voice-transcribed, and Siri food logs can use Apple Intelligence on-device only as the final fallback after BYOK provider/fallback attempts fail on supported iPhones. (The optional Fud AI Premium proxy from earlier versions has been discontinued — the app is BYOK-only.)
+Go to **Settings → AI Access** in the running app and choose Bring Your Own Key, then paste an API key in **Settings → AI Providers & Fallbacks** for any of the 16 supported providers (Gemini, OpenAI, Claude, Grok, OpenRouter, Together AI, Groq, Hugging Face, Fireworks AI, DeepInfra, Mistral, DeepSeek, Alibaba Qwen, Cerebras, Ollama for local, or any custom OpenAI-compatible endpoint). A free Gemini key from [aistudio.google.com/apikey](https://aistudio.google.com/apikey) is the fastest way to get started. Keys are stored in iOS Keychain (iOS) or EncryptedSharedPreferences/AES-256 (Android). Food-description analysis for text, voice-transcribed, and Siri food logs can use Apple Intelligence on-device only as the final fallback after BYOK provider/fallback attempts fail on supported iPhones. (The optional Fud AI Premium proxy from earlier versions has been discontinued — the app is BYOK-only.)
 
 Barcode logging on iOS and Android uses Open Food Facts directly from the device and does not require an API key. If a packaged food is missing or incomplete there, the app should report that clearly and let the user photograph the packaging through Camera or Photos instead of inventing values. Camera and Photos both support up to 10 separate images with an optional note; keep that shared capture-review-analysis path and the same retry/edit flow on both platforms.
 
@@ -167,7 +167,7 @@ Or pick from [the issue chooser](https://github.com/apoorvdarshan/fud-ai/issues/
 
 ## Adding an AI Provider
 
-The app already supports 13 providers across 3 API dialects. Add it to **both clients** to keep parity:
+The app already supports 16 providers (counting Ollama and custom endpoints) across 3 API dialects. Add it to **both clients** to keep parity:
 
 **iOS:**
 1. Add a case to `AIProvider` in `ios/calorietracker/Models/AIProvider.swift`
@@ -206,7 +206,15 @@ topic with concrete steps, a limitation or troubleshooting detail, and useful
 related links. Use official sources when comparing another app. The build
 renders `/guides` and `/guides/<slug>` as static pages; edit the content files,
 not the generated HTML. Supply an updated date on the record when revising a
-guide substantially, then regenerate the sitemap.
+guide substantially, then regenerate the sitemap. Paragraphs and list items can
+use `code` spans and `[label](href)` links, and a `{ list: [...] }` block
+renders a bulleted list. Give a new guide its publication date after the
+updated date on the record.
+
+Localized landing pages live in `web/pt-br/` and are served as
+`/pt-br/<page>`. Link each language version to the others, and to an English
+`x-default`, with `hreflang` alternates; the sitemap build fails when the
+versions don't list the same set.
 
 ## Contact
 

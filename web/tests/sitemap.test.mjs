@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 import { afterEach, beforeEach, expect, it } from "vitest";
-import { checkSitemap, renderSitemap } from "../scripts/sitemap.mjs";
+import { checkSitemap, hreflangLinks, renderSitemap } from "../scripts/sitemap.mjs";
 
 const origin = "https://www.fud-ai.app";
 let dir, root;
@@ -33,6 +33,77 @@ it("includes canonical nested guides and skips noindex utility pages", async () 
   expect(xml).toContain(`<loc>${origin}/guides/meal</loc>`);
   expect(xml).not.toContain("add-meal");
   expect(xml).toContain("<lastmod>2026-11-26</lastmod>");
+});
+
+it("includes localized pages under pt-br/ at their canonical paths", async () => {
+  await mkdir(new URL("pt-br/", root));
+  await page("pt-br/contador.html");
+  expect(await renderSitemap(root)).toContain(`<loc>${origin}/pt-br/contador</loc>`);
+  await page("pt-br/contador.html", { path: "/contador" });
+  await expect(renderSitemap(root)).rejects.toThrow("pt-br/contador.html: expected canonical");
+});
+
+const hreflang = (pairs) => pairs.map(([language, path]) =>
+  `<link rel="alternate" href="${origin}${path}" hreflang="${language}">`).join("\n");
+const languagePair = [["en", "/free"], ["pt-BR", "/pt-br/gratis"], ["x-default", "/free"]];
+
+it("reads hreflang links with attributes in any order and either quote style", () => {
+  expect(hreflangLinks(`
+    <link hreflang="pt-BR" rel="alternate" href="${origin}/b">
+    <link href='${origin}/a?x=1&amp;y=2' rel='alternate' hreflang='en' />
+    <LINK REL=alternate HREFLANG=x-default HREF=${origin}/a>
+    <link rel="canonical" href="${origin}/a">
+    <link rel="alternate" type="application/rss+xml" href="/feed.xml">`)).toEqual([
+    { language: "pt-br", href: `${origin}/b` },
+    { language: "en", href: `${origin}/a?x=1&y=2` },
+    { language: "x-default", href: `${origin}/a` },
+  ]);
+});
+
+it("accepts language versions that list each other with the same hreflang set", async () => {
+  await mkdir(new URL("pt-br/", root));
+  await page("free.html", { head: hreflang(languagePair) });
+  // The same set, written with other attribute orders, quotes, and letter case.
+  await page("pt-br/gratis.html", { head: [
+    `<link hreflang='pt-br' href='${origin}/pt-br/gratis' rel='alternate'>`,
+    `<link href="${origin}/free" rel="alternate" hreflang="EN" />`,
+    `<link rel=alternate hreflang=x-default href=${origin}/free>`,
+  ].join("\n") });
+  const xml = await renderSitemap(root);
+  expect(xml).toContain(`<loc>${origin}/free</loc>`);
+  expect(xml).toContain(`<loc>${origin}/pt-br/gratis</loc>`);
+});
+
+it.each([
+  ["has no hreflang links", {}, `${origin}/free: hreflang alternates differ on ${origin}/pt-br/gratis`],
+  ["lists a different set", { head: hreflang([["en", "/free"], ["pt-BR", "/pt-br/gratis"]]) }, "hreflang alternates differ"],
+  ["is not indexed", { head: hreflang(languagePair), noindex: true }, "hreflang alternates differ"],
+  ["leaves itself out", { head: hreflang([["en", "/free"], ["x-default", "/free"]]) },
+    "pt-br/gratis.html: hreflang alternates must include the page itself"],
+])("rejects an hreflang alternate that %s", async (_, options, message) => {
+  await mkdir(new URL("pt-br/", root));
+  await page("free.html", { head: hreflang(languagePair) });
+  await page("pt-br/gratis.html", options);
+  await expect(renderSitemap(root)).rejects.toThrow(message);
+});
+
+it("rejects a page that leaves itself out even when its alternates agree", async () => {
+  await mkdir(new URL("pt-br/", root));
+  const others = hreflang([["en", "/other"], ["pt-BR", "/pt-br/gratis"]]);
+  await page("free.html", { head: others });
+  await page("other.html", { head: others });
+  await page("pt-br/gratis.html", { head: others });
+  await expect(renderSitemap(root)).rejects.toThrow("free.html: hreflang alternates must include the page itself");
+});
+
+it("checks one-way hreflang links whatever their attribute order or quotes", async () => {
+  await mkdir(new URL("pt-br/", root));
+  await page("free.html", { head: [
+    `<link hreflang='en' href='${origin}/free' rel='alternate'>`,
+    `<link hreflang=pt-BR rel=alternate href=${origin}/pt-br/gratis>`,
+  ].join("\n") });
+  await page("pt-br/gratis.html");
+  await expect(renderSitemap(root)).rejects.toThrow(`${origin}/free: hreflang alternates differ on ${origin}/pt-br/gratis`);
 });
 
 it.each(["2026-02-31", "2026-99-04"])("rejects invalid calendar date %s", async (date) => {

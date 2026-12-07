@@ -1,3 +1,12 @@
+// Cal AI's own pages, as checked on December 7, 2026. Re-check them when its plans change.
+const calAI = {
+  site: "https://www.calai.app/",
+  faq: "https://www.calai.app/faq",
+  terms: "https://www.calai.app/tos",
+  appStore: "https://apps.apple.com/us/app/cal-ai-calorie-tracker/id6480417616",
+  play: "https://play.google.com/store/apps/details?id=com.viraldevelopment.calai",
+};
+
 export const comparisons = {
   id: "comparisons", title: "App comparisons", intro: "Compare real differences in logging, plans, platforms, and data handling. Check the linked sources for current plan details.",
   guides: [
@@ -26,5 +35,18 @@ export const comparisons = {
        ["Choose the simpler fit", "If you want an Android diary focused on manual and barcode logging, try Waistline with a few real packages. If you also need photo estimates or use an iPhone, try Fud AI. Both have local diary options, but a configured AI provider or shared meal link changes what leaves your device."]],
       [["Waistline on F-Droid", "https://f-droid.org/en/packages/com.waist.line/"], ["Waistline source code", "https://github.com/davidhealey/waistline"]],
       ["source", "food-photo-privacy", "fud-ai-vs-myfitnesspal"]],
+    ["is-cal-ai-free", "Is Cal AI free? Pricing, trial, and a free alternative", "Cal AI is free to download, but its App Store listing says food scan results require a subscription. See its trial, prices, and a free alternative.",
+      [["The short answer", `Checked on December 7, 2026. Cal AI is free to download from the App Store and Google Play, and both listings show in-app purchases. Its [App Store listing](${calAI.appStore}) says food scanning analysis results require a subscription, and its [website](${calAI.site}) offers a 3-day free trial. None of the Cal AI pages linked here describes a free plan or lists features that work without a subscription.`],
+       ["Trial, renewal, and cancellation", `Cal AI’s [FAQ](${calAI.faq}), last updated in November 2026, says subscriptions are bought through the App Store, Google Play, or directly on the web through Stripe, and explains how to cancel a subscription or free trial in each case. It notes that deleting the app does not cancel a subscription, and that a subscription bought on iPhone doesn’t carry over to Android, or the other way around. Refunds go through Apple or Google for store purchases and through Cal AI’s support email for web purchases. Its [terms](${calAI.terms}) say subscriptions renew automatically unless cancelled at least 24 hours before the current period ends.`],
+       ["What the store listings show for price", `On December 7, 2026, the US App Store listing showed in-app purchases named Unlimited or Unlimited Plan, priced from $2.99 to $39.99, plus a $0.99 Streak Restore. The US [Google Play listing](${calAI.play}) showed in-app purchases from $9.99 to $59.99 per item. Neither listing says which billing period each price covers, and both stores show local prices that differ by country, so check the listing in your own store before you subscribe.`],
+       ["A free alternative: Fud AI", "Fud AI is free to install on iPhone, iPad, and Android, has no ads, and needs no Fud AI account. Its source code is MIT licensed. Log meals by photo (up to 10 photos with a note), barcode, voice, typed text, or manual entry, and check the estimate on Review Food before it’s saved. Barcode lookup uses Open Food Facts and needs no AI key.",
+        "For AI estimates, Bring Your Own Key is free: Fud AI doesn’t charge for it or cap how often you use it, though your AI provider may charge. You can choose from many cloud providers, run a local model through Ollama, or use an on-device model on supported phones. Without a plan, the app also offers 3 free hosted AI scans once, for photo and text analysis, while that day’s shared free allowance lasts. After that, the optional paid Plus plan runs the AI through Fud AI’s service; new subscriptions have no free trial."],
+       ["Use Fud AI without a subscription", ["Install Fud AI from the [App Store](https://apps.apple.com/us/app/fud-ai-calorie-tracker/id6758935726) or [Google Play](https://play.google.com/store/apps/details?id=com.apoorvdarshan.calorietracker).",
+          "In Settings → AI Access, choose Bring Your Own Key.",
+          "In Settings → AI Providers & Fallbacks, pick a provider and model, then paste its API key. A [free Gemini API key](/guides/gemini-api-key) is a common place to start.",
+          "Log a test meal and check it on Review Food before saving."],
+        "Fud AI is independent and is not affiliated with or endorsed by Cal AI. For a side-by-side look at both apps, see [Fud AI vs Cal AI](/vs-cal-ai). For everything you can use without paying, see [what’s free in Fud AI](/free-ai-calorie-tracker)."]],
+      [["Cal AI website", calAI.site], ["Cal AI FAQ", calAI.faq], ["Cal AI on the App Store (US)", calAI.appStore], ["Cal AI on Google Play", calAI.play], ["Cal AI terms of use", calAI.terms]],
+      ["cal", "free", "hosted-vs-own-key"], "2026-12-07", "2026-12-07"],
   ],
 };

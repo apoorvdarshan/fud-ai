@@ -111,6 +111,7 @@
     <string name="tip_proteinshake">프로틴 셰이크</string>
     <string name="tip_lunch">점심</string>
     <string name="tip_feast">만찬</string>
+    <string name="tip_supporter">서포터</string>
     <string name="tip_thanks_title">감사합니다!</string>
     <string name="tip_thanks_body">여러분의 후원 덕분에 Fud AI가 모두에게 무료로 유지됩니다.</string>
     <string name="tip_unavailable">지금은 팁을 이용할 수 없습니다.</string>

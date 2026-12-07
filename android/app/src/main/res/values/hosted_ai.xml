@@ -111,6 +111,7 @@
     <string name="tip_proteinshake">Protein Shake</string>
     <string name="tip_lunch">Lunch</string>
     <string name="tip_feast">Feast</string>
+    <string name="tip_supporter">Supporter</string>
     <string name="tip_thanks_title">Thank you!</string>
     <string name="tip_thanks_body">Your support keeps Fud AI free for everyone.</string>
     <string name="tip_unavailable">Tips are unavailable right now.</string>

@@ -49,6 +49,7 @@ Credits persist across renewals/cancel; **v1 spends credits only while Plus/Pro 
 | `com.apoorvdarshan.calorietracker.tip.proteinshake` | Protein Shake | $2.99 |
 | `com.apoorvdarshan.calorietracker.tip.lunch` | Lunch | $4.99 |
 | `com.apoorvdarshan.calorietracker.tip.feast` | Feast | $9.99 |
+| `com.apoorvdarshan.calorietracker.tip.supporter` | Supporter | $19.99 |
 
 ## Product IDs (Google Play / Android 7.2+)
 
@@ -61,7 +62,7 @@ Play caps product ids at **40 characters** and ids can never be reused, so the P
 | subscription `pro` | `monthly` | `pro:monthly` | `pro` / `pro_monthly` | $19.99 |
 | subscription `pro` | `yearly` | `pro:yearly` | `pro` / `pro_yearly` | $179.99 |
 | one-time `credits_50` / `credits_150` / `credits_400` | — | same | none / `credits_*` on both offerings | $1.99 / $4.99 / $9.99 |
-| one-time `tip_snack` / `tip_proteinshake` / `tip_lunch` / `tip_feast` | — | same | none (bought by id) | $0.99 / $2.99 / $4.99 / $9.99 |
+| one-time `tip_snack` / `tip_proteinshake` / `tip_lunch` / `tip_feast` / `tip_supporter` | — | same | none (bought by id) | $0.99 / $2.99 / $4.99 / $9.99 / $19.99 |
 
 In RevenueCat, credit packs and tips must stay **consumable** (not "non-consumable") so they can be bought again. Plus ↔ Pro changes on Play use `oldProductId` + a replacement mode (upgrade: `CHARGE_PRORATED_PRICE`; downgrade or period change: `DEFERRED`), so a user is never billed for two subscriptions.
 

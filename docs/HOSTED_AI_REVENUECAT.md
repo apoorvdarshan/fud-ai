@@ -27,7 +27,7 @@ See [`store/README.md`](../store/README.md). Live store / RevenueCat sync stays
 | Product ID | Suggested price |
 |------------|-----------------|
 | `com.apoorvdarshan.calorietracker.plus.monthly` | $8.99 |
-| `com.apoorvdarshan.calorietracker.plus.yearly` | $69.99 |
+| `com.apoorvdarshan.calorietracker.plus.yearly` | $39.99 |
 | `com.apoorvdarshan.calorietracker.pro.monthly` | $19.99 |
 | `com.apoorvdarshan.calorietracker.pro.yearly` | $179.99 |
 
@@ -57,7 +57,7 @@ Play caps product ids at **40 characters** and ids can never be reused, so the P
 | Play product | Base plan | RevenueCat product id | Entitlement / package | Price |
 |---|---|---|---|---|
 | subscription `plus` | `monthly` (auto-renew, 1 month) | `plus:monthly` | `plus` / `$rc_monthly` | $8.99 |
-| subscription `plus` | `yearly` (auto-renew, 1 year) | `plus:yearly` | `plus` / `$rc_annual` | $69.99 |
+| subscription `plus` | `yearly` (auto-renew, 1 year) | `plus:yearly` | `plus` / `$rc_annual` | $39.99 |
 | subscription `pro` | `monthly` | `pro:monthly` | `pro` / `pro_monthly` | $19.99 |
 | subscription `pro` | `yearly` | `pro:yearly` | `pro` / `pro_yearly` | $179.99 |
 | one-time `credits_50` / `credits_150` / `credits_400` | — | same | none / `credits_*` on both offerings | $1.99 / $4.99 / $9.99 |
@@ -120,6 +120,22 @@ See `services/hosted-ai/README.md`. Deploy secrets on the `fud-ai` worker:
 - `DEEPGRAM_API_KEY` — set at production time
 
 The app ships **no proxy secret**. It sends only its RevenueCat app user id (`X-Fud-User-Id`, anonymous `$RCAnonymousID:` form only — the app never calls `Purchases.logIn`); the Worker checks the plan with RevenueCat, caches it in D1, and meters usage in a server-side ledger. No RevenueCat webhook is needed. Because the id is the sole credential, the Worker treats it as a bearer token: guessable custom ids are rejected, nothing is charged before RevenueCat confirms the plan, and the residual leak-and-replay risk (with the App Attest follow-up that would close it) is documented in `services/hosted-ai/README.md`.
+
+## Free actions and what is sold (9.2)
+
+- **Without a plan:** 3 free hosted actions, once (not per day), for text and photo
+  analysis only (`/generate`, `/gemini`). The Worker counts them on the ledger row
+  under the fixed `usage_day` `free-scans` and reports them as plan `none`,
+  `dailyLimit` 3. Transcription and live voice still need a plan. When they are used
+  up the Worker answers `403 subscription_required` and the apps show the plans.
+- **Shared budget:** app user ids are anonymous, so free actions also draw on one
+  per-UTC-day budget across everyone (`hosted_ai_free_budget`, 900 a day unless the
+  Worker variable `HOSTED_AI_FREE_DAILY_BUDGET` says otherwise). Past it, or when the
+  budget cannot be read, no free action is handed out.
+- **Plus only:** the apps offer Plus (monthly and yearly, yearly first). Pro is no
+  longer offered; its products, entitlement and limits stay for existing subscribers
+  and restores.
+- **BYOK is unchanged:** free, unlimited on the user's own key, nothing locked.
 
 ## Metering rules (enforced by the Worker)
 

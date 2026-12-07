@@ -145,7 +145,7 @@ See `docs/HOSTED_AI_REVENUECAT.md` for the RevenueCat + App Store Connect checkl
 - `com.apoorvdarshan.calorietracker.credits.150` ($4.99)
 - `com.apoorvdarshan.calorietracker.credits.400` ($9.99)
 
-**Tips (unchanged on iOS):** `…tip.snack`, `…tip.proteinshake`, `…tip.lunch`, `…tip.feast`
+**Tips:** `…tip.snack`, `…tip.proteinshake`, `…tip.lunch`, `…tip.feast`, `…tip.supporter`
 
 Free forever = full app + BYOK. Hosted AI is optional on iOS; no free hosted quota.
 

@@ -6,7 +6,7 @@
 import SwiftUI
 import RevenueCat
 
-/// The four tip products, their store prices and purchase state, shared by the
+/// The five tip products, their store prices and purchase state, shared by the
 /// Settings tip rows and the What's New support page. Tips are consumable IAPs
 /// that fund development; everything in the app is already unlocked, so they
 /// grant nothing.
@@ -27,7 +27,9 @@ final class TipJarStore {
         Tier(productID: "com.apoorvdarshan.calorietracker.tip.lunch",
              icon: "tip_lunch", name: String(localized: "Lunch")),
         Tier(productID: "com.apoorvdarshan.calorietracker.tip.feast",
-             icon: "tip_feast", name: String(localized: "Feast"))
+             icon: "tip_feast", name: String(localized: "Feast")),
+        Tier(productID: "com.apoorvdarshan.calorietracker.tip.supporter",
+             icon: "tip_supporter", name: String(localized: "Supporter"))
     ]
 
     var products: [String: StoreProduct] = [:]

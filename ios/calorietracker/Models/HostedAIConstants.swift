@@ -55,6 +55,7 @@ enum HostedAIConstants {
         "com.apoorvdarshan.calorietracker.tip.proteinshake",
         "com.apoorvdarshan.calorietracker.tip.lunch",
         "com.apoorvdarshan.calorietracker.tip.feast",
+        "com.apoorvdarshan.calorietracker.tip.supporter",
     ]
 
     // MARK: - Free actions

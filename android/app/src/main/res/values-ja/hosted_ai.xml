@@ -111,6 +111,7 @@
     <string name="tip_proteinshake">プロテインシェイク</string>
     <string name="tip_lunch">ランチ</string>
     <string name="tip_feast">ごちそう</string>
+    <string name="tip_supporter">サポーター</string>
     <string name="tip_thanks_title">ありがとうございます！</string>
     <string name="tip_thanks_body">あなたのサポートが、Fud AIをみんなに無料で届け続ける力になります。</string>
     <string name="tip_unavailable">現在チップは利用できません。</string>

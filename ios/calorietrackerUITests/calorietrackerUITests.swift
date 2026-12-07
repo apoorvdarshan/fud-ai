@@ -74,6 +74,32 @@ final class calorietrackerUITests: XCTestCase {
         field.typeText(text)
     }
 
+    /// Types one key at a time and waits for each to show before the next, as a person
+    /// would. `typeText` sends a whole string in one burst; on a slow CI simulator the
+    /// second key of "25" once arrived while SwiftUI was still applying the first edit
+    /// to a workout set and was dropped, so the field read "2".
+    @MainActor
+    private func typeKeyByKey(
+        _ text: String, into field: XCUIElement,
+        file: StaticString = #filePath, line: UInt = #line
+    ) {
+        var typed = ""
+        for character in text {
+            typed.append(character)
+            field.typeText(String(character))
+            let shown = XCTNSPredicateExpectation(
+                predicate: NSPredicate(format: "value == %@", typed), object: field
+            )
+            guard XCTWaiter().wait(for: [shown], timeout: 5) == .completed else {
+                XCTFail(
+                    "Typed \"\(typed)\" but the field shows \(String(describing: field.value))",
+                    file: file, line: line
+                )
+                return
+            }
+        }
+    }
+
     @MainActor
     private func openSettingsCategory(_ identifier: String, in app: XCUIApplication) {
         let settings = app.tabBars.buttons["Settings"]
@@ -427,7 +453,7 @@ final class calorietrackerUITests: XCTestCase {
             XCTAssertLessThanOrEqual(field.frame.maxY, viewportBottom(), "\(placeholder) must be above the dock or keyboard")
             XCTAssertTrue(field.isHittable)
             field.tap()
-            field.typeText(value)
+            typeKeyByKey(value, into: field)
             XCTAssertEqual(field.value as? String, value)
             if placeholder == "Reps" {
                 XCTAssertTrue(app.buttons["Skip rest"].waitForExistence(timeout: 5))

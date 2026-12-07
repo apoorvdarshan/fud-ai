@@ -42,7 +42,7 @@ class SpeechService(
         // there is no plan and the user's own provider is set up (see usesHostedTranscription).
         val isHosted = hosted != null && prefs.aiAccessMode.first() == AiAccessMode.HOSTED
         val isLocal = provider.localModelId != null
-        val needsPlan = isHosted && !hosted.hasPlan
+        val needsPlan = hosted?.needsPlan(isHosted) == true
         if (hosted != null && usesHostedTranscription(
                 isHosted = isHosted,
                 isLocal = isLocal,
@@ -155,6 +155,9 @@ class SpeechService(
          * Hosted transcription needs a plan. Someone in hosted mode without one (on the free
          * scans) keeps their own speech provider when it is set up; with none, the request
          * goes to hosted and the plans are offered. A model on the phone never goes there.
+         *
+         * @param needsPlan [HostedAiAccess.needsPlan]: false until RevenueCat has answered, so
+         *   a subscriber's recording goes to hosted in the first moments after launch too.
          */
         fun usesHostedTranscription(
             isHosted: Boolean,

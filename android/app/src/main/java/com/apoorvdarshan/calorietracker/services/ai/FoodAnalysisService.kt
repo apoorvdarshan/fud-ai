@@ -100,7 +100,8 @@ class FoodAnalysisService(
 
     /**
      * @param automatic true when the user did not ask for this themselves (it follows a goal
-     *   recalculation): Hosted AI then never spends a free action on it.
+     *   recalculation): on the free scans Hosted AI then leaves it out rather than spend
+     *   another one on it.
      */
     suspend fun estimateOptionalNutrientGoals(profile: UserProfile?, automatic: Boolean): OptionalNutrientGoals {
         val profileContext = profile?.let {
@@ -214,8 +215,9 @@ class FoodAnalysisService(
      * A thrown error leaves the caller's existing goals unchanged.
      *
      * @param automatic true for a run the user did not start themselves (Adaptive Goals,
-     *   onboarding's plan): Hosted AI then never spends a free action on it, and without a
-     *   plan the run fails here like any unavailable provider. False for Recalculate.
+     *   onboarding's plan): Hosted AI then does not spend a free action on it, and for
+     *   someone without a plan the run fails here like any unavailable provider. False for
+     *   Recalculate.
      */
     suspend fun calculateGoals(
         profile: UserProfile,
@@ -625,8 +627,9 @@ class FoodAnalysisService(
      * prose. Pass false for the few plain-English prompts.
      * @param aminoAcidInstruction food analyses pass the amino acid keys to request; they are
      * added only while the opt-in setting is on (#491), read in the same settings snapshot.
-     * @param automatic true for a request the user did not start themselves. Hosted AI never
-     * spends a free action on one: without a plan it fails before any network call.
+     * @param automatic true for a request the user did not start themselves. Hosted AI does
+     * not spend a free action on one: for someone without a plan it fails before any network
+     * call (see [HostedAiAccess.requireEntitlement]).
      */
     private suspend fun callAi(
         prompt: String,
@@ -877,7 +880,8 @@ class FoodAnalysisService(
             - Do not include g, gram, or grams as an option.
         """.trimIndent()
         return FoodJsonParser.parseServingUnitOptions(
-            // A follow-up the user did not ask for: it never costs them a second free scan.
+            // A follow-up the user did not ask for: on the free scans it is left out rather
+            // than cost a second one.
             callAi(prompt, imageBytes, progress = progress, kind = kind, automatic = true),
             servingSizeGrams
         )

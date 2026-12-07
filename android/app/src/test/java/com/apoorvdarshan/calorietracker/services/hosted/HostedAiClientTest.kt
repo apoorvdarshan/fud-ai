@@ -194,6 +194,34 @@ class HostedAiClientTest {
     }
 
     @Test
+    fun anAutomaticRunStartedBeforeRevenueCatHasAnsweredGoesToTheWorker() = runBlocking {
+        // The first moments after launch: a subscriber's plan is not known on the phone yet.
+        var entitlement = HostedEntitlement(loaded = false)
+        val access = HostedAiAccess(client, { entitlement }) { quota.freeActionsRemaining }
+        suspend fun weeklyRun(): String {
+            access.requireEntitlement(automatic = true)
+            return access.client.generate("goals", emptyList(), null, jsonResponse = true)
+        }
+
+        // The Worker knows it, runs the request and counts it against the plan.
+        server.enqueue(
+            MockResponse().setResponseCode(200).setBody("""{"text":"{}"}""")
+                .addHeader("X-Fud-Quota-Plan", "plus")
+                .addHeader("X-Fud-Quota-Day", "2026-12-07")
+                .addHeader("X-Fud-Quota-Daily-Used", "1")
+                .addHeader("X-Fud-Quota-Daily-Limit", "30")
+                .addHeader("X-Fud-Quota-Credits", "0")
+        )
+        assertEquals("{}", weeklyRun())
+        assertEquals(1, server.requestCount)
+
+        // Had RevenueCat answered that there is no plan, the same run would stay on the phone.
+        entitlement = HostedEntitlement(loaded = true)
+        assertEquals(AiErrorKind.HOSTED_SUBSCRIPTION_REQUIRED, expectHosted { weeklyRun() }.kind)
+        assertEquals(1, server.requestCount)
+    }
+
+    @Test
     fun subscriptionRequiredIsDistinctFromOtherForbiddenErrors() {
         assertEquals(AiErrorKind.HOSTED_SUBSCRIPTION_REQUIRED, HostedAiClient.errorFor(403, "subscription_required").kind)
         assertEquals(AiErrorKind.HOSTED_FAILED, HostedAiClient.errorFor(403, "other").kind)

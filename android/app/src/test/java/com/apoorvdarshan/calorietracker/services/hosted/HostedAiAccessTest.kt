@@ -75,7 +75,7 @@ class HostedAiAccessTest {
         // What the user starts by hand may still use one while any are left.
         freeScansUsed(2)
         assertNull(blocked())
-        assertFalse(access.hasPlan)
+        assertTrue(access.needsPlan(isHosted = true))
     }
 
     @Test
@@ -83,19 +83,37 @@ class HostedAiAccessTest {
         freeScansUsed(3)
         entitlement = HostedEntitlement(HostedPlan.PLUS, "plus", "monthly", isPlayStore = true, loaded = true)
         assertNull(blocked(automatic = true))
-        assertTrue(access.hasPlan)
+        assertFalse(access.needsPlan(isHosted = true))
         entitlement = HostedEntitlement(HostedPlan.PRO, "pro", "yearly", isPlayStore = true, loaded = true)
         assertNull(blocked(automatic = true))
     }
 
     @Test
-    fun automaticWorkWaitsUntilRevenueCatHasConfirmedAPlan() {
-        // Not knowing is not a plan: the Worker would spend a free scan on it.
+    fun nobodyIsTreatedAsWithoutAPlanBeforeRevenueCatHasAnswered() {
+        assertTrue(hostedNeedsPlan(isHosted = true, loaded = true, isEntitled = false))
+        // The first moments after launch: a subscriber's plan is not known yet.
+        assertFalse(hostedNeedsPlan(isHosted = true, loaded = false, isEntitled = false))
+        assertFalse(hostedNeedsPlan(isHosted = true, loaded = true, isEntitled = true))
+        assertFalse(hostedNeedsPlan(isHosted = false, loaded = true, isEntitled = false))
+        assertFalse(hostedNeedsPlan(isHosted = false, loaded = false, isEntitled = false))
+    }
+
+    @Test
+    fun untilRevenueCatHasAnsweredAutomaticWorkGoesToTheWorker() {
+        // A subscriber's weekly run, or the follow-up to their scan, in the first moments
+        // after launch. Stopped here it would be lost; the Worker knows their plan.
         entitlement = HostedEntitlement(loaded = false)
-        assertEquals(AiErrorKind.HOSTED_SUBSCRIPTION_REQUIRED, blocked(automatic = true)?.kind)
-        assertFalse(access.hasPlan)
-        // By hand, the Worker is asked.
+        assertNull(blocked(automatic = true))
+        assertFalse(access.needsPlan(isHosted = true))
+        // Whatever an earlier launch saved about the free scans.
+        freeScansUsed(3)
+        assertNull(blocked(automatic = true))
         assertNull(blocked())
+        // Its answer is what stops the app's own work: there is no plan.
+        entitlement = HostedEntitlement(loaded = true)
+        assertEquals(AiErrorKind.HOSTED_SUBSCRIPTION_REQUIRED, blocked(automatic = true)?.kind)
+        assertTrue(access.needsPlan(isHosted = true))
+        assertFalse("on their own key nobody needs a plan", access.needsPlan(isHosted = false))
     }
 
     @Test

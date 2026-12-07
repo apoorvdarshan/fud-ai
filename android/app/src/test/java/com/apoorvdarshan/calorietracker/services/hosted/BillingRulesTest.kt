@@ -49,15 +49,30 @@ class BillingRulesTest {
     }
 
     @Test
-    fun thePaywallOffersAnOwnKeyToSomeoneWithoutAPlanWhereSettingsCanOpen() {
-        assertTrue(offersOwnKeyLink(FudAIRoutes.HOME, hasPlan = false))
-        assertTrue(offersOwnKeyLink(FudAIRoutes.SETTINGS, hasPlan = false))
-        assertTrue(offersOwnKeyLink(FudAIRoutes.COACH, hasPlan = false))
+    fun thePaywallOffersAnOwnKeyOnlyWhereItChangesSomething() {
+        fun offers(
+            route: String? = FudAIRoutes.HOME,
+            hasPlan: Boolean = false,
+            isHosted: Boolean = true,
+            ownKey: Boolean = false
+        ) = offersOwnKeyLink(route, hasPlan, isHosted, ownProviderUsable = ownKey)
+
+        // On hosted without a plan: always, whether or not a key is saved yet.
+        assertTrue(offers())
+        assertTrue(offers(ownKey = true))
+        assertTrue(offers(route = FudAIRoutes.SETTINGS))
+        assertTrue(offers(route = FudAIRoutes.COACH))
+        // On a key of their own that is not set up, it leads to where it can be.
+        assertTrue(offers(isHosted = false, ownKey = false))
+        // Someone whose own key already works came to look at the plans: it would change nothing.
+        assertFalse(offers(isHosted = false, ownKey = true))
         // A subscriber is here to change plans, not to leave.
-        assertFalse(offersOwnKeyLink(FudAIRoutes.HOME, hasPlan = true))
+        assertFalse(offers(hasPlan = true))
+        assertFalse(offers(hasPlan = true, isHosted = false))
         // In onboarding the choice was just made, and Settings is not on screen yet.
-        assertFalse(offersOwnKeyLink(FudAIRoutes.ONBOARDING, hasPlan = false))
-        assertFalse(offersOwnKeyLink(null, hasPlan = false))
+        assertFalse(offers(route = FudAIRoutes.ONBOARDING))
+        assertFalse(offers(route = FudAIRoutes.ONBOARDING, isHosted = false))
+        assertFalse(offers(route = null))
     }
 
     @Test

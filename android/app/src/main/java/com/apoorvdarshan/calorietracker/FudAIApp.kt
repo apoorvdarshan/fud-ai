@@ -478,14 +478,13 @@ class AppContainer(app: FudAIApp) {
 
     /** When the free scans end, someone whose own provider is set up goes back to it quietly. */
     private val ownKeyReturn = OwnKeyReturn(
-        mode = { prefs.aiAccessMode.first() },
-        hasPlan = { billing.entitlement.value.isEntitled },
+        needsPlan = { hostedAccess.needsPlan(isHosted = prefs.aiAccessMode.first() == AiAccessMode.HOSTED) },
         ownProviderUsable = ::ownProviderUsable,
         useOwnKey = { prefs.setAiAccessMode(AiAccessMode.BYOK) }
     )
 
     /** Whether the AI provider selected for the user's own key can run as it is set up. */
-    private suspend fun ownProviderUsable(): Boolean {
+    suspend fun ownProviderUsable(): Boolean {
         val own = prefs.foodAiCallSettings(forImages = true)
         return own.provider.isUsableWith(
             apiKey = keyStore.apiKey(own.provider),
@@ -862,8 +861,8 @@ class AppContainer(app: FudAIApp) {
      * and plausibility bounds used by manual recalculation.
      *
      * @param force the run that follows turning Adaptive Goals on in Settings. That one the user
-     *   started by hand; the weekly run is the app's own, so on Hosted AI it needs a plan and
-     *   never spends one of the free scans.
+     *   started by hand; the weekly run is the app's own, so on Hosted AI it is not paid for
+     *   with the free scans: for someone without a plan it is stopped before any request.
      */
     suspend fun refreshAdaptiveGoalsIfNeeded(force: Boolean = false): AdaptiveGoalResult? {
         if (adaptiveGoalsRefreshInFlight) return null
@@ -891,8 +890,9 @@ class AppContainer(app: FudAIApp) {
                     profile = profile,
                     heightMetric = heightMetric,
                     weightMetric = weightMetric,
-                    // The weekly run is not started by the user: without a plan Hosted AI
-                    // fails it before any request, and no free scan is spent.
+                    // The weekly run is not started by the user: for someone without a plan
+                    // Hosted AI fails it before any request, and no free scan is spent.
+                    // Until RevenueCat has answered, the Worker decides.
                     automatic = !force,
                     measuredTdee = context.measuredTdee,
                     measurement = bodyMeasurementRepository.latestSnapshot(),

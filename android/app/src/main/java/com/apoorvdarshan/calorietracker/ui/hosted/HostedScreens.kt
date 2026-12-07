@@ -43,6 +43,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -100,7 +101,25 @@ fun HostedUiHost(container: AppContainer) {
     val entitlement by container.billing.entitlement.collectAsState()
     val route by container.navigator.currentRoute.collectAsState()
     val scope = rememberCoroutineScope()
-    val useOwnKey: (() -> Unit)? = if (offersOwnKeyLink(route, hasPlan = entitlement.isEntitled)) {
+    // The way out to an own key, see offersOwnKeyLink. Whether that key works matters only
+    // to someone already on it, so it is read only for their paywall, and only where the
+    // link could show at all; until it has been read, the link stays out.
+    val mode by container.prefs.aiAccessMode.collectAsState(initial = null)
+    val hasPlan = entitlement.isEntitled
+    val onPaywall = prompt == HostedPrompt.Paywall || prompt == HostedPrompt.YearlyPlans
+    val readsOwnKey = onPaywall && mode == AiAccessMode.BYOK &&
+        offersOwnKeyLink(route, hasPlan, isHosted = false, ownProviderUsable = false)
+    val ownProviderUsable by produceState<Boolean?>(initialValue = null, readsOwnKey) {
+        value = if (readsOwnKey) container.ownProviderUsable() else null
+    }
+    val useOwnKey: (() -> Unit)? = if (
+        offersOwnKeyLink(
+            route,
+            hasPlan,
+            isHosted = mode == AiAccessMode.HOSTED,
+            ownProviderUsable = ownProviderUsable ?: true
+        )
+    ) {
         {
             scope.launch { container.prefs.setAiAccessMode(AiAccessMode.BYOK) }
             router.dismiss()
@@ -138,11 +157,18 @@ fun HostedUiHost(container: AppContainer) {
 
 /**
  * Whether the paywall offers the way out to an own key: to someone without a plan, where it
- * can end in Settings. Onboarding leaves it out: the choice was just made there, and Settings
- * is not on screen yet ([route] is the screen behind the paywall, null before there is one).
+ * changes something and can end in Settings. Someone already running on a key of their own
+ * that is set up, who opened the paywall to look at the plans, is not offered it. Onboarding
+ * leaves it out: the choice was just made there, and Settings is not on screen yet ([route]
+ * is the screen behind the paywall, null before there is one).
  */
-internal fun offersOwnKeyLink(route: String?, hasPlan: Boolean): Boolean =
-    !hasPlan && route != null && route != FudAIRoutes.ONBOARDING
+internal fun offersOwnKeyLink(
+    route: String?,
+    hasPlan: Boolean,
+    isHosted: Boolean,
+    ownProviderUsable: Boolean
+): Boolean =
+    !hasPlan && (isHosted || !ownProviderUsable) && route != null && route != FudAIRoutes.ONBOARDING
 
 /** Yearly savings vs 12× monthly, only when both prices share a currency and it is at least 5%. */
 fun yearlySavingsPercent(monthlyMicros: Long, monthlyCurrency: String, yearlyMicros: Long, yearlyCurrency: String): Int? {

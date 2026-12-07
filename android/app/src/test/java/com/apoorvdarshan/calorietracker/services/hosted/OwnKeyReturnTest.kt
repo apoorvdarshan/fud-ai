@@ -35,8 +35,7 @@ class OwnKeyReturnTest {
     private var ownKeyReads = 0
 
     private val ownKeyReturn = OwnKeyReturn(
-        mode = { mode },
-        hasPlan = { entitlement.isEntitled },
+        needsPlan = { access.needsPlan(isHosted = mode == AiAccessMode.HOSTED) },
         ownProviderUsable = { ownKeyReads++; ownProviderUsable },
         useOwnKey = { mode = AiAccessMode.BYOK }
     )
@@ -110,9 +109,14 @@ class OwnKeyReturnTest {
         fun returns(
             snapshot: HostedQuotaSnapshot = freeScans(used = 3),
             mode: AiAccessMode = AiAccessMode.HOSTED,
+            loaded: Boolean = true,
             hasPlan: Boolean = false,
             ownKey: Boolean = true
-        ) = shouldReturnToOwnKey(snapshot, mode, hasPlan, ownKey)
+        ) = shouldReturnToOwnKey(
+            snapshot,
+            needsPlan = hostedNeedsPlan(isHosted = mode == AiAccessMode.HOSTED, loaded = loaded, isEntitled = hasPlan),
+            ownProviderUsable = ownKey
+        )
 
         assertTrue(returns())
         // Without a key of their own they stay on hosted and are offered the plans.
@@ -122,6 +126,8 @@ class OwnKeyReturnTest {
         assertFalse(returns(freeScans(used = 0)))
         assertFalse(returns(hasPlan = true))
         assertFalse(returns(mode = AiAccessMode.BYOK))
+        // Before RevenueCat has answered this may be a subscriber: nobody is moved.
+        assertFalse(returns(loaded = false))
         // A plan that has run out of its day's actions is not the free scans ending.
         assertFalse(returns(HostedQuotaSnapshot("plus", "2026-09-13", 30, 30, 0)))
         // Neither is a no-plan snapshot from before the free scans existed.
@@ -228,6 +234,37 @@ class OwnKeyReturnTest {
         scan()
         assertEquals(AiAccessMode.HOSTED, mode)
         assertEquals(0, ownKeyReads)
+    }
+
+    @Test
+    fun aSubscriberWhosePlanIsNotKnownYetStaysOnHosted() = runBlocking {
+        // The first moments after launch, and a Worker that has not caught up with the plan.
+        entitlement = HostedEntitlement()
+        server.enqueue(scanned(used = 3))
+        scan()
+        assertEquals(AiAccessMode.HOSTED, mode)
+        assertEquals(0, ownKeyReads)
+        // RevenueCat answers: Plus.
+        entitlement = HostedEntitlement(HostedPlan.PLUS, "plus", "monthly", isPlayStore = true, loaded = true)
+        server.enqueue(scanned(used = 1, plan = "plus", day = "2026-12-07", limit = 30))
+        assertEquals("ok", scan())
+        assertEquals(AiAccessMode.HOSTED, mode)
+        assertEquals(0, ownKeyReads)
+    }
+
+    @Test
+    fun onceRevenueCatHasAnsweredNoPlanTheWorkersNextWordSendsThemBack() = runBlocking {
+        entitlement = HostedEntitlement()
+        server.enqueue(scanned(used = 3))
+        scan()
+        assertEquals(0, quota.freeActionsRemaining)
+        assertEquals(AiAccessMode.HOSTED, mode)
+        // The answer alone moves nobody: the return follows what the Worker sends.
+        entitlement = HostedEntitlement(loaded = true)
+        assertEquals(AiAccessMode.HOSTED, mode)
+        server.enqueue(MockResponse().setResponseCode(200).setBody("""{"quota":${quotaJson(3)}}"""))
+        quota.refresh().getOrThrow()
+        assertEquals(AiAccessMode.BYOK, mode)
     }
 
     @Test

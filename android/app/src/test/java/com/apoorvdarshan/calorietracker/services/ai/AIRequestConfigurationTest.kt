@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import com.apoorvdarshan.calorietracker.data.PreferencesStore
 import com.apoorvdarshan.calorietracker.models.AIProvider
 import com.apoorvdarshan.calorietracker.models.SpeechProvider
+import com.apoorvdarshan.calorietracker.services.hosted.hostedNeedsPlan
 import com.apoorvdarshan.calorietracker.services.speech.GeminiAudioClient
 import com.apoorvdarshan.calorietracker.services.speech.SpeechService
 import java.util.concurrent.TimeUnit
@@ -344,6 +345,22 @@ class AIRequestConfigurationTest {
         assertFalse(hosted(isHosted = false, needsPlan = false, own = false))
         assertFalse("on-device models never leave the phone", hosted(local = true, needsPlan = false, own = true))
         assertFalse(hosted(local = true, needsPlan = true, own = false))
+    }
+
+    @Test
+    fun untilRevenueCatHasAnsweredARecordingGoesToHostedTranscription() {
+        // Someone in hosted mode whose own speech provider is set up, as the service decides it.
+        fun hosted(loaded: Boolean, isEntitled: Boolean) = SpeechService.usesHostedTranscription(
+            isHosted = true,
+            isLocal = false,
+            needsPlan = hostedNeedsPlan(isHosted = true, loaded = loaded, isEntitled = isEntitled),
+            ownProviderUsable = true
+        )
+        // The first moments after launch: this may be a subscriber, and the Worker decides.
+        assertTrue(hosted(loaded = false, isEntitled = false))
+        assertTrue(hosted(loaded = true, isEntitled = true))
+        // Only the answer that there is no plan hands the recording to their own provider.
+        assertFalse(hosted(loaded = true, isEntitled = false))
     }
 
     @Test

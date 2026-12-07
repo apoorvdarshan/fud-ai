@@ -7,6 +7,15 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /**
+ * Hosted is selected and RevenueCat has answered that there is no plan: only the free
+ * actions can pay for a request. Until it has answered (the first moments after launch, or
+ * offline with nothing cached) this is false, so a subscriber is never treated as someone
+ * without a plan; the Worker decides then.
+ */
+fun hostedNeedsPlan(isHosted: Boolean, loaded: Boolean, isEntitled: Boolean): Boolean =
+    isHosted && loaded && !isEntitled
+
+/**
  * What the AI services need to route a request through Hosted AI. The client-side
  * gate only short-circuits a known non-subscriber, when the free actions are used up
  * or the request is the app's own work; the Worker is the authority and meters every
@@ -17,24 +26,26 @@ class HostedAiAccess(
     private val entitlement: () -> HostedEntitlement,
     private val freeActionsRemaining: () -> Int
 ) {
-    /** RevenueCat reports a Plus/Pro plan. False while it has not answered yet. */
-    val hasPlan: Boolean get() = entitlement().isEntitled
+    /** [hostedNeedsPlan] with what RevenueCat says right now; [isHosted] is whether Hosted AI is the selected mode. */
+    fun needsPlan(isHosted: Boolean): Boolean =
+        entitlement().let { hostedNeedsPlan(isHosted, it.loaded, it.isEntitled) }
 
     /**
-     * Throws when the request may not go to the Worker. With a Plus/Pro plan it always may.
-     * Without one, what the user starts themselves is stopped here once RevenueCat has
-     * answered and none of the free actions are left. While any are, the Worker has the
-     * last word: it spends them on one-shot analysis only, and answers Coach,
-     * transcription and live voice with "subscription required".
+     * Throws when the request may not go to the Worker. With a Plus/Pro plan it always may,
+     * and so it may until RevenueCat has answered: the Worker decides then. Once the answer
+     * is that there is no plan, what the user starts themselves is stopped here when none
+     * of the free actions are left. While any are, the Worker has the last word: it spends
+     * them on one-shot analysis only, and answers Coach, transcription and live voice with
+     * "subscription required".
      *
      * @param automatic work the user did not start themselves (the weekly Adaptive Goals
-     *   run, a follow-up request). It never spends a free action, so unless RevenueCat
-     *   has confirmed a plan it is stopped here, before any network call.
+     *   run, a follow-up request). It is not paid for with a free action: for someone
+     *   without a plan it is stopped here, before any network call.
      */
     fun requireEntitlement(automatic: Boolean = false) {
-        val current = entitlement()
-        if (current.isEntitled) return
-        if (automatic || (current.loaded && freeActionsRemaining() <= 0)) {
+        // Asked only for a request that is on its way to hosted.
+        if (!needsPlan(isHosted = true)) return
+        if (automatic || freeActionsRemaining() <= 0) {
             throw AiError.Hosted(AiErrorKind.HOSTED_SUBSCRIPTION_REQUIRED, "subscription_required")
         }
     }

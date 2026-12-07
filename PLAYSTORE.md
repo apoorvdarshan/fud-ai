@@ -61,7 +61,7 @@ PLAN AND LOG WORKOUTS
 Build routines or log a workout as you go. Record sets, reps, weight, and effort, use a rest timer, and browse exercises with photos and filters. Quickly log a walk or run. Optional Health Connect integration lets you choose which supported data to sync or import.
 
 CHOOSE HOW AI RUNS
-Try 3 free AI scans with no key, then choose the optional paid Plus plan for Hosted AI, or bring your own API key for a supported provider, free and unlimited. AI Coach can answer questions about your goals and relevant diary or workout history when you ask. Estimates and coaching are informational, not medical advice.
+Try up to 3 free AI scans with no key, then choose the optional paid Plus plan for Hosted AI, or bring your own API key for a supported provider, free and unlimited. AI Coach can answer questions about your goals and relevant diary or workout history when you ask. Estimates and coaching are informational, not medical advice.
 
 OPEN SOURCE, NO ADS
 Core tracking has no required Fud AI account. Your diary is stored on your device unless you choose a feature such as backup, sharing, or health sync. AI requests use the provider or Hosted AI service you choose. The optional Weekly Challenge is 18+ and uses aggregate scores, not raw meal or workout logs.
@@ -82,7 +82,7 @@ English-only on Play Console — non-English Play Store browsers (ar, az-AZ, cs-
 
 ```
 <en-US>
-Try Fud AI with no key: 3 free AI scans, then the Plus plan runs the AI for you. Your own key stays free and unlimited, and yearly Plus now costs less. The Total Deficit chart in Progress now shows dates and values, and you can drag across it to read any day's total. A new Supporter tip joins the tip jar.
+Try Fud AI with no key: up to 3 free AI scans while that day's free allowance lasts, then the Plus plan runs the AI for you. Your own key stays free and unlimited, and yearly Plus now costs less. The Total Deficit chart in Progress now shows dates and values, and you can drag across it to read any day's total. A new Supporter tip joins the tip jar.
 </en-US>
 ```
 

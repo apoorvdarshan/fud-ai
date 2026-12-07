@@ -521,13 +521,15 @@ private struct WhatsNewSupportPage: View {
 
     var body: some View {
         WhatsNewPageScroll {
+            // Five 44 pt icons need 276 pt; on a narrow screen (iPhone SE with Display
+            // Zoom is 320 pt wide) they shrink to fit instead of overflowing.
             HStack(spacing: 14) {
                 ForEach(TipJarStore.tiers) { tier in
                     Image(tier.icon)
                         .resizable()
                         .interpolation(.none)
                         .scaledToFit()
-                        .frame(width: 44, height: 44)
+                        .frame(maxWidth: 44, maxHeight: 44)
                 }
             }
             .accessibilityHidden(true)

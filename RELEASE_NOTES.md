@@ -7,11 +7,11 @@ same marketing version can share a feature summary while identifying different b
 
 ## android-v9.2.0
 
-Try Fud AI with no key: 3 free AI scans, then the Plus plan runs the AI for you. Your own key stays free and unlimited, and yearly Plus now costs less. The Total Deficit chart in Progress now shows dates and values, and you can drag across it to read any day's total. A new Supporter tip joins the tip jar.
+Try Fud AI with no key: up to 3 free AI scans while that day's free allowance lasts, then the Plus plan runs the AI for you. Your own key stays free and unlimited, and yearly Plus now costs less. The Total Deficit chart in Progress now shows dates and values, and you can drag across it to read any day's total. A new Supporter tip joins the tip jar.
 
 ## ios-v9.2.0
 
-Try Fud AI with no key: 3 free AI scans, then the Plus plan runs the AI for you. Your own key stays free and unlimited, and yearly Plus now costs less. Drag across the Total Deficit chart in Progress to read any day's running total. Water you log can now be written to Apple Health (Settings → Health & Data). A new Supporter tip joins the tip jar.
+Try Fud AI with no key: up to 3 free AI scans while that day's free allowance lasts, then the Plus plan runs the AI for you. Your own key stays free and unlimited, and yearly Plus now costs less. Drag across the Total Deficit chart in Progress to read any day's running total. Water you log can now be written to Apple Health (Settings → Health & Data). A new Supporter tip joins the tip jar.
 
 ## android-v9.1.0
 

@@ -2288,17 +2288,19 @@ private var dailyStepsTaskKey: String {
             .onChange(of: selectedPhotoItems) { oldValue, newValue in
                 guard !newValue.isEmpty else { return }
                 selectedPhotoItems = []
-                refreshMealPhotoLimit()
+                // Keep every photo the user picked: both pickers already stopped at the limit
+                // they opened with, read when capture started (#801). Reading it again here
+                // could drop picked photos if AI Access had changed in the meantime.
                 Task {
                     var imported: [UIImage] = []
-                    for item in newValue.prefix(max(0, mealPhotoLimit - captureImages.count)) {
+                    for item in newValue {
                         if let data = try? await item.loadTransferable(type: Data.self),
                            let image = UIImage(data: data) {
                             imported.append(image)
                         }
                     }
                     if !imported.isEmpty {
-                        captureImages = Array((captureImages + imported).prefix(10))
+                        captureImages += imported
                         currentImage = captureImages.first
                         currentImages = captureImages
                         currentEmoji = nil
@@ -2994,7 +2996,7 @@ extension HomeView {
 
     /// AI Access can change between captures (free scans ending, a new plan, Settings),
     /// so the cap and the note explaining it are read again whenever capture starts
-    /// or photos arrive (#801).
+    /// or the camera adds a photo (#801). Picked photos keep the limit the picker had.
     private func refreshMealPhotoLimit() {
         mealPhotoLimit = AIProviderSettings.mealPhotoCaptureLimit
         mealPhotoLimitIsHosted = AIModeSettings.isHosted

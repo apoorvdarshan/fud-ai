@@ -262,6 +262,10 @@ private struct NutrientRectangularView: View {
                 lines(showsTitle: false, showsFooter: false)
             }
         }
+        // VoiceOver reads every line, whichever ones fit on screen.
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(title))
+        .accessibilityValue(Text(verbatim: "\(value), \(subtitle), \(footer)"))
     }
 
     private func lines(showsTitle: Bool, showsFooter: Bool) -> some View {
@@ -346,6 +350,14 @@ private struct MacrosRectangularView: View {
             rows(showsHeading: false, compact: false)
             rows(showsHeading: false, compact: true)
         }
+        // VoiceOver keeps the heading even when the rows alone are shown.
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("Macros"))
+        .accessibilityValue(Text(verbatim: [
+            "P \(WatchWidgetFormat.macro(snapshot.protein))/\(snapshot.proteinGoal)",
+            "C \(WatchWidgetFormat.macro(snapshot.carbs))/\(snapshot.carbsGoal)",
+            "F \(WatchWidgetFormat.macro(snapshot.fat))/\(snapshot.fatGoal)",
+        ].joined(separator: ", ")))
     }
 
     private func rows(showsHeading: Bool, compact: Bool) -> some View {

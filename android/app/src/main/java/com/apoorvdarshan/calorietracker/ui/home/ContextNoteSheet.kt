@@ -53,6 +53,16 @@ import com.apoorvdarshan.calorietracker.models.AIProvider
 import com.apoorvdarshan.calorietracker.services.FoodImageDecoder
 import com.apoorvdarshan.calorietracker.R
 
+/**
+ * Whether the photo review can send its photos for analysis. Hosted AI refuses more than its
+ * limit, so an oversized set (a restored draft, or one that grew before AI Access changed) waits
+ * in the review until photos are removed, instead of being cleared and then failing (#801).
+ * With the user's own key an over-limit set can still go to an image fallback without a limit
+ * (#712), so it isn't held back.
+ */
+internal fun canAnalyzeMealPhotos(count: Int, limit: Int, hostedLimit: Boolean): Boolean =
+    count > 0 && !(hostedLimit && count > limit)
+
 /** Camera review step. Photos stay as ordered independent byte arrays; the
  * optional note and complete photo set are sent as one meal request.
  * [hostedPhotoLimit]: hosted AI sets [photoLimit], so the note names it instead
@@ -86,7 +96,9 @@ fun MultiPhotoCaptureSheet(
         SheetReviewToolbar(
             title = stringResource(R.string.context_note_photos_title),
             primaryLabel = stringResource(R.string.action_analyze),
-            primaryEnabled = !isBusy,
+            // A hosted set over the limit stays here until photos are removed; the count
+            // and the hosted note below say why (#801).
+            primaryEnabled = !isBusy && canAnalyzeMealPhotos(imageBytesList.size, photoLimit, hostedPhotoLimit),
             onCancel = onDismiss,
             onPrimary = {
                 onAnalyze(

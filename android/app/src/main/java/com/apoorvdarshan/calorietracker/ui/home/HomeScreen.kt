@@ -306,7 +306,10 @@ DisposableEffect(lifecycleOwner, vm) {
         captureDraft.setMaxImages(limit)
         return limit
     }
-    LaunchedEffect(Unit) { refreshMealPhotoLimit() }
+    // Also whenever AI Access changes: a pending plan purchase can turn hosted on while the
+    // review sheet is open, and its Analyze check needs the current limit (#801).
+    val aiAccessMode by container.prefs.aiAccessMode.collectAsState(initial = null)
+    LaunchedEffect(aiAccessMode) { refreshMealPhotoLimit() }
     val pendingCaptureImageBytes by captureDraft.images.collectAsState()
     val captureDraftBusy by captureDraft.busy.collectAsState()
     val captureDraftError by captureDraft.error.collectAsState()

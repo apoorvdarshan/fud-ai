@@ -106,6 +106,24 @@ struct AIRequestConfigurationTests {
         #expect(AIProviderSettings.mealPhotoCaptureLimit == HostedAIConstants.maxHostedImages)
     }
 
+    /// A hosted set over the limit (a restored draft, say) waits in the review until photos
+    /// are removed, rather than being cleared and failing; with the user's own key an
+    /// over-limit set can still reach an image fallback without a limit (#801, #712).
+    @Test func reviewHoldsBackOnlyHostedSetsOverTheLimit() {
+        let hosted = HostedAIConstants.maxHostedImages
+        #expect(AIProviderSettings.canAnalyzeMealPhotos(count: 1, limit: hosted, limitIsHosted: true))
+        #expect(AIProviderSettings.canAnalyzeMealPhotos(count: hosted, limit: hosted, limitIsHosted: true))
+        #expect(!AIProviderSettings.canAnalyzeMealPhotos(count: hosted + 1, limit: hosted, limitIsHosted: true))
+        #expect(!AIProviderSettings.canAnalyzeMealPhotos(count: AIProvider.defaultMealPhotoLimit, limit: hosted, limitIsHosted: true))
+
+        #expect(AIProviderSettings.canAnalyzeMealPhotos(count: 5, limit: 3, limitIsHosted: false))
+        #expect(AIProviderSettings.canAnalyzeMealPhotos(count: AIProvider.defaultMealPhotoLimit, limit: AIProvider.defaultMealPhotoLimit, limitIsHosted: false))
+
+        // An empty review has nothing to send either way.
+        #expect(!AIProviderSettings.canAnalyzeMealPhotos(count: 0, limit: hosted, limitIsHosted: true))
+        #expect(!AIProviderSettings.canAnalyzeMealPhotos(count: 0, limit: AIProvider.defaultMealPhotoLimit, limitIsHosted: false))
+    }
+
     /// More photos than hosted AI accepts fail on the phone with hosted AI's own message,
     /// before anything is encoded or sent, so no hosted action is spent and no photo is
     /// silently left out of the estimate (#801). Only these local checks throw

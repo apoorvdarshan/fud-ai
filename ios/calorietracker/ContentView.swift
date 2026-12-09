@@ -3690,7 +3690,13 @@ struct MultiPhotoCaptureSheet: View {
                     NativeSheetToolbarButton(
                         title: "Analyze",
                         isEmphasized: true,
-                        isDisabled: images.isEmpty,
+                        // A hosted set over the limit stays here until photos are removed; the
+                        // count and the hosted note above say why (#801).
+                        isDisabled: !AIProviderSettings.canAnalyzeMealPhotos(
+                            count: images.count,
+                            limit: photoLimit,
+                            limitIsHosted: photoLimitIsHosted
+                        ),
                         action: { onAnalyze(progressiveMeal && images.count > 1) }
                     )
                 }

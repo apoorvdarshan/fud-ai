@@ -1024,6 +1024,15 @@ struct AIProviderSettings {
         [primaryLimit, fallbackLimit].compactMap { $0 }.min() ?? AIProvider.defaultMealPhotoLimit
     }
 
+    /// Whether the meal photo review can send its photos for analysis. Hosted AI refuses
+    /// more than its limit, so an oversized set (a restored draft, or one that grew before
+    /// AI Access changed) waits in the review until photos are removed, instead of being
+    /// cleared and then failing (#801). With the user's own key an over-limit set can still
+    /// go to an image fallback without a limit (#712), so it isn't held back.
+    nonisolated static func canAnalyzeMealPhotos(count: Int, limit: Int, limitIsHosted: Bool) -> Bool {
+        count > 0 && !(limitIsHosted && count > limit)
+    }
+
     /// Returns the resolved fallback config when (a) fallback is enabled, (b) the fallback
     /// provider has a usable key (or doesn't require one), and (c) the fallback config
     /// isn't byte-for-byte identical to the primary (same provider + model + server =

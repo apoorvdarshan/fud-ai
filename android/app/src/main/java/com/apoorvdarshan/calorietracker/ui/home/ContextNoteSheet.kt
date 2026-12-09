@@ -54,13 +54,16 @@ import com.apoorvdarshan.calorietracker.services.FoodImageDecoder
 import com.apoorvdarshan.calorietracker.R
 
 /** Camera review step. Photos stay as ordered independent byte arrays; the
- * optional note and complete photo set are sent as one meal request. */
+ * optional note and complete photo set are sent as one meal request.
+ * [hostedPhotoLimit]: hosted AI sets [photoLimit], so the note names it instead
+ * of the user's own AI setup (#801). */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MultiPhotoCaptureSheet(
     imageBytesList: List<ByteArray>,
     addsFromLibrary: Boolean,
     photoLimit: Int = 10,
+    hostedPhotoLimit: Boolean = false,
     onAddPhoto: () -> Unit,
     onRemove: (Int) -> Unit,
     onAnalyze: (String?, Boolean) -> Unit,
@@ -125,7 +128,11 @@ fun MultiPhotoCaptureSheet(
                         modifier = Modifier.size(18.dp)
                     )
                     Text(
-                        stringResource(R.string.ai_photo_limit_note, photoLimit),
+                        if (hostedPhotoLimit) {
+                            stringResource(R.string.hosted_error_too_many_images)
+                        } else {
+                            stringResource(R.string.ai_photo_limit_note, photoLimit)
+                        },
                         color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
                         modifier = Modifier.padding(start = 8.dp)
                     )

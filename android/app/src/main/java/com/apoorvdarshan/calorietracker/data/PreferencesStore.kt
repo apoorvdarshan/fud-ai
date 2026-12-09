@@ -3,6 +3,7 @@ package com.apoorvdarshan.calorietracker.data
 import com.apoorvdarshan.calorietracker.services.ondevice.LocalModelId
 
 import com.apoorvdarshan.calorietracker.services.hosted.AiAccessMode
+import com.apoorvdarshan.calorietracker.services.hosted.HostedAiConstants
 import com.apoorvdarshan.calorietracker.models.OpenRouterReasoningEffort
 import android.content.Context
 import android.util.Log
@@ -145,6 +146,19 @@ internal fun executableSpeechProviderOrDefault(
 ): SpeechProvider = provider?.takeUnless {
     it.localModelId?.let { id -> !isExecutable(id) } == true
 } ?: default
+
+/**
+ * The photo cap for the meal capture flow. Hosted AI takes at most [HostedAiConstants.MAX_IMAGES]
+ * photos per request and the Worker rejects more, so the camera and picker stop there (#801).
+ * With the user's own key it is the smallest limit of the primary vision provider and the image
+ * fallback, or the app's normal ten when neither restricts (#712). Pure for tests.
+ */
+internal fun mealPhotoCaptureLimitFor(accessMode: AiAccessMode, primaryLimit: Int?, fallbackLimit: Int?): Int =
+    if (accessMode == AiAccessMode.HOSTED) {
+        HostedAiConstants.MAX_IMAGES
+    } else {
+        AIProvider.mealPhotoLimit(primaryLimit, fallbackLimit)
+    }
 
 /**
  * Thin wrapper over DataStore Preferences for all app state except API keys
@@ -1316,29 +1330,29 @@ class PreferencesStore(
     }
 
     /**
-     * One DataStore read for everything a food-analysis request needs. Cold-start scans used to
-     * issue ~8 sequential `.first()` calls that queued behind startup migrations and left the
-     * analyzing overlay up with no network activity.
-     */
-    /**
-     * The photo cap for the meal capture flow: the smallest limit of the BYOK
-     * primary vision provider and the image fallback, or the app's normal ten
-     * when neither restricts (#712). Hosted AI keeps its own request-side cap.
+     * The photo cap for the meal capture flow under the current AI Access (#712, #801):
+     * hosted AI's per-request maximum, or the smallest limit of the BYOK primary vision
+     * provider and the image fallback. See [mealPhotoCaptureLimitFor].
      */
     suspend fun mealPhotoCaptureLimit(keyStore: KeyStore): Int {
         val settings = foodAiCallSettings(forImages = true)
-        if (settings.accessMode == AiAccessMode.HOSTED) return AIProvider.DEFAULT_MEAL_PHOTO_LIMIT
         val primaryLimit = AIProvider.requestImageLimit(settings.provider, settings.model)
         var fallbackLimit: Int? = null
-        if (fallbackEnabled.first()) {
+        // Hosted requests never reach the BYOK fallback, so its settings aren't read then.
+        if (settings.accessMode != AiAccessMode.HOSTED && fallbackEnabled.first()) {
             val provider = selectedFallbackProvider.first()
             val model = provider.supportedModelOrDefault(selectedFallbackModel.first())
             val hasKey = !provider.requiresApiKey || !keyStore.apiKey(provider).isNullOrEmpty()
             if (hasKey) fallbackLimit = AIProvider.requestImageLimit(provider, model)
         }
-        return AIProvider.mealPhotoLimit(primaryLimit, fallbackLimit)
+        return mealPhotoCaptureLimitFor(settings.accessMode, primaryLimit, fallbackLimit)
     }
 
+    /**
+     * One DataStore read for everything a food-analysis request needs. Cold-start scans used to
+     * issue ~8 sequential `.first()` calls that queued behind startup migrations and left the
+     * analyzing overlay up with no network activity.
+     */
     suspend fun foodAiCallSettings(forImages: Boolean): FoodAiCallSettings {
         val prefs = ds.data.first()
         val useSeparateText = !forImages && (prefs[Keys.SEPARATE_TEXT_PROVIDER_ENABLED] ?: false)

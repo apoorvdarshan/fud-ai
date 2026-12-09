@@ -5,6 +5,7 @@ import android.Manifest
 import android.app.DatePickerDialog
 import android.app.TimePickerDialog
 import android.content.pm.PackageManager
+import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -20,6 +21,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.apoorvdarshan.calorietracker.models.AIProvider
 import com.apoorvdarshan.calorietracker.services.FoodImageDecoder
+import com.apoorvdarshan.calorietracker.services.hosted.AiAccessMode
 import com.apoorvdarshan.calorietracker.ui.navigation.LocalLaunchFillEpoch
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -227,6 +229,7 @@ import java.util.Locale
 import kotlin.math.roundToInt
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -289,11 +292,21 @@ DisposableEffect(lifecycleOwner, vm) {
         key = PhotoCaptureDraftViewModel.ownerKey,
         factory = PhotoCaptureDraftViewModel.factory(ctx)
     )
+    val scope = rememberCoroutineScope()
     var mealPhotoLimit by rememberSaveable { mutableStateOf(AIProvider.DEFAULT_MEAL_PHOTO_LIMIT) }
-    LaunchedEffect(Unit) {
-        mealPhotoLimit = container.prefs.mealPhotoCaptureLimit(container.keyStore)
-        captureDraft.setMaxImages(mealPhotoLimit)
+    // Hosted AI sets the limit, so the review sheet names it (#801).
+    var hostedPhotoLimit by rememberSaveable { mutableStateOf(false) }
+
+    // AI Access can change between captures (free scans ending, a new plan, Settings), so the
+    // limit is read again whenever the camera or the photo picker starts (#801).
+    suspend fun refreshMealPhotoLimit(): Int {
+        hostedPhotoLimit = container.prefs.aiAccessMode.first() == AiAccessMode.HOSTED
+        val limit = container.prefs.mealPhotoCaptureLimit(container.keyStore)
+        mealPhotoLimit = limit
+        captureDraft.setMaxImages(limit)
+        return limit
     }
+    LaunchedEffect(Unit) { refreshMealPhotoLimit() }
     val pendingCaptureImageBytes by captureDraft.images.collectAsState()
     val captureDraftBusy by captureDraft.busy.collectAsState()
     val captureDraftError by captureDraft.error.collectAsState()
@@ -310,9 +323,7 @@ DisposableEffect(lifecycleOwner, vm) {
     var isImportingPhotos by rememberSaveable { mutableStateOf(false) }
     val photoImportFailedMessage = stringResource(R.string.ai_error_image_conversion)
 
-    val photoPicker = rememberLauncherForActivityResult(
-        ActivityResultContracts.PickMultipleVisualMedia(maxItems = 10)
-    ) { uris ->
+    fun onMealPhotosPicked(uris: List<Uri>) {
         // Cap against the active session inside the draft VM (after any queued clear).
         // Busy flips immediately so Analyze cannot race a pending import.
         if (uris.isNotEmpty()) {
@@ -320,6 +331,27 @@ DisposableEffect(lifecycleOwner, vm) {
             showMultiPhotoCapture = true
         } else if (pendingCaptureImageBytes.isNotEmpty()) {
             showMultiPhotoCapture = true
+        }
+    }
+
+    // Each launch asks for at most the photos the current limit still allows (see
+    // launchPhotoPicker), so the picker stops there and none are dropped afterwards (#801).
+    val photoPicker = rememberLauncherForActivityResult(
+        ActivityResultContracts.PickMultipleVisualMedia(maxItems = AIProvider.DEFAULT_MEAL_PHOTO_LIMIT)
+    ) { uris -> onMealPhotosPicked(uris) }
+    val singlePhotoPicker = rememberLauncherForActivityResult(
+        ActivityResultContracts.PickVisualMedia()
+    ) { uri -> onMealPhotosPicked(listOfNotNull(uri)) }
+
+    /** The multiple picker needs room for at least two photos, so one free slot gets the single picker. */
+    fun launchPhotoPicker(limit: Int) {
+        val openSlots = limit - captureDraft.images.value.size
+        if (openSlots >= 2) {
+            photoPicker.launch(
+                PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly, maxItems = openSlots)
+            )
+        } else if (openSlots == 1) {
+            singlePhotoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
         }
     }
 
@@ -341,12 +373,16 @@ DisposableEffect(lifecycleOwner, vm) {
             pendingCaptureMethod = FoodLogMethod.CAMERA
             return
         }
+        isImportingPhotos = false
         if (resume && captureDraft.images.value.isNotEmpty()) {
-            isImportingPhotos = false
-            showMultiPhotoCapture = true
+            scope.launch {
+                refreshMealPhotoLimit()
+                showMultiPhotoCapture = true
+            }
             return
         }
-        isImportingPhotos = false
+        // Only the review sheet after a capture uses the limit, so the camera opens right away.
+        scope.launch { refreshMealPhotoLimit() }
         if (ContextCompat.checkSelfPermission(ctx, Manifest.permission.CAMERA) ==
             PackageManager.PERMISSION_GRANTED
         ) {
@@ -383,10 +419,15 @@ DisposableEffect(lifecycleOwner, vm) {
                 isImportingPhotos = true
                 if (captureDraft.busy.value) {
                     pendingCaptureMethod = FoodLogMethod.PHOTOS
-                } else if (captureDraft.images.value.isNotEmpty()) {
-                    showMultiPhotoCapture = true
                 } else {
-                    photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                    scope.launch {
+                        val limit = refreshMealPhotoLimit()
+                        if (captureDraft.images.value.isNotEmpty()) {
+                            showMultiPhotoCapture = true
+                        } else {
+                            launchPhotoPicker(limit)
+                        }
+                    }
                 }
             }
             FoodLogMethod.BARCODE -> openBarcodeScanner()
@@ -1131,6 +1172,7 @@ DisposableEffect(lifecycleOwner, vm) {
             imageBytesList = pendingCaptureImageBytes,
             addsFromLibrary = isImportingPhotos,
             photoLimit = mealPhotoLimit,
+            hostedPhotoLimit = hostedPhotoLimit,
             isBusy = captureDraftBusy,
             note = captureNote,
             onNoteChange = { captureNote = it; draftPrefs.edit().putString("note", it).apply() },
@@ -1139,7 +1181,7 @@ DisposableEffect(lifecycleOwner, vm) {
             onAddPhoto = {
                 if (pendingCaptureImageBytes.size < mealPhotoLimit) {
                     if (isImportingPhotos) {
-                        photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                        scope.launch { launchPhotoPicker(refreshMealPhotoLimit()) }
                     } else {
                         showMultiPhotoCapture = false
                         openCamera(resume = false)

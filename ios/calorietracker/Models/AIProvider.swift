@@ -1000,17 +1000,12 @@ struct AIProviderSettings {
         let apiKey: String?
     }
 
-    /// Returns the resolved fallback config when (a) fallback is enabled, (b) the fallback
-    /// provider has a usable key (or doesn't require one), and (c) the fallback config
-    /// isn't byte-for-byte identical to the primary (same provider + model + server =
-    /// pointless retry). Same provider with a *different* model IS allowed — common pattern
-    /// is e.g. Gemini Pro primary with Gemini Flash fallback for capacity-pool diversity
-    /// within one provider — and so is the same model on a *different* server.
-    /// The photo cap for the meal capture flow: the smallest limit of the primary
-    /// vision provider and the image fallback (#712). Hosted AI keeps its own
-    /// request-side cap, so the picker stays at the app's normal limit there.
+    /// The photo cap for the meal capture flow. Hosted AI takes at most
+    /// `HostedAIConstants.maxHostedImages` photos per request and the Worker rejects more,
+    /// so the camera and picker stop there (#801). With the user's own providers it is the
+    /// smallest limit of the primary vision provider and the image fallback (#712).
     static var mealPhotoCaptureLimit: Int {
-        if AIModeSettings.isHosted { return AIProvider.defaultMealPhotoLimit }
+        if AIModeSettings.isHosted { return HostedAIConstants.maxHostedImages }
         let primary = currentConfig(requiresVision: true)
         var limits = [AIProvider.requestImageLimit(provider: primary.provider, model: primary.model)].compactMap { $0 }
         if let fallback = currentImageFallbackConfig(excludingPrimary: primary.provider, model: primary.model),
@@ -1029,6 +1024,12 @@ struct AIProviderSettings {
         [primaryLimit, fallbackLimit].compactMap { $0 }.min() ?? AIProvider.defaultMealPhotoLimit
     }
 
+    /// Returns the resolved fallback config when (a) fallback is enabled, (b) the fallback
+    /// provider has a usable key (or doesn't require one), and (c) the fallback config
+    /// isn't byte-for-byte identical to the primary (same provider + model + server =
+    /// pointless retry). Same provider with a *different* model IS allowed — common pattern
+    /// is e.g. Gemini Pro primary with Gemini Flash fallback for capacity-pool diversity
+    /// within one provider — and so is the same model on a *different* server.
     static func currentImageFallbackConfig(excludingPrimary primary: AIProvider, model primaryModel: String) -> FallbackConfig? {
         guard fallbackEnabled else { return nil }
         let provider = selectedFallbackProvider

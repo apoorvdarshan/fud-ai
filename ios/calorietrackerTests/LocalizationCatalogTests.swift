@@ -58,6 +58,7 @@ struct LocalizationCatalogTests {
         "Hosted AI could not identify your subscription. Try Restore Purchases.",
         "Could not understand the hosted AI response.",
         "Hosted AI is temporarily unavailable. Please try again shortly.",
+        "Hosted AI accepts up to %lld photos per request.",
         // OnDeviceAIError
         "Apple Intelligence is unavailable: %@",
         // SiriLoggingService

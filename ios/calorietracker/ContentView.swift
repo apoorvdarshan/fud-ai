@@ -1007,8 +1007,11 @@ struct HomeView: View {
     @State private var cameraMode: CameraMode = .snapFood
     @State private var selectedPhotoItems: [PhotosPickerItem] = []
     @State private var showPhotoPicker = false
-    /// Photo cap for the active AI setup; Groq's Qwen models accept three (#712).
+    /// Photo cap for the active AI setup; Groq's Qwen models accept three (#712), and
+    /// so does hosted AI (#801). Refreshed with `refreshMealPhotoLimit()`.
     @State private var mealPhotoLimit = AIProvider.defaultMealPhotoLimit
+    /// Whether hosted AI sets `mealPhotoLimit`, so the capture sheet names it.
+    @State private var mealPhotoLimitIsHosted = false
     @State private var showError = false
     @State private var errorMessage = ""
     @State private var showHostedQuotaPaywall = false
@@ -2033,7 +2036,7 @@ private var dailyStepsTaskKey: String {
                 guard let image = newValue else { return }
                 capturedImage = nil
                 currentEmoji = nil
-                mealPhotoLimit = AIProviderSettings.mealPhotoCaptureLimit
+                refreshMealPhotoLimit()
 
                 if captureImages.isEmpty { draftLabelBarcode = labelScanBarcode.barcode ?? "" }
                 captureImages.append(image)
@@ -2050,6 +2053,7 @@ private var dailyStepsTaskKey: String {
                     images: $captureImages,
                     isImportingPhotos: isImportingPhotos,
                     photoLimit: mealPhotoLimit,
+                    photoLimitIsHosted: mealPhotoLimitIsHosted,
                     selectedPhotoItems: $selectedPhotoItems,
                     description: $contextDescription,
                     onAddPhoto: {
@@ -2284,7 +2288,7 @@ private var dailyStepsTaskKey: String {
             .onChange(of: selectedPhotoItems) { oldValue, newValue in
                 guard !newValue.isEmpty else { return }
                 selectedPhotoItems = []
-                mealPhotoLimit = AIProviderSettings.mealPhotoCaptureLimit
+                refreshMealPhotoLimit()
                 Task {
                     var imported: [UIImage] = []
                     for item in newValue.prefix(max(0, mealPhotoLimit - captureImages.count)) {
@@ -2988,12 +2992,20 @@ extension HomeView {
         }
     }
 
+    /// AI Access can change between captures (free scans ending, a new plan, Settings),
+    /// so the cap and the note explaining it are read again whenever capture starts
+    /// or photos arrive (#801).
+    private func refreshMealPhotoLimit() {
+        mealPhotoLimit = AIProviderSettings.mealPhotoCaptureLimit
+        mealPhotoLimitIsHosted = AIModeSettings.isHosted
+    }
+
     func performFoodLogMethod(_ method: FoodLogMethod) {
         switch method {
         case .camera, .photos:
             cameraMode = .snapFoodWithContext
             isImportingPhotos = method == .photos
-            mealPhotoLimit = AIProviderSettings.mealPhotoCaptureLimit
+            refreshMealPhotoLimit()
             if captureImages.isEmpty { captureImages = FoodCaptureArchive.load() }
             if !captureImages.isEmpty {
                 showMultiPhotoCaptureSheet = true
@@ -3523,6 +3535,8 @@ struct MultiPhotoCaptureSheet: View {
     @Binding var images: [UIImage]
     let isImportingPhotos: Bool
     var photoLimit: Int = AIProvider.defaultMealPhotoLimit
+    /// Hosted AI sets `photoLimit`: the note names it instead of the user's own setup (#801).
+    var photoLimitIsHosted = false
     @Binding var selectedPhotoItems: [PhotosPickerItem]
     @Binding var description: String
     let onAddPhoto: () -> Void
@@ -3545,9 +3559,15 @@ struct MultiPhotoCaptureSheet: View {
                         Text("\(images.count) of \(photoLimit) photos")
                             .font(.system(.subheadline, design: .rounded, weight: .semibold))
                             .foregroundStyle(.secondary)
-                        Text("Your AI setup accepts up to \(photoLimit) photos per request.")
-                            .font(.system(.subheadline, design: .rounded, weight: .semibold))
-                            .foregroundStyle(.secondary)
+                        Group {
+                            if photoLimitIsHosted {
+                                Text("Hosted AI accepts up to \(HostedAIConstants.maxHostedImages) photos per request.")
+                            } else {
+                                Text("Your AI setup accepts up to \(photoLimit) photos per request.")
+                            }
+                        }
+                        .font(.system(.subheadline, design: .rounded, weight: .semibold))
+                        .foregroundStyle(.secondary)
                     }
 
                     ScrollView(.horizontal, showsIndicators: false) {

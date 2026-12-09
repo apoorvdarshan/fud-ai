@@ -371,6 +371,16 @@ DisposableEffect(lifecycleOwner, vm) {
 
     var pendingCaptureMethod by rememberSaveable { mutableStateOf<FoodLogMethod?>(null) }
 
+    fun launchCamera() {
+        if (ContextCompat.checkSelfPermission(ctx, Manifest.permission.CAMERA) ==
+            PackageManager.PERMISSION_GRANTED
+        ) {
+            showCameraCapture = true
+        } else {
+            cameraPermission.launch(Manifest.permission.CAMERA)
+        }
+    }
+
     fun openCamera(resume: Boolean = true) {
         if (resume && captureDraft.busy.value) {
             pendingCaptureMethod = FoodLogMethod.CAMERA
@@ -384,15 +394,10 @@ DisposableEffect(lifecycleOwner, vm) {
             }
             return
         }
-        // Only the review sheet after a capture uses the limit, so the camera opens right away.
+        // The draft is empty here (a label scan clears it first), so there is room; only the
+        // review sheet after a capture uses the limit, and the camera opens right away.
         scope.launch { refreshMealPhotoLimit() }
-        if (ContextCompat.checkSelfPermission(ctx, Manifest.permission.CAMERA) ==
-            PackageManager.PERMISSION_GRANTED
-        ) {
-            showCameraCapture = true
-        } else {
-            cameraPermission.launch(Manifest.permission.CAMERA)
-        }
+        launchCamera()
     }
 
     val barcodePermission = rememberLauncherForActivityResult(
@@ -1182,12 +1187,17 @@ DisposableEffect(lifecycleOwner, vm) {
             progressiveMeal = captureProgressiveMeal,
             onProgressiveMealChange = { captureProgressiveMeal = it },
             onAddPhoto = {
-                if (pendingCaptureImageBytes.size < mealPhotoLimit) {
+                // Read the limit again first: AI Access may have lowered it since the sheet
+                // opened. With no room left nothing opens, and the sheet shows the count and
+                // the note (#801).
+                scope.launch {
+                    val limit = refreshMealPhotoLimit()
+                    if (captureDraft.images.value.size >= limit) return@launch
                     if (isImportingPhotos) {
-                        scope.launch { launchPhotoPicker(refreshMealPhotoLimit()) }
+                        launchPhotoPicker(limit)
                     } else {
                         showMultiPhotoCapture = false
-                        openCamera(resume = false)
+                        launchCamera()
                     }
                 }
             },

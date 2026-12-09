@@ -254,20 +254,34 @@ private struct NutrientRectangularView: View {
             .frame(width: 36, height: 36)
             .widgetAccentable()
 
-            VStack(alignment: .leading, spacing: 1) {
+            // Four lines overflow shorter slots and larger text sizes, like the Macros
+            // complication did (#802), so drop the footer first, then the title.
+            ViewThatFits(in: .vertical) {
+                lines(showsTitle: true, showsFooter: true)
+                lines(showsTitle: true, showsFooter: false)
+                lines(showsTitle: false, showsFooter: false)
+            }
+        }
+    }
+
+    private func lines(showsTitle: Bool, showsFooter: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 1) {
+            if showsTitle {
                 Text(title)
                     .font(.caption2.weight(.semibold))
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
-                Text(value)
-                    .font(.system(.headline, design: .rounded, weight: .bold))
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
-                    .widgetAccentable()
-                Text(subtitle)
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
+            }
+            Text(value)
+                .font(.system(.headline, design: .rounded, weight: .bold))
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+                .widgetAccentable()
+            Text(subtitle)
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+            if showsFooter {
                 Text(footer)
                     .font(.caption2.weight(.medium))
                     .foregroundStyle(.secondary)
@@ -324,13 +338,26 @@ private struct MacrosRectangularView: View {
     let snapshot: WidgetSnapshot
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 3) {
-            Text("Macros")
-                .font(.caption2.weight(.semibold))
-                .foregroundStyle(.secondary)
-            MacroBar(label: "P", value: snapshot.protein, goal: snapshot.proteinGoal, progress: snapshot.proteinProgress, color: WatchWidgetPalette.protein)
-            MacroBar(label: "C", value: snapshot.carbs, goal: snapshot.carbsGoal, progress: snapshot.carbsProgress, color: WatchWidgetPalette.carbs)
-            MacroBar(label: "F", value: snapshot.fat, goal: snapshot.fatGoal, progress: snapshot.fatProgress, color: WatchWidgetPalette.fat)
+        // A heading and three rows don't fit every rectangular slot: the Modular face on
+        // a 46 mm Series 10 cut off the fat row (#802). Drop the heading first, then
+        // shrink the rows, so all three macros always show in full.
+        ViewThatFits(in: .vertical) {
+            rows(showsHeading: true, compact: false)
+            rows(showsHeading: false, compact: false)
+            rows(showsHeading: false, compact: true)
+        }
+    }
+
+    private func rows(showsHeading: Bool, compact: Bool) -> some View {
+        VStack(alignment: .leading, spacing: compact ? 1 : 3) {
+            if showsHeading {
+                Text("Macros")
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(.secondary)
+            }
+            MacroBar(label: "P", value: snapshot.protein, goal: snapshot.proteinGoal, progress: snapshot.proteinProgress, color: WatchWidgetPalette.protein, compact: compact)
+            MacroBar(label: "C", value: snapshot.carbs, goal: snapshot.carbsGoal, progress: snapshot.carbsProgress, color: WatchWidgetPalette.carbs, compact: compact)
+            MacroBar(label: "F", value: snapshot.fat, goal: snapshot.fatGoal, progress: snapshot.fatProgress, color: WatchWidgetPalette.fat, compact: compact)
         }
     }
 }
@@ -370,11 +397,13 @@ private struct MacroBar: View {
     let goal: Int
     let progress: Double
     let color: Color
+    /// A fixed small size for when Dynamic Type rows don't fit the slot at all.
+    var compact = false
 
     var body: some View {
         HStack(spacing: 4) {
             Text(label)
-                .font(.caption2.weight(.bold))
+                .font(compact ? .system(size: 11, weight: .bold) : .caption2.weight(.bold))
                 .frame(width: 10, alignment: .leading)
             GeometryReader { geometry in
                 Capsule()
@@ -385,9 +414,9 @@ private struct MacroBar: View {
                             .frame(width: max(4, geometry.size.width * progress))
                     }
             }
-            .frame(height: 5)
+            .frame(height: compact ? 4 : 5)
             Text("\(WatchWidgetFormat.macro(value))/\(goal)")
-                .font(.caption2.monospacedDigit())
+                .font(compact ? .system(size: 11).monospacedDigit() : .caption2.monospacedDigit())
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
                 .minimumScaleFactor(0.65)

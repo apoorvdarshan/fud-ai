@@ -47,7 +47,7 @@ struct AIRequestConfigurationTests {
         }
 
         // Other suites read shared defaults; force BYOK so a leaked hosted mode
-        // cannot turn the capture limit into the hosted default.
+        // cannot turn the capture limit into the hosted cap.
         AIModeSettings.mode = .byok
         AIProviderSettings.fallbackEnabled = false
         AIProviderSettings.selectedProvider = .groq
@@ -79,6 +79,86 @@ struct AIRequestConfigurationTests {
             AIProviderSettings.setAPIKey(nil, for: .groq)
             #expect(AIProviderSettings.mealPhotoCaptureLimit == 10)
         }
+    }
+
+    /// Hosted AI takes three photos per request and the Worker rejects more, so the
+    /// camera and picker stop there even when the user's own key would take ten (#801).
+    @Test func hostedCaptureStopsAtTheHostedPhotoLimit() {
+        let originalMode = AIModeSettings.mode
+        let originalProvider = AIProviderSettings.selectedProvider
+        let originalModel = AIProviderSettings.selectedModel
+        let originalFallbackEnabled = AIProviderSettings.fallbackEnabled
+        defer {
+            AIModeSettings.mode = originalMode
+            AIProviderSettings.selectedProvider = originalProvider
+            AIProviderSettings.selectedModel = originalModel
+            AIProviderSettings.fallbackEnabled = originalFallbackEnabled
+        }
+
+        AIProviderSettings.fallbackEnabled = false
+        AIProviderSettings.selectedProvider = .gemini
+        AIProviderSettings.selectedModel = "gemini-3.5-flash-lite"
+        AIModeSettings.mode = .byok
+        #expect(AIProviderSettings.mealPhotoCaptureLimit == AIProvider.defaultMealPhotoLimit)
+
+        AIModeSettings.mode = .hosted
+        #expect(HostedAIConstants.maxHostedImages == 3)
+        #expect(AIProviderSettings.mealPhotoCaptureLimit == HostedAIConstants.maxHostedImages)
+    }
+
+    /// A hosted set over the limit (a restored draft, say) waits in the review until photos
+    /// are removed, rather than being cleared and failing; with the user's own key an
+    /// over-limit set can still reach an image fallback without a limit (#801, #712).
+    @Test func reviewHoldsBackOnlyHostedSetsOverTheLimit() {
+        let hosted = HostedAIConstants.maxHostedImages
+        #expect(AIProviderSettings.canAnalyzeMealPhotos(count: 1, limit: hosted, limitIsHosted: true))
+        #expect(AIProviderSettings.canAnalyzeMealPhotos(count: hosted, limit: hosted, limitIsHosted: true))
+        #expect(!AIProviderSettings.canAnalyzeMealPhotos(count: hosted + 1, limit: hosted, limitIsHosted: true))
+        #expect(!AIProviderSettings.canAnalyzeMealPhotos(count: AIProvider.defaultMealPhotoLimit, limit: hosted, limitIsHosted: true))
+
+        #expect(AIProviderSettings.canAnalyzeMealPhotos(count: 5, limit: 3, limitIsHosted: false))
+        #expect(AIProviderSettings.canAnalyzeMealPhotos(count: AIProvider.defaultMealPhotoLimit, limit: AIProvider.defaultMealPhotoLimit, limitIsHosted: false))
+
+        // An empty review has nothing to send either way.
+        #expect(!AIProviderSettings.canAnalyzeMealPhotos(count: 0, limit: hosted, limitIsHosted: true))
+        #expect(!AIProviderSettings.canAnalyzeMealPhotos(count: 0, limit: AIProvider.defaultMealPhotoLimit, limitIsHosted: false))
+    }
+
+    /// More photos than hosted AI accepts fail on the phone with hosted AI's own message,
+    /// before anything is encoded or sent, so no hosted action is spent and no photo is
+    /// silently left out of the estimate (#801). Only these local checks throw
+    /// `tooManyImages`; the Worker's own refusal arrives as a server error.
+    @Test @MainActor
+    func hostedAnalysisFailsUpFrontWithMorePhotosThanItAccepts() async {
+        let originalMode = AIModeSettings.mode
+        defer { AIModeSettings.mode = originalMode }
+        AIModeSettings.mode = .hosted
+
+        let photo = UIGraphicsImageRenderer(size: CGSize(width: 8, height: 8)).image { context in
+            UIColor.white.setFill()
+            context.fill(CGRect(x: 0, y: 0, width: 8, height: 8))
+        }
+        let photos = Array(repeating: photo, count: HostedAIConstants.maxHostedImages + 1)
+        // Skipping hosted metering leaves out only the local plan check, as reprocessing
+        // a logged meal does, so no subscription is needed to reach the hosted request.
+        let analysisError = await #expect(throws: HostedAIServiceError.self) {
+            try await GeminiService.analyzeFood(images: photos, description: "Lunch", skipHostedMetering: true)
+        }
+        #expect(analysisError.map(Self.isTooManyImages) == true)
+        // The error alert shows hosted AI's limit, not a generic failure.
+        #expect(analysisError.map { GeminiService.analysisErrorMessage($0) } == HostedAIServiceError.tooManyImages.errorDescription)
+
+        // Every other caller of the hosted client is refused the same way.
+        let jpegs = Array(repeating: Data([0xFF, 0xD8, 0xFF, 0xD9]), count: HostedAIConstants.maxHostedImages + 1)
+        let clientError = await #expect(throws: HostedAIServiceError.self) {
+            try await HostedAIService.generate(prompt: "Analyze", imageDataList: jpegs, systemInstruction: nil)
+        }
+        #expect(clientError.map(Self.isTooManyImages) == true)
+    }
+
+    private static func isTooManyImages(_ error: HostedAIServiceError) -> Bool {
+        if case .tooManyImages = error { return true }
+        return false
     }
 
     @Test func geminiUsesCurrentModelsAndFallsBackFromRetiredChoices() {

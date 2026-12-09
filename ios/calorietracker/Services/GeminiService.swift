@@ -510,9 +510,8 @@ struct GeminiService {
         guard !images.isEmpty else { throw AnalysisError.imageConversionFailed }
 
         // Photos taken with the AR Measure camera carry the table's real-world scale (#601).
-        // Hosted requests send only the first few photos, so describe only those.
-        let sentImages = AIModeSettings.isHosted ? Array(images.prefix(HostedAIConstants.maxHostedImages)) : images
-        let portionScaleSection = PortionScale.promptSection(for: sentImages.map(PortionScaleRegistry.scale(for:)))
+        // Every photo is sent: hosted analysis fails up front rather than drop any (#801).
+        let portionScaleSection = PortionScale.promptSection(for: images.map(PortionScaleRegistry.scale(for:)))
         let prompt = multiPhotoAnalysisPrompt(
             progressiveMeal: progressiveMeal,
             description: description,
@@ -1122,8 +1121,12 @@ struct GeminiService {
     ) async throws -> String {
         let kind: AnalysisKind = images.isEmpty ? .text : .image
         if AIModeSettings.isHosted {
-            let capped = Array(images.prefix(HostedAIConstants.maxHostedImages))
-            let imageDataList = try capped.map { try encodedJPEGData(for: $0) }
+            // The Worker rejects more photos than this. Fail before encoding or sending
+            // anything (no hosted action is spent) instead of analyzing only some (#801).
+            guard images.count <= HostedAIConstants.maxHostedImages else {
+                throw HostedAIServiceError.tooManyImages
+            }
+            let imageDataList = try images.map { try encodedJPEGData(for: $0) }
             progress?(AnalysisProgressUpdate(stage: .requesting))
             let text = try await HostedAIService.generate(
                 prompt: prompt,

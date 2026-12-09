@@ -12,6 +12,9 @@ enum HostedAIServiceError: LocalizedError {
     case serverError(String)
     case invalidResponse
     case upstreamUnavailable
+    /// More photos than the Worker accepts. Raised on the phone before any request is
+    /// sent (so no hosted action is spent), never by trimming the selection (#801).
+    case tooManyImages
 
     var errorDescription: String? {
         switch self {
@@ -30,6 +33,8 @@ enum HostedAIServiceError: LocalizedError {
                 localized: "Hosted AI is temporarily unavailable. Please try again shortly.",
                 comment: "Hosted AI error when the AI provider behind the service is down."
             )
+        case .tooManyImages:
+            return String(localized: "Hosted AI accepts up to \(HostedAIConstants.maxHostedImages) photos per request.")
         }
     }
 }
@@ -47,11 +52,16 @@ enum HostedAIService {
         return URLSession(configuration: config)
     }()
 
+    /// Throws `HostedAIServiceError.tooManyImages` before any request when `imageDataList`
+    /// holds more photos than the Worker accepts: analyzing only some of them would
+    /// silently leave part of the meal out (#801).
     static func generate(prompt: String, imageDataList: [Data], systemInstruction: String?) async throws -> String {
-        let cappedImages = Array(imageDataList.prefix(HostedAIConstants.maxHostedImages))
+        guard imageDataList.count <= HostedAIConstants.maxHostedImages else {
+            throw HostedAIServiceError.tooManyImages
+        }
         let body: [String: Any] = [
             "prompt": prompt,
-            "images": cappedImages.map { $0.base64EncodedString() },
+            "images": imageDataList.map { $0.base64EncodedString() },
             "systemInstruction": systemInstruction as Any,
         ].compactMapValues { $0 }
 

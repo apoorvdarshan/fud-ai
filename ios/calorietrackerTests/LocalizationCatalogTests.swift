@@ -58,6 +58,7 @@ struct LocalizationCatalogTests {
         "Hosted AI could not identify your subscription. Try Restore Purchases.",
         "Could not understand the hosted AI response.",
         "Hosted AI is temporarily unavailable. Please try again shortly.",
+        "Hosted AI accepts up to %lld photos per request.",
         // OnDeviceAIError
         "Apple Intelligence is unavailable: %@",
         // SiriLoggingService
@@ -372,6 +373,26 @@ struct LocalizationCatalogTests {
         #expect(try Self.format("All %lld", "fr", 12) == "Tous (12)")
         #expect(try Self.format("All %lld", "pt-BR", 12) == "Todos (12)")
         #expect(try Self.format("All %lld", "ro", 12) == "Toate (12)")
+    }
+
+    /// The photo count when the AI setup takes fewer than ten photos, which is every
+    /// hosted capture (#801); the hosted note itself is checked with the error text.
+    @Test func lowerPhotoLimitCountIsTranslatedInEveryLanguage() throws {
+        let key = "%lld of %lld photos"
+        let missing = "\u{0}missing"
+        for language in Self.appLanguages {
+            let bundle = try Self.languageBundle(language, in: .main)
+            let translation = bundle.localizedString(forKey: key, value: missing, table: nil)
+            #expect(translation != missing, "\(language) is missing \(key)")
+            guard translation != missing else { continue }
+            #expect(
+                Self.formatArguments(translation) == Self.formatArguments(key),
+                "\(language) \(translation) does not match the arguments of \(key)"
+            )
+        }
+        // Languages that name the total first keep each number in its place.
+        #expect(try Self.format(key, "tr", 2, 3) == "3 fotoğraftan 2")
+        #expect(try Self.format(key, "de", 2, 3) == "2 von 3 Fotos")
     }
 
     // MARK: - Error descriptions

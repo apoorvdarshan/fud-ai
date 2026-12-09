@@ -92,12 +92,21 @@ internal class PhotoCaptureDraftViewModel(
      * Reads Photo Picker URIs on IO before persisting them. The picker can hand back cloud-only
      * photos that download on first open, so this must never run in the Activity Result callback.
      * Cap is applied inside the mutex against the active session's image list.
+     *
+     * @param failureMessage shown when a selected photo can't be read.
+     * @param tooManyMessage shown when the batch is larger than the room the limit leaves.
      */
-    fun importUris(resolver: ContentResolver, uris: List<Uri>, failureMessage: String) {
+    fun importUris(resolver: ContentResolver, uris: List<Uri>, failureMessage: String, tooManyMessage: String) {
         if (uris.isEmpty()) return
         val generation = sessionGeneration
         appendAsync {
             if (generation != sessionGeneration) return@appendAsync emptyList()
+            // The picker asks for at most the remaining slots, but the document picker some
+            // devices fall back to ignores that. A larger batch is rejected whole with the
+            // limit, before any photo is read, and never silently truncated (#801).
+            if (uris.size > (maxImages - _images.value.size).coerceAtLeast(0)) {
+                throw IllegalStateException(tooManyMessage)
+            }
             val imported = withContext(Dispatchers.IO) {
                 uris.map { uri -> ContentUriBytes.readBounded(resolver, uri) }
             }
@@ -107,13 +116,7 @@ internal class PhotoCaptureDraftViewModel(
             if (imported.any { it == null } || imported.none { it != null && it.isNotEmpty() }) {
                 throw IllegalStateException(failureMessage)
             }
-            val additions = imported.filterNotNull()
-            // The picker limits to the remaining slots; anything larger that reaches
-            // this point is rejected whole, never silently truncated.
-            if (additions.size > (maxImages - _images.value.size).coerceAtLeast(0)) {
-                throw IllegalStateException(failureMessage)
-            }
-            additions
+            imported.filterNotNull()
         }
     }
 

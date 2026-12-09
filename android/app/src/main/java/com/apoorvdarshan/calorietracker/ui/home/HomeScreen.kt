@@ -325,12 +325,23 @@ DisposableEffect(lifecycleOwner, vm) {
     }
     var isImportingPhotos by rememberSaveable { mutableStateOf(false) }
     val photoImportFailedMessage = stringResource(R.string.ai_error_image_conversion)
+    // For a picked batch larger than the room the limit leaves (#801).
+    val tooManyPhotosMessage = if (hostedPhotoLimit) {
+        stringResource(R.string.hosted_error_too_many_images)
+    } else {
+        stringResource(R.string.ai_photo_limit_note, mealPhotoLimit)
+    }
 
     fun onMealPhotosPicked(uris: List<Uri>) {
         // Cap against the active session inside the draft VM (after any queued clear).
         // Busy flips immediately so Analyze cannot race a pending import.
         if (uris.isNotEmpty()) {
-            captureDraft.importUris(ctx.applicationContext.contentResolver, uris, photoImportFailedMessage)
+            captureDraft.importUris(
+                ctx.applicationContext.contentResolver,
+                uris,
+                failureMessage = photoImportFailedMessage,
+                tooManyMessage = tooManyPhotosMessage
+            )
             showMultiPhotoCapture = true
         } else if (pendingCaptureImageBytes.isNotEmpty()) {
             showMultiPhotoCapture = true
@@ -338,7 +349,9 @@ DisposableEffect(lifecycleOwner, vm) {
     }
 
     // Each launch asks for at most the photos the current limit still allows (see
-    // launchPhotoPicker), so the picker stops there and none are dropped afterwards (#801).
+    // launchPhotoPicker), so the picker stops there and none are dropped afterwards. The
+    // document picker some devices fall back to ignores that cap; a larger batch from it
+    // is rejected whole with the limit (#801).
     val photoPicker = rememberLauncherForActivityResult(
         ActivityResultContracts.PickMultipleVisualMedia(maxItems = AIProvider.DEFAULT_MEAL_PHOTO_LIMIT)
     ) { uris -> onMealPhotosPicked(uris) }

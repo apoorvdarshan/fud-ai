@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.ui.home
 
+import android.net.Uri
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
@@ -51,6 +52,56 @@ class PhotoCaptureDraftRestorationTest {
                 restored?.viewModelScope?.cancel()
             }
             directory.deleteRecursively()
+        }
+    }
+
+    @Test fun pickedPhotosBeyondTheOpenSlotsAreRejectedWithTheLimitMessage() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val directory = File(context.cacheDir, "capture-test-${UUID.randomUUID()}")
+        val photo = File(context.cacheDir, "capture-pick-${UUID.randomUUID()}.jpg")
+        photo.writeBytes(byteArrayOf(7, 8, 9))
+        val readable = Uri.fromFile(photo)
+        val missing = Uri.parse("content://com.apoorvdarshan.calorietracker.test.missing/photo")
+        lateinit var draft: PhotoCaptureDraftViewModel
+        try {
+            compose.runOnIdle {
+                draft = PhotoCaptureDraftViewModel(SavedStateHandle(), CapturePhotoFiles(directory))
+                draft.setMaxImages(3)
+                draft.append(listOf(byteArrayOf(1), byteArrayOf(2)))
+            }
+            compose.waitUntil(5_000) { draft.images.value.size == 2 && !draft.busy.value }
+
+            // The document picker some devices fall back to ignores the picker's cap (#801):
+            // two photos for the one open slot are refused whole with the limit, before either
+            // is read (reading the missing one would have given the read error instead).
+            compose.runOnIdle {
+                draft.importUris(context.contentResolver, listOf(readable, missing), "unreadable", "too many")
+            }
+            compose.waitUntil(5_000) { draft.error.value != null && !draft.busy.value }
+            assertEquals("too many", draft.error.value)
+            assertEquals(2, draft.images.value.size)
+
+            // A batch that fits but can't be read keeps the read error.
+            compose.runOnIdle {
+                draft.dismissError()
+                draft.importUris(context.contentResolver, listOf(missing), "unreadable", "too many")
+            }
+            compose.waitUntil(5_000) { draft.error.value != null && !draft.busy.value }
+            assertEquals("unreadable", draft.error.value)
+            assertEquals(2, draft.images.value.size)
+
+            // One readable photo fills the open slot.
+            compose.runOnIdle {
+                draft.dismissError()
+                draft.importUris(context.contentResolver, listOf(readable), "unreadable", "too many")
+            }
+            compose.waitUntil(5_000) { draft.images.value.size == 3 && !draft.busy.value }
+            assertNull(draft.error.value)
+            assertArrayEquals(byteArrayOf(7, 8, 9), draft.images.value.last())
+        } finally {
+            compose.runOnIdle { draft.viewModelScope.cancel() }
+            directory.deleteRecursively()
+            photo.delete()
         }
     }
 

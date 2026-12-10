@@ -37,6 +37,7 @@ import {
   spendFromLedger,
   voiceBlocksRemaining,
   voiceQuotaFromRow,
+  type HostedPlan,
   type LedgerContext,
   type LedgerStore,
   type QuotaSnapshot,
@@ -60,7 +61,13 @@ export const GEMINI_LIVE_URL =
 const LIVE_CONNECT_TIMEOUT_MS = 10_000;
 
 const HOSTED_GEMINI_MODEL = "gemini-3.5-flash-lite";
-const MAX_HOSTED_IMAGES = 3;
+/**
+ * Meal photos one `/generate` request may carry: 3 on the free scans (no plan), and the
+ * apps' usual 10 with Plus or Pro. Ten photos as the apps send them (JPEG, longest side
+ * 1,600 px, quality 0.8) come to about 5 MB of base64, under a third of the body limit.
+ */
+const MAX_FREE_SCAN_IMAGES = 3;
+const MAX_PLAN_IMAGES = 10;
 const MAX_PROMPT_CHARS = 120_000;
 const MAX_SYSTEM_INSTRUCTION_CHARS = 32_000;
 const MAX_AUDIO_BYTES = 12 * 1024 * 1024;
@@ -172,7 +179,13 @@ interface PreparedRequest {
   execute: (fetchImpl: typeof fetch) => Promise<Response>;
 }
 
-type RoutePreparer = (request: Request, env: HostedAIEnv) => Promise<PreparedRequest>;
+/** `plan` is the verified one: `/generate` takes more photos with a plan than without. */
+type RoutePreparer = (request: Request, env: HostedAIEnv, plan: HostedPlan) => Promise<PreparedRequest>;
+
+/** Photos one `/generate` request may carry for someone on `plan` (see `MAX_PLAN_IMAGES`). */
+function maxGenerateImages(plan: HostedPlan): number {
+  return plan === "none" ? MAX_FREE_SCAN_IMAGES : MAX_PLAN_IMAGES;
+}
 
 export async function handleHostedAIRequest(
   request: Request,
@@ -236,7 +249,8 @@ export async function handleHostedAIRequest(
 
     // Provider configuration and body validation complete before the ledger
     // is touched, so 4xx/503 validation failures never depend on a refund.
-    const prepared = await prepare(request, env);
+    // That includes the photo limit, which depends on the plan verified above.
+    const prepared = await prepare(request, env, row.plan);
 
     if (withoutPlan && !(await reserveFreeAction(ledger, env, now()))) {
       ledger.log?.({ event: "hosted_ai_free_budget_spent", day: utcDayKey(now()) });
@@ -566,7 +580,7 @@ function quotaHeaders(quota: QuotaSnapshot): Record<string, string> {
 
 // MARK: Route handlers
 
-async function prepareGenerate(request: Request, env: HostedAIEnv): Promise<PreparedRequest> {
+async function prepareGenerate(request: Request, env: HostedAIEnv, plan: HostedPlan): Promise<PreparedRequest> {
   const geminiKey = env.GEMINI_API_KEY;
   if (!geminiKey) throw new HostedAIError(503, "gemini_not_configured");
 
@@ -582,7 +596,8 @@ async function prepareGenerate(request: Request, env: HostedAIEnv): Promise<Prep
   }
 
   const rawImages = Array.isArray(body.images) ? body.images : [];
-  if (rawImages.length > MAX_HOSTED_IMAGES) throw new HostedAIError(400, "too_many_images");
+  const maxImages = maxGenerateImages(plan);
+  if (rawImages.length > maxImages) throw new HostedAIError(400, "too_many_images", { maxImages });
   for (const image of rawImages) {
     if (typeof image !== "string" || image.length > MAX_IMAGE_BASE64_CHARS) {
       throw new HostedAIError(400, "image_too_large");

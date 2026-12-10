@@ -16,7 +16,7 @@ import {
   type LedgerStore,
   type SpendReceipt,
 } from "../hosted-ai-ledger";
-import { BASE, MemoryLedgerStore, USER_ID, call, captureLogs, createHarness } from "./hosted-ai-harness";
+import { BASE, MemoryLedgerStore, USER_ID, call, captureLogs, createHarness, type Harness } from "./hosted-ai-harness";
 
 /** 16 kHz mono 16-bit PCM WAV, the format Android records. */
 function wavBytes(seconds: number, dataSizeOverride?: number): Uint8Array {
@@ -630,6 +630,61 @@ describe("hosted-ai server-side ledger", () => {
       1
     );
     expect(outcome.status).toBe("quota_exceeded");
+  });
+});
+
+describe("hosted-ai /generate photo limit", () => {
+  /** The Worker forwards photos as they come, so any base64 text stands in for one. */
+  const photos = (count: number): string[] => Array.from({ length: count }, (_, index) => btoa(`photo ${index}`));
+
+  /** Photos in the last request the Worker sent to Gemini. */
+  function forwardedPhotos(harness: Harness): number {
+    const upstream = harness.calls.filter((c) => c.url.includes("generativelanguage"));
+    const body = JSON.parse(String(upstream[upstream.length - 1]?.init?.body)) as {
+      contents: Array<{ parts: Array<Record<string, unknown>> }>;
+    };
+    return body.contents[0]!.parts.filter((part) => part.inlineData !== undefined).length;
+  }
+
+  it("takes 3 photos on the free scans and refuses a 4th before reserving or spending anything", async () => {
+    const harness = createHarness({ revenueCat: { plan: "none" } });
+    const four = await call(harness, post("/generate", { prompt: "lunch", images: photos(4) }));
+    expect(four.status).toBe(400);
+    await expect(four.json()).resolves.toEqual({ error: "too_many_images", maxImages: 3 });
+    // Neither the day's shared free budget nor the user's free scans were touched.
+    expect(harness.store.freeBudgetUsed.size).toBe(0);
+    expect(harness.store.spendAttempts).toBe(0);
+    expect(harness.store.only().daily_used).toBe(0);
+    expect(harness.calls.some((c) => c.url.includes("generativelanguage"))).toBe(false);
+
+    const three = await call(harness, post("/generate", { prompt: "lunch", images: photos(3) }));
+    expect(three.status).toBe(200);
+    expect(three.headers.get("X-Fud-Quota-Daily-Used")).toBe("1");
+    expect(forwardedPhotos(harness)).toBe(3);
+  });
+
+  it.each(["plus", "pro"] as const)("takes 10 photos with %s and refuses an 11th before spending anything", async (plan) => {
+    const harness = createHarness({ revenueCat: { plan } });
+    const eleven = await call(harness, post("/generate", { prompt: "lunch", images: photos(11) }));
+    expect(eleven.status).toBe(400);
+    await expect(eleven.json()).resolves.toEqual({ error: "too_many_images", maxImages: 10 });
+    expect(harness.store.spendAttempts).toBe(0);
+    expect(harness.store.only().daily_used).toBe(0);
+    expect(harness.calls.some((c) => c.url.includes("generativelanguage"))).toBe(false);
+
+    const ten = await call(harness, post("/generate", { prompt: "lunch", images: photos(10) }));
+    expect(ten.status).toBe(200);
+    expect(ten.headers.get("X-Fud-Quota-Daily-Used")).toBe("1");
+    expect(forwardedPhotos(harness)).toBe(10);
+  });
+
+  it("fits 10 phone photos in one request", async () => {
+    // The densest real food photo re-encoded as the apps send it (longest side 1,600 px,
+    // JPEG quality 0.8) is about 380 KB, about 520,000 base64 characters.
+    const harness = createHarness({ revenueCat: { plan: "plus" } });
+    const response = await call(harness, post("/generate", { prompt: "lunch", images: Array(10).fill("A".repeat(520_000)) }));
+    expect(response.status).toBe(200);
+    expect(forwardedPhotos(harness)).toBe(10);
   });
 });
 

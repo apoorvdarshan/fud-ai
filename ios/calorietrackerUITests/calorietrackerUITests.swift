@@ -93,14 +93,20 @@ final class calorietrackerUITests: XCTestCase {
         for character in text {
             typed.append(character)
             field.typeText(String(character))
-            // The field's accessibility value can trail the screen by several seconds
-            // on a busy CI simulator (it read "25" about 6 seconds after the key).
-            let shown = XCTNSPredicateExpectation(
-                predicate: NSPredicate(format: "value == %@", typed), object: field
-            )
-            guard XCTWaiter().wait(for: [shown], timeout: 15) == .completed else {
+            // Read the field directly until it shows the text. Twice on CI a predicate
+            // expectation on `value` timed out, once after 5 seconds and once after 15,
+            // while a direct read right after it returned the typed text: the expectation
+            // didn't see a value that was there. A direct read waits for the app to settle
+            // like every other query in these tests.
+            let deadline = Date().addingTimeInterval(15)
+            var shown = field.value as? String
+            while shown != typed, Date() < deadline {
+                Thread.sleep(forTimeInterval: 0.25)
+                shown = field.value as? String
+            }
+            guard shown == typed else {
                 XCTFail(
-                    "Typed \"\(typed)\" but the field shows \(String(describing: field.value))",
+                    "Typed \"\(typed)\" but the field shows \(String(describing: shown))",
                     file: file, line: line
                 )
                 return

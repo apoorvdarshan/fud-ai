@@ -134,7 +134,9 @@ export interface SpendReceipt {
 
 export type SpendOutcome =
   | { status: "spent"; receipt: SpendReceipt; quota: QuotaSnapshot }
-  | { status: "quota_exceeded"; quota: QuotaSnapshot };
+  | { status: "quota_exceeded"; quota: QuotaSnapshot }
+  /** The plan the request was checked against ended before it could be charged. */
+  | { status: "plan_ended"; quota: QuotaSnapshot };
 
 /** Voice balance for the current UTC month, as returned by `GET /quota`. */
 export interface VoiceQuotaSnapshot {
@@ -620,6 +622,12 @@ export async function spendFromLedger(
 
     const reloaded = await context.store.get(userIdHash);
     if (!reloaded) throw new Error("ledger_row_missing");
+    // The caller checked the request against `initialRow`'s plan: a plan's routes and photo
+    // limit, and no free scan reserved. If an entitlement refresh ended the plan meanwhile,
+    // charging it under no plan would let it through as a free scan, so nothing is spent.
+    if (initialRow.plan !== "none" && reloaded.plan === "none") {
+      return { status: "plan_ended", quota: quotaFromRow(reloaded, context.now()) };
+    }
     row = reloaded;
   }
   throw new Error("ledger_contention");

@@ -678,6 +678,71 @@ describe("hosted-ai /generate photo limit", () => {
     expect(forwardedPhotos(harness)).toBe(10);
   });
 
+  /** RevenueCat lookups the Worker has made so far. */
+  const lookups = (harness: Harness): number =>
+    harness.calls.filter((c) => c.url.startsWith("https://api.revenuecat.com/")).length;
+
+  /** A cached "no plan" row, verified `ageSeconds` ago, while RevenueCat now answers `plan`. */
+  async function cachedNoPlan(plan: "none" | "plus", ageSeconds: number): Promise<Harness> {
+    const harness = createHarness({ revenueCat: { plan: "none" } });
+    const quota = await call(harness, new Request(`${BASE}/quota`, { headers: { "X-Fud-User-Id": USER_ID } }));
+    expect(quota.status).toBe(200);
+    expect(harness.store.only().plan).toBe("none");
+    harness.clock.now = new Date(harness.clock.now.getTime() + ageSeconds * 1000);
+    harness.revenueCat.plan = plan;
+    return harness;
+  }
+
+  it("asks RevenueCat again before refusing a new subscriber's photos as too many for the free scans", async () => {
+    const harness = await cachedNoPlan("plus", 30);
+    const before = lookups(harness);
+    const five = await call(harness, post("/generate", { prompt: "lunch", images: photos(5) }));
+    expect(five.status).toBe(200);
+    expect(lookups(harness)).toBe(before + 1);
+    expect(forwardedPhotos(harness)).toBe(5);
+    // Charged to the plan's daily pool; the free scans' shared budget is untouched.
+    expect(harness.store.only().plan).toBe("plus");
+    expect(harness.store.only().daily_used).toBe(1);
+    expect(harness.store.freeBudgetUsed.size).toBe(0);
+  });
+
+  it("still refuses more than 3 photos without a plan after asking RevenueCat again, spending nothing", async () => {
+    const harness = await cachedNoPlan("none", 30);
+    const before = lookups(harness);
+    const four = await call(harness, post("/generate", { prompt: "lunch", images: photos(4) }));
+    expect(four.status).toBe(400);
+    await expect(four.json()).resolves.toEqual({ error: "too_many_images", maxImages: 3 });
+    expect(lookups(harness)).toBe(before + 1);
+    expect(harness.store.freeBudgetUsed.size).toBe(0);
+    expect(harness.store.only().daily_used).toBe(0);
+    expect(harness.calls.some((c) => c.url.includes("generativelanguage"))).toBe(false);
+  });
+
+  it("doesn't ask RevenueCat again when it answered in the last 10 seconds", async () => {
+    const harness = await cachedNoPlan("plus", 5);
+    const before = lookups(harness);
+    const four = await call(harness, post("/generate", { prompt: "lunch", images: photos(4) }));
+    expect(four.status).toBe(400);
+    await expect(four.json()).resolves.toEqual({ error: "too_many_images", maxImages: 3 });
+    expect(lookups(harness)).toBe(before);
+  });
+
+  it("spends nothing when the plan ends while the request is being charged", async () => {
+    // A concurrent entitlement refresh finds the plan gone between the checks and the spend.
+    const harness = createHarness({ revenueCat: { plan: "plus" } });
+    await call(harness, new Request(`${BASE}/quota`, { headers: { "X-Fud-User-Id": USER_ID } }));
+    harness.store.conflictOnce = true;
+    harness.store.onConflict = (row) => {
+      row.plan = "none";
+    };
+    const response = await call(harness, post("/generate", { prompt: "lunch", images: photos(5) }));
+    expect(response.status).toBe(403);
+    await expect(response.json()).resolves.toMatchObject({ error: "subscription_required" });
+    expect(harness.store.only().daily_used).toBe(0);
+    expect(harness.store.freeBudgetUsed.size).toBe(0);
+    expect(harness.calls.some((c) => c.url.includes("generativelanguage"))).toBe(false);
+  });
+
   it("fits 10 phone photos in one request", async () => {
     // The densest real food photo re-encoded as the apps send it (longest side 1,600 px,
     // JPEG quality 0.8) is about 380 KB, about 520,000 base64 characters.

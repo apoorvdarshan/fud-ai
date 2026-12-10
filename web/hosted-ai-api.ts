@@ -39,6 +39,7 @@ import {
   voiceQuotaFromRow,
   type HostedPlan,
   type LedgerContext,
+  type LedgerRow,
   type LedgerStore,
   type QuotaSnapshot,
   type SpendReceipt,
@@ -177,14 +178,26 @@ interface HostedClientContext {
  */
 interface PreparedRequest {
   execute: (fetchImpl: typeof fetch) => Promise<Response>;
+  /** Photos in a `/generate` request, which the plan's limit is checked against. */
+  imageCount?: number;
 }
 
-/** `plan` is the verified one: `/generate` takes more photos with a plan than without. */
-type RoutePreparer = (request: Request, env: HostedAIEnv, plan: HostedPlan) => Promise<PreparedRequest>;
+type RoutePreparer = (request: Request, env: HostedAIEnv) => Promise<PreparedRequest>;
 
 /** Photos one `/generate` request may carry for someone on `plan` (see `MAX_PLAN_IMAGES`). */
 function maxGenerateImages(plan: HostedPlan): number {
   return plan === "none" ? MAX_FREE_SCAN_IMAGES : MAX_PLAN_IMAGES;
+}
+
+/**
+ * A "no plan" answer is cached for up to two minutes (`ENTITLEMENT_TTL_MS`). Before a set
+ * of photos is refused as too large for the free scans, RevenueCat is asked again, unless
+ * it answered in the last 10 seconds, so one client can't make every request a lookup.
+ */
+const PLAN_RECHECK_MIN_AGE_MS = 10_000;
+
+function shouldRecheckPlan(row: LedgerRow, at: Date): boolean {
+  return row.plan === "none" && at.getTime() - Date.parse(row.entitlement_verified_at) >= PLAN_RECHECK_MIN_AGE_MS;
 }
 
 export async function handleHostedAIRequest(
@@ -233,9 +246,8 @@ export async function handleHostedAIRequest(
     else throw new HostedAIError(404, "not_found");
 
     // Entitlement first: an unverified id never gets its body parsed.
-    const row = await loadVerifiedLedger(ledger, client.userId, client.userIdHash);
-    const withoutPlan = row.plan === "none";
-    if (withoutPlan) {
+    let row = await loadVerifiedLedger(ledger, client.userId, client.userIdHash);
+    if (row.plan === "none") {
       // Without a plan there are a few free actions, for one-shot analysis only
       // (`/generate`: a photo or a description in, an estimate out). Coach runs
       // several rounds a reply with far larger requests, and transcription is
@@ -249,15 +261,30 @@ export async function handleHostedAIRequest(
 
     // Provider configuration and body validation complete before the ledger
     // is touched, so 4xx/503 validation failures never depend on a refund.
-    // That includes the photo limit, which depends on the plan verified above.
-    const prepared = await prepare(request, env, row.plan);
+    const prepared = await prepare(request, env);
 
+    // The photo limit follows the plan: 3 on the free scans, 10 with one. Someone who has
+    // just subscribed can still have a cached "no plan", so RevenueCat is asked again before
+    // their photos are refused (#801). Like validation, this happens before any spending.
+    const images = prepared.imageCount ?? 0;
+    if (images > maxGenerateImages(row.plan) && shouldRecheckPlan(row, now())) {
+      row = await loadVerifiedLedger(ledger, client.userId, client.userIdHash, true);
+    }
+    const maxImages = maxGenerateImages(row.plan);
+    if (images > maxImages) throw new HostedAIError(400, "too_many_images", { maxImages });
+
+    const withoutPlan = row.plan === "none";
     if (withoutPlan && !(await reserveFreeAction(ledger, env, now()))) {
       ledger.log?.({ event: "hosted_ai_free_budget_spent", day: utcDayKey(now()) });
       throw new HostedAIError(403, "subscription_required", { quota: quotaFromRow(row, now()), reason: "free_budget_spent" });
     }
 
     const spend = await spendFromLedger(ledger, client.userIdHash, row, ACTION_COST);
+    if (spend.status === "plan_ended") {
+      // The request was checked against a plan (its route, its photos, no free scan taken)
+      // that ended while it was being charged; nothing was spent.
+      throw new HostedAIError(403, "subscription_required", { quota: spend.quota });
+    }
     if (spend.status === "quota_exceeded") {
       // Someone without a plan is asked to choose one, not to buy credits.
       if (withoutPlan) throw new HostedAIError(403, "subscription_required", { quota: spend.quota });
@@ -580,7 +607,7 @@ function quotaHeaders(quota: QuotaSnapshot): Record<string, string> {
 
 // MARK: Route handlers
 
-async function prepareGenerate(request: Request, env: HostedAIEnv, plan: HostedPlan): Promise<PreparedRequest> {
+async function prepareGenerate(request: Request, env: HostedAIEnv): Promise<PreparedRequest> {
   const geminiKey = env.GEMINI_API_KEY;
   if (!geminiKey) throw new HostedAIError(503, "gemini_not_configured");
 
@@ -595,9 +622,8 @@ async function prepareGenerate(request: Request, env: HostedAIEnv, plan: HostedP
     throw new HostedAIError(400, "system_instruction_too_long");
   }
 
+  // The plan's photo limit is checked by the caller, which knows the plan (`imageCount`).
   const rawImages = Array.isArray(body.images) ? body.images : [];
-  const maxImages = maxGenerateImages(plan);
-  if (rawImages.length > maxImages) throw new HostedAIError(400, "too_many_images", { maxImages });
   for (const image of rawImages) {
     if (typeof image !== "string" || image.length > MAX_IMAGE_BASE64_CHARS) {
       throw new HostedAIError(400, "image_too_large");
@@ -623,6 +649,7 @@ async function prepareGenerate(request: Request, env: HostedAIEnv, plan: HostedP
   }
 
   return {
+    imageCount: rawImages.length,
     execute: async (fetchImpl) => {
       const upstream = await fetchGemini(geminiKey, geminiBody, fetchImpl);
       const text = extractGeminiText(upstream);

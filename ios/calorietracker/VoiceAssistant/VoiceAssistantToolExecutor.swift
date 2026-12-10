@@ -195,6 +195,8 @@ final class VoiceAssistantToolExecutor {
     private let now: () -> Date
     private let calendar: Calendar
     private let coachHistory: () -> [ChatMessage]
+    /// Whether RevenueCat reports a Plus or Pro plan: hosted AI takes more photos with one.
+    private let hasHostedPlan: @MainActor () -> Bool
 
     private(set) var foodDrafts: [String: FoodDraft] = [:]
     private(set) var workoutDrafts: [String: WorkoutDraft] = [:]
@@ -217,7 +219,8 @@ final class VoiceAssistantToolExecutor {
         host: (any VoiceAssistantToolHost)?,
         now: @escaping () -> Date = Date.init,
         calendar: Calendar = .autoupdatingCurrent,
-        coachHistory: @escaping () -> [ChatMessage] = { [] }
+        coachHistory: @escaping () -> [ChatMessage] = { [] },
+        hasHostedPlan: @escaping @MainActor () -> Bool = { RevenueCatManager.shared.hasHostedEntitlement }
     ) {
         self.specs = specs ?? VoiceAssistantToolCatalog.bundled
         self.stores = stores
@@ -230,6 +233,7 @@ final class VoiceAssistantToolExecutor {
         self.now = now
         self.calendar = calendar
         self.coachHistory = coachHistory
+        self.hasHostedPlan = hasHostedPlan
         cards.onExpire = { [weak self] id in
             self?.undoActions.removeValue(forKey: id)
         }
@@ -578,7 +582,7 @@ final class VoiceAssistantToolExecutor {
     private func pickPhotos(_ arguments: [String: Any]) async -> [String: Any] {
         guard let host else { return Self.failure(.unsupported, "The photo library isn't available.") }
         let limit = appDefaults.string(forKey: "aiAccessMode") == AIMode.hosted.rawValue
-            ? min(Self.maximumPickedPhotos, HostedAIConstants.maxHostedImages)
+            ? min(Self.maximumPickedPhotos, HostedAIConstants.maxImages(hasPlan: hasHostedPlan()))
             : min(Self.maximumPickedPhotos, AIProviderSettings.mealPhotoCaptureLimit)
         switch await host.pickPhotos(limit: limit, timeout: Self.waitTimeout) {
         case .value(let images):

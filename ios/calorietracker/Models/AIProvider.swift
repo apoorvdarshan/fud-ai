@@ -1000,12 +1000,13 @@ struct AIProviderSettings {
         let apiKey: String?
     }
 
-    /// The photo cap for the meal capture flow. Hosted AI takes at most
-    /// `HostedAIConstants.maxHostedImages` photos per request and the Worker rejects more,
-    /// so the camera and picker stop there (#801). With the user's own providers it is the
-    /// smallest limit of the primary vision provider and the image fallback (#712).
+    /// The photo cap for the meal capture flow. Hosted AI takes the plan's number of photos
+    /// per request (3 on the free scans, 10 with Plus or Pro; see
+    /// `HostedAIConstants.maxImages(hasPlan:)`) and the Worker rejects more, so the camera and
+    /// picker stop there (#801). With the user's own providers it is the smallest limit of the
+    /// primary vision provider and the image fallback (#712).
     static var mealPhotoCaptureLimit: Int {
-        if AIModeSettings.isHosted { return HostedAIConstants.maxHostedImages }
+        if AIModeSettings.isHosted { return HostedAIConstants.maxImagesForCurrentPlan }
         let primary = currentConfig(requiresVision: true)
         var limits = [AIProvider.requestImageLimit(provider: primary.provider, model: primary.model)].compactMap { $0 }
         if let fallback = currentImageFallbackConfig(excludingPrimary: primary.provider, model: primary.model),

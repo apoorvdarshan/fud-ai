@@ -933,7 +933,8 @@ struct GeminiService {
             let text = try await HostedAIService.generate(
                 prompt: prompt,
                 imageDataList: [],
-                systemInstruction: AIProviderSettings.currentUserContext
+                systemInstruction: AIProviderSettings.currentUserContext,
+                maxImages: HostedAIConstants.maxImagesForCurrentPlan
             )
             progress?(AnalysisProgressUpdate(stage: .responding))
             return try parseFoodAnalysis(from: text)
@@ -1121,17 +1122,20 @@ struct GeminiService {
     ) async throws -> String {
         let kind: AnalysisKind = images.isEmpty ? .text : .image
         if AIModeSettings.isHosted {
-            // The Worker rejects more photos than this. Fail before encoding or sending
-            // anything (no hosted action is spent) instead of analyzing only some (#801).
-            guard images.count <= HostedAIConstants.maxHostedImages else {
-                throw HostedAIServiceError.tooManyImages
+            // The Worker rejects more photos than the plan allows (3 on the free scans, 10
+            // with a plan). Fail before encoding or sending anything (no hosted action is
+            // spent) instead of analyzing only some (#801).
+            let limit = HostedAIConstants.maxImagesForCurrentPlan
+            guard images.count <= limit else {
+                throw HostedAIServiceError.tooManyImages(limit: limit)
             }
             let imageDataList = try images.map { try encodedJPEGData(for: $0) }
             progress?(AnalysisProgressUpdate(stage: .requesting))
             let text = try await HostedAIService.generate(
                 prompt: prompt,
                 imageDataList: imageDataList,
-                systemInstruction: AIProviderSettings.currentUserContext
+                systemInstruction: AIProviderSettings.currentUserContext,
+                maxImages: limit
             )
             progress?(AnalysisProgressUpdate(stage: .responding))
             return text

@@ -15,7 +15,7 @@ import com.apoorvdarshan.calorietracker.services.GoalEvidence
 import com.apoorvdarshan.calorietracker.services.health.HealthEnergySummary
 import com.apoorvdarshan.calorietracker.services.hosted.AiAccessMode
 import com.apoorvdarshan.calorietracker.services.hosted.HostedAiAccess
-import com.apoorvdarshan.calorietracker.services.hosted.HostedAiConstants
+import com.apoorvdarshan.calorietracker.services.hosted.HostedAiClient
 import com.apoorvdarshan.calorietracker.services.ondevice.LocalGemmaRuntime
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -665,9 +665,9 @@ class FoodAnalysisService(
             // Hosted AI (Plus/Pro): the Worker picks the model and meters the call.
             // No BYOK key, fallback chain, or on-device model is involved.
             hosted.requireEntitlement(automatic)
-            if (uploadImages.size > HostedAiConstants.MAX_IMAGES) {
-                throw AiError.Hosted(AiErrorKind.HOSTED_TOO_MANY_IMAGES, "too_many_images")
-            }
+            // The plan's limit (3 on the free scans, 10 with a plan); the Worker rejects more.
+            val maxImages = hosted.maxImages()
+            if (uploadImages.size > maxImages) throw HostedAiClient.tooManyImagesError(maxImages)
             // The Worker chooses the model, so there is no BYOK provider or model to name
             // and no local history for one: the progress stays generic and honest.
             progress?.onProgress(
@@ -678,7 +678,8 @@ class FoodAnalysisService(
                 jpegImages = uploadImages,
                 systemInstruction = settings.userContext.takeIf { it.isNotBlank() }
                     ?.let { "User context (apply to every analysis): $it" },
-                jsonResponse = jsonResponse
+                jsonResponse = jsonResponse,
+                maxImages = maxImages
             )
             progress?.onProgress(AnalysisProgressUpdate(AnalysisStage.RESPONDING))
             return hostedText

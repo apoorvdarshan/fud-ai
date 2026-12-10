@@ -253,9 +253,38 @@ class HostedAiClientTest {
 
     @Test
     fun moreThanThreeImagesFailBeforeAnyNetworkCall() = runBlocking {
+        // Without a plan's limit, the free scans' 3 applies.
         val error = expectHosted { client.generate("hi", List(4) { byteArrayOf(1) }, null, jsonResponse = true) }
         assertEquals(AiErrorKind.HOSTED_TOO_MANY_IMAGES, error.kind)
         assertEquals(0, server.requestCount)
+    }
+
+    @Test
+    fun aPlanSendsTenImagesAndStopsAnEleventhBeforeAnyNetworkCall() = runBlocking {
+        val plan = HostedAiConstants.maxImages(hasPlan = true)
+        val error = expectHosted {
+            client.generate("hi", List(plan + 1) { byteArrayOf(1) }, null, jsonResponse = true, maxImages = plan)
+        }
+        // The message states the plan's limit, not the free scans' 3.
+        assertEquals(plan, (error as AiError.PhotoLimit).limit)
+        assertEquals(0, server.requestCount)
+
+        server.enqueue(quotaHeaders(MockResponse().setResponseCode(200).setBody("""{"text":"ok"}""")))
+        assertEquals("ok", client.generate("hi", List(plan) { byteArrayOf(1) }, null, jsonResponse = true, maxImages = plan))
+        val body = Json.parseToJsonElement(server.takeRequest().body.readUtf8()).jsonObject
+        assertEquals(plan, body["images"]!!.jsonArray.size)
+    }
+
+    @Test
+    fun onlyTheFreeScanLimitUsesHostedAisPhotoMessage() {
+        // "Hosted AI accepts up to 3 photos per request." says 3.
+        assertEquals(
+            AiErrorKind.HOSTED_TOO_MANY_IMAGES,
+            HostedAiClient.tooManyImagesError(HostedAiConstants.FREE_SCAN_MAX_IMAGES).kind
+        )
+        val plan = HostedAiClient.tooManyImagesError(HostedAiConstants.PLAN_MAX_IMAGES)
+        assertEquals(AiErrorKind.PHOTO_LIMIT, plan.kind)
+        assertEquals(HostedAiConstants.PLAN_MAX_IMAGES, (plan as AiError.PhotoLimit).limit)
     }
 
     @Test

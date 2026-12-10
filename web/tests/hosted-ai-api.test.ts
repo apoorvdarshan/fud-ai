@@ -16,7 +16,7 @@ import {
   type LedgerStore,
   type SpendReceipt,
 } from "../hosted-ai-ledger";
-import { BASE, MemoryLedgerStore, USER_ID, call, captureLogs, createHarness } from "./hosted-ai-harness";
+import { BASE, MemoryLedgerStore, USER_ID, call, captureLogs, createHarness, type Harness } from "./hosted-ai-harness";
 
 /** 16 kHz mono 16-bit PCM WAV, the format Android records. */
 function wavBytes(seconds: number, dataSizeOverride?: number): Uint8Array {
@@ -630,6 +630,142 @@ describe("hosted-ai server-side ledger", () => {
       1
     );
     expect(outcome.status).toBe("quota_exceeded");
+  });
+});
+
+describe("hosted-ai /generate photo limit", () => {
+  /** The Worker forwards photos as they come, so any base64 text stands in for one. */
+  const photos = (count: number): string[] => Array.from({ length: count }, (_, index) => btoa(`photo ${index}`));
+
+  /** Photos in the last request the Worker sent to Gemini. */
+  function forwardedPhotos(harness: Harness): number {
+    const upstream = harness.calls.filter((c) => c.url.includes("generativelanguage"));
+    const body = JSON.parse(String(upstream[upstream.length - 1]?.init?.body)) as {
+      contents: Array<{ parts: Array<Record<string, unknown>> }>;
+    };
+    return body.contents[0]!.parts.filter((part) => part.inlineData !== undefined).length;
+  }
+
+  it("takes 3 photos on the free scans and refuses a 4th before reserving or spending anything", async () => {
+    const harness = createHarness({ revenueCat: { plan: "none" } });
+    const four = await call(harness, post("/generate", { prompt: "lunch", images: photos(4) }));
+    expect(four.status).toBe(400);
+    await expect(four.json()).resolves.toEqual({ error: "too_many_images", maxImages: 3 });
+    // Neither the day's shared free budget nor the user's free scans were touched.
+    expect(harness.store.freeBudgetUsed.size).toBe(0);
+    expect(harness.store.spendAttempts).toBe(0);
+    expect(harness.store.only().daily_used).toBe(0);
+    expect(harness.calls.some((c) => c.url.includes("generativelanguage"))).toBe(false);
+
+    const three = await call(harness, post("/generate", { prompt: "lunch", images: photos(3) }));
+    expect(three.status).toBe(200);
+    expect(three.headers.get("X-Fud-Quota-Daily-Used")).toBe("1");
+    expect(forwardedPhotos(harness)).toBe(3);
+  });
+
+  it.each(["plus", "pro"] as const)("takes 10 photos with %s and refuses an 11th before spending anything", async (plan) => {
+    const harness = createHarness({ revenueCat: { plan } });
+    const eleven = await call(harness, post("/generate", { prompt: "lunch", images: photos(11) }));
+    expect(eleven.status).toBe(400);
+    await expect(eleven.json()).resolves.toEqual({ error: "too_many_images", maxImages: 10 });
+    expect(harness.store.spendAttempts).toBe(0);
+    expect(harness.store.only().daily_used).toBe(0);
+    expect(harness.calls.some((c) => c.url.includes("generativelanguage"))).toBe(false);
+
+    const ten = await call(harness, post("/generate", { prompt: "lunch", images: photos(10) }));
+    expect(ten.status).toBe(200);
+    expect(ten.headers.get("X-Fud-Quota-Daily-Used")).toBe("1");
+    expect(forwardedPhotos(harness)).toBe(10);
+  });
+
+  /** RevenueCat lookups the Worker has made so far. */
+  const lookups = (harness: Harness): number =>
+    harness.calls.filter((c) => c.url.startsWith("https://api.revenuecat.com/")).length;
+
+  /** A cached "no plan" row, verified `ageSeconds` ago, while RevenueCat now answers `plan`. */
+  async function cachedNoPlan(plan: "none" | "plus", ageSeconds: number): Promise<Harness> {
+    const harness = createHarness({ revenueCat: { plan: "none" } });
+    const quota = await call(harness, new Request(`${BASE}/quota`, { headers: { "X-Fud-User-Id": USER_ID } }));
+    expect(quota.status).toBe(200);
+    expect(harness.store.only().plan).toBe("none");
+    harness.clock.now = new Date(harness.clock.now.getTime() + ageSeconds * 1000);
+    harness.revenueCat.plan = plan;
+    return harness;
+  }
+
+  it("asks RevenueCat again before refusing a new subscriber's photos as too many for the free scans", async () => {
+    const harness = await cachedNoPlan("plus", 30);
+    const before = lookups(harness);
+    const five = await call(harness, post("/generate", { prompt: "lunch", images: photos(5) }));
+    expect(five.status).toBe(200);
+    expect(lookups(harness)).toBe(before + 1);
+    expect(forwardedPhotos(harness)).toBe(5);
+    // Charged to the plan's daily pool; the free scans' shared budget is untouched.
+    expect(harness.store.only().plan).toBe("plus");
+    expect(harness.store.only().daily_used).toBe(1);
+    expect(harness.store.freeBudgetUsed.size).toBe(0);
+  });
+
+  it("still refuses more than 3 photos without a plan after asking RevenueCat again, spending nothing", async () => {
+    const harness = await cachedNoPlan("none", 30);
+    const before = lookups(harness);
+    const four = await call(harness, post("/generate", { prompt: "lunch", images: photos(4) }));
+    expect(four.status).toBe(400);
+    await expect(four.json()).resolves.toEqual({ error: "too_many_images", maxImages: 3 });
+    expect(lookups(harness)).toBe(before + 1);
+    expect(harness.store.freeBudgetUsed.size).toBe(0);
+    expect(harness.store.only().daily_used).toBe(0);
+    expect(harness.calls.some((c) => c.url.includes("generativelanguage"))).toBe(false);
+  });
+
+  it("doesn't ask RevenueCat again when it answered in the last 10 seconds", async () => {
+    const harness = await cachedNoPlan("plus", 5);
+    const before = lookups(harness);
+    const four = await call(harness, post("/generate", { prompt: "lunch", images: photos(4) }));
+    expect(four.status).toBe(400);
+    await expect(four.json()).resolves.toEqual({ error: "too_many_images", maxImages: 3 });
+    expect(lookups(harness)).toBe(before);
+  });
+
+  it("spends nothing when the plan ends while the request is being charged", async () => {
+    // A concurrent entitlement refresh finds the plan gone between the checks and the spend.
+    const harness = createHarness({ revenueCat: { plan: "plus" } });
+    await call(harness, new Request(`${BASE}/quota`, { headers: { "X-Fud-User-Id": USER_ID } }));
+    harness.store.conflictOnce = true;
+    harness.store.onConflict = (row) => {
+      row.plan = "none";
+    };
+    const response = await call(harness, post("/generate", { prompt: "lunch", images: photos(5) }));
+    expect(response.status).toBe(403);
+    await expect(response.json()).resolves.toMatchObject({ error: "subscription_required" });
+    expect(harness.store.only().daily_used).toBe(0);
+    expect(harness.store.freeBudgetUsed.size).toBe(0);
+    expect(harness.calls.some((c) => c.url.includes("generativelanguage"))).toBe(false);
+  });
+
+  it.each([["none", 3], ["plus", 10]] as const)(
+    "refuses a set larger than any plan's limit before looking at its images (%s)",
+    async (plan, maxImages) => {
+      // A small body can hold a huge number of tiny strings; none of them may become a part.
+      const harness = plan === "none" ? await cachedNoPlan("none", 30) : createHarness({ revenueCat: { plan } });
+      const before = lookups(harness);
+      const flood = await call(harness, post("/generate", { prompt: "lunch", images: Array(100_000).fill("") }));
+      expect(flood.status).toBe(400);
+      await expect(flood.json()).resolves.toEqual({ error: "too_many_images", maxImages });
+      // Refused on the cached plan: no plan would take it, so RevenueCat isn't asked again.
+      if (plan === "none") expect(lookups(harness)).toBe(before);
+      expect(harness.store.freeBudgetUsed.size).toBe(0);
+      expect(harness.calls.some((c) => c.url.includes("generativelanguage"))).toBe(false);
+    }
+  );
+
+  it("fits 10 phone photos in one request", async () => {
+    // The densest real food photo re-encoded as the apps send it (longest side 1,600 px,
+    // JPEG quality 0.8) is about 380 KB, about 520,000 base64 characters.
+    const harness = createHarness({ revenueCat: { plan: "plus" } });
+    const response = await call(harness, post("/generate", { prompt: "lunch", images: Array(10).fill("A".repeat(520_000)) }));
+    expect(response.status).toBe(200);
+    expect(forwardedPhotos(harness)).toBe(10);
   });
 });
 

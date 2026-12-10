@@ -89,7 +89,26 @@ enum HostedAIConstants {
     /// with RevenueCat server-side and meters usage in its own ledger.
     static let hostedUserIDHeader = "X-Fud-User-Id"
 
-    static let maxHostedImages = 3
+    // MARK: - Photos per request
+
+    /// Meal photos one hosted request may carry on the free scans (no plan).
+    nonisolated static let freeScanMaxImages = 3
+    /// With Plus or Pro: the app's usual limit (`AIProvider.defaultMealPhotoLimit`), the same
+    /// as with the user's own key.
+    nonisolated static let planMaxImages = 10
+
+    /// Photos one hosted request may carry. The Worker applies the same limits to the plan
+    /// it verified and refuses a larger set before spending anything.
+    nonisolated static func maxImages(hasPlan: Bool) -> Int {
+        hasPlan ? planMaxImages : freeScanMaxImages
+    }
+
+    /// `maxImages(hasPlan:)` for the plan RevenueCat reports now. Until it has answered (the
+    /// first moments after launch) no plan is known and the free scans' limit applies; it
+    /// loads its cached customer info at launch, so a subscriber gets the plan's limit at once.
+    static var maxImagesForCurrentPlan: Int {
+        maxImages(hasPlan: RevenueCatManager.shared.hasHostedEntitlement)
+    }
 }
 
 enum HostedPlan: String, Codable, CaseIterable {

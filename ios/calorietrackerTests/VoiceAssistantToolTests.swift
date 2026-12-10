@@ -573,15 +573,29 @@ struct VoiceAssistantToolTests {
     }
 
     @Test func hostedPhotoPickerNeverIncludesAnUnanalyzedFourthPhoto() async throws {
+        // The free scans: hosted AI takes 3 photos.
         let harness = VoiceAssistantHarness(confirmSaves: false)
         harness.defaults.set(AIMode.hosted.rawValue, forKey: "aiAccessMode")
         harness.host.pickResult = .value([UIImage(), UIImage(), UIImage()])
         #expect(await harness.executor.execute(name: "pick_photos", arguments: [:])["ok"] as? Bool == true)
-        #expect(harness.host.lastPickLimit == HostedAIConstants.maxHostedImages)
+        #expect(harness.host.lastPickLimit == HostedAIConstants.freeScanMaxImages)
         #expect(harness.analyzer.lastImageCount == 3)
         harness.host.pickResult = .value([UIImage(), UIImage(), UIImage(), UIImage()])
         #expect(await harness.executor.execute(name: "pick_photos", arguments: [:])["error"] as? String == "invalid_arguments")
         #expect(harness.analyzer.lastImageCount == 3)
+    }
+
+    @Test func hostedPhotoPickerWithAPlanKeepsTheAssistantsOwnCap() async throws {
+        // Plus or Pro: hosted AI takes 10 photos, so the assistant's own cap of 4 applies.
+        let harness = VoiceAssistantHarness(confirmSaves: false, hostedPlan: true)
+        harness.defaults.set(AIMode.hosted.rawValue, forKey: "aiAccessMode")
+        harness.host.pickResult = .value([UIImage(), UIImage(), UIImage(), UIImage()])
+        #expect(await harness.executor.execute(name: "pick_photos", arguments: [:])["ok"] as? Bool == true)
+        #expect(harness.host.lastPickLimit == VoiceAssistantToolExecutor.maximumPickedPhotos)
+        #expect(harness.analyzer.lastImageCount == 4)
+        harness.host.pickResult = .value(Array(repeating: UIImage(), count: 5))
+        #expect(await harness.executor.execute(name: "pick_photos", arguments: [:])["error"] as? String == "invalid_arguments")
+        #expect(harness.analyzer.lastImageCount == 4)
     }
 
     // MARK: Waiting for the user
@@ -960,7 +974,7 @@ final class VoiceAssistantHarness {
     init(
         confirmSaves: Bool, workoutDiary: Bool = true, corruptBackupDirectory: URL? = nil,
         navigationHost: (any VoiceAssistantToolHost)? = nil, clock: (() -> Date)? = nil,
-        calendar: Calendar = .current
+        calendar: Calendar = .current, hostedPlan: Bool = false
     ) {
         defaults = UserDefaults(suiteName: suite)!
         food = FoodStore(observesExternalChanges: false, defaults: defaults, corruptBackupDirectory: corruptBackupDirectory)
@@ -999,7 +1013,8 @@ final class VoiceAssistantHarness {
             host: navigationHost ?? host,
             now: clock ?? { now },
             calendar: calendar,
-            coachHistory: { chat.contextMessages() }
+            coachHistory: { chat.contextMessages() },
+            hasHostedPlan: { hostedPlan }
         )
     }
 

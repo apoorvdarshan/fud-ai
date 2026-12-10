@@ -51,6 +51,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.apoorvdarshan.calorietracker.models.AIProvider
 import com.apoorvdarshan.calorietracker.services.FoodImageDecoder
+import com.apoorvdarshan.calorietracker.services.hosted.HostedAiConstants
 import com.apoorvdarshan.calorietracker.R
 
 /**
@@ -63,10 +64,19 @@ import com.apoorvdarshan.calorietracker.R
 internal fun canAnalyzeMealPhotos(count: Int, limit: Int, hostedLimit: Boolean): Boolean =
     count > 0 && !(hostedLimit && count > limit)
 
+/**
+ * Whether a photo limit message names hosted AI ("Hosted AI accepts up to 3 photos per
+ * request."). That string says 3, so only while the free scans' limit is in force: with Plus
+ * or Pro hosted AI takes the usual ten, and the general note states its number (#801).
+ */
+internal fun namesHostedFreeScanLimit(hostedLimit: Boolean, limit: Int): Boolean =
+    hostedLimit && limit == HostedAiConstants.FREE_SCAN_MAX_IMAGES
+
 /** Camera review step. Photos stay as ordered independent byte arrays; the
  * optional note and complete photo set are sent as one meal request.
  * [hostedPhotoLimit]: hosted AI sets [photoLimit], so the note names it instead
- * of the user's own AI setup (#801). */
+ * of the user's own AI setup (#801). The note shows only below the usual ten,
+ * so with hosted AI only on the free scans. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MultiPhotoCaptureSheet(
@@ -140,7 +150,7 @@ fun MultiPhotoCaptureSheet(
                         modifier = Modifier.size(18.dp)
                     )
                     Text(
-                        if (hostedPhotoLimit) {
+                        if (namesHostedFreeScanLimit(hostedPhotoLimit, photoLimit)) {
                             stringResource(R.string.hosted_error_too_many_images)
                         } else {
                             stringResource(R.string.ai_photo_limit_note, photoLimit)

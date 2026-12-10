@@ -1007,8 +1007,9 @@ struct HomeView: View {
     @State private var cameraMode: CameraMode = .snapFood
     @State private var selectedPhotoItems: [PhotosPickerItem] = []
     @State private var showPhotoPicker = false
-    /// Photo cap for the active AI setup; Groq's Qwen models accept three (#712), and
-    /// so does hosted AI (#801). Refreshed with `refreshMealPhotoLimit()`.
+    /// Photo cap for the active AI setup; Groq's Qwen models accept three (#712), and so
+    /// does hosted AI on the free scans, ten with a plan (#801). Refreshed with
+    /// `refreshMealPhotoLimit()`.
     @State private var mealPhotoLimit = AIProvider.defaultMealPhotoLimit
     /// Whether hosted AI sets `mealPhotoLimit`, so the capture sheet names it.
     @State private var mealPhotoLimitIsHosted = false
@@ -2032,6 +2033,11 @@ private var dailyStepsTaskKey: String {
             .onChange(of: captureImages) { _, images in
                 FoodCaptureArchive.save(images)
             }
+            // Hosted AI's limit follows the plan, and RevenueCat can answer after capture
+            // started (just after launch) or the plan can change while the review is open.
+            .onChange(of: RevenueCatManager.shared.hasHostedEntitlement) { _, _ in
+                refreshMealPhotoLimit()
+            }
             .onChange(of: capturedImage) { oldValue, newValue in
                 guard let image = newValue else { return }
                 capturedImage = nil
@@ -2995,8 +3001,8 @@ extension HomeView {
     }
 
     /// AI Access can change between captures (free scans ending, a new plan, Settings),
-    /// so the cap and the note explaining it are read again whenever capture starts
-    /// or the camera adds a photo (#801). Picked photos keep the limit the picker had.
+    /// so the cap and the note explaining it are read again whenever capture starts, the
+    /// camera adds a photo or the plan changes (#801). Picked photos are all kept.
     private func refreshMealPhotoLimit() {
         mealPhotoLimit = AIProviderSettings.mealPhotoCaptureLimit
         mealPhotoLimitIsHosted = AIModeSettings.isHosted
@@ -3538,6 +3544,7 @@ struct MultiPhotoCaptureSheet: View {
     let isImportingPhotos: Bool
     var photoLimit: Int = AIProvider.defaultMealPhotoLimit
     /// Hosted AI sets `photoLimit`: the note names it instead of the user's own setup (#801).
+    /// It shows only below the usual ten, so only on the free scans' three.
     var photoLimitIsHosted = false
     @Binding var selectedPhotoItems: [PhotosPickerItem]
     @Binding var description: String
@@ -3563,7 +3570,7 @@ struct MultiPhotoCaptureSheet: View {
                             .foregroundStyle(.secondary)
                         Group {
                             if photoLimitIsHosted {
-                                Text("Hosted AI accepts up to \(HostedAIConstants.maxHostedImages) photos per request.")
+                                Text("Hosted AI accepts up to \(photoLimit) photos per request.")
                             } else {
                                 Text("Your AI setup accepts up to \(photoLimit) photos per request.")
                             }

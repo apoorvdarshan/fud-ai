@@ -135,6 +135,19 @@ class HostedAiAccessTest {
     }
 
     @Test
+    fun photosPerRequestFollowThePlan() {
+        // No plan: the free scans' 3. Plus and Pro: the usual 10 (#801).
+        assertEquals(3, access.maxImages())
+        entitlement = HostedEntitlement(HostedPlan.PLUS, "plus", "monthly", isPlayStore = true, loaded = true)
+        assertEquals(10, access.maxImages())
+        entitlement = HostedEntitlement(HostedPlan.PRO, "pro", "yearly", isPlayStore = true, loaded = true)
+        assertEquals(10, access.maxImages())
+        // Until RevenueCat has answered no plan is known, and the Worker would refuse more than 3.
+        entitlement = HostedEntitlement(loaded = false)
+        assertEquals(3, access.maxImages())
+    }
+
+    @Test
     fun anUnansweredEntitlementIsNotTreatedAsNoPlan() {
         freeScansUsed(3)
         entitlement = HostedEntitlement(loaded = false)

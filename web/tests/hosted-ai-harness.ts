@@ -16,6 +16,8 @@ export class MemoryLedgerStore implements LedgerStore {
   spendAttempts = 0;
   /** When set, the next `trySpend` call fails once to simulate a concurrent writer. */
   conflictOnce = false;
+  /** What that concurrent writer changes in the row (an entitlement refresh, say). */
+  onConflict?: (row: LedgerRow) => void;
   /** Number of `refund` calls that should throw before one succeeds. */
   refundFailures = 0;
   /**
@@ -94,6 +96,7 @@ export class MemoryLedgerStore implements LedgerStore {
     if (!row || row.version !== expectedVersion) return false;
     if (this.conflictOnce) {
       this.conflictOnce = false;
+      this.onConflict?.(row);
       row.version += 1;
       return false;
     }

@@ -8,7 +8,7 @@ Implementation lives in `web/hosted-ai-api.ts` (routing/handlers), `web/hosted-a
 
 | Method | Path | Purpose | Metered |
 |--------|------|---------|---------|
-| POST | `/api/hosted-ai/v1/generate` | Flash-Lite text/vision (`prompt`, optional `images[]` ≤ 3, optional `systemInstruction`) | 1 action |
+| POST | `/api/hosted-ai/v1/generate` | Flash-Lite text/vision (`prompt`, optional `images[]` ≤ 3 on the free scans or ≤ 10 with Plus or Pro, optional `systemInstruction`) | 1 action |
 | POST | `/api/hosted-ai/v1/gemini` | Allow-listed Gemini `generateContent` body for coach tool calling (model pinned server-side) | 1 action **per call** (each tool round is a call) |
 | POST | `/api/hosted-ai/v1/transcribe` | Deepgram STT (`audio` base64 WAV or MPEG-4/AAC, at most 120 s by measured duration; optional `mimeType`, optional `language`) | 1 action |
 | GET | `/api/hosted-ai/v1/quota` | Current quota snapshot plus the voice balance; `?refresh=1` forces a RevenueCat re-check | none |
@@ -73,7 +73,7 @@ What would close the gap is a device-bound proof that the request originates fro
 | 403 | `subscription_required` | Verified plan is `none`; body includes `quota` (and `voice` on `/live`) |
 | 426 | `upgrade_required` | `/live` requested without `Upgrade: websocket` |
 | 429 | `rate_limited` | Per-user or per-address limiter tripped (`Retry-After: 60`) |
-| 400 | `invalid_json`, `invalid_body`, `invalid_request_body`, `missing_prompt`, `too_many_images`, `unsupported_audio_type`, `unreadable_audio`, `audio_too_long` (body includes `maxSeconds`), … | Validation failures (never metered); `invalid_body` = valid JSON that is not an object |
+| 400 | `invalid_json`, `invalid_body`, `invalid_request_body`, `missing_prompt`, `too_many_images` (body includes `maxImages`), `unsupported_audio_type`, `unreadable_audio`, `audio_too_long` (body includes `maxSeconds`), … | Validation failures (never metered); `invalid_body` = valid JSON that is not an object |
 | 503 | `gemini_not_configured`, `deepgram_not_configured`, `entitlements_not_configured` | Secrets not set on the Worker |
 | 503 | `voice_unavailable` | `/live` only: `GEMINI_API_KEY` missing, `HOSTED_AI_LIVE_MODEL` malformed, or Gemini Live refused or did not answer the handshake (`Retry-After: 30` when that is transient) |
 
@@ -213,7 +213,7 @@ Until the provider keys are set, the proxy responds `503 gemini_not_configured` 
 
 - Model pinned to `gemini-3.5-flash-lite` (worker constant; update when Flash-Lite GA name changes)
 - Plus: **30** actions per UTC day; Pro: **60**. Credits are spent only after the daily pool is exhausted and only while a plan is active.
-- Max **3** images per hosted request (BYOK allows up to 10)
+- Max **3** images per `/generate` request on the free scans (no plan) and **10** with Plus or Pro, the same as BYOK. The Worker checks the count against the plan it verified before reserving or spending anything. A cached "no plan" (kept up to 2 minutes) is re-checked with RevenueCat, at most every 10 seconds, before more than 3 photos are refused, so a new subscriber isn't held to the free scans' limit; and a request checked against a plan that ends before it is charged spends nothing (`plan_ended`, answered as `subscription_required`); 10 photos as the apps send them (JPEG, longest side 1,600 px) come to about 5 MB of base64, under a third of the 16 MB body limit. The `/gemini` passthrough (Coach) keeps its own limit of 3 inline images.
 - Voice food in Hosted mode = **2** actions (STT + LLM); a coach message costs one action per Gemini round (tool calls included)
 - Voice assistant: Plus **20** minutes, Pro **100** minutes per UTC calendar month, then **1** credit per 15-second block; sessions end after 15 minutes. Model pinned to `gemini-3.8-live` unless `HOSTED_AI_LIVE_MODEL` is set.
 - Ledger rows idle for 180 days are pruned by the hourly cron, except rows that have spent purchased credits (kept so consumed credits cannot reappear)

@@ -12,9 +12,10 @@ enum HostedAIServiceError: LocalizedError {
     case serverError(String)
     case invalidResponse
     case upstreamUnavailable
-    /// More photos than the Worker accepts. Raised on the phone before any request is
-    /// sent (so no hosted action is spent), never by trimming the selection (#801).
-    case tooManyImages
+    /// More photos than hosted AI takes on the user's plan (`limit`). Raised on the phone
+    /// before any request is sent (so no hosted action is spent), never by trimming the
+    /// selection (#801).
+    case tooManyImages(limit: Int)
 
     var errorDescription: String? {
         switch self {
@@ -33,8 +34,8 @@ enum HostedAIServiceError: LocalizedError {
                 localized: "Hosted AI is temporarily unavailable. Please try again shortly.",
                 comment: "Hosted AI error when the AI provider behind the service is down."
             )
-        case .tooManyImages:
-            return String(localized: "Hosted AI accepts up to \(HostedAIConstants.maxHostedImages) photos per request.")
+        case .tooManyImages(let limit):
+            return String(localized: "Hosted AI accepts up to \(limit) photos per request.")
         }
     }
 }
@@ -53,11 +54,17 @@ enum HostedAIService {
     }()
 
     /// Throws `HostedAIServiceError.tooManyImages` before any request when `imageDataList`
-    /// holds more photos than the Worker accepts: analyzing only some of them would
+    /// holds more than `maxImages` photos, the limit of the user's plan
+    /// (`HostedAIConstants.maxImagesForCurrentPlan`): analyzing only some of them would
     /// silently leave part of the meal out (#801).
-    static func generate(prompt: String, imageDataList: [Data], systemInstruction: String?) async throws -> String {
-        guard imageDataList.count <= HostedAIConstants.maxHostedImages else {
-            throw HostedAIServiceError.tooManyImages
+    static func generate(
+        prompt: String,
+        imageDataList: [Data],
+        systemInstruction: String?,
+        maxImages: Int
+    ) async throws -> String {
+        guard imageDataList.count <= maxImages else {
+            throw HostedAIServiceError.tooManyImages(limit: maxImages)
         }
         let body: [String: Any] = [
             "prompt": prompt,
@@ -190,7 +197,9 @@ enum HostedAIService {
     private static func userFacingMessage(for code: String?, status: Int) -> String {
         switch code {
         case "too_many_images":
-            return String(localized: "Hosted AI accepts up to \(HostedAIConstants.maxHostedImages) photos per request.")
+            // The phone never sends more than the plan it knows of allows, so the Worker
+            // refuses a set only when it found no plan: the free scans' limit applies.
+            return String(localized: "Hosted AI accepts up to \(HostedAIConstants.freeScanMaxImages) photos per request.")
         case "image_too_large", "audio_too_large", "body_too_large", "prompt_too_long":
             return String(localized: "That request is too large for Hosted AI. Try a smaller photo or shorter text.")
         case "invalid_request_body":

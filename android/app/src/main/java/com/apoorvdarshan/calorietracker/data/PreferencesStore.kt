@@ -148,14 +148,20 @@ internal fun executableSpeechProviderOrDefault(
 } ?: default
 
 /**
- * The photo cap for the meal capture flow. Hosted AI takes at most [HostedAiConstants.MAX_IMAGES]
- * photos per request and the Worker rejects more, so the camera and picker stop there (#801).
- * With the user's own key it is the smallest limit of the primary vision provider and the image
- * fallback, or the app's normal ten when neither restricts (#712). Pure for tests.
+ * The photo cap for the meal capture flow. Hosted AI takes the plan's number of photos per
+ * request (3 on the free scans, 10 with Plus or Pro; see [HostedAiConstants.maxImages]) and the
+ * Worker rejects more, so the camera and picker stop there (#801). With the user's own key it is
+ * the smallest limit of the primary vision provider and the image fallback, or the app's normal
+ * ten when neither restricts (#712). Pure for tests.
  */
-internal fun mealPhotoCaptureLimitFor(accessMode: AiAccessMode, primaryLimit: Int?, fallbackLimit: Int?): Int =
+internal fun mealPhotoCaptureLimitFor(
+    accessMode: AiAccessMode,
+    hasHostedPlan: Boolean,
+    primaryLimit: Int?,
+    fallbackLimit: Int?
+): Int =
     if (accessMode == AiAccessMode.HOSTED) {
-        HostedAiConstants.MAX_IMAGES
+        HostedAiConstants.maxImages(hasHostedPlan)
     } else {
         AIProvider.mealPhotoLimit(primaryLimit, fallbackLimit)
     }
@@ -1331,10 +1337,11 @@ class PreferencesStore(
 
     /**
      * The photo cap for the meal capture flow under the current AI Access (#712, #801):
-     * hosted AI's per-request maximum, or the smallest limit of the BYOK primary vision
-     * provider and the image fallback. See [mealPhotoCaptureLimitFor].
+     * hosted AI's per-request maximum for the plan ([hasHostedPlan]: RevenueCat reports Plus or
+     * Pro), or the smallest limit of the BYOK primary vision provider and the image fallback.
+     * See [mealPhotoCaptureLimitFor].
      */
-    suspend fun mealPhotoCaptureLimit(keyStore: KeyStore): Int {
+    suspend fun mealPhotoCaptureLimit(keyStore: KeyStore, hasHostedPlan: Boolean): Int {
         val settings = foodAiCallSettings(forImages = true)
         val primaryLimit = AIProvider.requestImageLimit(settings.provider, settings.model)
         var fallbackLimit: Int? = null
@@ -1345,7 +1352,7 @@ class PreferencesStore(
             val hasKey = !provider.requiresApiKey || !keyStore.apiKey(provider).isNullOrEmpty()
             if (hasKey) fallbackLimit = AIProvider.requestImageLimit(provider, model)
         }
-        return mealPhotoCaptureLimitFor(settings.accessMode, primaryLimit, fallbackLimit)
+        return mealPhotoCaptureLimitFor(settings.accessMode, hasHostedPlan, primaryLimit, fallbackLimit)
     }
 
     /**

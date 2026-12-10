@@ -30,6 +30,9 @@ class HostedAiAccess(
     fun needsPlan(isHosted: Boolean): Boolean =
         entitlement().let { hostedNeedsPlan(isHosted, it.loaded, it.isEntitled) }
 
+    /** Photos one hosted request may carry on the plan RevenueCat reports now ([HostedAiConstants.maxImages]). */
+    fun maxImages(): Int = HostedAiConstants.maxImages(hasPlan = entitlement().isEntitled)
+
     /**
      * Throws when the request may not go to the Worker. With a Plus/Pro plan it always may,
      * and so it may until RevenueCat has answered: the Worker decides then. Once the answer

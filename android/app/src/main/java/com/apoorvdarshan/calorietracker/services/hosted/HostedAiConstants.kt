@@ -1,5 +1,7 @@
 package com.apoorvdarshan.calorietracker.services.hosted
 
+import com.apoorvdarshan.calorietracker.models.AIProvider
+
 /**
  * Hosted AI (Plus/Pro) constants. Mirrors iOS `HostedAIConstants.swift`; the
  * store ids are the Google Play ones from `store/catalog/products.json`
@@ -9,8 +11,18 @@ object HostedAiConstants {
     const val BASE_URL = "https://fud-ai.app/api/hosted-ai/v1"
     const val USER_ID_HEADER = "X-Fud-User-Id"
 
-    /** The Worker rejects more than this many images per request. */
-    const val MAX_IMAGES = 3
+    /** Meal photos one hosted request may carry on the free scans (no plan). */
+    const val FREE_SCAN_MAX_IMAGES = 3
+
+    /** With Plus or Pro: the app's usual limit, the same as with the user's own key. */
+    const val PLAN_MAX_IMAGES = AIProvider.DEFAULT_MEAL_PHOTO_LIMIT
+
+    /**
+     * Photos one hosted request may carry. The Worker applies the same limits to the plan it
+     * verified and refuses a larger set before spending anything. Until RevenueCat has
+     * answered no plan is known, so the free scans' limit applies.
+     */
+    fun maxImages(hasPlan: Boolean): Int = if (hasPlan) PLAN_MAX_IMAGES else FREE_SCAN_MAX_IMAGES
 
     /** The Worker caps each Coach tool result at 64 KiB of JSON; stay under it with room for the wrapper. */
     const val MAX_TOOL_RESULT_CHARS = 60_000

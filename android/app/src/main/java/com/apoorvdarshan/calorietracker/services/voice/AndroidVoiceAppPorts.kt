@@ -24,8 +24,6 @@ import com.apoorvdarshan.calorietracker.services.BarcodeProductLookup
 import com.apoorvdarshan.calorietracker.services.ai.CoachContext
 import com.apoorvdarshan.calorietracker.services.ai.CoachTools
 import com.apoorvdarshan.calorietracker.services.ai.FoodAnalysis
-import com.apoorvdarshan.calorietracker.services.hosted.AiAccessMode
-import com.apoorvdarshan.calorietracker.services.hosted.HostedAiConstants
 import com.apoorvdarshan.calorietracker.ui.components.autoSaveMealPhotoIfEnabled
 import com.apoorvdarshan.calorietracker.ui.about.AboutSettingsCategory
 import com.apoorvdarshan.calorietracker.ui.navigation.FudAIRoutes
@@ -174,9 +172,9 @@ class AndroidVoiceAppPorts(
 
     override suspend fun foodEntries(): List<FoodEntry> = container.foodRepository.entries.first()
 
+    /** The capture limit covers hosted AI too: 3 on the free scans, 10 with a plan (#801). */
     override suspend fun maxFoodPhotos(): Int =
-        if (prefs.foodAiCallSettings(forImages = true).accessMode == AiAccessMode.HOSTED) HostedAiConstants.MAX_IMAGES
-        else minOf(4, prefs.mealPhotoCaptureLimit(container.keyStore))
+        minOf(4, prefs.mealPhotoCaptureLimit(container.keyStore, container.billing.entitlement.value.isEntitled))
 
     override suspend fun addFoodEntry(entry: FoodEntry): Boolean {
         if (!container.foodRepository.addEntry(entry)) return false

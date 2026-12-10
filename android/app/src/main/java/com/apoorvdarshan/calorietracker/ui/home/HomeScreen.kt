@@ -301,15 +301,21 @@ DisposableEffect(lifecycleOwner, vm) {
     // limit is read again whenever the camera or the photo picker starts (#801).
     suspend fun refreshMealPhotoLimit(): Int {
         hostedPhotoLimit = container.prefs.aiAccessMode.first() == AiAccessMode.HOSTED
-        val limit = container.prefs.mealPhotoCaptureLimit(container.keyStore)
+        // Hosted AI takes 3 photos on the free scans and 10 with Plus or Pro.
+        val limit = container.prefs.mealPhotoCaptureLimit(
+            container.keyStore,
+            hasHostedPlan = container.billing.entitlement.value.isEntitled
+        )
         mealPhotoLimit = limit
         captureDraft.setMaxImages(limit)
         return limit
     }
-    // Also whenever AI Access changes: a pending plan purchase can turn hosted on while the
-    // review sheet is open, and its Analyze check needs the current limit (#801).
+    // Also whenever AI Access or the plan changes: a pending plan purchase can turn hosted on
+    // while the review sheet is open, RevenueCat can answer after capture started (just after
+    // launch), and the Analyze check needs the current limit (#801).
     val aiAccessMode by container.prefs.aiAccessMode.collectAsState(initial = null)
-    LaunchedEffect(aiAccessMode) { refreshMealPhotoLimit() }
+    val entitlement by container.billing.entitlement.collectAsState()
+    LaunchedEffect(aiAccessMode, entitlement.isEntitled) { refreshMealPhotoLimit() }
     val pendingCaptureImageBytes by captureDraft.images.collectAsState()
     val captureDraftBusy by captureDraft.busy.collectAsState()
     val captureDraftError by captureDraft.error.collectAsState()
@@ -326,7 +332,7 @@ DisposableEffect(lifecycleOwner, vm) {
     var isImportingPhotos by rememberSaveable { mutableStateOf(false) }
     val photoImportFailedMessage = stringResource(R.string.ai_error_image_conversion)
     // For a picked batch larger than the room the limit leaves (#801).
-    val tooManyPhotosMessage = if (hostedPhotoLimit) {
+    val tooManyPhotosMessage = if (namesHostedFreeScanLimit(hostedPhotoLimit, mealPhotoLimit)) {
         stringResource(R.string.hosted_error_too_many_images)
     } else {
         stringResource(R.string.ai_photo_limit_note, mealPhotoLimit)

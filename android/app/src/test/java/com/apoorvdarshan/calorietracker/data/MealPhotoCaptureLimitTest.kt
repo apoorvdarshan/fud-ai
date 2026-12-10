@@ -7,20 +7,33 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class MealPhotoCaptureLimitTest {
-    /** Hosted AI takes three photos per request and the Worker rejects more (#801). */
+    /** Hosted AI takes 3 photos per request on the free scans and 10 with Plus or Pro (#801). */
     @Test
-    fun hostedCaptureStopsAtTheHostedPhotoLimit() {
-        assertEquals(3, HostedAiConstants.MAX_IMAGES)
-        assertEquals(HostedAiConstants.MAX_IMAGES, mealPhotoCaptureLimitFor(AiAccessMode.HOSTED, null, null))
+    fun hostedPhotoLimitFollowsThePlan() {
+        assertEquals(3, HostedAiConstants.maxImages(hasPlan = false))
+        assertEquals(10, HostedAiConstants.maxImages(hasPlan = true))
+        assertEquals(3, HostedAiConstants.FREE_SCAN_MAX_IMAGES)
+        assertEquals(AIProvider.DEFAULT_MEAL_PHOTO_LIMIT, HostedAiConstants.PLAN_MAX_IMAGES)
+    }
+
+    /** The Worker rejects more than the plan's limit, so hosted capture stops there (#801). */
+    @Test
+    fun hostedCaptureStopsAtThePlansPhotoLimit() {
+        assertEquals(3, mealPhotoCaptureLimitFor(AiAccessMode.HOSTED, hasHostedPlan = false, null, null))
+        assertEquals(10, mealPhotoCaptureLimitFor(AiAccessMode.HOSTED, hasHostedPlan = true, null, null))
         // A BYOK setup's own limits don't apply to hosted requests, in either direction.
-        assertEquals(HostedAiConstants.MAX_IMAGES, mealPhotoCaptureLimitFor(AiAccessMode.HOSTED, 10, 10))
-        assertEquals(HostedAiConstants.MAX_IMAGES, mealPhotoCaptureLimitFor(AiAccessMode.HOSTED, 2, null))
+        assertEquals(3, mealPhotoCaptureLimitFor(AiAccessMode.HOSTED, hasHostedPlan = false, 10, 10))
+        assertEquals(10, mealPhotoCaptureLimitFor(AiAccessMode.HOSTED, hasHostedPlan = true, 2, null))
+        assertEquals(10, mealPhotoCaptureLimitFor(AiAccessMode.HOSTED, hasHostedPlan = true, null, AIProvider.GROQ_REQUEST_IMAGE_LIMIT))
     }
 
     @Test
     fun ownKeyCaptureKeepsTheProviderLimits() {
-        assertEquals(AIProvider.DEFAULT_MEAL_PHOTO_LIMIT, mealPhotoCaptureLimitFor(AiAccessMode.BYOK, null, null))
-        assertEquals(3, mealPhotoCaptureLimitFor(AiAccessMode.BYOK, AIProvider.GROQ_REQUEST_IMAGE_LIMIT, null))
-        assertEquals(3, mealPhotoCaptureLimitFor(AiAccessMode.BYOK, null, AIProvider.GROQ_REQUEST_IMAGE_LIMIT))
+        // A plan doesn't change the user's own providers.
+        for (hasHostedPlan in listOf(false, true)) {
+            assertEquals(AIProvider.DEFAULT_MEAL_PHOTO_LIMIT, mealPhotoCaptureLimitFor(AiAccessMode.BYOK, hasHostedPlan, null, null))
+            assertEquals(3, mealPhotoCaptureLimitFor(AiAccessMode.BYOK, hasHostedPlan, AIProvider.GROQ_REQUEST_IMAGE_LIMIT, null))
+            assertEquals(3, mealPhotoCaptureLimitFor(AiAccessMode.BYOK, hasHostedPlan, null, AIProvider.GROQ_REQUEST_IMAGE_LIMIT))
+        }
     }
 }

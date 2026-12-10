@@ -76,16 +76,20 @@ class HostedAiClient(
     private val retryDelayMillis: Long = 1_500
 ) {
 
-    /** Single-shot prompt (food, label, workout, goals, …); returns the model text. */
+    /**
+     * Single-shot prompt (food, label, workout, goals, …); returns the model text.
+     *
+     * @param maxImages the photos hosted AI takes on the user's plan ([HostedAiConstants.maxImages]).
+     *   A larger set fails here, before any network call, instead of being cut down (#801).
+     */
     suspend fun generate(
         prompt: String,
         jpegImages: List<ByteArray>,
         systemInstruction: String?,
-        jsonResponse: Boolean
+        jsonResponse: Boolean,
+        maxImages: Int = HostedAiConstants.FREE_SCAN_MAX_IMAGES
     ): String {
-        if (jpegImages.size > HostedAiConstants.MAX_IMAGES) {
-            throw AiError.Hosted(AiErrorKind.HOSTED_TOO_MANY_IMAGES, "too_many_images")
-        }
+        if (jpegImages.size > maxImages) throw tooManyImagesError(maxImages)
         val body = buildJsonObject {
             put("prompt", prompt)
             putJsonArray("images") { jpegImages.forEach { add(base64(it)) } }
@@ -215,6 +219,18 @@ class HostedAiClient(
             }
             return AiError.Hosted(kind, code, status)
         }
+
+        /**
+         * More photos than hosted AI takes on the user's plan ([limit]). Hosted AI's own message
+         * names the free scans' 3; a plan's limit gets the general photo limit message, which
+         * states its number.
+         */
+        internal fun tooManyImagesError(limit: Int): AiError =
+            if (limit == HostedAiConstants.FREE_SCAN_MAX_IMAGES) {
+                AiError.Hosted(AiErrorKind.HOSTED_TOO_MANY_IMAGES, "too_many_images")
+            } else {
+                AiError.PhotoLimit(limit)
+            }
 
         private fun base64(bytes: ByteArray): String = Base64.getEncoder().encodeToString(bytes)
 

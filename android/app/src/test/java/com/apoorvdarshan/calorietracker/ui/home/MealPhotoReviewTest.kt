@@ -14,11 +14,16 @@ class MealPhotoReviewTest {
      */
     @Test
     fun reviewHoldsBackOnlyHostedSetsOverTheLimit() {
-        val hosted = HostedAiConstants.MAX_IMAGES
-        assertTrue(canAnalyzeMealPhotos(1, hosted, hostedLimit = true))
-        assertTrue(canAnalyzeMealPhotos(hosted, hosted, hostedLimit = true))
-        assertFalse(canAnalyzeMealPhotos(hosted + 1, hosted, hostedLimit = true))
-        assertFalse(canAnalyzeMealPhotos(AIProvider.DEFAULT_MEAL_PHOTO_LIMIT, hosted, hostedLimit = true))
+        val free = HostedAiConstants.FREE_SCAN_MAX_IMAGES
+        assertTrue(canAnalyzeMealPhotos(1, free, hostedLimit = true))
+        assertTrue(canAnalyzeMealPhotos(free, free, hostedLimit = true))
+        assertFalse(canAnalyzeMealPhotos(free + 1, free, hostedLimit = true))
+        assertFalse(canAnalyzeMealPhotos(AIProvider.DEFAULT_MEAL_PHOTO_LIMIT, free, hostedLimit = true))
+
+        // With a plan hosted AI takes the usual ten.
+        val plan = HostedAiConstants.PLAN_MAX_IMAGES
+        assertTrue(canAnalyzeMealPhotos(plan, plan, hostedLimit = true))
+        assertFalse(canAnalyzeMealPhotos(plan + 1, plan, hostedLimit = true))
 
         assertTrue(canAnalyzeMealPhotos(5, AIProvider.GROQ_REQUEST_IMAGE_LIMIT, hostedLimit = false))
         assertTrue(
@@ -26,7 +31,19 @@ class MealPhotoReviewTest {
         )
 
         // An empty review has nothing to send either way.
-        assertFalse(canAnalyzeMealPhotos(0, hosted, hostedLimit = true))
+        assertFalse(canAnalyzeMealPhotos(0, free, hostedLimit = true))
         assertFalse(canAnalyzeMealPhotos(0, AIProvider.DEFAULT_MEAL_PHOTO_LIMIT, hostedLimit = false))
+    }
+
+    /**
+     * "Hosted AI accepts up to 3 photos per request." says 3, so it is used only for the free
+     * scans' limit. A plan's ten and the user's own setup get the general note with its number.
+     */
+    @Test
+    fun onlyTheFreeScanLimitIsNamedAsHostedAis() {
+        assertTrue(namesHostedFreeScanLimit(hostedLimit = true, limit = HostedAiConstants.FREE_SCAN_MAX_IMAGES))
+        assertFalse(namesHostedFreeScanLimit(hostedLimit = true, limit = HostedAiConstants.PLAN_MAX_IMAGES))
+        // Groq's three on the user's own key is their setup's limit, not hosted AI's.
+        assertFalse(namesHostedFreeScanLimit(hostedLimit = false, limit = AIProvider.GROQ_REQUEST_IMAGE_LIMIT))
     }
 }

@@ -743,6 +743,22 @@ describe("hosted-ai /generate photo limit", () => {
     expect(harness.calls.some((c) => c.url.includes("generativelanguage"))).toBe(false);
   });
 
+  it.each([["none", 3], ["plus", 10]] as const)(
+    "refuses a set larger than any plan's limit before looking at its images (%s)",
+    async (plan, maxImages) => {
+      // A small body can hold a huge number of tiny strings; none of them may become a part.
+      const harness = plan === "none" ? await cachedNoPlan("none", 30) : createHarness({ revenueCat: { plan } });
+      const before = lookups(harness);
+      const flood = await call(harness, post("/generate", { prompt: "lunch", images: Array(100_000).fill("") }));
+      expect(flood.status).toBe(400);
+      await expect(flood.json()).resolves.toEqual({ error: "too_many_images", maxImages });
+      // Refused on the cached plan: no plan would take it, so RevenueCat isn't asked again.
+      if (plan === "none") expect(lookups(harness)).toBe(before);
+      expect(harness.store.freeBudgetUsed.size).toBe(0);
+      expect(harness.calls.some((c) => c.url.includes("generativelanguage"))).toBe(false);
+    }
+  );
+
   it("fits 10 phone photos in one request", async () => {
     // The densest real food photo re-encoded as the apps send it (longest side 1,600 px,
     // JPEG quality 0.8) is about 380 KB, about 520,000 base64 characters.

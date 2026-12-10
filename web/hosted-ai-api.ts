@@ -182,7 +182,8 @@ interface PreparedRequest {
   imageCount?: number;
 }
 
-type RoutePreparer = (request: Request, env: HostedAIEnv) => Promise<PreparedRequest>;
+/** `plan` is the cached one, which names the limit when `/generate` refuses an oversized set early. */
+type RoutePreparer = (request: Request, env: HostedAIEnv, plan: HostedPlan) => Promise<PreparedRequest>;
 
 /** Photos one `/generate` request may carry for someone on `plan` (see `MAX_PLAN_IMAGES`). */
 function maxGenerateImages(plan: HostedPlan): number {
@@ -261,7 +262,7 @@ export async function handleHostedAIRequest(
 
     // Provider configuration and body validation complete before the ledger
     // is touched, so 4xx/503 validation failures never depend on a refund.
-    const prepared = await prepare(request, env);
+    const prepared = await prepare(request, env, row.plan);
 
     // The photo limit follows the plan: 3 on the free scans, 10 with one. Someone who has
     // just subscribed can still have a cached "no plan", so RevenueCat is asked again before
@@ -607,7 +608,7 @@ function quotaHeaders(quota: QuotaSnapshot): Record<string, string> {
 
 // MARK: Route handlers
 
-async function prepareGenerate(request: Request, env: HostedAIEnv): Promise<PreparedRequest> {
+async function prepareGenerate(request: Request, env: HostedAIEnv, plan: HostedPlan): Promise<PreparedRequest> {
   const geminiKey = env.GEMINI_API_KEY;
   if (!geminiKey) throw new HostedAIError(503, "gemini_not_configured");
 
@@ -622,8 +623,14 @@ async function prepareGenerate(request: Request, env: HostedAIEnv): Promise<Prep
     throw new HostedAIError(400, "system_instruction_too_long");
   }
 
-  // The plan's photo limit is checked by the caller, which knows the plan (`imageCount`).
+  // No plan takes more than MAX_PLAN_IMAGES photos, so a larger set is refused before its
+  // images are looked at: a 16 MB body can hold millions of tiny strings, and building a part
+  // for each could exhaust the Worker's memory. The plan's own limit (3 on the free scans) is
+  // checked by the caller with `imageCount`, after it may have asked RevenueCat again.
   const rawImages = Array.isArray(body.images) ? body.images : [];
+  if (rawImages.length > MAX_PLAN_IMAGES) {
+    throw new HostedAIError(400, "too_many_images", { maxImages: maxGenerateImages(plan) });
+  }
   for (const image of rawImages) {
     if (typeof image !== "string" || image.length > MAX_IMAGE_BASE64_CHARS) {
       throw new HostedAIError(400, "image_too_large");

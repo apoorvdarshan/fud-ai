@@ -1,3 +1,4 @@
+import AppIntents
 import SwiftUI
 import WidgetKit
 
@@ -35,6 +36,15 @@ private struct SmallWaterView: View {
                         .font(.system(.caption, design: .rounded, weight: .semibold))
                         .foregroundStyle(.secondary)
                     Spacer()
+                    Button(intent: QuickAddWaterIntent()) {
+                        Image(systemName: "plus")
+                            .font(.system(size: 13, weight: .bold))
+                            .foregroundStyle(snapshot.themeColor)
+                            .frame(width: 26, height: 26)
+                            .background(snapshot.themeColor.opacity(0.15), in: Circle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Add \(WidgetWaterQuickAdd.milliliters) ml of water")
                 }
 
                 Spacer(minLength: 2)

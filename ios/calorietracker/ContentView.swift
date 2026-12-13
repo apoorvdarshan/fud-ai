@@ -7007,6 +7007,7 @@ struct ProfileView: View {
                         FoodDataCentralSettings.setAPIKey(nil)
                         chatStore.reset()
                         WidgetSnapshot.clear()
+                        WidgetWaterQuickAdd.removeAll()
                         WidgetCenter.shared.reloadAllTimelines()
                         hasCompletedOnboarding = false
                     }

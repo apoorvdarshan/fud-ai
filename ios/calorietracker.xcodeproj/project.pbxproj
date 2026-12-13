@@ -129,6 +129,7 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				AppIntents/TalkToFudAIIntent.swift,
+				Services/WidgetWaterQuickAdd.swift,
 			);
 			target = BA8E0E282F33F198007DD537 /* FudAIWidgetsExtension */;
 		};

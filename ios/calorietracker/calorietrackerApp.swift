@@ -277,11 +277,19 @@ struct calorietrackerApp: App {
                 await weeklyChallengeStore.retryPendingDeletionIfNeeded()
             }
         }
-        .onChange(of: scenePhase, initial: true) { _, phase in
+        .onChange(of: scenePhase, initial: true) { previousPhase, phase in
             VoiceAssistantWindowManager.shared.setSceneActive(phase == .active)
             // Run for the phase the app starts in too, so a launch that is already in
             // front is listening without waiting for the next change of phase.
             listenToScale(inFront: phase != .background, onboarded: hasCompletedOnboarding)
+            // Only the initial callback has matching phases. Later activations run below.
+            if previousPhase == phase, phase == .active {
+                if hasCompletedOnboarding {
+                    wireUpFoodStoreCallback()
+                    absorbPendingWidgetWater()
+                }
+                refreshWidgetSnapshot()
+            }
         }
         .onChange(of: scenePhase) { _, newPhase in
             if newPhase == .background && !SimulatorTestEnvironment.isRunningTests {
@@ -308,6 +316,7 @@ struct calorietrackerApp: App {
                     // hook existed (the .onChange(hasCompletedOnboarding) branch
                     // only fires on the false→true transition, never on cold launch).
                     wireUpFoodStoreCallback()
+                    absorbPendingWidgetWater()
                     refreshAdaptiveGoalsIfNeeded()
                 }
                 // Refresh on scene-active so widgets roll over at midnight even
@@ -628,12 +637,23 @@ struct calorietrackerApp: App {
         }
     }
 
+    private func absorbPendingWidgetWater() {
+        guard UserProfile.load() != nil, UserDefaults.standard.bool(forKey: WaterSettings.enabledKey) else {
+            WidgetWaterQuickAdd.removeAll()
+            return
+        }
+        WidgetWaterQuickAdd.drain { request in
+            waterStore.add(id: request.id, milliliters: request.milliliters, on: request.date) != nil
+        }
+    }
+
     private func refreshWidgetSnapshot() {
         guard let profile = UserProfile.load() else {
             // No profile — onboarding not complete OR data was wiped. Clear the
             // shared snapshot so the widget shows an empty day instead of stale
             // numbers from a previous profile.
             WidgetSnapshot.clear()
+            WidgetWaterQuickAdd.removeAll()
             WidgetCenter.shared.reloadAllTimelines()
             return
         }

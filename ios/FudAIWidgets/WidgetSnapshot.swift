@@ -129,6 +129,22 @@ struct WidgetSnapshot: Codable, Equatable {
         return snapshot
     }
 
+    static func write(_ snapshot: WidgetSnapshot) {
+        guard let data = try? JSONEncoder().encode(snapshot) else { return }
+        if let directoryURL = snapshotDirectoryURL,
+           let fileURL = snapshotFileURL {
+            try? FileManager.default.createDirectory(
+                at: directoryURL,
+                withIntermediateDirectories: true
+            )
+            try? data.write(
+                to: fileURL,
+                options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication]
+            )
+        }
+        sharedDefaults?.set(data, forKey: key)
+    }
+
     static var placeholder: WidgetSnapshot {
         let now = Date()
         return WidgetSnapshot(

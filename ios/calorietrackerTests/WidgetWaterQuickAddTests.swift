@@ -36,6 +36,44 @@ struct WidgetWaterQuickAddTests {
         #expect(WaterStore(defaults: defaults).entries == expected)
     }
 
+    @Test func publishCountsOnlyTodaysUnrecordedTapsWhenTrackingIsEnabled() throws {
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let suiteName = "WidgetWaterQuickAddTests.\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suiteName))
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+        let previousSnapshot = WidgetSnapshot.read()
+        defer {
+            if let previousSnapshot {
+                WidgetSnapshot.write(previousSnapshot)
+            } else {
+                WidgetSnapshot.clear()
+            }
+        }
+
+        let now = Date()
+        let yesterday = try #require(Calendar.current.date(byAdding: .day, value: -1, to: now))
+        _ = try WidgetWaterQuickAdd.enqueue(date: yesterday, directory: directory)
+        let recorded = try WidgetWaterQuickAdd.enqueue(date: now, directory: directory)
+        let pending = try WidgetWaterQuickAdd.enqueue(date: now, directory: directory)
+        let store = WaterStore(defaults: defaults)
+        store.add(milliliters: 100, on: now)
+        store.add(id: recorded.id, milliliters: recorded.milliliters, on: now)
+
+        func publish() {
+            WidgetSnapshotWriter.publish(foods: [], profile: .default, waterDefaults: defaults) {
+                WidgetWaterQuickAdd.pending(directory: directory)
+            }
+        }
+        defaults.set(true, forKey: WaterSettings.enabledKey)
+        publish()
+        #expect(WidgetSnapshot.read()?.waterCurrentMl == 600)
+        #expect(WidgetWaterQuickAdd.pending(directory: directory).contains(pending))
+
+        defaults.set(false, forKey: WaterSettings.enabledKey)
+        publish()
+        #expect(WidgetSnapshot.read()?.waterCurrentMl == 350)
+    }
+
     @Test func failedAddStaysQueuedForRetry() throws {
         defer { try? FileManager.default.removeItem(at: directory) }
         let request = try WidgetWaterQuickAdd.enqueue(directory: directory)

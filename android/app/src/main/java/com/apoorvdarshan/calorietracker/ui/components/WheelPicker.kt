@@ -343,6 +343,20 @@ fun FeetInchesWheelPicker(
 }
 
 /**
+ * What the split wheels show for [value], in tenths: the nearest tenth, kept on the wheels'
+ * rows ([min].0 to [max].9). It has to round. 80.1 is stored a hair under 80.1, so cutting
+ * the tenths off showed 80.0 for it, and the wheel could then not tell 80.0 from 80.1.
+ */
+internal fun splitDecimalTenths(value: Double, min: Int, max: Int): Int {
+    if (value.isNaN()) return min * 10
+    return (value.coerceIn(min.toDouble(), max + 0.9) * 10).roundToInt().coerceIn(min * 10, max * 10 + 9)
+}
+
+/** The number the split wheels show for [value]. */
+internal fun splitDecimalShown(value: Double, min: Int, max: Int): Double =
+    splitDecimalTenths(value, min, max) / 10.0
+
+/**
  * iOS-style split decimal picker — integer wheel + tenths wheel + unit label.
  * e.g. 72 . 4 kg. Much nicer than a single 2000-row DecimalWheelPicker for weight.
  */
@@ -355,9 +369,9 @@ fun SplitDecimalWheelPicker(
     unit: String? = null,
     modifier: Modifier = Modifier
 ) {
-    val clampedValue = value.coerceIn(min.toDouble(), max.toDouble())
-    val intPart = clampedValue.toInt().coerceIn(min, max)
-    val tenthsPart = ((clampedValue - intPart) * 10).toInt().coerceIn(0, 9)
+    val shownTenths = splitDecimalTenths(value, min, max)
+    val intPart = shownTenths / 10
+    val tenthsPart = shownTenths % 10
     val ints = remember(min, max) { (min..max).toList() }
     val tenths = remember { (0..9).toList() }
 

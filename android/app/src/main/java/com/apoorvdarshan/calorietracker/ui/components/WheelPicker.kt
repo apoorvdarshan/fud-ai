@@ -343,6 +343,38 @@ fun FeetInchesWheelPicker(
 }
 
 /**
+ * What the split wheels show for [value], in tenths: the nearest tenth, kept on the wheels'
+ * rows ([min].0 to [max].9). It has to round. 80.1 is stored a hair under 80.1, so cutting
+ * the tenths off showed 80.0 for it, and the wheel could then not tell 80.0 from 80.1.
+ */
+internal fun splitDecimalTenths(value: Double, min: Int, max: Int): Int {
+    if (value.isNaN()) return min * 10
+    return (value.coerceIn(min.toDouble(), max + 0.9) * 10).roundToInt().coerceIn(min * 10, max * 10 + 9)
+}
+
+/** Pounds per kilogram on the weight wheels. The wheels and the weight saved from them share it. */
+internal const val WEIGHT_WHEEL_LBS_PER_KG = 2.20462
+
+/**
+ * The weight to save from the kg or lb wheels, in kilograms: the number they show for [kg] in
+ * the chosen unit.
+ *
+ * The wheels open on a weight they may not show exactly. A weigh-in from a scale or Health
+ * Connect can carry more decimals than the wheels have (80.14 behind a wheel reading 80.1):
+ * it is saved as the wheels show it. A weight outside the wheels' rows (240 kg on pound
+ * wheels that end at 500.9 lb) only gets their nearest row: it is kept as it is until a wheel
+ * is moved, rather than swapped for a row nobody picked.
+ */
+internal fun weightWheelsKg(kg: Double, metric: Boolean, kgRows: IntRange, lbRows: IntRange): Double {
+    val rows = if (metric) kgRows else lbRows
+    val value = if (metric) kg else kg * WEIGHT_WHEEL_LBS_PER_KG
+    if (value.isNaN()) return kg
+    val tenths = (value * 10).roundToInt()
+    if (tenths !in rows.first * 10..rows.last * 10 + 9) return kg
+    return if (metric) tenths / 10.0 else tenths / 10.0 / WEIGHT_WHEEL_LBS_PER_KG
+}
+
+/**
  * iOS-style split decimal picker — integer wheel + tenths wheel + unit label.
  * e.g. 72 . 4 kg. Much nicer than a single 2000-row DecimalWheelPicker for weight.
  */
@@ -355,9 +387,9 @@ fun SplitDecimalWheelPicker(
     unit: String? = null,
     modifier: Modifier = Modifier
 ) {
-    val clampedValue = value.coerceIn(min.toDouble(), max.toDouble())
-    val intPart = clampedValue.toInt().coerceIn(min, max)
-    val tenthsPart = ((clampedValue - intPart) * 10).toInt().coerceIn(0, 9)
+    val shownTenths = splitDecimalTenths(value, min, max)
+    val intPart = shownTenths / 10
+    val tenthsPart = shownTenths % 10
     val ints = remember(min, max) { (min..max).toList() }
     val tenths = remember { (0..9).toList() }
 

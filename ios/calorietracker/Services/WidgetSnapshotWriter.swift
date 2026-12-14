@@ -28,9 +28,8 @@ enum WidgetSnapshotWriter {
         ) ?? .defaultColor
         let waterEntries: [WaterEntry] = UserDefaults.standard.data(forKey: WaterSettings.entriesKey)
             .flatMap { try? JSONDecoder().decode([WaterEntry].self, from: $0) } ?? []
-        let waterCurrentMl = waterEntries
-            .filter { calendar.isDate($0.date, inSameDayAs: Date()) }
-            .reduce(0) { $0 + $1.milliliters }
+        let todaysWater = waterEntries.filter { calendar.isDate($0.date, inSameDayAs: Date()) }
+        let waterCurrentMl = todaysWater.reduce(0) { $0 + $1.milliliters }
         let storedWaterGoal = UserDefaults.standard.integer(forKey: WaterSettings.dailyGoalKey)
         let waterGoalMl = storedWaterGoal > 0 ? storedWaterGoal : WaterSettings.defaultDailyGoalMl
 
@@ -54,7 +53,10 @@ enum WidgetSnapshotWriter {
             waterUnitRaw: UserDefaults.standard.string(forKey: WaterSettings.unitKey) ?? WaterUnit.defaultUnit.rawValue,
             themeStartHex: theme.startHex,
             themeEndHex: theme.endHex,
-            energyUnitRaw: EnergyUnit.current.rawValue
+            energyUnitRaw: EnergyUnit.current.rawValue,
+            // The widgets add water taps still waiting in their queue to this total, and
+            // use these IDs to skip a tap that has already been saved here.
+            waterEntryIDs: todaysWater.map(\.id)
         )
 
         if WidgetSnapshot.read() != snapshot {

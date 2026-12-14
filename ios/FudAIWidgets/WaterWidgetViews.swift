@@ -1,3 +1,4 @@
+import AppIntents
 import SwiftUI
 import WidgetKit
 
@@ -24,6 +25,11 @@ struct WaterWidgetView: View {
 private struct SmallWaterView: View {
     let snapshot: WidgetSnapshot
 
+    /// "250 ml" or "8.5 fl oz": what one tap on + adds, in the user's unit.
+    private var quickAddAmount: String {
+        "\(snapshot.waterDisplayValue(WidgetWaterQuickAdd.milliliters)) \(snapshot.waterUnitSymbol)"
+    }
+
     var body: some View {
         if snapshot.waterIsEnabled {
             VStack(alignment: .leading, spacing: 6) {
@@ -35,6 +41,15 @@ private struct SmallWaterView: View {
                         .font(.system(.caption, design: .rounded, weight: .semibold))
                         .foregroundStyle(.secondary)
                     Spacer()
+                    Button(intent: QuickAddWaterIntent()) {
+                        Image(systemName: "plus")
+                            .font(.system(size: 13, weight: .bold))
+                            .foregroundStyle(snapshot.themeColor)
+                            .frame(width: 26, height: 26)
+                            .background(snapshot.themeColor.opacity(0.15), in: Circle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Add \(quickAddAmount) of water")
                 }
 
                 Spacer(minLength: 2)

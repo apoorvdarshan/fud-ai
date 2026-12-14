@@ -5724,6 +5724,9 @@ struct ProfileView: View {
                                 if !isEnabled {
                                     notificationManager.scheduleWaterReminder(enabled: false, hour: 14, minute: 0)
                                     UserDefaults.standard.set(false, forKey: WaterSettings.reminderEnabledKey)
+                                    // Taps still waiting from the widget's + button are dropped
+                                    // with the feature, not saved when it is switched back on.
+                                    WidgetWaterQuickAdd.removeAll()
                                 }
                                 WidgetSnapshotWriter.publish(foods: foodStore.entries, profile: profile)
                             }
@@ -7007,6 +7010,7 @@ struct ProfileView: View {
                         FoodDataCentralSettings.setAPIKey(nil)
                         chatStore.reset()
                         WidgetSnapshot.clear()
+                        WidgetWaterQuickAdd.removeAll()
                         WidgetCenter.shared.reloadAllTimelines()
                         hasCompletedOnboarding = false
                     }

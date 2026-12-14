@@ -72,6 +72,10 @@ struct WidgetSnapshot: Codable, Equatable {
     /// Energy display unit ("kcal" or "kj"). Calorie fields stay kilocalories;
     /// views convert for display. Nil in snapshots from older builds (kcal).
     var energyUnitRaw: String? = nil
+    /// IDs of the water logs counted in `waterCurrentMl`. A tap on the Water widget's +
+    /// button waits in a queue under the ID its log will get, so a queued tap listed here
+    /// is already in the total and must not be shown a second time. Nil in older snapshots.
+    var waterEntryIDs: [UUID]? = nil
 
     private static let productionAppGroupID = "group.com.apoorvdarshan.calorietracker"
     private static let debugAppGroupID = "group.com.apoorvdarshan.calorietracker.debug"
@@ -124,8 +128,21 @@ struct WidgetSnapshot: Codable, Equatable {
         // back to static placeholder goals before the main app opens after midnight.
         let today = Calendar.current.startOfDay(for: Date())
         guard Calendar.current.isDate(snapshot.dayStart, inSameDayAs: today) else {
-            return snapshot.emptyForToday()
+            return snapshot.emptyForToday().addingQueuedWater(on: today)
         }
+        return snapshot.addingQueuedWater(on: today)
+    }
+
+    /// Taps on the Water widget's + button wait in a queue until the app saves them. The
+    /// app's total leaves them out, so the widgets show them on top of it. The widgets only
+    /// read the snapshot, so a tap can never overwrite what the app wrote, or the reverse.
+    private func addingQueuedWater(on day: Date) -> WidgetSnapshot {
+        guard waterIsEnabled else { return self }
+        var snapshot = self
+        snapshot.waterCurrentMl = waterCurrent + WidgetWaterQuickAdd.pendingMilliliters(
+            on: day,
+            excluding: Set(waterEntryIDs ?? [])
+        )
         return snapshot
     }
 

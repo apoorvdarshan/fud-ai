@@ -72,6 +72,10 @@ struct WidgetSnapshot: Codable, Equatable {
     /// Energy display unit ("kcal" or "kj"). Calorie fields stay kilocalories;
     /// views convert for display. Nil in snapshots from older builds (kcal).
     var energyUnitRaw: String? = nil
+    /// IDs of the water logs counted in `waterCurrentMl`. A tap on the Water widget's +
+    /// button waits in a queue under the ID its log will get, so a queued tap listed here
+    /// is already in the total and must not be shown a second time. Nil in older snapshots.
+    var waterEntryIDs: [UUID]? = nil
 
     private static let productionAppGroupID = "group.com.apoorvdarshan.calorietracker"
     private static let debugAppGroupID = "group.com.apoorvdarshan.calorietracker.debug"

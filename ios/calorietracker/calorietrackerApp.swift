@@ -643,7 +643,10 @@ struct calorietrackerApp: App {
             return
         }
         WidgetWaterQuickAdd.drain { request in
+            // A refused save leaves the log in memory only, and the queue file is then its
+            // one durable copy: keep it for the next try.
             waterStore.add(id: request.id, milliliters: request.milliliters, on: request.date) != nil
+                && !waterStore.isPersistenceBlocked
         }
     }
 

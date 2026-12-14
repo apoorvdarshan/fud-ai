@@ -25,6 +25,11 @@ struct WaterWidgetView: View {
 private struct SmallWaterView: View {
     let snapshot: WidgetSnapshot
 
+    /// "250 ml" or "8.5 fl oz": what one tap on + adds, in the user's unit.
+    private var quickAddAmount: String {
+        "\(snapshot.waterDisplayValue(WidgetWaterQuickAdd.milliliters)) \(snapshot.waterUnitSymbol)"
+    }
+
     var body: some View {
         if snapshot.waterIsEnabled {
             VStack(alignment: .leading, spacing: 6) {
@@ -44,7 +49,7 @@ private struct SmallWaterView: View {
                             .background(snapshot.themeColor.opacity(0.15), in: Circle())
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel("Add \(WidgetWaterQuickAdd.milliliters) ml of water")
+                    .accessibilityLabel("Add \(quickAddAmount) of water")
                 }
 
                 Spacer(minLength: 2)

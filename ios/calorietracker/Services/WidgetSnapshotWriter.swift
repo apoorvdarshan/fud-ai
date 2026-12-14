@@ -7,12 +7,7 @@ import WidgetKit
 enum WidgetSnapshotWriter {
     /// Recomputes today's totals from the current FoodStore + ProfileStore and
     /// publishes them to the widget.
-    static func publish(
-        foods: [FoodEntry],
-        profile: UserProfile,
-        waterDefaults: UserDefaults = .standard,
-        pendingWater: () -> [WidgetWaterQuickAdd.Request] = { WidgetWaterQuickAdd.pending() }
-    ) {
+    static func publish(foods: [FoodEntry], profile: UserProfile) {
         let calendar = Calendar.current
         let startOfDay = calendar.startOfDay(for: Date())
         // Must be same-day — `timestamp >= startOfDay` alone would fold future-logged
@@ -31,22 +26,11 @@ enum WidgetSnapshotWriter {
         let theme = AppThemeColor(
             rawValue: UserDefaults.standard.string(forKey: AppThemeColor.storageKey) ?? ""
         ) ?? .defaultColor
-        let waterTrackingEnabled = waterDefaults.bool(forKey: WaterSettings.enabledKey)
-        let pending = waterTrackingEnabled ? pendingWater() : []
-        let waterEntries: [WaterEntry] = waterDefaults.data(forKey: WaterSettings.entriesKey)
+        let waterEntries: [WaterEntry] = UserDefaults.standard.data(forKey: WaterSettings.entriesKey)
             .flatMap { try? JSONDecoder().decode([WaterEntry].self, from: $0) } ?? []
-        var waterCurrentMl = waterEntries
-            .filter { calendar.isDate($0.date, inSameDayAs: startOfDay) }
-            .reduce(0) { $0 + $1.milliliters }
-        if !pending.isEmpty {
-            // A tap can already be saved in the diary while its queue file still exists.
-            let recordedIDs = Set(waterEntries.map(\.id))
-            for request in pending where !recordedIDs.contains(request.id) {
-                guard calendar.isDate(request.date, inSameDayAs: startOfDay) else { continue }
-                waterCurrentMl += request.milliliters
-            }
-        }
-        let storedWaterGoal = waterDefaults.integer(forKey: WaterSettings.dailyGoalKey)
+        let todaysWater = waterEntries.filter { calendar.isDate($0.date, inSameDayAs: Date()) }
+        let waterCurrentMl = todaysWater.reduce(0) { $0 + $1.milliliters }
+        let storedWaterGoal = UserDefaults.standard.integer(forKey: WaterSettings.dailyGoalKey)
         let waterGoalMl = storedWaterGoal > 0 ? storedWaterGoal : WaterSettings.defaultDailyGoalMl
 
         let snapshot = WidgetSnapshot(
@@ -63,13 +47,16 @@ enum WidgetSnapshotWriter {
             homeNutrients: selectedHomeNutrients.map {
                 homeNutrientValue(for: $0, foods: today, profile: profile, optionalGoals: optionalGoals)
             },
-            waterTrackingEnabled: waterTrackingEnabled,
+            waterTrackingEnabled: UserDefaults.standard.bool(forKey: WaterSettings.enabledKey),
             waterCurrentMl: waterCurrentMl,
             waterGoalMl: waterGoalMl,
-            waterUnitRaw: waterDefaults.string(forKey: WaterSettings.unitKey) ?? WaterUnit.defaultUnit.rawValue,
+            waterUnitRaw: UserDefaults.standard.string(forKey: WaterSettings.unitKey) ?? WaterUnit.defaultUnit.rawValue,
             themeStartHex: theme.startHex,
             themeEndHex: theme.endHex,
-            energyUnitRaw: EnergyUnit.current.rawValue
+            energyUnitRaw: EnergyUnit.current.rawValue,
+            // The widgets add water taps still waiting in their queue to this total, and
+            // use these IDs to skip a tap that has already been saved here.
+            waterEntryIDs: todaysWater.map(\.id)
         )
 
         if WidgetSnapshot.read() != snapshot {

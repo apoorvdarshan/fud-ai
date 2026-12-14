@@ -36,42 +36,48 @@ struct WidgetWaterQuickAddTests {
         #expect(WaterStore(defaults: defaults).entries == expected)
     }
 
-    @Test func publishCountsOnlyTodaysUnrecordedTapsWhenTrackingIsEnabled() throws {
+    @Test func theWidgetsCountOnlyTheTapsOfTheDayTheyShow() throws {
+        defer { try? FileManager.default.removeItem(at: directory) }
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try #require(TimeZone(identifier: "Asia/Kolkata"))
+        let today = try #require(calendar.date(from: DateComponents(year: 2026, month: 12, day: 14, hour: 9)))
+        let lateToday = try #require(calendar.date(from: DateComponents(year: 2026, month: 12, day: 14, hour: 23, minute: 59)))
+        let yesterday = try #require(calendar.date(from: DateComponents(year: 2026, month: 12, day: 13, hour: 23, minute: 59)))
+
+        #expect(WidgetWaterQuickAdd.pendingMilliliters(on: today, calendar: calendar, directory: directory) == 0)
+
+        try WidgetWaterQuickAdd.enqueue(date: yesterday, directory: directory)
+        try WidgetWaterQuickAdd.enqueue(date: today, directory: directory)
+        try WidgetWaterQuickAdd.enqueue(date: lateToday, directory: directory)
+
+        #expect(WidgetWaterQuickAdd.pendingMilliliters(on: today, calendar: calendar, directory: directory) == 500)
+        #expect(WidgetWaterQuickAdd.pendingMilliliters(on: yesterday, calendar: calendar, directory: directory) == 250)
+    }
+
+    @Test func aTapTheAppHasSavedIsNotCountedTwice() throws {
         defer { try? FileManager.default.removeItem(at: directory) }
         let suiteName = "WidgetWaterQuickAddTests.\(UUID().uuidString)"
         let defaults = try #require(UserDefaults(suiteName: suiteName))
         defer { defaults.removePersistentDomain(forName: suiteName) }
-        let previousSnapshot = WidgetSnapshot.read()
-        defer {
-            if let previousSnapshot {
-                WidgetSnapshot.write(previousSnapshot)
-            } else {
-                WidgetSnapshot.clear()
-            }
-        }
 
         let now = Date()
-        let yesterday = try #require(Calendar.current.date(byAdding: .day, value: -1, to: now))
-        _ = try WidgetWaterQuickAdd.enqueue(date: yesterday, directory: directory)
-        let recorded = try WidgetWaterQuickAdd.enqueue(date: now, directory: directory)
-        let pending = try WidgetWaterQuickAdd.enqueue(date: now, directory: directory)
+        let first = try WidgetWaterQuickAdd.enqueue(date: now, directory: directory)
+        try WidgetWaterQuickAdd.enqueue(date: now, directory: directory)
         let store = WaterStore(defaults: defaults)
-        store.add(milliliters: 100, on: now)
-        store.add(id: recorded.id, milliliters: recorded.milliliters, on: now)
 
-        func publish() {
-            WidgetSnapshotWriter.publish(foods: [], profile: .default, waterDefaults: defaults) {
-                WidgetWaterQuickAdd.pending(directory: directory)
-            }
+        // The widgets show the app's saved total plus the queue. The app saves a tap just
+        // before it deletes the tap's file, and a snapshot published in between already has
+        // the tap in its total. The IDs it lists keep the widgets from adding it again.
+        store.add(id: first.id, milliliters: first.milliliters, on: first.date)
+        let saved = Set(store.entries(on: now).map(\.id))
+        let queued = WidgetWaterQuickAdd.pendingMilliliters(on: now, excluding: saved, directory: directory)
+        #expect(store.total(on: now) + queued == 500)
+
+        WidgetWaterQuickAdd.drain(directory: directory) { request in
+            store.add(id: request.id, milliliters: request.milliliters, on: request.date) != nil
         }
-        defaults.set(true, forKey: WaterSettings.enabledKey)
-        publish()
-        #expect(WidgetSnapshot.read()?.waterCurrentMl == 600)
-        #expect(WidgetWaterQuickAdd.pending(directory: directory).contains(pending))
-
-        defaults.set(false, forKey: WaterSettings.enabledKey)
-        publish()
-        #expect(WidgetSnapshot.read()?.waterCurrentMl == 350)
+        #expect(store.total(on: now) == 500)
+        #expect(WidgetWaterQuickAdd.pendingMilliliters(on: now, directory: directory) == 0)
     }
 
     @Test func failedAddStaysQueuedForRetry() throws {

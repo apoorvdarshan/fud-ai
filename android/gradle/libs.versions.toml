@@ -31,7 +31,7 @@ splashscreen = "1.2.0"
 browser = "1.10.0"
 litertLm = "0.20.1"
 whisperAndroid = "1.0.0"
-revenuecat = "11.7.0"
+revenuecat = "11.8.0"
 
 [libraries]
 coil-compose = { group = "io.coil-kt", name = "coil-compose", version.ref = "coil" }

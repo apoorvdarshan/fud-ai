@@ -242,6 +242,8 @@ import com.apoorvdarshan.calorietracker.ui.about.AboutFooter
 import com.apoorvdarshan.calorietracker.ui.about.AboutSettingsCategory
 import com.apoorvdarshan.calorietracker.ui.about.AboutSettingsRows
 import com.apoorvdarshan.calorietracker.ui.components.SplitDecimalWheelPicker
+import com.apoorvdarshan.calorietracker.ui.components.WEIGHT_WHEEL_LBS_PER_KG
+import com.apoorvdarshan.calorietracker.ui.components.weightWheelsKg
 import com.apoorvdarshan.calorietracker.ui.components.UnitToggle
 import com.apoorvdarshan.calorietracker.ui.navigation.BottomNavScrollPadding
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
@@ -3982,6 +3984,10 @@ private fun HeightSheet(current: Int, useMetric: Boolean, onUnitChange: (Boolean
     Spacer(Modifier.height(8.dp))
 }
 
+/** The whole-number rows of the weight sheet's wheels. Each has tenths .0 to .9 beside it. */
+private val WEIGHT_SHEET_KG_ROWS = 30..250
+private val WEIGHT_SHEET_LB_ROWS = 66..551
+
 @Composable
 private fun WeightSheet(titleText: String, current: Double, useMetric: Boolean, onUnitChange: (Boolean) -> Unit, onSave: (Double) -> Unit) {
     var kg by remember(current) { mutableStateOf(current) }
@@ -3991,12 +3997,20 @@ private fun WeightSheet(titleText: String, current: Double, useMetric: Boolean, 
     UnitToggle(stringResource(R.string.unit_kg), stringResource(R.string.unit_lbs), metric, { metric = it; onUnitChange(it) }, Modifier.fillMaxWidth())
     Spacer(Modifier.height(20.dp))
     if (metric) {
-        SplitDecimalWheelPicker(kg, { kg = it }, 30, 250, stringResource(R.string.unit_kg))
+        SplitDecimalWheelPicker(kg, { kg = it }, WEIGHT_SHEET_KG_ROWS.first, WEIGHT_SHEET_KG_ROWS.last, stringResource(R.string.unit_kg))
     } else {
-        SplitDecimalWheelPicker(kg * 2.20462, { lbs -> kg = lbs / 2.20462 }, 66, 551, stringResource(R.string.unit_lbs))
+        SplitDecimalWheelPicker(
+            kg * WEIGHT_WHEEL_LBS_PER_KG,
+            { lbs -> kg = lbs / WEIGHT_WHEEL_LBS_PER_KG },
+            WEIGHT_SHEET_LB_ROWS.first,
+            WEIGHT_SHEET_LB_ROWS.last,
+            stringResource(R.string.unit_lbs)
+        )
     }
     Spacer(Modifier.height(16.dp))
-    GradientSaveButton { onSave(kg) }
+    // The number on the wheels, not the weight they opened on: a target shown as 80.2 kg must
+    // not be checked and saved as the 80.16 kg behind it.
+    GradientSaveButton { onSave(weightWheelsKg(kg, metric, WEIGHT_SHEET_KG_ROWS, WEIGHT_SHEET_LB_ROWS)) }
     Spacer(Modifier.height(8.dp))
 }
 

@@ -118,7 +118,8 @@ import com.apoorvdarshan.calorietracker.ui.components.FudGlassTextButton
 import com.apoorvdarshan.calorietracker.ui.components.FudIconBubble
 import com.apoorvdarshan.calorietracker.ui.components.SplitDecimalWheelPicker
 import com.apoorvdarshan.calorietracker.ui.components.UnitToggle
-import com.apoorvdarshan.calorietracker.ui.components.splitDecimalShown
+import com.apoorvdarshan.calorietracker.ui.components.WEIGHT_WHEEL_LBS_PER_KG
+import com.apoorvdarshan.calorietracker.ui.components.weightWheelsKg
 import com.apoorvdarshan.calorietracker.ui.settings.NutritionPickerSheet
 import androidx.annotation.StringRes
 import com.apoorvdarshan.calorietracker.R
@@ -2405,16 +2406,16 @@ private fun AddWeightDialog(
             SplitDecimalWheelPicker(
                 value = pickerKg,
                 onValueChange = { pickerKg = it },
-                min = LOG_WEIGHT_MIN_KG,
-                max = LOG_WEIGHT_MAX_KG,
+                min = LOG_WEIGHT_KG_ROWS.first,
+                max = LOG_WEIGHT_KG_ROWS.last,
                 unit = stringResource(R.string.unit_kg)
             )
         } else {
             SplitDecimalWheelPicker(
-                value = pickerKg * LOG_WEIGHT_LBS_PER_KG,
-                onValueChange = { newLbs -> pickerKg = newLbs / LOG_WEIGHT_LBS_PER_KG },
-                min = LOG_WEIGHT_MIN_LBS,
-                max = LOG_WEIGHT_MAX_LBS,
+                value = pickerKg * WEIGHT_WHEEL_LBS_PER_KG,
+                onValueChange = { newLbs -> pickerKg = newLbs / WEIGHT_WHEEL_LBS_PER_KG },
+                min = LOG_WEIGHT_LB_ROWS.first,
+                max = LOG_WEIGHT_LB_ROWS.last,
                 unit = stringResource(R.string.unit_lbs)
             )
         }
@@ -2442,7 +2443,8 @@ private fun AddWeightDialog(
             Spacer(Modifier.width(8.dp))
             FudGlassPrimaryButton(
                 text = stringResource(R.string.action_save),
-                onClick = { onSubmit(logWeightShownKg(pickerKg, metric), day) },
+                // The number on the wheels, not the last weigh-in they opened on.
+                onClick = { onSubmit(weightWheelsKg(pickerKg, metric, LOG_WEIGHT_KG_ROWS, LOG_WEIGHT_LB_ROWS), day) },
                 modifier = Modifier.width(132.dp)
             )
         }
@@ -2459,21 +2461,9 @@ private fun AddWeightDialog(
     }
 }
 
-private const val LOG_WEIGHT_MIN_KG = 30
-private const val LOG_WEIGHT_MAX_KG = 250
-private const val LOG_WEIGHT_MIN_LBS = 60
-private const val LOG_WEIGHT_MAX_LBS = 500
-private const val LOG_WEIGHT_LBS_PER_KG = 2.20462
-
-/**
- * The weight Save stores, in kilograms: the number the Log Weight wheels show for [kg] in the
- * chosen unit. The wheels open on the last weigh-in, which a scale or Health Connect may have
- * recorded to more decimals than they show; saving that hidden value could log 80.14 for a
- * wheel reading 80.1.
- */
-internal fun logWeightShownKg(kg: Double, metric: Boolean): Double =
-    if (metric) splitDecimalShown(kg, LOG_WEIGHT_MIN_KG, LOG_WEIGHT_MAX_KG)
-    else splitDecimalShown(kg * LOG_WEIGHT_LBS_PER_KG, LOG_WEIGHT_MIN_LBS, LOG_WEIGHT_MAX_LBS) / LOG_WEIGHT_LBS_PER_KG
+/** The whole-number rows of the Log Weight wheels. Each has tenths .0 to .9 beside it. */
+private val LOG_WEIGHT_KG_ROWS = 30..250
+private val LOG_WEIGHT_LB_ROWS = 60..500
 
 private fun formatWeight(kg: Double, useMetric: Boolean): String =
     if (useMetric) String.format(Locale.US, "%.1f kg", kg)

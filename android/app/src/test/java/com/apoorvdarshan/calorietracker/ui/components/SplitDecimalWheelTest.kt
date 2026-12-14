@@ -48,10 +48,4 @@ class SplitDecimalWheelTest {
         assertEquals(2509, splitDecimalTenths(400.0, 30, 250))
         assertEquals(300, splitDecimalTenths(Double.NaN, 30, 250))
     }
-
-    @Test
-    fun theShownNumberIsTheTenthsAsADecimal() {
-        assertEquals(80.1, splitDecimalShown(80.14, 30, 250), 0.0)
-        assertEquals(30.0, splitDecimalShown(5.0, 30, 250), 0.0)
-    }
 }

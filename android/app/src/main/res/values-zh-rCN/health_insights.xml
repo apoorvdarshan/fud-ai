@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Progress health insights: health age and diet quality score (#817, #820). Rules in shared/health-insights/README.md. -->
+    <string name="health_insights_age_title">健康年龄</string>
+    <string name="health_insights_your_age">你的年龄：%1$d</string>
+    <string name="health_insights_younger">比实际年龄小</string>
+    <string name="health_insights_older">比实际年龄大</string>
+    <string name="health_insights_matches">与实际年龄相同</string>
+    <string name="health_insights_factor_weight">体重</string>
+    <string name="health_insights_factor_activity">活动</string>
+    <string name="health_insights_factor_diet">饮食质量</string>
+    <string name="health_insights_factor_water">饮水</string>
+    <string name="health_insights_reason_bmi">BMI %1$s</string>
+    <string name="health_insights_reason_body_fat">体脂 %1$d%%</string>
+    <string name="health_insights_reason_workouts">每周锻炼 %1$s 分钟</string>
+    <string name="health_insights_reason_steps">每天 %1$s 步</string>
+    <string name="health_insights_reason_activity_level">根据你的活动水平</string>
+    <string name="health_insights_reason_diet_score">饮食质量 %1$d</string>
+    <string name="health_insights_reason_diet_not_enough">记录的天数还不够</string>
+    <string name="health_insights_reason_water_percent">饮水目标的 %1$d%%</string>
+    <string name="health_insights_reason_water_off">饮水记录已关闭</string>
+    <string name="health_insights_reason_water_not_enough">饮水记录还不够</string>
+    <string name="health_insights_since_start">自开始以来：%1$s</string>
+    <string name="health_insights_since_start_caption">来自你的体重变化</string>
+    <string name="health_insights_age_footer">根据你的记录、基于人群研究得出的估算。这不是医学评估。</string>
+    <string name="health_insights_how_calculated">计算方式</string>
+    <string name="health_insights_age_sheet_intro">健康年龄从你的实际年龄出发，根据你记录的四项内容增减年数：体重、活动、饮食质量和饮水。它使用最近 28 天。四项合计最多使它降低 8 年或升高 12 年，且不会低于 18。</string>
+    <string name="health_insights_age_sheet_weight">体重：根据你的 BMI，即体重除以身高的平方。BMI 在 20 到 25 之间不增加年数，低于或高于这个范围会增加年数。当 BMI 为 25 或以上且你记录了体脂时，如果体脂给出的年数更少，就改用体脂，这样肌肉型身材不会被算作多余体重。</string>
+    <string name="health_insights_age_sheet_activity">活动：根据你在 Fud AI 中记录或从 Health Connect 导入的锻炼，或在 Health Connect 步数访问已开启时根据你的每日步数，取计算结果更有利的一项。两者都没有时，使用个人资料中的活动水平。记录的活动对你的不利程度永远不会超过活动水平 1 年，因为很少有人记录每一次活动。</string>
+    <string name="health_insights_age_sheet_diet">饮食质量：当至少 5 天有评分时，使用最近 28 天的饮食质量评分。评分 100 减去 3 年，50 不变，0 增加 3 年。</string>
+    <string name="health_insights_age_sheet_water">饮水：记录饮水的日子里的平均饮水量与每日饮水目标之比，在有 7 天饮水记录时使用。由于证据较弱，它对估算的影响在任一方向最多半年。</string>
+    <string name="health_insights_age_sheet_limits">这些幅度是对体重、活动、每日步数和饮食模式的大型人群研究的取整读数。它们描述的是人群，而不是你个人。这是根据你的记录得出的估算，不是医学评估。</string>
+    <string name="health_insights_diet_title">饮食质量</string>
+    <string name="health_insights_out_of_100">满分 100</string>
+    <string name="health_insights_grade_excellent">优秀</string>
+    <string name="health_insights_grade_good">良好</string>
+    <string name="health_insights_grade_fair">一般</string>
+    <string name="health_insights_grade_needs_work">有待改进</string>
+    <plurals name="health_insights_scored_days">
+        <item quantity="other">%1$d 个评分日</item>
+    </plurals>
+    <string name="health_insights_component_fiber">纤维</string>
+    <string name="health_insights_component_fat_quality">脂肪质量</string>
+    <string name="health_insights_component_micronutrients">维生素和矿物质</string>
+    <string name="health_insights_component_protein">蛋白质</string>
+    <string name="health_insights_component_omega3">Omega-3</string>
+    <string name="health_insights_component_added_sugar">添加糖</string>
+    <string name="health_insights_component_saturated_fat">饱和脂肪</string>
+    <string name="health_insights_component_sodium">钠</string>
+    <string name="health_insights_component_a11y">%1$s：%2$d（满分 100）</string>
+    <string name="health_insights_furthest">离建议最远：%1$s</string>
+    <string name="health_insights_diet_not_enough">至少记录 3 天带营养详情的饮食才能看到评分。</string>
+    <string name="health_insights_diet_footer">根据你记录的食物中的营养素与通用膳食指南的对比评分。低于 500 kcal 或没有营养素详情的日子不计入。</string>
+    <string name="health_insights_diet_sheet_intro">评分将你记录的食物中的营养素与通用膳食指南进行比较。它使用每 1,000 kcal 的含量和能量占比，因此只记录了一部分的日子不会因为缺少的食物而被扣分。</string>
+    <string name="health_insights_diet_sheet_parts">它包含八个部分：纤维（15 分）、脂肪质量即不饱和脂肪与饱和脂肪的比例（15）、相对于每日参考值的维生素和矿物质（20）、蛋白质（10）、Omega-3（5）、添加糖（15）、饱和脂肪（10）和钠（10）。只有当一天的大部分能量来自标注了该营养素的食物时，才会评估这一部分。</string>
+    <string name="health_insights_diet_sheet_days">当一天至少记录了 500 kcal 且至少一半的分数可以评估时，这一天会得到评分。一周或一个月的评分是其评分日的平均值，至少需要 3 个评分日。每个条形是该部分的平均值，离建议最远的部分就是失分最多的部分。</string>
+    <string name="health_insights_diet_sheet_labels">80 及以上为优秀，60 到 79 为良好，40 到 59 为一般，低于 40 为有待改进。</string>
+    <string name="health_insights_diet_sheet_limits">标准来自 Healthy Eating Index 评分标准、Dietary Guidelines for Americans 和 FDA 每日参考值。这不是 Healthy Eating Index 本身：后者统计食物类别的份数，而饮食日记不会记录这些。</string>
+    <string name="health_insights_settings_age">健康年龄</string>
+    <string name="health_insights_settings_age_desc">在进度中显示估算的健康年龄。</string>
+    <string name="health_insights_settings_diet">饮食质量评分</string>
+    <string name="health_insights_settings_diet_desc">在进度中显示饮食质量评分。</string>
+</resources>

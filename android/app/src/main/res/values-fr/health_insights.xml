@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Progress health insights: health age and diet quality score (#817, #820). Rules in shared/health-insights/README.md. -->
+    <string name="health_insights_age_title">Âge santé</string>
+    <string name="health_insights_your_age">Votre âge : %1$d</string>
+    <string name="health_insights_younger">Plus jeune que votre âge</string>
+    <string name="health_insights_older">Plus âgé que votre âge</string>
+    <string name="health_insights_matches">Égal à votre âge</string>
+    <string name="health_insights_factor_weight">Poids</string>
+    <string name="health_insights_factor_activity">Activité</string>
+    <string name="health_insights_factor_diet">Qualité de l’alimentation</string>
+    <string name="health_insights_factor_water">Eau</string>
+    <string name="health_insights_reason_bmi">IMC %1$s</string>
+    <string name="health_insights_reason_body_fat">Masse grasse %1$d %%</string>
+    <string name="health_insights_reason_workouts">%1$s min d’entraînement par semaine</string>
+    <string name="health_insights_reason_steps">%1$s pas par jour</string>
+    <string name="health_insights_reason_activity_level">D’après votre niveau d’activité</string>
+    <string name="health_insights_reason_diet_score">Qualité de l’alimentation %1$d</string>
+    <string name="health_insights_reason_diet_not_enough">Pas encore assez de jours enregistrés</string>
+    <string name="health_insights_reason_water_percent">%1$d %% de votre objectif d’eau</string>
+    <string name="health_insights_reason_water_off">Le suivi de l’eau est désactivé</string>
+    <string name="health_insights_reason_water_not_enough">Pas encore assez d’enregistrements d’eau</string>
+    <string name="health_insights_since_start">Depuis vos débuts : %1$s</string>
+    <string name="health_insights_since_start_caption">grâce à votre changement de poids</string>
+    <string name="health_insights_age_footer">Une estimation d’après ce que vous enregistrez, fondée sur des études de population. Ce n’est pas une évaluation médicale.</string>
+    <string name="health_insights_how_calculated">Mode de calcul</string>
+    <string name="health_insights_age_sheet_intro">Votre âge santé part de votre âge et ajoute ou retire des années pour quatre éléments que vous enregistrez : le poids, l’activité, la qualité de l’alimentation et l’eau. Il utilise les 28 derniers jours. Ensemble, les quatre peuvent le faire baisser de 8 ans au plus ou monter de 12 ans au plus, et il ne descend jamais sous 18.</string>
+    <string name="health_insights_age_sheet_weight">Poids : d’après votre IMC, votre poids divisé par votre taille au carré. Un IMC de 20 à 25 n’ajoute rien, et des années s’ajoutent en dessous ou au-dessus. Si votre IMC est de 25 ou plus et que vous avez enregistré votre masse grasse, celle-ci est utilisée à la place si elle donne moins d’années, pour qu’une silhouette musclée ne compte pas comme un poids en trop.</string>
+    <string name="health_insights_age_sheet_activity">Activité : d’après les entraînements que vous enregistrez dans Fud AI ou importez de Health Connect, ou d’après vos pas quotidiens si l’accès aux pas de Health Connect est déjà activé, selon ce qui compte le plus. Sans l’un ni l’autre, le niveau d’activité de votre profil est utilisé. L’activité enregistrée ne compte jamais plus de 1 an au-delà de ce que donne votre niveau d’activité, car peu de gens enregistrent chacun de leurs mouvements.</string>
+    <string name="health_insights_age_sheet_diet">Qualité de l’alimentation : votre score de qualité de l’alimentation sur les 28 derniers jours, dès qu’au moins 5 jours ont un score. Un score de 100 retire 3 ans, 50 ne change rien et 0 ajoute 3 ans.</string>
+    <string name="health_insights_age_sheet_water">Eau : votre consommation moyenne les jours où vous avez enregistré de l’eau, comparée à votre objectif d’eau quotidien, dès que 7 jours ont de l’eau. Elle déplace l’estimation d’une demi-année au plus dans un sens ou dans l’autre, car les preuves sont faibles.</string>
+    <string name="health_insights_age_sheet_limits">Les ordres de grandeur sont des lectures arrondies de grandes études de population sur le poids, l’activité, les pas quotidiens et les habitudes alimentaires. Elles décrivent des groupes de personnes, pas vous. C’est une estimation d’après ce que vous enregistrez, et ce n’est pas une évaluation médicale.</string>
+    <string name="health_insights_diet_title">Qualité de l’alimentation</string>
+    <string name="health_insights_out_of_100">sur 100</string>
+    <string name="health_insights_grade_excellent">Excellent</string>
+    <string name="health_insights_grade_good">Bon</string>
+    <string name="health_insights_grade_fair">Moyen</string>
+    <string name="health_insights_grade_needs_work">À améliorer</string>
+    <plurals name="health_insights_scored_days">
+        <item quantity="one">%1$d jour noté</item>
+        <item quantity="other">%1$d jours notés</item>
+    </plurals>
+    <string name="health_insights_component_fiber">Fibres</string>
+    <string name="health_insights_component_fat_quality">Qualité des lipides</string>
+    <string name="health_insights_component_micronutrients">Vitamines et minéraux</string>
+    <string name="health_insights_component_protein">Protéines</string>
+    <string name="health_insights_component_omega3">Oméga-3</string>
+    <string name="health_insights_component_added_sugar">Sucres ajoutés</string>
+    <string name="health_insights_component_saturated_fat">Lipides saturés</string>
+    <string name="health_insights_component_sodium">Sodium</string>
+    <string name="health_insights_component_a11y">%1$s : %2$d sur 100</string>
+    <string name="health_insights_furthest">Le plus éloigné de sa recommandation : %1$s</string>
+    <string name="health_insights_diet_not_enough">Enregistrez au moins 3 jours avec le détail nutritionnel pour voir un score.</string>
+    <string name="health_insights_diet_footer">Noté d’après les nutriments des aliments enregistrés, comparés aux recommandations alimentaires générales. Les jours sous 500 kcal ou sans détail nutritionnel sont exclus.</string>
+    <string name="health_insights_diet_sheet_intro">Le score compare les nutriments des aliments que vous enregistrez aux recommandations alimentaires générales. Il utilise des quantités pour 1 000 kcal et des parts d’énergie, pour qu’une journée enregistrée en partie ne soit pas pénalisée pour les aliments manquants.</string>
+    <string name="health_insights_diet_sheet_parts">Il comporte huit parties : les fibres (15 points), la qualité des lipides, c’est-à-dire le rapport entre lipides insaturés et saturés (15), les vitamines et minéraux par rapport à leurs valeurs quotidiennes (20), les protéines (10), les oméga-3 (5), les sucres ajoutés (15), les lipides saturés (10) et le sodium (10). Une partie n’est évaluée que si la plus grande part de l’énergie du jour vient d’aliments qui indiquent ce nutriment.</string>
+    <string name="health_insights_diet_sheet_days">Un jour reçoit un score s’il compte au moins 500 kcal enregistrées et si au moins la moitié des points peut être évaluée. Le score d’une semaine ou d’un mois est la moyenne de ses jours notés et en demande au moins 3. Chaque barre est la moyenne de cette partie, et la partie la plus éloignée de sa recommandation est celle qui perd le plus de points.</string>
+    <string name="health_insights_diet_sheet_labels">À partir de 80 : Excellent, de 60 à 79 : Bon, de 40 à 59 : Moyen, sous 40 : À améliorer.</string>
+    <string name="health_insights_diet_sheet_limits">Les références viennent des critères de notation du Healthy Eating Index, des Dietary Guidelines for Americans et des valeurs quotidiennes de la FDA. Ce n’est pas le Healthy Eating Index lui-même : celui-ci compte des portions de groupes d’aliments, qu’un journal alimentaire n’enregistre pas.</string>
+    <string name="health_insights_settings_age">Âge santé</string>
+    <string name="health_insights_settings_age_desc">Affiche un âge santé estimé dans Progrès.</string>
+    <string name="health_insights_settings_diet">Score de qualité de l’alimentation</string>
+    <string name="health_insights_settings_diet_desc">Affiche un score de qualité de l’alimentation dans Progrès.</string>
+</resources>

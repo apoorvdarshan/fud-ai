@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Progress health insights: health age and diet quality score (#817, #820). Rules in shared/health-insights/README.md. -->
+    <string name="health_insights_age_title">Wiek zdrowotny</string>
+    <string name="health_insights_your_age">Twój wiek: %1$d</string>
+    <string name="health_insights_younger">Mniej niż twój wiek</string>
+    <string name="health_insights_older">Więcej niż twój wiek</string>
+    <string name="health_insights_matches">Tyle samo, co twój wiek</string>
+    <string name="health_insights_factor_weight">Waga</string>
+    <string name="health_insights_factor_activity">Aktywność</string>
+    <string name="health_insights_factor_diet">Jakość diety</string>
+    <string name="health_insights_factor_water">Woda</string>
+    <string name="health_insights_reason_bmi">BMI %1$s</string>
+    <string name="health_insights_reason_body_fat">Tkanka tłuszczowa %1$d%%</string>
+    <string name="health_insights_reason_workouts">%1$s min treningów tygodniowo</string>
+    <string name="health_insights_reason_steps">%1$s kroków dziennie</string>
+    <string name="health_insights_reason_activity_level">Na podstawie poziomu aktywności</string>
+    <string name="health_insights_reason_diet_score">Jakość diety %1$d</string>
+    <string name="health_insights_reason_diet_not_enough">Za mało zapisanych dni</string>
+    <string name="health_insights_reason_water_percent">%1$d%% celu wody</string>
+    <string name="health_insights_reason_water_off">Śledzenie wody jest wyłączone</string>
+    <string name="health_insights_reason_water_not_enough">Za mało zapisów wody</string>
+    <string name="health_insights_since_start">Od początku: %1$s</string>
+    <string name="health_insights_since_start_caption">dzięki zmianie wagi</string>
+    <string name="health_insights_age_footer">Szacunek na podstawie twoich zapisów, oparty na badaniach populacyjnych. To nie jest ocena medyczna.</string>
+    <string name="health_insights_how_calculated">Jak to jest liczone</string>
+    <string name="health_insights_age_sheet_intro">Wiek zdrowotny zaczyna się od twojego wieku i dodaje lub odejmuje lata za cztery rzeczy, które zapisujesz: wagę, aktywność, jakość diety i wodę. Uwzględnia ostatnie 28 dni. Razem te cztery czynniki mogą go przesunąć najwyżej o 8 lat w dół lub 12 lat w górę i nigdy nie spada poniżej 18.</string>
+    <string name="health_insights_age_sheet_weight">Waga: na podstawie BMI, czyli wagi podzielonej przez kwadrat wzrostu. BMI od 20 do 25 nic nie dodaje, a poniżej i powyżej tego zakresu dochodzą lata. Gdy BMI wynosi 25 lub więcej i zapisujesz tkankę tłuszczową, liczy się ona zamiast BMI, jeśli daje mniej lat, aby umięśniona sylwetka nie liczyła się jako nadwaga.</string>
+    <string name="health_insights_age_sheet_activity">Aktywność: na podstawie treningów zapisanych w Fud AI lub zaimportowanych z Health Connect albo dziennych kroków, gdy dostęp do kroków w Health Connect jest już włączony, zależnie od tego, co liczy się bardziej. Bez nich używany jest poziom aktywności z profilu. Zapisana aktywność nigdy nie liczy się o więcej niż 1 rok gorzej niż poziom aktywności, bo mało kto zapisuje każdy ruch.</string>
+    <string name="health_insights_age_sheet_diet">Jakość diety: twój wynik jakości diety z ostatnich 28 dni, gdy co najmniej 5 dni ma wynik. Wynik 100 odejmuje 3 lata, 50 niczego nie zmienia, a 0 dodaje 3 lata.</string>
+    <string name="health_insights_age_sheet_water">Woda: średnia ilość wody w dni z zapisami wody w porównaniu z dziennym celem, gdy woda jest zapisana w co najmniej 7 dniach. Przesuwa szacunek najwyżej o pół roku w każdą stronę, bo dowody są słabe.</string>
+    <string name="health_insights_age_sheet_limits">Wielkości to zaokrąglone wartości z dużych badań populacyjnych dotyczących wagi, aktywności, dziennych kroków i sposobu odżywiania. Opisują grupy ludzi, a nie ciebie. To szacunek na podstawie twoich zapisów, a nie ocena medyczna.</string>
+    <string name="health_insights_diet_title">Jakość diety</string>
+    <string name="health_insights_out_of_100">na 100</string>
+    <string name="health_insights_grade_excellent">Świetnie</string>
+    <string name="health_insights_grade_good">Dobrze</string>
+    <string name="health_insights_grade_fair">Przeciętnie</string>
+    <string name="health_insights_grade_needs_work">Do poprawy</string>
+    <plurals name="health_insights_scored_days">
+        <item quantity="one">%1$d dzień z wynikiem</item>
+        <item quantity="few">%1$d dni z wynikiem</item>
+        <item quantity="many">%1$d dni z wynikiem</item>
+        <item quantity="other">%1$d dnia z wynikiem</item>
+    </plurals>
+    <string name="health_insights_component_fiber">Błonnik</string>
+    <string name="health_insights_component_fat_quality">Jakość tłuszczów</string>
+    <string name="health_insights_component_micronutrients">Witaminy i minerały</string>
+    <string name="health_insights_component_protein">Białko</string>
+    <string name="health_insights_component_omega3">Omega-3</string>
+    <string name="health_insights_component_added_sugar">Cukier dodany</string>
+    <string name="health_insights_component_saturated_fat">Tłuszcze nasycone</string>
+    <string name="health_insights_component_sodium">Sód</string>
+    <string name="health_insights_component_a11y">%1$s: %2$d na 100</string>
+    <string name="health_insights_furthest">Najdalej od zalecenia: %1$s</string>
+    <string name="health_insights_diet_not_enough">Zapisz co najmniej 3 dni ze szczegółami odżywczymi, aby zobaczyć wynik.</string>
+    <string name="health_insights_diet_footer">Ocena na podstawie składników zapisanego jedzenia w porównaniu z ogólnymi zaleceniami żywieniowymi. Dni poniżej 500 kcal lub bez szczegółów składników są pomijane.</string>
+    <string name="health_insights_diet_sheet_intro">Wynik porównuje składniki zapisanego jedzenia z ogólnymi zaleceniami żywieniowymi. Używa ilości na 1000 kcal i udziałów w energii, więc dzień zapisany tylko częściowo nie traci punktów za brakujące jedzenie.</string>
+    <string name="health_insights_diet_sheet_parts">Ma osiem części: błonnik (15 punktów), jakość tłuszczów, czyli stosunek tłuszczów nienasyconych do nasyconych (15), witaminy i minerały względem dziennych wartości (20), białko (10), omega-3 (5), cukier dodany (15), tłuszcze nasycone (10) i sód (10). Część jest oceniana tylko wtedy, gdy większość energii z danego dnia pochodzi z jedzenia, które podaje ten składnik.</string>
+    <string name="health_insights_diet_sheet_days">Dzień dostaje wynik, gdy ma co najmniej 500 kcal zapisanych i można ocenić co najmniej połowę punktów. Wynik tygodnia lub miesiąca to średnia dni z wynikiem i wymaga co najmniej 3 takich dni. Każdy pasek to średnia danej części, a najdalej od zalecenia jest ta część, która traci najwięcej punktów.</string>
+    <string name="health_insights_diet_sheet_labels">Od 80 to Świetnie, od 60 do 79 Dobrze, od 40 do 59 Przeciętnie, a poniżej 40 Do poprawy.</string>
+    <string name="health_insights_diet_sheet_limits">Punkty odniesienia pochodzą ze standardów punktacji Healthy Eating Index, z Dietary Guidelines for Americans i z dziennych wartości FDA. To nie jest sam Healthy Eating Index: on liczy porcje grup produktów, których dziennik jedzenia nie zapisuje.</string>
+    <string name="health_insights_settings_age">Wiek zdrowotny</string>
+    <string name="health_insights_settings_age_desc">Pokazuje szacowany wiek zdrowotny w zakładce Postęp.</string>
+    <string name="health_insights_settings_diet">Wynik jakości diety</string>
+    <string name="health_insights_settings_diet_desc">Pokazuje wynik jakości diety w zakładce Postęp.</string>
+</resources>

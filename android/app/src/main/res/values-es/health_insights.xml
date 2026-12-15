@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Progress health insights: health age and diet quality score (#817, #820). Rules in shared/health-insights/README.md. -->
+    <string name="health_insights_age_title">Edad de salud</string>
+    <string name="health_insights_your_age">Tu edad: %1$d</string>
+    <string name="health_insights_younger">Menor que tu edad</string>
+    <string name="health_insights_older">Mayor que tu edad</string>
+    <string name="health_insights_matches">Igual a tu edad</string>
+    <string name="health_insights_factor_weight">Peso</string>
+    <string name="health_insights_factor_activity">Actividad</string>
+    <string name="health_insights_factor_diet">Calidad de la dieta</string>
+    <string name="health_insights_factor_water">Agua</string>
+    <string name="health_insights_reason_bmi">IMC %1$s</string>
+    <string name="health_insights_reason_body_fat">Grasa corporal %1$d%%</string>
+    <string name="health_insights_reason_workouts">%1$s min de entrenamiento a la semana</string>
+    <string name="health_insights_reason_steps">%1$s pasos al día</string>
+    <string name="health_insights_reason_activity_level">Según tu nivel de actividad</string>
+    <string name="health_insights_reason_diet_score">Calidad de la dieta %1$d</string>
+    <string name="health_insights_reason_diet_not_enough">Aún no hay suficientes días registrados</string>
+    <string name="health_insights_reason_water_percent">%1$d%% de tu objetivo de agua</string>
+    <string name="health_insights_reason_water_off">El seguimiento de agua está desactivado</string>
+    <string name="health_insights_reason_water_not_enough">Aún no hay suficientes registros de agua</string>
+    <string name="health_insights_since_start">Desde que empezaste: %1$s</string>
+    <string name="health_insights_since_start_caption">por tu cambio de peso</string>
+    <string name="health_insights_age_footer">Una estimación a partir de lo que registras, basada en estudios de población. No es una evaluación médica.</string>
+    <string name="health_insights_how_calculated">Cómo se calcula</string>
+    <string name="health_insights_age_sheet_intro">Tu edad de salud parte de tu edad y suma o resta años por cuatro cosas que registras: peso, actividad, calidad de la dieta y agua. Usa los últimos 28 días. Juntas, las cuatro pueden moverla como mucho 8 años hacia abajo o 12 hacia arriba, y nunca baja de 18.</string>
+    <string name="health_insights_age_sheet_weight">Peso: a partir de tu IMC, tu peso dividido entre tu altura al cuadrado. Un IMC de 20 a 25 no suma nada, y se suman años por debajo o por encima de ese rango. Si tu IMC es de 25 o más y has registrado tu grasa corporal, se usa la grasa corporal si da menos años, para que una complexión musculosa no cuente como peso extra.</string>
+    <string name="health_insights_age_sheet_activity">Actividad: a partir de los entrenamientos que registras en Fud AI o importas de Health Connect, o de tus pasos diarios cuando el acceso a pasos de Health Connect ya está activado, lo que cuente más. Sin ninguno de los dos, se usa el nivel de actividad de tu perfil. La actividad registrada nunca cuenta más de 1 año en contra de lo que da tu nivel de actividad, porque poca gente registra todo su movimiento.</string>
+    <string name="health_insights_age_sheet_diet">Calidad de la dieta: tu puntuación de calidad de la dieta de los últimos 28 días, cuando al menos 5 días tienen puntuación. Una puntuación de 100 resta 3 años, 50 no cambia nada y 0 suma 3 años.</string>
+    <string name="health_insights_age_sheet_water">Agua: tu consumo medio en los días en que registraste agua, comparado con tu objetivo diario de agua, cuando 7 días tienen agua. Mueve la estimación como mucho medio año en cada sentido, porque la evidencia es débil.</string>
+    <string name="health_insights_age_sheet_limits">Las magnitudes son lecturas redondeadas de grandes estudios de población sobre peso, actividad, pasos diarios y patrones de alimentación. Describen grupos de personas, no a ti. Es una estimación a partir de lo que registras y no es una evaluación médica.</string>
+    <string name="health_insights_diet_title">Calidad de la dieta</string>
+    <string name="health_insights_out_of_100">de 100</string>
+    <string name="health_insights_grade_excellent">Excelente</string>
+    <string name="health_insights_grade_good">Buena</string>
+    <string name="health_insights_grade_fair">Regular</string>
+    <string name="health_insights_grade_needs_work">Mejorable</string>
+    <plurals name="health_insights_scored_days">
+        <item quantity="one">%1$d día puntuado</item>
+        <item quantity="other">%1$d días puntuados</item>
+    </plurals>
+    <string name="health_insights_component_fiber">Fibra</string>
+    <string name="health_insights_component_fat_quality">Calidad de las grasas</string>
+    <string name="health_insights_component_micronutrients">Vitaminas y minerales</string>
+    <string name="health_insights_component_protein">Proteína</string>
+    <string name="health_insights_component_omega3">Omega-3</string>
+    <string name="health_insights_component_added_sugar">Azúcar añadido</string>
+    <string name="health_insights_component_saturated_fat">Grasa saturada</string>
+    <string name="health_insights_component_sodium">Sodio</string>
+    <string name="health_insights_component_a11y">%1$s: %2$d de 100</string>
+    <string name="health_insights_furthest">Más lejos de su pauta: %1$s</string>
+    <string name="health_insights_diet_not_enough">Registra al menos 3 días con detalle nutricional para ver una puntuación.</string>
+    <string name="health_insights_diet_footer">Puntuada a partir de los nutrientes de los alimentos que registras frente a pautas alimentarias generales. Se omiten los días con menos de 500 kcal o sin detalle de nutrientes.</string>
+    <string name="health_insights_diet_sheet_intro">La puntuación compara los nutrientes de los alimentos que registras con pautas alimentarias generales. Usa cantidades por cada 1.000 kcal y proporciones de energía, así que un día registrado solo en parte no se penaliza por la comida que falta.</string>
+    <string name="health_insights_diet_sheet_parts">Tiene ocho partes: fibra (15 puntos), calidad de las grasas, es decir, la proporción de grasa insaturada frente a saturada (15), vitaminas y minerales frente a sus valores diarios (20), proteína (10), omega-3 (5), azúcar añadido (15), grasa saturada (10) y sodio (10). Una parte solo se valora cuando la mayor parte de la energía del día procede de alimentos que indican ese nutriente.</string>
+    <string name="health_insights_diet_sheet_days">Un día recibe puntuación cuando tiene al menos 500 kcal registradas y se puede valorar al menos la mitad de los puntos. La puntuación de una semana o un mes es la media de sus días puntuados y necesita al menos 3. Cada barra es la media de esa parte, y la parte más lejos de su pauta es la que más puntos pierde.</string>
+    <string name="health_insights_diet_sheet_labels">Desde 80 es Excelente, de 60 a 79 Buena, de 40 a 59 Regular y por debajo de 40 Mejorable.</string>
+    <string name="health_insights_diet_sheet_limits">Los estándares proceden de los criterios de puntuación del Healthy Eating Index, las Dietary Guidelines for Americans y los valores diarios de la FDA. No es el Healthy Eating Index en sí: este cuenta raciones de grupos de alimentos, que un diario de comidas no registra.</string>
+    <string name="health_insights_settings_age">Edad de salud</string>
+    <string name="health_insights_settings_age_desc">Muestra una edad de salud estimada en Progreso.</string>
+    <string name="health_insights_settings_diet">Puntuación de calidad de la dieta</string>
+    <string name="health_insights_settings_diet_desc">Muestra una puntuación de calidad de la dieta en Progreso.</string>
+</resources>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Progress health insights: health age and diet quality score (#817, #820). Rules in shared/health-insights/README.md. -->
+    <string name="health_insights_age_title">Вік здоров’я</string>
+    <string name="health_insights_your_age">Ваш вік: %1$d</string>
+    <string name="health_insights_younger">Молодше за ваш вік</string>
+    <string name="health_insights_older">Старше за ваш вік</string>
+    <string name="health_insights_matches">Збігається з вашим віком</string>
+    <string name="health_insights_factor_weight">Вага</string>
+    <string name="health_insights_factor_activity">Активність</string>
+    <string name="health_insights_factor_diet">Якість харчування</string>
+    <string name="health_insights_factor_water">Вода</string>
+    <string name="health_insights_reason_bmi">ІМТ %1$s</string>
+    <string name="health_insights_reason_body_fat">Відсоток жиру %1$d%%</string>
+    <string name="health_insights_reason_workouts">%1$s хв тренувань на тиждень</string>
+    <string name="health_insights_reason_steps">%1$s кроків на день</string>
+    <string name="health_insights_reason_activity_level">За вашим рівнем активності</string>
+    <string name="health_insights_reason_diet_score">Якість харчування %1$d</string>
+    <string name="health_insights_reason_diet_not_enough">Поки замало днів із записами</string>
+    <string name="health_insights_reason_water_percent">%1$d%% від цілі води</string>
+    <string name="health_insights_reason_water_off">Відстеження води вимкнено</string>
+    <string name="health_insights_reason_water_not_enough">Поки замало записів води</string>
+    <string name="health_insights_since_start">Від початку: %1$s</string>
+    <string name="health_insights_since_start_caption">завдяки зміні ваги</string>
+    <string name="health_insights_age_footer">Оцінка за вашими записами на основі популяційних досліджень. Це не медичний висновок.</string>
+    <string name="health_insights_how_calculated">Як це розраховується</string>
+    <string name="health_insights_age_sheet_intro">Вік здоров’я починається з вашого віку й додає або віднімає роки за чотири речі, які ви записуєте: вагу, активність, якість харчування та воду. Враховуються останні 28 днів. Разом ці чотири чинники зсувають його щонайбільше на 8 років униз або на 12 років угору, і він ніколи не буває меншим за 18.</string>
+    <string name="health_insights_age_sheet_weight">Вага: за ІМТ, тобто вагою, поділеною на квадрат зросту. ІМТ від 20 до 25 нічого не додає, нижче й вище цього діапазону роки додаються. Якщо ІМТ 25 або більше і ви записували відсоток жиру, замість ІМТ береться відсоток жиру, коли він дає менше років, щоб м’язиста статура не рахувалася зайвою вагою.</string>
+    <string name="health_insights_age_sheet_activity">Активність: за тренуваннями, які ви записуєте у Fud AI або імпортуєте з Health Connect, чи за кроками за день, якщо доступ до кроків у Health Connect уже ввімкнено, залежно від того, що дає більше. Без них береться рівень активності з профілю. Записана активність ніколи не рахується гірше за рівень активності більш ніж на 1 рік, бо мало хто записує кожен рух.</string>
+    <string name="health_insights_age_sheet_diet">Якість харчування: ваша оцінка якості харчування за останні 28 днів, коли оцінку мають щонайменше 5 днів. Оцінка 100 віднімає 3 роки, 50 нічого не змінює, 0 додає 3 роки.</string>
+    <string name="health_insights_age_sheet_water">Вода: середня кількість води в дні із записами води порівняно з денною ціллю, коли воду записано щонайменше за 7 днів. Вона зсуває оцінку щонайбільше на пів року в будь-який бік, бо даних про це мало.</string>
+    <string name="health_insights_age_sheet_limits">Величини — це округлені дані великих популяційних досліджень ваги, активності, кроків за день і характеру харчування. Вони описують групи людей, а не вас. Це оцінка за вашими записами, а не медичний висновок.</string>
+    <string name="health_insights_diet_title">Якість харчування</string>
+    <string name="health_insights_out_of_100">зі 100</string>
+    <string name="health_insights_grade_excellent">Чудово</string>
+    <string name="health_insights_grade_good">Добре</string>
+    <string name="health_insights_grade_fair">Посередньо</string>
+    <string name="health_insights_grade_needs_work">Є над чим попрацювати</string>
+    <plurals name="health_insights_scored_days">
+        <item quantity="one">%1$d день з оцінкою</item>
+        <item quantity="few">%1$d дні з оцінкою</item>
+        <item quantity="many">%1$d днів з оцінкою</item>
+        <item quantity="other">%1$d дня з оцінкою</item>
+    </plurals>
+    <string name="health_insights_component_fiber">Клітковина</string>
+    <string name="health_insights_component_fat_quality">Якість жирів</string>
+    <string name="health_insights_component_micronutrients">Вітаміни та мінерали</string>
+    <string name="health_insights_component_protein">Білок</string>
+    <string name="health_insights_component_omega3">Омега-3</string>
+    <string name="health_insights_component_added_sugar">Доданий цукор</string>
+    <string name="health_insights_component_saturated_fat">Насичені жири</string>
+    <string name="health_insights_component_sodium">Натрій</string>
+    <string name="health_insights_component_a11y">%1$s: %2$d зі 100</string>
+    <string name="health_insights_furthest">Найдалі від рекомендації: %1$s</string>
+    <string name="health_insights_diet_not_enough">Запишіть щонайменше 3 дні з даними про нутрієнти, щоб побачити оцінку.</string>
+    <string name="health_insights_diet_footer">Оцінка за нутрієнтами записаної їжі порівняно із загальними рекомендаціями щодо харчування. Дні з менш ніж 500 ккал або без даних про нутрієнти не враховуються.</string>
+    <string name="health_insights_diet_sheet_intro">Оцінка порівнює нутрієнти в записаній їжі із загальними рекомендаціями щодо харчування. Вона використовує кількість на 1000 ккал і частки енергії, тож день, записаний лише частково, не втрачає бали через їжу, якої бракує.</string>
+    <string name="health_insights_diet_sheet_parts">Вона має вісім частин: клітковина (15 балів), якість жирів, тобто співвідношення ненасичених і насичених жирів (15), вітаміни та мінерали відносно добової норми (20), білок (10), омега-3 (5), доданий цукор (15), насичені жири (10) і натрій (10). Частина враховується, лише коли більша частина енергії за день припадає на їжу, у якій зазначено цей нутрієнт.</string>
+    <string name="health_insights_diet_sheet_days">День отримує оцінку, якщо в ньому записано щонайменше 500 ккал і можна оцінити хоча б половину балів. Оцінка за тиждень чи місяць — середнє за днями з оцінкою, і таких днів потрібно щонайменше 3. Кожна смуга — середнє цієї частини, а найдалі від рекомендації та частина, яка втрачає найбільше балів.</string>
+    <string name="health_insights_diet_sheet_labels">Від 80 — Чудово, від 60 до 79 — Добре, від 40 до 59 — Посередньо, нижче 40 — Є над чим попрацювати.</string>
+    <string name="health_insights_diet_sheet_limits">Орієнтири взято зі стандартів оцінювання Healthy Eating Index, Dietary Guidelines for Americans і добових норм FDA. Це не сам Healthy Eating Index: він рахує порції груп продуктів, а щоденник харчування їх не записує.</string>
+    <string name="health_insights_settings_age">Вік здоров’я</string>
+    <string name="health_insights_settings_age_desc">Показує орієнтовний вік здоров’я в розділі «Прогрес».</string>
+    <string name="health_insights_settings_diet">Оцінка якості харчування</string>
+    <string name="health_insights_settings_diet_desc">Показує оцінку якості харчування в розділі «Прогрес».</string>
+</resources>

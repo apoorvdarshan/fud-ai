@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Progress health insights: health age and diet quality score (#817, #820). Rules in shared/health-insights/README.md. -->
+    <string name="health_insights_age_title">健康年齢</string>
+    <string name="health_insights_your_age">あなたの年齢：%1$d</string>
+    <string name="health_insights_younger">実年齢より若い</string>
+    <string name="health_insights_older">実年齢より上</string>
+    <string name="health_insights_matches">実年齢と同じ</string>
+    <string name="health_insights_factor_weight">体重</string>
+    <string name="health_insights_factor_activity">運動</string>
+    <string name="health_insights_factor_diet">食事の質</string>
+    <string name="health_insights_factor_water">水分</string>
+    <string name="health_insights_reason_bmi">BMI %1$s</string>
+    <string name="health_insights_reason_body_fat">体脂肪 %1$d%%</string>
+    <string name="health_insights_reason_workouts">週 %1$s 分のワークアウト</string>
+    <string name="health_insights_reason_steps">1日 %1$s 歩</string>
+    <string name="health_insights_reason_activity_level">活動レベルから</string>
+    <string name="health_insights_reason_diet_score">食事の質 %1$d</string>
+    <string name="health_insights_reason_diet_not_enough">記録した日がまだ足りません</string>
+    <string name="health_insights_reason_water_percent">水分目標の %1$d%%</string>
+    <string name="health_insights_reason_water_off">水分記録はオフです</string>
+    <string name="health_insights_reason_water_not_enough">水分の記録がまだ足りません</string>
+    <string name="health_insights_since_start">記録開始から：%1$s</string>
+    <string name="health_insights_since_start_caption">体重の変化による分</string>
+    <string name="health_insights_age_footer">記録内容から集団研究に基づいて出した推定値です。医学的な評価ではありません。</string>
+    <string name="health_insights_how_calculated">計算方法</string>
+    <string name="health_insights_age_sheet_intro">健康年齢は実年齢から始まり、記録している4つの項目（体重、運動、食事の質、水分）に応じて年数を足したり引いたりします。直近28日間を使います。4つを合わせても下げ幅は最大8年、上げ幅は最大12年で、18未満にはなりません。</string>
+    <string name="health_insights_age_sheet_weight">体重：BMI（体重を身長の2乗で割った値）から計算します。BMI 20〜25では何も足さず、その範囲より下や上では年数が足されます。BMIが25以上で体脂肪を記録している場合は、年数が少なくなるなら体脂肪を代わりに使うため、筋肉質な体格が余分な体重として数えられません。</string>
+    <string name="health_insights_age_sheet_activity">運動：Fud AIで記録したワークアウトやHealth Connectから取り込んだワークアウト、またはHealth Connectの歩数へのアクセスがすでにオンなら1日の歩数のうち、より多く数えられるほうを使います。どちらもない場合はプロフィールの活動レベルを使います。すべての動きを記録する人は少ないため、記録した運動が活動レベルより1年を超えて不利に数えられることはありません。</string>
+    <string name="health_insights_age_sheet_diet">食事の質：5日以上にスコアがあるとき、直近28日間の食事の質スコアを使います。スコア100で3年引き、50では変わらず、0で3年足します。</string>
+    <string name="health_insights_age_sheet_water">水分：水分を記録した日の平均摂取量を1日の水分目標と比べたもので、7日以上の記録があるときに使います。根拠が弱いため、推定値への影響はどちらの方向にも最大半年です。</string>
+    <string name="health_insights_age_sheet_limits">各数値は、体重、運動、1日の歩数、食事パターンに関する大規模な集団研究を丸めて読み取ったものです。あなた個人ではなく、人々の集団を表しています。これは記録内容からの推定値であり、医学的な評価ではありません。</string>
+    <string name="health_insights_diet_title">食事の質</string>
+    <string name="health_insights_out_of_100">／100</string>
+    <string name="health_insights_grade_excellent">とても良い</string>
+    <string name="health_insights_grade_good">良い</string>
+    <string name="health_insights_grade_fair">ふつう</string>
+    <string name="health_insights_grade_needs_work">改善の余地あり</string>
+    <plurals name="health_insights_scored_days">
+        <item quantity="other">スコアのある日 %1$d日</item>
+    </plurals>
+    <string name="health_insights_component_fiber">食物繊維</string>
+    <string name="health_insights_component_fat_quality">脂質の質</string>
+    <string name="health_insights_component_micronutrients">ビタミンとミネラル</string>
+    <string name="health_insights_component_protein">タンパク質</string>
+    <string name="health_insights_component_omega3">オメガ3</string>
+    <string name="health_insights_component_added_sugar">添加糖</string>
+    <string name="health_insights_component_saturated_fat">飽和脂肪酸</string>
+    <string name="health_insights_component_sodium">ナトリウム</string>
+    <string name="health_insights_component_a11y">%1$s：100中%2$d</string>
+    <string name="health_insights_furthest">指針から最も遠い項目：%1$s</string>
+    <string name="health_insights_diet_not_enough">スコアを見るには、栄養の詳細がある日を3日以上記録してください。</string>
+    <string name="health_insights_diet_footer">記録した食品の栄養素を一般的な食事指針と比べてスコア化しています。500 kcal未満の日や栄養素の詳細がない日は除外されます。</string>
+    <string name="health_insights_diet_sheet_intro">スコアは、記録した食品の栄養素を一般的な食事指針と比べます。1,000 kcalあたりの量とエネルギー比を使うため、一部だけ記録した日でも記録していない食品のせいで減点されません。</string>
+    <string name="health_insights_diet_sheet_parts">8つの項目があります：食物繊維（15点）、脂質の質つまり不飽和脂肪と飽和脂肪の比（15）、1日の基準値に対するビタミンとミネラル（20）、タンパク質（10）、オメガ3（5）、添加糖（15）、飽和脂肪酸（10）、ナトリウム（10）。その日のエネルギーの大部分がその栄養素を表示した食品から来ている場合だけ、その項目を評価します。</string>
+    <string name="health_insights_diet_sheet_days">500 kcal以上の記録があり、配点の半分以上を評価できる日にスコアが付きます。週や月のスコアはスコアのある日の平均で、3日以上必要です。各バーはその項目の平均で、指針から最も遠い項目は最も多く点を失っている項目です。</string>
+    <string name="health_insights_diet_sheet_labels">80以上は「とても良い」、60〜79は「良い」、40〜59は「ふつう」、40未満は「改善の余地あり」です。</string>
+    <string name="health_insights_diet_sheet_limits">基準はHealthy Eating Indexの採点基準、Dietary Guidelines for Americans、FDAの1日の基準値に基づいています。これはHealthy Eating Indexそのものではありません。HEIは食品グループの量を数えますが、食事記録にはそれが残らないためです。</string>
+    <string name="health_insights_settings_age">健康年齢</string>
+    <string name="health_insights_settings_age_desc">進捗に推定の健康年齢を表示します。</string>
+    <string name="health_insights_settings_diet">食事の質スコア</string>
+    <string name="health_insights_settings_diet_desc">進捗に食事の質スコアを表示します。</string>
+</resources>

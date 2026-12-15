@@ -182,9 +182,9 @@ struct IngredientAddMenuButton: View {
             }
         }
         .sheet(item: $savedMode) { mode in
-            RecentsView(mode: mode, logDate: Date()) { entry in
+            RecentsView(mode: mode, logDate: Date(), onReview: { entry in
                 onIngredient(entry.asMealIngredient())
-            }
+            }, showsRepeatingFoods: false)
         }
     }
 

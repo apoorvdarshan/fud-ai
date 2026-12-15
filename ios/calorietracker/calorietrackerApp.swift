@@ -31,6 +31,7 @@ struct calorietrackerApp: App {
     @State private var showYearlyPlans = false
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var foodStore = FoodStore()
+    @State private var repeatingFoodStore = RepeatingFoodStore()
     @State private var weightStore = WeightStore()
     @State private var bodyFatStore = BodyFatStore()
     @State private var bodyMeasurementStore = BodyMeasurementStore()
@@ -142,6 +143,7 @@ struct calorietrackerApp: App {
             .environment(weeklyChallengeStore)
             .environment(cloudBackupService)
             .environment(bluetoothScaleManager)
+            .environment(repeatingFoodStore)
     }
 
     var body: some Scene {
@@ -258,6 +260,7 @@ struct calorietrackerApp: App {
             }
             .onReceive(NotificationCenter.default.publisher(for: .cloudBackupDidRestore)) { _ in
                 foodStore.reloadFromDefaults()
+                repeatingFoodStore.reloadFromDefaults()
                 weightStore.reloadFromDefaults()
                 bodyFatStore.reloadFromDefaults()
                 bodyMeasurementStore.reloadFromDefaults()
@@ -287,6 +290,8 @@ struct calorietrackerApp: App {
                 if hasCompletedOnboarding {
                     wireUpFoodStoreCallback()
                     absorbPendingWidgetWater()
+                    // Foods that repeat (#805) are added while the app is in front.
+                    repeatingFoodStore.logDueFoods(into: foodStore)
                 }
                 refreshWidgetSnapshot()
             }
@@ -317,6 +322,8 @@ struct calorietrackerApp: App {
                     // only fires on the false→true transition, never on cold launch).
                     wireUpFoodStoreCallback()
                     absorbPendingWidgetWater()
+                    // After the callbacks above, so these entries reach Health and widgets.
+                    repeatingFoodStore.logDueFoods(into: foodStore)
                     refreshAdaptiveGoalsIfNeeded()
                 }
                 // Refresh on scene-active so widgets roll over at midnight even

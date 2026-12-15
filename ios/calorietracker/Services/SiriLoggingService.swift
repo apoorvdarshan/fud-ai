@@ -246,7 +246,8 @@ enum SiriLoggingService {
         )
     }
 
-    private static func publishAfterFoodChange(foodStore: FoodStore) {
+    /// Also run by DiaryShortcutService after a shortcut edits or deletes an entry.
+    static func publishAfterFoodChange(foodStore: FoodStore) {
         guard let profile = UserProfile.load() else { return }
         WidgetSnapshotWriter.publish(foods: foodStore.entries, profile: profile)
         rescheduleNotificationsIfNeeded(foodStore: foodStore, weightStore: WeightStore(observesExternalChanges: false))

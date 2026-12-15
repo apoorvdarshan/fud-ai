@@ -3136,6 +3136,11 @@ private struct SiriPhrasesSettingsView: View {
                 "Record weight in Fud AI",
             ]
         ),
+        SiriPhraseGroup(
+            title: DiaryShortcutPhrases.logWaterTitle,
+            icon: DiaryShortcutPhrases.logWaterIcon,
+            phrases: DiaryShortcutPhrases.logWater
+        ),
     ]
 
     var body: some View {

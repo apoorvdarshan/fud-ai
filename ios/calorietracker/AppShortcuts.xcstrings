@@ -567,6 +567,182 @@
         }
       }
     },
+    "Log water in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "سجّل الماء في ${applicationName}",
+              "أضف ماءً في ${applicationName}"
+            ]
+          }
+        },
+        "az" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} tətbiqində su qeyd et",
+              "${applicationName} tətbiqində su əlavə et"
+            ]
+          }
+        },
+        "cs" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Zapsat vodu ve ${applicationName}",
+              "Přidat vodu ve ${applicationName}"
+            ]
+          }
+        },
+        "de" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Wasser in ${applicationName} eintragen",
+              "Wasser in ${applicationName} hinzufügen"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Log water in ${applicationName}",
+              "Add water in ${applicationName}"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Registrar agua en ${applicationName}",
+              "Añadir agua en ${applicationName}"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Enregistrer de l’eau dans ${applicationName}",
+              "Ajouter de l’eau dans ${applicationName}"
+            ]
+          }
+        },
+        "hi" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} में पानी लॉग करो",
+              "${applicationName} में पानी जोड़ो"
+            ]
+          }
+        },
+        "it" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Registra acqua in ${applicationName}",
+              "Aggiungi acqua in ${applicationName}"
+            ]
+          }
+        },
+        "ja" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}で水分を記録",
+              "${applicationName}で水分を追加"
+            ]
+          }
+        },
+        "ko" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}에서 물 기록",
+              "${applicationName}에서 물 추가"
+            ]
+          }
+        },
+        "nl" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Log water in ${applicationName}",
+              "Voeg water toe in ${applicationName}"
+            ]
+          }
+        },
+        "pl" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Zapisz wodę w ${applicationName}",
+              "Dodaj wodę w ${applicationName}"
+            ]
+          }
+        },
+        "pt-BR" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Registrar água no ${applicationName}",
+              "Adicionar água no ${applicationName}"
+            ]
+          }
+        },
+        "ro" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Înregistrează apă în ${applicationName}",
+              "Adaugă apă în ${applicationName}"
+            ]
+          }
+        },
+        "ru" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Записать воду в ${applicationName}",
+              "Добавить воду в ${applicationName}"
+            ]
+          }
+        },
+        "tr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} içinde su kaydet",
+              "${applicationName} içinde su ekle"
+            ]
+          }
+        },
+        "uk" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Записати воду в ${applicationName}",
+              "Додати воду в ${applicationName}"
+            ]
+          }
+        },
+        "zh-Hans" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "在${applicationName}中记录饮水",
+              "在${applicationName}中添加饮水"
+            ]
+          }
+        }
+      }
+    },
     "Quick action one in ${applicationName}" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {

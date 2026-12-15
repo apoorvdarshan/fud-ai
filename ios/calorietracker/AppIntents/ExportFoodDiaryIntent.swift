@@ -5,7 +5,10 @@ import UniformTypeIdentifiers
 struct ExportFoodDiaryIntent: AppIntent {
     static let title: LocalizedStringResource = "Export Food Diary"
     static let description = IntentDescription(
-        "Create a JSON file of your food and water logs for the selected dates. Fud AI does not upload the file.",
+        LocalizedStringResource(
+            "Create a JSON or CSV file of your food and water logs for the selected dates. Fud AI does not upload the file.",
+            table: "DiaryShortcuts"
+        ),
         categoryName: "Nutrition"
     )
     static let authenticationPolicy: IntentAuthenticationPolicy = .requiresLocalDeviceAuthentication
@@ -16,8 +19,12 @@ struct ExportFoodDiaryIntent: AppIntent {
     @Parameter(title: "To")
     var endDate: Date
 
+    /// JSON unless a shortcut picks CSV, so shortcuts saved before this parameter keep their output.
+    @Parameter(title: LocalizedStringResource("Format", table: "DiaryShortcuts"), default: .json)
+    var format: DiaryExportFormatOption
+
     static var parameterSummary: some ParameterSummary {
-        Summary("Export food diary from \(\.$startDate) to \(\.$endDate)")
+        Summary("Export food diary from \(\.$startDate) to \(\.$endDate) as \(\.$format)", table: "DiaryShortcuts")
     }
 
     @MainActor
@@ -27,13 +34,19 @@ struct ExportFoodDiaryIntent: AppIntent {
         if food.isPersistenceBlocked || water.isPersistenceBlocked {
             throw ExportDiaryError.unreadableData
         }
+        // The same call the in-app export makes, so the CSV is the file the app writes.
+        let exportFormat = format.exportFormat
         guard let export = DiaryExporter.build(
-            from: startDate, to: endDate, format: .json, foodStore: food,
+            from: startDate, to: endDate, format: exportFormat, foodStore: food,
             profile: UserProfile.load() ?? .default, waterEntries: water.entries
         ) else {
             throw ExportDiaryError.noData
         }
-        return .result(value: IntentFile(data: export.data, filename: export.filename, type: .json))
+        return .result(value: IntentFile(
+            data: export.data,
+            filename: export.filename,
+            type: DiaryShortcutLogic.contentType(for: exportFormat)
+        ))
     }
 
     private enum ExportDiaryError: LocalizedError {

@@ -67,7 +67,10 @@ struct calorietrackerApp: App {
         let waterStore = WaterStore()
         _healthKitManager = State(initialValue: healthKitManager)
         _waterStore = State(initialValue: waterStore)
-        _waterHealthSync = State(initialValue: WaterHealthSync(writer: healthKitManager, entries: { waterStore.entries }))
+        let waterHealthSync = WaterHealthSync(writer: healthKitManager, entries: { waterStore.entries })
+        _waterHealthSync = State(initialValue: waterHealthSync)
+        // The Log Water shortcut logs into this store, so the screens never hold an older copy.
+        DiaryShortcutService.attach(waterStore: waterStore, waterHealthSync: waterHealthSync)
         // Tip-jar IAPs are tracked through RevenueCat (public SDK key, safe to ship).
         if !SimulatorTestEnvironment.isRunningTests {
             Purchases.logLevel = .warn

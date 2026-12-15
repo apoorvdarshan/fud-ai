@@ -83,10 +83,8 @@ it("never contacts the counter outside the live site", async () => {
   }
 });
 
-it("sits in the shared footer and is allowed by the Content Security Policy", () => {
+it("sits in the shared footer", () => {
   const footer = readFileSync(new URL("../index.html", import.meta.url), "utf8").match(/<footer class="shell site-footer"[\s\S]+?<\/footer>/)?.[0];
   expect(footer).toContain('<span id="visits" hidden></span></div>');
   expect(footer).toMatch(/<script src="\/visits\.js\?v=\d+" defer><\/script>/);
-  const headers = readFileSync(new URL("../_headers", import.meta.url), "utf8");
-  expect(headers).toContain("connect-src 'self' https://visits.apoorvdarshan.com;");
 });

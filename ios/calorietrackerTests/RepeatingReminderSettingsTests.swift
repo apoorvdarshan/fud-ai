@@ -53,4 +53,52 @@ struct RepeatingReminderSettingsTests {
         defaults.set(false, forKey: WaterSettings.reminderEnabledKey)
         #expect(Settings(defaults: defaults).water.enabled == false)
     }
+
+    // MARK: - Repeating water reminder (#815)
+
+    @Test func untouchedWaterReminderStaysOnceADay() {
+        let settings = Settings(defaults: makeDefaults())
+        #expect(settings.waterSchedule == WaterReminderSchedule())
+        #expect(settings.waterSchedule.repeats == false)
+        // The refresh re-adds the same single reminder earlier versions added.
+        #expect(settings.waterSchedule.reminders(onceADayHour: settings.water.hour, minute: settings.water.minute)
+                == [.init(identifier: "water.reminder", hour: 14, minute: 0)])
+    }
+
+    @Test func savedRepeatingWaterScheduleIsKept() {
+        let defaults = makeDefaults()
+        defaults.set(true, forKey: WaterSettings.enabledKey)
+        defaults.set(true, forKey: WaterSettings.reminderEnabledKey)
+        defaults.set(3, forKey: WaterReminderSchedule.intervalHoursKey)
+        defaults.set(510, forKey: WaterReminderSchedule.startMinuteKey)
+        defaults.set(1_200, forKey: WaterReminderSchedule.endMinuteKey)
+
+        let settings = Settings(defaults: defaults)
+        #expect(settings.water.enabled)
+        #expect(settings.waterSchedule == WaterReminderSchedule(intervalHours: 3, startMinute: 510, endMinute: 1_200))
+        // 08:30, 11:30, 14:30 and 17:30 come back in the current language after a refresh.
+        #expect(settings.waterSchedule.slots == [510, 690, 870, 1_050])
+    }
+
+    @Test func repeatingWaterScheduleStillNeedsWaterTrackingAndItsSwitch() {
+        let defaults = makeDefaults()
+        defaults.set(1, forKey: WaterReminderSchedule.intervalHoursKey)
+        #expect(Settings(defaults: defaults).water.enabled == false)
+
+        defaults.set(true, forKey: WaterSettings.reminderEnabledKey)
+        #expect(Settings(defaults: defaults).water.enabled == false)
+
+        defaults.set(true, forKey: WaterSettings.enabledKey)
+        let settings = Settings(defaults: defaults)
+        #expect(settings.water.enabled)
+        #expect(settings.waterSchedule.slots.count == 13)
+    }
+
+    @Test func unreadableWaterScheduleFallsBackToOnceADay() {
+        let defaults = makeDefaults()
+        defaults.set(7, forKey: WaterReminderSchedule.intervalHoursKey)
+        defaults.set(-20, forKey: WaterReminderSchedule.startMinuteKey)
+        defaults.set(5_000, forKey: WaterReminderSchedule.endMinuteKey)
+        #expect(Settings(defaults: defaults).waterSchedule == WaterReminderSchedule())
+    }
 }

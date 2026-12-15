@@ -1,0 +1,17 @@
+<resources>
+    <string name="water_reminders_repeat">Повтор</string>
+    <string name="water_reminders_once_a_day">Раз в день</string>
+    <string name="water_reminders_every_hour">Каждый час</string>
+    <string name="water_reminders_every_2_hours">Каждые 2 часа</string>
+    <string name="water_reminders_every_3_hours">Каждые 3 часа</string>
+    <string name="water_reminders_every_4_hours">Каждые 4 часа</string>
+    <string name="water_reminders_from">С</string>
+    <string name="water_reminders_until">До</string>
+    <plurals name="water_reminders_summary">
+        <item quantity="one">%1$d напоминание в день, с %2$s до %3$s</item>
+        <item quantity="few">%1$d напоминания в день, с %2$s до %3$s</item>
+        <item quantity="many">%1$d напоминаний в день, с %2$s до %3$s</item>
+        <item quantity="other">%1$d напоминания в день, с %2$s до %3$s</item>
+    </plurals>
+    <string name="water_reminders_summary_single">Одно напоминание в день, в %1$s</string>
+</resources>

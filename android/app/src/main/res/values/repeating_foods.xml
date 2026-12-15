@@ -1,0 +1,32 @@
+<resources>
+    <!-- Foods that log themselves on a schedule (#805). Shares its words with the iOS app's RepeatingFoods.xcstrings. -->
+    <!-- Title of the list of repeating foods, opened from Saved Meals. -->
+    <string name="repeating_title">Repeating</string>
+    <!-- In a logged food's actions: opens the schedule editor. -->
+    <string name="repeating_action_repeat">Repeat…</string>
+    <string name="repeating_editor_title">Repeat Food</string>
+    <string name="repeating_days">Days</string>
+    <string name="repeating_every_day">Every day</string>
+    <string name="repeating_chosen_days">Chosen Days</string>
+    <string name="repeating_pick_days">Choose at least one day.</string>
+    <!-- Joins short weekday names: Mon, Wed, Fri. -->
+    <string name="repeating_day_separator">", "</string>
+    <!-- A schedule. %1$s is Every day or weekdays such as Mon, Wed, Fri; %2$s is a time such as 8:00 AM. -->
+    <string name="repeating_schedule_format">%1$s at %2$s</string>
+    <!-- %1$s is a short date such as Tue, Dec 16. -->
+    <string name="repeating_skips_format">Skips %1$s</string>
+    <string name="repeating_skip_next">Skip Next</string>
+    <string name="repeating_undo">Undo</string>
+    <string name="repeating_edit">Edit Schedule</string>
+    <string name="repeating_stop">Stop Repeating</string>
+    <string name="repeating_paused">Paused</string>
+    <!-- Accessibility label of the switch that pauses a repeating food. %1$s is the food\'s name. -->
+    <string name="repeating_switch_label">Repeat %1$s</string>
+    <!-- Accessibility label of a repeating food\'s menu. %1$s is the food\'s name. -->
+    <string name="repeating_more_actions">More actions for %1$s</string>
+    <string name="repeating_empty">Foods you have every day, like a vitamin or your morning coffee, can log themselves. Open a logged food and choose Repeat.</string>
+    <!-- Small caption on an entry a repeating food logged. -->
+    <string name="repeating_caption">Repeats</string>
+    <!-- Shown after a repeating food is saved. -->
+    <string name="repeating_saved">This food will log itself on schedule.</string>
+</resources>

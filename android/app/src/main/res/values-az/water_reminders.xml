@@ -1,0 +1,15 @@
+<resources>
+    <string name="water_reminders_repeat">Təkrar</string>
+    <string name="water_reminders_once_a_day">Gündə bir dəfə</string>
+    <string name="water_reminders_every_hour">Hər saat</string>
+    <string name="water_reminders_every_2_hours">Hər 2 saatdan bir</string>
+    <string name="water_reminders_every_3_hours">Hər 3 saatdan bir</string>
+    <string name="water_reminders_every_4_hours">Hər 4 saatdan bir</string>
+    <string name="water_reminders_from">Başlanğıc</string>
+    <string name="water_reminders_until">Son</string>
+    <plurals name="water_reminders_summary">
+        <item quantity="one">Gündə %1$d xatırlatma, %2$s ilə %3$s arası</item>
+        <item quantity="other">Gündə %1$d xatırlatma, %2$s ilə %3$s arası</item>
+    </plurals>
+    <string name="water_reminders_summary_single">Gündə bir xatırlatma, saat %1$s</string>
+</resources>

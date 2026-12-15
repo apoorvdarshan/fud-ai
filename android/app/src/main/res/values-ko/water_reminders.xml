@@ -1,0 +1,14 @@
+<resources>
+    <string name="water_reminders_repeat">반복</string>
+    <string name="water_reminders_once_a_day">하루에 한 번</string>
+    <string name="water_reminders_every_hour">1시간마다</string>
+    <string name="water_reminders_every_2_hours">2시간마다</string>
+    <string name="water_reminders_every_3_hours">3시간마다</string>
+    <string name="water_reminders_every_4_hours">4시간마다</string>
+    <string name="water_reminders_from">시작 시간</string>
+    <string name="water_reminders_until">종료 시간</string>
+    <plurals name="water_reminders_summary">
+        <item quantity="other">하루 %1$d회 알림, %2$s~%3$s</item>
+    </plurals>
+    <string name="water_reminders_summary_single">하루 1회 알림, %1$s</string>
+</resources>

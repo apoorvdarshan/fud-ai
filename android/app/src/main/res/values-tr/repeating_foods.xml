@@ -1,0 +1,23 @@
+<resources>
+    <!-- Foods that log themselves on a schedule (#805). See values/repeating_foods.xml for context. -->
+    <string name="repeating_title">Tekrarlanan</string>
+    <string name="repeating_action_repeat">Tekrarla…</string>
+    <string name="repeating_editor_title">Yiyeceği Tekrarla</string>
+    <string name="repeating_days">Günler</string>
+    <string name="repeating_every_day">Her gün</string>
+    <string name="repeating_chosen_days">Seçilen Günler</string>
+    <string name="repeating_pick_days">En az bir gün seçin.</string>
+    <string name="repeating_day_separator">", "</string>
+    <string name="repeating_schedule_format">%1$s, saat %2$s</string>
+    <string name="repeating_skips_format">%1$s atlanacak</string>
+    <string name="repeating_skip_next">Sonrakini Atla</string>
+    <string name="repeating_undo">Geri al</string>
+    <string name="repeating_edit">Programı Düzenle</string>
+    <string name="repeating_stop">Tekrarlamayı Durdur</string>
+    <string name="repeating_paused">Duraklatıldı</string>
+    <string name="repeating_switch_label">%1$s tekrarlansın</string>
+    <string name="repeating_more_actions">%1$s için diğer işlemler</string>
+    <string name="repeating_empty">Her gün aldığınız şeyler, örneğin bir vitamin ya da sabah kahveniz, kendiliğinden kaydedilebilir. Kaydedilmiş bir yiyeceği açın ve Tekrarla\'yı seçin.</string>
+    <string name="repeating_caption">Tekrarlanır</string>
+    <string name="repeating_saved">Bu yiyecek programa göre kendiliğinden kaydedilecek.</string>
+</resources>

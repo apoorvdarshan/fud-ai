@@ -47,6 +47,7 @@ import com.apoorvdarshan.calorietracker.models.WeightEntry
 import com.apoorvdarshan.calorietracker.models.WidgetSnapshot
 import com.apoorvdarshan.calorietracker.models.WaterEntry
 import com.apoorvdarshan.calorietracker.models.WaterQuickAddPresets
+import com.apoorvdarshan.calorietracker.models.WaterReminderSchedule
 import com.apoorvdarshan.calorietracker.backup.CloudBackupPolicy
 import com.apoorvdarshan.calorietracker.backup.CloudBackupValue
 import com.apoorvdarshan.calorietracker.models.WaterUnit
@@ -465,6 +466,10 @@ class PreferencesStore(
 
     val waterReminderHour: Flow<Int> = ds.data.map { it[Keys.WATER_REMINDER_HOUR] ?: 14 }
     val waterReminderMinute: Flow<Int> = ds.data.map { it[Keys.WATER_REMINDER_MINUTE] ?: 0 }
+
+    // Once a day, or every 1 to 4 hours between two times (#815).
+    val waterReminderSchedule: Flow<WaterReminderSchedule> = ds.data.map(WaterReminderPreferences::read)
+    suspend fun setWaterReminderSchedule(v: WaterReminderSchedule) { ds.edit { WaterReminderPreferences.write(it, v) } }
 
     val waterEntries: Flow<List<WaterEntry>> = jsonListFlow(Keys.WATER_ENTRIES, WaterEntry.serializer())
 
@@ -1612,6 +1617,30 @@ class PreferencesStore(
      */
     suspend fun updateFoodEntries(transform: (List<FoodEntry>) -> List<FoodEntry>): List<FoodEntry> =
         updateJsonList(Keys.FOOD_ENTRIES, FoodEntry.serializer(), transform)
+
+    /**
+     * Appends what [plan] returns to the food log, inside the transaction [plan] ran in,
+     * so a repeating food's last-logged day is saved together with the entries it
+     * produced (#805). Nothing automatic may replace a diary that cannot be read, and no
+     * food is logged during an active fast, read in this same transaction so a fast that
+     * starts meanwhile still counts. [plan] is not run then, and an empty result leaves
+     * the stored diary untouched.
+     */
+    internal suspend fun appendFoodEntriesWith(plan: ScheduledEntriesPlan): List<FoodEntry> {
+        var added = emptyList<FoodEntry>()
+        ds.edit { prefs ->
+            val fasts = decodeList(prefs[Keys.FASTING_SESSIONS], FastingSession.serializer(), Keys.FASTING_SESSIONS.name)
+            if (fasts.itemsOrEmpty.any { it.isActive }) return@edit
+            val decoded = decodeList(prefs[Keys.FOOD_ENTRIES], FoodEntry.serializer(), Keys.FOOD_ENTRIES.name)
+            if (decoded is PersistedListDecode.Corrupt) return@edit
+            added = plan(prefs, decoded.itemsOrEmpty)
+            if (added.isEmpty()) return@edit
+            preserveIfUnreadable(prefs, Keys.FOOD_ENTRIES, decoded)
+            prefs[Keys.FOOD_ENTRIES] =
+                json.encodeToString(ListSerializer(FoodEntry.serializer()), decoded.itemsOrEmpty + added)
+        }
+        return added
+    }
 
     // Locally deleted ids that a Health recovery must skip; their Health copies may
     // remain when the deletion was local-only or a recovery was still in flight.

@@ -1,0 +1,23 @@
+<resources>
+    <!-- Foods that log themselves on a schedule (#805). See values/repeating_foods.xml for context. -->
+    <string name="repeating_title">Opakovaná</string>
+    <string name="repeating_action_repeat">Opakovat…</string>
+    <string name="repeating_editor_title">Opakovat jídlo</string>
+    <string name="repeating_days">Dny</string>
+    <string name="repeating_every_day">Každý den</string>
+    <string name="repeating_chosen_days">Vybrané dny</string>
+    <string name="repeating_pick_days">Vyberte alespoň jeden den.</string>
+    <string name="repeating_day_separator">", "</string>
+    <string name="repeating_schedule_format">%1$s v %2$s</string>
+    <string name="repeating_skips_format">Vynechá %1$s</string>
+    <string name="repeating_skip_next">Vynechat příště</string>
+    <string name="repeating_undo">Zpět</string>
+    <string name="repeating_edit">Upravit plán</string>
+    <string name="repeating_stop">Přestat opakovat</string>
+    <string name="repeating_paused">Pozastaveno</string>
+    <string name="repeating_switch_label">Opakovat %1$s</string>
+    <string name="repeating_more_actions">Další akce pro %1$s</string>
+    <string name="repeating_empty">Jídla, která máte každý den, třeba vitamín nebo ranní kávu, se mohou zapisovat sama. Otevřete zapsané jídlo a zvolte Opakovat.</string>
+    <string name="repeating_caption">Opakuje se</string>
+    <string name="repeating_saved">Toto jídlo se bude zapisovat samo podle plánu.</string>
+</resources>

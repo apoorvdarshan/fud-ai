@@ -60,7 +60,13 @@ data class FoodEntry(
     val healthConnectRecordId: String? = null,
     val productMetadata: FoodProductMetadata? = null,
     /** Possible allergens inferred by AI, not manufacturer declarations. */
-    val aiAllergens: List<String> = emptyList()
+    val aiAllergens: List<String> = emptyList(),
+    /**
+     * Id of the [RepeatingFood] that logged this entry on its schedule (#805), null for
+     * every other entry. A new key rather than a new [FoodSource] value: older builds
+     * skip a key they do not know, but drop an entry whose source they cannot read.
+     */
+    val repeatingFoodId: String? = null
 ) {
     /** Unique key for favorite deduplication (name + calorie combo). */
     val favoriteKey: String get() = "${name.lowercase()}|$calories"

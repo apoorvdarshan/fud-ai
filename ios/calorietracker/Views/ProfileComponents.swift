@@ -1227,19 +1227,12 @@ struct NotificationSettingsSections: View {
             .listRowBackground(AppColors.appCard)
 
             if waterTrackingEnabled {
-                Section("Water") {
-                    NotificationTimeRow(
-                        label: "Water Reminder",
-                        icon: "drop.fill",
-                        isEnabled: $waterReminderEnabled,
-                        hour: $waterReminderHour,
-                        minute: $waterReminderMinute
-                    )
-                    .onChange(of: waterReminderEnabled) { _, _ in applyWaterReminder() }
-                    .onChange(of: waterReminderHour) { _, _ in applyWaterReminder() }
-                    .onChange(of: waterReminderMinute) { _, _ in applyWaterReminder() }
-                }
-                .listRowBackground(AppColors.appCard)
+                WaterReminderSettingsSection(
+                    isEnabled: $waterReminderEnabled,
+                    hour: $waterReminderHour,
+                    minute: $waterReminderMinute,
+                    reschedule: applyWaterReminder
+                )
             }
 
             if fastingTrackingEnabled {
@@ -1339,7 +1332,8 @@ struct NotificationSettingsSections: View {
         notificationManager.scheduleWaterReminder(
             enabled: notificationsEnabled && waterTrackingEnabled && waterReminderEnabled,
             hour: waterReminderHour,
-            minute: waterReminderMinute
+            minute: waterReminderMinute,
+            schedule: WaterReminderSchedule(defaults: .standard)
         )
     }
 

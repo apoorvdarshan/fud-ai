@@ -783,24 +783,64 @@ class HealthKitManager {
 
     // MARK: - Write Nutrition
 
+    /// HealthKit can finish two rapid saves and deletes out of the order they were asked
+    /// for. Every change to one food entry's samples therefore waits for the change to that
+    /// entry asked for before it, whoever asked: the diary on screen, a Shortcuts action,
+    /// Siri or a retry. The queues belong to no one manager, because those callers each make
+    /// their own. Different entries don't wait for each other.
+    private static var nutritionOperationTails: [UUID: (number: Int, task: Task<Void, Never>)] = [:]
+    private static var nutritionOperationCount = 0
+
+    /// Runs `operation` once the changes to `entryID`'s samples asked for before it are
+    /// done. Call it in the same turn of the main actor as the diary change it follows, so
+    /// the changes reach Apple Health in the order the diary took them.
+    @discardableResult
+    static func enqueueNutritionOperation(for entryID: UUID, _ operation: @escaping () async -> Void) -> Task<Void, Never> {
+        nutritionOperationCount += 1
+        let number = nutritionOperationCount
+        let previous = nutritionOperationTails[entryID]?.task
+        let task = Task {
+            _ = await previous?.value
+            await operation()
+            // Still the entry's last one: nothing waits behind it, so the entry is forgotten.
+            if nutritionOperationTails[entryID]?.number == number { nutritionOperationTails[entryID] = nil }
+        }
+        nutritionOperationTails[entryID] = (number, task)
+        return task
+    }
+
     /// Writes all available nutrition values for a food entry to HealthKit.
     /// Each sample is tagged with the entry's UUID so it can be deleted later.
-    func writeNutrition(for entry: FoodEntry) {
-        guard UserDefaults.standard.bool(forKey: "healthKitEnabled") else { return }
+    /// The task returned ends once the write has had its turn.
+    @discardableResult
+    func writeNutrition(for entry: FoodEntry) -> Task<Void, Never> {
+        Self.enqueueNutritionOperation(for: entry.id) { [self] in _ = await saveNutritionSamples(for: entry) }
+    }
 
+    /// The write itself, for a caller in its turn of the entry's queue. True once Apple
+    /// Health took the samples, and when sync is off or there is nothing to write.
+    @discardableResult
+    private func saveNutritionSamples(for entry: FoodEntry) async -> Bool {
+        guard UserDefaults.standard.bool(forKey: "healthKitEnabled") else { return true }
+        let samples = nutritionSamples(for: entry)
+        guard !samples.isEmpty else { return true }
+        return await withCheckedContinuation { continuation in
+            healthStore.save(samples) { success, _ in continuation.resume(returning: success) }
+        }
+    }
+
+    /// The samples `writeNutrition` saves: one per value Fud AI may share.
+    private func nutritionSamples(for entry: FoodEntry) -> [HKQuantitySample] {
         var metadata = HealthFoodServingMetadata(entry: entry).dictionary
         metadata.merge([
             "fudai_entry_id": entry.id.uuidString,
             HKMetadataKeyFoodType: entry.name,
         ]) { _, new in new }
 
-        let samples = nutritionQuantities(for: entry).compactMap { quantity -> HKQuantitySample? in
+        return nutritionQuantities(for: entry).compactMap { quantity -> HKQuantitySample? in
             guard isSharingAuthorized(quantity.identifier) else { return nil }
             return makeSample(quantity.identifier, value: quantity.value, unit: quantity.unit, date: entry.timestamp, metadata: metadata)
         }
-
-        guard !samples.isEmpty else { return }
-        healthStore.save(samples) { _, _ in }
     }
 
     /// Deletes all nutrition samples written for this entry. Bypasses `healthKitEnabled` so
@@ -808,7 +848,7 @@ class HealthKitManager {
     /// at the time of the write but has since been turned off — otherwise old samples would
     /// stick around in Health forever.
     func deleteNutrition(entryID: UUID) {
-        Task { await deleteNutritionSamples(entryID: entryID) }
+        Self.enqueueNutritionOperation(for: entryID) { [self] in _ = await deleteNutritionSamples(entryID: entryID) }
     }
 
     /// Deletes the existing samples for an entry, awaits completion, then writes the new samples.
@@ -816,12 +856,26 @@ class HealthKitManager {
     /// The delete portion always runs (even if sync is currently off) to clean up samples the user
     /// exported earlier; the write portion respects the flag so we don't push fresh data while off.
     func updateNutrition(for entry: FoodEntry) {
-        Task {
-            await deleteNutritionSamples(entryID: entry.id)
-            if UserDefaults.standard.bool(forKey: "healthKitEnabled") {
-                writeNutrition(for: entry)
-            }
+        Self.enqueueNutritionOperation(for: entry.id) { [self] in
+            _ = await deleteNutritionSamples(entryID: entry.id)
+            await saveNutritionSamples(for: entry)
         }
+    }
+
+    /// `updateNutrition` for a caller that has to know what happened, such as a Shortcuts
+    /// action, which keeps a change Apple Health refused for later. It does not queue
+    /// itself: the caller runs it in its turn of `enqueueNutritionOperation` for the entry,
+    /// with its own bookkeeping around it. Says whether Apple Health took the whole change.
+    /// Nothing is written after a failed delete, so old and new samples never add up.
+    func replaceNutrition(for entry: FoodEntry) async -> Bool {
+        guard await deleteNutritionSamples(entryID: entry.id) else { return false }
+        return await saveNutritionSamples(for: entry)
+    }
+
+    /// `deleteNutrition` for such a caller, run in its turn of the entry's queue too. True
+    /// once the samples are gone, or when there were none.
+    func removeNutrition(entryID: UUID) async -> Bool {
+        await deleteNutritionSamples(entryID: entryID)
     }
 
     /// Backfills nutrition samples for any entries logged before HealthKit nutrition sync was enabled.
@@ -841,13 +895,20 @@ class HealthKitManager {
             defer { isBackfillingNutrition = false }
             for entry in entries {
                 guard currentEntryIDs().contains(entry.id) else { continue }
-                if await !nutritionSampleExists(forEntryID: entry.id, identifier: .dietaryEnergyConsumed) {
+                let hasSamples = await nutritionSampleExists(forEntryID: entry.id, identifier: .dietaryEnergyConsumed)
+                let hasCurrentMetadata = hasSamples ? await nutritionSampleHasCurrentFoodMetadata(entryID: entry.id) : false
+                // Asked again now that Health has answered: a meal deleted meanwhile has had its
+                // samples removed, and a write queued after that would bring them back. One
+                // deleted from here on removes them after the write, in the entry's queue.
+                guard currentEntryIDs().contains(entry.id) else { continue }
+                if !hasSamples {
                     writeNutrition(for: entry)
-                } else if await !nutritionSampleHasCurrentFoodMetadata(entryID: entry.id) {
-                    await deleteNutritionSamples(entryID: entry.id)
-                    writeNutrition(for: entry)
+                } else if !hasCurrentMetadata {
+                    updateNutrition(for: entry)
                 } else {
-                    await writeMissingNutritionSamples(for: entry, limitedTo: expandedNutritionTypeIdentifiers)
+                    await Self.enqueueNutritionOperation(for: entry.id) { [self] in
+                        await writeMissingNutritionSamples(for: entry, limitedTo: expandedNutritionTypeIdentifiers)
+                    }.value
                 }
             }
             UserDefaults.standard.set(nutritionBackfillVersion, forKey: nutritionBackfillVersionKey)
@@ -1081,18 +1142,28 @@ class HealthKitManager {
         }
     }
 
-    private func deleteNutritionSamples(entryID: UUID) async {
+    /// Returns whether every type Fud AI may share was cleared. The others can't hold
+    /// samples Fud AI could delete, so they don't count.
+    @discardableResult
+    private func deleteNutritionSamples(entryID: UUID) async -> Bool {
+        guard HKHealthStore.isHealthDataAvailable() else { return true }
         let predicate = HKQuery.predicateForObjects(withMetadataKey: "fudai_entry_id", operatorType: .equalTo, value: entryID.uuidString)
-        await withTaskGroup(of: Void.self) { group in
+        return await withTaskGroup(of: Bool.self) { group in
             for identifier in nutritionTypeIdentifiers {
+                let counts = isSharingAuthorized(identifier)
                 group.addTask { [healthStore] in
                     await withCheckedContinuation { continuation in
-                        healthStore.deleteObjects(of: HKQuantityType(identifier), predicate: predicate) { _, _, _ in
-                            continuation.resume()
+                        healthStore.deleteObjects(of: HKQuantityType(identifier), predicate: predicate) { success, _, error in
+                            // Nothing to delete is what an entry that was never written looks like.
+                            let nothingMatched = (error as? HKError)?.code == .errorNoData
+                            continuation.resume(returning: success || nothingMatched || !counts)
                         }
                     }
                 }
             }
+            var cleared = true
+            for await typeCleared in group where !typeCleared { cleared = false }
+            return cleared
         }
     }
 

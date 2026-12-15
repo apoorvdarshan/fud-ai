@@ -1,0 +1,15 @@
+<resources>
+    <string name="water_reminders_repeat">Herhalen</string>
+    <string name="water_reminders_once_a_day">Eén keer per dag</string>
+    <string name="water_reminders_every_hour">Elk uur</string>
+    <string name="water_reminders_every_2_hours">Elke 2 uur</string>
+    <string name="water_reminders_every_3_hours">Elke 3 uur</string>
+    <string name="water_reminders_every_4_hours">Elke 4 uur</string>
+    <string name="water_reminders_from">Van</string>
+    <string name="water_reminders_until">Tot</string>
+    <plurals name="water_reminders_summary">
+        <item quantity="one">%1$d herinnering per dag, van %2$s tot %3$s</item>
+        <item quantity="other">%1$d herinneringen per dag, van %2$s tot %3$s</item>
+    </plurals>
+    <string name="water_reminders_summary_single">Eén herinnering per dag, om %1$s</string>
+</resources>

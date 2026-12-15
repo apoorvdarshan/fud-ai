@@ -1,0 +1,23 @@
+<resources>
+    <!-- Foods that log themselves on a schedule (#805). See values/repeating_foods.xml for context. -->
+    <string name="repeating_title">المتكررة</string>
+    <string name="repeating_action_repeat">تكرار…</string>
+    <string name="repeating_editor_title">تكرار الطعام</string>
+    <string name="repeating_days">الأيام</string>
+    <string name="repeating_every_day">كل يوم</string>
+    <string name="repeating_chosen_days">أيام محددة</string>
+    <string name="repeating_pick_days">اختر يومًا واحدًا على الأقل.</string>
+    <string name="repeating_day_separator">"، "</string>
+    <string name="repeating_schedule_format">%1$s في %2$s</string>
+    <string name="repeating_skips_format">يتخطى %1$s</string>
+    <string name="repeating_skip_next">تخطي التالي</string>
+    <string name="repeating_undo">تراجع</string>
+    <string name="repeating_edit">تعديل الجدول</string>
+    <string name="repeating_stop">إيقاف التكرار</string>
+    <string name="repeating_paused">متوقف مؤقتًا</string>
+    <string name="repeating_switch_label">تكرار %1$s</string>
+    <string name="repeating_more_actions">مزيد من الإجراءات لـ %1$s</string>
+    <string name="repeating_empty">الأطعمة التي تتناولها كل يوم، مثل الفيتامين أو قهوة الصباح، يمكن أن تُسجَّل تلقائيًا. افتح طعامًا مسجلًا واختر تكرار.</string>
+    <string name="repeating_caption">يتكرر</string>
+    <string name="repeating_saved">سيُسجَّل هذا الطعام تلقائيًا حسب الجدول.</string>
+</resources>

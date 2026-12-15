@@ -1,0 +1,16 @@
+<resources>
+    <string name="water_reminders_repeat">Repetir</string>
+    <string name="water_reminders_once_a_day">Uma vez por dia</string>
+    <string name="water_reminders_every_hour">A cada hora</string>
+    <string name="water_reminders_every_2_hours">A cada 2 horas</string>
+    <string name="water_reminders_every_3_hours">A cada 3 horas</string>
+    <string name="water_reminders_every_4_hours">A cada 4 horas</string>
+    <string name="water_reminders_from">De</string>
+    <string name="water_reminders_until">Até</string>
+    <plurals name="water_reminders_summary">
+        <item quantity="one">%1$d lembrete por dia, das %2$s às %3$s</item>
+        <item quantity="many">%1$d de lembretes por dia, das %2$s às %3$s</item>
+        <item quantity="other">%1$d lembretes por dia, das %2$s às %3$s</item>
+    </plurals>
+    <string name="water_reminders_summary_single">Um lembrete por dia, às %1$s</string>
+</resources>

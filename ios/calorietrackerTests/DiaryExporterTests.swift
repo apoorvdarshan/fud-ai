@@ -87,7 +87,7 @@ struct DiaryExporterTests {
 
         let root = try #require(JSONSerialization.jsonObject(with: export.data) as? [String: Any])
         let metadata = try #require(root["export"] as? [String: Any])
-        #expect(metadata["format_version"] as? String == "1.5")
+        #expect(metadata["format_version"] as? String == "1.6")
         let days = try #require(root["days"] as? [[String: Any]])
         let meals = try #require(days.first?["meals"] as? [[String: Any]])
         let items = try #require(meals.first?["items"] as? [[String: Any]])
@@ -171,6 +171,121 @@ struct DiaryExporterTests {
         #expect(try exportedDates(day(1), day(5)) == expected)
         // Reversed bounds should produce the same ordered output.
         #expect(try exportedDates(day(5), day(1)) == expected)
+    }
+
+    // MARK: - Body weight
+
+    /// The CSV header before body weight was added; every one of these columns keeps its place.
+    private static let headerBeforeWeight = "date,meal,time,food,weight_g,calories,protein_g,carbs_g,fat_g,sugar_g,added_sugar_g,fiber_g,saturated_fat_g,monounsaturated_fat_g,polyunsaturated_fat_g,cholesterol_mg,caffeine_mg,sodium_mg,potassium_mg,trans_fat_g,calcium_mg,iron_mg,magnesium_mg,zinc_mg,vitamin_a_mcg,vitamin_c_mg,vitamin_d_mcg,vitamin_b12_mcg,vitamin_e_mg,vitamin_k_mcg,folate_mcg,omega3_g,source,note,ingredients,entry_type,water_ml,water_total_ml"
+
+    /// 3 September has food, water and a weigh-in; 4 September has only a weigh-in.
+    private func weightFixture() -> (start: Date, end: Date, food: FoodEntry, water: WaterEntry, weights: [WeightEntry]) {
+        func at(_ day: Int, _ hour: Int, _ minute: Int) -> Date {
+            Calendar.current.date(from: DateComponents(year: 2026, month: 9, day: day, hour: hour, minute: minute))!
+        }
+        let food = FoodEntry(name: "Oats", calories: 300, protein: 10, carbs: 50, fat: 5,
+                             timestamp: at(3, 8, 0), source: .manual, mealType: .breakfast)
+        let water = WaterEntry(date: at(3, 9, 30), milliliters: 400)
+        // 160.0 lb, stored in kg like every weigh-in.
+        let weights = [WeightEntry(date: at(4, 6, 45), weightKg: 72.2), WeightEntry(date: at(3, 7, 5), weightKg: 160 / 2.20462)]
+        return (at(3, 0, 0), at(4, 0, 0), food, water, weights)
+    }
+
+    @Test func csvAddsWeighInRowsInANewLastColumn() throws {
+        let f = weightFixture()
+        func rows(_ weights: [WeightEntry]) throws -> [[String]] {
+            let export = try #require(DiaryExporter.build(from: f.start, to: f.end, format: .csv,
+                entries: [f.food], profile: makeProfile(), waterEntries: [f.water], weightEntries: weights))
+            return String(decoding: export.data, as: UTF8.self).split(separator: "\n")
+                .map { $0.split(separator: ",", omittingEmptySubsequences: false).map(String.init) }
+        }
+        let csv = try rows(f.weights)
+        #expect(csv[0].joined(separator: ",") == Self.headerBeforeWeight + ",body_weight_kg")
+        try #require(csv.allSatisfy { $0.count == 39 })
+
+        let weightRows = csv.filter { $0[35] == "weight" }
+        #expect(weightRows.map { [$0[0], $0[2], $0[3], $0[38]] } == [
+            ["2026-09-03", "07:05", "Body weight", "72.57"],
+            ["2026-09-04", "06:45", "Body weight", "72.2"],
+        ])
+        for row in weightRows {
+            for (index, value) in row.enumerated() where ![0, 2, 3, 35, 38].contains(index) {
+                #expect(value.isEmpty, "\(csv[0][index]) on a weight row")
+            }
+        }
+        // Food, water and water total rows are the ones an export without weigh-ins writes.
+        let others = csv.filter { $0[0] == "2026-09-03" && $0[35] != "weight" }
+        let withoutWeighIns = try rows([]).dropFirst()
+        #expect(others.map { $0[35] } == ["food", "water", "water_total"])
+        #expect(others == Array(withoutWeighIns))
+        #expect(others.allSatisfy { $0[38].isEmpty })
+        // A day with only a weigh-in still gets its water total row.
+        #expect(csv.filter { $0[0] == "2026-09-04" }.map { $0[35] } == ["weight", "water_total"])
+    }
+
+    @Test func jsonListsWeighInsBesideWater() throws {
+        let f = weightFixture()
+        let export = try #require(DiaryExporter.build(from: f.start, to: f.end, format: .json,
+            entries: [f.food], profile: makeProfile(), waterEntries: [f.water], weightEntries: f.weights))
+        let root = try #require(JSONSerialization.jsonObject(with: export.data) as? [String: Any])
+        let days = try #require(root["days"] as? [[String: Any]])
+        try #require(days.count == 2)
+        #expect(days.map { $0["date"] as? String } == ["2026-09-03", "2026-09-04"])
+
+        let weighIns = try #require(days[0]["weight_entries"] as? [[String: Any]])
+        #expect(weighIns.count == 1)
+        #expect(weighIns.first?["entry_id"] as? String == f.weights[1].id.uuidString)
+        #expect(weighIns.first?["time"] as? String == "07:05")
+        #expect(weighIns.first?["weight_kg"] as? Double == 72.57)
+        #expect((days[0]["water_entries"] as? [[String: Any]])?.count == 1)
+        #expect(days[0]["water_total_ml"] as? Int == 400)
+
+        // The day with only a weigh-in.
+        #expect((days[1]["meals"] as? [Any])?.isEmpty == true)
+        #expect(days[1]["water_total_ml"] as? Int == 0)
+        let onlyWeighIn = try #require(days[1]["weight_entries"] as? [[String: Any]])
+        #expect(onlyWeighIn.map { $0["weight_kg"] as? Double } == [72.2])
+
+        // The importer reads the file as before and skips the weigh-ins.
+        let preview = try DiaryImporter.parse(export.data)
+        #expect(preview.entries.map(\.name) == ["Oats"])
+        #expect(preview.waterEntries == [f.water])
+    }
+
+    @Test func markdownListsWeighInsLikeWater() throws {
+        let f = weightFixture()
+        func markdown(_ weights: [WeightEntry]) throws -> String {
+            let export = try #require(DiaryExporter.build(from: f.start, to: f.end, format: .markdown,
+                entries: [f.food], profile: makeProfile(), waterEntries: [f.water], weightEntries: weights))
+            return String(decoding: export.data, as: UTF8.self)
+        }
+        let text = try markdown(f.weights)
+        #expect(text.contains("### Body weight\n| Time | Weight (kg) |\n|---|---:|\n| 07:05 | 72.57 |\n"))
+        #expect(text.contains("## 2026-09-04\n"))
+        #expect(text.contains("| 06:45 | 72.2 |"))
+        #expect(try !markdown([]).contains("Body weight"))
+    }
+
+    @Test func aRangeWithOnlyWeighInsStillExports() throws {
+        let f = weightFixture()
+        for format in DiaryExportFormat.allCases {
+            let export = DiaryExporter.build(from: f.end, to: f.end, format: format,
+                entries: [], profile: makeProfile(), weightEntries: f.weights)
+            #expect(export != nil, "\(format.label)")
+        }
+        #expect(DiaryExporter.build(from: f.end, to: f.end, format: .csv, entries: [], profile: makeProfile()) == nil)
+    }
+
+    @Test func allTimeStartsAtTheEarliestWeighIn() throws {
+        let f = weightFixture()
+        let suite = "DiaryWeightTests-\(UUID())"
+        let defaults = UserDefaults(suiteName: suite)!
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let store = FoodStore(observesExternalChanges: false, defaults: defaults)
+        let earliest = WeightEntry(date: Calendar.current.date(byAdding: .day, value: -30, to: f.start)!, weightKg: 75)
+        let range = DiaryExporter.resolve(.allTime, customStart: f.end, customEnd: f.end,
+            foodStore: store, waterEntries: [f.water], weightEntries: f.weights + [earliest])
+        #expect(range.0 == Calendar.current.startOfDay(for: earliest.date))
     }
 
     private static let dayFormatter: DateFormatter = {

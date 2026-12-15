@@ -1,0 +1,17 @@
+<resources>
+    <string name="water_reminders_repeat">Opakování</string>
+    <string name="water_reminders_once_a_day">Jednou denně</string>
+    <string name="water_reminders_every_hour">Každou hodinu</string>
+    <string name="water_reminders_every_2_hours">Každé 2 hodiny</string>
+    <string name="water_reminders_every_3_hours">Každé 3 hodiny</string>
+    <string name="water_reminders_every_4_hours">Každé 4 hodiny</string>
+    <string name="water_reminders_from">Od</string>
+    <string name="water_reminders_until">Do</string>
+    <plurals name="water_reminders_summary">
+        <item quantity="one">%1$d připomenutí denně, od %2$s do %3$s</item>
+        <item quantity="few">%1$d připomenutí denně, od %2$s do %3$s</item>
+        <item quantity="many">%1$d připomenutí denně, od %2$s do %3$s</item>
+        <item quantity="other">%1$d připomenutí denně, od %2$s do %3$s</item>
+    </plurals>
+    <string name="water_reminders_summary_single">Jedno připomenutí denně: %1$s</string>
+</resources>

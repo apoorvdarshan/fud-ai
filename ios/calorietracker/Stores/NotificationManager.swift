@@ -40,6 +40,16 @@ nonisolated enum PendingNotificationRequests {
         perform { $0.add(request) }
     }
 
+    /// Removes `identifiers`, then adds `requests`, as one queued change, so a set of
+    /// reminders that is replaced together (the water reminders, up to 24 a day) takes
+    /// one turn in the queue however many it holds.
+    static func replace(_ identifiers: [String], with requests: [UNNotificationRequest]) {
+        perform { center in
+            center.removePendingNotificationRequests(withIdentifiers: identifiers)
+            for request in requests { center.add(request) }
+        }
+    }
+
     /// Builds the request when the queue reaches it, so a countdown trigger starts
     /// when it is added, after any earlier, slower change. Returning nil adds nothing.
     static func addWhenQueued(_ makeRequest: @escaping @Sendable () -> UNNotificationRequest?) {
@@ -144,20 +154,33 @@ class NotificationManager {
 
     // MARK: - Water Reminder (repeating daily)
 
-    func scheduleWaterReminder(enabled: Bool, hour: Int, minute: Int) {
-        PendingNotificationRequests.remove(["water.reminder"])
-        guard enabled else { return }
+    /// Removes every water reminder, whatever schedule added it, then adds the ones
+    /// `schedule` asks for: one at `hour`:`minute` for once a day, or one for each
+    /// time of a repeating schedule (#815). Without a schedule it is once a day.
+    func scheduleWaterReminder(
+        enabled: Bool,
+        hour: Int,
+        minute: Int,
+        schedule: WaterReminderSchedule = WaterReminderSchedule()
+    ) {
+        guard enabled else {
+            PendingNotificationRequests.remove(WaterReminderSchedule.allIdentifiers)
+            return
+        }
 
         let content = UNMutableNotificationContent()
         content.title = String(localized: "Time to Hydrate", comment: "Title of the daily water reminder notification.")
         content.body = String(localized: "Have some water and log it in Fud AI.", comment: "Body of the daily water reminder notification. Fud AI is the app name.")
         content.sound = .default
 
-        var dateComponents = DateComponents()
-        dateComponents.hour = hour
-        dateComponents.minute = minute
-        let trigger = UNCalendarNotificationTrigger(dateMatching: dateComponents, repeats: true)
-        PendingNotificationRequests.add(UNNotificationRequest(identifier: "water.reminder", content: content, trigger: trigger))
+        let requests = schedule.reminders(onceADayHour: hour, minute: minute).map { reminder in
+            var dateComponents = DateComponents()
+            dateComponents.hour = reminder.hour
+            dateComponents.minute = reminder.minute
+            let trigger = UNCalendarNotificationTrigger(dateMatching: dateComponents, repeats: true)
+            return UNNotificationRequest(identifier: reminder.identifier, content: content, trigger: trigger)
+        }
+        PendingNotificationRequests.replace(WaterReminderSchedule.allIdentifiers, with: requests)
     }
 
     // MARK: - Repeating Reminders: refresh text
@@ -176,6 +199,8 @@ class NotificationManager {
         var dinner: Time
         /// Enabled only while water tracking and its reminder are both on.
         var water: Time
+        /// How often the water reminder repeats within a day (#815).
+        var waterSchedule: WaterReminderSchedule
 
         init(defaults: UserDefaults) {
             func time(_ name: String, enabled: Bool, hour: Int) -> Time {
@@ -194,6 +219,7 @@ class NotificationManager {
                 hour: defaults.object(forKey: WaterSettings.reminderHourKey) as? Int ?? 14,
                 minute: defaults.object(forKey: WaterSettings.reminderMinuteKey) as? Int ?? 0
             )
+            waterSchedule = WaterReminderSchedule(defaults: defaults)
         }
     }
 
@@ -208,7 +234,12 @@ class NotificationManager {
             lunchEnabled: settings.lunch.enabled, lunchHour: settings.lunch.hour, lunchMinute: settings.lunch.minute,
             dinnerEnabled: settings.dinner.enabled, dinnerHour: settings.dinner.hour, dinnerMinute: settings.dinner.minute
         )
-        scheduleWaterReminder(enabled: settings.water.enabled, hour: settings.water.hour, minute: settings.water.minute)
+        scheduleWaterReminder(
+            enabled: settings.water.enabled,
+            hour: settings.water.hour,
+            minute: settings.water.minute,
+            schedule: settings.waterSchedule
+        )
     }
 
     // MARK: - Fasting Goal (one-shot)

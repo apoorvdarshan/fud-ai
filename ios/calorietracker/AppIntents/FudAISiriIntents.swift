@@ -184,6 +184,16 @@ struct FudAIShortcuts: AppShortcutsProvider {
         )
 
         AppShortcut(
+            intent: LogWaterIntent(),
+            phrases: [
+                "Log water in \(.applicationName)",
+                "Add water in \(.applicationName)",
+            ],
+            shortTitle: LocalizedStringResource("Log Water", table: "DiaryShortcuts"),
+            systemImageName: "drop.fill"
+        )
+
+        AppShortcut(
             intent: QuickActionOneIntent(),
             phrases: ["Quick action one in \(.applicationName)"],
             shortTitle: "Quick Action 1",

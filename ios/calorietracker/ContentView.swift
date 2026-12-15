@@ -158,6 +158,7 @@ struct ContentView: View {
     @Environment(FoodStore.self) private var foodStore
     @Environment(WaterStore.self) private var waterStore
     @Environment(FastingStore.self) private var fastingStore
+    @Environment(RepeatingFoodStore.self) private var repeatingFoodStore: RepeatingFoodStore?
     @Environment(WeightStore.self) private var weightStore
     @Environment(BodyFatStore.self) private var bodyFatStore
     @Environment(StrengthWorkoutStore.self) private var strengthWorkoutStore
@@ -239,6 +240,11 @@ struct ContentView: View {
                     assistantNavigator.refreshDiaryDates()
                     consumePendingLaunchRoutes()
                 }
+            }
+            .onChange(of: fastingStore.activeSession == nil) { _, noFast in
+                // Food is refused during a fast, so repeating foods that came due then are
+                // added once it ends (#805).
+                if noFast { repeatingFoodStore?.logDueFoods(into: foodStore) }
             }
             .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in
                 assistantNavigator.refreshDiaryDates()
@@ -3135,6 +3141,11 @@ private struct SiriPhrasesSettingsView: View {
                 "Log my weight in Fud AI",
                 "Record weight in Fud AI",
             ]
+        ),
+        SiriPhraseGroup(
+            title: DiaryShortcutPhrases.logWaterTitle,
+            icon: DiaryShortcutPhrases.logWaterIcon,
+            phrases: DiaryShortcutPhrases.logWater
         ),
     ]
 

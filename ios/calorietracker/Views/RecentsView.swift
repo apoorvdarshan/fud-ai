@@ -20,6 +20,8 @@ struct RecentsView: View {
     let mode: SavedMealsMode
     let logDate: Date
     var onReview: ((FoodEntry) -> Void)? = nil
+    /// Off where a saved food is picked as an ingredient.
+    var showsRepeatingFoods = true
 
     @Environment(FoodStore.self) private var foodStore
     @Environment(\.dismiss) private var dismiss
@@ -57,6 +59,9 @@ struct RecentsView: View {
     var body: some View {
         NavigationStack {
             List {
+                if showsRepeatingFoods {
+                    RepeatingFoodsSection(part: .foods, searchText: searchText)
+                }
                 switch mode {
                 case .recent:
                     if recentItems.isEmpty {
@@ -138,6 +143,9 @@ struct RecentsView: View {
                             })
                         }
                     }
+                }
+                if showsRepeatingFoods {
+                    RepeatingFoodsSection(part: .hint, searchText: searchText)
                 }
             }
             .scrollContentBackground(.hidden)

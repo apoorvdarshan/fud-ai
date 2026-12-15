@@ -30,7 +30,8 @@ struct calorietrackerApp: App {
     @State private var showYearlyOffer = false
     @State private var showYearlyPlans = false
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
-    @State private var foodStore = FoodStore()
+    @State private var foodStore: FoodStore
+    @State private var repeatingFoodStore = RepeatingFoodStore()
     @State private var weightStore = WeightStore()
     @State private var bodyFatStore = BodyFatStore()
     @State private var bodyMeasurementStore = BodyMeasurementStore()
@@ -63,10 +64,16 @@ struct calorietrackerApp: App {
 
     init() {
         let healthKitManager = HealthKitManager()
+        let foodStore = FoodStore()
         let waterStore = WaterStore()
         _healthKitManager = State(initialValue: healthKitManager)
+        _foodStore = State(initialValue: foodStore)
         _waterStore = State(initialValue: waterStore)
-        _waterHealthSync = State(initialValue: WaterHealthSync(writer: healthKitManager, entries: { waterStore.entries }))
+        let waterHealthSync = WaterHealthSync(writer: healthKitManager, entries: { waterStore.entries })
+        _waterHealthSync = State(initialValue: waterHealthSync)
+        // The diary shortcuts log into these stores, or bring them up to date at once, so the
+        // screens never hold an older copy.
+        DiaryShortcutService.attach(waterStore: waterStore, waterHealthSync: waterHealthSync, foodStore: foodStore)
         // Tip-jar IAPs are tracked through RevenueCat (public SDK key, safe to ship).
         if !SimulatorTestEnvironment.isRunningTests {
             Purchases.logLevel = .warn
@@ -142,6 +149,7 @@ struct calorietrackerApp: App {
             .environment(weeklyChallengeStore)
             .environment(cloudBackupService)
             .environment(bluetoothScaleManager)
+            .environment(repeatingFoodStore)
     }
 
     var body: some Scene {
@@ -260,6 +268,7 @@ struct calorietrackerApp: App {
                 // A restore can change the voice mascot while the app stays in front.
                 VoiceMascotControl.sync()
                 foodStore.reloadFromDefaults()
+                repeatingFoodStore.reloadFromDefaults()
                 weightStore.reloadFromDefaults()
                 bodyFatStore.reloadFromDefaults()
                 bodyMeasurementStore.reloadFromDefaults()
@@ -290,8 +299,13 @@ struct calorietrackerApp: App {
             // Only the initial callback has matching phases. Later activations run below.
             if previousPhase == phase, phase == .active {
                 if hasCompletedOnboarding {
+                    // As on every later activation: Apple Health first, so the foods the
+                    // catch-up below adds reach it.
+                    wireUpHealthKit()
                     wireUpFoodStoreCallback()
                     absorbPendingWidgetWater()
+                    // Foods that repeat (#805) are added while the app is in front.
+                    repeatingFoodStore.logDueFoods(into: foodStore)
                 }
                 refreshWidgetSnapshot()
             }
@@ -322,6 +336,8 @@ struct calorietrackerApp: App {
                     // only fires on the false→true transition, never on cold launch).
                     wireUpFoodStoreCallback()
                     absorbPendingWidgetWater()
+                    // After the callbacks above, so these entries reach Health and widgets.
+                    repeatingFoodStore.logDueFoods(into: foodStore)
                     refreshAdaptiveGoalsIfNeeded()
                 }
                 // Refresh on scene-active so widgets roll over at midnight even
@@ -408,6 +424,8 @@ struct calorietrackerApp: App {
 
         // Water logs a failed or interrupted write left queued.
         Task { [waterHealthSync] in await waterHealthSync.drain() }
+        // The same for food a shortcut edited or deleted.
+        Task { [foodStore] in await DiaryShortcutService.retryPendingFoodHealth(in: foodStore) }
 
         healthKitManager.onImportedWorkoutsChanged = { [healthKitManager, importedHealthWorkoutStore] in
             healthKitManager.synchronizeImportedWorkoutsWithHealthKit { workouts, queryStart in

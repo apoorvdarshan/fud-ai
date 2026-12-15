@@ -6,6 +6,7 @@ import UIKit
 struct ExportDiaryView: View {
     @Environment(FoodStore.self) private var foodStore
     @Environment(WaterStore.self) private var waterStore
+    @Environment(WeightStore.self) private var weightStore
     @Environment(ProfileStore.self) private var profileStore
     @Environment(\.dismiss) private var dismiss
 
@@ -73,9 +74,13 @@ struct ExportDiaryView: View {
     }
 
     private func exportNow() {
-        let (start, end) = DiaryExporter.resolve(range, customStart: customStart, customEnd: customEnd, foodStore: foodStore, waterEntries: waterStore.entries)
+        let (start, end) = DiaryExporter.resolve(
+            range, customStart: customStart, customEnd: customEnd, foodStore: foodStore,
+            waterEntries: waterStore.entries, weightEntries: weightStore.entries
+        )
         guard let (name, data) = DiaryExporter.build(
-            from: start, to: end, format: format, foodStore: foodStore, profile: profileStore.profile, waterEntries: waterStore.entries
+            from: start, to: end, format: format, foodStore: foodStore, profile: profileStore.profile,
+            waterEntries: waterStore.entries, weightEntries: weightStore.entries
         ) else {
             emptyNotice = true
             return

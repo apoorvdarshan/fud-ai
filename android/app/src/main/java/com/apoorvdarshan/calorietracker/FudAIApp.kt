@@ -17,6 +17,7 @@ import com.apoorvdarshan.calorietracker.data.ImportedHealthWorkoutRepository
 import com.apoorvdarshan.calorietracker.data.KeyStore
 import com.apoorvdarshan.calorietracker.data.PreferencesStore
 import com.apoorvdarshan.calorietracker.data.ProfileRepository
+import com.apoorvdarshan.calorietracker.data.RepeatingFoodRepository
 import com.apoorvdarshan.calorietracker.data.WeightRepository
 import com.apoorvdarshan.calorietracker.data.WaterRepository
 import com.apoorvdarshan.calorietracker.data.WorkoutHealthSync
@@ -25,6 +26,7 @@ import com.apoorvdarshan.calorietracker.backup.CloudBackupCoordinator
 import com.apoorvdarshan.calorietracker.data.WeeklyChallengeRepository
 import com.apoorvdarshan.calorietracker.services.FoodImageStore
 import com.apoorvdarshan.calorietracker.services.NotificationService
+import com.apoorvdarshan.calorietracker.services.WaterReminderAlarms
 import com.apoorvdarshan.calorietracker.services.StorageMaintenance
 import com.apoorvdarshan.calorietracker.services.WorkoutFrameStore
 import com.apoorvdarshan.calorietracker.services.WidgetSnapshotWriter
@@ -355,6 +357,8 @@ class AppContainer(app: FudAIApp) {
 
     val profileRepository = ProfileRepository(prefs)
     val foodRepository = FoodRepository(prefs, health, imageStore)
+    /** Foods that log themselves on a schedule (#805). */
+    val repeatingFoods = RepeatingFoodRepository.create(app, prefs, foodRepository)
     val weightRepository = WeightRepository(prefs, profileRepository, health)
     val bodyFatRepository = BodyFatRepository(prefs, profileRepository, health)
 
@@ -530,6 +534,14 @@ class AppContainer(app: FudAIApp) {
      */
     val analyzingFood: MutableStateFlow<Boolean> = MutableStateFlow(false)
 
+    /** Water reminder slots end while Android won't show notifications (#815). Once it will
+     *  again, this arms the reminders as a cold start would. */
+    suspend fun restoreRemindersAfterPermission() {
+        if (notifications.canPostNotifications() && WaterReminderAlarms.takeSlotsEndedWithoutPermission()) {
+            rescheduleReminders()
+        }
+    }
+
     /** Schedules each enabled reminder and cancels the rest, from the saved settings. Runs on
      *  every cold start, and again after a Drive restore brings back another phone's settings. */
     suspend fun rescheduleReminders() {
@@ -569,7 +581,8 @@ class AppContainer(app: FudAIApp) {
         if (prefs.waterTrackingEnabled.first() && prefs.waterReminderEnabled.first()) {
             notifications.scheduleWaterReminder(
                 prefs.waterReminderHour.first(),
-                prefs.waterReminderMinute.first()
+                prefs.waterReminderMinute.first(),
+                prefs.waterReminderSchedule.first()
             )
         } else {
             notifications.cancelWaterReminder()

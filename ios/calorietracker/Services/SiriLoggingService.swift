@@ -49,9 +49,12 @@ enum SiriLoggingService {
         let foodStore = FoodStore(observesExternalChanges: false)
         guard foodStore.addEntry(entry) else { throw FoodInputError.activeFast }
 
-        HealthKitManager().writeNutrition(for: entry)
+        let healthWrite = HealthKitManager().writeNutrition(for: entry)
         publishAfterFoodChange(foodStore: foodStore)
         FoodStore.postExternalChangeNotification()
+        // The write takes its turn among the entry's Apple Health changes, and iOS can
+        // suspend the app as soon as the action returns, so it is waited for.
+        await healthWrite.value
 
         return entry
     }
@@ -246,7 +249,8 @@ enum SiriLoggingService {
         )
     }
 
-    private static func publishAfterFoodChange(foodStore: FoodStore) {
+    /// Also run by DiaryShortcutService after a shortcut edits or deletes an entry.
+    static func publishAfterFoodChange(foodStore: FoodStore) {
         guard let profile = UserProfile.load() else { return }
         WidgetSnapshotWriter.publish(foods: foodStore.entries, profile: profile)
         rescheduleNotificationsIfNeeded(foodStore: foodStore, weightStore: WeightStore(observesExternalChanges: false))

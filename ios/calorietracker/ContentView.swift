@@ -4271,6 +4271,7 @@ struct ProgressTabView: View {
     @State private var progressMetric: ProgressMetric = .weight
     @Binding var progressOverviewMode: ProgressOverviewMode
     @State private var foodRangeStats: ProgressFoodRangeStats?
+    @State private var healthAgeReport: HealthAgeReport?
     @State private var isLoadingFoodRangeStats = false
     /// Daily steps for the selected window; nil while loading.
     @State private var stepDays: [StepDay]?
@@ -4366,6 +4367,10 @@ struct ProgressTabView: View {
                 if progressOverviewMode == .myProgress {
                     ScrollView {
                         VStack(spacing: 18) {
+                    if let healthAgeReport {
+                        HealthAgeCard(report: healthAgeReport)
+                    }
+
                     // Segmented Picker
                     Picker("Time Range", selection: timeRangeSelection) {
                         ForEach(TimeRange.allCases, id: \.self) { range in
@@ -4518,6 +4523,8 @@ struct ProgressTabView: View {
                             .padding(.horizontal)
                     }
 
+                    DietQualitySection(dateRange: dateRange)
+
                         }
                         .padding(.vertical)
                     }
@@ -4529,6 +4536,7 @@ struct ProgressTabView: View {
             .readableWidth()
             .background(AppColors.appBackground)
             .navigationBarHidden(true)
+            .healthAgeReport($healthAgeReport)
             .task(id: foodRangeStatsTaskKey) {
                 isLoadingFoodRangeStats = true
                 // Drop stale nutrition for a different range so charts don't lie
@@ -5589,6 +5597,8 @@ struct ProfileView: View {
                             )
                         }
                     }
+
+                    HealthInsightsSettingsRows()
 
                     VStack(alignment: .leading, spacing: 4) {
                         Picker(selection: Binding(

@@ -178,7 +178,7 @@ class RepeatingFoodRepository(
         return saved
     }
 
-    /** Changes [id]'s days, time and meal. Its last-logged day starts over, as for a new food. */
+    /** Changes [id]'s days, time and meal. New days or a new time start over, as for a new food. */
     suspend fun reschedule(id: String, days: Collection<DayOfWeek>, minuteOfDay: Int, mealType: MealType) {
         change(id) { RepeatingFoodRules.rescheduled(it, days, minuteOfDay, mealType, now(), zone()) }
         logDue()
@@ -196,7 +196,7 @@ class RepeatingFoodRepository(
         if (!paused) logDue()
     }
 
-    /** Leaves out [id]'s next day. What is already due is logged first, so "next" is the day still ahead. */
+    /** Leaves out [id]'s next day still ahead. What is already due is logged first, or after a fast that holds it back. */
     suspend fun skipNext(id: String) {
         logDue()
         change(id) { RepeatingFoodRules.skippingNext(it, now(), zone()) }

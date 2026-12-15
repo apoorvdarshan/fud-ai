@@ -348,10 +348,13 @@ enum RepeatingFoodRules {
         return (added, changed)
     }
 
-    /// The next day `food` would be logged on, today included while today is not logged yet.
+    /// The next day `food` would be logged on whose time is still ahead: today only before
+    /// its time. A day whose time has passed unlogged, as during a fast, is already due:
+    /// `logDue` adds it later, so it is never the day skipped.
     static func nextOccurrence(for food: RepeatingFood, now: Date, calendar: Calendar) -> RepeatingDay? {
         let today = RepeatingDay(now, calendar: calendar)
         var day = max(today, food.lastLoggedDay.adding(days: 1))
+        if day == today, minuteOfDay(of: now, calendar: calendar) >= food.minuteOfDay { day = today.adding(days: 1) }
         // A year is far more than any run of skipped days the app can create.
         for _ in 0..<366 {
             if food.weekdays.contains(day.isoWeekday), !food.skippedDays.contains(day) { return day }

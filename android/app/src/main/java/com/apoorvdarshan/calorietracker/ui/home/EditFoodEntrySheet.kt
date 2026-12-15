@@ -811,7 +811,7 @@ fun EditFoodEntrySheet(
                         )
                     }
                     SheetHairline()
-                    RepeatFoodActionRow(container, entry)
+                    RepeatFoodActionRow(container) { buildUpdated() }
                     SheetHairline()
                     Row(
                         Modifier

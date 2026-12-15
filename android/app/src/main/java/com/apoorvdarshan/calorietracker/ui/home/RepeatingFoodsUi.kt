@@ -112,17 +112,20 @@ private fun scheduleText(days: Set<DayOfWeek>, minuteOfDay: Int, weekStartsOnMon
     )
 }
 
-/** "Repeat…" in a logged food's actions: opens the schedule editor, then starts repeating it. */
+/**
+ * "Repeat…" in a logged food's actions: opens the schedule editor, then starts repeating
+ * the food as [current] shows it, unsaved edits included.
+ */
 @Composable
-fun RepeatFoodActionRow(container: AppContainer, entry: FoodEntry) {
-    var editing by remember { mutableStateOf(false) }
+fun RepeatFoodActionRow(container: AppContainer, current: () -> FoodEntry) {
+    var editing by remember { mutableStateOf<FoodEntry?>(null) }
     val weekStartsOnMonday by container.prefs.weekStartsOnMonday.collectAsState(initial = true)
     val context = LocalContext.current
     val zone = remember { ZoneId.systemDefault() }
     Row(
         Modifier
             .fillMaxWidth()
-            .clickable { editing = true }
+            .clickable { editing = current() }
             .padding(horizontal = 18.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -135,19 +138,19 @@ fun RepeatFoodActionRow(container: AppContainer, entry: FoodEntry) {
             color = AppColors.Calorie
         )
     }
-    if (editing) {
+    editing?.let { food ->
         val savedMessage = stringResource(R.string.repeating_saved)
         RepeatFoodEditorDialog(
             initialDays = RepeatingFoodRules.daysOfWeek(RepeatingFoodRules.EVERY_DAY),
-            initialMinuteOfDay = RepeatingFoodRules.minuteOfDay(entry.timestamp.atZone(zone).toLocalTime()),
-            initialMeal = entry.mealType,
+            initialMinuteOfDay = RepeatingFoodRules.minuteOfDay(food.timestamp.atZone(zone).toLocalTime()),
+            initialMeal = food.mealType,
             weekStartsOnMonday = weekStartsOnMonday,
             onSave = { days, minute, meal ->
-                editing = false
-                container.repeatingFoods.launch { repeat(entry, days, minute, meal) }
+                editing = null
+                container.repeatingFoods.launch { repeat(food, days, minute, meal) }
                 Toast.makeText(context, savedMessage, Toast.LENGTH_SHORT).show()
             },
-            onDismiss = { editing = false }
+            onDismiss = { editing = null }
         )
     }
 }

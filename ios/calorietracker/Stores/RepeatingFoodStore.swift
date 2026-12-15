@@ -174,8 +174,11 @@ final class RepeatingFoodStore {
 
     // MARK: - Internals
 
+    /// Counts from now, as for a new food, but never back over a day already logged, so an
+    /// entry deleted from that day stays deleted.
     private func restart(_ food: inout RepeatingFood, now: Date, calendar: Calendar) {
-        let day = RepeatingFoodRules.startingLastLoggedDay(minuteOfDay: food.minuteOfDay, now: now, calendar: calendar)
+        let start = RepeatingFoodRules.startingLastLoggedDay(minuteOfDay: food.minuteOfDay, now: now, calendar: calendar)
+        let day = max(food.lastLoggedDay, start)
         food.lastLoggedDay = day
         food.skippedDays = food.skippedDays.filter { $0 > day && food.weekdays.contains($0.isoWeekday) }
     }

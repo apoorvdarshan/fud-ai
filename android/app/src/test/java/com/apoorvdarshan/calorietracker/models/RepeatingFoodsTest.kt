@@ -229,6 +229,41 @@ class RepeatingFoodsTest {
     }
 
     @Test
+    fun movingTheTimeLaterDoesNotBringBackADeletedEntry() {
+        val logged = RepeatingFoodRules.logDue(listOf(create(at("2026-12-15", "07:00"))), emptySet(), at("2026-12-15", "08:30"), utc).foods.single()
+        // Today's entry was deleted, then the time moved to 18:00 before 18:00.
+        val moved = RepeatingFoodRules.rescheduled(logged, everyDay, 18 * 60, MealType.BREAKFAST, at("2026-12-15", "10:00"), utc)
+        assertEquals("2026-12-15", moved.lastLoggedDay)
+        assertTrue(RepeatingFoodRules.logDue(listOf(moved), emptySet(), at("2026-12-15", "19:00"), utc).entries.isEmpty())
+        // Resuming never moves back over a logged day either.
+        val resumed = RepeatingFoodRules.resumed(RepeatingFoodRules.paused(moved), at("2026-12-15", "11:00"), utc)
+        assertEquals("2026-12-15", resumed.lastLoggedDay)
+        assertEquals(listOf("2026-12-16"), loggedDays(RepeatingFoodRules.logDue(listOf(moved), emptySet(), at("2026-12-16", "18:00"), utc).entries))
+    }
+
+    @Test
+    fun changingOnlyTheMealKeepsADayThatIsAlreadyDue() {
+        val food = create(at("2026-12-15", "07:00"))
+        // The list stayed open past 8:00 without a catch-up, then only the meal changed.
+        val edited = RepeatingFoodRules.rescheduled(food, everyDay, eight, MealType.SNACK, at("2026-12-15", "08:05"), utc)
+        assertEquals("2026-12-14", edited.lastLoggedDay)
+        val due = RepeatingFoodRules.logDue(listOf(edited), emptySet(), at("2026-12-15", "08:05"), utc)
+        assertEquals(listOf("2026-12-15"), loggedDays(due.entries))
+        assertEquals(MealType.SNACK, due.entries.single().mealType)
+    }
+
+    @Test
+    fun skipNextLeavesADayAlreadyDueForTheCatchUp() {
+        // Today's 8:00 has passed but is not logged yet, as during a fast.
+        val food = create(at("2026-12-15", "07:00"))
+        val now = at("2026-12-15", "09:00")
+        assertEquals(LocalDate.parse("2026-12-16"), RepeatingFoodRules.nextDay(food, now, utc))
+        val skipped = RepeatingFoodRules.skippingNext(food, now, utc)
+        assertEquals(listOf("2026-12-16"), skipped.skippedDays)
+        assertEquals(listOf("2026-12-15"), loggedDays(RepeatingFoodRules.logDue(listOf(skipped), emptySet(), now, utc).entries))
+    }
+
+    @Test
     fun daysOlderThanThirtyDaysAreNeverFilledIn() {
         val food = create(at("2026-10-01", "07:00")).copy(lastLoggedDay = "2026-10-01")
         val due = RepeatingFoodRules.logDue(listOf(food), emptySet(), at("2026-12-15", "09:00"), utc)
@@ -471,6 +506,28 @@ class RepeatingFoodsTest {
         // The fast ending triggers a run in the repository's scope.
         repeat(100) { if (diary.entries.isEmpty()) kotlinx.coroutines.delay(20) }
         assertEquals(listOf("2026-12-15"), loggedDays(diary.entries))
+    }
+
+    @Test
+    fun skipNextDuringAFastSkipsTheDayAheadAndLogsTheOneHeldBack() = runBlocking {
+        val scope = newScope()
+        val dataStore = newDataStore(scope)
+        val diary = FakeDiary(dataStore)
+        var clock = at("2026-12-15", "07:00")
+        val repository = RepeatingFoodRepository(RepeatingFoodStore(dataStore, warn = {}), diary, scope = scope, now = { clock }, zone = { utc })
+        val food = repository.repeat(vitamin, everyDay, eight, MealType.BREAKFAST)
+
+        // A fast holds back today's 8:00; Skip next leaves out tomorrow, not today.
+        clock = at("2026-12-15", "09:00")
+        diary.refuse = true
+        repository.skipNext(food.id)
+        diary.refuse = false
+        repository.logDue()
+        assertEquals(listOf("2026-12-15"), loggedDays(diary.entries))
+
+        clock = at("2026-12-17", "09:00")
+        repository.logDue()
+        assertEquals(listOf("2026-12-15", "2026-12-17"), loggedDays(diary.entries))
     }
 
     @Test

@@ -131,7 +131,10 @@ object RepeatingFoodRules {
         )
     }
 
-    /** [food] with a new schedule. The last-logged day starts over, as for a new food. */
+    /**
+     * [food] with a new schedule. New days or a new time start counting again, as for a
+     * new food; a new meal alone keeps the days that are already due.
+     */
     fun rescheduled(
         food: RepeatingFood,
         days: Collection<DayOfWeek>,
@@ -142,13 +145,14 @@ object RepeatingFoodRules {
     ): RepeatingFood {
         val minute = minuteOfDay.coerceIn(0, LAST_MINUTE_OF_DAY)
         val scheduled = daysOfWeek(days.map { it.value })
+        val restarts = scheduled != food.scheduledDays || minute != food.minuteOfDay.coerceIn(0, LAST_MINUTE_OF_DAY)
         return food.copy(
             food = food.food.copy(mealType = mealType),
             weekdays = scheduled.map { it.value },
             minuteOfDay = minute,
             // A skipped day the new schedule no longer has is not a skip any more.
             skippedDays = skippedDays(food).filter { it.dayOfWeek in scheduled }.map { it.toString() },
-            lastLoggedDay = startingLastLoggedDay(minute, now, zone).toString()
+            lastLoggedDay = if (restarts) restartedLastLoggedDay(food, minute, now, zone).toString() else food.lastLoggedDay
         )
     }
 
@@ -157,15 +161,30 @@ object RepeatingFoodRules {
     /** [food] repeating again from [now]; the days it was paused are not filled in. */
     fun resumed(food: RepeatingFood, now: Instant, zone: ZoneId): RepeatingFood = food.copy(
         paused = false,
-        lastLoggedDay = startingLastLoggedDay(food.minuteOfDay, now, zone).toString()
+        lastLoggedDay = restartedLastLoggedDay(food, food.minuteOfDay, now, zone).toString()
     )
 
-    /** The day [food] logs next, today included: its first scheduled day that is neither logged nor skipped. */
+    /**
+     * Where a resumed or rescheduled food counts from: as for a new food, but never back
+     * over a day it already logged, so an entry deleted from that day stays deleted.
+     */
+    private fun restartedLastLoggedDay(food: RepeatingFood, minuteOfDay: Int, now: Instant, zone: ZoneId): LocalDate {
+        val start = startingLastLoggedDay(minuteOfDay, now, zone)
+        val logged = parseDay(food.lastLoggedDay) ?: return start
+        return maxOf(logged, start)
+    }
+
+    /**
+     * The next day [food] logs whose time is still ahead: today only before its time of day.
+     * A day whose time has passed unlogged, as during a fast, is already due: [logDue] adds
+     * it later, so it is never the day skipped.
+     */
     fun nextDay(food: RepeatingFood, now: Instant, zone: ZoneId): LocalDate? {
         val today = now.atZone(zone).toLocalDate()
         val scheduled = food.scheduledDays
         val skipped = skippedDays(food).toSet()
         var day = maxOf(today, lastLoggedDay(food, now, zone).plusDays(1))
+        if (day == today && !now.isBefore(scheduledAt(today, food.minuteOfDay, zone))) day = today.plusDays(1)
         repeat(NEXT_DAY_SEARCH) {
             if (day.dayOfWeek in scheduled && day !in skipped) return day
             day = day.plusDays(1)

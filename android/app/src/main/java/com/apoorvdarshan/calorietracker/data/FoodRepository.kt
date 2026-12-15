@@ -97,7 +97,7 @@ class FoodRepository(
      * entries it returns are stored together. It is not a first log, so no review prompt.
      */
     internal suspend fun addScheduledEntries(plan: ScheduledEntriesPlan): List<FoodEntry> {
-        if (prefs.fastingSessions.first().any { it.isActive }) return emptyList()
+        // The fast is checked inside the diary's transaction, so one that starts meanwhile still refuses them.
         val added = prefs.appendFoodEntriesWith(plan)
         added.forEach { healthRetry.syncInBackground(it, isUpdate = false) }
         return added

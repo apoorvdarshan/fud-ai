@@ -422,6 +422,49 @@ struct RepeatingFoodsTests {
         }
     }
 
+    @Test func movingTheTimeLaterDoesNotBringBackADeletedEntry() throws {
+        try withStores { _, foods, store, _ in
+            let created = try #require(store.add(
+                vitamin(), weekdays: RepeatingFoodRules.allWeekdays, minuteOfDay: 8 * 60, mealType: .breakfast,
+                loggingInto: foods, now: date(2026, 12, 15, 7, 0), calendar: calendar
+            ))
+            #expect(store.logDueFoods(into: foods, now: date(2026, 12, 15, 8, 30), calendar: calendar) == 1)
+            let logged = try #require(foods.entries.first)
+            #expect(foods.deleteEntry(logged))
+            // Moved to 18:00 before 18:00: today was already logged, so it stays deleted.
+            #expect(store.updateSchedule(
+                id: created.id, weekdays: RepeatingFoodRules.allWeekdays, minuteOfDay: 18 * 60, mealType: .breakfast,
+                loggingInto: foods, now: date(2026, 12, 15, 10, 0), calendar: calendar
+            ))
+            #expect(store.logDueFoods(into: foods, now: date(2026, 12, 15, 19, 0), calendar: calendar) == 0)
+            // Pausing and resuming does not bring it back either.
+            #expect(store.setPaused(true, id: created.id, loggingInto: foods, now: date(2026, 12, 15, 11, 0), calendar: calendar))
+            #expect(store.setPaused(false, id: created.id, loggingInto: foods, now: date(2026, 12, 15, 11, 0), calendar: calendar))
+            #expect(store.logDueFoods(into: foods, now: date(2026, 12, 15, 19, 0), calendar: calendar) == 0)
+            #expect(foods.entries.isEmpty)
+            #expect(store.logDueFoods(into: foods, now: date(2026, 12, 16, 18, 0), calendar: calendar) == 1)
+        }
+    }
+
+    @Test func aFastHoldsRepeatingFoodsBackUntilItEnds() throws {
+        try withStores { defaults, foods, store, backupDir in
+            _ = try #require(store.add(
+                vitamin(), weekdays: RepeatingFoodRules.allWeekdays, minuteOfDay: 8 * 60, mealType: .breakfast,
+                loggingInto: foods, now: date(2026, 12, 15, 7, 0), calendar: calendar
+            ))
+            let fasting = FastingStore(defaults: defaults, corruptBackupDirectory: backupDir)
+            #expect(fasting.start(goalMinutes: 16 * 60, at: date(2026, 12, 15, 7, 30)) != nil)
+            // Due during the fast: the diary refuses it and the day stays due.
+            #expect(store.logDueFoods(into: foods, now: date(2026, 12, 15, 9, 0), calendar: calendar) == 0)
+            #expect(foods.entries.isEmpty)
+            #expect(store.foods.first?.lastLoggedDay == day(2026, 12, 14))
+
+            #expect(fasting.endActive(at: date(2026, 12, 15, 10, 0)) != nil)
+            #expect(store.logDueFoods(into: foods, now: date(2026, 12, 15, 10, 0), calendar: calendar) == 1)
+            #expect(foods.entries.first?.timestamp == date(2026, 12, 15, 8, 0))
+        }
+    }
+
     @Test func skipNextAndUndo() throws {
         try withStores { _, foods, store, _ in
             let created = try #require(store.add(
@@ -444,6 +487,21 @@ struct RepeatingFoodsTests {
             #expect(foods.entries.map { RepeatingDay($0.timestamp, calendar: calendar) } == [day(2026, 12, 16)])
             #expect(store.foods.first?.skippedDays.isEmpty == true)
             #expect(store.foods.first?.lastLoggedDay == day(2026, 12, 16))
+        }
+    }
+
+    @Test func skipNextLeavesADayAlreadyDueToTheCatchUp() throws {
+        try withStores { _, foods, store, _ in
+            let created = try #require(store.add(
+                vitamin(), weekdays: RepeatingFoodRules.allWeekdays, minuteOfDay: 8 * 60, mealType: .breakfast,
+                loggingInto: foods, now: date(2026, 12, 15, 7, 0), calendar: calendar
+            ))
+            // 8:00 has passed but nothing caught up yet, as during a fast or with the app left open.
+            let now = date(2026, 12, 15, 9, 0)
+            #expect(store.skipNext(id: created.id, now: now, calendar: calendar) == day(2026, 12, 16))
+            #expect(store.logDueFoods(into: foods, now: now, calendar: calendar) == 1)
+            #expect(store.logDueFoods(into: foods, now: date(2026, 12, 17, 9, 0), calendar: calendar) == 1)
+            #expect(foods.entries.map { RepeatingDay($0.timestamp, calendar: calendar) } == [day(2026, 12, 15), day(2026, 12, 17)])
         }
     }
 

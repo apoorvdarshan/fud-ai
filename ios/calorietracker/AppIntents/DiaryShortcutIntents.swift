@@ -1,5 +1,6 @@
 import AppIntents
 import Foundation
+import UIKit
 
 // Shortcuts actions that read and change the diary (#818, #819). Export Food Diary is in
 // ExportFoodDiaryIntent.swift; the rules these follow are in DiaryShortcutLogic and the
@@ -17,7 +18,8 @@ struct LogWaterIntent: AppIntent {
     )
     static let openAppWhenRun = false
     // No authentication policy, like the Water widget's button: a glass of water can be
-    // logged from a locked phone, and the answer only names today's water total.
+    // logged from a locked phone. Siri's answer there names only the amount; today's total
+    // stays the action's value, which only shortcuts the owner built can read.
 
     @Parameter(
         title: LocalizedStringResource("Amount", table: "DiaryShortcuts"),
@@ -45,7 +47,9 @@ struct LogWaterIntent: AppIntent {
         let answer = DiaryShortcutLogic.waterLoggedText(
             milliliters: logged.entry.milliliters,
             totalMilliliters: logged.totalMilliliters,
-            unit: logged.unit
+            unit: logged.unit,
+            // False while a phone with a passcode is locked.
+            includesTotal: UIApplication.shared.isProtectedDataAvailable
         )
         return .result(value: logged.totalMilliliters, dialog: IntentDialog(answer))
     }
@@ -170,7 +174,8 @@ struct DeleteFoodEntryIntent: AppIntent {
         // Asked about the entry as the diary has it now, not as the shortcut remembers it.
         let current = try DiaryShortcutService.foodEntry(id: entry.id)
         try await confirm(IntentDialog(DiaryShortcutLogic.deleteQuestion(for: current)), entry: current)
-        let deleted = try DiaryShortcutService.deleteFoodEntry(id: current.id)
+        // Only the row the question showed, if it is still at the same time.
+        let deleted = try DiaryShortcutService.deleteFoodEntry(current)
         return .result(dialog: IntentDialog(DiaryShortcutLogic.deletedText(for: deleted)))
     }
 

@@ -30,7 +30,7 @@ struct calorietrackerApp: App {
     @State private var showYearlyOffer = false
     @State private var showYearlyPlans = false
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
-    @State private var foodStore = FoodStore()
+    @State private var foodStore: FoodStore
     @State private var repeatingFoodStore = RepeatingFoodStore()
     @State private var weightStore = WeightStore()
     @State private var bodyFatStore = BodyFatStore()
@@ -64,13 +64,16 @@ struct calorietrackerApp: App {
 
     init() {
         let healthKitManager = HealthKitManager()
+        let foodStore = FoodStore()
         let waterStore = WaterStore()
         _healthKitManager = State(initialValue: healthKitManager)
+        _foodStore = State(initialValue: foodStore)
         _waterStore = State(initialValue: waterStore)
         let waterHealthSync = WaterHealthSync(writer: healthKitManager, entries: { waterStore.entries })
         _waterHealthSync = State(initialValue: waterHealthSync)
-        // The Log Water shortcut logs into this store, so the screens never hold an older copy.
-        DiaryShortcutService.attach(waterStore: waterStore, waterHealthSync: waterHealthSync)
+        // The diary shortcuts log into these stores, or bring them up to date at once, so the
+        // screens never hold an older copy.
+        DiaryShortcutService.attach(waterStore: waterStore, waterHealthSync: waterHealthSync, foodStore: foodStore)
         // Tip-jar IAPs are tracked through RevenueCat (public SDK key, safe to ship).
         if !SimulatorTestEnvironment.isRunningTests {
             Purchases.logLevel = .warn

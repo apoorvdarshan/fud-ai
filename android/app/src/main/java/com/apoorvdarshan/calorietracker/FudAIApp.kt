@@ -25,6 +25,7 @@ import com.apoorvdarshan.calorietracker.backup.CloudBackupCoordinator
 import com.apoorvdarshan.calorietracker.data.WeeklyChallengeRepository
 import com.apoorvdarshan.calorietracker.services.FoodImageStore
 import com.apoorvdarshan.calorietracker.services.NotificationService
+import com.apoorvdarshan.calorietracker.services.WaterReminderAlarms
 import com.apoorvdarshan.calorietracker.services.StorageMaintenance
 import com.apoorvdarshan.calorietracker.services.WorkoutFrameStore
 import com.apoorvdarshan.calorietracker.services.WidgetSnapshotWriter
@@ -519,6 +520,14 @@ class AppContainer(app: FudAIApp) {
      * tab bar).
      */
     val analyzingFood: MutableStateFlow<Boolean> = MutableStateFlow(false)
+
+    /** Water reminder slots end while Android won't show notifications (#815). Once it will
+     *  again, this arms the reminders as a cold start would. */
+    suspend fun restoreRemindersAfterPermission() {
+        if (notifications.canPostNotifications() && WaterReminderAlarms.takeSlotsEndedWithoutPermission()) {
+            rescheduleReminders()
+        }
+    }
 
     /** Schedules each enabled reminder and cancels the rest, from the saved settings. Runs on
      *  every cold start, and again after a Drive restore brings back another phone's settings. */

@@ -164,6 +164,16 @@ struct DiaryShortcutsTests {
         #expect(answer.contains(WaterUnit.fluidOunces.formatted(milliliters: 737)))
     }
 
+    @Test func aLockedPhoneHearsOnlyTheAmountLogged() {
+        let locked = String(localized: Logic.waterLoggedText(
+            milliliters: 250, totalMilliliters: 1_750, unit: .milliliters, includesTotal: false
+        ))
+        #expect(locked.contains(WaterUnit.milliliters.formatted(milliliters: 250)))
+        #expect(!locked.contains(WaterUnit.milliliters.formatted(milliliters: 1_750)), "the day's total waits for an unlock")
+        let unlocked = String(localized: Logic.waterLoggedText(milliliters: 250, totalMilliliters: 1_750, unit: .milliliters))
+        #expect(unlocked.contains(WaterUnit.milliliters.formatted(milliliters: 1_750)))
+    }
+
     @Test func logWaterUsesTheAppsCallbacksWhenTheyAreConnected() async throws {
         let (defaults, suite) = makeDefaults()
         defer { defaults.removePersistentDomain(forName: suite) }
@@ -278,7 +288,7 @@ struct DiaryShortcutsTests {
             try DiaryShortcutService.updateFoodEntry(id: UUID(), edit: .init(calories: 1), store: store, effects: log.effects)
         }
         #expect(throws: DiaryShortcutError.entryNotFound) {
-            try DiaryShortcutService.deleteFoodEntry(id: UUID(), store: store, effects: log.effects)
+            try DiaryShortcutService.deleteFoodEntry(food("Gone", at: date(15, 9)), store: store, effects: log.effects)
         }
         #expect(log.updated.isEmpty && log.deleted.isEmpty && log.diaryChanges == 0)
     }
@@ -292,19 +302,83 @@ struct DiaryShortcutsTests {
         let target = food("Cake", at: date(15, 16), calories: 350)
         let kept = food("Tea", at: date(15, 17))
         store.replaceAllEntries([target, kept])
-        var storeDeletes: [UUID] = []
-        store.onEntryDeleted = { storeDeletes.append($0) }
         let log = EffectLog()
 
-        let deleted = try DiaryShortcutService.deleteFoodEntry(id: target.id, store: store, effects: log.effects)
+        let deleted = try DiaryShortcutService.deleteFoodEntry(target, store: store, effects: log.effects)
         #expect(deleted.name == "Cake")
-        #expect(storeDeletes == [target.id], "the same delete path as the diary")
-        #expect(log.deleted == [target.id] && log.diaryChanges == 1)
+        #expect(log.deleted == [target.id] && log.updated.isEmpty && log.diaryChanges == 1)
         #expect(FoodStore(observesExternalChanges: false, defaults: defaults).entries.map(\.id) == [kept.id])
+        #expect(store.locallyDeletedIDs.contains(target.id), "an Apple Health recovery won't bring it back")
 
         let question = String(localized: Logic.deleteQuestion(for: target, energyUnit: .kcal))
         #expect(question.contains("Cake") && question.contains("350"))
         #expect(String(localized: Logic.deletedText(for: target)).contains("Cake"))
+    }
+
+    @Test func deleteRemovesOnlyTheConfirmedRowOfARepeatedID() throws {
+        let (defaults, suite) = makeDefaults()
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let store = FoodStore(observesExternalChanges: false, defaults: defaults)
+        // An old Apple Health restore left one id on two days.
+        let id = UUID()
+        let confirmed = food("Soup", at: date(14, 19), id: id)
+        let otherDay = food("Soup", at: date(15, 19), id: id)
+        let moved = food("Tea", at: date(15, 10))
+        store.replaceAllEntries([confirmed, otherDay, moved])
+        let log = EffectLog()
+
+        try DiaryShortcutService.deleteFoodEntry(confirmed, store: store, effects: log.effects)
+        let saved = FoodStore(observesExternalChanges: false, defaults: defaults).entries
+        #expect(saved.map(\.timestamp) == [otherDay.timestamp, moved.timestamp], "the row the question didn't show stays")
+        #expect(log.updated.map(\.timestamp) == [otherDay.timestamp], "Apple Health is rewritten for the row that stays")
+        #expect(log.deleted.isEmpty)
+
+        // A row whose time changed after the question is not deleted.
+        let asConfirmed = food("Tea", at: date(15, 9), id: moved.id)
+        #expect(throws: DiaryShortcutError.entryNotFound) {
+            try DiaryShortcutService.deleteFoodEntry(asConfirmed, store: store, effects: log.effects)
+        }
+        #expect(store.entries.contains { $0.id == moved.id })
+    }
+
+    @Test func theAppsStoreTakesAShortcutChangeBeforeItCanSaveOverIt() throws {
+        let (defaults, suite) = makeDefaults()
+        defer { defaults.removePersistentDomain(forName: suite) }
+        // The app's store as it was when the shortcut ran. A notification would reload it only later.
+        let app = FoodStore(observesExternalChanges: false, defaults: defaults)
+        let edited = food("Pasta", at: date(15, 13), calories: 600)
+        let deleted = food("Cake", at: date(15, 16))
+        let onScreen = food("Salad", at: date(15, 12))
+        app.replaceAllEntries([edited, deleted, onScreen])
+        let log = EffectLog()
+
+        try DiaryShortcutService.updateFoodEntry(
+            id: edited.id, edit: .init(calories: 450),
+            store: FoodStore(observesExternalChanges: false, defaults: defaults), appStore: app, effects: log.effects
+        )
+        try DiaryShortcutService.deleteFoodEntry(
+            deleted, store: FoodStore(observesExternalChanges: false, defaults: defaults), appStore: app, effects: log.effects
+        )
+        #expect(Set(app.entries.map(\.id)) == [edited.id, onScreen.id])
+        #expect(app.entries.first { $0.id == edited.id }?.calories == 450)
+        #expect(log.diaryChanges == 2, "the app's callbacks aren't connected yet, so the shortcut tells the widgets")
+
+        // An edit made on screen right after saves the app's copy of the diary.
+        var renamed = onScreen
+        renamed.name = "Green salad"
+        #expect(app.updateEntry(renamed))
+        let saved = FoodStore(observesExternalChanges: false, defaults: defaults).entries
+        #expect(saved.first { $0.id == edited.id }?.calories == 450, "the shortcut's edit is kept")
+        #expect(!saved.contains { $0.id == deleted.id }, "the deleted entry doesn't come back")
+
+        // Once the app has connected its callbacks, they alone tell the widgets.
+        var appChanges = 0
+        app.onEntriesChanged = { appChanges += 1 }
+        try DiaryShortcutService.updateFoodEntry(
+            id: edited.id, edit: .init(calories: 500),
+            store: FoodStore(observesExternalChanges: false, defaults: defaults), appStore: app, effects: log.effects
+        )
+        #expect(appChanges == 1 && log.diaryChanges == 2)
     }
 
     // MARK: - Entities and queries

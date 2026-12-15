@@ -14,9 +14,10 @@ enum DiaryShortcutService {
     private(set) static weak var liveWaterStore: WaterStore?
     private(set) static weak var liveWaterHealthSync: WaterHealthSync?
 
-    static func attach(waterStore: WaterStore, waterHealthSync: WaterHealthSync) {
+    static func attach(waterStore: WaterStore, waterHealthSync: WaterHealthSync, foodStore: FoodStore) {
         liveWaterStore = waterStore
         liveWaterHealthSync = waterHealthSync
+        liveFoodStore = foodStore
     }
 
     struct LoggedWater {
@@ -68,6 +69,12 @@ enum DiaryShortcutService {
     }
 
     // MARK: - Food
+
+    /// The app's own FoodStore, handed over when the app starts. A shortcut changes the diary
+    /// in a store read from disk just before, so it can't save over food Siri logged a moment
+    /// earlier. The app's store then reloads in the same turn of the main actor, before a
+    /// change made on screen can save its older copy of the diary over the shortcut's.
+    private(set) static weak var liveFoodStore: FoodStore?
 
     /// What a saved change to the food diary sets off outside the store. The app's own
     /// FoodStore has these connected as callbacks; a shortcut works on a store of its
@@ -149,8 +156,11 @@ enum DiaryShortcutService {
         id: UUID,
         edit: DiaryShortcutLogic.FoodEdit,
         store: FoodStore? = nil,
+        appStore: FoodStore? = nil,
         effects: FoodEffects = .live
     ) throws -> FoodEntry {
+        // The app's store goes with the saved diary; a store passed in (tests) comes with its own or none.
+        let appStore = store == nil ? liveFoodStore : appStore
         let store = try store ?? savedFoodStore()
         let current = try foodEntry(id: id, store: store)
         let updated = try DiaryShortcutLogic.applying(edit, to: current)
@@ -158,23 +168,42 @@ enum DiaryShortcutService {
         guard store.updateEntry(updated) else { throw DiaryShortcutError.saveFailed }
         let saved = store.entries.first { $0.id == id } ?? updated
         effects.entryUpdated(saved)
-        effects.diaryChanged(store)
+        diaryChanged(store, appStore: appStore, effects: effects)
         return saved
     }
 
-    /// Deletes with FoodStore.deleteEntry, the method the diary's swipe and the Edit Food
-    /// screen delete with, and returns the entry that was removed.
+    /// Deletes the entry the user confirmed and returns it. Only that row goes, matched by id
+    /// and time as Delete Food by Date does: old diaries can hold one id twice (an Apple
+    /// Health restore), and the question showed one row.
     @discardableResult
     static func deleteFoodEntry(
-        id: UUID,
+        _ confirmed: FoodEntry,
         store: FoodStore? = nil,
+        appStore: FoodStore? = nil,
         effects: FoodEffects = .live
     ) throws -> FoodEntry {
+        let appStore = store == nil ? liveFoodStore : appStore
         let store = try store ?? savedFoodStore()
-        let current = try foodEntry(id: id, store: store)
-        guard store.deleteEntry(current) else { throw DiaryShortcutError.saveFailed }
-        effects.entryDeleted(id)
-        effects.diaryChanged(store)
+        guard let current = store.entries.first(where: { $0.id == confirmed.id && $0.timestamp == confirmed.timestamp }) else {
+            throw DiaryShortcutError.entryNotFound
+        }
+        guard store.deletePreviewedEntries([current]) != nil else { throw DiaryShortcutError.saveFailed }
+        if let kept = store.entries.first(where: { $0.id == current.id }) {
+            // Apple Health files both rows under the one id, so it is rewritten for the row that stays.
+            effects.entryUpdated(kept)
+        } else {
+            effects.entryDeleted(current.id)
+        }
+        diaryChanged(store, appStore: appStore, effects: effects)
         return current
+    }
+
+    /// After a saved change. The app's store reloads now, in the same turn of the main actor
+    /// as the save, so nothing on screen can save its older copy of the diary over the change.
+    /// Once the app has connected its callbacks they update the widgets and reminders; before
+    /// that (a shortcut can run in the background first) the effects do.
+    private static func diaryChanged(_ store: FoodStore, appStore: FoodStore?, effects: FoodEffects) {
+        appStore?.reloadFromDefaults()
+        if appStore?.onEntriesChanged == nil { effects.diaryChanged(store) }
     }
 }

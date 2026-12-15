@@ -104,6 +104,8 @@ open class MainActivity : AppCompatActivity() {
         (application as FudAIApp).container.bluetoothScale.setForeground(true)
         // Repeating foods that came due while the app was away are logged now (#805).
         (application as FudAIApp).container.repeatingFoods.logDueInBackground()
+        // Water reminder slots that ended without notification permission come back with it (#815).
+        lifecycleScope.launch { (application as FudAIApp).container.restoreRemindersAfterPermission() }
         if (!(application as FudAIApp).backgroundServicesEnabled) return
         lifecycleScope.launch {
             // Adaptive Goals auto-runs the full goal calculation about once a week (Energy Burn,

@@ -97,9 +97,17 @@ enum DiaryShortcutLogic {
         return "\(number) \(unit.symbol)"
     }
 
-    /// What Log Water answers: the amount and the day's new total, both in `unit`.
-    static func waterLoggedText(milliliters: Int, totalMilliliters: Int, unit: WaterUnit) -> LocalizedStringResource {
+    /// What Log Water answers: the amount and the day's new total, both in `unit`. Without
+    /// `includesTotal` (a locked phone) it names the amount alone.
+    static func waterLoggedText(
+        milliliters: Int,
+        totalMilliliters: Int,
+        unit: WaterUnit,
+        includesTotal: Bool = true
+    ) -> LocalizedStringResource {
         let amount = unit.formatted(milliliters: milliliters)
+        // The voice assistant's words for a water log, already in every language.
+        guard includesTotal else { return LocalizedStringResource("Logged \(amount) of water") }
         let total = unit.formatted(milliliters: totalMilliliters)
         return LocalizedStringResource("Logged \(amount) of water. Today's total: \(total).", table: "DiaryShortcuts")
     }

@@ -87,23 +87,34 @@ internal object WaterReminderPlan {
     }
 
     /**
-     * A slot alarm for [slotMinute] fired. A slot the saved settings no longer ask for is left
-     * to end without a notification, so nothing stale survives a path that never cancelled it
-     * (Delete All Data, for one). A wanted slot is armed again for its own time of day, and is
-     * posted unless the clock now shows a time outside the chosen hours, as it can after a
-     * time zone or clock change. A null [state] means the settings could not be read: the
-     * reminder is posted and kept rather than silently lost.
+     * The slot alarm at [slotIndex], armed for [slotMinute], fired. A slot the saved settings no
+     * longer ask for is left to end without a notification, so nothing stale survives a path
+     * that never cancelled it (Delete All Data, for one). A wanted slot is posted unless the
+     * clock now shows a time outside the chosen hours, as it can after a time zone or clock
+     * change, and is armed again for its own time of day while its index still holds that time:
+     * a change that moved the time to another index armed it there, and gave this index another.
+     * A null [state] means the settings could not be read: the reminder is posted and kept rather
+     * than silently lost. While Android won't show notifications ([canPost] false) the slot ends
+     * too, rather than wake the phone for nothing; the saved schedule stays.
      */
-    fun onSlotFired(state: WaterReminderState?, slotMinute: Int, nowMillis: Long, zone: ZoneId): WaterSlotDelivery {
-        if (slotMinute !in WaterReminderSchedule.MINUTES_OF_DAY) return WaterSlotDelivery(post = false, rearmAtMillis = null)
+    fun onSlotFired(
+        state: WaterReminderState?,
+        slotIndex: Int,
+        slotMinute: Int,
+        canPost: Boolean,
+        nowMillis: Long,
+        zone: ZoneId
+    ): WaterSlotDelivery {
+        val end = WaterSlotDelivery(post = false, rearmAtMillis = null)
+        if (!canPost || slotMinute !in WaterReminderSchedule.MINUTES_OF_DAY) return end
+        if (slotIndex !in 0 until WaterReminderSchedule.MAX_SLOTS) return end
         val next = nextTriggerMillis(slotMinute, nowMillis, zone)
         if (state == null) return WaterSlotDelivery(post = true, rearmAtMillis = next)
-        if (!state.wanted || slotMinute !in state.schedule.slots()) {
-            return WaterSlotDelivery(post = false, rearmAtMillis = null)
-        }
+        val slots = state.schedule.slots()
+        if (!state.wanted || slotMinute !in slots) return end
         val clockTime = Instant.ofEpochMilli(nowMillis).atZone(zone).toLocalTime()
         val inChosenHours = state.schedule.covers(clockTime.hour * 60 + clockTime.minute, SLOT_GRACE_MINUTES)
-        return WaterSlotDelivery(post = inChosenHours, rearmAtMillis = next)
+        return WaterSlotDelivery(post = inChosenHours, rearmAtMillis = next.takeIf { slots.getOrNull(slotIndex) == slotMinute })
     }
 }
 
@@ -115,7 +126,9 @@ internal object WaterReminderPlan {
  * text, so it is dispatched by the same rules, and every water reminder posts under
  * [notificationId], so a new one replaces the last instead of piling up. Slots use the same
  * inexact while-idle alarms as the daily reminder, and are armed again wherever it is: on
- * every cold start (which a reboot or an app update causes) and on every settings change.
+ * every cold start (which a reboot or an app update causes) and on every settings change. Slots
+ * that ended without notification permission are also armed again when the app next comes to
+ * the front with it granted ([takeSlotsEndedWithoutPermission]).
  */
 internal class WaterReminderAlarms(
     private val context: Context,
@@ -125,7 +138,7 @@ internal class WaterReminderAlarms(
 ) : WaterReminderAlarmClock {
 
     /** Arms the reminder [schedule] asks for, after removing every earlier water alarm. */
-    fun replace(dailyHour: Int, dailyMinute: Int, schedule: WaterReminderSchedule) = synchronized(lock) {
+    fun replace(dailyHour: Int, dailyMinute: Int, schedule: WaterReminderSchedule) = newGeneration {
         WaterReminderPlan.replaceAll(
             clock = this,
             wanted = true,
@@ -138,7 +151,7 @@ internal class WaterReminderAlarms(
     }
 
     /** Removes every water alarm: the daily one and all slots. */
-    fun cancelAll() = synchronized(lock) {
+    fun cancelAll() = newGeneration {
         WaterReminderPlan.replaceAll(
             clock = this,
             wanted = false,
@@ -193,6 +206,28 @@ internal class WaterReminderAlarms(
 
         private val lock = Any()
 
+        /** Goes up, under [lock], each time the water alarms are replaced or removed. */
+        private var generation = 0L
+
+        /** A slot ended because Android wouldn't show notifications. Guarded by [lock]. */
+        private var slotsEndedWithoutPermission = false
+
+        /** Runs [change] to the water alarms under [lock], as a new generation of them. */
+        internal fun <T> newGeneration(change: () -> T): T = synchronized(lock) {
+            generation++
+            change()
+        }
+
+        internal fun currentGeneration(): Long = synchronized(lock) { generation }
+
+        /**
+         * True once after a slot ended for want of notification permission, so the app can arm
+         * the reminders again when it finds the permission granted.
+         */
+        fun takeSlotsEndedWithoutPermission(): Boolean = synchronized(lock) {
+            slotsEndedWithoutPermission.also { slotsEndedWithoutPermission = false }
+        }
+
         fun slotRequestCode(index: Int): Int = SLOT_REQUEST_BASE + index
 
         fun isSlot(intent: Intent): Boolean = intent.hasExtra(EXTRA_SLOT_MINUTE)
@@ -200,7 +235,7 @@ internal class WaterReminderAlarms(
         /**
          * Handles a fired slot alarm for [ReminderReceiver]: reads the saved settings off the
          * main thread, arms the slot again or lets it end, and calls [post] with the
-         * notification id when the reminder should show ([WaterReminderPlan.onSlotFired]).
+         * notification id when the reminder should show ([deliver]).
          */
         fun deliverSlot(
             context: Context,
@@ -209,27 +244,52 @@ internal class WaterReminderAlarms(
             post: (notificationId: Int) -> Unit
         ) {
             val appContext = context.applicationContext
+            val request = intent.getIntExtra(NotificationService.EXTRA_REQUEST, -1)
+            // Taken before the settings are read, so a change saved after the read is noticed.
+            val takenGeneration = currentGeneration()
             CoroutineScope(Dispatchers.IO).launch {
                 try {
-                    val delivery = WaterReminderPlan.onSlotFired(
-                        state = savedState(appContext),
+                    val shouldPost = deliver(
+                        takenGeneration = takenGeneration,
+                        slotIndex = request - SLOT_REQUEST_BASE,
                         slotMinute = intent.getIntExtra(EXTRA_SLOT_MINUTE, -1),
+                        state = savedState(appContext),
+                        canPost = NotificationService(appContext).canPostNotifications(),
                         nowMillis = System.currentTimeMillis(),
                         zone = ZoneId.systemDefault()
-                    )
-                    val request = intent.getIntExtra(NotificationService.EXTRA_REQUEST, -1)
-                    val isSlotRequest = request - SLOT_REQUEST_BASE in 0 until WaterReminderSchedule.MAX_SLOTS
-                    val rearmAtMillis = delivery.rearmAtMillis
-                    if (rearmAtMillis != null && isSlotRequest) {
-                        synchronized(lock) {
-                            arm(appContext, request, slotIntent(appContext).apply { putExtras(intent) }, rearmAtMillis)
-                        }
+                    ) { rearmAtMillis ->
+                        arm(appContext, request, slotIntent(appContext).apply { putExtras(intent) }, rearmAtMillis)
                     }
-                    if (delivery.post) post(intent.getIntExtra(EXTRA_NOTIFICATION_ID, request))
+                    if (shouldPost) post(intent.getIntExtra(EXTRA_NOTIFICATION_ID, request))
                 } finally {
                     pending?.finish()
                 }
             }
+        }
+
+        /**
+         * Decides a fired slot ([WaterReminderPlan.onSlotFired]) and arms it again through
+         * [rearm], unless the alarms were replaced or removed after [takenGeneration]: that change
+         * armed every slot from newer settings, and this slot's index may now hold another time.
+         * Returns whether to post the reminder.
+         */
+        internal fun deliver(
+            takenGeneration: Long,
+            slotIndex: Int,
+            slotMinute: Int,
+            state: WaterReminderState?,
+            canPost: Boolean,
+            nowMillis: Long,
+            zone: ZoneId,
+            rearm: (triggerAtMillis: Long) -> Unit
+        ): Boolean {
+            val delivery = WaterReminderPlan.onSlotFired(state, slotIndex, slotMinute, canPost, nowMillis, zone)
+            synchronized(lock) {
+                if (!canPost) slotsEndedWithoutPermission = true
+                val rearmAtMillis = delivery.rearmAtMillis
+                if (rearmAtMillis != null && generation == takenGeneration) rearm(rearmAtMillis)
+            }
+            return delivery.post
         }
 
         private suspend fun savedState(appContext: Context): WaterReminderState? = try {

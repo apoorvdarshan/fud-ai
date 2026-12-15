@@ -18,9 +18,10 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.cancel
-import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
 import org.junit.After
@@ -450,19 +451,23 @@ class RepeatingFoodsTest {
         val scope = newScope()
         val dataStore = newDataStore(scope)
         val diary = FakeDiary(dataStore)
-        val fasting = MutableStateFlow(false)
+        // A shared flow hands the repository every change in order. A state flow keeps only the
+        // latest value, so a quick on-off could reach the repository as no change at all.
+        val fasting = MutableSharedFlow<Boolean>(replay = 1, extraBufferCapacity = 4).apply { check(tryEmit(false)) }
         val clock = at("2026-12-15", "09:00")
         val store = RepeatingFoodStore(dataStore, warn = {})
         val repository = RepeatingFoodRepository(store, diary, fastActive = fasting, scope = scope, now = { clock }, zone = { utc })
         store.update { listOf(create(at("2026-12-15", "07:00"))) }
+        // The repository watches from its own scope; start the fast only once it is watching.
+        withTimeout(5_000) { fasting.subscriptionCount.first { it > 0 } }
 
-        fasting.value = true
+        fasting.emit(true)
         diary.refuse = true
         assertTrue(repository.logDue().isEmpty())
         assertEquals("2026-12-14", store.snapshot().single().lastLoggedDay)
 
         diary.refuse = false
-        fasting.value = false
+        fasting.emit(false)
         // The fast ending triggers a run in the repository's scope.
         repeat(100) { if (diary.entries.isEmpty()) kotlinx.coroutines.delay(20) }
         assertEquals(listOf("2026-12-15"), loggedDays(diary.entries))

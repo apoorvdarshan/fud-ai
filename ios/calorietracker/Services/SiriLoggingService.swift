@@ -49,9 +49,12 @@ enum SiriLoggingService {
         let foodStore = FoodStore(observesExternalChanges: false)
         guard foodStore.addEntry(entry) else { throw FoodInputError.activeFast }
 
-        HealthKitManager().writeNutrition(for: entry)
+        let healthWrite = HealthKitManager().writeNutrition(for: entry)
         publishAfterFoodChange(foodStore: foodStore)
         FoodStore.postExternalChangeNotification()
+        // The write takes its turn among the entry's Apple Health changes, and iOS can
+        // suspend the app as soon as the action returns, so it is waited for.
+        await healthWrite.value
 
         return entry
     }

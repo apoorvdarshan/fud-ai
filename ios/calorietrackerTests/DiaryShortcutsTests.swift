@@ -597,6 +597,43 @@ struct DiaryShortcutsTests {
         #expect(log.updated.map(\.calories) == [350] && log.deleted == [entry.id])
         #expect(pendingHealth(defaults).updates.isEmpty && pendingHealth(defaults).deletes.isEmpty)
     }
+    @Test(.timeLimit(.minutes(1)))
+    func aChangeMadeOnScreenWaitsForAShortcutsWriteToTheSameEntry() async throws {
+        let (defaults, suite) = makeDefaults()
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let store = FoodStore(observesExternalChanges: false, defaults: defaults)
+        let entry = food("Cake", at: date(15, 16), calories: 400)
+        store.replaceAllEntries([entry])
+        let gate = Gate()
+        let log = EffectLog()
+        var effects = log.effects
+        effects.entryUpdated = { written in
+            log.updated.append(written)
+            await gate.wait()
+            return true
+        }
+        let edit = Task {
+            try await DiaryShortcutService.updateFoodEntry(
+                id: entry.id, edit: .init(calories: 350), store: store, defaults: defaults, effects: effects
+            )
+        }
+        while !gate.isWaiting { await Task.yield() }
+
+        // The entry is then deleted on screen. HealthKitManager.deleteNutrition gives the
+        // removal its turn in the entry's queue, as this stand-in for it does.
+        let screenDelete = HealthKitManager.enqueueNutritionOperation(for: entry.id) { log.deleted.append(entry.id) }
+        // Another entry's change does not wait for this one.
+        let other = UUID()
+        await HealthKitManager.enqueueNutritionOperation(for: other) { log.deleted.append(other) }.value
+        #expect(log.deleted == [other], "the removal waits for the write in progress")
+
+        gate.open()
+        _ = try await edit.value
+        await screenDelete.value
+        #expect(log.updated.map(\.calories) == [350])
+        #expect(log.deleted == [other, entry.id], "the removal comes after the write, so the samples stay gone")
+        #expect(pendingHealth(defaults).updates.isEmpty && pendingHealth(defaults).deletes.isEmpty)
+    }
     // MARK: - Entities and queries
 
     @Test func suggestionsPutTodayFirstNewestFirstAndAreCapped() {

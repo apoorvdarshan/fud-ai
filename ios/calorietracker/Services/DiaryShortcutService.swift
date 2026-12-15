@@ -121,30 +121,19 @@ enum DiaryShortcutService {
         }
     }
 
-    /// The last Apple Health change started. Each one waits for the one before it, so the
-    /// changes to an entry reach Health one at a time, in the order they were saved.
-    private static var foodHealthTail: Task<Void, Never>?
-
     /// The newest change queued for each entry, numbered in the order they were queued. A
     /// change that Health took clears its entry only while it is still the entry's newest:
     /// an edit saved meanwhile has its own write to come, and stays queued until that works.
     private static var newestFoodHealthChange: [UUID: Int] = [:]
     private static var foodHealthChangeCount = 0
 
-    @discardableResult
-    private static func enqueueFoodHealth(_ operation: @escaping () async -> Void) -> Task<Void, Never> {
-        let previous = foodHealthTail
-        let task = Task {
-            _ = await previous?.value
-            await operation()
-        }
-        foodHealthTail = task
-        return task
-    }
-
-    /// Queues an Apple Health change for `id` under `key` and starts it behind the changes
-    /// already started. Called in the same turn of the main actor as the diary save, before
-    /// anything waits. The task returned ends once the change has had its turn.
+    /// Queues an Apple Health change for `id` under `key` and gives it its turn among the
+    /// entry's Apple Health changes. That queue is HealthKitManager's, which the diary on
+    /// screen uses too: the changes to an entry reach Health one at a time, in the order the
+    /// diary took them, so a delete made on screen while a shortcut's write is in progress
+    /// comes after that write and not in the middle of it. Called in the same turn of the
+    /// main actor as the diary save, before anything waits. The task returned ends once the
+    /// change has had its turn.
     private static func startFoodHealthChange(
         _ id: UUID,
         forKey key: String,
@@ -155,7 +144,7 @@ enum DiaryShortcutService {
         foodHealthChangeCount += 1
         let number = foodHealthChangeCount
         newestFoodHealthChange[id] = number
-        return enqueueFoodHealth {
+        return HealthKitManager.enqueueNutritionOperation(for: id) {
             // No longer the entry's newest: a later change is queued behind this one, or a
             // retry has already written the entry as it is now. Either covers this one.
             guard newestFoodHealthChange[id] == number, await change() else { return }
@@ -194,7 +183,7 @@ enum DiaryShortcutService {
         savePendingFoodHealthIDs(updates, forKey: pendingFoodUpdatesKey, defaults: defaults)
         savePendingFoodHealthIDs(deletes, forKey: pendingFoodDeletesKey, defaults: defaults)
         for id in updates.sorted(by: { $0.uuidString < $1.uuidString }) {
-            await enqueueFoodHealth {
+            await HealthKitManager.enqueueNutritionOperation(for: id) {
                 // Checked when its turn comes: while the changes before it ran, an action or
                 // another retry can have written the entry, edited it or deleted it.
                 guard pendingFoodHealthIDs(forKey: pendingFoodUpdatesKey, defaults: defaults).contains(id),
@@ -205,7 +194,7 @@ enum DiaryShortcutService {
             }.value
         }
         for id in deletes.sorted(by: { $0.uuidString < $1.uuidString }) {
-            await enqueueFoodHealth {
+            await HealthKitManager.enqueueNutritionOperation(for: id) {
                 guard pendingFoodHealthIDs(forKey: pendingFoodDeletesKey, defaults: defaults).contains(id),
                       !store.entries.contains(where: { $0.id == id }) else { return }
                 let number = newestFoodHealthChange[id]

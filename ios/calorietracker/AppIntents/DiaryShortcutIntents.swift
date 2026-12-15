@@ -142,7 +142,7 @@ struct EditFoodEntryIntent: AppIntent {
             fat: fat,
             mealType: meal?.mealType
         )
-        let saved = try DiaryShortcutService.updateFoodEntry(id: entry.id, edit: edit)
+        let saved = try await DiaryShortcutService.updateFoodEntry(id: entry.id, edit: edit)
         return .result(
             value: DiaryShortcutLogic.entity(for: saved),
             dialog: IntentDialog(DiaryShortcutLogic.updatedText(for: saved))
@@ -175,7 +175,7 @@ struct DeleteFoodEntryIntent: AppIntent {
         let current = try DiaryShortcutService.foodEntry(id: entry.id)
         try await confirm(IntentDialog(DiaryShortcutLogic.deleteQuestion(for: current)), entry: current)
         // Only the row the question showed, if it is still at the same time.
-        let deleted = try DiaryShortcutService.deleteFoodEntry(current)
+        let deleted = try await DiaryShortcutService.deleteFoodEntry(current)
         return .result(dialog: IntentDialog(DiaryShortcutLogic.deletedText(for: deleted)))
     }
 

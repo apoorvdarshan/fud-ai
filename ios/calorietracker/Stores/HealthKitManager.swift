@@ -787,20 +787,23 @@ class HealthKitManager {
     /// Each sample is tagged with the entry's UUID so it can be deleted later.
     func writeNutrition(for entry: FoodEntry) {
         guard UserDefaults.standard.bool(forKey: "healthKitEnabled") else { return }
+        let samples = nutritionSamples(for: entry)
+        guard !samples.isEmpty else { return }
+        healthStore.save(samples) { _, _ in }
+    }
 
+    /// The samples `writeNutrition` saves: one per value Fud AI may share.
+    private func nutritionSamples(for entry: FoodEntry) -> [HKQuantitySample] {
         var metadata = HealthFoodServingMetadata(entry: entry).dictionary
         metadata.merge([
             "fudai_entry_id": entry.id.uuidString,
             HKMetadataKeyFoodType: entry.name,
         ]) { _, new in new }
 
-        let samples = nutritionQuantities(for: entry).compactMap { quantity -> HKQuantitySample? in
+        return nutritionQuantities(for: entry).compactMap { quantity -> HKQuantitySample? in
             guard isSharingAuthorized(quantity.identifier) else { return nil }
             return makeSample(quantity.identifier, value: quantity.value, unit: quantity.unit, date: entry.timestamp, metadata: metadata)
         }
-
-        guard !samples.isEmpty else { return }
-        healthStore.save(samples) { _, _ in }
     }
 
     /// Deletes all nutrition samples written for this entry. Bypasses `healthKitEnabled` so
@@ -822,6 +825,25 @@ class HealthKitManager {
                 writeNutrition(for: entry)
             }
         }
+    }
+
+    /// `updateNutrition` for a caller that has to wait, such as a Shortcuts action, which
+    /// iOS can suspend as soon as it returns. Says whether Apple Health took the whole
+    /// change. Nothing is written after a failed delete, so old and new samples never add up.
+    func replaceNutrition(for entry: FoodEntry) async -> Bool {
+        guard await deleteNutritionSamples(entryID: entry.id) else { return false }
+        guard UserDefaults.standard.bool(forKey: "healthKitEnabled") else { return true }
+        let samples = nutritionSamples(for: entry)
+        guard !samples.isEmpty else { return true }
+        return await withCheckedContinuation { continuation in
+            healthStore.save(samples) { success, _ in continuation.resume(returning: success) }
+        }
+    }
+
+    /// `deleteNutrition` for a caller that has to wait. True once the samples are gone,
+    /// or when there were none.
+    func removeNutrition(entryID: UUID) async -> Bool {
+        await deleteNutritionSamples(entryID: entryID)
     }
 
     /// Backfills nutrition samples for any entries logged before HealthKit nutrition sync was enabled.
@@ -1081,18 +1103,28 @@ class HealthKitManager {
         }
     }
 
-    private func deleteNutritionSamples(entryID: UUID) async {
+    /// Returns whether every type Fud AI may share was cleared. The others can't hold
+    /// samples Fud AI could delete, so they don't count.
+    @discardableResult
+    private func deleteNutritionSamples(entryID: UUID) async -> Bool {
+        guard HKHealthStore.isHealthDataAvailable() else { return true }
         let predicate = HKQuery.predicateForObjects(withMetadataKey: "fudai_entry_id", operatorType: .equalTo, value: entryID.uuidString)
-        await withTaskGroup(of: Void.self) { group in
+        return await withTaskGroup(of: Bool.self) { group in
             for identifier in nutritionTypeIdentifiers {
+                let counts = isSharingAuthorized(identifier)
                 group.addTask { [healthStore] in
                     await withCheckedContinuation { continuation in
-                        healthStore.deleteObjects(of: HKQuantityType(identifier), predicate: predicate) { _, _, _ in
-                            continuation.resume()
+                        healthStore.deleteObjects(of: HKQuantityType(identifier), predicate: predicate) { success, _, error in
+                            // Nothing to delete is what an entry that was never written looks like.
+                            let nothingMatched = (error as? HKError)?.code == .errorNoData
+                            continuation.resume(returning: success || nothingMatched || !counts)
                         }
                     }
                 }
             }
+            var cleared = true
+            for await typeCleared in group where !typeCleared { cleared = false }
+            return cleared
         }
     }
 

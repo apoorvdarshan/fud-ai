@@ -421,7 +421,7 @@ private struct RepeatingFoodManageRow: View {
                 get: { !food.isPaused },
                 set: { isOn in _ = store?.setPaused(!isOn, id: food.id, loggingInto: foodStore) }
             ),
-            undoSkip: { day in withAnimation { _ = store?.undoSkip(id: food.id, day: day) } }
+            undoSkip: { day in withAnimation { _ = store?.undoSkip(id: food.id, day: day, loggingInto: foodStore) } }
         )
         .listRowBackground(AppColors.appCard)
         .contentShape(Rectangle())
@@ -474,7 +474,7 @@ private struct RepeatingFoodManageRow: View {
     private var skipButton: some View {
         if let skippedDay {
             Button {
-                withAnimation { _ = store?.undoSkip(id: food.id, day: skippedDay) }
+                withAnimation { _ = store?.undoSkip(id: food.id, day: skippedDay, loggingInto: foodStore) }
             } label: {
                 Label { Text("Undo skip", tableName: table) } icon: { Image(systemName: "arrow.uturn.backward") }
             }

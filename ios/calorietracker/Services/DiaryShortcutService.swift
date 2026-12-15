@@ -78,18 +78,20 @@ enum DiaryShortcutService {
 
     /// What a saved change to the food diary sets off outside the store. The app's own
     /// FoodStore has these connected as callbacks; a shortcut works on a store of its
-    /// own, like SiriLoggingService, and runs them itself.
+    /// own, like SiriLoggingService, and runs them itself. The Apple Health ones say
+    /// whether Health took the change: the action waits for them, because iOS can
+    /// suspend the app as soon as it returns.
     struct FoodEffects {
-        var entryUpdated: (FoodEntry) -> Void
-        var entryDeleted: (UUID) -> Void
+        var entryUpdated: (FoodEntry) async -> Bool
+        var entryDeleted: (UUID) async -> Bool
         var diaryChanged: (FoodStore) -> Void
 
         static var live: FoodEffects {
             FoodEffects(
                 // Replaces the entry's Apple Health samples, as FoodStore.onEntryUpdated does.
-                entryUpdated: { HealthKitManager().updateNutrition(for: $0) },
+                entryUpdated: { await HealthKitManager().replaceNutrition(for: $0) },
                 // Removes them, as FoodStore.onEntryDeleted does.
-                entryDeleted: { HealthKitManager().deleteNutrition(entryID: $0) },
+                entryDeleted: { await HealthKitManager().removeNutrition(entryID: $0) },
                 diaryChanged: { store in
                     // The widgets, the Watch and the reminders that depend on the diary.
                     SiriLoggingService.publishAfterFoodChange(foodStore: store)
@@ -97,6 +99,81 @@ enum DiaryShortcutService {
                     FoodStore.postExternalChangeNotification()
                 }
             )
+        }
+    }
+
+    /// Apple Health changes from these actions that Health has not taken yet, by entry id.
+    /// Each is queued before it starts and cleared once it succeeds, so one that fails, or
+    /// is cut short when iOS suspends the app, is tried again when the app next opens, as
+    /// water is. The keys start with "healthKit", which keeps them out of iCloud backups.
+    static let pendingFoodUpdatesKey = "healthKitShortcutFoodUpdates"
+    static let pendingFoodDeletesKey = "healthKitShortcutFoodDeletes"
+
+    static func pendingFoodHealthIDs(forKey key: String, defaults: UserDefaults = .standard) -> Set<UUID> {
+        Set((defaults.stringArray(forKey: key) ?? []).compactMap(UUID.init(uuidString:)))
+    }
+
+    private static func savePendingFoodHealthIDs(_ ids: Set<UUID>, forKey key: String, defaults: UserDefaults) {
+        if ids.isEmpty {
+            defaults.removeObject(forKey: key)
+        } else {
+            defaults.set(ids.map(\.uuidString).sorted(), forKey: key)
+        }
+    }
+
+    /// Queues an Apple Health change for `id` under `key`. Done in the same turn of the
+    /// main actor as the diary save, before anything waits.
+    private static func queueFoodHealthChange(_ id: UUID, forKey key: String, defaults: UserDefaults) {
+        savePendingFoodHealthIDs(pendingFoodHealthIDs(forKey: key, defaults: defaults).union([id]), forKey: key, defaults: defaults)
+    }
+
+    /// Runs a queued change and clears it once Apple Health took it.
+    private static func runFoodHealthChange(
+        _ id: UUID,
+        forKey key: String,
+        defaults: UserDefaults,
+        change: () async -> Bool
+    ) async {
+        guard await change() else { return }
+        savePendingFoodHealthIDs(
+            pendingFoodHealthIDs(forKey: key, defaults: defaults).subtracting([id]), forKey: key, defaults: defaults
+        )
+    }
+
+    /// True while a retry runs: each activation starts one, and two must not write the same entry.
+    private static var isRetryingFoodHealth = false
+
+    /// Tries the queued Apple Health changes again, against the diary as it is now: an entry
+    /// is written from its current row, or removed while it is still gone. A queued change
+    /// whose entry has since gone without being deleted, or came back, is dropped, as for
+    /// water: an iCloud restore leaves Apple Health as it is.
+    static func retryPendingFoodHealth(
+        in store: FoodStore,
+        defaults: UserDefaults = .standard,
+        effects: FoodEffects? = nil
+    ) async {
+        // A diary that could not be read would make every queued entry look gone.
+        guard !store.isPersistenceBlocked, !isRetryingFoodHealth else { return }
+        isRetryingFoodHealth = true
+        defer { isRetryingFoodHealth = false }
+        // Here, not as a default argument: an async function's defaults can't reach the main actor.
+        let effects = effects ?? .live
+        let ids = Set(store.entries.map(\.id))
+        let updates = pendingFoodHealthIDs(forKey: pendingFoodUpdatesKey, defaults: defaults).intersection(ids)
+        let deletes = pendingFoodHealthIDs(forKey: pendingFoodDeletesKey, defaults: defaults).subtracting(ids)
+        savePendingFoodHealthIDs(updates, forKey: pendingFoodUpdatesKey, defaults: defaults)
+        savePendingFoodHealthIDs(deletes, forKey: pendingFoodDeletesKey, defaults: defaults)
+        for id in updates.sorted(by: { $0.uuidString < $1.uuidString }) {
+            // The diary is read again for each one: it can change while Health works.
+            guard let entry = DiaryShortcutLogic.entry(withID: id, in: store.entries) else { continue }
+            await runFoodHealthChange(id, forKey: pendingFoodUpdatesKey, defaults: defaults) {
+                await effects.entryUpdated(entry)
+            }
+        }
+        for id in deletes.sorted(by: { $0.uuidString < $1.uuidString }) where !store.entries.contains(where: { $0.id == id }) {
+            await runFoodHealthChange(id, forKey: pendingFoodDeletesKey, defaults: defaults) {
+                await effects.entryDeleted(id)
+            }
         }
     }
 
@@ -108,20 +185,22 @@ enum DiaryShortcutService {
         return store
     }
 
-    static func foodEntry(id: UUID, store: FoodStore? = nil) throws -> FoodEntry {
+    /// The row that stands for `id`: the one a picker offers for it.
+    static func foodEntry(id: UUID, store: FoodStore? = nil, now: Date = .now) throws -> FoodEntry {
         let store = try store ?? savedFoodStore()
-        guard let entry = store.entries.first(where: { $0.id == id }) else { throw DiaryShortcutError.entryNotFound }
+        guard let entry = DiaryShortcutLogic.entry(withID: id, in: store.entries, now: now) else {
+            throw DiaryShortcutError.entryNotFound
+        }
         return entry
     }
 
-    /// The entities for the ids that are still in the diary, in the order asked for.
-    static func entities(for identifiers: [UUID], store: FoodStore? = nil) throws -> [FoodEntryEntity] {
+    /// The entities for the ids that are still in the diary, in the order asked for, each
+    /// from the row a picker offers for it.
+    static func entities(for identifiers: [UUID], store: FoodStore? = nil, now: Date = .now) throws -> [FoodEntryEntity] {
         let store = try store ?? savedFoodStore()
-        var byID: [UUID: FoodEntry] = [:]
-        for entry in store.entries where byID[entry.id] == nil {
-            byID[entry.id] = entry
-        }
-        return identifiers.compactMap { byID[$0] }.map { DiaryShortcutLogic.entity(for: $0) }
+        return identifiers
+            .compactMap { DiaryShortcutLogic.entry(withID: $0, in: store.entries, now: now) }
+            .map { DiaryShortcutLogic.entity(for: $0) }
     }
 
     static func suggestedEntities(store: FoodStore? = nil, now: Date = .now) throws -> [FoodEntryEntity] {
@@ -151,24 +230,31 @@ enum DiaryShortcutService {
 
     /// Saves an edit with FoodStore.updateEntry, the method the Edit Food screen saves
     /// with, and returns the entry as it is now. An edit that changes nothing saves nothing.
+    /// The row changed is the one a picker offers for the id, the row the user picked.
     @discardableResult
     static func updateFoodEntry(
         id: UUID,
         edit: DiaryShortcutLogic.FoodEdit,
         store: FoodStore? = nil,
         appStore: FoodStore? = nil,
-        effects: FoodEffects = .live
-    ) throws -> FoodEntry {
+        now: Date = .now,
+        defaults: UserDefaults = .standard,
+        effects: FoodEffects? = nil
+    ) async throws -> FoodEntry {
+        let effects = effects ?? .live
         // The app's store goes with the saved diary; a store passed in (tests) comes with its own or none.
         let appStore = store == nil ? liveFoodStore : appStore
         let store = try store ?? savedFoodStore()
-        let current = try foodEntry(id: id, store: store)
+        let current = try foodEntry(id: id, store: store, now: now)
         let updated = try DiaryShortcutLogic.applying(edit, to: current)
         guard DiaryShortcutLogic.differs(updated, from: current) else { return current }
-        guard store.updateEntry(updated) else { throw DiaryShortcutError.saveFailed }
-        let saved = store.entries.first { $0.id == id } ?? updated
-        effects.entryUpdated(saved)
+        guard store.updateEntry(updated, replacingRowAt: current.timestamp) else { throw DiaryShortcutError.saveFailed }
+        let saved = store.entries.first { $0.id == id && $0.timestamp == updated.timestamp } ?? updated
+        queueFoodHealthChange(saved.id, forKey: pendingFoodUpdatesKey, defaults: defaults)
         diaryChanged(store, appStore: appStore, effects: effects)
+        await runFoodHealthChange(saved.id, forKey: pendingFoodUpdatesKey, defaults: defaults) {
+            await effects.entryUpdated(saved)
+        }
         return saved
     }
 
@@ -180,28 +266,33 @@ enum DiaryShortcutService {
         _ confirmed: FoodEntry,
         store: FoodStore? = nil,
         appStore: FoodStore? = nil,
-        effects: FoodEffects = .live
-    ) throws -> FoodEntry {
+        defaults: UserDefaults = .standard,
+        effects: FoodEffects? = nil
+    ) async throws -> FoodEntry {
+        let effects = effects ?? .live
         let appStore = store == nil ? liveFoodStore : appStore
         let store = try store ?? savedFoodStore()
         guard let current = store.entries.first(where: { $0.id == confirmed.id && $0.timestamp == confirmed.timestamp }) else {
             throw DiaryShortcutError.entryNotFound
         }
         guard store.deletePreviewedEntries([current]) != nil else { throw DiaryShortcutError.saveFailed }
-        if let kept = store.entries.first(where: { $0.id == current.id }) {
-            // Apple Health files both rows under the one id, so it is rewritten for the row that stays.
-            effects.entryUpdated(kept)
-        } else {
-            effects.entryDeleted(current.id)
-        }
+        let kept = store.entries.first(where: { $0.id == current.id })
+        let key = kept == nil ? pendingFoodDeletesKey : pendingFoodUpdatesKey
+        queueFoodHealthChange(current.id, forKey: key, defaults: defaults)
         diaryChanged(store, appStore: appStore, effects: effects)
+        await runFoodHealthChange(current.id, forKey: key, defaults: defaults) {
+            // Apple Health files both rows under the one id, so it is rewritten for the row that stays.
+            if let kept { return await effects.entryUpdated(kept) }
+            return await effects.entryDeleted(current.id)
+        }
         return current
     }
 
-    /// After a saved change. The app's store reloads now, in the same turn of the main actor
-    /// as the save, so nothing on screen can save its older copy of the diary over the change.
-    /// Once the app has connected its callbacks they update the widgets and reminders; before
-    /// that (a shortcut can run in the background first) the effects do.
+    /// After a saved change, before Apple Health is waited for. The app's store reloads now,
+    /// in the same turn of the main actor as the save, so nothing on screen can save its
+    /// older copy of the diary over the change. Once the app has connected its callbacks
+    /// they update the widgets and reminders; before that (a shortcut can run in the
+    /// background first) the effects do.
     private static func diaryChanged(_ store: FoodStore, appStore: FoodStore?, effects: FoodEffects) {
         appStore?.reloadFromDefaults()
         if appStore?.onEntriesChanged == nil { effects.diaryChanged(store) }

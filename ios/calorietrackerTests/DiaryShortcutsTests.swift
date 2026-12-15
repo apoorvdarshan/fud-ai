@@ -55,19 +55,38 @@ struct DiaryShortcutsTests {
         )
     }
 
-    /// Records the side effects instead of touching Apple Health and the widgets.
+    /// Records the side effects instead of touching Apple Health and the widgets. Health
+    /// answers only after a turn of the main actor, so an action that did not wait for it
+    /// would return first.
     private final class EffectLog {
         var updated: [FoodEntry] = []
         var deleted: [UUID] = []
         var diaryChanges = 0
+        /// Whether Apple Health takes the changes.
+        var healthAccepts = true
 
         var effects: DiaryShortcutService.FoodEffects {
             DiaryShortcutService.FoodEffects(
-                entryUpdated: { self.updated.append($0) },
-                entryDeleted: { self.deleted.append($0) },
+                entryUpdated: { entry in
+                    await Task.yield()
+                    self.updated.append(entry)
+                    return self.healthAccepts
+                },
+                entryDeleted: { id in
+                    await Task.yield()
+                    self.deleted.append(id)
+                    return self.healthAccepts
+                },
                 diaryChanged: { _ in self.diaryChanges += 1 }
             )
         }
+    }
+
+    private func pendingHealth(_ defaults: UserDefaults) -> (updates: Set<UUID>, deletes: Set<UUID>) {
+        (
+            DiaryShortcutService.pendingFoodHealthIDs(forKey: DiaryShortcutService.pendingFoodUpdatesKey, defaults: defaults),
+            DiaryShortcutService.pendingFoodHealthIDs(forKey: DiaryShortcutService.pendingFoodDeletesKey, defaults: defaults)
+        )
     }
 
     // MARK: - Export Food Diary
@@ -242,7 +261,7 @@ struct DiaryShortcutsTests {
         }
     }
 
-    @Test func editSavesThroughTheStoreAndTellsHealthAndTheWidgets() throws {
+    @Test func editSavesThroughTheStoreAndTellsHealthAndTheWidgets() async throws {
         let (defaults, suite) = makeDefaults()
         defer { defaults.removePersistentDomain(forName: suite) }
         let store = FoodStore(observesExternalChanges: false, defaults: defaults)
@@ -253,7 +272,7 @@ struct DiaryShortcutsTests {
         store.onEntryUpdated = { storeUpdates.append($0) }
         let log = EffectLog()
 
-        let saved = try DiaryShortcutService.updateFoodEntry(
+        let saved = try await DiaryShortcutService.updateFoodEntry(
             id: target.id, edit: .init(calories: 450, fat: 12), store: store, effects: log.effects
         )
         #expect(saved.calories == 450 && saved.fat == 12 && saved.name == "Pasta")
@@ -265,37 +284,37 @@ struct DiaryShortcutsTests {
         #expect(reloaded.entries.first { $0.id == other.id }?.calories == 100)
     }
 
-    @Test func anEditThatChangesNothingSavesNothing() throws {
+    @Test func anEditThatChangesNothingSavesNothing() async throws {
         let (defaults, suite) = makeDefaults()
         defer { defaults.removePersistentDomain(forName: suite) }
         let store = FoodStore(observesExternalChanges: false, defaults: defaults)
         let target = food("Pasta", at: date(15, 13), calories: 600)
         store.replaceAllEntries([target])
         let log = EffectLog()
-        let saved = try DiaryShortcutService.updateFoodEntry(
+        let saved = try await DiaryShortcutService.updateFoodEntry(
             id: target.id, edit: .init(calories: 600), store: store, effects: log.effects
         )
         #expect(saved.calories == 600)
         #expect(log.updated.isEmpty && log.diaryChanges == 0)
     }
 
-    @Test func editingOrDeletingAMissingEntryFails() {
+    @Test func editingOrDeletingAMissingEntryFails() async {
         let (defaults, suite) = makeDefaults()
         defer { defaults.removePersistentDomain(forName: suite) }
         let store = FoodStore(observesExternalChanges: false, defaults: defaults)
         let log = EffectLog()
-        #expect(throws: DiaryShortcutError.entryNotFound) {
-            try DiaryShortcutService.updateFoodEntry(id: UUID(), edit: .init(calories: 1), store: store, effects: log.effects)
+        await #expect(throws: DiaryShortcutError.entryNotFound) {
+            try await DiaryShortcutService.updateFoodEntry(id: UUID(), edit: .init(calories: 1), store: store, effects: log.effects)
         }
-        #expect(throws: DiaryShortcutError.entryNotFound) {
-            try DiaryShortcutService.deleteFoodEntry(food("Gone", at: date(15, 9)), store: store, effects: log.effects)
+        await #expect(throws: DiaryShortcutError.entryNotFound) {
+            try await DiaryShortcutService.deleteFoodEntry(food("Gone", at: date(15, 9)), store: store, effects: log.effects)
         }
         #expect(log.updated.isEmpty && log.deleted.isEmpty && log.diaryChanges == 0)
     }
 
     // MARK: - Delete Food Entry
 
-    @Test func deleteRemovesTheEntryThroughTheStore() throws {
+    @Test func deleteRemovesTheEntryThroughTheStore() async throws {
         let (defaults, suite) = makeDefaults()
         defer { defaults.removePersistentDomain(forName: suite) }
         let store = FoodStore(observesExternalChanges: false, defaults: defaults)
@@ -304,7 +323,7 @@ struct DiaryShortcutsTests {
         store.replaceAllEntries([target, kept])
         let log = EffectLog()
 
-        let deleted = try DiaryShortcutService.deleteFoodEntry(target, store: store, effects: log.effects)
+        let deleted = try await DiaryShortcutService.deleteFoodEntry(target, store: store, effects: log.effects)
         #expect(deleted.name == "Cake")
         #expect(log.deleted == [target.id] && log.updated.isEmpty && log.diaryChanges == 1)
         #expect(FoodStore(observesExternalChanges: false, defaults: defaults).entries.map(\.id) == [kept.id])
@@ -315,7 +334,7 @@ struct DiaryShortcutsTests {
         #expect(String(localized: Logic.deletedText(for: target)).contains("Cake"))
     }
 
-    @Test func deleteRemovesOnlyTheConfirmedRowOfARepeatedID() throws {
+    @Test func deleteRemovesOnlyTheConfirmedRowOfARepeatedID() async throws {
         let (defaults, suite) = makeDefaults()
         defer { defaults.removePersistentDomain(forName: suite) }
         let store = FoodStore(observesExternalChanges: false, defaults: defaults)
@@ -327,7 +346,7 @@ struct DiaryShortcutsTests {
         store.replaceAllEntries([confirmed, otherDay, moved])
         let log = EffectLog()
 
-        try DiaryShortcutService.deleteFoodEntry(confirmed, store: store, effects: log.effects)
+        try await DiaryShortcutService.deleteFoodEntry(confirmed, store: store, effects: log.effects)
         let saved = FoodStore(observesExternalChanges: false, defaults: defaults).entries
         #expect(saved.map(\.timestamp) == [otherDay.timestamp, moved.timestamp], "the row the question didn't show stays")
         #expect(log.updated.map(\.timestamp) == [otherDay.timestamp], "Apple Health is rewritten for the row that stays")
@@ -335,13 +354,13 @@ struct DiaryShortcutsTests {
 
         // A row whose time changed after the question is not deleted.
         let asConfirmed = food("Tea", at: date(15, 9), id: moved.id)
-        #expect(throws: DiaryShortcutError.entryNotFound) {
-            try DiaryShortcutService.deleteFoodEntry(asConfirmed, store: store, effects: log.effects)
+        await #expect(throws: DiaryShortcutError.entryNotFound) {
+            try await DiaryShortcutService.deleteFoodEntry(asConfirmed, store: store, effects: log.effects)
         }
         #expect(store.entries.contains { $0.id == moved.id })
     }
 
-    @Test func theAppsStoreTakesAShortcutChangeBeforeItCanSaveOverIt() throws {
+    @Test func theAppsStoreTakesAShortcutChangeBeforeItCanSaveOverIt() async throws {
         let (defaults, suite) = makeDefaults()
         defer { defaults.removePersistentDomain(forName: suite) }
         // The app's store as it was when the shortcut ran. A notification would reload it only later.
@@ -352,11 +371,11 @@ struct DiaryShortcutsTests {
         app.replaceAllEntries([edited, deleted, onScreen])
         let log = EffectLog()
 
-        try DiaryShortcutService.updateFoodEntry(
+        try await DiaryShortcutService.updateFoodEntry(
             id: edited.id, edit: .init(calories: 450),
             store: FoodStore(observesExternalChanges: false, defaults: defaults), appStore: app, effects: log.effects
         )
-        try DiaryShortcutService.deleteFoodEntry(
+        try await DiaryShortcutService.deleteFoodEntry(
             deleted, store: FoodStore(observesExternalChanges: false, defaults: defaults), appStore: app, effects: log.effects
         )
         #expect(Set(app.entries.map(\.id)) == [edited.id, onScreen.id])
@@ -374,11 +393,62 @@ struct DiaryShortcutsTests {
         // Once the app has connected its callbacks, they alone tell the widgets.
         var appChanges = 0
         app.onEntriesChanged = { appChanges += 1 }
-        try DiaryShortcutService.updateFoodEntry(
+        try await DiaryShortcutService.updateFoodEntry(
             id: edited.id, edit: .init(calories: 500),
             store: FoodStore(observesExternalChanges: false, defaults: defaults), appStore: app, effects: log.effects
         )
         #expect(appChanges == 1 && log.diaryChanges == 2)
+    }
+
+    @Test func editAndDeleteWaitForAppleHealthAndKeepWhatFailedForLater() async throws {
+        let (defaults, suite) = makeDefaults()
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let store = FoodStore(observesExternalChanges: false, defaults: defaults)
+        let edited = food("Pasta", at: date(15, 13), calories: 600)
+        let deleted = food("Cake", at: date(15, 16))
+        store.replaceAllEntries([edited, deleted])
+        let refused = EffectLog()
+        refused.healthAccepts = false
+
+        try await DiaryShortcutService.updateFoodEntry(
+            id: edited.id, edit: .init(calories: 450), store: store, defaults: defaults, effects: refused.effects
+        )
+        #expect(refused.updated.map(\.calories) == [450], "the action returns only once Apple Health has answered")
+        try await DiaryShortcutService.deleteFoodEntry(deleted, store: store, defaults: defaults, effects: refused.effects)
+        #expect(refused.deleted == [deleted.id])
+        #expect(pendingHealth(defaults).updates == [edited.id], "what Health refused is kept")
+        #expect(pendingHealth(defaults).deletes == [deleted.id])
+
+        // The app tries them again when it next opens, from the diary as it is then.
+        let log = EffectLog()
+        await DiaryShortcutService.retryPendingFoodHealth(in: store, defaults: defaults, effects: log.effects)
+        #expect(log.updated.map(\.calories) == [450])
+        #expect(log.deleted == [deleted.id])
+        #expect(pendingHealth(defaults).updates.isEmpty && pendingHealth(defaults).deletes.isEmpty)
+        await DiaryShortcutService.retryPendingFoodHealth(in: store, defaults: defaults, effects: log.effects)
+        #expect(log.updated.count == 1 && log.deleted.count == 1, "what Health took is not sent again")
+    }
+
+    @Test func aRetryLeavesAppleHealthAloneForEntriesARestoreChanged() async throws {
+        let (defaults, suite) = makeDefaults()
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let store = FoodStore(observesExternalChanges: false, defaults: defaults)
+        let edited = food("Pasta", at: date(15, 13), calories: 600)
+        let deleted = food("Cake", at: date(15, 16))
+        store.replaceAllEntries([edited, deleted])
+        let refused = EffectLog()
+        refused.healthAccepts = false
+        try await DiaryShortcutService.updateFoodEntry(
+            id: edited.id, edit: .init(calories: 450), store: store, defaults: defaults, effects: refused.effects
+        )
+        try await DiaryShortcutService.deleteFoodEntry(deleted, store: store, defaults: defaults, effects: refused.effects)
+
+        // An iCloud restore then put back a diary without the edited entry and with the deleted one.
+        store.replaceAllEntries([deleted])
+        let log = EffectLog()
+        await DiaryShortcutService.retryPendingFoodHealth(in: store, defaults: defaults, effects: log.effects)
+        #expect(log.updated.isEmpty && log.deleted.isEmpty)
+        #expect(pendingHealth(defaults).updates.isEmpty && pendingHealth(defaults).deletes.isEmpty)
     }
 
     // MARK: - Entities and queries
@@ -399,6 +469,41 @@ struct DiaryShortcutsTests {
 
         let many = (0..<60).map { food("Meal \($0)", at: date(1, 0).addingTimeInterval(Double($0) * 3_600)) }
         #expect(Logic.suggestedEntries(from: many, now: now, calendar: calendar).count == Logic.suggestionLimit)
+    }
+
+    @Test func anActionChangesTheRowThePickerOffered() async throws {
+        let (defaults, suite) = makeDefaults()
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let store = FoodStore(observesExternalChanges: false, defaults: defaults)
+        // An old Apple Health restore left one id on two days, the older row saved first.
+        let local = Calendar.current
+        let now = date(15, 12)
+        let id = UUID()
+        let today = food("Soup", at: local.startOfDay(for: now).addingTimeInterval(3_600), calories: 500, id: id)
+        let older = food("Soup", at: local.date(byAdding: .day, value: -1, to: today.timestamp)!, calories: 300, id: id)
+        store.replaceAllEntries([older, today, food("Tea", at: today.timestamp.addingTimeInterval(60))])
+
+        let offered = try #require(try DiaryShortcutService.suggestedEntities(store: store, now: now).first(where: { $0.id == id }))
+        #expect(offered.time == today.timestamp)
+        #expect(try DiaryShortcutService.entities(matching: "soup", store: store, now: now).map(\.time) == [today.timestamp])
+        #expect(try DiaryShortcutService.entities(for: [id], store: store, now: now).map(\.time) == [today.timestamp],
+                "a saved shortcut finds the row it offered")
+        #expect(try DiaryShortcutService.foodEntry(id: id, store: store, now: now).timestamp == today.timestamp,
+                "Delete Food Entry asks about that row")
+
+        let log = EffectLog()
+        let saved = try await DiaryShortcutService.updateFoodEntry(
+            id: id, edit: .init(calories: 450), store: store, now: now, defaults: defaults, effects: log.effects
+        )
+        #expect(saved.timestamp == today.timestamp && saved.calories == 450)
+        #expect(log.updated.map(\.timestamp) == [today.timestamp])
+        let rows = FoodStore(observesExternalChanges: false, defaults: defaults).entries.filter { $0.id == id }
+        #expect(rows.map(\.calories) == [300, 450], "the older row stays as it was")
+
+        // A search can't offer the other row either, even when only its name matches.
+        var renamed = older
+        renamed.name = "Pasta"
+        #expect(Logic.entries(matching: "pasta", in: [renamed, today], now: now, calendar: local).isEmpty)
     }
 
     @Test func aDuplicatedIDIsOfferedOnce() {

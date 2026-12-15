@@ -197,7 +197,8 @@ enum DiaryShortcutLogic {
     }
 
     /// Entries whose name holds every word of `query`, ignoring case and accents, in the
-    /// picker's order. An empty query gives the suggestions.
+    /// picker's order. An empty query gives the suggestions. Only the row that stands for
+    /// an id can match, so a search offers the row an action will change.
     static func entries(
         matching query: String,
         in entries: [FoodEntry],
@@ -209,10 +210,22 @@ enum DiaryShortcutLogic {
         guard !words.isEmpty else {
             return suggestedEntries(from: entries, now: now, calendar: calendar, limit: limit)
         }
-        let matches = entries.filter { entry in
+        let matches = pickerOrder(entries, now: now, calendar: calendar).filter { entry in
             words.allSatisfy { entry.name.range(of: $0, options: [.caseInsensitive, .diacriticInsensitive]) != nil }
         }
-        return Array(pickerOrder(matches, now: now, calendar: calendar).prefix(max(0, limit)))
+        return Array(matches.prefix(max(0, limit)))
+    }
+
+    /// The row that stands for `id`: the one a picker offers for it. Finding, reading and
+    /// editing an entry by its id use this row too, so an action changes the row the user
+    /// picked even when an old diary holds the id twice.
+    static func entry(
+        withID id: UUID,
+        in entries: [FoodEntry],
+        now: Date = .now,
+        calendar: Calendar = .current
+    ) -> FoodEntry? {
+        pickerOrder(entries.filter { $0.id == id }, now: now, calendar: calendar).first
     }
 
     /// The entries of one day, earliest first: the order they were eaten in.

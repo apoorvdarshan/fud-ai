@@ -4,7 +4,8 @@ import Foundation
 /// from the diary, and are part of an iCloud backup like the rest of UserDefaults.
 ///
 /// The app cannot run in the background for this, so `logDueFoods` adds what is due
-/// each time the app becomes active, and after a food is added, rescheduled or resumed.
+/// each time the app becomes active, and after a food is added, rescheduled or resumed,
+/// or a skip is undone.
 @Observable
 final class RepeatingFoodStore {
     static let storageKey = "repeatingFoods"
@@ -120,12 +121,21 @@ final class RepeatingFoodStore {
         return change({ $0.replace(food) }) ? day : nil
     }
 
+    /// Takes back a skip, and logs that day at once if its time has already passed, as Android does.
     @discardableResult
-    func undoSkip(id: UUID, day: RepeatingDay) -> Bool {
+    func undoSkip(
+        id: UUID,
+        day: RepeatingDay,
+        loggingInto foodStore: FoodStore,
+        now: Date = .now,
+        calendar: Calendar = .current
+    ) -> Bool {
         reloadIfChangedElsewhere()
         guard var food = foods.first(where: { $0.id == id }), food.skippedDays.contains(day) else { return false }
         food.skippedDays.remove(day)
-        return change { $0.replace(food) }
+        guard change({ $0.replace(food) }) else { return false }
+        logDueFoods(into: foodStore, now: now, calendar: calendar)
+        return true
     }
 
     /// Stops repeating. Entries already in the diary stay there.

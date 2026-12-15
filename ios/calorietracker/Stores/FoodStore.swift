@@ -432,10 +432,14 @@ class FoodStore {
         }
     }
 
+    /// Replaces the row with the entry's id. `timestamp` picks the row when an old diary
+    /// holds the id more than once (an Apple Health restore); without it the first is replaced.
     @discardableResult
-    func updateEntry(_ entry: FoodEntry) -> Bool {
+    func updateEntry(_ entry: FoodEntry, replacingRowAt timestamp: Date? = nil) -> Bool {
         guard !isPersistenceBlocked else { return false }
-        guard let index = entries.firstIndex(where: { $0.id == entry.id }) else { return false }
+        guard let index = entries.firstIndex(where: {
+            $0.id == entry.id && (timestamp == nil || $0.timestamp == timestamp)
+        }) else { return false }
         let previous = entries[index]
         let previousFilenames = Set(previous.allImageFilenames)
         var entry = entry

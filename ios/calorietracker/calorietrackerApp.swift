@@ -299,6 +299,9 @@ struct calorietrackerApp: App {
             // Only the initial callback has matching phases. Later activations run below.
             if previousPhase == phase, phase == .active {
                 if hasCompletedOnboarding {
+                    // As on every later activation: Apple Health first, so the foods the
+                    // catch-up below adds reach it.
+                    wireUpHealthKit()
                     wireUpFoodStoreCallback()
                     absorbPendingWidgetWater()
                     // Foods that repeat (#805) are added while the app is in front.
@@ -421,6 +424,8 @@ struct calorietrackerApp: App {
 
         // Water logs a failed or interrupted write left queued.
         Task { [waterHealthSync] in await waterHealthSync.drain() }
+        // The same for food a shortcut edited or deleted.
+        Task { [foodStore] in await DiaryShortcutService.retryPendingFoodHealth(in: foodStore) }
 
         healthKitManager.onImportedWorkoutsChanged = { [healthKitManager, importedHealthWorkoutStore] in
             healthKitManager.synchronizeImportedWorkoutsWithHealthKit { workouts, queryStart in

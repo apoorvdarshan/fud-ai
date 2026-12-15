@@ -477,8 +477,9 @@ struct RepeatingFoodsTests {
             #expect(RepeatingFoodRules.upcomingSkippedDay(for: food, now: morning, calendar: calendar) == day(2026, 12, 15))
             #expect(RepeatingFoodRules.nextOccurrence(for: food, now: morning, calendar: calendar) == day(2026, 12, 16))
 
-            #expect(store.undoSkip(id: created.id, day: day(2026, 12, 15)))
-            #expect(!store.undoSkip(id: created.id, day: day(2026, 12, 15)))
+            #expect(store.undoSkip(id: created.id, day: day(2026, 12, 15), loggingInto: foods, now: morning, calendar: calendar))
+            #expect(foods.entries.isEmpty, "8:00 has not come yet")
+            #expect(!store.undoSkip(id: created.id, day: day(2026, 12, 15), loggingInto: foods, now: morning, calendar: calendar))
             #expect(store.skipNext(id: created.id, now: morning, calendar: calendar) == day(2026, 12, 15))
             #expect(store.logDueFoods(into: foods, now: date(2026, 12, 15, 9, 0), calendar: calendar) == 0)
             #expect(foods.entries.isEmpty)
@@ -487,6 +488,26 @@ struct RepeatingFoodsTests {
             #expect(foods.entries.map { RepeatingDay($0.timestamp, calendar: calendar) } == [day(2026, 12, 16)])
             #expect(store.foods.first?.skippedDays.isEmpty == true)
             #expect(store.foods.first?.lastLoggedDay == day(2026, 12, 16))
+        }
+    }
+
+    @Test func undoingASkipAfterItsTimeLogsTheDayAtOnce() throws {
+        try withStores { _, foods, store, _ in
+            let created = try #require(store.add(
+                vitamin(), weekdays: RepeatingFoodRules.allWeekdays, minuteOfDay: 8 * 60, mealType: .breakfast,
+                loggingInto: foods, now: date(2026, 12, 15, 7, 0), calendar: calendar
+            ))
+            #expect(store.skipNext(id: created.id, now: date(2026, 12, 15, 7, 30), calendar: calendar) == day(2026, 12, 15))
+            // The app opens at 9:00 and leaves the skipped day out; the row still offers Undo.
+            let now = date(2026, 12, 15, 9, 0)
+            #expect(store.logDueFoods(into: foods, now: now, calendar: calendar) == 0)
+            let food = try #require(store.foods.first)
+            #expect(RepeatingFoodRules.upcomingSkippedDay(for: food, now: now, calendar: calendar) == day(2026, 12, 15))
+
+            #expect(store.undoSkip(id: created.id, day: day(2026, 12, 15), loggingInto: foods, now: now, calendar: calendar))
+            #expect(foods.entries.map(\.timestamp) == [date(2026, 12, 15, 8, 0)], "logged without waiting for the next catch-up")
+            #expect(store.foods.first?.lastLoggedDay == day(2026, 12, 15))
+            #expect(store.logDueFoods(into: foods, now: date(2026, 12, 15, 10, 0), calendar: calendar) == 0)
         }
     }
 

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Progress health insights: health age and diet quality score (#817, #820). Rules in shared/health-insights/README.md. -->
+    <string name="health_insights_age_title">건강 나이</string>
+    <string name="health_insights_your_age">내 나이: %1$d</string>
+    <string name="health_insights_younger">실제 나이보다 젊음</string>
+    <string name="health_insights_older">실제 나이보다 많음</string>
+    <string name="health_insights_matches">실제 나이와 같음</string>
+    <string name="health_insights_factor_weight">체중</string>
+    <string name="health_insights_factor_activity">활동</string>
+    <string name="health_insights_factor_diet">식단 품질</string>
+    <string name="health_insights_factor_water">물</string>
+    <string name="health_insights_reason_bmi">BMI %1$s</string>
+    <string name="health_insights_reason_body_fat">체지방 %1$d%%</string>
+    <string name="health_insights_reason_workouts">주당 운동 %1$s분</string>
+    <string name="health_insights_reason_steps">하루 %1$s걸음</string>
+    <string name="health_insights_reason_activity_level">활동 수준 기준</string>
+    <string name="health_insights_reason_diet_score">식단 품질 %1$d</string>
+    <string name="health_insights_reason_diet_not_enough">기록한 날이 아직 부족해요</string>
+    <string name="health_insights_reason_water_percent">물 목표의 %1$d%%</string>
+    <string name="health_insights_reason_water_off">수분 기록이 꺼져 있어요</string>
+    <string name="health_insights_reason_water_not_enough">물 기록이 아직 부족해요</string>
+    <string name="health_insights_since_start">시작 이후: %1$s</string>
+    <string name="health_insights_since_start_caption">체중 변화에 따른 값</string>
+    <string name="health_insights_age_footer">기록한 내용을 바탕으로 인구 연구에 근거해 낸 추정치입니다. 의학적 평가가 아닙니다.</string>
+    <string name="health_insights_how_calculated">계산 방법</string>
+    <string name="health_insights_age_sheet_intro">건강 나이는 실제 나이에서 시작해 기록한 네 가지, 즉 체중, 활동, 식단 품질, 물에 따라 연수를 더하거나 뺍니다. 최근 28일을 사용합니다. 네 가지를 합쳐도 최대 8년 낮아지거나 12년 높아지며, 18 미만으로는 내려가지 않습니다.</string>
+    <string name="health_insights_age_sheet_weight">체중: BMI, 즉 체중을 키의 제곱으로 나눈 값으로 계산합니다. BMI 20~25는 아무것도 더하지 않고, 그보다 낮거나 높으면 연수가 더해집니다. BMI가 25 이상이고 체지방을 기록했다면, 연수가 더 적게 나올 때 체지방을 대신 사용하므로 근육질 체형이 초과 체중으로 계산되지 않습니다.</string>
+    <string name="health_insights_age_sheet_activity">활동: Fud AI에 기록하거나 Health Connect에서 가져온 운동, 또는 Health Connect 걸음 수 접근이 이미 켜져 있다면 하루 걸음 수 중 더 많이 인정되는 쪽을 사용합니다. 둘 다 없으면 프로필의 활동 수준을 사용합니다. 모든 움직임을 기록하는 사람은 드물기 때문에, 기록한 활동이 활동 수준보다 1년을 넘게 불리하게 계산되지는 않습니다.</string>
+    <string name="health_insights_age_sheet_diet">식단 품질: 5일 이상 점수가 있을 때 최근 28일의 식단 품질 점수를 사용합니다. 100점은 3년을 빼고, 50점은 변화가 없으며, 0점은 3년을 더합니다.</string>
+    <string name="health_insights_age_sheet_water">물: 물을 기록한 날의 평균 섭취량을 하루 물 목표와 비교한 값으로, 7일 이상 기록이 있을 때 사용합니다. 근거가 약하기 때문에 어느 방향으로든 추정치를 최대 반년만 바꿉니다.</string>
+    <string name="health_insights_age_sheet_limits">수치는 체중, 활동, 하루 걸음 수, 식사 패턴에 관한 대규모 인구 연구를 반올림해 읽은 값입니다. 개인이 아닌 사람들의 집단을 설명합니다. 기록한 내용으로 낸 추정치이며 의학적 평가가 아닙니다.</string>
+    <string name="health_insights_diet_title">식단 품질</string>
+    <string name="health_insights_out_of_100">/ 100</string>
+    <string name="health_insights_grade_excellent">매우 좋음</string>
+    <string name="health_insights_grade_good">좋음</string>
+    <string name="health_insights_grade_fair">보통</string>
+    <string name="health_insights_grade_needs_work">개선 여지 있음</string>
+    <plurals name="health_insights_scored_days">
+        <item quantity="other">점수가 있는 날 %1$d일</item>
+    </plurals>
+    <string name="health_insights_component_fiber">식이섬유</string>
+    <string name="health_insights_component_fat_quality">지방의 질</string>
+    <string name="health_insights_component_micronutrients">비타민과 무기질</string>
+    <string name="health_insights_component_protein">단백질</string>
+    <string name="health_insights_component_omega3">오메가-3</string>
+    <string name="health_insights_component_added_sugar">첨가당</string>
+    <string name="health_insights_component_saturated_fat">포화지방</string>
+    <string name="health_insights_component_sodium">나트륨</string>
+    <string name="health_insights_component_a11y">%1$s: 100점 중 %2$d점</string>
+    <string name="health_insights_furthest">권장 기준에서 가장 먼 항목: %1$s</string>
+    <string name="health_insights_diet_not_enough">점수를 보려면 영양 정보가 있는 날을 3일 이상 기록하세요.</string>
+    <string name="health_insights_diet_footer">기록한 음식의 영양소를 일반 식이 지침과 비교해 점수를 매깁니다. 500 kcal 미만이거나 영양소 정보가 없는 날은 제외됩니다.</string>
+    <string name="health_insights_diet_sheet_intro">점수는 기록한 음식의 영양소를 일반 식이 지침과 비교합니다. 1,000 kcal당 양과 에너지 비율을 사용하므로, 일부만 기록한 날도 빠진 음식 때문에 점수가 깎이지 않습니다.</string>
+    <string name="health_insights_diet_sheet_parts">여덟 가지 항목이 있습니다: 식이섬유(15점), 지방의 질 즉 불포화지방과 포화지방의 비율(15), 일일 기준치 대비 비타민과 무기질(20), 단백질(10), 오메가-3(5), 첨가당(15), 포화지방(10), 나트륨(10). 그날 에너지의 대부분이 해당 영양소를 표시한 음식에서 나올 때만 그 항목을 평가합니다.</string>
+    <string name="health_insights_diet_sheet_days">500 kcal 이상 기록되고 배점의 절반 이상을 평가할 수 있는 날에 점수가 매겨집니다. 한 주나 한 달의 점수는 점수가 있는 날의 평균이며 최소 3일이 필요합니다. 각 막대는 해당 항목의 평균이고, 권장 기준에서 가장 먼 항목은 점수를 가장 많이 잃는 항목입니다.</string>
+    <string name="health_insights_diet_sheet_labels">80 이상은 매우 좋음, 60~79는 좋음, 40~59는 보통, 40 미만은 개선 여지 있음입니다.</string>
+    <string name="health_insights_diet_sheet_limits">기준은 Healthy Eating Index 채점 기준, Dietary Guidelines for Americans, FDA 일일 기준치에서 가져왔습니다. 이 점수는 Healthy Eating Index 자체가 아닙니다. HEI는 식품군 섭취량을 세지만 식단 기록에는 그것이 남지 않습니다.</string>
+    <string name="health_insights_settings_age">건강 나이</string>
+    <string name="health_insights_settings_age_desc">진행 상황에 추정 건강 나이를 표시합니다.</string>
+    <string name="health_insights_settings_diet">식단 품질 점수</string>
+    <string name="health_insights_settings_diet_desc">진행 상황에 식단 품질 점수를 표시합니다.</string>
+</resources>

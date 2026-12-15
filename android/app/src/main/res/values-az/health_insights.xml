@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Progress health insights: health age and diet quality score (#817, #820). Rules in shared/health-insights/README.md. -->
+    <string name="health_insights_age_title">Sağlamlıq yaşı</string>
+    <string name="health_insights_your_age">Yaşınız: %1$d</string>
+    <string name="health_insights_younger">Yaşınızdan cavan</string>
+    <string name="health_insights_older">Yaşınızdan böyük</string>
+    <string name="health_insights_matches">Yaşınızla eynidir</string>
+    <string name="health_insights_factor_weight">Çəki</string>
+    <string name="health_insights_factor_activity">Fəaliyyət</string>
+    <string name="health_insights_factor_diet">Qidalanma keyfiyyəti</string>
+    <string name="health_insights_factor_water">Su</string>
+    <string name="health_insights_reason_bmi">BKİ %1$s</string>
+    <string name="health_insights_reason_body_fat">Bədən yağı %1$d%%</string>
+    <string name="health_insights_reason_workouts">Həftədə %1$s dəq məşq</string>
+    <string name="health_insights_reason_steps">Gündə %1$s addım</string>
+    <string name="health_insights_reason_activity_level">Fəaliyyət səviyyənizə görə</string>
+    <string name="health_insights_reason_diet_score">Qidalanma keyfiyyəti %1$d</string>
+    <string name="health_insights_reason_diet_not_enough">Hələ kifayət qədər qeyd olunmuş gün yoxdur</string>
+    <string name="health_insights_reason_water_percent">Su hədəfinizin %1$d%%-i</string>
+    <string name="health_insights_reason_water_off">Su izləmə söndürülüb</string>
+    <string name="health_insights_reason_water_not_enough">Hələ kifayət qədər su qeydi yoxdur</string>
+    <string name="health_insights_since_start">Başladığınızdan bəri: %1$s</string>
+    <string name="health_insights_since_start_caption">çəki dəyişikliyinizdən</string>
+    <string name="health_insights_age_footer">Qeyd etdiklərinizə əsaslanan, əhali tədqiqatlarına söykənən təxmindir. Tibbi qiymətləndirmə deyil.</string>
+    <string name="health_insights_how_calculated">Necə hesablanır</string>
+    <string name="health_insights_age_sheet_intro">Sağlamlıq yaşınız yaşınızdan başlayır və qeyd etdiyiniz dörd şeyə görə illər əlavə edir və ya çıxır: çəki, fəaliyyət, qidalanma keyfiyyəti və su. Son 28 gündən istifadə edir. Dördü birlikdə onu ən çox 8 il aşağı və ya 12 il yuxarı apara bilər və o, heç vaxt 18-dən aşağı düşmür.</string>
+    <string name="health_insights_age_sheet_weight">Çəki: BKİ-nizdən, yəni çəkinizin boyunuzun kvadratına bölünməsindən. 20 ilə 25 arasında BKİ heç nə əlavə etmir, bu aralıqdan aşağı və yuxarı illər əlavə olunur. BKİ-niz 25 və ya daha çoxdursa və bədən yağı qeyd etmisinizsə, daha az il verərsə onun əvəzinə bədən yağınız istifadə olunur ki, əzələli bədən artıq çəki sayılmasın.</string>
+    <string name="health_insights_age_sheet_activity">Fəaliyyət: Fud AI-da qeyd etdiyiniz və ya Health Connect-dən idxal etdiyiniz məşqlərdən, yaxud Health Connect addım girişi artıq açıqdırsa gündəlik addımlarınızdan, hansı daha çox sayılırsa. Heç biri yoxdursa, profilinizdəki fəaliyyət səviyyəsi istifadə olunur. Qeyd olunmuş fəaliyyət heç vaxt fəaliyyət səviyyənizin verdiyindən 1 ildən artıq əleyhinizə sayılmır, çünki az adam hər hərəkətini qeyd edir.</string>
+    <string name="health_insights_age_sheet_diet">Qidalanma keyfiyyəti: ən azı 5 günün balı olduqda, son 28 günün qidalanma keyfiyyəti balınız. 100 bal 3 il çıxır, 50 heç nəyi dəyişmir, 0 isə 3 il əlavə edir.</string>
+    <string name="health_insights_age_sheet_water">Su: 7 gündə su qeydi olduqda, su qeyd etdiyiniz günlərdəki orta qəbulunuzun gündəlik su hədəfinizlə müqayisəsi. Sübutlar zəif olduğu üçün təxmini hər iki istiqamətdə ən çox yarım il dəyişir.</string>
+    <string name="health_insights_age_sheet_limits">Ölçülər çəki, fəaliyyət, gündəlik addımlar və qidalanma vərdişləri üzrə böyük əhali tədqiqatlarının yuvarlaqlaşdırılmış göstəriciləridir. Onlar sizi yox, insan qruplarını təsvir edir. Bu, qeyd etdiklərinizə əsaslanan təxmindir və tibbi qiymətləndirmə deyil.</string>
+    <string name="health_insights_diet_title">Qidalanma keyfiyyəti</string>
+    <string name="health_insights_out_of_100">100 üzərindən</string>
+    <string name="health_insights_grade_excellent">Əla</string>
+    <string name="health_insights_grade_good">Yaxşı</string>
+    <string name="health_insights_grade_fair">Orta</string>
+    <string name="health_insights_grade_needs_work">Yaxşılaşdırmaq olar</string>
+    <plurals name="health_insights_scored_days">
+        <item quantity="one">%1$d ballı gün</item>
+        <item quantity="other">%1$d ballı gün</item>
+    </plurals>
+    <string name="health_insights_component_fiber">Lif</string>
+    <string name="health_insights_component_fat_quality">Yağ keyfiyyəti</string>
+    <string name="health_insights_component_micronutrients">Vitaminlər və minerallar</string>
+    <string name="health_insights_component_protein">Protein</string>
+    <string name="health_insights_component_omega3">Omeqa-3</string>
+    <string name="health_insights_component_added_sugar">Əlavə şəkər</string>
+    <string name="health_insights_component_saturated_fat">Doymuş yağ</string>
+    <string name="health_insights_component_sodium">Natrium</string>
+    <string name="health_insights_component_a11y">%1$s: 100 üzərindən %2$d</string>
+    <string name="health_insights_furthest">Tövsiyəsindən ən uzaq: %1$s</string>
+    <string name="health_insights_diet_not_enough">Bal görmək üçün ən azı 3 günü qida təfərrüatları ilə qeyd edin.</string>
+    <string name="health_insights_diet_footer">Qeyd etdiyiniz qidaların qida maddələrinin ümumi qidalanma tövsiyələri ilə müqayisəsinə görə hesablanır. 500 kcal-dan az və ya qida maddəsi təfərrüatı olmayan günlər nəzərə alınmır.</string>
+    <string name="health_insights_diet_sheet_intro">Bal qeyd etdiyiniz qidalardakı qida maddələrini ümumi qidalanma tövsiyələri ilə müqayisə edir. 1.000 kcal üzrə miqdarlardan və enerji paylarından istifadə edir, ona görə də yalnız qismən qeyd etdiyiniz gün çatışmayan qidaya görə bal itirmir.</string>
+    <string name="health_insights_diet_sheet_parts">Səkkiz hissəsi var: lif (15 bal), yağ keyfiyyəti, yəni doymamış yağın doymuş yağa nisbəti (15), gündəlik dəyərlərinə görə vitaminlər və minerallar (20), protein (10), omeqa-3 (5), əlavə şəkər (15), doymuş yağ (10) və natrium (10). Hissə yalnız günün enerjisinin çoxu həmin qida maddəsini göstərən qidalardan gəldikdə qiymətləndirilir.</string>
+    <string name="health_insights_diet_sheet_days">Gün ən azı 500 kcal qeyd olunduqda və balların ən azı yarısı qiymətləndirilə bildikdə bal alır. Həftənin və ya ayın balı ballı günlərin ortasıdır və ən azı 3 belə gün tələb edir. Hər zolaq həmin hissənin ortasıdır, tövsiyəsindən ən uzaq hissə isə ən çox bal itirən hissədir.</string>
+    <string name="health_insights_diet_sheet_labels">80 və yuxarı Əla, 60–79 Yaxşı, 40–59 Orta, 40-dan aşağı isə Yaxşılaşdırmaq olar.</string>
+    <string name="health_insights_diet_sheet_limits">Meyarlar Healthy Eating Index qiymətləndirmə standartlarından, Dietary Guidelines for Americans-dan və FDA gündəlik dəyərlərindən götürülüb. Bu, Healthy Eating Index-in özü deyil: o, qida gündəliyinin qeyd etmədiyi qida qruplarının porsiyalarını sayır.</string>
+    <string name="health_insights_settings_age">Sağlamlıq yaşı</string>
+    <string name="health_insights_settings_age_desc">Tərəqqi bölməsində təxmini sağlamlıq yaşını göstərir.</string>
+    <string name="health_insights_settings_diet">Qidalanma keyfiyyəti balı</string>
+    <string name="health_insights_settings_diet_desc">Tərəqqi bölməsində qidalanma keyfiyyəti balını göstərir.</string>
+</resources>

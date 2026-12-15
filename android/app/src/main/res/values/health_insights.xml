@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Progress health insights: health age and diet quality score (#817, #820). Rules in shared/health-insights/README.md. -->
+    <string name="health_insights_age_title">Health age</string>
+    <string name="health_insights_your_age">Your age: %1$d</string>
+    <string name="health_insights_younger">Younger than your age</string>
+    <string name="health_insights_older">Older than your age</string>
+    <string name="health_insights_matches">Matches your age</string>
+    <string name="health_insights_factor_weight">Weight</string>
+    <string name="health_insights_factor_activity">Activity</string>
+    <string name="health_insights_factor_diet">Diet quality</string>
+    <string name="health_insights_factor_water">Water</string>
+    <string name="health_insights_reason_bmi">BMI %1$s</string>
+    <string name="health_insights_reason_body_fat">Body fat %1$d%%</string>
+    <string name="health_insights_reason_workouts">%1$s min of workouts a week</string>
+    <string name="health_insights_reason_steps">%1$s steps a day</string>
+    <string name="health_insights_reason_activity_level">From your activity level</string>
+    <string name="health_insights_reason_diet_score">Diet quality %1$d</string>
+    <string name="health_insights_reason_diet_not_enough">Not enough logged days yet</string>
+    <string name="health_insights_reason_water_percent">%1$d%% of your water goal</string>
+    <string name="health_insights_reason_water_off">Water tracking is off</string>
+    <string name="health_insights_reason_water_not_enough">Not enough water logs yet</string>
+    <string name="health_insights_since_start">Since you started: %1$s</string>
+    <string name="health_insights_since_start_caption">from your weight change</string>
+    <string name="health_insights_age_footer">An estimate from what you log, based on population studies. It is not a medical assessment.</string>
+    <string name="health_insights_how_calculated">How this is calculated</string>
+    <string name="health_insights_age_sheet_intro">Your health age starts from your age and adds or takes away years for four things you log: weight, activity, diet quality and water. It uses the last 28 days. Together the four can move it at most 8 years down or 12 years up, and it never goes below 18.</string>
+    <string name="health_insights_age_sheet_weight">Weight: from your BMI, your weight divided by your height squared. A BMI from 20 to 25 adds nothing, and years are added further below or above that range. When your BMI is 25 or more and you have logged body fat, your body fat is used instead if it gives fewer years, so a muscular build is not counted as extra weight.</string>
+    <string name="health_insights_age_sheet_activity">Activity: from the workouts you log in Fud AI or import from Health Connect, or from your daily steps when Health Connect step access is already on, whichever counts for more. Without either, the activity level in your profile is used. Logged activity never counts more than 1 year against what your activity level gives, because few people log every bit of movement.</string>
+    <string name="health_insights_age_sheet_diet">Diet quality: your diet quality score for the last 28 days, once at least 5 days have a score. A score of 100 takes off 3 years, 50 changes nothing and 0 adds 3 years.</string>
+    <string name="health_insights_age_sheet_water">Water: your average intake on the days you logged water, compared with your daily water goal, once 7 days have water. It moves the estimate by half a year at most either way, because the evidence for it is weak.</string>
+    <string name="health_insights_age_sheet_limits">The sizes are rounded readings of large population studies of weight, activity, daily steps and eating patterns. They describe groups of people, not you. This is an estimate from what you log, and it is not a medical assessment.</string>
+    <string name="health_insights_diet_title">Diet quality</string>
+    <string name="health_insights_out_of_100">out of 100</string>
+    <string name="health_insights_grade_excellent">Excellent</string>
+    <string name="health_insights_grade_good">Good</string>
+    <string name="health_insights_grade_fair">Fair</string>
+    <string name="health_insights_grade_needs_work">Needs work</string>
+    <plurals name="health_insights_scored_days">
+        <item quantity="one">%1$d scored day</item>
+        <item quantity="other">%1$d scored days</item>
+    </plurals>
+    <string name="health_insights_component_fiber">Fiber</string>
+    <string name="health_insights_component_fat_quality">Fat quality</string>
+    <string name="health_insights_component_micronutrients">Vitamins and minerals</string>
+    <string name="health_insights_component_protein">Protein</string>
+    <string name="health_insights_component_omega3">Omega-3</string>
+    <string name="health_insights_component_added_sugar">Added sugar</string>
+    <string name="health_insights_component_saturated_fat">Saturated fat</string>
+    <string name="health_insights_component_sodium">Sodium</string>
+    <string name="health_insights_component_a11y">%1$s: %2$d of 100</string>
+    <string name="health_insights_furthest">Furthest from its guideline: %1$s</string>
+    <string name="health_insights_diet_not_enough">Log at least 3 days with nutrition detail to see a score.</string>
+    <string name="health_insights_diet_footer">Scored from the nutrients in your logged food against general dietary guidelines. Days under 500 kcal or without nutrient detail are left out.</string>
+    <string name="health_insights_diet_sheet_intro">The score compares the nutrients in the food you log with general dietary guidelines. It uses amounts per 1,000 kcal and shares of energy, so a day you only partly logged is not marked down for the food that is missing.</string>
+    <string name="health_insights_diet_sheet_parts">It has eight parts: fiber (15 points), fat quality, the balance of unsaturated to saturated fat (15), vitamins and minerals against their Daily Values (20), protein (10), omega-3 (5), added sugar (15), saturated fat (10) and sodium (10). A part is judged only when most of the day’s energy comes from food that lists that nutrient.</string>
+    <string name="health_insights_diet_sheet_days">A day gets a score when it has at least 500 kcal logged and at least half of the points can be judged. The score for a week or a month is the average of its scored days and needs at least 3 of them. Each bar is the average for that part, and the part furthest from its guideline is the one losing the most points.</string>
+    <string name="health_insights_diet_sheet_labels">80 and above is Excellent, 60 to 79 is Good, 40 to 59 is Fair and below 40 is Needs work.</string>
+    <string name="health_insights_diet_sheet_limits">The standards come from the Healthy Eating Index scoring standards, the Dietary Guidelines for Americans and the FDA Daily Values. This is not the Healthy Eating Index itself: that counts servings of food groups, which a food diary does not record.</string>
+    <string name="health_insights_settings_age">Health age</string>
+    <string name="health_insights_settings_age_desc">Shows an estimated health age in Progress.</string>
+    <string name="health_insights_settings_diet">Diet quality score</string>
+    <string name="health_insights_settings_diet_desc">Shows a diet quality score in Progress.</string>
+</resources>

@@ -1000,6 +1000,12 @@ class PreferencesStore(
     suspend fun setHideVoiceShortcut(hidden: Boolean) { ds.edit { it[hideVoiceShortcutKey] = hidden } }
     suspend fun setHideBarcodePhoto(hidden: Boolean) { ds.edit { it[hideBarcodePhotoKey] = hidden } }
 
+    // Progress health insights (#817, #820); see HealthInsightsSettings.
+    val showHealthAge: Flow<Boolean> = ds.data.map(HealthInsightsSettings::showHealthAge)
+    val showDietQualityScore: Flow<Boolean> = ds.data.map(HealthInsightsSettings::showDietQualityScore)
+    suspend fun setShowHealthAge(v: Boolean) { ds.edit { it[HealthInsightsSettings.showHealthAgeKey] = v } }
+    suspend fun setShowDietQualityScore(v: Boolean) { ds.edit { it[HealthInsightsSettings.showDietQualityScoreKey] = v } }
+
     // -- AI Provider selection --------------------------------------------
     private val calorieFloorKey = intPreferencesKey("displayCalorieFloor")
     private val calorieCeilingKey = intPreferencesKey("displayCalorieCeiling")

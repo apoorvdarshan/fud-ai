@@ -104,6 +104,15 @@ All windows are the last 28 days, today included.
 | diet quality score | the period score of the window, when at least 5 days are scored |
 | water ratio | mean intake of the days with water logged, divided by the daily goal, when water tracking is on and at least 7 days have water |
 
+Details both apps follow:
+
+- Days are local calendar days. "At least 14 days older" compares the two weigh-ins' calendar days, not hours.
+- Workout minutes are exact durations (seconds / 60), not rounded per session. A user who has ever logged or imported
+  a workout has a known value, so a window with none counts as 0 minutes; one who never has is unknown.
+- A day with water is a day whose water entries add up to more than 0 ml.
+- Missing, negative or non-finite values count as unknown.
+- The Diet quality switch only hides its card; the health age still uses the diet score.
+
 Sources for the directions and rough sizes: Prospective Studies Collaboration, *Lancet* 2009, and the Global BMI
 Mortality Collaboration, *Lancet* 2016 (BMI and mortality); Moore et al., *PLoS Medicine* 2012 (leisure-time activity
 and life expectancy); Paluch et al., *Lancet Public Health* 2022 (daily steps and mortality); Shan et al., *JAMA

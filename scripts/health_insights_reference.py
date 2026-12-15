@@ -34,6 +34,14 @@ NUTRIENTS = ["fiber", "addedSugar", "saturatedFat", "monounsaturatedFat", "polyu
 GRADES = [(80, "excellent"), (60, "good"), (40, "fair"), (0, "needsWork")]
 
 
+def add_up(values):
+    """Plain left-to-right addition, as both apps do. (Python 3.12's sum() compensates rounding, which changes the last digit.)"""
+    result = 0.0
+    for value in values:
+        result += value
+    return result
+
+
 def clamp01(x):
     return max(0.0, min(1.0, x))
 
@@ -54,12 +62,12 @@ def round1(x):
 
 
 def score_day(entries):
-    kcal = float(sum(e["calories"] for e in entries))
+    kcal = float(add_up(e["calories"] for e in entries))
     if kcal < MIN_DAY_KCAL:
         return {"scored": False, "reason": "tooFewCalories"}
-    protein = sum(e["protein"] for e in entries)
-    carbs = sum(e["carbs"] for e in entries)
-    fat = sum(e["fat"] for e in entries)
+    protein = add_up(e["protein"] for e in entries)
+    carbs = add_up(e["carbs"] for e in entries)
+    fat = add_up(e["fat"] for e in entries)
     known = {n: 0.0 for n in NUTRIENTS}
     total = {n: 0.0 for n in NUTRIENTS}
     for e in entries:
@@ -83,8 +91,8 @@ def score_day(entries):
             unsaturated = per1000("monounsaturatedFat") + per1000("polyunsaturatedFat")
         else:   # estimate unsaturated fat as what is left of total fat, over the entries that carry saturated fat
             carrying = [e for e in entries if e.get("saturatedFat") is not None]
-            saturated = sum(e["saturatedFat"] for e in carrying)
-            unsaturated = sum(max(0.0, e["fat"] - e["saturatedFat"] - (e.get("transFat") or 0.0)) for e in carrying)
+            saturated = add_up(e["saturatedFat"] for e in carrying)
+            unsaturated = add_up(max(0.0, e["fat"] - e["saturatedFat"] - (e.get("transFat") or 0.0)) for e in carrying)
         if saturated > 0:
             parts["fatQuality"] = ramp(unsaturated / saturated, 1.2, 2.5)
         elif unsaturated > 0:
@@ -97,7 +105,7 @@ def score_day(entries):
         elif usable(n):
             adequacy.append(min(1.0, per1000(n) * 2 / value))
     if len(adequacy) >= MIN_MICRONUTRIENTS:
-        parts["micronutrients"] = sum(adequacy) / len(adequacy)
+        parts["micronutrients"] = add_up(adequacy) / len(adequacy)
     energy = 4 * protein + 4 * carbs + 9 * fat
     if energy <= 0:
         energy = kcal
@@ -108,10 +116,10 @@ def score_day(entries):
         parts["addedSugar"] = ramp(per1000("addedSugar") * 4 / 1000, 0.26, 0.065)
     if usable("sodium"):
         parts["sodium"] = ramp(per1000("sodium"), 2000.0, 1100.0)
-    available = sum(POINTS[c] for c in parts)
+    available = add_up(POINTS[c] for c in parts)
     if available < MIN_AVAILABLE_POINTS:
         return {"scored": False, "reason": "notEnoughDetail"}
-    score = 100.0 * sum(POINTS[c] * parts[c] for c in POINTS if c in parts) / available
+    score = 100.0 * add_up(POINTS[c] * parts[c] for c in POINTS if c in parts) / available
     return {"scored": True, "score": score, "rounded": round_half_up(score),
             "components": {c: parts[c] for c in POINTS if c in parts}}
 
@@ -125,12 +133,12 @@ def score_period(days, minimum=MIN_SCORED_DAYS):
     scored = [d for d in map(score_day, days) if d["scored"]]
     if len(scored) < minimum:
         return {"available": False, "scoredDays": len(scored)}
-    score = sum(d["score"] for d in scored) / len(scored)
+    score = add_up(d["score"] for d in scored) / len(scored)
     components = {}
     for c in POINTS:
         values = [d["components"][c] for d in scored if c in d["components"]]
         if values:
-            components[c] = sum(values) / len(values)
+            components[c] = add_up(values) / len(values)
     lowest, gap = None, 1e-9
     for c in POINTS:   # the component costing the most points; the first one wins a tie
         if c in components and POINTS[c] * (1 - components[c]) > gap:

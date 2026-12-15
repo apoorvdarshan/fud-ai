@@ -702,6 +702,109 @@
    }
   },
   {
+   "name": "negative values count as nothing",
+   "entries": [
+    {
+     "calories": 640,
+     "protein": 48,
+     "carbs": 72,
+     "fat": 14,
+     "fiber": 3,
+     "addedSugar": 0,
+     "saturatedFat": 3.2,
+     "sodium": 610,
+     "potassium": 720,
+     "iron": 2.4,
+     "zinc": 2.6
+    },
+    {
+     "calories": 480,
+     "protein": 5,
+     "carbs": 60,
+     "fat": 24,
+     "fiber": 5,
+     "addedSugar": 0,
+     "saturatedFat": 4,
+     "sodium": 420,
+     "potassium": 800
+    },
+    {
+     "calories": 850,
+     "protein": 38,
+     "carbs": 60,
+     "fat": 50,
+     "fiber": 3,
+     "addedSugar": 9,
+     "saturatedFat": 19,
+     "transFat": 1.5,
+     "sodium": 1450,
+     "potassium": 520,
+     "calcium": 220,
+     "iron": 5.1
+    },
+    {
+     "calories": -300,
+     "protein": -10,
+     "carbs": 25,
+     "fat": 8,
+     "fiber": -4,
+     "saturatedFat": -3,
+     "sodium": -50,
+     "potassium": -200
+    }
+   ],
+   "expected": {
+    "scored": true,
+    "score": 75.95362851184915,
+    "rounded": 76,
+    "components": {
+     "fiber": 0.39883973894126173,
+     "fatQuality": 0.8473282442748091,
+     "protein": 1.0,
+     "addedSugar": 1.0,
+     "saturatedFat": 0.5038071065989849,
+     "sodium": 0.8234630569655951
+    }
+   }
+  },
+  {
+   "name": "a negative entry does not pull the day under 500 kcal",
+   "entries": [
+    {
+     "calories": 640,
+     "protein": 48,
+     "carbs": 72,
+     "fat": 14,
+     "fiber": 3,
+     "addedSugar": 0,
+     "saturatedFat": 3.2,
+     "sodium": 610,
+     "potassium": 720,
+     "iron": 2.4,
+     "zinc": 2.6
+    },
+    {
+     "calories": -200,
+     "protein": 0,
+     "carbs": 0,
+     "fat": 0
+    }
+   ],
+   "expected": {
+    "scored": true,
+    "score": 86.69642857142857,
+    "rounded": 87,
+    "components": {
+     "fiber": 0.33482142857142855,
+     "fatQuality": 1.0,
+     "protein": 1.0,
+     "addedSugar": 1.0,
+     "saturatedFat": 1.0,
+     "sodium": 1.0
+    }
+   }
+  },
+  {
    "name": "exactly 500 kcal",
    "entries": [
     {
@@ -2195,6 +2298,47 @@
      "water": {
       "years": 0.4,
       "used": true
+     }
+    },
+    "sinceStartYears": null
+   }
+  },
+  {
+   "name": "negative signals count as unknown",
+   "input": {
+    "ageYears": 34,
+    "sex": "male",
+    "heightCm": 178.0,
+    "weightKg": 76.0,
+    "activityLevel": "moderate",
+    "workoutMinutesPerWeek": -30.0,
+    "stepsPerDay": -500.0,
+    "dietQualityScore": -10.0,
+    "waterGoalRatio": -0.5
+   },
+   "expected": {
+    "available": true,
+    "healthAge": 33.0,
+    "wholeYears": 33,
+    "difference": -1.0,
+    "bmi": 24.0,
+    "totalYears": -1.0,
+    "factors": {
+     "weight": {
+      "years": 0.0,
+      "source": "bmi"
+     },
+     "activity": {
+      "years": -1.0,
+      "source": "activityLevel"
+     },
+     "diet": {
+      "years": 0.0,
+      "used": false
+     },
+     "water": {
+      "years": 0.0,
+      "used": false
      }
     },
     "sinceStartYears": null

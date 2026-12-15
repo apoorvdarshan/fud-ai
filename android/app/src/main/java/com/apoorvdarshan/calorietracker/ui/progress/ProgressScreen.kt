@@ -571,7 +571,10 @@ private fun MyProgressContent(container: AppContainer) {
                         }
                     }
 
-                    dietQuality?.let { result -> item { CardSection { DietQualityCard(result) } } }
+                    dietQuality?.let { scored ->
+                        val current = scored.isFor(rangeStartDate, rangeEndDate, zone)
+                        item { CardSection { DietQualityCard(scored.result, current) } }
+                    }
 
                     if (stats.nutrientItems.isNotEmpty()) {
                         item {

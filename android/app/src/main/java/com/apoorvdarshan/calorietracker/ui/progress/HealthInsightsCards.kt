@@ -38,6 +38,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
@@ -147,10 +148,23 @@ internal fun rememberHealthAgeSnapshot(
     return snapshot
 }
 
+/** A diet quality result and the window it was scored for. */
+internal data class DietQualityWindowResult(
+    val start: LocalDate,
+    val end: LocalDate,
+    val zone: ZoneId,
+    val result: DietQualityPeriodResult
+) {
+    /** False while the score of a newly picked window is still being worked out. */
+    fun isFor(start: LocalDate, end: LocalDate, zone: ZoneId): Boolean =
+        this.start == start && this.end == end && this.zone == zone
+}
+
 /**
  * The diet quality score of the window Progress shows, computed off the main thread. Null while
- * Settings › Diet quality score is off and until the first computation finishes; a new window
- * keeps the previous card until its own score is ready, so the list does not jump.
+ * Settings › Diet quality score is off and until the first computation finishes. A new window
+ * keeps the previous result until its own score is ready, so the list does not jump; check
+ * [DietQualityWindowResult.isFor] before showing it as the current window's.
  */
 @Composable
 internal fun rememberDietQualityPeriod(
@@ -159,14 +173,16 @@ internal fun rememberDietQualityPeriod(
     start: LocalDate,
     end: LocalDate,
     zone: ZoneId
-): DietQualityPeriodResult? {
+): DietQualityWindowResult? {
     val enabled by container.prefs.showDietQualityScore.collectAsState(initial = false)
-    val result by produceState<DietQualityPeriodResult?>(null, enabled, foods, start, end, zone) {
+    val result by produceState<DietQualityWindowResult?>(null, enabled, foods, start, end, zone) {
         if (!enabled) {
             value = null
             return@produceState
         }
-        value = withContext(Dispatchers.Default) { DietQuality.scoreRange(foods, start, end, zone) }
+        value = withContext(Dispatchers.Default) {
+            DietQualityWindowResult(start, end, zone, DietQuality.scoreRange(foods, start, end, zone))
+        }
     }
     return result
 }
@@ -331,8 +347,9 @@ internal fun DietQualityGrade.labelRes(): Int = when (this) {
     DietQualityGrade.NEEDS_WORK -> R.string.health_insights_grade_needs_work
 }
 
+/** Dimmed while not [current]: a newly picked window keeps the previous result until its own is scored. */
 @Composable
-internal fun DietQualityCard(result: DietQualityPeriodResult) {
+internal fun DietQualityCard(result: DietQualityPeriodResult, current: Boolean = true) {
     val locale = LocalConfiguration.current.locales[0]
     val secondary = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
     var showSheet by rememberSaveable { mutableStateOf(false) }
@@ -345,39 +362,41 @@ internal fun DietQualityCard(result: DietQualityPeriodResult) {
         )
         val rounded = result.rounded
         val grade = result.grade
-        if (rounded == null || grade == null) {
-            Box(Modifier.fillMaxWidth().padding(vertical = 16.dp), contentAlignment = Alignment.Center) {
-                Text(stringResource(R.string.health_insights_diet_not_enough), fontSize = 15.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f))
-            }
-        } else {
-            val score = HealthInsightsFormat.wholeNumber(rounded, locale)
-            val outOf = stringResource(R.string.health_insights_out_of_100)
-            val gradeText = stringResource(grade.labelRes())
-            val days = pluralStringResource(R.plurals.health_insights_scored_days, result.scoredDays, result.scoredDays)
-            Column(
-                Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = "$score $outOf, $gradeText, $days" },
-                verticalArrangement = Arrangement.spacedBy(2.dp)
-            ) {
-                Row(verticalAlignment = Alignment.Bottom) {
-                    Text(score, fontSize = 40.sp, fontWeight = FontWeight.Bold, color = AppColors.Calorie)
-                    Spacer(Modifier.width(8.dp))
-                    Text(outOf, fontSize = 15.sp, color = secondary, modifier = Modifier.padding(bottom = 8.dp))
-                    Spacer(Modifier.weight(1f))
-                    Text(gradeText, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(bottom = 6.dp))
+        Column(Modifier.alpha(if (current) 1f else 0.45f), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            if (rounded == null || grade == null) {
+                Box(Modifier.fillMaxWidth().padding(vertical = 16.dp), contentAlignment = Alignment.Center) {
+                    Text(stringResource(R.string.health_insights_diet_not_enough), fontSize = 15.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f))
                 }
-                Text(days, fontSize = 13.sp, color = secondary)
-            }
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                for ((component, value) in result.components) {
-                    key(component) { DietComponentBar(stringResource(component.labelRes()), value) }
+            } else {
+                val score = HealthInsightsFormat.wholeNumber(rounded, locale)
+                val outOf = stringResource(R.string.health_insights_out_of_100)
+                val gradeText = stringResource(grade.labelRes())
+                val days = pluralStringResource(R.plurals.health_insights_scored_days, result.scoredDays, result.scoredDays)
+                Column(
+                    Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = "$score $outOf, $gradeText, $days" },
+                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                ) {
+                    Row(verticalAlignment = Alignment.Bottom) {
+                        Text(score, fontSize = 40.sp, fontWeight = FontWeight.Bold, color = AppColors.Calorie)
+                        Spacer(Modifier.width(8.dp))
+                        Text(outOf, fontSize = 15.sp, color = secondary, modifier = Modifier.padding(bottom = 8.dp))
+                        Spacer(Modifier.weight(1f))
+                        Text(gradeText, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(bottom = 6.dp))
+                    }
+                    Text(days, fontSize = 13.sp, color = secondary)
                 }
-            }
-            result.lowest?.let {
-                Text(
-                    stringResource(R.string.health_insights_furthest, stringResource(it.labelRes())),
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Medium
-                )
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    for ((component, value) in result.components) {
+                        key(component) { DietComponentBar(stringResource(component.labelRes()), value) }
+                    }
+                }
+                result.lowest?.let {
+                    Text(
+                        stringResource(R.string.health_insights_furthest, stringResource(it.labelRes())),
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Medium
+                    )
+                }
             }
         }
         HowCalculatedButton { showSheet = true }

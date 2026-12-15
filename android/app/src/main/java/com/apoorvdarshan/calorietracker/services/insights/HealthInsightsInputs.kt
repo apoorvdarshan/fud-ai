@@ -70,9 +70,9 @@ object HealthInsightsInputs {
     ): Double? {
         if (sessions.isEmpty() && imported.isEmpty()) return null
         var seconds = 0.0
-        for (session in sessions) {
-            val day = runCatching { LocalDate.parse(session.diaryDateKey) }.getOrNull() ?: continue
-            if (day in window) seconds += session.durationSeconds.coerceAtLeast(0)
+        for ((key, daySessions) in sessions.groupBy { it.diaryDateKey }) {
+            val day = runCatching { LocalDate.parse(key) }.getOrNull() ?: continue
+            if (day in window) seconds += countedSessions(daySessions).sumOf { sessionSeconds(it) }
         }
         for (workout in imported) {
             val day = workout.diaryDate ?: continue
@@ -80,6 +80,26 @@ object HealthInsightsInputs {
         }
         return seconds / 60.0 / (HealthInsightsWindow.DAYS / 7)
     }
+
+    /**
+     * A day's calculated-burn record is a snapshot of the day's plan, not another workout: it
+     * counts only on a day with no completed session, and then only the newest one. The same
+     * rule as iOS and the adaptive goal evidence.
+     */
+    private fun countedSessions(day: List<WorkoutSession>): List<WorkoutSession> {
+        val completed = day.filter { it.caloriesBurned == null }
+        if (completed.isNotEmpty()) return completed
+        val newest = compareBy<WorkoutSession> { it.healthSyncVersion ?: 0 }.thenBy { it.completedAt }
+        return listOfNotNull(day.maxWithOrNull(newest))
+    }
+
+    /** The session's duration; a burn snapshot has none, so its saved exercise timers instead. */
+    private fun sessionSeconds(session: WorkoutSession): Double =
+        if (session.durationSeconds > 0) {
+            session.durationSeconds.toDouble()
+        } else {
+            session.exercises.sumOf { exercise -> exercise.durationSeconds?.takeIf { it.isFinite() && it > 0.0 } ?: 0.0 }
+        }
 
     /** Mean of the days with steps in [window]; null without Health Connect step access or
      *  with fewer than [MIN_STEP_DAYS] such days. */

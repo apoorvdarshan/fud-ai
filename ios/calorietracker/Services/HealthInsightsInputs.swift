@@ -385,6 +385,21 @@ extension HealthInsightsSnapshot {
         }
     }
 
+    /// Minutes of every workout the estimate reads, in the app and from Health, in date order.
+    /// The Health age card refreshes when this changes, as when a recalculated burn snapshot
+    /// keeps its zero duration but saves different exercise times.
+    @MainActor static func workoutMinutes(
+        sessions: [StrengthWorkoutSession],
+        importedWorkouts: [ImportedHealthWorkout]
+    ) -> [HealthInsightsDatedValue] {
+        let imported = importedWorkouts.map {
+            HealthInsightsDatedValue(date: $0.calendarDiaryDate, value: Double($0.durationSeconds) / 60)
+        }
+        return (inAppWorkoutMinutes(sessions) + imported).sorted {
+            $0.date == $1.date ? $0.value < $1.value : $0.date < $1.date
+        }
+    }
+
     @MainActor static func make(
         profile: UserProfile,
         weights: [WeightEntry],
@@ -407,9 +422,7 @@ extension HealthInsightsSnapshot {
             activityLevel: HealthAgeActivityLevel(rawValue: profile.activityLevel.rawValue) ?? .moderate,
             weights: weights.map { HealthInsightsDatedValue(date: $0.date, value: $0.weightKg) },
             bodyFat: bodyFat.map { HealthInsightsDatedValue(date: $0.date, value: $0.bodyFatFraction) },
-            workoutMinutes: inAppWorkoutMinutes(sessions) + importedWorkouts.map {
-                HealthInsightsDatedValue(date: $0.calendarDiaryDate, value: Double($0.durationSeconds) / 60)
-            },
+            workoutMinutes: workoutMinutes(sessions: sessions, importedWorkouts: importedWorkouts),
             hasLoggedWorkouts: !sessions.isEmpty || !importedWorkouts.isEmpty,
             foods: Self.foods(foods, in: window, calendar: calendar),
             stepDays: stepDays?.map { HealthInsightsDatedValue(date: $0.date, value: Double($0.steps)) },

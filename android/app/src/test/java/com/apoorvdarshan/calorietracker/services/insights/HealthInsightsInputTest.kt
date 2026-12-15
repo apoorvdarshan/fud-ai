@@ -9,6 +9,7 @@ import com.apoorvdarshan.calorietracker.backup.CloudBackupValue
 import com.apoorvdarshan.calorietracker.data.HealthInsightsSettings
 import com.apoorvdarshan.calorietracker.models.ActivityLevel
 import com.apoorvdarshan.calorietracker.models.BodyFatEntry
+import com.apoorvdarshan.calorietracker.models.CompletedExercise
 import com.apoorvdarshan.calorietracker.models.FoodEntry
 import com.apoorvdarshan.calorietracker.models.FoodSource
 import com.apoorvdarshan.calorietracker.models.Gender
@@ -106,10 +107,31 @@ class HealthInsightsInputTest {
         )
         val imported = listOf(imported(today.minusDays(10), 120), imported(today.minusDays(40), 999))
         assertEquals((60 + 60 + 120) / 4.0, HealthInsightsInputs.workoutMinutesPerWeek(sessions, imported, window)!!, 1e-9)
-        // A calculated-burn snapshot has no duration and adds nothing; an unreadable diary key is skipped.
+        // A calculated-burn snapshot without saved timers adds nothing; an unreadable diary key is skipped.
         val snapshot = session(today, 0).copy(caloriesBurned = 300)
         val broken = session(today, 90).copy(diaryDateKey = "not a date")
         assertEquals(0.0, HealthInsightsInputs.workoutMinutesPerWeek(listOf(snapshot, broken), emptyList(), window)!!, 0.0)
+    }
+
+    @Test
+    fun aBurnSnapshotCountsItsSavedTimersOnlyOnADayWithoutACompletedSession() {
+        fun timed(seconds: Double?) = CompletedExercise(
+            itemId = "running", name = "Running", targetMuscles = emptyList(), equipment = "", sets = emptyList(), durationSeconds = seconds
+        )
+        // The burn calculator saves the day with no session duration; the timers stay on its exercises.
+        val snapshot = session(today, 0).copy(
+            caloriesBurned = 300,
+            healthSyncVersion = 2,
+            exercises = listOf(timed(1_800.0), timed(600.0), timed(null), timed(Double.NaN), timed(-60.0))
+        )
+        assertEquals(40 / 4.0, HealthInsightsInputs.workoutMinutesPerWeek(listOf(snapshot), emptyList(), window)!!, 1e-9)
+        // Only the day's newest snapshot counts.
+        val older = snapshot.copy(healthSyncVersion = 1, exercises = listOf(timed(3_600.0)))
+        assertEquals(40 / 4.0, HealthInsightsInputs.workoutMinutesPerWeek(listOf(older, snapshot), emptyList(), window)!!, 1e-9)
+        // A completed session wins the day, even over a snapshot carrying a duration from Health.
+        val completed = session(today, 45)
+        val withDuration = snapshot.copy(durationSeconds = 3_600)
+        assertEquals(45 / 4.0, HealthInsightsInputs.workoutMinutesPerWeek(listOf(withDuration, completed), emptyList(), window)!!, 1e-9)
     }
 
     // ── Steps ───────────────────────────────────────────────────────

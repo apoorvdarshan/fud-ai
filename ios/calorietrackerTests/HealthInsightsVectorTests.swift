@@ -52,9 +52,9 @@ struct HealthInsightsVectorTests {
 
     @Test func vectorFileIsComplete() throws {
         let vectors = try Self.vectors()
-        #expect((vectors["dietQualityDays"] as? [Any])?.count ?? 0 >= 15)
+        #expect((vectors["dietQualityDays"] as? [Any])?.count ?? 0 >= 17)
         #expect((vectors["dietQualityPeriods"] as? [Any])?.count ?? 0 >= 5)
-        #expect((vectors["healthAge"] as? [Any])?.count ?? 0 >= 19)
+        #expect((vectors["healthAge"] as? [Any])?.count ?? 0 >= 20)
     }
 
     @Test func dietQualityDaysMatchTheReference() throws {

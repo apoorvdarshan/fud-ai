@@ -164,6 +164,39 @@ struct HealthInsightsInputTests {
         #expect(HealthInsightsSnapshot.inAppWorkoutMinutes([burn]).map(\.value) == [30])
     }
 
+    @Test func workoutMinutesFollowRecalculatedTimersAndMovedDays() {
+        let day = Self.calendar.startOfDay(for: Self.day(-1))
+        let id = UUID()
+        func burn(seconds: Double, on date: Date = day) -> StrengthWorkoutSession {
+            let timed = StrengthCompletedExercise(itemID: "Running", name: "Running", targetMuscles: [], equipment: "", sets: [], durationSeconds: seconds)
+            return StrengthWorkoutSession(
+                id: id, diaryDate: date, diaryDateKey: StrengthWorkoutDate.key(for: date), startedAt: date, completedAt: date,
+                durationSeconds: 0, exercises: [timed], caloriesBurned: 300, healthSyncVersion: 1
+            )
+        }
+        func minutes(_ sessions: [StrengthWorkoutSession], _ imported: [ImportedHealthWorkout] = []) -> [HealthInsightsDatedValue] {
+            HealthInsightsSnapshot.workoutMinutes(sessions: sessions, importedWorkouts: imported)
+        }
+        let before = minutes([burn(seconds: 1_200)])
+        // A recalculated snapshot keeps the count and the zero session duration, not the minutes.
+        #expect(minutes([burn(seconds: 1_800)]) != before)
+        // Moving the day changes it too, even with the same minutes.
+        #expect(minutes([burn(seconds: 1_200, on: Self.calendar.startOfDay(for: Self.day(-40)))]) != before)
+        // Store order does not matter, so the refresh only runs when something changed.
+        let other = Self.calendar.startOfDay(for: Self.day(-3))
+        let walk = ImportedHealthWorkout(
+            id: UUID(), activityTypeRaw: 52, activityTitle: "Walking", startedAt: other, endedAt: other.addingTimeInterval(1_500),
+            durationSeconds: 1_500, totalEnergyBurned: nil, sourceName: nil, deviceName: nil, diaryDateKey: StrengthWorkoutDate.key(for: other)
+        )
+        let second = StrengthWorkoutSession(
+            diaryDate: other, diaryDateKey: StrengthWorkoutDate.key(for: other), startedAt: other, completedAt: other,
+            durationSeconds: 600, exercises: []
+        )
+        #expect(minutes([burn(seconds: 1_200), second], [walk]) == minutes([second, burn(seconds: 1_200)], [walk]))
+        // Oldest day first: the session and the walk three days ago, then the snapshot.
+        #expect(minutes([burn(seconds: 1_200), second], [walk]).map(\.value) == [10, 25, 20])
+    }
+
     // MARK: - Water
 
     @Test func waterNeedsTrackingAndSevenDays() {

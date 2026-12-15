@@ -21,6 +21,10 @@ Scores the nutrients in a day's logged food against general dietary guidelines. 
 
 **A day is scored when** it has at least 500 logged kcal and at least 50 of the 100 points below can be judged.
 
+**Invalid values.** Calories or macros that are negative or not a number count as 0; a nutrient value that is negative
+or not a number counts as not carried (a carried 0 stays a known 0). This holds everywhere below, the fat quality
+estimate included.
+
 **Using a nutrient.** Entries may or may not carry a nutrient (a manual entry has macros only). For each nutrient,
 `known kcal` is the energy of the entries that carry it and `total` is their sum. A nutrient is usable when
 `known kcal / day kcal >= 0.6`. Its density is `total / known kcal * 1000` (per 1,000 kcal of the food that carries it).
@@ -109,8 +113,14 @@ Details both apps follow:
 - Days are local calendar days. "At least 14 days older" compares the two weigh-ins' calendar days, not hours.
 - Workout minutes are exact durations (seconds / 60), not rounded per session. A user who has ever logged or imported
   a workout has a known value, so a window with none counts as 0 minutes; one who never has is unknown.
+- An in-app diary day counts its completed sessions. A calculated-burn record is the burn calculator's snapshot of the
+  day, not another workout: it counts only on a day without a completed session, and then only the newest one (highest
+  sync version, then the latest saved). A session's time is its duration, or, when that is 0, the sum of its saved
+  exercise timers (a burn snapshot has no duration of its own).
+- In-app and imported workouts are added together. Neither app imports its own records back from Health, and in-app
+  logs have no start or end time to match against a watch recording, so an activity logged in both places counts twice.
 - A day with water is a day whose water entries add up to more than 0 ml.
-- Missing, negative or non-finite values count as unknown.
+- Missing, negative or non-finite values count as unknown, in the estimate itself as well as in its inputs.
 - The Diet quality switch only hides its card; the health age still uses the diet score.
 
 Sources for the directions and rough sizes: Prospective Studies Collaboration, *Lancet* 2009, and the Global BMI

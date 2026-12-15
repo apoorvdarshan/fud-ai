@@ -55,6 +55,17 @@ def round_half_up(x):
     return int(math.floor(x + 0.5))
 
 
+def amount(x):
+    """A logged amount: missing, negative or not a number counts as nothing."""
+    return x if x is not None and math.isfinite(x) and x > 0 else 0.0
+
+
+def carried(entry, nutrient):
+    """The entry's amount of a nutrient; None when it does not carry it or the value is negative or not a number."""
+    x = entry.get(nutrient)
+    return x if x is not None and math.isfinite(x) and x >= 0 else None
+
+
 def round1(x):
     """One decimal, halves away from zero; never returns -0.0."""
     value = math.floor(abs(x) * 10 + 0.5) / 10
@@ -62,19 +73,19 @@ def round1(x):
 
 
 def score_day(entries):
-    kcal = float(add_up(e["calories"] for e in entries))
+    kcal = float(add_up(amount(e["calories"]) for e in entries))
     if kcal < MIN_DAY_KCAL:
         return {"scored": False, "reason": "tooFewCalories"}
-    protein = add_up(e["protein"] for e in entries)
-    carbs = add_up(e["carbs"] for e in entries)
-    fat = add_up(e["fat"] for e in entries)
+    protein = add_up(amount(e["protein"]) for e in entries)
+    carbs = add_up(amount(e["carbs"]) for e in entries)
+    fat = add_up(amount(e["fat"]) for e in entries)
     known = {n: 0.0 for n in NUTRIENTS}
     total = {n: 0.0 for n in NUTRIENTS}
     for e in entries:
         for n in NUTRIENTS:
-            if e.get(n) is not None:
-                known[n] += e["calories"]
-                total[n] += e[n]
+            if carried(e, n) is not None:
+                known[n] += amount(e["calories"])
+                total[n] += carried(e, n)
 
     def usable(n):
         return known[n] / kcal >= MIN_COVERAGE
@@ -90,9 +101,10 @@ def score_day(entries):
             saturated = per1000("saturatedFat")
             unsaturated = per1000("monounsaturatedFat") + per1000("polyunsaturatedFat")
         else:   # estimate unsaturated fat as what is left of total fat, over the entries that carry saturated fat
-            carrying = [e for e in entries if e.get("saturatedFat") is not None]
-            saturated = add_up(e["saturatedFat"] for e in carrying)
-            unsaturated = add_up(max(0.0, e["fat"] - e["saturatedFat"] - (e.get("transFat") or 0.0)) for e in carrying)
+            carrying = [e for e in entries if carried(e, "saturatedFat") is not None]
+            saturated = add_up(carried(e, "saturatedFat") for e in carrying)
+            unsaturated = add_up(max(0.0, amount(e["fat"]) - carried(e, "saturatedFat") - (carried(e, "transFat") or 0.0))
+                                 for e in carrying)
         if saturated > 0:
             parts["fatQuality"] = ramp(unsaturated / saturated, 1.2, 2.5)
         elif unsaturated > 0:
@@ -171,6 +183,11 @@ def off_boundary(value, scale):
     assert 1e-6 < fraction < 1 - 1e-6, value
 
 
+def known(value):
+    """A logged signal: None when missing, negative or not a number."""
+    return value if value is not None and math.isfinite(value) and value >= 0 else None
+
+
 def interpolate(x, anchors):
     if x <= anchors[0][0]:
         return anchors[0][1]
@@ -199,10 +216,11 @@ def health_age(p):
     stated = ACTIVITY_LEVEL[p["activityLevel"]]
     activity_years, activity_source = stated, "activityLevel"
     logged = []
-    if p.get("workoutMinutesPerWeek") is not None:
-        logged.append((interpolate(p["workoutMinutesPerWeek"], WORKOUT_MINUTES), "workouts"))
-    if p.get("stepsPerDay") is not None:
-        logged.append((interpolate(p["stepsPerDay"], STEPS), "steps"))
+    workouts, steps = known(p.get("workoutMinutesPerWeek")), known(p.get("stepsPerDay"))
+    if workouts is not None:
+        logged.append((interpolate(workouts, WORKOUT_MINUTES), "workouts"))
+    if steps is not None:
+        logged.append((interpolate(steps, STEPS), "steps"))
     if logged:
         best = min(logged, key=lambda pair: pair[0])   # the better signal; workouts win a tie
         if best[0] <= stated + ACTIVITY_LEVEL_CREDIT:
@@ -210,9 +228,9 @@ def health_age(p):
         else:
             activity_years = stated + ACTIVITY_LEVEL_CREDIT
 
-    diet = p.get("dietQualityScore")
+    diet = known(p.get("dietQualityScore"))
     diet_years = (50.0 - diet) * DIET_YEARS_PER_POINT if diet is not None else 0.0
-    water = p.get("waterGoalRatio")
+    water = known(p.get("waterGoalRatio"))
     water_years = interpolate(water, WATER) if water is not None else 0.0
 
     total = max(TOTAL_RANGE[0], min(TOTAL_RANGE[1], weight_years + activity_years + diet_years + water_years))
@@ -270,6 +288,9 @@ DAYS = {
     "saturated fat known, split of the rest estimated": [CHICKEN_RICE, FRIES, BURGER],
     "mono and poly known": [AVOCADO_TOAST, SALMON, OATS],
     "no fat at all": [NO_FAT, SODA],
+    "negative values count as nothing": [CHICKEN_RICE, FRIES, BURGER,
+                                         food(-300, -10, 25, 8, fiber=-4, saturatedFat=-3, sodium=-50, potassium=-200)],
+    "a negative entry does not pull the day under 500 kcal": [CHICKEN_RICE, food(-200, 0, 0, 0)],
     "exactly 500 kcal": [food(500, 25, 50, 22, fiber=7, addedSugar=5, saturatedFat=6, sodium=700)],
     "just under 500 kcal": [food(499, 25, 50, 22, fiber=7, addedSugar=5, saturatedFat=6, sodium=700)],
     "empty day": [],
@@ -297,6 +318,8 @@ PEOPLE = {
     "lost weight since starting": {"weightKg": 88.0, "startWeightKg": 104.0, "dietQualityScore": 64.0},
     "gained weight since starting": {"weightKg": 97.0, "startWeightKg": 86.0},
     "low water": {"waterGoalRatio": 0.3},
+    "negative signals count as unknown": {"workoutMinutesPerWeek": -30.0, "stepsPerDay": -500.0, "dietQualityScore": -10.0,
+                                          "waterGoalRatio": -0.5},
     "everything bad hits the upper limit": {"weightKg": 150.0, "activityLevel": "sedentary", "workoutMinutesPerWeek": 0.0, "stepsPerDay": 1500.0,
                                            "dietQualityScore": 5.0, "waterGoalRatio": 0.1},
     "everything good": {"ageYears": 52, "sex": "female", "heightCm": 168.0, "weightKg": 62.0, "activityLevel": "veryActive",

@@ -42,7 +42,7 @@ class HealthInsightsVectorTest {
     @Test
     fun everyDayVector() {
         val days = vectors.getJSONArray("dietQualityDays")
-        assertEquals(15, days.length())
+        assertEquals(17, days.length())
         for (i in 0 until days.length()) {
             val case = days.getJSONObject(i)
             val name = case.getString("name")
@@ -113,7 +113,7 @@ class HealthInsightsVectorTest {
     @Test
     fun everyHealthAgeVector() {
         val people = vectors.getJSONArray("healthAge")
-        assertEquals(19, people.length())
+        assertEquals(20, people.length())
         for (i in 0 until people.length()) {
             val case = people.getJSONObject(i)
             val name = case.getString("name")

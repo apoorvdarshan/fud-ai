@@ -7,7 +7,7 @@ import kotlin.math.floor
 
 /**
  * What the health age estimate reads. Optional values are null when unknown, and a number
- * that is not a real measurement (NaN, infinite) counts as unknown too.
+ * that is not a real measurement (negative, NaN, infinite) counts as unknown too.
  */
 data class HealthAgeInput(
     /** The whole number of years the app already shows for the profile. */
@@ -132,7 +132,8 @@ object HealthAge {
         return weightKg / (meters * meters)
     }
 
-    private fun Double?.known(): Double? = this?.takeIf { it.isFinite() }
+    /** A logged signal: null when unknown, negative or not a number, which no log can produce. */
+    private fun Double?.known(): Double? = this?.takeIf { it.isFinite() && it >= 0.0 }
 
     fun estimate(input: HealthAgeInput): HealthAgeResult {
         val age = input.ageYears.toDouble()

@@ -134,23 +134,32 @@ private struct HealthAgeReportRefresher: ViewModifier {
     @State private var foregroundEpoch = 0
     @State private var wasInBackground = false
 
-    private var taskKey: String {
-        guard showHealthAge else { return "off" }
+    private struct TaskKey: Equatable {
+        var stores = "off"
+        /// Each workout's day and minutes: a recalculated or moved workout keeps the counts.
+        var workoutMinutes: [HealthInsightsDatedValue] = []
+    }
+
+    private var taskKey: TaskKey {
+        guard showHealthAge else { return TaskKey() }
         let profile = profileStore.profile
         let latestWeight = weightStore.latestEntry
         let latestBodyFat = bodyFatStore.latestEntry
-        let workoutMinutes = strengthWorkoutStore.completedSessions.reduce(0) { $0 + $1.durationSeconds }
-            + importedHealthWorkoutStore.workouts.reduce(0) { $0 + $1.durationSeconds }
-        return [
+        let stores = [
             "\(foodStore.entriesRevision)",
             "\(weightStore.entries.count)|\(latestWeight?.date.timeIntervalSince1970 ?? 0)|\(latestWeight?.weightKg ?? 0)",
             "\(bodyFatStore.entries.count)|\(latestBodyFat?.bodyFatFraction ?? -1)",
-            "\(strengthWorkoutStore.completedSessions.count)|\(importedHealthWorkoutStore.workouts.count)|\(workoutMinutes)",
+            "\(strengthWorkoutStore.completedSessions.count)|\(importedHealthWorkoutStore.workouts.count)",
             "\(waterStore?.entries.count ?? -1)|\(waterTrackingEnabled)|\(waterDailyGoal)",
             "\(profile.heightCm)|\(profile.weightKg)|\(profile.birthday.timeIntervalSince1970)|\(profile.gender.rawValue)",
             "\(profile.activityLevel.rawValue)|\(profile.bodyFatPercentage ?? -1)",
             "\(healthKitEnabled)|\(Calendar.current.startOfDay(for: .now).timeIntervalSince1970)|\(foregroundEpoch)",
         ].joined(separator: "#")
+        let workouts = HealthInsightsSnapshot.workoutMinutes(
+            sessions: strengthWorkoutStore.completedSessions,
+            importedWorkouts: importedHealthWorkoutStore.workouts
+        )
+        return TaskKey(stores: stores, workoutMinutes: workouts)
     }
 
     func body(content: Content) -> some View {

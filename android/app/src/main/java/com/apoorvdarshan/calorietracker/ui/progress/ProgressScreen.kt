@@ -380,6 +380,12 @@ private fun MyProgressContent(container: AppContainer) {
         stepDaysWindow = window
     }
 
+    // Health age (28 days) and diet quality (the window on screen), each off the main thread.
+    val healthAge = rememberHealthAgeSnapshot(
+        container, ui.profile, ui.entries, ui.bodyFatEntries, foods, stepsReadable, foregroundEpoch
+    )
+    val dietQuality = rememberDietQualityPeriod(container, foods, rangeStartDate, rangeEndDate, zone)
+
     // Nutrition aggregates load on a background dispatcher. Changing `range`
     // cancels the previous LaunchedEffect so the picker stays interruptible.
     var foodRangeStats by remember { mutableStateOf<ProgressFoodRangeStats?>(null) }
@@ -403,7 +409,7 @@ private fun MyProgressContent(container: AppContainer) {
 
     Scaffold(containerColor = MaterialTheme.colorScheme.background) { padding ->
         LazyColumn(
-            modifier = Modifier.fillMaxSize().padding(padding),
+            modifier = Modifier.fillMaxSize().padding(padding).testTag("progress.list"),
             contentPadding = androidx.compose.foundation.layout.PaddingValues(
                 start = 16.dp,
                 top = 16.dp,
@@ -412,6 +418,8 @@ private fun MyProgressContent(container: AppContainer) {
             ),
             verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
+            healthAge?.let { snapshot -> item { CardSection { HealthAgeCard(snapshot) } } }
+
             // 1. Segmented TimeRange picker
             item { TimeRangePicker(selected = range, onSelect = { range = it }) }
 
@@ -561,6 +569,11 @@ private fun MyProgressContent(container: AppContainer) {
                                 )
                             }
                         }
+                    }
+
+                    dietQuality?.let { scored ->
+                        val current = scored.isFor(rangeStartDate, rangeEndDate, zone)
+                        item { CardSection { DietQualityCard(scored.result, current) } }
                     }
 
                     if (stats.nutrientItems.isNotEmpty()) {

@@ -1,0 +1,2497 @@
+{
+ "comment": "Written by scripts/health_insights_reference.py from the rules in shared/health-insights/README.md. Do not edit by hand. Compare unrounded numbers (score, components) within 1e-6.",
+ "dietQualityDays": [
+  {
+   "name": "whole foods day",
+   "entries": [
+    {
+     "calories": 380,
+     "protein": 14,
+     "carbs": 62,
+     "fat": 8,
+     "fiber": 10,
+     "addedSugar": 0,
+     "saturatedFat": 1.4,
+     "monounsaturatedFat": 2.6,
+     "polyunsaturatedFat": 2.9,
+     "sodium": 6,
+     "potassium": 400,
+     "calcium": 55,
+     "iron": 4.5,
+     "magnesium": 140,
+     "zinc": 3.6,
+     "omega3": 0.1
+    },
+    {
+     "calories": 520,
+     "protein": 42,
+     "carbs": 30,
+     "fat": 25,
+     "fiber": 6,
+     "addedSugar": 0,
+     "saturatedFat": 4.5,
+     "monounsaturatedFat": 9,
+     "polyunsaturatedFat": 8,
+     "sodium": 480,
+     "potassium": 1100,
+     "calcium": 90,
+     "iron": 2.2,
+     "magnesium": 110,
+     "zinc": 1.4,
+     "vitaminD": 14,
+     "vitaminB12": 4.9,
+     "omega3": 2.6
+    },
+    {
+     "calories": 460,
+     "protein": 26,
+     "carbs": 70,
+     "fat": 7,
+     "fiber": 19,
+     "addedSugar": 1,
+     "saturatedFat": 1.0,
+     "monounsaturatedFat": 3.2,
+     "polyunsaturatedFat": 1.6,
+     "sodium": 520,
+     "potassium": 980,
+     "calcium": 70,
+     "iron": 7.4,
+     "magnesium": 95,
+     "zinc": 3.1,
+     "vitaminC": 22,
+     "folate": 380,
+     "vitaminK": 30
+    },
+    {
+     "calories": 260,
+     "protein": 16,
+     "carbs": 34,
+     "fat": 6,
+     "fiber": 5,
+     "addedSugar": 4,
+     "saturatedFat": 3.1,
+     "sodium": 85,
+     "potassium": 520,
+     "calcium": 310,
+     "vitaminC": 48
+    }
+   ],
+   "expected": {
+    "scored": true,
+    "score": 97.49683355506423,
+    "rounded": 97,
+    "components": {
+     "fiber": 1.0,
+     "fatQuality": 1.0,
+     "micronutrients": 0.8810995938655513,
+     "protein": 1.0,
+     "addedSugar": 1.0,
+     "saturatedFat": 1.0,
+     "sodium": 1.0
+    }
+   }
+  },
+  {
+   "name": "fast food day",
+   "entries": [
+    {
+     "calories": 850,
+     "protein": 38,
+     "carbs": 60,
+     "fat": 50,
+     "fiber": 3,
+     "addedSugar": 9,
+     "saturatedFat": 19,
+     "transFat": 1.5,
+     "sodium": 1450,
+     "potassium": 520,
+     "calcium": 220,
+     "iron": 5.1
+    },
+    {
+     "calories": 480,
+     "protein": 5,
+     "carbs": 60,
+     "fat": 24,
+     "fiber": 5,
+     "addedSugar": 0,
+     "saturatedFat": 4,
+     "sodium": 420,
+     "potassium": 800
+    },
+    {
+     "calories": 210,
+     "protein": 0,
+     "carbs": 54,
+     "fat": 0,
+     "fiber": 0,
+     "addedSugar": 54,
+     "saturatedFat": 0,
+     "sodium": 25
+    },
+    {
+     "calories": 420,
+     "protein": 5,
+     "carbs": 50,
+     "fat": 23,
+     "fiber": 1,
+     "addedSugar": 24,
+     "saturatedFat": 10,
+     "transFat": 0.5,
+     "sodium": 380
+    }
+   ],
+   "expected": {
+    "scored": true,
+    "score": 48.007432530921164,
+    "rounded": 48,
+    "components": {
+     "fiber": 0.32798833819241985,
+     "fatQuality": 0.5221445221445222,
+     "protein": 0.6527281998980112,
+     "addedSugar": 0.42281527995813717,
+     "saturatedFat": 0.10586734693877539,
+     "sodium": 0.9325396825396824
+    }
+   }
+  },
+  {
+   "name": "mixed day",
+   "entries": [
+    {
+     "calories": 380,
+     "protein": 14,
+     "carbs": 62,
+     "fat": 8,
+     "fiber": 10,
+     "addedSugar": 0,
+     "saturatedFat": 1.4,
+     "monounsaturatedFat": 2.6,
+     "polyunsaturatedFat": 2.9,
+     "sodium": 6,
+     "potassium": 400,
+     "calcium": 55,
+     "iron": 4.5,
+     "magnesium": 140,
+     "zinc": 3.6,
+     "omega3": 0.1
+    },
+    {
+     "calories": 900,
+     "protein": 36,
+     "carbs": 100,
+     "fat": 38,
+     "fiber": 6,
+     "addedSugar": 8,
+     "saturatedFat": 16,
+     "sodium": 2100,
+     "calcium": 520,
+     "iron": 5.5
+    },
+    {
+     "calories": 260,
+     "protein": 16,
+     "carbs": 34,
+     "fat": 6,
+     "fiber": 5,
+     "addedSugar": 4,
+     "saturatedFat": 3.1,
+     "sodium": 85,
+     "potassium": 520,
+     "calcium": 310,
+     "vitaminC": 48
+    }
+   ],
+   "expected": {
+    "scored": true,
+    "score": 73.24341196292417,
+    "rounded": 73,
+    "components": {
+     "fiber": 0.9740259740259739,
+     "fatQuality": 0.2589118198874297,
+     "protein": 1.0,
+     "addedSugar": 1.0,
+     "saturatedFat": 0.502435064935065,
+     "sodium": 0.6414141414141417
+    }
+   }
+  },
+  {
+   "name": "macros only, no detail",
+   "entries": [
+    {
+     "calories": 600,
+     "protein": 30,
+     "carbs": 60,
+     "fat": 25
+    },
+    {
+     "calories": 600,
+     "protein": 30,
+     "carbs": 60,
+     "fat": 25
+    },
+    {
+     "calories": 600,
+     "protein": 30,
+     "carbs": 60,
+     "fat": 25
+    }
+   ],
+   "expected": {
+    "scored": false,
+    "reason": "notEnoughDetail"
+   }
+  },
+  {
+   "name": "too little logged",
+   "entries": [
+    {
+     "calories": 260,
+     "protein": 16,
+     "carbs": 34,
+     "fat": 6,
+     "fiber": 5,
+     "addedSugar": 4,
+     "saturatedFat": 3.1,
+     "sodium": 85,
+     "potassium": 520,
+     "calcium": 310,
+     "vitaminC": 48
+    },
+    {
+     "calories": 0,
+     "protein": 0,
+     "carbs": 0,
+     "fat": 0,
+     "vitaminC": 90,
+     "vitaminD": 20,
+     "vitaminB12": 2.4,
+     "zinc": 11,
+     "folate": 400,
+     "vitaminE": 15,
+     "iron": 18,
+     "calcium": 200
+    }
+   ],
+   "expected": {
+    "scored": false,
+    "reason": "tooFewCalories"
+   }
+  },
+  {
+   "name": "half the energy has no detail",
+   "entries": [
+    {
+     "calories": 380,
+     "protein": 14,
+     "carbs": 62,
+     "fat": 8,
+     "fiber": 10,
+     "addedSugar": 0,
+     "saturatedFat": 1.4,
+     "monounsaturatedFat": 2.6,
+     "polyunsaturatedFat": 2.9,
+     "sodium": 6,
+     "potassium": 400,
+     "calcium": 55,
+     "iron": 4.5,
+     "magnesium": 140,
+     "zinc": 3.6,
+     "omega3": 0.1
+    },
+    {
+     "calories": 260,
+     "protein": 16,
+     "carbs": 34,
+     "fat": 6,
+     "fiber": 5,
+     "addedSugar": 4,
+     "saturatedFat": 3.1,
+     "sodium": 85,
+     "potassium": 520,
+     "calcium": 310,
+     "vitaminC": 48
+    },
+    {
+     "calories": 600,
+     "protein": 30,
+     "carbs": 60,
+     "fat": 25
+    }
+   ],
+   "expected": {
+    "scored": false,
+    "reason": "notEnoughDetail"
+   }
+  },
+  {
+   "name": "most energy has detail (above the 60% line)",
+   "entries": [
+    {
+     "calories": 380,
+     "protein": 14,
+     "carbs": 62,
+     "fat": 8,
+     "fiber": 10,
+     "addedSugar": 0,
+     "saturatedFat": 1.4,
+     "monounsaturatedFat": 2.6,
+     "polyunsaturatedFat": 2.9,
+     "sodium": 6,
+     "potassium": 400,
+     "calcium": 55,
+     "iron": 4.5,
+     "magnesium": 140,
+     "zinc": 3.6,
+     "omega3": 0.1
+    },
+    {
+     "calories": 520,
+     "protein": 42,
+     "carbs": 30,
+     "fat": 25,
+     "fiber": 6,
+     "addedSugar": 0,
+     "saturatedFat": 4.5,
+     "monounsaturatedFat": 9,
+     "polyunsaturatedFat": 8,
+     "sodium": 480,
+     "potassium": 1100,
+     "calcium": 90,
+     "iron": 2.2,
+     "magnesium": 110,
+     "zinc": 1.4,
+     "vitaminD": 14,
+     "vitaminB12": 4.9,
+     "omega3": 2.6
+    },
+    {
+     "calories": 460,
+     "protein": 26,
+     "carbs": 70,
+     "fat": 7,
+     "fiber": 19,
+     "addedSugar": 1,
+     "saturatedFat": 1.0,
+     "monounsaturatedFat": 3.2,
+     "polyunsaturatedFat": 1.6,
+     "sodium": 520,
+     "potassium": 980,
+     "calcium": 70,
+     "iron": 7.4,
+     "magnesium": 95,
+     "zinc": 3.1,
+     "vitaminC": 22,
+     "folate": 380,
+     "vitaminK": 30
+    },
+    {
+     "calories": 600,
+     "protein": 30,
+     "carbs": 60,
+     "fat": 25
+    }
+   ],
+   "expected": {
+    "scored": true,
+    "score": 96.55853555135553,
+    "rounded": 97,
+    "components": {
+     "fiber": 1.0,
+     "fatQuality": 1.0,
+     "micronutrients": 0.8365304386893874,
+     "protein": 1.0,
+     "addedSugar": 1.0,
+     "saturatedFat": 1.0,
+     "sodium": 1.0
+    }
+   }
+  },
+  {
+   "name": "multivitamin lifts micronutrients",
+   "entries": [
+    {
+     "calories": 640,
+     "protein": 48,
+     "carbs": 72,
+     "fat": 14,
+     "fiber": 3,
+     "addedSugar": 0,
+     "saturatedFat": 3.2,
+     "sodium": 610,
+     "potassium": 720,
+     "iron": 2.4,
+     "zinc": 2.6
+    },
+    {
+     "calories": 480,
+     "protein": 5,
+     "carbs": 60,
+     "fat": 24,
+     "fiber": 5,
+     "addedSugar": 0,
+     "saturatedFat": 4,
+     "sodium": 420,
+     "potassium": 800
+    },
+    {
+     "calories": 260,
+     "protein": 16,
+     "carbs": 34,
+     "fat": 6,
+     "fiber": 5,
+     "addedSugar": 4,
+     "saturatedFat": 3.1,
+     "sodium": 85,
+     "potassium": 520,
+     "calcium": 310,
+     "vitaminC": 48
+    },
+    {
+     "calories": 0,
+     "protein": 0,
+     "carbs": 0,
+     "fat": 0,
+     "vitaminC": 90,
+     "vitaminD": 20,
+     "vitaminB12": 2.4,
+     "zinc": 11,
+     "folate": 400,
+     "vitaminE": 15,
+     "iron": 18,
+     "calcium": 200
+    }
+   ],
+   "expected": {
+    "scored": true,
+    "score": 93.85872173495719,
+    "rounded": 94,
+    "components": {
+     "fiber": 0.6728778467908904,
+     "fatQuality": 1.0,
+     "micronutrients": 0.9536308973172988,
+     "protein": 1.0,
+     "addedSugar": 1.0,
+     "saturatedFat": 1.0,
+     "sodium": 1.0
+    }
+   }
+  },
+  {
+   "name": "the same day without the multivitamin",
+   "entries": [
+    {
+     "calories": 640,
+     "protein": 48,
+     "carbs": 72,
+     "fat": 14,
+     "fiber": 3,
+     "addedSugar": 0,
+     "saturatedFat": 3.2,
+     "sodium": 610,
+     "potassium": 720,
+     "iron": 2.4,
+     "zinc": 2.6
+    },
+    {
+     "calories": 480,
+     "protein": 5,
+     "carbs": 60,
+     "fat": 24,
+     "fiber": 5,
+     "addedSugar": 0,
+     "saturatedFat": 4,
+     "sodium": 420,
+     "potassium": 800
+    },
+    {
+     "calories": 260,
+     "protein": 16,
+     "carbs": 34,
+     "fat": 6,
+     "fiber": 5,
+     "addedSugar": 4,
+     "saturatedFat": 3.1,
+     "sodium": 85,
+     "potassium": 520,
+     "calcium": 310,
+     "vitaminC": 48
+    }
+   ],
+   "expected": {
+    "scored": true,
+    "score": 93.45755693581782,
+    "rounded": 93,
+    "components": {
+     "fiber": 0.6728778467908904,
+     "fatQuality": 1.0,
+     "protein": 1.0,
+     "addedSugar": 1.0,
+     "saturatedFat": 1.0,
+     "sodium": 1.0
+    }
+   }
+  },
+  {
+   "name": "saturated fat known, split of the rest estimated",
+   "entries": [
+    {
+     "calories": 640,
+     "protein": 48,
+     "carbs": 72,
+     "fat": 14,
+     "fiber": 3,
+     "addedSugar": 0,
+     "saturatedFat": 3.2,
+     "sodium": 610,
+     "potassium": 720,
+     "iron": 2.4,
+     "zinc": 2.6
+    },
+    {
+     "calories": 480,
+     "protein": 5,
+     "carbs": 60,
+     "fat": 24,
+     "fiber": 5,
+     "addedSugar": 0,
+     "saturatedFat": 4,
+     "sodium": 420,
+     "potassium": 800
+    },
+    {
+     "calories": 850,
+     "protein": 38,
+     "carbs": 60,
+     "fat": 50,
+     "fiber": 3,
+     "addedSugar": 9,
+     "saturatedFat": 19,
+     "transFat": 1.5,
+     "sodium": 1450,
+     "potassium": 520,
+     "calcium": 220,
+     "iron": 5.1
+    }
+   ],
+   "expected": {
+    "scored": true,
+    "score": 75.95362851184915,
+    "rounded": 76,
+    "components": {
+     "fiber": 0.39883973894126173,
+     "fatQuality": 0.8473282442748091,
+     "protein": 1.0,
+     "addedSugar": 1.0,
+     "saturatedFat": 0.5038071065989849,
+     "sodium": 0.8234630569655951
+    }
+   }
+  },
+  {
+   "name": "mono and poly known",
+   "entries": [
+    {
+     "calories": 410,
+     "protein": 11,
+     "carbs": 38,
+     "fat": 25,
+     "fiber": 11,
+     "addedSugar": 2,
+     "saturatedFat": 3.6,
+     "monounsaturatedFat": 15,
+     "polyunsaturatedFat": 3.4,
+     "sodium": 390,
+     "potassium": 760,
+     "magnesium": 60,
+     "vitaminE": 3.2,
+     "vitaminK": 28,
+     "folate": 120
+    },
+    {
+     "calories": 520,
+     "protein": 42,
+     "carbs": 30,
+     "fat": 25,
+     "fiber": 6,
+     "addedSugar": 0,
+     "saturatedFat": 4.5,
+     "monounsaturatedFat": 9,
+     "polyunsaturatedFat": 8,
+     "sodium": 480,
+     "potassium": 1100,
+     "calcium": 90,
+     "iron": 2.2,
+     "magnesium": 110,
+     "zinc": 1.4,
+     "vitaminD": 14,
+     "vitaminB12": 4.9,
+     "omega3": 2.6
+    },
+    {
+     "calories": 380,
+     "protein": 14,
+     "carbs": 62,
+     "fat": 8,
+     "fiber": 10,
+     "addedSugar": 0,
+     "saturatedFat": 1.4,
+     "monounsaturatedFat": 2.6,
+     "polyunsaturatedFat": 2.9,
+     "sodium": 6,
+     "potassium": 400,
+     "calcium": 55,
+     "iron": 4.5,
+     "magnesium": 140,
+     "zinc": 3.6,
+     "omega3": 0.1
+    }
+   ],
+   "expected": {
+    "scored": true,
+    "score": 96.03049167754202,
+    "rounded": 96,
+    "components": {
+     "fiber": 1.0,
+     "fatQuality": 1.0,
+     "micronutrients": 0.8015245838771005,
+     "protein": 1.0,
+     "omega3": 1.0,
+     "addedSugar": 1.0,
+     "saturatedFat": 1.0,
+     "sodium": 1.0
+    }
+   }
+  },
+  {
+   "name": "no fat at all",
+   "entries": [
+    {
+     "calories": 520,
+     "protein": 4,
+     "carbs": 126,
+     "fat": 0,
+     "fiber": 2,
+     "addedSugar": 60,
+     "saturatedFat": 0,
+     "sodium": 40
+    },
+    {
+     "calories": 210,
+     "protein": 0,
+     "carbs": 54,
+     "fat": 0,
+     "fiber": 0,
+     "addedSugar": 54,
+     "saturatedFat": 0,
+     "sodium": 25
+    }
+   ],
+   "expected": {
+    "scored": true,
+    "score": 40.64116017659794,
+    "rounded": 41,
+    "components": {
+     "fiber": 0.19569471624266144,
+     "protein": 0.14492753623188406,
+     "addedSugar": 0.0,
+     "saturatedFat": 1.0,
+     "sodium": 1.0
+    }
+   }
+  },
+  {
+   "name": "negative values count as nothing",
+   "entries": [
+    {
+     "calories": 640,
+     "protein": 48,
+     "carbs": 72,
+     "fat": 14,
+     "fiber": 3,
+     "addedSugar": 0,
+     "saturatedFat": 3.2,
+     "sodium": 610,
+     "potassium": 720,
+     "iron": 2.4,
+     "zinc": 2.6
+    },
+    {
+     "calories": 480,
+     "protein": 5,
+     "carbs": 60,
+     "fat": 24,
+     "fiber": 5,
+     "addedSugar": 0,
+     "saturatedFat": 4,
+     "sodium": 420,
+     "potassium": 800
+    },
+    {
+     "calories": 850,
+     "protein": 38,
+     "carbs": 60,
+     "fat": 50,
+     "fiber": 3,
+     "addedSugar": 9,
+     "saturatedFat": 19,
+     "transFat": 1.5,
+     "sodium": 1450,
+     "potassium": 520,
+     "calcium": 220,
+     "iron": 5.1
+    },
+    {
+     "calories": -300,
+     "protein": -10,
+     "carbs": 25,
+     "fat": 8,
+     "fiber": -4,
+     "saturatedFat": -3,
+     "sodium": -50,
+     "potassium": -200
+    }
+   ],
+   "expected": {
+    "scored": true,
+    "score": 75.95362851184915,
+    "rounded": 76,
+    "components": {
+     "fiber": 0.39883973894126173,
+     "fatQuality": 0.8473282442748091,
+     "protein": 1.0,
+     "addedSugar": 1.0,
+     "saturatedFat": 0.5038071065989849,
+     "sodium": 0.8234630569655951
+    }
+   }
+  },
+  {
+   "name": "a negative entry does not pull the day under 500 kcal",
+   "entries": [
+    {
+     "calories": 640,
+     "protein": 48,
+     "carbs": 72,
+     "fat": 14,
+     "fiber": 3,
+     "addedSugar": 0,
+     "saturatedFat": 3.2,
+     "sodium": 610,
+     "potassium": 720,
+     "iron": 2.4,
+     "zinc": 2.6
+    },
+    {
+     "calories": -200,
+     "protein": 0,
+     "carbs": 0,
+     "fat": 0
+    }
+   ],
+   "expected": {
+    "scored": true,
+    "score": 86.69642857142857,
+    "rounded": 87,
+    "components": {
+     "fiber": 0.33482142857142855,
+     "fatQuality": 1.0,
+     "protein": 1.0,
+     "addedSugar": 1.0,
+     "saturatedFat": 1.0,
+     "sodium": 1.0
+    }
+   }
+  },
+  {
+   "name": "exactly 500 kcal",
+   "entries": [
+    {
+     "calories": 500,
+     "protein": 25,
+     "carbs": 50,
+     "fat": 22,
+     "fiber": 7,
+     "addedSugar": 5,
+     "saturatedFat": 6,
+     "sodium": 700
+    }
+   ],
+   "expected": {
+    "scored": true,
+    "score": 90.8888888888889,
+    "rounded": 91,
+    "components": {
+     "fiber": 1.0,
+     "fatQuality": 1.0,
+     "protein": 1.0,
+     "addedSugar": 1.0,
+     "saturatedFat": 0.65,
+     "sodium": 0.6666666666666666
+    }
+   }
+  },
+  {
+   "name": "just under 500 kcal",
+   "entries": [
+    {
+     "calories": 499,
+     "protein": 25,
+     "carbs": 50,
+     "fat": 22,
+     "fiber": 7,
+     "addedSugar": 5,
+     "saturatedFat": 6,
+     "sodium": 700
+    }
+   ],
+   "expected": {
+    "scored": false,
+    "reason": "tooFewCalories"
+   }
+  },
+  {
+   "name": "empty day",
+   "entries": [],
+   "expected": {
+    "scored": false,
+    "reason": "tooFewCalories"
+   }
+  }
+ ],
+ "dietQualityPeriods": [
+  {
+   "name": "a good week",
+   "days": [
+    [
+     {
+      "calories": 380,
+      "protein": 14,
+      "carbs": 62,
+      "fat": 8,
+      "fiber": 10,
+      "addedSugar": 0,
+      "saturatedFat": 1.4,
+      "monounsaturatedFat": 2.6,
+      "polyunsaturatedFat": 2.9,
+      "sodium": 6,
+      "potassium": 400,
+      "calcium": 55,
+      "iron": 4.5,
+      "magnesium": 140,
+      "zinc": 3.6,
+      "omega3": 0.1
+     },
+     {
+      "calories": 520,
+      "protein": 42,
+      "carbs": 30,
+      "fat": 25,
+      "fiber": 6,
+      "addedSugar": 0,
+      "saturatedFat": 4.5,
+      "monounsaturatedFat": 9,
+      "polyunsaturatedFat": 8,
+      "sodium": 480,
+      "potassium": 1100,
+      "calcium": 90,
+      "iron": 2.2,
+      "magnesium": 110,
+      "zinc": 1.4,
+      "vitaminD": 14,
+      "vitaminB12": 4.9,
+      "omega3": 2.6
+     },
+     {
+      "calories": 460,
+      "protein": 26,
+      "carbs": 70,
+      "fat": 7,
+      "fiber": 19,
+      "addedSugar": 1,
+      "saturatedFat": 1.0,
+      "monounsaturatedFat": 3.2,
+      "polyunsaturatedFat": 1.6,
+      "sodium": 520,
+      "potassium": 980,
+      "calcium": 70,
+      "iron": 7.4,
+      "magnesium": 95,
+      "zinc": 3.1,
+      "vitaminC": 22,
+      "folate": 380,
+      "vitaminK": 30
+     },
+     {
+      "calories": 260,
+      "protein": 16,
+      "carbs": 34,
+      "fat": 6,
+      "fiber": 5,
+      "addedSugar": 4,
+      "saturatedFat": 3.1,
+      "sodium": 85,
+      "potassium": 520,
+      "calcium": 310,
+      "vitaminC": 48
+     }
+    ],
+    [
+     {
+      "calories": 380,
+      "protein": 14,
+      "carbs": 62,
+      "fat": 8,
+      "fiber": 10,
+      "addedSugar": 0,
+      "saturatedFat": 1.4,
+      "monounsaturatedFat": 2.6,
+      "polyunsaturatedFat": 2.9,
+      "sodium": 6,
+      "potassium": 400,
+      "calcium": 55,
+      "iron": 4.5,
+      "magnesium": 140,
+      "zinc": 3.6,
+      "omega3": 0.1
+     },
+     {
+      "calories": 900,
+      "protein": 36,
+      "carbs": 100,
+      "fat": 38,
+      "fiber": 6,
+      "addedSugar": 8,
+      "saturatedFat": 16,
+      "sodium": 2100,
+      "calcium": 520,
+      "iron": 5.5
+     },
+     {
+      "calories": 260,
+      "protein": 16,
+      "carbs": 34,
+      "fat": 6,
+      "fiber": 5,
+      "addedSugar": 4,
+      "saturatedFat": 3.1,
+      "sodium": 85,
+      "potassium": 520,
+      "calcium": 310,
+      "vitaminC": 48
+     }
+    ],
+    [
+     {
+      "calories": 410,
+      "protein": 11,
+      "carbs": 38,
+      "fat": 25,
+      "fiber": 11,
+      "addedSugar": 2,
+      "saturatedFat": 3.6,
+      "monounsaturatedFat": 15,
+      "polyunsaturatedFat": 3.4,
+      "sodium": 390,
+      "potassium": 760,
+      "magnesium": 60,
+      "vitaminE": 3.2,
+      "vitaminK": 28,
+      "folate": 120
+     },
+     {
+      "calories": 520,
+      "protein": 42,
+      "carbs": 30,
+      "fat": 25,
+      "fiber": 6,
+      "addedSugar": 0,
+      "saturatedFat": 4.5,
+      "monounsaturatedFat": 9,
+      "polyunsaturatedFat": 8,
+      "sodium": 480,
+      "potassium": 1100,
+      "calcium": 90,
+      "iron": 2.2,
+      "magnesium": 110,
+      "zinc": 1.4,
+      "vitaminD": 14,
+      "vitaminB12": 4.9,
+      "omega3": 2.6
+     },
+     {
+      "calories": 380,
+      "protein": 14,
+      "carbs": 62,
+      "fat": 8,
+      "fiber": 10,
+      "addedSugar": 0,
+      "saturatedFat": 1.4,
+      "monounsaturatedFat": 2.6,
+      "polyunsaturatedFat": 2.9,
+      "sodium": 6,
+      "potassium": 400,
+      "calcium": 55,
+      "iron": 4.5,
+      "magnesium": 140,
+      "zinc": 3.6,
+      "omega3": 0.1
+     }
+    ],
+    [
+     {
+      "calories": 380,
+      "protein": 14,
+      "carbs": 62,
+      "fat": 8,
+      "fiber": 10,
+      "addedSugar": 0,
+      "saturatedFat": 1.4,
+      "monounsaturatedFat": 2.6,
+      "polyunsaturatedFat": 2.9,
+      "sodium": 6,
+      "potassium": 400,
+      "calcium": 55,
+      "iron": 4.5,
+      "magnesium": 140,
+      "zinc": 3.6,
+      "omega3": 0.1
+     },
+     {
+      "calories": 520,
+      "protein": 42,
+      "carbs": 30,
+      "fat": 25,
+      "fiber": 6,
+      "addedSugar": 0,
+      "saturatedFat": 4.5,
+      "monounsaturatedFat": 9,
+      "polyunsaturatedFat": 8,
+      "sodium": 480,
+      "potassium": 1100,
+      "calcium": 90,
+      "iron": 2.2,
+      "magnesium": 110,
+      "zinc": 1.4,
+      "vitaminD": 14,
+      "vitaminB12": 4.9,
+      "omega3": 2.6
+     },
+     {
+      "calories": 460,
+      "protein": 26,
+      "carbs": 70,
+      "fat": 7,
+      "fiber": 19,
+      "addedSugar": 1,
+      "saturatedFat": 1.0,
+      "monounsaturatedFat": 3.2,
+      "polyunsaturatedFat": 1.6,
+      "sodium": 520,
+      "potassium": 980,
+      "calcium": 70,
+      "iron": 7.4,
+      "magnesium": 95,
+      "zinc": 3.1,
+      "vitaminC": 22,
+      "folate": 380,
+      "vitaminK": 30
+     },
+     {
+      "calories": 260,
+      "protein": 16,
+      "carbs": 34,
+      "fat": 6,
+      "fiber": 5,
+      "addedSugar": 4,
+      "saturatedFat": 3.1,
+      "sodium": 85,
+      "potassium": 520,
+      "calcium": 310,
+      "vitaminC": 48
+     }
+    ],
+    [
+     {
+      "calories": 640,
+      "protein": 48,
+      "carbs": 72,
+      "fat": 14,
+      "fiber": 3,
+      "addedSugar": 0,
+      "saturatedFat": 3.2,
+      "sodium": 610,
+      "potassium": 720,
+      "iron": 2.4,
+      "zinc": 2.6
+     },
+     {
+      "calories": 480,
+      "protein": 5,
+      "carbs": 60,
+      "fat": 24,
+      "fiber": 5,
+      "addedSugar": 0,
+      "saturatedFat": 4,
+      "sodium": 420,
+      "potassium": 800
+     },
+     {
+      "calories": 260,
+      "protein": 16,
+      "carbs": 34,
+      "fat": 6,
+      "fiber": 5,
+      "addedSugar": 4,
+      "saturatedFat": 3.1,
+      "sodium": 85,
+      "potassium": 520,
+      "calcium": 310,
+      "vitaminC": 48
+     },
+     {
+      "calories": 0,
+      "protein": 0,
+      "carbs": 0,
+      "fat": 0,
+      "vitaminC": 90,
+      "vitaminD": 20,
+      "vitaminB12": 2.4,
+      "zinc": 11,
+      "folate": 400,
+      "vitaminE": 15,
+      "iron": 18,
+      "calcium": 200
+     }
+    ]
+   ],
+   "expected": {
+    "available": true,
+    "scoredDays": 5,
+    "score": 91.62525849711035,
+    "rounded": 92,
+    "grade": "excellent",
+    "components": {
+     "fiber": 0.9293807641633729,
+     "fatQuality": 0.8517823639774859,
+     "micronutrients": 0.8793386672313754,
+     "protein": 1.0,
+     "omega3": 1.0,
+     "addedSugar": 1.0,
+     "saturatedFat": 0.9004870129870131,
+     "sodium": 0.9282828282828284
+    },
+    "lowest": "micronutrients"
+   }
+  },
+  {
+   "name": "a poor week",
+   "days": [
+    [
+     {
+      "calories": 850,
+      "protein": 38,
+      "carbs": 60,
+      "fat": 50,
+      "fiber": 3,
+      "addedSugar": 9,
+      "saturatedFat": 19,
+      "transFat": 1.5,
+      "sodium": 1450,
+      "potassium": 520,
+      "calcium": 220,
+      "iron": 5.1
+     },
+     {
+      "calories": 480,
+      "protein": 5,
+      "carbs": 60,
+      "fat": 24,
+      "fiber": 5,
+      "addedSugar": 0,
+      "saturatedFat": 4,
+      "sodium": 420,
+      "potassium": 800
+     },
+     {
+      "calories": 210,
+      "protein": 0,
+      "carbs": 54,
+      "fat": 0,
+      "fiber": 0,
+      "addedSugar": 54,
+      "saturatedFat": 0,
+      "sodium": 25
+     },
+     {
+      "calories": 420,
+      "protein": 5,
+      "carbs": 50,
+      "fat": 23,
+      "fiber": 1,
+      "addedSugar": 24,
+      "saturatedFat": 10,
+      "transFat": 0.5,
+      "sodium": 380
+     }
+    ],
+    [
+     {
+      "calories": 850,
+      "protein": 38,
+      "carbs": 60,
+      "fat": 50,
+      "fiber": 3,
+      "addedSugar": 9,
+      "saturatedFat": 19,
+      "transFat": 1.5,
+      "sodium": 1450,
+      "potassium": 520,
+      "calcium": 220,
+      "iron": 5.1
+     },
+     {
+      "calories": 480,
+      "protein": 5,
+      "carbs": 60,
+      "fat": 24,
+      "fiber": 5,
+      "addedSugar": 0,
+      "saturatedFat": 4,
+      "sodium": 420,
+      "potassium": 800
+     },
+     {
+      "calories": 210,
+      "protein": 0,
+      "carbs": 54,
+      "fat": 0,
+      "fiber": 0,
+      "addedSugar": 54,
+      "saturatedFat": 0,
+      "sodium": 25
+     },
+     {
+      "calories": 420,
+      "protein": 5,
+      "carbs": 50,
+      "fat": 23,
+      "fiber": 1,
+      "addedSugar": 24,
+      "saturatedFat": 10,
+      "transFat": 0.5,
+      "sodium": 380
+     }
+    ],
+    [
+     {
+      "calories": 380,
+      "protein": 14,
+      "carbs": 62,
+      "fat": 8,
+      "fiber": 10,
+      "addedSugar": 0,
+      "saturatedFat": 1.4,
+      "monounsaturatedFat": 2.6,
+      "polyunsaturatedFat": 2.9,
+      "sodium": 6,
+      "potassium": 400,
+      "calcium": 55,
+      "iron": 4.5,
+      "magnesium": 140,
+      "zinc": 3.6,
+      "omega3": 0.1
+     },
+     {
+      "calories": 900,
+      "protein": 36,
+      "carbs": 100,
+      "fat": 38,
+      "fiber": 6,
+      "addedSugar": 8,
+      "saturatedFat": 16,
+      "sodium": 2100,
+      "calcium": 520,
+      "iron": 5.5
+     },
+     {
+      "calories": 260,
+      "protein": 16,
+      "carbs": 34,
+      "fat": 6,
+      "fiber": 5,
+      "addedSugar": 4,
+      "saturatedFat": 3.1,
+      "sodium": 85,
+      "potassium": 520,
+      "calcium": 310,
+      "vitaminC": 48
+     }
+    ],
+    [
+     {
+      "calories": 520,
+      "protein": 4,
+      "carbs": 126,
+      "fat": 0,
+      "fiber": 2,
+      "addedSugar": 60,
+      "saturatedFat": 0,
+      "sodium": 40
+     },
+     {
+      "calories": 210,
+      "protein": 0,
+      "carbs": 54,
+      "fat": 0,
+      "fiber": 0,
+      "addedSugar": 54,
+      "saturatedFat": 0,
+      "sodium": 25
+     }
+    ]
+   ],
+   "expected": {
+    "available": true,
+    "scoredDays": 4,
+    "score": 52.47485930034111,
+    "rounded": 52,
+    "grade": "fair",
+    "components": {
+     "fiber": 0.45642434166336876,
+     "fatQuality": 0.4344002880588247,
+     "protein": 0.6125959840069767,
+     "addedSugar": 0.4614076399790686,
+     "saturatedFat": 0.4285424397031539,
+     "sodium": 0.8766233766233766
+    },
+    "lowest": "fatQuality"
+   }
+  },
+  {
+   "name": "two scored days are not enough",
+   "days": [
+    [
+     {
+      "calories": 380,
+      "protein": 14,
+      "carbs": 62,
+      "fat": 8,
+      "fiber": 10,
+      "addedSugar": 0,
+      "saturatedFat": 1.4,
+      "monounsaturatedFat": 2.6,
+      "polyunsaturatedFat": 2.9,
+      "sodium": 6,
+      "potassium": 400,
+      "calcium": 55,
+      "iron": 4.5,
+      "magnesium": 140,
+      "zinc": 3.6,
+      "omega3": 0.1
+     },
+     {
+      "calories": 520,
+      "protein": 42,
+      "carbs": 30,
+      "fat": 25,
+      "fiber": 6,
+      "addedSugar": 0,
+      "saturatedFat": 4.5,
+      "monounsaturatedFat": 9,
+      "polyunsaturatedFat": 8,
+      "sodium": 480,
+      "potassium": 1100,
+      "calcium": 90,
+      "iron": 2.2,
+      "magnesium": 110,
+      "zinc": 1.4,
+      "vitaminD": 14,
+      "vitaminB12": 4.9,
+      "omega3": 2.6
+     },
+     {
+      "calories": 460,
+      "protein": 26,
+      "carbs": 70,
+      "fat": 7,
+      "fiber": 19,
+      "addedSugar": 1,
+      "saturatedFat": 1.0,
+      "monounsaturatedFat": 3.2,
+      "polyunsaturatedFat": 1.6,
+      "sodium": 520,
+      "potassium": 980,
+      "calcium": 70,
+      "iron": 7.4,
+      "magnesium": 95,
+      "zinc": 3.1,
+      "vitaminC": 22,
+      "folate": 380,
+      "vitaminK": 30
+     },
+     {
+      "calories": 260,
+      "protein": 16,
+      "carbs": 34,
+      "fat": 6,
+      "fiber": 5,
+      "addedSugar": 4,
+      "saturatedFat": 3.1,
+      "sodium": 85,
+      "potassium": 520,
+      "calcium": 310,
+      "vitaminC": 48
+     }
+    ],
+    [
+     {
+      "calories": 850,
+      "protein": 38,
+      "carbs": 60,
+      "fat": 50,
+      "fiber": 3,
+      "addedSugar": 9,
+      "saturatedFat": 19,
+      "transFat": 1.5,
+      "sodium": 1450,
+      "potassium": 520,
+      "calcium": 220,
+      "iron": 5.1
+     },
+     {
+      "calories": 480,
+      "protein": 5,
+      "carbs": 60,
+      "fat": 24,
+      "fiber": 5,
+      "addedSugar": 0,
+      "saturatedFat": 4,
+      "sodium": 420,
+      "potassium": 800
+     },
+     {
+      "calories": 210,
+      "protein": 0,
+      "carbs": 54,
+      "fat": 0,
+      "fiber": 0,
+      "addedSugar": 54,
+      "saturatedFat": 0,
+      "sodium": 25
+     },
+     {
+      "calories": 420,
+      "protein": 5,
+      "carbs": 50,
+      "fat": 23,
+      "fiber": 1,
+      "addedSugar": 24,
+      "saturatedFat": 10,
+      "transFat": 0.5,
+      "sodium": 380
+     }
+    ],
+    [
+     {
+      "calories": 600,
+      "protein": 30,
+      "carbs": 60,
+      "fat": 25
+     },
+     {
+      "calories": 600,
+      "protein": 30,
+      "carbs": 60,
+      "fat": 25
+     },
+     {
+      "calories": 600,
+      "protein": 30,
+      "carbs": 60,
+      "fat": 25
+     }
+    ],
+    []
+   ],
+   "expected": {
+    "available": false,
+    "scoredDays": 2
+   }
+  },
+  {
+   "name": "unscored days are ignored",
+   "days": [
+    [
+     {
+      "calories": 380,
+      "protein": 14,
+      "carbs": 62,
+      "fat": 8,
+      "fiber": 10,
+      "addedSugar": 0,
+      "saturatedFat": 1.4,
+      "monounsaturatedFat": 2.6,
+      "polyunsaturatedFat": 2.9,
+      "sodium": 6,
+      "potassium": 400,
+      "calcium": 55,
+      "iron": 4.5,
+      "magnesium": 140,
+      "zinc": 3.6,
+      "omega3": 0.1
+     },
+     {
+      "calories": 520,
+      "protein": 42,
+      "carbs": 30,
+      "fat": 25,
+      "fiber": 6,
+      "addedSugar": 0,
+      "saturatedFat": 4.5,
+      "monounsaturatedFat": 9,
+      "polyunsaturatedFat": 8,
+      "sodium": 480,
+      "potassium": 1100,
+      "calcium": 90,
+      "iron": 2.2,
+      "magnesium": 110,
+      "zinc": 1.4,
+      "vitaminD": 14,
+      "vitaminB12": 4.9,
+      "omega3": 2.6
+     },
+     {
+      "calories": 460,
+      "protein": 26,
+      "carbs": 70,
+      "fat": 7,
+      "fiber": 19,
+      "addedSugar": 1,
+      "saturatedFat": 1.0,
+      "monounsaturatedFat": 3.2,
+      "polyunsaturatedFat": 1.6,
+      "sodium": 520,
+      "potassium": 980,
+      "calcium": 70,
+      "iron": 7.4,
+      "magnesium": 95,
+      "zinc": 3.1,
+      "vitaminC": 22,
+      "folate": 380,
+      "vitaminK": 30
+     },
+     {
+      "calories": 260,
+      "protein": 16,
+      "carbs": 34,
+      "fat": 6,
+      "fiber": 5,
+      "addedSugar": 4,
+      "saturatedFat": 3.1,
+      "sodium": 85,
+      "potassium": 520,
+      "calcium": 310,
+      "vitaminC": 48
+     }
+    ],
+    [
+     {
+      "calories": 600,
+      "protein": 30,
+      "carbs": 60,
+      "fat": 25
+     },
+     {
+      "calories": 600,
+      "protein": 30,
+      "carbs": 60,
+      "fat": 25
+     },
+     {
+      "calories": 600,
+      "protein": 30,
+      "carbs": 60,
+      "fat": 25
+     }
+    ],
+    [
+     {
+      "calories": 850,
+      "protein": 38,
+      "carbs": 60,
+      "fat": 50,
+      "fiber": 3,
+      "addedSugar": 9,
+      "saturatedFat": 19,
+      "transFat": 1.5,
+      "sodium": 1450,
+      "potassium": 520,
+      "calcium": 220,
+      "iron": 5.1
+     },
+     {
+      "calories": 480,
+      "protein": 5,
+      "carbs": 60,
+      "fat": 24,
+      "fiber": 5,
+      "addedSugar": 0,
+      "saturatedFat": 4,
+      "sodium": 420,
+      "potassium": 800
+     },
+     {
+      "calories": 210,
+      "protein": 0,
+      "carbs": 54,
+      "fat": 0,
+      "fiber": 0,
+      "addedSugar": 54,
+      "saturatedFat": 0,
+      "sodium": 25
+     },
+     {
+      "calories": 420,
+      "protein": 5,
+      "carbs": 50,
+      "fat": 23,
+      "fiber": 1,
+      "addedSugar": 24,
+      "saturatedFat": 10,
+      "transFat": 0.5,
+      "sodium": 380
+     }
+    ],
+    [
+     {
+      "calories": 260,
+      "protein": 16,
+      "carbs": 34,
+      "fat": 6,
+      "fiber": 5,
+      "addedSugar": 4,
+      "saturatedFat": 3.1,
+      "sodium": 85,
+      "potassium": 520,
+      "calcium": 310,
+      "vitaminC": 48
+     },
+     {
+      "calories": 0,
+      "protein": 0,
+      "carbs": 0,
+      "fat": 0,
+      "vitaminC": 90,
+      "vitaminD": 20,
+      "vitaminB12": 2.4,
+      "zinc": 11,
+      "folate": 400,
+      "vitaminE": 15,
+      "iron": 18,
+      "calcium": 200
+     }
+    ],
+    [
+     {
+      "calories": 380,
+      "protein": 14,
+      "carbs": 62,
+      "fat": 8,
+      "fiber": 10,
+      "addedSugar": 0,
+      "saturatedFat": 1.4,
+      "monounsaturatedFat": 2.6,
+      "polyunsaturatedFat": 2.9,
+      "sodium": 6,
+      "potassium": 400,
+      "calcium": 55,
+      "iron": 4.5,
+      "magnesium": 140,
+      "zinc": 3.6,
+      "omega3": 0.1
+     },
+     {
+      "calories": 900,
+      "protein": 36,
+      "carbs": 100,
+      "fat": 38,
+      "fiber": 6,
+      "addedSugar": 8,
+      "saturatedFat": 16,
+      "sodium": 2100,
+      "calcium": 520,
+      "iron": 5.5
+     },
+     {
+      "calories": 260,
+      "protein": 16,
+      "carbs": 34,
+      "fat": 6,
+      "fiber": 5,
+      "addedSugar": 4,
+      "saturatedFat": 3.1,
+      "sodium": 85,
+      "potassium": 520,
+      "calcium": 310,
+      "vitaminC": 48
+     }
+    ]
+   ],
+   "expected": {
+    "available": true,
+    "scoredDays": 3,
+    "score": 72.91589268296985,
+    "rounded": 73,
+    "grade": "good",
+    "components": {
+     "fiber": 0.7673381040727979,
+     "fatQuality": 0.593685447343984,
+     "micronutrients": 0.8810995938655513,
+     "protein": 0.8842427332993371,
+     "addedSugar": 0.807605093319379,
+     "saturatedFat": 0.5361008039579468,
+     "sodium": 0.857984607984608
+    },
+    "lowest": "fatQuality"
+   }
+  },
+  {
+   "name": "nothing logged",
+   "days": [],
+   "expected": {
+    "available": false,
+    "scoredDays": 0
+   }
+  }
+ ],
+ "healthAge": [
+  {
+   "name": "healthy weight, nothing else logged",
+   "input": {
+    "ageYears": 34,
+    "sex": "male",
+    "heightCm": 178.0,
+    "weightKg": 76.0,
+    "activityLevel": "moderate"
+   },
+   "expected": {
+    "available": true,
+    "healthAge": 33.0,
+    "wholeYears": 33,
+    "difference": -1.0,
+    "bmi": 24.0,
+    "totalYears": -1.0,
+    "factors": {
+     "weight": {
+      "years": 0.0,
+      "source": "bmi"
+     },
+     "activity": {
+      "years": -1.0,
+      "source": "activityLevel"
+     },
+     "diet": {
+      "years": 0.0,
+      "used": false
+     },
+     "water": {
+      "years": 0.0,
+      "used": false
+     }
+    },
+    "sinceStartYears": null
+   }
+  },
+  {
+   "name": "overweight and sedentary",
+   "input": {
+    "ageYears": 34,
+    "sex": "male",
+    "heightCm": 178.0,
+    "weightKg": 92.0,
+    "activityLevel": "sedentary"
+   },
+   "expected": {
+    "available": true,
+    "healthAge": 37.4,
+    "wholeYears": 37,
+    "difference": 3.4,
+    "bmi": 29.0,
+    "totalYears": 3.4,
+    "factors": {
+     "weight": {
+      "years": 1.9,
+      "source": "bmi"
+     },
+     "activity": {
+      "years": 1.5,
+      "source": "activityLevel"
+     },
+     "diet": {
+      "years": 0.0,
+      "used": false
+     },
+     "water": {
+      "years": 0.0,
+      "used": false
+     }
+    },
+    "sinceStartYears": null
+   }
+  },
+  {
+   "name": "obese with a poor diet",
+   "input": {
+    "ageYears": 34,
+    "sex": "male",
+    "heightCm": 178.0,
+    "weightKg": 118.0,
+    "activityLevel": "sedentary",
+    "dietQualityScore": 31.0,
+    "workoutMinutesPerWeek": 0.0
+   },
+   "expected": {
+    "available": true,
+    "healthAge": 43.5,
+    "wholeYears": 43,
+    "difference": 9.5,
+    "bmi": 37.2,
+    "totalYears": 9.5,
+    "factors": {
+     "weight": {
+      "years": 6.3,
+      "source": "bmi"
+     },
+     "activity": {
+      "years": 2.0,
+      "source": "workouts"
+     },
+     "diet": {
+      "years": 1.1,
+      "used": true
+     },
+     "water": {
+      "years": 0.0,
+      "used": false
+     }
+    },
+    "sinceStartYears": null
+   }
+  },
+  {
+   "name": "underweight",
+   "input": {
+    "ageYears": 34,
+    "sex": "female",
+    "heightCm": 165.0,
+    "weightKg": 46.0,
+    "activityLevel": "light"
+   },
+   "expected": {
+    "available": true,
+    "healthAge": 36.1,
+    "wholeYears": 36,
+    "difference": 2.1,
+    "bmi": 16.9,
+    "totalYears": 2.1,
+    "factors": {
+     "weight": {
+      "years": 2.1,
+      "source": "bmi"
+     },
+     "activity": {
+      "years": 0.0,
+      "source": "activityLevel"
+     },
+     "diet": {
+      "years": 0.0,
+      "used": false
+     },
+     "water": {
+      "years": 0.0,
+      "used": false
+     }
+    },
+    "sinceStartYears": null
+   }
+  },
+  {
+   "name": "active with a good diet",
+   "input": {
+    "ageYears": 34,
+    "sex": "male",
+    "heightCm": 178.0,
+    "weightKg": 76.0,
+    "activityLevel": "moderate",
+    "workoutMinutesPerWeek": 240.0,
+    "stepsPerDay": 9400.0,
+    "dietQualityScore": 82.0,
+    "waterGoalRatio": 1.1
+   },
+   "expected": {
+    "available": true,
+    "healthAge": 28.9,
+    "wholeYears": 29,
+    "difference": -5.1,
+    "bmi": 24.0,
+    "totalYears": -5.1,
+    "factors": {
+     "weight": {
+      "years": 0.0,
+      "source": "bmi"
+     },
+     "activity": {
+      "years": -2.7,
+      "source": "steps"
+     },
+     "diet": {
+      "years": -1.9,
+      "used": true
+     },
+     "water": {
+      "years": -0.5,
+      "used": true
+     }
+    },
+    "sinceStartYears": null
+   }
+  },
+  {
+   "name": "steps beat a sparse workout log",
+   "input": {
+    "ageYears": 34,
+    "sex": "male",
+    "heightCm": 178.0,
+    "weightKg": 76.0,
+    "activityLevel": "moderate",
+    "workoutMinutesPerWeek": 20.0,
+    "stepsPerDay": 11000.0
+   },
+   "expected": {
+    "available": true,
+    "healthAge": 30.8,
+    "wholeYears": 31,
+    "difference": -3.2,
+    "bmi": 24.0,
+    "totalYears": -3.2,
+    "factors": {
+     "weight": {
+      "years": 0.0,
+      "source": "bmi"
+     },
+     "activity": {
+      "years": -3.2,
+      "source": "steps"
+     },
+     "diet": {
+      "years": 0.0,
+      "used": false
+     },
+     "water": {
+      "years": 0.0,
+      "used": false
+     }
+    },
+    "sinceStartYears": null
+   }
+  },
+  {
+   "name": "sparse workout log, stated level gives part credit",
+   "input": {
+    "ageYears": 34,
+    "sex": "male",
+    "heightCm": 178.0,
+    "weightKg": 76.0,
+    "activityLevel": "active",
+    "workoutMinutesPerWeek": 15.0
+   },
+   "expected": {
+    "available": true,
+    "healthAge": 33.0,
+    "wholeYears": 33,
+    "difference": -1.0,
+    "bmi": 24.0,
+    "totalYears": -1.0,
+    "factors": {
+     "weight": {
+      "years": 0.0,
+      "source": "bmi"
+     },
+     "activity": {
+      "years": -1.0,
+      "source": "activityLevel"
+     },
+     "diet": {
+      "years": 0.0,
+      "used": false
+     },
+     "water": {
+      "years": 0.0,
+      "used": false
+     }
+    },
+    "sinceStartYears": null
+   }
+  },
+  {
+   "name": "muscular: body fat lifts the BMI penalty",
+   "input": {
+    "ageYears": 34,
+    "sex": "male",
+    "heightCm": 178.0,
+    "weightKg": 92.0,
+    "activityLevel": "moderate",
+    "bodyFatFraction": 0.14,
+    "workoutMinutesPerWeek": 320.0
+   },
+   "expected": {
+    "available": true,
+    "healthAge": 30.9,
+    "wholeYears": 31,
+    "difference": -3.1,
+    "bmi": 29.0,
+    "totalYears": -3.1,
+    "factors": {
+     "weight": {
+      "years": 0.0,
+      "source": "bodyFat"
+     },
+     "activity": {
+      "years": -3.1,
+      "source": "workouts"
+     },
+     "diet": {
+      "years": 0.0,
+      "used": false
+     },
+     "water": {
+      "years": 0.0,
+      "used": false
+     }
+    },
+    "sinceStartYears": null
+   }
+  },
+  {
+   "name": "body fat is ignored below BMI 25",
+   "input": {
+    "ageYears": 34,
+    "sex": "male",
+    "heightCm": 178.0,
+    "weightKg": 76.0,
+    "activityLevel": "moderate",
+    "bodyFatFraction": 0.31
+   },
+   "expected": {
+    "available": true,
+    "healthAge": 33.0,
+    "wholeYears": 33,
+    "difference": -1.0,
+    "bmi": 24.0,
+    "totalYears": -1.0,
+    "factors": {
+     "weight": {
+      "years": 0.0,
+      "source": "bmi"
+     },
+     "activity": {
+      "years": -1.0,
+      "source": "activityLevel"
+     },
+     "diet": {
+      "years": 0.0,
+      "used": false
+     },
+     "water": {
+      "years": 0.0,
+      "used": false
+     }
+    },
+    "sinceStartYears": null
+   }
+  },
+  {
+   "name": "body fat that is worse than BMI is ignored",
+   "input": {
+    "ageYears": 34,
+    "sex": "male",
+    "heightCm": 178.0,
+    "weightKg": 84.0,
+    "activityLevel": "moderate",
+    "bodyFatFraction": 0.36
+   },
+   "expected": {
+    "available": true,
+    "healthAge": 33.6,
+    "wholeYears": 34,
+    "difference": -0.4,
+    "bmi": 26.5,
+    "totalYears": -0.4,
+    "factors": {
+     "weight": {
+      "years": 0.6,
+      "source": "bmi"
+     },
+     "activity": {
+      "years": -1.0,
+      "source": "activityLevel"
+     },
+     "diet": {
+      "years": 0.0,
+      "used": false
+     },
+     "water": {
+      "years": 0.0,
+      "used": false
+     }
+    },
+    "sinceStartYears": null
+   }
+  },
+  {
+   "name": "other gender uses the mean body fat curve",
+   "input": {
+    "ageYears": 34,
+    "sex": "other",
+    "heightCm": 178.0,
+    "weightKg": 90.0,
+    "activityLevel": "moderate",
+    "bodyFatFraction": 0.27
+   },
+   "expected": {
+    "available": true,
+    "healthAge": 33.8,
+    "wholeYears": 34,
+    "difference": -0.2,
+    "bmi": 28.4,
+    "totalYears": -0.2,
+    "factors": {
+     "weight": {
+      "years": 0.8,
+      "source": "bodyFat"
+     },
+     "activity": {
+      "years": -1.0,
+      "source": "activityLevel"
+     },
+     "diet": {
+      "years": 0.0,
+      "used": false
+     },
+     "water": {
+      "years": 0.0,
+      "used": false
+     }
+    },
+    "sinceStartYears": null
+   }
+  },
+  {
+   "name": "lost weight since starting",
+   "input": {
+    "ageYears": 34,
+    "sex": "male",
+    "heightCm": 178.0,
+    "weightKg": 88.0,
+    "activityLevel": "moderate",
+    "startWeightKg": 104.0,
+    "dietQualityScore": 64.0
+   },
+   "expected": {
+    "available": true,
+    "healthAge": 33.3,
+    "wholeYears": 33,
+    "difference": -0.7,
+    "bmi": 27.8,
+    "totalYears": -0.7,
+    "factors": {
+     "weight": {
+      "years": 1.2,
+      "source": "bmi"
+     },
+     "activity": {
+      "years": -1.0,
+      "source": "activityLevel"
+     },
+     "diet": {
+      "years": -0.8,
+      "used": true
+     },
+     "water": {
+      "years": 0.0,
+      "used": false
+     }
+    },
+    "sinceStartYears": -2.7
+   }
+  },
+  {
+   "name": "gained weight since starting",
+   "input": {
+    "ageYears": 34,
+    "sex": "male",
+    "heightCm": 178.0,
+    "weightKg": 97.0,
+    "activityLevel": "moderate",
+    "startWeightKg": 86.0
+   },
+   "expected": {
+    "available": true,
+    "healthAge": 35.8,
+    "wholeYears": 36,
+    "difference": 1.8,
+    "bmi": 30.6,
+    "totalYears": 1.8,
+    "factors": {
+     "weight": {
+      "years": 2.8,
+      "source": "bmi"
+     },
+     "activity": {
+      "years": -1.0,
+      "source": "activityLevel"
+     },
+     "diet": {
+      "years": 0.0,
+      "used": false
+     },
+     "water": {
+      "years": 0.0,
+      "used": false
+     }
+    },
+    "sinceStartYears": 2.0
+   }
+  },
+  {
+   "name": "low water",
+   "input": {
+    "ageYears": 34,
+    "sex": "male",
+    "heightCm": 178.0,
+    "weightKg": 76.0,
+    "activityLevel": "moderate",
+    "waterGoalRatio": 0.3
+   },
+   "expected": {
+    "available": true,
+    "healthAge": 33.4,
+    "wholeYears": 33,
+    "difference": -0.6,
+    "bmi": 24.0,
+    "totalYears": -0.6,
+    "factors": {
+     "weight": {
+      "years": 0.0,
+      "source": "bmi"
+     },
+     "activity": {
+      "years": -1.0,
+      "source": "activityLevel"
+     },
+     "diet": {
+      "years": 0.0,
+      "used": false
+     },
+     "water": {
+      "years": 0.4,
+      "used": true
+     }
+    },
+    "sinceStartYears": null
+   }
+  },
+  {
+   "name": "negative signals count as unknown",
+   "input": {
+    "ageYears": 34,
+    "sex": "male",
+    "heightCm": 178.0,
+    "weightKg": 76.0,
+    "activityLevel": "moderate",
+    "workoutMinutesPerWeek": -30.0,
+    "stepsPerDay": -500.0,
+    "dietQualityScore": -10.0,
+    "waterGoalRatio": -0.5
+   },
+   "expected": {
+    "available": true,
+    "healthAge": 33.0,
+    "wholeYears": 33,
+    "difference": -1.0,
+    "bmi": 24.0,
+    "totalYears": -1.0,
+    "factors": {
+     "weight": {
+      "years": 0.0,
+      "source": "bmi"
+     },
+     "activity": {
+      "years": -1.0,
+      "source": "activityLevel"
+     },
+     "diet": {
+      "years": 0.0,
+      "used": false
+     },
+     "water": {
+      "years": 0.0,
+      "used": false
+     }
+    },
+    "sinceStartYears": null
+   }
+  },
+  {
+   "name": "everything bad hits the upper limit",
+   "input": {
+    "ageYears": 34,
+    "sex": "male",
+    "heightCm": 178.0,
+    "weightKg": 150.0,
+    "activityLevel": "sedentary",
+    "workoutMinutesPerWeek": 0.0,
+    "stepsPerDay": 1500.0,
+    "dietQualityScore": 5.0,
+    "waterGoalRatio": 0.1
+   },
+   "expected": {
+    "available": true,
+    "healthAge": 46.0,
+    "wholeYears": 46,
+    "difference": 12.0,
+    "bmi": 47.3,
+    "totalYears": 12.0,
+    "factors": {
+     "weight": {
+      "years": 10.0,
+      "source": "bmi"
+     },
+     "activity": {
+      "years": 2.0,
+      "source": "workouts"
+     },
+     "diet": {
+      "years": 2.7,
+      "used": true
+     },
+     "water": {
+      "years": 0.5,
+      "used": true
+     }
+    },
+    "sinceStartYears": null
+   }
+  },
+  {
+   "name": "everything good",
+   "input": {
+    "ageYears": 52,
+    "sex": "female",
+    "heightCm": 168.0,
+    "weightKg": 62.0,
+    "activityLevel": "veryActive",
+    "workoutMinutesPerWeek": 500.0,
+    "stepsPerDay": 14000.0,
+    "dietQualityScore": 96.0,
+    "waterGoalRatio": 1.3
+   },
+   "expected": {
+    "available": true,
+    "healthAge": 45.2,
+    "wholeYears": 45,
+    "difference": -6.8,
+    "bmi": 22.0,
+    "totalYears": -6.8,
+    "factors": {
+     "weight": {
+      "years": 0.0,
+      "source": "bmi"
+     },
+     "activity": {
+      "years": -3.5,
+      "source": "workouts"
+     },
+     "diet": {
+      "years": -2.8,
+      "used": true
+     },
+     "water": {
+      "years": -0.5,
+      "used": true
+     }
+    },
+    "sinceStartYears": null
+   }
+  },
+  {
+   "name": "a young adult cannot go below 18",
+   "input": {
+    "ageYears": 19,
+    "sex": "male",
+    "heightCm": 178.0,
+    "weightKg": 76.0,
+    "activityLevel": "moderate",
+    "workoutMinutesPerWeek": 400.0,
+    "dietQualityScore": 90.0
+   },
+   "expected": {
+    "available": true,
+    "healthAge": 18.0,
+    "wholeYears": 18,
+    "difference": -1.0,
+    "bmi": 24.0,
+    "totalYears": -5.7,
+    "factors": {
+     "weight": {
+      "years": 0.0,
+      "source": "bmi"
+     },
+     "activity": {
+      "years": -3.3,
+      "source": "workouts"
+     },
+     "diet": {
+      "years": -2.4,
+      "used": true
+     },
+     "water": {
+      "years": 0.0,
+      "used": false
+     }
+    },
+    "sinceStartYears": null
+   }
+  },
+  {
+   "name": "under 18 gets no estimate",
+   "input": {
+    "ageYears": 17,
+    "sex": "male",
+    "heightCm": 178.0,
+    "weightKg": 76.0,
+    "activityLevel": "moderate"
+   },
+   "expected": {
+    "available": false,
+    "reason": "under18"
+   }
+  },
+  {
+   "name": "missing height",
+   "input": {
+    "ageYears": 34,
+    "sex": "male",
+    "heightCm": 0.0,
+    "weightKg": 76.0,
+    "activityLevel": "moderate"
+   },
+   "expected": {
+    "available": false,
+    "reason": "missingBody"
+   }
+  }
+ ]
+}

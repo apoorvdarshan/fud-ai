@@ -50,8 +50,8 @@ it("only reads the count after today's visit or when storage is blocked, and cou
 });
 
 it("uses the singular and the page's language", async () => {
-  expect((await visit({ reply: { visits: 1 } })).box.textContent).toBe("1 visitor");
-  expect((await visit({ lang: "pt-BR" })).box.textContent).toBe("1.234 visitantes");
+  expect((await visit({ reply: { visits: 1 } })).box).toMatchObject({ lang: "en-US", textContent: "1 visitor" });
+  expect((await visit({ lang: "pt-BR" })).box).toMatchObject({ lang: "pt-BR", textContent: "1.234 visitantes" });
   expect((await visit({ lang: "pt-BR", reply: { visits: 1 } })).box.textContent).toBe("1 visitante");
 });
 
@@ -61,6 +61,8 @@ it("shows nothing, and doesn't remember the visit, when no count arrives", async
     { reply: new TypeError("Failed to fetch") },
     { reply: { visits: 0 } },
     { reply: { visits: "12" } },
+    { reply: { visits: 1.5 } },
+    { reply: JSON.parse('{"visits": 1e400}') },
     { reply: {} },
     { reply: null },
   ];

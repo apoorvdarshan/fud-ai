@@ -26,7 +26,7 @@
     fetch(API, { method: counted ? "GET" : "POST", headers: { Accept: "application/json" } })
       .then((response) => (response.ok ? response.json() : null))
       .then((data) => {
-        if (!data || typeof data.visits !== "number" || !(data.visits > 0)) return;
+        if (!data || !Number.isSafeInteger(data.visits) || data.visits <= 0) return;
         try {
           localStorage.setItem(KEY, today);
         } catch {
@@ -40,6 +40,7 @@
   loadVisits((n) => {
     const box = document.getElementById("visits");
     if (!box) return;
+    box.lang = locale; // The footer is marked English even on the Portuguese page.
     box.textContent = formatVisits(n);
     box.hidden = false;
   });

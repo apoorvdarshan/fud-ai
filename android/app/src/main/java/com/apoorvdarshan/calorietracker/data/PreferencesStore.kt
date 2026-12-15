@@ -1612,6 +1612,26 @@ class PreferencesStore(
     suspend fun updateFoodEntries(transform: (List<FoodEntry>) -> List<FoodEntry>): List<FoodEntry> =
         updateJsonList(Keys.FOOD_ENTRIES, FoodEntry.serializer(), transform)
 
+    /**
+     * Appends what [plan] returns to the food log, inside the transaction [plan] ran in,
+     * so a repeating food's last-logged day is saved together with the entries it
+     * produced (#805). Nothing automatic may replace a diary that cannot be read, so
+     * [plan] is not run then, and an empty result leaves the stored diary untouched.
+     */
+    internal suspend fun appendFoodEntriesWith(plan: ScheduledEntriesPlan): List<FoodEntry> {
+        var added = emptyList<FoodEntry>()
+        ds.edit { prefs ->
+            val decoded = decodeList(prefs[Keys.FOOD_ENTRIES], FoodEntry.serializer(), Keys.FOOD_ENTRIES.name)
+            if (decoded is PersistedListDecode.Corrupt) return@edit
+            added = plan(prefs, decoded.itemsOrEmpty)
+            if (added.isEmpty()) return@edit
+            preserveIfUnreadable(prefs, Keys.FOOD_ENTRIES, decoded)
+            prefs[Keys.FOOD_ENTRIES] =
+                json.encodeToString(ListSerializer(FoodEntry.serializer()), decoded.itemsOrEmpty + added)
+        }
+        return added
+    }
+
     // Locally deleted ids that a Health recovery must skip; their Health copies may
     // remain when the deletion was local-only or a recovery was still in flight.
     private val locallyDeletedFoodIdsKey = stringSetPreferencesKey("locallyDeletedFoodIds")

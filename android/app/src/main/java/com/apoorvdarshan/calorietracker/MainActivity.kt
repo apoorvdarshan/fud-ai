@@ -102,6 +102,8 @@ open class MainActivity : AppCompatActivity() {
         (application as FudAIApp).container.workoutRestTimer.setAppInForeground(true)
         // The Bluetooth scale is only listened to while the app is on screen.
         (application as FudAIApp).container.bluetoothScale.setForeground(true)
+        // Repeating foods that came due while the app was away are logged now (#805).
+        (application as FudAIApp).container.repeatingFoods.logDueInBackground()
         if (!(application as FudAIApp).backgroundServicesEnabled) return
         lifecycleScope.launch {
             // Adaptive Goals auto-runs the full goal calculation about once a week (Energy Burn,

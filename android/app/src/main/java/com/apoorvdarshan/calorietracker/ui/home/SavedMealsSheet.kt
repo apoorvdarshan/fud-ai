@@ -113,7 +113,9 @@ fun SavedMealsSheet(
     container: AppContainer,
     tab: SavedTab,
     onDismiss: () -> Unit,
-    onRelogEntry: (FoodEntry) -> Unit
+    onRelogEntry: (FoodEntry) -> Unit,
+    /** Home shows the row that opens repeating foods (#805); picking an ingredient does not. */
+    showRepeating: Boolean = false
 ) {
     val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val scope = rememberCoroutineScope()
@@ -211,6 +213,10 @@ fun SavedMealsSheet(
                 )
             )
             Spacer(Modifier.height(16.dp))
+            if (showRepeating) {
+                RepeatingFoodsEntryRow(container)
+                Spacer(Modifier.height(12.dp))
+            }
 
             when (tab) {
                 SavedTab.RECENTS -> {

@@ -1,0 +1,23 @@
+<resources>
+    <!-- Foods that log themselves on a schedule (#805). See values/repeating_foods.xml for context. -->
+    <string name="repeating_title">Recurente</string>
+    <string name="repeating_action_repeat">Repetă…</string>
+    <string name="repeating_editor_title">Repetă alimentul</string>
+    <string name="repeating_days">Zile</string>
+    <string name="repeating_every_day">În fiecare zi</string>
+    <string name="repeating_chosen_days">Zile alese</string>
+    <string name="repeating_pick_days">Alege cel puțin o zi.</string>
+    <string name="repeating_day_separator">", "</string>
+    <string name="repeating_schedule_format">%1$s la %2$s</string>
+    <string name="repeating_skips_format">Sare peste %1$s</string>
+    <string name="repeating_skip_next">Sari peste următorul</string>
+    <string name="repeating_undo">Anulează</string>
+    <string name="repeating_edit">Editează programul</string>
+    <string name="repeating_stop">Oprește repetarea</string>
+    <string name="repeating_paused">Întrerupt</string>
+    <string name="repeating_switch_label">Repetă %1$s</string>
+    <string name="repeating_more_actions">Mai multe acțiuni pentru %1$s</string>
+    <string name="repeating_empty">Alimentele pe care le iei zilnic, cum ar fi o vitamină sau cafeaua de dimineață, se pot înregistra singure. Deschide un aliment înregistrat și alege Repetă.</string>
+    <string name="repeating_caption">Se repetă</string>
+    <string name="repeating_saved">Acest aliment se va înregistra singur conform programului.</string>
+</resources>

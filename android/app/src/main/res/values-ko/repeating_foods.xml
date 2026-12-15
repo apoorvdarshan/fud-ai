@@ -1,0 +1,23 @@
+<resources>
+    <!-- Foods that log themselves on a schedule (#805). See values/repeating_foods.xml for context. -->
+    <string name="repeating_title">반복</string>
+    <string name="repeating_action_repeat">반복…</string>
+    <string name="repeating_editor_title">음식 반복</string>
+    <string name="repeating_days">요일</string>
+    <string name="repeating_every_day">매일</string>
+    <string name="repeating_chosen_days">선택한 요일</string>
+    <string name="repeating_pick_days">요일을 하나 이상 선택하세요.</string>
+    <string name="repeating_day_separator">", "</string>
+    <string name="repeating_schedule_format">%1$s %2$s</string>
+    <string name="repeating_skips_format">%1$s 건너뜀</string>
+    <string name="repeating_skip_next">다음 건너뛰기</string>
+    <string name="repeating_undo">실행 취소</string>
+    <string name="repeating_edit">일정 편집</string>
+    <string name="repeating_stop">반복 중지</string>
+    <string name="repeating_paused">일시 중지됨</string>
+    <string name="repeating_switch_label">%1$s 반복</string>
+    <string name="repeating_more_actions">%1$s 추가 작업</string>
+    <string name="repeating_empty">비타민이나 아침 커피처럼 매일 먹는 음식은 자동으로 기록될 수 있습니다. 기록한 음식을 열고 반복을 선택하세요.</string>
+    <string name="repeating_caption">반복됨</string>
+    <string name="repeating_saved">이 음식은 일정에 따라 자동으로 기록됩니다.</string>
+</resources>

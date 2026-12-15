@@ -1,0 +1,23 @@
+<resources>
+    <!-- Foods that log themselves on a schedule (#805). See values/repeating_foods.xml for context. -->
+    <string name="repeating_title">Terugkerend</string>
+    <string name="repeating_action_repeat">Herhalen…</string>
+    <string name="repeating_editor_title">Voedingsmiddel herhalen</string>
+    <string name="repeating_days">Dagen</string>
+    <string name="repeating_every_day">Elke dag</string>
+    <string name="repeating_chosen_days">Gekozen dagen</string>
+    <string name="repeating_pick_days">Kies minstens één dag.</string>
+    <string name="repeating_day_separator">", "</string>
+    <string name="repeating_schedule_format">%1$s om %2$s</string>
+    <string name="repeating_skips_format">Slaat %1$s over</string>
+    <string name="repeating_skip_next">Volgende overslaan</string>
+    <string name="repeating_undo">Herstel</string>
+    <string name="repeating_edit">Schema bewerken</string>
+    <string name="repeating_stop">Stoppen met herhalen</string>
+    <string name="repeating_paused">Gepauzeerd</string>
+    <string name="repeating_switch_label">%1$s herhalen</string>
+    <string name="repeating_more_actions">Meer acties voor %1$s</string>
+    <string name="repeating_empty">Wat je elke dag neemt, zoals een vitamine of je ochtendkoffie, kan zichzelf loggen. Open een gelogd voedingsmiddel en kies Herhalen.</string>
+    <string name="repeating_caption">Herhaalt</string>
+    <string name="repeating_saved">Dit voedingsmiddel logt zichzelf volgens schema.</string>
+</resources>

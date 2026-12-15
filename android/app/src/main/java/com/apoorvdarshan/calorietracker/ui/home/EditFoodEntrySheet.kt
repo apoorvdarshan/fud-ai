@@ -552,6 +552,9 @@ fun EditFoodEntrySheet(
                     )
                 }
             }
+            if (entry.repeatingFoodId != null) {
+                item { RepeatsCaption(Modifier.padding(start = 18.dp)) }
+            }
 
             // Allergen safety stays near the top for configured sensitivities;
             // the longer product details sit at the end of the sheet (#426).
@@ -807,6 +810,8 @@ fun EditFoodEntrySheet(
                             color = AppColors.Calorie
                         )
                     }
+                    SheetHairline()
+                    RepeatFoodActionRow(container, entry)
                     SheetHairline()
                     Row(
                         Modifier

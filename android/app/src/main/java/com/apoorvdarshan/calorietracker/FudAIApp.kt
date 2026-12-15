@@ -16,6 +16,7 @@ import com.apoorvdarshan.calorietracker.data.ImportedHealthWorkoutRepository
 import com.apoorvdarshan.calorietracker.data.KeyStore
 import com.apoorvdarshan.calorietracker.data.PreferencesStore
 import com.apoorvdarshan.calorietracker.data.ProfileRepository
+import com.apoorvdarshan.calorietracker.data.RepeatingFoodRepository
 import com.apoorvdarshan.calorietracker.data.WeightRepository
 import com.apoorvdarshan.calorietracker.data.WaterRepository
 import com.apoorvdarshan.calorietracker.data.WorkoutHealthSync
@@ -342,6 +343,8 @@ class AppContainer(app: FudAIApp) {
 
     val profileRepository = ProfileRepository(prefs)
     val foodRepository = FoodRepository(prefs, health, imageStore)
+    /** Foods that log themselves on a schedule (#805). */
+    val repeatingFoods = RepeatingFoodRepository.create(app, prefs, foodRepository)
     val weightRepository = WeightRepository(prefs, profileRepository, health)
     val bodyFatRepository = BodyFatRepository(prefs, profileRepository, health)
 

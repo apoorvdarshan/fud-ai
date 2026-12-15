@@ -1,0 +1,23 @@
+<resources>
+    <!-- Foods that log themselves on a schedule (#805). See values/repeating_foods.xml for context. -->
+    <string name="repeating_title">Récurrents</string>
+    <string name="repeating_action_repeat">Répéter…</string>
+    <string name="repeating_editor_title">Répéter l\'aliment</string>
+    <string name="repeating_days">Jours</string>
+    <string name="repeating_every_day">Tous les jours</string>
+    <string name="repeating_chosen_days">Jours choisis</string>
+    <string name="repeating_pick_days">Choisissez au moins un jour.</string>
+    <string name="repeating_day_separator">", "</string>
+    <string name="repeating_schedule_format">%1$s à %2$s</string>
+    <string name="repeating_skips_format">Saute le %1$s</string>
+    <string name="repeating_skip_next">Sauter le prochain</string>
+    <string name="repeating_undo">Annuler</string>
+    <string name="repeating_edit">Modifier le planning</string>
+    <string name="repeating_stop">Arrêter de répéter</string>
+    <string name="repeating_paused">En pause</string>
+    <string name="repeating_switch_label">Répéter %1$s</string>
+    <string name="repeating_more_actions">Plus d\'actions pour %1$s</string>
+    <string name="repeating_empty">Les aliments que vous prenez chaque jour, comme une vitamine ou votre café du matin, peuvent s\'enregistrer tout seuls. Ouvrez un aliment enregistré et choisissez Répéter.</string>
+    <string name="repeating_caption">Se répète</string>
+    <string name="repeating_saved">Cet aliment s\'enregistrera tout seul selon le planning.</string>
+</resources>

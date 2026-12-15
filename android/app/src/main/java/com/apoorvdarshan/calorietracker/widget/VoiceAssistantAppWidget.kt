@@ -32,10 +32,16 @@ import androidx.glance.text.TextStyle
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.data.PreferencesStore
 import com.apoorvdarshan.calorietracker.services.voice.VoiceEntryPoints
+import com.apoorvdarshan.calorietracker.services.voice.VoiceMascot
+import com.apoorvdarshan.calorietracker.services.voice.VoiceMascotPreferences
+import com.apoorvdarshan.calorietracker.services.voice.VoiceMascotProfile
 import com.apoorvdarshan.calorietracker.ui.theme.AppThemeColor
 import kotlinx.coroutines.flow.first
 
-/** A one-tap button on the home screen that opens a voice conversation with Fud AI. */
+/**
+ * A one-tap button on the home screen that opens a voice conversation with Fud AI. It shows
+ * the mascot picked in Settings → Voice Assistant, in its chosen colour.
+ */
 class VoiceAssistantAppWidget : FudGlanceAppWidget() {
     override val sizeMode: SizeMode = SizeMode.Exact
 
@@ -43,7 +49,9 @@ class VoiceAssistantAppWidget : FudGlanceAppWidget() {
         val theme = runCatching { AppThemeColor.fromKey(PreferencesStore(context).appThemeColor.first()) }
             .getOrDefault(AppThemeColor.FUD_PINK)
         val label = context.getString(R.string.voice_talk_to_fud_ai)
-        provideContent { VoiceWidgetContent(context, theme.start, label) }
+        val profile = runCatching { PreferencesStore(context).voiceMascotPreferences.first() }
+            .getOrDefault(VoiceMascotPreferences()).profile
+        provideContent { VoiceWidgetContent(context, theme.start, label, profile) }
     }
 }
 
@@ -54,7 +62,7 @@ class VoiceAssistantWidgetReceiver : FudGlanceAppWidgetReceiver() {
 private val WidgetDark = Color(0xFF101116)
 
 @Composable
-private fun VoiceWidgetContent(context: Context, tint: Color, label: String) {
+private fun VoiceWidgetContent(context: Context, themeTint: Color, label: String, profile: VoiceMascotProfile) {
     val showLabel = LocalSize.current.width >= 120.dp
     Box(
         modifier = GlanceModifier
@@ -66,12 +74,7 @@ private fun VoiceWidgetContent(context: Context, tint: Color, label: String) {
         contentAlignment = Alignment.Center
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Image(
-                provider = ImageProvider(R.drawable.ic_voice_orb),
-                contentDescription = if (showLabel) null else label,
-                colorFilter = ColorFilter.tint(ColorProvider(day = tint, night = tint)),
-                modifier = GlanceModifier.size(34.dp)
-            )
+            MascotImage(profile, themeTint, contentDescription = if (showLabel) null else label)
             if (showLabel) {
                 Spacer(GlanceModifier.width(10.dp))
                 Text(
@@ -84,6 +87,38 @@ private fun VoiceWidgetContent(context: Context, tint: Color, label: String) {
                     )
                 )
             }
+        }
+    }
+}
+
+/** The picked mascot as the app draws it at rest: its artwork with the colour layer tinted. */
+@Composable
+private fun MascotImage(profile: VoiceMascotProfile, themeTint: Color, contentDescription: String?) {
+    val chosen = profile.options.color.rgb?.let { Color(0xFF000000L or it.toLong()) }
+    val mascot = profile.mascot
+    if (mascot == VoiceMascot.ORB) {
+        val tint = chosen ?: themeTint
+        Image(
+            provider = ImageProvider(R.drawable.ic_voice_orb),
+            contentDescription = contentDescription,
+            colorFilter = ColorFilter.tint(ColorProvider(day = tint, night = tint)),
+            modifier = GlanceModifier.size(34.dp)
+        )
+        return
+    }
+    Box(modifier = GlanceModifier.size(40.dp)) {
+        Image(
+            provider = ImageProvider(mascot.body),
+            contentDescription = contentDescription,
+            modifier = GlanceModifier.fillMaxSize()
+        )
+        if (chosen != null) {
+            Image(
+                provider = ImageProvider(mascot.colorLayer),
+                contentDescription = null,
+                colorFilter = ColorFilter.tint(ColorProvider(day = chosen, night = chosen)),
+                modifier = GlanceModifier.fillMaxSize()
+            )
         }
     }
 }

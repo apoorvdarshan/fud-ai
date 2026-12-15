@@ -41,6 +41,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.glance.appwidget.updateAll
 import com.apoorvdarshan.calorietracker.ui.components.FlashBottomSheet as ModalBottomSheet
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -98,6 +99,7 @@ import com.apoorvdarshan.calorietracker.ui.components.FudIconBubble
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import com.apoorvdarshan.calorietracker.ui.voice.minutesText
 import com.apoorvdarshan.calorietracker.ui.voice.providerName
+import com.apoorvdarshan.calorietracker.widget.VoiceAssistantAppWidget
 import com.apoorvdarshan.calorietracker.widget.VoiceAssistantWidgetReceiver
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -183,7 +185,11 @@ internal fun VoiceAssistantSettings(container: AppContainer, onOpenAiProviders: 
             VoiceMascotGallery(mascot) { selection ->
                 if (selection != mascot.selected) {
                     haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
-                    scope.launch { container.prefs.selectVoiceMascot(selection) }
+                    scope.launch {
+                        container.prefs.selectVoiceMascot(selection)
+                        // The home-screen widget shows the mascot too; the tile reads it when shown.
+                        runCatching { VoiceAssistantAppWidget().updateAll(context) }
+                    }
                 }
             }
             HorizontalDivider()
@@ -314,7 +320,7 @@ internal fun VoiceAssistantSettings(container: AppContainer, onOpenAiProviders: 
                         context.getSystemService(StatusBarManager::class.java)?.requestAddTileService(
                             ComponentName(context, VoiceAssistantTileService::class.java),
                             talkLabel,
-                            Icon.createWithResource(context, R.drawable.ic_voice_orb),
+                            Icon.createWithResource(context, mascot.selected.glyph),
                             context.mainExecutor
                         ) { }
                     }

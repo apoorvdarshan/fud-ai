@@ -130,6 +130,7 @@
 			membershipExceptions = (
 				AppIntents/TalkToFudAIIntent.swift,
 				Services/WidgetWaterQuickAdd.swift,
+				VoiceAssistant/VoiceMascotControl.swift,
 			);
 			target = BA8E0E282F33F198007DD537 /* FudAIWidgetsExtension */;
 		};
@@ -1086,8 +1087,6 @@
 			buildSettings = {
 				APP_DISPLAY_NAME = "Fud AI Debug";
 				APP_GROUP_IDENTIFIER = group.com.apoorvdarshan.calorietracker.debug;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
 				CODE_SIGN_ENTITLEMENTS = FudAIWidgets/FudAIWidgets.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 49;
@@ -1125,8 +1124,6 @@
 			buildSettings = {
 				APP_DISPLAY_NAME = "Fud AI";
 				APP_GROUP_IDENTIFIER = group.com.apoorvdarshan.calorietracker;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
 				CODE_SIGN_ENTITLEMENTS = FudAIWidgets/FudAIWidgets.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 49;

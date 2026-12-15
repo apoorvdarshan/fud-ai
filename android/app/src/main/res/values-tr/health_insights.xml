@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Progress health insights: health age and diet quality score (#817, #820). Rules in shared/health-insights/README.md. -->
+    <string name="health_insights_age_title">Sağlık yaşı</string>
+    <string name="health_insights_your_age">Yaşınız: %1$d</string>
+    <string name="health_insights_younger">Yaşınızdan genç</string>
+    <string name="health_insights_older">Yaşınızdan büyük</string>
+    <string name="health_insights_matches">Yaşınızla aynı</string>
+    <string name="health_insights_factor_weight">Kilo</string>
+    <string name="health_insights_factor_activity">Aktivite</string>
+    <string name="health_insights_factor_diet">Beslenme kalitesi</string>
+    <string name="health_insights_factor_water">Su</string>
+    <string name="health_insights_reason_bmi">VKİ %1$s</string>
+    <string name="health_insights_reason_body_fat">Vücut yağı %%%1$d</string>
+    <string name="health_insights_reason_workouts">Haftada %1$s dk antrenman</string>
+    <string name="health_insights_reason_steps">Günde %1$s adım</string>
+    <string name="health_insights_reason_activity_level">Aktivite seviyenize göre</string>
+    <string name="health_insights_reason_diet_score">Beslenme kalitesi %1$d</string>
+    <string name="health_insights_reason_diet_not_enough">Henüz yeterli kayıtlı gün yok</string>
+    <string name="health_insights_reason_water_percent">Su hedefinizin %%%1$d kadarı</string>
+    <string name="health_insights_reason_water_off">Su takibi kapalı</string>
+    <string name="health_insights_reason_water_not_enough">Henüz yeterli su kaydı yok</string>
+    <string name="health_insights_since_start">Başladığınızdan beri: %1$s</string>
+    <string name="health_insights_since_start_caption">kilo değişiminizden</string>
+    <string name="health_insights_age_footer">Kaydettiklerinize dayanan, nüfus çalışmalarına göre yapılmış bir tahmin. Tıbbi bir değerlendirme değildir.</string>
+    <string name="health_insights_how_calculated">Nasıl hesaplanır</string>
+    <string name="health_insights_age_sheet_intro">Sağlık yaşınız yaşınızdan başlar ve kaydettiğiniz dört şey için yıl ekler ya da çıkarır: kilo, aktivite, beslenme kalitesi ve su. Son 28 günü kullanır. Dördü birlikte onu en fazla 8 yıl aşağı veya 12 yıl yukarı taşıyabilir ve hiçbir zaman 18’in altına inmez.</string>
+    <string name="health_insights_age_sheet_weight">Kilo: VKİ’nizden, yani kilonuzun boyunuzun karesine bölünmesinden. 20 ile 25 arasındaki bir VKİ hiçbir şey eklemez; bu aralığın altında ve üstünde yıl eklenir. VKİ’niz 25 veya üzerindeyse ve vücut yağı kaydettiyseniz, daha az yıl veriyorsa onun yerine vücut yağınız kullanılır; böylece kaslı bir yapı fazla kilo sayılmaz.</string>
+    <string name="health_insights_age_sheet_activity">Aktivite: Fud AI’da kaydettiğiniz veya Health Connect’ten içe aktardığınız antrenmanlardan ya da Health Connect adım erişimi zaten açıksa günlük adımlarınızdan, hangisi daha çok sayılıyorsa. İkisi de yoksa profilinizdeki aktivite seviyesi kullanılır. Kaydedilen aktivite, aktivite seviyenizin verdiğinden hiçbir zaman 1 yıldan fazla aleyhinize sayılmaz, çünkü çok az kişi her hareketini kaydeder.</string>
+    <string name="health_insights_age_sheet_diet">Beslenme kalitesi: en az 5 günün puanı olduğunda, son 28 günün beslenme kalitesi puanınız. 100 puan 3 yıl çıkarır, 50 bir şey değiştirmez, 0 ise 3 yıl ekler.</string>
+    <string name="health_insights_age_sheet_water">Su: 7 günde su kaydı olduğunda, su kaydettiğiniz günlerdeki ortalama tüketiminizin günlük su hedefinizle karşılaştırması. Kanıtlar zayıf olduğu için tahmini her iki yönde en fazla yarım yıl değiştirir.</string>
+    <string name="health_insights_age_sheet_limits">Büyüklükler; kilo, aktivite, günlük adım ve beslenme düzenleri üzerine yapılmış büyük nüfus çalışmalarının yuvarlanmış değerleridir. Sizi değil, insan gruplarını tanımlarlar. Bu, kaydettiklerinize dayanan bir tahmindir ve tıbbi bir değerlendirme değildir.</string>
+    <string name="health_insights_diet_title">Beslenme kalitesi</string>
+    <string name="health_insights_out_of_100">100 üzerinden</string>
+    <string name="health_insights_grade_excellent">Mükemmel</string>
+    <string name="health_insights_grade_good">İyi</string>
+    <string name="health_insights_grade_fair">Orta</string>
+    <string name="health_insights_grade_needs_work">Geliştirilebilir</string>
+    <plurals name="health_insights_scored_days">
+        <item quantity="one">%1$d puanlı gün</item>
+        <item quantity="other">%1$d puanlı gün</item>
+    </plurals>
+    <string name="health_insights_component_fiber">Lif</string>
+    <string name="health_insights_component_fat_quality">Yağ kalitesi</string>
+    <string name="health_insights_component_micronutrients">Vitaminler ve mineraller</string>
+    <string name="health_insights_component_protein">Protein</string>
+    <string name="health_insights_component_omega3">Omega-3</string>
+    <string name="health_insights_component_added_sugar">Eklenmiş şeker</string>
+    <string name="health_insights_component_saturated_fat">Doymuş yağ</string>
+    <string name="health_insights_component_sodium">Sodyum</string>
+    <string name="health_insights_component_a11y">%1$s: 100 üzerinden %2$d</string>
+    <string name="health_insights_furthest">Önerisinden en uzak: %1$s</string>
+    <string name="health_insights_diet_not_enough">Puan görmek için en az 3 gün besin ayrıntısıyla kayıt yapın.</string>
+    <string name="health_insights_diet_footer">Kaydettiğiniz yiyeceklerin besin öğelerinin genel beslenme önerileriyle karşılaştırılmasıyla puanlanır. 500 kcal’nin altındaki veya besin ayrıntısı olmayan günler dışarıda bırakılır.</string>
+    <string name="health_insights_diet_sheet_intro">Puan, kaydettiğiniz yiyeceklerdeki besin öğelerini genel beslenme önerileriyle karşılaştırır. 1.000 kcal başına miktarları ve enerji paylarını kullanır; böylece yalnızca kısmen kaydettiğiniz bir gün eksik yiyecekler yüzünden puan kaybetmez.</string>
+    <string name="health_insights_diet_sheet_parts">Sekiz bölümü vardır: lif (15 puan), yağ kalitesi, yani doymamış yağın doymuş yağa oranı (15), günlük değerlerine göre vitaminler ve mineraller (20), protein (10), omega-3 (5), eklenmiş şeker (15), doymuş yağ (10) ve sodyum (10). Bir bölüm, yalnızca günün enerjisinin çoğu o besin öğesini belirten yiyeceklerden geliyorsa değerlendirilir.</string>
+    <string name="health_insights_diet_sheet_days">Bir gün, en az 500 kcal kaydedilmişse ve puanların en az yarısı değerlendirilebiliyorsa puan alır. Bir haftanın veya ayın puanı, puanlı günlerinin ortalamasıdır ve en az 3 gün gerektirir. Her çubuk o bölümün ortalamasıdır; önerisinden en uzak bölüm en çok puan kaybeden bölümdür.</string>
+    <string name="health_insights_diet_sheet_labels">80 ve üzeri Mükemmel, 60 ile 79 arası İyi, 40 ile 59 arası Orta, 40’ın altı Geliştirilebilir.</string>
+    <string name="health_insights_diet_sheet_limits">Ölçütler Healthy Eating Index puanlama standartlarından, Dietary Guidelines for Americans’tan ve FDA günlük değerlerinden gelir. Bu, Healthy Eating Index’in kendisi değildir: o, bir yemek günlüğünün kaydetmediği besin gruplarının porsiyonlarını sayar.</string>
+    <string name="health_insights_settings_age">Sağlık yaşı</string>
+    <string name="health_insights_settings_age_desc">İlerleme’de tahmini bir sağlık yaşı gösterir.</string>
+    <string name="health_insights_settings_diet">Beslenme kalitesi puanı</string>
+    <string name="health_insights_settings_diet_desc">İlerleme’de bir beslenme kalitesi puanı gösterir.</string>
+</resources>

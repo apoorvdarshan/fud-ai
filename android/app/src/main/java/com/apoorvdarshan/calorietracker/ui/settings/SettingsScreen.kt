@@ -1040,6 +1040,8 @@ fun SettingsScreen(
                     onChange = { settingsScope.launch { container.prefs.setHapticsEnabled(it) } }
                 )
                 HorizontalDivider()
+                HealthInsightsSettingsRows(container.prefs)
+                HorizontalDivider()
                 SettingRow(
                     stringResource(R.string.settings_appearance),
                     when (ui.appearanceMode) {

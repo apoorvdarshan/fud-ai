@@ -81,6 +81,7 @@ Its Dun & Bradstreet D-U-N-S Number is **311099925**, issued on **28 October 202
 - **Scrollable week calendar** — swipe to any past week, configurable start day
 - **Food log sorting** — keep the default grouped view, or sort meal sections by latest logging order from the Home screen
 - **Progress charts** — switch between weight, optional body fat, and calculated workout burn, alongside calorie history and macro averages (1W to All Time)
+- **Diet quality score and health age** — Progress scores the nutrients you log (0–100, against general dietary guidelines) and estimates a health age from weight, activity, diet quality and water; both are calculated on the device, explained in the app, and can be switched off in App Settings. Not a medical assessment. Rules: [shared/health-insights](shared/health-insights/README.md)
 - **Progress summaries** — weight and body-fat ranges show average and net change for the selected week, month, or longer window
 - **Decimal nutrition totals** — macros and detailed nutrients preserve decimal precision in logs, Home, widgets, and View More
 - **Weight History** — tap-to-delete past entries and sync supported deletions to Apple Health / Health Connect

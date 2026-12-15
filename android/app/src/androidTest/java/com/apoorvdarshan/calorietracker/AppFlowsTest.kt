@@ -408,6 +408,7 @@ class AppFlowsTest {
         openTab("progress")
         val month = string(R.string.progress_range_month)
         compose.onNodeWithText(string(R.string.weekly_recap_title)).assertDoesNotExist()
+        showOnProgress(hasText(month))
         compose.onNodeWithText(month).performClick()
         compose.onNodeWithText(string(R.string.challenge_destination_weekly)).performClick()
         waitFor(hasText(string(R.string.challenge_intro_title)))
@@ -415,6 +416,7 @@ class AppFlowsTest {
         compose.onNodeWithText(string(R.string.challenge_hub_monthly)).assertDoesNotExist()
         compose.onNodeWithTag("nav.progress").assertIsSelected()
         compose.onNodeWithText(string(R.string.challenge_destination_progress)).performClick()
+        showOnProgress(hasText(month))
         compose.onNodeWithText(month).assertIsDisplayed()
 
     }
@@ -897,6 +899,7 @@ class AppFlowsTest {
         launchFresh()
         // With the feature off, Progress says nothing about a scale.
         openTab("progress")
+        showOnProgress(hasText(string(R.string.progress_log_weight)))
         compose.onNodeWithText(string(R.string.progress_log_weight)).assertIsDisplayed()
         compose.onNodeWithTag("progress.bluetoothScale").assertDoesNotExist()
 
@@ -930,6 +933,7 @@ class AppFlowsTest {
 
         // Progress now offers the weigh-in beside Log Weight.
         openTab("progress")
+        showOnProgress(hasText(string(R.string.progress_log_weight)))
         waitFor(hasTestTag("progress.bluetoothScale"))
         compose.onNodeWithText(string(R.string.progress_log_weight)).assertIsDisplayed()
         compose.onNodeWithTag("progress.bluetoothScale").assertIsDisplayed().performClick()
@@ -1046,6 +1050,12 @@ class AppFlowsTest {
         waitFor(hasTestTag("nav.$tab"))
         compose.onNodeWithTag("nav.$tab").performClick()
         waitFor(hasTestTag("nav.$tab") and isSelected())
+    }
+
+    // The health age card sits above the range picker and the weight card, so they can start below the fold.
+    private fun showOnProgress(matcher: SemanticsMatcher) {
+        waitFor(hasTestTag("progress.list"))
+        compose.onNodeWithTag("progress.list").performScrollToNode(matcher)
     }
 
     private fun openManualEntry() {

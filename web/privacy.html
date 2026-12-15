@@ -43,7 +43,7 @@
   "name": "Privacy Policy — Fud AI Calorie Tracker for iOS & Android",
   "description": "Fud AI Privacy Policy for iPhone and Android: AI requests, nutrition, fasting and workout logs, health permissions, API keys, notifications, and deletion.",
   "inLanguage": "en",
-  "dateModified": "2026-12-07",
+  "dateModified": "2026-12-15",
   "isPartOf": {
     "@type": "WebSite",
     "@id": "https://www.fud-ai.app/#website",
@@ -75,7 +75,7 @@
   <div class="shell">
     <div class="legal-content">
       <h1>Privacy Policy</h1>
-      <span class="legal-date">Last updated: December 7, 2026</span>
+      <span class="legal-date">Last updated: December 15, 2026</span>
       <nav class="legal-jumps" aria-label="On this page">
         <a href="#purchases">Hosted AI and billing</a>
         <a href="#voice-assistant">Live Voice</a>
@@ -135,7 +135,7 @@
         <li><strong>Apple Health (iOS) / Health Connect (Android):</strong> With your permission, Fud AI can write per-meal nutrition, body measurements where supported, and calculated workout active calories. Workout plans, set details, and fasting sessions are not written. Water sync on either platform requires the separate setting and permission described above. Fud AI can read authorized steps, body measurements, and energy data for progress or goals. On iOS, authorized profile imports can also include height, date of birth, and biological sex. Apple Health workouts and, on Android, sessions from other apps with the optional Exercise permission can be imported as read-only history. This may include type, start/end or duration, distance where available, active calories, and source. Health Connect imports are kept on the device, omitted from Google Drive backup, and removed from the app the next time you open it after revoking Exercise access. Imported workouts are not written back. Where supported, Fud AI can backfill authorized samples and read back the nutrition, weight, body-fat, and workout-energy records it previously wrote. This does not restore Fud AI’s full water or fasting diary or workout plans and sets. Review or revoke permissions under Manage Access or directly in Apple Health or Health Connect.</li>
         <li><strong>Notifications:</strong> If you enable streak, daily-summary, log-weight, log-body-fat, meal, water, or fasting-goal notifications, they are scheduled locally via iOS local notifications or Android alarm/notification services plus the <code>POST_NOTIFICATIONS</code> permission on Android 13+. Metric-aware reminders can skip on days you have already logged the corresponding item. Enabling fasting on Android creates its dedicated notification category; disabling it removes that category and cancels a pending fasting-goal alert. No notification content is sent to a Fud AI server.</li>
         <li><strong>App Update Checks:</strong> Fud AI can check when it opens or returns to the foreground, and when you request a check under About → App &amp; Updates. iOS requests public App Store metadata for Fud AI; Android asks the Play In-App Update API whether an update is available for your installation. These checks do not send your diary, profile, keys, or health data. If an update is available, tapping Update opens the store listing.</li>
-        <li><strong>Website Hosting and Assets:</strong> Cloudflare serves the website, the optional challenge and Hosted AI services, and short meal links. It may process standard request metadata to deliver and protect them. Some guide and legal pages request fonts or icons from Google Fonts or cdnjs. The homepage demo uses local assets and fixed examples, with no analytics or microphone access. Shared-meal preview pages use a no-referrer policy.</li>
+        <li><strong>Website Hosting and Assets:</strong> Cloudflare serves the website, the optional challenge and Hosted AI services, and short meal links. It may process standard request metadata to deliver and protect them. Some guide and legal pages request fonts or icons from Google Fonts or cdnjs. The visitor count in the footer comes from visits.apoorvdarshan.com and sets no cookies: your browser keeps only the date of its last counted visit in local storage, and the counter keeps a running total for the site plus a salted hash of your IP address and browser, used only to avoid counting the same visitor twice within six hours. The homepage demo uses local assets and fixed examples, with no analytics or microphone access. Shared-meal preview pages use a no-referrer policy.</li>
       </ul>
 
       <h3>Information We Do NOT Collect</h3>
@@ -304,7 +304,8 @@
       <a href="https://www.instagram.com/fudaiapp/">Instagram · @fudaiapp</a>
       <a href="https://ko-fi.com/apoorvdarshan">Ko-fi</a>
     </nav>
-    <div class="footer-base"><span>© 2026 Apoorv Darshan</span><a href="https://github.com/apoorvdarshan/fud-ai/blob/main/LICENSE">MIT License</a><a href="/sitemap.xml">Sitemap</a></div>
+    <div class="footer-base"><span>© 2026 Apoorv Darshan</span><a href="https://github.com/apoorvdarshan/fud-ai/blob/main/LICENSE">MIT License</a><a href="/sitemap.xml">Sitemap</a><span id="visits" hidden></span></div>
+    <script src="/visits.js?v=1" defer></script>
   </footer>
 </body>
 </html>

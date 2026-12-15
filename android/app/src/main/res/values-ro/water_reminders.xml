@@ -1,0 +1,16 @@
+<resources>
+    <string name="water_reminders_repeat">Repetare</string>
+    <string name="water_reminders_once_a_day">O dată pe zi</string>
+    <string name="water_reminders_every_hour">La fiecare oră</string>
+    <string name="water_reminders_every_2_hours">La fiecare 2 ore</string>
+    <string name="water_reminders_every_3_hours">La fiecare 3 ore</string>
+    <string name="water_reminders_every_4_hours">La fiecare 4 ore</string>
+    <string name="water_reminders_from">De la</string>
+    <string name="water_reminders_until">Până la</string>
+    <plurals name="water_reminders_summary">
+        <item quantity="one">%1$d memento pe zi, între %2$s și %3$s</item>
+        <item quantity="few">%1$d mementouri pe zi, între %2$s și %3$s</item>
+        <item quantity="other">%1$d de mementouri pe zi, între %2$s și %3$s</item>
+    </plurals>
+    <string name="water_reminders_summary_single">Un memento pe zi, la %1$s</string>
+</resources>

@@ -1,0 +1,14 @@
+<resources>
+    <string name="water_reminders_repeat">重复</string>
+    <string name="water_reminders_once_a_day">每天一次</string>
+    <string name="water_reminders_every_hour">每小时</string>
+    <string name="water_reminders_every_2_hours">每 2 小时</string>
+    <string name="water_reminders_every_3_hours">每 3 小时</string>
+    <string name="water_reminders_every_4_hours">每 4 小时</string>
+    <string name="water_reminders_from">开始时间</string>
+    <string name="water_reminders_until">结束时间</string>
+    <plurals name="water_reminders_summary">
+        <item quantity="other">每天提醒 %1$d 次，%2$s 至 %3$s</item>
+    </plurals>
+    <string name="water_reminders_summary_single">每天提醒 1 次，%1$s</string>
+</resources>

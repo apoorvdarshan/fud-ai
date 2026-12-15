@@ -1,0 +1,15 @@
+<resources>
+    <string name="water_reminders_repeat">दोहराएँ</string>
+    <string name="water_reminders_once_a_day">दिन में एक बार</string>
+    <string name="water_reminders_every_hour">हर घंटे</string>
+    <string name="water_reminders_every_2_hours">हर 2 घंटे में</string>
+    <string name="water_reminders_every_3_hours">हर 3 घंटे में</string>
+    <string name="water_reminders_every_4_hours">हर 4 घंटे में</string>
+    <string name="water_reminders_from">से</string>
+    <string name="water_reminders_until">तक</string>
+    <plurals name="water_reminders_summary">
+        <item quantity="one">दिन में %1$d रिमाइंडर, %2$s से %3$s तक</item>
+        <item quantity="other">दिन में %1$d रिमाइंडर, %2$s से %3$s तक</item>
+    </plurals>
+    <string name="water_reminders_summary_single">दिन में एक रिमाइंडर, %1$s पर</string>
+</resources>

@@ -47,6 +47,7 @@ import com.apoorvdarshan.calorietracker.models.WeightEntry
 import com.apoorvdarshan.calorietracker.models.WidgetSnapshot
 import com.apoorvdarshan.calorietracker.models.WaterEntry
 import com.apoorvdarshan.calorietracker.models.WaterQuickAddPresets
+import com.apoorvdarshan.calorietracker.models.WaterReminderSchedule
 import com.apoorvdarshan.calorietracker.backup.CloudBackupPolicy
 import com.apoorvdarshan.calorietracker.backup.CloudBackupValue
 import com.apoorvdarshan.calorietracker.models.WaterUnit
@@ -465,6 +466,10 @@ class PreferencesStore(
 
     val waterReminderHour: Flow<Int> = ds.data.map { it[Keys.WATER_REMINDER_HOUR] ?: 14 }
     val waterReminderMinute: Flow<Int> = ds.data.map { it[Keys.WATER_REMINDER_MINUTE] ?: 0 }
+
+    // Once a day, or every 1 to 4 hours between two times (#815).
+    val waterReminderSchedule: Flow<WaterReminderSchedule> = ds.data.map(WaterReminderPreferences::read)
+    suspend fun setWaterReminderSchedule(v: WaterReminderSchedule) { ds.edit { WaterReminderPreferences.write(it, v) } }
 
     val waterEntries: Flow<List<WaterEntry>> = jsonListFlow(Keys.WATER_ENTRIES, WaterEntry.serializer())
 

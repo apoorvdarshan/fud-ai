@@ -1,0 +1,14 @@
+<resources>
+    <string name="water_reminders_repeat">繰り返し</string>
+    <string name="water_reminders_once_a_day">1日1回</string>
+    <string name="water_reminders_every_hour">1時間ごと</string>
+    <string name="water_reminders_every_2_hours">2時間ごと</string>
+    <string name="water_reminders_every_3_hours">3時間ごと</string>
+    <string name="water_reminders_every_4_hours">4時間ごと</string>
+    <string name="water_reminders_from">開始時刻</string>
+    <string name="water_reminders_until">終了時刻</string>
+    <plurals name="water_reminders_summary">
+        <item quantity="other">1日%1$d回のリマインダー、%2$s〜%3$s</item>
+    </plurals>
+    <string name="water_reminders_summary_single">1日1回のリマインダー、%1$s</string>
+</resources>

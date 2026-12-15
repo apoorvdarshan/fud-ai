@@ -556,7 +556,8 @@ class AppContainer(app: FudAIApp) {
         if (prefs.waterTrackingEnabled.first() && prefs.waterReminderEnabled.first()) {
             notifications.scheduleWaterReminder(
                 prefs.waterReminderHour.first(),
-                prefs.waterReminderMinute.first()
+                prefs.waterReminderMinute.first(),
+                prefs.waterReminderSchedule.first()
             )
         } else {
             notifications.cancelWaterReminder()

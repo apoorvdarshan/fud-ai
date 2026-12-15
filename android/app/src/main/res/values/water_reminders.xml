@@ -1,0 +1,19 @@
+<resources>
+    <!-- Settings › Tracking &amp; Notifications › Water Reminder: how often it repeats (#815). Shares its words with the iOS app. -->
+    <string name="water_reminders_repeat">Repeat</string>
+    <string name="water_reminders_once_a_day">Once a day</string>
+    <string name="water_reminders_every_hour">Every hour</string>
+    <string name="water_reminders_every_2_hours">Every 2 hours</string>
+    <string name="water_reminders_every_3_hours">Every 3 hours</string>
+    <string name="water_reminders_every_4_hours">Every 4 hours</string>
+    <!-- The hours a repeating reminder covers: the first time of day it may arrive, and the last. -->
+    <string name="water_reminders_from">From</string>
+    <string name="water_reminders_until">Until</string>
+    <!-- Under From and Until. %1$d is how many reminders arrive each day, %2$s the first one's time and %3$s the last one's, such as 9:00 AM and 9:00 PM. -->
+    <plurals name="water_reminders_summary">
+        <item quantity="one">%1$d reminder a day, %2$s to %3$s</item>
+        <item quantity="other">%1$d reminders a day, %2$s to %3$s</item>
+    </plurals>
+    <!-- The same line when only one reminder fits between From and Until. %1$s is its time, such as 10:00 PM. -->
+    <string name="water_reminders_summary_single">One reminder a day, at %1$s</string>
+</resources>

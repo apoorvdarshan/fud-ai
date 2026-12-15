@@ -121,41 +121,71 @@ enum DiaryShortcutService {
         }
     }
 
-    /// Queues an Apple Health change for `id` under `key`. Done in the same turn of the
-    /// main actor as the diary save, before anything waits.
-    private static func queueFoodHealthChange(_ id: UUID, forKey key: String, defaults: UserDefaults) {
-        savePendingFoodHealthIDs(pendingFoodHealthIDs(forKey: key, defaults: defaults).union([id]), forKey: key, defaults: defaults)
+    /// The last Apple Health change started. Each one waits for the one before it, so the
+    /// changes to an entry reach Health one at a time, in the order they were saved.
+    private static var foodHealthTail: Task<Void, Never>?
+
+    /// The newest change queued for each entry, numbered in the order they were queued. A
+    /// change that Health took clears its entry only while it is still the entry's newest:
+    /// an edit saved meanwhile has its own write to come, and stays queued until that works.
+    private static var newestFoodHealthChange: [UUID: Int] = [:]
+    private static var foodHealthChangeCount = 0
+
+    @discardableResult
+    private static func enqueueFoodHealth(_ operation: @escaping () async -> Void) -> Task<Void, Never> {
+        let previous = foodHealthTail
+        let task = Task {
+            _ = await previous?.value
+            await operation()
+        }
+        foodHealthTail = task
+        return task
     }
 
-    /// Runs a queued change and clears it once Apple Health took it.
-    private static func runFoodHealthChange(
+    /// Queues an Apple Health change for `id` under `key` and starts it behind the changes
+    /// already started. Called in the same turn of the main actor as the diary save, before
+    /// anything waits. The task returned ends once the change has had its turn.
+    private static func startFoodHealthChange(
         _ id: UUID,
         forKey key: String,
         defaults: UserDefaults,
-        change: () async -> Bool
-    ) async {
-        guard await change() else { return }
-        savePendingFoodHealthIDs(
-            pendingFoodHealthIDs(forKey: key, defaults: defaults).subtracting([id]), forKey: key, defaults: defaults
-        )
+        change: @escaping () async -> Bool
+    ) -> Task<Void, Never> {
+        savePendingFoodHealthIDs(pendingFoodHealthIDs(forKey: key, defaults: defaults).union([id]), forKey: key, defaults: defaults)
+        foodHealthChangeCount += 1
+        let number = foodHealthChangeCount
+        newestFoodHealthChange[id] = number
+        return enqueueFoodHealth {
+            // No longer the entry's newest: a later change is queued behind this one, or a
+            // retry has already written the entry as it is now. Either covers this one.
+            guard newestFoodHealthChange[id] == number, await change() else { return }
+            finishFoodHealthChange(id, number: number, defaults: defaults)
+        }
     }
 
-    /// True while a retry runs: each activation starts one, and two must not write the same entry.
-    private static var isRetryingFoodHealth = false
+    /// Clears `id` from the queue after Apple Health took change `number`, unless a newer
+    /// change for the entry was queued while Health worked. Health then matches the diary
+    /// for the entry, so nothing queued for it earlier is left to do either.
+    private static func finishFoodHealthChange(_ id: UUID, number: Int?, defaults: UserDefaults) {
+        guard newestFoodHealthChange[id] == number else { return }
+        newestFoodHealthChange[id] = nil
+        for key in [pendingFoodUpdatesKey, pendingFoodDeletesKey] {
+            let pending = pendingFoodHealthIDs(forKey: key, defaults: defaults)
+            if pending.contains(id) { savePendingFoodHealthIDs(pending.subtracting([id]), forKey: key, defaults: defaults) }
+        }
+    }
 
-    /// Tries the queued Apple Health changes again, against the diary as it is now: an entry
-    /// is written from its current row, or removed while it is still gone. A queued change
-    /// whose entry has since gone without being deleted, or came back, is dropped, as for
-    /// water: an iCloud restore leaves Apple Health as it is.
+    /// Tries the queued Apple Health changes again, against the diary as it is when each
+    /// one's turn comes: an entry is written from its current row, or removed while it is
+    /// still gone. A queued change whose entry has since gone without being deleted, or came
+    /// back, is dropped, as for water: an iCloud restore leaves Apple Health as it is.
     static func retryPendingFoodHealth(
         in store: FoodStore,
         defaults: UserDefaults = .standard,
         effects: FoodEffects? = nil
     ) async {
         // A diary that could not be read would make every queued entry look gone.
-        guard !store.isPersistenceBlocked, !isRetryingFoodHealth else { return }
-        isRetryingFoodHealth = true
-        defer { isRetryingFoodHealth = false }
+        guard !store.isPersistenceBlocked else { return }
         // Here, not as a default argument: an async function's defaults can't reach the main actor.
         let effects = effects ?? .live
         let ids = Set(store.entries.map(\.id))
@@ -164,16 +194,24 @@ enum DiaryShortcutService {
         savePendingFoodHealthIDs(updates, forKey: pendingFoodUpdatesKey, defaults: defaults)
         savePendingFoodHealthIDs(deletes, forKey: pendingFoodDeletesKey, defaults: defaults)
         for id in updates.sorted(by: { $0.uuidString < $1.uuidString }) {
-            // The diary is read again for each one: it can change while Health works.
-            guard let entry = DiaryShortcutLogic.entry(withID: id, in: store.entries) else { continue }
-            await runFoodHealthChange(id, forKey: pendingFoodUpdatesKey, defaults: defaults) {
-                await effects.entryUpdated(entry)
-            }
+            await enqueueFoodHealth {
+                // Checked when its turn comes: while the changes before it ran, an action or
+                // another retry can have written the entry, edited it or deleted it.
+                guard pendingFoodHealthIDs(forKey: pendingFoodUpdatesKey, defaults: defaults).contains(id),
+                      let entry = DiaryShortcutLogic.entry(withID: id, in: store.entries) else { return }
+                let number = newestFoodHealthChange[id]
+                guard await effects.entryUpdated(entry) else { return }
+                finishFoodHealthChange(id, number: number, defaults: defaults)
+            }.value
         }
-        for id in deletes.sorted(by: { $0.uuidString < $1.uuidString }) where !store.entries.contains(where: { $0.id == id }) {
-            await runFoodHealthChange(id, forKey: pendingFoodDeletesKey, defaults: defaults) {
-                await effects.entryDeleted(id)
-            }
+        for id in deletes.sorted(by: { $0.uuidString < $1.uuidString }) {
+            await enqueueFoodHealth {
+                guard pendingFoodHealthIDs(forKey: pendingFoodDeletesKey, defaults: defaults).contains(id),
+                      !store.entries.contains(where: { $0.id == id }) else { return }
+                let number = newestFoodHealthChange[id]
+                guard await effects.entryDeleted(id) else { return }
+                finishFoodHealthChange(id, number: number, defaults: defaults)
+            }.value
         }
     }
 
@@ -250,11 +288,11 @@ enum DiaryShortcutService {
         guard DiaryShortcutLogic.differs(updated, from: current) else { return current }
         guard store.updateEntry(updated, replacingRowAt: current.timestamp) else { throw DiaryShortcutError.saveFailed }
         let saved = store.entries.first { $0.id == id && $0.timestamp == updated.timestamp } ?? updated
-        queueFoodHealthChange(saved.id, forKey: pendingFoodUpdatesKey, defaults: defaults)
-        diaryChanged(store, appStore: appStore, effects: effects)
-        await runFoodHealthChange(saved.id, forKey: pendingFoodUpdatesKey, defaults: defaults) {
+        let health = startFoodHealthChange(saved.id, forKey: pendingFoodUpdatesKey, defaults: defaults) {
             await effects.entryUpdated(saved)
         }
+        diaryChanged(store, appStore: appStore, effects: effects)
+        await health.value
         return saved
     }
 
@@ -278,13 +316,13 @@ enum DiaryShortcutService {
         guard store.deletePreviewedEntries([current]) != nil else { throw DiaryShortcutError.saveFailed }
         let kept = store.entries.first(where: { $0.id == current.id })
         let key = kept == nil ? pendingFoodDeletesKey : pendingFoodUpdatesKey
-        queueFoodHealthChange(current.id, forKey: key, defaults: defaults)
-        diaryChanged(store, appStore: appStore, effects: effects)
-        await runFoodHealthChange(current.id, forKey: key, defaults: defaults) {
+        let health = startFoodHealthChange(current.id, forKey: key, defaults: defaults) {
             // Apple Health files both rows under the one id, so it is rewritten for the row that stays.
             if let kept { return await effects.entryUpdated(kept) }
             return await effects.entryDeleted(current.id)
         }
+        diaryChanged(store, appStore: appStore, effects: effects)
+        await health.value
         return current
     }
 

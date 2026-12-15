@@ -159,19 +159,24 @@ class RepeatingFoodRepository(
     }
 
     /**
-     * Starts repeating [entry] and logs it if it is already due. Saving the same food
-     * with the same schedule again returns the one that exists instead of adding a twin.
+     * Starts repeating [entry] and logs it if it is already due. Saving a food that already
+     * repeats on the same schedule adds no twin: the one that exists stays, with the days it
+     * has logged, and takes the food's values as they are now, so a protein figure corrected
+     * since then is what later days log.
      */
     suspend fun repeat(entry: FoodEntry, days: Collection<DayOfWeek>, minuteOfDay: Int, mealType: MealType): RepeatingFood {
         val created = RepeatingFoodRules.create(entry, days, minuteOfDay, mealType, now(), zone())
         var saved = created
         store.update { foods ->
             val twin = foods.firstOrNull { it.hasSameSchedule(created) }
-            if (twin != null) {
-                saved = twin
-                foods
-            } else {
-                foods + created
+            when {
+                twin == null -> foods + created
+                twin.food.hasSameValues(created.food) -> foods.also { saved = twin }
+                else -> {
+                    val corrected = twin.copy(food = created.food)
+                    saved = corrected
+                    foods.map { if (it.id == twin.id) corrected else it }
+                }
             }
         }
         logDue()
@@ -243,9 +248,13 @@ class RepeatingFoodRepository(
         store.update { foods -> foods.map { if (it.id == id) transform(it) else it } }
     }
 
+    /** The same food, told apart by name and calories as favorites are, on the same days at the same time and meal. */
     private fun RepeatingFood.hasSameSchedule(other: RepeatingFood): Boolean =
         food.favoriteKey == other.food.favoriteKey && scheduledDays == other.scheduledDays &&
             minuteOfDay == other.minuteOfDay && mealType == other.mealType
+
+    /** Whether two copies of a food hold the same values. A copy's own id and timestamp are not used. */
+    private fun FoodEntry.hasSameValues(other: FoodEntry): Boolean = copy(id = other.id, timestamp = other.timestamp) == other
 
     companion object {
         private const val TAG = "RepeatingFoods"

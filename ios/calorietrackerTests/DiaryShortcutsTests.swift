@@ -82,8 +82,26 @@ struct DiaryShortcutsTests {
         }
     }
 
-    private func pendingHealth(_ defaults: UserDefaults) -> (updates: Set<UUID>, deletes: Set<UUID>) {
-        (
+    /// Holds the answers from Apple Health until it is opened, to stand in for a slow write.
+    private final class Gate {
+        private var waiting: [CheckedContinuation<Void, Never>] = []
+        private var isOpen = false
+        /// True once a write has reached Health and is waiting for its answer.
+        var isWaiting: Bool { !waiting.isEmpty }
+
+        func wait() async {
+            guard !isOpen else { return }
+            await withCheckedContinuation { waiting.append($0) }
+        }
+
+        func open() {
+            isOpen = true
+            waiting.forEach { $0.resume() }
+            waiting = []
+        }
+    }
+
+    private func pendingHealth(_ defaults: UserDefaults) -> (updates: Set<UUID>, deletes: Set<UUID>) {        (
             DiaryShortcutService.pendingFoodHealthIDs(forKey: DiaryShortcutService.pendingFoodUpdatesKey, defaults: defaults),
             DiaryShortcutService.pendingFoodHealthIDs(forKey: DiaryShortcutService.pendingFoodDeletesKey, defaults: defaults)
         )
@@ -451,6 +469,134 @@ struct DiaryShortcutsTests {
         #expect(pendingHealth(defaults).updates.isEmpty && pendingHealth(defaults).deletes.isEmpty)
     }
 
+    @Test(.timeLimit(.minutes(1)))
+    func anOlderHealthWriteDoesNotClearAnEditSavedWhileItRan() async throws {
+        let (defaults, suite) = makeDefaults()
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let store = FoodStore(observesExternalChanges: false, defaults: defaults)
+        let entry = food("Pasta", at: date(15, 13), calories: 600)
+        store.replaceAllEntries([entry])
+        let refused = EffectLog()
+        refused.healthAccepts = false
+        try await DiaryShortcutService.updateFoodEntry(
+            id: entry.id, edit: .init(calories: 450), store: store, defaults: defaults, effects: refused.effects
+        )
+        #expect(pendingHealth(defaults).updates == [entry.id])
+
+        // The app opens and tries the write again; Apple Health is slow to answer.
+        let gate = Gate()
+        let slow = EffectLog()
+        var slowEffects = slow.effects
+        slowEffects.entryUpdated = { written in
+            slow.updated.append(written)
+            await gate.wait()
+            return true
+        }
+        let retry = Task { await DiaryShortcutService.retryPendingFoodHealth(in: store, defaults: defaults, effects: slowEffects) }
+        while !gate.isWaiting { await Task.yield() }
+
+        // Meanwhile a shortcut edits the entry again, and Health refuses that write.
+        let edit = Task {
+            try await DiaryShortcutService.updateFoodEntry(
+                id: entry.id, edit: .init(calories: 300), store: store, defaults: defaults, effects: refused.effects
+            )
+        }
+        while refused.diaryChanges < 2 { await Task.yield() }
+        #expect(refused.updated.map(\.calories) == [450], "the newer write waits for the one in progress")
+
+        gate.open()
+        await retry.value
+        _ = try await edit.value
+        #expect(slow.updated.map(\.calories) == [450])
+        #expect(refused.updated.map(\.calories) == [450, 300], "the newer write follows the older one")
+        #expect(pendingHealth(defaults).updates == [entry.id], "Health holds the older values, so the entry stays queued")
+
+        // The next retry writes the entry as it is now.
+        let log = EffectLog()
+        await DiaryShortcutService.retryPendingFoodHealth(in: store, defaults: defaults, effects: log.effects)
+        #expect(log.updated.map(\.calories) == [300])
+        #expect(pendingHealth(defaults).updates.isEmpty)
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func editsToOneEntryReachAppleHealthOneAtATimeAndTheNewestOneCounts() async throws {
+        let (defaults, suite) = makeDefaults()
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let store = FoodStore(observesExternalChanges: false, defaults: defaults)
+        let entry = food("Pasta", at: date(15, 13), calories: 600)
+        store.replaceAllEntries([entry])
+        let gate = Gate()
+        let log = EffectLog()
+        var writing = 0
+        var mostAtOnce = 0
+        var effects = log.effects
+        effects.entryUpdated = { written in
+            writing += 1
+            mostAtOnce = max(mostAtOnce, writing)
+            log.updated.append(written)
+            await gate.wait()
+            writing -= 1
+            return true
+        }
+        func edit(calories: Int) -> Task<FoodEntry, Error> {
+            Task {
+                try await DiaryShortcutService.updateFoodEntry(
+                    id: entry.id, edit: .init(calories: calories), store: store, defaults: defaults, effects: effects
+                )
+            }
+        }
+
+        let first = edit(calories: 500)
+        while !gate.isWaiting { await Task.yield() }
+        // Two more edits are saved while Apple Health still works on the first.
+        let second = edit(calories: 400)
+        while log.diaryChanges < 2 { await Task.yield() }
+        let third = edit(calories: 300)
+        while log.diaryChanges < 3 { await Task.yield() }
+        #expect(log.updated.map(\.calories) == [500], "the later writes wait for the one in progress")
+        #expect(pendingHealth(defaults).updates == [entry.id])
+
+        gate.open()
+        _ = try await (first.value, second.value, third.value)
+        #expect(mostAtOnce == 1)
+        #expect(log.updated.map(\.calories) == [500, 300], "an edit replaced before its turn is not written")
+        #expect(pendingHealth(defaults).updates.isEmpty, "the newest write clears the entry")
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func aDeleteSavedWhileAnEditIsWrittenIsWhatAppleHealthEndsWith() async throws {
+        let (defaults, suite) = makeDefaults()
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let store = FoodStore(observesExternalChanges: false, defaults: defaults)
+        let entry = food("Cake", at: date(15, 16), calories: 400)
+        store.replaceAllEntries([entry])
+        let gate = Gate()
+        let log = EffectLog()
+        var effects = log.effects
+        effects.entryUpdated = { written in
+            log.updated.append(written)
+            await gate.wait()
+            return true
+        }
+
+        let edit = Task {
+            try await DiaryShortcutService.updateFoodEntry(
+                id: entry.id, edit: .init(calories: 350), store: store, defaults: defaults, effects: effects
+            )
+        }
+        while !gate.isWaiting { await Task.yield() }
+        let edited = try #require(store.entries.first { $0.id == entry.id })
+        let delete = Task {
+            try await DiaryShortcutService.deleteFoodEntry(edited, store: store, defaults: defaults, effects: effects)
+        }
+        while log.diaryChanges < 2 { await Task.yield() }
+        #expect(log.deleted.isEmpty, "the delete waits for the write in progress")
+
+        gate.open()
+        _ = try await (edit.value, delete.value)
+        #expect(log.updated.map(\.calories) == [350] && log.deleted == [entry.id])
+        #expect(pendingHealth(defaults).updates.isEmpty && pendingHealth(defaults).deletes.isEmpty)
+    }
     // MARK: - Entities and queries
 
     @Test func suggestionsPutTodayFirstNewestFirstAndAreCapped() {

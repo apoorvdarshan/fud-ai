@@ -482,6 +482,38 @@ class RepeatingFoodsTest {
     }
 
     @Test
+    fun repeatingACorrectedFoodOnTheSameScheduleUpdatesTheOneThatExists() = runBlocking {
+        val scope = newScope()
+        val dataStore = newDataStore(scope)
+        val diary = FakeDiary(dataStore)
+        var clock = at("2026-12-15", "09:00")
+        val repository = RepeatingFoodRepository(RepeatingFoodStore(dataStore, warn = {}), diary, scope = scope, now = { clock }, zone = { utc })
+        val food = repository.repeat(vitamin, everyDay, eight, MealType.BREAKFAST)
+        repository.skipNext(food.id)
+        val skipped = repository.foods.first().single()
+
+        // The same name and calories, with the vitamin D figure and the note corrected.
+        val corrected = vitamin.copy(vitaminD = 50.0, customNote = "after breakfast", timestamp = at("2026-12-15", "08:30"))
+        val updated = repository.repeat(corrected, everyDay, eight, MealType.BREAKFAST)
+        assertEquals(listOf(updated), repository.foods.first())
+        assertEquals(50.0, updated.food.vitaminD)
+        assertEquals("after breakfast", updated.food.customNote)
+        // It is still the same repeating food: its id, its skipped day and the days it has logged.
+        assertEquals(skipped.copy(food = updated.food), updated)
+
+        clock = at("2026-12-17", "09:00")
+        repository.logDue()
+        assertEquals(listOf("2026-12-17"), loggedDays(diary.entries))
+        assertEquals(50.0, diary.entries.single().vitaminD)
+        assertEquals(food.id, diary.entries.single().repeatingFoodId)
+
+        // Another food on that schedule, or the same food on another one, is a repeating food of its own.
+        repository.repeat(vitamin.copy(calories = 10), everyDay, eight, MealType.BREAKFAST)
+        repository.repeat(corrected, everyDay, eight + 60, MealType.BREAKFAST)
+        assertEquals(3, repository.foods.first().size)
+    }
+
+    @Test
     fun repositorySavesNothingWhileFoodIsRefusedAndLogsWhenTheFastEnds() = runBlocking {
         val scope = newScope()
         val dataStore = newDataStore(scope)

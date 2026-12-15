@@ -31,14 +31,15 @@ struct ExportFoodDiaryIntent: AppIntent {
     func perform() async throws -> some IntentResult & ReturnsValue<IntentFile> {
         let food = FoodStore(observesExternalChanges: false)
         let water = WaterStore()
-        if food.isPersistenceBlocked || water.isPersistenceBlocked {
+        let weight = WeightStore(observesExternalChanges: false)
+        if food.isPersistenceBlocked || water.isPersistenceBlocked || weight.isPersistenceBlocked {
             throw ExportDiaryError.unreadableData
         }
         // The same call the in-app export makes, so the CSV is the file the app writes.
         let exportFormat = format.exportFormat
         guard let export = DiaryExporter.build(
             from: startDate, to: endDate, format: exportFormat, foodStore: food,
-            profile: UserProfile.load() ?? .default, waterEntries: water.entries
+            profile: UserProfile.load() ?? .default, waterEntries: water.entries, weightEntries: weight.entries
         ) else {
             throw ExportDiaryError.noData
         }

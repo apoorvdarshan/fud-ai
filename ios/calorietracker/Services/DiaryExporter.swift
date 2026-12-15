@@ -49,7 +49,8 @@ enum DiaryExporter {
         format: DiaryExportFormat,
         foodStore: FoodStore,
         profile: UserProfile,
-        waterEntries: [WaterEntry] = []
+        waterEntries: [WaterEntry] = [],
+        weightEntries: [WeightEntry] = []
     ) -> (filename: String, data: Data)? {
         build(
             from: startDay,
@@ -58,6 +59,7 @@ enum DiaryExporter {
             entries: foodStore.entries,
             profile: profile,
             waterEntries: waterEntries,
+            weightEntries: weightEntries,
             energyUnit: .current
         )
     }
@@ -70,6 +72,7 @@ enum DiaryExporter {
         entries: [FoodEntry],
         profile: UserProfile,
         waterEntries: [WaterEntry] = [],
+        weightEntries: [WeightEntry] = [],
         energyUnit: EnergyUnit = .kcal
     ) -> (filename: String, data: Data)? {
         let cal = Calendar.current
@@ -78,17 +81,19 @@ enum DiaryExporter {
 
         let foodsByDay = Dictionary(grouping: entries) { cal.startOfDay(for: $0.timestamp) }
         let waterByDay = Dictionary(grouping: waterEntries) { cal.startOfDay(for: $0.date) }
-        let loggedDays = Set(foodsByDay.keys).union(waterByDay.keys)
+        let weightByDay = Dictionary(grouping: weightEntries) { cal.startOfDay(for: $0.date) }
+        let loggedDays = Set(foodsByDay.keys).union(waterByDay.keys).union(weightByDay.keys)
             .filter { $0 >= start && $0 <= end }.sorted()
         let days = loggedDays.map { day in
             let dayEntries = (foodsByDay[day] ?? []).sorted { $0.timestamp > $1.timestamp }
             let water = (waterByDay[day] ?? []).sorted { $0.date < $1.date }
+            let weight = (weightByDay[day] ?? []).sorted { $0.date < $1.date }
             let groups = MealType.allCases.compactMap { meal -> FoodLogMealGroup? in
                 let mealEntries = dayEntries.filter { $0.mealType == meal }
                 guard !mealEntries.isEmpty else { return nil }
                 return FoodLogMealGroup(id: "export-\(meal.rawValue)", meal: meal, entries: mealEntries)
             }
-            return DayBundle(date: day, groups: groups, water: water)
+            return DayBundle(date: day, groups: groups, water: water, weight: weight)
         }
         guard !days.isEmpty else { return nil }
 
@@ -113,7 +118,14 @@ enum DiaryExporter {
     // MARK: - Range resolution
 
     /// Resolves a preset (or custom bounds) into an inclusive (startDay, endDay).
-    static func resolve(_ range: DiaryExportRange, customStart: Date, customEnd: Date, foodStore: FoodStore, waterEntries: [WaterEntry] = []) -> (Date, Date) {
+    static func resolve(
+        _ range: DiaryExportRange,
+        customStart: Date,
+        customEnd: Date,
+        foodStore: FoodStore,
+        waterEntries: [WaterEntry] = [],
+        weightEntries: [WeightEntry] = []
+    ) -> (Date, Date) {
         let cal = Calendar.current
         let today = cal.startOfDay(for: .now)
         switch range {
@@ -126,7 +138,8 @@ enum DiaryExporter {
             let start = cal.dateInterval(of: .month, for: today)?.start ?? today
             return (start, today)
         case .allTime:
-            let earliest = (foodStore.entries.map(\.timestamp) + waterEntries.map(\.date)).min().map { cal.startOfDay(for: $0) } ?? today
+            let dates = foodStore.entries.map(\.timestamp) + waterEntries.map(\.date) + weightEntries.map(\.date)
+            let earliest = dates.min().map { cal.startOfDay(for: $0) } ?? today
             return (earliest, today)
         case .custom:
             return (cal.startOfDay(for: customStart), cal.startOfDay(for: customEnd))
@@ -135,7 +148,7 @@ enum DiaryExporter {
 
     // MARK: - Internal shapes
 
-    private struct DayBundle { let date: Date; let groups: [FoodLogMealGroup]; let water: [WaterEntry] }
+    private struct DayBundle { let date: Date; let groups: [FoodLogMealGroup]; let water: [WaterEntry]; let weight: [WeightEntry] }
     private struct Targets { let calories: Int; let protein: Double; let carbs: Double; let fat: Double }
 
     private static func totals(_ groups: [FoodLogMealGroup]) -> (cal: Int, p: Double, c: Double, f: Double) {
@@ -149,6 +162,9 @@ enum DiaryExporter {
     }
 
     private nonisolated static func r1(_ x: Double) -> Double { (x * 10).rounded() / 10 }
+
+    /// Body weight keeps two decimals, so a reading logged in pounds converts back to the same 0.1 lb.
+    private nonisolated static func r2(_ x: Double) -> Double { (x * 100).rounded() / 100 }
 
     private nonisolated static func optionalNumber(_ x: Double?, missing: String = "") -> String {
         x.map { String(r1($0)) } ?? missing
@@ -185,7 +201,11 @@ enum DiaryExporter {
         }
         struct Meal: Encodable { let type: String; let items: [Item] }
         struct Water: Encodable { let entry_id: String; let time: String; let milliliters: Int }
-        struct Day: Encodable { let date: String; let totals: Macro; let targets: Macro; let remaining: Macro; let meals: [Meal]; let water_entries: [Water]; let water_total_ml: Int }
+        struct Weight: Encodable { let entry_id: String; let time: String; let weight_kg: Double }
+        struct Day: Encodable {
+            let date: String; let totals: Macro; let targets: Macro; let remaining: Macro; let meals: [Meal]
+            let water_entries: [Water]; let water_total_ml: Int; let weight_entries: [Weight]
+        }
         struct Meta: Encodable { struct Range: Encodable { let start: String; let end: String }
             let app: String; let format_version: String; let date_range: Range }
         struct Doc: Encodable { let export: Meta; let days: [Day] }
@@ -230,10 +250,11 @@ enum DiaryExporter {
                                  fat_g: r1(max(0, targets.fat - t.f))),
                 meals: meals,
                 water_entries: bundle.water.map { Water(entry_id: $0.id.uuidString, time: timeFmt.string(from: $0.date), milliliters: $0.milliliters) },
-                water_total_ml: bundle.water.reduce(0) { $0 + $1.milliliters }
+                water_total_ml: bundle.water.reduce(0) { $0 + $1.milliliters },
+                weight_entries: bundle.weight.map { Weight(entry_id: $0.id.uuidString, time: timeFmt.string(from: $0.date), weight_kg: r2($0.weightKg)) }
             )
         }
-        let doc = Doc(export: Meta(app: "Fud AI", format_version: "1.5",
+        let doc = Doc(export: Meta(app: "Fud AI", format_version: "1.6",
                                    date_range: Meta.Range(start: dayFmt.string(from: start), end: dayFmt.string(from: end))),
                       days: dayDocs)
         let enc = JSONEncoder()
@@ -265,6 +286,12 @@ enum DiaryExporter {
                 s += "### Water\n| Time | Amount (ml) |\n|---|---:|\n"
                 for entry in bundle.water {
                     s += "| \(timeFmt.string(from: entry.date)) | \(entry.milliliters) |\n"
+                }
+            }
+            if !bundle.weight.isEmpty {
+                s += "### Body weight\n| Time | Weight (kg) |\n|---|---:|\n"
+                for entry in bundle.weight {
+                    s += "| \(timeFmt.string(from: entry.date)) | \(r2(entry.weightKg)) |\n"
                 }
             }
             for g in bundle.groups {
@@ -303,7 +330,10 @@ enum DiaryExporter {
         // Values stay the stored kcal. A kJ user gets the unit in the column name,
         // like the other unit-suffixed columns; kcal exports keep the original header.
         let caloriesColumn = energyUnit == .kj ? "calories_kcal" : "calories"
-        var s = "date,meal,time,food,weight_g,\(caloriesColumn),protein_g,carbs_g,fat_g,sugar_g,added_sugar_g,fiber_g,saturated_fat_g,monounsaturated_fat_g,polyunsaturated_fat_g,cholesterol_mg,caffeine_mg,sodium_mg,potassium_mg,trans_fat_g,calcium_mg,iron_mg,magnesium_mg,zinc_mg,vitamin_a_mcg,vitamin_c_mg,vitamin_d_mcg,vitamin_b12_mcg,vitamin_e_mg,vitamin_k_mcg,folate_mcg,omega3_g,source,note,ingredients,entry_type,water_ml,water_total_ml\n"
+        // Body weight is always the stored kg, so the header stays the same when the weight unit changes.
+        let header = "date,meal,time,food,weight_g,\(caloriesColumn),protein_g,carbs_g,fat_g,sugar_g,added_sugar_g,fiber_g,saturated_fat_g,monounsaturated_fat_g,polyunsaturated_fat_g,cholesterol_mg,caffeine_mg,sodium_mg,potassium_mg,trans_fat_g,calcium_mg,iron_mg,magnesium_mg,zinc_mg,vitamin_a_mcg,vitamin_c_mg,vitamin_d_mcg,vitamin_b12_mcg,vitamin_e_mg,vitamin_k_mcg,folate_mcg,omega3_g,source,note,ingredients,entry_type,water_ml,water_total_ml,body_weight_kg"
+        let width = header.split(separator: ",").count
+        var s = header + "\n"
         for bundle in days {
             let date = dayFmt.string(from: bundle.date)
             for g in bundle.groups {
@@ -320,19 +350,25 @@ enum DiaryExporter {
                         optionalNumber(e.zinc), optionalNumber(e.vitaminA), optionalNumber(e.vitaminC),
                         optionalNumber(e.vitaminD), optionalNumber(e.vitaminB12), optionalNumber(e.vitaminE),
                         optionalNumber(e.vitaminK), optionalNumber(e.folate), optionalNumber(e.omega3),
-                        sourceLabel(e.source), e.customNote ?? "", ingredientsText(e), "food", "", ""
+                        sourceLabel(e.source), e.customNote ?? "", ingredientsText(e), "food", "", "", ""
                     ]
                     s += cols.map(csvEscape).joined(separator: ",") + "\n"
                 }
             }
+            for entry in bundle.weight {
+                var cols = Array(repeating: "", count: width)
+                cols[0] = date; cols[2] = timeFmt.string(from: entry.date); cols[3] = "Body weight"
+                cols[35] = "weight"; cols[38] = String(r2(entry.weightKg))
+                s += cols.map(csvEscape).joined(separator: ",") + "\n"
+            }
             let total = bundle.water.reduce(0) { $0 + $1.milliliters }
             for entry in bundle.water {
-                var cols = Array(repeating: "", count: 38)
+                var cols = Array(repeating: "", count: width)
                 cols[0] = date; cols[2] = timeFmt.string(from: entry.date); cols[3] = "Water"
                 cols[35] = "water"; cols[36] = String(entry.milliliters)
                 s += cols.map(csvEscape).joined(separator: ",") + "\n"
             }
-            var summary = Array(repeating: "", count: 38)
+            var summary = Array(repeating: "", count: width)
             summary[0] = date; summary[35] = "water_total"; summary[37] = String(total)
             s += summary.joined(separator: ",") + "\n"
         }

@@ -13,8 +13,15 @@
   Content-Type: application/json; charset=utf-8
   Cache-Control: public, max-age=3600
 
+# Shared meals travel in this page's URL, so Cloudflare Web Analytics stays off it.
+# no-transform stops Cloudflare adding its script, and the second policy (enforced
+# together with the one above) blocks third-party scripts and connections anyway.
 /add-meal
   Referrer-Policy: no-referrer
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+  Content-Security-Policy: script-src 'self' 'unsafe-inline'; connect-src 'self'
 
 /add-meal.html
   Referrer-Policy: no-referrer
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+  Content-Security-Policy: script-src 'self' 'unsafe-inline'; connect-src 'self'

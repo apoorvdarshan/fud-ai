@@ -1,0 +1,23 @@
+<resources>
+    <!-- Foods that log themselves on a schedule (#805). See values/repeating_foods.xml for context. -->
+    <string name="repeating_title">Wiederkehrend</string>
+    <string name="repeating_action_repeat">Wiederholen…</string>
+    <string name="repeating_editor_title">Lebensmittel wiederholen</string>
+    <string name="repeating_days">Tage</string>
+    <string name="repeating_every_day">Jeden Tag</string>
+    <string name="repeating_chosen_days">Ausgewählte Tage</string>
+    <string name="repeating_pick_days">Wähle mindestens einen Tag.</string>
+    <string name="repeating_day_separator">", "</string>
+    <string name="repeating_schedule_format">%1$s um %2$s</string>
+    <string name="repeating_skips_format">Lässt %1$s aus</string>
+    <string name="repeating_skip_next">Nächstes auslassen</string>
+    <string name="repeating_undo">Widerrufen</string>
+    <string name="repeating_edit">Zeitplan bearbeiten</string>
+    <string name="repeating_stop">Nicht mehr wiederholen</string>
+    <string name="repeating_paused">Pausiert</string>
+    <string name="repeating_switch_label">%1$s wiederholen</string>
+    <string name="repeating_more_actions">Weitere Aktionen für %1$s</string>
+    <string name="repeating_empty">Lebensmittel, die du jeden Tag isst, wie ein Vitamin oder dein Morgenkaffee, können sich selbst eintragen. Öffne ein eingetragenes Lebensmittel und wähle Wiederholen.</string>
+    <string name="repeating_caption">Wiederholt sich</string>
+    <string name="repeating_saved">Dieses Lebensmittel trägt sich nach Zeitplan selbst ein.</string>
+</resources>

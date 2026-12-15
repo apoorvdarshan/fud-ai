@@ -1,0 +1,23 @@
+<resources>
+    <!-- Foods that log themselves on a schedule (#805). See values/repeating_foods.xml for context. -->
+    <string name="repeating_title">繰り返し</string>
+    <string name="repeating_action_repeat">繰り返す…</string>
+    <string name="repeating_editor_title">食品を繰り返す</string>
+    <string name="repeating_days">曜日</string>
+    <string name="repeating_every_day">毎日</string>
+    <string name="repeating_chosen_days">曜日を選択</string>
+    <string name="repeating_pick_days">曜日を1つ以上選んでください。</string>
+    <string name="repeating_day_separator">"、"</string>
+    <string name="repeating_schedule_format">%1$s %2$s</string>
+    <string name="repeating_skips_format">%1$sはスキップ</string>
+    <string name="repeating_skip_next">次回をスキップ</string>
+    <string name="repeating_undo">取り消す</string>
+    <string name="repeating_edit">スケジュールを編集</string>
+    <string name="repeating_stop">繰り返しを停止</string>
+    <string name="repeating_paused">一時停止中</string>
+    <string name="repeating_switch_label">%1$sを繰り返す</string>
+    <string name="repeating_more_actions">%1$sのその他の操作</string>
+    <string name="repeating_empty">ビタミンや朝のコーヒーなど、毎日とるものは自動で記録できます。記録した食品を開いて「繰り返す」を選んでください。</string>
+    <string name="repeating_caption">繰り返し</string>
+    <string name="repeating_saved">この食品はスケジュールに沿って自動で記録されます。</string>
+</resources>

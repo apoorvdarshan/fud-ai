@@ -1133,7 +1133,8 @@ DisposableEffect(lifecycleOwner, vm) {
             onDismiss = { savedMealsTab = null },
             // Tapping a Saved Meals row opens the FoodResultSheet for review
             // instead of logging immediately — same UX as the photo flow.
-            onRelogEntry = { vm.reviewSavedMeal(it) }
+            onRelogEntry = { vm.reviewSavedMeal(it) },
+            showRepeating = true
         )
     }
 

@@ -90,6 +90,19 @@ class FoodRepository(
         return true
     }
 
+    /**
+     * Adds the entries repeating foods are due (#805) the way [addEntry] adds one: refused
+     * during an active fast, then synced to Health Connect in the background. [plan] runs
+     * inside the diary's transaction, so the last-logged days it saves there and the
+     * entries it returns are stored together. It is not a first log, so no review prompt.
+     */
+    internal suspend fun addScheduledEntries(plan: ScheduledEntriesPlan): List<FoodEntry> {
+        if (prefs.fastingSessions.first().any { it.isActive }) return emptyList()
+        val added = prefs.appendFoodEntriesWith(plan)
+        added.forEach { healthRetry.syncInBackground(it, isUpdate = false) }
+        return added
+    }
+
     suspend fun updateEntry(entry: FoodEntry) {
         // Legacy favorites must keep their original photos before the diary copy changes.
         ensureFavoritesMigrated()

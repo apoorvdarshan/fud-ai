@@ -1,0 +1,19 @@
+<resources>
+    <string name="water_reminders_repeat">التكرار</string>
+    <string name="water_reminders_once_a_day">مرة في اليوم</string>
+    <string name="water_reminders_every_hour">كل ساعة</string>
+    <string name="water_reminders_every_2_hours">كل ساعتين</string>
+    <string name="water_reminders_every_3_hours">كل 3 ساعات</string>
+    <string name="water_reminders_every_4_hours">كل 4 ساعات</string>
+    <string name="water_reminders_from">من</string>
+    <string name="water_reminders_until">حتى</string>
+    <plurals name="water_reminders_summary">
+        <item quantity="zero">%1$d تذكير في اليوم، من %2$s إلى %3$s</item>
+        <item quantity="one">%1$d تذكير في اليوم، من %2$s إلى %3$s</item>
+        <item quantity="two">%1$d تذكيران في اليوم، من %2$s إلى %3$s</item>
+        <item quantity="few">%1$d تذكيرات في اليوم، من %2$s إلى %3$s</item>
+        <item quantity="many">%1$d تذكيرًا في اليوم، من %2$s إلى %3$s</item>
+        <item quantity="other">%1$d تذكير في اليوم، من %2$s إلى %3$s</item>
+    </plurals>
+    <string name="water_reminders_summary_single">تذكير واحد في اليوم، الساعة %1$s</string>
+</resources>

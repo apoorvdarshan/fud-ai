@@ -2517,6 +2517,7 @@ private fun NotificationTypeRows(
             icon = Icons.Filled.WaterDrop,
             onChange = vm::setWaterReminderEnabled
         )
+        if (ui.waterReminderEnabled) WaterReminderRepeatRows(vm)
     }
     if (ui.fastingTrackingEnabled) {
         HorizontalDivider()

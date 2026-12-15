@@ -23,6 +23,7 @@ import androidx.core.content.ContextCompat
 import com.apoorvdarshan.calorietracker.MainActivity
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.FastingSession
+import com.apoorvdarshan.calorietracker.models.WaterReminderSchedule
 import com.apoorvdarshan.calorietracker.models.formatFastingDuration
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -388,17 +389,31 @@ class NotificationService(private val context: Context) {
         text = context.getString(R.string.notif_body_fat_log_text)
     )
 
-    fun scheduleWaterReminder(hour: Int = 14, minute: Int = 0) = schedule(
-        REQUEST_WATER, hour, minute, CHANNEL_WATER,
-        title = context.getString(R.string.notif_water_title),
-        text = context.getString(R.string.notif_water_text)
+    /** Removes every earlier water alarm, then arms the daily one or [repeat]'s slots (#815). */
+    fun scheduleWaterReminder(
+        hour: Int = 14,
+        minute: Int = 0,
+        repeat: WaterReminderSchedule = WaterReminderSchedule()
+    ) = waterAlarms.replace(hour, minute, repeat)
+
+    private val waterAlarms = WaterReminderAlarms(
+        context = context,
+        notificationId = REQUEST_WATER,
+        cancelDailyAlarm = { cancel(REQUEST_WATER) },
+        setDailyAlarm = { hour, minute ->
+            schedule(
+                REQUEST_WATER, hour, minute, CHANNEL_WATER,
+                title = context.getString(R.string.notif_water_title),
+                text = context.getString(R.string.notif_water_text)
+            )
+        }
     )
 
     fun cancelStreakReminder() = cancel(REQUEST_STREAK)
     fun cancelDailySummary() = cancel(REQUEST_DAILY)
     fun cancelWeightReminder() = cancel(REQUEST_WEIGHT)
     fun cancelBodyFatReminder() = cancel(REQUEST_BODY_FAT)
-    fun cancelWaterReminder() = cancel(REQUEST_WATER)
+    fun cancelWaterReminder() = waterAlarms.cancelAll()
 
     private fun explicitBroadcastIntent(
         cls: Class<*>,
@@ -673,6 +688,14 @@ class ReminderReceiver : BroadcastReceiver() {
                         postNotification(context, channel, title, text, request)
                     }
                 } finally { pending.finish() }
+            }
+            return
+        }
+        // A slot of the repeating water reminder (#815) re-arms itself for its own time of day
+        // and is posted only while the saved schedule still asks for it.
+        if (WaterReminderAlarms.isSlot(intent)) {
+            WaterReminderAlarms.deliverSlot(context, intent, goAsync()) { id ->
+                postNotification(context, channel, title, text, id)
             }
             return
         }

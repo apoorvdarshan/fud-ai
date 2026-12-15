@@ -26,6 +26,7 @@ import com.apoorvdarshan.calorietracker.models.UserProfile
 import com.apoorvdarshan.calorietracker.models.WeightEntry
 import com.apoorvdarshan.calorietracker.models.WeightGoal
 import com.apoorvdarshan.calorietracker.models.WaterQuickAddPresets
+import com.apoorvdarshan.calorietracker.models.WaterReminderSchedule
 import com.apoorvdarshan.calorietracker.models.WaterUnit
 import com.apoorvdarshan.calorietracker.models.WorkoutRpeScale
 import com.apoorvdarshan.calorietracker.models.WorkoutSplit
@@ -1152,6 +1153,17 @@ class SettingsViewModel(val container: AppContainer) : ViewModel() {
         }
     }
 
+    /** How often the water reminder repeats (#815); null until the saved value has loaded. */
+    val waterReminderSchedule: StateFlow<WaterReminderSchedule?> =
+        container.prefs.waterReminderSchedule.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    fun setWaterReminderSchedule(v: WaterReminderSchedule) {
+        viewModelScope.launch {
+            container.prefs.setWaterReminderSchedule(v)
+            syncNotificationSchedules()
+        }
+    }
+
     fun setFastingTrackingEnabled(v: Boolean) {
         viewModelScope.launch {
             container.prefs.setFastingTrackingEnabled(v)
@@ -1236,7 +1248,8 @@ class SettingsViewModel(val container: AppContainer) : ViewModel() {
         if (container.prefs.waterTrackingEnabled.first() && container.prefs.waterReminderEnabled.first()) {
             container.notifications.scheduleWaterReminder(
                 container.prefs.waterReminderHour.first(),
-                container.prefs.waterReminderMinute.first()
+                container.prefs.waterReminderMinute.first(),
+                container.prefs.waterReminderSchedule.first()
             )
         } else {
             container.notifications.cancelWaterReminder()

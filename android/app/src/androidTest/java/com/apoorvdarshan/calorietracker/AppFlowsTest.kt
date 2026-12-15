@@ -416,6 +416,7 @@ class AppFlowsTest {
         compose.onNodeWithText(string(R.string.challenge_hub_monthly)).assertDoesNotExist()
         compose.onNodeWithTag("nav.progress").assertIsSelected()
         compose.onNodeWithText(string(R.string.challenge_destination_progress)).performClick()
+        showOnProgress(hasText(month))
         compose.onNodeWithText(month).assertIsDisplayed()
 
     }

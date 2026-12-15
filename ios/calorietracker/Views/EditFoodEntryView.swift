@@ -591,6 +591,8 @@ struct EditFoodEntryView: View {
                         }
                         .tint(AppColors.calorie)
 
+                        RepeatFoodActionRow(entry: entry) { editedEntry.removingPhotos(withIDs: removedPhotoIDs) }
+
                         Button(role: .destructive) {
                             isDeleteConfirmationPresented = true
                         } label: {

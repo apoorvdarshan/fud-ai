@@ -314,7 +314,7 @@ internal fun VoiceAssistantSettings(container: AppContainer, onOpenAiProviders: 
                         context.getSystemService(StatusBarManager::class.java)?.requestAddTileService(
                             ComponentName(context, VoiceAssistantTileService::class.java),
                             talkLabel,
-                            Icon.createWithResource(context, R.drawable.ic_voice_orb),
+                            Icon.createWithResource(context, mascot.selected.glyph),
                             context.mainExecutor
                         ) { }
                     }

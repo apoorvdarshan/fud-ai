@@ -7023,6 +7023,8 @@ struct ProfileView: View {
                         WidgetSnapshot.clear()
                         WidgetWaterQuickAdd.removeAll()
                         WidgetCenter.shared.reloadAllTimelines()
+                        // The Talk to Fud AI control goes back to the default mascot too.
+                        VoiceMascotControl.sync()
                         hasCompletedOnboarding = false
                     }
                 }

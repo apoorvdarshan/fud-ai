@@ -265,6 +265,8 @@ struct calorietrackerApp: App {
                 refreshWidgetSnapshot()
             }
             .onReceive(NotificationCenter.default.publisher(for: .cloudBackupDidRestore)) { _ in
+                // A restore can change the voice mascot while the app stays in front.
+                VoiceMascotControl.sync()
                 foodStore.reloadFromDefaults()
                 repeatingFoodStore.reloadFromDefaults()
                 weightStore.reloadFromDefaults()
@@ -288,6 +290,9 @@ struct calorietrackerApp: App {
         }
         .onChange(of: scenePhase, initial: true) { previousPhase, phase in
             VoiceAssistantWindowManager.shared.setSceneActive(phase == .active)
+            // The Talk to Fud AI control shows the picked mascot. Copy it on every
+            // activation too, so a restored backup or an update reaches the control.
+            if phase == .active { VoiceMascotControl.sync() }
             // Run for the phase the app starts in too, so a launch that is already in
             // front is listening without waiting for the next change of phase.
             listenToScale(inFront: phase != .background, onboarded: hasCompletedOnboarding)

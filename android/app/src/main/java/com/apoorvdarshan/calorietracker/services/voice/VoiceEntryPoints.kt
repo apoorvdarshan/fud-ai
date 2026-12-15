@@ -10,6 +10,7 @@ import android.service.quicksettings.TileService
 import com.apoorvdarshan.calorietracker.MainActivity
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.data.PreferencesStore
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -60,8 +61,14 @@ class VoiceAssistantTileService : TileService() {
         // The tile listens while the panel shows it, so a newly picked mascot appears the next
         // time the panel opens. Until it is read, the tile keeps the icon it had.
         iconJob = scope.launch {
-            val mascot = runCatching { PreferencesStore(applicationContext).voiceMascotPreferences.first().selected }
-                .getOrDefault(VoiceMascot.BRULEE)
+            val mascot = try {
+                PreferencesStore(applicationContext).voiceMascotPreferences.first().selected
+            } catch (cancelled: CancellationException) {
+                // The panel closed first: leave the icon as it is.
+                throw cancelled
+            } catch (_: Exception) {
+                VoiceMascot.BRULEE
+            }
             qsTile?.apply {
                 icon = Icon.createWithResource(this@VoiceAssistantTileService, mascot.glyph)
                 updateTile()

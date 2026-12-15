@@ -257,6 +257,8 @@ struct calorietrackerApp: App {
                 refreshWidgetSnapshot()
             }
             .onReceive(NotificationCenter.default.publisher(for: .cloudBackupDidRestore)) { _ in
+                // A restore can change the voice mascot while the app stays in front.
+                VoiceMascotControl.sync()
                 foodStore.reloadFromDefaults()
                 weightStore.reloadFromDefaults()
                 bodyFatStore.reloadFromDefaults()

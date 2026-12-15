@@ -1,21 +1,22 @@
 import Foundation
 import Testing
+import UIKit
 @testable import calorietracker
 
 @MainActor
 struct VoiceMascotControlTests {
-    @Test func everyMascotButTheOrbHasASymbolInTheWidgetExtension() {
+    @Test func everyMascotButTheOrbHasASymbolInTheWidgetExtension() throws {
         let mascots = Set(VoiceMascot.allCases.map(\.rawValue)).subtracting(["orb"])
         #expect(VoiceMascotControl.mascotsWithSymbols == mascots)
-        let catalog = URL(fileURLWithPath: #filePath)
-            .deletingLastPathComponent()
-            .deletingLastPathComponent()
-            .appendingPathComponent("FudAIWidgets/ControlSymbols.xcassets")
+        // The control draws these from the asset catalog compiled into the widget extension,
+        // which the app embeds, so check the built bundle rather than the source files.
+        let appex = try #require(Bundle.main.builtInPlugInsURL?.appendingPathComponent("FudAIWidgetsExtension.appex"))
+        let widgets = try #require(Bundle(url: appex), "the app embeds the widget extension")
         for mascot in mascots {
             let symbol = VoiceMascotControl.symbol(for: mascot)
             #expect(!symbol.isSystem)
-            let file = catalog.appendingPathComponent("\(symbol.name).symbolset/\(symbol.name).svg")
-            #expect(FileManager.default.fileExists(atPath: file.path), "missing \(file.path)")
+            let image = UIImage(named: symbol.name, in: widgets, with: nil)
+            #expect(image?.isSymbolImage == true, "\(symbol.name) is not a symbol in the widget extension")
         }
     }
 

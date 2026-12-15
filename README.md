@@ -56,12 +56,13 @@ Its Dun & Bradstreet D-U-N-S Number is **311099925**, issued on **28 October 202
 - **Multi-photo library import** — select up to 10 existing images, add an optional note, and analyze them together
 - **Text input** — type food descriptions
 - **Voice input** — speak your meals hands-free (6 STT options with per-provider language selection, see below)
-- **iOS Siri Shortcuts** — say phrases like "Log food in Fud AI", "Calories today in Fud AI", or "Log my weight in Fud AI"; the phrase guide lives under + → Describe Meal → Siri Phrases
+- **iOS Siri Shortcuts** — say phrases like "Log food in Fud AI", "Calories today in Fud AI", or "Log my weight in Fud AI"; the phrase guide lives under + → Describe Meal → Siri Phrases. Shortcuts actions also log water, read a day's diary, edit or delete an entry, and export the diary as JSON or CSV
 - **Manual Entry** — log known calories and macros without AI
 - **Smart serving units** — AI can show slices, pieces, cups, ml, or other visible serving units while grams stay the source of truth
 - **Review nutrition unlock** — correct calories, macros, and detailed nutrients before logging, then lock again so serving changes scale from your edits
 - **Meal What if?** — preview how a reviewed meal changes today's calories and macros, then ask AI for a practical suggestion before logging
 - **Saved Meals** — Recents, Frequent, and Favorites with safer swipe actions, search, and drag-to-reorder
+- **Repeating foods** — choose Repeat… on a logged food (a daily vitamin, your morning coffee) and it logs itself on the days and at the time you pick; pause it, skip the next day, or stop it from Saved Meals. Entries are added when the app opens, once per day, and a deleted one never comes back
 - **Retryable analysis** — failed image analysis offers Retry and Cancel without limiting the number of retries
 
 ### Intelligence
@@ -87,7 +88,7 @@ Its Dun & Bradstreet D-U-N-S Number is **311099925**, issued on **28 October 202
 - **Adaptive Goals** — weekly calorie correction from observed weight trend; pinned macros stay pinned and unlocked macros auto-balance. On by default for new installs (stays off if you hand-edit your plan during onboarding)
 - **Six activity levels** — Sedentary, Light, Moderate, Active, Very Active, and Extra Active use work and training descriptions instead of step-count requirements
 - **Custom meal times** — choose when Breakfast, Lunch, Dinner, and Snack begin; the app uses those boundaries for automatic meal grouping
-- **Optional water tracking** — off by default; set any practical daily goal, quick-log one to three glasses or a custom amount, see progress below calories, optionally schedule a local reminder, and optionally write water logs to Apple Health / Health Connect behind their own switch
+- **Optional water tracking** — off by default; set any practical daily goal, quick-log one to three glasses or a custom amount, see progress below calories, optionally schedule a local reminder once a day or every 1–4 hours between two times, and optionally write water logs to Apple Health / Health Connect behind their own switch
 - **Optional fasting tracking** — off by default; choose a 1–168 hour goal, start/end/cancel from the Home + menu, keep an active timer through app restarts, optionally receive a local goal alert, and edit or delete completed sessions without changing nutrition totals
 
 ### Workouts

@@ -543,11 +543,12 @@
                 android:resource="@xml/water_widget_info" />
         </receiver>
 
-        <!-- Quick Settings tile: opens a voice conversation with Fud AI. -->
+        <!-- Quick Settings tile: opens a voice conversation with Fud AI. The icon here is the default
+             mascot (Brulee); the tile shows the picked mascot once the panel opens. -->
         <service
             android:name=".services.voice.VoiceAssistantTileService"
             android:exported="true"
-            android:icon="@drawable/ic_voice_orb"
+            android:icon="@drawable/ic_tile_mascot_brulee"
             android:label="@string/voice_talk_to_fud_ai"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>

@@ -17,34 +17,43 @@ enum class VoiceMascot(
     @DrawableRes val blink: Int,
     @DrawableRes val blinkColor: Int?,
     val mouthX: Float,
-    val mouthY: Float
+    val mouthY: Float,
+    /** One-colour glyph for the Quick Settings tile (scripts/voice_mascot_glyphs.py). */
+    @DrawableRes val glyph: Int
 ) {
     @SerialName("orb")
-    ORB("Fud AI", 0, 0, 0, null, 0f, 0f),
+    ORB("Fud AI", 0, 0, 0, null, 0f, 0f, R.drawable.ic_voice_orb),
     @SerialName("brulee")
     BRULEE("Brulee", R.drawable.voice_mascot, R.drawable.voice_mascot_color,
-        R.drawable.voice_mascot_blink, null, 0.477f, 0.787f),
+        R.drawable.voice_mascot_blink, null, 0.477f, 0.787f, R.drawable.ic_tile_mascot_brulee),
     @SerialName("alien")
     ALIEN("Alien", R.drawable.voice_mascot_alien, R.drawable.voice_mascot_alien_color,
-        R.drawable.voice_mascot_alien_blink, R.drawable.voice_mascot_alien_blinkcolor, 0.521f, 0.773f),
+        R.drawable.voice_mascot_alien_blink, R.drawable.voice_mascot_alien_blinkcolor, 0.521f, 0.773f,
+        R.drawable.ic_tile_mascot_alien),
     @SerialName("star")
     STAR("Star", R.drawable.voice_mascot_star, R.drawable.voice_mascot_star_color,
-        R.drawable.voice_mascot_star_blink, R.drawable.voice_mascot_star_blinkcolor, 0.514f, 0.576f),
+        R.drawable.voice_mascot_star_blink, R.drawable.voice_mascot_star_blinkcolor, 0.514f, 0.576f,
+        R.drawable.ic_tile_mascot_star),
     @SerialName("croissantCat")
     CROISSANT_CAT("Croissant", R.drawable.voice_mascot_croissant_cat, R.drawable.voice_mascot_croissant_cat_color,
-        R.drawable.voice_mascot_croissant_cat_blink, R.drawable.voice_mascot_croissant_cat_blinkcolor, 0.501f, 0.606f),
+        R.drawable.voice_mascot_croissant_cat_blink, R.drawable.voice_mascot_croissant_cat_blinkcolor, 0.501f, 0.606f,
+        R.drawable.ic_tile_mascot_croissant_cat),
     @SerialName("bomboloni")
     BOMBOLONI("Bomboloni", R.drawable.voice_mascot_bomboloni, R.drawable.voice_mascot_bomboloni_color,
-        R.drawable.voice_mascot_bomboloni_blink, R.drawable.voice_mascot_bomboloni_blinkcolor, 0.495f, 0.652f),
+        R.drawable.voice_mascot_bomboloni_blink, R.drawable.voice_mascot_bomboloni_blinkcolor, 0.495f, 0.652f,
+        R.drawable.ic_tile_mascot_bomboloni),
     @SerialName("cherry")
     CHERRY("Cherry", R.drawable.voice_mascot_cherry, R.drawable.voice_mascot_cherry_color,
-        R.drawable.voice_mascot_cherry_blink, R.drawable.voice_mascot_cherry_blinkcolor, 0.506f, 0.721f),
+        R.drawable.voice_mascot_cherry_blink, R.drawable.voice_mascot_cherry_blinkcolor, 0.506f, 0.721f,
+        R.drawable.ic_tile_mascot_cherry),
     @SerialName("teddy")
     TEDDY("Teddy", R.drawable.voice_mascot_teddy, R.drawable.voice_mascot_teddy_color,
-        R.drawable.voice_mascot_teddy_blink, R.drawable.voice_mascot_teddy_blinkcolor, 0.529f, 0.714f),
+        R.drawable.voice_mascot_teddy_blink, R.drawable.voice_mascot_teddy_blinkcolor, 0.529f, 0.714f,
+        R.drawable.ic_tile_mascot_teddy),
     @SerialName("jam")
     JAM("Jam", R.drawable.voice_mascot_jam, R.drawable.voice_mascot_jam_color,
-        R.drawable.voice_mascot_jam_blink, R.drawable.voice_mascot_jam_blinkcolor, 0.496f, 0.584f)
+        R.drawable.voice_mascot_jam_blink, R.drawable.voice_mascot_jam_blinkcolor, 0.496f, 0.584f,
+        R.drawable.ic_tile_mascot_jam)
 }
 
 @Serializable

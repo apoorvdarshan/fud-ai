@@ -2,18 +2,20 @@
 
 // Visitor count in the footer, from the counter at visits.apoorvdarshan.com.
 // A browser adds at most one visit a day (it keeps the day in localStorage) and
-// otherwise only reads the count, and only on the deployed site. On any failure
-// the footer simply shows no count.
+// otherwise only reads the count, and only on the live site. On any failure the
+// footer simply shows no count.
 {
   const API = "https://visits.apoorvdarshan.com/v1/fud-ai";
   const KEY = "visit-day";
+  // The counter accepts visits only from these hosts; local copies, previews and forks stay quiet.
+  const HOSTS = ["www.fud-ai.app", "fud-ai.app"];
   // Every page shares the footer, so the label follows the page's language.
   const labels = { en: ["en-US", "visitor", "visitors"], pt: ["pt-BR", "visitante", "visitantes"] };
   const [locale, one, many] = labels[document.documentElement.lang.slice(0, 2).toLowerCase()] ?? labels.en;
   const formatVisits = (n) => `${new Intl.NumberFormat(locale).format(n)} ${n === 1 ? one : many}`;
 
   const loadVisits = (onCount) => {
-    if (location.protocol !== "https:" || /^(localhost|127\.|\[::1\])/.test(location.hostname)) return;
+    if (location.protocol !== "https:" || !HOSTS.includes(location.hostname)) return;
     const today = new Date().toISOString().slice(0, 10);
     let counted;
     try {

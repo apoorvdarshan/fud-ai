@@ -31,11 +31,13 @@ async function visit({ url = "https://www.fud-ai.app/", lang = "en", saved, stor
 }
 
 it("counts the first visit of the day, remembers the day and shows the total", async () => {
-  const { box, store, requests } = await visit();
-  expect(requests).toEqual([`POST ${API}`]);
-  expect(store.get("visit-day")).toBe(today);
-  expect(box.textContent).toBe("1,234 visitors");
-  expect(box.hidden).toBe(false);
+  for (const url of ["https://www.fud-ai.app/", "https://fud-ai.app/privacy"]) {
+    const { box, store, requests } = await visit({ url });
+    expect(requests).toEqual([`POST ${API}`]);
+    expect(store.get("visit-day")).toBe(today);
+    expect(box.textContent).toBe("1,234 visitors");
+    expect(box.hidden).toBe(false);
+  }
 });
 
 it("only reads the count after today's visit or when storage is blocked, and counts again the next day", async () => {
@@ -69,8 +71,10 @@ it("shows nothing, and doesn't remember the visit, when no count arrives", async
   }
 });
 
-it("never contacts the counter outside the deployed site", async () => {
-  for (const url of ["http://localhost:8000/", "https://localhost:8443/", "https://127.0.0.1/", "https://[::1]/", "http://www.fud-ai.app/"]) {
+it("never contacts the counter outside the live site", async () => {
+  const elsewhere = ["http://localhost:8000/", "https://localhost:8443/", "https://127.0.0.1/", "https://[::1]/",
+    "http://www.fud-ai.app/", "https://fud-ai.example.workers.dev/", "https://fork.example.com/"];
+  for (const url of elsewhere) {
     const { box, requests } = await visit({ url });
     expect(requests).toEqual([]);
     expect(box.hidden).toBe(true);

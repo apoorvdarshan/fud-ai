@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.ui.progress
 
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -174,7 +175,7 @@ internal fun rememberDietQualityPeriod(
 
 @Composable
 internal fun HealthAgeCard(snapshot: HealthAgeSnapshot) {
-    val locale = Locale.getDefault()
+    val locale = LocalConfiguration.current.locales[0]
     val estimate = snapshot.estimate
     val age = snapshot.input.ageYears
     val secondary = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
@@ -263,7 +264,7 @@ internal fun HealthAgeCard(snapshot: HealthAgeSnapshot) {
 
 @Composable
 private fun HealthAgeFactorRow(label: String, years: Double, reason: String) {
-    val locale = Locale.getDefault()
+    val locale = LocalConfiguration.current.locales[0]
     Row(
         Modifier
             .fillMaxWidth()
@@ -332,7 +333,7 @@ internal fun DietQualityGrade.labelRes(): Int = when (this) {
 
 @Composable
 internal fun DietQualityCard(result: DietQualityPeriodResult) {
-    val locale = Locale.getDefault()
+    val locale = LocalConfiguration.current.locales[0]
     val secondary = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
     var showSheet by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.testTag("progress.dietQuality"), verticalArrangement = Arrangement.spacedBy(12.dp)) {

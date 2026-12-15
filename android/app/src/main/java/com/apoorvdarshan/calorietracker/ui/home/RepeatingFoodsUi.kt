@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.ui.home
 
+import androidx.compose.ui.platform.LocalConfiguration
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -96,7 +97,7 @@ object RepeatingFoodText {
 @Composable
 private fun scheduleText(days: Set<DayOfWeek>, minuteOfDay: Int, weekStartsOnMonday: Boolean): String {
     val context = LocalContext.current
-    val locale = Locale.getDefault()
+    val locale = LocalConfiguration.current.locales[0]
     val dayText = RepeatingFoodText.days(
         days,
         stringResource(R.string.repeating_every_day),
@@ -183,7 +184,7 @@ fun RepeatFoodEditorDialog(
     var showTime by remember { mutableStateOf(false) }
     var mealMenu by remember { mutableStateOf(false) }
     val context = LocalContext.current
-    val locale = Locale.getDefault()
+    val locale = LocalConfiguration.current.locales[0]
     val canSave = everyDay || chosen.isNotEmpty()
 
     FudGlassDialog(onDismissRequest = onDismiss) {

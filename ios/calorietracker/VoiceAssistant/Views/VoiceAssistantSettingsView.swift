@@ -48,6 +48,7 @@ struct VoiceAssistantSettingsView: View {
                     var updated = VoiceMascotPreferences.decode(mascotRaw)
                     updated.selected = selection
                     mascotRaw = updated.encoded
+                    VoiceMascotControl.sync(updated)
                     AppHaptics.selection()
                 }
                 NavigationLink {

@@ -4,6 +4,7 @@ import android.app.Application
 import android.os.SystemClock
 import android.util.Log
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.glance.appwidget.updateAll
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.data.BodyFatRepository
 import com.apoorvdarshan.calorietracker.data.BodyMeasurementRepository
@@ -73,6 +74,7 @@ import com.apoorvdarshan.calorietracker.services.voice.createVoicePreviewControl
 import com.apoorvdarshan.calorietracker.ui.navigation.AppNavigator
 import com.apoorvdarshan.calorietracker.ui.components.WaitingFactCatalog
 import com.apoorvdarshan.calorietracker.ui.components.WaitingFactFeed
+import com.apoorvdarshan.calorietracker.widget.VoiceAssistantAppWidget
 import com.apoorvdarshan.calorietracker.widget.WidgetRefreshScheduler
 import kotlin.math.roundToInt
 import kotlinx.coroutines.CoroutineExceptionHandler
@@ -83,8 +85,11 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -162,6 +167,14 @@ open class FudAIApp : Application() {
         container.notifications.cancelWhatsNew()
         WidgetRefreshScheduler.onAppStarted(this)
         container.widgetSnapshotWriter.observe().launchIn(appScope)
+        // The voice widget shows the picked mascot in its colour. Redraw it when either changes,
+        // from Settings or a restored backup; name and personality edits do not change it.
+        container.prefs.voiceMascotPreferences
+            .map { it.profile.mascot to it.profile.options.color }
+            .distinctUntilChanged()
+            .drop(1)
+            .onEach { runCatching { VoiceAssistantAppWidget().updateAll(this@FudAIApp) } }
+            .launchIn(appScope)
         // Warm exercise catalog off the main thread before the first Workouts tab open.
         ExerciseRepository.warm(this)
         appScope.launch {

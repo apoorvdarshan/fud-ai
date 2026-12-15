@@ -32,7 +32,7 @@
 
 Open-source calorie and nutrition tracker for iPhone, iPad, and Android. Log food by voice, photo, barcode, text, or manual entry; review the estimate before saving; and track macros, water, progress, and workouts. Use your own AI key, choose a supported on-device option, or subscribe to optional Hosted Plus/Pro without managing a key. The core tracker has no required account, general Fud AI-operated cloud sync, analytics, or ads. The optional 18+ Weekly Challenge shares a display profile and aggregate scores, not your raw diary.
 
-**In this build:** Home has the seven-day diary strip, a calendar popup, and a round **+** for logging food or finding Favorites. Open Weekly Challenge inside Progress, or switch between your workout diary and exercise library inside Workouts. Live Voice starts from the orb; you can choose a mascot in Settings. [Release notes](RELEASE_NOTES.md)
+**In this build:** Home has the seven-day diary strip, a calendar popup, and a round **+** for logging food or finding Favorites. Open Weekly Challenge inside Progress, or switch between your workout diary and exercise library inside Workouts. Live Voice starts from the orb; you can choose a mascot in Settings, and the Talk to Fud AI control on the Lock Screen and in Control Center (the Quick Settings tile and voice widget on Android) shows the one you pick. [Release notes](RELEASE_NOTES.md)
 
 Normal updates preserve existing local and Health data.
 

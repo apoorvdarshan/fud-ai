@@ -49,6 +49,13 @@ import com.apoorvdarshan.calorietracker.services.hosted.HostedPrompt
 import com.apoorvdarshan.calorietracker.services.voice.VoiceSettingsSection
 import com.apoorvdarshan.calorietracker.ui.scale.BluetoothScaleIntroDialog
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
+import com.apoorvdarshan.calorietracker.ui.wrapped.WrappedData
+import com.apoorvdarshan.calorietracker.ui.wrapped.WrappedDebugHost
+import com.apoorvdarshan.calorietracker.ui.wrapped.WrappedFollowUp
+import com.apoorvdarshan.calorietracker.ui.wrapped.WrappedFollowUps
+import com.apoorvdarshan.calorietracker.ui.wrapped.WrappedLaunchStep
+import com.apoorvdarshan.calorietracker.ui.wrapped.WrappedLoader
+import com.apoorvdarshan.calorietracker.ui.wrapped.WrappedStory
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -82,6 +89,9 @@ object PostUpdatePromptRules {
  * wait for the next one.
  * Fresh installs never qualify — onboarding marks prompts as seen
  * (see PreferencesStore.setOnboardingCompleted).
+ *
+ * During its season, Fud AI Wrapped 2026 comes before all of these (shared/wrapped/README.md):
+ * the stories, then after Close the four pop-ups that follow them, as the launch's only chain.
  */
 @Composable
 fun PostUpdatePromptsHost(container: AppContainer, enabled: Boolean, onOpenBluetoothScale: () -> Unit = {}) {
@@ -100,6 +110,11 @@ fun PostUpdatePromptsHost(container: AppContainer, enabled: Boolean, onOpenBluet
     var showPlusIntro by remember { mutableStateOf(false) }
     var plusIntroAccess by remember { mutableStateOf<WhatsNewAccess?>(null) }
     var showYearlyOffer by remember { mutableStateOf(false) }
+    var wrappedData by remember { mutableStateOf<WrappedData?>(null) }
+    var wrappedFollowUpStep by remember { mutableStateOf<Int?>(null) }
+
+    // Debug builds can open Wrapped with sample data from an intent extra.
+    if (com.apoorvdarshan.calorietracker.BuildConfig.DEBUG) WrappedDebugHost(container)
 
     /** Nothing new is put over a voice conversation or an open paywall. */
     fun canInterrupt() = !container.voiceAssistant.isActive && container.hostedUi.prompt.value == null
@@ -202,6 +217,19 @@ fun PostUpdatePromptsHost(container: AppContainer, enabled: Boolean, onOpenBluet
         // Let the first frame settle before interrupting.
         delay(2_500)
         if (!prefs.hasCompletedOnboarding.first()) return@LaunchedEffect
+        // Wrapped first, alone on its launch; it waits for the next launch while a voice
+        // conversation or a paywall has the screen.
+        when (val wrapped = WrappedLoader.launchStep(container)) {
+            is WrappedLaunchStep.ShowWrapped -> {
+                if (canInterrupt()) wrappedData = wrapped.data
+                return@LaunchedEffect
+            }
+            is WrappedLaunchStep.ShowFollowUps -> {
+                if (canInterrupt()) wrappedFollowUpStep = wrapped.step
+                return@LaunchedEffect
+            }
+            WrappedLaunchStep.None -> Unit
+        }
         val pendingStep = prefs.shortcutIntroStep.first()
         if (pendingStep in 0..1) {
             if (!container.voiceAssistant.isActive) shortcutStep = pendingStep
@@ -257,6 +285,28 @@ fun PostUpdatePromptsHost(container: AppContainer, enabled: Boolean, onOpenBluet
             waitingForPaywall = false
             continueToMeetDeveloper(delayMillis = 400)
         }
+    }
+
+    wrappedData?.let { data ->
+        WrappedStory(
+            data = data,
+            onClose = {
+                wrappedData = null
+                scope.launch {
+                    // Done only now, so a killed app shows the stories again next launch.
+                    prefs.setWrapped2026Completed(true)
+                    val step = prefs.wrapped2026FollowUpStep.first()
+                    if (step < WrappedFollowUp.entries.size) {
+                        delay(350)
+                        wrappedFollowUpStep = step
+                    }
+                }
+            }
+        )
+    }
+
+    wrappedFollowUpStep?.let { step ->
+        WrappedFollowUps(container, startStep = step, persist = true, onFinished = { wrappedFollowUpStep = null })
     }
 
     if (enabled && shortcutStep in 0..1) {

@@ -89,7 +89,21 @@ open class MainActivity : AppCompatActivity() {
         handleShareIntent(intent)
         handleQuickActionIntent(intent)
         handlePlayStoreIntent(intent)
+        handleWrappedDebugIntent(intent)
         handleVoiceIntent(intent)
+    }
+
+    /** Debug builds only: opens Fud AI Wrapped with sample data (see WrappedDebug). */
+    private fun handleWrappedDebugIntent(intent: Intent?) {
+        if (!BuildConfig.DEBUG || intent?.getBooleanExtra("debug_wrapped", false) != true) return
+        com.apoorvdarshan.calorietracker.ui.wrapped.WrappedDebug.request.value =
+            com.apoorvdarshan.calorietracker.ui.wrapped.WrappedDebug.Request(
+                startCard = intent.getIntExtra("debug_wrapped_card", 0),
+                followUp = intent.getIntExtra("debug_wrapped_followup", -1).takeIf { it >= 0 },
+                sparse = intent.getBooleanExtra("debug_wrapped_sparse", false),
+                real = intent.getBooleanExtra("debug_wrapped_real", false)
+            )
+        intent.removeExtra("debug_wrapped")
     }
     override fun onSaveInstanceState(outState: Bundle) {
         pendingVoiceLaunch?.let { outState.putLong("pendingVoiceLaunch", it) }
@@ -170,6 +184,7 @@ open class MainActivity : AppCompatActivity() {
         handleShareIntent(intent)
         handleQuickActionIntent(intent)
         handlePlayStoreIntent(intent)
+        handleWrappedDebugIntent(intent)
         // Preserve an external request while onboarding or activity recreation delays it.
         if (savedInstanceState?.containsKey("pendingVoiceLaunch") == true) {
             pendingVoiceLaunch = savedInstanceState.getLong("pendingVoiceLaunch")

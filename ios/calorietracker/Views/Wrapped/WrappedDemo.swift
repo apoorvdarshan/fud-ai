@@ -8,7 +8,7 @@ import UIKit
 enum WrappedDemo {
     static var isRequested: Bool { CommandLine.arguments.contains("--wrapped-demo") }
 
-    static func presentation(now: Date = .now, calendar: Calendar = .current) -> WrappedPresentation? {
+    static func presentation(now: Date = .now, calendar: Calendar = WrappedSeason.calendar) -> WrappedPresentation? {
         guard isRequested || WrappedNotification.isTestRequested, let report = WrappedStats.report(from: input(calendar: calendar), now: now, calendar: calendar) else { return nil }
         let defaults = UserDefaults.standard
         return WrappedPresentation(
@@ -33,6 +33,7 @@ enum WrappedDemo {
     }
 
     static func input(calendar: Calendar) -> WrappedInput {
+        let calendar = WrappedSeason.gregorian(calendar)
         let foods: [(String, Int, Double, MealType)] = [
             ("Greek yogurt with berries", 220, 18, .breakfast),
             ("Oatmeal", 310, 11, .breakfast),

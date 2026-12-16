@@ -20,8 +20,24 @@ enum WrappedSeason {
         var doneKey: String { "wrapped.2026.followUp.\(rawValue)" }
     }
 
+    /// Gregorian, whatever calendar the phone uses (Buddhist, Islamic, …), with the person's
+    /// time zone and locale: "2026", the season and the months are Gregorian ones.
+    static func gregorian(_ base: Calendar = .current) -> Calendar {
+        if base.identifier == .gregorian { return base }
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = base.timeZone
+        calendar.locale = base.locale
+        calendar.firstWeekday = base.firstWeekday
+        calendar.minimumDaysInFirstWeek = base.minimumDaysInFirstWeek
+        return calendar
+    }
+
+    /// The calendar for everything date-based in Wrapped.
+    static var calendar: Calendar { gregorian(.current) }
+
     /// 2026-12-01 00:00 up to (not including) 2027-02-01 00:00, local time.
     static func season(calendar: Calendar) -> Range<Date> {
+        let calendar = gregorian(calendar)
         let start = calendar.date(from: DateComponents(year: year, month: 12, day: 1))!
         let end = calendar.date(from: DateComponents(year: year + 1, month: 2, day: 1))!
         return start..<end
@@ -33,6 +49,7 @@ enum WrappedSeason {
 
     /// 2026-01-01 00:00 to the moment it is opened, or 2026-12-31 23:59:59 if that is earlier.
     static func countedYear(now: Date, calendar: Calendar) -> ClosedRange<Date> {
+        let calendar = gregorian(calendar)
         let start = calendar.date(from: DateComponents(year: year, month: 1, day: 1))!
         let nextYear = calendar.date(from: DateComponents(year: year + 1, month: 1, day: 1))!
         let lastSecond = nextYear.addingTimeInterval(-1)
@@ -101,6 +118,24 @@ enum WrappedLaunchRules {
     /// A shortcut or shared item may cancel a showing that has not reached the screen yet,
     /// never a story someone is in the middle of: that stays until Close.
     static func yieldsToShortcut(onScreen: Bool) -> Bool { !onScreen }
+
+    /// Close completes Wrapped only on the first, automatic showing.
+    static func closeCompletes(_ mode: WrappedPresentation.Mode) -> Bool { mode == .automatic }
+
+    /// A tap's local x runs from the left edge even in right-to-left layouts (checked on
+    /// the simulator in Arabic), so it is flipped there.
+    static let localXRunsFromLeadingEdge = false
+
+    /// The tap's distance from the leading edge (left in LTR, right in RTL).
+    static func leadingX(_ x: Double, width: Double, rightToLeft: Bool) -> Double {
+        rightToLeft && !localXRunsFromLeadingEdge ? width - x : x
+    }
+
+    /// A tap in the leading third goes back; anywhere else goes forward, so "Tap to begin"
+    /// in the middle of the intro works.
+    static func tapStep(leadingX: Double, width: Double) -> Int {
+        leadingX < width / 3 ? -1 : 1
+    }
 }
 
 struct WrappedInput {
@@ -220,6 +255,10 @@ struct WrappedReport {
     var workouts: WorkoutSummary?
     var personality: WrappedPersonality
 
+    /// Energy and protein are shown only when something was logged.
+    var showsEnergy: Bool { totalKcal > 0 }
+    var showsProtein: Bool { totalProteinGrams > 0 }
+
     /// Beyond food shows only what the person uses; with none of the three it is left out.
     var usesBeyondFood: Bool { water != nil || weight != nil || workouts != nil }
 
@@ -228,6 +267,7 @@ struct WrappedReport {
     var cards: [WrappedCard] {
         WrappedCard.allCases.filter { card in
             switch card {
+            case .ate: showsEnergy || showsProtein
             case .topFoods: topFoods.count >= 3
             case .beyond: usesBeyondFood
             default: true
@@ -242,12 +282,14 @@ enum WrappedStats {
 
     /// Distinct days with food in the counted part of 2026: the eligibility check.
     static func loggedDays(foods: [Date], now: Date, calendar: Calendar) -> Int {
+        let calendar = WrappedSeason.gregorian(calendar)
         let year = WrappedSeason.countedYear(now: now, calendar: calendar)
         return Set(foods.filter(year.contains).map { calendar.startOfDay(for: $0) }).count
     }
 
     /// Nil when nothing was logged in 2026.
     static func report(from input: WrappedInput, now: Date, calendar: Calendar) -> WrappedReport? {
+        let calendar = WrappedSeason.gregorian(calendar)
         let year = WrappedSeason.countedYear(now: now, calendar: calendar)
         let foods = input.foods.filter { year.contains($0.timestamp) }
         guard !foods.isEmpty else { return nil }
@@ -288,7 +330,7 @@ enum WrappedStats {
             shareOfDays: share,
             percentOfDays: Int((share * 100).rounded()),
             totalKcal: totalKcal,
-            pizzas: max(1, Int((Double(totalKcal) / kcalPerPizza).rounded())),
+            pizzas: totalKcal > 0 ? max(1, Int((Double(totalKcal) / kcalPerPizza).rounded())) : 0,
             topFoods: topFoods(foods),
             distinctFoods: distinct,
             favouriteMeal: favouriteMeal(foods),
@@ -427,17 +469,18 @@ enum WrappedStats {
         )
     }
 
-    /// Losing: down. Gaining: up. Maintaining: closer to the goal weight, when one is set.
-    /// Less than 0.05 kg is no change.
+    /// With a goal weight at least 0.05 kg from the first weigh-in: ended at least 0.05 kg
+    /// closer to it (an overshoot that ends farther away does not count). Otherwise losing:
+    /// down by 0.05 kg or more, gaining: up by 0.05 kg or more, maintaining: never.
     static func movedTowardsGoal(first: Double, last: Double, goal: WeightGoal, goalWeightKg: Double?) -> Bool {
-        let change = last - first
-        guard abs(change) >= 0.05 else { return false }
+        let step = 0.05
+        if let target = goalWeightKg, target.isFinite, abs(target - first) >= step {
+            return abs(last - target) <= abs(first - target) - step
+        }
         switch goal {
-        case .lose: return change < 0
-        case .gain: return change > 0
-        case .maintain:
-            guard let target = goalWeightKg else { return false }
-            return abs(last - target) < abs(first - target)
+        case .lose: return last <= first - step
+        case .gain: return last >= first + step
+        case .maintain: return false
         }
     }
 

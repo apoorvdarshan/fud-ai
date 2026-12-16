@@ -102,7 +102,7 @@ struct WrappedUnits {
 enum WrappedFormat {
     static func whole(_ value: Double) -> String { Int(value.rounded()).formatted() }
 
-    static func monthName(_ month: Int, calendar: Calendar = .current) -> String {
+    static func monthName(_ month: Int, calendar: Calendar = WrappedSeason.calendar) -> String {
         let formatter = DateFormatter()
         formatter.locale = .autoupdatingCurrent
         formatter.calendar = calendar
@@ -111,7 +111,7 @@ enum WrappedFormat {
         return formatter.string(from: date).localizedCapitalized
     }
 
-    static func shortMonth(_ month: Int, calendar: Calendar = .current) -> String {
+    static func shortMonth(_ month: Int, calendar: Calendar = WrappedSeason.calendar) -> String {
         let symbols = calendar.veryShortStandaloneMonthSymbols
         return symbols.indices.contains(month - 1) ? symbols[month - 1] : ""
     }
@@ -121,7 +121,7 @@ enum WrappedFormat {
         return symbols.indices.contains(weekday - 1) ? symbols[weekday - 1].localizedCapitalized : ""
     }
 
-    static func hour(_ hour: Int, calendar: Calendar = .current) -> String {
+    static func hour(_ hour: Int, calendar: Calendar = WrappedSeason.calendar) -> String {
         let date = calendar.date(from: DateComponents(year: WrappedSeason.year, month: 1, day: 1, hour: hour)) ?? .now
         return date.formatted(.dateTime.hour())
     }
@@ -538,6 +538,7 @@ struct WrappedCardContent: View {
         VStack(alignment: .leading, spacing: compact ? 10 : 14) {
             WrappedEyebrow(text: String(localized: "What you ate", table: WrappedText.table), symbol: "fork.knife")
                 .wrappedReveal(visible, 0)
+            if report.showsEnergy {
             VStack(alignment: .leading, spacing: 0) {
                 label(String(localized: "Energy logged", table: WrappedText.table))
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
@@ -553,6 +554,8 @@ struct WrappedCardContent: View {
                 .wrappedReveal(visible, 2)
             headline(String(localized: "About \(report.pizzas) pizzas' worth", table: WrappedText.table), size: 26)
                 .wrappedReveal(visible, 3)
+            }
+            if report.showsProtein {
             VStack(alignment: .leading, spacing: 4) {
                 label(String(localized: "Protein", table: WrappedText.table))
                 HStack(alignment: .firstTextBaseline, spacing: 4) {
@@ -568,6 +571,7 @@ struct WrappedCardContent: View {
             .background(.white.opacity(0.14), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(.white.opacity(0.18), lineWidth: 1))
             .wrappedReveal(visible, 4)
+            }
         }
     }
 
@@ -809,20 +813,26 @@ struct WrappedPoster: View {
             }
             .fixedSize(horizontal: false, vertical: true)
             .wrappedReveal(visible, 1)
+            if report.showsEnergy || report.showsProtein {
             HStack(spacing: 8) {
-                tile(
-                    String(localized: "Energy logged", table: WrappedText.table),
-                    WrappedFormat.whole(units.energyValue(kcal: report.totalKcal)) + " " + units.energySymbol,
-                    detail: "≈ " + report.pizzas.formatted() + " 🍕"
-                )
-                tile(
-                    String(localized: "Protein", table: WrappedText.table),
-                    report.totalProteinGrams.formatted() + " g",
-                    detail: String(localized: "Your average day: \(report.averageProteinGrams) g", table: WrappedText.table)
-                )
+                if report.showsEnergy {
+                    tile(
+                        String(localized: "Energy logged", table: WrappedText.table),
+                        WrappedFormat.whole(units.energyValue(kcal: report.totalKcal)) + " " + units.energySymbol,
+                        detail: "≈ " + report.pizzas.formatted() + " 🍕"
+                    )
+                }
+                if report.showsProtein {
+                    tile(
+                        String(localized: "Protein", table: WrappedText.table),
+                        report.totalProteinGrams.formatted() + " g",
+                        detail: String(localized: "Your average day: \(report.averageProteinGrams) g", table: WrappedText.table)
+                    )
+                }
             }
             .fixedSize(horizontal: false, vertical: true)
             .wrappedReveal(visible, 2)
+            }
             if !report.topFoods.isEmpty {
                 topFoods
                     .wrappedReveal(visible, 3)

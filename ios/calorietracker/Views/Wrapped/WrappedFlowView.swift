@@ -82,6 +82,11 @@ struct WrappedFlowView: View {
     @State private var index = 0
     /// start() runs once: a second onAppear (after the app comes back, say) must not rewind.
     @State private var started = false
+    /// Loads the plans once; the Plus and Pro decision waits for it.
+    @State private var offeringsTask: Task<Void, Never>?
+    /// True while a follow-ups-only showing waits for the plans before its first pop-up.
+    @State private var preparingFollowUps = false
+    @Environment(\.layoutDirection) private var layoutDirection
     @State private var forward = true
     @State private var followUp: WrappedSeason.FollowUp?
     @State private var shareImage: WrappedShareImage?
@@ -99,6 +104,9 @@ struct WrappedFlowView: View {
                 }
                 .id(followUp)
                 .transition(reduceMotion ? .opacity : .asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity), removal: .opacity))
+            } else if preparingFollowUps {
+                WrappedBackground(palette: WrappedPalette.forFollowUp(.follow), seed: 7, animated: false)
+                    .overlay { ProgressView().tint(.white) }
             } else {
                 stories
             }
@@ -118,16 +126,27 @@ struct WrappedFlowView: View {
         WrappedPresenter.shared.isOnScreen = true
         guard !started else { return }
         started = true
+        // The Plus and Pro pop-up needs to know whether the plans can be bought. If loading
+        // fails it is left out this time without being marked done.
+        let offerings = Task { await RevenueCatManager.shared.loadOfferings() }
+        offeringsTask = offerings
         if presentation.mode == .followUpsOnly || presentation.startFollowUp != nil {
-            followUp = presentation.startFollowUp ?? nextFollowUp(after: nil)
-            if followUp == nil { onFinish() }
+            if let start = presentation.startFollowUp {
+                followUp = start
+                return
+            }
+            preparingFollowUps = true
+            Task {
+                await offerings.value
+                preparingFollowUps = false
+                followUp = nextFollowUp(after: nil)
+                if followUp == nil { onFinish() }
+            }
             return
         }
         if let startCard = presentation.startCard, let position = cards.firstIndex(of: startCard) {
             index = position
         }
-        // The Plus and Pro pop-up needs to know whether the plans can be bought.
-        Task { await RevenueCatManager.shared.loadOfferings() }
     }
 
     // MARK: Stories
@@ -154,11 +173,11 @@ struct WrappedFlowView: View {
                     .frame(width: proxy.size.width, height: proxy.size.height)
                     .contentShape(Rectangle())
                     .onTapGesture(coordinateSpace: .local) { location in
-                        if location.x < proxy.size.width / 3 {
-                            go(by: -1)
-                        } else if location.x > proxy.size.width * 2 / 3 {
-                            go(by: 1)
-                        }
+                        go(by: WrappedLaunchRules.tapStep(
+                            leadingX: WrappedLaunchRules.leadingX(location.x, width: proxy.size.width,
+                                                                  rightToLeft: layoutDirection == .rightToLeft),
+                            width: proxy.size.width
+                        ))
                     }
                     .gesture(
                         DragGesture(minimumDistance: 24)
@@ -220,6 +239,7 @@ struct WrappedFlowView: View {
         .animation(reduceMotion ? nil : .easeOut(duration: 0.35), value: index)
         .accessibilityElement()
         .accessibilityLabel(Text("Card \(index + 1) of \(cards.count)", tableName: WrappedText.table))
+        .accessibilityIdentifier("wrappedProgress")
     }
 
     @ViewBuilder
@@ -339,13 +359,22 @@ struct WrappedFlowView: View {
     // MARK: Close and follow-ups
 
     private func close() {
-        UserDefaults.standard.set(true, forKey: WrappedSeason.completedKey)
-        WrappedNotification.cancel()
-        guard presentation.mode == .automatic, let first = nextFollowUp(after: nil) else {
+        // Only the first, automatic showing completes Wrapped; a replay from the banner
+        // must not use it up.
+        guard WrappedLaunchRules.closeCompletes(presentation.mode) else {
             onFinish()
             return
         }
-        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.4)) { followUp = first }
+        UserDefaults.standard.set(true, forKey: WrappedSeason.completedKey)
+        WrappedNotification.cancel()
+        Task {
+            await offeringsTask?.value
+            guard let first = nextFollowUp(after: nil) else {
+                onFinish()
+                return
+            }
+            withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.4)) { followUp = first }
+        }
     }
 
     private func advanceFollowUp(after current: WrappedSeason.FollowUp) {

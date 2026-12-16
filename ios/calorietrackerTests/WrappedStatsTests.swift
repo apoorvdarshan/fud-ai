@@ -353,6 +353,76 @@ struct WrappedStatsTests {
         #expect(!WrappedStats.movedTowardsGoal(first: 80, last: 79.97, goal: .lose, goalWeightKg: nil))
     }
 
+    @Test(arguments: [
+        (80.0, 75.0, WeightGoal.maintain, Optional(78.0), false),
+        (70.0, 49.0, WeightGoal.lose, Optional(60.0), false),
+        (80.0, 76.0, WeightGoal.lose, Optional(70.0), true),
+        (80.0, 65.0, WeightGoal.lose, Optional(70.0), true),
+        (80.0, 79.98, WeightGoal.lose, nil, false),
+        (60.0, 63.0, WeightGoal.gain, nil, true),
+        (80.0, 78.0, WeightGoal.lose, Optional(80.0), true),
+        (75.0, 77.0, WeightGoal.maintain, Optional(75.0), false),
+    ])
+    func weightRuleMatchesAndroid(first: Double, last: Double, goal: WeightGoal, target: Double?, towards: Bool) {
+        #expect(WrappedStats.movedTowardsGoal(first: first, last: last, goal: goal, goalWeightKg: target) == towards)
+    }
+
+    @Test func foodCardHidesWhatWasNotLogged() throws {
+        // Calories but no protein: energy only.
+        let noProtein = try Self.report(Self.input([Self.food(1, 1, calories: 800, protein: 0)]))
+        #expect(noProtein.showsEnergy)
+        #expect(!noProtein.showsProtein)
+        #expect(noProtein.cards.contains(.ate))
+        // Protein but no energy: no pizzas, protein only.
+        let noEnergy = try Self.report(Self.input([Self.food(1, 1, calories: 0, protein: 30)]))
+        #expect(noEnergy.pizzas == 0)
+        #expect(!noEnergy.showsEnergy)
+        #expect(noEnergy.showsProtein)
+        // Neither: the card is left out.
+        let neither = try Self.report(Self.input([Self.food(1, 1, calories: 0, protein: 0)]))
+        #expect(!neither.cards.contains(.ate))
+    }
+
+    @Test func onlyTheAutomaticShowingIsCompletedByClose() {
+        #expect(WrappedLaunchRules.closeCompletes(.automatic))
+        #expect(!WrappedLaunchRules.closeCompletes(.reopened))
+        #expect(!WrappedLaunchRules.closeCompletes(.followUpsOnly))
+    }
+
+    @Test func tapsGoBackOnlyInTheLeadingThird() {
+        let width = 300.0
+        #expect(WrappedLaunchRules.tapStep(leadingX: 50, width: width) == -1)
+        #expect(WrappedLaunchRules.tapStep(leadingX: 150, width: width) == 1)
+        #expect(WrappedLaunchRules.tapStep(leadingX: 280, width: width) == 1)
+        // Local x runs from the left; in right-to-left layouts the right third goes back.
+        #expect(WrappedLaunchRules.leadingX(260, width: width, rightToLeft: true) == 40)
+        #expect(WrappedLaunchRules.tapStep(leadingX: WrappedLaunchRules.leadingX(260, width: width, rightToLeft: true), width: width) == -1)
+        #expect(WrappedLaunchRules.tapStep(leadingX: WrappedLaunchRules.leadingX(40, width: width, rightToLeft: true), width: width) == 1)
+        #expect(WrappedLaunchRules.leadingX(40, width: width, rightToLeft: false) == 40)
+    }
+
+    static func otherCalendar(_ identifier: Calendar.Identifier) -> Calendar {
+        var calendar = Calendar(identifier: identifier)
+        calendar.timeZone = Self.calendar.timeZone
+        return calendar
+    }
+
+    @Test(arguments: [Calendar.Identifier.buddhist, .islamicUmmAlQura, .japanese, .persian])
+    func otherCalendarsStillUseGregorian2026(_ identifier: Calendar.Identifier) throws {
+        let other = Self.otherCalendar(identifier)
+        #expect(WrappedSeason.isInSeason(Self.now, calendar: other))
+        #expect(!WrappedSeason.isInSeason(Self.date(2026, 11, 30), calendar: other))
+        #expect(WrappedSeason.season(calendar: other) == WrappedSeason.season(calendar: Self.calendar))
+        #expect(WrappedSeason.countedYear(now: Self.now, calendar: other) == WrappedSeason.countedYear(now: Self.now, calendar: Self.calendar))
+        let foods = [Self.food(1, 5), Self.food(3, 3), Self.food(3, 4), Self.food(10, 9)]
+        #expect(WrappedStats.loggedDays(foods: foods.map(\.timestamp), now: Self.now, calendar: other) == 4)
+        let report = try #require(WrappedStats.report(from: Self.input(foods), now: Self.now, calendar: other))
+        #expect(report.busiestMonth == 3)
+        #expect(report.monthEntries[2] == 2)
+        #expect(report.streak?.days == 2)
+        #expect(WrappedSeason.showsBanner(now: Self.now, calendar: other, onboarded: true, loggedDays: 30))
+    }
+
     @Test func weightIsShownInTheChosenUnit() {
         let kg = WrappedUnits(energy: .kcal, water: .milliliters, weight: .kg)
         #expect(kg.formattedWeight(kg: 4.2) == 4.2.formatted(.number.precision(.fractionLength(1))) + " kg")

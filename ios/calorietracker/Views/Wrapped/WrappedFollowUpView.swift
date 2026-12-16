@@ -84,7 +84,7 @@ struct WrappedFollowUpView: View {
                 .font(.system(size: 34, weight: .bold))
                 .frame(width: 76, height: 76)
                 .background(.white.opacity(0.18), in: Circle())
-                .symbolEffect(.bounce, value: shown)
+                .modifier(WrappedBounce(active: animated, trigger: shown))
             Text(verbatim: title)
                 .font(.system(size: 30, weight: .black, design: .rounded))
                 .multilineTextAlignment(.center)
@@ -283,5 +283,18 @@ struct WrappedFollowUpView: View {
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("wrappedFollowUpNotNow")
+    }
+}
+/// The heading symbol bounces once on arrival, but never under Reduce Motion.
+private struct WrappedBounce: ViewModifier {
+    var active: Bool
+    var trigger: Bool
+
+    func body(content: Content) -> some View {
+        if active {
+            content.symbolEffect(.bounce, value: trigger)
+        } else {
+            content
+        }
     }
 }

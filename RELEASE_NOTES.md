@@ -1150,7 +1150,7 @@ Initial Android release: photo, text and voice food logging, a nutrition coach, 
 
 Security: removed the unused legacy authentication manager and moved Gemini API
 credentials from URL query parameters to request headers. This addresses the
-cleartext storage/transmission issues detected by CodeQL in April 2026.
+cleartext storage/transmission issues detected in April 2026.
 [Fix details](https://github.com/apoorvdarshan/fud-ai/commit/c0d6c750a).
 
 Fud AI 3.0 — your AI nutrition coach, now in 15 languages.

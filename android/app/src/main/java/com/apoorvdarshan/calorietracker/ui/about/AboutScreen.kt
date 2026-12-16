@@ -40,14 +40,12 @@ import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Forum
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.StarRate
 import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material.icons.filled.SystemUpdate
 import androidx.compose.material.icons.filled.ThumbUp
-import androidx.compose.material.icons.filled.Verified
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -211,22 +209,6 @@ fun AboutSettingsRows(category: AboutSettingsCategory, billing: BillingManager? 
                 Hairline()
                 AboutRow(Icons.Filled.Code, stringResource(R.string.about_open_source)) {
                     open("https://github.com/apoorvdarshan/fud-ai")
-                }
-                Hairline()
-                AboutRow(
-                    Icons.Filled.Verified,
-                    stringResource(R.string.about_openssf_best_practices),
-                    subtitle = stringResource(R.string.about_openssf_best_practices_desc)
-                ) {
-                    open("https://www.bestpractices.dev/projects/14553")
-                }
-                Hairline()
-                AboutRow(
-                    Icons.Filled.Security,
-                    stringResource(R.string.about_openssf_scorecard),
-                    subtitle = stringResource(R.string.about_openssf_scorecard_desc)
-                ) {
-                    open("https://scorecard.dev/viewer/?uri=github.com/apoorvdarshan/fud-ai")
                 }
             }
 

@@ -1389,7 +1389,7 @@ struct GeminiService {
 
     private static func callGemini(baseURL: String, model: String, apiKey: String?, prompt: String, imageDataList: [Data], jsonResponse: Bool) async throws -> String {
         // Send the API key in the X-goog-api-key header, not the URL query string,
-        // so it doesn't end up in server logs / proxies (CodeQL: cleartext transmission).
+        // so it doesn't end up in server logs / proxies.
         guard let apiKey else { throw AnalysisError.noAPIKey }
         guard let url = URL(string: "\(baseURL)/models/\(model):generateContent") else {
             throw AnalysisError.requestFailed(.invalidURL)

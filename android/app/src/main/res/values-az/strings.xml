@@ -976,10 +976,6 @@
     <string name="about_rate">Tətbiqi qiymətləndir</string>
     <string name="about_share">Tətbiqi Paylaş</string>
     <string name="about_open_source">Açıq Mənbə (MIT)</string>
-    <string name="about_openssf_best_practices">OpenSSF Best Practices</string>
-    <string name="about_openssf_best_practices_desc">Passing · layihə 14553</string>
-    <string name="about_openssf_scorecard">OpenSSF Scorecard</string>
-    <string name="about_openssf_scorecard_desc">Təhlükəsizlik sağlamlığı balı</string>
     <string name="about_udyam">Udyam-da qeydiyyatlı</string>
     <string name="about_udyam_desc">UDYAM-DL-06-0225072 · Mikro müəssisə</string>
     <string name="about_ace">ACE sertifikatlı</string>

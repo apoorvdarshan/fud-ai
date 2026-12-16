@@ -201,7 +201,7 @@ nonisolated final class LiveSession: @unchecked Sendable {
     }
 
     // Locks by hand rather than with `withLock`: the closure version crashed the
-    // Swift 6.3 compiler (Xcode 26), which the CodeQL Swift analysis builds with.
+    // Swift 6.3 compiler (Xcode 26).
     private func enqueue(_ message: String, audioBytes: Int) {
         lock.lock()
         if isClosed {

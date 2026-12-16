@@ -1081,10 +1081,6 @@
     <string name="about_rate">Оцінити застосунок</string>
     <string name="about_share">Поділитися застосунком</string>
     <string name="about_open_source">Відкритий вихідний код (MIT)</string>
-    <string name="about_openssf_best_practices">OpenSSF Best Practices</string>
-    <string name="about_openssf_best_practices_desc">Passing · проєкт 14553</string>
-    <string name="about_openssf_scorecard">OpenSSF Scorecard</string>
-    <string name="about_openssf_scorecard_desc">Оцінка безпеки</string>
     <string name="about_udyam">Зареєстровано в Udyam</string>
     <string name="about_udyam_desc">UDYAM-DL-06-0225072 · Мікропідприємство</string>
     <string name="about_ace">Сертифікат ACE</string>

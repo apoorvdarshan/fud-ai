@@ -970,10 +970,6 @@
     <string name="about_rate">앱 평가하기</string>
     <string name="about_share">앱 공유하기</string>
     <string name="about_open_source">오픈 소스 (MIT)</string>
-    <string name="about_openssf_best_practices">OpenSSF Best Practices</string>
-    <string name="about_openssf_best_practices_desc">Passing · 프로젝트 14553</string>
-    <string name="about_openssf_scorecard">OpenSSF Scorecard</string>
-    <string name="about_openssf_scorecard_desc">보안 건전성 점수</string>
     <string name="about_udyam">Udyam 등록</string>
     <string name="about_udyam_desc">UDYAM-DL-06-0225072 · 소기업</string>
     <string name="about_ace">ACE 인증</string>

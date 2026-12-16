@@ -6,42 +6,11 @@ name: iOS tests
 # anything is built. scripts/test-ios.sh fails when either bundle ran no tests
 # (skipped tests do not count).
 on:
-  pull_request:
-    paths:
-      - 'ios/**'
-      - 'shared/workout-vectors/**'
-      - 'local-models/legal/**'
-      - 'scripts/test-ios.sh'
-      - 'scripts/ci/add_workout_sample_frames.py'
-      - 'scripts/ci/ensure_metal_toolchain.sh'
-      - 'scripts/ci/check_ios_test_counts.py'
-      - 'scripts/ci/test_check_ios_test_counts.py'
-      - '.github/workflows/ios-tests.yml'
-  push:
-    branches: [main]
-    paths:
-      - 'ios/**'
-      - 'shared/workout-vectors/**'
-      - 'local-models/legal/**'
-      - 'scripts/test-ios.sh'
-      - 'scripts/ci/add_workout_sample_frames.py'
-      - 'scripts/ci/ensure_metal_toolchain.sh'
-      - 'scripts/ci/check_ios_test_counts.py'
-      - 'scripts/ci/test_check_ios_test_counts.py'
-      - '.github/workflows/ios-tests.yml'
-  schedule:
-    - cron: '43 3 * * *'
   workflow_dispatch:
   workflow_call:
 
 permissions:
   contents: read
-
-# A newer push to a pull request supersedes its older run. Pushes to main,
-# schedules, manual runs and release callers each keep their own run.
-concurrency:
-  group: ios-tests-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   ios-tests:

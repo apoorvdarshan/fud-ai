@@ -970,10 +970,6 @@
     <string name="about_rate">アプリを評価</string>
     <string name="about_share">アプリを共有</string>
     <string name="about_open_source">オープンソース (MIT)</string>
-    <string name="about_openssf_best_practices">OpenSSF Best Practices</string>
-    <string name="about_openssf_best_practices_desc">Passing · プロジェクト 14553</string>
-    <string name="about_openssf_scorecard">OpenSSF Scorecard</string>
-    <string name="about_openssf_scorecard_desc">セキュリティ健全性スコア</string>
     <string name="about_udyam">Udyam登録済み</string>
     <string name="about_udyam_desc">UDYAM-DL-06-0225072 · 零細企業</string>
     <string name="about_ace">ACE認定</string>

@@ -12,13 +12,14 @@ the version in a `# vX.Y.Z` comment (v0.3.0 today):
 | | **Run workflow** | validation only: archive, cloud-signed export and App Store Connect validation of the IPA, plus a read-only store plan. Never uploads |
 | [`android-release.yml`](../.github/workflows/android-release.yml) | `android-vX.Y` tag | release run; the tag must equal `versionName` |
 | | **Run workflow** | validation only: the signed AAB and APK, verified, plus a read-only store plan. Never uploads, signs with Sigstore or releases |
-| [`store-checks.yml`](../.github/workflows/store-checks.yml) | pull requests and `main` pushes that touch store files, **Run workflow** | checks the store data, [`store-release.toml`](store-release.toml) and the callers against the pinned version. Never uploads |
+| [`store-checks.yml`](../.github/workflows/store-checks.yml) | **Run workflow** | checks the store data, [`store-release.toml`](store-release.toml) and the callers against the pinned version. Never uploads |
 
 **Nothing reaches a store unless its switch is on**, and merging never releases:
 only a tag push does. The callers are rendered by store-release
 (`run.py callers render`); Store checks fails when one is edited by hand or pins
-anything but a store-release release. Dependabot moves all three pins to a new
-store-release release in one PR of its own.
+anything but a store-release release. Update all three pins together. The pinned generator
+requires push and pull request triggers for Store checks, so the configured
+path filters exclude every file. Use **Run workflow** to start it manually.
 
 How the pipeline behaves is documented in store-release (v0.3.0):
 [switches](https://github.com/apoorvdarshan/store-release/blob/v0.3.0/docs/switches.md),
@@ -140,8 +141,7 @@ reset, change the pin in the same change as the new keystore secret.
    the project. Read each `store-plan` job's summary: it lists every write the tag
    run would make with the current switches, and anything that would stop it.
 5. Check that the commit you tag passed **Quality checks** and, for iOS, **iOS
-   tests** (it runs on `main` only when iOS files change, and daily; start it with
-   **Run workflow** when its last run is older or red). The tag run repeats them and
+   tests** (start both with **Run workflow**). The tag run repeats them and
    builds nothing if one fails.
 6. Push `ios-vX.Y` / `android-vX.Y`, one tag at a time.
 7. If a later step fails, fix the cause and use **Re-run failed jobs**

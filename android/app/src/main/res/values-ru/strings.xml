@@ -880,10 +880,6 @@
     <string name="about_rate">Оценить приложение</string>
     <string name="about_share">Поделиться приложением</string>
     <string name="about_open_source">Открытый код (MIT)</string>
-    <string name="about_openssf_best_practices">OpenSSF Best Practices</string>
-    <string name="about_openssf_best_practices_desc">Passing · проект 14553</string>
-    <string name="about_openssf_scorecard">OpenSSF Scorecard</string>
-    <string name="about_openssf_scorecard_desc">Оценка безопасности</string>
     <string name="about_udyam">Зарегистрировано в Udyam</string>
     <string name="about_udyam_desc">UDYAM-DL-06-0225072 · Микропредприятие</string>
     <string name="about_ace">Сертификат ACE</string>

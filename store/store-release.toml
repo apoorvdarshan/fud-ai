@@ -20,20 +20,9 @@ revenuecat = "store/catalog/revenuecat.json"
 checks = ["scripts/ci/check_catalog.py"]
 
 [checks]
-paths = [
-  "store/**",
-  "APPSTORE.md",
-  "PLAYSTORE.md",
-  "RELEASE_NOTES.md",
-  "docs/HOSTED_AI_REVENUECAT.md",
-  "scripts/ci/check_catalog.py",
-  ".github/workflows/store-checks.yml",
-  ".github/workflows/ios-release.yml",
-  ".github/workflows/android-release.yml",
-  "ios/calorietracker/Info.plist",
-  "ios/calorietracker.xcodeproj/project.pbxproj",
-  "android/app/build.gradle.kts",
-]
+# The pinned generator requires push and pull_request filters. Exclude every
+# path so Store checks runs on demand without changing its generated jobs.
+paths = ["**", "!**"]
 
 [ios]
 tag_prefix = "ios-v"

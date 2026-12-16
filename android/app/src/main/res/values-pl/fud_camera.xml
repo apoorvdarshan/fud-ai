@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The food camera's Photo / Barcode modes and the Auto-detect barcodes setting. -->
+<resources>
+    <string name="fud_camera_mode_photo">Zdjęcie</string>
+    <string name="fud_camera_mode_barcode">Kod kreskowy</string>
+    <string name="settings_auto_detect_barcodes">Automatycznie wykrywaj kody kreskowe</string>
+    <string name="fud_camera_barcode_hint">Skieruj aparat na kod kreskowy</string>
+    <string name="fud_camera_tip_title">Nowość w aparacie</string>
+    <string name="fud_camera_tip_switch">Przełącz na Kod kreskowy, aby zeskanować produkt.</string>
+    <string name="fud_camera_tip_auto_detect">Włącz Automatycznie wykrywaj kody kreskowe w Ustawieniach, aby skanować bez przełączania.</string>
+    <string name="fud_camera_tip_dismiss">Rozumiem</string>
+</resources>

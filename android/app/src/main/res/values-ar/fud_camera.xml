@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The food camera's Photo / Barcode modes and the Auto-detect barcodes setting. -->
+<resources>
+    <string name="fud_camera_mode_photo">صورة</string>
+    <string name="fud_camera_mode_barcode">باركود</string>
+    <string name="settings_auto_detect_barcodes">اكتشاف الباركود تلقائيًا</string>
+    <string name="fud_camera_barcode_hint">وجّه الكاميرا نحو باركود</string>
+    <string name="fud_camera_tip_title">جديد في الكاميرا</string>
+    <string name="fud_camera_tip_switch">انتقل إلى الباركود لمسح منتج.</string>
+    <string name="fud_camera_tip_auto_detect">فعّل اكتشاف الباركود تلقائيًا في الإعدادات للمسح دون التبديل.</string>
+    <string name="fud_camera_tip_dismiss">حسنًا</string>
+</resources>

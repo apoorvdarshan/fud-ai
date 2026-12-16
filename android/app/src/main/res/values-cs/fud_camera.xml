@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The food camera's Photo / Barcode modes and the Auto-detect barcodes setting. -->
+<resources>
+    <string name="fud_camera_mode_photo">Fotka</string>
+    <string name="fud_camera_mode_barcode">Čárový kód</string>
+    <string name="settings_auto_detect_barcodes">Automaticky rozpoznávat čárové kódy</string>
+    <string name="fud_camera_barcode_hint">Namiřte fotoaparát na čárový kód</string>
+    <string name="fud_camera_tip_title">Novinka ve fotoaparátu</string>
+    <string name="fud_camera_tip_switch">Přepněte na Čárový kód a naskenujte produkt.</string>
+    <string name="fud_camera_tip_auto_detect">Zapněte v Nastavení Automaticky rozpoznávat čárové kódy a skenujte bez přepínání.</string>
+    <string name="fud_camera_tip_dismiss">Rozumím</string>
+</resources>

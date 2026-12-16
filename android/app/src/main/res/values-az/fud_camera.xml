@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The food camera's Photo / Barcode modes and the Auto-detect barcodes setting. -->
+<resources>
+    <string name="fud_camera_mode_photo">Foto</string>
+    <string name="fud_camera_mode_barcode">Barkod</string>
+    <string name="settings_auto_detect_barcodes">Barkodları avtomatik tanı</string>
+    <string name="fud_camera_barcode_hint">Kameranı barkoda tutun</string>
+    <string name="fud_camera_tip_title">Kamerada yenilik</string>
+    <string name="fud_camera_tip_switch">Məhsulu skan etmək üçün Barkod rejiminə keçin.</string>
+    <string name="fud_camera_tip_auto_detect">Keçid etmədən skan etmək üçün Ayarlarda Barkodları avtomatik tanı funksiyasını aktiv edin.</string>
+    <string name="fud_camera_tip_dismiss">Aydındır</string>
+</resources>

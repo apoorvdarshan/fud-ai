@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The food camera's Photo / Barcode modes and the Auto-detect barcodes setting. -->
+<resources>
+    <string name="fud_camera_mode_photo">Фото</string>
+    <string name="fud_camera_mode_barcode">Штрихкод</string>
+    <string name="settings_auto_detect_barcodes">Автовизначення штрихкодів</string>
+    <string name="fud_camera_barcode_hint">Наведіть камеру на штрихкод</string>
+    <string name="fud_camera_tip_title">Нове в камері</string>
+    <string name="fud_camera_tip_switch">Перейдіть на «Штрихкод», щоб відсканувати продукт.</string>
+    <string name="fud_camera_tip_auto_detect">Увімкніть «Автовизначення штрихкодів» у налаштуваннях, щоб сканувати без перемикання.</string>
+    <string name="fud_camera_tip_dismiss">Зрозуміло</string>
+</resources>

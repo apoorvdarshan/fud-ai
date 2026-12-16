@@ -3,6 +3,7 @@ import AVFoundation
 import CoreImage
 import SwiftUI
 import UIKit
+import Vision
 
 /// The food camera, running ARKit in the background so a photo can carry the
 /// real-world scale of the table under the food (#601). It looks and works like
@@ -51,8 +52,19 @@ final class ARPortionCameraController: FoodCameraController, ARSessionDelegate {
     private let sceneView = ARSCNView()
     private let ciContext = CIContext()
     private var sessionFailed = false
-    /// False once the camera has handed off to the standard camera for a close-up.
-    private var isARActive = true
+    /// ARKit is the camera in use. False in Barcode mode, with AR off, and after a
+    /// close-up hand-off to the standard camera.
+    private var isARActive = false
+    /// The standard camera took over for a close-up; AR comes back when the person
+    /// switches it on again or returns to Photo mode.
+    private var closeUpHandedOff = false
+    /// Grows with every switch between ARKit and the standard camera, so a late one is dropped.
+    private var switchCount = 0
+    /// The caller can turn AR off for this camera (it failed earlier this launch).
+    var arAllowed = true
+    private let barcodeQueue = DispatchQueue(label: "com.apoorvdarshan.calorietracker.arbarcode")
+    private var barcodeReadInFlight = false
+    private var lastBarcodeRead: TimeInterval = 0
     /// The capture device ARKit runs, configured for focus.
     private var arDevice: AVCaptureDevice?
     private var didConfigureARFocus = false
@@ -66,7 +78,25 @@ final class ARPortionCameraController: FoodCameraController, ARSessionDelegate {
     private var handOffUnavailable = false
 
     /// How often the close-up check samples the lens and the scene.
-    private static let closeUpCheckInterval: TimeInterval = 0.15
+    private static let closeUpCheckInterval: TimeInterval = 0.1
+    /// How often Auto-detect looks for a barcode in the AR frames.
+    private static let barcodeReadInterval: TimeInterval = 0.2
+
+    override var arSupported: Bool {
+        guard arAllowed, !sessionFailed else { return false }
+        #if DEBUG
+        if FudCameraDemo.isActive { return true }
+        #endif
+        return ARPortionCameraView.isSupported
+    }
+
+    /// AR portion mode is on for this shot and ARKit can run it.
+    private var wantsAR: Bool {
+        #if DEBUG
+        if FudCameraDemo.isActive { return false }
+        #endif
+        return layout.usesAR && ARPortionCameraView.isSupported
+    }
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -92,6 +122,12 @@ final class ARPortionCameraController: FoodCameraController, ARSessionDelegate {
     // MARK: - Camera lifecycle
 
     override func startCamera() {
+        if !isARActive, !closeUpHandedOff, handOffSnapshot == nil, wantsAR {
+            isARActive = true
+        } else if isARActive, !wantsAR {
+            isARActive = false
+        }
+        sceneView.isHidden = !isARActive
         guard isARActive else {
             super.startCamera()
             return
@@ -120,7 +156,7 @@ final class ARPortionCameraController: FoodCameraController, ARSessionDelegate {
         guard let snapshot = handOffSnapshot else { return }
         handOffSnapshot = nil
         // Gives the standard camera a moment to show its first frames.
-        UIView.animate(withDuration: 0.25, delay: 0.15, options: []) {
+        UIView.animate(withDuration: 0.2, delay: 0.05, options: []) {
             snapshot.alpha = 0
         } completion: { _ in
             snapshot.removeFromSuperview()
@@ -135,8 +171,13 @@ final class ARPortionCameraController: FoodCameraController, ARSessionDelegate {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { [weak self] in
                 self?.startStandardCamera()
             }
-        } else {
+        } else if wantsAR {
             returnToARCamera()
+        } else {
+            // AR is off or Barcode is picked, so there's no ARKit to go back to.
+            handOffSnapshot?.removeFromSuperview()
+            handOffSnapshot = nil
+            return super.handleCameraFailure()
         }
         return true
     }
@@ -145,9 +186,43 @@ final class ARPortionCameraController: FoodCameraController, ARSessionDelegate {
         handOffSnapshot?.removeFromSuperview()
         handOffSnapshot = nil
         handOffUnavailable = true
+        closeUpHandedOff = false
+        switchCount += 1
+        guard wantsAR else { return }
         isARActive = true
         sceneView.isHidden = false
         startCamera()
+    }
+
+    // MARK: - AR switch and Photo / Barcode
+
+    override func layoutDidChange(from old: FudCameraLayout, to new: FudCameraLayout) {
+        super.layoutDidChange(from: old, to: new)
+        guard old.usesAR != new.usesAR, !hasLeft else { return }
+        if wantsAR {
+            switchToAR()
+        } else if isARActive {
+            leaveAR(forCloseUp: false)
+        }
+    }
+
+    /// Back to ARKit from the standard camera: AR switched on, or Barcode back to Photo.
+    private func switchToAR() {
+        guard !isARActive, !isCapturing else { return }
+        closeUpHandedOff = false
+        handOffUnavailable = false
+        handOffSnapshot?.removeFromSuperview()
+        handOffSnapshot = nil
+        switchCount += 1
+        let count = switchCount
+        super.stopCamera()
+        isARActive = true
+        sceneView.isHidden = false
+        // Lets AVFoundation release the camera first.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { [weak self] in
+            guard let self, count == self.switchCount, self.isARActive, !self.hasLeft else { return }
+            self.startCamera()
+        }
     }
 
     // MARK: - ARSessionDelegate
@@ -158,12 +233,44 @@ final class ARPortionCameraController: FoodCameraController, ARSessionDelegate {
             configureARFocus()
         }
         checkForCloseUp(in: frame)
+        if layout.watchesForBarcodes {
+            readBarcode(in: frame)
+        }
     }
 
+    /// ARKit couldn't run: the standard camera takes over and the AR switch goes away.
     func session(_ session: ARSession, didFailWithError error: Error) {
         guard isARActive, !sessionFailed, !hasLeft else { return }
         sessionFailed = true
         onSessionFailed?()
+        sceneView.session.pause()
+        isARActive = false
+        switchCount += 1
+        refreshLayout()
+        sceneView.isHidden = true
+        arDevice = nil
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { [weak self] in
+            guard let self, !self.hasLeft, !self.isARActive else { return }
+            self.startStandardCamera()
+        }
+    }
+
+    /// Auto-detect while ARKit has the camera: Vision reads the AR frames a few times a second.
+    private func readBarcode(in frame: ARFrame) {
+        guard !barcodeReadInFlight, !isCapturing, frame.timestamp - lastBarcodeRead >= Self.barcodeReadInterval else { return }
+        lastBarcodeRead = frame.timestamp
+        barcodeReadInFlight = true
+        let buffer = ARFrameBuffer(pixelBuffer: frame.capturedImage)
+        barcodeQueue.async { [weak self] in
+            let code = ARFrameBarcodeReader.read(buffer)
+            DispatchQueue.main.async {
+                guard let self else { return }
+                self.barcodeReadInFlight = false
+                if let code, self.isARActive {
+                    self.barcodeSeen(code)
+                }
+            }
+        }
     }
 
     // MARK: - Focus
@@ -173,6 +280,8 @@ final class ARPortionCameraController: FoodCameraController, ARSessionDelegate {
         guard let device = ARWorldTrackingConfiguration.configurableCaptureDeviceForPrimaryCamera else { return }
         arDevice = device
         CameraDeviceConfigurator.configureContinuousFocus(device)
+        // Sets up the standard camera now, so a close-up or a switch to it starts sooner.
+        prepareStandardCamera()
         trackFocus(of: device)
         if !handOffUnavailable, let alternative = BackCameraSelection.preferredBackVideoCaptureDevice() {
             closeUpDetector = CloseUpFocusDetector(
@@ -241,8 +350,18 @@ final class ARPortionCameraController: FoodCameraController, ARSessionDelegate {
     /// Switches to the standard camera, which can move to the macro lens, for the
     /// rest of this shot.
     private func handOffToCloseUpCamera() {
-        guard isARActive, !hasLeft, !isCapturing, !sessionFailed else { return }
+        guard !sessionFailed else { return }
+        leaveAR(forCloseUp: true)
+    }
+
+    /// Hands over to the standard camera behind the last AR frame: for a close-up, or
+    /// because AR was switched off or Barcode picked.
+    private func leaveAR(forCloseUp: Bool) {
+        guard isARActive, !hasLeft, !isCapturing else { return }
         isARActive = false
+        closeUpHandedOff = forCloseUp
+        switchCount += 1
+        let count = switchCount
         closeUpDetector = nil
         endFocusTracking()
         let snapshot = UIImageView(image: sceneView.snapshot())
@@ -258,7 +377,8 @@ final class ARPortionCameraController: FoodCameraController, ARSessionDelegate {
         arDevice = nil
         // Lets ARKit release the camera first.
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { [weak self] in
-            self?.startStandardCamera()
+            guard let self, count == self.switchCount else { return }
+            self.startStandardCamera()
         }
     }
 
@@ -268,8 +388,9 @@ final class ARPortionCameraController: FoodCameraController, ARSessionDelegate {
         super.startCamera()
     }
 
-    /// The AR camera never used the flash; the close-up camera that replaces it keeps it off too.
-    override var photoFlashMode: AVCaptureDevice.FlashMode { .off }
+    /// The AR camera never used the flash; the close-up camera that replaces it keeps it
+    /// off too. With AR off it is the plain camera, flash on automatic.
+    override var photoFlashMode: AVCaptureDevice.FlashMode { closeUpHandedOff ? .off : super.photoFlashMode }
 
     // MARK: - Measuring
 
@@ -368,5 +489,33 @@ final class ARPortionCameraController: FoodCameraController, ARSessionDelegate {
         let ciImage = CIImage(cvPixelBuffer: pixelBuffer).oriented(rotation)
         guard let cgImage = ciContext.createCGImage(ciImage, from: ciImage.extent) else { return nil }
         return UIImage(cgImage: cgImage, scale: 1, orientation: .up)
+    }
+}
+
+/// A camera frame's pixels, handed to the barcode reader once and then dropped.
+nonisolated struct ARFrameBuffer: @unchecked Sendable {
+    let pixelBuffer: CVPixelBuffer
+}
+
+/// Reads a barcode from an AR frame with Vision, for Auto-detect while ARKit runs.
+nonisolated enum ARFrameBarcodeReader {
+    static let symbologies: [VNBarcodeSymbology] = [.ean13, .ean8, .upce, .code128, .code39, .code93, .itf14, .i2of5]
+    /// Below this Vision is guessing.
+    static let minimumConfidence: VNConfidence = 0.8
+
+    static func read(_ buffer: ARFrameBuffer) -> String? {
+        let request = VNDetectBarcodesRequest()
+        request.symbologies = symbologies
+        // The sensor buffer is landscape; barcodes read either way, but this matches portrait.
+        let handler = VNImageRequestHandler(cvPixelBuffer: buffer.pixelBuffer, orientation: .right)
+        do {
+            try handler.perform([request])
+        } catch {
+            return nil
+        }
+        return request.results?
+            .filter { $0.confidence >= minimumConfidence }
+            .compactMap(\.payloadStringValue)
+            .first { !$0.isEmpty }
     }
 }

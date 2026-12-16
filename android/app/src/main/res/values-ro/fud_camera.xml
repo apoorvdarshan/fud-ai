@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The food camera's Photo / Barcode modes and the Auto-detect barcodes setting. -->
+<resources>
+    <string name="fud_camera_mode_photo">Fotografie</string>
+    <string name="fud_camera_mode_barcode">Cod de bare</string>
+    <string name="settings_auto_detect_barcodes">Detectează automat codurile de bare</string>
+    <string name="fud_camera_barcode_hint">Îndreaptă camera spre un cod de bare</string>
+    <string name="fud_camera_tip_title">Nou în cameră</string>
+    <string name="fud_camera_tip_switch">Treci la Cod de bare pentru a scana un produs.</string>
+    <string name="fud_camera_tip_auto_detect">Activează Detectează automat codurile de bare în Setări pentru a scana fără să comuți.</string>
+    <string name="fud_camera_tip_dismiss">Am înțeles</string>
+</resources>

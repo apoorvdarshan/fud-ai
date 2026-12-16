@@ -151,10 +151,10 @@ struct CameraFocusTests {
         let handOffs = [
             // A lens parked at its near end while the camera starts doesn't count.
             detector.update(now: 0, lensPosition: 0, subjectDistanceMM: nil),
-            detector.update(now: 0.3, lensPosition: 0, subjectDistanceMM: nil),
-            detector.update(now: 0.6, lensPosition: 0.01, subjectDistanceMM: nil),
-            detector.update(now: 0.9, lensPosition: 0.02, subjectDistanceMM: nil),
-            detector.update(now: 1.2, lensPosition: 0, subjectDistanceMM: nil),
+            detector.update(now: 0.25, lensPosition: 0, subjectDistanceMM: nil),
+            detector.update(now: 0.5, lensPosition: 0.01, subjectDistanceMM: nil),
+            detector.update(now: 0.75, lensPosition: 0.02, subjectDistanceMM: nil),
+            detector.update(now: 1.0, lensPosition: 0, subjectDistanceMM: nil),
         ]
         #expect(handOffs == [false, false, false, false, true])
     }
@@ -165,9 +165,9 @@ struct CameraFocusTests {
             detector.update(now: 0, lensPosition: 0.5, subjectDistanceMM: nil),
             detector.update(now: 1.0, lensPosition: 0.02, subjectDistanceMM: nil),
             // Autofocus found the subject again.
-            detector.update(now: 1.3, lensPosition: 0.3, subjectDistanceMM: nil),
-            detector.update(now: 1.4, lensPosition: 0.02, subjectDistanceMM: nil),
-            detector.update(now: 1.8, lensPosition: 0.02, subjectDistanceMM: nil),
+            detector.update(now: 1.25, lensPosition: 0.3, subjectDistanceMM: nil),
+            detector.update(now: 1.5, lensPosition: 0.02, subjectDistanceMM: nil),
+            detector.update(now: 1.75, lensPosition: 0.02, subjectDistanceMM: nil),
             detector.update(now: 2.0, lensPosition: 0.02, subjectDistanceMM: nil),
         ]
         #expect(handOffs == [false, false, false, false, false, true])
@@ -181,6 +181,17 @@ struct CameraFocusTests {
             detector.update(now: 1.5, lensPosition: 0.4, subjectDistanceMM: 110),
         ]
         #expect(handOffs == [false, false, true])
+    }
+
+    @Test func aCloseUpFromTheStartHandsOffWithinThreeQuartersOfASecond() throws {
+        var detector = try #require(CloseUpFocusDetector(arMinimumFocusDistanceMM: 150, alternativeMinimumFocusDistanceMM: 20))
+        // Samples at the AR camera's 0.1 s check interval.
+        let firstHandOff = (0...20).map { Double($0) * 0.1 }.first { now in
+            detector.update(now: now, lensPosition: 0, subjectDistanceMM: 90)
+        }
+        let at = try #require(firstHandOff)
+        #expect(at <= 0.75)
+        #expect(at >= CloseUpFocusDetector.warmUpDuration)
     }
 
     @Test func normalPhotoDistancesNeverHandOff() throws {

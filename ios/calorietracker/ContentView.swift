@@ -1622,6 +1622,11 @@ private var dailyStepsTaskKey: String {
             }
             .onAppear {
                 handleAssistantRequests()
+                #if DEBUG
+                if FudCameraDemo.takeLaunchOpen() {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { showCamera = true }
+                }
+                #endif
             }
     }
 
@@ -1976,20 +1981,24 @@ private var dailyStepsTaskKey: String {
                         labelScanBarcode.clear()
                     }
                 }
-                Group {
-                    // Same camera either way; the AR one also measures the table
-                    // in the background when it can, for the analysis prompt.
-                    if ARPortionCameraView.isSupported && !foodCameraARFailed {
-                        ARPortionCameraView(
-                            image: $capturedImage,
-                            title: title,
-                            onCancel: onCancel,
-                            onSessionFailed: { foodCameraARFailed = true }
-                        )
-                    } else {
-                        CameraView(image: $capturedImage, title: title, onCancel: onCancel)
-                    }
-                }
+                // The Fud AI camera: AR portion mode measures the table in the
+                // background when it is on and ARKit runs, for the analysis prompt.
+                // Barcode is offered only for a new meal, not a second photo or a label scan.
+                let offersBarcode = captureImages.isEmpty && labelScanBarcode.barcode == nil
+                FudCameraView(
+                    image: $capturedImage,
+                    title: title,
+                    onCancel: onCancel,
+                    offersAR: !foodCameraARFailed,
+                    offersTip: true,
+                    onBarcode: offersBarcode ? { barcode in
+                        showCamera = false
+                        afterLoggingPresentationDismisses {
+                            startBarcodeLookup(barcode)
+                        }
+                    } : nil,
+                    onARFailed: { foodCameraARFailed = true }
+                )
                 .ignoresSafeArea()
             }
             .fullScreenCover(isPresented: $showBarcodeScanner) {
@@ -5571,6 +5580,7 @@ struct ProfileView: View {
                     }
                     .tint(AppColors.calorie)
                     .accessibilityIdentifier("settings.haptics")
+                    FudCameraSettingsRows()
                     Picker(selection: $appearanceMode) {
                         Text("System").tag("system")
                         Text("Light").tag("light")

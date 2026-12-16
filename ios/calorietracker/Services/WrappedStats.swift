@@ -75,6 +75,13 @@ enum WrappedSeason {
 
     /// The follow-ups still to show after Close. Plus and Pro is left out for someone who
     /// already has a plan or while the plans can't be bought.
+    /// Whether Plus & Pro can still be offered when deciding at launch. Offerings load
+    /// after launch, so unknown offerings count as maybe: the follow-ups open, wait for
+    /// the store (up to 4 s), and skip Plus & Pro without consuming it if it can't be checked.
+    static func plansMayBeOffered(eligible: Bool, hasEntitlement: Bool, offeringsKnown: Bool) -> Bool {
+        eligible || (!hasEntitlement && !offeringsKnown)
+    }
+
     static func pendingFollowUps(done: Set<FollowUp>, plansOffered: Bool) -> [FollowUp] {
         FollowUp.allCases.filter { followUp in
             guard !done.contains(followUp) else { return false }

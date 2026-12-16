@@ -90,6 +90,7 @@ import androidx.compose.material.icons.outlined.Science
 import androidx.compose.material.icons.outlined.DeleteForever
 import androidx.compose.material.icons.outlined.DeleteSweep
 import androidx.compose.material.icons.outlined.Download
+import androidx.compose.material.icons.outlined.QrCodeScanner
 import androidx.compose.material.icons.outlined.Equalizer
 import androidx.compose.material.icons.outlined.Favorite
 import androidx.compose.material.icons.outlined.GraphicEq
@@ -1115,6 +1116,13 @@ fun SettingsScreen(
                     checked = ui.saveMealPhotosToGallery,
                     icon = Icons.Outlined.Download,
                     onChange = { onSavePhotosToGalleryChanged(it) }
+                )
+                HorizontalDivider()
+                ToggleRow(
+                    label = stringResource(R.string.settings_auto_detect_barcodes),
+                    checked = ui.autoDetectBarcodes,
+                    icon = Icons.Outlined.QrCodeScanner,
+                    onChange = vm::setAutoDetectBarcodes
                 )
                 HorizontalDivider()
                 SettingRow(

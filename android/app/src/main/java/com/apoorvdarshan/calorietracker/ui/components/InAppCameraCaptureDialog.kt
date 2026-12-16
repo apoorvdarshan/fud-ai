@@ -1,5 +1,8 @@
 package com.apoorvdarshan.calorietracker.ui.components
 
+import androidx.annotation.OptIn
+import androidx.camera.core.ExperimentalGetImage
+import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.ImageCapture
 import androidx.camera.core.ImageCaptureException
 import androidx.camera.core.Preview
@@ -7,31 +10,47 @@ import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.FlashAuto
 import androidx.compose.material.icons.filled.FlashOff
 import androidx.compose.material.icons.filled.FlashOn
+import androidx.compose.material.icons.filled.QrCodeScanner
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -45,16 +64,43 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.ContextCompat
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
+import com.google.mlkit.vision.barcode.BarcodeScannerOptions
+import com.google.mlkit.vision.barcode.BarcodeScanning
+import com.google.mlkit.vision.barcode.common.Barcode
+import com.google.mlkit.vision.common.InputImage
 import kotlinx.coroutines.launch
 import java.io.File
+import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicBoolean
 
 /** The quality the earlier low-latency capture mode used; MAXIMIZE_QUALITY alone writes 100. */
 private const val PHOTO_JPEG_QUALITY = 95
 
+/** Barcodes the food camera's auto-detect accepts: the ones printed on packaged food. */
+private val PRODUCT_BARCODE_FORMATS = setOf(
+    Barcode.FORMAT_EAN_13, Barcode.FORMAT_EAN_8, Barcode.FORMAT_UPC_A, Barcode.FORMAT_UPC_E
+)
+
+/**
+ * Turns the camera into the food camera, with Barcode as a mode next to Photo.
+ *
+ * @param autoDetect the "Auto-detect barcodes" setting: Photo mode also watches for a product
+ *   barcode and the switcher is hidden.
+ * @param showTip the one-time tip about Barcode; [onTipDismissed] is called when it is closed.
+ */
+class FudCameraBarcode(
+    val autoDetect: Boolean,
+    val showTip: Boolean,
+    val onTipDismissed: () -> Unit,
+    val onBarcode: (String) -> Unit
+)
+
+@OptIn(ExperimentalGetImage::class)
 @Composable
 fun InAppCameraCaptureDialog(
     onCapture: (ByteArray) -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    barcode: FudCameraBarcode? = null
 ) {
     val context = LocalContext.current
     val cameraOpenError = stringResource(R.string.camera_error_open)
@@ -77,8 +123,30 @@ fun InAppCameraCaptureDialog(
     var flashMode by remember { mutableStateOf(ImageCapture.FLASH_MODE_OFF) }
     var hasFlashUnit by remember { mutableStateOf(false) }
 
-    DisposableEffect(lifecycleOwner) {
+    val barcodeAvailable = barcode != null
+    val autoDetect = barcode?.autoDetect == true
+    var chosenMode by rememberSaveable { mutableStateOf(FudCameraMode.PHOTO) }
+    val mode = FudCameraRules.effectiveMode(chosenMode, barcodeAvailable, autoDetect)
+    val watching = FudCameraRules.watchesForBarcodes(mode, barcodeAvailable, autoDetect)
+    var tipDismissed by rememberSaveable { mutableStateOf(false) }
+    // Read by the analyzer: no barcode jumps while a photo is being taken.
+    val capturing = remember { AtomicBoolean(false) }
+    val delivered = remember { AtomicBoolean(false) }
+    val onBarcodeNow by rememberUpdatedState(barcode?.onBarcode)
+
+    DisposableEffect(lifecycleOwner, watching, mode) {
         var disposed = false
+        // Only while watching: a third use case can lower the photo resolution on some phones.
+        val analysisExecutor = if (watching) Executors.newSingleThreadExecutor() else null
+        val scanner = if (watching) {
+            BarcodeScanning.getClient(
+                BarcodeScannerOptions.Builder().setBarcodeFormats(Barcode.FORMAT_ALL_FORMATS).build()
+            )
+        } else null
+        // In Barcode mode the first readable barcode is taken, as in the barcode scanner; in
+        // Photo mode with auto-detect only a product barcode seen clearly is.
+        val sightings = BarcodeSightings()
+        val explicit = mode == FudCameraMode.BARCODE
         val cameraProviderFuture = ProcessCameraProvider.getInstance(context)
         val listener = Runnable {
             // Closed before CameraX was ready: binding now would keep the camera open.
@@ -96,14 +164,60 @@ fun InAppCameraCaptureDialog(
                 .setJpegQuality(PHOTO_JPEG_QUALITY)
                 .build()
 
+            val analysis = if (scanner != null && analysisExecutor != null) {
+                ImageAnalysis.Builder()
+                    .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
+                    .build()
+                    .also { analyzer ->
+                        analyzer.setAnalyzer(analysisExecutor) { imageProxy ->
+                            val mediaImage = imageProxy.image
+                            if (delivered.get() || capturing.get() || mediaImage == null) {
+                                imageProxy.close()
+                                return@setAnalyzer
+                            }
+                            val input = InputImage.fromMediaImage(mediaImage, imageProxy.imageInfo.rotationDegrees)
+                            scanner.process(input)
+                                .addOnSuccessListener { barcodes ->
+                                    if (disposed || capturing.get()) return@addOnSuccessListener
+                                    val value = if (explicit) {
+                                        barcodes.firstNotNullOfOrNull { it.rawValue?.trim()?.takeIf(String::isNotEmpty) }
+                                    } else {
+                                        sightings.see(
+                                            barcodes.filter { it.format in PRODUCT_BARCODE_FORMATS }
+                                                .mapNotNull { it.rawValue },
+                                            System.currentTimeMillis()
+                                        )
+                                    }
+                                    if (value != null && delivered.compareAndSet(false, true)) {
+                                        onBarcodeNow?.invoke(value)
+                                    }
+                                }
+                                .addOnCompleteListener { imageProxy.close() }
+                        }
+                    }
+            } else null
+
             runCatching {
                 cameraProvider.unbindAll()
                 // Prefers a back camera that can autofocus. Devices with only a front camera
                 // (some tablets and Chromebooks) still report a camera, so they use it.
                 val selector = cameraProvider.captureCameraSelector(allowFront = true) ?: error("No camera available")
-                val camera = cameraProvider.bindToLifecycle(lifecycleOwner, selector, preview, capture)
+                val camera = when {
+                    analysis == null -> cameraProvider.bindToLifecycle(lifecycleOwner, selector, preview, capture)
+                    // Barcode mode takes no photo: two use cases work on every phone.
+                    explicit -> cameraProvider.bindToLifecycle(lifecycleOwner, selector, preview, analysis)
+                    // Some phones can't run three use cases at once; photos then work without
+                    // auto-detect rather than the camera failing to open.
+                    else -> runCatching {
+                        cameraProvider.bindToLifecycle(lifecycleOwner, selector, preview, capture, analysis)
+                    }.getOrElse {
+                        cameraProvider.unbindAll()
+                        cameraProvider.bindToLifecycle(lifecycleOwner, selector, preview, capture)
+                    }
+                }
+                val captureBound = cameraProvider.isBound(capture)
                 capture.flashMode = flashMode
-                imageCapture = capture
+                imageCapture = capture.takeIf { captureBound }
                 hasFlashUnit = camera.cameraInfo.hasFlashUnit()
                 focus.attach(camera, preview, previewView)
             }.onFailure {
@@ -117,6 +231,8 @@ fun InAppCameraCaptureDialog(
             imageCapture = null
             focus.detach()
             runCatching { cameraProviderFuture.get().unbindAll() }
+            runCatching { scanner?.close() }
+            analysisExecutor?.shutdown()
         }
     }
 
@@ -151,7 +267,7 @@ fun InAppCameraCaptureDialog(
                 Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.cd_close_camera), tint = Color.White)
             }
 
-            if (hasFlashUnit) {
+            if (hasFlashUnit && mode == FudCameraMode.PHOTO) {
                 IconButton(
                     onClick = { flashMode = nextFlashMode(flashMode) },
                     enabled = !isCapturing,
@@ -189,6 +305,17 @@ fun InAppCameraCaptureDialog(
                 )
             }
 
+            androidx.compose.runtime.SideEffect { capturing.set(isCapturing) }
+
+            Column(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(start = 24.dp, end = 24.dp, bottom = 28.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+            if (mode == FudCameraMode.BARCODE) {
+                BarcodeModeHint()
+            } else {
             IconButton(
                 onClick = {
                     val capture = imageCapture ?: return@IconButton
@@ -236,8 +363,6 @@ fun InAppCameraCaptureDialog(
                 },
                 enabled = imageCapture != null && !isCapturing,
                 modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .padding(bottom = 36.dp)
                     .size(76.dp)
                     .clip(CircleShape)
                     .background(Color.White.copy(alpha = 0.95f))
@@ -258,6 +383,117 @@ fun InAppCameraCaptureDialog(
                     )
                 }
             }
+            }
+            if (FudCameraRules.showsModeSwitcher(barcodeAvailable, autoDetect)) {
+                Spacer(Modifier.height(18.dp))
+                FudCameraModeSwitcher(
+                    mode = mode,
+                    enabled = !isCapturing,
+                    onSelect = { chosenMode = it }
+                )
+            }
+            }
+
+            if (barcode != null && barcode.showTip && !tipDismissed) {
+                BarcodeTip(
+                    modifier = Modifier
+                        .align(Alignment.TopCenter)
+                        .padding(top = 80.dp, start = 24.dp, end = 24.dp),
+                    onDismiss = {
+                        tipDismissed = true
+                        barcode.onTipDismissed()
+                    }
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun FudCameraModeSwitcher(mode: FudCameraMode, enabled: Boolean, onSelect: (FudCameraMode) -> Unit) {
+    Row(
+        modifier = Modifier
+            .clip(CircleShape)
+            .background(Color.Black.copy(alpha = 0.55f))
+            .padding(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp)
+    ) {
+        listOf(
+            FudCameraMode.PHOTO to R.string.fud_camera_mode_photo,
+            FudCameraMode.BARCODE to R.string.fud_camera_mode_barcode
+        ).forEach { (option, label) ->
+            val selected = option == mode
+            Text(
+                text = stringResource(label),
+                color = if (selected) Color.Black else Color.White,
+                fontSize = 15.sp,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier
+                    .clip(CircleShape)
+                    .background(if (selected) Color.White else Color.Transparent)
+                    .semantics { this.selected = selected }
+                    .clickable(enabled = enabled && !selected, role = Role.Tab) { onSelect(option) }
+                    .padding(horizontal = 20.dp, vertical = 9.dp)
+            )
+        }
+    }
+}
+
+@Composable
+private fun BarcodeModeHint() {
+    Column(
+        modifier = Modifier
+            .clip(RoundedCornerShape(24.dp))
+            .background(Color.Black.copy(alpha = 0.58f))
+            .border(1.dp, Color.White.copy(alpha = 0.15f), RoundedCornerShape(24.dp))
+            .padding(horizontal = 22.dp, vertical = 18.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Icon(
+            Icons.Filled.QrCodeScanner,
+            contentDescription = null,
+            tint = AppColors.Calorie,
+            modifier = Modifier.size(34.dp)
+        )
+        Spacer(Modifier.height(10.dp))
+        Text(
+            stringResource(R.string.fud_camera_barcode_hint),
+            color = Color.White,
+            fontSize = 17.sp,
+            fontWeight = FontWeight.SemiBold,
+            textAlign = TextAlign.Center
+        )
+    }
+}
+
+@Composable
+private fun BarcodeTip(modifier: Modifier, onDismiss: () -> Unit) {
+    Column(
+        modifier = modifier
+            .widthIn(max = 420.dp)
+            .clip(RoundedCornerShape(20.dp))
+            .background(Color.Black.copy(alpha = 0.78f))
+            .border(1.dp, Color.White.copy(alpha = 0.18f), RoundedCornerShape(20.dp))
+            .padding(start = 20.dp, end = 12.dp, top = 16.dp, bottom = 6.dp)
+    ) {
+        Text(
+            stringResource(R.string.fud_camera_tip_title),
+            color = Color.White,
+            fontSize = 17.sp,
+            fontWeight = FontWeight.SemiBold
+        )
+        Spacer(Modifier.height(6.dp))
+        listOf(R.string.fud_camera_tip_switch, R.string.fud_camera_tip_auto_detect).forEach { line ->
+            Text(
+                stringResource(line),
+                color = Color.White.copy(alpha = 0.85f),
+                fontSize = 14.sp,
+                lineHeight = 20.sp,
+                modifier = Modifier.padding(end = 8.dp, bottom = 4.dp)
+            )
+        }
+        TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.End)) {
+            Text(stringResource(R.string.fud_camera_tip_dismiss), color = AppColors.Calorie, fontWeight = FontWeight.SemiBold)
         }
     }
 }

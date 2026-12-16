@@ -68,6 +68,31 @@ class FoodCameraController: UIViewController {
 
     private let capture = FoodPhotoCapture()
     private let shutterButton = UIButton(type: .system)
+    private let shutterOuter = UIView()
+
+    // MARK: Fud AI camera options (set before the view loads)
+
+    /// Offers the Photo / Barcode switcher and barcode auto-detection; `onBarcode` gets the code.
+    var onBarcode: ((String) -> Void)?
+    var barcodeAvailable: Bool { onBarcode != nil }
+    /// Shows the one-time tip about AR, Barcode and Auto-detect the first time it opens.
+    var offersTip = false
+    /// Whether this camera can run AR portion mode. The AR camera overrides it.
+    var arSupported: Bool { false }
+    /// The mode the person picked; `layout` decides what is in effect.
+    private(set) var requestedMode: FudCameraMode = .photo
+    private(set) var layout = FudCameraLayout.make(mode: .photo, arSupported: false, arEnabled: false, barcodeAvailable: false, autoDetect: false)
+    private var barcodeFilter = BarcodeSightingFilter()
+    private let arButton = UIButton(type: .system)
+    private let modeControl = UISegmentedControl()
+    private let scanFrame = UIView()
+    private let scanHint = UILabel()
+    /// A dark pill behind the hint, so it reads over a bright plate or label.
+    private let scanHintBackground = UIView()
+    private var tipView: UIView?
+    #if DEBUG
+    private var demoFeed: UIImageView?
+    #endif
     private var messageView: UIView?
     private var focusState = CameraFocusState()
     private var subjectAreaObserver: NSObjectProtocol?
@@ -115,7 +140,20 @@ class FoodCameraController: UIViewController {
         let tap = UITapGestureRecognizer(target: self, action: #selector(previewTapped(_:)))
         tap.cancelsTouchesInView = false
         view.addGestureRecognizer(tap)
+
+        capture.onBarcode = { [weak self] code in
+            DispatchQueue.main.async { self?.barcodeSeen(code) }
+        }
+        buildFudCameraControls()
+        layout = currentLayout()
+        applyLayoutToControls()
     }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        showTipIfNeeded()
+    }
+
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
@@ -128,6 +166,7 @@ class FoodCameraController: UIViewController {
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
         hasLeft = true
+        barcodeFilter.reset()
         if let appActivationObserver {
             NotificationCenter.default.removeObserver(appActivationObserver)
             self.appActivationObserver = nil
@@ -160,6 +199,12 @@ class FoodCameraController: UIViewController {
 
     /// Starts the AVFoundation camera. The AR camera runs ARKit instead until it hands off.
     func startCamera() {
+        #if DEBUG
+        if FudCameraDemo.isActive {
+            showDemoFeed()
+            return
+        }
+        #endif
         startCount += 1
         let count = startCount
         capture.start { [weak self] result in
@@ -168,6 +213,14 @@ class FoodCameraController: UIViewController {
                 self.captureStartDidFinish(result)
             }
         }
+    }
+
+    /// Sets up the AVFoundation camera ahead of a switch to it.
+    func prepareStandardCamera() {
+        #if DEBUG
+        if FudCameraDemo.isActive { return }
+        #endif
+        capture.prepare()
     }
 
     func stopCamera() {
@@ -194,6 +247,8 @@ class FoodCameraController: UIViewController {
             removeMessage()
             configureRotation(for: device)
             trackFocus(of: device)
+            capture.setBarcodeTypes(layout.watchesForBarcodes ? FudCameraSettings.barcodeTypes : [])
+            updateCaptureZoom()
             cameraDidStart()
         case .denied:
             guard !handleCameraFailure() else { return }
@@ -310,6 +365,12 @@ class FoodCameraController: UIViewController {
 
     /// Takes a photo with AVFoundation. The AR camera overrides this while ARKit runs.
     func takePhoto() {
+        #if DEBUG
+        if FudCameraDemo.isActive, let image = demoFeed?.image {
+            deliver(image, scale: nil)
+            return
+        }
+        #endif
         guard isCaptureSessionRunning else { return }
         isCapturing = true
         // The photo comes out the way the phone is held, like the system camera's.
@@ -353,6 +414,282 @@ class FoodCameraController: UIViewController {
         onCancel?()
     }
 
+    // MARK: - Fud AI camera: AR switch, Photo / Barcode, tip
+
+    /// What the camera shows and runs now, from the stored settings.
+    func currentLayout() -> FudCameraLayout {
+        FudCameraLayout.make(
+            mode: requestedMode,
+            arSupported: arSupported,
+            arEnabled: FudCameraSettings.isAREnabled(),
+            barcodeAvailable: barcodeAvailable,
+            autoDetect: FudCameraSettings.autoDetectsBarcodes()
+        )
+    }
+
+    /// Re-reads the settings and applies any change.
+    func refreshLayout() {
+        let old = layout
+        let new = currentLayout()
+        guard new != old else { return }
+        layout = new
+        barcodeFilter.reset()
+        applyLayoutToControls()
+        if isCaptureSessionRunning {
+            capture.setBarcodeTypes(new.watchesForBarcodes ? FudCameraSettings.barcodeTypes : [])
+            updateCaptureZoom()
+        }
+        layoutDidChange(from: old, to: new)
+    }
+
+    /// The AR camera switches between ARKit and AVFoundation here.
+    func layoutDidChange(from old: FudCameraLayout, to new: FudCameraLayout) {}
+
+    /// A barcode read by the AVFoundation camera or, in AR, by Vision on the AR frames.
+    func barcodeSeen(_ code: String) {
+        guard !hasLeft, !isCapturing, layout.watchesForBarcodes, tipView == nil else { return }
+        let now = ProcessInfo.processInfo.systemUptime
+        guard let value = barcodeFilter.see(code, at: now, required: BarcodeSightingFilter.requiredSightings(for: layout.mode)) else { return }
+        hasLeft = true
+        UINotificationFeedbackGenerator().notificationOccurred(.success)
+        onBarcode?(value)
+    }
+
+    /// Barcodes get the scanner's zoom so people don't hold them closer than the lens focuses.
+    private func updateCaptureZoom() {
+        guard isCaptureSessionRunning else { return }
+        capture.setZoom(forBarcodes: layout.mode == .barcode)
+    }
+
+    @objc private func arButtonTapped() {
+        guard !hasLeft, !isCapturing else { return }
+        FudCameraSettings.setAREnabled(!FudCameraSettings.isAREnabled())
+        UISelectionFeedbackGenerator().selectionChanged()
+        refreshLayout()
+    }
+
+    @objc private func modeChanged() {
+        requestedMode = modeControl.selectedSegmentIndex == 1 ? .barcode : .photo
+        refreshLayout()
+    }
+
+    private func buildFudCameraControls() {
+        var arConfiguration = UIButton.Configuration.filled()
+        arConfiguration.image = UIImage(systemName: "arkit")
+        arConfiguration.imagePadding = 6
+        arConfiguration.cornerStyle = .capsule
+        arConfiguration.contentInsets = NSDirectionalEdgeInsets(top: 8, leading: 14, bottom: 8, trailing: 14)
+        arButton.configuration = arConfiguration
+        arButton.accessibilityLabel = String(localized: "AR portion mode", table: "FudCamera")
+        arButton.accessibilityIdentifier = "camera.ar"
+        arButton.addTarget(self, action: #selector(arButtonTapped), for: .touchUpInside)
+        arButton.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(arButton)
+
+        modeControl.insertSegment(withTitle: String(localized: "Photo", table: "FudCamera"), at: 0, animated: false)
+        modeControl.insertSegment(withTitle: String(localized: "Barcode", table: "FudCamera"), at: 1, animated: false)
+        modeControl.selectedSegmentIndex = 0
+        modeControl.selectedSegmentTintColor = .white
+        modeControl.backgroundColor = UIColor.black.withAlphaComponent(0.45)
+        modeControl.setTitleTextAttributes([.foregroundColor: UIColor.black, .font: UIFont.systemFont(ofSize: 15, weight: .semibold)], for: .selected)
+        modeControl.setTitleTextAttributes([.foregroundColor: UIColor.white, .font: UIFont.systemFont(ofSize: 15, weight: .semibold)], for: .normal)
+        modeControl.accessibilityIdentifier = "camera.mode"
+        modeControl.addTarget(self, action: #selector(modeChanged), for: .valueChanged)
+        modeControl.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(modeControl)
+
+        scanFrame.layer.borderColor = UIColor.white.cgColor
+        scanFrame.layer.borderWidth = 3
+        scanFrame.layer.cornerRadius = 16
+        scanFrame.isUserInteractionEnabled = false
+        scanFrame.accessibilityIdentifier = "camera.scanFrame"
+        scanFrame.translatesAutoresizingMaskIntoConstraints = false
+        view.insertSubview(scanFrame, belowSubview: bottomBar)
+
+        scanHint.text = String(localized: "Point the camera at a barcode", table: "FudCamera")
+        scanHint.textColor = .white
+        scanHint.font = .preferredFont(forTextStyle: .headline)
+        scanHint.adjustsFontForContentSizeCategory = true
+        scanHint.textAlignment = .center
+        scanHint.numberOfLines = 0
+        scanHint.translatesAutoresizingMaskIntoConstraints = false
+        scanHintBackground.backgroundColor = UIColor.black.withAlphaComponent(0.6)
+        scanHintBackground.layer.cornerRadius = 18
+        scanHintBackground.layer.cornerCurve = .continuous
+        scanHintBackground.isUserInteractionEnabled = false
+        scanHintBackground.translatesAutoresizingMaskIntoConstraints = false
+        scanHintBackground.addSubview(scanHint)
+        view.insertSubview(scanHintBackground, belowSubview: bottomBar)
+
+        let guide = view.safeAreaLayoutGuide
+        NSLayoutConstraint.activate([
+            arButton.topAnchor.constraint(equalTo: guide.topAnchor, constant: 12),
+            arButton.trailingAnchor.constraint(equalTo: guide.trailingAnchor, constant: -16),
+
+            modeControl.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            modeControl.bottomAnchor.constraint(equalTo: bottomBar.topAnchor, constant: -14),
+            modeControl.widthAnchor.constraint(equalToConstant: 220),
+            modeControl.heightAnchor.constraint(equalToConstant: 36),
+
+            scanFrame.centerXAnchor.constraint(equalTo: capturePreviewView.centerXAnchor),
+            scanFrame.centerYAnchor.constraint(equalTo: capturePreviewView.centerYAnchor),
+            scanFrame.widthAnchor.constraint(equalTo: view.widthAnchor, multiplier: BackCameraSelection.barcodeScanFrameWidthFraction),
+            scanFrame.heightAnchor.constraint(equalTo: scanFrame.widthAnchor, multiplier: 0.5),
+
+            scanHintBackground.topAnchor.constraint(equalTo: scanFrame.bottomAnchor, constant: 18),
+            scanHintBackground.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            scanHintBackground.widthAnchor.constraint(lessThanOrEqualTo: view.widthAnchor, constant: -48),
+            scanHint.leadingAnchor.constraint(equalTo: scanHintBackground.leadingAnchor, constant: 16),
+            scanHint.trailingAnchor.constraint(equalTo: scanHintBackground.trailingAnchor, constant: -16),
+            scanHint.topAnchor.constraint(equalTo: scanHintBackground.topAnchor, constant: 8),
+            scanHint.bottomAnchor.constraint(equalTo: scanHintBackground.bottomAnchor, constant: -8),
+        ])
+    }
+
+    private func applyLayoutToControls() {
+        arButton.isHidden = !layout.showsARToggle
+        let arOn = FudCameraSettings.isAREnabled()
+        arButton.configuration?.attributedTitle = AttributedString(
+            String(localized: "AR", table: "FudCamera"),
+            attributes: AttributeContainer([.font: UIFont.systemFont(ofSize: 15, weight: .bold)])
+        )
+        arButton.configuration?.baseBackgroundColor = arOn ? .systemYellow : UIColor.black.withAlphaComponent(0.55)
+        arButton.configuration?.baseForegroundColor = arOn ? .black : .white
+        arButton.accessibilityValue = arOn
+            ? String(localized: "On", table: "FudCamera")
+            : String(localized: "Off", table: "FudCamera")
+        modeControl.isHidden = !layout.showsModeSwitcher
+        modeControl.selectedSegmentIndex = layout.mode == .barcode ? 1 : 0
+        shutterOuter.isHidden = !layout.showsShutter
+        shutterButton.isHidden = !layout.showsShutter
+        scanFrame.isHidden = !layout.showsScanFrame
+        scanHintBackground.isHidden = !layout.showsScanFrame
+    }
+
+    private func showTipIfNeeded() {
+        guard offersTip, tipView == nil, !hasLeft,
+              FudCameraSettings.shouldShowTip(barcodeAvailable: barcodeAvailable) else { return }
+        FudCameraSettings.markTipSeen()
+
+        let card = UIView()
+        card.backgroundColor = UIColor.secondarySystemBackground
+        card.overrideUserInterfaceStyle = .dark
+        card.layer.cornerRadius = 22
+        card.accessibilityIdentifier = "camera.tip"
+
+        let title = UILabel()
+        title.text = String(localized: "New in the camera", table: "FudCamera")
+        title.font = UIFontMetrics(forTextStyle: .title3).scaledFont(for: .systemFont(ofSize: 20, weight: .bold))
+        title.adjustsFontForContentSizeCategory = true
+        title.textColor = .label
+        title.numberOfLines = 0
+
+        let stack = UIStackView(arrangedSubviews: [title])
+        stack.axis = .vertical
+        stack.spacing = 14
+        for line in FudCameraTipLine.lines(showsARToggle: layout.showsARToggle || (arSupported && layout.mode == .photo)) {
+            stack.addArrangedSubview(tipRow(line))
+        }
+        var configuration = UIButton.Configuration.filled()
+        configuration.title = String(localized: "Got it", table: "FudCamera")
+        configuration.baseBackgroundColor = .white
+        configuration.baseForegroundColor = .black
+        configuration.cornerStyle = .capsule
+        configuration.buttonSize = .large
+        let button = UIButton(configuration: configuration, primaryAction: UIAction { [weak self] _ in
+            self?.dismissTip()
+        })
+        button.accessibilityIdentifier = "camera.tip.dismiss"
+        stack.setCustomSpacing(20, after: stack.arrangedSubviews.last ?? title)
+        stack.addArrangedSubview(button)
+        stack.translatesAutoresizingMaskIntoConstraints = false
+        card.addSubview(stack)
+
+        let dim = UIView()
+        dim.backgroundColor = UIColor.black.withAlphaComponent(0.45)
+        dim.translatesAutoresizingMaskIntoConstraints = false
+        dim.addSubview(card)
+        card.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(dim)
+        NSLayoutConstraint.activate([
+            dim.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            dim.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            dim.topAnchor.constraint(equalTo: view.topAnchor),
+            dim.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            card.centerXAnchor.constraint(equalTo: dim.centerXAnchor),
+            card.centerYAnchor.constraint(equalTo: dim.centerYAnchor, constant: -40),
+            card.widthAnchor.constraint(equalTo: dim.widthAnchor, constant: -48),
+            stack.leadingAnchor.constraint(equalTo: card.leadingAnchor, constant: 22),
+            stack.trailingAnchor.constraint(equalTo: card.trailingAnchor, constant: -22),
+            stack.topAnchor.constraint(equalTo: card.topAnchor, constant: 22),
+            stack.bottomAnchor.constraint(equalTo: card.bottomAnchor, constant: -22),
+        ])
+        dim.alpha = 0
+        UIView.animate(withDuration: 0.25) { dim.alpha = 1 }
+        tipView = dim
+        UIAccessibility.post(notification: .screenChanged, argument: title)
+    }
+
+    private func tipRow(_ line: FudCameraTipLine) -> UIView {
+        let symbol: String
+        let text: String
+        switch line {
+        case .arToggle:
+            symbol = "arkit"
+            text = String(localized: "Turn AR on or off right here.", table: "FudCamera")
+        case .barcodeMode:
+            symbol = "barcode.viewfinder"
+            text = String(localized: "Switch to Barcode to scan a product.", table: "FudCamera")
+        case .autoDetect:
+            symbol = "gearshape"
+            text = String(localized: "Turn on Auto-detect barcodes in Settings to scan without switching.", table: "FudCamera")
+        }
+        let icon = UIImageView(image: UIImage(systemName: symbol))
+        icon.tintColor = .systemYellow
+        icon.contentMode = .scaleAspectFit
+        icon.preferredSymbolConfiguration = UIImage.SymbolConfiguration(pointSize: 20, weight: .semibold)
+        icon.setContentHuggingPriority(.required, for: .horizontal)
+        icon.widthAnchor.constraint(equalToConstant: 28).isActive = true
+        let label = UILabel()
+        label.text = text
+        label.font = .preferredFont(forTextStyle: .body)
+        label.adjustsFontForContentSizeCategory = true
+        label.textColor = .label
+        label.numberOfLines = 0
+        let row = UIStackView(arrangedSubviews: [icon, label])
+        row.spacing = 12
+        row.alignment = .center
+        return row
+    }
+
+    private func dismissTip() {
+        guard let tipView else { return }
+        self.tipView = nil
+        UIView.animate(withDuration: 0.2) {
+            tipView.alpha = 0
+        } completion: { _ in
+            tipView.removeFromSuperview()
+        }
+    }
+
+    #if DEBUG
+    /// Simulators have no camera: a drawn table and plate stand in for the feed.
+    private func showDemoFeed() {
+        guard demoFeed == nil else { return }
+        let feed = UIImageView(image: FudCameraDemo.placeholderImage())
+        feed.contentMode = .scaleAspectFit
+        feed.translatesAutoresizingMaskIntoConstraints = false
+        view.insertSubview(feed, aboveSubview: capturePreviewView)
+        NSLayoutConstraint.activate([
+            feed.leadingAnchor.constraint(equalTo: capturePreviewView.leadingAnchor),
+            feed.trailingAnchor.constraint(equalTo: capturePreviewView.trailingAnchor),
+            feed.topAnchor.constraint(equalTo: capturePreviewView.topAnchor),
+            feed.bottomAnchor.constraint(equalTo: capturePreviewView.bottomAnchor),
+        ])
+        demoFeed = feed
+    }
+    #endif
+
     // MARK: - Layout
 
     private func buildBottomBar() {
@@ -360,7 +697,6 @@ class FoodCameraController: UIViewController {
         bottomBar.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(bottomBar)
 
-        let shutterOuter = UIView()
         shutterOuter.backgroundColor = .white
         shutterOuter.layer.cornerRadius = 37
         shutterOuter.isUserInteractionEnabled = false
@@ -496,6 +832,8 @@ nonisolated final class FoodPhotoCapture: NSObject, @unchecked Sendable {
 
     private let queue = DispatchQueue(label: "com.apoorvdarshan.calorietracker.foodcamera")
     private let photoOutput = AVCapturePhotoOutput()
+    private let metadataOutput = AVCaptureMetadataOutput()
+    private let metadataDelegate = BarcodeMetadataDelegate()
     private let lock = NSLock()
     /// Guarded by `lock`. Grows with every start and stop, so a start that finishes
     /// after `stop()` (for example behind the permission prompt) doesn't run the camera.
@@ -506,6 +844,15 @@ nonisolated final class FoodPhotoCapture: NSObject, @unchecked Sendable {
     private var photoDimensions: CMVideoDimensions?
     private var shouldRun = false
     private var capturesInFlight: [Int64: PhotoCaptureDelegate] = [:]
+    /// The barcode types to look for; empty when the camera isn't watching for barcodes.
+    private var barcodeTypes: [AVMetadataObject.ObjectType] = []
+    private var hasMetadataOutput = false
+
+    /// Gets every barcode the camera reads, on the session queue.
+    var onBarcode: (@Sendable (String) -> Void)? {
+        get { metadataDelegate.handler }
+        set { metadataDelegate.handler = newValue }
+    }
     private var runtimeErrorObserver: NSObjectProtocol?
 
     deinit {
@@ -544,6 +891,41 @@ nonisolated final class FoodPhotoCapture: NSObject, @unchecked Sendable {
                 session.stopRunning()
             }
         }
+    }
+
+    /// Sets up the camera without starting it, so a later start is quicker. Only once
+    /// camera access is granted (the AR camera calls it while ARKit runs).
+    func prepare() {
+        guard AVCaptureDevice.authorizationStatus(for: .video) == .authorized else { return }
+        queue.async { [self] in
+            if device == nil { configure() }
+        }
+    }
+
+    /// Looks for these barcode types, or none.
+    func setBarcodeTypes(_ types: [AVMetadataObject.ObjectType]) {
+        queue.async { [self] in
+            barcodeTypes = types
+            applyBarcodeTypes()
+        }
+    }
+
+    /// The system camera's 1× for photos, the barcode scanner's zoom for barcodes.
+    func setZoom(forBarcodes: Bool) {
+        queue.async { [self] in
+            guard let device, session.isRunning else { return }
+            let zoom = forBarcodes
+                ? // The whole frame shows (aspect fit), so the scan frame's share is its share of the width.
+                BackCameraSelection.barcodeZoomFactor(for: device, previewSize: nil)
+                : BackCameraSelection.wideAngleZoomFactor(for: device)
+            CameraDeviceConfigurator.setZoomFactor(zoom, on: device)
+        }
+    }
+
+    private func applyBarcodeTypes() {
+        guard hasMetadataOutput else { return }
+        let available = metadataOutput.availableMetadataObjectTypes
+        metadataOutput.metadataObjectTypes = barcodeTypes.filter(available.contains)
     }
 
     func applyFocus(_ request: CameraFocusRequest) {
@@ -631,6 +1013,12 @@ nonisolated final class FoodPhotoCapture: NSObject, @unchecked Sendable {
             return
         }
         session.addOutput(photoOutput)
+        // Barcode mode and Auto-detect read codes from the same session; no types, no work.
+        if session.canAddOutput(metadataOutput) {
+            session.addOutput(metadataOutput)
+            metadataOutput.setMetadataObjectsDelegate(metadataDelegate, queue: queue)
+            hasMetadataOutput = true
+        }
         // Allows optical image stabilisation for photos; each photo still asks for balanced.
         photoOutput.maxPhotoQualityPrioritization = .quality
         session.commitConfiguration()
@@ -641,6 +1029,7 @@ nonisolated final class FoodPhotoCapture: NSObject, @unchecked Sendable {
             photoDimensions = dimensions
         }
         device = camera
+        applyBarcodeTypes()
         if runtimeErrorObserver == nil {
             observeRuntimeErrors()
         }
@@ -687,5 +1076,22 @@ nonisolated private final class PhotoCaptureDelegate: NSObject, AVCapturePhotoCa
 
     func photoOutput(_ output: AVCapturePhotoOutput, didFinishCaptureFor resolvedSettings: AVCaptureResolvedPhotoSettings, error: Error?) {
         completion(image)
+    }
+}
+
+nonisolated private final class BarcodeMetadataDelegate: NSObject, AVCaptureMetadataOutputObjectsDelegate, @unchecked Sendable {
+    private let lock = NSLock()
+    private var _handler: (@Sendable (String) -> Void)?
+
+    var handler: (@Sendable (String) -> Void)? {
+        get { lock.withLock { _handler } }
+        set { lock.withLock { _handler = newValue } }
+    }
+
+    func metadataOutput(_ output: AVCaptureMetadataOutput, didOutput metadataObjects: [AVMetadataObject], from connection: AVCaptureConnection) {
+        guard let code = metadataObjects.lazy
+            .compactMap({ ($0 as? AVMetadataMachineReadableCodeObject)?.stringValue })
+            .first(where: { !$0.isEmpty }) else { return }
+        handler?(code)
     }
 }

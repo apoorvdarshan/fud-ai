@@ -37,41 +37,38 @@ same rules below.
 
 ## The cards
 
-A card whose data is missing is skipped (marked "if" below). The order is fixed.
+At most 8 cards, so it stays short. A card or a line whose data is missing, or whose feature the person
+doesn't use, is left out: no zeros, no "you didn't log". The order is fixed.
 
 1. **Intro**: "Your 2026 on Fud AI", the mascot, "Let's look back at your year".
-2. **Days logged**: number of distinct days with at least one food entry; "and N meals" (food entries).
-   Line: "That's P% of the days so far this year." (P = days / days elapsed in 2026, rounded).
-3. **Energy**: total calories logged, in the user's energy unit (kcal or kJ). Fun line: "About N pizzas' worth"
-   where one pizza = 2,000 kcal, rounded to whole pizzas (at least 1).
+2. **Your year in logs**: distinct days with at least one food entry (big number), meals logged (food
+   entries), "P% of the days so far this year" (days / days elapsed in 2026, rounded), and the longest streak
+   of consecutive logged days with its date range (that line only when the streak is ≥ 2).
+3. **What you ate**: total energy in the user's unit (kcal or kJ) with "About N pizzas' worth" (1 pizza =
+   2,000 kcal, whole pizzas, at least 1), total protein in g and the average per logged day.
 4. **Top foods**: the 5 most logged foods. Key: name trimmed and lowercased; shown with the most recent
-   spelling; ties broken by most recent log. Each with "×N". Needs at least 3 distinct foods (if).
-5. **Your rhythm**: favourite meal (meal type with most entries; Other/snack names as the app shows them) and the
-   most common hour of the first log of the day (mode of each day's first entry hour, ties: earlier hour),
-   shown as a time ("Your day usually starts at 8 AM"). Badge: before 9:00 "Early bird", 9:00 to 11:59 "On
-   time", from 12:00 "Late starter".
-6. **Protein**: total protein (g, whole number) and the best day (date and grams). Line "Your average day:
-   N g".
-7. **Streak**: longest run of consecutive days with food logged in 2026 (and its date range). Needs ≥ 2 (if).
-8. **Busiest month**: month with the most food entries (ties: later month), and busiest weekday (most entries,
-   ties: earlier weekday Mon..Sun).
-9. **Water** (if water tracking is on and there is water logged in 2026): total litres (one decimal; fl oz
-   / cups when the user's water unit is imperial, follow the app's water unit) and days the daily goal was
-   reached.
-10. **Weight** (if at least 2 weigh-ins in 2026): first and last weigh-in of the year and the change, in the
-    user's weight unit. Wording is never negative: towards the goal "You moved X towards your goal";
-    otherwise "N weigh-ins logged this year. Every one counts." (no number shown going the wrong way).
-11. **Workouts** (if at least 1 in-app workout session or imported workout in 2026): sessions and total minutes.
-12. **Your food personality**: the first rule that matches:
+   spelling; ties broken by most recent log. Each with "×N". Card only with at least 3 distinct foods.
+5. **Your rhythm**: favourite meal (meal type with most entries), usual start of the day (mode of each day's
+   first entry hour, ties: earlier hour) with a badge (before 9:00 "Early bird", 9:00 to 11:59 "On time",
+   from 12:00 "Late starter"), and busiest month (most entries, ties: later month).
+6. **Beyond food**: only the parts the person actually uses, each a small tile:
+   - Water: only when water tracking is on now AND water was logged in 2026: total (the app's water unit) and
+     days the daily goal was reached.
+   - Weight: only with at least 2 weigh-ins in 2026: change towards the goal ("You moved X towards your
+     goal") when it went that way, otherwise just "N weigh-ins logged" (never a number going the wrong way).
+   - Workouts: only with at least 1 in-app session or imported workout in 2026: sessions and total minutes.
+   The whole card is skipped when none of the three applies.
+7. **Your food personality**: the first rule that matches (a rule needing a feature the person doesn't use is
+   skipped):
     - "The Streak Master": longest streak ≥ 30.
     - "The Protein Pro": average protein per logged day ≥ the user's protein goal.
-    - "The Hydration Hero": water goal reached on ≥ 50% of days with water logged.
-    - "The Early Bird": first-log hour badge is Early bird.
+    - "The Hydration Hero": water tracking on and water goal reached on ≥ 50% of days with water logged.
+    - "The Early Bird": rhythm badge is Early bird.
     - "The Explorer": ≥ 100 distinct foods.
     - otherwise "The Curious Foodie".
     Each with one cheerful sentence.
-13. **Summary**: one card with the year: days logged, meals, energy, top food, longest streak, personality,
-    plus the mascot and confetti. Save / Share, and **Close**.
+8. **Summary**: days logged, meals, energy, top food, longest streak (if ≥ 2), personality, plus the
+   mascot and confetti. Save / Share, and **Close**.
 
 All numbers use the person's locale formatting. All texts in the app's 19 languages (new per-feature string
 catalogs, as the app already does), with plurals.

@@ -89,6 +89,9 @@ object WrappedLoader {
     }
 }
 
+/** Which Wrapped is on screen: the first showing (pop-ups after Close) or a replay without them. */
+enum class WrappedShowing { NONE, FIRST, REPLAY }
+
 /** The four pop-ups after the summary card, in order. */
 enum class WrappedFollowUp { FOLLOW, SUPPORT, PLANS, RATE }
 

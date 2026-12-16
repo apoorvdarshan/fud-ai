@@ -56,7 +56,12 @@ import com.apoorvdarshan.calorietracker.ui.wrapped.WrappedFollowUps
 import com.apoorvdarshan.calorietracker.ui.wrapped.WrappedLaunchStep
 import com.apoorvdarshan.calorietracker.ui.wrapped.WrappedLoader
 import com.apoorvdarshan.calorietracker.ui.wrapped.WrappedNotifications
-import com.apoorvdarshan.calorietracker.ui.wrapped.WrappedStory
+import com.apoorvdarshan.calorietracker.ui.wrapped.WrappedShowing
+import com.apoorvdarshan.calorietracker.ui.wrapped.WrappedStoryOrLoading
+import com.apoorvdarshan.calorietracker.services.wrapped.WrappedLaunchGate
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -95,7 +100,13 @@ object PostUpdatePromptRules {
  * the stories, then after Close the four pop-ups that follow them, as the launch's only chain.
  */
 @Composable
-fun PostUpdatePromptsHost(container: AppContainer, enabled: Boolean, onOpenBluetoothScale: () -> Unit = {}) {
+fun PostUpdatePromptsHost(
+    container: AppContainer,
+    enabled: Boolean,
+    onOpenBluetoothScale: () -> Unit = {},
+    wrappedLaunchAllowed: Boolean = enabled,
+    launchId: Long = 0L
+) {
     val prefs = container.prefs
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -111,10 +122,29 @@ fun PostUpdatePromptsHost(container: AppContainer, enabled: Boolean, onOpenBluet
     var showPlusIntro by remember { mutableStateOf(false) }
     var plusIntroAccess by remember { mutableStateOf<WhatsNewAccess?>(null) }
     var showYearlyOffer by remember { mutableStateOf(false) }
+    // What of Wrapped is on screen, and on which card, is saved: rotating, a theme change or
+    // Android ending the app in the background brings it back where it was. Only Close on the
+    // last card (or the pop-ups' own buttons) takes it away.
+    var wrappedShowing by rememberSaveable { mutableStateOf(WrappedShowing.NONE) }
+    var wrappedCard by rememberSaveable { mutableIntStateOf(0) }
     var wrappedData by remember { mutableStateOf<WrappedData?>(null) }
-    var wrappedFollowUpStep by remember { mutableStateOf<Int?>(null) }
-    var wrappedReplay by remember { mutableStateOf<WrappedData?>(null) }
+    var wrappedFollowUpStep by rememberSaveable { mutableStateOf<Int?>(null) }
+    var wrappedCheckedLaunch by rememberSaveable { mutableLongStateOf(Long.MIN_VALUE) }
     val openWrappedRequest by WrappedNotifications.openRequest.collectAsState()
+
+    fun openWrapped(showing: WrappedShowing, data: WrappedData?) {
+        wrappedData = data
+        wrappedCard = 0
+        wrappedShowing = showing
+    }
+
+    // Restored after a restart, or opened before the year was read: read it now. If it cannot
+    // be read there is nothing to show, so it closes rather than spinning for ever.
+    LaunchedEffect(wrappedShowing) {
+        if (wrappedShowing == WrappedShowing.NONE || wrappedData != null) return@LaunchedEffect
+        val data = runCatching { WrappedLoader.load(container) }.getOrNull()
+        if (data == null || data.stats.cards.isEmpty()) wrappedShowing = WrappedShowing.NONE else wrappedData = data
+    }
 
     // A tap on "Your Wrapped is ready": the first showing (pop-ups after Close) while Wrapped
     // is not completed, else the replay without them. It was asked for, so it opens even on a
@@ -122,11 +152,9 @@ fun PostUpdatePromptsHost(container: AppContainer, enabled: Boolean, onOpenBluet
     LaunchedEffect(openWrappedRequest) {
         if (!openWrappedRequest) return@LaunchedEffect
         WrappedNotifications.openRequest.value = false
-        if (wrappedData != null || wrappedReplay != null || wrappedFollowUpStep != null) return@LaunchedEffect
+        if (wrappedShowing != WrappedShowing.NONE || wrappedFollowUpStep != null) return@LaunchedEffect
         if (!prefs.hasCompletedOnboarding.first()) return@LaunchedEffect
-        val data = runCatching { WrappedLoader.load(container) }.getOrNull() ?: return@LaunchedEffect
-        if (wrappedData != null || wrappedFollowUpStep != null) return@LaunchedEffect
-        if (prefs.wrapped2026Completed.first()) wrappedReplay = data else wrappedData = data
+        openWrapped(if (prefs.wrapped2026Completed.first()) WrappedShowing.REPLAY else WrappedShowing.FIRST, null)
     }
 
     // Debug builds can open Wrapped with sample data from an intent extra.
@@ -134,6 +162,39 @@ fun PostUpdatePromptsHost(container: AppContainer, enabled: Boolean, onOpenBluet
 
     /** Nothing new is put over a voice conversation or an open paywall. */
     fun canInterrupt() = !container.voiceAssistant.isActive && container.hostedUi.prompt.value == null
+
+    // Wrapped on each launch (WrappedLaunchGate): it waits for the saved diary, so a slow first
+    // read can't make the year look empty, and a launch that cannot show it leaves it to the
+    // next one rather than to the next time Android recreates the screen.
+    LaunchedEffect(wrappedLaunchAllowed, launchId) {
+        if (wrappedCheckedLaunch == launchId) return@LaunchedEffect
+        // Let the first frame settle, and a cold link or shortcut reach Home first.
+        delay(2_500)
+        fun onScreen() = wrappedShowing != WrappedShowing.NONE || wrappedFollowUpStep != null
+        val decision = WrappedLaunchGate.decide(
+            launchId = launchId,
+            checkedLaunchId = wrappedCheckedLaunch,
+            taskLaunch = !wrappedLaunchAllowed,
+            onboarded = prefs.hasCompletedOnboarding.first(),
+            interruptible = canInterrupt() && !container.analyzingFood.value,
+            onScreen = onScreen()
+        )
+        when (decision) {
+            WrappedLaunchGate.Decision.ALREADY_SHOWING -> wrappedCheckedLaunch = launchId
+            WrappedLaunchGate.Decision.CHECK -> {
+                val step = WrappedLoader.launchStep(container)
+                // Something took the screen while the year was read: the next launch looks again.
+                if (!canInterrupt() || onScreen()) return@LaunchedEffect
+                wrappedCheckedLaunch = launchId
+                when (step) {
+                    is WrappedLaunchStep.ShowWrapped -> openWrapped(WrappedShowing.FIRST, step.data)
+                    is WrappedLaunchStep.ShowFollowUps -> wrappedFollowUpStep = step.step
+                    WrappedLaunchStep.None -> Unit
+                }
+            }
+            WrappedLaunchGate.Decision.NEXT_LAUNCH, WrappedLaunchGate.Decision.DONE -> Unit
+        }
+    }
 
     suspend fun armProductHuntReminder(): Boolean =
         container.notifications.scheduleProductHuntLaunchReminderIfNeeded(prefs)
@@ -233,19 +294,9 @@ fun PostUpdatePromptsHost(container: AppContainer, enabled: Boolean, onOpenBluet
         // Let the first frame settle before interrupting.
         delay(2_500)
         if (!prefs.hasCompletedOnboarding.first()) return@LaunchedEffect
-        // Wrapped first, alone on its launch; it waits for the next launch while a voice
-        // conversation or a paywall has the screen.
-        when (val wrapped = WrappedLoader.launchStep(container)) {
-            is WrappedLaunchStep.ShowWrapped -> {
-                if (canInterrupt() && wrappedData == null) wrappedData = wrapped.data
-                return@LaunchedEffect
-            }
-            is WrappedLaunchStep.ShowFollowUps -> {
-                if (canInterrupt()) wrappedFollowUpStep = wrapped.step
-                return@LaunchedEffect
-            }
-            WrappedLaunchStep.None -> Unit
-        }
+        // Wrapped first, alone on its launch: when it (or its pop-ups) is due, the check
+        // above opens it and nothing else here shows.
+        if (WrappedLoader.launchStep(container) != WrappedLaunchStep.None) return@LaunchedEffect
         val pendingStep = prefs.shortcutIntroStep.first()
         if (pendingStep in 0..1) {
             if (!container.voiceAssistant.isActive) shortcutStep = pendingStep
@@ -303,10 +354,13 @@ fun PostUpdatePromptsHost(container: AppContainer, enabled: Boolean, onOpenBluet
         }
     }
 
-    wrappedData?.let { data ->
-        WrappedStory(
-            data = data,
+    if (wrappedShowing == WrappedShowing.FIRST) {
+        WrappedStoryOrLoading(
+            data = wrappedData,
+            startCard = wrappedCard,
+            onCardChange = { wrappedCard = it },
             onClose = {
+                wrappedShowing = WrappedShowing.NONE
                 wrappedData = null
                 scope.launch {
                     // Done only now, so a killed app shows the stories again next launch.
@@ -322,7 +376,17 @@ fun PostUpdatePromptsHost(container: AppContainer, enabled: Boolean, onOpenBluet
         )
     }
 
-    wrappedReplay?.let { data -> WrappedStory(data = data, onClose = { wrappedReplay = null }) }
+    if (wrappedShowing == WrappedShowing.REPLAY) {
+        WrappedStoryOrLoading(
+            data = wrappedData,
+            startCard = wrappedCard,
+            onCardChange = { wrappedCard = it },
+            onClose = {
+                wrappedShowing = WrappedShowing.NONE
+                wrappedData = null
+            }
+        )
+    }
 
     wrappedFollowUpStep?.let { step ->
         WrappedFollowUps(container, startStep = step, persist = true, onFinished = { wrappedFollowUpStep = null })

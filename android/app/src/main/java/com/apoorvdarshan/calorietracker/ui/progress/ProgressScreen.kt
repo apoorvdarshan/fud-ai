@@ -420,7 +420,7 @@ private fun MyProgressContent(container: AppContainer) {
             ),
             verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
-            wrappedBanner?.let { data -> item { com.apoorvdarshan.calorietracker.ui.wrapped.WrappedProgressBanner(data) } }
+            wrappedBanner?.let { data -> item { com.apoorvdarshan.calorietracker.ui.wrapped.WrappedProgressBanner(data, container) } }
             healthAge?.let { snapshot -> item { CardSection { HealthAgeCard(snapshot) } } }
 
             // 1. Segmented TimeRange picker

@@ -125,4 +125,12 @@
     <!-- "Your Wrapped is ready" notification -->
     <string name="wrapped_notification_title">2026 Wrapped가 준비됐어요 🎉</string>
     <string name="wrapped_notification_body">Fud AI에서 보낸 한 해를 확인하세요: 자주 먹은 음식, 연속 기록, 음식 성향까지.</string>
+
+    <!-- Hiding Wrapped -->
+    <string name="wrapped_hide_action">Wrapped 숨기기</string>
+    <string name="wrapped_hide_title">2026 Wrapped를 숨길까요?</string>
+    <string name="wrapped_hide_body">배너, 자동 표시, 알림이 모두 중단돼요. 설정에서 다시 켤 수 있어요.</string>
+    <string name="wrapped_hide_confirm">숨기기</string>
+    <string name="wrapped_hide_cancel">취소</string>
+    <string name="wrapped_setting_subtitle">한 해 돌아보기, 1월 31일까지</string>
 </resources>

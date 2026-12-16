@@ -1217,6 +1217,7 @@ fun SettingsScreen(
                         icon = Icons.Outlined.TrackChanges
                     ) { sheet = SettingsSheet.FASTING_GOAL }
                 }
+                com.apoorvdarshan.calorietracker.ui.wrapped.WrappedSettingsRow(container)
             }
             SectionCard {
                 ToggleRow(

@@ -151,4 +151,12 @@
     <!-- "Your Wrapped is ready" notification -->
     <string name="wrapped_notification_title">Wrapped 2026 este gata 🎉</string>
     <string name="wrapped_notification_body">Vezi-ți anul în Fud AI: mâncărurile preferate, seriile și personalitatea ta culinară.</string>
+
+    <!-- Hiding Wrapped -->
+    <string name="wrapped_hide_action">Ascunde Wrapped</string>
+    <string name="wrapped_hide_title">Ascunzi Wrapped 2026?</string>
+    <string name="wrapped_hide_body">Bannerul, afișarea automată și notificarea se opresc. Îl poți reactiva din Setări.</string>
+    <string name="wrapped_hide_confirm">Ascunde</string>
+    <string name="wrapped_hide_cancel">Anulează</string>
+    <string name="wrapped_setting_subtitle">Rezumatul anului tău, până pe 31 ianuarie</string>
 </resources>

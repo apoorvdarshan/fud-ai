@@ -164,4 +164,12 @@
     <!-- "Your Wrapped is ready" notification -->
     <string name="wrapped_notification_title">Tvůj Wrapped 2026 je připravený 🎉</string>
     <string name="wrapped_notification_body">Podívej se na svůj rok ve Fud AI: oblíbená jídla, série a jídelní osobnost.</string>
+
+    <!-- Hiding Wrapped -->
+    <string name="wrapped_hide_action">Skrýt Wrapped</string>
+    <string name="wrapped_hide_title">Skrýt tvůj Wrapped 2026?</string>
+    <string name="wrapped_hide_body">Banner, automatické zobrazení i oznámení skončí. V Nastavení ho můžeš znovu zapnout.</string>
+    <string name="wrapped_hide_confirm">Skrýt</string>
+    <string name="wrapped_hide_cancel">Zrušit</string>
+    <string name="wrapped_setting_subtitle">Shrnutí tvého roku, do 31. ledna</string>
 </resources>

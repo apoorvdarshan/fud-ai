@@ -190,4 +190,12 @@
     <!-- "Your Wrapped is ready" notification -->
     <string name="wrapped_notification_title">ملخّص عامك 2026 جاهز 🎉</string>
     <string name="wrapped_notification_body">شاهد عامك على Fud AI: أكثر أطعمتك، وسلاسل أيامك، وشخصيتك الغذائية.</string>
+
+    <!-- Hiding Wrapped -->
+    <string name="wrapped_hide_action">إخفاء Wrapped</string>
+    <string name="wrapped_hide_title">هل تريد إخفاء ملخّص عامك 2026؟</string>
+    <string name="wrapped_hide_body">سيتوقف الشريط والعرض التلقائي والإشعار. يمكنك إعادة تشغيله من الإعدادات.</string>
+    <string name="wrapped_hide_confirm">إخفاء</string>
+    <string name="wrapped_hide_cancel">إلغاء</string>
+    <string name="wrapped_setting_subtitle">ملخّص عامك، حتى 31 يناير</string>
 </resources>

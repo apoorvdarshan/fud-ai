@@ -377,4 +377,22 @@ class Wrapped2026Test {
         assertEquals(WrappedCard.entries.toList(), full.cards)
         assertTrue(full.cards.size <= 8)
     }
+    @Test
+    fun hiddenStopsTheAutomaticShowingAndTheBanner() {
+        val day = LocalDate.of(2026, 12, 10)
+        assertTrue(Wrapped2026.shouldShowAutomatically(day, onboarded = true, completed = false, daysLogged = 7, hidden = false))
+        assertFalse(Wrapped2026.shouldShowAutomatically(day, onboarded = true, completed = false, daysLogged = 7, hidden = true))
+        assertTrue(Wrapped2026.showsBanner(day, onboarded = true, daysLogged = 7, hidden = false))
+        assertFalse(Wrapped2026.showsBanner(day, onboarded = true, daysLogged = 7, hidden = true))
+    }
+
+    @Test
+    fun showingAgainBringsBackTheBannerButNotACompletedShowing() {
+        val day = LocalDate.of(2027, 1, 5)
+        assertTrue(Wrapped2026.showsBanner(day, onboarded = true, daysLogged = 30, hidden = false))
+        assertFalse(Wrapped2026.shouldShowAutomatically(day, onboarded = true, completed = true, daysLogged = 30, hidden = false))
+        // The banner still follows the season and eligibility.
+        assertFalse(Wrapped2026.showsBanner(LocalDate.of(2027, 2, 1), onboarded = true, daysLogged = 30, hidden = false))
+        assertFalse(Wrapped2026.showsBanner(day, onboarded = true, daysLogged = 6, hidden = false))
+    }
 }

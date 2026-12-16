@@ -164,4 +164,12 @@
     <!-- "Your Wrapped is ready" notification -->
     <string name="wrapped_notification_title">Ваш Wrapped 2026 готовий 🎉</string>
     <string name="wrapped_notification_body">Перегляньте свій рік у Fud AI: улюблені страви, серії та ваш харчовий характер.</string>
+
+    <!-- Hiding Wrapped -->
+    <string name="wrapped_hide_action">Сховати Wrapped</string>
+    <string name="wrapped_hide_title">Сховати ваш Wrapped 2026?</string>
+    <string name="wrapped_hide_body">Банер, автоматичний показ і сповіщення більше не з’являтимуться. Увімкнути знову можна в Налаштуваннях.</string>
+    <string name="wrapped_hide_confirm">Сховати</string>
+    <string name="wrapped_hide_cancel">Скасувати</string>
+    <string name="wrapped_setting_subtitle">Підсумки вашого року, до 31 січня</string>
 </resources>

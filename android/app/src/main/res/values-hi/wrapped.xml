@@ -138,4 +138,12 @@
     <!-- "Your Wrapped is ready" notification -->
     <string name="wrapped_notification_title">आपका 2026 Wrapped तैयार है 🎉</string>
     <string name="wrapped_notification_body">Fud AI पर अपना साल देखें: आपके टॉप खाने, स्ट्रीक और फ़ूड पर्सनैलिटी।</string>
+
+    <!-- Hiding Wrapped -->
+    <string name="wrapped_hide_action">Wrapped छिपाएँ</string>
+    <string name="wrapped_hide_title">अपना 2026 Wrapped छिपाएँ?</string>
+    <string name="wrapped_hide_body">बैनर, अपने आप खुलना और नोटिफ़िकेशन बंद हो जाएँगे। आप इसे सेटिंग्स में फिर से चालू कर सकते हैं।</string>
+    <string name="wrapped_hide_confirm">छिपाएँ</string>
+    <string name="wrapped_hide_cancel">रद्द करें</string>
+    <string name="wrapped_setting_subtitle">आपके साल की झलक, 31 जनवरी तक</string>
 </resources>

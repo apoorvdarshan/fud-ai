@@ -393,6 +393,13 @@ class PreferencesStore(
     val wrapped2026FollowUpStep: Flow<Int> = ds.data.map { it[Keys.WRAPPED_2026_FOLLOW_UP_STEP] ?: 0 }
     suspend fun setWrapped2026FollowUpStep(v: Int) { ds.edit { it[Keys.WRAPPED_2026_FOLLOW_UP_STEP] = v } }
 
+    /**
+     * Wrapped hidden for good, from the Progress banner's (x) or the Settings switch: no banner,
+     * no automatic showing and no notification. Turning the switch back on brings the banner back.
+     */
+    val wrapped2026Hidden: Flow<Boolean> = ds.data.map { it[Keys.WRAPPED_2026_HIDDEN] ?: false }
+    suspend fun setWrapped2026Hidden(v: Boolean) { ds.edit { it[Keys.WRAPPED_2026_HIDDEN] = v } }
+
     /** "Your Wrapped is ready" notifications already shown (at most 2), and when the last one was. */
     val wrapped2026NotificationsDelivered: Flow<Int> = ds.data.map { it[Keys.WRAPPED_2026_NOTIFICATIONS_DELIVERED] ?: 0 }
     val wrapped2026LastNotificationAt: Flow<Long?> = ds.data.map { it[Keys.WRAPPED_2026_LAST_NOTIFICATION_AT] }
@@ -2067,6 +2074,7 @@ class PreferencesStore(
         val HAS_SEEN_MEET_DEVELOPER_PROMPT = booleanPreferencesKey("hasCompletedMeetDeveloperPrompt")
         val WRAPPED_2026_COMPLETED = booleanPreferencesKey("wrapped.2026.completed")
         val WRAPPED_2026_FOLLOW_UP_STEP = intPreferencesKey("wrapped.2026.followUpStep")
+        val WRAPPED_2026_HIDDEN = booleanPreferencesKey("wrapped.2026.hidden")
         val WRAPPED_2026_NOTIFICATIONS_DELIVERED = intPreferencesKey("wrapped.2026.notificationsDelivered")
         val WRAPPED_2026_LAST_NOTIFICATION_AT = longPreferencesKey("wrapped.2026.lastNotificationAt")
         val HAS_SEEN_PRODUCT_HUNT_LAUNCH_PROMPT = booleanPreferencesKey("hasSeenProductHuntLaunchPrompt.2026-09-29")

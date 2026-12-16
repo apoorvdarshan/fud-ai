@@ -36,9 +36,16 @@ object Wrapped2026 {
 
     fun isEligible(onboarded: Boolean, daysLogged: Int): Boolean = onboarded && daysLogged >= MIN_DAYS_LOGGED
 
-    /** Opens by itself once: in the season, for someone eligible, until Close on the last card. */
-    fun shouldShowAutomatically(today: LocalDate, onboarded: Boolean, completed: Boolean, daysLogged: Int): Boolean =
-        isInSeason(today) && !completed && isEligible(onboarded, daysLogged)
+    /**
+     * Opens by itself once: in the season, for someone eligible, until Close on the last card,
+     * and never once the person has hidden Wrapped.
+     */
+    fun shouldShowAutomatically(today: LocalDate, onboarded: Boolean, completed: Boolean, daysLogged: Int, hidden: Boolean = false): Boolean =
+        isInSeason(today) && !hidden && !completed && isEligible(onboarded, daysLogged)
+
+    /** The Progress banner: in the season, for someone eligible who has not hidden Wrapped (completed or not). */
+    fun showsBanner(today: LocalDate, onboarded: Boolean, daysLogged: Int, hidden: Boolean): Boolean =
+        isInSeason(today) && !hidden && isEligible(onboarded, daysLogged)
 
     /** From 1 January 2026 00:00 to now, or to the end of 2026, whichever is earlier (local time). */
     fun yearStart(zone: ZoneId): Instant = LocalDate.of(YEAR, 1, 1).atStartOfDay(zone).toInstant()

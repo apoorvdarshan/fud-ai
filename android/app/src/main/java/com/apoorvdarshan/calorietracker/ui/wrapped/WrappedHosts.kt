@@ -20,8 +20,16 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Celebration
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.platform.LocalContext
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -49,11 +57,18 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.AppContainer
 import com.apoorvdarshan.calorietracker.R
+import com.apoorvdarshan.calorietracker.services.wrapped.Wrapped2026
 
-/** The Progress banner's data: present only during the season, for someone who qualifies. */
+/**
+ * The Progress banner's data: present only during the season, for someone who qualifies and
+ * has not hidden Wrapped. Follows the hidden switch, so Hide removes the banner at once.
+ */
 @Composable
 fun rememberWrappedBannerData(container: AppContainer): WrappedData? {
-    val data by produceState<WrappedData?>(null, container) { value = WrappedLoader.bannerData(container) }
+    val hidden by container.prefs.wrapped2026Hidden.collectAsState(initial = true)
+    val data by produceState<WrappedData?>(null, container, hidden) {
+        value = if (hidden) null else WrappedLoader.bannerData(container)
+    }
     return data
 }
 
@@ -62,8 +77,11 @@ fun rememberWrappedBannerData(container: AppContainer): WrappedData? {
  * the season, without the pop-ups after them and without touching the launch showing.
  */
 @Composable
-fun WrappedProgressBanner(data: WrappedData) {
+fun WrappedProgressBanner(data: WrappedData, container: AppContainer) {
     var open by rememberSaveable { mutableStateOf(false) }
+    var confirmHide by rememberSaveable { mutableStateOf(false) }
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     val animate = !rememberAnimationsDisabled()
     val shift = if (animate) {
         val transition = rememberInfiniteTransition(label = "wrappedBanner")
@@ -89,7 +107,7 @@ fun WrappedProgressBanner(data: WrappedData) {
             }
             .clickable(role = Role.Button) { open = true }
             .testTag("progress.wrappedBanner")
-            .padding(start = 20.dp, end = 12.dp),
+            .padding(start = 20.dp, end = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
@@ -112,8 +130,69 @@ fun WrappedProgressBanner(data: WrappedData) {
                 Icon(Icons.Rounded.PlayArrow, contentDescription = null, tint = Color(0xFFFF375F), modifier = Modifier.size(20.dp))
             }
         }
+        // Hide for good, after a confirmation (shared/wrapped/README.md, "Hiding Wrapped").
+        Box(
+            Modifier
+                .align(Alignment.Top)
+                .padding(top = 6.dp)
+                .size(32.dp)
+                .clip(CircleShape)
+                .clickable(role = Role.Button, onClickLabel = stringResource(R.string.wrapped_hide_action)) { confirmHide = true }
+                .testTag("progress.wrappedBanner.hide"),
+            contentAlignment = Alignment.Center
+        ) {
+            Box(Modifier.size(22.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.22f)), contentAlignment = Alignment.Center) {
+                Icon(
+                    Icons.Rounded.Close,
+                    contentDescription = stringResource(R.string.wrapped_hide_action),
+                    tint = Color.White,
+                    modifier = Modifier.size(14.dp)
+                )
+            }
+        }
     }
     if (open) WrappedStory(data, onClose = { open = false })
+    if (confirmHide) {
+        AlertDialog(
+            onDismissRequest = { confirmHide = false },
+            title = { Text(stringResource(R.string.wrapped_hide_title)) },
+            text = { Text(stringResource(R.string.wrapped_hide_body)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        confirmHide = false
+                        scope.launch { WrappedNotifications.setHidden(context.applicationContext, container, hidden = true) }
+                    },
+                    modifier = Modifier.testTag("progress.wrappedBanner.hideConfirm")
+                ) { Text(stringResource(R.string.wrapped_hide_confirm)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmHide = false }) { Text(stringResource(R.string.wrapped_hide_cancel)) }
+            }
+        )
+    }
+}
+
+/**
+ * Settings › Tracking & notifications: "Fud AI Wrapped", on by default and shown only in the
+ * season. Off hides it like the banner's (x); on brings the banner back (and the automatic
+ * showing and notification, unless Wrapped was already completed).
+ */
+@Composable
+fun WrappedSettingsRow(container: AppContainer) {
+    if (!Wrapped2026.isInSeason(java.time.LocalDate.now())) return
+    val hidden by container.prefs.wrapped2026Hidden.collectAsState(initial = false)
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    androidx.compose.material3.HorizontalDivider()
+    com.apoorvdarshan.calorietracker.ui.settings.ToggleRow(
+        stringResource(R.string.wrapped_setting_title),
+        checked = !hidden,
+        icon = Icons.Outlined.Celebration,
+        subtitle = stringResource(R.string.wrapped_setting_subtitle),
+        switchModifier = Modifier.testTag("settings.wrapped.enabled"),
+        onChange = { on -> scope.launch { WrappedNotifications.setHidden(context.applicationContext, container, hidden = !on) } }
+    )
 }
 
 /** Debug builds: the stories and pop-ups on demand (see [WrappedDebug]); nothing is saved. */

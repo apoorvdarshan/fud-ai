@@ -89,4 +89,12 @@ class WrappedReminderPlannerTest {
         assertTrue(WrappedReminderPlanner.shouldDeliver(at(2026, 12, 6, 19), zone, fresh.copy(delivered = 1, lastDeliveredAt = first)))
         assertFalse(WrappedReminderPlanner.shouldDeliver(at(2026, 12, 20, 19), zone, fresh.copy(delivered = 2, lastDeliveredAt = first)))
     }
+
+    @Test
+    fun noneOnceHidden() {
+        assertEquals(Plan.Cancel, plan(at(2026, 12, 5, 9), fresh.copy(hidden = true)))
+        assertFalse(WrappedReminderPlanner.shouldDeliver(at(2026, 12, 5, 19), zone, fresh.copy(hidden = true)))
+        // Shown again: planned as before.
+        assertEquals(Plan.ScheduleAt(at(2026, 12, 5, 19)), plan(at(2026, 12, 5, 9), fresh.copy(hidden = false)))
+    }
 }

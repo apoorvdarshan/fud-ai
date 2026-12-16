@@ -103,6 +103,16 @@ open class MainActivity : AppCompatActivity() {
             intent.removeExtra("debug_wrapped_notify")
             com.apoorvdarshan.calorietracker.ui.wrapped.WrappedNotifications.debugFireIn(applicationContext, notifyIn)
         }
+        // "--ez debug_seed_sample true": fill the diary with a sample year (SampleDataSeeder).
+        if (intent.getBooleanExtra("debug_seed_sample", false)) {
+            intent.removeExtra("debug_seed_sample")
+            val container = (application as FudAIApp).container
+            lifecycleScope.launch {
+                val result = com.apoorvdarshan.calorietracker.debug.SampleDataSeeder.seed(container)
+                android.util.Log.i("FudAISeed", result)
+                android.widget.Toast.makeText(this@MainActivity, result, android.widget.Toast.LENGTH_LONG).show()
+            }
+        }
         if (!intent.getBooleanExtra("debug_wrapped", false)) return
         com.apoorvdarshan.calorietracker.ui.wrapped.WrappedDebug.request.value =
             com.apoorvdarshan.calorietracker.ui.wrapped.WrappedDebug.Request(

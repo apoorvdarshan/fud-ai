@@ -20,11 +20,12 @@ struct WrappedNotificationTests {
         now: Date,
         eligible: Bool = true,
         completed: Bool = false,
+        hidden: Bool = false,
         authorized: Bool = true,
         delivered: [Date] = []
     ) -> WrappedNotification.Plan {
         WrappedNotification.plan(
-            now: now, calendar: calendar, eligible: eligible, completed: completed,
+            now: now, calendar: calendar, eligible: eligible, completed: completed, hidden: hidden,
             authorized: authorized, delivered: delivered
         )
     }
@@ -54,6 +55,23 @@ struct WrappedNotificationTests {
         #expect(Self.plan(now: now, eligible: false) == .cancel)
         #expect(Self.plan(now: now, completed: true) == .cancel)
         #expect(Self.plan(now: now, authorized: false) == .cancel)
+    }
+
+    @Test func hiddenCancelsTheNotification() {
+        #expect(Self.plan(now: Self.date(2026, 12, 16, 10), hidden: true) == .cancel)
+        #expect(Self.plan(now: Self.date(2026, 12, 16, 10), hidden: false) == .schedule(Self.date(2026, 12, 16, 19)))
+    }
+
+    @Test func hidingStoresTheFlagAndUnhidingClearsIt() {
+        let defaults = UserDefaults.standard
+        let previous = defaults.object(forKey: WrappedSeason.hiddenKey)
+        defer { defaults.set(previous, forKey: WrappedSeason.hiddenKey) }
+        defaults.set(1_000.0, forKey: WrappedNotification.pendingFireDateKey)
+        WrappedNotification.setHidden(true)
+        #expect(WrappedSeason.isHidden)
+        #expect(defaults.object(forKey: WrappedNotification.pendingFireDateKey) == nil)
+        WrappedNotification.setHidden(false)
+        #expect(!WrappedSeason.isHidden)
     }
 
     @Test func secondWaitsThreeDaysAfterTheFirst() {

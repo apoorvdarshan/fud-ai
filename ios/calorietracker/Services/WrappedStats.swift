@@ -8,6 +8,10 @@ enum WrappedSeason {
 
     /// Set only by Close on the summary card, so a killed app shows Wrapped again.
     static let completedKey = "wrapped.2026.completed"
+    /// Set by Hide on the banner or the Settings switch: no banner, automatic showing or notification.
+    static let hiddenKey = "wrapped.2026.hidden"
+
+    static var isHidden: Bool { UserDefaults.standard.bool(forKey: hiddenKey) }
 
     /// The four pop-ups after Close, each marked done when the person moves past it.
     enum FollowUp: String, CaseIterable, Identifiable {
@@ -41,13 +45,15 @@ enum WrappedSeason {
     }
 
     /// The automatic showing at launch: in season, eligible, and Close not tapped yet.
-    static func shouldShowAutomatically(now: Date, calendar: Calendar, onboarded: Bool, loggedDays: Int, completed: Bool) -> Bool {
-        !completed && isInSeason(now, calendar: calendar) && isEligible(onboarded: onboarded, loggedDays: loggedDays)
+    static func shouldShowAutomatically(
+        now: Date, calendar: Calendar, onboarded: Bool, loggedDays: Int, completed: Bool, hidden: Bool = false
+    ) -> Bool {
+        !hidden && !completed && isInSeason(now, calendar: calendar) && isEligible(onboarded: onboarded, loggedDays: loggedDays)
     }
 
     /// The banner in Progress: any time in the season for someone who can see Wrapped.
-    static func showsBanner(now: Date, calendar: Calendar, onboarded: Bool, loggedDays: Int) -> Bool {
-        isInSeason(now, calendar: calendar) && isEligible(onboarded: onboarded, loggedDays: loggedDays)
+    static func showsBanner(now: Date, calendar: Calendar, onboarded: Bool, loggedDays: Int, hidden: Bool = false) -> Bool {
+        !hidden && isInSeason(now, calendar: calendar) && isEligible(onboarded: onboarded, loggedDays: loggedDays)
     }
 
     /// The follow-ups still to show after Close. Plus and Pro is left out for someone who

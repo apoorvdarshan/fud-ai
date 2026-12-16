@@ -27,11 +27,12 @@ enum WrappedNotification {
         calendar: Calendar,
         eligible: Bool,
         completed: Bool,
+        hidden: Bool = false,
         authorized: Bool,
         delivered: [Date]
     ) -> Plan {
         let season = WrappedSeason.season(calendar: calendar)
-        guard authorized, eligible, !completed, season.contains(now), delivered.count < maxDelivered else {
+        guard authorized, eligible, !completed, !hidden, season.contains(now), delivered.count < maxDelivered else {
             return .cancel
         }
         var earliest = now.addingTimeInterval(minimumLead)
@@ -65,7 +66,7 @@ enum WrappedNotification {
 
     /// Schedules, reschedules or cancels the notification for the current state.
     @MainActor
-    static func refresh(eligible: Bool, completed: Bool, now: Date = .now, calendar: Calendar = .current) async {
+    static func refresh(eligible: Bool, completed: Bool, hidden: Bool, now: Date = .now, calendar: Calendar = .current) async {
         let defaults = UserDefaults.standard
         let pendingStored = defaults.object(forKey: pendingFireDateKey) as? Double
         let settled = settleDelivered(
@@ -77,7 +78,7 @@ enum WrappedNotification {
 
         let settings = await UNUserNotificationCenter.current().notificationSettings()
         let authorized = settings.authorizationStatus == .authorized || settings.authorizationStatus == .provisional
-        switch plan(now: now, calendar: calendar, eligible: eligible, completed: completed,
+        switch plan(now: now, calendar: calendar, eligible: eligible, completed: completed, hidden: hidden,
                     authorized: authorized, delivered: settled.delivered) {
         case .cancel:
             cancel()
@@ -112,6 +113,12 @@ enum WrappedNotification {
         content.sound = .default
         content.userInfo = ["openWrapped": true]
         return content
+    }
+
+    /// Hide on the banner, or the Settings switch turned off.
+    static func setHidden(_ hidden: Bool) {
+        UserDefaults.standard.set(hidden, forKey: WrappedSeason.hiddenKey)
+        if hidden { cancel() }
     }
 
     // MARK: Tap

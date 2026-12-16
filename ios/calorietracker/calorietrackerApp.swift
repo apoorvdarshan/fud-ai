@@ -120,7 +120,7 @@ struct calorietrackerApp: App {
     /// Wrapped opens by itself until Close is tapped on its last card. After that, a launch
     /// only brings back follow-up pop-ups a killed app left unfinished.
     private func automaticWrapped(now: Date = .now, calendar: Calendar = .current) -> WrappedPresentation? {
-        guard WrappedSeason.isInSeason(now, calendar: calendar) else { return nil }
+        guard !WrappedSeason.isHidden, WrappedSeason.isInSeason(now, calendar: calendar) else { return nil }
         let loggedDays = WrappedStats.loggedDays(foods: foodStore.entries.map(\.timestamp), now: now, calendar: calendar)
         guard WrappedSeason.isEligible(onboarded: hasCompletedOnboarding, loggedDays: loggedDays) else { return nil }
         let mode: WrappedPresentation.Mode
@@ -173,7 +173,8 @@ struct calorietrackerApp: App {
         let loggedDays = WrappedStats.loggedDays(foods: foodStore.entries.map(\.timestamp), now: now, calendar: .current)
         let eligible = WrappedSeason.isEligible(onboarded: hasCompletedOnboarding, loggedDays: loggedDays)
         let completed = UserDefaults.standard.bool(forKey: WrappedSeason.completedKey)
-        Task { await WrappedNotification.refresh(eligible: eligible, completed: completed, now: now) }
+        let hidden = WrappedSeason.isHidden
+        Task { await WrappedNotification.refresh(eligible: eligible, completed: completed, hidden: hidden, now: now) }
     }
 
     private func wrappedPresentation(

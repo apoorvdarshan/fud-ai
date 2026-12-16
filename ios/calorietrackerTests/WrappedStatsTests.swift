@@ -78,6 +78,16 @@ struct WrappedStatsTests {
         #expect(!WrappedSeason.showsBanner(now: Self.date(2027, 2, 2), calendar: c, onboarded: true, loggedDays: 30))
     }
 
+    @Test func hiddenStopsTheBannerAndTheAutomaticShowing() {
+        let c = Self.calendar
+        #expect(!WrappedSeason.showsBanner(now: Self.now, calendar: c, onboarded: true, loggedDays: 30, hidden: true))
+        #expect(!WrappedSeason.shouldShowAutomatically(now: Self.now, calendar: c, onboarded: true, loggedDays: 30, completed: false, hidden: true))
+        // Turned back on: the banner returns, the automatic showing only if not completed.
+        #expect(WrappedSeason.showsBanner(now: Self.now, calendar: c, onboarded: true, loggedDays: 30, hidden: false))
+        #expect(!WrappedSeason.shouldShowAutomatically(now: Self.now, calendar: c, onboarded: true, loggedDays: 30, completed: true, hidden: false))
+        #expect(WrappedSeason.hiddenKey == "wrapped.2026.hidden")
+    }
+
     @Test func loggedDaysCountOnlyDistinctDaysOf2026UpToNow() {
         let dates = [
             Self.date(2025, 12, 31, 23), Self.date(2026, 1, 1, 0, 0, 1), Self.date(2026, 1, 1, 22),

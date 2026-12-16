@@ -16,7 +16,11 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.ui.theme.FudAITheme
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.test.captureToImage
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -96,5 +100,39 @@ class WrappedStoryRestorationTest {
         pressBack()
         compose.waitForIdle()
         compose.onAllNodes(androidx.compose.ui.test.hasTestTag("wrapped.loading")).assertCountEquals(1)
+    }
+
+    @Test
+    fun theLoadingScreenStaysOpaqueWhenItsCallerRecomposes() {
+        var tick by mutableIntStateOf(0)
+        compose.setContent {
+            FudAITheme {
+                // Read here so each tick recomposes the caller, as PostUpdatePromptsHost does;
+                // Compose then resets the dialog window's background to transparent.
+                androidx.compose.foundation.text.BasicText("tick $tick")
+                WrappedStoryOrLoading(data = null, onClose = {})
+            }
+        }
+        repeat(3) {
+            tick++
+            compose.waitForIdle()
+        }
+        val image = compose.onNode(androidx.compose.ui.test.hasTestTag("wrapped.loading")).captureToImage().asAndroidBitmap()
+        for ((x, y) in listOf(2 to 2, image.width / 2 to 2, image.width - 3 to image.height / 2, 2 to image.height - 3)) {
+            assertEquals("pixel ($x, $y) must be opaque", 255, android.graphics.Color.alpha(image.getPixel(x, y)))
+        }
+    }
+
+    @Test
+    fun aStoryOpenedAnywhereCountsAsOnScreen() {
+        var open by mutableStateOf(true)
+        compose.setContent {
+            FudAITheme { if (open) WrappedStoryOrLoading(WrappedDebug.sample(), onClose = {}) }
+        }
+        compose.waitForIdle()
+        assertTrue(WrappedPresence.isShowing)
+        open = false
+        compose.waitForIdle()
+        assertFalse(WrappedPresence.isShowing)
     }
 }

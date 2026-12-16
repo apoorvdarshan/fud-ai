@@ -16,7 +16,6 @@ import java.time.temporal.ChronoUnit
 import kotlin.math.abs
 import kotlin.math.roundToInt
 import kotlin.math.roundToLong
-import kotlin.math.sign
 
 /**
  * Fud AI Wrapped 2026 (shared/wrapped/README.md): when it shows and what it says. Pure, with
@@ -122,8 +121,15 @@ object Wrapped2026 {
             WeightStats(first, last, weighIns.size, weightTrend(first, last, input.weightGoal, input.goalWeightKg))
         }
 
-        val sessions = input.workoutSessions.filter { inYear(it.startedAt) }
-        val imported = input.importedWorkouts.filter { inYear(it.startedAt) }
+        // Workouts count on their diary day, as on iOS: a calculated workout's startedAt is when
+        // it was calculated, not the day it belongs to.
+        val lastDay = day(end)
+        fun inYearDiary(key: String): Boolean {
+            val date = runCatching { LocalDate.parse(key) }.getOrNull() ?: return false
+            return date.year == YEAR && !date.isAfter(lastDay)
+        }
+        val sessions = input.workoutSessions.filter { inYearDiary(it.diaryDateKey) }
+        val imported = input.importedWorkouts.filter { inYearDiary(it.diaryDateKey) }
         val workouts = if (sessions.isEmpty() && imported.isEmpty()) null else WorkoutStats(
             sessions = sessions.size + imported.size,
             minutes = sessions.sumOf { it.durationMinutes.toLong() } + imported.sumOf { it.durationMinutes.toLong() }
@@ -184,20 +190,21 @@ object Wrapped2026 {
     }
 
     /**
-     * Only good news: the change counts as progress when it heads the way the goal weight (or,
-     * without one, the lose / gain goal) points. Anything else is told without a number.
+     * Only good news, the same rule on both platforms. With a goal weight at least
+     * [MIN_WEIGHT_CHANGE_KG] from the first weigh-in, it counts when the year ended at least that
+     * much closer to the goal weight (an overshoot that ends farther away does not). Otherwise
+     * the lose / gain goal decides by direction, and maintain is never a change to celebrate.
+     * Anything else is told without a number.
      */
     fun weightTrend(firstKg: Double, lastKg: Double, goal: WeightGoal, goalWeightKg: Double?): WeightTrend {
-        val change = lastKg - firstKg
-        if (abs(change) < MIN_WEIGHT_CHANGE_KG) return WeightTrend.NEUTRAL
-        val wanted = when {
-            goalWeightKg != null && goalWeightKg > 0 && abs(goalWeightKg - firstKg) >= MIN_WEIGHT_CHANGE_KG ->
-                sign(goalWeightKg - firstKg)
-            goal == WeightGoal.LOSE -> -1.0
-            goal == WeightGoal.GAIN -> 1.0
-            else -> 0.0
+        val towards = if (goalWeightKg != null && goalWeightKg > 0 && abs(goalWeightKg - firstKg) >= MIN_WEIGHT_CHANGE_KG) {
+            abs(lastKg - goalWeightKg) <= abs(firstKg - goalWeightKg) - MIN_WEIGHT_CHANGE_KG
+        } else when (goal) {
+            WeightGoal.LOSE -> lastKg <= firstKg - MIN_WEIGHT_CHANGE_KG
+            WeightGoal.GAIN -> lastKg >= firstKg + MIN_WEIGHT_CHANGE_KG
+            else -> false
         }
-        return if (wanted != 0.0 && sign(change) == wanted) WeightTrend.TOWARDS_GOAL else WeightTrend.NEUTRAL
+        return if (towards) WeightTrend.TOWARDS_GOAL else WeightTrend.NEUTRAL
     }
 
     private const val MIN_WEIGHT_CHANGE_KG = 0.05

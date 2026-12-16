@@ -448,7 +448,16 @@ class PreferencesStore(
         ds.edit {
             it[Keys.WRAPPED_2026_NOTIFICATIONS_DELIVERED] = (it[Keys.WRAPPED_2026_NOTIFICATIONS_DELIVERED] ?: 0) + 1
             it[Keys.WRAPPED_2026_LAST_NOTIFICATION_AT] = atMillis
+            it.remove(Keys.WRAPPED_2026_SCHEDULED_AT)
         }
+    }
+
+    /** When "Your Wrapped is ready" is armed for (epoch ms), so a refresh keeps it. */
+    val wrapped2026ScheduledAt: Flow<Long?> = ds.data.map { it[Keys.WRAPPED_2026_SCHEDULED_AT] }
+    /** Written only when it changes: every write rewrites the whole store. */
+    suspend fun setWrapped2026ScheduledAt(atMillis: Long?) {
+        if (ds.data.first()[Keys.WRAPPED_2026_SCHEDULED_AT] == atMillis) return
+        ds.edit { if (atMillis == null) it.remove(Keys.WRAPPED_2026_SCHEDULED_AT) else it[Keys.WRAPPED_2026_SCHEDULED_AT] = atMillis }
     }
 
     val hasSeenMeetDeveloperPrompt: Flow<Boolean> = ds.data.map { it[Keys.HAS_SEEN_MEET_DEVELOPER_PROMPT] ?: false }
@@ -2117,6 +2126,7 @@ class PreferencesStore(
         val WRAPPED_2026_FOLLOW_UP_STEP = intPreferencesKey("wrapped.2026.followUpStep")
         val WRAPPED_2026_HIDDEN = booleanPreferencesKey("wrapped.2026.hidden")
         val WRAPPED_2026_ELIGIBLE = booleanPreferencesKey("wrapped.2026.eligible")
+        val WRAPPED_2026_SCHEDULED_AT = longPreferencesKey("wrapped.2026.scheduledAt")
         val WRAPPED_2026_NOTIFICATIONS_DELIVERED = intPreferencesKey("wrapped.2026.notificationsDelivered")
         val WRAPPED_2026_LAST_NOTIFICATION_AT = longPreferencesKey("wrapped.2026.lastNotificationAt")
         val HAS_SEEN_PRODUCT_HUNT_LAUNCH_PROMPT = booleanPreferencesKey("hasSeenProductHuntLaunchPrompt.2026-09-29")

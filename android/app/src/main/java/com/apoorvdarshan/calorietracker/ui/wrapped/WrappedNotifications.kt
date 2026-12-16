@@ -56,9 +56,22 @@ object WrappedNotifications {
             val state = state(container, now, zone)
             val plan = if (state == null || !allowed(context, container)) WrappedReminderPlanner.Plan.Cancel
             else WrappedReminderPlanner.plan(now, zone, state)
+            val prefs = container.prefs
             when (plan) {
-                is WrappedReminderPlanner.Plan.ScheduleAt -> arm(context, plan.at.toEpochMilli(), force = false)
-                WrappedReminderPlanner.Plan.Cancel -> cancelPending(context)
+                is WrappedReminderPlanner.Plan.ScheduleAt -> {
+                    arm(context, plan.at.toEpochMilli(), force = false)
+                    prefs.setWrapped2026ScheduledAt(plan.at.toEpochMilli())
+                    // Close or Hide while the year was read: they cancel after saving, so either
+                    // their cancel comes after this alarm or the saved state already says so here.
+                    if (prefs.wrapped2026Completed.first() || prefs.wrapped2026Hidden.first()) {
+                        cancelPending(context)
+                        prefs.setWrapped2026ScheduledAt(null)
+                    }
+                }
+                WrappedReminderPlanner.Plan.Cancel -> {
+                    cancelPending(context)
+                    prefs.setWrapped2026ScheduledAt(null)
+                }
             }
         }.onFailure { Log.w(TAG, "Wrapped notification refresh failed", it) }
     }
@@ -97,7 +110,8 @@ object WrappedNotifications {
             eligible = Wrapped2026.isEligible(onboarded = true, daysLogged = days),
             completed = false,
             delivered = delivered,
-            lastDeliveredAt = prefs.wrapped2026LastNotificationAt.first()?.let(Instant::ofEpochMilli)
+            lastDeliveredAt = prefs.wrapped2026LastNotificationAt.first()?.let(Instant::ofEpochMilli),
+            scheduledAt = prefs.wrapped2026ScheduledAt.first()?.let(Instant::ofEpochMilli)
         )
     }
 
@@ -147,6 +161,8 @@ object WrappedNotifications {
         if (!force) {
             val state = state(container, now, zone) ?: return
             if (!WrappedReminderPlanner.shouldDeliver(now, zone, state)) {
+                // This alarm was not the one to send: pick a fresh time rather than keep it.
+                container.prefs.setWrapped2026ScheduledAt(null)
                 refresh(context, container, now, zone)
                 return
             }

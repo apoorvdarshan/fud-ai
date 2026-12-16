@@ -414,6 +414,9 @@ fun WrappedStoryOrLoading(
         Box(
             Modifier
                 .fillMaxSize()
+                // Its own opaque base: the dialog's window background can't be relied on (see
+                // FullScreenDialogWindow), and the gradient starts translucent.
+                .background(Color.Black)
                 .background(Brush.verticalGradient(listOf(palette.first.copy(alpha = 0.55f), palette.base)))
                 .testTag("wrapped.loading"),
             contentAlignment = Alignment.Center
@@ -428,6 +431,7 @@ fun WrappedStoryOrLoading(
  */
 @Composable
 private fun StoryWindow(own: Boolean, content: @Composable () -> Unit) {
+    MarkWrappedOnScreen()
     if (!own) {
         content()
         return
@@ -446,7 +450,13 @@ private fun StoryWindow(own: Boolean, content: @Composable () -> Unit) {
     }
 }
 
-/** The dialog window covers the whole screen, behind light system bar icons. */
+/**
+ * The dialog window covers the whole screen, behind light system bar icons.
+ *
+ * The black window background set here is only a first-frame fallback: Compose's Dialog resets
+ * it to transparent (DialogWrapper.updateParameters) whenever the composable calling Dialog
+ * recomposes. Every full-screen Wrapped screen must paint its own opaque base.
+ */
 @Composable
 internal fun FullScreenDialogWindow() {
     val view = LocalView.current
@@ -481,5 +491,25 @@ internal fun FullScreenDialogWindow() {
             }
         }
         onDispose { }
+    }
+}
+
+/**
+ * Whether any Wrapped story or pop-up is on screen, wherever it was opened (the launch, the
+ * Progress banner, Settings, a notification), so the launch check never opens a second one
+ * over it. Counted by the screens themselves while they are shown.
+ */
+object WrappedPresence {
+    private val shown = java.util.concurrent.atomic.AtomicInteger(0)
+    val isShowing: Boolean get() = shown.get() > 0
+    internal fun enter() { shown.incrementAndGet() }
+    internal fun leave() { shown.decrementAndGet() }
+}
+
+@Composable
+internal fun MarkWrappedOnScreen() {
+    DisposableEffect(Unit) {
+        WrappedPresence.enter()
+        onDispose { WrappedPresence.leave() }
     }
 }

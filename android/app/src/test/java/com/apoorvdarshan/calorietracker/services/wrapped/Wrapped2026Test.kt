@@ -301,7 +301,7 @@ class Wrapped2026Test {
     @Test
     fun workoutsCountInAppAndImportedSessions() {
         val session = WorkoutSession(diaryDateKey = "2026-09-01", startedAt = at(2026, 9, 1, 18), completedAt = at(2026, 9, 1, 19), durationSeconds = 45 * 60, exercises = emptyList())
-        val old = session.copy(startedAt = at(2025, 9, 1, 18))
+        val old = session.copy(diaryDateKey = "2025-09-01", startedAt = at(2025, 9, 1, 18))
         val imported = ImportedHealthWorkout(
             id = "run", exerciseType = 56, startedAt = at(2026, 10, 1, 7), endedAt = at(2026, 10, 1, 7, 30),
             durationSeconds = 30 * 60, sourcePackage = "com.example", diaryDateKey = "2026-10-01"
@@ -312,6 +312,43 @@ class Wrapped2026Test {
         assertEquals(1, onlyImported.workouts?.sessions)
         assertNull(compute(WrappedInput(januaryDays(1))).workouts)
         assertTrue(WrappedCard.BEYOND in onlyImported.cards)
+    }
+
+    @Test
+    fun workoutsCountOnTheirDiaryDayNotWhenTheyWereSaved() {
+        // A workout calculated in January 2027 for 31 December 2026 belongs to 2026...
+        val lateCalc = WorkoutSession(diaryDateKey = "2026-12-31", startedAt = at(2027, 1, 2, 9), completedAt = at(2027, 1, 2, 9), durationSeconds = 20 * 60, exercises = emptyList())
+        // ...and one calculated in 2026 for a 2025 day does not.
+        val backfilled = lateCalc.copy(diaryDateKey = "2025-12-30", startedAt = at(2026, 1, 3, 9))
+        val imported = ImportedHealthWorkout(
+            id = "late", exerciseType = 56, startedAt = at(2025, 12, 31, 23, 50), endedAt = at(2026, 1, 1, 0, 20),
+            durationSeconds = 30 * 60, sourcePackage = "com.example", diaryDateKey = "2026-01-01"
+        )
+        val stats = Wrapped2026.compute(
+            WrappedInput(januaryDays(1), workoutSessions = listOf(lateCalc, backfilled), importedWorkouts = listOf(imported)),
+            at(2027, 1, 5, 12), zone
+        )
+        assertEquals(WorkoutStats(sessions = 2, minutes = 50), stats.workouts)
+        // Before the year is over, a diary day after today is not counted yet.
+        val midYear = Wrapped2026.compute(WrappedInput(januaryDays(1), workoutSessions = listOf(lateCalc)), at(2026, 12, 20, 12), zone)
+        assertNull(midYear.workouts)
+    }
+
+    @Test
+    fun weightRuleVectorsSharedWithIos() {
+        fun t(first: Double, last: Double, goal: WeightGoal, target: Double?) = Wrapped2026.weightTrend(first, last, goal, target)
+        assertEquals(WeightTrend.NEUTRAL, t(80.0, 75.0, WeightGoal.MAINTAIN, 78.0))
+        // An overshoot that ends farther from the target than it started.
+        assertEquals(WeightTrend.NEUTRAL, t(70.0, 49.0, WeightGoal.LOSE, 60.0))
+        assertEquals(WeightTrend.TOWARDS_GOAL, t(80.0, 76.0, WeightGoal.LOSE, 70.0))
+        assertEquals(WeightTrend.TOWARDS_GOAL, t(80.0, 65.0, WeightGoal.LOSE, 70.0))
+        assertEquals(WeightTrend.NEUTRAL, t(80.0, 79.98, WeightGoal.LOSE, null))
+        assertEquals(WeightTrend.TOWARDS_GOAL, t(60.0, 63.0, WeightGoal.GAIN, null))
+        // Target equal to the first weigh-in: the direction rule decides.
+        assertEquals(WeightTrend.TOWARDS_GOAL, t(80.0, 78.0, WeightGoal.LOSE, 80.0))
+        assertEquals(WeightTrend.NEUTRAL, t(75.0, 77.0, WeightGoal.MAINTAIN, 75.0))
+        // The amount shown is always the plain change.
+        assertEquals(15.0, WeightStats(80.0, 65.0, 2, WeightTrend.TOWARDS_GOAL).changeKg, 1e-9)
     }
 
     // Personality: the first rule that matches

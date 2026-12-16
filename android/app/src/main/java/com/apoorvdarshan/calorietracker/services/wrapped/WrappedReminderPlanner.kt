@@ -29,14 +29,32 @@ object WrappedReminderPlanner {
         val delivered: Int,
         val lastDeliveredAt: Instant?,
         /** Hidden from the Progress banner or Settings: no notification at all. */
-        val hidden: Boolean = false
+        val hidden: Boolean = false,
+        /** The time already armed by an earlier plan, if any. */
+        val scheduledAt: Instant? = null
     )
+
+    /**
+     * How late an armed time may be and still be kept: alarms are inexact, so a refresh just
+     * after 19:00 keeps tonight's (it fires at once) instead of moving it to tomorrow.
+     */
+    val KEEP_GRACE: Duration = Duration.ofHours(1)
 
     fun plan(now: Instant, zone: ZoneId, state: State): Plan {
         if (!Wrapped2026.isInSeason(now.atZone(zone).toLocalDate())) return Plan.Cancel
         if (state.hidden || !state.eligible || state.completed || state.delivered >= MAX_DELIVERED) return Plan.Cancel
-        var earliest = now.plus(MIN_LEAD)
         val last = state.lastDeliveredAt
+        // An armed time that is still valid stays: the lead rule only applies when picking a new
+        // one. Re-planning every refresh moved tonight's 19:00 to tomorrow after 18:00, every
+        // evening, so it never came.
+        state.scheduledAt?.let { armed ->
+            val gapKept = state.delivered == 0 || last == null || !armed.isBefore(last.plus(GAP_AFTER_FIRST))
+            val notDelivered = last == null || armed.isAfter(last)
+            if (!armed.isBefore(now.minus(KEEP_GRACE)) && notDelivered && gapKept &&
+                Wrapped2026.isInSeason(armed.atZone(zone).toLocalDate())
+            ) return Plan.ScheduleAt(armed)
+        }
+        var earliest = now.plus(MIN_LEAD)
         if (state.delivered > 0 && last != null) {
             val afterGap = last.plus(GAP_AFTER_FIRST)
             if (afterGap.isAfter(earliest)) earliest = afterGap

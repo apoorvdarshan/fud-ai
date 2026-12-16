@@ -95,6 +95,25 @@ the banner), each in the same visual style as Wrapped but simpler, each with its
 
 Each of these is marked done for 2026 when the person moves past it, so it is not repeated.
 
+## Notification: "Your Wrapped is ready"
+
+A local notification (no server), only if the person already allows notifications from Fud AI (it never
+asks for permission). Title "Your 2026 Wrapped is ready 🎉", body "See your year on Fud AI: your top foods,
+streaks and food personality." (19 languages). Tapping it opens the app straight into Wrapped (the full
+first showing, with the follow-up pop-ups after Close, unless Wrapped was already completed, in which case
+it opens the replay without pop-ups).
+
+- Who: in season, eligible (onboarded, 7+ logged days in 2026), Wrapped not completed.
+- When: the next 19:00 local time that is at least 1 hour away and inside the season. At most one pending
+  at a time (fixed identifier, rescheduling replaces it) and at most 2 delivered in total per person
+  (count stored), the second no earlier than 3 days after the first.
+- Scheduled whenever the app runs (launch, and going to the background), and cancelled the moment Wrapped
+  is completed or the season ends.
+- Android also checks from the existing periodic background worker (WorkManager), so people who haven't
+  opened the app since the update still get it. Own channel "Announcements" (19 languages), default
+  importance; respects POST_NOTIFICATIONS (API 33+) and a disabled channel.
+- iOS has no background task in the app, so it is scheduled only when the app runs (e.g. opened from a
+  widget, Shortcut or the voice assistant, where Wrapped does not open by itself, or closed mid-way).
 ## Data and privacy
 
 Read from the app's own stores (food diary, water, weight, workouts, profile goals and units). Nothing is

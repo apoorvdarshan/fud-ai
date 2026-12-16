@@ -63,4 +63,5 @@
     <string name="health_insights_settings_age_desc">Показывает примерный возраст здоровья в разделе «Прогресс».</string>
     <string name="health_insights_settings_diet">Оценка качества питания</string>
     <string name="health_insights_settings_diet_desc">Показывает оценку качества питания в разделе «Прогресс».</string>
+    <string name="health_insights_age_needs_profile">Для возраста здоровья в профиле нужны твой возраст (от 18 лет), рост и вес.</string>
 </resources>

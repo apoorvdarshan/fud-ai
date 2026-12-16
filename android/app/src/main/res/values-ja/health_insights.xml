@@ -60,4 +60,5 @@
     <string name="health_insights_settings_age_desc">進捗に推定の健康年齢を表示します。</string>
     <string name="health_insights_settings_diet">食事の質スコア</string>
     <string name="health_insights_settings_diet_desc">進捗に食事の質スコアを表示します。</string>
+    <string name="health_insights_age_needs_profile">健康年齢には、プロフィールの年齢（18歳以上）、身長、体重が必要です。</string>
 </resources>

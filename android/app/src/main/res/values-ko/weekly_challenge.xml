@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="challenge_destination_progress">내 진행 상황</string>
-    <string name="challenge_destination_weekly">주간 챌린지</string>
+    <string name="challenge_destination_progress">진행</string>
+    <string name="challenge_destination_weekly">챌린지</string>
+    <string name="challenge_destination_health">건강</string>
     <string name="challenge_title">주간 챌린지</string>
     <string name="challenge_week_range">%1$s~%2$s</string>
     <string name="challenge_last_updated">마지막 업데이트: %1$s</string>

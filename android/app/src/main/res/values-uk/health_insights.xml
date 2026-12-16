@@ -63,4 +63,5 @@
     <string name="health_insights_settings_age_desc">Показує орієнтовний вік здоров’я в розділі «Прогрес».</string>
     <string name="health_insights_settings_diet">Оцінка якості харчування</string>
     <string name="health_insights_settings_diet_desc">Показує оцінку якості харчування в розділі «Прогрес».</string>
+    <string name="health_insights_age_needs_profile">Для віку здоров’я в профілі потрібні твій вік (від 18 років), зріст і вага.</string>
 </resources>

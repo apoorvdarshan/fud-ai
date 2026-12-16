@@ -5,186 +5,37 @@
 <h1 align="center">Fud AI</h1>
 
 <p align="center">
-  <strong>Eat Smart, Live Better</strong><br>
-  Snap, speak, or type your food — AI handles the rest.
+  <strong>Track meals, nutrients, and workouts on iPhone, iPad, and Android.</strong><br>
+  Keep a local diary without an account. Use a nutrition label, scan a barcode, or let AI estimate a meal from photos, speech, or text.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/iOS-17.6+-blue?logo=apple" alt="iOS">
-  <img src="https://img.shields.io/badge/Android-8.0+-green?logo=android" alt="Android">
-  <img src="https://img.shields.io/badge/swift-5-orange?logo=swift" alt="Swift">
-  <img src="https://img.shields.io/badge/kotlin-2.2-7F52FF?logo=kotlin" alt="Kotlin">
-  <img src="https://img.shields.io/badge/UI-SwiftUI%20%2F%20Compose-purple" alt="UI">
-  <img src="https://img.shields.io/badge/privacy-local--first-brightgreen" alt="Local-first privacy">
-  <img src="https://img.shields.io/badge/languages-iOS%2019%20%2F%20Android%2019-blue" alt="iOS 19 languages / Android 19 languages">
-  <img src="https://img.shields.io/badge/license-MIT-green" alt="License">
-  <a href="#credits"><img src="docs/assets/code-reviews.svg" alt="Code reviews by Qodo and Greptile"></a>
-  <img src="https://img.shields.io/badge/Udyam-Registered-green" alt="Udyam Registered">
-  <img src="https://img.shields.io/badge/D--U--N--S-311099925-blue" alt="D-U-N-S 311099925">
-  <a href="https://github.com/apoorvdarshan/fud-ai/stargazers"><img src="https://img.shields.io/github/stars/apoorvdarshan/fud-ai?style=flat&logo=github&color=yellow" alt="GitHub stars"></a>
   <a href="https://apps.apple.com/us/app/fud-ai-calorie-tracker/id6758935726"><img src="https://img.shields.io/badge/App%20Store-Download-black?logo=apple" alt="App Store"></a>
   <a href="https://play.google.com/store/apps/details?id=com.apoorvdarshan.calorietracker"><img src="https://img.shields.io/badge/Google%20Play-Download-414141?logo=googleplay" alt="Google Play"></a>
 </p>
 
----
+[Website](https://fud-ai.app) · [Discord `/ask`](https://discord.gg/Py4VrFctP3) · [Report an Issue](https://github.com/apoorvdarshan/fud-ai/issues/new?template=bug_report.yml) · [Request a Feature](https://github.com/apoorvdarshan/fud-ai/issues/new?template=feature_request.yml)
 
-Open-source calorie and nutrition tracker for iPhone, iPad, and Android. Log food by voice, photo, barcode, text, or manual entry; review the estimate before saving; and track macros, water, progress, and workouts. Use your own AI key, choose a supported on-device option, or subscribe to optional Hosted Plus/Pro without managing a key. The core tracker has no required account, general Fud AI-operated cloud sync, analytics, or ads. The optional 18+ Weekly Challenge shares a display profile and aggregate scores, not your raw diary.
+## Log your first meal
 
-**In this build:** Home has the seven-day diary strip, a calendar popup, and a round **+** for logging food or finding Favorites. Open Weekly Challenge inside Progress, or switch between your workout diary and exercise library inside Workouts. Live Voice starts from the orb; you can choose a mascot in Settings, and the Talk to Fud AI control on the Lock Screen and in Control Center (the Quick Settings tile and voice widget on Android) shows the one you pick. [Release notes](RELEASE_NOTES.md)
+On **Home**, choose a day in the seven-day strip or open the calendar. Tap **+** and pick the quickest way to log what you ate:
 
-Normal updates preserve existing local and Health data.
+| What you have | What to do |
+| --- | --- |
+| A nutrition label | Choose **Manual Entry**, enter the name, calories and macros for your portion, then save. No AI key or subscription required. |
+| A packaged food | Choose **Photo & Scan → Barcode**. Check the Open Food Facts result against the label. If the product is missing, use **Manual Entry**. |
+| A plate of food | Take a photo or choose up to 10 images. Add a note for ingredients the camera can't see, such as oil used for cooking. |
+| A description | Try **Describe Meal** with “Two eggs scrambled in a teaspoon of butter and one slice of toast.” Review the portions and edit the estimate before saving. |
 
-[App Store](https://apps.apple.com/us/app/fud-ai-calorie-tracker/id6758935726) · [Google Play](https://play.google.com/store/apps/details?id=com.apoorvdarshan.calorietracker) · [Website](https://fud-ai.app) · [Discord `/ask`](https://discord.gg/Py4VrFctP3) · [Report an Issue](https://github.com/apoorvdarshan/fud-ai/issues/new?template=bug_report.yml) · [Request a Feature](https://github.com/apoorvdarshan/fud-ai/issues/new?template=feature_request.yml)
+For a meal you eat often, save it to **Favorites** and find it again under **+**. For a conversation, tap the orb beside **+** to start **Live Voice**.
 
----
+**AI is optional.** Choose a [supported on-device model](local-models/README.md), bring your own provider key in **Settings → AI Access**, or use Hosted Plus or Pro. Hosted AI offers up to three free scans while the daily allowance lasts. [See what leaves your device](#privacy).
 
-## Business Registration
-
-Fud AI is a Udyam-registered micro enterprise in India, operating as a sole proprietorship in Services. Registration number: **UDYAM-DL-06-0225072**, registered on **9 September 2026**.
-
-Its Dun & Bradstreet D-U-N-S Number is **311099925**, issued on **28 October 2026**.
-
-## Features
-
-### Logging
-- **Photo & Scan menu** — a focused submenu for Camera, Photos, and Barcode
-- **Multi-photo Camera** — keep taking photos, review them horizontally, add an optional note, then analyze up to 10 separate images together
-- **iOS Share Extension** — send a food photo from Photos or another app directly into Fud AI for review and logging
-- **Barcode lookup** — scan packaged foods on iOS and Android and fill nutrition from Open Food Facts when product data is available
-- **Multi-photo library import** — select up to 10 existing images, add an optional note, and analyze them together
-- **Text input** — type food descriptions
-- **Voice input** — speak your meals hands-free (6 STT options with per-provider language selection, see below)
-- **iOS Siri Shortcuts** — say phrases like "Log food in Fud AI", "Calories today in Fud AI", or "Log my weight in Fud AI"; the phrase guide lives under + → Describe Meal → Siri Phrases. Shortcuts actions also log water, read a day's diary, edit or delete an entry, and export the diary as JSON or CSV
-- **Manual Entry** — log known calories and macros without AI
-- **Smart serving units** — AI can show slices, pieces, cups, ml, or other visible serving units while grams stay the source of truth
-- **Review nutrition unlock** — correct calories, macros, and detailed nutrients before logging, then lock again so serving changes scale from your edits
-- **Meal What if?** — preview how a reviewed meal changes today's calories and macros, then ask AI for a practical suggestion before logging
-- **Saved Meals** — Recents, Frequent, and Favorites with safer swipe actions, search, and drag-to-reorder
-- **Repeating foods** — choose Repeat… on a logged food (a daily vitamin, your morning coffee) and it logs itself on the days and at the time you pick; pause it, skip the next day, or stop it from Saved Meals. Entries are added when the app opens, once per day, and a deleted one never comes back
-- **Retryable analysis** — failed image analysis offers Retry and Cancel without limiting the number of retries
-
-### Intelligence
-- **AI Coach tab** — multi-turn chat with memory. Coach can retrieve relevant profile, weight, body-fat, nutrition, workout, and explicitly logged fasting context, then answer questions like "what's my expected weight in 30 days?" or "how did my training go this week?". It never treats a missing meal log as proof that you fasted. Camera/photo attachments work on both platforms. Memory persists across launches; Reset starts a fresh conversation. Long-press any reply to copy.
-- **AI Access** — free Bring Your Own Key: pick provider, model, fallback, custom instructions, and speech language directly on device. (The optional Fud AI Premium proxy from earlier iOS versions has been discontinued.)
-- **Apple Intelligence fallback** — on supported iPhones, food-description analysis for text, voice-transcribed, and Siri food logs can use Apple Intelligence on-device as the final fallback after BYOK provider/fallback attempts fail.
-- **AI optional nutrient goals** — estimate detailed nutrient goals from profile data without changing calorie/protein/carbs/fat formulas.
-- **Goal-aware prompt chips** — suggested questions change based on whether your goal is Lose / Gain / Maintain
-- **Thermodynamic weight forecast** — expected weight at 30/60/90 days, predicted vs observed weekly change, days-to-goal, under-logging detection. Surfaced through Coach as live context on every turn.
-- **Resilient requests** — transient provider overloads (503 / 529 / 429) auto-retry with 1s / 2s / 4s exponential backoff across both food analysis and Coach chat, so short spikes resolve invisibly
-
-### Tracking
-- **Expanded nutrients** per entry — macros plus sugar, fiber, fats, cholesterol, sodium, potassium, calcium, iron, magnesium, zinc, vitamins, folate, omega-3, and more when available
-- **Custom Home nutrient cards** — swap the top cards from protein/carbs/fat to fiber, sodium, vitamin D, calcium, or other tracked nutrients
-- **Optional nutrient goals** — set or AI-estimate goals for the non-macro nutrients; these stay separate from the calorie and macro calculator
-- **Scrollable week calendar** — swipe to any past week, configurable start day
-- **Food log sorting** — keep the default grouped view, or sort meal sections by latest logging order from the Home screen
-- **Progress charts** — switch between weight, optional body fat, and calculated workout burn, alongside calorie history and macro averages (1W to All Time)
-- **Diet quality score and health age** — Progress scores the nutrients you log (0–100, against general dietary guidelines) and estimates a health age from weight, activity, diet quality and water; both are calculated on the device, explained in the app, and can be switched off in App Settings. Not a medical assessment. Rules: [shared/health-insights](shared/health-insights/README.md)
-- **Progress summaries** — weight and body-fat ranges show average and net change for the selected week, month, or longer window
-- **Decimal nutrition totals** — macros and detailed nutrients preserve decimal precision in logs, Home, widgets, and View More
-- **Weight History** — tap-to-delete past entries and sync supported deletions to Apple Health / Health Connect
-- **Goal tracking** — set target weight, BMR/TDEE auto-calculation; goal-reached alert fires from both manual logs and Apple Health reads
-- **Adaptive Goals** — weekly calorie correction from observed weight trend; pinned macros stay pinned and unlocked macros auto-balance. On by default for new installs (stays off if you hand-edit your plan during onboarding)
-- **Six activity levels** — Sedentary, Light, Moderate, Active, Very Active, and Extra Active use work and training descriptions instead of step-count requirements
-- **Custom meal times** — choose when Breakfast, Lunch, Dinner, and Snack begin; the app uses those boundaries for automatic meal grouping
-- **Optional water tracking** — off by default; set any practical daily goal, quick-log one to three glasses or a custom amount, see progress below calories, optionally schedule a local reminder once a day or every 1–4 hours between two times, and optionally write water logs to Apple Health / Health Connect behind their own switch
-- **Optional fasting tracking** — off by default; choose a 1–168 hour goal, start/end/cancel from the Home + menu, keep an active timer through app restarts, optionally receive a local goal alert, and edit or delete completed sessions without changing nutrition totals
-
-### Workouts
-- **Workout diary & logger** — plan exercises by day, swipe between weeks, and log sets, reps, weight, and RPE without starting a timer
-- **Gender-aware exercise illustrations** — selected exercise detail views use matched four-phase male/female v2 sequences in one consistent hand-drawn visual system, with the original exercise photos retained as the fallback for entries that do not yet have authored artwork
-- **Calculated workout burn** — estimate a day's calorie burn from the logged work, review or delete burn history in Progress, and optionally sync those records with Apple Health / Health Connect
-- **Exercise library** — switch in place to 877 exercises with photos, primary/secondary muscle and equipment filters, search, sort, and per-exercise detail pages; the last diary/library view persists
-- **Coach workout context** — Coach can retrieve workout plans, preferences, completed sessions, sets, reps, RPE, and calculated burn when answering training questions
-
-### Health & platform
-- **Apple Health** — bidirectional sync for body measurements, meal nutrition, and calculated workout calories; Siri food/weight logs use the same HealthKit paths, and Energy Burn Goals can estimate calorie targets from active/total energy while macros stay editable
-- **Bluetooth scales** — step on your smart scale with Fud AI open and the weight is logged for you, with Undo, on iOS and Android. Reads Fitdays / iComon, Xiaomi Mi, Renpho / QN, OKOK / Chipsea, Etekcity, Eufy, Yunmai, PICOOC, Sinocare / IFIT and Scale Up scales, plus scales that follow the Bluetooth weight-scale standard. Listen-only: no command is ever sent to the scale, and a connected scale is let go within seconds so its own app can reach it. Turned on in Settings › Health & Data, after which the Progress weight and body-fat cards have a From Scale button that shows the weight as it is read, and a scale that is awake can be chosen without standing on it. Body fat is logged with the weight on scales that broadcast their body measurement (verified on a Fitdays scale): it is estimated in the app from the scale's resistance reading, your height, weight and sex with published equations, so it differs from the scale's own app. No muscle, bone or visceral-fat figures. Only while the app is in front; connect-type scales are decoded from published protocol descriptions and are less proven than broadcast ones. On Android 12 and later it uses the Nearby devices permission, declared as never used for location; Android 11 and older only hand Bluetooth search results to an app with the Location permission, so it is asked for there when a scale is searched for, and the location itself is never read
-- **Health Connect** — Android sync for nutrition, weight, body fat, and calculated workout calories, with permission reconciliation and backfill support; Energy Burn Goals can use recent energy data for calorie targets; optional read-only import of workouts other apps (Garmin Connect, Coros, Strava, Samsung Health, Fitbit, …) share with Health Connect into Workouts and Progress
-- **Local-only fasting records** — fasting sessions are intentionally not written to Apple Health or Health Connect; eligible OS backup/device transfer may still include them according to device settings
-- **Restore after a reinstall** — on a fresh install or new phone, food, weight, body-fat, and calculated workout-burn records previously written by Fud AI can restore from Apple Health / Health Connect; local workout plans and set details require an OS backup/device transfer
-- **Optional iCloud / Google Drive Backup** — off until you turn it on in Settings → Data Management; iPhone uses iCloud, Android uses Google Drive after sign-in at that toggle, or when a returning user taps Restore on the Welcome back screen during setup; restore keeps original Health IDs so samples are not duplicated
-- **Apple Watch** — watchOS app and complications show calories, macros, and compact water progress when water tracking is enabled
-- **Widgets** — iOS offers Fud AI in Small, Medium, and Large, small Protein, and a separate small/Lock Screen Water widget; the small Water widget has a **+** that adds 250 ml without opening the app (it is saved to the diary, and to Apple Health when that is on, the next time Fud AI opens); Android offers Calorie, Protein, Today, and Water Glance widgets that update from local snapshots
-- **Share the App** — native iOS share sheet from About → forwards App Store URL plus a personalized message and `fud-ai.app` link; message body localized into all 18 iOS languages
-- **Update check** — About shows the installed app version, opens the App Store / Play Store when a newer version is available, and shows a tab dot for pending updates
-- **Theme color** — iOS and Android Settings let users change the app accent, with matching home screen / launcher icons
-- **Languages** — iOS and Android support 19 languages: Arabic, Azerbaijani, Czech, Dutch, English, French, German, Hindi, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Romanian, Russian, Simplified Chinese, Spanish, Turkish, Ukrainian. The app auto-selects by the phone's Language setting.
-- **Meal reminders** — customizable breakfast, lunch, dinner notifications
-- **Dark mode** — system, light, or dark
-- **Metric & imperial** units
-
-## AI Providers
-
-Pick a provider for food analysis, meal what-if suggestions, optional nutrient-goal estimation, and Coach chat. BYOK requests go directly to the configured provider. Apple Intelligence on supported iPhones and downloadable Gemma models are separate on-device options. Not every provider model accepts photos or supports Coach's tools.
-
-| Provider | Format | Highlight | Needs API Key |
-|----------|--------|-----------|:---:|
-| Google Gemini | Gemini API | Gemini 3.5 Flash-Lite (default), Gemini 4 Hydrogen | Yes |
-| OpenAI | Chat Completions and Responses | GPT-5.4 Mini (default), GPT-6 Luna, optional 6.1/6.2 | Yes |
-| Anthropic Claude | Messages API | Sonnet 5 (default), Haiku and Sonnet 5.5 | Yes |
-| xAI Grok | OpenAI-compatible | Grok 4.6, 4.3 and 4.7 | Yes |
-| OpenRouter | OpenAI-compatible | Presets and free-form IDs; free routing depends on capacity and region | Yes |
-| Together AI | OpenAI-compatible | Qwen 3.5 9B, Kimi K3.1 Pro, MiniMax M3.1 Flash (text) | Yes |
-| Groq | OpenAI-compatible | Qwen 3.8 27B (text and images), GPT-OSS (text) | Yes |
-| Hugging Face | OpenAI-compatible | Gemma 4 / 3 and Qwen 3.5 / 2.5 VL (open-weight router, free-form IDs) | Yes |
-| Fireworks AI | OpenAI-compatible | Kimi K3, MiniMax M3.1 Flash, Kimi K3.1 Pro | Yes |
-| DeepInfra | OpenAI-compatible | Gemma 4 / 3 vision models | Yes |
-| Mistral | OpenAI-compatible | Mistral Small and Large 4, Ministral 14B | Yes |
-| DeepSeek | OpenAI-compatible | DeepSeek Flash (photos and text), V4 Pro (text) | Yes |
-| Alibaba Qwen | OpenAI-compatible | Qwen 3.8 Flash and Qwen4-Max; Qwen Live uses a separate workspace key | Yes |
-| Cerebras | OpenAI-compatible | Qwen 3.8 27B (photos and text), GPT-OSS 120B (text) | Yes |
-| Ollama | OpenAI-compatible (local) | Qwen 3 VL, Gemma 4, Llama 3.2 Vision, LLaVA, Moondream | No |
-| Custom (OpenAI-compatible) | OpenAI-compatible | You set base URL + free-form model name | Optional |
-
-## Speech-to-Text Providers
-
-Pick how voice input is transcribed. System Speech Recognition shows live partial results, but may use the network depending on the device and language. Recorded providers show text after you stop. Use Provider Auto, Use Device Language, or an explicit hint where supported.
-
-| Provider | Notes |
-|----------|-------|
-| System Speech Recognition | Built-in live recognition; not guaranteed offline |
-| Downloadable speech models | Whisper Base, Parakeet v3, Qwen3-ASR; see [model requirements](local-models/README.md) |
-| Apple SpeechAnalyzer | Optional offline recorded transcription on supported iOS devices with the selected language asset installed |
-| Gemini Audio | Gemini 3.5 Transcribe in verbatim mode |
-| OpenAI | GPT-Transcribe via `/v1/audio/transcriptions` |
-| Groq | Whisper Large v3, optional Turbo |
-| Mistral | Voxtral Mini Transcribe 3, optional Small |
-| Deepgram | Nova-3 for BYOK; explicit language detection with Automatic |
-| AssemblyAI | STT 3.7 with Universal-2 for broader language coverage |
-
-For Android phones where native speech is inconsistent, Groq (Whisper) or Deepgram are recommended alternatives; the developer currently uses Groq.
-
-API keys are stored encrypted on-device: **iOS Keychain** on iOS and **EncryptedSharedPreferences backed by Android Keystore** on Android.
-
-[Release notes and upgrade changes](RELEASE_NOTES.md)
-
-## How It Works
-
-```
-Photo(s) / Text / Voice
-        │
-        ▼
-  BYOK provider API
-        │
-        ├── BYOK provider fallback if configured
-        └── iOS Apple Intelligence final fallback for text / voice transcript / Siri food descriptions
-        │
-        ▼
-  JSON nutrition response
-        │
-        ▼
-  User reviews & edits
-        │
-        ▼
-  FoodStore.addEntry()  ──▶  UserDefaults (local) + Apple Health (optional)
-```
-
-For the Coach chat, every turn builds a slim system prompt from your live profile, BMR formula in use, computed forecast, today's date/timezone, and a one-line snapshot of available data. Coach then pulls relevant ranges of weight, body fat, calorie totals, food entries, workouts, or explicitly logged fasting sessions on demand via tool calling — ask "what was my weight in March?" or "how did my completed fasts line up with training this week?" and it fetches only the slice it needs. Coach never infers fasting from gaps in the food log.
+[Features](#features) · [AI providers](#ai-providers) · [Speech options](#speech-to-text-providers) · [Goal calculations](#calorie--macro-calculation) · [Build & run](#build--run) · [Release notes](RELEASE_NOTES.md)
 
 ## Screenshots
 
-Nine screens from the restored iOS interface, from Home and Live Voice to Coach, Workouts, and AI settings. Captured on an iPhone simulator with fictional data using [`scripts/screenshots/capture-ios.sh`](scripts/screenshots/capture-ios.sh).
+These nine iOS screens were captured on an iPhone simulator with fictional data using [`scripts/screenshots/capture-ios.sh`](scripts/screenshots/capture-ios.sh).
 
 <table>
   <tr>
@@ -258,6 +109,144 @@ Nine screens from the restored iOS interface, from Home and Live Voice to Coach,
   </tr>
 </table>
 
+## Features
+
+Open **Progress** for the optional 18+ Weekly Challenge, which shares a display profile and aggregate scores. In **Workouts**, switch between your diary and the exercise library. Choose a mascot in **Settings** to personalize the Talk to Fud AI control on the iOS Lock Screen and in Control Center, or the Android Quick Settings tile and voice widget.
+
+Normal updates preserve existing local and Health data.
+
+### Logging
+- **Photo & Scan menu** — a focused submenu for Camera, Photos, and Barcode
+- **Multi-photo Camera** — keep taking photos, review them horizontally, add an optional note, then analyze up to 10 separate images together
+- **iOS Share Extension** — send a food photo from Photos or another app directly into Fud AI for review and logging
+- **Barcode lookup** — scan packaged foods on iOS and Android and fill nutrition from Open Food Facts when product data is available
+- **Multi-photo library import** — select up to 10 existing images, add an optional note, and analyze them together
+- **Text input** — type food descriptions
+- **Voice input** — speak your meals hands-free (see [speech providers and language options](#speech-to-text-providers))
+- **iOS Siri Shortcuts** — say phrases like "Log food in Fud AI", "Calories today in Fud AI", or "Log my weight in Fud AI"; the phrase guide lives under + → Describe Meal → Siri Phrases. Shortcuts actions also log water, read a day's diary, edit or delete an entry, and export the diary as JSON or CSV
+- **Manual Entry** — log known calories and macros without AI
+- **Smart serving units** — AI can show slices, pieces, cups, ml, or other visible serving units while grams stay the source of truth
+- **Review nutrition unlock** — correct calories, macros, and detailed nutrients before logging, then lock again so serving changes scale from your edits
+- **Meal What if?** — preview how a reviewed meal changes today's calories and macros, then ask AI for a practical suggestion before logging
+- **Saved Meals** — Recents, Frequent, and Favorites with safer swipe actions, search, and drag-to-reorder
+- **Repeating foods** — choose Repeat… on a logged food (a daily vitamin, your morning coffee) and it logs itself on the days and at the time you pick; pause it, skip the next day, or stop it from Saved Meals. Entries are added when the app opens, once per day, and a deleted one never comes back
+- **Retryable analysis** — failed image analysis offers Retry and Cancel without limiting the number of retries
+
+### Intelligence
+- **AI Coach tab** — multi-turn chat with memory. Coach can retrieve relevant profile, weight, body-fat, nutrition, workout, and explicitly logged fasting context, then answer questions like "what's my expected weight in 30 days?" or "how did my training go this week?". It never treats a missing meal log as proof that you fasted. Camera/photo attachments work on both platforms. Memory persists across launches; Reset starts a fresh conversation. Long-press any reply to copy.
+- **AI Access** — free Bring Your Own Key: pick provider, model, fallback, custom instructions, and speech language directly on device. (The optional Fud AI Premium proxy from earlier iOS versions has been discontinued.)
+- **Apple Intelligence fallback** — on supported iPhones, food-description analysis for text, voice-transcribed, and Siri food logs can use Apple Intelligence on-device as the final fallback after BYOK provider/fallback attempts fail.
+- **AI optional nutrient goals** — estimate detailed nutrient goals from profile data without changing calorie/protein/carbs/fat formulas.
+- **Goal-aware prompt chips** — suggested questions change based on whether your goal is Lose / Gain / Maintain
+- **Thermodynamic weight forecast** — expected weight at 30/60/90 days, predicted vs observed weekly change, days-to-goal, under-logging detection. Surfaced through Coach as live context on every turn.
+- **Resilient requests** — transient provider overloads (503 / 529 / 429) auto-retry with 1s / 2s / 4s exponential backoff across both food analysis and Coach chat, so short spikes resolve invisibly
+
+### Tracking
+- **Expanded nutrients** per entry — macros plus sugar, fiber, fats, cholesterol, sodium, potassium, calcium, iron, magnesium, zinc, vitamins, folate, omega-3, and more when available
+- **Custom Home nutrient cards** — swap the top cards from protein/carbs/fat to fiber, sodium, vitamin D, calcium, or other tracked nutrients
+- **Optional nutrient goals** — set or AI-estimate goals for the non-macro nutrients; these stay separate from the calorie and macro calculator
+- **Scrollable week calendar** — swipe to any past week, configurable start day
+- **Food log sorting** — keep the default grouped view, or sort meal sections by latest logging order from the Home screen
+- **Progress charts** — switch between weight, optional body fat, and calculated workout burn, alongside calorie history and macro averages (1W to All Time)
+- **Diet quality score and health age** — Progress scores the nutrients you log (0–100, against general dietary guidelines) and estimates a health age from weight, activity, diet quality and water; both are calculated on the device, explained in the app, and can be switched off in App Settings. Not a medical assessment. Rules: [shared/health-insights](shared/health-insights/README.md)
+- **Progress summaries** — weight and body-fat ranges show average and net change for the selected week, month, or longer window
+- **Decimal nutrition totals** — macros and detailed nutrients preserve decimal precision in logs, Home, widgets, and View More
+- **Weight History** — tap-to-delete past entries and sync supported deletions to Apple Health / Health Connect
+- **Goal tracking** — set target weight, BMR/TDEE auto-calculation; goal-reached alert fires from both manual logs and Apple Health reads
+- **Adaptive Goals** — weekly calorie correction from observed weight trend; pinned macros stay pinned and unlocked macros auto-balance. On by default for new installs (stays off if you hand-edit your plan during onboarding)
+- **Six activity levels** — Sedentary, Light, Moderate, Active, Very Active, and Extra Active use work and training descriptions instead of step-count requirements
+- **Custom meal times** — choose when Breakfast, Lunch, Dinner, and Snack begin; the app uses those boundaries for automatic meal grouping
+- **Optional water tracking** — off by default; set any practical daily goal, quick-log one to three glasses or a custom amount, see progress below calories, optionally schedule a local reminder once a day or every 1–4 hours between two times, and optionally write water logs to Apple Health / Health Connect behind their own switch
+- **Optional fasting tracking** — off by default; choose a 1–168 hour goal, start/end/cancel from the Home + menu, keep an active timer through app restarts, optionally receive a local goal alert, and edit or delete completed sessions without changing nutrition totals
+
+### Workouts
+- **Workout diary & logger** — plan exercises by day, swipe between weeks, and log sets, reps, weight, and RPE without starting a timer
+- **Gender-aware exercise illustrations** — selected exercise detail views use matched four-phase male/female v2 sequences in one consistent hand-drawn visual system, with the original exercise photos retained as the fallback for entries that do not yet have authored artwork
+- **Calculated workout burn** — estimate a day's calorie burn from the logged work, review or delete burn history in Progress, and optionally sync those records with Apple Health / Health Connect
+- **Exercise library** — switch in place to 877 exercises with photos, primary/secondary muscle and equipment filters, search, sort, and per-exercise detail pages; the last diary/library view persists
+- **Coach workout context** — Coach can retrieve workout plans, preferences, completed sessions, sets, reps, RPE, and calculated burn when answering training questions
+
+### Health & platform
+- **Apple Health** — bidirectional sync for body measurements, meal nutrition, and calculated workout calories; Siri food/weight logs use the same HealthKit paths, and Energy Burn Goals can estimate calorie targets from active/total energy while macros stay editable
+- **Bluetooth scales** — step on your smart scale with Fud AI open and the weight is logged for you, with Undo, on iOS and Android. Reads Fitdays / iComon, Xiaomi Mi, Renpho / QN, OKOK / Chipsea, Etekcity, Eufy, Yunmai, PICOOC, Sinocare / IFIT and Scale Up scales, plus scales that follow the Bluetooth weight-scale standard. Listen-only: no command is ever sent to the scale, and a connected scale is let go within seconds so its own app can reach it. Turned on in Settings › Health & Data, after which the Progress weight and body-fat cards have a From Scale button that shows the weight as it is read, and a scale that is awake can be chosen without standing on it. Body fat is logged with the weight on scales that broadcast their body measurement (verified on a Fitdays scale): it is estimated in the app from the scale's resistance reading, your height, weight and sex with published equations, so it differs from the scale's own app. No muscle, bone or visceral-fat figures. Only while the app is in front; connect-type scales are decoded from published protocol descriptions and are less proven than broadcast ones. On Android 12 and later it uses the Nearby devices permission, declared as never used for location; Android 11 and older only hand Bluetooth search results to an app with the Location permission, so it is asked for there when a scale is searched for, and the location itself is never read
+- **Health Connect** — Android sync for nutrition, weight, body fat, and calculated workout calories, with permission reconciliation and backfill support; Energy Burn Goals can use recent energy data for calorie targets; optional read-only import of workouts other apps (Garmin Connect, Coros, Strava, Samsung Health, Fitbit, …) share with Health Connect into Workouts and Progress
+- **Local-only fasting records** — fasting sessions are intentionally not written to Apple Health or Health Connect; eligible OS backup/device transfer may still include them according to device settings
+- **Restore after a reinstall** — on a fresh install or new phone, food, weight, body-fat, and calculated workout-burn records previously written by Fud AI can restore from Apple Health / Health Connect; local workout plans and set details require an OS backup/device transfer
+- **Optional iCloud / Google Drive Backup** — off until you turn it on in Settings → Data Management; iPhone uses iCloud, Android uses Google Drive after sign-in at that toggle, or when a returning user taps Restore on the Welcome back screen during setup; restore keeps original Health IDs so samples are not duplicated
+- **Apple Watch** — watchOS app and complications show calories, macros, and compact water progress when water tracking is enabled
+- **Widgets** — iOS offers Fud AI in Small, Medium, and Large, small Protein, and a separate small/Lock Screen Water widget; the small Water widget has a **+** that adds 250 ml without opening the app (it is saved to the diary, and to Apple Health when that is on, the next time Fud AI opens); Android offers Calorie, Protein, Today, and Water Glance widgets that update from local snapshots
+- **Share the App** — native iOS share sheet from About → forwards App Store URL plus a personalized message and `fud-ai.app` link; localized message body
+- **Update check** — About shows the installed app version, opens the App Store / Play Store when a newer version is available, and shows a tab dot for pending updates
+- **Theme color** — iOS and Android Settings let users change the app accent, with matching home screen / launcher icons
+- **Languages** — iOS and Android support 19 languages: Arabic, Azerbaijani, Czech, Dutch, English, French, German, Hindi, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Romanian, Russian, Simplified Chinese, Spanish, Turkish, Ukrainian. The app auto-selects by the phone's Language setting.
+- **Meal reminders** — customizable breakfast, lunch, dinner notifications
+- **Dark mode** — system, light, or dark
+- **Metric & imperial** units
+
+## AI Providers
+
+Pick a provider for food analysis, meal what-if suggestions, optional nutrient-goal estimation, and Coach chat. BYOK requests go directly to the configured provider. Apple Intelligence on supported iPhones and downloadable Gemma models are separate on-device options. Not every provider model accepts photos or supports Coach's tools.
+
+| Provider | Format | Highlight | Needs API Key |
+|----------|--------|-----------|:---:|
+| Google Gemini | Gemini API | Gemini 3.5 Flash-Lite (default), Gemini 4 Hydrogen | Yes |
+| OpenAI | Chat Completions and Responses | GPT-5.4 Mini (default), GPT-6 Luna, optional 6.1/6.2 | Yes |
+| Anthropic Claude | Messages API | Sonnet 5 (default), Haiku and Sonnet 5.5 | Yes |
+| xAI Grok | OpenAI-compatible | Grok 4.6, 4.3 and 4.7 | Yes |
+| OpenRouter | OpenAI-compatible | Presets and free-form IDs; free routing depends on capacity and region | Yes |
+| Together AI | OpenAI-compatible | Qwen 3.5 9B, Kimi K3.1 Pro, MiniMax M3.1 Flash (text) | Yes |
+| Groq | OpenAI-compatible | Qwen 3.8 27B (text and images), GPT-OSS (text) | Yes |
+| Hugging Face | OpenAI-compatible | Gemma 4 / 3 and Qwen 3.5 / 2.5 VL (open-weight router, free-form IDs) | Yes |
+| Fireworks AI | OpenAI-compatible | Kimi K3, MiniMax M3.1 Flash, Kimi K3.1 Pro | Yes |
+| DeepInfra | OpenAI-compatible | Gemma 4 / 3 vision models | Yes |
+| Mistral | OpenAI-compatible | Mistral Small and Large 4, Ministral 14B | Yes |
+| DeepSeek | OpenAI-compatible | DeepSeek Flash (photos and text), V4 Pro (text) | Yes |
+| Alibaba Qwen | OpenAI-compatible | Qwen 3.8 Flash and Qwen4-Max; Qwen Live uses a separate workspace key | Yes |
+| Cerebras | OpenAI-compatible | Qwen 3.8 27B (photos and text), GPT-OSS 120B (text) | Yes |
+| Ollama | OpenAI-compatible (local) | Qwen 3 VL, Gemma 4, Llama 3.2 Vision, LLaVA, Moondream | No |
+| Custom (OpenAI-compatible) | OpenAI-compatible | You set base URL + free-form model name | Optional |
+
+## Speech-to-Text Providers
+
+Pick how voice input is transcribed. System Speech Recognition shows live partial results, but may use the network depending on the device and language. Recorded providers show text after you stop. Use Provider Auto, Use Device Language, or an explicit hint where supported.
+
+| Provider | Notes |
+|----------|-------|
+| System Speech Recognition | Built-in live recognition; not guaranteed offline |
+| Downloadable speech models | Whisper Base, Parakeet v3, Qwen3-ASR; see [model requirements](local-models/README.md) |
+| Apple SpeechAnalyzer | Optional offline recorded transcription on supported iOS devices with the selected language asset installed |
+| Gemini Audio | Gemini 3.5 Transcribe in verbatim mode |
+| OpenAI | GPT-Transcribe via `/v1/audio/transcriptions` |
+| Groq | Whisper Large v3, optional Turbo |
+| Mistral | Voxtral Mini Transcribe 3, optional Small |
+| Deepgram | Nova-3 for BYOK; explicit language detection with Automatic |
+| AssemblyAI | STT 3.7 with Universal-2 for broader language coverage |
+
+For Android phones where native speech is inconsistent, Groq (Whisper) or Deepgram are recommended alternatives; the developer currently uses Groq.
+
+API keys are stored encrypted on-device: **iOS Keychain** on iOS and **EncryptedSharedPreferences backed by Android Keystore** on Android.
+
+[Release notes and upgrade changes](RELEASE_NOTES.md)
+
+## How It Works
+
+### From an AI estimate to a diary entry
+
+```mermaid
+flowchart LR
+    A[Photos or text] --> C[Meal analysis]
+    B[Voice recording] --> T[Transcript] --> C
+    C --> D[Review servings and nutrients]
+    D --> E[Save to local diary]
+    E -->|Optional sync| F[Apple Health or Health Connect]
+```
+
+For bring-your-own-key (BYOK) analysis, the app sends the meal to your chosen provider and can try a configured fallback. On supported iPhones, Apple Intelligence can make a final attempt for text, voice transcripts, and Siri food descriptions. On iOS, the review screen lets you edit the nutrition returned as JSON before `FoodStore.addEntry()` saves the entry.
+
+### How Coach uses your history
+
+For the Coach chat, every turn builds a slim system prompt from your live profile, BMR formula in use, computed forecast, today's date/timezone, and a one-line snapshot of available data. Coach then pulls relevant ranges of weight, body fat, calorie totals, food entries, workouts, or explicitly logged fasting sessions on demand via tool calling — ask "what was my weight in March?" or "how did my completed fasts line up with training this week?" and it fetches only the slice it needs. Coach never infers fasting from gaps in the food log.
+
 ## Calorie & Macro Calculation
 
 The app calculates personalized daily targets using established nutrition science formulas:
@@ -265,7 +254,7 @@ The app calculates personalized daily targets using established nutrition scienc
 | Step | Formula | Details |
 |------|---------|---------|
 | **BMR** | Katch-McArdle | `370 + 21.6 × lean mass (kg)` — used when body fat % is known |
-| **BMR** | Mifflin-St Jeor | `10w + 6.25h − 5a ± 5` — fallback when body fat is unknown |
+| **BMR** | Mifflin-St Jeor | When body fat is unknown, [iOS](ios/calorietracker/Models/UserProfile.swift) uses `10 × kg + 6.25 × cm − 5 × age` plus `5` for Male or minus `161` for Female or Other |
 | **TDEE** | BMR × activity | Multiplier ranges from 1.2 (sedentary) to 1.9 (extra active) |
 | **Daily Calories** | TDEE + adjustment | Adjustment = `weeklyChangeKg × 7700 / 7` (deficit or surplus) |
 | **Protein** | Activity + goal | `0.8 – 2.2 g/kg` body weight by activity, plus +0.2 g/kg during cutting phase (Helms et al 2014); when body fat % is known, Activity Level also shows the equivalent g/kg lean-mass multiplier |
@@ -276,50 +265,75 @@ All values can be manually overridden in Settings, with a **Recalculate Goals** 
 
 ## Architecture
 
+<details>
+<summary>Platforms, project badges and code reviews</summary>
+
+<p>
+  <img src="https://img.shields.io/badge/iOS-17.6+-blue?logo=apple" alt="iOS">
+  <img src="https://img.shields.io/badge/Android-8.0+-green?logo=android" alt="Android">
+  <img src="https://img.shields.io/badge/swift-5-orange?logo=swift" alt="Swift">
+  <img src="https://img.shields.io/badge/kotlin-2.2-7F52FF?logo=kotlin" alt="Kotlin">
+  <img src="https://img.shields.io/badge/UI-SwiftUI%20%2F%20Compose-purple" alt="UI">
+  <img src="https://img.shields.io/badge/privacy-local--first-brightgreen" alt="Local-first privacy">
+  <img src="https://img.shields.io/badge/languages-iOS%2019%20%2F%20Android%2019-blue" alt="iOS 19 languages / Android 19 languages">
+  <img src="https://img.shields.io/badge/license-MIT-green" alt="License">
+  <a href="#credits"><img src="docs/assets/code-reviews.svg" alt="Code reviews by Qodo and Greptile"></a>
+  <img src="https://img.shields.io/badge/Udyam-Registered-green" alt="Udyam Registered">
+  <img src="https://img.shields.io/badge/D--U--N--S-311099925-blue" alt="D-U-N-S 311099925">
+  <a href="https://github.com/apoorvdarshan/fud-ai/stargazers"><img src="https://img.shields.io/github/stars/apoorvdarshan/fud-ai?style=flat&logo=github&color=yellow" alt="GitHub stars"></a>
+</p>
+
+</details>
+
 | Component | Details |
 |-----------|---------|
-| **Language** | Swift 5, SwiftUI, iOS 17.6+ |
-| **Storage** | UserDefaults (local JSON), Keychain (API keys) |
-| **AI** | `GeminiService` for food + label analysis, `ChatService` for multi-turn Coach chat, both route across all 13 providers |
+| **Language** | Swift 5 and SwiftUI (iOS 17.6+); Kotlin and Jetpack Compose (Android 8.0+) |
+| **Storage** | iOS: UserDefaults (local JSON), Keychain (API keys). Android: encrypted preferences backed by Keystore for API keys |
+| **AI** | `GeminiService` for food + label analysis, `ChatService` for multi-turn Coach chat, with routing based on provider capabilities |
 | **Speech** | Native `SFSpeechRecognizer` / Android `SpeechRecognizer` or remote providers via `SpeechService` (m4a upload) |
 | **Health** | HealthKit / Health Connect read-write paths for body measurements, meal nutrition, calculated workout calories, and opt-in water writes, with UUID-tagged samples for safe delete |
-| **Pattern** | `@Observable` + `.environment()`, main actor isolation |
-| **Localization** | `Localizable.xcstrings` (String Catalog), 18 iOS languages, auto-selected by iPhone's system language |
-| **Dependencies** | Native platform frameworks; detailed app data and API keys remain local, with only opt-in Weekly Challenge profile/aggregate fields sent to Fud AI |
+| **iOS pattern** | `@Observable` + `.environment()`, main actor isolation |
+| **Localization** | `Localizable.xcstrings` (String Catalog), 19 iOS languages, auto-selected by iPhone's system language |
+| **Optional services** | [Hosted AI](services/hosted-ai/README.md), health sync, cloud backups and Weekly Challenge each have distinct [data sharing rules](#privacy). |
 
 ### Repo Layout
 
 ```
 fud-ai/
-├── ios/          # SwiftUI iOS app (v8.0 build 40)
-├── android/      # Kotlin + Jetpack Compose app (Android 8.0+, 9.0 / versionCode 50)
+├── ios/          # SwiftUI iOS app
+├── android/      # Kotlin + Jetpack Compose app (Android 8.0+)
+├── shared/       # Cross-platform resources and calculation rules
+├── local-models/ # On-device model requirements
+├── services/     # Hosted AI and Discord bot
+├── store/        # Store listings and release configuration
 ├── web/          # Marketing site — https://fud-ai.app (static HTML/CSS, Cloudflare Workers)
 ├── APPSTORE.md   # App Store Connect listing copy (iOS)
 ├── PLAYSTORE.md  # Google Play Console listing copy (Android)
 └── README, LICENSE, CONTRIBUTING, SECURITY, .github/
 ```
 
-### Source Layout (iOS)
+<details>
+<summary>iOS source layout</summary>
 
 ```
 ios/
 ├── calorietracker.xcodeproj/         # Xcode project
-├── calorietrackerTests/              # Unit test target (boilerplate)
-├── calorietrackerUITests/            # UI test target (boilerplate)
+├── calorietrackerTests/              # Unit test target
+├── calorietrackerUITests/            # UI test target
 ├── FudAIWidgets/                     # Widget extension target (Home + Lock Screen)
 └── calorietracker/
     ├── calorietrackerApp.swift       # Entry point, environment setup
     ├── ContentView.swift             # 5-tab layout (Home, Progress, Coach, Settings, Workouts)
     ├── Localizable.xcstrings         # String Catalog, 19 languages
     ├── Models/
-    │   ├── AIProvider.swift          # 13 LLM providers, model lists, settings
-    │   ├── SpeechProvider.swift      # 6 STT options + Keychain settings
+    │   ├── AIProvider.swift          # LLM providers, model lists, settings
+    │   ├── SpeechProvider.swift      # STT options + Keychain settings
     │   ├── ChatMessage.swift         # Coach chat message model
     │   ├── UserProfile.swift         # BMR/TDEE/macro calculations
     │   ├── FoodEntry.swift           # Food item with macros and expanded optional nutrients
     │   └── WeightEntry.swift         # Weight log entry
     ├── Views/
-    │   ├── OnboardingView.swift      # 15-step onboarding flow
+    │   ├── OnboardingView.swift      # Onboarding flow
     │   ├── ChatView.swift            # Coach tab: bubbles, prompt chips, reset
     │   ├── FoodResultView.swift      # AI result review & edit
     │   ├── RecentsView.swift         # Saved Meals (Recents / Frequent / Favorites)
@@ -328,8 +342,8 @@ ios/
     │   ├── ProgressComponents.swift  # Charts, weight history
     │   └── BluetoothScaleSettingsView.swift # Bluetooth scale settings and the "Logged / Undo" card
     ├── Services/
-    │   ├── GeminiService.swift       # Food/label analysis, routes 13 providers
-    │   ├── ChatService.swift         # Multi-turn Coach chat, routes 13 providers
+    │   ├── GeminiService.swift       # Food/label analysis and provider routing
+    │   ├── ChatService.swift         # Multi-turn Coach chat and provider routing
     │   ├── SpeechService.swift       # Remote STT router (Gemini / OpenAI / Groq / Deepgram / AssemblyAI)
     │   ├── WeightAnalysisService.swift # Thermodynamic weight-forecast math
     │   ├── KeychainHelper.swift      # iOS Keychain wrapper
@@ -347,6 +361,8 @@ ios/
         ├── StrengthWorkoutStore.swift # Local workout diary, sets, and burn history
         └── HealthKitManager.swift     # Apple Health bridge (body + nutrition + workout burn + water)
 ```
+
+</details>
 
 ## Build & Run
 
@@ -369,14 +385,15 @@ Open `ios/calorietracker.xcodeproj` in Xcode, select your device, and run.
 
 ### Android
 
-Open `android/` in Android Studio (Narwhal or newer), let Gradle sync, hit ▶ Run. Or from the CLI:
+Open `android/` in Android Studio (Narwhal or newer), let Gradle sync, then run the debug variant. **Fud AI Debug** installs alongside the Play Store app. For the macOS CLI, start an Android 8.0+ emulator or connect a device and make sure `adb` is on your path:
 
 ```bash
 export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 cd android
 ./gradlew :app:assembleDebug
 adb install -r app/build/outputs/apk/debug/app-debug.apk
-adb shell am start -n com.apoorvdarshan.calorietracker/.MainActivity
+adb shell am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER \
+  -p com.apoorvdarshan.calorietracker.debug
 ```
 
 First launch walks you through onboarding (gender, birthday, height/weight with metric/imperial toggle, body fat %, one of six activity levels with a protein-target preview, goal, goal speed, notifications, Apple Health / Health Connect, AI access setup, and review). A free Gemini key is available at [aistudio.google.com/apikey](https://aistudio.google.com/apikey). You can change provider anytime in **Settings → AI Access**.
@@ -397,9 +414,15 @@ The core tracker has no required account, general Fud AI-operated cloud sync, or
 
 The optional 18+ Weekly Challenge shares a display name, optional social handle, participant ID, and bounded weekly totals; no raw food logs, workouts, body measurements, or photos are sent to the challenge service. Share links can be opened by anyone who has them. **Delete All Data** clears the current app installation and requests challenge deletion when applicable; it does not remove Apple Health, Health Connect, or older backups. See the [Privacy Policy](https://fud-ai.app/privacy) and [Terms](https://fud-ai.app/terms).
 
+## Business Registration
+
+Fud AI is a Udyam-registered micro enterprise in India, operating as a sole proprietorship in Services. Registration number: **UDYAM-DL-06-0225072**, registered on **9 September 2026**.
+
+Its Dun & Bradstreet D-U-N-S Number is **311099925**, issued on **28 October 2026**.
+
 ## License
 
-MIT License. See [LICENSE](LICENSE).
+MIT License. See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md).
 
 ## Contact
 
@@ -414,7 +437,7 @@ MIT License. See [LICENSE](LICENSE).
 
 ## Support the Project
 
-Fud AI is free with your own API key (BYOK), open source, and privacy-first — no ads. Hosted AI is optional: 3 free scans to try it with no key, then the Plus plan. If it helps you, consider supporting development (the in-app Tip Jar is under Settings → Support Fud AI on iOS and Android) — every bit keeps this project alive.
+Fud AI is free with your own API key (BYOK), open source, and privacy-first — no ads. Hosted AI is optional: up to three free scans while the daily allowance lasts, then Plus or Pro. If it helps you, consider supporting development (the in-app Tip Jar is under Settings → Support Fud AI on iOS and Android) — every bit keeps this project alive.
 
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-ff5e5b?logo=kofi)](https://ko-fi.com/apoorvdarshan)
 [![Discord](https://img.shields.io/badge/Discord-%2Fask-5865F2?logo=discord&logoColor=white)](https://discord.gg/Py4VrFctP3)

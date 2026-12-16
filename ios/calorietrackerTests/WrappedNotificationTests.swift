@@ -21,13 +21,73 @@ struct WrappedNotificationTests {
         eligible: Bool = true,
         completed: Bool = false,
         hidden: Bool = false,
+        notificationsOn: Bool = true,
         authorized: Bool = true,
-        delivered: [Date] = []
+        delivered: [Date] = [],
+        pending: Date? = nil,
+        calendar: Calendar = calendar
     ) -> WrappedNotification.Plan {
         WrappedNotification.plan(
             now: now, calendar: calendar, eligible: eligible, completed: completed, hidden: hidden,
-            authorized: authorized, delivered: delivered
+            notificationsOn: notificationsOn, authorized: authorized, delivered: delivered, pending: pending
         )
+    }
+
+    @Test func keepsTodaysReminderWhenOpenedInTheLastHour() {
+        let today = Self.date(2026, 12, 16, 19)
+        // Scheduled earlier today; opened at 18:30 every evening, it must still fire tonight.
+        #expect(Self.plan(now: Self.date(2026, 12, 16, 18, 30), pending: today) == .schedule(today))
+        #expect(Self.plan(now: Self.date(2026, 12, 16, 18, 59), pending: today) == .schedule(today))
+        // Without one already scheduled, the hour's lead still picks tomorrow.
+        #expect(Self.plan(now: Self.date(2026, 12, 16, 18, 30)) == .schedule(Self.date(2026, 12, 17, 19)))
+    }
+
+    @Test func aKeptReminderStillFollowsTheRules() {
+        let today = Self.date(2026, 12, 16, 19)
+        let now = Self.date(2026, 12, 16, 18, 30)
+        #expect(Self.plan(now: now, completed: true, pending: today) == .cancel)
+        #expect(Self.plan(now: now, hidden: true, pending: today) == .cancel)
+        // Too soon after the first delivered one: a new time three days on.
+        let first = Self.date(2026, 12, 15, 19)
+        #expect(Self.plan(now: now, delivered: [first], pending: today) == .schedule(Self.date(2026, 12, 18, 19)))
+        // One already in the past is not kept.
+        #expect(Self.plan(now: Self.date(2026, 12, 16, 20), pending: today) == .schedule(Self.date(2026, 12, 17, 19)))
+    }
+
+    @Test func needsTheAppsNotificationsSwitch() {
+        #expect(Self.plan(now: Self.date(2026, 12, 16, 10), notificationsOn: false) == .cancel)
+        #expect(Self.plan(now: Self.date(2026, 12, 16, 10), notificationsOn: false, pending: Self.date(2026, 12, 16, 19)) == .cancel)
+    }
+
+    @Test(arguments: [Calendar.Identifier.buddhist, .islamicUmmAlQura])
+    func otherCalendarsGetTheSameTime(_ identifier: Calendar.Identifier) {
+        var other = Calendar(identifier: identifier)
+        other.timeZone = Self.calendar.timeZone
+        #expect(Self.plan(now: Self.date(2026, 12, 16, 10), calendar: other) == .schedule(Self.date(2026, 12, 16, 19)))
+        #expect(Self.plan(now: Self.date(2027, 2, 1, 10), calendar: other) == .cancel)
+    }
+
+    @Test func cancelCountsAReminderThatAlreadyFiredBeforeClearingIt() {
+        let defaults = UserDefaults.standard
+        let keys = [WrappedNotification.pendingFireDateKey, WrappedNotification.deliveredDatesKey]
+        let saved = keys.map { defaults.object(forKey: $0) }
+        defer { for (key, value) in zip(keys, saved) { defaults.set(value, forKey: key) } }
+        defaults.removeObject(forKey: WrappedNotification.deliveredDatesKey)
+        let fired = Self.date(2026, 12, 16, 19)
+        defaults.set(fired.timeIntervalSince1970, forKey: WrappedNotification.pendingFireDateKey)
+        WrappedNotification.cancel(now: Self.date(2026, 12, 16, 21))
+        #expect(WrappedNotification.deliveredDates() == [fired])
+        #expect(defaults.object(forKey: WrappedNotification.pendingFireDateKey) == nil)
+        // One not yet due is dropped, not counted.
+        defaults.set(Self.date(2026, 12, 20, 19).timeIntervalSince1970, forKey: WrappedNotification.pendingFireDateKey)
+        WrappedNotification.cancel(now: Self.date(2026, 12, 18, 10))
+        #expect(WrappedNotification.deliveredDates() == [fired])
+    }
+
+    @Test func cancelInvalidatesARefreshInFlight() {
+        let before = WrappedNotification.generation
+        WrappedNotification.cancel()
+        #expect(WrappedNotification.generation == before + 1)
     }
 
     @Test func schedulesTodayAtSevenWhenAnHourAway() {

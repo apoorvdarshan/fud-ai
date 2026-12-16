@@ -1170,6 +1170,7 @@ struct NotificationSettingsSections: View {
                         }
                     }
                 } else {
+                    WrappedNotification.cancel()
                     notificationManager.cancelAllNotifications()
                 }
             }

@@ -21,24 +21,33 @@ enum WrappedNotification {
     }
 
     /// The next 19:00 local time at least an hour away and inside the season, for someone
-    /// eligible who has not completed Wrapped; at most two in total, three days apart.
+    /// eligible who has not completed or hidden Wrapped and has the app's notifications on;
+    /// at most two in total, three days apart. A request already scheduled that is still in
+    /// the future and allowed is kept, so opening the app in the hour before 19:00 doesn't
+    /// push the reminder to tomorrow: the one-hour lead only applies when choosing a new time.
     static func plan(
         now: Date,
         calendar: Calendar,
         eligible: Bool,
         completed: Bool,
         hidden: Bool = false,
+        notificationsOn: Bool = true,
         authorized: Bool,
-        delivered: [Date]
+        delivered: [Date],
+        pending: Date? = nil
     ) -> Plan {
+        let calendar = WrappedSeason.gregorian(calendar)
         let season = WrappedSeason.season(calendar: calendar)
-        guard authorized, eligible, !completed, !hidden, season.contains(now), delivered.count < maxDelivered else {
+        guard authorized, notificationsOn, eligible, !completed, !hidden,
+              season.contains(now), delivered.count < maxDelivered else {
             return .cancel
         }
-        var earliest = now.addingTimeInterval(minimumLead)
-        if let last = delivered.max() {
-            earliest = max(earliest, last.addingTimeInterval(minimumGap))
+        let gapEnd = delivered.max().map { $0.addingTimeInterval(minimumGap) }
+        if let pending, pending > now, season.contains(pending), gapEnd.map({ pending >= $0 }) ?? true {
+            return .schedule(pending)
         }
+        var earliest = now.addingTimeInterval(minimumLead)
+        if let gapEnd { earliest = max(earliest, gapEnd) }
         earliest = max(earliest, season.lowerBound)
         var components = calendar.dateComponents([.year, .month, .day], from: earliest)
         components.hour = hour
@@ -64,27 +73,49 @@ enum WrappedNotification {
         (defaults.array(forKey: deliveredDatesKey) as? [Double] ?? []).map(Date.init(timeIntervalSince1970:))
     }
 
-    /// Schedules, reschedules or cancels the notification for the current state.
-    @MainActor
+    static func pendingFireDate(_ defaults: UserDefaults = .standard) -> Date? {
+        (defaults.object(forKey: pendingFireDateKey) as? Double).map(Date.init(timeIntervalSince1970:))
+    }
+
+    /// Counts a pending notification that has already fired, and returns what is still pending.
+    @discardableResult
+    static func settleStored(now: Date, defaults: UserDefaults = .standard) -> Date? {
+        let settled = settleDelivered(now: now, pending: pendingFireDate(defaults), delivered: deliveredDates(defaults))
+        defaults.set(settled.delivered.map(\.timeIntervalSince1970), forKey: deliveredDatesKey)
+        if settled.pending == nil { defaults.removeObject(forKey: pendingFireDateKey) }
+        return settled.pending
+    }
+
+    /// Bumped by every cancel, so a refresh that was waiting on the notification settings
+    /// when Wrapped was completed or hidden does not add the request back.
+    static var generation = 0
+
+    /// Schedules, keeps or cancels the notification for the current state.
     static func refresh(eligible: Bool, completed: Bool, hidden: Bool, now: Date = .now, calendar: Calendar = .current) async {
         let defaults = UserDefaults.standard
-        let pendingStored = defaults.object(forKey: pendingFireDateKey) as? Double
-        let settled = settleDelivered(
-            now: now,
-            pending: pendingStored.map(Date.init(timeIntervalSince1970:)),
-            delivered: deliveredDates(defaults)
-        )
-        defaults.set(settled.delivered.map(\.timeIntervalSince1970), forKey: deliveredDatesKey)
-
+        let startedGeneration = generation
         let settings = await UNUserNotificationCenter.current().notificationSettings()
+        // Anything may have changed while waiting: a cancel wins, and the flags are read again.
+        guard generation == startedGeneration else { return }
         let authorized = settings.authorizationStatus == .authorized || settings.authorizationStatus == .provisional
-        switch plan(now: now, calendar: calendar, eligible: eligible, completed: completed, hidden: hidden,
-                    authorized: authorized, delivered: settled.delivered) {
+        let pending = settleStored(now: now, defaults: defaults)
+        let plan = plan(
+            now: now, calendar: calendar, eligible: eligible,
+            completed: completed || defaults.bool(forKey: WrappedSeason.completedKey),
+            hidden: hidden || defaults.bool(forKey: WrappedSeason.hiddenKey),
+            notificationsOn: defaults.bool(forKey: "notificationsEnabled"),
+            authorized: authorized, delivered: deliveredDates(defaults), pending: pending
+        )
+        switch plan {
         case .cancel:
-            cancel()
+            cancel(now: now)
         case .schedule(let date):
-            var components = calendar.dateComponents([.year, .month, .day, .hour, .minute], from: date)
+            let gregorian = WrappedSeason.gregorian(calendar)
+            var components = gregorian.dateComponents([.year, .month, .day, .hour, .minute], from: date)
             components.second = 0
+            // Read in Gregorian whatever calendar the phone shows.
+            components.calendar = gregorian
+            components.timeZone = gregorian.timeZone
             let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: false)
             PendingNotificationRequests.replace(
                 [identifier],
@@ -94,10 +125,19 @@ enum WrappedNotification {
         }
     }
 
-    /// Removes the pending notification; one not yet due is not counted as delivered.
-    static func cancel() {
+    /// Removes the pending notification. One whose time has already passed (it fired while
+    /// the app stayed open) is counted as delivered first; one not yet due is not.
+    static func cancel(now: Date = .now) {
+        generation += 1
+        settleStored(now: now)
         PendingNotificationRequests.remove([identifier])
         UserDefaults.standard.removeObject(forKey: pendingFireDateKey)
+    }
+
+    /// Hide on the banner, or the Settings switch turned off.
+    static func setHidden(_ hidden: Bool) {
+        UserDefaults.standard.set(hidden, forKey: WrappedSeason.hiddenKey)
+        if hidden { cancel() }
     }
 
     static func content() -> UNNotificationContent {
@@ -115,11 +155,6 @@ enum WrappedNotification {
         return content
     }
 
-    /// Hide on the banner, or the Settings switch turned off.
-    static func setHidden(_ hidden: Bool) {
-        UserDefaults.standard.set(hidden, forKey: WrappedSeason.hiddenKey)
-        if hidden { cancel() }
-    }
 
     // MARK: Tap
 

@@ -976,10 +976,6 @@
     <string name="about_rate">Beoordeel de app</string>
     <string name="about_share">App delen</string>
     <string name="about_open_source">Open source (MIT)</string>
-    <string name="about_openssf_best_practices">OpenSSF Best Practices</string>
-    <string name="about_openssf_best_practices_desc">Passing · project 14553</string>
-    <string name="about_openssf_scorecard">OpenSSF Scorecard</string>
-    <string name="about_openssf_scorecard_desc">Score voor beveiligingsgezondheid</string>
     <string name="about_udyam">Udyam-geregistreerd</string>
     <string name="about_udyam_desc">UDYAM-DL-06-0225072 · Micro-onderneming</string>
     <string name="about_ace">ACE-gecertificeerd</string>

@@ -2,11 +2,9 @@
 
 The **iOS tests** GitHub Actions workflow builds the full Debug iOS app and runs
 both `calorietrackerTests` and `calorietrackerUITests` on an Apple Silicon runner.
-It runs for relevant pull requests and pushes to `main`, daily, and manually, and
-the tag-triggered iOS Release workflow calls it so a release commit is tested
-before anything is archived. It never archives, uploads, or submits an app. A
-newer push to a pull request cancels that pull request's older run; runs on
-`main`, scheduled, manual and release runs are never cancelled.
+Run it manually or as part of a tagged iOS release. The release workflow waits
+for the tests to pass before archiving. The test workflow never archives,
+uploads, or submits an app.
 
 ## Run locally
 

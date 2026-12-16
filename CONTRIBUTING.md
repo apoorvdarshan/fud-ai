@@ -8,8 +8,6 @@ Thanks for your interest in contributing! Fud AI is an open-source, "bring-your-
 
 PRs, bug reports, and feature ideas for any of these are welcome.
 
-Please read and follow our [Code of Conduct](CODE_OF_CONDUCT.md). By participating, you agree to uphold it.
-
 ## Localization
 
 Ukrainian (Android + iOS) was authored by [Oleksandr Belei](https://github.com/oleksandr-belei) (#184 → #270).
@@ -135,11 +133,10 @@ a disposable emulator and inspect its reports. The suite uses the isolated Debug
 app; real hardware and store sandbox checks remain separate.
 Do not uninstall an existing app or clear its data as part of routine validation.
 
-The Quality checks workflow runs web tests, Android unit tests, Release lint and
-unsigned Release packaging, plus Android emulator instrumentation/UI tests on
-pushes, relevant pull requests and daily. The separate iOS tests workflow runs the full
-Debug simulator app, unit tests and key UI flows on relevant pushes and pull
-requests, daily, and on demand; it fails if either test bundle runs no tests.
+Run **Quality checks** manually for web tests, Android unit tests, Release lint,
+unsigned Release packaging and Android emulator instrumentation/UI tests.
+Run **iOS tests** manually for the Debug simulator app, unit tests and key UI
+flows. It fails if either test bundle runs no tests.
 Release workflows require Quality checks and their offline store-script tests
 before creating their release artifacts/entries, and the iOS Release workflow
 also runs the iOS tests on the tagged commit before it archives anything. App
@@ -225,10 +222,6 @@ If you want to chat before opening a big PR, or you hit a wall and need help:
 - **Instagram:** [@fudaiapp](https://www.instagram.com/fudaiapp/)
 - **GitHub Issues:** [github.com/apoorvdarshan/fud-ai/issues](https://github.com/apoorvdarshan/fud-ai/issues)
 - **Discord:** [discord.gg/Py4VrFctP3](https://discord.gg/Py4VrFctP3) — in the Fud AI server, use **`/ask`** to question the helper bot
-
-## Code of Conduct
-
-This project follows the [Contributor Covenant Code of Conduct](CODE_OF_CONDUCT.md). Report unacceptable behavior to **apoorv@fud-ai.app**.
 
 ## License
 

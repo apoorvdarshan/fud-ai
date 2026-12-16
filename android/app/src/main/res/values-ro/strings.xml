@@ -984,10 +984,6 @@
     <string name="about_rate">Evaluează aplicația</string>
     <string name="about_share">Distribuie aplicația</string>
     <string name="about_open_source">Sursă deschisă (MIT)</string>
-    <string name="about_openssf_best_practices">OpenSSF Best Practices</string>
-    <string name="about_openssf_best_practices_desc">Passing · proiectul 14553</string>
-    <string name="about_openssf_scorecard">OpenSSF Scorecard</string>
-    <string name="about_openssf_scorecard_desc">Scor de sănătate a securității</string>
     <string name="about_udyam">Înregistrat Udyam</string>
     <string name="about_udyam_desc">UDYAM-DL-06-0225072 · Microîntreprindere</string>
     <string name="about_ace">Certificat ACE</string>

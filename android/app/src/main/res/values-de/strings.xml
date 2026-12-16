@@ -987,10 +987,6 @@
     <string name="about_rate">App bewerten</string>
     <string name="about_share">App teilen</string>
     <string name="about_open_source">Open Source (MIT)</string>
-    <string name="about_openssf_best_practices">OpenSSF Best Practices</string>
-    <string name="about_openssf_best_practices_desc">Passing · Projekt 14553</string>
-    <string name="about_openssf_scorecard">OpenSSF Scorecard</string>
-    <string name="about_openssf_scorecard_desc">Sicherheitsbewertung</string>
     <string name="about_udyam">Udyam-registriert</string>
     <string name="about_udyam_desc">UDYAM-DL-06-0225072 · Kleinstunternehmen</string>
     <string name="about_ace">ACE-zertifiziert</string>

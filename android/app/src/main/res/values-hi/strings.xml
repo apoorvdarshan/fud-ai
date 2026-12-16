@@ -976,10 +976,6 @@
     <string name="about_rate">ऐप को रेट करें</string>
     <string name="about_share">ऐप शेयर करें</string>
     <string name="about_open_source">ओपन सोर्स (MIT)</string>
-    <string name="about_openssf_best_practices">OpenSSF Best Practices</string>
-    <string name="about_openssf_best_practices_desc">Passing · प्रोजेक्ट 14553</string>
-    <string name="about_openssf_scorecard">OpenSSF Scorecard</string>
-    <string name="about_openssf_scorecard_desc">सुरक्षा स्वास्थ्य स्कोर</string>
     <string name="about_udyam">उद्यम पंजीकृत</string>
     <string name="about_udyam_desc">UDYAM-DL-06-0225072 · सूक्ष्म उद्यम</string>
     <string name="about_ace">ACE प्रमाणित</string>

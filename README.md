@@ -19,8 +19,6 @@
   <img src="https://img.shields.io/badge/languages-iOS%2019%20%2F%20Android%2019-blue" alt="iOS 19 languages / Android 19 languages">
   <img src="https://img.shields.io/badge/license-MIT-green" alt="License">
   <a href="#credits"><img src="docs/assets/code-reviews.svg" alt="Code reviews by Qodo and Greptile"></a>
-  <a href="https://www.bestpractices.dev/projects/14553"><img src="https://www.bestpractices.dev/projects/14553/badge" alt="OpenSSF Best Practices Passing"></a>
-  <a href="https://scorecard.dev/viewer/?uri=github.com/apoorvdarshan/fud-ai"><img src="https://api.scorecard.dev/projects/github.com/apoorvdarshan/fud-ai/badge" alt="OpenSSF Scorecard"></a>
   <img src="https://img.shields.io/badge/Udyam-Registered-green" alt="Udyam Registered">
   <img src="https://img.shields.io/badge/D--U--N--S-311099925-blue" alt="D-U-N-S 311099925">
   <a href="https://github.com/apoorvdarshan/fud-ai/stargazers"><img src="https://img.shields.io/github/stars/apoorvdarshan/fud-ai?style=flat&logo=github&color=yellow" alt="GitHub stars"></a>
@@ -298,7 +296,7 @@ fud-ai/
 ├── web/          # Marketing site — https://fud-ai.app (static HTML/CSS, Cloudflare Workers)
 ├── APPSTORE.md   # App Store Connect listing copy (iOS)
 ├── PLAYSTORE.md  # Google Play Console listing copy (Android)
-└── README, LICENSE, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, .github/
+└── README, LICENSE, CONTRIBUTING, SECURITY, .github/
 ```
 
 ### Source Layout (iOS)
@@ -388,10 +386,6 @@ First launch walks you through onboarding (gender, birthday, height/weight with 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines. Bug reports and feature requests welcome.
 
 Adding a new translation? Open `ios/calorietracker/Localizable.xcstrings` in Xcode and fill in your language column — everything else is already wired.
-
-## Code of Conduct
-
-Everyone in the Fud AI community is expected to follow our [Code of Conduct](CODE_OF_CONDUCT.md). Report concerns to **apoorv@fud-ai.app**.
 
 ## Security
 

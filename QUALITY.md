@@ -60,7 +60,7 @@ A Gitleaks 8.30.1 scan of all 1,646 Git commits available at the start of this
 review found two generic-key candidates. Both were non-secret preference-key
 identifiers (heart-rate storage and an energy-burn toggle). No credential was
 found by that scan; secret scanning and push protection remain enabled on GitHub.
-The historical CodeQL records contained five fixed high-severity alerts and one
+The historical security scan records contained five fixed high-severity alerts and one
 false positive. This evidence does not replace ongoing review or confidential
 vulnerability reporting.
 

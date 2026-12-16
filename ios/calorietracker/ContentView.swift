@@ -549,36 +549,6 @@ private struct AboutSettingsSections: View {
                         }
                     }
                     .tint(.primary)
-
-                    Link(destination: URL(string: "https://www.bestpractices.dev/projects/14553")!) {
-                        Label {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("OpenSSF Best Practices")
-                                Text("Passing · project 14553")
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                            }
-                        } icon: {
-                            Image(systemName: "checkmark.seal.fill")
-                                .foregroundStyle(AppColors.calorie)
-                        }
-                    }
-                    .tint(.primary)
-
-                    Link(destination: URL(string: "https://scorecard.dev/viewer/?uri=github.com/apoorvdarshan/fud-ai")!) {
-                        Label {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("OpenSSF Scorecard")
-                                Text("Security health score")
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                            }
-                        } icon: {
-                            Image(systemName: "shield.checkered")
-                                .foregroundStyle(AppColors.calorie)
-                        }
-                    }
-                    .tint(.primary)
                 }
                 .listRowBackground(AppColors.appCard)
 

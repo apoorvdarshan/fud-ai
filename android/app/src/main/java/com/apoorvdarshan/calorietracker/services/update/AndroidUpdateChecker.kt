@@ -52,7 +52,7 @@ object AndroidUpdateChecker {
         }
     }
 
-    /** Explicit activity PendingIntent so update notifications stay non-implicit (CodeQL). */
+    /** Explicit activity PendingIntent so update notifications stay non-implicit. */
     fun playStoreLaunchPendingIntent(context: Context, requestCode: Int): PendingIntent {
         val intent = Intent(context, MainActivity::class.java).apply {
             action = ACTION_OPEN_PLAY_STORE

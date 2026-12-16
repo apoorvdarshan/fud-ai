@@ -4368,15 +4368,18 @@ struct ProgressTabView: View {
             || userProfile.goalBodyFatPercentage != nil
     }
 
+    @AppStorage(WrappedSeason.hiddenKey) private var wrappedHidden = false
+
     /// "Your 2026 Wrapped" sits at the top of Progress during the season.
     private var showsWrappedBanner: Bool {
+        if wrappedHidden { return false }
         #if DEBUG && targetEnvironment(simulator)
         if WrappedDemo.isRequested { return true }
         #endif
         let now = Date.now
         guard WrappedSeason.isInSeason(now, calendar: .current) else { return false }
         let days = WrappedStats.loggedDays(foods: foodStore.entries.map(\.timestamp), now: now, calendar: .current)
-        return WrappedSeason.showsBanner(now: now, calendar: .current, onboarded: true, loggedDays: days)
+        return WrappedSeason.showsBanner(now: now, calendar: .current, onboarded: true, loggedDays: days, hidden: wrappedHidden)
     }
 
     private func openWrapped() {
@@ -4412,7 +4415,7 @@ struct ProgressTabView: View {
                     ScrollView {
                         VStack(spacing: 18) {
                     if showsWrappedBanner {
-                        WrappedBanner(action: openWrapped)
+                        WrappedBanner(action: openWrapped, hide: { WrappedNotification.setHidden(true) })
                             .padding(.horizontal)
                             .fullScreenCover(item: $wrappedPresentation) { presentation in
                                 WrappedFlowView(presentation: presentation) { wrappedPresentation = nil }
@@ -5753,6 +5756,10 @@ struct ProfileView: View {
                 // features and the reminders that depend on them (#432).
                 if settingsCategory == .trackingNotifications {
                 Section {
+                    if WrappedSeason.isInSeason(.now, calendar: .current) {
+                        WrappedSettingsToggle()
+                    }
+
                     NavigationLink {
                         MealTimeSettingsView()
                     } label: {

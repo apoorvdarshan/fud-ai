@@ -440,6 +440,8 @@ struct WrappedActivityView: UIViewControllerRepresentable {
 /// "Your 2026 Wrapped" at the top of Progress › Progress during the season.
 struct WrappedBanner: View {
     var action: () -> Void
+    var hide: () -> Void
+    @State private var confirmingHide = false
 
     var body: some View {
         Button(action: action) {
@@ -461,6 +463,7 @@ struct WrappedBanner: View {
                 Image(systemName: "play.circle.fill")
                     .font(.system(size: 34))
                     .accessibilityHidden(true)
+                    .padding(.trailing, 14)
             }
             .foregroundStyle(.white)
             .padding(.horizontal, 16)
@@ -474,5 +477,52 @@ struct WrappedBanner: View {
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("wrappedBanner")
+        .overlay(alignment: .topTrailing) {
+            Button {
+                confirmingHide = true
+            } label: {
+                Image(systemName: "xmark")
+                    .font(.system(size: 11, weight: .bold))
+                    .foregroundStyle(.white.opacity(0.9))
+                    .frame(width: 24, height: 24)
+                    .background(.black.opacity(0.25), in: Circle())
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .padding(2)
+            .accessibilityLabel(Text("Hide Wrapped", tableName: WrappedText.table))
+            .accessibilityIdentifier("wrappedBanner.hide")
+        }
+        .alert(Text("Hide your 2026 Wrapped?", tableName: WrappedText.table), isPresented: $confirmingHide) {
+            Button(role: .destructive) {
+                withAnimation { hide() }
+            } label: {
+                Text("Hide", tableName: WrappedText.table)
+            }
+            Button(role: .cancel) {} label: {
+                Text("Cancel", tableName: WrappedText.table)
+            }
+        } message: {
+            Text("You can turn it back on in Settings.", tableName: WrappedText.table)
+        }
+    }
+}
+
+/// "Fud AI Wrapped" in Settings, shown only in the season. Off does the same as Hide.
+struct WrappedSettingsToggle: View {
+    @AppStorage(WrappedSeason.hiddenKey) private var hidden = false
+
+    var body: some View {
+        Toggle(isOn: Binding(get: { !hidden }, set: { WrappedNotification.setHidden(!$0) })) {
+            Label {
+                Text("Fud AI Wrapped", tableName: WrappedText.table)
+            } icon: {
+                Image(systemName: "sparkles")
+                    .foregroundStyle(AppColors.calorie)
+            }
+        }
+        .tint(AppColors.calorie)
+        .accessibilityIdentifier("settings.wrapped.enabled")
     }
 }

@@ -2,6 +2,7 @@
 <resources>
     <string name="challenge_destination_progress">Můj pokrok</string>
     <string name="challenge_destination_weekly">Týdenní výzva</string>
+    <string name="challenge_destination_health">Zdraví</string>
     <string name="challenge_title">Týdenní výzva</string>
     <string name="challenge_week_range">%1$s – %2$s</string>
     <string name="challenge_last_updated">Naposledy aktualizováno %1$s</string>

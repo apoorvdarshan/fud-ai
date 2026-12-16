@@ -2,6 +2,7 @@
 <resources>
     <string name="challenge_destination_progress">मेरी प्रगति</string>
     <string name="challenge_destination_weekly">साप्ताहिक चुनौती</string>
+    <string name="challenge_destination_health">स्वास्थ्य</string>
     <string name="challenge_title">साप्ताहिक चुनौती</string>
     <string name="challenge_week_range">%1$s – %2$s</string>
     <string name="challenge_last_updated">अंतिम अपडेट: %1$s</string>

@@ -49,12 +49,14 @@ enum ProgressMetric: String, CaseIterable, Identifiable, Equatable {
 
 struct ProgressOverviewModeSelector: View {
     @Binding var selection: ProgressOverviewMode
+    /// The views offered: Health goes when both of its cards are switched off in Settings.
+    var modes: [ProgressOverviewMode] = ProgressOverviewMode.allCases
 
     var body: some View {
         ScrollViewReader { proxy in
             ScrollView(.horizontal) {
                 HStack(spacing: 6) {
-                    ForEach(ProgressOverviewMode.allCases) { mode in
+                    ForEach(modes) { mode in
                         Button {
                             withAnimation(.snappy) { selection = mode }
                         } label: {

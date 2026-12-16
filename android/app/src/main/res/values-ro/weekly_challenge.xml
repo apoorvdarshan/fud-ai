@@ -2,6 +2,7 @@
 <resources>
     <string name="challenge_destination_progress">Progresul meu</string>
     <string name="challenge_destination_weekly">Provocare săptămânală</string>
+    <string name="challenge_destination_health">Sănătate</string>
     <string name="challenge_title">Provocare săptămânală</string>
     <string name="challenge_week_range">%1$s – %2$s</string>
     <string name="challenge_last_updated">Ultima actualizare: %1$s</string>

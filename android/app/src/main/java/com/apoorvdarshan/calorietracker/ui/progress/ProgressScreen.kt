@@ -215,11 +215,20 @@ fun ProgressScreen(container: AppContainer, showChallengesInitially: Boolean = f
             FudAIRoutes.WEEKLY_CHALLENGE
         } else FudAIRoutes.PROGRESS
     }
+    // null until DataStore answers, so a restored Health selection isn't dropped early.
+    val showHealthAge by container.prefs.showHealthAge.collectAsState(initial = null)
+    val showDietQuality by container.prefs.showDietQualityScore.collectAsState(initial = null)
+    val healthOff = showHealthAge == false && showDietQuality == false
+    val destinations = ProgressDestination.entries.filter { it != ProgressDestination.HEALTH || !healthOff }
+    LaunchedEffect(healthOff) {
+        if (healthOff && destination == ProgressDestination.HEALTH) destination = ProgressDestination.MY_PROGRESS
+    }
     val destinationState = rememberSaveableStateHolder()
     Column(Modifier.fillMaxSize()) {
         ProgressDestinationSelector(
             selected = destination,
             onSelect = { destination = it },
+            destinations = destinations,
             modifier = Modifier.padding(start = 16.dp, top = 12.dp, end = 16.dp, bottom = 4.dp)
         )
         Box(Modifier.weight(1f)) {
@@ -227,6 +236,7 @@ fun ProgressScreen(container: AppContainer, showChallengesInitially: Boolean = f
                 when (destination) {
                     ProgressDestination.MY_PROGRESS -> MyProgressContent(container)
                     ProgressDestination.WEEKLY_CHALLENGE -> WeeklyChallengeScreen(container)
+                    ProgressDestination.HEALTH -> MyProgressContent(container, healthOnly = true)
                 }
             }
         }
@@ -235,7 +245,7 @@ fun ProgressScreen(container: AppContainer, showChallengesInitially: Boolean = f
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun MyProgressContent(container: AppContainer) {
+private fun MyProgressContent(container: AppContainer, healthOnly: Boolean = false) {
     val vm: ProgressViewModel = viewModel(factory = ProgressViewModel.Factory(container))
     val ui by vm.ui.collectAsState()
     val foods by container.foodRepository.entries.collectAsState(initial = emptyList())
@@ -380,17 +390,20 @@ private fun MyProgressContent(container: AppContainer) {
         stepDaysWindow = window
     }
 
-    // Health age (28 days) and diet quality (the window on screen), each off the main thread.
-    val healthAge = rememberHealthAgeSnapshot(
+    // Health age (28 days) and diet quality (the window on screen), each off the main thread,
+    // for the Health view only. healthOnly never changes for one instance of this screen.
+    val healthAge = if (healthOnly) rememberHealthAgeSnapshot(
         container, ui.profile, ui.entries, ui.bodyFatEntries, foods, stepsReadable, foregroundEpoch
-    )
-    val dietQuality = rememberDietQualityPeriod(container, foods, rangeStartDate, rangeEndDate, zone)
+    ) else null
+    val dietQuality = if (healthOnly) rememberDietQualityPeriod(container, foods, rangeStartDate, rangeEndDate, zone) else null
+    val showDietQuality by container.prefs.showDietQualityScore.collectAsState(initial = false)
 
     // Nutrition aggregates load on a background dispatcher. Changing `range`
     // cancels the previous LaunchedEffect so the picker stays interruptible.
     var foodRangeStats by remember { mutableStateOf<ProgressFoodRangeStats?>(null) }
     var isLoadingFoodRangeStats by remember { mutableStateOf(false) }
     LaunchedEffect(foods, range, rangeEndDate, zone, ui.profile, optionalNutrientGoals) {
+        if (healthOnly) return@LaunchedEffect
         isLoadingFoodRangeStats = true
         foodRangeStats = null
         val computed = withContext(Dispatchers.Default) {
@@ -418,174 +431,180 @@ private fun MyProgressContent(container: AppContainer) {
             ),
             verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
-            healthAge?.let { snapshot -> item { CardSection { HealthAgeCard(snapshot) } } }
-
-            // 1. Segmented TimeRange picker
-            item { TimeRangePicker(selected = range, onSelect = { range = it }) }
-
-            if (range.supportsPeriodNavigation) {
-                item {
-                    PeriodNavigator(
-                        start = rangeStartDate,
-                        end = rangeEndDate,
-                        canGoForward = periodOffset > 0,
-                        onPrevious = { periodOffset += 1 },
-                        onNext = { periodOffset = (periodOffset - 1).coerceAtLeast(0) }
-                    )
-                }
+            if (healthOnly) {
+                healthAge?.let { snapshot -> item { CardSection { HealthAgeCard(snapshot) } } }
             }
 
-            // 2. Progress metric selector. Optional metrics keep their stable
-            //    preference order.
-            item {
-                ProgressMetricSelector(
-                    metrics = availableMetrics,
-                    selected = selectedMetric,
-                    onSelect = { selectedMetric = it }
-                )
-            }
+            // 1. Segmented TimeRange picker. In the Health view it sets the diet quality window.
+            if (!healthOnly || showDietQuality) {
+                item { TimeRangePicker(selected = range, onSelect = { range = it }) }
 
-            // 3. Selected metric chart.
-            item {
-                CardSection {
-                    when (selectedMetric) {
-                        ProgressMetric.WEIGHT -> WeightSection(
-                            entries = filteredWeights,
-                            latest = ui.entries.maxByOrNull { it.date },
-                            goalKg = ui.profile?.goalWeightKg,
-                            useMetric = weightMetric,
-                            onLogWeight = { showAddDialog = true },
-                            onLogFromScale = if (bluetoothScale.isEnabled) ({ showScaleWeighIn = true }) else null
-                        )
-                        ProgressMetric.BODY_FAT -> BodyFatSection(
-                            entries = filteredBodyFats,
-                            latest = ui.bodyFatEntries.maxByOrNull { it.date }?.bodyFatFraction
-                                ?: ui.profile?.bodyFatPercentage,
-                            goalFraction = ui.profile?.goalBodyFatPercentage,
-                            onLogBodyFat = { showAddBodyFatDialog = true },
-                            // The same weigh-in as on the weight card: it logs both.
-                            onLogFromScale = if (bluetoothScale.isEnabled) ({ showScaleWeighIn = true }) else null
-                        )
-                        ProgressMetric.WORKOUTS -> Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
-                            val showsCalculated = reliableWorkoutBurnSessions.isNotEmpty() || importedWorkouts.isEmpty()
-                            if (showsCalculated) WorkoutProgressSection(filteredWorkouts)
-                            if (importedWorkouts.isNotEmpty()) {
-                                if (showsCalculated) HorizontalDivider()
-                                ImportedWorkoutProgressSection(importedWorkouts, rangeStartDate, rangeEndDate)
-                            }
-                        }
-                        ProgressMetric.STEPS -> StepsProgressSection(
-                            days = stepDays,
-                            chartStart = rangeStartDate.takeIf { range.supportsPeriodNavigation },
-                            chartEnd = minOf(rangeEndDate, LocalDate.now()),
-                            weekly = showsWeeklyStepBars(rangeStartDate, rangeEndDate),
-                            historyMayBeMissing = stepsHistoryLimited
+                if (range.supportsPeriodNavigation) {
+                    item {
+                        PeriodNavigator(
+                            start = rangeStartDate,
+                            end = rangeEndDate,
+                            canGoForward = periodOffset > 0,
+                            onPrevious = { periodOffset += 1 },
+                            onNext = { periodOffset = (periodOffset - 1).coerceAtLeast(0) }
                         )
                     }
                 }
             }
 
-            // 4. The history affordance follows the selected metric instead of stacking
-            //    every history row and making Progress unnecessarily tall.
-            when (selectedMetric) {
-                ProgressMetric.WEIGHT -> if (ui.entries.isNotEmpty()) {
-                    item { WeightHistoryLink(ui.entries.size) { showAllWeights = true } }
-                }
-                ProgressMetric.BODY_FAT -> if (ui.bodyFatEntries.isNotEmpty()) {
-                    item { BodyFatHistoryLink(ui.bodyFatEntries.size) { showAllBodyFats = true } }
-                }
-                ProgressMetric.WORKOUTS -> {
-                    if (reliableWorkoutBurnSessions.isNotEmpty()) {
-                        item {
-                            WorkoutHistoryLink(reliableWorkoutBurnSessions.size) { showAllWorkouts = true }
-                        }
-                    }
-                    if (importedWorkouts.isNotEmpty()) {
-                        item {
-                            ImportedWorkoutHistoryLink(importedWorkouts.size) { showImportedWorkouts = true }
-                        }
-                    }
-                }
-                ProgressMetric.STEPS -> Unit
-            }
-
-            // 5–7. Nutrition sections: show a loading card while computing so
-            // range switches stay instant and can be interrupted mid-load.
-            if (isLoadingFoodRangeStats && foodRangeStats == null) {
-                item {
-                    CardSection { ProgressNutritionLoadingCard() }
+            if (healthOnly) {
+                dietQuality?.let { scored ->
+                    val current = scored.isFor(rangeStartDate, rangeEndDate, zone)
+                    item { CardSection { DietQualityCard(scored.result, current) } }
                 }
             } else {
-                val stats = foodRangeStats
-                if (stats != null) {
+                // 2. Progress metric selector. Optional metrics keep their stable
+                //    preference order.
+                item {
+                    ProgressMetricSelector(
+                        metrics = availableMetrics,
+                        selected = selectedMetric,
+                        onSelect = { selectedMetric = it }
+                    )
+                }
+
+                // 3. Selected metric chart.
+                item {
+                    CardSection {
+                        when (selectedMetric) {
+                            ProgressMetric.WEIGHT -> WeightSection(
+                                entries = filteredWeights,
+                                latest = ui.entries.maxByOrNull { it.date },
+                                goalKg = ui.profile?.goalWeightKg,
+                                useMetric = weightMetric,
+                                onLogWeight = { showAddDialog = true },
+                                onLogFromScale = if (bluetoothScale.isEnabled) ({ showScaleWeighIn = true }) else null
+                            )
+                            ProgressMetric.BODY_FAT -> BodyFatSection(
+                                entries = filteredBodyFats,
+                                latest = ui.bodyFatEntries.maxByOrNull { it.date }?.bodyFatFraction
+                                    ?: ui.profile?.bodyFatPercentage,
+                                goalFraction = ui.profile?.goalBodyFatPercentage,
+                                onLogBodyFat = { showAddBodyFatDialog = true },
+                                // The same weigh-in as on the weight card: it logs both.
+                                onLogFromScale = if (bluetoothScale.isEnabled) ({ showScaleWeighIn = true }) else null
+                            )
+                            ProgressMetric.WORKOUTS -> Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
+                                val showsCalculated = reliableWorkoutBurnSessions.isNotEmpty() || importedWorkouts.isEmpty()
+                                if (showsCalculated) WorkoutProgressSection(filteredWorkouts)
+                                if (importedWorkouts.isNotEmpty()) {
+                                    if (showsCalculated) HorizontalDivider()
+                                    ImportedWorkoutProgressSection(importedWorkouts, rangeStartDate, rangeEndDate)
+                                }
+                            }
+                            ProgressMetric.STEPS -> StepsProgressSection(
+                                days = stepDays,
+                                chartStart = rangeStartDate.takeIf { range.supportsPeriodNavigation },
+                                chartEnd = minOf(rangeEndDate, LocalDate.now()),
+                                weekly = showsWeeklyStepBars(rangeStartDate, rangeEndDate),
+                                historyMayBeMissing = stepsHistoryLimited
+                            )
+                        }
+                    }
+                }
+
+                // 4. The history affordance follows the selected metric instead of stacking
+                //    every history row and making Progress unnecessarily tall.
+                when (selectedMetric) {
+                    ProgressMetric.WEIGHT -> if (ui.entries.isNotEmpty()) {
+                        item { WeightHistoryLink(ui.entries.size) { showAllWeights = true } }
+                    }
+                    ProgressMetric.BODY_FAT -> if (ui.bodyFatEntries.isNotEmpty()) {
+                        item { BodyFatHistoryLink(ui.bodyFatEntries.size) { showAllBodyFats = true } }
+                    }
+                    ProgressMetric.WORKOUTS -> {
+                        if (reliableWorkoutBurnSessions.isNotEmpty()) {
+                            item {
+                                WorkoutHistoryLink(reliableWorkoutBurnSessions.size) { showAllWorkouts = true }
+                            }
+                        }
+                        if (importedWorkouts.isNotEmpty()) {
+                            item {
+                                ImportedWorkoutHistoryLink(importedWorkouts.size) { showImportedWorkouts = true }
+                            }
+                        }
+                    }
+                    ProgressMetric.STEPS -> Unit
+                }
+
+                // 5–7. Nutrition sections: show a loading card while computing so
+                // range switches stay instant and can be interrupted mid-load.
+                if (isLoadingFoodRangeStats && foodRangeStats == null) {
                     item {
-                        CardSection {
-                            Box {
-                                CalorieSection(
-                                    dailyCalories = stats.dailyCalories,
-                                    calorieGoal = ui.profile?.effectiveCalories ?: 2000
-                                )
-                                if (isLoadingFoodRangeStats) {
-                                    CircularProgressIndicator(
-                                        modifier = Modifier
-                                            .align(Alignment.TopEnd)
-                                            .padding(4.dp)
-                                            .size(18.dp),
-                                        strokeWidth = 2.dp,
-                                        color = AppColors.Calorie
+                        CardSection { ProgressNutritionLoadingCard() }
+                    }
+                } else {
+                    val stats = foodRangeStats
+                    if (stats != null) {
+                        item {
+                            CardSection {
+                                Box {
+                                    CalorieSection(
+                                        dailyCalories = stats.dailyCalories,
+                                        calorieGoal = ui.profile?.effectiveCalories ?: 2000
+                                    )
+                                    if (isLoadingFoodRangeStats) {
+                                        CircularProgressIndicator(
+                                            modifier = Modifier
+                                                .align(Alignment.TopEnd)
+                                                .padding(4.dp)
+                                                .size(18.dp),
+                                            strokeWidth = 2.dp,
+                                            color = AppColors.Calorie
+                                        )
+                                    }
+                                }
+                            }
+                        }
+
+                        val profile = ui.profile
+                        if (profile != null) {
+                            val balance = CumulativeEnergyBalance.build(
+                                dailyCalories = stats.dailyCalories,
+                                maintenance = learnedMaintenance?.calories ?: profile.tdee.toInt(),
+                                goal = profile.goal,
+                                currentKg = ui.entries.maxByOrNull { it.date }?.weightKg ?: profile.weightKg,
+                                goalKg = profile.goalWeightKg
+                            )
+                            if (balance.daysCounted >= 2) {
+                                item { CardSection { CumulativeBalanceSection(balance, weightMetric) } }
+                            }
+                        }
+
+                        if (calorieDisplayRange.first > 0 || calorieDisplayRange.second > 0) {
+                            item { CardSection { com.apoorvdarshan.calorietracker.ui.settings.CalorieRangeSettings(container.prefs) } }
+                        }
+                        ui.profile?.let { p ->
+                            item {
+                                CardSection {
+                                    MacroAveragesSection(
+                                        avgProtein = stats.avgProtein,
+                                        avgCarbs = stats.avgCarbs,
+                                        avgFat = stats.avgFat,
+                                        proteinGoal = p.effectiveProtein,
+                                        carbsGoal = p.effectiveCarbs,
+                                        fatGoal = p.effectiveFat
                                     )
                                 }
                             }
                         }
-                    }
 
-                    val profile = ui.profile
-                    if (profile != null) {
-                        val balance = CumulativeEnergyBalance.build(
-                            dailyCalories = stats.dailyCalories,
-                            maintenance = learnedMaintenance?.calories ?: profile.tdee.toInt(),
-                            goal = profile.goal,
-                            currentKg = ui.entries.maxByOrNull { it.date }?.weightKg ?: profile.weightKg,
-                            goalKg = profile.goalWeightKg
-                        )
-                        if (balance.daysCounted >= 2) {
-                            item { CardSection { CumulativeBalanceSection(balance, weightMetric) } }
-                        }
-                    }
-
-                    if (calorieDisplayRange.first > 0 || calorieDisplayRange.second > 0) {
-                        item { CardSection { com.apoorvdarshan.calorietracker.ui.settings.CalorieRangeSettings(container.prefs) } }
-                    }
-                    ui.profile?.let { p ->
-                        item {
-                            CardSection {
-                                MacroAveragesSection(
-                                    avgProtein = stats.avgProtein,
-                                    avgCarbs = stats.avgCarbs,
-                                    avgFat = stats.avgFat,
-                                    proteinGoal = p.effectiveProtein,
-                                    carbsGoal = p.effectiveCarbs,
-                                    fatGoal = p.effectiveFat
-                                )
+                        if (stats.nutrientItems.isNotEmpty()) {
+                            item {
+                                CardSection {
+                                    NutrientAveragesSection(items = stats.nutrientItems)
+                                }
                             }
                         }
-                    }
-
-                    dietQuality?.let { scored ->
-                        val current = scored.isFor(rangeStartDate, rangeEndDate, zone)
-                        item { CardSection { DietQualityCard(scored.result, current) } }
-                    }
-
-                    if (stats.nutrientItems.isNotEmpty()) {
+                    } else {
                         item {
-                            CardSection {
-                                NutrientAveragesSection(items = stats.nutrientItems)
-                            }
+                            CardSection { ProgressNutritionLoadingCard() }
                         }
-                    }
-                } else {
-                    item {
-                        CardSection { ProgressNutritionLoadingCard() }
                     }
                 }
             }

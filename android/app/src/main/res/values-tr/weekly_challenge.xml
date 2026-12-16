@@ -2,6 +2,7 @@
 <resources>
     <string name="challenge_destination_progress">İlerlemem</string>
     <string name="challenge_destination_weekly">Haftalık Yarışma</string>
+    <string name="challenge_destination_health">Sağlık</string>
     <string name="challenge_title">Haftalık Yarışma</string>
     <string name="challenge_week_range">%1$s – %2$s</string>
     <string name="challenge_last_updated">Son güncelleme %1$s</string>

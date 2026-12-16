@@ -4281,6 +4281,12 @@ struct ProgressTabView: View {
     @State private var showImportedHealthWorkoutHistory = false
     @State private var progressMetric: ProgressMetric = .weight
     @Binding var progressOverviewMode: ProgressOverviewMode
+    @AppStorage(HealthInsightsSettings.showHealthAgeKey) private var showHealthAge = true
+    @AppStorage(HealthInsightsSettings.showDietQualityScoreKey) private var showDietQualityScore = true
+
+    private var overviewModes: [ProgressOverviewMode] {
+        ProgressOverviewMode.allCases.filter { $0 != .health || showHealthAge || showDietQualityScore }
+    }
     @State private var foodRangeStats: ProgressFoodRangeStats?
     @State private var healthAgeReport: HealthAgeReport?
     @State private var isLoadingFoodRangeStats = false
@@ -4370,7 +4376,7 @@ struct ProgressTabView: View {
         let _ = profileStore.profile
         return NavigationStack {
             VStack(spacing: 0) {
-                ProgressOverviewModeSelector(selection: $progressOverviewMode)
+                ProgressOverviewModeSelector(selection: $progressOverviewMode, modes: overviewModes)
                 .padding(.horizontal)
                 .padding(.top, 10)
                 .padding(.bottom, 4)
@@ -4378,10 +4384,6 @@ struct ProgressTabView: View {
                 if progressOverviewMode == .myProgress {
                     ScrollView {
                         VStack(spacing: 18) {
-                    if let healthAgeReport {
-                        HealthAgeCard(report: healthAgeReport)
-                    }
-
                     // Segmented Picker
                     Picker("Time Range", selection: timeRangeSelection) {
                         ForEach(TimeRange.allCases, id: \.self) { range in
@@ -4534,8 +4536,39 @@ struct ProgressTabView: View {
                             .padding(.horizontal)
                     }
 
-                    DietQualitySection(dateRange: dateRange)
+                        }
+                        .padding(.vertical)
+                    }
+                    .background(AppColors.appBackground)
+                } else if progressOverviewMode == .health {
+                    ScrollView {
+                        VStack(spacing: 18) {
+                            if let healthAgeReport {
+                                HealthAgeCard(report: healthAgeReport)
+                            }
+                            if showDietQualityScore {
+                                // The diet quality score is for the window chosen here.
+                                Picker("Time Range", selection: timeRangeSelection) {
+                                    ForEach(TimeRange.allCases, id: \.self) { range in
+                                        Text(range.title).tag(range)
+                                    }
+                                }
+                                .pickerStyle(.segmented)
+                                .tint(AppColors.calorie)
+                                .padding(.horizontal)
 
+                                if timeRange.supportsPeriodNavigation {
+                                    ProgressPeriodNavigator(
+                                        label: TimeRange.periodLabel(for: dateRange),
+                                        canGoForward: periodOffset > 0,
+                                        onPrevious: { periodOffset += 1 },
+                                        onNext: { periodOffset = max(0, periodOffset - 1) }
+                                    )
+                                    .padding(.horizontal)
+                                }
+
+                                DietQualitySection(dateRange: dateRange)
+                            }
                         }
                         .padding(.vertical)
                     }
@@ -4548,6 +4581,9 @@ struct ProgressTabView: View {
             .background(AppColors.appBackground)
             .navigationBarHidden(true)
             .healthAgeReport($healthAgeReport)
+            .onChange(of: overviewModes, initial: true) { _, modes in
+                if !modes.contains(progressOverviewMode) { progressOverviewMode = .myProgress }
+            }
             .task(id: foodRangeStatsTaskKey) {
                 isLoadingFoodRangeStats = true
                 // Drop stale nutrition for a different range so charts don't lie

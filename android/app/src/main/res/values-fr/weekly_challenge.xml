@@ -2,6 +2,7 @@
 <resources>
     <string name="challenge_destination_progress">Ma progression</string>
     <string name="challenge_destination_weekly">Défi de la semaine</string>
+    <string name="challenge_destination_health">Santé</string>
     <string name="challenge_title">Défi de la semaine</string>
     <string name="challenge_week_range">%1$s – %2$s</string>
     <string name="challenge_last_updated">Dernière mise à jour : %1$s</string>

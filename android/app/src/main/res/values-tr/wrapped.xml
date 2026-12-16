@@ -138,4 +138,12 @@
     <!-- "Your Wrapped is ready" notification -->
     <string name="wrapped_notification_title">2026 Wrapped\'in hazır 🎉</string>
     <string name="wrapped_notification_body">Fud AI\'daki yılını gör: en sevdiğin yemekler, serilerin ve yemek kişiliğin.</string>
+
+    <!-- Hiding Wrapped -->
+    <string name="wrapped_hide_action">Wrapped\'i gizle</string>
+    <string name="wrapped_hide_title">2026 Wrapped\'in gizlensin mi?</string>
+    <string name="wrapped_hide_body">Banner, otomatik gösterim ve bildirim durur. Ayarlar\'dan yeniden açabilirsin.</string>
+    <string name="wrapped_hide_confirm">Gizle</string>
+    <string name="wrapped_hide_cancel">Vazgeç</string>
+    <string name="wrapped_setting_subtitle">Yılının özeti, 31 Ocak\'a kadar</string>
 </resources>

@@ -125,4 +125,12 @@
     <!-- "Your Wrapped is ready" notification -->
     <string name="wrapped_notification_title">你的 2026 年度回顾已就绪 🎉</string>
     <string name="wrapped_notification_body">在 Fud AI 回顾你的一年：最爱的食物、连续记录和饮食性格。</string>
+
+    <!-- Hiding Wrapped -->
+    <string name="wrapped_hide_action">隐藏年度回顾</string>
+    <string name="wrapped_hide_title">隐藏你的 2026 年度回顾？</string>
+    <string name="wrapped_hide_body">横幅、自动展示和通知都将停止。你可以在设置中重新开启。</string>
+    <string name="wrapped_hide_confirm">隐藏</string>
+    <string name="wrapped_hide_cancel">取消</string>
+    <string name="wrapped_setting_subtitle">你的年度回顾，截至 1 月 31 日</string>
 </resources>

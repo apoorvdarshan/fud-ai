@@ -138,4 +138,12 @@
     <!-- "Your Wrapped is ready" notification -->
     <string name="wrapped_notification_title">Dein Wrapped 2026 ist da 🎉</string>
     <string name="wrapped_notification_body">Sieh dir dein Jahr in Fud AI an: deine Top-Lebensmittel, Serien und deine Ess-Persönlichkeit.</string>
+
+    <!-- Hiding Wrapped -->
+    <string name="wrapped_hide_action">Wrapped ausblenden</string>
+    <string name="wrapped_hide_title">Dein Wrapped 2026 ausblenden?</string>
+    <string name="wrapped_hide_body">Das Banner, das automatische Öffnen und die Mitteilung entfallen. In den Einstellungen kannst du es wieder einschalten.</string>
+    <string name="wrapped_hide_confirm">Ausblenden</string>
+    <string name="wrapped_hide_cancel">Abbrechen</string>
+    <string name="wrapped_setting_subtitle">Dein Jahresrückblick, bis zum 31. Januar</string>
 </resources>

@@ -63,10 +63,19 @@ object WrappedNotifications {
         }.onFailure { Log.w(TAG, "Wrapped notification refresh failed", it) }
     }
 
-    /** Wrapped was completed: nothing more to announce, and a shown one is cleared. */
+    /** Wrapped was completed or hidden: nothing more to announce, and a shown one is cleared. */
     fun onCompleted(context: Context) {
         cancelPending(context)
         NotificationManagerCompat.from(context).cancel(NOTIFICATION_ID)
+    }
+
+    /**
+     * Hide or show Wrapped again (Progress banner's (x), Settings switch). Hiding cancels the
+     * pending and any shown notification; showing again re-plans it (still none once completed).
+     */
+    suspend fun setHidden(context: Context, container: AppContainer, hidden: Boolean) {
+        container.prefs.setWrapped2026Hidden(hidden)
+        if (hidden) onCompleted(context) else refresh(context, container)
     }
 
     /** Debug builds: the notification in [seconds], whatever the plan says (not counted). */
@@ -79,7 +88,7 @@ object WrappedNotifications {
     private suspend fun state(container: AppContainer, now: Instant, zone: ZoneId): WrappedReminderPlanner.State? {
         if (!Wrapped2026.isInSeason(now.atZone(zone).toLocalDate())) return null
         val prefs = container.prefs
-        if (prefs.wrapped2026Completed.first()) return null
+        if (prefs.wrapped2026Completed.first() || prefs.wrapped2026Hidden.first()) return null
         val delivered = prefs.wrapped2026NotificationsDelivered.first()
         if (delivered >= WrappedReminderPlanner.MAX_DELIVERED) return null
         if (!prefs.hasCompletedOnboarding.first()) return null

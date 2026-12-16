@@ -8,7 +8,7 @@ import java.time.ZoneId
 /**
  * When to send "Your 2026 Wrapped is ready" (shared/wrapped/README.md, "Notification"): the next
  * 19:00 local time at least an hour away and inside the season, at most two in total, the second
- * no sooner than three days after the first, and none once Wrapped is completed. Pure, so every
+ * no sooner than three days after the first, and none once Wrapped is completed or hidden. Pure, so every
  * rule is unit tested; the alarm, permission and channel checks live in WrappedReminders.
  */
 object WrappedReminderPlanner {
@@ -27,12 +27,14 @@ object WrappedReminderPlanner {
         val eligible: Boolean,
         val completed: Boolean,
         val delivered: Int,
-        val lastDeliveredAt: Instant?
+        val lastDeliveredAt: Instant?,
+        /** Hidden from the Progress banner or Settings: no notification at all. */
+        val hidden: Boolean = false
     )
 
     fun plan(now: Instant, zone: ZoneId, state: State): Plan {
         if (!Wrapped2026.isInSeason(now.atZone(zone).toLocalDate())) return Plan.Cancel
-        if (!state.eligible || state.completed || state.delivered >= MAX_DELIVERED) return Plan.Cancel
+        if (state.hidden || !state.eligible || state.completed || state.delivered >= MAX_DELIVERED) return Plan.Cancel
         var earliest = now.plus(MIN_LEAD)
         val last = state.lastDeliveredAt
         if (state.delivered > 0 && last != null) {
@@ -52,7 +54,7 @@ object WrappedReminderPlanner {
      */
     fun shouldDeliver(now: Instant, zone: ZoneId, state: State): Boolean {
         if (!Wrapped2026.isInSeason(now.atZone(zone).toLocalDate())) return false
-        if (!state.eligible || state.completed || state.delivered >= MAX_DELIVERED) return false
+        if (state.hidden || !state.eligible || state.completed || state.delivered >= MAX_DELIVERED) return false
         val last = state.lastDeliveredAt
         // A small allowance for inexact alarms that come a little early.
         return state.delivered == 0 || last == null || !now.isBefore(last.plus(GAP_AFTER_FIRST).minus(Duration.ofMinutes(30)))

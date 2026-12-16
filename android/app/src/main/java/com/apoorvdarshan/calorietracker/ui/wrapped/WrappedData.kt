@@ -68,6 +68,8 @@ object WrappedLoader {
         if (!Wrapped2026.isInSeason(today)) return WrappedLaunchStep.None
         val prefs = container.prefs
         if (!prefs.hasCompletedOnboarding.first()) return WrappedLaunchStep.None
+        // Hidden: nothing opens by itself, including the pop-ups still owed after it.
+        if (prefs.wrapped2026Hidden.first()) return WrappedLaunchStep.None
         if (prefs.wrapped2026Completed.first()) {
             val step = prefs.wrapped2026FollowUpStep.first()
             return if (step < WrappedFollowUp.entries.size) WrappedLaunchStep.ShowFollowUps(step) else WrappedLaunchStep.None
@@ -81,8 +83,9 @@ object WrappedLoader {
     /** For the Progress banner: the data while the season lasts and the person qualifies. */
     suspend fun bannerData(container: AppContainer, today: LocalDate = LocalDate.now()): WrappedData? {
         if (!Wrapped2026.isInSeason(today) || !container.prefs.hasCompletedOnboarding.first()) return null
+        if (container.prefs.wrapped2026Hidden.first()) return null
         val data = runCatching { load(container) }.getOrNull() ?: return null
-        return data.takeIf { Wrapped2026.isEligible(onboarded = true, daysLogged = it.stats.daysLogged) }
+        return data.takeIf { Wrapped2026.showsBanner(today, onboarded = true, daysLogged = it.stats.daysLogged, hidden = false) }
     }
 }
 

@@ -4267,7 +4267,7 @@ struct ProgressTabView: View {
     @Environment(ImportedHealthWorkoutStore.self) private var importedHealthWorkoutStore
     @Environment(HealthKitManager.self) private var healthKitManager
     @Environment(WaterStore.self) private var waterStore
-    @State private var wrappedPresentation: WrappedPresentation?
+    @State private var isOpeningWrapped = false
     @AppStorage("weightUnit") private var weightUnitRaw = "lbs"
     @AppStorage("healthKitEnabled") private var healthKitEnabled = false
     @State private var timeRange: TimeRange = .week
@@ -4398,12 +4398,24 @@ struct ProgressTabView: View {
         return WrappedSeason.showsBanner(now: now, calendar: .current, onboarded: true, loggedDays: days, hidden: wrappedHidden)
     }
 
+    /// Shows a spinner on the banner first, so the tap is answered at once while the year
+    /// is worked out; the story itself is shown from the app's root.
     private func openWrapped() {
+        guard !isOpeningWrapped, WrappedPresenter.shared.presentation == nil else { return }
+        isOpeningWrapped = true
+        Task { @MainActor in
+            // One frame for the spinner before the work.
+            try? await Task.sleep(for: .milliseconds(60))
+            WrappedPresenter.shared.presentation = reopenedWrapped()
+            isOpeningWrapped = false
+        }
+    }
+
+    private func reopenedWrapped() -> WrappedPresentation? {
         #if DEBUG && targetEnvironment(simulator)
         if var demo = WrappedDemo.presentation() {
             demo.mode = .reopened
-            wrappedPresentation = demo
-            return
+            return demo
         }
         #endif
         let input = WrappedSource.input(
@@ -4414,8 +4426,8 @@ struct ProgressTabView: View {
             importedWorkouts: importedHealthWorkoutStore.workouts,
             profile: profileStore.profile
         )
-        guard let report = WrappedStats.report(from: input, now: .now, calendar: .current) else { return }
-        wrappedPresentation = WrappedPresentation(report: report, units: .current(), mode: .reopened)
+        guard let report = WrappedStats.report(from: input, now: .now, calendar: .current) else { return nil }
+        return WrappedPresentation(report: report, units: .current(), mode: .reopened)
     }
 
     var body: some View {
@@ -4431,11 +4443,8 @@ struct ProgressTabView: View {
                     ScrollView {
                         VStack(spacing: 18) {
                     if showsWrappedBanner {
-                        WrappedBanner(action: openWrapped, hide: { WrappedNotification.setHidden(true) })
+                        WrappedBanner(action: openWrapped, hide: { WrappedNotification.setHidden(true) }, isLoading: isOpeningWrapped)
                             .padding(.horizontal)
-                            .fullScreenCover(item: $wrappedPresentation) { presentation in
-                                WrappedFlowView(presentation: presentation) { wrappedPresentation = nil }
-                            }
                     }
                     // Segmented Picker
                     Picker("Time Range", selection: timeRangeSelection) {

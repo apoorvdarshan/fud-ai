@@ -2,6 +2,7 @@ package com.apoorvdarshan.calorietracker.data
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.emitAll
@@ -10,6 +11,7 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import java.util.concurrent.atomic.AtomicLong
 
 /**
@@ -46,12 +48,16 @@ internal class SharedPreferencesDataStore(private val delegate: DataStore<Prefer
 
     override suspend fun updateData(transform: suspend (t: Preferences) -> Preferences): Preferences {
         current()
-        var order = 0L
-        val updated = delegate.updateData { previous ->
-            transform(previous).also { order = writeOrder.incrementAndGet() }
+        // Saving and publishing finish together even if the caller is cancelled meanwhile (a
+        // screen closing): otherwise a saved write could stay invisible to readers.
+        return withContext(NonCancellable) {
+            var order = 0L
+            val updated = delegate.updateData { previous ->
+                transform(previous).also { order = writeOrder.incrementAndGet() }
+            }
+            publish(updated, order)
+            updated
         }
-        publish(updated, order)
-        return updated
     }
 
     /** The current snapshot, reading the file the first time (a short read: nothing kept). */

@@ -235,8 +235,7 @@ class PreferencesStore(
 
     private fun <T> jsonListFlow(key: Preferences.Key<String>, serializer: KSerializer<T>): Flow<List<T>> =
         ds.data.map { prefs -> prefs[key] }.distinctUntilChanged().map { raw ->
-            decodedLists.get(key.name, raw) ?: decodeList(raw, serializer, key.name).itemsOrEmpty
-                .also { decodedLists.put(key.name, raw, it) }
+            decodedLists.getOrDecode(key.name, raw) { decodeList(raw, serializer, key.name).itemsOrEmpty }
         }.flowOn(Dispatchers.Default)
 
     /**
@@ -244,7 +243,7 @@ class PreferencesStore(
      * list flow (Home, Progress, Wrapped, the reminder check) used to decode the same multi-
      * megabyte diary again; now an unchanged blob is decoded once and the immutable result shared.
      */
-    private val decodedLists = DecodedListCache()
+    private val decodedLists get() = DecodedListCache.shared
 
     private fun <T> decodeList(raw: String?, serializer: KSerializer<T>, name: String): PersistedListDecode<T> {
         val decoded = LenientJsonList.decode(json, serializer, raw)
@@ -2322,5 +2321,24 @@ internal class DecodedListCache {
 
     fun put(name: String, raw: String?, items: List<*>) {
         entries[name] = Entry(raw, items)
+    }
+
+    private val locks = java.util.concurrent.ConcurrentHashMap<String, Any>()
+
+    /**
+     * The cached list for [raw], or [decode] run once: readers that miss together wait for the
+     * first decode instead of each keeping their own copy of a multi-megabyte list.
+     */
+    fun <T> getOrDecode(name: String, raw: String?, decode: () -> List<T>): List<T> {
+        get<T>(name, raw)?.let { return it }
+        synchronized(locks.computeIfAbsent(name) { Any() }) {
+            get<T>(name, raw)?.let { return it }
+            return decode().also { put(name, raw, it) }
+        }
+    }
+
+    companion object {
+        /** One cache for every PreferencesStore (screens, widgets, workers read the same file). */
+        val shared = DecodedListCache()
     }
 }

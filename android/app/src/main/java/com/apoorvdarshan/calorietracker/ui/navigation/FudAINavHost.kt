@@ -82,6 +82,7 @@ internal fun FudAINavHost(
     container: AppContainer,
     startup: com.apoorvdarshan.calorietracker.data.StartupPreferences,
     allowUpdatePrompts: Boolean = true,
+    launchId: Long = 0L,
     onFirstContentReady: () -> Unit = {},
     quickActionRequest: QuickActionRequest? = null,
     onQuickActionHandled: (Long) -> Unit = {},
@@ -422,6 +423,10 @@ internal fun FudAINavHost(
             PostUpdatePromptsHost(
                 container = container,
                 enabled = allowUpdatePrompts && !startOnboarding && container.backgroundServicesEnabled,
+                // Wrapped checks onboarding itself, so a launch after onboarding in this same
+                // screen still gets it.
+                wrappedLaunchAllowed = allowUpdatePrompts && container.backgroundServicesEnabled,
+                launchId = launchId,
                 onOpenBluetoothScale = {
                     // Under Settings, so that going back from the scale's screen lands there.
                     if (nav.current() != FudAIRoutes.SETTINGS) {

@@ -12,6 +12,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import com.apoorvdarshan.calorietracker.models.AddMenuConfig
@@ -234,8 +235,16 @@ class PreferencesStore(
 
     private fun <T> jsonListFlow(key: Preferences.Key<String>, serializer: KSerializer<T>): Flow<List<T>> =
         ds.data.map { prefs -> prefs[key] }.distinctUntilChanged().map { raw ->
-            decodeList(raw, serializer, key.name).itemsOrEmpty
+            decodedLists.get(key.name, raw) ?: decodeList(raw, serializer, key.name).itemsOrEmpty
+                .also { decodedLists.put(key.name, raw, it) }
         }.flowOn(Dispatchers.Default)
+
+    /**
+     * The last decode of each JSON list, for the stored text it came from. Every collector of a
+     * list flow (Home, Progress, Wrapped, the reminder check) used to decode the same multi-
+     * megabyte diary again; now an unchanged blob is decoded once and the immutable result shared.
+     */
+    private val decodedLists = DecodedListCache()
 
     private fun <T> decodeList(raw: String?, serializer: KSerializer<T>, name: String): PersistedListDecode<T> {
         val decoded = LenientJsonList.decode(json, serializer, raw)
@@ -380,6 +389,76 @@ class PreferencesStore(
     /** A plan purchase is waiting on Google Play; switch to Hosted once the plan is active. */
     val pendingHostedSwitch: Flow<Boolean> = ds.data.map { it[Keys.PENDING_HOSTED_SWITCH] ?: false }
     suspend fun setPendingHostedSwitch(v: Boolean) { ds.edit { it[Keys.PENDING_HOSTED_SWITCH] = v } }
+
+    /**
+     * Fud AI Wrapped 2026 (shared/wrapped/README.md): set only by Close on its last card, so a
+     * killed app shows it again on the next launch.
+     */
+    val wrapped2026Completed: Flow<Boolean> = ds.data.map { it[Keys.WRAPPED_2026_COMPLETED] ?: false }
+    suspend fun setWrapped2026Completed(v: Boolean) { ds.edit { it[Keys.WRAPPED_2026_COMPLETED] = v } }
+
+    /** How many of the four pop-ups after Wrapped (follow, support, plans, rate) were moved past. */
+    val wrapped2026FollowUpStep: Flow<Int> = ds.data.map { it[Keys.WRAPPED_2026_FOLLOW_UP_STEP] ?: 0 }
+    suspend fun setWrapped2026FollowUpStep(v: Int) { ds.edit { it[Keys.WRAPPED_2026_FOLLOW_UP_STEP] = v } }
+
+    /**
+     * Wrapped hidden for good, from the Progress banner's (x) or the Settings switch: no banner,
+     * no automatic showing and no notification. Turning the switch back on brings the banner back.
+     */
+    val wrapped2026Hidden: Flow<Boolean> = ds.data.map { it[Keys.WRAPPED_2026_HIDDEN] ?: false }
+    suspend fun setWrapped2026Hidden(v: Boolean) { ds.edit { it[Keys.WRAPPED_2026_HIDDEN] = v } }
+
+    /** Everything a launch needs to decide about Wrapped 2026, in one read of the store. */
+    data class Wrapped2026LaunchPrefs(
+        val onboarded: Boolean,
+        val hidden: Boolean,
+        val completed: Boolean,
+        val followUpStep: Int,
+        val eligible: Boolean?
+    )
+
+    suspend fun wrapped2026LaunchPrefs(): Wrapped2026LaunchPrefs = ds.data.first().let {
+        Wrapped2026LaunchPrefs(
+            onboarded = it[Keys.ONBOARDING_COMPLETED] ?: false,
+            hidden = it[Keys.WRAPPED_2026_HIDDEN] ?: false,
+            completed = it[Keys.WRAPPED_2026_COMPLETED] ?: false,
+            followUpStep = it[Keys.WRAPPED_2026_FOLLOW_UP_STEP] ?: 0,
+            eligible = it[Keys.WRAPPED_2026_ELIGIBLE]
+        )
+    }
+
+    /**
+     * Whether the person qualified for Wrapped 2026 the last time the year was read (null: never
+     * read yet). Lets a launch open the stories at once instead of after decoding the diary.
+     */
+    val wrapped2026Eligible: Flow<Boolean?> = ds.data.map { it[Keys.WRAPPED_2026_ELIGIBLE] }
+    /**
+     * Written only when it changes: every write rewrites the whole store, diary included.
+     * Null forgets it (debug reset).
+     */
+    suspend fun setWrapped2026Eligible(v: Boolean?) {
+        if (ds.data.first()[Keys.WRAPPED_2026_ELIGIBLE] == v) return
+        ds.edit { if (v == null) it.remove(Keys.WRAPPED_2026_ELIGIBLE) else it[Keys.WRAPPED_2026_ELIGIBLE] = v }
+    }
+
+    /** "Your Wrapped is ready" notifications already shown (at most 2), and when the last one was. */
+    val wrapped2026NotificationsDelivered: Flow<Int> = ds.data.map { it[Keys.WRAPPED_2026_NOTIFICATIONS_DELIVERED] ?: 0 }
+    val wrapped2026LastNotificationAt: Flow<Long?> = ds.data.map { it[Keys.WRAPPED_2026_LAST_NOTIFICATION_AT] }
+    suspend fun recordWrapped2026NotificationDelivered(atMillis: Long) {
+        ds.edit {
+            it[Keys.WRAPPED_2026_NOTIFICATIONS_DELIVERED] = (it[Keys.WRAPPED_2026_NOTIFICATIONS_DELIVERED] ?: 0) + 1
+            it[Keys.WRAPPED_2026_LAST_NOTIFICATION_AT] = atMillis
+            it.remove(Keys.WRAPPED_2026_SCHEDULED_AT)
+        }
+    }
+
+    /** When "Your Wrapped is ready" is armed for (epoch ms), so a refresh keeps it. */
+    val wrapped2026ScheduledAt: Flow<Long?> = ds.data.map { it[Keys.WRAPPED_2026_SCHEDULED_AT] }
+    /** Written only when it changes: every write rewrites the whole store. */
+    suspend fun setWrapped2026ScheduledAt(atMillis: Long?) {
+        if (ds.data.first()[Keys.WRAPPED_2026_SCHEDULED_AT] == atMillis) return
+        ds.edit { if (atMillis == null) it.remove(Keys.WRAPPED_2026_SCHEDULED_AT) else it[Keys.WRAPPED_2026_SCHEDULED_AT] = atMillis }
+    }
 
     val hasSeenMeetDeveloperPrompt: Flow<Boolean> = ds.data.map { it[Keys.HAS_SEEN_MEET_DEVELOPER_PROMPT] ?: false }
     suspend fun setHasSeenMeetDeveloperPrompt(v: Boolean) { ds.edit { it[Keys.HAS_SEEN_MEET_DEVELOPER_PROMPT] = v } }
@@ -2043,6 +2122,13 @@ class PreferencesStore(
         val AI_ACCESS_MODE = stringPreferencesKey("aiAccessMode")
         val PENDING_HOSTED_SWITCH = booleanPreferencesKey("pendingHostedSwitch")
         val HAS_SEEN_MEET_DEVELOPER_PROMPT = booleanPreferencesKey("hasCompletedMeetDeveloperPrompt")
+        val WRAPPED_2026_COMPLETED = booleanPreferencesKey("wrapped.2026.completed")
+        val WRAPPED_2026_FOLLOW_UP_STEP = intPreferencesKey("wrapped.2026.followUpStep")
+        val WRAPPED_2026_HIDDEN = booleanPreferencesKey("wrapped.2026.hidden")
+        val WRAPPED_2026_ELIGIBLE = booleanPreferencesKey("wrapped.2026.eligible")
+        val WRAPPED_2026_SCHEDULED_AT = longPreferencesKey("wrapped.2026.scheduledAt")
+        val WRAPPED_2026_NOTIFICATIONS_DELIVERED = intPreferencesKey("wrapped.2026.notificationsDelivered")
+        val WRAPPED_2026_LAST_NOTIFICATION_AT = longPreferencesKey("wrapped.2026.lastNotificationAt")
         val HAS_SEEN_PRODUCT_HUNT_LAUNCH_PROMPT = booleanPreferencesKey("hasSeenProductHuntLaunchPrompt.2026-09-29")
         val PRODUCT_HUNT_LAUNCH_NOTIFICATION_SCHEDULED = booleanPreferencesKey("productHuntLaunchNotificationScheduled.2026-09-29")
         val SHORTCUT_INTRO_STEP = intPreferencesKey("updateIntro.homeShortcuts.step")
@@ -2206,5 +2292,23 @@ class PreferencesStore(
         private const val CUSTOM_BASE_URL_PREFIX = "customBaseURL_"
         private const val FALLBACK_BASE_URL_PREFIX = "fallbackCustomBaseURL_"
         private const val MATCHING_SPEECH_PROVIDER_MIGRATION_VERSION = 1
+    }
+}
+
+/** One decoded list per store key, valid only for the exact stored text it was decoded from. */
+internal class DecodedListCache {
+    private class Entry(val raw: String?, val items: List<*>)
+    private val entries = java.util.concurrent.ConcurrentHashMap<String, Entry>()
+
+    @Suppress("UNCHECKED_CAST")
+    fun <T> get(name: String, raw: String?): List<T>? {
+        val entry = entries[name] ?: return null
+        // DataStore hands back the same String until the key is written, so this is usually a
+        // reference check; equals covers an identical rewrite.
+        return if (entry.raw === raw || entry.raw == raw) entry.items as List<T> else null
+    }
+
+    fun put(name: String, raw: String?, items: List<*>) {
+        entries[name] = Entry(raw, items)
     }
 }

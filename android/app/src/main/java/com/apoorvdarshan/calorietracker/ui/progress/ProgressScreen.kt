@@ -290,6 +290,8 @@ private fun MyProgressContent(container: AppContainer, healthOnly: Boolean = fal
         }
     }
 
+    // Fud AI Wrapped 2026: a banner while its season lasts (shared/wrapped/README.md).
+    val wrappedBanner = com.apoorvdarshan.calorietracker.ui.wrapped.rememberWrappedBannerData(container)
     var range by rememberSaveable { mutableStateOf(TimeRange.WEEK) }
     // Whole windows stepped back from the current one. Session-only and keyed on
     // the range, so switching 1W / 1M / … always lands on the current window.
@@ -431,6 +433,9 @@ private fun MyProgressContent(container: AppContainer, healthOnly: Boolean = fal
             ),
             verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
+            if (!healthOnly) {
+                wrappedBanner?.let { data -> item { com.apoorvdarshan.calorietracker.ui.wrapped.WrappedProgressBanner(data, container) } }
+            }
             if (healthOnly) {
                 val p = ui.profile
                 if (healthAge != null) {

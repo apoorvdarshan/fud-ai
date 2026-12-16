@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fud AI Wrapped 2026 (shared/wrapped/README.md): the year-in-review stories and the pop-ups after them. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="wrapped_banner_title">你的 2026 年度回顾</string>
+    <string name="wrapped_banner_body">一张张卡片，回顾你在 Fud AI 的一年</string>
+    <string name="wrapped_previous">上一张</string>
+    <string name="wrapped_next">下一张</string>
+    <string name="wrapped_save">保存</string>
+    <string name="wrapped_share">分享</string>
+    <string name="wrapped_close">关闭</string>
+    <string name="wrapped_saved">已保存到相册</string>
+    <string name="wrapped_save_failed">图片保存失败</string>
+    <string name="wrapped_share_failed">图片分享失败</string>
+    <string name="wrapped_progress">第 %1$d 张，共 %2$d 张</string>
+    <string name="wrapped_intro_kicker">Fud AI Wrapped</string>
+    <string name="wrapped_intro_title">你在 Fud AI 的 2026</string>
+    <string name="wrapped_intro_body">一起回顾你的这一年吧</string>
+    <string name="wrapped_intro_hint">轻点开始 →</string>
+    <string name="wrapped_logs_kicker">你的年度记录</string>
+    <string name="wrapped_days_percent">占今年至今天数的 %1$s。</string>
+    <string name="wrapped_streak_title">最长连续记录</string>
+    <string name="wrapped_date_range">%1$s – %2$s</string>
+    <string name="wrapped_food_kicker">你吃了什么</string>
+    <string name="wrapped_energy_pizza_note">1 个披萨 ≈ %1$s</string>
+    <string name="wrapped_protein_total">%1$s g 蛋白质</string>
+    <string name="wrapped_protein_average">平均每天 %1$s g</string>
+    <string name="wrapped_grams">%1$s g</string>
+    <string name="wrapped_top_kicker">你的最爱食物</string>
+    <string name="wrapped_top_title">单曲循环</string>
+    <string name="wrapped_top_count">×%1$s</string>
+    <string name="wrapped_rhythm_kicker">你的节奏</string>
+    <string name="wrapped_rhythm_start">你的一天通常从 %1$s 开始</string>
+    <string name="wrapped_rhythm_favorite">最爱的一餐</string>
+    <string name="wrapped_badge_early_bird">早起鸟</string>
+    <string name="wrapped_badge_on_time">准时派</string>
+    <string name="wrapped_badge_late_starter">慢热型</string>
+    <string name="wrapped_busiest_month">最忙碌的月份</string>
+    <string name="wrapped_beyond_kicker">不止饮食</string>
+    <string name="wrapped_beyond_title">你还记录了更多</string>
+    <string name="wrapped_water_title">饮水</string>
+    <string name="wrapped_liters">%1$s L</string>
+    <string name="wrapped_fluid_ounces">%1$s fl oz</string>
+    <string name="wrapped_weight_title">体重</string>
+    <string name="wrapped_weight_towards">你向目标迈进了 %1$s</string>
+    <string name="wrapped_kg">%1$s kg</string>
+    <string name="wrapped_lbs">%1$s lbs</string>
+    <string name="wrapped_workouts_title">运动</string>
+    <string name="wrapped_personality_kicker">你的饮食人格</string>
+    <string name="wrapped_personality_streak_master">连胜大师</string>
+    <string name="wrapped_personality_streak_master_body">连续 30 天以上。坚持就是你的超能力。</string>
+    <string name="wrapped_personality_protein_pro">蛋白质达人</string>
+    <string name="wrapped_personality_protein_pro_body">你的日均蛋白质达标了。干得漂亮！</string>
+    <string name="wrapped_personality_hydration_hero">补水英雄</string>
+    <string name="wrapped_personality_hydration_hero_body">至少一半的饮水记录日都达成了目标。继续水润发光！</string>
+    <string name="wrapped_personality_early_bird">早起鸟</string>
+    <string name="wrapped_personality_early_bird_body">你的一天开始得早，记录也开始得早。</string>
+    <string name="wrapped_personality_explorer">美食探险家</string>
+    <string name="wrapped_personality_explorer_body">超过 100 种不同食物。你的餐盘就是一场环球之旅。</string>
+    <string name="wrapped_personality_curious_foodie">好奇吃货</string>
+    <string name="wrapped_personality_curious_foodie_body">每一次记录，都让你更了解自己吃的东西。</string>
+    <string name="wrapped_poster_kicker">你的 2026，尽在一图</string>
+    <string name="wrapped_summary_days">记录天数</string>
+    <string name="wrapped_summary_meals">餐数</string>
+    <string name="wrapped_summary_energy">能量</string>
+    <string name="wrapped_summary_protein">蛋白质</string>
+    <string name="wrapped_summary_top_foods">最爱食物</string>
+    <string name="wrapped_poster_percent">占全年 %1$s</string>
+    <string name="wrapped_poster_per_day">每天 %1$s</string>
+    <string name="wrapped_poster_day_starts">一天开始于</string>
+    <string name="wrapped_poster_towards_goal">向目标迈进</string>
+    <string name="wrapped_not_now">以后再说</string>
+    <string name="wrapped_follow_title">关注 Fud AI</string>
+    <string name="wrapped_follow_body">新功能、小技巧和抢先看，开发者第一手分享。</string>
+    <string name="wrapped_follow_discord">加入社区</string>
+    <string name="wrapped_support_title">支持 Fud AI</string>
+    <string name="wrapped_support_body">Fud AI 由一位独立开发者打造。你的打赏让它在 2027 年继续成长。</string>
+    <string name="wrapped_plans_title">Plus 和 Pro</string>
+    <string name="wrapped_plans_body">让 Fud AI 替你搞定 AI。无需 API 密钥，无需设置。</string>
+    <string name="wrapped_rate_title">喜欢 Fud AI 吗？</string>
+    <string name="wrapped_rate_body">在 Google Play 上评分，帮助更多人发现 Fud AI。</string>
+    <string name="wrapped_rate_cta">给 Fud AI 评分</string>
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_days_unit" tools:ignore="ImpliedQuantity">
+        <item quantity="other">天有记录</item>
+    </plurals>
+    <plurals name="wrapped_meals_logged">
+        <item quantity="other">记录了 %1$s 餐</item>
+    </plurals>
+    <plurals name="wrapped_streak_days">
+        <item quantity="other">连续 %1$s 天</item>
+    </plurals>
+    <plurals name="wrapped_energy_pizzas">
+        <item quantity="other">约等于 %1$s 个披萨</item>
+    </plurals>
+    <plurals name="wrapped_entries">
+        <item quantity="other">记录了 %1$s 种食物</item>
+    </plurals>
+    <plurals name="wrapped_water_goal_days">
+        <item quantity="other">有 %1$s 天达成每日目标</item>
+    </plurals>
+    <plurals name="wrapped_weigh_ins">
+        <item quantity="other">记录了 %1$s 次体重</item>
+    </plurals>
+    <plurals name="wrapped_workouts_count">
+        <item quantity="other">%1$s 次</item>
+    </plurals>
+    <plurals name="wrapped_workouts_minutes">
+        <item quantity="other">%1$s 分钟</item>
+    </plurals>
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_poster_days" tools:ignore="ImpliedQuantity">
+        <item quantity="other">天连续记录</item>
+    </plurals>
+    <plurals name="wrapped_poster_pizzas">
+        <item quantity="other">≈ %1$s 个披萨</item>
+    </plurals>
+    <plurals name="wrapped_poster_goal_days">
+        <item quantity="other">%1$s 天达标</item>
+    </plurals>
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_poster_weigh_ins" tools:ignore="ImpliedQuantity">
+        <item quantity="other">次称重</item>
+    </plurals>
+
+    <!-- "Your Wrapped is ready" notification -->
+    <string name="wrapped_notification_title">你的 2026 年度回顾已就绪 🎉</string>
+    <string name="wrapped_notification_body">在 Fud AI 回顾你的一年：最爱的食物、连续记录和饮食性格。</string>
+
+    <!-- Hiding Wrapped -->
+    <string name="wrapped_hide_action">隐藏年度回顾</string>
+    <string name="wrapped_hide_title">隐藏你的 2026 年度回顾？</string>
+    <string name="wrapped_hide_body">横幅、自动展示和通知都将停止。你可以在设置中重新开启。</string>
+    <string name="wrapped_hide_confirm">隐藏</string>
+    <string name="wrapped_hide_cancel">取消</string>
+    <string name="wrapped_setting_subtitle">你的年度回顾，截至 1 月 31 日</string>
+</resources>

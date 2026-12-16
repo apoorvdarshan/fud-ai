@@ -212,6 +212,13 @@ open class FudAIApp : Application() {
         // updates — without this, a user who enabled Notifications once would
         // silently stop receiving the reminder after the next reboot.
         appScope.launch { container.rescheduleReminders() }
+        // "Your Wrapped is ready" during its season (shared/wrapped/README.md).
+        // It reads the whole diary, so it waits for the first screen to be drawn (or 30 s when
+        // no screen opens) instead of decoding it alongside Home during startup.
+        appScope.launch {
+            kotlinx.coroutines.withTimeoutOrNull(30_000) { FirstFrame.drawn.first { it } }
+            com.apoorvdarshan.calorietracker.ui.wrapped.WrappedNotifications.refresh(this@FudAIApp, container)
+        }
         if (BuildConfig.DEBUG) {
             Log.d("FudStartup", "Application: onCreate=${SystemClock.elapsedRealtime() - processStart}ms")
         }
@@ -970,4 +977,9 @@ class AppContainer(app: FudAIApp) {
             ?: return true
         return !lastCheck.plusDays(7).isAfter(today)
     }
+}
+
+/** Set once the first screen has been drawn, so startup-only background work can wait for it. */
+object FirstFrame {
+    val drawn = kotlinx.coroutines.flow.MutableStateFlow(false)
 }

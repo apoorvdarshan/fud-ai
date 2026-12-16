@@ -4236,6 +4236,8 @@ struct ProgressTabView: View {
     @Environment(StrengthWorkoutStore.self) private var strengthWorkoutStore
     @Environment(ImportedHealthWorkoutStore.self) private var importedHealthWorkoutStore
     @Environment(HealthKitManager.self) private var healthKitManager
+    @Environment(WaterStore.self) private var waterStore
+    @State private var isOpeningWrapped = false
     @AppStorage("weightUnit") private var weightUnitRaw = "lbs"
     @AppStorage("healthKitEnabled") private var healthKitEnabled = false
     @State private var timeRange: TimeRange = .week
@@ -4352,6 +4354,52 @@ struct ProgressTabView: View {
             || userProfile.goalBodyFatPercentage != nil
     }
 
+    @AppStorage(WrappedSeason.hiddenKey) private var wrappedHidden = false
+
+    /// "Your 2026 Wrapped" sits at the top of Progress during the season.
+    private var showsWrappedBanner: Bool {
+        if wrappedHidden { return false }
+        #if DEBUG && targetEnvironment(simulator)
+        if WrappedDemo.isRequested { return true }
+        #endif
+        let now = Date.now
+        guard WrappedSeason.isInSeason(now, calendar: .current) else { return false }
+        let days = WrappedStats.loggedDays(foods: foodStore.entries.map(\.timestamp), now: now, calendar: .current)
+        return WrappedSeason.showsBanner(now: now, calendar: .current, onboarded: true, loggedDays: days, hidden: wrappedHidden)
+    }
+
+    /// Shows a spinner on the banner first, so the tap is answered at once while the year
+    /// is worked out; the story itself is shown from the app's root.
+    private func openWrapped() {
+        guard !isOpeningWrapped, WrappedPresenter.shared.presentation == nil else { return }
+        isOpeningWrapped = true
+        Task { @MainActor in
+            // One frame for the spinner before the work.
+            try? await Task.sleep(for: .milliseconds(60))
+            WrappedPresenter.shared.presentation = reopenedWrapped()
+            isOpeningWrapped = false
+        }
+    }
+
+    private func reopenedWrapped() -> WrappedPresentation? {
+        #if DEBUG && targetEnvironment(simulator)
+        if var demo = WrappedDemo.presentation() {
+            demo.mode = .reopened
+            return demo
+        }
+        #endif
+        let input = WrappedSource.input(
+            foods: foodStore.entries,
+            water: waterStore.entries,
+            weights: weightStore.entries,
+            strengthSessions: strengthWorkoutStore.completedSessions,
+            importedWorkouts: importedHealthWorkoutStore.workouts,
+            profile: profileStore.profile
+        )
+        guard let report = WrappedStats.report(from: input, now: .now, calendar: .current) else { return nil }
+        return WrappedPresentation(report: report, units: .current(), mode: .reopened)
+    }
+
     var body: some View {
         let _ = profileStore.profile
         return NavigationStack {
@@ -4364,6 +4412,10 @@ struct ProgressTabView: View {
                 if progressOverviewMode == .myProgress {
                     ScrollView {
                         VStack(spacing: 18) {
+                    if showsWrappedBanner {
+                        WrappedBanner(action: openWrapped, hide: { WrappedNotification.setHidden(true) }, isLoading: isOpeningWrapped)
+                            .padding(.horizontal)
+                    }
                     // Segmented Picker
                     Picker("Time Range", selection: timeRangeSelection) {
                         ForEach(TimeRange.allCases, id: \.self) { range in
@@ -5742,6 +5794,10 @@ struct ProfileView: View {
                 // features and the reminders that depend on them (#432).
                 if settingsCategory == .trackingNotifications {
                 Section {
+                    if WrappedSeason.isInSeason(.now, calendar: .current) {
+                        WrappedSettingsToggle()
+                    }
+
                     NavigationLink {
                         MealTimeSettingsView()
                     } label: {

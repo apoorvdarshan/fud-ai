@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fud AI Wrapped 2026 (shared/wrapped/README.md): the year-in-review stories and the pop-ups after them. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="wrapped_banner_title">あなたの2026 Wrapped</string>
+    <string name="wrapped_banner_body">Fud AIでの1年を、ストーリーでふり返ろう</string>
+    <string name="wrapped_previous">前へ</string>
+    <string name="wrapped_next">次へ</string>
+    <string name="wrapped_save">保存</string>
+    <string name="wrapped_share">シェア</string>
+    <string name="wrapped_close">閉じる</string>
+    <string name="wrapped_saved">ギャラリーに保存しました</string>
+    <string name="wrapped_save_failed">画像を保存できませんでした</string>
+    <string name="wrapped_share_failed">画像をシェアできませんでした</string>
+    <string name="wrapped_progress">カード %1$d / %2$d</string>
+    <string name="wrapped_intro_kicker">Fud AI Wrapped</string>
+    <string name="wrapped_intro_title">Fud AIで過ごした2026年</string>
+    <string name="wrapped_intro_body">あなたの1年をふり返ろう</string>
+    <string name="wrapped_intro_hint">タップしてスタート →</string>
+    <string name="wrapped_logs_kicker">記録でふり返る1年</string>
+    <string name="wrapped_days_percent">今年これまでの日数の%1$sです。</string>
+    <string name="wrapped_streak_title">最長連続記録</string>
+    <string name="wrapped_date_range">%1$s～%2$s</string>
+    <string name="wrapped_food_kicker">食べたもの</string>
+    <string name="wrapped_energy_pizza_note">ピザ1枚 ≈ %1$s</string>
+    <string name="wrapped_protein_total">たんぱく質 %1$s g</string>
+    <string name="wrapped_protein_average">1日平均 %1$s g</string>
+    <string name="wrapped_grams">%1$s g</string>
+    <string name="wrapped_top_kicker">よく食べたもの</string>
+    <string name="wrapped_top_title">リピート常連</string>
+    <string name="wrapped_top_count">×%1$s</string>
+    <string name="wrapped_rhythm_kicker">あなたのリズム</string>
+    <string name="wrapped_rhythm_start">1日のスタートはたいてい%1$s</string>
+    <string name="wrapped_rhythm_favorite">お気に入りの食事</string>
+    <string name="wrapped_badge_early_bird">早起き派</string>
+    <string name="wrapped_badge_on_time">きっちり派</string>
+    <string name="wrapped_badge_late_starter">ゆっくり派</string>
+    <string name="wrapped_busiest_month">いちばん記録した月</string>
+    <string name="wrapped_beyond_kicker">食事以外も</string>
+    <string name="wrapped_beyond_title">ほかにもこんなに記録</string>
+    <string name="wrapped_water_title">水分</string>
+    <string name="wrapped_liters">%1$s L</string>
+    <string name="wrapped_fluid_ounces">%1$s fl oz</string>
+    <string name="wrapped_weight_title">体重</string>
+    <string name="wrapped_weight_towards">目標に向けて%1$s前進</string>
+    <string name="wrapped_kg">%1$s kg</string>
+    <string name="wrapped_lbs">%1$s lbs</string>
+    <string name="wrapped_workouts_title">ワークアウト</string>
+    <string name="wrapped_personality_kicker">あなたの食タイプ</string>
+    <string name="wrapped_personality_streak_master">継続マスター</string>
+    <string name="wrapped_personality_streak_master_body">30日以上連続で記録。続ける力があなたの超能力。</string>
+    <string name="wrapped_personality_protein_pro">プロテインのプロ</string>
+    <string name="wrapped_personality_protein_pro_body">1日平均でたんぱく質の目標を達成。お見事！</string>
+    <string name="wrapped_personality_hydration_hero">うるおいヒーロー</string>
+    <string name="wrapped_personality_hydration_hero_body">水分を記録した日の半分以上で目標達成。その調子でうるおって。</string>
+    <string name="wrapped_personality_early_bird">早起きさん</string>
+    <string name="wrapped_personality_early_bird_body">1日のスタートも、記録のスタートも早め。</string>
+    <string name="wrapped_personality_explorer">食の冒険家</string>
+    <string name="wrapped_personality_explorer_body">100種類以上の食べ物を記録。お皿の上で世界一周。</string>
+    <string name="wrapped_personality_curious_foodie">好奇心いっぱいのグルメ</string>
+    <string name="wrapped_personality_curious_foodie_body">記録するたびに、食べるものの新しい発見がありました。</string>
+    <string name="wrapped_poster_kicker">あなたの2026年まとめ</string>
+    <string name="wrapped_summary_days">記録した日数</string>
+    <string name="wrapped_summary_meals">食事</string>
+    <string name="wrapped_summary_energy">エネルギー</string>
+    <string name="wrapped_summary_protein">たんぱく質</string>
+    <string name="wrapped_summary_top_foods">よく食べたもの</string>
+    <string name="wrapped_poster_percent">1年の%1$s</string>
+    <string name="wrapped_poster_per_day">1日 %1$s</string>
+    <string name="wrapped_poster_day_starts">1日のスタート</string>
+    <string name="wrapped_poster_towards_goal">目標に向けて</string>
+    <string name="wrapped_not_now">今はしない</string>
+    <string name="wrapped_follow_title">Fud AIをフォロー</string>
+    <string name="wrapped_follow_body">新機能やヒント、先取り情報を開発者から直接お届け。</string>
+    <string name="wrapped_follow_discord">コミュニティに参加</string>
+    <string name="wrapped_support_title">Fud AIを応援</string>
+    <string name="wrapped_support_body">Fud AIは個人開発者がひとりで作っています。チップで2027年もさらに成長できます。</string>
+    <string name="wrapped_plans_title">Plus と Pro</string>
+    <string name="wrapped_plans_body">AIの準備はFud AIにおまかせ。APIキーも設定も不要。</string>
+    <string name="wrapped_rate_title">Fud AIを楽しんでいますか？</string>
+    <string name="wrapped_rate_body">Google Playで評価すると、もっと多くの人がFud AIに出会えます。</string>
+    <string name="wrapped_rate_cta">Fud AIを評価</string>
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_days_unit" tools:ignore="ImpliedQuantity">
+        <item quantity="other">日記録</item>
+    </plurals>
+    <plurals name="wrapped_meals_logged">
+        <item quantity="other">%1$s食を記録</item>
+    </plurals>
+    <plurals name="wrapped_streak_days">
+        <item quantity="other">%1$s日連続</item>
+    </plurals>
+    <plurals name="wrapped_energy_pizzas">
+        <item quantity="other">ピザ約%1$s枚分</item>
+    </plurals>
+    <plurals name="wrapped_entries">
+        <item quantity="other">%1$s品を記録</item>
+    </plurals>
+    <plurals name="wrapped_water_goal_days">
+        <item quantity="other">%1$s日で1日の目標を達成</item>
+    </plurals>
+    <plurals name="wrapped_weigh_ins">
+        <item quantity="other">体重を%1$s回記録</item>
+    </plurals>
+    <plurals name="wrapped_workouts_count">
+        <item quantity="other">%1$s回</item>
+    </plurals>
+    <plurals name="wrapped_workouts_minutes">
+        <item quantity="other">%1$s分</item>
+    </plurals>
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_poster_days" tools:ignore="ImpliedQuantity">
+        <item quantity="other">日連続</item>
+    </plurals>
+    <plurals name="wrapped_poster_pizzas">
+        <item quantity="other">≈ ピザ%1$s枚</item>
+    </plurals>
+    <plurals name="wrapped_poster_goal_days">
+        <item quantity="other">%1$s日で目標達成</item>
+    </plurals>
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_poster_weigh_ins" tools:ignore="ImpliedQuantity">
+        <item quantity="other">回の体重記録</item>
+    </plurals>
+
+    <!-- "Your Wrapped is ready" notification -->
+    <string name="wrapped_notification_title">2026年のWrappedができました 🎉</string>
+    <string name="wrapped_notification_body">Fud AIでの1年を振り返ろう：よく食べたもの、連続記録、食のタイプ。</string>
+
+    <!-- Hiding Wrapped -->
+    <string name="wrapped_hide_action">Wrappedを非表示</string>
+    <string name="wrapped_hide_title">2026年のWrappedを非表示にしますか？</string>
+    <string name="wrapped_hide_body">バナー、自動表示、通知が止まります。設定からいつでも戻せます。</string>
+    <string name="wrapped_hide_confirm">非表示</string>
+    <string name="wrapped_hide_cancel">キャンセル</string>
+    <string name="wrapped_setting_subtitle">1年の振り返り（1月31日まで）</string>
+</resources>

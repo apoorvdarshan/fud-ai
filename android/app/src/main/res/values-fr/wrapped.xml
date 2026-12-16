@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fud AI Wrapped 2026 (shared/wrapped/README.md): the year-in-review stories and the pop-ups after them. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="wrapped_banner_title">Votre Wrapped 2026</string>
+    <string name="wrapped_banner_body">Votre année sur Fud AI, une story à la fois</string>
+    <string name="wrapped_previous">Précédent</string>
+    <string name="wrapped_next">Suivant</string>
+    <string name="wrapped_save">Enregistrer</string>
+    <string name="wrapped_share">Partager</string>
+    <string name="wrapped_close">Fermer</string>
+    <string name="wrapped_saved">Enregistrée dans votre galerie</string>
+    <string name="wrapped_save_failed">Impossible d’enregistrer l’image</string>
+    <string name="wrapped_share_failed">Impossible de partager l’image</string>
+    <string name="wrapped_progress">Carte %1$d sur %2$d</string>
+    <string name="wrapped_intro_kicker">Fud AI Wrapped</string>
+    <string name="wrapped_intro_title">Votre 2026 sur Fud AI</string>
+    <string name="wrapped_intro_body">Retour sur votre année</string>
+    <string name="wrapped_intro_hint">Touchez pour commencer →</string>
+    <string name="wrapped_logs_kicker">Votre année en journal</string>
+    <string name="wrapped_days_percent">Soit %1$s des jours écoulés cette année.</string>
+    <string name="wrapped_streak_title">Plus longue série</string>
+    <string name="wrapped_date_range">%1$s – %2$s</string>
+    <string name="wrapped_food_kicker">Ce que vous avez mangé</string>
+    <string name="wrapped_energy_pizza_note">1 pizza ≈ %1$s</string>
+    <string name="wrapped_protein_total">%1$s g de protéines</string>
+    <string name="wrapped_protein_average">%1$s g par jour en moyenne</string>
+    <string name="wrapped_grams">%1$s g</string>
+    <string name="wrapped_top_kicker">Vos aliments préférés</string>
+    <string name="wrapped_top_title">En boucle</string>
+    <string name="wrapped_top_count">×%1$s</string>
+    <string name="wrapped_rhythm_kicker">Votre rythme</string>
+    <string name="wrapped_rhythm_start">Votre journée commence souvent à %1$s</string>
+    <string name="wrapped_rhythm_favorite">Repas préféré</string>
+    <string name="wrapped_badge_early_bird">Lève-tôt</string>
+    <string name="wrapped_badge_on_time">Pile à l’heure</string>
+    <string name="wrapped_badge_late_starter">Démarrage tardif</string>
+    <string name="wrapped_busiest_month">Mois le plus actif</string>
+    <string name="wrapped_beyond_kicker">Au-delà de l’assiette</string>
+    <string name="wrapped_beyond_title">Vous avez suivi bien plus</string>
+    <string name="wrapped_water_title">Eau</string>
+    <string name="wrapped_liters">%1$s L</string>
+    <string name="wrapped_fluid_ounces">%1$s fl oz</string>
+    <string name="wrapped_weight_title">Poids</string>
+    <string name="wrapped_weight_towards">%1$s de progrès vers votre objectif</string>
+    <string name="wrapped_kg">%1$s kg</string>
+    <string name="wrapped_lbs">%1$s lbs</string>
+    <string name="wrapped_workouts_title">Entraînements</string>
+    <string name="wrapped_personality_kicker">Votre personnalité food</string>
+    <string name="wrapped_personality_streak_master">Le Roi de la série</string>
+    <string name="wrapped_personality_streak_master_body">30 jours d’affilée ou plus. La régularité, c’est votre super-pouvoir.</string>
+    <string name="wrapped_personality_protein_pro">Le Pro des protéines</string>
+    <string name="wrapped_personality_protein_pro_body">En moyenne, vous avez atteint votre objectif de protéines. Costaud !</string>
+    <string name="wrapped_personality_hydration_hero">Le Héros de l’hydratation</string>
+    <string name="wrapped_personality_hydration_hero_body">Objectif d’eau atteint au moins un jour de suivi sur deux. Continuez à briller !</string>
+    <string name="wrapped_personality_early_bird">Le Lève-tôt</string>
+    <string name="wrapped_personality_early_bird_body">Vos journées commencent tôt, et votre journal aussi.</string>
+    <string name="wrapped_personality_explorer">L’Explorateur</string>
+    <string name="wrapped_personality_explorer_body">Plus de 100 aliments différents. Votre assiette fait le tour du monde.</string>
+    <string name="wrapped_personality_curious_foodie">Le Gourmet curieux</string>
+    <string name="wrapped_personality_curious_foodie_body">Chaque saisie vous en a appris un peu plus sur ce que vous mangez.</string>
+    <string name="wrapped_poster_kicker">Votre 2026 en un coup d’œil</string>
+    <string name="wrapped_summary_days">Jours suivis</string>
+    <string name="wrapped_summary_meals">Repas</string>
+    <string name="wrapped_summary_energy">Énergie</string>
+    <string name="wrapped_summary_protein">Protéines</string>
+    <string name="wrapped_summary_top_foods">Top aliments</string>
+    <string name="wrapped_poster_percent">%1$s de l’année</string>
+    <string name="wrapped_poster_per_day">%1$s par jour</string>
+    <string name="wrapped_poster_day_starts">Début de journée</string>
+    <string name="wrapped_poster_towards_goal">vers votre objectif</string>
+    <string name="wrapped_not_now">Pas maintenant</string>
+    <string name="wrapped_follow_title">Suivez Fud AI</string>
+    <string name="wrapped_follow_body">Nouveautés, astuces et avant-premières, directement du développeur.</string>
+    <string name="wrapped_follow_discord">Rejoindre la communauté</string>
+    <string name="wrapped_support_title">Soutenez Fud AI</string>
+    <string name="wrapped_support_body">Fud AI est créé par un seul développeur indépendant. Un pourboire l’aide à grandir en 2027.</string>
+    <string name="wrapped_plans_title">Plus et Pro</string>
+    <string name="wrapped_plans_body">Laissez Fud AI gérer l’IA pour vous. Sans clé API, sans configuration.</string>
+    <string name="wrapped_rate_title">Vous aimez Fud AI ?</string>
+    <string name="wrapped_rate_body">Une note sur Google Play aide plus de gens à découvrir Fud AI.</string>
+    <string name="wrapped_rate_cta">Noter Fud AI</string>
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_days_unit" tools:ignore="ImpliedQuantity">
+        <item quantity="one">jour suivi</item>
+        <item quantity="many">de jours suivis</item>
+        <item quantity="other">jours suivis</item>
+    </plurals>
+    <plurals name="wrapped_meals_logged">
+        <item quantity="one">%1$s repas enregistré</item>
+        <item quantity="many">%1$s de repas enregistrés</item>
+        <item quantity="other">%1$s repas enregistrés</item>
+    </plurals>
+    <plurals name="wrapped_streak_days">
+        <item quantity="one">%1$s jour d’affilée</item>
+        <item quantity="many">%1$s de jours d’affilée</item>
+        <item quantity="other">%1$s jours d’affilée</item>
+    </plurals>
+    <plurals name="wrapped_energy_pizzas">
+        <item quantity="one">L’équivalent d’environ %1$s pizza</item>
+        <item quantity="many">L’équivalent d’environ %1$s de pizzas</item>
+        <item quantity="other">L’équivalent d’environ %1$s pizzas</item>
+    </plurals>
+    <plurals name="wrapped_entries">
+        <item quantity="one">%1$s aliment enregistré</item>
+        <item quantity="many">%1$s d’aliments enregistrés</item>
+        <item quantity="other">%1$s aliments enregistrés</item>
+    </plurals>
+    <plurals name="wrapped_water_goal_days">
+        <item quantity="one">Objectif quotidien atteint %1$s jour</item>
+        <item quantity="many">Objectif quotidien atteint %1$s de jours</item>
+        <item quantity="other">Objectif quotidien atteint %1$s jours</item>
+    </plurals>
+    <plurals name="wrapped_weigh_ins">
+        <item quantity="one">%1$s pesée enregistrée</item>
+        <item quantity="many">%1$s de pesées enregistrées</item>
+        <item quantity="other">%1$s pesées enregistrées</item>
+    </plurals>
+    <plurals name="wrapped_workouts_count">
+        <item quantity="one">%1$s séance</item>
+        <item quantity="many">%1$s de séances</item>
+        <item quantity="other">%1$s séances</item>
+    </plurals>
+    <plurals name="wrapped_workouts_minutes">
+        <item quantity="one">%1$s minute</item>
+        <item quantity="many">%1$s de minutes</item>
+        <item quantity="other">%1$s minutes</item>
+    </plurals>
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_poster_days" tools:ignore="ImpliedQuantity">
+        <item quantity="one">jour d’affilée</item>
+        <item quantity="many">de jours d’affilée</item>
+        <item quantity="other">jours d’affilée</item>
+    </plurals>
+    <plurals name="wrapped_poster_pizzas">
+        <item quantity="one">≈ %1$s pizza</item>
+        <item quantity="many">≈ %1$s de pizzas</item>
+        <item quantity="other">≈ %1$s pizzas</item>
+    </plurals>
+    <plurals name="wrapped_poster_goal_days">
+        <item quantity="one">objectif atteint %1$s jour</item>
+        <item quantity="many">objectif atteint %1$s de jours</item>
+        <item quantity="other">objectif atteint %1$s jours</item>
+    </plurals>
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_poster_weigh_ins" tools:ignore="ImpliedQuantity">
+        <item quantity="one">pesée</item>
+        <item quantity="many">de pesées</item>
+        <item quantity="other">pesées</item>
+    </plurals>
+
+    <!-- "Your Wrapped is ready" notification -->
+    <string name="wrapped_notification_title">Ton Wrapped 2026 est prêt 🎉</string>
+    <string name="wrapped_notification_body">Découvre ton année sur Fud AI : tes aliments préférés, tes séries et ta personnalité culinaire.</string>
+
+    <!-- Hiding Wrapped -->
+    <string name="wrapped_hide_action">Masquer Wrapped</string>
+    <string name="wrapped_hide_title">Masquer ton Wrapped 2026 ?</string>
+    <string name="wrapped_hide_body">La bannière, l\'ouverture automatique et la notification s\'arrêtent. Tu peux le réactiver dans les Réglages.</string>
+    <string name="wrapped_hide_confirm">Masquer</string>
+    <string name="wrapped_hide_cancel">Annuler</string>
+    <string name="wrapped_setting_subtitle">Ton bilan de l\'année, jusqu\'au 31 janvier</string>
+</resources>

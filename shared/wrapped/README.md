@@ -114,6 +114,18 @@ it opens the replay without pop-ups).
   importance; respects POST_NOTIFICATIONS (API 33+) and a disabled channel.
 - iOS has no background task in the app, so it is scheduled only when the app runs (e.g. opened from a
   widget, Shortcut or the voice assistant, where Wrapped does not open by itself, or closed mid-way).
+## Hiding Wrapped
+
+People can hide Wrapped for good:
+
+- The Progress banner has a small close (x) button. Tapping it asks "Hide your 2026 Wrapped?" with
+  "Hide" and "Cancel". Hide removes the banner and turns off the automatic showing and the
+  notification (and cancels a pending one).
+- Settings has a switch "Fud AI Wrapped" (on by default, shown only in the season), in the section where
+  the other optional features live. Turning it off does the same as Hide; turning it back on brings back
+  the banner (not the automatic showing if Wrapped was already completed).
+- Hidden is stored once (`wrapped.2026.hidden` / the Android equivalent). All texts in 19 languages.
+- The story itself stays non-dismissable while it is open, as before.
 ## Data and privacy
 
 Read from the app's own stores (food diary, water, weight, workouts, profile goals and units). Nothing is

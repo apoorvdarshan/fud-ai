@@ -3,7 +3,6 @@ package com.apoorvdarshan.calorietracker.ui.wrapped
 import android.Manifest
 import android.graphics.Bitmap
 import android.graphics.Color as AndroidColor
-import android.graphics.drawable.ColorDrawable
 import android.os.Build
 import android.view.ViewGroup
 import android.view.WindowManager
@@ -90,6 +89,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
+import androidx.core.graphics.drawable.toDrawable
 import androidx.core.view.WindowCompat
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.services.wrapped.WrappedCard
@@ -398,7 +398,7 @@ internal fun FullScreenDialogWindow() {
         val window = (view.parent as? DialogWindowProvider)?.window
         if (window != null) {
             window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
-            window.setBackgroundDrawable(ColorDrawable(AndroidColor.BLACK))
+            window.setBackgroundDrawable(AndroidColor.BLACK.toDrawable())
             window.setDimAmount(0f)
             WindowCompat.setDecorFitsSystemWindows(window, false)
             // Draw under the status and navigation bars, not between them.

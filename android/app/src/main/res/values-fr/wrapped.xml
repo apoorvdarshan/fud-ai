@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Fud AI Wrapped 2026 (shared/wrapped/README.md): the year-in-review stories and the pop-ups after them. -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="wrapped_banner_title">Votre Wrapped 2026</string>
     <string name="wrapped_banner_body">Votre année sur Fud AI, une story à la fois</string>
     <string name="wrapped_previous">Précédent</string>
@@ -79,7 +79,8 @@
     <string name="wrapped_rate_title">Vous aimez Fud AI ?</string>
     <string name="wrapped_rate_body">Une note sur Google Play aide plus de gens à découvrir Fud AI.</string>
     <string name="wrapped_rate_cta">Noter Fud AI</string>
-    <plurals name="wrapped_days_unit">
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_days_unit" tools:ignore="ImpliedQuantity">
         <item quantity="one">jour suivi</item>
         <item quantity="many">de jours suivis</item>
         <item quantity="other">jours suivis</item>
@@ -124,7 +125,8 @@
         <item quantity="many">%1$s de minutes</item>
         <item quantity="other">%1$s minutes</item>
     </plurals>
-    <plurals name="wrapped_poster_days">
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_poster_days" tools:ignore="ImpliedQuantity">
         <item quantity="one">jour d’affilée</item>
         <item quantity="many">de jours d’affilée</item>
         <item quantity="other">jours d’affilée</item>
@@ -139,7 +141,8 @@
         <item quantity="many">objectif atteint %1$s de jours</item>
         <item quantity="other">objectif atteint %1$s jours</item>
     </plurals>
-    <plurals name="wrapped_poster_weigh_ins">
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_poster_weigh_ins" tools:ignore="ImpliedQuantity">
         <item quantity="one">pesée</item>
         <item quantity="many">de pesées</item>
         <item quantity="other">pesées</item>

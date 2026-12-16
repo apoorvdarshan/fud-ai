@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Fud AI Wrapped 2026 (shared/wrapped/README.md): the year-in-review stories and the pop-ups after them. -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="wrapped_banner_title">Seu Wrapped 2026</string>
     <string name="wrapped_banner_body">Seu ano no Fud AI, uma história de cada vez</string>
     <string name="wrapped_previous">Anterior</string>
@@ -79,7 +79,8 @@
     <string name="wrapped_rate_title">Curtindo o Fud AI?</string>
     <string name="wrapped_rate_body">Uma avaliação no Google Play ajuda mais pessoas a encontrar o Fud AI.</string>
     <string name="wrapped_rate_cta">Avaliar o Fud AI</string>
-    <plurals name="wrapped_days_unit">
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_days_unit" tools:ignore="ImpliedQuantity">
         <item quantity="one">dia registrado</item>
         <item quantity="many">de dias registrados</item>
         <item quantity="other">dias registrados</item>
@@ -124,7 +125,8 @@
         <item quantity="many">%1$s de minutos</item>
         <item quantity="other">%1$s minutos</item>
     </plurals>
-    <plurals name="wrapped_poster_days">
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_poster_days" tools:ignore="ImpliedQuantity">
         <item quantity="one">dia seguido</item>
         <item quantity="many">de dias seguidos</item>
         <item quantity="other">dias seguidos</item>
@@ -139,7 +141,8 @@
         <item quantity="many">meta em %1$s de dias</item>
         <item quantity="other">meta em %1$s dias</item>
     </plurals>
-    <plurals name="wrapped_poster_weigh_ins">
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_poster_weigh_ins" tools:ignore="ImpliedQuantity">
         <item quantity="one">pesagem</item>
         <item quantity="many">de pesagens</item>
         <item quantity="other">pesagens</item>

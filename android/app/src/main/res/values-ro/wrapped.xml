@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Fud AI Wrapped 2026 (shared/wrapped/README.md): the year-in-review stories and the pop-ups after them. -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="wrapped_banner_title">Wrapped-ul tău 2026</string>
     <string name="wrapped_banner_body">Anul tău în Fud AI, poveste cu poveste</string>
     <string name="wrapped_previous">Înapoi</string>
@@ -79,7 +79,8 @@
     <string name="wrapped_rate_title">Îți place Fud AI?</string>
     <string name="wrapped_rate_body">O evaluare pe Google Play îi ajută pe mai mulți să descopere Fud AI.</string>
     <string name="wrapped_rate_cta">Evaluează Fud AI</string>
-    <plurals name="wrapped_days_unit">
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_days_unit" tools:ignore="ImpliedQuantity">
         <item quantity="one">zi înregistrată</item>
         <item quantity="few">zile înregistrate</item>
         <item quantity="other">de zile înregistrate</item>
@@ -124,7 +125,8 @@
         <item quantity="few">%1$s minute</item>
         <item quantity="other">%1$s de minute</item>
     </plurals>
-    <plurals name="wrapped_poster_days">
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_poster_days" tools:ignore="ImpliedQuantity">
         <item quantity="one">zi la rând</item>
         <item quantity="few">zile la rând</item>
         <item quantity="other">de zile la rând</item>
@@ -139,7 +141,8 @@
         <item quantity="few">obiectiv în %1$s zile</item>
         <item quantity="other">obiectiv în %1$s de zile</item>
     </plurals>
-    <plurals name="wrapped_poster_weigh_ins">
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_poster_weigh_ins" tools:ignore="ImpliedQuantity">
         <item quantity="one">cântărire</item>
         <item quantity="few">cântăriri</item>
         <item quantity="other">de cântăriri</item>

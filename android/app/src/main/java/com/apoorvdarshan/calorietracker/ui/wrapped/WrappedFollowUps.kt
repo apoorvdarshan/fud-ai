@@ -1,7 +1,6 @@
 package com.apoorvdarshan.calorietracker.ui.wrapped
 
 import android.content.Intent
-import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -60,6 +59,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import androidx.core.net.toUri
 import com.apoorvdarshan.calorietracker.AppContainer
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.FudAILinks
@@ -143,7 +143,7 @@ private suspend fun shouldOfferPlans(container: AppContainer): Boolean {
 @Composable
 private fun FollowPopup(onContinue: () -> Unit) {
     val context = LocalContext.current
-    fun open(url: String) = runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
+    fun open(url: String) = runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri())) }
     FollowUpScreen(
         palette = WrappedPalettes.followUp,
         emoji = "👋",

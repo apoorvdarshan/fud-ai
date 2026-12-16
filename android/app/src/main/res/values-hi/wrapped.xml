@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Fud AI Wrapped 2026 (shared/wrapped/README.md): the year-in-review stories and the pop-ups after them. -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="wrapped_banner_title">आपका 2026 Wrapped</string>
     <string name="wrapped_banner_body">Fud AI पर आपका साल, एक-एक कहानी में</string>
     <string name="wrapped_previous">पिछला</string>
@@ -79,7 +79,8 @@
     <string name="wrapped_rate_title">Fud AI पसंद आ रहा है?</string>
     <string name="wrapped_rate_body">Google Play पर आपकी रेटिंग से और लोग Fud AI तक पहुँच पाते हैं।</string>
     <string name="wrapped_rate_cta">Fud AI को रेट करें</string>
-    <plurals name="wrapped_days_unit">
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_days_unit" tools:ignore="ImpliedQuantity">
         <item quantity="one">दिन लॉग किया</item>
         <item quantity="other">दिन लॉग किए</item>
     </plurals>
@@ -115,7 +116,8 @@
         <item quantity="one">%1$s मिनट</item>
         <item quantity="other">%1$s मिनट</item>
     </plurals>
-    <plurals name="wrapped_poster_days">
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_poster_days" tools:ignore="ImpliedQuantity">
         <item quantity="one">दिन लगातार</item>
         <item quantity="other">दिन लगातार</item>
     </plurals>
@@ -127,7 +129,8 @@
         <item quantity="one">%1$s दिन लक्ष्य पूरा</item>
         <item quantity="other">%1$s दिन लक्ष्य पूरा</item>
     </plurals>
-    <plurals name="wrapped_poster_weigh_ins">
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_poster_weigh_ins" tools:ignore="ImpliedQuantity">
         <item quantity="one">बार वज़न दर्ज</item>
         <item quantity="other">बार वज़न दर्ज</item>
     </plurals>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Fud AI Wrapped 2026 (shared/wrapped/README.md): the year-in-review stories and the pop-ups after them. -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="wrapped_banner_title">Ваши итоги 2026</string>
     <string name="wrapped_banner_body">Ваш год в Fud AI — история за историей</string>
     <string name="wrapped_previous">Назад</string>
@@ -79,7 +79,8 @@
     <string name="wrapped_rate_title">Нравится Fud AI?</string>
     <string name="wrapped_rate_body">Оценка в Google Play поможет большему числу людей найти Fud AI.</string>
     <string name="wrapped_rate_cta">Оценить Fud AI</string>
-    <plurals name="wrapped_days_unit">
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_days_unit" tools:ignore="ImpliedQuantity">
         <item quantity="one">день с записями</item>
         <item quantity="few">дня с записями</item>
         <item quantity="many">дней с записями</item>
@@ -133,7 +134,8 @@
         <item quantity="many">%1$s минут</item>
         <item quantity="other">%1$s минуты</item>
     </plurals>
-    <plurals name="wrapped_poster_days">
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_poster_days" tools:ignore="ImpliedQuantity">
         <item quantity="one">день подряд</item>
         <item quantity="few">дня подряд</item>
         <item quantity="many">дней подряд</item>
@@ -151,7 +153,8 @@
         <item quantity="many">цель в %1$s дней</item>
         <item quantity="other">цель в %1$s дня</item>
     </plurals>
-    <plurals name="wrapped_poster_weigh_ins">
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_poster_weigh_ins" tools:ignore="ImpliedQuantity">
         <item quantity="one">взвешивание</item>
         <item quantity="few">взвешивания</item>
         <item quantity="many">взвешиваний</item>

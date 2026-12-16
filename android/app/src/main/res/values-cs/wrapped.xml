@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Fud AI Wrapped 2026 (shared/wrapped/README.md): the year-in-review stories and the pop-ups after them. -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="wrapped_banner_title">Tvůj Wrapped 2026</string>
     <string name="wrapped_banner_body">Tvůj rok ve Fud AI, příběh po příběhu</string>
     <string name="wrapped_previous">Předchozí</string>
@@ -79,7 +79,8 @@
     <string name="wrapped_rate_title">Líbí se ti Fud AI?</string>
     <string name="wrapped_rate_body">Hodnocení na Google Play pomůže dalším lidem Fud AI najít.</string>
     <string name="wrapped_rate_cta">Ohodnotit Fud AI</string>
-    <plurals name="wrapped_days_unit">
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_days_unit" tools:ignore="ImpliedQuantity">
         <item quantity="one">zapsaný den</item>
         <item quantity="few">zapsané dny</item>
         <item quantity="many">zapsaného dne</item>
@@ -133,7 +134,8 @@
         <item quantity="many">%1$s minuty</item>
         <item quantity="other">%1$s minut</item>
     </plurals>
-    <plurals name="wrapped_poster_days">
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_poster_days" tools:ignore="ImpliedQuantity">
         <item quantity="one">den v řadě</item>
         <item quantity="few">dny v řadě</item>
         <item quantity="many">dne v řadě</item>
@@ -151,7 +153,8 @@
         <item quantity="many">cíl splněn %1$s dne</item>
         <item quantity="other">cíl splněn %1$s dní</item>
     </plurals>
-    <plurals name="wrapped_poster_weigh_ins">
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_poster_weigh_ins" tools:ignore="ImpliedQuantity">
         <item quantity="one">vážení</item>
         <item quantity="few">vážení</item>
         <item quantity="many">vážení</item>

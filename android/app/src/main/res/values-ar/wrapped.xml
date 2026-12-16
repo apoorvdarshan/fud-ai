@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Fud AI Wrapped 2026 (shared/wrapped/README.md): the year-in-review stories and the pop-ups after them. -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="wrapped_banner_title">ملخّص عامك 2026</string>
     <string name="wrapped_banner_body">عامك على Fud AI، قصة تلو الأخرى</string>
     <string name="wrapped_previous">السابق</string>
@@ -79,7 +79,8 @@
     <string name="wrapped_rate_title">هل يعجبك Fud AI؟</string>
     <string name="wrapped_rate_body">تقييمك على Google Play يساعد المزيد من الناس على اكتشاف Fud AI.</string>
     <string name="wrapped_rate_cta">قيّم Fud AI</string>
-    <plurals name="wrapped_days_unit">
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_days_unit" tools:ignore="ImpliedQuantity">
         <item quantity="zero">يوم مسجّل</item>
         <item quantity="one">يوم مسجّل</item>
         <item quantity="two">يومان مسجّلان</item>
@@ -151,7 +152,8 @@
         <item quantity="many">%1$s دقيقة</item>
         <item quantity="other">%1$s دقيقة</item>
     </plurals>
-    <plurals name="wrapped_poster_days">
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_poster_days" tools:ignore="ImpliedQuantity">
         <item quantity="zero">يوم على التوالي</item>
         <item quantity="one">يوم على التوالي</item>
         <item quantity="two">يومان على التوالي</item>
@@ -175,7 +177,8 @@
         <item quantity="many">الهدف في %1$s يومًا</item>
         <item quantity="other">الهدف في %1$s يوم</item>
     </plurals>
-    <plurals name="wrapped_poster_weigh_ins">
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_poster_weigh_ins" tools:ignore="ImpliedQuantity">
         <item quantity="zero">تسجيل للوزن</item>
         <item quantity="one">تسجيل للوزن</item>
         <item quantity="two">تسجيلان للوزن</item>

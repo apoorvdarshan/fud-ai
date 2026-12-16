@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Fud AI Wrapped 2026 (shared/wrapped/README.md): the year-in-review stories and the pop-ups after them. -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="wrapped_footer" translatable="false">Fud AI Wrapped 2026 · fud-ai.app</string>
     <string name="wrapped_banner_title">Your 2026 Wrapped</string>
     <string name="wrapped_banner_body">Your year on Fud AI, one story at a time</string>
@@ -80,7 +80,8 @@
     <string name="wrapped_rate_title">Enjoying Fud AI?</string>
     <string name="wrapped_rate_body">A rating on Google Play helps more people find Fud AI.</string>
     <string name="wrapped_rate_cta">Rate Fud AI</string>
-    <plurals name="wrapped_days_unit">
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_days_unit" tools:ignore="ImpliedQuantity">
         <item quantity="one">day logged</item>
         <item quantity="other">days logged</item>
     </plurals>
@@ -116,7 +117,8 @@
         <item quantity="one">%1$s minute</item>
         <item quantity="other">%1$s minutes</item>
     </plurals>
-    <plurals name="wrapped_poster_days">
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_poster_days" tools:ignore="ImpliedQuantity">
         <item quantity="one">day in a row</item>
         <item quantity="other">days in a row</item>
     </plurals>
@@ -128,7 +130,8 @@
         <item quantity="one">goal on %1$s day</item>
         <item quantity="other">goal on %1$s days</item>
     </plurals>
-    <plurals name="wrapped_poster_weigh_ins">
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_poster_weigh_ins" tools:ignore="ImpliedQuantity">
         <item quantity="one">weigh-in</item>
         <item quantity="other">weigh-ins</item>
     </plurals>

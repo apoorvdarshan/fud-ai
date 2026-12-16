@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Fud AI Wrapped 2026 (shared/wrapped/README.md): the year-in-review stories and the pop-ups after them. -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="wrapped_banner_title">Jouw 2026 Wrapped</string>
     <string name="wrapped_banner_body">Jouw jaar op Fud AI, verhaal voor verhaal</string>
     <string name="wrapped_previous">Vorige</string>
@@ -79,7 +79,8 @@
     <string name="wrapped_rate_title">Geniet je van Fud AI?</string>
     <string name="wrapped_rate_body">Een beoordeling op Google Play helpt meer mensen Fud AI te vinden.</string>
     <string name="wrapped_rate_cta">Beoordeel Fud AI</string>
-    <plurals name="wrapped_days_unit">
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_days_unit" tools:ignore="ImpliedQuantity">
         <item quantity="one">dag gelogd</item>
         <item quantity="other">dagen gelogd</item>
     </plurals>
@@ -115,7 +116,8 @@
         <item quantity="one">%1$s minuut</item>
         <item quantity="other">%1$s minuten</item>
     </plurals>
-    <plurals name="wrapped_poster_days">
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_poster_days" tools:ignore="ImpliedQuantity">
         <item quantity="one">dag op rij</item>
         <item quantity="other">dagen op rij</item>
     </plurals>
@@ -127,7 +129,8 @@
         <item quantity="one">doel op %1$s dag</item>
         <item quantity="other">doel op %1$s dagen</item>
     </plurals>
-    <plurals name="wrapped_poster_weigh_ins">
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_poster_weigh_ins" tools:ignore="ImpliedQuantity">
         <item quantity="one">weging</item>
         <item quantity="other">wegingen</item>
     </plurals>

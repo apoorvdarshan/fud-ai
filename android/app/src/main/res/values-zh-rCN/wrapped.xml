@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Fud AI Wrapped 2026 (shared/wrapped/README.md): the year-in-review stories and the pop-ups after them. -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="wrapped_banner_title">你的 2026 年度回顾</string>
     <string name="wrapped_banner_body">一张张卡片，回顾你在 Fud AI 的一年</string>
     <string name="wrapped_previous">上一张</string>
@@ -79,7 +79,8 @@
     <string name="wrapped_rate_title">喜欢 Fud AI 吗？</string>
     <string name="wrapped_rate_body">在 Google Play 上评分，帮助更多人发现 Fud AI。</string>
     <string name="wrapped_rate_cta">给 Fud AI 评分</string>
-    <plurals name="wrapped_days_unit">
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_days_unit" tools:ignore="ImpliedQuantity">
         <item quantity="other">天有记录</item>
     </plurals>
     <plurals name="wrapped_meals_logged">
@@ -106,7 +107,8 @@
     <plurals name="wrapped_workouts_minutes">
         <item quantity="other">%1$s 分钟</item>
     </plurals>
-    <plurals name="wrapped_poster_days">
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_poster_days" tools:ignore="ImpliedQuantity">
         <item quantity="other">天连续记录</item>
     </plurals>
     <plurals name="wrapped_poster_pizzas">
@@ -115,7 +117,8 @@
     <plurals name="wrapped_poster_goal_days">
         <item quantity="other">%1$s 天达标</item>
     </plurals>
-    <plurals name="wrapped_poster_weigh_ins">
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_poster_weigh_ins" tools:ignore="ImpliedQuantity">
         <item quantity="other">次称重</item>
     </plurals>
 </resources>

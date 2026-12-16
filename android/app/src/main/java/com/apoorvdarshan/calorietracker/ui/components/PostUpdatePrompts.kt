@@ -196,8 +196,9 @@ fun PostUpdatePromptsHost(
             WrappedLaunchGate.Decision.ALREADY_SHOWING -> wrappedCheckedLaunch = launchId
             WrappedLaunchGate.Decision.CHECK -> {
                 val step = WrappedLoader.launchStep(container)
-                // Something took the screen while the year was read: the next launch looks again.
-                if (!canInterrupt() || onScreen()) return@LaunchedEffect
+                // Something took the screen while the year was read (food analysis included): the
+                // next launch looks again.
+                if (!canInterrupt() || container.analyzingFood.value || onScreen()) return@LaunchedEffect
                 wrappedCheckedLaunch = launchId
                 when (step) {
                     is WrappedLaunchStep.ShowWrapped -> openWrapped(WrappedShowing.FIRST, step.data)

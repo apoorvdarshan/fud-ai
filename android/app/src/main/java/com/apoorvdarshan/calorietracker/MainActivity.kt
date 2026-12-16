@@ -114,7 +114,7 @@ open class MainActivity : AppCompatActivity() {
             com.apoorvdarshan.calorietracker.ui.wrapped.WrappedNotifications.debugFireIn(applicationContext, notifyIn)
         }
         // "--ez debug_wrapped_reset true": Wrapped as before its first showing (not completed,
-        // no pop-ups moved past, not hidden).
+        // no pop-ups moved past, not hidden, and whether the person qualifies not known yet).
         if (intent.getBooleanExtra("debug_wrapped_reset", false)) {
             intent.removeExtra("debug_wrapped_reset")
             val prefs = (application as FudAIApp).container.prefs
@@ -122,6 +122,7 @@ open class MainActivity : AppCompatActivity() {
                 prefs.setWrapped2026Completed(false)
                 prefs.setWrapped2026FollowUpStep(0)
                 prefs.setWrapped2026Hidden(false)
+                prefs.setWrapped2026Eligible(null)
             }
         }
         // "--ez debug_seed_sample true": fill the diary with a sample year (SampleDataSeeder).

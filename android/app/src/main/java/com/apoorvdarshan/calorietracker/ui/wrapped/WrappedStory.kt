@@ -110,7 +110,13 @@ private data class ExportRequest(val card: WrappedCard, val action: ExportAction
  * card, a swipe the other way and the buttons go on.
  */
 @Composable
-fun WrappedStory(data: WrappedData, onClose: () -> Unit, startCard: Int = 0, onCardChange: (Int) -> Unit = {}) {
+fun WrappedStory(
+    data: WrappedData,
+    onClose: () -> Unit,
+    startCard: Int = 0,
+    onCardChange: (Int) -> Unit = {},
+    inOwnWindow: Boolean = true
+) {
     val cards = remember(data) { data.stats.cards }
     var index by rememberSaveable { mutableIntStateOf(startCard.coerceIn(0, cards.lastIndex)) }
     var forward by remember { mutableStateOf(true) }
@@ -158,16 +164,7 @@ fun WrappedStory(data: WrappedData, onClose: () -> Unit, startCard: Int = 0, onC
         }
     }
 
-    Dialog(
-        onDismissRequest = {},
-        properties = DialogProperties(
-            dismissOnBackPress = false,
-            dismissOnClickOutside = false,
-            usePlatformDefaultWidth = false,
-            decorFitsSystemWindows = false
-        )
-    ) {
-        FullScreenDialogWindow()
+    StoryWindow(own = inOwnWindow) {
         BackHandler { go(index - 1) }
         val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
         val topInset = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
@@ -405,20 +402,13 @@ fun WrappedStoryOrLoading(
     startCard: Int = 0,
     onCardChange: (Int) -> Unit = {}
 ) {
-    if (data != null) {
-        WrappedStory(data, onClose = onClose, startCard = startCard, onCardChange = onCardChange)
-        return
-    }
-    Dialog(
-        onDismissRequest = {},
-        properties = DialogProperties(
-            dismissOnBackPress = false,
-            dismissOnClickOutside = false,
-            usePlatformDefaultWidth = false,
-            decorFitsSystemWindows = false
-        )
-    ) {
-        FullScreenDialogWindow()
+    // One window for both, so the stories replace the loading screen in place instead of one
+    // window closing and another opening.
+    StoryWindow(own = true) {
+        if (data != null) {
+            WrappedStory(data, onClose = onClose, startCard = startCard, onCardChange = onCardChange, inOwnWindow = false)
+            return@StoryWindow
+        }
         BackHandler {}
         val palette = WrappedPalettes.forCard(WrappedCard.INTRO)
         Box(
@@ -432,6 +422,30 @@ fun WrappedStoryOrLoading(
         }
     }
 }
+/**
+ * The stories' full-screen window: only their own buttons close it, never Back or a tap outside.
+ * With [own] false the content is already inside one (the loading screen's).
+ */
+@Composable
+private fun StoryWindow(own: Boolean, content: @Composable () -> Unit) {
+    if (!own) {
+        content()
+        return
+    }
+    Dialog(
+        onDismissRequest = {},
+        properties = DialogProperties(
+            dismissOnBackPress = false,
+            dismissOnClickOutside = false,
+            usePlatformDefaultWidth = false,
+            decorFitsSystemWindows = false
+        )
+    ) {
+        FullScreenDialogWindow()
+        content()
+    }
+}
+
 /** The dialog window covers the whole screen, behind light system bar icons. */
 @Composable
 internal fun FullScreenDialogWindow() {

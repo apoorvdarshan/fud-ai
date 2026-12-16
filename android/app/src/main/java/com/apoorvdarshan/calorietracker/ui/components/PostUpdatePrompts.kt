@@ -58,6 +58,7 @@ import com.apoorvdarshan.calorietracker.ui.wrapped.WrappedLoader
 import com.apoorvdarshan.calorietracker.ui.wrapped.WrappedNotifications
 import com.apoorvdarshan.calorietracker.ui.wrapped.WrappedShowing
 import com.apoorvdarshan.calorietracker.ui.wrapped.WrappedStoryOrLoading
+import com.apoorvdarshan.calorietracker.services.wrapped.Wrapped2026
 import com.apoorvdarshan.calorietracker.services.wrapped.WrappedLaunchGate
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.mutableIntStateOf
@@ -139,11 +140,15 @@ fun PostUpdatePromptsHost(
     }
 
     // Restored after a restart, or opened before the year was read: read it now. If it cannot
-    // be read there is nothing to show, so it closes rather than spinning for ever.
+    // be read there is nothing to show, so it closes rather than spinning for ever; the first
+    // showing also closes if the person turns out not to qualify (diary entries deleted since
+    // the last read), and the read has already recorded that for the next launch.
     LaunchedEffect(wrappedShowing) {
         if (wrappedShowing == WrappedShowing.NONE || wrappedData != null) return@LaunchedEffect
         val data = runCatching { WrappedLoader.load(container) }.getOrNull()
-        if (data == null || data.stats.cards.isEmpty()) wrappedShowing = WrappedShowing.NONE else wrappedData = data
+        val unqualified = wrappedShowing == WrappedShowing.FIRST &&
+            data != null && !Wrapped2026.isEligible(onboarded = true, daysLogged = data.stats.daysLogged)
+        if (data == null || data.stats.cards.isEmpty() || unqualified) wrappedShowing = WrappedShowing.NONE else wrappedData = data
     }
 
     // A tap on "Your Wrapped is ready": the first showing (pop-ups after Close) while Wrapped
@@ -165,11 +170,14 @@ fun PostUpdatePromptsHost(
 
     // Wrapped on each launch (WrappedLaunchGate): it waits for the saved diary, so a slow first
     // read can't make the year look empty, and a launch that cannot show it leaves it to the
-    // next one rather than to the next time Android recreates the screen.
+    // next one rather than to the next time Android recreates the screen. When the person is
+    // already known to qualify (WrappedLaunchPlan) it opens as soon as the app is on screen and
+    // the year loads behind the stories' loading screen.
     LaunchedEffect(wrappedLaunchAllowed, launchId) {
         if (wrappedCheckedLaunch == launchId) return@LaunchedEffect
-        // Let the first frame settle, and a cold link or shortcut reach Home first.
-        delay(2_500)
+        // Only the first frame settles: a shortcut, voice or shared-meal launch is already known
+        // (taskLaunch) before the screen is composed.
+        delay(300)
         fun onScreen() = wrappedShowing != WrappedShowing.NONE || wrappedFollowUpStep != null
         val decision = WrappedLaunchGate.decide(
             launchId = launchId,
@@ -188,6 +196,7 @@ fun PostUpdatePromptsHost(
                 wrappedCheckedLaunch = launchId
                 when (step) {
                     is WrappedLaunchStep.ShowWrapped -> openWrapped(WrappedShowing.FIRST, step.data)
+                    WrappedLaunchStep.ShowWrappedWhileLoading -> openWrapped(WrappedShowing.FIRST, null)
                     is WrappedLaunchStep.ShowFollowUps -> wrappedFollowUpStep = step.step
                     WrappedLaunchStep.None -> Unit
                 }

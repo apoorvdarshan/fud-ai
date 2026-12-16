@@ -12,8 +12,15 @@ import com.apoorvdarshan.calorietracker.models.WeightGoal
 import com.apoorvdarshan.calorietracker.models.WorkoutSession
 import com.apoorvdarshan.calorietracker.services.wrapped.Wrapped2026
 import com.apoorvdarshan.calorietracker.services.wrapped.WrappedInput
+import com.apoorvdarshan.calorietracker.services.wrapped.WrappedLaunchPlan
 import com.apoorvdarshan.calorietracker.services.wrapped.WrappedStats
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
@@ -34,12 +41,31 @@ data class WrappedData(
 sealed interface WrappedLaunchStep {
     data object None : WrappedLaunchStep
     data class ShowWrapped(val data: WrappedData) : WrappedLaunchStep
+    /** Known to qualify: open the stories now, over their loading screen, and read the year. */
+    data object ShowWrappedWhileLoading : WrappedLaunchStep
     data class ShowFollowUps(val step: Int) : WrappedLaunchStep
 }
 
 object WrappedLoader {
-    /** Everything is read from the app's own stores; nothing leaves the phone. */
-    suspend fun load(container: AppContainer, now: Instant = Instant.now(), zone: ZoneId = ZoneId.systemDefault()): WrappedData =
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private val inFlightLock = Mutex()
+    private var inFlight: Pair<AppContainer, Deferred<WrappedData>>? = null
+
+    /**
+     * The year, read from the app's own stores (nothing leaves the phone). Callers that ask while
+     * a read is already running (the launch check, the pop-up chain, the Progress banner, the
+     * reminder) share it instead of each reading the whole diary again. Each read also records
+     * whether the person qualifies, so the next launch can open the stories at once.
+     */
+    suspend fun load(container: AppContainer, now: Instant = Instant.now(), zone: ZoneId = ZoneId.systemDefault()): WrappedData {
+        val read = inFlightLock.withLock {
+            inFlight?.takeIf { (owner, read) -> owner === container && read.isActive }?.second
+                ?: scope.async { read(container, now, zone) }.also { inFlight = container to it }
+        }
+        return read.await()
+    }
+
+    private suspend fun read(container: AppContainer, now: Instant, zone: ZoneId): WrappedData =
         withContext(Dispatchers.Default) {
             val prefs = container.prefs
             val profile = container.profileRepository.profile.first()
@@ -55,29 +81,47 @@ object WrappedLoader {
                 workoutSessions = container.workoutRepository.completedSessions.first(),
                 importedWorkouts = container.importedHealthWorkoutRepository.workouts.first()
             )
-            WrappedData(
+            val data = WrappedData(
                 stats = Wrapped2026.compute(input, now, zone),
                 energyUnit = prefs.energyUnit.first(),
                 waterUnit = prefs.waterUnit.first(),
                 weightMetric = prefs.weightUnit.first() == "kg"
             )
+            if (Wrapped2026.isInSeason(now.atZone(zone).toLocalDate())) {
+                runCatching { prefs.setWrapped2026Eligible(data.stats.daysLogged >= Wrapped2026.MIN_DAYS_LOGGED) }
+            }
+            data
         }
 
-    /** Wrapped while it is due, else the pop-ups after it that were not moved past yet. */
+    /**
+     * Wrapped while it is due, else the pop-ups after it that were not moved past yet
+     * ([WrappedLaunchPlan]). Only reads the year when it is not already known that the person
+     * qualifies.
+     */
     suspend fun launchStep(container: AppContainer, today: LocalDate = LocalDate.now()): WrappedLaunchStep {
         if (!Wrapped2026.isInSeason(today)) return WrappedLaunchStep.None
-        val prefs = container.prefs
-        if (!prefs.hasCompletedOnboarding.first()) return WrappedLaunchStep.None
-        // Hidden: nothing opens by itself, including the pop-ups still owed after it.
-        if (prefs.wrapped2026Hidden.first()) return WrappedLaunchStep.None
-        if (prefs.wrapped2026Completed.first()) {
-            val step = prefs.wrapped2026FollowUpStep.first()
-            return if (step < WrappedFollowUp.entries.size) WrappedLaunchStep.ShowFollowUps(step) else WrappedLaunchStep.None
+        // One read of the store: on a long diary each separate read waits behind the decoding.
+        val saved = container.prefs.wrapped2026LaunchPrefs()
+        val plan = WrappedLaunchPlan.plan(
+            today = today,
+            onboarded = saved.onboarded,
+            hidden = saved.hidden,
+            completed = saved.completed,
+            followUpStep = saved.followUpStep,
+            followUpCount = WrappedFollowUp.entries.size,
+            knownEligible = saved.eligible
+        )
+        return when (plan) {
+            WrappedLaunchPlan.Plan.Nothing -> WrappedLaunchStep.None
+            is WrappedLaunchPlan.Plan.FollowUps -> WrappedLaunchStep.ShowFollowUps(plan.step)
+            WrappedLaunchPlan.Plan.OpenWhileLoading -> WrappedLaunchStep.ShowWrappedWhileLoading
+            WrappedLaunchPlan.Plan.LoadThenDecide -> {
+                val data = runCatching { load(container) }.getOrNull() ?: return WrappedLaunchStep.None
+                if (Wrapped2026.shouldShowAutomatically(today, onboarded = true, completed = false, daysLogged = data.stats.daysLogged)) {
+                    WrappedLaunchStep.ShowWrapped(data)
+                } else WrappedLaunchStep.None
+            }
         }
-        val data = runCatching { load(container) }.getOrNull() ?: return WrappedLaunchStep.None
-        return if (Wrapped2026.shouldShowAutomatically(today, onboarded = true, completed = false, daysLogged = data.stats.daysLogged)) {
-            WrappedLaunchStep.ShowWrapped(data)
-        } else WrappedLaunchStep.None
     }
 
     /** For the Progress banner: the data while the season lasts and the person qualifies. */

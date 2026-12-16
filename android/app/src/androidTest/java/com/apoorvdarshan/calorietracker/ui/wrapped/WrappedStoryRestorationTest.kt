@@ -11,7 +11,7 @@ import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
-import androidx.test.espresso.Espresso
+import android.view.KeyEvent
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.apoorvdarshan.calorietracker.R
@@ -33,6 +33,15 @@ class WrappedStoryRestorationTest {
     val compose = createComposeRule()
 
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
+
+    /**
+     * Back as a key event to the focused window (the story's dialog). Espresso's pressBack can
+     * pick the activity behind the dialog as its root and time out waiting for it to get focus.
+     */
+    private fun pressBack() {
+        compose.waitForIdle()
+        InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
+    }
 
     private fun cardShowing(kicker: Int) =
         compose.onAllNodes(hasText(context.getString(kicker), substring = true, ignoreCase = true))
@@ -67,12 +76,12 @@ class WrappedStoryRestorationTest {
         compose.waitForIdle()
         cardShowing(R.string.wrapped_food_kicker)
 
-        Espresso.pressBack()
+        pressBack()
         compose.waitForIdle()
         cardShowing(R.string.wrapped_logs_kicker)
         // Back on the first card does nothing: the story stays.
         repeat(3) {
-            Espresso.pressBack()
+            pressBack()
             compose.waitForIdle()
         }
         cardShowing(R.string.wrapped_intro_kicker)
@@ -84,7 +93,7 @@ class WrappedStoryRestorationTest {
         compose.setContent { FudAITheme { WrappedStoryOrLoading(data = null, onClose = {}) } }
         compose.onAllNodes(androidx.compose.ui.test.hasTestTag("wrapped.loading")).assertCountEquals(1)
         // Back does not take it away either.
-        Espresso.pressBack()
+        pressBack()
         compose.waitForIdle()
         compose.onAllNodes(androidx.compose.ui.test.hasTestTag("wrapped.loading")).assertCountEquals(1)
     }

@@ -2045,8 +2045,20 @@ class PreferencesStore(
         }
     }
 
+    /**
+     * Skips the write when only the write time would change: every write rewrites the whole store
+     * (diary included), and the app wrote an identical snapshot on every start. Nothing reads
+     * [WidgetSnapshot.date]; staleness uses [WidgetSnapshot.dayStart].
+     */
     suspend fun setWidgetSnapshot(snapshot: WidgetSnapshot) {
-        ds.edit { it[Keys.WIDGET_SNAPSHOT] = json.encodeToString(WidgetSnapshot.serializer(), snapshot) }
+        ds.edit { prefs ->
+            val stored = prefs[Keys.WIDGET_SNAPSHOT]?.let {
+                runCatching { json.decodeFromString<WidgetSnapshot>(it) }.getOrNull()
+            }
+            if (!WidgetSnapshot.sameExceptWriteTime(stored, snapshot)) {
+                prefs[Keys.WIDGET_SNAPSHOT] = json.encodeToString(WidgetSnapshot.serializer(), snapshot)
+            }
+        }
     }
 
     suspend fun clearWidgetSnapshot() {

@@ -269,6 +269,7 @@ open class MainActivity : AppCompatActivity() {
             val prefsEnd = SystemClock.elapsedRealtime()
             showContent(container, startup) {
                 contentReady = true
+                FirstFrame.drawn.value = true
                 if (BuildConfig.DEBUG) {
                     Log.d("FudStartup", "Activity: preferences=${prefsEnd - prefsStart}ms; " +
                         "composition=${SystemClock.elapsedRealtime() - prefsEnd}ms; " +

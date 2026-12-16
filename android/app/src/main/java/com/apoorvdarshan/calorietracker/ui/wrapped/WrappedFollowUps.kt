@@ -72,7 +72,11 @@ import com.google.android.play.core.ktx.launchReview
 import com.google.android.play.core.ktx.requestReview
 import com.google.android.play.core.review.ReviewManagerFactory
 import com.revenuecat.purchases.models.StoreProduct
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import com.apoorvdarshan.calorietracker.services.hosted.OfferingsState
+import com.apoorvdarshan.calorietracker.services.wrapped.WrappedPlansRule
 
 /**
  * The four short pop-ups after Wrapped's Close (README "After Wrapped"): follow, support, the
@@ -95,15 +99,29 @@ fun WrappedFollowUps(
 
     fun moveOn() {
         val next = step + 1
-        if (persist) scope.launch { container.prefs.setWrapped2026FollowUpStep(next) }
+        val last = next >= WrappedFollowUp.entries.size
         step = next
-        if (next >= WrappedFollowUp.entries.size) onFinished()
+        if (!persist) {
+            if (last) onFinished()
+            return
+        }
+        // Saved before the host is told it is over: finishing removes this screen and cancels
+        // its scope, which could lose the save and bring the last pop-up back next launch.
+        scope.launch {
+            withContext(NonCancellable) { container.prefs.setWrapped2026FollowUpStep(next) }
+            if (last) onFinished()
+        }
     }
 
     LaunchedEffect(step) {
         if (step == WrappedFollowUp.PLANS.ordinal) {
-            val available = forcePlans || shouldOfferPlans(container)
-            if (available) plansAvailable = true else moveOn()
+            when (if (forcePlans) WrappedPlansRule.Decision.OFFER else plansDecision(container)) {
+                WrappedPlansRule.Decision.OFFER -> plansAvailable = true
+                WrappedPlansRule.Decision.SKIP -> moveOn()
+                // Couldn't check (offline): nothing more this launch, and the step stays
+                // unconsumed, so the next launch asks again from here.
+                WrappedPlansRule.Decision.NOT_NOW -> onFinished()
+            }
         }
     }
 
@@ -131,13 +149,20 @@ fun WrappedFollowUps(
     }
 }
 
-/** Plans on sale and no plan yet; a failed RevenueCat refresh means not now (same as the launch upsell). */
-private suspend fun shouldOfferPlans(container: AppContainer): Boolean {
+/** Reads what [WrappedPlansRule] needs from billing, stopping as soon as it is decided. */
+private suspend fun plansDecision(container: AppContainer): WrappedPlansRule.Decision {
     val billing = container.billing
-    if (!billing.isAvailable || !billing.refreshCustomerInfo()) return false
-    if (billing.entitlement.value.isEntitled) return false
-    billing.loadOfferings()
-    return !billing.entitlement.value.isEntitled && billing.hasPurchasablePlans
+    val available = billing.isAvailable
+    val refreshed = available && billing.refreshCustomerInfo()
+    val entitledBefore = refreshed && billing.entitlement.value.isEntitled
+    val loaded = refreshed && !entitledBefore && billing.loadOfferings() is OfferingsState.Loaded
+    return WrappedPlansRule.decide(
+        billingAvailable = available,
+        refreshed = refreshed,
+        entitled = entitledBefore || (loaded && billing.entitlement.value.isEntitled),
+        offeringsLoaded = loaded,
+        hasPlans = loaded && billing.hasPurchasablePlans
+    )
 }
 
 @Composable
@@ -268,6 +293,7 @@ private fun FollowUpScreen(
         properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false, usePlatformDefaultWidth = false, decorFitsSystemWindows = false)
     ) {
         FullScreenDialogWindow()
+        MarkWrappedOnScreen()
         // Back moves past the pop-up the way its own button does.
         BackHandler { if (secondary != null) onSecondary() else onPrimary() }
         Box(Modifier.fillMaxSize().background(palette.base)) {

@@ -55,6 +55,18 @@ internal object WrappedImages {
     fun needsLegacyPermission(context: Context): Boolean = !hasLegacyStoragePermission(context)
 
     /** Into Pictures/Fud AI: MediaStore needs no permission from Android 10 on. */
+    /**
+     * Ends a MediaStore save: a row still pending stays hidden from the gallery, so the save
+     * only counts when publishing it ([publish] returns the rows changed) changed a row; else
+     * the pending row is removed and the save failed.
+     */
+    internal fun publishOrDiscard(publish: () -> Int, discard: () -> Unit): SaveResult {
+        val published = runCatching(publish).getOrDefault(0)
+        if (published > 0) return SaveResult.Saved
+        runCatching(discard)
+        return SaveResult.Failed
+    }
+
     fun saveToGallery(context: Context, bitmap: Bitmap, name: String): SaveResult {
         val folder = context.getString(R.string.gallery_folder_name)
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
@@ -76,8 +88,10 @@ internal object WrappedImages {
                 }
                 values.clear()
                 values.put(MediaStore.MediaColumns.IS_PENDING, 0)
-                resolver.update(uri, values, null, null)
-                SaveResult.Saved
+                publishOrDiscard(
+                    publish = { resolver.update(uri, values, null, null) },
+                    discard = { resolver.delete(uri, null, null) }
+                )
             }.getOrDefault(SaveResult.Failed)
         } else {
             if (!hasLegacyStoragePermission(context)) return SaveResult.PermissionDenied

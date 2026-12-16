@@ -97,4 +97,33 @@ class WrappedReminderPlannerTest {
         // Shown again: planned as before.
         assertEquals(Plan.ScheduleAt(at(2026, 12, 5, 19)), plan(at(2026, 12, 5, 9), fresh.copy(hidden = false)))
     }
+
+    @Test
+    fun anAlarmAlreadyArmedForTonightStaysThroughTheEvening() {
+        // Armed at 9:00 for 19:00; the widget worker refreshes every 30 minutes all evening.
+        val armed = plan(at(2026, 12, 5, 9)) as Plan.ScheduleAt
+        val withArmed = fresh.copy(scheduledAt = armed.at)
+        for (minute in listOf(18 * 60, 18 * 60 + 1, 18 * 60 + 30, 18 * 60 + 59, 19 * 60 + 2)) {
+            assertEquals(armed, plan(at(2026, 12, 5, minute / 60, minute % 60), withArmed))
+        }
+        // Long past (the phone was off): a new time, picked with the lead rule.
+        assertEquals(Plan.ScheduleAt(at(2026, 12, 6, 19)), plan(at(2026, 12, 5, 21), withArmed))
+    }
+
+    @Test
+    fun anArmedTimeThatNoLongerFitsIsReplacedOrCancelled() {
+        val tonight = at(2026, 12, 5, 19)
+        // Delivered since it was armed: the next one respects the three-day gap.
+        val sent = fresh.copy(delivered = 1, lastDeliveredAt = tonight, scheduledAt = tonight)
+        assertEquals(Plan.ScheduleAt(at(2026, 12, 8, 19)), plan(at(2026, 12, 5, 20), sent))
+        // An armed second one too soon after the first is moved after the gap.
+        val tooSoon = fresh.copy(delivered = 1, lastDeliveredAt = at(2026, 12, 4, 19), scheduledAt = at(2026, 12, 6, 19))
+        assertEquals(Plan.ScheduleAt(at(2026, 12, 7, 19)), plan(at(2026, 12, 5, 9), tooSoon))
+        // Completed, hidden or at the limit: nothing stays armed.
+        assertEquals(Plan.Cancel, plan(at(2026, 12, 5, 18, 30), fresh.copy(completed = true, scheduledAt = tonight)))
+        assertEquals(Plan.Cancel, plan(at(2026, 12, 5, 18, 30), fresh.copy(hidden = true, scheduledAt = tonight)))
+        assertEquals(Plan.Cancel, plan(at(2026, 12, 5, 18, 30), fresh.copy(delivered = 2, scheduledAt = tonight)))
+        // Armed for a day outside the season.
+        assertEquals(Plan.Cancel, plan(at(2027, 1, 31, 18, 30), fresh.copy(scheduledAt = at(2027, 2, 1, 19))))
+    }
 }

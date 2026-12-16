@@ -56,6 +56,7 @@ import com.apoorvdarshan.calorietracker.ui.wrapped.WrappedFollowUps
 import com.apoorvdarshan.calorietracker.ui.wrapped.WrappedLaunchStep
 import com.apoorvdarshan.calorietracker.ui.wrapped.WrappedLoader
 import com.apoorvdarshan.calorietracker.ui.wrapped.WrappedNotifications
+import com.apoorvdarshan.calorietracker.ui.wrapped.WrappedPresence
 import com.apoorvdarshan.calorietracker.ui.wrapped.WrappedShowing
 import com.apoorvdarshan.calorietracker.ui.wrapped.WrappedStoryOrLoading
 import com.apoorvdarshan.calorietracker.services.wrapped.Wrapped2026
@@ -156,10 +157,13 @@ fun PostUpdatePromptsHost(
     // launch that would not show pop-ups by itself.
     LaunchedEffect(openWrappedRequest) {
         if (!openWrappedRequest) return@LaunchedEffect
+        // Read first, then clear and open with no suspension in between: clearing changes this
+        // effect's key, which cancels it at its next suspension point.
+        val saved = prefs.wrapped2026LaunchPrefs()
         WrappedNotifications.openRequest.value = false
-        if (wrappedShowing != WrappedShowing.NONE || wrappedFollowUpStep != null) return@LaunchedEffect
-        if (!prefs.hasCompletedOnboarding.first()) return@LaunchedEffect
-        openWrapped(if (prefs.wrapped2026Completed.first()) WrappedShowing.REPLAY else WrappedShowing.FIRST, null)
+        if (wrappedShowing != WrappedShowing.NONE || wrappedFollowUpStep != null || WrappedPresence.isShowing) return@LaunchedEffect
+        if (!saved.onboarded) return@LaunchedEffect
+        openWrapped(if (saved.completed) WrappedShowing.REPLAY else WrappedShowing.FIRST, null)
     }
 
     // Debug builds can open Wrapped with sample data from an intent extra.
@@ -178,7 +182,8 @@ fun PostUpdatePromptsHost(
         // Only the first frame settles: a shortcut, voice or shared-meal launch is already known
         // (taskLaunch) before the screen is composed.
         delay(300)
-        fun onScreen() = wrappedShowing != WrappedShowing.NONE || wrappedFollowUpStep != null
+        // Includes a replay opened from the Progress banner or Settings, which this host can't see.
+        fun onScreen() = wrappedShowing != WrappedShowing.NONE || wrappedFollowUpStep != null || WrappedPresence.isShowing
         val decision = WrappedLaunchGate.decide(
             launchId = launchId,
             checkedLaunchId = wrappedCheckedLaunch,

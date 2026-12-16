@@ -7,7 +7,6 @@ import com.apoorvdarshan.calorietracker.models.WaterEntry
 import com.apoorvdarshan.calorietracker.models.WeightEntry
 import com.apoorvdarshan.calorietracker.models.WeightGoal
 import com.apoorvdarshan.calorietracker.models.WorkoutSession
-import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -87,12 +86,6 @@ object Wrapped2026 {
         val badge = firstLogHour?.let { RhythmBadge.forHour(it) }
 
         val proteinTotal = foods.sumOf { it.protein.takeIf { p -> p.isFinite() && p > 0 } ?: 0.0 }
-        val bestProteinDay = foodsByDay
-            .map { (date, entries) -> date to entries.sumOf { it.protein.takeIf { p -> p.isFinite() && p > 0 } ?: 0.0 } }
-            .sortedWith(compareByDescending<Pair<LocalDate, Double>> { it.second }.thenBy { it.first })
-            .firstOrNull()
-            ?.takeIf { it.second > 0 }
-            ?.let { DayAmount(it.first, it.second.roundToInt()) }
         val averageProtein = if (daysLogged > 0) proteinTotal / daysLogged else 0.0
 
         val streak = longestStreak(loggedDays)
@@ -100,10 +93,6 @@ object Wrapped2026 {
         val monthCounts = foods.groupingBy { day(it.timestamp).month }.eachCount()
         val busiestMonth = monthCounts.entries
             .sortedWith(compareByDescending<Map.Entry<Month, Int>> { it.value }.thenByDescending { it.key.value })
-            .firstOrNull()
-        val weekdayCounts = foods.groupingBy { day(it.timestamp).dayOfWeek }.eachCount()
-        val busiestWeekday = weekdayCounts.entries
-            .sortedWith(compareByDescending<Map.Entry<DayOfWeek, Int>> { it.value }.thenBy { it.key.value })
             .firstOrNull()
         val daysPerMonth = (1..12).map { month -> loggedDays.count { it.monthValue == month } }
 
@@ -133,9 +122,10 @@ object Wrapped2026 {
             minutes = sessions.sumOf { it.durationMinutes.toLong() } + imported.sumOf { it.durationMinutes.toLong() }
         )
 
+        // A rule that needs a feature the person doesn't use (water tracking, protein) is skipped.
         val personality = when {
             (streak?.days ?: 0) >= STREAK_MASTER_DAYS -> Personality.STREAK_MASTER
-            (input.proteinGoal ?: 0) > 0 && daysLogged > 0 && averageProtein >= input.proteinGoal!! -> Personality.PROTEIN_PRO
+            (input.proteinGoal ?: 0) > 0 && proteinTotal > 0 && averageProtein >= input.proteinGoal!! -> Personality.PROTEIN_PRO
             water != null && water.daysGoalReached * 2 >= water.daysWithWater -> Personality.HYDRATION_HERO
             badge == RhythmBadge.EARLY_BIRD -> Personality.EARLY_BIRD
             byName.size >= EXPLORER_FOODS -> Personality.EXPLORER
@@ -156,13 +146,10 @@ object Wrapped2026 {
             firstLogHour = firstLogHour,
             badge = badge,
             totalProteinGrams = proteinTotal.roundToLong(),
-            bestProteinDay = bestProteinDay,
             averageProteinGrams = averageProtein.roundToInt(),
             longestStreak = streak,
             busiestMonth = busiestMonth?.key,
             busiestMonthEntries = busiestMonth?.value ?: 0,
-            busiestWeekday = busiestWeekday?.key,
-            busiestWeekdayEntries = busiestWeekday?.value ?: 0,
             water = water,
             weight = weight,
             workouts = workouts,
@@ -225,8 +212,6 @@ data class WrappedInput(
 
 data class TopFood(val name: String, val count: Int)
 
-data class DayAmount(val date: LocalDate, val grams: Int)
-
 data class Streak(val days: Int, val start: LocalDate, val end: LocalDate)
 
 data class WaterStats(val totalMilliliters: Long, val daysGoalReached: Int, val daysWithWater: Int)
@@ -254,8 +239,11 @@ enum class RhythmBadge {
 
 enum class Personality { STREAK_MASTER, PROTEIN_PRO, HYDRATION_HERO, EARLY_BIRD, EXPLORER, CURIOUS_FOODIE }
 
-/** The fixed order; a card without its data is left out (see [WrappedStats.cards]). */
-enum class WrappedCard { INTRO, DAYS, ENERGY, TOP_FOODS, RHYTHM, PROTEIN, STREAK, BUSIEST, WATER, WEIGHT, WORKOUTS, PERSONALITY, SUMMARY }
+/**
+ * At most eight, in this order; a card without its data, or for a feature the person doesn't
+ * use, is left out (see [WrappedStats.cards]).
+ */
+enum class WrappedCard { INTRO, LOGS, FOOD, TOP_FOODS, RHYTHM, BEYOND, PERSONALITY, SUMMARY }
 
 data class WrappedStats(
     val daysLogged: Int,
@@ -272,13 +260,10 @@ data class WrappedStats(
     val firstLogHour: Int?,
     val badge: RhythmBadge?,
     val totalProteinGrams: Long,
-    val bestProteinDay: DayAmount?,
     val averageProteinGrams: Int,
     val longestStreak: Streak?,
     val busiestMonth: Month?,
     val busiestMonthEntries: Int,
-    val busiestWeekday: DayOfWeek?,
-    val busiestWeekdayEntries: Int,
     val water: WaterStats?,
     val weight: WeightStats?,
     val workouts: WorkoutStats?,
@@ -287,15 +272,15 @@ data class WrappedStats(
     val cards: List<WrappedCard>
         get() = WrappedCard.entries.filter { card ->
             when (card) {
+                WrappedCard.LOGS -> daysLogged > 0
+                WrappedCard.FOOD -> totalKcal > 0 || totalProteinGrams > 0
                 WrappedCard.TOP_FOODS -> distinctFoods >= 3
-                WrappedCard.RHYTHM -> firstLogHour != null && favoriteMeal != null
-                WrappedCard.PROTEIN -> bestProteinDay != null
-                WrappedCard.STREAK -> (longestStreak?.days ?: 0) >= 2
-                WrappedCard.BUSIEST -> busiestMonth != null && busiestWeekday != null
-                WrappedCard.WATER -> water != null
-                WrappedCard.WEIGHT -> weight != null
-                WrappedCard.WORKOUTS -> workouts != null
-                else -> true
+                WrappedCard.RHYTHM -> firstLogHour != null && favoriteMeal != null && busiestMonth != null
+                WrappedCard.BEYOND -> water != null || weight != null || workouts != null
+                WrappedCard.INTRO, WrappedCard.PERSONALITY, WrappedCard.SUMMARY -> true
             }
         }
+
+    /** The streak line (logs card, summary) only from two days in a row. */
+    val showsStreak: Boolean get() = (longestStreak?.days ?: 0) >= 2
 }

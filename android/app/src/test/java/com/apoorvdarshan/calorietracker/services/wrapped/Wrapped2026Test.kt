@@ -13,7 +13,6 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -195,21 +194,25 @@ class Wrapped2026Test {
     // Protein
 
     @Test
-    fun proteinTotalBestDayAndAverage() {
+    fun proteinTotalAndAveragePerLoggedDay() {
         val foods = listOf(
-            food(time = at(2026, 6, 1, 8), protein = 30.0),
+            food(time = at(2026, 6, 1, 8), protein = 30.4),
             food(time = at(2026, 6, 1, 12), protein = 50.0),
             food(time = at(2026, 6, 2, 8), protein = 40.0),
             food(time = at(2026, 6, 3, 8), protein = 80.0)
         )
         val stats = compute(WrappedInput(foods))
         assertEquals(200L, stats.totalProteinGrams)
-        // 80 g on 1 June ties 80 g on 3 June: the earlier day.
-        assertEquals(DayAmount(LocalDate.of(2026, 6, 1), 80), stats.bestProteinDay)
-        assertEquals(67, stats.averageProteinGrams)
-        val none = compute(WrappedInput(listOf(food(time = at(2026, 6, 1, 8), protein = 0.0))))
-        assertNull(none.bestProteinDay)
-        assertFalse(WrappedCard.PROTEIN in none.cards)
+        assertEquals(67, stats.averageProteinGrams) // 200.4 g over 3 logged days
+    }
+
+    @Test
+    fun whatYouAteCardNeedsEnergyOrProtein() {
+        val nothing = compute(WrappedInput(listOf(food(time = at(2026, 6, 1, 8), calories = 0, protein = 0.0))))
+        assertFalse(WrappedCard.FOOD in nothing.cards)
+        val proteinOnly = compute(WrappedInput(listOf(food(time = at(2026, 6, 1, 8), calories = 0, protein = 10.0))))
+        assertTrue(WrappedCard.FOOD in proteinOnly.cards)
+        assertTrue(WrappedCard.FOOD in compute(WrappedInput(listOf(food(time = at(2026, 6, 1, 8), protein = 0.0)))).cards)
     }
 
     // Streak
@@ -218,7 +221,7 @@ class Wrapped2026Test {
     fun longestStreakAndItsRange() {
         val stats = compute(WrappedInput(januaryDays(1, 2, 3, 5, 6, 7, 8, 10)))
         assertEquals(Streak(4, LocalDate.of(2026, 1, 5), LocalDate.of(2026, 1, 8)), stats.longestStreak)
-        assertTrue(WrappedCard.STREAK in stats.cards)
+        assertTrue(stats.showsStreak)
     }
 
     @Test
@@ -226,7 +229,7 @@ class Wrapped2026Test {
         assertEquals(LocalDate.of(2026, 1, 5), compute(WrappedInput(januaryDays(1, 2, 5, 6))).longestStreak?.start)
         val single = compute(WrappedInput(januaryDays(1, 3, 5)))
         assertEquals(1, single.longestStreak?.days)
-        assertFalse(WrappedCard.STREAK in single.cards)
+        assertFalse(single.showsStreak)
     }
 
     @Test
@@ -245,21 +248,6 @@ class Wrapped2026Test {
         assertEquals(2, stats.busiestMonthEntries)
     }
 
-    @Test
-    fun busiestWeekdayTiesGoToTheEarlierWeekday() {
-        // 2026-03-02 is a Monday, 03-04 a Wednesday, 03-08 a Sunday.
-        val foods = listOf(
-            food(time = at(2026, 3, 8, 8)), food(time = at(2026, 3, 8, 9)),
-            food(time = at(2026, 3, 4, 8)), food(time = at(2026, 3, 4, 9)),
-            food(time = at(2026, 3, 2, 8))
-        )
-        val stats = compute(WrappedInput(foods))
-        assertEquals(DayOfWeek.WEDNESDAY, stats.busiestWeekday)
-        assertEquals(2, stats.busiestWeekdayEntries)
-        val sunday = compute(WrappedInput(listOf(food(time = at(2026, 3, 8, 8)), food(time = at(2026, 3, 2, 8)))))
-        assertEquals(DayOfWeek.MONDAY, sunday.busiestWeekday)
-    }
-
     // Water
 
     @Test
@@ -273,10 +261,11 @@ class Wrapped2026Test {
         val foods = januaryDays(1)
         val on = compute(WrappedInput(foods, water = water, waterTrackingEnabled = true, waterGoalMl = 2_000))
         assertEquals(WaterStats(3_000, daysGoalReached = 1, daysWithWater = 2), on.water)
-        assertTrue(WrappedCard.WATER in on.cards)
+        assertTrue(WrappedCard.BEYOND in on.cards)
+        // Tracking turned off now: the water logged earlier is not shown.
         assertNull(compute(WrappedInput(foods, water = water, waterTrackingEnabled = false)).water)
         assertNull(compute(WrappedInput(foods, water = emptyList(), waterTrackingEnabled = true)).water)
-        assertFalse(WrappedCard.WATER in compute(WrappedInput(foods, waterTrackingEnabled = true)).cards)
+        assertFalse(WrappedCard.BEYOND in compute(WrappedInput(foods, water = water, waterTrackingEnabled = false)).cards)
     }
 
     // Weight
@@ -322,7 +311,7 @@ class Wrapped2026Test {
         val onlyImported = compute(WrappedInput(januaryDays(1), importedWorkouts = listOf(imported)))
         assertEquals(1, onlyImported.workouts?.sessions)
         assertNull(compute(WrappedInput(januaryDays(1))).workouts)
-        assertFalse(WrappedCard.WORKOUTS in compute(WrappedInput(januaryDays(1))).cards)
+        assertTrue(WrappedCard.BEYOND in onlyImported.cards)
     }
 
     // Personality: the first rule that matches
@@ -340,6 +329,9 @@ class Wrapped2026Test {
         assertEquals(Personality.PROTEIN_PRO, compute(WrappedInput(foods, proteinGoal = 20)).personality)
         assertEquals(Personality.EARLY_BIRD, compute(WrappedInput(foods, proteinGoal = 21)).personality)
         assertEquals(Personality.EARLY_BIRD, compute(WrappedInput(foods, proteinGoal = null)).personality)
+        // No protein logged at all: the rule is skipped.
+        val noProtein = januaryDays(1, 2, 3, hour = 7).map { it.copy(protein = 0.0) }
+        assertEquals(Personality.EARLY_BIRD, compute(WrappedInput(noProtein, proteinGoal = 0)).personality)
     }
 
     @Test
@@ -352,6 +344,8 @@ class Wrapped2026Test {
         assertEquals(Personality.HYDRATION_HERO, compute(WrappedInput(foods, water = water, waterTrackingEnabled = true, proteinGoal = 500)).personality)
         val dry = water.map { it.copy(milliliters = 100) }
         assertEquals(Personality.EARLY_BIRD, compute(WrappedInput(foods, water = dry, waterTrackingEnabled = true)).personality)
+        // Water tracking off: the rule is skipped even with the goal reached every day.
+        assertEquals(Personality.EARLY_BIRD, compute(WrappedInput(foods, water = water, waterTrackingEnabled = false)).personality)
     }
 
     @Test
@@ -367,10 +361,7 @@ class Wrapped2026Test {
     fun cardsKeepTheFixedOrderAndSkipMissingData() {
         val minimal = compute(WrappedInput(listOf(food("A", at(2026, 1, 1, 8)), food("A", at(2026, 1, 3, 8)))))
         assertEquals(
-            listOf(
-                WrappedCard.INTRO, WrappedCard.DAYS, WrappedCard.ENERGY, WrappedCard.RHYTHM, WrappedCard.PROTEIN,
-                WrappedCard.BUSIEST, WrappedCard.PERSONALITY, WrappedCard.SUMMARY
-            ),
+            listOf(WrappedCard.INTRO, WrappedCard.LOGS, WrappedCard.FOOD, WrappedCard.RHYTHM, WrappedCard.PERSONALITY, WrappedCard.SUMMARY),
             minimal.cards
         )
         val foods = januaryDays(1, 2, 3) + listOf(food("B", at(2026, 1, 4, 8)), food("C", at(2026, 1, 5, 8)))
@@ -384,5 +375,6 @@ class Wrapped2026Test {
             )
         )
         assertEquals(WrappedCard.entries.toList(), full.cards)
+        assertTrue(full.cards.size <= 8)
     }
 }

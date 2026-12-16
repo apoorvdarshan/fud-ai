@@ -67,8 +67,13 @@ doesn't use, is left out: no zeros, no "you didn't log". The order is fixed.
     - "The Explorer": ≥ 100 distinct foods.
     - otherwise "The Curious Foodie".
     Each with one cheerful sentence.
-8. **Summary**: days logged, meals, energy, top food, longest streak (if ≥ 2), personality, plus the
-   mascot and confetti. Save / Share, and **Close**.
+8. **Your 2026, all in one (the share card)**: the last card, after all the others and before the
+   follow-up pop-ups. A poster built to be shared, holding as much of the year as fits beautifully: days
+   logged, meals, longest streak (if ≥ 2), energy with pizzas, protein total, top 3 foods, favourite meal,
+   start-of-day badge, busiest month, the Beyond-food tiles the person uses (water / weight / workouts, same
+   rules as card 6), and the personality as the headline; mascot and confetti, "Fud AI Wrapped 2026 ·
+   fud-ai.app" footer. Laid out as a dense grid of tiles that still reads well at phone size and as the
+   saved 1080x1920 image. A big **Share** button (primary), Save, and **Close** (the only way out).
 
 All numbers use the person's locale formatting. All texts in the app's 19 languages (new per-feature string
 catalogs, as the app already does), with plurals.

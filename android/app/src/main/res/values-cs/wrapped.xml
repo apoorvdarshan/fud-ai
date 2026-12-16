@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fud AI Wrapped 2026 (shared/wrapped/README.md): the year-in-review stories and the pop-ups after them. -->
+<resources>
+    <string name="wrapped_banner_title">Tvůj Wrapped 2026</string>
+    <string name="wrapped_banner_body">Tvůj rok ve Fud AI, příběh po příběhu</string>
+    <string name="wrapped_previous">Předchozí</string>
+    <string name="wrapped_next">Další</string>
+    <string name="wrapped_save">Uložit</string>
+    <string name="wrapped_share">Sdílet</string>
+    <string name="wrapped_close">Zavřít</string>
+    <string name="wrapped_saved">Uloženo do galerie</string>
+    <string name="wrapped_save_failed">Obrázek se nepodařilo uložit</string>
+    <string name="wrapped_share_failed">Obrázek se nepodařilo sdílet</string>
+    <string name="wrapped_progress">Karta %1$d z %2$d</string>
+    <string name="wrapped_intro_kicker">Fud AI Wrapped</string>
+    <string name="wrapped_intro_title">Tvůj rok 2026 ve Fud AI</string>
+    <string name="wrapped_intro_body">Pojďme se ohlédnout za tvým rokem</string>
+    <string name="wrapped_intro_hint">Klepni a začni →</string>
+    <string name="wrapped_logs_kicker">Tvůj rok v záznamech</string>
+    <string name="wrapped_days_percent">To je %1$s dosavadních dní letošního roku.</string>
+    <string name="wrapped_streak_title">Nejdelší série</string>
+    <string name="wrapped_date_range">%1$s – %2$s</string>
+    <string name="wrapped_food_kicker">Na tvém talíři</string>
+    <string name="wrapped_energy_pizza_note">1 pizza ≈ %1$s</string>
+    <string name="wrapped_protein_total">%1$s g bílkovin</string>
+    <string name="wrapped_protein_average">%1$s g za průměrný den</string>
+    <string name="wrapped_grams">%1$s g</string>
+    <string name="wrapped_top_kicker">Tvoje top jídla</string>
+    <string name="wrapped_top_title">Pořád dokola</string>
+    <string name="wrapped_top_count">×%1$s</string>
+    <string name="wrapped_rhythm_kicker">Tvůj rytmus</string>
+    <string name="wrapped_rhythm_start">Tvůj den obvykle začíná v %1$s</string>
+    <string name="wrapped_rhythm_favorite">Oblíbené jídlo dne</string>
+    <string name="wrapped_badge_early_bird">Ranní ptáče</string>
+    <string name="wrapped_badge_on_time">Přesně včas</string>
+    <string name="wrapped_badge_late_starter">Pozdní start</string>
+    <string name="wrapped_busiest_month">Nejrušnější měsíc</string>
+    <string name="wrapped_beyond_kicker">Nejen jídlo</string>
+    <string name="wrapped_beyond_title">A to není všechno</string>
+    <string name="wrapped_water_title">Voda</string>
+    <string name="wrapped_liters">%1$s l</string>
+    <string name="wrapped_fluid_ounces">%1$s fl oz</string>
+    <string name="wrapped_weight_title">Váha</string>
+    <string name="wrapped_weight_towards">O %1$s blíž k tvému cíli</string>
+    <string name="wrapped_kg">%1$s kg</string>
+    <string name="wrapped_lbs">%1$s lbs</string>
+    <string name="wrapped_workouts_title">Tréninky</string>
+    <string name="wrapped_personality_kicker">Tvoje jídelní osobnost</string>
+    <string name="wrapped_personality_streak_master">Mistr sérií</string>
+    <string name="wrapped_personality_streak_master_body">30 a více dní v řadě. Vytrvalost je tvoje superschopnost.</string>
+    <string name="wrapped_personality_protein_pro">Proteinový profík</string>
+    <string name="wrapped_personality_protein_pro_body">Tvůj průměrný den splnil cíl bílkovin. Silný výkon.</string>
+    <string name="wrapped_personality_hydration_hero">Hrdina hydratace</string>
+    <string name="wrapped_personality_hydration_hero_body">Aspoň v polovině dní se záznamem vody padl tvůj cíl. Zař dál.</string>
+    <string name="wrapped_personality_early_bird">Ranní ptáče</string>
+    <string name="wrapped_personality_early_bird_body">Tvoje dny začínají brzy, a stejně tak i zapisování.</string>
+    <string name="wrapped_personality_explorer">Objevitel</string>
+    <string name="wrapped_personality_explorer_body">Přes 100 různých potravin. Tvůj talíř je cesta kolem světa.</string>
+    <string name="wrapped_personality_curious_foodie">Zvídavý gurmán</string>
+    <string name="wrapped_personality_curious_foodie_body">Každý záznam tě naučil něco nového o tom, co jíš.</string>
+    <string name="wrapped_poster_kicker">Tvůj rok 2026 v kostce</string>
+    <string name="wrapped_summary_days">Zapsané dny</string>
+    <string name="wrapped_summary_meals">Jídla</string>
+    <string name="wrapped_summary_energy">Energie</string>
+    <string name="wrapped_summary_protein">Bílkoviny</string>
+    <string name="wrapped_summary_top_foods">Top jídla</string>
+    <string name="wrapped_poster_percent">%1$s roku</string>
+    <string name="wrapped_poster_per_day">%1$s denně</string>
+    <string name="wrapped_poster_day_starts">Začátek dne</string>
+    <string name="wrapped_poster_towards_goal">k tvému cíli</string>
+    <string name="wrapped_not_now">Teď ne</string>
+    <string name="wrapped_follow_title">Sleduj Fud AI</string>
+    <string name="wrapped_follow_body">Nové funkce, tipy a první náhledy přímo od vývojáře.</string>
+    <string name="wrapped_follow_discord">Přidej se ke komunitě</string>
+    <string name="wrapped_support_title">Podpoř Fud AI</string>
+    <string name="wrapped_support_body">Fud AI tvoří jediný nezávislý vývojář. Spropitné mu pomůže růst i v roce 2027.</string>
+    <string name="wrapped_plans_title">Plus a Pro</string>
+    <string name="wrapped_plans_body">Nech AI na Fud AI. Žádné API klíče, žádné nastavování.</string>
+    <string name="wrapped_rate_title">Líbí se ti Fud AI?</string>
+    <string name="wrapped_rate_body">Hodnocení na Google Play pomůže dalším lidem Fud AI najít.</string>
+    <string name="wrapped_rate_cta">Ohodnotit Fud AI</string>
+    <plurals name="wrapped_days_unit">
+        <item quantity="one">zapsaný den</item>
+        <item quantity="few">zapsané dny</item>
+        <item quantity="many">zapsaného dne</item>
+        <item quantity="other">zapsaných dní</item>
+    </plurals>
+    <plurals name="wrapped_meals_logged">
+        <item quantity="one">%1$s zapsané jídlo</item>
+        <item quantity="few">%1$s zapsaná jídla</item>
+        <item quantity="many">%1$s zapsaného jídla</item>
+        <item quantity="other">%1$s zapsaných jídel</item>
+    </plurals>
+    <plurals name="wrapped_streak_days">
+        <item quantity="one">%1$s den v řadě</item>
+        <item quantity="few">%1$s dny v řadě</item>
+        <item quantity="many">%1$s dne v řadě</item>
+        <item quantity="other">%1$s dní v řadě</item>
+    </plurals>
+    <plurals name="wrapped_energy_pizzas">
+        <item quantity="one">Zhruba jako %1$s pizza</item>
+        <item quantity="few">Zhruba jako %1$s pizzy</item>
+        <item quantity="many">Zhruba jako %1$s pizzy</item>
+        <item quantity="other">Zhruba jako %1$s pizz</item>
+    </plurals>
+    <plurals name="wrapped_entries">
+        <item quantity="one">%1$s zapsaná potravina</item>
+        <item quantity="few">%1$s zapsané potraviny</item>
+        <item quantity="many">%1$s zapsané potraviny</item>
+        <item quantity="other">%1$s zapsaných potravin</item>
+    </plurals>
+    <plurals name="wrapped_water_goal_days">
+        <item quantity="one">Denní cíl splněn %1$s den</item>
+        <item quantity="few">Denní cíl splněn %1$s dny</item>
+        <item quantity="many">Denní cíl splněn %1$s dne</item>
+        <item quantity="other">Denní cíl splněn %1$s dní</item>
+    </plurals>
+    <plurals name="wrapped_weigh_ins">
+        <item quantity="one">%1$s zapsané vážení</item>
+        <item quantity="few">%1$s zapsaná vážení</item>
+        <item quantity="many">%1$s zapsaného vážení</item>
+        <item quantity="other">%1$s zapsaných vážení</item>
+    </plurals>
+    <plurals name="wrapped_workouts_count">
+        <item quantity="one">%1$s trénink</item>
+        <item quantity="few">%1$s tréninky</item>
+        <item quantity="many">%1$s tréninku</item>
+        <item quantity="other">%1$s tréninků</item>
+    </plurals>
+    <plurals name="wrapped_workouts_minutes">
+        <item quantity="one">%1$s minuta</item>
+        <item quantity="few">%1$s minuty</item>
+        <item quantity="many">%1$s minuty</item>
+        <item quantity="other">%1$s minut</item>
+    </plurals>
+    <plurals name="wrapped_poster_days">
+        <item quantity="one">den v řadě</item>
+        <item quantity="few">dny v řadě</item>
+        <item quantity="many">dne v řadě</item>
+        <item quantity="other">dní v řadě</item>
+    </plurals>
+    <plurals name="wrapped_poster_pizzas">
+        <item quantity="one">≈ %1$s pizza</item>
+        <item quantity="few">≈ %1$s pizzy</item>
+        <item quantity="many">≈ %1$s pizzy</item>
+        <item quantity="other">≈ %1$s pizz</item>
+    </plurals>
+    <plurals name="wrapped_poster_goal_days">
+        <item quantity="one">cíl splněn %1$s den</item>
+        <item quantity="few">cíl splněn %1$s dny</item>
+        <item quantity="many">cíl splněn %1$s dne</item>
+        <item quantity="other">cíl splněn %1$s dní</item>
+    </plurals>
+    <plurals name="wrapped_poster_weigh_ins">
+        <item quantity="one">vážení</item>
+        <item quantity="few">vážení</item>
+        <item quantity="many">vážení</item>
+        <item quantity="other">vážení</item>
+    </plurals>
+</resources>

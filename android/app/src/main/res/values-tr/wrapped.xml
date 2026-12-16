@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fud AI Wrapped 2026 (shared/wrapped/README.md): the year-in-review stories and the pop-ups after them. -->
+<resources>
+    <string name="wrapped_banner_title">2026 Wrapped\'in</string>
+    <string name="wrapped_banner_body">Fud AI\'daki yılın, hikâye hikâye</string>
+    <string name="wrapped_previous">Önceki</string>
+    <string name="wrapped_next">Sonraki</string>
+    <string name="wrapped_save">Kaydet</string>
+    <string name="wrapped_share">Paylaş</string>
+    <string name="wrapped_close">Kapat</string>
+    <string name="wrapped_saved">Galerine kaydedildi</string>
+    <string name="wrapped_save_failed">Görsel kaydedilemedi</string>
+    <string name="wrapped_share_failed">Görsel paylaşılamadı</string>
+    <string name="wrapped_progress">Kart %1$d / %2$d</string>
+    <string name="wrapped_intro_kicker">Fud AI Wrapped</string>
+    <string name="wrapped_intro_title">Fud AI\'da 2026\'n</string>
+    <string name="wrapped_intro_body">Hadi yılına bir göz atalım</string>
+    <string name="wrapped_intro_hint">Başlamak için dokun →</string>
+    <string name="wrapped_logs_kicker">Kayıtlarla yılın</string>
+    <string name="wrapped_days_percent">Bu, yılın şimdiye kadarki günlerinin %1$s kadarı.</string>
+    <string name="wrapped_streak_title">En uzun seri</string>
+    <string name="wrapped_date_range">%1$s – %2$s</string>
+    <string name="wrapped_food_kicker">Neler yedin</string>
+    <string name="wrapped_energy_pizza_note">1 pizza ≈ %1$s</string>
+    <string name="wrapped_protein_total">%1$s g protein</string>
+    <string name="wrapped_protein_average">Ortalama bir günde %1$s g</string>
+    <string name="wrapped_grams">%1$s g</string>
+    <string name="wrapped_top_kicker">En sevdiğin yemekler</string>
+    <string name="wrapped_top_title">Tekrar tekrar</string>
+    <string name="wrapped_top_count">×%1$s</string>
+    <string name="wrapped_rhythm_kicker">Ritmin</string>
+    <string name="wrapped_rhythm_start">Günün genelde %1$s civarında başlıyor</string>
+    <string name="wrapped_rhythm_favorite">En sevdiğin öğün</string>
+    <string name="wrapped_badge_early_bird">Erkenci</string>
+    <string name="wrapped_badge_on_time">Tam vaktinde</string>
+    <string name="wrapped_badge_late_starter">Geç başlayan</string>
+    <string name="wrapped_busiest_month">En yoğun ay</string>
+    <string name="wrapped_beyond_kicker">Yemeğin ötesinde</string>
+    <string name="wrapped_beyond_title">Daha fazlasını takip ettin</string>
+    <string name="wrapped_water_title">Su</string>
+    <string name="wrapped_liters">%1$s L</string>
+    <string name="wrapped_fluid_ounces">%1$s fl oz</string>
+    <string name="wrapped_weight_title">Kilo</string>
+    <string name="wrapped_weight_towards">Hedefine doğru %1$s ilerledin</string>
+    <string name="wrapped_kg">%1$s kg</string>
+    <string name="wrapped_lbs">%1$s lbs</string>
+    <string name="wrapped_workouts_title">Antrenmanlar</string>
+    <string name="wrapped_personality_kicker">Yemek kişiliğin</string>
+    <string name="wrapped_personality_streak_master">Seri Ustası</string>
+    <string name="wrapped_personality_streak_master_body">Art arda 30 gün ya da daha fazla. İstikrar senin süper gücün.</string>
+    <string name="wrapped_personality_protein_pro">Protein Uzmanı</string>
+    <string name="wrapped_personality_protein_pro_body">Ortalama bir gününde protein hedefini tutturdun. Harika iş.</string>
+    <string name="wrapped_personality_hydration_hero">Su Kahramanı</string>
+    <string name="wrapped_personality_hydration_hero_body">Su kaydettiğin günlerin en az yarısında su hedefine ulaştın. Parlamaya devam.</string>
+    <string name="wrapped_personality_early_bird">Erkenci Kuş</string>
+    <string name="wrapped_personality_early_bird_body">Günlerin erken başlıyor, kayıtların da öyle.</string>
+    <string name="wrapped_personality_explorer">Kâşif</string>
+    <string name="wrapped_personality_explorer_body">100\'den fazla farklı yemek. Tabağın adeta bir dünya turu.</string>
+    <string name="wrapped_personality_curious_foodie">Meraklı Gurme</string>
+    <string name="wrapped_personality_curious_foodie_body">Her kayıt, yediklerin hakkında sana yeni bir şey öğretti.</string>
+    <string name="wrapped_poster_kicker">2026\'n tek bakışta</string>
+    <string name="wrapped_summary_days">Kayıtlı günler</string>
+    <string name="wrapped_summary_meals">Öğünler</string>
+    <string name="wrapped_summary_energy">Enerji</string>
+    <string name="wrapped_summary_protein">Protein</string>
+    <string name="wrapped_summary_top_foods">Favori yemekler</string>
+    <string name="wrapped_poster_percent">Yılın %1$s kadarı</string>
+    <string name="wrapped_poster_per_day">Günde %1$s</string>
+    <string name="wrapped_poster_day_starts">Gün başlangıcı</string>
+    <string name="wrapped_poster_towards_goal">hedefine doğru</string>
+    <string name="wrapped_not_now">Şimdi değil</string>
+    <string name="wrapped_follow_title">Fud AI\'ı takip et</string>
+    <string name="wrapped_follow_body">Yeni özellikler, ipuçları ve ön izlemeler doğrudan geliştiriciden.</string>
+    <string name="wrapped_follow_discord">Topluluğa katıl</string>
+    <string name="wrapped_support_title">Fud AI\'a destek ol</string>
+    <string name="wrapped_support_body">Fud AI tek bir bağımsız geliştiricinin eseri. Bir bahşiş, 2027\'de de büyümesini sağlar.</string>
+    <string name="wrapped_plans_title">Plus ve Pro</string>
+    <string name="wrapped_plans_body">Yapay zekâyı Fud AI senin için çalıştırsın. API anahtarı yok, kurulum yok.</string>
+    <string name="wrapped_rate_title">Fud AI\'ı sevdin mi?</string>
+    <string name="wrapped_rate_body">Google Play\'de vereceğin bir puan, Fud AI\'ı daha çok kişinin bulmasına yardım eder.</string>
+    <string name="wrapped_rate_cta">Fud AI\'ı puanla</string>
+    <plurals name="wrapped_days_unit">
+        <item quantity="one">kayıtlı gün</item>
+        <item quantity="other">kayıtlı gün</item>
+    </plurals>
+    <plurals name="wrapped_meals_logged">
+        <item quantity="one">%1$s öğün kaydedildi</item>
+        <item quantity="other">%1$s öğün kaydedildi</item>
+    </plurals>
+    <plurals name="wrapped_streak_days">
+        <item quantity="one">Art arda %1$s gün</item>
+        <item quantity="other">Art arda %1$s gün</item>
+    </plurals>
+    <plurals name="wrapped_energy_pizzas">
+        <item quantity="one">Yaklaşık %1$s pizza değerinde</item>
+        <item quantity="other">Yaklaşık %1$s pizza değerinde</item>
+    </plurals>
+    <plurals name="wrapped_entries">
+        <item quantity="one">%1$s yemek kaydedildi</item>
+        <item quantity="other">%1$s yemek kaydedildi</item>
+    </plurals>
+    <plurals name="wrapped_water_goal_days">
+        <item quantity="one">Günlük hedefe %1$s gün ulaşıldı</item>
+        <item quantity="other">Günlük hedefe %1$s gün ulaşıldı</item>
+    </plurals>
+    <plurals name="wrapped_weigh_ins">
+        <item quantity="one">%1$s tartım kaydedildi</item>
+        <item quantity="other">%1$s tartım kaydedildi</item>
+    </plurals>
+    <plurals name="wrapped_workouts_count">
+        <item quantity="one">%1$s seans</item>
+        <item quantity="other">%1$s seans</item>
+    </plurals>
+    <plurals name="wrapped_workouts_minutes">
+        <item quantity="one">%1$s dakika</item>
+        <item quantity="other">%1$s dakika</item>
+    </plurals>
+    <plurals name="wrapped_poster_days">
+        <item quantity="one">gün art arda</item>
+        <item quantity="other">gün art arda</item>
+    </plurals>
+    <plurals name="wrapped_poster_pizzas">
+        <item quantity="one">≈ %1$s pizza</item>
+        <item quantity="other">≈ %1$s pizza</item>
+    </plurals>
+    <plurals name="wrapped_poster_goal_days">
+        <item quantity="one">%1$s gün hedefte</item>
+        <item quantity="other">%1$s gün hedefte</item>
+    </plurals>
+    <plurals name="wrapped_poster_weigh_ins">
+        <item quantity="one">tartım</item>
+        <item quantity="other">tartım</item>
+    </plurals>
+</resources>

@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths>
     <cache-path name="capture_cache" path="capture/" />
+    <!-- Fud AI Wrapped cards handed to the share sheet. -->
+    <cache-path name="wrapped_cache" path="wrapped/" />
 </paths>

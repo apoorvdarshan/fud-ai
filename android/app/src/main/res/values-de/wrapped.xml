@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fud AI Wrapped 2026 (shared/wrapped/README.md): the year-in-review stories and the pop-ups after them. -->
+<resources>
+    <string name="wrapped_banner_title">Dein Wrapped 2026</string>
+    <string name="wrapped_banner_body">Dein Jahr mit Fud AI, Story für Story</string>
+    <string name="wrapped_previous">Zurück</string>
+    <string name="wrapped_next">Weiter</string>
+    <string name="wrapped_save">Speichern</string>
+    <string name="wrapped_share">Teilen</string>
+    <string name="wrapped_close">Schließen</string>
+    <string name="wrapped_saved">In deiner Galerie gespeichert</string>
+    <string name="wrapped_save_failed">Bild konnte nicht gespeichert werden</string>
+    <string name="wrapped_share_failed">Bild konnte nicht geteilt werden</string>
+    <string name="wrapped_progress">Karte %1$d von %2$d</string>
+    <string name="wrapped_intro_kicker">Fud AI Wrapped</string>
+    <string name="wrapped_intro_title">Dein 2026 mit Fud AI</string>
+    <string name="wrapped_intro_body">Lass uns auf dein Jahr zurückblicken</string>
+    <string name="wrapped_intro_hint">Tippen zum Starten →</string>
+    <string name="wrapped_logs_kicker">Dein Jahr in Einträgen</string>
+    <string name="wrapped_days_percent">Das sind %1$s der bisherigen Tage dieses Jahres.</string>
+    <string name="wrapped_streak_title">Längste Serie</string>
+    <string name="wrapped_date_range">%1$s – %2$s</string>
+    <string name="wrapped_food_kicker">Was du gegessen hast</string>
+    <string name="wrapped_energy_pizza_note">1 Pizza ≈ %1$s</string>
+    <string name="wrapped_protein_total">%1$s g Protein</string>
+    <string name="wrapped_protein_average">%1$s g an einem durchschnittlichen Tag</string>
+    <string name="wrapped_grams">%1$s g</string>
+    <string name="wrapped_top_kicker">Deine Top-Lebensmittel</string>
+    <string name="wrapped_top_title">In Dauerschleife</string>
+    <string name="wrapped_top_count">×%1$s</string>
+    <string name="wrapped_rhythm_kicker">Dein Rhythmus</string>
+    <string name="wrapped_rhythm_start">Dein Tag beginnt meist um %1$s</string>
+    <string name="wrapped_rhythm_favorite">Lieblingsmahlzeit</string>
+    <string name="wrapped_badge_early_bird">Frühaufsteher</string>
+    <string name="wrapped_badge_on_time">Pünktlich</string>
+    <string name="wrapped_badge_late_starter">Spätstarter</string>
+    <string name="wrapped_busiest_month">Aktivster Monat</string>
+    <string name="wrapped_beyond_kicker">Mehr als Essen</string>
+    <string name="wrapped_beyond_title">Du hast noch mehr im Blick behalten</string>
+    <string name="wrapped_water_title">Wasser</string>
+    <string name="wrapped_liters">%1$s L</string>
+    <string name="wrapped_fluid_ounces">%1$s fl oz</string>
+    <string name="wrapped_weight_title">Gewicht</string>
+    <string name="wrapped_weight_towards">Du bist deinem Ziel %1$s näher gekommen</string>
+    <string name="wrapped_kg">%1$s kg</string>
+    <string name="wrapped_lbs">%1$s lbs</string>
+    <string name="wrapped_workouts_title">Workouts</string>
+    <string name="wrapped_personality_kicker">Deine Food-Persönlichkeit</string>
+    <string name="wrapped_personality_streak_master">Der Serien-Profi</string>
+    <string name="wrapped_personality_streak_master_body">30 Tage oder mehr am Stück. Dranbleiben ist deine Superkraft.</string>
+    <string name="wrapped_personality_protein_pro">Der Protein-Profi</string>
+    <string name="wrapped_personality_protein_pro_body">An einem durchschnittlichen Tag hast du dein Proteinziel erreicht. Starke Leistung.</string>
+    <string name="wrapped_personality_hydration_hero">Der Trink-Held</string>
+    <string name="wrapped_personality_hydration_hero_body">Du hast dein Wasserziel an mindestens der Hälfte deiner Wassertage erreicht. Weiter so!</string>
+    <string name="wrapped_personality_early_bird">Der Frühaufsteher</string>
+    <string name="wrapped_personality_early_bird_body">Deine Tage beginnen früh – und dein Tracking auch.</string>
+    <string name="wrapped_personality_explorer">Der Entdecker</string>
+    <string name="wrapped_personality_explorer_body">Über 100 verschiedene Lebensmittel. Dein Teller ist eine Weltreise.</string>
+    <string name="wrapped_personality_curious_foodie">Der neugierige Foodie</string>
+    <string name="wrapped_personality_curious_foodie_body">Jeder Eintrag hat dir etwas Neues über dein Essen verraten.</string>
+    <string name="wrapped_poster_kicker">Dein 2026 auf einen Blick</string>
+    <string name="wrapped_summary_days">Erfasste Tage</string>
+    <string name="wrapped_summary_meals">Mahlzeiten</string>
+    <string name="wrapped_summary_energy">Energie</string>
+    <string name="wrapped_summary_protein">Protein</string>
+    <string name="wrapped_summary_top_foods">Top-Lebensmittel</string>
+    <string name="wrapped_poster_percent">%1$s des Jahres</string>
+    <string name="wrapped_poster_per_day">%1$s pro Tag</string>
+    <string name="wrapped_poster_day_starts">Tagesbeginn</string>
+    <string name="wrapped_poster_towards_goal">Richtung Ziel</string>
+    <string name="wrapped_not_now">Nicht jetzt</string>
+    <string name="wrapped_follow_title">Folge Fud AI</string>
+    <string name="wrapped_follow_body">Neue Features, Tipps und erste Einblicke – direkt vom Entwickler.</string>
+    <string name="wrapped_follow_discord">Werde Teil der Community</string>
+    <string name="wrapped_support_title">Unterstütze Fud AI</string>
+    <string name="wrapped_support_body">Fud AI wird von einem einzigen unabhängigen Entwickler gemacht. Ein Trinkgeld hilft, dass es 2027 weiterwächst.</string>
+    <string name="wrapped_plans_title">Plus und Pro</string>
+    <string name="wrapped_plans_body">Lass Fud AI die KI für dich übernehmen. Keine API-Schlüssel, keine Einrichtung.</string>
+    <string name="wrapped_rate_title">Gefällt dir Fud AI?</string>
+    <string name="wrapped_rate_body">Eine Bewertung bei Google Play hilft mehr Menschen, Fud AI zu finden.</string>
+    <string name="wrapped_rate_cta">Fud AI bewerten</string>
+    <plurals name="wrapped_days_unit">
+        <item quantity="one">Tag erfasst</item>
+        <item quantity="other">Tage erfasst</item>
+    </plurals>
+    <plurals name="wrapped_meals_logged">
+        <item quantity="one">%1$s Mahlzeit erfasst</item>
+        <item quantity="other">%1$s Mahlzeiten erfasst</item>
+    </plurals>
+    <plurals name="wrapped_streak_days">
+        <item quantity="one">%1$s Tag in Folge</item>
+        <item quantity="other">%1$s Tage in Folge</item>
+    </plurals>
+    <plurals name="wrapped_energy_pizzas">
+        <item quantity="one">Etwa %1$s Pizza</item>
+        <item quantity="other">Etwa %1$s Pizzen</item>
+    </plurals>
+    <plurals name="wrapped_entries">
+        <item quantity="one">%1$s Lebensmittel erfasst</item>
+        <item quantity="other">%1$s Lebensmittel erfasst</item>
+    </plurals>
+    <plurals name="wrapped_water_goal_days">
+        <item quantity="one">Tagesziel an %1$s Tag erreicht</item>
+        <item quantity="other">Tagesziel an %1$s Tagen erreicht</item>
+    </plurals>
+    <plurals name="wrapped_weigh_ins">
+        <item quantity="one">%1$s Wiegung erfasst</item>
+        <item quantity="other">%1$s Wiegungen erfasst</item>
+    </plurals>
+    <plurals name="wrapped_workouts_count">
+        <item quantity="one">%1$s Einheit</item>
+        <item quantity="other">%1$s Einheiten</item>
+    </plurals>
+    <plurals name="wrapped_workouts_minutes">
+        <item quantity="one">%1$s Minute</item>
+        <item quantity="other">%1$s Minuten</item>
+    </plurals>
+    <plurals name="wrapped_poster_days">
+        <item quantity="one">Tag in Folge</item>
+        <item quantity="other">Tage in Folge</item>
+    </plurals>
+    <plurals name="wrapped_poster_pizzas">
+        <item quantity="one">≈ %1$s Pizza</item>
+        <item quantity="other">≈ %1$s Pizzen</item>
+    </plurals>
+    <plurals name="wrapped_poster_goal_days">
+        <item quantity="one">Ziel an %1$s Tag</item>
+        <item quantity="other">Ziel an %1$s Tagen</item>
+    </plurals>
+    <plurals name="wrapped_poster_weigh_ins">
+        <item quantity="one">Wiegung</item>
+        <item quantity="other">Wiegungen</item>
+    </plurals>
+</resources>

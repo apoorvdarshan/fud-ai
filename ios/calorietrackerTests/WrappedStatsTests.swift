@@ -78,6 +78,46 @@ struct WrappedStatsTests {
         #expect(!WrappedSeason.showsBanner(now: Self.date(2027, 2, 2), calendar: c, onboarded: true, loggedDays: 30))
     }
 
+    @Test func launchShowingWaitsForTheMascotInviteAndTheAssistantInsteadOfSkipping() {
+        func blocker(tests: Bool = false, onboarded: Bool = true, shortcut: Bool = false, mascot: Bool = false, assistant: Bool = false) -> WrappedLaunchRules.Blocker {
+            WrappedLaunchRules.blocker(runningTests: tests, onboarded: onboarded, shortcutHasPriority: shortcut,
+                                       mascotIntroShowing: mascot, assistantShowing: assistant)
+        }
+        #expect(blocker() == .none)
+        #expect(blocker(mascot: true) == .mascotIntro)
+        #expect(blocker(assistant: true) == .voiceAssistant)
+        #expect(blocker(mascot: true, assistant: true) == .mascotIntro)
+        #expect(blocker(shortcut: true) == .notThisLaunch)
+        #expect(blocker(onboarded: false) == .notThisLaunch)
+        #expect(blocker(tests: true) == .notThisLaunch)
+    }
+
+    @Test func launchModeFollowsTheLoadedDiary() {
+        func mode(season: Bool = true, eligible: Bool = true, hidden: Bool = false, completed: Bool = false, pending: Bool = false) -> WrappedPresentation.Mode? {
+            WrappedLaunchRules.automaticMode(inSeason: season, eligible: eligible, hidden: hidden, completed: completed, hasPendingFollowUps: pending)
+        }
+        #expect(mode() == .automatic)
+        #expect(mode(completed: true, pending: true) == .followUpsOnly)
+        #expect(mode(completed: true, pending: false) == nil)
+        #expect(mode(eligible: false) == nil)
+        #expect(mode(season: false) == nil)
+        #expect(mode(hidden: true) == nil)
+        #expect(mode(hidden: true, completed: true, pending: true) == nil)
+    }
+
+    @Test func aStoryOnScreenNeverYieldsToAShortcut() {
+        #expect(!WrappedLaunchRules.yieldsToShortcut(onScreen: true))
+        #expect(WrappedLaunchRules.yieldsToShortcut(onScreen: false))
+    }
+
+    @Test func presenterFinishClearsTheStory() {
+        let presenter = WrappedPresenter()
+        presenter.isOnScreen = true
+        presenter.finish()
+        #expect(presenter.presentation == nil)
+        #expect(!presenter.isOnScreen)
+    }
+
     @Test func hiddenStopsTheBannerAndTheAutomaticShowing() {
         let c = Self.calendar
         #expect(!WrappedSeason.showsBanner(now: Self.now, calendar: c, onboarded: true, loggedDays: 30, hidden: true))

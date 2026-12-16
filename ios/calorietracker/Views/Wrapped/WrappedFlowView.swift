@@ -21,6 +21,22 @@ struct WrappedPresentation: Identifiable {
     var startFollowUp: WrappedSeason.FollowUp? = nil
 }
 
+/// The one place Wrapped is shown from, at the app's root, so nothing in a tab (a banner
+/// that disappears, a rebuilt view) can take the story off screen before Close.
+@MainActor
+@Observable
+final class WrappedPresenter {
+    static let shared = WrappedPresenter()
+    var presentation: WrappedPresentation?
+    /// True from the moment the story appears until it finishes.
+    var isOnScreen = false
+
+    func finish() {
+        presentation = nil
+        isOnScreen = false
+    }
+}
+
 /// Reads the app's stores into Wrapped's pure input.
 enum WrappedSource {
     static func input(
@@ -64,6 +80,8 @@ struct WrappedFlowView: View {
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var index = 0
+    /// start() runs once: a second onAppear (after the app comes back, say) must not rewind.
+    @State private var started = false
     @State private var forward = true
     @State private var followUp: WrappedSeason.FollowUp?
     @State private var shareImage: WrappedShareImage?
@@ -87,6 +105,8 @@ struct WrappedFlowView: View {
         }
         .environment(\.colorScheme, .dark)
         .statusBarHidden()
+        // Only Close on the last card (or a follow-up's own button) ends it.
+        .interactiveDismissDisabled()
         .onAppear(perform: start)
         .sheet(item: $shareImage) { item in
             WrappedActivityView(items: [item.image])
@@ -95,6 +115,9 @@ struct WrappedFlowView: View {
     }
 
     private func start() {
+        WrappedPresenter.shared.isOnScreen = true
+        guard !started else { return }
+        started = true
         if presentation.mode == .followUpsOnly || presentation.startFollowUp != nil {
             followUp = presentation.startFollowUp ?? nextFollowUp(after: nil)
             if followUp == nil { onFinish() }
@@ -441,6 +464,8 @@ struct WrappedActivityView: UIViewControllerRepresentable {
 struct WrappedBanner: View {
     var action: () -> Void
     var hide: () -> Void
+    /// While the year is being worked out after a tap.
+    var isLoading = false
     @State private var confirmingHide = false
 
     var body: some View {
@@ -460,10 +485,20 @@ struct WrappedBanner: View {
                 }
                 .multilineTextAlignment(.leading)
                 Spacer(minLength: 0)
-                Image(systemName: "play.circle.fill")
-                    .font(.system(size: 34))
-                    .accessibilityHidden(true)
-                    .padding(.trailing, 14)
+                ZStack {
+                    if isLoading {
+                        ProgressView()
+                            .tint(.white)
+                            .controlSize(.regular)
+                            .frame(width: 34, height: 34)
+                            .background(.white.opacity(0.2), in: Circle())
+                    } else {
+                        Image(systemName: "play.circle.fill")
+                            .font(.system(size: 34))
+                    }
+                }
+                .accessibilityHidden(true)
+                .padding(.trailing, 18)
             }
             .foregroundStyle(.white)
             .padding(.horizontal, 16)
@@ -474,8 +509,11 @@ struct WrappedBanner: View {
             }
             .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(.white.opacity(0.18), lineWidth: 1))
             .shadow(color: Color(hex: 0xAF52DE).opacity(0.3), radius: 14, y: 6)
+            // The whole card answers the tap, empty space included.
+            .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
         }
         .buttonStyle(.plain)
+        .disabled(isLoading)
         .accessibilityIdentifier("wrappedBanner")
         .overlay(alignment: .topTrailing) {
             Button {
@@ -486,7 +524,8 @@ struct WrappedBanner: View {
                     .foregroundStyle(.white.opacity(0.9))
                     .frame(width: 24, height: 24)
                     .background(.black.opacity(0.25), in: Circle())
-                    .frame(width: 44, height: 44)
+                    // Kept to the corner so it never covers the play button.
+                    .frame(width: 34, height: 34)
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)

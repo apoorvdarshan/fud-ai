@@ -67,6 +67,42 @@ enum WrappedSeason {
 }
 
 /// What Wrapped reads from the app's stores, already reduced to the fields it needs.
+/// When Wrapped may open by itself and what may take it off screen. Pure, for tests.
+enum WrappedLaunchRules {
+    enum Blocker: Equatable {
+        case none
+        /// Not now and not later this launch (tests, onboarding, a shortcut or shared item first).
+        case notThisLaunch
+        /// The Mascot Cafe invite is up; asked again when it closes.
+        case mascotIntro
+        /// The voice assistant has the screen; asked again when it closes.
+        case voiceAssistant
+    }
+
+    static func blocker(
+        runningTests: Bool, onboarded: Bool, shortcutHasPriority: Bool, mascotIntroShowing: Bool, assistantShowing: Bool
+    ) -> Blocker {
+        if runningTests || !onboarded || shortcutHasPriority { return .notThisLaunch }
+        if mascotIntroShowing { return .mascotIntro }
+        if assistantShowing { return .voiceAssistant }
+        return .none
+    }
+
+    /// The launch showing for the diary as loaded: the whole story until Close, then only
+    /// the follow-ups a killed app left unfinished.
+    static func automaticMode(
+        inSeason: Bool, eligible: Bool, hidden: Bool, completed: Bool, hasPendingFollowUps: Bool
+    ) -> WrappedPresentation.Mode? {
+        guard inSeason, eligible, !hidden else { return nil }
+        if !completed { return .automatic }
+        return hasPendingFollowUps ? .followUpsOnly : nil
+    }
+
+    /// A shortcut or shared item may cancel a showing that has not reached the screen yet,
+    /// never a story someone is in the middle of: that stays until Close.
+    static func yieldsToShortcut(onScreen: Bool) -> Bool { !onScreen }
+}
+
 struct WrappedInput {
     struct Food {
         var name: String

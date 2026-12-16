@@ -100,6 +100,7 @@ struct calorietrackerApp: App {
     /// shortcuts one until it is done, then the Bluetooth scale one. None while the voice
     /// assistant has the screen.
     private func presentUpdateIntroIfNeeded() {
+        if openWrappedFromNotificationIfRequested() { return }
         guard !SimulatorTestEnvironment.isRunningTests, hasCompletedOnboarding,
               !shortcutLaunchHasPriority, !showMascotCafe,
               VoiceAssistantController.shared.presentation == .hidden else { return }
@@ -133,6 +134,51 @@ struct calorietrackerApp: App {
         } else {
             mode = .automatic
         }
+        return wrappedPresentation(mode: mode, now: now, calendar: calendar)
+    }
+
+    /// A tap on "Your 2026 Wrapped is ready" opens the full first showing, or the replay
+    /// without pop-ups once Wrapped was completed.
+    @discardableResult
+    private func openWrappedFromNotificationIfRequested() -> Bool {
+        guard WrappedNotification.openRequested,
+              !SimulatorTestEnvironment.isRunningTests || WrappedNotification.isTestRequested,
+              hasCompletedOnboarding, wrappedPresentation == nil else { return false }
+        WrappedNotification.openRequested = false
+        let mode: WrappedPresentation.Mode = UserDefaults.standard.bool(forKey: WrappedSeason.completedKey)
+            ? .reopened : .automatic
+        var presentation = wrappedPresentation(mode: mode)
+        #if DEBUG && targetEnvironment(simulator)
+        if presentation == nil, var demo = WrappedDemo.presentation() {
+            demo.mode = mode
+            presentation = demo
+        }
+        #endif
+        guard let presentation else { return false }
+        wrappedPresentation = presentation
+        return true
+    }
+
+    /// Schedules, moves or cancels the "Wrapped is ready" notification; runs at launch and
+    /// when the app goes to the background.
+    private func refreshWrappedNotification() {
+        #if DEBUG && targetEnvironment(simulator)
+        if WrappedNotification.isTestRequested {
+            Task { await WrappedNotification.fireTest() }
+            return
+        }
+        #endif
+        guard !SimulatorTestEnvironment.isRunningTests else { return }
+        let now = Date.now
+        let loggedDays = WrappedStats.loggedDays(foods: foodStore.entries.map(\.timestamp), now: now, calendar: .current)
+        let eligible = WrappedSeason.isEligible(onboarded: hasCompletedOnboarding, loggedDays: loggedDays)
+        let completed = UserDefaults.standard.bool(forKey: WrappedSeason.completedKey)
+        Task { await WrappedNotification.refresh(eligible: eligible, completed: completed, now: now) }
+    }
+
+    private func wrappedPresentation(
+        mode: WrappedPresentation.Mode, now: Date = .now, calendar: Calendar = .current
+    ) -> WrappedPresentation? {
         let input = WrappedSource.input(
             foods: foodStore.entries,
             water: waterStore.entries,
@@ -233,6 +279,9 @@ struct calorietrackerApp: App {
                 showBluetoothScaleIntro = false
                 showPlusIntro = false
                 wrappedPresentation = nil
+            }
+            .onReceive(NotificationCenter.default.publisher(for: .openWrappedFromNotification)) { _ in
+                openWrappedFromNotificationIfRequested()
             }
             .fullScreenCover(item: $wrappedPresentation) { presentation in
                 WrappedFlowView(presentation: presentation) {
@@ -344,6 +393,7 @@ struct calorietrackerApp: App {
             // Run for the phase the app starts in too, so a launch that is already in
             // front is listening without waiting for the next change of phase.
             listenToScale(inFront: phase != .background, onboarded: hasCompletedOnboarding)
+            if previousPhase == phase || phase == .background { refreshWrappedNotification() }
             // Only the initial callback has matching phases. Later activations run below.
             if previousPhase == phase, phase == .active {
                 if hasCompletedOnboarding {

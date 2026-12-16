@@ -48,7 +48,8 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         willPresent notification: UNNotification
     ) async -> UNNotificationPresentationOptions {
         if notification.request.identifier == NotificationManager.appUpdateNotificationID
-            || notification.request.identifier == NotificationManager.productHuntLaunchNotificationID {
+            || notification.request.identifier == NotificationManager.productHuntLaunchNotificationID
+            || notification.request.identifier == WrappedNotification.identifier {
             return [.banner, .sound, .list]
         }
         if notification.request.identifier == WorkoutRestTimerController.notificationID {
@@ -60,11 +61,16 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         return []
     }
 
-    /// Open the App Store listing (update) or the linked page (Product Hunt launch) on tap.
+    /// Open the App Store listing (update) or the linked page (Product Hunt launch) on tap,
+    /// and Wrapped for "Your 2026 Wrapped is ready".
     func userNotificationCenter(
         _ center: UNUserNotificationCenter,
         didReceive response: UNNotificationResponse
     ) async {
+        if response.notification.request.identifier == WrappedNotification.identifier {
+            await MainActor.run { WrappedNotification.handleTap() }
+            return
+        }
         let userInfo = response.notification.request.content.userInfo
         let urlString = (userInfo["updateURL"] ?? userInfo["openURL"]) as? String
         if let urlString, let url = URL(string: urlString) {

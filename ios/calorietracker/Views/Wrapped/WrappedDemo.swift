@@ -9,7 +9,7 @@ enum WrappedDemo {
     static var isRequested: Bool { CommandLine.arguments.contains("--wrapped-demo") }
 
     static func presentation(now: Date = .now, calendar: Calendar = .current) -> WrappedPresentation? {
-        guard isRequested, let report = WrappedStats.report(from: input(calendar: calendar), now: now, calendar: calendar) else { return nil }
+        guard isRequested || WrappedNotification.isTestRequested, let report = WrappedStats.report(from: input(calendar: calendar), now: now, calendar: calendar) else { return nil }
         let defaults = UserDefaults.standard
         return WrappedPresentation(
             report: report,

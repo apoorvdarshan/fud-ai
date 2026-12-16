@@ -317,6 +317,7 @@ struct WrappedFlowView: View {
 
     private func close() {
         UserDefaults.standard.set(true, forKey: WrappedSeason.completedKey)
+        WrappedNotification.cancel()
         guard presentation.mode == .automatic, let first = nextFollowUp(after: nil) else {
             onFinish()
             return

@@ -202,13 +202,22 @@ fun InAppCameraCaptureDialog(
                 // Prefers a back camera that can autofocus. Devices with only a front camera
                 // (some tablets and Chromebooks) still report a camera, so they use it.
                 val selector = cameraProvider.captureCameraSelector(allowFront = true) ?: error("No camera available")
-                val camera = if (analysis != null) {
-                    cameraProvider.bindToLifecycle(lifecycleOwner, selector, preview, capture, analysis)
-                } else {
-                    cameraProvider.bindToLifecycle(lifecycleOwner, selector, preview, capture)
+                val camera = when {
+                    analysis == null -> cameraProvider.bindToLifecycle(lifecycleOwner, selector, preview, capture)
+                    // Barcode mode takes no photo: two use cases work on every phone.
+                    explicit -> cameraProvider.bindToLifecycle(lifecycleOwner, selector, preview, analysis)
+                    // Some phones can't run three use cases at once; photos then work without
+                    // auto-detect rather than the camera failing to open.
+                    else -> runCatching {
+                        cameraProvider.bindToLifecycle(lifecycleOwner, selector, preview, capture, analysis)
+                    }.getOrElse {
+                        cameraProvider.unbindAll()
+                        cameraProvider.bindToLifecycle(lifecycleOwner, selector, preview, capture)
+                    }
                 }
+                val captureBound = cameraProvider.isBound(capture)
                 capture.flashMode = flashMode
-                imageCapture = capture
+                imageCapture = capture.takeIf { captureBound }
                 hasFlashUnit = camera.cameraInfo.hasFlashUnit()
                 focus.attach(camera, preview, previewView)
             }.onFailure {

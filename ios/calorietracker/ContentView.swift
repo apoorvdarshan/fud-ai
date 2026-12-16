@@ -4266,6 +4266,8 @@ struct ProgressTabView: View {
     @Environment(StrengthWorkoutStore.self) private var strengthWorkoutStore
     @Environment(ImportedHealthWorkoutStore.self) private var importedHealthWorkoutStore
     @Environment(HealthKitManager.self) private var healthKitManager
+    @Environment(WaterStore.self) private var waterStore
+    @State private var wrappedPresentation: WrappedPresentation?
     @AppStorage("weightUnit") private var weightUnitRaw = "lbs"
     @AppStorage("healthKitEnabled") private var healthKitEnabled = false
     @State private var timeRange: TimeRange = .week
@@ -4366,6 +4368,37 @@ struct ProgressTabView: View {
             || userProfile.goalBodyFatPercentage != nil
     }
 
+    /// "Your 2026 Wrapped" sits at the top of Progress during the season.
+    private var showsWrappedBanner: Bool {
+        #if DEBUG && targetEnvironment(simulator)
+        if WrappedDemo.isRequested { return true }
+        #endif
+        let now = Date.now
+        guard WrappedSeason.isInSeason(now, calendar: .current) else { return false }
+        let days = WrappedStats.loggedDays(foods: foodStore.entries.map(\.timestamp), now: now, calendar: .current)
+        return WrappedSeason.showsBanner(now: now, calendar: .current, onboarded: true, loggedDays: days)
+    }
+
+    private func openWrapped() {
+        #if DEBUG && targetEnvironment(simulator)
+        if var demo = WrappedDemo.presentation() {
+            demo.mode = .reopened
+            wrappedPresentation = demo
+            return
+        }
+        #endif
+        let input = WrappedSource.input(
+            foods: foodStore.entries,
+            water: waterStore.entries,
+            weights: weightStore.entries,
+            strengthSessions: strengthWorkoutStore.completedSessions,
+            importedWorkouts: importedHealthWorkoutStore.workouts,
+            profile: profileStore.profile
+        )
+        guard let report = WrappedStats.report(from: input, now: .now, calendar: .current) else { return }
+        wrappedPresentation = WrappedPresentation(report: report, units: .current(), mode: .reopened)
+    }
+
     var body: some View {
         let _ = profileStore.profile
         return NavigationStack {
@@ -4378,6 +4411,13 @@ struct ProgressTabView: View {
                 if progressOverviewMode == .myProgress {
                     ScrollView {
                         VStack(spacing: 18) {
+                    if showsWrappedBanner {
+                        WrappedBanner(action: openWrapped)
+                            .padding(.horizontal)
+                            .fullScreenCover(item: $wrappedPresentation) { presentation in
+                                WrappedFlowView(presentation: presentation) { wrappedPresentation = nil }
+                            }
+                    }
                     if let healthAgeReport {
                         HealthAgeCard(report: healthAgeReport)
                     }

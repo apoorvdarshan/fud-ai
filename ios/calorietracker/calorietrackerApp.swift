@@ -29,6 +29,7 @@ struct calorietrackerApp: App {
     @AppStorage(PostUpdatePrompts.renewalOfferShownForKey) private var renewalOfferShownFor = 0.0
     @State private var showYearlyOffer = false
     @State private var showYearlyPlans = false
+    @State private var wrappedPresentation: WrappedPresentation?
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var foodStore: FoodStore
     @State private var repeatingFoodStore = RepeatingFoodStore()
@@ -95,12 +96,16 @@ struct calorietrackerApp: App {
         ExerciseCatalogWarmup.startIfNeeded()
     }
 
-    /// At most one introduction per launch: the Home shortcuts one until it is
-    /// done, then the Bluetooth scale one.
+    /// At most one introduction per launch: Wrapped 2026 in its season, then the Home
+    /// shortcuts one until it is done, then the Bluetooth scale one. None while the voice
+    /// assistant has the screen.
     private func presentUpdateIntroIfNeeded() {
         guard !SimulatorTestEnvironment.isRunningTests, hasCompletedOnboarding,
-              !shortcutLaunchHasPriority, !showMascotCafe else { return }
-        if shortcutIntroStep < 2 {
+              !shortcutLaunchHasPriority, !showMascotCafe,
+              VoiceAssistantController.shared.presentation == .hidden else { return }
+        if let wrapped = automaticWrapped() {
+            wrappedPresentation = wrapped
+        } else if shortcutIntroStep < 2 {
             showShortcutIntro = true
         } else if PostUpdatePrompts.shouldIntroduceBluetoothScale(
             seen: bluetoothScaleIntroSeen, shortcutIntroStep: shortcutIntroStep
@@ -109,6 +114,35 @@ struct calorietrackerApp: App {
         } else {
             Task { await presentPlusPromptsIfNeeded() }
         }
+    }
+
+    /// Wrapped opens by itself until Close is tapped on its last card. After that, a launch
+    /// only brings back follow-up pop-ups a killed app left unfinished.
+    private func automaticWrapped(now: Date = .now, calendar: Calendar = .current) -> WrappedPresentation? {
+        guard WrappedSeason.isInSeason(now, calendar: calendar) else { return nil }
+        let loggedDays = WrappedStats.loggedDays(foods: foodStore.entries.map(\.timestamp), now: now, calendar: calendar)
+        guard WrappedSeason.isEligible(onboarded: hasCompletedOnboarding, loggedDays: loggedDays) else { return nil }
+        let mode: WrappedPresentation.Mode
+        if UserDefaults.standard.bool(forKey: WrappedSeason.completedKey) {
+            let pending = WrappedSeason.pendingFollowUps(
+                done: WrappedSource.followUpsDone(),
+                plansOffered: PostUpdatePrompts.isHostedUpsellEligible
+            )
+            guard !pending.isEmpty else { return nil }
+            mode = .followUpsOnly
+        } else {
+            mode = .automatic
+        }
+        let input = WrappedSource.input(
+            foods: foodStore.entries,
+            water: waterStore.entries,
+            weights: weightStore.entries,
+            strengthSessions: strengthWorkoutStore.completedSessions,
+            importedWorkouts: importedHealthWorkoutStore.workouts,
+            profile: UserProfile.load()
+        )
+        guard let report = WrappedStats.report(from: input, now: now, calendar: calendar) else { return nil }
+        return WrappedPresentation(report: report, units: .current(), mode: mode)
     }
 
     /// The Plus introduction once, and after it the note about yearly for someone
@@ -198,7 +232,21 @@ struct calorietrackerApp: App {
                 showShortcutIntro = false
                 showBluetoothScaleIntro = false
                 showPlusIntro = false
+                wrappedPresentation = nil
             }
+            .fullScreenCover(item: $wrappedPresentation) { presentation in
+                WrappedFlowView(presentation: presentation) {
+                    wrappedPresentation = nil
+                }
+            }
+            #if DEBUG && targetEnvironment(simulator)
+            .task {
+                guard WrappedDemo.isRequested else { return }
+                do { try await Task.sleep(for: .seconds(1.5)) } catch { return }
+                wrappedPresentation = WrappedDemo.presentation()
+                if let presentation = wrappedPresentation { WrappedDemo.exportAllIfRequested(presentation) }
+            }
+            #endif
             .sheet(isPresented: $showShortcutIntro) {
                 ShortcutUpdateIntro(step: $shortcutIntroStep) {
                     shortcutIntroStep = 2

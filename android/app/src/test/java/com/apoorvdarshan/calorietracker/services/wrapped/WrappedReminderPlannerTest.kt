@@ -126,4 +126,15 @@ class WrappedReminderPlannerTest {
         // Armed for a day outside the season.
         assertEquals(Plan.Cancel, plan(at(2027, 1, 31, 18, 30), fresh.copy(scheduledAt = at(2027, 2, 1, 19))))
     }
+
+    @Test
+    fun anArmedTimeIsReplacedAfterATimeZoneChange() {
+        // Armed for 19:00 in Berlin, then the person flies to New York (13:00 there).
+        val berlin = ZoneId.of("Europe/Berlin")
+        val ny = ZoneId.of("America/New_York")
+        val armed = LocalDateTime.of(2026, 12, 5, 19, 0).atZone(berlin).toInstant()
+        val now = LocalDateTime.of(2026, 12, 5, 9, 0).atZone(ny).toInstant()
+        val expected = LocalDateTime.of(2026, 12, 5, 19, 0).atZone(ny).toInstant()
+        assertEquals(Plan.ScheduleAt(expected), WrappedReminderPlanner.plan(now, ny, fresh.copy(scheduledAt = armed)))
+    }
 }

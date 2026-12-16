@@ -43,7 +43,12 @@ enum WrappedNotification {
             return .cancel
         }
         let gapEnd = delivered.max().map { $0.addingTimeInterval(minimumGap) }
-        if let pending, pending > now, season.contains(pending), gapEnd.map({ pending >= $0 }) ?? true {
+        // Kept only while it is still 19:00 here: after a time zone change it would come at another hour.
+        let pendingAtDeliveryTime = pending.map {
+            let c = calendar.dateComponents([.hour, .minute, .second], from: $0)
+            return c.hour == hour && c.minute == 0 && c.second == 0
+        } ?? false
+        if let pending, pendingAtDeliveryTime, pending > now, season.contains(pending), gapEnd.map({ pending >= $0 }) ?? true {
             return .schedule(pending)
         }
         var earliest = now.addingTimeInterval(minimumLead)

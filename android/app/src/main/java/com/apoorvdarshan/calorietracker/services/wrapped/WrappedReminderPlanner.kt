@@ -50,7 +50,9 @@ object WrappedReminderPlanner {
         state.scheduledAt?.let { armed ->
             val gapKept = state.delivered == 0 || last == null || !armed.isBefore(last.plus(GAP_AFTER_FIRST))
             val notDelivered = last == null || armed.isAfter(last)
-            if (!armed.isBefore(now.minus(KEEP_GRACE)) && notDelivered && gapKept &&
+            // Still 19:00 here: after a time zone change the old time would come at another hour.
+            val stillDeliveryTime = armed.atZone(zone).toLocalTime() == DELIVERY_TIME
+            if (!armed.isBefore(now.minus(KEEP_GRACE)) && notDelivered && gapKept && stillDeliveryTime &&
                 Wrapped2026.isInSeason(armed.atZone(zone).toLocalDate())
             ) return Plan.ScheduleAt(armed)
         }

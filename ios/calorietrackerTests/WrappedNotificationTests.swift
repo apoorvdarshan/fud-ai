@@ -54,6 +54,16 @@ struct WrappedNotificationTests {
         #expect(Self.plan(now: Self.date(2026, 12, 16, 20), pending: today) == .schedule(Self.date(2026, 12, 17, 19)))
     }
 
+    @Test func replacesAReminderAfterATimeZoneChange() {
+        // Scheduled for 19:00 in Berlin, then the person flies to New York (13:00 there).
+        let berlinEvening = Self.date(2026, 12, 16, 19)
+        var newYork = Calendar(identifier: .gregorian)
+        newYork.timeZone = TimeZone(identifier: "America/New_York")!
+        let now = newYork.date(from: DateComponents(year: 2026, month: 12, day: 16, hour: 9))!
+        let expected = newYork.date(from: DateComponents(year: 2026, month: 12, day: 16, hour: 19))!
+        #expect(Self.plan(now: now, pending: berlinEvening, calendar: newYork) == .schedule(expected))
+    }
+
     @Test func needsTheAppsNotificationsSwitch() {
         #expect(Self.plan(now: Self.date(2026, 12, 16, 10), notificationsOn: false) == .cancel)
         #expect(Self.plan(now: Self.date(2026, 12, 16, 10), notificationsOn: false, pending: Self.date(2026, 12, 16, 19)) == .cancel)

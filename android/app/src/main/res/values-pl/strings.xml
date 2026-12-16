@@ -994,10 +994,6 @@
     <string name="about_rate">Oceń aplikację</string>
     <string name="about_share">Udostępnij aplikację</string>
     <string name="about_open_source">Open Source (MIT)</string>
-    <string name="about_openssf_best_practices">OpenSSF Best Practices</string>
-    <string name="about_openssf_best_practices_desc">Passing · projekt 14553</string>
-    <string name="about_openssf_scorecard">OpenSSF Scorecard</string>
-    <string name="about_openssf_scorecard_desc">Wynik kondycji zabezpieczeń</string>
     <string name="about_udyam">Zarejestrowano w Udyam</string>
     <string name="about_udyam_desc">UDYAM-DL-06-0225072 · Mikroprzedsiębiorstwo</string>
     <string name="about_ace">Certyfikat ACE</string>

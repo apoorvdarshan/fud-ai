@@ -1,9 +1,6 @@
 # Android testing
 
-The **Quality checks** workflow runs two Android jobs on relevant pull requests,
-every push to `main`, daily, and on demand. Changes to Android, shared resources,
-`quality.yml` or its CI helper scripts, exercise data, or bundled legal notices
-trigger both jobs; edits to other workflows do not.
+The **Quality checks** workflow runs both Android jobs on demand.
 Release workflows that reuse Quality checks also wait for both jobs to pass.
 
 | Job | Checks |
@@ -54,7 +51,7 @@ compilation and pending broadcasts) finishes and the CPU is idle, and each run
 waits for that again before testing. Otherwise Google Play services' start-up burst
 starves System UI, and its "isn't responding" dialog takes focus from the app.
 The cache is written right after the snapshot is created, before any app is
-installed, and only by `main` runs (pull requests reuse it). Its key names the
+installed, and only by `main` runs (other runs reuse it). Its key names the
 emulator and system-image versions the run installs, the runner image, the
 emulator settings and the settle script, so an update creates a fresh snapshot
 instead of a run silently cold-booting.

@@ -7,32 +7,12 @@ on:
   push:
     branches: [main]
     paths:
-      - "store/**"
-      - "APPSTORE.md"
-      - "PLAYSTORE.md"
-      - "RELEASE_NOTES.md"
-      - "docs/HOSTED_AI_REVENUECAT.md"
-      - "scripts/ci/check_catalog.py"
-      - ".github/workflows/store-checks.yml"
-      - ".github/workflows/ios-release.yml"
-      - ".github/workflows/android-release.yml"
-      - "ios/calorietracker/Info.plist"
-      - "ios/calorietracker.xcodeproj/project.pbxproj"
-      - "android/app/build.gradle.kts"
+      - "**"
+      - "!**"
   pull_request:
     paths:
-      - "store/**"
-      - "APPSTORE.md"
-      - "PLAYSTORE.md"
-      - "RELEASE_NOTES.md"
-      - "docs/HOSTED_AI_REVENUECAT.md"
-      - "scripts/ci/check_catalog.py"
-      - ".github/workflows/store-checks.yml"
-      - ".github/workflows/ios-release.yml"
-      - ".github/workflows/android-release.yml"
-      - "ios/calorietracker/Info.plist"
-      - "ios/calorietracker.xcodeproj/project.pbxproj"
-      - "android/app/build.gradle.kts"
+      - "**"
+      - "!**"
   workflow_dispatch:
 
 permissions:

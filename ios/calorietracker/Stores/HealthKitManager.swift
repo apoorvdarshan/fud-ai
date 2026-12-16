@@ -119,8 +119,7 @@ class HealthKitManager {
     // MARK: - Types
 
     /// Bump this when adding new HealthKit types so we can re-request authorization
-    /// for users who already authorized the old set. Just an integer schema marker,
-    /// not credentials — named to avoid CodeQL's "auth"-keyword heuristic false positive.
+    /// for users who already authorized the old set.
     /// v5: dietary types joined the read set so the food log can be restored from
     /// our own Health samples after a reinstall or new phone; the bump also re-runs
     /// the weight/body-fat backfills, which now restore own samples too.
@@ -283,8 +282,6 @@ class HealthKitManager {
     }
 
     /// Writes just the integer schema marker for the set of HealthKit types we request.
-    /// Not sensitive data — extracted into its own method to keep it out of the context
-    /// CodeQL's "cleartext storage" heuristic scans.
     private func persistCurrentTypesVersion() {
         UserDefaults.standard.set(typesVersion, forKey: typesVersionKey)
     }

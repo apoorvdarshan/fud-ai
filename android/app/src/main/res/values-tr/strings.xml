@@ -1065,10 +1065,6 @@
     <string name="about_rate">Uygulamayı Değerlendir</string>
     <string name="about_share">Uygulamayı Paylaş</string>
     <string name="about_open_source">Açık Kaynak (MIT)</string>
-    <string name="about_openssf_best_practices">OpenSSF En İyi Uygulamalar</string>
-    <string name="about_openssf_best_practices_desc">Geçti · proje 14553</string>
-    <string name="about_openssf_scorecard">OpenSSF Puan Kartı</string>
-    <string name="about_openssf_scorecard_desc">Güvenlik sağlık puanı</string>
     <string name="about_udyam">Udyam Kayıtlı</string>
     <string name="about_udyam_desc">UDYAM-DL-06-0225072 · Mikro işletme</string>
     <string name="about_ace">ACE Sertifikalı</string>

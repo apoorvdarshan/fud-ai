@@ -970,10 +970,6 @@
     <string name="about_rate">评价应用</string>
     <string name="about_share">分享应用</string>
     <string name="about_open_source">开源 (MIT)</string>
-    <string name="about_openssf_best_practices">OpenSSF Best Practices</string>
-    <string name="about_openssf_best_practices_desc">Passing · 项目 14553</string>
-    <string name="about_openssf_scorecard">OpenSSF Scorecard</string>
-    <string name="about_openssf_scorecard_desc">安全健康评分</string>
     <string name="about_udyam">已在 Udyam 注册</string>
     <string name="about_udyam_desc">UDYAM-DL-06-0225072 · 微型企业</string>
     <string name="about_ace">ACE 认证</string>

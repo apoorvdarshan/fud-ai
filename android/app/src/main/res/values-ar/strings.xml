@@ -1008,10 +1008,6 @@
     <string name="about_rate">قيّم التطبيق</string>
     <string name="about_share">شارك التطبيق</string>
     <string name="about_open_source">مفتوح المصدر (MIT)</string>
-    <string name="about_openssf_best_practices">OpenSSF Best Practices</string>
-    <string name="about_openssf_best_practices_desc">Passing · المشروع 14553</string>
-    <string name="about_openssf_scorecard">OpenSSF Scorecard</string>
-    <string name="about_openssf_scorecard_desc">درجة سلامة الأمان</string>
     <string name="about_udyam">مسجّل في Udyam</string>
     <string name="about_udyam_desc">UDYAM-DL-06-0225072 · مؤسسة متناهية الصغر</string>
     <string name="about_ace">معتمد من ACE</string>

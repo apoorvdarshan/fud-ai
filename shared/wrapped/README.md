@@ -9,12 +9,15 @@ same rules below.
 ## When it shows
 
 - Season: 2026-12-01 through 2027-01-31, local time. Year counted: 2026-01-01 00:00 to the moment it is
-  opened (or 2026-12-31 23:59:59, whichever is earlier), local time.
+  opened (or 2026-12-31 23:59:59, whichever is earlier), local time. All of Wrapped's dates (season, year,
+  months, logged days, streaks, the notification time) are Gregorian in the person's time zone, whatever
+  calendar the phone shows (Buddhist, Islamic, Japanese, Persian and so on).
 - Only for someone who has finished onboarding and has at least 7 distinct days with food logged in 2026.
 - Opens by itself on app launch, once: it comes before every other launch introduction (one pop-up chain per
   launch), and not while the voice assistant or a shortcut launch has the screen. Marked done
-  (`wrapped.2026.completed` / the Android equivalent) only when Close is tapped on the last card, so a killed
-  app shows it again next launch.
+  (`wrapped.2026.completed` / the Android equivalent) only when Close is tapped on the last card of this
+  automatic showing, so a killed app shows it again next launch. Closing a replay from the banner never
+  marks it done.
 - It can be opened again any time in the season from a banner at the top of Progress › Progress
   ("Your 2026 Wrapped", mascot, gradient), which disappears after the season.
 
@@ -22,8 +25,10 @@ same rules below.
 
 - Full screen, cannot be dismissed: no swipe-down, no close button, Android back goes to the previous card
   (and does nothing on the first). The only way out is **Close** on the last (summary) card.
-- Previous and Next: tap the right third / left third of the card, swipe left/right, and visible
-  Previous / Next buttons at the bottom. Previous works on every card after the first.
+- Previous and Next: a tap on the leading third of the card (the left third, or the right third in
+  right-to-left languages) goes to the previous card and a tap anywhere else to the next, so "Tap to begin"
+  in the middle of the intro works; swipe left/right; and visible Previous / Next buttons at the bottom.
+  Previous works on every card after the first.
 - Segmented progress bars across the top (one per card, filled up to the current one), like stories. No
   auto-advance timer (people read at their own pace).
 - Every card has **Save** (saves that card as a 1080x1920 image to Photos / the gallery: iOS add-only photo
@@ -45,7 +50,9 @@ doesn't use, is left out: no zeros, no "you didn't log". The order is fixed.
    entries), "P% of the days so far this year" (days / days elapsed in 2026, rounded), and the longest streak
    of consecutive logged days with its date range (that line only when the streak is ≥ 2).
 3. **What you ate**: total energy in the user's unit (kcal or kJ) with "About N pizzas' worth" (1 pizza =
-   2,000 kcal, whole pizzas, at least 1), total protein in g and the average per logged day.
+   2,000 kcal, whole pizzas, at least 1), total protein in g and the average per logged day. Energy and the
+   pizzas only when energy was logged, protein only when protein was logged; the card is left out when
+   neither was (the poster follows the same rules).
 4. **Top foods**: the 5 most logged foods. Key: name trimmed and lowercased; shown with the most recent
    spelling; ties broken by most recent log. Each with "×N". Card only with at least 3 distinct foods.
 5. **Your rhythm**: favourite meal (meal type with most entries), usual start of the day (mode of each day's
@@ -55,8 +62,13 @@ doesn't use, is left out: no zeros, no "you didn't log". The order is fixed.
    - Water: only when water tracking is on now AND water was logged in 2026: total (the app's water unit) and
      days the daily goal was reached.
    - Weight: only with at least 2 weigh-ins in 2026: change towards the goal ("You moved X towards your
-     goal") when it went that way, otherwise just "N weigh-ins logged" (never a number going the wrong way).
-   - Workouts: only with at least 1 in-app session or imported workout in 2026: sessions and total minutes.
+     goal", X = the difference between the first and last weigh-in) when it went that way, otherwise just
+     "N weigh-ins logged" (never a number going the wrong way). Towards the goal means: with a goal weight
+     at least 0.05 kg from the first weigh-in, the last weigh-in is at least 0.05 kg closer to it than the
+     first (so overshooting and ending farther away doesn't count); otherwise a lose goal needs a drop of at
+     least 0.05 kg, a gain goal a rise of at least 0.05 kg, and a maintain goal never counts.
+   - Workouts: only with at least 1 in-app session or imported workout in 2026 (counted by its diary day):
+     sessions and total minutes.
    The whole card is skipped when none of the three applies.
 7. **Your food personality**: the first rule that matches (a rule needing a feature the person doesn't use is
    skipped):
@@ -88,7 +100,9 @@ the banner), each in the same visual style as Wrapped but simpler, each with its
    "Continue".
 2. **Support Fud AI**: the existing tip jar (donation IAPs) with its real localized prices.
 3. **Plus and Pro**: the paid plans' benefits and a button to the existing paywall. Skipped when the person
-   already has Plus/Pro or the plans are not purchasable (existing checks).
+   already has Plus/Pro or the plans are not purchasable (existing checks). When that can't be checked
+   (offline, or the store doesn't answer within a few seconds), it isn't shown now and isn't marked done,
+   so a later launch offers it.
 4. **Rate Fud AI**: "Enjoying Fud AI?" with Rate (iOS: system review prompt, falling back to the App Store
    review page; Android: the Play listing / in-app review if the app already has it) and Not now. No
    "do you like the app" gate and no reward.
@@ -97,23 +111,28 @@ Each of these is marked done for 2026 when the person moves past it, so it is no
 
 ## Notification: "Your Wrapped is ready"
 
-A local notification (no server), only if the person already allows notifications from Fud AI (it never
-asks for permission). Title "Your 2026 Wrapped is ready 🎉", body "See your year on Fud AI: your top foods,
+A local notification (no server), only if the person already allows notifications from Fud AI: the
+system permission and the app's own Notifications switch (it never asks for permission). Title "Your 2026 Wrapped is ready 🎉", body "See your year on Fud AI: your top foods,
 streaks and food personality." (19 languages). Tapping it opens the app straight into Wrapped (the full
 first showing, with the follow-up pop-ups after Close, unless Wrapped was already completed, in which case
 it opens the replay without pop-ups).
 
-- Who: in season, eligible (onboarded, 7+ logged days in 2026), Wrapped not completed.
+- Who: in season, eligible (onboarded, 7+ logged days in 2026), Wrapped not completed and not hidden.
 - When: the next 19:00 local time that is at least 1 hour away and inside the season. At most one pending
   at a time (fixed identifier, rescheduling replaces it) and at most 2 delivered in total per person
-  (count stored), the second no earlier than 3 days after the first.
+  (count stored; one that already fired is counted even when it is cancelled later), the second no earlier
+  than 3 days after the first.
+- A reminder already scheduled is kept while it is still allowed, so the app running in the hour before
+  19:00 doesn't push it to tomorrow: the 1-hour lead applies only when choosing a new time. (Android also
+  keeps one up to an hour past its time, as its inexact alarm can fire a little late.)
 - Scheduled whenever the app runs (launch, and going to the background), and cancelled the moment Wrapped
-  is completed or the season ends.
+  is completed or hidden, the app's Notifications switch is turned off, or the season ends.
 - Android also checks from the existing periodic background worker (WorkManager), so people who haven't
   opened the app since the update still get it. Own channel "Announcements" (19 languages), default
   importance; respects POST_NOTIFICATIONS (API 33+) and a disabled channel.
 - iOS has no background task in the app, so it is scheduled only when the app runs (e.g. opened from a
   widget, Shortcut or the voice assistant, where Wrapped does not open by itself, or closed mid-way).
+
 ## Hiding Wrapped
 
 People can hide Wrapped for good:
@@ -126,6 +145,7 @@ People can hide Wrapped for good:
   the banner (not the automatic showing if Wrapped was already completed).
 - Hidden is stored once (`wrapped.2026.hidden` / the Android equivalent). All texts in 19 languages.
 - The story itself stays non-dismissable while it is open, as before.
+
 ## Data and privacy
 
 Read from the app's own stores (food diary, water, weight, workouts, profile goals and units). Nothing is

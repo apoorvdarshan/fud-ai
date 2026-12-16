@@ -82,8 +82,10 @@ struct WrappedFlowView: View {
     @State private var index = 0
     /// start() runs once: a second onAppear (after the app comes back, say) must not rewind.
     @State private var started = false
-    /// Loads the plans once; the Plus and Pro decision waits for it.
-    @State private var offeringsTask: Task<Void, Never>?
+    /// Set once the plans have loaded (or failed to); the Plus and Pro decision waits for it.
+    @State private var offeringsSettled = false
+    /// Close was tapped: a second tap while the plans load does nothing.
+    @State private var closing = false
     /// True while a follow-ups-only showing waits for the plans before its first pop-up.
     @State private var preparingFollowUps = false
     @Environment(\.layoutDirection) private var layoutDirection
@@ -127,9 +129,11 @@ struct WrappedFlowView: View {
         guard !started else { return }
         started = true
         // The Plus and Pro pop-up needs to know whether the plans can be bought. If loading
-        // fails it is left out this time without being marked done.
-        let offerings = Task { await RevenueCatManager.shared.loadOfferings() }
-        offeringsTask = offerings
+        // fails (or is slow) it is left out this time without being marked done.
+        Task {
+            await RevenueCatManager.shared.loadOfferings()
+            offeringsSettled = true
+        }
         if presentation.mode == .followUpsOnly || presentation.startFollowUp != nil {
             if let start = presentation.startFollowUp {
                 followUp = start
@@ -137,7 +141,7 @@ struct WrappedFlowView: View {
             }
             preparingFollowUps = true
             Task {
-                await offerings.value
+                await waitForOfferings()
                 preparingFollowUps = false
                 followUp = nextFollowUp(after: nil)
                 if followUp == nil { onFinish() }
@@ -359,6 +363,8 @@ struct WrappedFlowView: View {
     // MARK: Close and follow-ups
 
     private func close() {
+        guard !closing else { return }
+        closing = true
         // Only the first, automatic showing completes Wrapped; a replay from the banner
         // must not use it up.
         guard WrappedLaunchRules.closeCompletes(presentation.mode) else {
@@ -368,12 +374,22 @@ struct WrappedFlowView: View {
         UserDefaults.standard.set(true, forKey: WrappedSeason.completedKey)
         WrappedNotification.cancel()
         Task {
-            await offeringsTask?.value
+            await waitForOfferings()
             guard let first = nextFollowUp(after: nil) else {
                 onFinish()
                 return
             }
             withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.4)) { followUp = first }
+        }
+    }
+
+    /// Waits for the plans for a few seconds at most. A slow store leaves the Plus and Pro
+    /// pop-up out this time (it is not marked done) rather than holding a spinner nobody can
+    /// close, or a Close that seems to do nothing.
+    private func waitForOfferings(atMost limit: Duration = .seconds(4)) async {
+        let deadline = ContinuousClock.now + limit
+        while !offeringsSettled, ContinuousClock.now < deadline {
+            try? await Task.sleep(for: .milliseconds(100))
         }
     }
 

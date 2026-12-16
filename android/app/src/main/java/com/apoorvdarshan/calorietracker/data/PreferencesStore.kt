@@ -934,6 +934,14 @@ class PreferencesStore(
     val saveMealPhotosToGallery: Flow<Boolean> = ds.data.map { it[Keys.SAVE_MEAL_PHOTOS_TO_GALLERY] ?: false }
     suspend fun setSaveMealPhotosToGallery(v: Boolean) { ds.edit { it[Keys.SAVE_MEAL_PHOTOS_TO_GALLERY] = v } }
 
+    /** Off by default: the food camera in Photo mode also opens the barcode lookup on a product barcode. */
+    val autoDetectBarcodes: Flow<Boolean> = ds.data.map(::readAutoDetectBarcodes)
+    suspend fun setAutoDetectBarcodes(v: Boolean) { ds.edit { it[Keys.AUTO_DETECT_BARCODES] = v } }
+
+    /** The one-time tip about Barcode in the food camera has been dismissed. */
+    val fudCameraBarcodeTipSeen: Flow<Boolean> = ds.data.map(::readFudCameraBarcodeTipSeen)
+    suspend fun setFudCameraBarcodeTipSeen() { ds.edit { it[Keys.FUD_CAMERA_BARCODE_TIP_SEEN] = true } }
+
     /** "system" | "light" | "dark". Mirrors iOS @AppStorage("appearanceMode"). */
     val appearanceMode: Flow<String> = ds.data.map { it[Keys.APPEARANCE_MODE] ?: "system" }
     val hapticsEnabled: Flow<Boolean> = ds.data.map { it[Keys.HAPTICS_ENABLED] ?: true }
@@ -2144,6 +2152,8 @@ class PreferencesStore(
         val PRODUCT_INFO_SHOWN = booleanPreferencesKey("productInfoShown")
         val PRODUCT_INFO_HIDDEN_FIELDS = stringPreferencesKey("productInfoHiddenFields")
         val SAVE_MEAL_PHOTOS_TO_GALLERY = booleanPreferencesKey("saveMealPhotosToGallery")
+        val AUTO_DETECT_BARCODES = booleanPreferencesKey("autoDetectBarcodes")
+        val FUD_CAMERA_BARCODE_TIP_SEEN = booleanPreferencesKey("fudCameraBarcodeTipSeen")
         val APPEARANCE_MODE = stringPreferencesKey("appearanceMode")
         val HAPTICS_ENABLED = booleanPreferencesKey("hapticsEnabled")
         val APP_THEME_COLOR = stringPreferencesKey("appThemeColor")
@@ -2223,6 +2233,9 @@ class PreferencesStore(
         }
 
         /** Settings → Voice Assistant from saved preferences, with each default for a missing key. */
+        internal fun readAutoDetectBarcodes(prefs: Preferences): Boolean = prefs[Keys.AUTO_DETECT_BARCODES] ?: false
+        internal fun readFudCameraBarcodeTipSeen(prefs: Preferences): Boolean = prefs[Keys.FUD_CAMERA_BARCODE_TIP_SEEN] ?: false
+
         internal fun readVoiceAssistantPreferences(prefs: Preferences) = VoiceAssistantPreferences(
             choice = VoiceProviderChoice.fromStorage(prefs[Keys.VOICE_PROVIDER]),
             models = LiveProvider.entries.associateWith { provider ->

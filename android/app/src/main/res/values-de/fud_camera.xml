@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The food camera's Photo / Barcode modes and the Auto-detect barcodes setting. -->
+<resources>
+    <string name="fud_camera_mode_photo">Foto</string>
+    <string name="fud_camera_mode_barcode">Barcode</string>
+    <string name="settings_auto_detect_barcodes">Barcodes automatisch erkennen</string>
+    <string name="fud_camera_barcode_hint">Richte die Kamera auf einen Barcode</string>
+    <string name="fud_camera_tip_title">Neu in der Kamera</string>
+    <string name="fud_camera_tip_switch">Wechsle zu Barcode, um ein Produkt zu scannen.</string>
+    <string name="fud_camera_tip_auto_detect">Aktiviere in den Einstellungen „Barcodes automatisch erkennen“, um ohne Wechseln zu scannen.</string>
+    <string name="fud_camera_tip_dismiss">Verstanden</string>
+</resources>

@@ -199,7 +199,6 @@ import com.apoorvdarshan.calorietracker.models.WaterEntry
 import com.apoorvdarshan.calorietracker.models.WaterUnit
 import com.apoorvdarshan.calorietracker.services.ai.AnalysisProgressState
 import com.apoorvdarshan.calorietracker.services.ai.FoodAnalysis
-import com.apoorvdarshan.calorietracker.ui.components.InAppCameraCaptureDialog
 import com.apoorvdarshan.calorietracker.ui.components.LocalEnergyUnit
 import com.apoorvdarshan.calorietracker.ui.components.energyText
 import com.apoorvdarshan.calorietracker.models.EnergyUnit
@@ -1161,7 +1160,14 @@ DisposableEffect(lifecycleOwner, vm) {
     }
 
     if (showCameraCapture) {
-        InAppCameraCaptureDialog(
+        FoodCameraDialog(
+            prefs = container.prefs,
+            // Not for a label photo of a barcode that was not found, nor more photos of a meal.
+            barcodeAvailable = vm.pendingLabelBarcode == null && pendingCaptureImageBytes.isEmpty(),
+            onBarcode = { barcode ->
+                showCameraCapture = false
+                vm.lookupBarcode(barcode)
+            },
             onCapture = { bytes ->
                 showCameraCapture = false
                 if (captureDraft.images.value.isEmpty()) {

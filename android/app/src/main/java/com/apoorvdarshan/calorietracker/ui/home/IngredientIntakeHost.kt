@@ -54,7 +54,6 @@ import com.apoorvdarshan.calorietracker.services.ai.FoodAnalysis
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialog
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassPrimaryButton
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassTextField
-import com.apoorvdarshan.calorietracker.ui.components.InAppCameraCaptureDialog
 import com.apoorvdarshan.calorietracker.ui.components.WaitingFactCard
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import java.util.UUID
@@ -280,7 +279,13 @@ internal fun IngredientIntakeSection(
     }
 
     if (showCamera) {
-        InAppCameraCaptureDialog(
+        FoodCameraDialog(
+            prefs = container.prefs,
+            barcodeAvailable = true,
+            onBarcode = { code ->
+                showCamera = false
+                runAnalysis { lookupBarcode(code) }
+            },
             onCapture = { bytes ->
                 showCamera = false
                 runAnalysis(imageBytes = bytes) { analyzeImage(bytes) }

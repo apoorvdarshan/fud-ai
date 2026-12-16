@@ -115,6 +115,10 @@ data class WidgetSnapshot(
 
     companion object {
         private const val DEFAULT_WATER_LABEL = "Water"
+
+        /** The same widget content: everything but the time it was written. */
+        fun sameExceptWriteTime(stored: WidgetSnapshot?, next: WidgetSnapshot): Boolean =
+            stored != null && stored.copy(date = next.date) == next
         fun placeholder(): WidgetSnapshot {
             val now = Instant.now()
             return WidgetSnapshot(

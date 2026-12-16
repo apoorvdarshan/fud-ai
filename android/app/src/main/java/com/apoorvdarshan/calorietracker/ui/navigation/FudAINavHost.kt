@@ -162,7 +162,10 @@ internal fun FudAINavHost(
     }
 
     LaunchedEffect(quickActionRequest?.id, currentRoute) {
+        // No route yet on a cold start from a shortcut: the graph is not set, and navigating
+        // throws. This runs again once the first route is known.
         if (quickActionRequest != null &&
+            currentRoute != null &&
             currentRoute != FudAIRoutes.HOME &&
             currentRoute != FudAIRoutes.ONBOARDING
         ) {

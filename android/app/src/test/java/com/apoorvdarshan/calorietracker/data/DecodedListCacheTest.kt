@@ -1,8 +1,13 @@
 package com.apoorvdarshan.calorietracker.data
 
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Test
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicInteger
 
 class DecodedListCacheTest {
     @Test
@@ -31,5 +36,28 @@ class DecodedListCacheTest {
         val empty = emptyList<Int>()
         cache.put("weights", null, empty)
         assertSame(empty, cache.get<Int>("weights", null))
+    }
+
+    @Test
+    fun readersThatMissTogetherDecodeOnceAndShareTheList() {
+        val cache = DecodedListCache()
+        val decodes = AtomicInteger(0)
+        val start = CountDownLatch(1)
+        val pool = Executors.newFixedThreadPool(8)
+        val results = (1..8).map {
+            pool.submit<List<Int>> {
+                start.await()
+                cache.getOrDecode("food_entries", "[1,2,3]") {
+                    decodes.incrementAndGet()
+                    Thread.sleep(50)
+                    listOf(1, 2, 3)
+                }
+            }
+        }
+        start.countDown()
+        val lists = results.map { it.get(5, TimeUnit.SECONDS) }
+        pool.shutdown()
+        assertEquals(1, decodes.get())
+        lists.forEach { assertSame(lists.first(), it) }
     }
 }

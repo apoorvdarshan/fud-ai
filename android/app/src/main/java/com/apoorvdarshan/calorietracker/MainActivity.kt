@@ -6,6 +6,7 @@ import android.os.SystemClock
 import android.util.Log
 import android.widget.Toast
 import androidx.activity.compose.setContent
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.activity.enableEdgeToEdge
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
@@ -57,23 +58,32 @@ open class MainActivity : AppCompatActivity() {
     private var pendingQuickAction by mutableStateOf<QuickActionRequest?>(null)
     // Tile, launcher shortcut or widget: open straight into a voice conversation.
     private var pendingVoiceLaunch by mutableStateOf<Long?>(null)
+    /** This launch of the app; see [AppLaunchState]. */
+    private val launchState: AppLaunchState by viewModels()
+    /** Set when the app leaves the screen, so the next onResume starts a new launch. */
+    private var returningFromBackground = false
 
     /** Decode a `fudai://add-meal` link (if that's what launched us) into pending meals. */
     private fun handleShareIntent(intent: Intent?) {
         val uri = intent?.data ?: return
         if (!MealShare.handles(uri)) return
-        MealShare.meals(uri)?.let { pendingSharedMeals = it }
+        MealShare.meals(uri)?.let {
+            pendingSharedMeals = it
+            launchState.taskLaunch = true
+        }
     }
 
     private fun handleQuickActionIntent(intent: Intent?) {
         val action = QuickActionShortcutManager.actionFrom(intent) ?: return
         pendingQuickAction = QuickActionRequest(action)
+        launchState.taskLaunch = true
         intent?.action = null
     }
 
     private fun handleVoiceIntent(intent: Intent?) {
         if (!VoiceEntryPoints.isVoiceLaunch(intent)) return
         pendingVoiceLaunch = System.nanoTime()
+        launchState.taskLaunch = true
         VoiceEntryPoints.consume(intent)
     }
 
@@ -103,6 +113,17 @@ open class MainActivity : AppCompatActivity() {
             intent.removeExtra("debug_wrapped_notify")
             com.apoorvdarshan.calorietracker.ui.wrapped.WrappedNotifications.debugFireIn(applicationContext, notifyIn)
         }
+        // "--ez debug_wrapped_reset true": Wrapped as before its first showing (not completed,
+        // no pop-ups moved past, not hidden).
+        if (intent.getBooleanExtra("debug_wrapped_reset", false)) {
+            intent.removeExtra("debug_wrapped_reset")
+            val prefs = (application as FudAIApp).container.prefs
+            lifecycleScope.launch {
+                prefs.setWrapped2026Completed(false)
+                prefs.setWrapped2026FollowUpStep(0)
+                prefs.setWrapped2026Hidden(false)
+            }
+        }
         // "--ez debug_seed_sample true": fill the diary with a sample year (SampleDataSeeder).
         if (intent.getBooleanExtra("debug_seed_sample", false)) {
             intent.removeExtra("debug_seed_sample")
@@ -130,6 +151,9 @@ open class MainActivity : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
+        // A return from the background is a fresh launch; onNewIntent (which comes after this)
+        // marks it again when a shortcut, the voice entry or a shared meal brought the app back.
+        if (returningFromBackground) launchState.taskLaunch = false
         // A rest that ends while the app is visible is announced in-app, not by notification.
         (application as FudAIApp).container.workoutRestTimer.setAppInForeground(true)
         // The Bluetooth scale is only listened to while the app is on screen.
@@ -156,8 +180,17 @@ open class MainActivity : AppCompatActivity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        if (returningFromBackground) {
+            returningFromBackground = false
+            launchState.newLaunch()
+        }
+    }
+
     override fun onStop() {
         super.onStop()
+        if (!isChangingConfigurations) returningFromBackground = true
         (application as FudAIApp).container.workoutRestTimer.setAppInForeground(false)
         (application as FudAIApp).container.bluetoothScale.setForeground(false)
         if (!(application as FudAIApp).backgroundServicesEnabled) return
@@ -298,7 +331,10 @@ open class MainActivity : AppCompatActivity() {
                         FudAINavHost(
                             container = container,
                             startup = startup,
-                            allowUpdatePrompts = seenIntro && intent.action == Intent.ACTION_MAIN && pendingVoiceLaunch == null && pendingQuickAction == null,
+                            // Every launch but a voice, shortcut or shared-meal one: a launch from a notification,
+                            // a widget or a command used to block it for as long as the screen lived.
+                            allowUpdatePrompts = seenIntro && !launchState.taskLaunch && pendingVoiceLaunch == null && pendingQuickAction == null,
+                            launchId = launchState.launchId,
                             onFirstContentReady = onFirstContentReady,
                             quickActionRequest = pendingQuickAction,
                             onQuickActionHandled = { requestID ->
@@ -335,5 +371,21 @@ open class MainActivity : AppCompatActivity() {
                 }
             }
         }
+    }
+}
+
+/**
+ * One launch of the app, for the pop-ups that come "once per launch" (Wrapped first). It lives in
+ * a ViewModel, so rotating or a theme change keeps it; a return from the background
+ * ([newLaunch]) or a restart after Android ended the app starts a new one.
+ */
+class AppLaunchState : androidx.lifecycle.ViewModel() {
+    var launchId by androidx.compose.runtime.mutableLongStateOf(System.nanoTime())
+        private set
+    /** Launched by a shortcut, the voice entry or a shared meal: no launch pop-ups over it. */
+    var taskLaunch by mutableStateOf(false)
+
+    fun newLaunch() {
+        launchId = System.nanoTime()
     }
 }

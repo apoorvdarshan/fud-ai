@@ -31,6 +31,10 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.Composable
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -79,63 +83,77 @@ fun rememberWrappedBannerData(container: AppContainer): WrappedData? {
 @Composable
 fun WrappedProgressBanner(data: WrappedData, container: AppContainer) {
     var open by rememberSaveable { mutableStateOf(false) }
+    var card by rememberSaveable { mutableIntStateOf(0) }
     var confirmHide by rememberSaveable { mutableStateOf(false) }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val animate = !rememberAnimationsDisabled()
-    val shift = if (animate) {
-        val transition = rememberInfiniteTransition(label = "wrappedBanner")
-        val value by transition.animateFloat(0f, 1f, infiniteRepeatable(tween(6_000, easing = LinearEasing)), label = "shift")
-        value
-    } else 0.3f
-    Row(
+    // Read only while drawing, so the moving gradient never recomposes the banner (and its tap
+    // handling) on every frame.
+    val shift: State<Float> = if (animate) {
+        rememberInfiniteTransition(label = "wrappedBanner")
+            .animateFloat(0f, 1f, infiniteRepeatable(tween(6_000, easing = LinearEasing)), label = "shift")
+    } else {
+        remember { mutableFloatStateOf(0.3f) }
+    }
+    val title = stringResource(R.string.wrapped_banner_title)
+    // The whole banner, mascot and play button included, is one tap target; the (x) sits on
+    // top of it and takes its own taps.
+    Box(
         Modifier
             .fillMaxWidth()
             .height(96.dp)
             .clip(RoundedCornerShape(24.dp))
             .drawBehind {
                 val width = size.width
+                val s = shift.value
                 drawRect(
                     Brush.linearGradient(
                         listOf(Color(0xFFFF375F), Color(0xFFAF52DE), Color(0xFFFF9500), Color(0xFFFF375F)),
-                        start = Offset(-width + shift * width * 2, 0f),
-                        end = Offset(shift * width * 2, size.height),
+                        start = Offset(-width + s * width * 2, 0f),
+                        end = Offset(s * width * 2, size.height),
                         tileMode = TileMode.Mirror
                     )
                 )
                 drawCircle(Color.White.copy(alpha = 0.12f), size.height * 0.9f, Offset(width * 0.85f, size.height * 0.1f))
             }
-            .clickable(role = Role.Button) { open = true }
+            .clickable(role = Role.Button, onClickLabel = title) {
+                card = 0
+                open = true
+            }
             .testTag("progress.wrappedBanner")
-            .padding(start = 20.dp, end = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Column(Modifier.weight(1f)) {
-            BasicText(
-                stringResource(R.string.wrapped_banner_title),
-                style = TextStyle(color = Color.White, fontWeight = FontWeight.Black, fontSize = 21.sp),
-                maxLines = 1,
-                autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(14.sp, 21.sp, 1.sp)
-            )
-            BasicText(
-                stringResource(R.string.wrapped_banner_body),
-                style = TextStyle(color = Color.White.copy(alpha = 0.9f), fontWeight = FontWeight.SemiBold, fontSize = 13.sp, lineHeight = 17.sp),
-                maxLines = 2
-            )
-        }
-        Box(contentAlignment = Alignment.BottomEnd) {
-            Image(painterResource(R.drawable.voice_mascot), contentDescription = null, modifier = Modifier.size(76.dp))
-            Box(Modifier.size(28.dp).clip(CircleShape).background(Color.White), contentAlignment = Alignment.Center) {
-                Icon(Icons.Rounded.PlayArrow, contentDescription = null, tint = Color(0xFFFF375F), modifier = Modifier.size(20.dp))
+        Row(
+            Modifier.fillMaxSize().padding(start = 20.dp, end = 40.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Column(Modifier.weight(1f)) {
+                BasicText(
+                    title,
+                    style = TextStyle(color = Color.White, fontWeight = FontWeight.Black, fontSize = 21.sp),
+                    maxLines = 1,
+                    autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(14.sp, 21.sp, 1.sp)
+                )
+                BasicText(
+                    stringResource(R.string.wrapped_banner_body),
+                    style = TextStyle(color = Color.White.copy(alpha = 0.9f), fontWeight = FontWeight.SemiBold, fontSize = 13.sp, lineHeight = 17.sp),
+                    maxLines = 2
+                )
+            }
+            Box(contentAlignment = Alignment.BottomEnd) {
+                Image(painterResource(R.drawable.voice_mascot), contentDescription = null, modifier = Modifier.size(76.dp))
+                Box(Modifier.size(28.dp).clip(CircleShape).background(Color.White), contentAlignment = Alignment.Center) {
+                    Icon(Icons.Rounded.PlayArrow, contentDescription = null, tint = Color(0xFFFF375F), modifier = Modifier.size(20.dp))
+                }
             }
         }
         // Hide for good, after a confirmation (shared/wrapped/README.md, "Hiding Wrapped").
         Box(
             Modifier
-                .align(Alignment.Top)
-                .padding(top = 6.dp)
-                .size(32.dp)
+                .align(Alignment.TopEnd)
+                .padding(top = 4.dp, end = 4.dp)
+                .size(36.dp)
                 .clip(CircleShape)
                 .clickable(role = Role.Button, onClickLabel = stringResource(R.string.wrapped_hide_action)) { confirmHide = true }
                 .testTag("progress.wrappedBanner.hide"),
@@ -151,7 +169,9 @@ fun WrappedProgressBanner(data: WrappedData, container: AppContainer) {
             }
         }
     }
-    if (open) WrappedStory(data, onClose = { open = false })
+    if (open) {
+        WrappedStoryOrLoading(data, onClose = { open = false }, startCard = card, onCardChange = { card = it })
+    }
     if (confirmHide) {
         AlertDialog(
             onDismissRequest = { confirmHide = false },

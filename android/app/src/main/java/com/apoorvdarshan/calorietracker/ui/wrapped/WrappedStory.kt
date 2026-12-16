@@ -22,6 +22,8 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -108,7 +110,7 @@ private data class ExportRequest(val card: WrappedCard, val action: ExportAction
  * card, a swipe the other way and the buttons go on.
  */
 @Composable
-fun WrappedStory(data: WrappedData, onClose: () -> Unit, startCard: Int = 0) {
+fun WrappedStory(data: WrappedData, onClose: () -> Unit, startCard: Int = 0, onCardChange: (Int) -> Unit = {}) {
     val cards = remember(data) { data.stats.cards }
     var index by rememberSaveable { mutableIntStateOf(startCard.coerceIn(0, cards.lastIndex)) }
     var forward by remember { mutableStateOf(true) }
@@ -124,6 +126,7 @@ fun WrappedStory(data: WrappedData, onClose: () -> Unit, startCard: Int = 0) {
         if (to !in cards.indices || to == index) return
         forward = to > index
         index = to
+        onCardChange(to)
         haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
     }
 
@@ -390,6 +393,45 @@ internal fun StoryButton(
     }
 }
 
+/**
+ * Wrapped as it should be on screen: the stories once the year is read, and until then the same
+ * full-screen window with a spinner, so a tap opens it at once and a story restored after a
+ * restart never shows the app underneath. Back does nothing while it loads.
+ */
+@Composable
+fun WrappedStoryOrLoading(
+    data: WrappedData?,
+    onClose: () -> Unit,
+    startCard: Int = 0,
+    onCardChange: (Int) -> Unit = {}
+) {
+    if (data != null) {
+        WrappedStory(data, onClose = onClose, startCard = startCard, onCardChange = onCardChange)
+        return
+    }
+    Dialog(
+        onDismissRequest = {},
+        properties = DialogProperties(
+            dismissOnBackPress = false,
+            dismissOnClickOutside = false,
+            usePlatformDefaultWidth = false,
+            decorFitsSystemWindows = false
+        )
+    ) {
+        FullScreenDialogWindow()
+        BackHandler {}
+        val palette = WrappedPalettes.forCard(WrappedCard.INTRO)
+        Box(
+            Modifier
+                .fillMaxSize()
+                .background(Brush.verticalGradient(listOf(palette.first.copy(alpha = 0.55f), palette.base)))
+                .testTag("wrapped.loading"),
+            contentAlignment = Alignment.Center
+        ) {
+            androidx.compose.material3.CircularProgressIndicator(color = Color.White, strokeWidth = 3.dp)
+        }
+    }
+}
 /** The dialog window covers the whole screen, behind light system bar icons. */
 @Composable
 internal fun FullScreenDialogWindow() {

@@ -65,4 +65,5 @@
     <string name="health_insights_settings_age_desc">يعرض عمرًا صحيًا تقديريًا في التقدم.</string>
     <string name="health_insights_settings_diet">درجة جودة النظام الغذائي</string>
     <string name="health_insights_settings_diet_desc">يعرض درجة جودة النظام الغذائي في التقدم.</string>
+    <string name="health_insights_age_needs_profile">يحتاج العمر الصحي إلى عمرك (18 عامًا أو أكثر) وطولك ووزنك في ملفك الشخصي.</string>
 </resources>

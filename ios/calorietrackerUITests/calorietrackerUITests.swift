@@ -374,7 +374,7 @@ final class calorietrackerUITests: XCTestCase {
         XCTAssertTrue(progress.isSelected)
         XCTAssertFalse(app.staticTexts["Weekly Recap"].exists)
 
-        let weekly = app.buttons["Weekly Challenge"]
+        let weekly = app.buttons["progress.mode.weeklyChallenge"]
         reveal(weekly, in: app)
         weekly.tap()
         XCTAssertTrue(app.staticTexts["Weekly Challenge"].waitForExistence(timeout: 5))
@@ -382,7 +382,7 @@ final class calorietrackerUITests: XCTestCase {
         XCTAssertFalse(app.buttons["Monthly"].exists)
         XCTAssertTrue(weekly.isSelected)
         XCTAssertTrue(progress.isSelected)
-        app.buttons["My Progress"].tap()
+        app.buttons["progress.mode.myProgress"].tap()
         XCTAssertTrue(progress.isSelected)
         XCTAssertFalse(app.buttons["nav.voice"].exists)
     }

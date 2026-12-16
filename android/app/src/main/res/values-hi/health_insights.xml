@@ -61,4 +61,5 @@
     <string name="health_insights_settings_age_desc">प्रगति में अनुमानित स्वास्थ्य आयु दिखाता है।</string>
     <string name="health_insights_settings_diet">आहार गुणवत्ता स्कोर</string>
     <string name="health_insights_settings_diet_desc">प्रगति में आहार गुणवत्ता स्कोर दिखाता है।</string>
+    <string name="health_insights_age_needs_profile">हेल्थ एज के लिए आपकी प्रोफ़ाइल में आपकी उम्र (18 या अधिक), लंबाई और वज़न होना ज़रूरी है।</string>
 </resources>

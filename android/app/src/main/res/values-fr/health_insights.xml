@@ -61,4 +61,5 @@
     <string name="health_insights_settings_age_desc">Affiche un âge santé estimé dans Progrès.</string>
     <string name="health_insights_settings_diet">Score de qualité de l’alimentation</string>
     <string name="health_insights_settings_diet_desc">Affiche un score de qualité de l’alimentation dans Progrès.</string>
+    <string name="health_insights_age_needs_profile">L’âge santé a besoin de ton âge (18 ans ou plus), de ta taille et de ton poids dans ton profil.</string>
 </resources>

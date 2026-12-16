@@ -63,4 +63,5 @@
     <string name="health_insights_settings_age_desc">Pokazuje szacowany wiek zdrowotny w zakładce Postęp.</string>
     <string name="health_insights_settings_diet">Wynik jakości diety</string>
     <string name="health_insights_settings_diet_desc">Pokazuje wynik jakości diety w zakładce Postęp.</string>
+    <string name="health_insights_age_needs_profile">Wiek zdrowotny wymaga w profilu twojego wieku (18 lat lub więcej), wzrostu i wagi.</string>
 </resources>

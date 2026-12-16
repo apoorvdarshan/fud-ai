@@ -61,4 +61,5 @@
     <string name="health_insights_settings_age_desc">Shows an estimated health age in Progress.</string>
     <string name="health_insights_settings_diet">Diet quality score</string>
     <string name="health_insights_settings_diet_desc">Shows a diet quality score in Progress.</string>
+    <string name="health_insights_age_needs_profile">Health age needs your age (18 or older), height and weight in your profile.</string>
 </resources>

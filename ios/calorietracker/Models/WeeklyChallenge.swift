@@ -29,18 +29,22 @@ enum WeeklyChallengeL10n {
 enum ProgressOverviewMode: String, CaseIterable, Identifiable {
     case myProgress
     case weeklyChallenge
+    /// Health age and the diet quality score, apart from the charts in My Progress.
+    case health
 
     var id: Self { self }
     var title: String {
         switch self {
-        case .myProgress: WeeklyChallengeL10n.text("My Progress")
-        case .weeklyChallenge: WeeklyChallengeL10n.text("Weekly Challenge")
+        case .myProgress: WeeklyChallengeL10n.text("Progress")
+        case .weeklyChallenge: WeeklyChallengeL10n.text("Challenge")
+        case .health: WeeklyChallengeL10n.text("Health")
         }
     }
     var icon: String {
         switch self {
         case .myProgress: "chart.line.uptrend.xyaxis"
         case .weeklyChallenge: "trophy.fill"
+        case .health: "heart.text.square.fill"
         }
     }
 }

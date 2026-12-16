@@ -16,6 +16,7 @@ import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ShowChart
 import androidx.compose.material.icons.filled.EmojiEvents
+import androidx.compose.material.icons.filled.MonitorHeart
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -27,6 +28,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -39,7 +41,9 @@ internal enum class ProgressDestination(
     val icon: ImageVector
 ) {
     MY_PROGRESS(R.string.challenge_destination_progress, Icons.AutoMirrored.Filled.ShowChart),
-    WEEKLY_CHALLENGE(R.string.challenge_destination_weekly, Icons.Filled.EmojiEvents)
+    WEEKLY_CHALLENGE(R.string.challenge_destination_weekly, Icons.Filled.EmojiEvents),
+    /** Health age and the diet quality score, apart from the charts in My Progress. */
+    HEALTH(R.string.challenge_destination_health, Icons.Filled.MonitorHeart)
 }
 
 /**
@@ -50,7 +54,9 @@ internal enum class ProgressDestination(
 internal fun ProgressDestinationSelector(
     selected: ProgressDestination,
     onSelect: (ProgressDestination) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    /** The views offered: Health goes when both of its cards are switched off in Settings. */
+    destinations: List<ProgressDestination> = ProgressDestination.entries
 ) {
     val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
     val track = if (isDark) AppColors.AppCardDark else AppColors.AppCardLight
@@ -65,12 +71,13 @@ internal fun ProgressDestinationSelector(
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        ProgressDestination.entries.forEach { destination ->
+        destinations.forEach { destination ->
             val isSelected = selected == destination
             Row(
                 modifier = Modifier
                     .weight(1f)
                     .heightIn(min = 44.dp)
+                    .testTag("progress.destination.${destination.name}")
                     .clip(RoundedCornerShape(50))
                     .then(
                         if (isSelected) Modifier.background(AppColors.CalorieGradient)

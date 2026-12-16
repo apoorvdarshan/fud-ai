@@ -49,55 +49,56 @@ enum ProgressMetric: String, CaseIterable, Identifiable, Equatable {
 
 struct ProgressOverviewModeSelector: View {
     @Binding var selection: ProgressOverviewMode
+    /// The views offered: Health goes when both of its cards are switched off in Settings.
+    var modes: [ProgressOverviewMode] = ProgressOverviewMode.allCases
 
     var body: some View {
-        ScrollViewReader { proxy in
-            ScrollView(.horizontal) {
-                HStack(spacing: 6) {
-                    ForEach(ProgressOverviewMode.allCases) { mode in
-                        Button {
-                            withAnimation(.snappy) { selection = mode }
-                        } label: {
-                            Label(mode.title, systemImage: mode.icon)
-                                .font(.system(.subheadline, design: .rounded, weight: .semibold))
-                                .foregroundStyle(selection == mode ? Color.white : Color.secondary)
-                                .lineLimit(1)
-                                .padding(.horizontal, 14)
-                                .frame(minHeight: 44)
-                                .background {
-                                    if selection == mode {
-                                        Capsule().fill(
-                                            LinearGradient(
-                                                colors: AppColors.calorieGradient,
-                                                startPoint: .leading,
-                                                endPoint: .trailing
-                                            )
-                                        )
-                                    } else {
-                                        Capsule().fill(Color.clear)
-                                    }
-                                }
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityAddTraits(selection == mode ? .isSelected : [])
-                        .id(mode)
+        // Equal-width segments that always fit the screen, so every view is visible
+        // without scrolling sideways. Long labels shrink instead of being cut off.
+        HStack(spacing: 6) {
+            ForEach(modes) { mode in
+                Button {
+                    withAnimation(.snappy) { selection = mode }
+                } label: {
+                    HStack(spacing: 5) {
+                        Image(systemName: mode.icon)
+                            .imageScale(.small)
+                        Text(mode.title)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.6)
                     }
+                    .font(.system(.subheadline, design: .rounded, weight: .semibold))
+                    .foregroundStyle(selection == mode ? Color.white : Color.secondary)
+                    .padding(.horizontal, 6)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .background {
+                        if selection == mode {
+                            Capsule().fill(
+                                LinearGradient(
+                                    colors: AppColors.calorieGradient,
+                                    startPoint: .leading,
+                                    endPoint: .trailing
+                                )
+                            )
+                        } else {
+                            Capsule().fill(Color.clear)
+                        }
+                    }
+                    .contentShape(Capsule())
                 }
-                .padding(4)
-            }
-            .scrollIndicators(.hidden)
-            .background(AppColors.appCard, in: Capsule())
-            .overlay {
-                Capsule().stroke(AppColors.calorie.opacity(0.12), lineWidth: 0.75)
-            }
-            .accessibilityElement(children: .contain)
-            .accessibilityLabel(WeeklyChallengeL10n.text("Progress view"))
-            .onChange(of: selection) { _, selected in
-                withAnimation(.snappy) {
-                    proxy.scrollTo(selected, anchor: .center)
-                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(mode.title)
+                .accessibilityIdentifier("progress.mode.\(mode.rawValue)")
+                .accessibilityAddTraits(selection == mode ? .isSelected : [])
             }
         }
+        .padding(4)
+        .background(AppColors.appCard, in: Capsule())
+        .overlay {
+            Capsule().stroke(AppColors.calorie.opacity(0.12), lineWidth: 0.75)
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(WeeklyChallengeL10n.text("Progress view"))
     }
 }
 

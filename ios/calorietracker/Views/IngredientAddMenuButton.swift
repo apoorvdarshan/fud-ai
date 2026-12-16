@@ -137,24 +137,19 @@ struct IngredientAddMenuButton: View {
             BarcodeScannerView(
                 onScan: { code in
                     showBarcode = false
-                    // Same order as Home: Open Food Facts, the saved label (#485), then USDA (#533).
-                    let savedLabels = foodStore.entries
-                    runAnalysis {
-                        try await BarcodeProductLookup.lookup(
-                            barcode: code,
-                            savedLabelEntries: savedLabels,
-                            usdaAPIKey: FoodDataCentralSettings.apiKey,
-                            includesProductImage: false
-                        ).analysis
-                    }
+                    lookUpBarcode(code)
                 },
                 onCancel: { showBarcode = false }
             )
         }
         .fullScreenCover(isPresented: $showCamera) {
-            CameraView(
+            FudCameraView(
                 image: $capturedImage,
-                onCancel: { showCamera = false }
+                onCancel: { showCamera = false },
+                onBarcode: { code in
+                    showCamera = false
+                    lookUpBarcode(code)
+                }
             )
             .ignoresSafeArea()
         }
@@ -194,6 +189,19 @@ struct IngredientAddMenuButton: View {
     ) async throws -> GeminiService.FoodAnalysis {
         try await AIGate.runWithHostedQuota(.ingredientAI) {
             try await work()
+        }
+    }
+
+    /// Same order as Home: Open Food Facts, the saved label (#485), then USDA (#533).
+    private func lookUpBarcode(_ code: String) {
+        let savedLabels = foodStore.entries
+        runAnalysis {
+            try await BarcodeProductLookup.lookup(
+                barcode: code,
+                savedLabelEntries: savedLabels,
+                usdaAPIKey: FoodDataCentralSettings.apiKey,
+                includesProductImage: false
+            ).analysis
         }
     }
 

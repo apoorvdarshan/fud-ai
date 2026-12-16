@@ -123,8 +123,8 @@ nonisolated struct CloseUpFocusDetector: Sendable {
     /// `AVCaptureDevice.lensPosition` runs from 0 (nearest focus) to 1.
     static let nearLimitLensPosition: Float = 0.05
     /// Ignores the lens while the camera starts and autofocus finds its first subject.
-    static let warmUpDuration: TimeInterval = 0.6
-    static let sustainDuration: TimeInterval = 0.5
+    static let warmUpDuration: TimeInterval = 0.4
+    static let sustainDuration: TimeInterval = 0.3
 
     /// The AR camera's minimum focus distance.
     let minimumFocusDistanceMM: Double

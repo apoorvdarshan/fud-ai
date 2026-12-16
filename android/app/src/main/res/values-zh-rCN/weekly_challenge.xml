@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="challenge_destination_progress">我的进度</string>
-    <string name="challenge_destination_weekly">每周挑战</string>
+    <string name="challenge_destination_progress">进度</string>
+    <string name="challenge_destination_weekly">挑战</string>
     <string name="challenge_destination_health">健康</string>
     <string name="challenge_title">每周挑战</string>
     <string name="challenge_week_range">%1$s至%2$s</string>

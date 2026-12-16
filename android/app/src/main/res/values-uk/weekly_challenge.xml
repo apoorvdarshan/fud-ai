@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="challenge_destination_progress">Мій прогрес</string>
-    <string name="challenge_destination_weekly">Щотижневе змагання</string>
+    <string name="challenge_destination_progress">Прогрес</string>
+    <string name="challenge_destination_weekly">Челендж</string>
     <string name="challenge_destination_health">Здоров’я</string>
     <string name="challenge_title">Щотижневе змагання</string>
     <string name="challenge_week_range">%1$s – %2$s</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="challenge_destination_progress">Progresul meu</string>
-    <string name="challenge_destination_weekly">Provocare săptămânală</string>
+    <string name="challenge_destination_progress">Progres</string>
+    <string name="challenge_destination_weekly">Provocare</string>
     <string name="challenge_destination_health">Sănătate</string>
     <string name="challenge_title">Provocare săptămânală</string>
     <string name="challenge_week_range">%1$s – %2$s</string>

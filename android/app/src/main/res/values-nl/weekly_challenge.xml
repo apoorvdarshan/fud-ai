@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="challenge_destination_progress">Mijn voortgang</string>
-    <string name="challenge_destination_weekly">Weekuitdaging</string>
+    <string name="challenge_destination_progress">Voortgang</string>
+    <string name="challenge_destination_weekly">Uitdaging</string>
     <string name="challenge_destination_health">Gezondheid</string>
     <string name="challenge_title">Weekuitdaging</string>
     <string name="challenge_week_range">%1$s – %2$s</string>

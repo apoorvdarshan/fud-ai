@@ -35,8 +35,8 @@ enum ProgressOverviewMode: String, CaseIterable, Identifiable {
     var id: Self { self }
     var title: String {
         switch self {
-        case .myProgress: WeeklyChallengeL10n.text("My Progress")
-        case .weeklyChallenge: WeeklyChallengeL10n.text("Weekly Challenge")
+        case .myProgress: WeeklyChallengeL10n.text("Progress")
+        case .weeklyChallenge: WeeklyChallengeL10n.text("Challenge")
         case .health: WeeklyChallengeL10n.text("Health")
         }
     }

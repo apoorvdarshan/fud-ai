@@ -1,0 +1,60 @@
+package com.apoorvdarshan.calorietracker.services.wrapped
+
+import java.time.Duration
+import java.time.Instant
+import java.time.LocalTime
+import java.time.ZoneId
+
+/**
+ * When to send "Your 2026 Wrapped is ready" (shared/wrapped/README.md, "Notification"): the next
+ * 19:00 local time at least an hour away and inside the season, at most two in total, the second
+ * no sooner than three days after the first, and none once Wrapped is completed. Pure, so every
+ * rule is unit tested; the alarm, permission and channel checks live in WrappedReminders.
+ */
+object WrappedReminderPlanner {
+    val DELIVERY_TIME: LocalTime = LocalTime.of(19, 0)
+    val MIN_LEAD: Duration = Duration.ofHours(1)
+    val GAP_AFTER_FIRST: Duration = Duration.ofDays(3)
+    const val MAX_DELIVERED = 2
+
+    sealed interface Plan {
+        /** Nothing should be pending: not due, done, or out of season. */
+        data object Cancel : Plan
+        data class ScheduleAt(val at: Instant) : Plan
+    }
+
+    data class State(
+        val eligible: Boolean,
+        val completed: Boolean,
+        val delivered: Int,
+        val lastDeliveredAt: Instant?
+    )
+
+    fun plan(now: Instant, zone: ZoneId, state: State): Plan {
+        if (!Wrapped2026.isInSeason(now.atZone(zone).toLocalDate())) return Plan.Cancel
+        if (!state.eligible || state.completed || state.delivered >= MAX_DELIVERED) return Plan.Cancel
+        var earliest = now.plus(MIN_LEAD)
+        val last = state.lastDeliveredAt
+        if (state.delivered > 0 && last != null) {
+            val afterGap = last.plus(GAP_AFTER_FIRST)
+            if (afterGap.isAfter(earliest)) earliest = afterGap
+        }
+        val earliestLocal = earliest.atZone(zone)
+        var slot = earliestLocal.toLocalDate().atTime(DELIVERY_TIME).atZone(zone)
+        if (slot.toInstant().isBefore(earliest)) slot = slot.toLocalDate().plusDays(1).atTime(DELIVERY_TIME).atZone(zone)
+        if (!Wrapped2026.isInSeason(slot.toLocalDate())) return Plan.Cancel
+        return Plan.ScheduleAt(slot.toInstant())
+    }
+
+    /**
+     * Checked again when the alarm fires: the person may have opened Wrapped since, or a stale
+     * alarm (from before a reschedule) may come early.
+     */
+    fun shouldDeliver(now: Instant, zone: ZoneId, state: State): Boolean {
+        if (!Wrapped2026.isInSeason(now.atZone(zone).toLocalDate())) return false
+        if (!state.eligible || state.completed || state.delivered >= MAX_DELIVERED) return false
+        val last = state.lastDeliveredAt
+        // A small allowance for inexact alarms that come a little early.
+        return state.delivered == 0 || last == null || !now.isBefore(last.plus(GAP_AFTER_FIRST).minus(Duration.ofMinutes(30)))
+    }
+}

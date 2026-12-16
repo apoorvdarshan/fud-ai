@@ -160,4 +160,8 @@
         <item quantity="many">ważeń</item>
         <item quantity="other">ważenia</item>
     </plurals>
+
+    <!-- "Your Wrapped is ready" notification -->
+    <string name="wrapped_notification_title">Twój Wrapped 2026 jest gotowy 🎉</string>
+    <string name="wrapped_notification_body">Zobacz swój rok w Fud AI: ulubione jedzenie, serie i Twoją kulinarną osobowość.</string>
 </resources>

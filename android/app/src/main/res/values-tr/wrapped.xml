@@ -134,4 +134,8 @@
         <item quantity="one">tartım</item>
         <item quantity="other">tartım</item>
     </plurals>
+
+    <!-- "Your Wrapped is ready" notification -->
+    <string name="wrapped_notification_title">2026 Wrapped\'in hazır 🎉</string>
+    <string name="wrapped_notification_body">Fud AI\'daki yılını gör: en sevdiğin yemekler, serilerin ve yemek kişiliğin.</string>
 </resources>

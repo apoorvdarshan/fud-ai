@@ -121,4 +121,8 @@
     <plurals name="wrapped_poster_weigh_ins" tools:ignore="ImpliedQuantity">
         <item quantity="other">次称重</item>
     </plurals>
+
+    <!-- "Your Wrapped is ready" notification -->
+    <string name="wrapped_notification_title">你的 2026 年度回顾已就绪 🎉</string>
+    <string name="wrapped_notification_body">在 Fud AI 回顾你的一年：最爱的食物、连续记录和饮食性格。</string>
 </resources>

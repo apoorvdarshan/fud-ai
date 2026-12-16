@@ -90,12 +90,20 @@ open class MainActivity : AppCompatActivity() {
         handleQuickActionIntent(intent)
         handlePlayStoreIntent(intent)
         handleWrappedDebugIntent(intent)
+        com.apoorvdarshan.calorietracker.ui.wrapped.WrappedNotifications.handleIntent(intent)
         handleVoiceIntent(intent)
     }
 
     /** Debug builds only: opens Fud AI Wrapped with sample data (see WrappedDebug). */
     private fun handleWrappedDebugIntent(intent: Intent?) {
-        if (!BuildConfig.DEBUG || intent?.getBooleanExtra("debug_wrapped", false) != true) return
+        if (!BuildConfig.DEBUG || intent == null) return
+        // "--ei debug_wrapped_notify 5": "Your Wrapped is ready" in 5 seconds, plan aside.
+        val notifyIn = intent.getIntExtra("debug_wrapped_notify", -1)
+        if (notifyIn >= 0) {
+            intent.removeExtra("debug_wrapped_notify")
+            com.apoorvdarshan.calorietracker.ui.wrapped.WrappedNotifications.debugFireIn(applicationContext, notifyIn)
+        }
+        if (!intent.getBooleanExtra("debug_wrapped", false)) return
         com.apoorvdarshan.calorietracker.ui.wrapped.WrappedDebug.request.value =
             com.apoorvdarshan.calorietracker.ui.wrapped.WrappedDebug.Request(
                 startCard = intent.getIntExtra("debug_wrapped_card", 0),
@@ -146,6 +154,10 @@ open class MainActivity : AppCompatActivity() {
         lifecycleScope.launch {
             runCatching { (application as FudAIApp).container.cloudBackup.autoBackupIfNeeded() }
         }
+        // Going to the background re-arms (or cancels) "Your Wrapped is ready".
+        lifecycleScope.launch {
+            com.apoorvdarshan.calorietracker.ui.wrapped.WrappedNotifications.refresh(applicationContext, (application as FudAIApp).container)
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -185,6 +197,7 @@ open class MainActivity : AppCompatActivity() {
         handleQuickActionIntent(intent)
         handlePlayStoreIntent(intent)
         handleWrappedDebugIntent(intent)
+        com.apoorvdarshan.calorietracker.ui.wrapped.WrappedNotifications.handleIntent(intent)
         // Preserve an external request while onboarding or activity recreation delays it.
         if (savedInstanceState?.containsKey("pendingVoiceLaunch") == true) {
             pendingVoiceLaunch = savedInstanceState.getLong("pendingVoiceLaunch")

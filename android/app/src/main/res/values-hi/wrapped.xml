@@ -134,4 +134,8 @@
         <item quantity="one">बार वज़न दर्ज</item>
         <item quantity="other">बार वज़न दर्ज</item>
     </plurals>
+
+    <!-- "Your Wrapped is ready" notification -->
+    <string name="wrapped_notification_title">आपका 2026 Wrapped तैयार है 🎉</string>
+    <string name="wrapped_notification_body">Fud AI पर अपना साल देखें: आपके टॉप खाने, स्ट्रीक और फ़ूड पर्सनैलिटी।</string>
 </resources>

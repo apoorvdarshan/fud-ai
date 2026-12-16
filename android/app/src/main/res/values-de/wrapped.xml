@@ -134,4 +134,8 @@
         <item quantity="one">Wiegung</item>
         <item quantity="other">Wiegungen</item>
     </plurals>
+
+    <!-- "Your Wrapped is ready" notification -->
+    <string name="wrapped_notification_title">Dein Wrapped 2026 ist da 🎉</string>
+    <string name="wrapped_notification_body">Sieh dir dein Jahr in Fud AI an: deine Top-Lebensmittel, Serien und deine Ess-Persönlichkeit.</string>
 </resources>

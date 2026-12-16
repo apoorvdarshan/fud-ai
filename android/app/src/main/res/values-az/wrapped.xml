@@ -134,4 +134,8 @@
         <item quantity="one">çəki ölçümü</item>
         <item quantity="other">çəki ölçümü</item>
     </plurals>
+
+    <!-- "Your Wrapped is ready" notification -->
+    <string name="wrapped_notification_title">2026 Wrapped hazırdır 🎉</string>
+    <string name="wrapped_notification_body">Fud AI-da ilini gör: ən çox yediklərin, ardıcıl günlərin və qida şəxsiyyətin.</string>
 </resources>

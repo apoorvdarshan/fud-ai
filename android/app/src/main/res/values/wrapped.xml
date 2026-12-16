@@ -135,4 +135,8 @@
         <item quantity="one">weigh-in</item>
         <item quantity="other">weigh-ins</item>
     </plurals>
+
+    <!-- "Your Wrapped is ready" notification -->
+    <string name="wrapped_notification_title">Your 2026 Wrapped is ready 🎉</string>
+    <string name="wrapped_notification_body">See your year on Fud AI: your top foods, streaks and food personality.</string>
 </resources>

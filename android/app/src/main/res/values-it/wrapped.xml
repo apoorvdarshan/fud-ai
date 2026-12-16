@@ -147,4 +147,8 @@
         <item quantity="many">pesate</item>
         <item quantity="other">pesate</item>
     </plurals>
+
+    <!-- "Your Wrapped is ready" notification -->
+    <string name="wrapped_notification_title">Il tuo Wrapped 2026 è pronto 🎉</string>
+    <string name="wrapped_notification_body">Guarda il tuo anno su Fud AI: i cibi preferiti, le serie e la tua personalità a tavola.</string>
 </resources>

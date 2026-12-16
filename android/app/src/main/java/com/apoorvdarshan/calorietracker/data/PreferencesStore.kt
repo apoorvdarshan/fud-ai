@@ -12,6 +12,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import com.apoorvdarshan.calorietracker.models.AddMenuConfig
@@ -391,6 +392,16 @@ class PreferencesStore(
     /** How many of the four pop-ups after Wrapped (follow, support, plans, rate) were moved past. */
     val wrapped2026FollowUpStep: Flow<Int> = ds.data.map { it[Keys.WRAPPED_2026_FOLLOW_UP_STEP] ?: 0 }
     suspend fun setWrapped2026FollowUpStep(v: Int) { ds.edit { it[Keys.WRAPPED_2026_FOLLOW_UP_STEP] = v } }
+
+    /** "Your Wrapped is ready" notifications already shown (at most 2), and when the last one was. */
+    val wrapped2026NotificationsDelivered: Flow<Int> = ds.data.map { it[Keys.WRAPPED_2026_NOTIFICATIONS_DELIVERED] ?: 0 }
+    val wrapped2026LastNotificationAt: Flow<Long?> = ds.data.map { it[Keys.WRAPPED_2026_LAST_NOTIFICATION_AT] }
+    suspend fun recordWrapped2026NotificationDelivered(atMillis: Long) {
+        ds.edit {
+            it[Keys.WRAPPED_2026_NOTIFICATIONS_DELIVERED] = (it[Keys.WRAPPED_2026_NOTIFICATIONS_DELIVERED] ?: 0) + 1
+            it[Keys.WRAPPED_2026_LAST_NOTIFICATION_AT] = atMillis
+        }
+    }
 
     val hasSeenMeetDeveloperPrompt: Flow<Boolean> = ds.data.map { it[Keys.HAS_SEEN_MEET_DEVELOPER_PROMPT] ?: false }
     suspend fun setHasSeenMeetDeveloperPrompt(v: Boolean) { ds.edit { it[Keys.HAS_SEEN_MEET_DEVELOPER_PROMPT] = v } }
@@ -2056,6 +2067,8 @@ class PreferencesStore(
         val HAS_SEEN_MEET_DEVELOPER_PROMPT = booleanPreferencesKey("hasCompletedMeetDeveloperPrompt")
         val WRAPPED_2026_COMPLETED = booleanPreferencesKey("wrapped.2026.completed")
         val WRAPPED_2026_FOLLOW_UP_STEP = intPreferencesKey("wrapped.2026.followUpStep")
+        val WRAPPED_2026_NOTIFICATIONS_DELIVERED = intPreferencesKey("wrapped.2026.notificationsDelivered")
+        val WRAPPED_2026_LAST_NOTIFICATION_AT = longPreferencesKey("wrapped.2026.lastNotificationAt")
         val HAS_SEEN_PRODUCT_HUNT_LAUNCH_PROMPT = booleanPreferencesKey("hasSeenProductHuntLaunchPrompt.2026-09-29")
         val PRODUCT_HUNT_LAUNCH_NOTIFICATION_SCHEDULED = booleanPreferencesKey("productHuntLaunchNotificationScheduled.2026-09-29")
         val SHORTCUT_INTRO_STEP = intPreferencesKey("updateIntro.homeShortcuts.step")

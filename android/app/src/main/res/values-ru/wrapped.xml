@@ -160,4 +160,8 @@
         <item quantity="many">взвешиваний</item>
         <item quantity="other">взвешивания</item>
     </plurals>
+
+    <!-- "Your Wrapped is ready" notification -->
+    <string name="wrapped_notification_title">Ваш Wrapped 2026 готов 🎉</string>
+    <string name="wrapped_notification_body">Посмотрите свой год в Fud AI: любимые блюда, серии и ваш пищевой характер.</string>
 </resources>

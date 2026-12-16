@@ -212,6 +212,8 @@ open class FudAIApp : Application() {
         // updates — without this, a user who enabled Notifications once would
         // silently stop receiving the reminder after the next reboot.
         appScope.launch { container.rescheduleReminders() }
+        // "Your Wrapped is ready" during its season (shared/wrapped/README.md).
+        appScope.launch { com.apoorvdarshan.calorietracker.ui.wrapped.WrappedNotifications.refresh(this@FudAIApp, container) }
         if (BuildConfig.DEBUG) {
             Log.d("FudStartup", "Application: onCreate=${SystemClock.elapsedRealtime() - processStart}ms")
         }

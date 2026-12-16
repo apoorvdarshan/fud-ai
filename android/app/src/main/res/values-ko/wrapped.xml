@@ -121,4 +121,8 @@
     <plurals name="wrapped_poster_weigh_ins" tools:ignore="ImpliedQuantity">
         <item quantity="other">회 체중 기록</item>
     </plurals>
+
+    <!-- "Your Wrapped is ready" notification -->
+    <string name="wrapped_notification_title">2026 Wrapped가 준비됐어요 🎉</string>
+    <string name="wrapped_notification_body">Fud AI에서 보낸 한 해를 확인하세요: 자주 먹은 음식, 연속 기록, 음식 성향까지.</string>
 </resources>

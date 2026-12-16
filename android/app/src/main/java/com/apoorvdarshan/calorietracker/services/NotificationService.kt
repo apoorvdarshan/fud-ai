@@ -660,6 +660,8 @@ class FastingBootReceiver : BroadcastReceiver() {
                         ProductHuntLaunchReminder.Plan.Skip -> Unit
                     }
                 }
+                // Alarms don't survive a reboot: re-arm "Your Wrapped is ready" if it is due.
+                com.apoorvdarshan.calorietracker.ui.wrapped.WrappedNotifications.refresh(context, app.container)
             } finally {
                 pendingResult.finish()
             }

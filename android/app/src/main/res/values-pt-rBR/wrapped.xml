@@ -147,4 +147,8 @@
         <item quantity="many">de pesagens</item>
         <item quantity="other">pesagens</item>
     </plurals>
+
+    <!-- "Your Wrapped is ready" notification -->
+    <string name="wrapped_notification_title">Seu Wrapped 2026 está pronto 🎉</string>
+    <string name="wrapped_notification_body">Veja seu ano no Fud AI: suas comidas favoritas, sequências e personalidade alimentar.</string>
 </resources>

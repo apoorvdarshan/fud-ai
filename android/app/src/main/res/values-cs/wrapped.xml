@@ -160,4 +160,8 @@
         <item quantity="many">vážení</item>
         <item quantity="other">vážení</item>
     </plurals>
+
+    <!-- "Your Wrapped is ready" notification -->
+    <string name="wrapped_notification_title">Tvůj Wrapped 2026 je připravený 🎉</string>
+    <string name="wrapped_notification_body">Podívej se na svůj rok ve Fud AI: oblíbená jídla, série a jídelní osobnost.</string>
 </resources>

@@ -121,4 +121,8 @@
     <plurals name="wrapped_poster_weigh_ins" tools:ignore="ImpliedQuantity">
         <item quantity="other">回の体重記録</item>
     </plurals>
+
+    <!-- "Your Wrapped is ready" notification -->
+    <string name="wrapped_notification_title">2026年のWrappedができました 🎉</string>
+    <string name="wrapped_notification_body">Fud AIでの1年を振り返ろう：よく食べたもの、連続記録、食のタイプ。</string>
 </resources>

@@ -55,6 +55,7 @@ import com.apoorvdarshan.calorietracker.ui.wrapped.WrappedFollowUp
 import com.apoorvdarshan.calorietracker.ui.wrapped.WrappedFollowUps
 import com.apoorvdarshan.calorietracker.ui.wrapped.WrappedLaunchStep
 import com.apoorvdarshan.calorietracker.ui.wrapped.WrappedLoader
+import com.apoorvdarshan.calorietracker.ui.wrapped.WrappedNotifications
 import com.apoorvdarshan.calorietracker.ui.wrapped.WrappedStory
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
@@ -112,6 +113,21 @@ fun PostUpdatePromptsHost(container: AppContainer, enabled: Boolean, onOpenBluet
     var showYearlyOffer by remember { mutableStateOf(false) }
     var wrappedData by remember { mutableStateOf<WrappedData?>(null) }
     var wrappedFollowUpStep by remember { mutableStateOf<Int?>(null) }
+    var wrappedReplay by remember { mutableStateOf<WrappedData?>(null) }
+    val openWrappedRequest by WrappedNotifications.openRequest.collectAsState()
+
+    // A tap on "Your Wrapped is ready": the first showing (pop-ups after Close) while Wrapped
+    // is not completed, else the replay without them. It was asked for, so it opens even on a
+    // launch that would not show pop-ups by itself.
+    LaunchedEffect(openWrappedRequest) {
+        if (!openWrappedRequest) return@LaunchedEffect
+        WrappedNotifications.openRequest.value = false
+        if (wrappedData != null || wrappedReplay != null || wrappedFollowUpStep != null) return@LaunchedEffect
+        if (!prefs.hasCompletedOnboarding.first()) return@LaunchedEffect
+        val data = runCatching { WrappedLoader.load(container) }.getOrNull() ?: return@LaunchedEffect
+        if (wrappedData != null || wrappedFollowUpStep != null) return@LaunchedEffect
+        if (prefs.wrapped2026Completed.first()) wrappedReplay = data else wrappedData = data
+    }
 
     // Debug builds can open Wrapped with sample data from an intent extra.
     if (com.apoorvdarshan.calorietracker.BuildConfig.DEBUG) WrappedDebugHost(container)
@@ -221,7 +237,7 @@ fun PostUpdatePromptsHost(container: AppContainer, enabled: Boolean, onOpenBluet
         // conversation or a paywall has the screen.
         when (val wrapped = WrappedLoader.launchStep(container)) {
             is WrappedLaunchStep.ShowWrapped -> {
-                if (canInterrupt()) wrappedData = wrapped.data
+                if (canInterrupt() && wrappedData == null) wrappedData = wrapped.data
                 return@LaunchedEffect
             }
             is WrappedLaunchStep.ShowFollowUps -> {
@@ -295,6 +311,7 @@ fun PostUpdatePromptsHost(container: AppContainer, enabled: Boolean, onOpenBluet
                 scope.launch {
                     // Done only now, so a killed app shows the stories again next launch.
                     prefs.setWrapped2026Completed(true)
+                    WrappedNotifications.onCompleted(context)
                     val step = prefs.wrapped2026FollowUpStep.first()
                     if (step < WrappedFollowUp.entries.size) {
                         delay(350)
@@ -304,6 +321,8 @@ fun PostUpdatePromptsHost(container: AppContainer, enabled: Boolean, onOpenBluet
             }
         )
     }
+
+    wrappedReplay?.let { data -> WrappedStory(data = data, onClose = { wrappedReplay = null }) }
 
     wrappedFollowUpStep?.let { step ->
         WrappedFollowUps(container, startStep = step, persist = true, onFinished = { wrappedFollowUpStep = null })

@@ -147,4 +147,8 @@
         <item quantity="few">cântăriri</item>
         <item quantity="other">de cântăriri</item>
     </plurals>
+
+    <!-- "Your Wrapped is ready" notification -->
+    <string name="wrapped_notification_title">Wrapped 2026 este gata 🎉</string>
+    <string name="wrapped_notification_body">Vezi-ți anul în Fud AI: mâncărurile preferate, seriile și personalitatea ta culinară.</string>
 </resources>

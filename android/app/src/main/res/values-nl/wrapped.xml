@@ -134,4 +134,8 @@
         <item quantity="one">weging</item>
         <item quantity="other">wegingen</item>
     </plurals>
+
+    <!-- "Your Wrapped is ready" notification -->
+    <string name="wrapped_notification_title">Je Wrapped 2026 staat klaar 🎉</string>
+    <string name="wrapped_notification_body">Bekijk je jaar in Fud AI: je topgerechten, reeksen en je eetpersoonlijkheid.</string>
 </resources>

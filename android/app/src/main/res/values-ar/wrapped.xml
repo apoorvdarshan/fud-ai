@@ -186,4 +186,8 @@
         <item quantity="many">تسجيلًا للوزن</item>
         <item quantity="other">تسجيل للوزن</item>
     </plurals>
+
+    <!-- "Your Wrapped is ready" notification -->
+    <string name="wrapped_notification_title">ملخّص عامك 2026 جاهز 🎉</string>
+    <string name="wrapped_notification_body">شاهد عامك على Fud AI: أكثر أطعمتك، وسلاسل أيامك، وشخصيتك الغذائية.</string>
 </resources>

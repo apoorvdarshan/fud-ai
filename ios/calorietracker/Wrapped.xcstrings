@@ -5487,6 +5487,119 @@
         }
       }
     },
+    "See your year on Fud AI: your top foods, streaks and food personality." : {
+      "comment" : "Body of the notification that the year-in-review story is ready. Fud AI is the app name.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شاهد عامك على Fud AI: أطعمتك المفضلة، وسلاسلك المتتالية، وشخصيتك الغذائية."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İlinə Fud AI-da bax: ən sevdiyin qidalar, seriyaların və qida şəxsiyyətin."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podívej se na svůj rok ve Fud AI: tvoje nejoblíbenější jídla, série a jídelní osobnost."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entdecke dein Jahr mit Fud AI: deine Top-Lebensmittel, Serien und deine Food-Persönlichkeit."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descubre tu año en Fud AI: tus comidas favoritas, tus rachas y tu personalidad gastronómica."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Découvrez votre année sur Fud AI : vos aliments phares, vos séries et votre personnalité culinaire."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fud AI पर अपना साल देखें: आपके टॉप फ़ूड, स्ट्रीक्स और फ़ूड पर्सनैलिटी।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scopri il tuo anno su Fud AI: i tuoi cibi preferiti, le tue serie e la tua personalità a tavola."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fud AIであなたの1年を振り返ろう：よく食べた食品、連続記録、そしてあなたの食のタイプをチェック。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fud AI에서 나의 한 해를 확인해 보세요: 가장 많이 먹은 음식, 연속 기록, 나만의 식습관 유형까지."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bekijk jouw jaar in Fud AI: je favoriete eten, je reeksen en je eetpersoonlijkheid."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zobacz swój rok w Fud AI: ulubione jedzenie, serie i Twoja kulinarna osobowość."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veja seu ano no Fud AI: suas comidas favoritas, sequências e sua personalidade alimentar."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descoperă-ți anul în Fud AI: alimentele tale preferate, seriile și personalitatea ta culinară."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Посмотри свой год в Fud AI: любимые продукты, серии и твою гастрономическую личность."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fud AI'daki yılına göz at: en sevdiğin yiyecekler, serilerin ve yemek kişiliğin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переглянь свій рік у Fud AI: улюблені страви, серії та твою гастрономічну особистість."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 Fud AI 回顾你的一年：最常吃的食物、连续记录和你的饮食人格。"
+          }
+        }
+      }
+    },
     "Share" : {
       "comment" : "Button",
       "localizations" : {
@@ -8209,6 +8322,119 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你的 2026 年度回顾"
+          }
+        }
+      }
+    },
+    "Your 2026 Wrapped is ready 🎉" : {
+      "comment" : "Title of the notification that the year-in-review story is ready. Wrapped is the feature name.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wrapped الخاص بك لعام 2026 جاهز 🎉"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sənin 2026 Wrapped-in hazırdır 🎉"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tvůj Wrapped 2026 je připravený 🎉"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein 2026 Wrapped ist da 🎉"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu Wrapped 2026 ya está listo 🎉"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre Wrapped 2026 est prêt 🎉"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपका 2026 Wrapped तैयार है 🎉"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il tuo Wrapped 2026 è pronto 🎉"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "あなたの2026 Wrappedが完成しました 🎉"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "나의 2026 Wrapped가 준비됐어요 🎉"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jouw 2026 Wrapped staat klaar 🎉"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twój Wrapped 2026 jest gotowy 🎉"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seu Wrapped 2026 está pronto 🎉"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wrapped-ul tău din 2026 e gata 🎉"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Твой Wrapped 2026 готов 🎉"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2026 Wrapped'in hazır 🎉"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Твій Wrapped 2026 готовий 🎉"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的 2026 年度回顾已就绪 🎉"
           }
         }
       }

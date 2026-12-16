@@ -381,6 +381,17 @@ class PreferencesStore(
     val pendingHostedSwitch: Flow<Boolean> = ds.data.map { it[Keys.PENDING_HOSTED_SWITCH] ?: false }
     suspend fun setPendingHostedSwitch(v: Boolean) { ds.edit { it[Keys.PENDING_HOSTED_SWITCH] = v } }
 
+    /**
+     * Fud AI Wrapped 2026 (shared/wrapped/README.md): set only by Close on its last card, so a
+     * killed app shows it again on the next launch.
+     */
+    val wrapped2026Completed: Flow<Boolean> = ds.data.map { it[Keys.WRAPPED_2026_COMPLETED] ?: false }
+    suspend fun setWrapped2026Completed(v: Boolean) { ds.edit { it[Keys.WRAPPED_2026_COMPLETED] = v } }
+
+    /** How many of the four pop-ups after Wrapped (follow, support, plans, rate) were moved past. */
+    val wrapped2026FollowUpStep: Flow<Int> = ds.data.map { it[Keys.WRAPPED_2026_FOLLOW_UP_STEP] ?: 0 }
+    suspend fun setWrapped2026FollowUpStep(v: Int) { ds.edit { it[Keys.WRAPPED_2026_FOLLOW_UP_STEP] = v } }
+
     val hasSeenMeetDeveloperPrompt: Flow<Boolean> = ds.data.map { it[Keys.HAS_SEEN_MEET_DEVELOPER_PROMPT] ?: false }
     suspend fun setHasSeenMeetDeveloperPrompt(v: Boolean) { ds.edit { it[Keys.HAS_SEEN_MEET_DEVELOPER_PROMPT] = v } }
 
@@ -2043,6 +2054,8 @@ class PreferencesStore(
         val AI_ACCESS_MODE = stringPreferencesKey("aiAccessMode")
         val PENDING_HOSTED_SWITCH = booleanPreferencesKey("pendingHostedSwitch")
         val HAS_SEEN_MEET_DEVELOPER_PROMPT = booleanPreferencesKey("hasCompletedMeetDeveloperPrompt")
+        val WRAPPED_2026_COMPLETED = booleanPreferencesKey("wrapped.2026.completed")
+        val WRAPPED_2026_FOLLOW_UP_STEP = intPreferencesKey("wrapped.2026.followUpStep")
         val HAS_SEEN_PRODUCT_HUNT_LAUNCH_PROMPT = booleanPreferencesKey("hasSeenProductHuntLaunchPrompt.2026-09-29")
         val PRODUCT_HUNT_LAUNCH_NOTIFICATION_SCHEDULED = booleanPreferencesKey("productHuntLaunchNotificationScheduled.2026-09-29")
         val SHORTCUT_INTRO_STEP = intPreferencesKey("updateIntro.homeShortcuts.step")

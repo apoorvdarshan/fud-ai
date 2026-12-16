@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fud AI Wrapped 2026 (shared/wrapped/README.md): the year-in-review stories and the pop-ups after them. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="wrapped_banner_title">ملخّص عامك 2026</string>
+    <string name="wrapped_banner_body">عامك على Fud AI، قصة تلو الأخرى</string>
+    <string name="wrapped_previous">السابق</string>
+    <string name="wrapped_next">التالي</string>
+    <string name="wrapped_save">حفظ</string>
+    <string name="wrapped_share">مشاركة</string>
+    <string name="wrapped_close">إغلاق</string>
+    <string name="wrapped_saved">تم الحفظ في معرض الصور</string>
+    <string name="wrapped_save_failed">تعذّر حفظ الصورة</string>
+    <string name="wrapped_share_failed">تعذّرت مشاركة الصورة</string>
+    <string name="wrapped_progress">البطاقة %1$d من %2$d</string>
+    <string name="wrapped_intro_kicker">Fud AI Wrapped</string>
+    <string name="wrapped_intro_title">عامك 2026 على Fud AI</string>
+    <string name="wrapped_intro_body">هيا نستعيد أبرز لحظات عامك</string>
+    <string name="wrapped_intro_hint">اضغط للبدء →</string>
+    <string name="wrapped_logs_kicker">عامك في السجلّات</string>
+    <string name="wrapped_days_percent">أي %1$s من أيام هذا العام حتى الآن.</string>
+    <string name="wrapped_streak_title">أطول سلسلة</string>
+    <string name="wrapped_date_range">%1$s – %2$s</string>
+    <string name="wrapped_food_kicker">ماذا أكلت</string>
+    <string name="wrapped_energy_pizza_note">بيتزا واحدة ≈ %1$s</string>
+    <string name="wrapped_protein_total">%1$s g من البروتين</string>
+    <string name="wrapped_protein_average">%1$s g في اليوم المعتاد</string>
+    <string name="wrapped_grams">%1$s g</string>
+    <string name="wrapped_top_kicker">أطعمتك المفضّلة</string>
+    <string name="wrapped_top_title">على التكرار</string>
+    <string name="wrapped_top_count">×%1$s</string>
+    <string name="wrapped_rhythm_kicker">إيقاعك</string>
+    <string name="wrapped_rhythm_start">يبدأ يومك عادةً الساعة %1$s</string>
+    <string name="wrapped_rhythm_favorite">وجبتك المفضّلة</string>
+    <string name="wrapped_badge_early_bird">مبكّر</string>
+    <string name="wrapped_badge_on_time">في الموعد</string>
+    <string name="wrapped_badge_late_starter">بداية متأخرة</string>
+    <string name="wrapped_busiest_month">أنشط شهر</string>
+    <string name="wrapped_beyond_kicker">أبعد من الطعام</string>
+    <string name="wrapped_beyond_title">تابعت أكثر من ذلك</string>
+    <string name="wrapped_water_title">الماء</string>
+    <string name="wrapped_liters">%1$s L</string>
+    <string name="wrapped_fluid_ounces">%1$s fl oz</string>
+    <string name="wrapped_weight_title">الوزن</string>
+    <string name="wrapped_weight_towards">تقدّمت %1$s نحو هدفك</string>
+    <string name="wrapped_kg">%1$s kg</string>
+    <string name="wrapped_lbs">%1$s lbs</string>
+    <string name="wrapped_workouts_title">التمارين</string>
+    <string name="wrapped_personality_kicker">شخصيتك الغذائية</string>
+    <string name="wrapped_personality_streak_master">سيّد السلاسل</string>
+    <string name="wrapped_personality_streak_master_body">30 يومًا أو أكثر على التوالي. الالتزام قوّتك الخارقة.</string>
+    <string name="wrapped_personality_protein_pro">محترف البروتين</string>
+    <string name="wrapped_personality_protein_pro_body">يومك المعتاد حقّق هدف البروتين. عمل قوي!</string>
+    <string name="wrapped_personality_hydration_hero">بطل الترطيب</string>
+    <string name="wrapped_personality_hydration_hero_body">بلغت هدف الماء في نصف أيام تسجيله على الأقل. واصل التألّق.</string>
+    <string name="wrapped_personality_early_bird">الطائر المبكّر</string>
+    <string name="wrapped_personality_early_bird_body">يومك يبدأ مبكرًا، وتسجيلك كذلك.</string>
+    <string name="wrapped_personality_explorer">المستكشف</string>
+    <string name="wrapped_personality_explorer_body">أكثر من 100 طعام مختلف. طبقك جولة حول العالم.</string>
+    <string name="wrapped_personality_curious_foodie">الذوّاق الفضولي</string>
+    <string name="wrapped_personality_curious_foodie_body">كل تسجيل علّمك شيئًا جديدًا عمّا تأكله.</string>
+    <string name="wrapped_poster_kicker">عامك 2026 في لمحة</string>
+    <string name="wrapped_summary_days">الأيام المسجّلة</string>
+    <string name="wrapped_summary_meals">الوجبات</string>
+    <string name="wrapped_summary_energy">الطاقة</string>
+    <string name="wrapped_summary_protein">البروتين</string>
+    <string name="wrapped_summary_top_foods">أبرز الأطعمة</string>
+    <string name="wrapped_poster_percent">%1$s من العام</string>
+    <string name="wrapped_poster_per_day">%1$s يوميًا</string>
+    <string name="wrapped_poster_day_starts">بداية اليوم</string>
+    <string name="wrapped_poster_towards_goal">نحو هدفك</string>
+    <string name="wrapped_not_now">ليس الآن</string>
+    <string name="wrapped_follow_title">تابِع Fud AI</string>
+    <string name="wrapped_follow_body">ميزات جديدة ونصائح ولمحات حصرية، من المطوّر مباشرةً.</string>
+    <string name="wrapped_follow_discord">انضم إلى المجتمع</string>
+    <string name="wrapped_support_title">ادعم Fud AI</string>
+    <string name="wrapped_support_body">Fud AI من صنع مطوّر مستقل واحد. إكراميتك تساعده على النمو في 2027.</string>
+    <string name="wrapped_plans_title">Plus وPro</string>
+    <string name="wrapped_plans_body">دع Fud AI يشغّل الذكاء الاصطناعي نيابةً عنك. بلا مفاتيح API ولا إعداد.</string>
+    <string name="wrapped_rate_title">هل يعجبك Fud AI؟</string>
+    <string name="wrapped_rate_body">تقييمك على Google Play يساعد المزيد من الناس على اكتشاف Fud AI.</string>
+    <string name="wrapped_rate_cta">قيّم Fud AI</string>
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_days_unit" tools:ignore="ImpliedQuantity">
+        <item quantity="zero">يوم مسجّل</item>
+        <item quantity="one">يوم مسجّل</item>
+        <item quantity="two">يومان مسجّلان</item>
+        <item quantity="few">أيام مسجّلة</item>
+        <item quantity="many">يومًا مسجّلًا</item>
+        <item quantity="other">يوم مسجّل</item>
+    </plurals>
+    <plurals name="wrapped_meals_logged">
+        <item quantity="zero">%1$s وجبة مسجّلة</item>
+        <item quantity="one">وجبة واحدة مسجّلة</item>
+        <item quantity="two">وجبتان مسجّلتان</item>
+        <item quantity="few">%1$s وجبات مسجّلة</item>
+        <item quantity="many">%1$s وجبة مسجّلة</item>
+        <item quantity="other">%1$s وجبة مسجّلة</item>
+    </plurals>
+    <plurals name="wrapped_streak_days">
+        <item quantity="zero">%1$s يوم على التوالي</item>
+        <item quantity="one">يوم واحد على التوالي</item>
+        <item quantity="two">يومان على التوالي</item>
+        <item quantity="few">%1$s أيام على التوالي</item>
+        <item quantity="many">%1$s يومًا على التوالي</item>
+        <item quantity="other">%1$s يوم على التوالي</item>
+    </plurals>
+    <plurals name="wrapped_energy_pizzas">
+        <item quantity="zero">ما يعادل %1$s بيتزا تقريبًا</item>
+        <item quantity="one">ما يعادل %1$s بيتزا تقريبًا</item>
+        <item quantity="two">ما يعادل %1$s بيتزا تقريبًا</item>
+        <item quantity="few">ما يعادل %1$s بيتزا تقريبًا</item>
+        <item quantity="many">ما يعادل %1$s بيتزا تقريبًا</item>
+        <item quantity="other">ما يعادل %1$s بيتزا تقريبًا</item>
+    </plurals>
+    <plurals name="wrapped_entries">
+        <item quantity="zero">%1$s صنف مسجّل</item>
+        <item quantity="one">صنف واحد مسجّل</item>
+        <item quantity="two">صنفان مسجّلان</item>
+        <item quantity="few">%1$s أصناف مسجّلة</item>
+        <item quantity="many">%1$s صنفًا مسجّلًا</item>
+        <item quantity="other">%1$s صنف مسجّل</item>
+    </plurals>
+    <plurals name="wrapped_water_goal_days">
+        <item quantity="zero">تحقّق الهدف اليومي في %1$s يوم</item>
+        <item quantity="one">تحقّق الهدف اليومي في يوم واحد</item>
+        <item quantity="two">تحقّق الهدف اليومي في يومين</item>
+        <item quantity="few">تحقّق الهدف اليومي في %1$s أيام</item>
+        <item quantity="many">تحقّق الهدف اليومي في %1$s يومًا</item>
+        <item quantity="other">تحقّق الهدف اليومي في %1$s يوم</item>
+    </plurals>
+    <plurals name="wrapped_weigh_ins">
+        <item quantity="zero">%1$s تسجيل للوزن</item>
+        <item quantity="one">تسجيل واحد للوزن</item>
+        <item quantity="two">تسجيلان للوزن</item>
+        <item quantity="few">%1$s تسجيلات للوزن</item>
+        <item quantity="many">%1$s تسجيلًا للوزن</item>
+        <item quantity="other">%1$s تسجيل للوزن</item>
+    </plurals>
+    <plurals name="wrapped_workouts_count">
+        <item quantity="zero">%1$s جلسة</item>
+        <item quantity="one">جلسة واحدة</item>
+        <item quantity="two">جلستان</item>
+        <item quantity="few">%1$s جلسات</item>
+        <item quantity="many">%1$s جلسة</item>
+        <item quantity="other">%1$s جلسة</item>
+    </plurals>
+    <plurals name="wrapped_workouts_minutes">
+        <item quantity="zero">%1$s دقيقة</item>
+        <item quantity="one">دقيقة واحدة</item>
+        <item quantity="two">دقيقتان</item>
+        <item quantity="few">%1$s دقائق</item>
+        <item quantity="many">%1$s دقيقة</item>
+        <item quantity="other">%1$s دقيقة</item>
+    </plurals>
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_poster_days" tools:ignore="ImpliedQuantity">
+        <item quantity="zero">يوم على التوالي</item>
+        <item quantity="one">يوم على التوالي</item>
+        <item quantity="two">يومان على التوالي</item>
+        <item quantity="few">أيام على التوالي</item>
+        <item quantity="many">يومًا على التوالي</item>
+        <item quantity="other">يوم على التوالي</item>
+    </plurals>
+    <plurals name="wrapped_poster_pizzas">
+        <item quantity="zero">≈ %1$s بيتزا</item>
+        <item quantity="one">≈ %1$s بيتزا</item>
+        <item quantity="two">≈ %1$s بيتزا</item>
+        <item quantity="few">≈ %1$s بيتزا</item>
+        <item quantity="many">≈ %1$s بيتزا</item>
+        <item quantity="other">≈ %1$s بيتزا</item>
+    </plurals>
+    <plurals name="wrapped_poster_goal_days">
+        <item quantity="zero">الهدف في %1$s يوم</item>
+        <item quantity="one">الهدف في يوم واحد</item>
+        <item quantity="two">الهدف في يومين</item>
+        <item quantity="few">الهدف في %1$s أيام</item>
+        <item quantity="many">الهدف في %1$s يومًا</item>
+        <item quantity="other">الهدف في %1$s يوم</item>
+    </plurals>
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_poster_weigh_ins" tools:ignore="ImpliedQuantity">
+        <item quantity="zero">تسجيل للوزن</item>
+        <item quantity="one">تسجيل للوزن</item>
+        <item quantity="two">تسجيلان للوزن</item>
+        <item quantity="few">تسجيلات للوزن</item>
+        <item quantity="many">تسجيلًا للوزن</item>
+        <item quantity="other">تسجيل للوزن</item>
+    </plurals>
+</resources>

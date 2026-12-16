@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fud AI Wrapped 2026 (shared/wrapped/README.md): the year-in-review stories and the pop-ups after them. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="wrapped_banner_title">Jouw 2026 Wrapped</string>
+    <string name="wrapped_banner_body">Jouw jaar op Fud AI, verhaal voor verhaal</string>
+    <string name="wrapped_previous">Vorige</string>
+    <string name="wrapped_next">Volgende</string>
+    <string name="wrapped_save">Opslaan</string>
+    <string name="wrapped_share">Delen</string>
+    <string name="wrapped_close">Sluiten</string>
+    <string name="wrapped_saved">Opgeslagen in je galerij</string>
+    <string name="wrapped_save_failed">Kan afbeelding niet opslaan</string>
+    <string name="wrapped_share_failed">Kan afbeelding niet delen</string>
+    <string name="wrapped_progress">Kaart %1$d van %2$d</string>
+    <string name="wrapped_intro_kicker">Fud AI Wrapped</string>
+    <string name="wrapped_intro_title">Jouw 2026 op Fud AI</string>
+    <string name="wrapped_intro_body">Tijd om terug te blikken op je jaar</string>
+    <string name="wrapped_intro_hint">Tik om te beginnen →</string>
+    <string name="wrapped_logs_kicker">Jouw jaar in logs</string>
+    <string name="wrapped_days_percent">Dat is %1$s van de dagen tot nu toe dit jaar.</string>
+    <string name="wrapped_streak_title">Langste reeks</string>
+    <string name="wrapped_date_range">%1$s – %2$s</string>
+    <string name="wrapped_food_kicker">Wat je at</string>
+    <string name="wrapped_energy_pizza_note">1 pizza ≈ %1$s</string>
+    <string name="wrapped_protein_total">%1$s g eiwit</string>
+    <string name="wrapped_protein_average">%1$s g op een gemiddelde dag</string>
+    <string name="wrapped_grams">%1$s g</string>
+    <string name="wrapped_top_kicker">Jouw topgerechten</string>
+    <string name="wrapped_top_title">Op repeat</string>
+    <string name="wrapped_top_count">×%1$s</string>
+    <string name="wrapped_rhythm_kicker">Jouw ritme</string>
+    <string name="wrapped_rhythm_start">Je dag begint meestal om %1$s</string>
+    <string name="wrapped_rhythm_favorite">Favoriete maaltijd</string>
+    <string name="wrapped_badge_early_bird">Vroege vogel</string>
+    <string name="wrapped_badge_on_time">Op tijd</string>
+    <string name="wrapped_badge_late_starter">Laatstarter</string>
+    <string name="wrapped_busiest_month">Drukste maand</string>
+    <string name="wrapped_beyond_kicker">Meer dan eten</string>
+    <string name="wrapped_beyond_title">Je hield nog meer bij</string>
+    <string name="wrapped_water_title">Water</string>
+    <string name="wrapped_liters">%1$s L</string>
+    <string name="wrapped_fluid_ounces">%1$s fl oz</string>
+    <string name="wrapped_weight_title">Gewicht</string>
+    <string name="wrapped_weight_towards">Je kwam %1$s dichter bij je doel</string>
+    <string name="wrapped_kg">%1$s kg</string>
+    <string name="wrapped_lbs">%1$s lbs</string>
+    <string name="wrapped_workouts_title">Workouts</string>
+    <string name="wrapped_personality_kicker">Jouw foodpersoonlijkheid</string>
+    <string name="wrapped_personality_streak_master">De Reeksmeester</string>
+    <string name="wrapped_personality_streak_master_body">30 dagen of meer op rij. Volhouden is jouw superkracht.</string>
+    <string name="wrapped_personality_protein_pro">De Eiwitprof</string>
+    <string name="wrapped_personality_protein_pro_body">Op een gemiddelde dag haalde je je eiwitdoel. Sterk werk.</string>
+    <string name="wrapped_personality_hydration_hero">De Hydratieheld</string>
+    <string name="wrapped_personality_hydration_hero_body">Je haalde je waterdoel op minstens de helft van je waterdagen. Blijf stralen.</string>
+    <string name="wrapped_personality_early_bird">De Vroege Vogel</string>
+    <string name="wrapped_personality_early_bird_body">Je dagen beginnen vroeg, en je logs ook.</string>
+    <string name="wrapped_personality_explorer">De Ontdekker</string>
+    <string name="wrapped_personality_explorer_body">Meer dan 100 verschillende gerechten. Jouw bord is een wereldreis.</string>
+    <string name="wrapped_personality_curious_foodie">De Nieuwsgierige Foodie</string>
+    <string name="wrapped_personality_curious_foodie_body">Elke log leerde je iets nieuws over wat je eet.</string>
+    <string name="wrapped_poster_kicker">Jouw 2026 in één oogopslag</string>
+    <string name="wrapped_summary_days">Dagen gelogd</string>
+    <string name="wrapped_summary_meals">Maaltijden</string>
+    <string name="wrapped_summary_energy">Energie</string>
+    <string name="wrapped_summary_protein">Eiwit</string>
+    <string name="wrapped_summary_top_foods">Topgerechten</string>
+    <string name="wrapped_poster_percent">%1$s van het jaar</string>
+    <string name="wrapped_poster_per_day">%1$s per dag</string>
+    <string name="wrapped_poster_day_starts">Dag begint</string>
+    <string name="wrapped_poster_towards_goal">richting je doel</string>
+    <string name="wrapped_not_now">Niet nu</string>
+    <string name="wrapped_follow_title">Volg Fud AI</string>
+    <string name="wrapped_follow_body">Nieuwe functies, tips en voorproefjes, rechtstreeks van de ontwikkelaar.</string>
+    <string name="wrapped_follow_discord">Word lid van de community</string>
+    <string name="wrapped_support_title">Steun Fud AI</string>
+    <string name="wrapped_support_body">Fud AI wordt gemaakt door één onafhankelijke ontwikkelaar. Met een fooi blijft het groeien in 2027.</string>
+    <string name="wrapped_plans_title">Plus en Pro</string>
+    <string name="wrapped_plans_body">Laat Fud AI de AI voor je regelen. Geen API-sleutels, geen gedoe.</string>
+    <string name="wrapped_rate_title">Geniet je van Fud AI?</string>
+    <string name="wrapped_rate_body">Een beoordeling op Google Play helpt meer mensen Fud AI te vinden.</string>
+    <string name="wrapped_rate_cta">Beoordeel Fud AI</string>
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_days_unit" tools:ignore="ImpliedQuantity">
+        <item quantity="one">dag gelogd</item>
+        <item quantity="other">dagen gelogd</item>
+    </plurals>
+    <plurals name="wrapped_meals_logged">
+        <item quantity="one">%1$s maaltijd gelogd</item>
+        <item quantity="other">%1$s maaltijden gelogd</item>
+    </plurals>
+    <plurals name="wrapped_streak_days">
+        <item quantity="one">%1$s dag op rij</item>
+        <item quantity="other">%1$s dagen op rij</item>
+    </plurals>
+    <plurals name="wrapped_energy_pizzas">
+        <item quantity="one">Zo\'n %1$s pizza</item>
+        <item quantity="other">Zo\'n %1$s pizza\'s</item>
+    </plurals>
+    <plurals name="wrapped_entries">
+        <item quantity="one">%1$s gerecht gelogd</item>
+        <item quantity="other">%1$s gerechten gelogd</item>
+    </plurals>
+    <plurals name="wrapped_water_goal_days">
+        <item quantity="one">Dagdoel gehaald op %1$s dag</item>
+        <item quantity="other">Dagdoel gehaald op %1$s dagen</item>
+    </plurals>
+    <plurals name="wrapped_weigh_ins">
+        <item quantity="one">%1$s weging gelogd</item>
+        <item quantity="other">%1$s wegingen gelogd</item>
+    </plurals>
+    <plurals name="wrapped_workouts_count">
+        <item quantity="one">%1$s sessie</item>
+        <item quantity="other">%1$s sessies</item>
+    </plurals>
+    <plurals name="wrapped_workouts_minutes">
+        <item quantity="one">%1$s minuut</item>
+        <item quantity="other">%1$s minuten</item>
+    </plurals>
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_poster_days" tools:ignore="ImpliedQuantity">
+        <item quantity="one">dag op rij</item>
+        <item quantity="other">dagen op rij</item>
+    </plurals>
+    <plurals name="wrapped_poster_pizzas">
+        <item quantity="one">≈ %1$s pizza</item>
+        <item quantity="other">≈ %1$s pizza\'s</item>
+    </plurals>
+    <plurals name="wrapped_poster_goal_days">
+        <item quantity="one">doel op %1$s dag</item>
+        <item quantity="other">doel op %1$s dagen</item>
+    </plurals>
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_poster_weigh_ins" tools:ignore="ImpliedQuantity">
+        <item quantity="one">weging</item>
+        <item quantity="other">wegingen</item>
+    </plurals>
+</resources>

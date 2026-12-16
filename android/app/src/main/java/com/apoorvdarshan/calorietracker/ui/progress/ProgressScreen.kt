@@ -280,6 +280,8 @@ private fun MyProgressContent(container: AppContainer) {
         }
     }
 
+    // Fud AI Wrapped 2026: a banner while its season lasts (shared/wrapped/README.md).
+    val wrappedBanner = com.apoorvdarshan.calorietracker.ui.wrapped.rememberWrappedBannerData(container)
     var range by rememberSaveable { mutableStateOf(TimeRange.WEEK) }
     // Whole windows stepped back from the current one. Session-only and keyed on
     // the range, so switching 1W / 1M / … always lands on the current window.
@@ -418,6 +420,7 @@ private fun MyProgressContent(container: AppContainer) {
             ),
             verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
+            wrappedBanner?.let { data -> item { com.apoorvdarshan.calorietracker.ui.wrapped.WrappedProgressBanner(data) } }
             healthAge?.let { snapshot -> item { CardSection { HealthAgeCard(snapshot) } } }
 
             // 1. Segmented TimeRange picker

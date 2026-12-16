@@ -61,4 +61,5 @@
     <string name="health_insights_settings_age_desc">Toont een geschatte gezondheidsleeftijd in Voortgang.</string>
     <string name="health_insights_settings_diet">Voedingskwaliteitsscore</string>
     <string name="health_insights_settings_diet_desc">Toont een voedingskwaliteitsscore in Voortgang.</string>
+    <string name="health_insights_age_needs_profile">Voor je gezondheidsleeftijd zijn je leeftijd (18 of ouder), lengte en gewicht in je profiel nodig.</string>
 </resources>

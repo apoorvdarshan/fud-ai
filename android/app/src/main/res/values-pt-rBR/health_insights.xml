@@ -61,4 +61,5 @@
     <string name="health_insights_settings_age_desc">Mostra uma idade de saúde estimada em Progresso.</string>
     <string name="health_insights_settings_diet">Pontuação de qualidade da dieta</string>
     <string name="health_insights_settings_diet_desc">Mostra uma pontuação de qualidade da dieta em Progresso.</string>
+    <string name="health_insights_age_needs_profile">A idade de saúde precisa da sua idade (18 anos ou mais), altura e peso no seu perfil.</string>
 </resources>

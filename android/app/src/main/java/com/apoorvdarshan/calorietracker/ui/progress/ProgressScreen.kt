@@ -432,7 +432,21 @@ private fun MyProgressContent(container: AppContainer, healthOnly: Boolean = fal
             verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
             if (healthOnly) {
-                healthAge?.let { snapshot -> item { CardSection { HealthAgeCard(snapshot) } } }
+                val p = ui.profile
+                if (healthAge != null) {
+                    item { CardSection { HealthAgeCard(healthAge) } }
+                } else if (!showDietQuality && p != null && (p.age < 18 || p.heightCm <= 0.0 || p.weightKg <= 0.0)) {
+                    // Nothing else is on this view, so say why it is empty.
+                    item {
+                        CardSection {
+                            Text(
+                                stringResource(R.string.health_insights_age_needs_profile),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                }
             }
 
             // 1. Segmented TimeRange picker. In the Health view it sets the diet quality window.

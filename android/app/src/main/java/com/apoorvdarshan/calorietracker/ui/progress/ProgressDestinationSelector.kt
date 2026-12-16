@@ -28,6 +28,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -76,6 +77,7 @@ internal fun ProgressDestinationSelector(
                 modifier = Modifier
                     .weight(1f)
                     .heightIn(min = 44.dp)
+                    .testTag("progress.destination.${destination.name}")
                     .clip(RoundedCornerShape(50))
                     .then(
                         if (isSelected) Modifier.background(AppColors.CalorieGradient)

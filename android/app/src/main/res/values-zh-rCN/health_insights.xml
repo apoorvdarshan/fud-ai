@@ -60,4 +60,5 @@
     <string name="health_insights_settings_age_desc">在进度中显示估算的健康年龄。</string>
     <string name="health_insights_settings_diet">饮食质量评分</string>
     <string name="health_insights_settings_diet_desc">在进度中显示饮食质量评分。</string>
+    <string name="health_insights_age_needs_profile">健康年龄需要你在个人资料中填写年龄（18 岁或以上）、身高和体重。</string>
 </resources>

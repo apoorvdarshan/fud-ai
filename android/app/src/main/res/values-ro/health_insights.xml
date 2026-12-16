@@ -62,4 +62,5 @@
     <string name="health_insights_settings_age_desc">Arată o vârstă a sănătății estimată în Progres.</string>
     <string name="health_insights_settings_diet">Scorul calității alimentației</string>
     <string name="health_insights_settings_diet_desc">Arată un scor al calității alimentației în Progres.</string>
+    <string name="health_insights_age_needs_profile">Vârsta de sănătate are nevoie de vârsta ta (18 ani sau mai mult), înălțime și greutate în profil.</string>
 </resources>

@@ -88,6 +88,7 @@ struct ProgressOverviewModeSelector: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(mode.title)
+                .accessibilityIdentifier("progress.mode.\(mode.rawValue)")
                 .accessibilityAddTraits(selection == mode ? .isSelected : [])
             }
         }

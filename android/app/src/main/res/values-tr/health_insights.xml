@@ -61,4 +61,5 @@
     <string name="health_insights_settings_age_desc">İlerleme’de tahmini bir sağlık yaşı gösterir.</string>
     <string name="health_insights_settings_diet">Beslenme kalitesi puanı</string>
     <string name="health_insights_settings_diet_desc">İlerleme’de bir beslenme kalitesi puanı gösterir.</string>
+    <string name="health_insights_age_needs_profile">Sağlık yaşı için profilinde yaşın (18 veya üzeri), boyun ve kilon olmalı.</string>
 </resources>

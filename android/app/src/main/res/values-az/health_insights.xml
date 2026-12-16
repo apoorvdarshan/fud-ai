@@ -61,4 +61,5 @@
     <string name="health_insights_settings_age_desc">Tərəqqi bölməsində təxmini sağlamlıq yaşını göstərir.</string>
     <string name="health_insights_settings_diet">Qidalanma keyfiyyəti balı</string>
     <string name="health_insights_settings_diet_desc">Tərəqqi bölməsində qidalanma keyfiyyəti balını göstərir.</string>
+    <string name="health_insights_age_needs_profile">Sağlamlıq yaşı üçün profilində yaşın (18 və ya daha çox), boyun və çəkin olmalıdır.</string>
 </resources>

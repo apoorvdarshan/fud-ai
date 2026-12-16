@@ -4363,6 +4363,124 @@
         }
       }
     },
+    "Health age needs your age (18 or older), height and weight in your profile." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يحتاج العمر الصحي إلى عمرك (18 عامًا أو أكثر) وطولك ووزنك في ملفك الشخصي."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sağlamlıq yaşı üçün profilində yaşın (18 və ya daha çox), boyun və çəkin olmalıdır."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zdravotní věk potřebuje ve tvém profilu věk (18 nebo více), výšku a váhu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für das Gesundheitsalter braucht dein Profil dein Alter (ab 18), deine Größe und dein Gewicht."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Health age needs your age (18 or older), height and weight in your profile."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La edad de salud necesita tu edad (18 o más), altura y peso en tu perfil."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’âge santé a besoin de ton âge (18 ans ou plus), de ta taille et de ton poids dans ton profil."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हेल्थ एज के लिए आपकी प्रोफ़ाइल में आपकी उम्र (18 या अधिक), लंबाई और वज़न होना ज़रूरी है।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’età di salute richiede la tua età (18 anni o più), altezza e peso nel profilo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "健康年齢には、プロフィールの年齢（18歳以上）、身長、体重が必要です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "건강 나이를 보려면 프로필에 나이(18세 이상), 키, 체중이 있어야 해요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voor je gezondheidsleeftijd zijn je leeftijd (18 of ouder), lengte en gewicht in je profiel nodig."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiek zdrowotny wymaga w profilu twojego wieku (18 lat lub więcej), wzrostu i wagi."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A idade de saúde precisa da sua idade (18 anos ou mais), altura e peso no seu perfil."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vârsta de sănătate are nevoie de vârsta ta (18 ani sau mai mult), înălțime și greutate în profil."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для возраста здоровья в профиле нужны твой возраст (от 18 лет), рост и вес."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sağlık yaşı için profilinde yaşın (18 veya üzeri), boyun ve kilon olmalı."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для віку здоров’я в профілі потрібні твій вік (від 18 років), зріст і вага."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "健康年龄需要你在个人资料中填写年龄（18 岁或以上）、身高和体重。"
+          }
+        }
+      }
+    },
     "Health age starts from your age and adds or takes away years for four factors: weight, activity, diet quality and water. Together they move it at most 8 years down or 12 years up, and it never goes below 18." : {
       "localizations" : {
         "ar" : {

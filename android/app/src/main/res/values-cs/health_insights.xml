@@ -63,4 +63,5 @@
     <string name="health_insights_settings_age_desc">Ukazuje odhadovaný věk zdraví v Pokroku.</string>
     <string name="health_insights_settings_diet">Skóre kvality stravy</string>
     <string name="health_insights_settings_diet_desc">Ukazuje skóre kvality stravy v Pokroku.</string>
+    <string name="health_insights_age_needs_profile">Zdravotní věk potřebuje ve tvém profilu věk (18 nebo více), výšku a váhu.</string>
 </resources>

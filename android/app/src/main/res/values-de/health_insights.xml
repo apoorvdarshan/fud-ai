@@ -61,4 +61,5 @@
     <string name="health_insights_settings_age_desc">Zeigt ein geschätztes Gesundheitsalter in Fortschritt.</string>
     <string name="health_insights_settings_diet">Ernährungsqualitätswert</string>
     <string name="health_insights_settings_diet_desc">Zeigt einen Ernährungsqualitätswert in Fortschritt.</string>
+    <string name="health_insights_age_needs_profile">Für das Gesundheitsalter braucht dein Profil dein Alter (ab 18), deine Größe und dein Gewicht.</string>
 </resources>

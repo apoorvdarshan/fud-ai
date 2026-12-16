@@ -4284,6 +4284,16 @@ struct ProgressTabView: View {
     @AppStorage(HealthInsightsSettings.showHealthAgeKey) private var showHealthAge = true
     @AppStorage(HealthInsightsSettings.showDietQualityScoreKey) private var showDietQualityScore = true
 
+    /// Health age can't be estimated from this profile (under 18, or no height or weight).
+    private var healthAgeUnavailable: Bool {
+        let profile = profileStore.profile
+        return HealthAgeCalculator.unavailableReason(
+            ageYears: profile.age,
+            heightCm: profile.heightCm,
+            weightKg: weightStore.latestEntry?.weightKg ?? profile.weightKg
+        ) != nil
+    }
+
     private var overviewModes: [ProgressOverviewMode] {
         ProgressOverviewMode.allCases.filter { $0 != .health || showHealthAge || showDietQualityScore }
     }
@@ -4305,7 +4315,7 @@ struct ProgressTabView: View {
 
     private var foodRangeStatsTaskKey: String {
         let latest = foodStore.entries.first?.id.uuidString ?? "none"
-        return "\(timeRange.rawValue)|\(periodOffset)|\(foodStore.entries.count)|\(latest)"
+        return "\(progressOverviewMode.rawValue)|\(timeRange.rawValue)|\(periodOffset)|\(foodStore.entries.count)|\(latest)"
     }
 
     /// Switching ranges always lands on the current window, in the same
@@ -4545,6 +4555,15 @@ struct ProgressTabView: View {
                         VStack(spacing: 18) {
                             if let healthAgeReport {
                                 HealthAgeCard(report: healthAgeReport)
+                            } else if !showDietQualityScore, healthAgeUnavailable {
+                                // Nothing else is on this view, so say why it is empty.
+                                Text("Health age needs your age (18 or older), height and weight in your profile.", tableName: HealthInsightsText.table)
+                                    .font(.subheadline)
+                                    .foregroundStyle(.secondary)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .padding()
+                                    .background(AppColors.appCard, in: RoundedRectangle(cornerRadius: 16))
+                                    .padding(.horizontal)
                             }
                             if showDietQualityScore {
                                 // The diet quality score is for the window chosen here.
@@ -4572,6 +4591,8 @@ struct ProgressTabView: View {
                         }
                         .padding(.vertical)
                     }
+                    // Health age is worked out only while its view is open.
+                    .healthAgeReport($healthAgeReport)
                     .background(AppColors.appBackground)
                 } else {
                     WeeklyChallengeView()
@@ -4580,11 +4601,13 @@ struct ProgressTabView: View {
             .readableWidth()
             .background(AppColors.appBackground)
             .navigationBarHidden(true)
-            .healthAgeReport($healthAgeReport)
             .onChange(of: overviewModes, initial: true) { _, modes in
                 if !modes.contains(progressOverviewMode) { progressOverviewMode = .myProgress }
             }
             .task(id: foodRangeStatsTaskKey) {
+                // Only My Progress shows these numbers; the key includes the view, so they
+                // are computed when it opens.
+                guard progressOverviewMode == .myProgress else { return }
                 isLoadingFoodRangeStats = true
                 // Drop stale nutrition for a different range so charts don't lie
                 // while a longer window is still computing. Switching ranges

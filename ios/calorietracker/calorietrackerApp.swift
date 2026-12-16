@@ -141,7 +141,11 @@ struct calorietrackerApp: App {
         let completed = UserDefaults.standard.bool(forKey: WrappedSeason.completedKey)
         let hasPending = completed && !WrappedSeason.pendingFollowUps(
             done: WrappedSource.followUpsDone(),
-            plansOffered: PostUpdatePrompts.isHostedUpsellEligible
+            plansOffered: WrappedSeason.plansMayBeOffered(
+                eligible: PostUpdatePrompts.isHostedUpsellEligible,
+                hasEntitlement: RevenueCatManager.shared.hasHostedEntitlement,
+                offeringsKnown: RevenueCatManager.shared.offerings != nil
+            )
         ).isEmpty
         guard let mode = WrappedLaunchRules.automaticMode(
             inSeason: inSeason,

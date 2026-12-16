@@ -383,6 +383,16 @@ struct WrappedStatsTests {
         #expect(!neither.cards.contains(.ate))
     }
 
+    @Test func deferredPlansStayPendingUntilTheStoreAnswers() {
+        // Cold launch: offerings not loaded yet, so a deferred Plus & Pro still opens the follow-ups.
+        #expect(WrappedSeason.plansMayBeOffered(eligible: false, hasEntitlement: false, offeringsKnown: false))
+        #expect(WrappedSeason.pendingFollowUps(done: Set(WrappedSeason.FollowUp.allCases).subtracting([.plans]), plansOffered: true) == [.plans])
+        // Already subscribed, or the store answered with nothing to buy: nothing pending.
+        #expect(!WrappedSeason.plansMayBeOffered(eligible: false, hasEntitlement: true, offeringsKnown: false))
+        #expect(!WrappedSeason.plansMayBeOffered(eligible: false, hasEntitlement: false, offeringsKnown: true))
+        #expect(WrappedSeason.plansMayBeOffered(eligible: true, hasEntitlement: false, offeringsKnown: true))
+    }
+
     @Test func onlyTheAutomaticShowingIsCompletedByClose() {
         #expect(WrappedLaunchRules.closeCompletes(.automatic))
         #expect(!WrappedLaunchRules.closeCompletes(.reopened))

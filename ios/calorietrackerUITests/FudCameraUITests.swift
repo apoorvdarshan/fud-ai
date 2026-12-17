@@ -56,14 +56,22 @@ final class FudCameraUITests: XCTestCase {
         XCTAssertEqual(flash.value as? String, "Auto")
         flash.tap()
 
-        // Opened again: no tip, and AR is still off.
+        // Reopening restores the last selection, even after terminating the app.
         app.terminate()
         app.launchArguments.removeAll { $0 == "--ui-testing-reset" || $0 == "--ui-testing-onboarded" }
         app.launch()
         XCTAssertTrue(ar.waitForExistence(timeout: 30))
         XCTAssertFalse(dismiss.exists)
         XCTAssertEqual(ar.value as? String, "Off")
-        XCTAssertEqual(flash.value as? String, "Auto")
+        XCTAssertEqual(flash.value as? String, "On")
+        for expected in ["Off", "Auto"] {
+            flash.tap()
+            XCTAssertEqual(flash.value as? String, expected)
+            app.terminate()
+            app.launch()
+            XCTAssertTrue(flash.waitForExistence(timeout: 30))
+            XCTAssertEqual(flash.value as? String, expected)
+        }
     }
 
     @MainActor

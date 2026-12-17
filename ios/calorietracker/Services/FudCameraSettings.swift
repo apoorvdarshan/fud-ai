@@ -12,6 +12,7 @@ nonisolated enum FudCameraMode: String, Sendable {
 nonisolated enum FudCameraSettings {
     /// AR portion mode: on by default, then as the person last left it.
     static let arEnabledKey = "camera.arPortionMode"
+    private static let flashModeKey = "camera.foodFlashMode"
     /// Auto-detect barcodes in Photo mode: off by default.
     static let autoDetectBarcodesKey = "camera.autoDetectBarcodes"
     /// The one-time tip about AR, Barcode and Auto-detect has been shown.
@@ -23,6 +24,24 @@ nonisolated enum FudCameraSettings {
 
     static func setAREnabled(_ enabled: Bool, defaults: UserDefaults = .standard) {
         defaults.set(enabled, forKey: arEnabledKey)
+    }
+
+    static func flashMode(_ defaults: UserDefaults = .standard) -> AVCaptureDevice.FlashMode {
+        switch defaults.string(forKey: flashModeKey) {
+        case "on": return .on
+        case "off": return .off
+        default: return .auto
+        }
+    }
+
+    static func setFlashMode(_ mode: AVCaptureDevice.FlashMode, defaults: UserDefaults = .standard) {
+        let value: String
+        switch mode {
+        case .on: value = "on"
+        case .off: value = "off"
+        default: value = "auto"
+        }
+        defaults.set(value, forKey: flashModeKey)
     }
 
     static func autoDetectsBarcodes(_ defaults: UserDefaults = .standard) -> Bool {

@@ -87,7 +87,7 @@ class FoodCameraController: UIViewController {
     private let flashButton = UIButton(type: .system)
     private var lightDevice: AVCaptureDevice?
     var offersFlash: Bool { false }
-    private(set) var photoFlashMode: AVCaptureDevice.FlashMode = .auto
+    private(set) lazy var photoFlashMode: AVCaptureDevice.FlashMode = offersFlash ? FudCameraSettings.flashMode() : .auto
     private let modeControl = UISegmentedControl()
     private let scanFrame = UIView()
     private let scanHint = UILabel()
@@ -377,7 +377,7 @@ class FoodCameraController: UIViewController {
         takePhoto()
     }
 
-    // Keep the choice for this camera presentation across AR, macro and barcode switches.
+    // Changing the active device or suspending the torch must leave the saved choice intact.
     func setLightDevice(_ device: AVCaptureDevice?) {
         guard offersFlash else { return }
         if lightDevice !== device { setTorch(false) }
@@ -410,6 +410,7 @@ class FoodCameraController: UIViewController {
         case .on: photoFlashMode = .off
         default: photoFlashMode = .auto
         }
+        FudCameraSettings.setFlashMode(photoFlashMode)
         UISelectionFeedbackGenerator().selectionChanged()
         updateFlash()
     }

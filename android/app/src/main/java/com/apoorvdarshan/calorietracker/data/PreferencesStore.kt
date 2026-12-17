@@ -201,6 +201,8 @@ internal data class StartupPreferences(
  */
 const val BLUETOOTH_SCALE_PAIRED_KEY = "bluetoothScalePairedScale"
 
+enum class CameraFlashMode { AUTO, ON, OFF }
+
 /** What the user deleted from the weight history, as the Health Connect import needs it. */
 class WeightDeletions(
     val ids: Set<String>,
@@ -939,6 +941,11 @@ class PreferencesStore(
     /** Off by default: the food camera in Photo mode also opens the barcode lookup on a product barcode. */
     val autoDetectBarcodes: Flow<Boolean> = ds.data.map(::readAutoDetectBarcodes)
     suspend fun setAutoDetectBarcodes(v: Boolean) { ds.edit { it[Keys.AUTO_DETECT_BARCODES] = v } }
+
+    val foodCameraFlashMode = ds.data.map(::readFoodCameraFlashMode).distinctUntilChanged()
+    suspend fun setFoodCameraFlashMode(mode: CameraFlashMode) {
+        ds.edit { it[Keys.FOOD_CAMERA_FLASH_MODE] = mode.name }
+    }
 
     /** The one-time tip about Barcode in the food camera has been dismissed. */
     val fudCameraBarcodeTipSeen: Flow<Boolean> = ds.data.map(::readFudCameraBarcodeTipSeen)
@@ -2207,6 +2214,7 @@ class PreferencesStore(
         val PRODUCT_INFO_HIDDEN_FIELDS = stringPreferencesKey("productInfoHiddenFields")
         val SAVE_MEAL_PHOTOS_TO_GALLERY = booleanPreferencesKey("saveMealPhotosToGallery")
         val AUTO_DETECT_BARCODES = booleanPreferencesKey("autoDetectBarcodes")
+        val FOOD_CAMERA_FLASH_MODE = stringPreferencesKey("foodCameraFlashMode")
         val FUD_CAMERA_BARCODE_TIP_SEEN = booleanPreferencesKey("fudCameraBarcodeTipSeen")
         val APPEARANCE_MODE = stringPreferencesKey("appearanceMode")
         val HAPTICS_ENABLED = booleanPreferencesKey("hapticsEnabled")
@@ -2288,6 +2296,8 @@ class PreferencesStore(
 
         /** Settings → Voice Assistant from saved preferences, with each default for a missing key. */
         internal fun readAutoDetectBarcodes(prefs: Preferences): Boolean = prefs[Keys.AUTO_DETECT_BARCODES] ?: false
+        internal fun readFoodCameraFlashMode(prefs: Preferences): CameraFlashMode =
+            CameraFlashMode.entries.firstOrNull { it.name == prefs[Keys.FOOD_CAMERA_FLASH_MODE] } ?: CameraFlashMode.AUTO
         internal fun readFudCameraBarcodeTipSeen(prefs: Preferences): Boolean = prefs[Keys.FUD_CAMERA_BARCODE_TIP_SEEN] ?: false
 
         internal fun readVoiceAssistantPreferences(prefs: Preferences) = VoiceAssistantPreferences(

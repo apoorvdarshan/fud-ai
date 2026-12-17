@@ -66,6 +66,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.apoorvdarshan.calorietracker.R
+import com.apoorvdarshan.calorietracker.data.CameraFlashMode
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import com.google.mlkit.vision.barcode.BarcodeScannerOptions
 import com.google.mlkit.vision.barcode.BarcodeScanning
@@ -104,7 +105,8 @@ fun InAppCameraCaptureDialog(
     onCapture: (ByteArray) -> Unit,
     onDismiss: () -> Unit,
     barcode: FudCameraBarcode? = null,
-    foodCamera: Boolean = false
+    initialFoodFlash: CameraFlashMode? = null,
+    onFoodFlashChanged: (CameraFlashMode) -> Unit = {}
 ) {
     val context = LocalContext.current
     val cameraOpenError = stringResource(R.string.camera_error_open)
@@ -124,8 +126,23 @@ fun InAppCameraCaptureDialog(
     var imageCapture by remember { mutableStateOf<ImageCapture?>(null) }
     var isCapturing by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
-    var flashMode by rememberSaveable {
-        mutableStateOf(if (foodCamera) ImageCapture.FLASH_MODE_AUTO else ImageCapture.FLASH_MODE_OFF)
+    val foodCamera = initialFoodFlash != null
+    // Follow the stored value until the first tap, then keep taps ahead of pending writes.
+    var pickedFlash by rememberSaveable { mutableStateOf<CameraFlashMode?>(null) }
+    fun selection() = pickedFlash ?: initialFoodFlash ?: CameraFlashMode.OFF
+    val flashMode = when (selection()) {
+        CameraFlashMode.AUTO -> ImageCapture.FLASH_MODE_AUTO
+        CameraFlashMode.ON -> ImageCapture.FLASH_MODE_ON
+        CameraFlashMode.OFF -> ImageCapture.FLASH_MODE_OFF
+    }
+    fun cycleFlash() {
+        val next = when (selection()) {
+            CameraFlashMode.AUTO -> CameraFlashMode.ON
+            CameraFlashMode.ON -> CameraFlashMode.OFF
+            CameraFlashMode.OFF -> CameraFlashMode.AUTO
+        }
+        pickedFlash = next
+        if (foodCamera) onFoodFlashChanged(next)
     }
     var flashCamera by remember { mutableStateOf<Camera?>(null) }
 
@@ -298,7 +315,7 @@ fun InAppCameraCaptureDialog(
                         .padding(18.dp)
                         .clip(CircleShape)
                         .background(if (on) Color(0xFFFFCC00) else Color.Black.copy(alpha = 0.55f))
-                        .clickable(enabled = !isCapturing, role = Role.Button) { flashMode = nextFlashMode(flashMode) }
+                        .clickable(enabled = !isCapturing, role = Role.Button, onClick = ::cycleFlash)
                         .semantics { stateDescription = modeText }
                         .height(48.dp)
                         .padding(horizontal = 14.dp),
@@ -310,7 +327,7 @@ fun InAppCameraCaptureDialog(
                 }
             } else if (light != null && mode == FudCameraMode.PHOTO) {
                 IconButton(
-                    onClick = { flashMode = nextFlashMode(flashMode) },
+                    onClick = ::cycleFlash,
                     enabled = !isCapturing,
                     modifier = Modifier
                         .align(Alignment.TopEnd)
@@ -537,11 +554,4 @@ private fun BarcodeTip(modifier: Modifier, onDismiss: () -> Unit) {
             Text(stringResource(R.string.fud_camera_tip_dismiss), color = AppColors.Calorie, fontWeight = FontWeight.SemiBold)
         }
     }
-}
-
-/** Cycles the in-app camera flash: Off → Auto → On → Off. */
-private fun nextFlashMode(current: Int): Int = when (current) {
-    ImageCapture.FLASH_MODE_OFF -> ImageCapture.FLASH_MODE_AUTO
-    ImageCapture.FLASH_MODE_AUTO -> ImageCapture.FLASH_MODE_ON
-    else -> ImageCapture.FLASH_MODE_OFF
 }

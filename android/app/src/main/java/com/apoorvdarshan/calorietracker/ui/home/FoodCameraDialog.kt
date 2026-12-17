@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.ui.home
 
+import android.util.Log
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
@@ -13,10 +14,11 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
+import java.io.IOException
 import java.util.concurrent.atomic.AtomicBoolean
 
-/** Outlives the camera: the tip is marked seen after the dialog has gone. */
-private val tipScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+/** Submit choices to DataStore in tap order, even when the dialog closes straight away. */
+private val cameraSettingsScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
 /**
  * The camera for logging food: Photo, plus Barcode as a mode of the same camera.
@@ -34,6 +36,7 @@ fun FoodCameraDialog(
 ) {
     val autoDetect by prefs.autoDetectBarcodes.collectAsState(initial = null)
     val tipSeen by prefs.fudCameraBarcodeTipSeen.collectAsState(initial = null)
+    val savedFlash by prefs.foodCameraFlashMode.collectAsState(initial = null)
     val tipShown = remember { AtomicBoolean(false) }
     val showTip = autoDetect != null && tipSeen != null &&
         FudCameraRules.showsTip(barcodeAvailable, autoDetect == true, tipSeen == true)
@@ -42,19 +45,30 @@ fun FoodCameraDialog(
     // Once shown, the tip is never shown again: closing the camera counts as having seen it.
     DisposableEffect(Unit) {
         onDispose {
-            if (tipShown.get()) tipScope.launch { prefs.setFudCameraBarcodeTipSeen() }
+            if (tipShown.get()) cameraSettingsScope.launch { prefs.setFudCameraBarcodeTipSeen() }
         }
     }
 
+    // Bind only after reading the preference, so a saved Off never starts in Auto.
+    val initialFlash = savedFlash ?: return
     InAppCameraCaptureDialog(
         onCapture = onCapture,
         onDismiss = onDismiss,
-        foodCamera = true,
+        initialFoodFlash = initialFlash,
+        onFoodFlashChanged = { mode ->
+            cameraSettingsScope.launch {
+                try {
+                    prefs.setFoodCameraFlashMode(mode)
+                } catch (error: IOException) {
+                    Log.w("FoodCamera", "Could not save flash mode", error)
+                }
+            }
+        },
         barcode = if (barcodeAvailable && autoDetect != null) {
             FudCameraBarcode(
                 autoDetect = autoDetect == true,
                 showTip = showTip,
-                onTipDismissed = { tipScope.launch { prefs.setFudCameraBarcodeTipSeen() } },
+                onTipDismissed = { cameraSettingsScope.launch { prefs.setFudCameraBarcodeTipSeen() } },
                 onBarcode = onBarcode
             )
         } else null

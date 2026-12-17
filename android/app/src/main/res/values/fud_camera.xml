@@ -9,4 +9,8 @@
     <string name="fud_camera_tip_switch">Switch to Barcode to scan a product.</string>
     <string name="fud_camera_tip_auto_detect">Turn on Auto-detect barcodes in Settings to scan without switching.</string>
     <string name="fud_camera_tip_dismiss">Got it</string>
+    <string name="fud_camera_flash">Flash</string>
+    <string name="fud_camera_flash_auto">Auto</string>
+    <string name="fud_camera_flash_on">On</string>
+    <string name="fud_camera_flash_off">Off</string>
 </resources>

@@ -31,8 +31,13 @@ final class FudCameraUITests: XCTestCase {
         let ar = app.buttons["camera.ar"]
         XCTAssertTrue(ar.waitForExistence(timeout: 5))
         XCTAssertEqual(ar.value as? String, "On")
+        let flash = app.buttons["camera.flash"]
+        XCTAssertEqual(flash.value as? String, "Auto")
+        flash.tap()
+        XCTAssertEqual(flash.value as? String, "On")
         ar.tap()
         XCTAssertEqual(ar.value as? String, "Off")
+        XCTAssertEqual(flash.value as? String, "On")
 
         // Barcode mode: no shutter or AR switch, a scan hint instead.
         let mode = app.segmentedControls["camera.mode"]
@@ -41,8 +46,15 @@ final class FudCameraUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Point the camera at a barcode"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["Take photo"].exists)
         XCTAssertFalse(ar.exists)
+        XCTAssertFalse(flash.exists)
         mode.buttons["Photo"].tap()
         XCTAssertTrue(app.buttons["Take photo"].waitForExistence(timeout: 5))
+        XCTAssertEqual(flash.value as? String, "On")
+        flash.tap()
+        XCTAssertEqual(flash.value as? String, "Off")
+        flash.tap()
+        XCTAssertEqual(flash.value as? String, "Auto")
+        flash.tap()
 
         // Opened again: no tip, and AR is still off.
         app.terminate()
@@ -51,6 +63,7 @@ final class FudCameraUITests: XCTestCase {
         XCTAssertTrue(ar.waitForExistence(timeout: 30))
         XCTAssertFalse(dismiss.exists)
         XCTAssertEqual(ar.value as? String, "Off")
+        XCTAssertEqual(flash.value as? String, "Auto")
     }
 
     @MainActor

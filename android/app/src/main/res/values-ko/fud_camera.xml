@@ -9,4 +9,8 @@
     <string name="fud_camera_tip_switch">제품을 스캔하려면 바코드로 전환하세요.</string>
     <string name="fud_camera_tip_auto_detect">전환하지 않고 스캔하려면 설정에서 바코드 자동 감지를 켜세요.</string>
     <string name="fud_camera_tip_dismiss">확인</string>
+    <string name="fud_camera_flash">플래시</string>
+    <string name="fud_camera_flash_auto">자동</string>
+    <string name="fud_camera_flash_on">켬</string>
+    <string name="fud_camera_flash_off">끔</string>
 </resources>

@@ -1,6 +1,7 @@
 package com.apoorvdarshan.calorietracker.ui.components
 
 import androidx.annotation.OptIn
+import androidx.camera.core.Camera
 import androidx.camera.core.ExperimentalGetImage
 import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.ImageCapture
@@ -50,11 +51,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -62,6 +63,8 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import com.google.mlkit.vision.barcode.BarcodeScannerOptions
@@ -100,7 +103,8 @@ class FudCameraBarcode(
 fun InAppCameraCaptureDialog(
     onCapture: (ByteArray) -> Unit,
     onDismiss: () -> Unit,
-    barcode: FudCameraBarcode? = null
+    barcode: FudCameraBarcode? = null,
+    foodCamera: Boolean = false
 ) {
     val context = LocalContext.current
     val cameraOpenError = stringResource(R.string.camera_error_open)
@@ -120,8 +124,10 @@ fun InAppCameraCaptureDialog(
     var imageCapture by remember { mutableStateOf<ImageCapture?>(null) }
     var isCapturing by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
-    var flashMode by remember { mutableStateOf(ImageCapture.FLASH_MODE_OFF) }
-    var hasFlashUnit by remember { mutableStateOf(false) }
+    var flashMode by rememberSaveable {
+        mutableStateOf(if (foodCamera) ImageCapture.FLASH_MODE_AUTO else ImageCapture.FLASH_MODE_OFF)
+    }
+    var flashCamera by remember { mutableStateOf<Camera?>(null) }
 
     val barcodeAvailable = barcode != null
     val autoDetect = barcode?.autoDetect == true
@@ -216,9 +222,9 @@ fun InAppCameraCaptureDialog(
                     }
                 }
                 val captureBound = cameraProvider.isBound(capture)
-                capture.flashMode = flashMode
+                flashCamera = camera.takeIf { captureBound && it.cameraInfo.hasFlashUnit() }
+                capture.flashMode = if (flashCamera != null) flashMode else ImageCapture.FLASH_MODE_OFF
                 imageCapture = capture.takeIf { captureBound }
-                hasFlashUnit = camera.cameraInfo.hasFlashUnit()
                 focus.attach(camera, preview, previewView)
             }.onFailure {
                 error = cameraOpenError
@@ -229,10 +235,21 @@ fun InAppCameraCaptureDialog(
         onDispose {
             disposed = true
             imageCapture = null
+            flashCamera = null
             focus.detach()
             runCatching { cameraProviderFuture.get().unbindAll() }
             runCatching { scanner?.close() }
             analysisExecutor?.shutdown()
+        }
+    }
+
+    // CameraX gives an active torch priority over photo flash. Keep FLASH_MODE_ON
+    // as a capture fallback if the camera cannot turn on continuous lighting.
+    val light = flashCamera
+    if (foodCamera && light != null && mode == FudCameraMode.PHOTO && flashMode == ImageCapture.FLASH_MODE_ON) {
+        LifecycleResumeEffect(light, lifecycleOwner = lifecycleOwner) {
+            light.cameraControl.enableTorch(true)
+            onPauseOrDispose { light.cameraControl.enableTorch(false) }
         }
     }
 
@@ -267,7 +284,31 @@ fun InAppCameraCaptureDialog(
                 Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.cd_close_camera), tint = Color.White)
             }
 
-            if (hasFlashUnit && mode == FudCameraMode.PHOTO) {
+            if (light != null && mode == FudCameraMode.PHOTO && foodCamera) {
+                val (icon, label) = when (flashMode) {
+                    ImageCapture.FLASH_MODE_ON -> Icons.Filled.FlashOn to R.string.fud_camera_flash_on
+                    ImageCapture.FLASH_MODE_OFF -> Icons.Filled.FlashOff to R.string.fud_camera_flash_off
+                    else -> Icons.Filled.FlashAuto to R.string.fud_camera_flash_auto
+                }
+                val on = flashMode == ImageCapture.FLASH_MODE_ON
+                val foreground = if (on) Color.Black else Color.White
+                val modeText = stringResource(label)
+                Row(
+                    modifier = Modifier.align(Alignment.TopEnd)
+                        .padding(18.dp)
+                        .clip(CircleShape)
+                        .background(if (on) Color(0xFFFFCC00) else Color.Black.copy(alpha = 0.55f))
+                        .clickable(enabled = !isCapturing, role = Role.Button) { flashMode = nextFlashMode(flashMode) }
+                        .semantics { stateDescription = modeText }
+                        .height(48.dp)
+                        .padding(horizontal = 14.dp),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(icon, contentDescription = stringResource(R.string.fud_camera_flash), tint = foreground)
+                    Text(modeText, color = foreground, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                }
+            } else if (light != null && mode == FudCameraMode.PHOTO) {
                 IconButton(
                     onClick = { flashMode = nextFlashMode(flashMode) },
                     enabled = !isCapturing,
@@ -333,7 +374,7 @@ fun InAppCameraCaptureDialog(
                         val dir = File(context.cacheDir, "in-app-camera").apply { mkdirs() }
                         val file = File(dir, "shot-${System.currentTimeMillis()}.jpg")
                         val output = ImageCapture.OutputFileOptions.Builder(file).build()
-                        capture.flashMode = flashMode
+                        capture.flashMode = if (flashCamera != null) flashMode else ImageCapture.FLASH_MODE_OFF
                         previewView.display?.let { capture.targetRotation = it.rotation }
                         capture.takePicture(
                             output,

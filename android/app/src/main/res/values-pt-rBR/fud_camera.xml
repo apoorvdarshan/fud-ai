@@ -9,4 +9,8 @@
     <string name="fud_camera_tip_switch">Mude para Código de barras para escanear um produto.</string>
     <string name="fud_camera_tip_auto_detect">Ative Detectar códigos de barras automaticamente em Ajustes para escanear sem trocar.</string>
     <string name="fud_camera_tip_dismiss">Entendi</string>
+    <string name="fud_camera_flash">Flash</string>
+    <string name="fud_camera_flash_auto">Auto</string>
+    <string name="fud_camera_flash_on">Ativado</string>
+    <string name="fud_camera_flash_off">Desativado</string>
 </resources>

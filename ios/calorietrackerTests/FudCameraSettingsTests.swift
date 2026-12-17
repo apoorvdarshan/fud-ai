@@ -125,7 +125,7 @@ import Testing
         let missing = "\u{0}missing"
         let keys = [
             "AR", "AR portion mode", "Auto-detect barcodes", "Barcode", "Got it", "New in the camera", "Off", "On",
-            "Photo", "Point the camera at a barcode", "Switch to Barcode to scan a product.",
+            "Auto", "Flash", "Photo", "Point the camera at a barcode", "Switch to Barcode to scan a product.",
             "Turn AR on or off right here.", "Turn on Auto-detect barcodes in Settings to scan without switching.",
         ]
         let languages = ["ar", "az", "cs", "de", "es", "fr", "hi", "it", "ja", "ko", "nl", "pl", "pt-BR", "ro", "ru", "tr", "uk", "zh-Hans"]

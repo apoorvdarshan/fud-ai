@@ -84,6 +84,10 @@ class FoodCameraController: UIViewController {
     private(set) var layout = FudCameraLayout.make(mode: .photo, arSupported: false, arEnabled: false, barcodeAvailable: false, autoDetect: false)
     private var barcodeFilter = BarcodeSightingFilter()
     private let arButton = UIButton(type: .system)
+    private let flashButton = UIButton(type: .system)
+    private var lightDevice: AVCaptureDevice?
+    var offersFlash: Bool { false }
+    private(set) var photoFlashMode: AVCaptureDevice.FlashMode = .auto
     private let modeControl = UISegmentedControl()
     private let scanFrame = UIView()
     private let scanHint = UILabel()
@@ -104,6 +108,7 @@ class FoodCameraController: UIViewController {
     /// Camera access was off; turning it on in Settings restarts the camera on return.
     private var isWaitingForCameraAccess = false
     private var appActivationObserver: NSObjectProtocol?
+    private var appDeactivationObserver: NSObjectProtocol?
 
     init(title: String?) {
         titleText = title
@@ -171,6 +176,10 @@ class FoodCameraController: UIViewController {
             NotificationCenter.default.removeObserver(appActivationObserver)
             self.appActivationObserver = nil
         }
+        if let appDeactivationObserver {
+            NotificationCenter.default.removeObserver(appDeactivationObserver)
+            self.appDeactivationObserver = nil
+        }
         stopCamera()
     }
 
@@ -184,7 +193,13 @@ class FoodCameraController: UIViewController {
         ) { [weak self] _ in
             MainActor.assumeIsolated {
                 self?.restartIfCameraAccessWasGranted()
+                self?.updateFlash()
             }
+        }
+        appDeactivationObserver = NotificationCenter.default.addObserver(
+            forName: UIApplication.willResignActiveNotification, object: nil, queue: .main
+        ) { [weak self] _ in
+            MainActor.assumeIsolated { _ = self?.setTorch(false) }
         }
     }
 
@@ -226,6 +241,7 @@ class FoodCameraController: UIViewController {
     func stopCamera() {
         startCount += 1
         isCaptureSessionRunning = false
+        setLightDevice(nil)
         endFocusTracking()
         rotationObservation = nil
         rotationCoordinator = nil
@@ -244,6 +260,7 @@ class FoodCameraController: UIViewController {
         switch result {
         case .started(let device):
             isCaptureSessionRunning = true
+            setLightDevice(device)
             removeMessage()
             configureRotation(for: device)
             trackFocus(of: device)
@@ -360,8 +377,71 @@ class FoodCameraController: UIViewController {
         takePhoto()
     }
 
-    /// Automatic, like the camera this replaced (the system image picker).
-    var photoFlashMode: AVCaptureDevice.FlashMode { .auto }
+    // Keep the choice for this camera presentation across AR, macro and barcode switches.
+    func setLightDevice(_ device: AVCaptureDevice?) {
+        guard offersFlash else { return }
+        if lightDevice !== device { setTorch(false) }
+        lightDevice = device
+        updateFlash()
+    }
+
+    @discardableResult
+    func setTorch(_ on: Bool) -> Bool {
+        guard let device = lightDevice, device.hasTorch else { return false }
+        let mode: AVCaptureDevice.TorchMode = on ? .on : .off
+        guard !on || (!hasLeft && UIApplication.shared.applicationState == .active && device.isTorchAvailable),
+              device.isTorchModeSupported(mode) else { return false }
+        if device.torchMode == mode { return true }
+        do {
+            try device.lockForConfiguration()
+            defer { device.unlockForConfiguration() }
+            device.torchMode = mode
+            return true
+        } catch {
+            logger.error("[FoodCamera] Could not change the torch: \(error.localizedDescription)")
+            return false
+        }
+    }
+
+    @objc private func flashTapped() {
+        guard !hasLeft, !isCapturing, layout.showsShutter else { return }
+        switch photoFlashMode {
+        case .auto: photoFlashMode = .on
+        case .on: photoFlashMode = .off
+        default: photoFlashMode = .auto
+        }
+        UISelectionFeedbackGenerator().selectionChanged()
+        updateFlash()
+    }
+
+    private func updateFlash() {
+        var available = lightDevice?.hasTorch == true || lightDevice?.hasFlash == true
+        #if DEBUG
+        if FudCameraDemo.isActive { available = true }
+        #endif
+        flashButton.isHidden = !offersFlash || !available || !layout.showsShutter
+        let on = photoFlashMode == .on
+        setTorch(on && !flashButton.isHidden)
+        guard !flashButton.isHidden else { return }
+        let title: String
+        let symbol: String
+        switch photoFlashMode {
+        case .on: (title, symbol) = (String(localized: "On", table: "FudCamera"), "bolt.fill")
+        case .off: (title, symbol) = (String(localized: "Off", table: "FudCamera"), "bolt.slash.fill")
+        default: (title, symbol) = (String(localized: "Auto", table: "FudCamera"), "bolt.badge.a.fill")
+        }
+        var config = UIButton.Configuration.filled()
+        config.image = UIImage(systemName: symbol) ?? UIImage(systemName: "bolt.fill")
+        config.imagePadding = 6
+        config.cornerStyle = .capsule
+        config.contentInsets = NSDirectionalEdgeInsets(top: 8, leading: 14, bottom: 8, trailing: 14)
+        config.attributedTitle = AttributedString(title, attributes: AttributeContainer([.font: UIFont.systemFont(ofSize: 15, weight: .bold)]))
+        config.baseBackgroundColor = on ? .systemYellow : UIColor.black.withAlphaComponent(0.55)
+        config.baseForegroundColor = on ? .black : .white
+        flashButton.configuration = config
+        flashButton.accessibilityLabel = String(localized: "Flash", table: "FudCamera")
+        flashButton.accessibilityValue = title
+    }
 
     /// Takes a photo with AVFoundation. The AR camera overrides this while ARKit runs.
     func takePhoto() {
@@ -474,6 +554,11 @@ class FoodCameraController: UIViewController {
     }
 
     private func buildFudCameraControls() {
+        flashButton.accessibilityIdentifier = "camera.flash"
+        flashButton.addTarget(self, action: #selector(flashTapped), for: .touchUpInside)
+        flashButton.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(flashButton)
+
         var arConfiguration = UIButton.Configuration.filled()
         arConfiguration.image = UIImage(systemName: "arkit")
         arConfiguration.imagePadding = 6
@@ -523,6 +608,11 @@ class FoodCameraController: UIViewController {
 
         let guide = view.safeAreaLayoutGuide
         NSLayoutConstraint.activate([
+            flashButton.leadingAnchor.constraint(equalTo: guide.leadingAnchor, constant: 16),
+            flashButton.centerYAnchor.constraint(equalTo: arButton.centerYAnchor),
+            flashButton.heightAnchor.constraint(greaterThanOrEqualToConstant: 44),
+            flashButton.trailingAnchor.constraint(lessThanOrEqualTo: arButton.leadingAnchor, constant: -8),
+            arButton.heightAnchor.constraint(greaterThanOrEqualToConstant: 44),
             arButton.topAnchor.constraint(equalTo: guide.topAnchor, constant: 12),
             arButton.trailingAnchor.constraint(equalTo: guide.trailingAnchor, constant: -16),
 
@@ -547,6 +637,7 @@ class FoodCameraController: UIViewController {
     }
 
     private func applyLayoutToControls() {
+        updateFlash()
         arButton.isHidden = !layout.showsARToggle
         let arOn = FudCameraSettings.isAREnabled()
         arButton.configuration?.attributedTitle = AttributedString(
@@ -955,7 +1046,8 @@ nonisolated final class FoodPhotoCapture: NSObject, @unchecked Sendable {
             if let photoDimensions {
                 settings.maxPhotoDimensions = photoDimensions
             }
-            if photoOutput.supportedFlashModes.contains(flashMode) {
+            // A live torch already lights the shot. Keep flash as a fallback if it couldn't start.
+            if device?.isTorchActive != true, photoOutput.supportedFlashModes.contains(flashMode) {
                 settings.flashMode = flashMode
             }
             let id = settings.uniqueID

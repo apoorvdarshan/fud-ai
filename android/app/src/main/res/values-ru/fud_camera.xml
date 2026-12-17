@@ -9,4 +9,8 @@
     <string name="fud_camera_tip_switch">Переключитесь на «Штрихкод», чтобы отсканировать продукт.</string>
     <string name="fud_camera_tip_auto_detect">Включите «Автоопределение штрихкодов» в настройках, чтобы сканировать без переключения.</string>
     <string name="fud_camera_tip_dismiss">Понятно</string>
+    <string name="fud_camera_flash">Вспышка</string>
+    <string name="fud_camera_flash_auto">Авто</string>
+    <string name="fud_camera_flash_on">Вкл.</string>
+    <string name="fud_camera_flash_off">Выкл.</string>
 </resources>

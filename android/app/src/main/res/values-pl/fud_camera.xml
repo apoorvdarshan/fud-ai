@@ -9,4 +9,8 @@
     <string name="fud_camera_tip_switch">Przełącz na Kod kreskowy, aby zeskanować produkt.</string>
     <string name="fud_camera_tip_auto_detect">Włącz Automatycznie wykrywaj kody kreskowe w Ustawieniach, aby skanować bez przełączania.</string>
     <string name="fud_camera_tip_dismiss">Rozumiem</string>
+    <string name="fud_camera_flash">Lampa błyskowa</string>
+    <string name="fud_camera_flash_auto">Auto</string>
+    <string name="fud_camera_flash_on">Włączone</string>
+    <string name="fud_camera_flash_off">Wyłączone</string>
 </resources>

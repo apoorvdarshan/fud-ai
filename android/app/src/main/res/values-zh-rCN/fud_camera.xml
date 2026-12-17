@@ -9,4 +9,8 @@
     <string name="fud_camera_tip_switch">切换到条形码即可扫描商品。</string>
     <string name="fud_camera_tip_auto_detect">在设置中开启“自动识别条形码”，无需切换即可扫描。</string>
     <string name="fud_camera_tip_dismiss">知道了</string>
+    <string name="fud_camera_flash">闪光灯</string>
+    <string name="fud_camera_flash_auto">自动</string>
+    <string name="fud_camera_flash_on">开启</string>
+    <string name="fud_camera_flash_off">关闭</string>
 </resources>

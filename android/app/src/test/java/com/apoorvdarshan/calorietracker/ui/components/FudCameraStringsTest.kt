@@ -47,7 +47,7 @@ class FudCameraStringsTest {
     @Test
     fun everyLanguageHasEveryStringTranslated() {
         val english = strings("values")
-        assertEquals(8, english.size)
+        assertEquals(12, english.size)
         for (folder in languageFolders) {
             val translated = strings(folder)
             assertEquals(folder, english.keys, translated.keys)

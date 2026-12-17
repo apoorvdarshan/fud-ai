@@ -9,4 +9,8 @@
     <string name="fud_camera_tip_switch">商品をスキャンするにはバーコードに切り替えます。</string>
     <string name="fud_camera_tip_auto_detect">切り替えずにスキャンするには、設定で「バーコードを自動検出」をオンにします。</string>
     <string name="fud_camera_tip_dismiss">OK</string>
+    <string name="fud_camera_flash">フラッシュ</string>
+    <string name="fud_camera_flash_auto">自動</string>
+    <string name="fud_camera_flash_on">オン</string>
+    <string name="fud_camera_flash_off">オフ</string>
 </resources>

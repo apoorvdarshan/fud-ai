@@ -48,6 +48,7 @@ struct ARPortionCameraView: UIViewControllerRepresentable {
 /// (`FoodCameraController`) for the rest of the shot. That photo is not measured.
 final class ARPortionCameraController: FoodCameraController, ARSessionDelegate {
     var onSessionFailed: (() -> Void)?
+    override var offersFlash: Bool { true }
 
     private let sceneView = ARSCNView()
     private let ciContext = CIContext()
@@ -146,6 +147,7 @@ final class ARPortionCameraController: FoodCameraController, ARSessionDelegate {
 
     override func stopCamera() {
         if isARActive {
+            setLightDevice(nil)
             sceneView.session.pause()
         }
         super.stopCamera()
@@ -243,6 +245,7 @@ final class ARPortionCameraController: FoodCameraController, ARSessionDelegate {
         guard isARActive, !sessionFailed, !hasLeft else { return }
         sessionFailed = true
         onSessionFailed?()
+        setLightDevice(nil)
         sceneView.session.pause()
         isARActive = false
         switchCount += 1
@@ -277,7 +280,10 @@ final class ARPortionCameraController: FoodCameraController, ARSessionDelegate {
 
     private func configureARFocus() {
         didConfigureARFocus = true
-        guard let device = ARWorldTrackingConfiguration.configurableCaptureDeviceForPrimaryCamera else { return }
+        let primary = ARWorldTrackingConfiguration.configurableCaptureDeviceForPrimaryCamera
+        // ARKit doesn't expose a configurable focus device on single-lens phones.
+        setLightDevice(primary ?? AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back))
+        guard let device = primary else { return }
         arDevice = device
         CameraDeviceConfigurator.configureContinuousFocus(device)
         // Sets up the standard camera now, so a close-up or a switch to it starts sooner.
@@ -372,6 +378,7 @@ final class ARPortionCameraController: FoodCameraController, ARSessionDelegate {
         view.insertSubview(snapshot, aboveSubview: sceneView)
         handOffSnapshot = snapshot
         handOffStartAttempts = 0
+        setLightDevice(nil)
         sceneView.session.pause()
         sceneView.isHidden = true
         arDevice = nil
@@ -387,10 +394,6 @@ final class ARPortionCameraController: FoodCameraController, ARSessionDelegate {
         handOffStartAttempts += 1
         super.startCamera()
     }
-
-    /// The AR camera never used the flash; the close-up camera that replaces it keeps it
-    /// off too. With AR off it is the plain camera, flash on automatic.
-    override var photoFlashMode: AVCaptureDevice.FlashMode { closeUpHandedOff ? .off : super.photoFlashMode }
 
     // MARK: - Measuring
 
@@ -439,6 +442,24 @@ final class ARPortionCameraController: FoodCameraController, ARSessionDelegate {
         }
         guard let frame = sceneView.session.currentFrame else { return }
         isCapturing = true
+        // ARKit captures video frames without AVCapturePhotoSettings. In dim light
+        // (ARKit's neutral intensity is 1000), allow exposure to settle on a lit frame.
+        if photoFlashMode == .auto, let estimate = frame.lightEstimate,
+           estimate.ambientIntensity < 250, setTorch(true) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in
+                self?.captureARFrame()
+            }
+        } else {
+            captureARFrame()
+        }
+    }
+
+    private func captureARFrame() {
+        guard isARActive, !hasLeft, isCapturing, let frame = sceneView.session.currentFrame else {
+            if photoFlashMode == .auto { setTorch(false) }
+            isCapturing = false
+            return
+        }
         let orientation = sceneOrientation
         let fallbackScale = measure(frame, orientation: orientation)
         sceneView.session.captureHighResolutionFrame { [weak self] highResolutionFrame, _ in
@@ -464,6 +485,7 @@ final class ARPortionCameraController: FoodCameraController, ARSessionDelegate {
         fallbackScale: PortionScale?,
         orientation: UIInterfaceOrientation
     ) {
+        if photoFlashMode == .auto { setTorch(false) }
         guard !hasLeft else { return }
         let photoFrame = highResolutionFrame ?? fallbackFrame
         // The high-resolution still has its own intrinsics for its size.

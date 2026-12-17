@@ -49,6 +49,7 @@ fun FoodCameraDialog(
     InAppCameraCaptureDialog(
         onCapture = onCapture,
         onDismiss = onDismiss,
+        foodCamera = true,
         barcode = if (barcodeAvailable && autoDetect != null) {
             FudCameraBarcode(
                 autoDetect = autoDetect == true,

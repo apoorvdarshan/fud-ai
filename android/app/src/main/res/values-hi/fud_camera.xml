@@ -9,4 +9,8 @@
     <string name="fud_camera_tip_switch">किसी प्रोडक्ट को स्कैन करने के लिए बारकोड पर जाएँ।</string>
     <string name="fud_camera_tip_auto_detect">बिना बदले स्कैन करने के लिए सेटिंग्स में बारकोड अपने-आप पहचानें चालू करें।</string>
     <string name="fud_camera_tip_dismiss">समझ गया</string>
+    <string name="fud_camera_flash">फ़्लैश</string>
+    <string name="fud_camera_flash_auto">ऑटो</string>
+    <string name="fud_camera_flash_on">चालू</string>
+    <string name="fud_camera_flash_off">बंद</string>
 </resources>

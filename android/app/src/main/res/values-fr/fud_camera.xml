@@ -9,4 +9,8 @@
     <string name="fud_camera_tip_switch">Passez à Code-barres pour scanner un produit.</string>
     <string name="fud_camera_tip_auto_detect">Activez Détecter les codes-barres automatiquement dans Réglages pour scanner sans changer de mode.</string>
     <string name="fud_camera_tip_dismiss">Compris</string>
+    <string name="fud_camera_flash">Flash</string>
+    <string name="fud_camera_flash_auto">Auto</string>
+    <string name="fud_camera_flash_on">Activé</string>
+    <string name="fud_camera_flash_off">Désactivé</string>
 </resources>

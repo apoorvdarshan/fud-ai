@@ -77,9 +77,7 @@ class FoodRepository(
 
     suspend fun addEntry(entry: FoodEntry): Boolean {
         if (prefs.fastingSessions.first().any { it.isActive }) return false
-        // Decode + append + encode in one transaction: a diary that fails to
-        // decode is preserved, never replaced by `[entry]`.
-        prefs.updateFoodEntries { current -> current + entry }
+        prefs.appendFoodEntry(entry)
         // Don't hold Log on Health Connect: a stalled binder call froze the Review Food sheet.
         healthRetry.syncInBackground(entry, isUpdate = false)
         // One-time organic review moment: the first successful food log (iOS parity).

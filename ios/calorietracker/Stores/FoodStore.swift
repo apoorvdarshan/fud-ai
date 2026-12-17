@@ -570,15 +570,28 @@ class FoodStore {
         // Application Support forever. Skip files that a favorite or a
         // surviving entry still references (same filename, different id).
         let surviving = Set(newEntries.map(\.id))
-        let survivingFilenames = Set(newEntries.flatMap(\.allImageFilenames))
-        let favoriteFilenames = Set(favorites.flatMap(\.allImageFilenames))
-        for old in entries where !surviving.contains(old.id) {
+        var reserved = Set(newEntries.flatMap(\.allImageFilenames))
+        reserved.formUnion(favorites.flatMap(\.allImageFilenames))
+        // Resolve potential JPEG collisions once for the whole batch. A re-logged
+        // meal can use another entry's filename, including an ingredient photo.
+        var owners = [String: Set<UUID>]()
+        for old in entries {
             for filename in old.allImageFilenames {
-                if survivingFilenames.contains(filename) || favoriteFilenames.contains(filename) { continue }
+                owners[filename, default: []].insert(old.id)
+                if surviving.contains(old.id) || reserved.contains(filename) { continue }
                 FoodImageStore.shared.delete(filename: filename)
             }
         }
-        entries = newEntries.map { var e = $0; offloadImageToDiskIfNeeded(&e); return e }
+        entries = newEntries.map { original in
+            var entry = original
+            offloadImageToDiskIfNeeded(&entry) { filename, id in
+                // Reserve each new write too: old backups can have duplicate IDs.
+                guard reserved.insert(filename).inserted else { return true }
+                guard let ids = owners[filename] else { return false }
+                return ids.count > 1 || !ids.contains(id)
+            }
+            return entry
+        }
         saveEntries()
         onEntriesChanged?()
     }
@@ -677,17 +690,19 @@ class FoodStore {
     /// the bytes to disk and stamp the filename onto the entry. No-op when
     /// there are no bytes, or when a filename is already set (idempotent).
     /// The 4 MiB UserDefaults cap demands we never persist raw bytes.
-    private func offloadImageToDiskIfNeeded(_ entry: inout FoodEntry) {
-        let primaryStorageID = isImageStillReferenced(filename: "\(entry.id.uuidString).jpg", excludingEntryID: entry.id)
-            ? UUID() : entry.id
-        if entry.imageFilename == nil, let data = entry.imageData,
-           let filename = FoodImageStore.shared.store(data: data, for: primaryStorageID) {
-            entry.imageFilename = filename
+    private func offloadImageToDiskIfNeeded(
+        _ entry: inout FoodEntry,
+        isReferenced: ((String, UUID) -> Bool)? = nil
+    ) {
+        let referenced = isReferenced ?? isImageStillReferenced
+        if entry.imageFilename == nil, let data = entry.imageData {
+            let storageID = referenced("\(entry.id.uuidString).jpg", entry.id) ? UUID() : entry.id
+            entry.imageFilename = FoodImageStore.shared.store(data: data, for: storageID)
         }
         if entry.additionalImageFilenames.count < entry.additionalImageData.count {
             var filenames = entry.additionalImageFilenames
             for index in filenames.count..<entry.additionalImageData.count {
-                let storageID = isImageStillReferenced(filename: "\(entry.id.uuidString)-\(index + 1).jpg", excludingEntryID: entry.id)
+                let storageID = referenced("\(entry.id.uuidString)-\(index + 1).jpg", entry.id)
                     ? UUID() : entry.id
                 if let filename = FoodImageStore.shared.store(
                     data: entry.additionalImageData[index],

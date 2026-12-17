@@ -235,7 +235,7 @@ class PreferencesStore(
 
     private fun <T> jsonListFlow(key: Preferences.Key<String>, serializer: KSerializer<T>): Flow<List<T>> =
         ds.data.map { prefs -> prefs[key] }.distinctUntilChanged().map { raw ->
-            decodedLists.getOrDecode(key.name, raw) { decodeList(raw, serializer, key.name).itemsOrEmpty }
+            cachedList(key, serializer, raw).itemsOrEmpty
         }.flowOn(Dispatchers.Default)
 
     /**
@@ -244,6 +244,9 @@ class PreferencesStore(
      * megabyte diary again; now an unchanged blob is decoded once and the immutable result shared.
      */
     private val decodedLists get() = DecodedListCache.shared
+
+    private fun <T> cachedList(key: Preferences.Key<String>, serializer: KSerializer<T>, raw: String?) =
+        decodedLists.getOrDecode(key.name, raw) { decodeList(raw, serializer, key.name) }
 
     private fun <T> decodeList(raw: String?, serializer: KSerializer<T>, name: String): PersistedListDecode<T> {
         val decoded = LenientJsonList.decode(json, serializer, raw)
@@ -1663,9 +1666,9 @@ class PreferencesStore(
      * [foodEntries] is emitting an empty list for a diary that still exists on
      * disk; the next mutation preserves the raw blob before replacing it.
      */
-    val foodEntriesCorrupt: Flow<Boolean> = ds.data.map { prefs ->
-        LenientJsonList.decode(json, FoodEntry.serializer(), prefs[Keys.FOOD_ENTRIES]) is PersistedListDecode.Corrupt
-    }.flowOn(Dispatchers.Default)
+    val foodEntriesCorrupt: Flow<Boolean> = ds.data.map { it[Keys.FOOD_ENTRIES] }.distinctUntilChanged()
+        .map { cachedList(Keys.FOOD_ENTRIES, FoodEntry.serializer(), it) is PersistedListDecode.Corrupt }
+        .flowOn(Dispatchers.Default)
 
     suspend fun setFoodEntries(entries: List<FoodEntry>) {
         updateFoodEntries { entries }
@@ -1704,6 +1707,48 @@ class PreferencesStore(
     suspend fun updateFoodEntries(transform: (List<FoodEntry>) -> List<FoodEntry>): List<FoodEntry> =
         updateJsonList(Keys.FOOD_ENTRIES, FoodEntry.serializer(), transform)
 
+    internal suspend fun appendFoodEntry(entry: FoodEntry) {
+        ds.edit { prefs ->
+            // DataStore runs the transform in the caller's context, often the review screen.
+            // Keep a cold decode and the copy of a large array off the UI thread.
+            kotlinx.coroutines.withContext(Dispatchers.Default) {
+                val decoded = cachedList(Keys.FOOD_ENTRIES, FoodEntry.serializer(), prefs[Keys.FOOD_ENTRIES])
+                appendFoodEntries(prefs, decoded, listOf(entry))
+            }
+        }
+    }
+
+    /** Called inside the edit that read the diary. Only a fully decoded array is safe to extend. */
+    private fun appendFoodEntries(
+        prefs: MutablePreferences,
+        decoded: PersistedListDecode<FoodEntry>,
+        added: List<FoodEntry>
+    ) {
+        val key = Keys.FOOD_ENTRIES
+        preserveIfUnreadable(prefs, key, decoded)
+        val serializer = ListSerializer(FoodEntry.serializer())
+        if (decoded !is PersistedListDecode.Decoded || decoded.dropped != 0) {
+            prefs[key] = json.encodeToString(serializer, decoded.itemsOrEmpty + added)
+            return
+        }
+
+        // Keep the existing backup format and atomic DataStore write. Copy the validated
+        // array up to its closing bracket, preserving even fields from newer builds.
+        val suffix = json.encodeToString(serializer, added)
+        val raw = decoded.raw
+        val updated = if (decoded.items.isEmpty()) suffix else buildString(raw.length + suffix.length) {
+            append(raw, 0, raw.lastIndexOf(']'))
+            append(',')
+            append(suffix, 1, suffix.length)
+        }
+        prefs[key] = updated
+        // Round-trip only the new rows: timestamps persist at millisecond precision and
+        // callers can own mutable ingredient lists. Readers always match by stored text,
+        // so a failed commit or a restore cannot expose this snapshot for another value.
+        val items = decoded.items + json.decodeFromString(serializer, suffix)
+        decodedLists.put(key.name, PersistedListDecode.Decoded(items, dropped = 0, raw = updated))
+    }
+
     /**
      * Appends what [plan] returns to the food log, inside the transaction [plan] ran in,
      * so a repeating food's last-logged day is saved together with the entries it
@@ -1717,13 +1762,11 @@ class PreferencesStore(
         ds.edit { prefs ->
             val fasts = decodeList(prefs[Keys.FASTING_SESSIONS], FastingSession.serializer(), Keys.FASTING_SESSIONS.name)
             if (fasts.itemsOrEmpty.any { it.isActive }) return@edit
-            val decoded = decodeList(prefs[Keys.FOOD_ENTRIES], FoodEntry.serializer(), Keys.FOOD_ENTRIES.name)
+            val decoded = cachedList(Keys.FOOD_ENTRIES, FoodEntry.serializer(), prefs[Keys.FOOD_ENTRIES])
             if (decoded is PersistedListDecode.Corrupt) return@edit
             added = plan(prefs, decoded.itemsOrEmpty)
             if (added.isEmpty()) return@edit
-            preserveIfUnreadable(prefs, Keys.FOOD_ENTRIES, decoded)
-            prefs[Keys.FOOD_ENTRIES] =
-                json.encodeToString(ListSerializer(FoodEntry.serializer()), decoded.itemsOrEmpty + added)
+            appendFoodEntries(prefs, decoded, added)
         }
         return added
     }
@@ -2319,21 +2362,20 @@ class PreferencesStore(
     }
 }
 
-/** One decoded list per store key, valid only for the exact stored text it was decoded from. */
+/** Cache the decode outcome as well as the rows: a partial read still needs preservation on write. */
 internal class DecodedListCache {
-    private class Entry(val raw: String?, val items: List<*>)
-    private val entries = java.util.concurrent.ConcurrentHashMap<String, Entry>()
+    private val entries = java.util.concurrent.ConcurrentHashMap<String, PersistedListDecode<*>>()
 
     @Suppress("UNCHECKED_CAST")
-    fun <T> get(name: String, raw: String?): List<T>? {
+    fun <T> get(name: String, raw: String?): PersistedListDecode<T>? {
         val entry = entries[name] ?: return null
         // DataStore hands back the same String until the key is written, so this is usually a
         // reference check; equals covers an identical rewrite.
-        return if (entry.raw === raw || entry.raw == raw) entry.items as List<T> else null
+        return if (entry.rawOrNull == raw) entry as PersistedListDecode<T> else null
     }
 
-    fun put(name: String, raw: String?, items: List<*>) {
-        entries[name] = Entry(raw, items)
+    fun put(name: String, decoded: PersistedListDecode<*>) {
+        entries[name] = decoded
     }
 
     private val locks = java.util.concurrent.ConcurrentHashMap<String, Any>()
@@ -2342,11 +2384,11 @@ internal class DecodedListCache {
      * The cached list for [raw], or [decode] run once: readers that miss together wait for the
      * first decode instead of each keeping their own copy of a multi-megabyte list.
      */
-    fun <T> getOrDecode(name: String, raw: String?, decode: () -> List<T>): List<T> {
+    fun <T> getOrDecode(name: String, raw: String?, decode: () -> PersistedListDecode<T>): PersistedListDecode<T> {
         get<T>(name, raw)?.let { return it }
         synchronized(locks.computeIfAbsent(name) { Any() }) {
             get<T>(name, raw)?.let { return it }
-            return decode().also { put(name, raw, it) }
+            return decode().also { put(name, it) }
         }
     }
 

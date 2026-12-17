@@ -6,7 +6,7 @@ Release workflows that reuse Quality checks also wait for both jobs to pass.
 | Job | Checks |
 | --- | --- |
 | `android` | Debug JVM unit tests, Release lint, and an unsigned minified Release APK build. |
-| `android-instrumentation (0)` / `(1)` | All Debug instrumentation tests, including Compose component tests and full-app UI flows, split across two headless Android 16 / API 36 emulators by AndroidJUnitRunner sharding. Every test runs in exactly one shard; a shard that runs no tests fails. |
+| `android-instrumentation (0)` / `(1)` | AndroidJUnitRunner splits the regular Debug tests across two headless API 36 emulators. Shard 0 then runs both food camera regressions on its emulator with a 128 MiB heap. Empty shards and missing regression results fail the job. |
 
 CI's Release build catches R8, resource shrinking, and packaging failures before a
 release tag. It does not install or test the Release APK, sign it with a store
@@ -30,7 +30,8 @@ with `adb devices`. Replace the example serial below with that emulator's serial
 
 ```sh
 cd android
-ANDROID_SERIAL=emulator-5554 ./gradlew :app:connectedDebugAndroidTest -PworkoutVectors=sample
+ANDROID_SERIAL=emulator-5554 ./gradlew :app:connectedDebugAndroidTest -PworkoutVectors=sample \
+  -Pandroid.testInstrumentationRunnerArguments.notClass=com.apoorvdarshan.calorietracker.ui.home.FoodCameraRegressionTest
 ```
 
 The custom `FudAITestRunner` runs the Debug app with isolated test startup, without
@@ -60,6 +61,32 @@ Gradle's build and configuration caches are on. Unit test results are never take
 from the build cache (the tests read repository files that are not task inputs),
 and signed store builds (Android Release, through store-release's `android-publish.yml`)
 use `--no-build-cache`.
+
+## Food camera regressions
+
+Use a disposable Google APIs AVD that supports `adb root`. From the repository
+root, start it with the sample EAN-13 image as its rear camera:
+
+```sh
+emulator -avd YOUR_AVD -port 5554 -no-snapshot -no-audio -camera-front none \
+  -camera-back "imagefile:$PWD/scripts/ci/food-camera-ean13.png"
+```
+
+In a second terminal, from the repository root:
+
+```sh
+./android/gradlew -p android :app:assembleDebug :app:assembleDebugAndroidTest -PworkoutVectors=sample
+ANDROID_SERIAL=emulator-5554 bash scripts/ci/run_food_camera_tests.sh
+```
+
+The script restarts the emulator's Android runtime with a 128 MiB app heap
+and installs the Debug and test APKs. It resets Debug data. Discard the AVD
+afterwards. The camera test checks that CameraX and ML Kit deliver `3017620422003`
+in both Barcode and automatic Photo modes. The memory test submits a generated
+JPEG of at least 6.7 MB with 2,200 meals and 32 active diary readers, then
+checks the draft, saved photo and diary. Only the AI reply is simulated, using
+a server inside the emulator. The job saves the output in `food-camera.log`
+in the shard 0 report.
 
 ## Results and scope
 

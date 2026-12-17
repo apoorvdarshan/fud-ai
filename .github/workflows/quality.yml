@@ -116,7 +116,7 @@ jobs:
       AVD_PROFILE: pixel_2
       AVD_CORES: 4
       AVD_RAM_SIZE: 4096M
-      AVD_OPTIONS: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+      AVD_OPTIONS: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back imagefile:${{ github.workspace }}/scripts/ci/food-camera-ean13.png -camera-front none
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -177,6 +177,7 @@ jobs:
           bash "$GITHUB_WORKSPACE/scripts/ci/wait_for_emulator_idle.sh"
           adb logcat -c
           ./gradlew :app:connectedDebugAndroidTest -PworkoutVectors=sample --stacktrace \
+            -Pandroid.testInstrumentationRunnerArguments.notClass=com.apoorvdarshan.calorietracker.ui.home.FoodCameraRegressionTest \
             -Pandroid.testInstrumentationRunnerArguments.numShards="$TEST_SHARDS" \
             -Pandroid.testInstrumentationRunnerArguments.shardIndex="$TEST_SHARD" \
             2>&1 | tee "$RUNNER_TEMP/android-test-logs/instrumentation.log"
@@ -184,6 +185,11 @@ jobs:
           ran=$(find app/build/outputs/androidTest-results/connected -name '*.xml' -exec grep -ho '<testcase ' {} + 2>/dev/null | wc -l | tr -d ' ')
           echo "shard $TEST_SHARD of $TEST_SHARDS ran $ran test(s)"
           [ "$ran" -gt 0 ] || { echo "error: shard $TEST_SHARD ran no tests" >&2; exit 1; }
+          # Restart Android only after the regular tests, so their heap is unchanged.
+          if [ "$TEST_SHARD" = 0 ]; then
+            bash "$GITHUB_WORKSPACE/scripts/ci/run_food_camera_tests.sh" \
+              2>&1 | tee "$RUNNER_TEMP/android-test-logs/food-camera.log"
+          fi
           SH
       # A booted emulator snapshot taken before any app is installed: tests still
       # start from a device with no Fud AI data, without a cold boot each run. It is
@@ -205,7 +211,7 @@ jobs:
             --image "system-images;android-${AVD_API_LEVEL};${AVD_TARGET};${AVD_ARCH}" < "$RUNNER_TEMP/sdk-packages.txt")
           emulator=$(sed -n 's/^emulator=//p' <<< "$versions")
           image=$(sed -n 's/^system_image=//p' <<< "$versions")
-          setup=$({ printf '%s\n' "$AVD_OPTIONS"; cat scripts/ci/wait_for_emulator_idle.sh; } | sha256sum | cut -c1-16)
+          setup=$({ printf '%s\n' "$AVD_OPTIONS"; cat scripts/ci/wait_for_emulator_idle.sh scripts/ci/food-camera-ean13.png; } | sha256sum | cut -c1-16)
           key="avd-v4-api${AVD_API_LEVEL}-${AVD_TARGET}-${AVD_ARCH}-${AVD_PROFILE}-${AVD_CORES}cpu-${AVD_RAM_SIZE}"
           key="${key}-emu${emulator}-img${image}-${ImageOS:?}-${setup}"
           echo "key=$key" | tee -a "$GITHUB_OUTPUT"

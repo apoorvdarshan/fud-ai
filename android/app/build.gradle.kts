@@ -497,6 +497,7 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation("androidx.test:runner:1.7.0")
     androidTestImplementation("androidx.test:core:1.7.0")
+    androidTestImplementation("com.squareup.okhttp3:mockwebserver:${libs.versions.okhttp.get()}")
     // Billing responses are isolated in UI tests; no real store account or purchase.
     androidTestImplementation("io.mockk:mockk-android:1.14.13")
     debugImplementation(libs.androidx.compose.ui.test.manifest)

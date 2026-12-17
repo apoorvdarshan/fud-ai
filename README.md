@@ -18,7 +18,6 @@
   <img src="https://img.shields.io/badge/privacy-local--first-brightgreen" alt="Local-first privacy">
   <img src="https://img.shields.io/badge/languages-iOS%2019%20%2F%20Android%2019-blue" alt="iOS 19 languages / Android 19 languages">
   <img src="https://img.shields.io/badge/license-MIT-green" alt="License">
-  <a href="#credits"><img src="docs/assets/code-reviews.svg" alt="Code reviews by Qodo and Greptile"></a>
   <img src="https://img.shields.io/badge/Udyam-Registered-green" alt="Udyam Registered">
   <img src="https://img.shields.io/badge/D--U--N--S-311099925-blue" alt="D-U-N-S 311099925">
   <a href="https://github.com/apoorvdarshan/fud-ai/stargazers"><img src="https://img.shields.io/github/stars/apoorvdarshan/fud-ai?style=flat&logo=github&color=yellow" alt="GitHub stars"></a>
@@ -441,13 +440,5 @@ Thanks to everyone who has contributed to making Fud AI better:
 </a>
 
 ## Credits
-
-Automated code reviews by [Qodo](https://www.qodo.ai/solutions/open-source/) and [Greptile](https://www.greptile.com/).
-
-Thanks to [Qodo](https://www.qodo.ai/solutions/open-source/) for providing free AI code reviews through its open-source program.
-
-Thanks to [Greptile](https://www.greptile.com/open-source) for providing free review credits through its open-source program.
-
-[![Greptile: The War on Bugs](https://www.greptile.com/badge.svg)](https://www.greptile.com/?utm_source=oss_badge&utm_medium=readme&utm_campaign=greptile_for_open_source)
 
 Exercise data, muscle glyphs, and barcode nutrition data come from open projects — see [ASSET_CREDITS.md](ASSET_CREDITS.md).

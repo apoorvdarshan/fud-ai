@@ -34,6 +34,7 @@ jobs:
             /scripts/ci/ensure_metal_toolchain.sh
             /scripts/ci/check_ios_test_counts.py
             /scripts/ci/test_check_ios_test_counts.py
+            /shared/nutrition-goals/
             /shared/workout-vectors/sample-pack.txt
             /shared/workout-vectors/exercise-visual-manifest.json
       - name: Check out only the workout sample frames

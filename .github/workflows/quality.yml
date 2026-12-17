@@ -50,6 +50,7 @@ jobs:
             /ios/calorietracker/VoiceAssistant/VoiceAssistantTools.json
             /scripts/health_insights_reference.py
             /shared/health-insights/
+            /shared/nutrition-goals/
             /ios/calorietrackerTests/HealthInsightsVectors.json
             /shared/workout-vectors/
             !/shared/workout-vectors/*_v2_*.png

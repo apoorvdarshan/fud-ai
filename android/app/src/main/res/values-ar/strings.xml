@@ -643,6 +643,8 @@
     <string name="progress_range_all">الكل</string>
     <string name="progress_previous_period">الفترة السابقة</string>
     <string name="progress_next_period">الفترة التالية</string>
+    <string name="progress_range_custom">نطاق مخصص</string>
+    <string name="progress_range_custom_note">يُعرض تغيّر الوزن والسعرات الحرارية والمتوسطات لهذه التواريخ.</string>
 
     <string name="weekly_recap_title">الملخص الأسبوعي</string>
     <string name="weekly_recap_previous_week">الأسبوع السابق</string>

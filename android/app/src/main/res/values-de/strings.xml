@@ -646,6 +646,8 @@
     <string name="progress_range_all">Alle</string>
     <string name="progress_previous_period">Vorheriger Zeitraum</string>
     <string name="progress_next_period">Nächster Zeitraum</string>
+    <string name="progress_range_custom">Eigener Zeitraum</string>
+    <string name="progress_range_custom_note">Gewichtsveränderung, Kalorien und Durchschnittswerte werden für diesen Zeitraum angezeigt.</string>
 
     <string name="weekly_recap_title">Wochenrückblick</string>
     <string name="weekly_recap_previous_week">Vorherige Woche</string>

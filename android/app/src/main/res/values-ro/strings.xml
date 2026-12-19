@@ -637,6 +637,8 @@
     <string name="progress_range_all">Tot</string>
     <string name="progress_previous_period">Perioada anterioară</string>
     <string name="progress_next_period">Perioada următoare</string>
+    <string name="progress_range_custom">Interval personalizat</string>
+    <string name="progress_range_custom_note">Variația greutății, caloriile și mediile sunt afișate pentru aceste date.</string>
 
     <string name="weekly_recap_title">Rezumat săptămânal</string>
     <string name="weekly_recap_previous_week">Săptămâna anterioară</string>

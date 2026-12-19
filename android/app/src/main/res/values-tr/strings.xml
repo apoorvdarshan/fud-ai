@@ -600,6 +600,8 @@
     <string name="progress_range_all">Tümü</string>
     <string name="progress_previous_period">Önceki dönem</string>
     <string name="progress_next_period">Sonraki dönem</string>
+    <string name="progress_range_custom">Özel aralık</string>
+    <string name="progress_range_custom_note">Kilo değişimi, kaloriler ve ortalamalar bu tarihler için gösterilir.</string>
 
     <string name="weekly_recap_title">Haftalık Özet</string>
     <string name="weekly_recap_previous_week">Önceki hafta</string>

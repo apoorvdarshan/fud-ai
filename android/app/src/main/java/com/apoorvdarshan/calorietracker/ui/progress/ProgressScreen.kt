@@ -43,6 +43,7 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.ListAlt
 import androidx.compose.material.icons.filled.AddCircle
 import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -91,6 +92,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -162,7 +164,7 @@ import kotlin.math.roundToInt
  * including the per-section components in ProgressComponents.swift.
  *
  * Layout (top -> bottom):
- *   1. Time range menu — 1W / 1M / 3M / 6M / 1Y / All
+ *   1. Time range menu — 1W / 1M / 3M / 6M / 1Y / All / Custom (the user's own dates)
  *   2. WeightChartSection — Weight title + Log Weight pill + StatBadges
  *      (Current, Goal, Net Change, Average) + line chart with green dashed goal rule
  *   3. WeightHistoryLink — only shown if any weight entries exist; shows
@@ -296,6 +298,16 @@ private fun MyProgressContent(container: AppContainer, healthOnly: Boolean = fal
     // Whole windows stepped back from the current one. Session-only and keyed on
     // the range, so switching 1W / 1M / … always lands on the current window.
     var periodOffset by rememberSaveable(range) { mutableIntStateOf(0) }
+    // The dates picked for Custom (#831), kept the way the range itself is, so coming
+    // back to Custom restores them. While Custom is selected, `range` keeps the rolling
+    // window it was left on.
+    var customDays by rememberSaveable(stateSaver = CustomProgressRange.Saver) {
+        mutableStateOf<CustomProgressRange?>(null)
+    }
+    var customSelected by rememberSaveable { mutableStateOf(false) }
+    var showCustomRange by rememberSaveable { mutableStateOf(false) }
+    // The dates Custom is showing; null while a rolling window is selected.
+    val activeCustomDays = customDays.takeIf { customSelected }
     var showAddDialog by remember { mutableStateOf(false) }
     // "From Scale" is offered while the Bluetooth scale is turned on. The sheet is presented
     // from here, not from the button: turning the feature off inside it takes the button
@@ -311,7 +323,8 @@ private fun MyProgressContent(container: AppContainer, healthOnly: Boolean = fal
     var selectedMetric by rememberSaveable { mutableStateOf(ProgressMetric.WEIGHT) }
 
     // Filter weights + body fats to range
-    val (rangeStartDate, rangeEndDate) = range.dateRange(offset = periodOffset)
+    val (rangeStartDate, rangeEndDate) = activeCustomDays?.let { it.start to it.end }
+        ?: range.dateRange(offset = periodOffset)
     val zone = ZoneId.systemDefault()
     val rangeStart = rangeStartDate.atStartOfDay(zone).toInstant()
     val rangeEndExclusive = rangeEndDate.plusDays(1).atStartOfDay(zone).toInstant()
@@ -331,6 +344,19 @@ private fun MyProgressContent(container: AppContainer, healthOnly: Boolean = fal
         runCatching { LocalDate.parse(session.diaryDateKey) }.getOrNull()?.let { date ->
             date in rangeStartDate..rangeEndDate
         } == true
+    }
+    // How far back Custom may start: the first day anything Progress charts was recorded,
+    // or the All window's first day while there is nothing yet.
+    fun earliestRecordedDay(): LocalDate {
+        val instants = listOfNotNull(
+            ui.entries.minOfOrNull { it.date },
+            ui.bodyFatEntries.minOfOrNull { it.date },
+            foods.minOfOrNull { it.timestamp },
+            importedWorkouts.minOfOrNull { it.startedAt }
+        )
+        val days = instants.map { it.atZone(zone).toLocalDate() } +
+            reliableWorkoutBurnSessions.mapNotNull { runCatching { LocalDate.parse(it.diaryDateKey) }.getOrNull() }
+        return days.minOrNull() ?: TimeRange.ALL_TIME.dateRange().first
     }
     // Body Fat segment only renders when the user has opted in — same visibility
     // rule as iOS: hidden entirely for users who never set body fat OR a goal.
@@ -404,14 +430,14 @@ private fun MyProgressContent(container: AppContainer, healthOnly: Boolean = fal
     // cancels the previous LaunchedEffect so the picker stays interruptible.
     var foodRangeStats by remember { mutableStateOf<ProgressFoodRangeStats?>(null) }
     var isLoadingFoodRangeStats by remember { mutableStateOf(false) }
-    LaunchedEffect(foods, range, rangeEndDate, zone, ui.profile, optionalNutrientGoals) {
+    LaunchedEffect(foods, range, rangeStartDate, rangeEndDate, zone, ui.profile, optionalNutrientGoals) {
         if (healthOnly) return@LaunchedEffect
         isLoadingFoodRangeStats = true
         foodRangeStats = null
         val computed = withContext(Dispatchers.Default) {
             computeProgressFoodRangeStats(
                 foods = foods,
-                dayCount = range.days,
+                dayCount = activeCustomDays?.dayCount ?: range.days,
                 endDay = rangeEndDate,
                 zone = zone,
                 profile = ui.profile,
@@ -456,9 +482,36 @@ private fun MyProgressContent(container: AppContainer, healthOnly: Boolean = fal
 
             // 1. Segmented TimeRange picker. In the Health view it sets the diet quality window.
             if (!healthOnly || showDietQuality) {
-                item { TimeRangePicker(selected = range, onSelect = { range = it }) }
+                item {
+                    TimeRangePicker(
+                        selected = range.takeUnless { customSelected },
+                        onSelect = { picked ->
+                            if (picked != null) {
+                                // Leaving Custom lands on the current window, like any other
+                                // switch; `periodOffset` only resets itself when `range` changes.
+                                if (customSelected) periodOffset = 0
+                                customSelected = false
+                                range = picked
+                            } else {
+                                if (customDays == null) {
+                                    // First time: start from the window on screen and ask for the dates.
+                                    customDays = CustomProgressRange.clamped(
+                                        rangeStartDate, rangeEndDate, earliestRecordedDay()
+                                    )
+                                    showCustomRange = true
+                                } else if (customSelected) {
+                                    // Tapping Custom again reopens its dates.
+                                    showCustomRange = true
+                                }
+                                customSelected = true
+                            }
+                        }
+                    )
+                }
 
-                if (range.supportsPeriodNavigation) {
+                if (activeCustomDays != null) {
+                    item { CustomRangeBar(activeCustomDays) { showCustomRange = true } }
+                } else if (range.supportsPeriodNavigation) {
                     item {
                         PeriodNavigator(
                             start = rangeStartDate,
@@ -518,7 +571,9 @@ private fun MyProgressContent(container: AppContainer, healthOnly: Boolean = fal
                             }
                             ProgressMetric.STEPS -> StepsProgressSection(
                                 days = stepDays,
-                                chartStart = rangeStartDate.takeIf { range.supportsPeriodNavigation },
+                                chartStart = rangeStartDate.takeIf {
+                                    activeCustomDays != null || range.supportsPeriodNavigation
+                                },
                                 chartEnd = minOf(rangeEndDate, LocalDate.now()),
                                 weekly = showsWeeklyStepBars(rangeStartDate, rangeEndDate),
                                 historyMayBeMissing = stepsHistoryLimited
@@ -630,6 +685,18 @@ private fun MyProgressContent(container: AppContainer, healthOnly: Boolean = fal
         }
     }
 
+    if (showCustomRange) {
+        CustomRangeDialog(
+            initial = customDays ?: CustomProgressRange(rangeStartDate, rangeEndDate),
+            earliest = remember { earliestRecordedDay() },
+            onConfirm = { picked ->
+                customDays = picked
+                customSelected = true
+                showCustomRange = false
+            },
+            onDismiss = { showCustomRange = false }
+        )
+    }
     if (showAddDialog) {
         // Seed the wheel from the most recent entry, or fall back to the profile
         // weight, or a sane default. Avoids the picker landing on its min row
@@ -726,14 +793,19 @@ private fun MyProgressContent(container: AppContainer, healthOnly: Boolean = fal
 
 // ── Components ──────────────────────────────────────────────────────
 
+/** The rolling windows followed by Custom, the user's own dates, which is `null` here. */
 @Composable
-private fun TimeRangePicker(selected: TimeRange, onSelect: (TimeRange) -> Unit) {
+private fun TimeRangePicker(selected: TimeRange?, onSelect: (TimeRange?) -> Unit) {
     // Match iOS `.pickerStyle(.segmented)` for 1W / 1M / … — elevated selected
     // pill on a muted track, not the brand gradient chips.
+    val customLabel = stringResource(R.string.progress_range_custom)
     IosStyleSegmentedControl(
-        options = TimeRange.values().toList(),
+        options = TimeRange.values().toList() + null,
         selected = selected,
-        label = { stringResource(it.labelRes) },
+        label = { range -> if (range != null) stringResource(range.labelRes) else customLabel },
+        // A calendar instead of its name, so seven segments still fit a small phone
+        // in every language.
+        icon = { range -> if (range == null) Icons.Filled.DateRange else null },
         onSelect = onSelect
     )
 }
@@ -747,7 +819,9 @@ private fun <T> IosStyleSegmentedControl(
     selected: T,
     label: @Composable (T) -> String,
     onSelect: (T) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    /** Drawn in place of the label, which is then what a screen reader says. */
+    icon: (T) -> ImageVector? = { null }
 ) {
     val shape = RoundedCornerShape(16.dp)
     val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
@@ -809,17 +883,29 @@ private fun <T> IosStyleSegmentedControl(
                     .padding(vertical = 8.dp, horizontal = 4.dp),
                 contentAlignment = Alignment.Center
             ) {
-                Text(
-                    label(option),
-                    fontSize = 13.sp,
-                    fontWeight = if (isSel) FontWeight.SemiBold else FontWeight.Medium,
-                    maxLines = 1,
-                    color = if (isSel) {
-                        MaterialTheme.colorScheme.onSurface
-                    } else {
-                        MaterialTheme.colorScheme.onSurface.copy(alpha = 0.72f)
-                    }
-                )
+                val contentColor = if (isSel) {
+                    MaterialTheme.colorScheme.onSurface
+                } else {
+                    MaterialTheme.colorScheme.onSurface.copy(alpha = 0.72f)
+                }
+                val optionIcon = icon(option)
+                if (optionIcon != null) {
+                    Icon(
+                        optionIcon,
+                        contentDescription = label(option),
+                        // No taller than a line of the labels beside it.
+                        modifier = Modifier.size(18.dp),
+                        tint = contentColor
+                    )
+                } else {
+                    Text(
+                        label(option),
+                        fontSize = 13.sp,
+                        fontWeight = if (isSel) FontWeight.SemiBold else FontWeight.Medium,
+                        maxLines = 1,
+                        color = contentColor
+                    )
+                }
             }
         }
     }
@@ -904,7 +990,7 @@ private fun PeriodNavigatorRow(
 /** Localized "Oct 11 – 17" style range label; adds the year once the window leaves
  *  the current year. Noon timestamps keep DateUtils from reading a midnight end as
  *  the previous day. */
-private fun formatProgressPeriod(
+internal fun formatProgressPeriod(
     context: android.content.Context,
     start: LocalDate,
     end: LocalDate,

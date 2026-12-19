@@ -634,6 +634,8 @@
     <string name="progress_range_all">全部</string>
     <string name="progress_previous_period">上一时段</string>
     <string name="progress_next_period">下一时段</string>
+    <string name="progress_range_custom">自定义时间范围</string>
+    <string name="progress_range_custom_note">体重变化、卡路里和平均值将按这些日期显示。</string>
 
     <string name="weekly_recap_title">每周回顾</string>
     <string name="weekly_recap_previous_week">上一周</string>

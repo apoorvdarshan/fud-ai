@@ -59,9 +59,7 @@ enum TimeRange: String, CaseIterable {
         endingAt endDay: Date = .now,
         calendar: Calendar = .current
     ) -> ClosedRange<Date> {
-        let days = dayRange(offset: offset, endingAt: endDay, calendar: calendar)
-        guard let nextDay = calendar.date(byAdding: .day, value: 1, to: days.upperBound) else { return days }
-        return days.lowerBound...Date(timeIntervalSinceReferenceDate: nextDay.timeIntervalSinceReferenceDate.nextDown)
+        dayRange(offset: offset, endingAt: endDay, calendar: calendar).throughEndOfLastDay(calendar: calendar)
     }
 
     /// Localized "Oct 11 – 17" label for a `dayRange`, adding the year once the
@@ -144,6 +142,130 @@ extension ClosedRange where Bound == Date {
     /// after midnight on the last day (today).
     func containsDay(of date: Date, calendar: Calendar = .current) -> Bool {
         contains(calendar.startOfDay(for: date))
+    }
+
+    /// A day range stretched to the last instant of its final day, so it also
+    /// covers readings timestamped later on that day.
+    func throughEndOfLastDay(calendar: Calendar = .current) -> ClosedRange<Date> {
+        guard let nextDay = calendar.date(byAdding: .day, value: 1, to: upperBound) else { return self }
+        return lowerBound...Date(timeIntervalSinceReferenceDate: nextDay.timeIntervalSinceReferenceDate.nextDown)
+    }
+
+    /// Whole local days a day range covers, counting both its first and last.
+    func dayCount(calendar: Calendar = .current) -> Int {
+        (calendar.dateComponents([.day], from: lowerBound, to: upperBound).day ?? 0) + 1
+    }
+}
+
+// MARK: - Custom Range
+
+/// A segment of the Progress range picker: one of the rolling windows, or
+/// Custom for dates the user picks themselves (a cut or a bulk, say).
+enum ProgressRangeOption: Hashable {
+    case preset(TimeRange)
+    case custom
+}
+
+enum CustomProgressRange {
+    /// `days` cut down to what the Custom date pickers allow: nothing before
+    /// `earliestDay`, nothing after today, and never a start after the end.
+    static func clamped(
+        _ days: ClosedRange<Date>,
+        earliestDay: Date,
+        today: Date = .now,
+        calendar: Calendar = .current
+    ) -> ClosedRange<Date> {
+        let lastDay = calendar.startOfDay(for: today)
+        let firstDay = min(calendar.startOfDay(for: earliestDay), lastDay)
+        let end = min(max(calendar.startOfDay(for: days.upperBound), firstDay), lastDay)
+        let start = min(max(calendar.startOfDay(for: days.lowerBound), firstDay), end)
+        return start...end
+    }
+}
+
+/// The chosen dates under the range picker while Custom is selected. Tapping
+/// it reopens the date pickers.
+struct ProgressCustomRangeBar: View {
+    let label: String
+    let onEdit: () -> Void
+
+    var body: some View {
+        Button(action: onEdit) {
+            HStack(spacing: 8) {
+                Image(systemName: "calendar")
+                    .font(.system(.subheadline, weight: .semibold))
+                    .foregroundStyle(AppColors.calorie)
+
+                Text(label)
+                    .font(.system(.subheadline, design: .rounded, weight: .semibold))
+                    .monospacedDigit()
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+
+                Text("Edit")
+                    .font(.system(.subheadline, design: .rounded, weight: .medium))
+                    .foregroundStyle(AppColors.calorie)
+            }
+            .padding(.horizontal, 14)
+            .frame(minHeight: 36)
+            .contentShape(Rectangle())
+            .progressCardStyle(cornerRadius: 14)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text("Custom Range", comment: "Progress: the range whose start and end dates the user picks."))
+        .accessibilityValue(Text(label))
+    }
+}
+
+/// Start and end date pickers for the Custom range. Each is bounded by the
+/// other, so the start can never pass the end, and the end stops at today.
+struct ProgressCustomRangeSheet: View {
+    @Environment(\.dismiss) private var dismiss
+    private let earliestDay: Date
+    private let onApply: (ClosedRange<Date>) -> Void
+    @State private var start: Date
+    @State private var end: Date
+
+    /// `earliestDay` is how far back the start may go: the first recorded data.
+    init(days: ClosedRange<Date>, earliestDay: Date, onApply: @escaping (ClosedRange<Date>) -> Void) {
+        // The pickers must be able to show the dates they open on.
+        self.earliestDay = min(earliestDay, days.lowerBound)
+        self.onApply = onApply
+        _start = State(initialValue: days.lowerBound)
+        _end = State(initialValue: days.upperBound)
+    }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    DatePicker("From", selection: $start, in: earliestDay...end, displayedComponents: .date)
+                    DatePicker("To", selection: $end, in: start...max(end, .now), displayedComponents: .date)
+                } footer: {
+                    Text(
+                        "Weight change, calories and averages are shown for these dates.",
+                        comment: "Progress: note under the Custom range's start and end date pickers."
+                    )
+                }
+            }
+            .tint(AppColors.calorie)
+            .navigationTitle(Text("Custom Range", comment: "Progress: the range whose start and end dates the user picks."))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") {
+                        let calendar = Calendar.current
+                        onApply(calendar.startOfDay(for: start)...calendar.startOfDay(for: end))
+                        dismiss()
+                    }
+                }
+            }
+        }
+        .presentationDetents([.medium])
     }
 }
 

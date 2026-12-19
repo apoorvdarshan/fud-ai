@@ -634,6 +634,8 @@
     <string name="progress_range_all">すべて</string>
     <string name="progress_previous_period">前の期間</string>
     <string name="progress_next_period">次の期間</string>
+    <string name="progress_range_custom">カスタム期間</string>
+    <string name="progress_range_custom_note">体重の変化、カロリー、平均はこの期間で表示されます。</string>
 
     <string name="weekly_recap_title">週間まとめ</string>
     <string name="weekly_recap_previous_week">前の週</string>

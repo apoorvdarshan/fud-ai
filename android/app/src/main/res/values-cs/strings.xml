@@ -619,6 +619,8 @@
     <string name="progress_metric_steps">Kroky</string>
     <string name="progress_previous_period">Předchozí období</string>
     <string name="progress_next_period">Další období</string>
+    <string name="progress_range_custom">Vlastní období</string>
+    <string name="progress_range_custom_note">Změna váhy, kalorie a průměry se zobrazují pro tato data.</string>
 
     <string name="weekly_recap_title">Týdenní souhrn</string>
     <string name="weekly_recap_previous_week">Předchozí týden</string>

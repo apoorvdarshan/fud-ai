@@ -635,6 +635,8 @@
     <string name="progress_range_all">सभी</string>
     <string name="progress_previous_period">पिछली अवधि</string>
     <string name="progress_next_period">अगली अवधि</string>
+    <string name="progress_range_custom">कस्टम अवधि</string>
+    <string name="progress_range_custom_note">वजन में बदलाव, कैलोरी और औसत इन तारीखों के लिए दिखाए जाते हैं।</string>
 
     <string name="weekly_recap_title">साप्ताहिक सारांश</string>
     <string name="weekly_recap_previous_week">पिछला सप्ताह</string>

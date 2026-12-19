@@ -634,6 +634,8 @@
     <string name="progress_range_all">전체</string>
     <string name="progress_previous_period">이전 기간</string>
     <string name="progress_next_period">다음 기간</string>
+    <string name="progress_range_custom">사용자 지정 기간</string>
+    <string name="progress_range_custom_note">체중 변화, 칼로리, 평균이 이 기간을 기준으로 표시됩니다.</string>
 
     <string name="weekly_recap_title">주간 요약</string>
     <string name="weekly_recap_previous_week">이전 주</string>

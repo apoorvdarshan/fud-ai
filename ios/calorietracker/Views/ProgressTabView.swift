@@ -20,6 +20,12 @@ struct ProgressTabView: View {
     /// Whole windows stepped back from the current one; session-only, reset
     /// whenever the range changes.
     @State private var periodOffset = 0
+    /// The dates picked for Custom (#831). Kept the way the range itself is,
+    /// for as long as this view lives, so coming back to Custom restores them.
+    @State private var customDays: ClosedRange<Date>?
+    /// Custom is the selected range; `timeRange` keeps the rolling window it was left on.
+    @State private var usesCustomRange = false
+    @State private var showCustomRange = false
     @State private var showLogWeight = false
     @State private var showLogBodyFat = false
     @State private var showGoalReached = false
@@ -63,26 +69,61 @@ struct ProgressTabView: View {
 
     private var foodRangeStatsTaskKey: String {
         let latest = foodStore.entries.first?.id.uuidString ?? "none"
-        return "\(progressOverviewMode.rawValue)|\(timeRange.rawValue)|\(periodOffset)|\(foodStore.entries.count)|\(latest)"
+        return "\(progressOverviewMode.rawValue)|\(rangeTaskKey)|\(foodStore.entries.count)|\(latest)"
     }
 
     /// Switching ranges always lands on the current window, in the same
     /// update so the nutrition task restarts once.
-    private var timeRangeSelection: Binding<TimeRange> {
+    private var rangeSelection: Binding<ProgressRangeOption> {
         Binding(
-            get: { timeRange },
-            set: { newRange in
-                timeRange = newRange
+            get: { usesCustomRange ? .custom : .preset(timeRange) },
+            set: { option in
+                switch option {
+                case .preset(let newRange):
+                    usesCustomRange = false
+                    timeRange = newRange
+                case .custom:
+                    if customDays == nil {
+                        // First time: start from the window on screen and ask for the dates.
+                        customDays = CustomProgressRange.clamped(dateRange, earliestDay: earliestRecordedDay)
+                        showCustomRange = true
+                    }
+                    usesCustomRange = true
+                }
                 periodOffset = 0
             }
         )
     }
 
+    /// The dates Custom is showing; nil while a rolling window is selected.
+    private var activeCustomDays: ClosedRange<Date>? { usesCustomRange ? customDays : nil }
+
+    /// The selected window for the task keys, so new custom dates reload what follows the range.
+    private var rangeTaskKey: String {
+        guard let days = activeCustomDays else { return "\(timeRange.rawValue)|\(periodOffset)" }
+        return "custom|\(days.lowerBound.timeIntervalSinceReferenceDate)|\(days.upperBound.timeIntervalSinceReferenceDate)"
+    }
+
     /// Selected window as whole local days (for day-keyed data).
-    private var dateRange: ClosedRange<Date> { timeRange.dayRange(offset: periodOffset) }
+    private var dateRange: ClosedRange<Date> { activeCustomDays ?? timeRange.dayRange(offset: periodOffset) }
 
     /// Selected window through the last instant of its final day (for timestamped readings).
-    private var timestampRange: ClosedRange<Date> { timeRange.timestampRange(offset: periodOffset) }
+    private var timestampRange: ClosedRange<Date> {
+        activeCustomDays?.throughEndOfLastDay() ?? timeRange.timestampRange(offset: periodOffset)
+    }
+
+    /// How far back Custom may start: the first day anything Progress charts was
+    /// recorded, or the All window's first day while there is nothing yet.
+    private var earliestRecordedDay: Date {
+        let recorded = [
+            weightStore.entries.lazy.map(\.date).min(),
+            bodyFatStore.entries.lazy.map(\.date).min(),
+            foodStore.entries.lazy.map(\.timestamp).min(),
+            strengthWorkoutStore.completedSessions.lazy.map(\.calendarDiaryDate).min(),
+            importedHealthWorkoutStore.workouts.lazy.map(\.calendarDiaryDate).min(),
+        ].compactMap { $0 }.min()
+        return Calendar.current.startOfDay(for: recorded ?? TimeRange.allTime.dayRange().lowerBound)
+    }
 
     private var filteredWeightEntries: [WeightEntry] {
         weightStore.entries(in: timestampRange)
@@ -116,7 +157,7 @@ struct ProgressTabView: View {
     }
 
     private var stepsTaskKey: String {
-        "\(progressMetric == .steps)|\(healthKitEnabled)|\(timeRange.rawValue)|\(periodOffset)|\(stepsRefreshEpoch)"
+        "\(progressMetric == .steps)|\(healthKitEnabled)|\(rangeTaskKey)|\(stepsRefreshEpoch)"
     }
 
     /// Show the Body Fat section to anyone who has either logged a reading,
@@ -176,6 +217,41 @@ struct ProgressTabView: View {
         return WrappedPresentation(report: report, units: .current(), mode: .reopened)
     }
 
+    /// The range picker and what sits under it: arrows for a rolling window,
+    /// the chosen dates for Custom.
+    @ViewBuilder
+    private var rangeControls: some View {
+        Picker("Time Range", selection: rangeSelection) {
+            ForEach(TimeRange.allCases, id: \.self) { range in
+                Text(range.title).tag(ProgressRangeOption.preset(range))
+            }
+            // A calendar instead of its name, so seven segments still fit a
+            // small phone in every language.
+            Image(systemName: "calendar")
+                .accessibilityLabel(Text("Custom Range", comment: "Progress: the range whose start and end dates the user picks."))
+                .tag(ProgressRangeOption.custom)
+        }
+        .pickerStyle(.segmented)
+        .tint(AppColors.calorie)
+        .padding(.horizontal)
+
+        if usesCustomRange {
+            ProgressCustomRangeBar(
+                label: TimeRange.periodLabel(for: dateRange),
+                onEdit: { showCustomRange = true }
+            )
+            .padding(.horizontal)
+        } else if timeRange.supportsPeriodNavigation {
+            ProgressPeriodNavigator(
+                label: TimeRange.periodLabel(for: dateRange),
+                canGoForward: periodOffset > 0,
+                onPrevious: { periodOffset += 1 },
+                onNext: { periodOffset = max(0, periodOffset - 1) }
+            )
+            .padding(.horizontal)
+        }
+    }
+
     var body: some View {
         let _ = profileStore.profile
         return NavigationStack {
@@ -192,25 +268,7 @@ struct ProgressTabView: View {
                         WrappedBanner(action: openWrapped, hide: { WrappedNotification.setHidden(true) }, isLoading: isOpeningWrapped)
                             .padding(.horizontal)
                     }
-                    // Segmented Picker
-                    Picker("Time Range", selection: timeRangeSelection) {
-                        ForEach(TimeRange.allCases, id: \.self) { range in
-                            Text(range.title).tag(range)
-                        }
-                    }
-                    .pickerStyle(.segmented)
-                    .tint(AppColors.calorie)
-                    .padding(.horizontal)
-
-                    if timeRange.supportsPeriodNavigation {
-                        ProgressPeriodNavigator(
-                            label: TimeRange.periodLabel(for: dateRange),
-                            canGoForward: periodOffset > 0,
-                            onPrevious: { periodOffset += 1 },
-                            onNext: { periodOffset = max(0, periodOffset - 1) }
-                        )
-                        .padding(.horizontal)
-                    }
+                    rangeControls
 
                     ProgressMetricSelector(
                         metrics: availableProgressMetrics,
@@ -365,24 +423,7 @@ struct ProgressTabView: View {
                             }
                             if showDietQualityScore {
                                 // The diet quality score is for the window chosen here.
-                                Picker("Time Range", selection: timeRangeSelection) {
-                                    ForEach(TimeRange.allCases, id: \.self) { range in
-                                        Text(range.title).tag(range)
-                                    }
-                                }
-                                .pickerStyle(.segmented)
-                                .tint(AppColors.calorie)
-                                .padding(.horizontal)
-
-                                if timeRange.supportsPeriodNavigation {
-                                    ProgressPeriodNavigator(
-                                        label: TimeRange.periodLabel(for: dateRange),
-                                        canGoForward: periodOffset > 0,
-                                        onPrevious: { periodOffset += 1 },
-                                        onNext: { periodOffset = max(0, periodOffset - 1) }
-                                    )
-                                    .padding(.horizontal)
-                                }
+                                rangeControls
 
                                 DietQualitySection(dateRange: dateRange)
                             }
@@ -415,7 +456,7 @@ struct ProgressTabView: View {
                 await Task.yield()
                 let stats = ProgressFoodRangeStats.compute(
                     entries: foodStore.entries,
-                    dayCount: timeRange.days,
+                    dayCount: activeCustomDays?.dayCount() ?? timeRange.days,
                     endDay: dateRange.upperBound,
                     profile: userProfile,
                     optionalGoals: .current
@@ -456,6 +497,15 @@ struct ProgressTabView: View {
             .onChange(of: availableProgressMetrics, initial: true) { _, metrics in
                 if !metrics.contains(progressMetric) {
                     progressMetric = .weight
+                }
+            }
+            .sheet(isPresented: $showCustomRange) {
+                ProgressCustomRangeSheet(
+                    days: customDays ?? dateRange,
+                    earliestDay: earliestRecordedDay
+                ) { days in
+                    customDays = days
+                    usesCustomRange = true
                 }
             }
             .sheet(isPresented: $showLogWeight) {

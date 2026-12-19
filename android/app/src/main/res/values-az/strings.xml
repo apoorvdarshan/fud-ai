@@ -635,6 +635,8 @@
     <string name="progress_range_all">Hamısı</string>
     <string name="progress_previous_period">Əvvəlki dövr</string>
     <string name="progress_next_period">Növbəti dövr</string>
+    <string name="progress_range_custom">Fərdi aralıq</string>
+    <string name="progress_range_custom_note">Çəki dəyişikliyi, kalorilər və orta göstəricilər bu tarixlər üçün göstərilir.</string>
 
     <string name="weekly_recap_title">Həftəlik xülasə</string>
     <string name="weekly_recap_previous_week">Əvvəlki həftə</string>

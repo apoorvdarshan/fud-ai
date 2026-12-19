@@ -603,6 +603,8 @@
     <string name="progress_range_all">Весь час</string>
     <string name="progress_previous_period">Попередній період</string>
     <string name="progress_next_period">Наступний період</string>
+    <string name="progress_range_custom">Власний період</string>
+    <string name="progress_range_custom_note">Зміна ваги, калорії та середні значення показуються за ці дати.</string>
 
     <string name="weekly_recap_title">Підсумок тижня</string>
     <string name="weekly_recap_previous_week">Попередній тиждень</string>

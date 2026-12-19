@@ -635,6 +635,8 @@
     <string name="progress_range_all">Alles</string>
     <string name="progress_previous_period">Vorige periode</string>
     <string name="progress_next_period">Volgende periode</string>
+    <string name="progress_range_custom">Aangepaste periode</string>
+    <string name="progress_range_custom_note">Gewichtsverandering, calorieën en gemiddelden worden voor deze datums getoond.</string>
 
     <string name="weekly_recap_title">Weekoverzicht</string>
     <string name="weekly_recap_previous_week">Vorige week</string>

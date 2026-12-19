@@ -45,6 +45,8 @@ import com.apoorvdarshan.calorietracker.services.ai.ChatService
 import com.apoorvdarshan.calorietracker.services.ai.AnalysisProgressReporter
 import com.apoorvdarshan.calorietracker.services.ai.FoodAnalysis
 import com.apoorvdarshan.calorietracker.services.ai.FoodAnalysisService
+import com.apoorvdarshan.calorietracker.services.ai.ReferenceFoodCatalogLoader
+import com.apoorvdarshan.calorietracker.services.ai.ReferenceFoodSettings
 import com.apoorvdarshan.calorietracker.services.health.HealthCapabilities
 import com.apoorvdarshan.calorietracker.services.health.HealthConnectManager
 import com.apoorvdarshan.calorietracker.services.health.HealthExerciseSession
@@ -518,7 +520,13 @@ class AppContainer(app: FudAIApp) {
         )
     }
 
-    val foodAnalysis by lazy { FoodAnalysisService(prefs, keyStore, localGemma = localGemma, hosted = hostedAccess) }
+    /** The bundled USDA reference foods (#762): read on first use, only while the setting is on. */
+    private val referenceFoods = ReferenceFoodCatalogLoader {
+        appContext.assets.open(ReferenceFoodSettings.ASSET_NAME).bufferedReader(Charsets.UTF_8).use { it.readText() }
+    }
+    val foodAnalysis by lazy {
+        FoodAnalysisService(prefs, keyStore, localGemma = localGemma, hosted = hostedAccess, referenceFoods = referenceFoods)
+    }
     val chatService by lazy { ChatService(prefs, keyStore, localGemma = localGemma, hosted = hostedAccess) }
     val speechService by lazy {
         SpeechService(prefs, keyStore, localWhisper = localWhisper, hosted = hostedAccess, localSpeech = localSpeech)

@@ -6,6 +6,8 @@ Workout illustration frames shown in the app (gender-aware transparent PNG seque
 
 Barcode product lookups are powered by the [Open Food Facts](https://world.openfoodfacts.org) database, queried live via its public API. Open Food Facts data is available under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/1-0/); the database is made by a community of contributors. Fud AI does not bundle the database — nutrition facts are fetched per scanned barcode.
 
+The optional USDA reference values and the nutrition facts shown while an analysis runs use [USDA FoodData Central](https://fdc.nal.usda.gov/) SR Legacy (April 2018) data, which is in the public domain. A subset is bundled in both apps; see `shared/reference-foods/README.md` and `shared/waiting-facts/README.md`. U.S. Department of Agriculture, Agricultural Research Service. FoodData Central, 2019. fdc.nal.usda.gov.
+
 App icon artwork was provided by the project owner and bundled locally in the asset catalogs.
 
 The pixel-art tip icons in the iOS Tip Jar (Settings → Leave a Tip) were generated with [PixelLab](https://www.pixellab.ai) and are bundled in the iOS asset catalog.

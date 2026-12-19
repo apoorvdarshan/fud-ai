@@ -30,7 +30,9 @@ fun FoodAnalysis.toMealIngredient(): MealIngredient = MealIngredient(
     carbs = carbs,
     fat = fat,
     emoji = emoji,
-    aiAllergens = CanonicalFoodAllergens.clean(aiAllergens + ingredients.flatMap { it.aiAllergens })
+    aiAllergens = CanonicalFoodAllergens.clean(aiAllergens + ingredients.flatMap { it.aiAllergens }),
+    // A single food matched as a whole keeps its USDA mark as an ingredient (#762).
+    referenceFood = referenceFood.takeIf { ingredients.isEmpty() }
 )
 
 /** Recompute parent macros from an ingredient list. */

@@ -101,6 +101,12 @@
     <string name="usda_fdc_api_key_placeholder">API anahtarı (isteğe bağlı)</string>
     <string name="usda_fdc_get_key">Ücretsiz API anahtarı al</string>
     <string name="usda_fdc_settings_footer">Open Food Facts\'te ve kayıtlı etiketlerinizde taranan barkod için besin değeri yoksa Fud AI, kendi ücretsiz anahtarınızla barkodu USDA FoodData Central\'da (çoğunlukla ABD ürünleri) arar. Yalnızca barkod gönderilir; anahtar yoksa hiçbir şey gönderilmez.</string>
+    <string name="usda_reference_values_title">USDA Referans Değerleri</string>
+    <string name="usda_reference_values_toggle">Yapay Zeka Tahminlerinde USDA Değerlerini Kullan</string>
+    <string name="usda_reference_values_footer">Yapay Zeka eşleşen genel bir yiyeceğin adını verdiğinde Fud AI, kalori ve makro tahminini tahmini ağırlıktan hesaplanan USDA FoodData Central değerleriyle değiştirir. Veriler uygulamada saklanır; bu yüzden ek hiçbir şey gönderilmez ve anahtar gerekmez. Porsiyon ağırlıkları yine tahmindir.</string>
+    <string name="usda_reference_mark_description">Değerler USDA FoodData Central kaynaklıdır</string>
+    <string name="usda_reference_ingredients_caption">USDA işareti, kalori ve makroları tahmini ağırlık için USDA FoodData Central’dan alınan malzemeleri gösterir.</string>
+    <string name="usda_reference_single_food_caption">Besin değerleri USDA FoodData Central’dan: %1$s</string>
 
     <!-- Macros / Goal labels -->
     <string name="macro_protein">Protein</string>

@@ -1236,6 +1236,7 @@ struct HomeView: View {
                             progressiveMeal: result.progressiveMeal,
                             productMetadata: result.productMetadata,
                             aiAllergens: result.aiAllergens,
+                            referenceFood: result.referenceFood,
                             usesSavedBarcodeLabel: currentFoodResultUsesSavedLabel,
                             allowsRecipeServings: !currentFoodResultIsLoggedPortion,
                             servingSizeGrams: result.servingSizeGrams,

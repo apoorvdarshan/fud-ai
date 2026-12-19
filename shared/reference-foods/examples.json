@@ -1,0 +1,1387 @@
+{
+  "tokens": [
+    {
+      "text": "Rice, white, long-grain, regular, enriched, cooked",
+      "tokens": [
+        "rice",
+        "white",
+        "long",
+        "grain",
+        "regular",
+        "enriched",
+        "cooked"
+      ]
+    },
+    {
+      "text": "Beef, ground, 85% lean meat / 15% fat, patty, cooked, pan-broiled",
+      "tokens": [
+        "beef",
+        "ground",
+        "85",
+        "lean",
+        "meat",
+        "15",
+        "fat",
+        "patty",
+        "cooked",
+        "pan",
+        "broiled"
+      ]
+    },
+    {
+      "text": "Potatoes, boiled, cooked without skin, flesh, without salt",
+      "tokens": [
+        "potato",
+        "boiled",
+        "cooked",
+        "without",
+        "skin",
+        "flesh",
+        "without",
+        "salt"
+      ]
+    },
+    {
+      "text": "Tomatoes and Mangoes; BERRIES & Couscous",
+      "tokens": [
+        "tomato",
+        "mango",
+        "berry",
+        "couscous"
+      ]
+    },
+    {
+      "text": "Chickpeas (garbanzo beans, bengal gram), mature seeds",
+      "tokens": [
+        "chickpea",
+        "garbanzo",
+        "bean",
+        "bengal",
+        "gram",
+        "mature",
+        "seed"
+      ]
+    },
+    {
+      "text": "Milk, whole, 3.25% milkfat, with added vitamin D",
+      "tokens": [
+        "milk",
+        "whole",
+        "3",
+        "25",
+        "milkfat",
+        "with",
+        "added",
+        "vitamin",
+        "d"
+      ]
+    },
+    {
+      "text": "Crème fraîche, jalapeño",
+      "tokens": [
+        "cr",
+        "me",
+        "fra",
+        "che",
+        "jalape",
+        "o"
+      ]
+    },
+    {
+      "text": "  ",
+      "tokens": []
+    },
+    {
+      "text": "Cheese, swiss; hummus; molasses; peas",
+      "tokens": [
+        "cheese",
+        "swiss",
+        "hummus",
+        "molasse",
+        "pea"
+      ]
+    }
+  ],
+  "matches": [
+    {
+      "query": "Rice, white, long-grain, regular, enriched, cooked",
+      "fdcId": 168878,
+      "description": "Rice, white, long-grain, regular, enriched, cooked"
+    },
+    {
+      "query": "Rice, white, cooked",
+      "fdcId": null,
+      "description": null
+    },
+    {
+      "query": "Rice, brown, long-grain, cooked",
+      "fdcId": 169704,
+      "description": "Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)"
+    },
+    {
+      "query": "Rice, white, long-grain, regular, raw, enriched",
+      "fdcId": 168877,
+      "description": "Rice, white, long-grain, regular, raw, enriched"
+    },
+    {
+      "query": "Rice",
+      "fdcId": null,
+      "description": null
+    },
+    {
+      "query": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+      "fdcId": 171477,
+      "description": "Chicken, broilers or fryers, breast, meat only, cooked, roasted"
+    },
+    {
+      "query": "Chicken breast, cooked, grilled",
+      "fdcId": 171534,
+      "description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled"
+    },
+    {
+      "query": "Chicken, cooked",
+      "fdcId": null,
+      "description": null
+    },
+    {
+      "query": "Egg, whole, cooked, hard-boiled",
+      "fdcId": 173424,
+      "description": "Egg, whole, cooked, hard-boiled"
+    },
+    {
+      "query": "Egg, whole, cooked",
+      "fdcId": null,
+      "description": null
+    },
+    {
+      "query": "Bananas, raw",
+      "fdcId": 173944,
+      "description": "Bananas, raw"
+    },
+    {
+      "query": "banana raw",
+      "fdcId": 173944,
+      "description": "Bananas, raw"
+    },
+    {
+      "query": "Apples, raw, with skin",
+      "fdcId": 171688,
+      "description": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)"
+    },
+    {
+      "query": "Apples, raw, without skin",
+      "fdcId": 171689,
+      "description": "Apples, raw, without skin"
+    },
+    {
+      "query": "Oil, olive, salad or cooking",
+      "fdcId": 171413,
+      "description": "Oil, olive, salad or cooking"
+    },
+    {
+      "query": "Olive oil",
+      "fdcId": 171413,
+      "description": "Oil, olive, salad or cooking"
+    },
+    {
+      "query": "Butter, salted",
+      "fdcId": 173410,
+      "description": "Butter, salted"
+    },
+    {
+      "query": "Butter, without salt",
+      "fdcId": 173430,
+      "description": "Butter, without salt"
+    },
+    {
+      "query": "Broccoli, cooked, boiled, drained, without salt",
+      "fdcId": 169967,
+      "description": "Broccoli, cooked, boiled, drained, without salt"
+    },
+    {
+      "query": "Broccoli, cooked, boiled, drained",
+      "fdcId": 169967,
+      "description": "Broccoli, cooked, boiled, drained, without salt"
+    },
+    {
+      "query": "Broccoli, raw",
+      "fdcId": 170379,
+      "description": "Broccoli, raw"
+    },
+    {
+      "query": "Potatoes, boiled, cooked without skin, flesh, without salt",
+      "fdcId": 170440,
+      "description": "Potatoes, boiled, cooked without skin, flesh, without salt"
+    },
+    {
+      "query": "Potatoes, french fried",
+      "fdcId": null,
+      "description": null
+    },
+    {
+      "query": "Fish, salmon, Atlantic, farmed, cooked, dry heat",
+      "fdcId": 175168,
+      "description": "Fish, salmon, Atlantic, farmed, cooked, dry heat"
+    },
+    {
+      "query": "Salmon, Atlantic, cooked",
+      "fdcId": null,
+      "description": null
+    },
+    {
+      "query": "Bread, white, commercially prepared",
+      "fdcId": 174924,
+      "description": "Bread, white, commercially prepared (includes soft bread crumbs)"
+    },
+    {
+      "query": "Bread, whole-wheat, commercially prepared",
+      "fdcId": 172688,
+      "description": "Bread, whole-wheat, commercially prepared"
+    },
+    {
+      "query": "Pasta, cooked, enriched, without added salt",
+      "fdcId": 169737,
+      "description": "Pasta, cooked, enriched, without added salt"
+    },
+    {
+      "query": "Spaghetti, cooked",
+      "fdcId": null,
+      "description": null
+    },
+    {
+      "query": "Cheese, cheddar",
+      "fdcId": 173414,
+      "description": "Cheese, cheddar (Includes foods for USDA's Food Distribution Program)"
+    },
+    {
+      "query": "Cheese",
+      "fdcId": null,
+      "description": null
+    },
+    {
+      "query": "Cheese, mozzarella, whole milk",
+      "fdcId": 170845,
+      "description": "Cheese, mozzarella, whole milk"
+    },
+    {
+      "query": "Milk, whole, 3.25% milkfat, with added vitamin D",
+      "fdcId": 171265,
+      "description": "Milk, whole, 3.25% milkfat, with added vitamin D"
+    },
+    {
+      "query": "Milk, whole",
+      "fdcId": null,
+      "description": null
+    },
+    {
+      "query": "Yogurt, Greek, plain, nonfat",
+      "fdcId": 170894,
+      "description": "Yogurt, Greek, plain, nonfat (Includes foods for USDA's Food Distribution Program)"
+    },
+    {
+      "query": "Nuts, almonds",
+      "fdcId": 170567,
+      "description": "Nuts, almonds"
+    },
+    {
+      "query": "Almonds",
+      "fdcId": null,
+      "description": null
+    },
+    {
+      "query": "Peanut butter, smooth style, with salt",
+      "fdcId": 174266,
+      "description": "Peanut butter, smooth style, with salt (Includes foods for USDA's Food Distribution Program)"
+    },
+    {
+      "query": "Tomatoes, red, ripe, raw, year round average",
+      "fdcId": 170457,
+      "description": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+      "query": "Beans, black, mature seeds, cooked, boiled, without salt",
+      "fdcId": 173735,
+      "description": "Beans, black, mature seeds, cooked, boiled, without salt"
+    },
+    {
+      "query": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+      "fdcId": 173757,
+      "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt"
+    },
+    {
+      "query": "Chickpeas, mature seeds, cooked, boiled, without salt",
+      "fdcId": 173757,
+      "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt"
+    },
+    {
+      "query": "Lentils, mature seeds, cooked, boiled, without salt",
+      "fdcId": 172421,
+      "description": "Lentils, mature seeds, cooked, boiled, without salt"
+    },
+    {
+      "query": "Oats, regular and quick, not fortified, dry",
+      "fdcId": 173904,
+      "description": "Cereals, oats, regular and quick, not fortified, dry"
+    },
+    {
+      "query": "Quinoa, cooked",
+      "fdcId": 168917,
+      "description": "Quinoa, cooked"
+    },
+    {
+      "query": "Bacon, cooked",
+      "fdcId": null,
+      "description": null
+    },
+    {
+      "query": "Pork, cured, bacon, cooked, pan-fried",
+      "fdcId": 168322,
+      "description": "Pork, cured, bacon, pre-sliced, cooked, pan-fried"
+    },
+    {
+      "query": "Shrimp, cooked",
+      "fdcId": null,
+      "description": null
+    },
+    {
+      "query": "Crustaceans, shrimp, mixed species, cooked, moist heat",
+      "fdcId": 171971,
+      "description": "Crustaceans, shrimp, mixed species, cooked, moist heat (may contain additives to retain moisture)"
+    },
+    {
+      "query": "Fish, tuna, light, canned in water, drained solids",
+      "fdcId": 173709,
+      "description": "Fish, tuna, light, canned in water, drained solids (Includes foods for USDA's Food Distribution Program)"
+    },
+    {
+      "query": "Honey",
+      "fdcId": 169640,
+      "description": "Honey"
+    },
+    {
+      "query": "Maple syrup",
+      "fdcId": 169661,
+      "description": "Syrups, maple"
+    },
+    {
+      "query": "Ketchup",
+      "fdcId": null,
+      "description": null
+    },
+    {
+      "query": "Catsup",
+      "fdcId": 168556,
+      "description": "Catsup"
+    },
+    {
+      "query": "Mayonnaise, regular",
+      "fdcId": null,
+      "description": null
+    },
+    {
+      "query": "Ghee",
+      "fdcId": 171314,
+      "description": "Butter, Clarified butter (ghee)"
+    },
+    {
+      "query": "Paneer",
+      "fdcId": null,
+      "description": null
+    },
+    {
+      "query": "Avocados, raw, all commercial varieties",
+      "fdcId": 171705,
+      "description": "Avocados, raw, all commercial varieties"
+    },
+    {
+      "query": "Beverages, coffee, brewed, prepared with tap water",
+      "fdcId": 171890,
+      "description": "Beverages, coffee, brewed, prepared with tap water"
+    },
+    {
+      "query": "Beverages, water, tap, drinking",
+      "fdcId": 173647,
+      "description": "Beverages, water, tap, drinking"
+    },
+    {
+      "query": "Steak, cooked",
+      "fdcId": null,
+      "description": null
+    },
+    {
+      "query": "Homemade tomato sauce",
+      "fdcId": null,
+      "description": null
+    },
+    {
+      "query": "!!!",
+      "fdcId": null,
+      "description": null
+    },
+    {
+      "query": "",
+      "fdcId": null,
+      "description": null
+    }
+  ],
+  "density": [
+    {
+      "ai": 130,
+      "reference": 130,
+      "plausible": true
+    },
+    {
+      "ai": 130,
+      "reference": 365,
+      "plausible": false
+    },
+    {
+      "ai": 130,
+      "reference": 65,
+      "plausible": true
+    },
+    {
+      "ai": 130,
+      "reference": 64,
+      "plausible": false
+    },
+    {
+      "ai": 130,
+      "reference": 260,
+      "plausible": true
+    },
+    {
+      "ai": 130,
+      "reference": 261,
+      "plausible": false
+    },
+    {
+      "ai": 0,
+      "reference": 15,
+      "plausible": true
+    },
+    {
+      "ai": 0,
+      "reference": 16,
+      "plausible": false
+    },
+    {
+      "ai": 5,
+      "reference": 19,
+      "plausible": true
+    },
+    {
+      "ai": 4,
+      "reference": 20,
+      "plausible": false
+    },
+    {
+      "ai": 300,
+      "reference": 149,
+      "plausible": false
+    },
+    {
+      "ai": 300,
+      "reference": 150,
+      "plausible": true
+    }
+  ],
+  "responses": [
+    {
+      "name": "Every ingredient matches: macros and nutrients come from USDA",
+      "response": {
+        "name": "Chicken, rice and broccoli",
+        "calories": 560,
+        "protein": 52.0,
+        "carbs": 60.0,
+        "fat": 12.0,
+        "serving_size_grams": 435.0,
+        "sugar": 2.0,
+        "added_sugar": 0.0,
+        "fiber": 3.0,
+        "saturated_fat": 2.0,
+        "monounsaturated_fat": 3.0,
+        "polyunsaturated_fat": 1.0,
+        "trans_fat": 0.0,
+        "cholesterol": 60.0,
+        "caffeine": 0.0,
+        "sodium": 400.0,
+        "potassium": 500.0,
+        "calcium": 60.0,
+        "iron": 2.0,
+        "magnesium": 50.0,
+        "zinc": 2.0,
+        "vitamin_a": 40.0,
+        "vitamin_c": 30.0,
+        "vitamin_d": 0.2,
+        "vitamin_b12": 0.4,
+        "vitamin_e": 1.5,
+        "vitamin_k": 60.0,
+        "folate": 70.0,
+        "omega_3": 0.1,
+        "ingredients": [
+          {
+            "name": "Roast chicken breast",
+            "grams": 150.0,
+            "calories": 250,
+            "protein": 46.0,
+            "carbs": 0.0,
+            "fat": 6.0,
+            "usda": "Chicken, broilers or fryers, breast, meat only, cooked, roasted"
+          },
+          {
+            "name": "White rice",
+            "grams": 200.0,
+            "calories": 240,
+            "protein": 5.0,
+            "carbs": 53.0,
+            "fat": 0.5,
+            "usda": "Rice, white, long-grain, regular, enriched, cooked"
+          },
+          {
+            "name": "Broccoli",
+            "grams": 80.0,
+            "calories": 26,
+            "protein": 1.0,
+            "carbs": 5.0,
+            "fat": 0.5,
+            "usda": "Broccoli, cooked, boiled, drained, without salt"
+          },
+          {
+            "name": "Olive oil",
+            "grams": 5.0,
+            "calories": 44,
+            "protein": 0.0,
+            "carbs": 0.0,
+            "fat": 5.0,
+            "usda": "Oil, olive, salad or cooking"
+          }
+        ],
+        "unit_options": [],
+        "usda": ""
+      },
+      "expected": {
+        "referenceFood": null,
+        "ingredients": [
+          {
+            "calories": 248,
+            "protein": 46.5,
+            "carbs": 0.0,
+            "fat": 5.4,
+            "referenceFood": "Chicken, broilers or fryers, breast, meat only, cooked, roasted"
+          },
+          {
+            "calories": 260,
+            "protein": 5.4,
+            "carbs": 56.3,
+            "fat": 0.6,
+            "referenceFood": "Rice, white, long-grain, regular, enriched, cooked"
+          },
+          {
+            "calories": 28,
+            "protein": 1.9,
+            "carbs": 5.7,
+            "fat": 0.3,
+            "referenceFood": "Broccoli, cooked, boiled, drained, without salt"
+          },
+          {
+            "calories": 44,
+            "protein": 0.0,
+            "carbs": 0.0,
+            "fat": 5.0,
+            "referenceFood": "Oil, olive, salad or cooking"
+          }
+        ],
+        "calories": 580,
+        "protein": 53.8,
+        "carbs": 62.0,
+        "fat": 11.3,
+        "nutrients": {
+          "fiber": 3.4,
+          "sugar": 1.2,
+          "saturated_fat": 2.4,
+          "monounsaturated_fat": 5.7,
+          "polyunsaturated_fat": 2.0,
+          "trans_fat": 0.0,
+          "cholesterol": 127.5,
+          "caffeine": 0.0,
+          "potassium": 688.4,
+          "calcium": 74.6,
+          "iron": 4.5,
+          "magnesium": 84.3,
+          "zinc": 2.8,
+          "vitamin_a": 70.6,
+          "vitamin_c": 51.9,
+          "vitamin_d": 0.2,
+          "vitamin_b12": 0.5,
+          "vitamin_e": 2.4,
+          "vitamin_k": 116.3,
+          "folate": 208.4,
+          "omega_3": 0.3
+        }
+      }
+    },
+    {
+      "name": "One ingredient has no reference: its macros and the meal nutrients stay the model's",
+      "response": {
+        "name": "Pasta with sauce",
+        "calories": 420,
+        "protein": 14.0,
+        "carbs": 70.0,
+        "fat": 9.0,
+        "serving_size_grams": 330.0,
+        "sugar": 2.0,
+        "added_sugar": 0.0,
+        "fiber": 3.0,
+        "saturated_fat": 2.0,
+        "monounsaturated_fat": 3.0,
+        "polyunsaturated_fat": 1.0,
+        "trans_fat": 0.0,
+        "cholesterol": 60.0,
+        "caffeine": 0.0,
+        "sodium": 400.0,
+        "potassium": 500.0,
+        "calcium": 60.0,
+        "iron": 2.0,
+        "magnesium": 50.0,
+        "zinc": 2.0,
+        "vitamin_a": 40.0,
+        "vitamin_c": 30.0,
+        "vitamin_d": 0.2,
+        "vitamin_b12": 0.4,
+        "vitamin_e": 1.5,
+        "vitamin_k": 60.0,
+        "folate": 70.0,
+        "omega_3": 0.1,
+        "ingredients": [
+          {
+            "name": "Pasta",
+            "grams": 220.0,
+            "calories": 330,
+            "protein": 12.0,
+            "carbs": 64.0,
+            "fat": 2.0,
+            "usda": "Pasta, cooked, enriched, without added salt"
+          },
+          {
+            "name": "Homemade sauce",
+            "grams": 110.0,
+            "calories": 90,
+            "protein": 2.0,
+            "carbs": 6.0,
+            "fat": 7.0,
+            "usda": ""
+          }
+        ],
+        "unit_options": [],
+        "usda": ""
+      },
+      "expected": {
+        "referenceFood": null,
+        "ingredients": [
+          {
+            "calories": 348,
+            "protein": 12.8,
+            "carbs": 67.9,
+            "fat": 2.0,
+            "referenceFood": "Pasta, cooked, enriched, without added salt"
+          },
+          {
+            "calories": 90,
+            "protein": 2.0,
+            "carbs": 6.0,
+            "fat": 7.0,
+            "referenceFood": null
+          }
+        ],
+        "calories": 438,
+        "protein": 14.8,
+        "carbs": 73.9,
+        "fat": 9.0,
+        "nutrients": {
+          "fiber": 3.0,
+          "sugar": 2.0,
+          "saturated_fat": 2.0,
+          "monounsaturated_fat": 3.0,
+          "polyunsaturated_fat": 1.0,
+          "trans_fat": 0.0,
+          "cholesterol": 60.0,
+          "caffeine": 0.0,
+          "potassium": 500.0,
+          "calcium": 60.0,
+          "iron": 2.0,
+          "magnesium": 50.0,
+          "zinc": 2.0,
+          "vitamin_a": 40.0,
+          "vitamin_c": 30.0,
+          "vitamin_d": 0.2,
+          "vitamin_b12": 0.4,
+          "vitamin_e": 1.5,
+          "vitamin_k": 60.0,
+          "folate": 70.0,
+          "omega_3": 0.1
+        }
+      }
+    },
+    {
+      "name": "A raw food named for a cooked portion fails the energy check",
+      "response": {
+        "name": "Rice and egg",
+        "calories": 350,
+        "protein": 16.0,
+        "carbs": 43.0,
+        "fat": 11.0,
+        "serving_size_grams": 250.0,
+        "sugar": 2.0,
+        "added_sugar": 0.0,
+        "fiber": 3.0,
+        "saturated_fat": 2.0,
+        "monounsaturated_fat": 3.0,
+        "polyunsaturated_fat": 1.0,
+        "trans_fat": 0.0,
+        "cholesterol": 60.0,
+        "caffeine": 0.0,
+        "sodium": 400.0,
+        "potassium": 500.0,
+        "calcium": 60.0,
+        "iron": 2.0,
+        "magnesium": 50.0,
+        "zinc": 2.0,
+        "vitamin_a": 40.0,
+        "vitamin_c": 30.0,
+        "vitamin_d": 0.2,
+        "vitamin_b12": 0.4,
+        "vitamin_e": 1.5,
+        "vitamin_k": 60.0,
+        "folate": 70.0,
+        "omega_3": 0.1,
+        "ingredients": [
+          {
+            "name": "Rice",
+            "grams": 150.0,
+            "calories": 195,
+            "protein": 4.0,
+            "carbs": 42.0,
+            "fat": 0.4,
+            "usda": "Rice, white, long-grain, regular, raw, enriched"
+          },
+          {
+            "name": "Boiled egg",
+            "grams": 100.0,
+            "calories": 155,
+            "protein": 12.0,
+            "carbs": 1.0,
+            "fat": 10.6,
+            "usda": "Egg, whole, cooked, hard-boiled"
+          }
+        ],
+        "unit_options": [],
+        "usda": ""
+      },
+      "expected": {
+        "referenceFood": null,
+        "ingredients": [
+          {
+            "calories": 195,
+            "protein": 4.0,
+            "carbs": 42.0,
+            "fat": 0.4,
+            "referenceFood": null
+          },
+          {
+            "calories": 155,
+            "protein": 12.6,
+            "carbs": 1.1,
+            "fat": 10.6,
+            "referenceFood": "Egg, whole, cooked, hard-boiled"
+          }
+        ],
+        "calories": 350,
+        "protein": 16.6,
+        "carbs": 43.1,
+        "fat": 11.0,
+        "nutrients": {
+          "fiber": 3.0,
+          "sugar": 2.0,
+          "saturated_fat": 2.0,
+          "monounsaturated_fat": 3.0,
+          "polyunsaturated_fat": 1.0,
+          "trans_fat": 0.0,
+          "cholesterol": 60.0,
+          "caffeine": 0.0,
+          "potassium": 500.0,
+          "calcium": 60.0,
+          "iron": 2.0,
+          "magnesium": 50.0,
+          "zinc": 2.0,
+          "vitamin_a": 40.0,
+          "vitamin_c": 30.0,
+          "vitamin_d": 0.2,
+          "vitamin_b12": 0.4,
+          "vitamin_e": 1.5,
+          "vitamin_k": 60.0,
+          "folate": 70.0,
+          "omega_3": 0.1
+        }
+      }
+    },
+    {
+      "name": "A single food uses the meal-level name",
+      "response": {
+        "name": "Banana",
+        "calories": 100,
+        "protein": 1.0,
+        "carbs": 26.0,
+        "fat": 0.3,
+        "serving_size_grams": 118.0,
+        "sugar": 2.0,
+        "added_sugar": 0.0,
+        "fiber": 3.0,
+        "saturated_fat": 2.0,
+        "monounsaturated_fat": 3.0,
+        "polyunsaturated_fat": 1.0,
+        "trans_fat": 0.0,
+        "cholesterol": 60.0,
+        "caffeine": 0.0,
+        "sodium": 400.0,
+        "potassium": 500.0,
+        "calcium": 60.0,
+        "iron": 2.0,
+        "magnesium": 50.0,
+        "zinc": 2.0,
+        "vitamin_a": 40.0,
+        "vitamin_c": 30.0,
+        "vitamin_d": 0.2,
+        "vitamin_b12": 0.4,
+        "vitamin_e": 1.5,
+        "vitamin_k": 60.0,
+        "folate": 70.0,
+        "omega_3": 0.1,
+        "ingredients": [],
+        "unit_options": [],
+        "usda": "Bananas, raw"
+      },
+      "expected": {
+        "referenceFood": "Bananas, raw",
+        "ingredients": [],
+        "calories": 105,
+        "protein": 1.3,
+        "carbs": 27.0,
+        "fat": 0.4,
+        "nutrients": {
+          "fiber": 3.1,
+          "sugar": 14.4,
+          "saturated_fat": 0.1,
+          "monounsaturated_fat": 0.0,
+          "polyunsaturated_fat": 0.1,
+          "trans_fat": 0.0,
+          "cholesterol": 0.0,
+          "caffeine": 0.0,
+          "potassium": 422.4,
+          "calcium": 5.9,
+          "iron": 0.3,
+          "magnesium": 31.9,
+          "zinc": 0.2,
+          "vitamin_a": 3.5,
+          "vitamin_c": 10.3,
+          "vitamin_d": 0.0,
+          "vitamin_b12": 0.0,
+          "vitamin_e": 0.1,
+          "vitamin_k": 0.6,
+          "folate": 23.6,
+          "omega_3": 0.0
+        }
+      }
+    },
+    {
+      "name": "An ambiguous name changes nothing",
+      "response": {
+        "name": "Chicken",
+        "calories": 300,
+        "protein": 40.0,
+        "carbs": 0.0,
+        "fat": 14.0,
+        "serving_size_grams": 160.0,
+        "sugar": 2.0,
+        "added_sugar": 0.0,
+        "fiber": 3.0,
+        "saturated_fat": 2.0,
+        "monounsaturated_fat": 3.0,
+        "polyunsaturated_fat": 1.0,
+        "trans_fat": 0.0,
+        "cholesterol": 60.0,
+        "caffeine": 0.0,
+        "sodium": 400.0,
+        "potassium": 500.0,
+        "calcium": 60.0,
+        "iron": 2.0,
+        "magnesium": 50.0,
+        "zinc": 2.0,
+        "vitamin_a": 40.0,
+        "vitamin_c": 30.0,
+        "vitamin_d": 0.2,
+        "vitamin_b12": 0.4,
+        "vitamin_e": 1.5,
+        "vitamin_k": 60.0,
+        "folate": 70.0,
+        "omega_3": 0.1,
+        "ingredients": [],
+        "unit_options": [],
+        "usda": "Chicken, cooked"
+      },
+      "expected": {
+        "referenceFood": null,
+        "ingredients": [],
+        "calories": 300,
+        "protein": 40.0,
+        "carbs": 0.0,
+        "fat": 14.0,
+        "nutrients": {
+          "fiber": 3.0,
+          "sugar": 2.0,
+          "saturated_fat": 2.0,
+          "monounsaturated_fat": 3.0,
+          "polyunsaturated_fat": 1.0,
+          "trans_fat": 0.0,
+          "cholesterol": 60.0,
+          "caffeine": 0.0,
+          "potassium": 500.0,
+          "calcium": 60.0,
+          "iron": 2.0,
+          "magnesium": 50.0,
+          "zinc": 2.0,
+          "vitamin_a": 40.0,
+          "vitamin_c": 30.0,
+          "vitamin_d": 0.2,
+          "vitamin_b12": 0.4,
+          "vitamin_e": 1.5,
+          "vitamin_k": 60.0,
+          "folate": 70.0,
+          "omega_3": 0.1
+        }
+      }
+    },
+    {
+      "name": "The meal-level name is ignored when ingredients are listed, and a missing key is no match",
+      "response": {
+        "name": "Yogurt bowl",
+        "calories": 260,
+        "protein": 22.0,
+        "carbs": 20.0,
+        "fat": 10.0,
+        "serving_size_grams": 230.0,
+        "sugar": 2.0,
+        "added_sugar": 0.0,
+        "fiber": 3.0,
+        "saturated_fat": 2.0,
+        "monounsaturated_fat": 3.0,
+        "polyunsaturated_fat": 1.0,
+        "trans_fat": 0.0,
+        "cholesterol": 60.0,
+        "caffeine": 0.0,
+        "sodium": 400.0,
+        "potassium": 500.0,
+        "calcium": 60.0,
+        "iron": 2.0,
+        "magnesium": 50.0,
+        "zinc": 2.0,
+        "vitamin_a": 40.0,
+        "vitamin_c": 30.0,
+        "vitamin_d": 0.2,
+        "vitamin_b12": 0.4,
+        "vitamin_e": 1.5,
+        "vitamin_k": 60.0,
+        "folate": 70.0,
+        "omega_3": 0.1,
+        "ingredients": [
+          {
+            "name": "Greek yogurt",
+            "grams": 200.0,
+            "calories": 120,
+            "protein": 20.0,
+            "carbs": 8.0,
+            "fat": 0.8,
+            "usda": "Yogurt, Greek, plain, nonfat"
+          },
+          {
+            "name": "Almonds",
+            "grams": 20.0,
+            "calories": 116,
+            "protein": 4.2,
+            "carbs": 4.3,
+            "fat": 10.0,
+            "usda": "Nuts, almonds"
+          },
+          {
+            "name": "Granola topping",
+            "grams": 10.0,
+            "calories": 24,
+            "protein": 0.5,
+            "carbs": 4.0,
+            "fat": 0.7
+          }
+        ],
+        "unit_options": [],
+        "usda": "Yogurt, Greek, plain, nonfat"
+      },
+      "expected": {
+        "referenceFood": null,
+        "ingredients": [
+          {
+            "calories": 118,
+            "protein": 20.4,
+            "carbs": 7.2,
+            "fat": 0.8,
+            "referenceFood": "Yogurt, Greek, plain, nonfat (Includes foods for USDA's Food Distribution Program)"
+          },
+          {
+            "calories": 116,
+            "protein": 4.2,
+            "carbs": 4.3,
+            "fat": 10.0,
+            "referenceFood": "Nuts, almonds"
+          },
+          {
+            "calories": 24,
+            "protein": 0.5,
+            "carbs": 4.0,
+            "fat": 0.7,
+            "referenceFood": null
+          }
+        ],
+        "calories": 258,
+        "protein": 25.099999999999998,
+        "carbs": 15.5,
+        "fat": 11.5,
+        "nutrients": {
+          "fiber": 3.0,
+          "sugar": 2.0,
+          "saturated_fat": 2.0,
+          "monounsaturated_fat": 3.0,
+          "polyunsaturated_fat": 1.0,
+          "trans_fat": 0.0,
+          "cholesterol": 60.0,
+          "caffeine": 0.0,
+          "potassium": 500.0,
+          "calcium": 60.0,
+          "iron": 2.0,
+          "magnesium": 50.0,
+          "zinc": 2.0,
+          "vitamin_a": 40.0,
+          "vitamin_c": 30.0,
+          "vitamin_d": 0.2,
+          "vitamin_b12": 0.4,
+          "vitamin_e": 1.5,
+          "vitamin_k": 60.0,
+          "folate": 70.0,
+          "omega_3": 0.1
+        }
+      }
+    },
+    {
+      "name": "No name, no change",
+      "response": {
+        "name": "Protein bar",
+        "calories": 210,
+        "protein": 20.0,
+        "carbs": 22.0,
+        "fat": 7.0,
+        "serving_size_grams": 60.0,
+        "sugar": 2.0,
+        "added_sugar": 0.0,
+        "fiber": 3.0,
+        "saturated_fat": 2.0,
+        "monounsaturated_fat": 3.0,
+        "polyunsaturated_fat": 1.0,
+        "trans_fat": 0.0,
+        "cholesterol": 60.0,
+        "caffeine": 0.0,
+        "sodium": 400.0,
+        "potassium": 500.0,
+        "calcium": 60.0,
+        "iron": 2.0,
+        "magnesium": 50.0,
+        "zinc": 2.0,
+        "vitamin_a": 40.0,
+        "vitamin_c": 30.0,
+        "vitamin_d": 0.2,
+        "vitamin_b12": 0.4,
+        "vitamin_e": 1.5,
+        "vitamin_k": 60.0,
+        "folate": 70.0,
+        "omega_3": 0.1,
+        "ingredients": [],
+        "unit_options": [],
+        "usda": ""
+      },
+      "expected": {
+        "referenceFood": null,
+        "ingredients": [],
+        "calories": 210,
+        "protein": 20.0,
+        "carbs": 22.0,
+        "fat": 7.0,
+        "nutrients": {
+          "fiber": 3.0,
+          "sugar": 2.0,
+          "saturated_fat": 2.0,
+          "monounsaturated_fat": 3.0,
+          "polyunsaturated_fat": 1.0,
+          "trans_fat": 0.0,
+          "cholesterol": 60.0,
+          "caffeine": 0.0,
+          "potassium": 500.0,
+          "calcium": 60.0,
+          "iron": 2.0,
+          "magnesium": 50.0,
+          "zinc": 2.0,
+          "vitamin_a": 40.0,
+          "vitamin_c": 30.0,
+          "vitamin_d": 0.2,
+          "vitamin_b12": 0.4,
+          "vitamin_e": 1.5,
+          "vitamin_k": 60.0,
+          "folate": 70.0,
+          "omega_3": 0.1
+        }
+      }
+    },
+    {
+      "name": "A drink with almost no energy still matches",
+      "response": {
+        "name": "Black coffee",
+        "calories": 0,
+        "protein": 0.0,
+        "carbs": 0.0,
+        "fat": 0.0,
+        "serving_size_grams": 240.0,
+        "sugar": 2.0,
+        "added_sugar": 0.0,
+        "fiber": 3.0,
+        "saturated_fat": 2.0,
+        "monounsaturated_fat": 3.0,
+        "polyunsaturated_fat": 1.0,
+        "trans_fat": 0.0,
+        "cholesterol": 60.0,
+        "caffeine": 0.0,
+        "sodium": 400.0,
+        "potassium": 500.0,
+        "calcium": 60.0,
+        "iron": 2.0,
+        "magnesium": 50.0,
+        "zinc": 2.0,
+        "vitamin_a": 40.0,
+        "vitamin_c": 30.0,
+        "vitamin_d": 0.2,
+        "vitamin_b12": 0.4,
+        "vitamin_e": 1.5,
+        "vitamin_k": 60.0,
+        "folate": 70.0,
+        "omega_3": 0.1,
+        "ingredients": [],
+        "unit_options": [],
+        "usda": "Beverages, coffee, brewed, prepared with tap water"
+      },
+      "expected": {
+        "referenceFood": "Beverages, coffee, brewed, prepared with tap water",
+        "ingredients": [],
+        "calories": 2,
+        "protein": 0.3,
+        "carbs": 0.0,
+        "fat": 0.0,
+        "nutrients": {
+          "fiber": 0.0,
+          "sugar": 0.0,
+          "saturated_fat": 0.0,
+          "monounsaturated_fat": 0.0,
+          "polyunsaturated_fat": 0.0,
+          "trans_fat": 0.0,
+          "cholesterol": 0.0,
+          "caffeine": 96.0,
+          "potassium": 117.6,
+          "calcium": 4.8,
+          "iron": 0.0,
+          "magnesium": 7.2,
+          "zinc": 0.0,
+          "vitamin_a": 0.0,
+          "vitamin_c": 0.0,
+          "vitamin_d": 0.0,
+          "vitamin_b12": 0.0,
+          "vitamin_e": 0.0,
+          "vitamin_k": 0.2,
+          "folate": 4.8,
+          "omega_3": 0.0
+        }
+      }
+    },
+    {
+      "name": "A name without a weight is skipped",
+      "response": {
+        "name": "Banana",
+        "calories": 100,
+        "protein": 1.0,
+        "carbs": 26.0,
+        "fat": 0.3,
+        "sugar": 2.0,
+        "added_sugar": 0.0,
+        "fiber": 3.0,
+        "saturated_fat": 2.0,
+        "monounsaturated_fat": 3.0,
+        "polyunsaturated_fat": 1.0,
+        "trans_fat": 0.0,
+        "cholesterol": 60.0,
+        "caffeine": 0.0,
+        "sodium": 400.0,
+        "potassium": 500.0,
+        "calcium": 60.0,
+        "iron": 2.0,
+        "magnesium": 50.0,
+        "zinc": 2.0,
+        "vitamin_a": 40.0,
+        "vitamin_c": 30.0,
+        "vitamin_d": 0.2,
+        "vitamin_b12": 0.4,
+        "vitamin_e": 1.5,
+        "vitamin_k": 60.0,
+        "folate": 70.0,
+        "omega_3": 0.1,
+        "ingredients": [],
+        "unit_options": [],
+        "usda": "Bananas, raw"
+      },
+      "expected": {
+        "referenceFood": null,
+        "ingredients": [],
+        "calories": 100,
+        "protein": 1.0,
+        "carbs": 26.0,
+        "fat": 0.3,
+        "nutrients": {
+          "fiber": 3.0,
+          "sugar": 2.0,
+          "saturated_fat": 2.0,
+          "monounsaturated_fat": 3.0,
+          "polyunsaturated_fat": 1.0,
+          "trans_fat": 0.0,
+          "cholesterol": 60.0,
+          "caffeine": 0.0,
+          "potassium": 500.0,
+          "calcium": 60.0,
+          "iron": 2.0,
+          "magnesium": 50.0,
+          "zinc": 2.0,
+          "vitamin_a": 40.0,
+          "vitamin_c": 30.0,
+          "vitamin_d": 0.2,
+          "vitamin_b12": 0.4,
+          "vitamin_e": 1.5,
+          "vitamin_k": 60.0,
+          "folate": 70.0,
+          "omega_3": 0.1
+        }
+      }
+    },
+    {
+      "name": "An ingredient the model gave no weight for keeps the model's numbers",
+      "response": {
+        "name": "Rice bowl",
+        "calories": 500,
+        "protein": 20.0,
+        "carbs": 80.0,
+        "fat": 10.0,
+        "serving_size_grams": 400.0,
+        "sugar": 2.0,
+        "added_sugar": 0.0,
+        "fiber": 3.0,
+        "saturated_fat": 2.0,
+        "monounsaturated_fat": 3.0,
+        "polyunsaturated_fat": 1.0,
+        "trans_fat": 0.0,
+        "cholesterol": 60.0,
+        "caffeine": 0.0,
+        "sodium": 400.0,
+        "potassium": 500.0,
+        "calcium": 60.0,
+        "iron": 2.0,
+        "magnesium": 50.0,
+        "zinc": 2.0,
+        "vitamin_a": 40.0,
+        "vitamin_c": 30.0,
+        "vitamin_d": 0.2,
+        "vitamin_b12": 0.4,
+        "vitamin_e": 1.5,
+        "vitamin_k": 60.0,
+        "folate": 70.0,
+        "omega_3": 0.1,
+        "ingredients": [
+          {
+            "name": "White rice",
+            "grams": 200.0,
+            "calories": 260,
+            "protein": 5.0,
+            "carbs": 56.0,
+            "fat": 0.5,
+            "usda": "Rice, white, long-grain, regular, enriched, cooked"
+          },
+          {
+            "name": "Chicken",
+            "grams": 0.0,
+            "calories": 240,
+            "protein": 15.0,
+            "carbs": 24.0,
+            "fat": 9.5,
+            "usda": "Chicken, broilers or fryers, breast, meat only, cooked, roasted"
+          }
+        ],
+        "unit_options": [],
+        "usda": ""
+      },
+      "expected": {
+        "referenceFood": null,
+        "ingredients": [
+          {
+            "calories": 260,
+            "protein": 5.4,
+            "carbs": 56.3,
+            "fat": 0.6,
+            "referenceFood": "Rice, white, long-grain, regular, enriched, cooked"
+          },
+          {
+            "calories": 240,
+            "protein": 15.0,
+            "carbs": 24.0,
+            "fat": 9.5,
+            "referenceFood": null
+          }
+        ],
+        "calories": 500,
+        "protein": 20.4,
+        "carbs": 80.3,
+        "fat": 10.1,
+        "nutrients": {
+          "fiber": 3.0,
+          "sugar": 2.0,
+          "saturated_fat": 2.0,
+          "monounsaturated_fat": 3.0,
+          "polyunsaturated_fat": 1.0,
+          "trans_fat": 0.0,
+          "cholesterol": 60.0,
+          "caffeine": 0.0,
+          "potassium": 500.0,
+          "calcium": 60.0,
+          "iron": 2.0,
+          "magnesium": 50.0,
+          "zinc": 2.0,
+          "vitamin_a": 40.0,
+          "vitamin_c": 30.0,
+          "vitamin_d": 0.2,
+          "vitamin_b12": 0.4,
+          "vitamin_e": 1.5,
+          "vitamin_k": 60.0,
+          "folate": 70.0,
+          "omega_3": 0.1
+        }
+      }
+    }
+  ]
+}

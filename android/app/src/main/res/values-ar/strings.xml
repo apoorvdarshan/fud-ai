@@ -136,6 +136,12 @@
     <string name="usda_fdc_api_key_placeholder">مفتاح API (اختياري)</string>
     <string name="usda_fdc_get_key">احصل على مفتاح API مجاني</string>
     <string name="usda_fdc_settings_footer">عندما لا تتوفر لدى Open Food Facts ولا في ملصقاتك المحفوظة قيم غذائية لباركود ممسوح، يبحث Fud AI عنه في USDA FoodData Central (منتجات أمريكية في الغالب) باستخدام مفتاحك المجاني الخاص. يُرسَل الباركود فقط، ولا يُرسَل أي شيء بدون مفتاح.</string>
+    <string name="usda_reference_values_title">القيم المرجعية من USDA</string>
+    <string name="usda_reference_values_toggle">استخدام قيم USDA لتقديرات الذكاء الاصطناعي</string>
+    <string name="usda_reference_values_footer">عندما يسمّي الذكاء الاصطناعي طعامًا عامًّا مطابقًا، يستبدل Fud AI تقديره للسعرات الحرارية والعناصر الكبرى بقيم من USDA FoodData Central محسوبة من الوزن المقدَّر. البيانات مخزَّنة داخل التطبيق، فلا يُرسَل أي شيء إضافي ولا حاجة إلى مفتاح. أوزان الحصص تبقى تقديرات.</string>
+    <string name="usda_reference_mark_description">القيم من USDA FoodData Central</string>
+    <string name="usda_reference_ingredients_caption">تشير علامة USDA إلى المكوّنات التي تأتي سعراتها الحرارية وعناصرها الكبرى من USDA FoodData Central للوزن المقدَّر.</string>
+    <string name="usda_reference_single_food_caption">القيم الغذائية من USDA FoodData Central: %1$s</string>
 
     <!-- Macros / Goal labels -->
     <string name="macro_protein">البروتين</string>

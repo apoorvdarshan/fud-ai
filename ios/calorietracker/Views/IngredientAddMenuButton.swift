@@ -15,7 +15,9 @@ extension GeminiService.FoodAnalysis {
             carbs: carbs,
             fat: fat,
             emoji: emoji,
-            aiAllergens: CanonicalFoodAllergens.clean(aiAllergens + ingredients.flatMap { $0.aiAllergens ?? [] })
+            aiAllergens: CanonicalFoodAllergens.clean(aiAllergens + ingredients.flatMap { $0.aiAllergens ?? [] }),
+            // A single food matched as a whole keeps its USDA mark as an ingredient (#762).
+            referenceFood: ingredients.isEmpty ? referenceFood : nil
         )
     }
 }

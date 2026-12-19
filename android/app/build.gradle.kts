@@ -155,6 +155,7 @@ android {
             assets.srcDirs(
                 "src/main/assets",
                 "../../ios/calorietracker/Resources/WaitingFactsData",
+                "../../ios/calorietracker/Resources/ReferenceFoods",
                 "../../local-models/legal"
             )
         }

@@ -130,6 +130,13 @@
     <string name="usda_fdc_api_key_placeholder">API key (optional)</string>
     <string name="usda_fdc_get_key">Get a free API key</string>
     <string name="usda_fdc_settings_footer">When Open Food Facts and your saved labels have no nutrition for a scanned barcode, Fud AI looks it up in USDA FoodData Central (mostly US products) with your own free key. Only the barcode is sent, and nothing is sent without a key.</string>
+    <string name="usda_reference_values_title">USDA Reference Values</string>
+    <string name="usda_reference_values_toggle">Use USDA Values for AI Estimates</string>
+    <string name="usda_reference_values_footer">When the AI names a matching generic food, Fud AI replaces its calorie and macro estimate with values from USDA FoodData Central, calculated from the estimated weight. The data is stored in the app, so nothing extra is sent and no key is needed. Portion weights are still estimates.</string>
+    <string name="usda_reference_mark" translatable="false">USDA</string>
+    <string name="usda_reference_mark_description">Values from USDA FoodData Central</string>
+    <string name="usda_reference_ingredients_caption">USDA marks ingredients whose calories and macros come from USDA FoodData Central for the estimated weight.</string>
+    <string name="usda_reference_single_food_caption">Nutrition from USDA FoodData Central: %1$s</string>
 
     <!-- Macros / Goal labels -->
     <string name="macro_protein">Protein</string>

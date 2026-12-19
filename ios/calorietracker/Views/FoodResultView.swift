@@ -21,6 +21,10 @@ struct FoodResultView: View {
     let progressiveMeal: Bool
     let productMetadata: FoodProductMetadata?
     let aiAllergens: [String]
+    /// For a single food whose values came from USDA (#762): its description, and the
+    /// calories and macros that came with it, so the note goes once any of them is edited.
+    let referenceFood: String?
+    private let referenceMacros: MealIngredientTotals
     /// True when a barcode Open Food Facts could not use was prefilled from the
     /// user's own earlier nutrition-label scan (#485).
     let usesSavedBarcodeLabel: Bool
@@ -143,6 +147,7 @@ struct FoodResultView: View {
         progressiveMeal: Bool = false,
         productMetadata: FoodProductMetadata? = nil,
         aiAllergens: [String] = [],
+        referenceFood: String? = nil,
         usesSavedBarcodeLabel: Bool = false,
         allowsRecipeServings: Bool = true,
         servingSizeGrams: Double = 100,
@@ -213,6 +218,10 @@ struct FoodResultView: View {
         self.progressiveMeal = progressiveMeal
         self.productMetadata = productMetadata
         self.aiAllergens = aiAllergens
+        self.referenceFood = ingredients.isEmpty ? referenceFood : nil
+        self.referenceMacros = MealIngredientTotals(
+            grams: servingSizeGrams, calories: headerCalories, protein: headerProtein, carbs: headerCarbs, fat: headerFat
+        )
         self.usesSavedBarcodeLabel = usesSavedBarcodeLabel
         self.allowsRecipeServings = allowsRecipeServings
         self._baseServingSizeGrams = State(initialValue: servingSizeGrams)
@@ -315,6 +324,17 @@ struct FoodResultView: View {
         if !nutritionUnlocked {
             UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
         }
+    }
+
+    /// The USDA description while the values are still the ones it supplied.
+    private var shownReferenceFood: String? {
+        guard editableIngredients.isEmpty,
+              editableCalories == referenceMacros.calories,
+              editableProtein == referenceMacros.protein,
+              editableCarbs == referenceMacros.carbs,
+              editableFat == referenceMacros.fat
+        else { return nil }
+        return referenceFood
     }
 
     private var scaledIngredients: [MealIngredient] {
@@ -598,6 +618,13 @@ struct FoodResultView: View {
                             .buttonStyle(.borderless)
                             .foregroundStyle(nutritionUnlocked ? AppColors.calorie : .secondary)
                             .accessibilityLabel(nutritionUnlocked ? "Lock nutrition editing" : "Unlock nutrition editing")
+                        }
+                    } footer: {
+                        if let shownReferenceFood {
+                            Text(
+                                "Nutrition from USDA FoodData Central: \(shownReferenceFood)",
+                                comment: "Food review: note under the nutrition values of a single food whose values came from the bundled USDA database. The placeholder is USDA's English description of the food."
+                            )
                         }
                     }
 
@@ -922,6 +949,10 @@ struct MealIngredientsSection: View {
                                 macro("P", ingredient.protein, AppColors.protein)
                                 macro("C", ingredient.carbs, AppColors.carbs)
                                 macro("F", ingredient.fat, AppColors.fat)
+                                if ingredient.referenceFood != nil {
+                                    Spacer(minLength: 0)
+                                    ReferenceFoodMark()
+                                }
                             }
                         }
                         .contentShape(Rectangle())
@@ -956,6 +987,9 @@ struct MealIngredientsSection: View {
         } footer: {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Ingredient changes update the meal's calorie and macro totals automatically.")
+                if ingredients.contains(where: { $0.referenceFood != nil }) {
+                    Text("USDA marks ingredients whose calories and macros come from USDA FoodData Central for the estimated weight.")
+                }
                 if recipeServings != nil {
                     Text("Set this after adding every ingredient. Fud AI splits the recipe so you log 1 serving, and Saved Meals keep that serving size.")
                 }
@@ -967,6 +1001,23 @@ struct MealIngredientsSection: View {
         Text("\(label) \(MacroValueFormatter.string(value))g")
             .font(.caption.weight(.semibold))
             .foregroundStyle(color)
+    }
+}
+
+/// Marks an ingredient whose calories and macros come from the bundled USDA
+/// database for its estimated weight (#762).
+struct ReferenceFoodMark: View {
+    var body: some View {
+        Text(verbatim: "USDA")
+            .font(.caption2.weight(.semibold))
+            .foregroundStyle(.secondary)
+            .padding(.horizontal, 6)
+            .padding(.vertical, 2)
+            .overlay(Capsule().strokeBorder(.secondary.opacity(0.45), lineWidth: 1))
+            .accessibilityLabel(Text(
+                "Values from USDA FoodData Central",
+                comment: "Accessibility label of the USDA mark on an ingredient whose calories and macros come from the bundled USDA database."
+            ))
     }
 }
 
@@ -1020,6 +1071,7 @@ struct IngredientEditorSheet: View {
         ingredient.protein = protein
         ingredient.carbs = carbs
         ingredient.fat = fat
+        ingredient.referenceFood = MealIngredient.referenceFood(keptFrom: target.ingredient, edited: ingredient)
         return ingredient
     }
 

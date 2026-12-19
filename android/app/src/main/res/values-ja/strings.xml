@@ -136,6 +136,12 @@
     <string name="usda_fdc_api_key_placeholder">APIキー（任意）</string>
     <string name="usda_fdc_get_key">無料のAPIキーを取得</string>
     <string name="usda_fdc_settings_footer">スキャンしたバーコードの栄養情報がOpen Food Factsにも保存済みの表示にもない場合、Fud AIはあなた自身の無料キーでUSDA FoodData Central（主に米国の製品）を検索します。送信されるのはバーコードだけで、キーがなければ何も送信されません。</string>
+    <string name="usda_reference_values_title">USDA参照値</string>
+    <string name="usda_reference_values_toggle">AIの推定にUSDAの値を使う</string>
+    <string name="usda_reference_values_footer">AIが該当する一般的な食品名を挙げた場合、Fud AIはカロリーとマクロの推定値を、推定重量から計算したUSDA FoodData Centralの値に置き換えます。データはアプリ内に保存されているため、追加で送信されるものはなく、キーも不要です。分量の重さは引き続き推定値です。</string>
+    <string name="usda_reference_mark_description">USDA FoodData Centralの値</string>
+    <string name="usda_reference_ingredients_caption">USDAは、カロリーとマクロが推定重量に対するUSDA FoodData Centralの値である材料を示します。</string>
+    <string name="usda_reference_single_food_caption">栄養情報の出典 USDA FoodData Central：%1$s</string>
 
     <!-- Macros / Goal labels -->
     <string name="macro_protein">タンパク質</string>

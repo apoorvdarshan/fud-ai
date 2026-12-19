@@ -1,6 +1,7 @@
 package com.apoorvdarshan.calorietracker.ui.home
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
@@ -48,6 +49,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -61,6 +63,7 @@ import kotlin.math.roundToInt
 import com.apoorvdarshan.calorietracker.models.IngredientPortion
 import com.apoorvdarshan.calorietracker.models.MealIngredient
 import com.apoorvdarshan.calorietracker.models.RecipeServings
+import com.apoorvdarshan.calorietracker.models.referenceFoodKeptFrom
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import kotlinx.serialization.Serializable
 
@@ -85,71 +88,112 @@ internal fun MealIngredientsCard(
     val store = imageStore ?: remember(context) {
         (context.applicationContext as FudAIApp).container.imageStore
     }
-    SheetPillCard {
-        if (ingredients.isEmpty()) {
-            Text(
-                stringResource(R.string.ingredients_empty),
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
-                fontSize = 14.sp,
-                modifier = Modifier.padding(horizontal = 18.dp, vertical = 12.dp)
-            )
-        } else {
-            ingredients.forEachIndexed { index, ingredient ->
-                if (index > 0) SheetHairline()
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable { onEdit(index) }
-                        .padding(horizontal = 18.dp, vertical = 12.dp),
-                    verticalArrangement = Arrangement.spacedBy(5.dp)
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        val thumbnail = rememberFoodThumbnail(store, ingredient.imageFilename)
-                        if (thumbnail != null) {
-                            Image(thumbnail.asImageBitmap(), contentDescription = null,
-                                modifier = Modifier.size(44.dp).clip(RoundedCornerShape(10.dp)),
-                                contentScale = ContentScale.Crop)
-                        } else {
-                            Text(ingredient.emoji ?: "🍽️", fontSize = 26.sp)
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        SheetPillCard {
+            if (ingredients.isEmpty()) {
+                Text(
+                    stringResource(R.string.ingredients_empty),
+                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
+                    fontSize = 14.sp,
+                    modifier = Modifier.padding(horizontal = 18.dp, vertical = 12.dp)
+                )
+            } else {
+                ingredients.forEachIndexed { index, ingredient ->
+                    if (index > 0) SheetHairline()
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { onEdit(index) }
+                            .padding(horizontal = 18.dp, vertical = 12.dp),
+                        verticalArrangement = Arrangement.spacedBy(5.dp)
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            val thumbnail = rememberFoodThumbnail(store, ingredient.imageFilename)
+                            if (thumbnail != null) {
+                                Image(thumbnail.asImageBitmap(), contentDescription = null,
+                                    modifier = Modifier.size(44.dp).clip(RoundedCornerShape(10.dp)),
+                                    contentScale = ContentScale.Crop)
+                            } else {
+                                Text(ingredient.emoji ?: "🍽️", fontSize = 26.sp)
+                            }
+                            Spacer(Modifier.width(10.dp))
+                            Text(
+                                ingredient.name,
+                                fontSize = 16.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                modifier = Modifier.weight(1f)
+                            )
+                            if (ingredient.referenceFood != null) {
+                                UsdaReferenceMark()
+                                Spacer(Modifier.width(6.dp))
+                            }
+                            Text(
+                                "${gramsText(ingredient.grams)} · ${energyText(ingredient.calories)}",
+                                fontSize = 13.sp,
+                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.58f)
+                            )
+                            Spacer(Modifier.width(4.dp))
+                            Icon(
+                                Icons.Filled.KeyboardArrowRight,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f)
+                            )
                         }
-                        Spacer(Modifier.width(10.dp))
-                        Text(
-                            ingredient.name,
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            modifier = Modifier.weight(1f)
-                        )
-                        Text(
-                            "${gramsText(ingredient.grams)} · ${energyText(ingredient.calories)}",
-                            fontSize = 13.sp,
-                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.58f)
-                        )
-                        Spacer(Modifier.width(4.dp))
-                        Icon(
-                            Icons.Filled.KeyboardArrowRight,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f)
-                        )
-                    }
-                    Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                        IngredientMacro(stringResource(R.string.macro_abbrev_protein), ingredient.protein, AppColors.Protein)
-                        IngredientMacro(stringResource(R.string.macro_abbrev_carbs), ingredient.carbs, AppColors.Carbs)
-                        IngredientMacro(stringResource(R.string.macro_abbrev_fat), ingredient.fat, AppColors.Fat)
+                        Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                            IngredientMacro(stringResource(R.string.macro_abbrev_protein), ingredient.protein, AppColors.Protein)
+                            IngredientMacro(stringResource(R.string.macro_abbrev_carbs), ingredient.carbs, AppColors.Carbs)
+                            IngredientMacro(stringResource(R.string.macro_abbrev_fat), ingredient.fat, AppColors.Fat)
+                        }
                     }
                 }
             }
-        }
-        SheetHairline()
-        if (addMenu != null) {
-            addMenu()
-        } else {
-            MealIngredientsAddRow(onClick = onAdd)
-        }
-        if (recipeServings != null) {
             SheetHairline()
-            RecipeServingsRow(recipeServings, onRecipeServingsChange)
+            if (addMenu != null) {
+                addMenu()
+            } else {
+                MealIngredientsAddRow(onClick = onAdd)
+            }
+            if (recipeServings != null) {
+                SheetHairline()
+                RecipeServingsRow(recipeServings, onRecipeServingsChange)
+            }
+        }
+        if (ingredients.any { it.referenceFood != null }) {
+            UsdaReferenceCaption(stringResource(R.string.usda_reference_ingredients_caption))
         }
     }
+}
+
+/** The quiet "USDA" mark on an ingredient whose calories and macros come from USDA values (#762). */
+@Composable
+private fun UsdaReferenceMark() {
+    val description = stringResource(R.string.usda_reference_mark_description)
+    val tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.58f)
+    Text(
+        stringResource(R.string.usda_reference_mark),
+        fontSize = 9.sp,
+        lineHeight = 11.sp,
+        fontWeight = FontWeight.SemiBold,
+        color = tint,
+        maxLines = 1,
+        softWrap = false,
+        modifier = Modifier
+            .border(1.dp, tint.copy(alpha = 0.35f), RoundedCornerShape(4.dp))
+            .padding(horizontal = 4.dp, vertical = 1.dp)
+            .semantics { contentDescription = description }
+    )
+}
+
+/** One caption line under a review card that explains where USDA values came from (#762). */
+@Composable
+internal fun UsdaReferenceCaption(text: String) {
+    Text(
+        text,
+        fontSize = 12.sp,
+        lineHeight = 16.sp,
+        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
+        modifier = Modifier.padding(horizontal = 18.dp)
+    )
 }
 
 @Composable
@@ -297,7 +341,10 @@ internal fun MealIngredientEditorDialog(
             protein = parsedProtein,
             carbs = parsedCarbs,
             fat = parsedFat
-        )
+        ).let { edited ->
+            // Only a weight change keeps the USDA mark; a new name or hand-typed values drop it.
+            edited.copy(referenceFood = edited.referenceFoodKeptFrom(target.ingredient))
+        }
     }
 
     AlertDialog(

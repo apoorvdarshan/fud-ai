@@ -203667,6 +203667,720 @@
           }
         }
       }
+    },
+    "USDA Reference Values": {
+      "comment": "Settings section title for replacing AI nutrition estimates with values from the bundled USDA database.",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "القيم المرجعية من USDA"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "USDA istinad dəyərləri"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Referenční hodnoty USDA"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "USDA-Referenzwerte"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "USDA Reference Values"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valores de referencia del USDA"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valeurs de référence USDA"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "USDA संदर्भ मान"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valori di riferimento USDA"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "USDA参照値"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "USDA 기준값"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "USDA-referentiewaarden"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wartości referencyjne USDA"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valores de referência do USDA"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valori de referință USDA"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Справочные значения USDA"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "USDA Referans Değerleri"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Довідкові значення USDA"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "USDA 参考值"
+          }
+        }
+      }
+    },
+    "Use USDA Values for AI Estimates": {
+      "comment": "Settings toggle: replace the AI's calorie and macro estimate with values from the bundled USDA database when the food matches.",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استخدام قيم USDA لتقديرات الذكاء الاصطناعي"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI təxminləri üçün USDA dəyərlərindən istifadə et"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Použít hodnoty USDA pro odhady AI"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "USDA-Werte für KI-Schätzungen verwenden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use USDA Values for AI Estimates"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar valores del USDA en las estimaciones de IA"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utiliser les valeurs USDA pour les estimations de l’IA"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI अनुमानों के लिए USDA मान इस्तेमाल करें"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa i valori USDA per le stime dell’IA"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AIの推定にUSDAの値を使う"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI 추정에 USDA 값 사용"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "USDA-waarden gebruiken voor AI-schattingen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Używaj wartości USDA w szacunkach AI"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar valores do USDA nas estimativas da IA"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folosește valorile USDA pentru estimările AI"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Использовать значения USDA для оценок ИИ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yapay Zekâ Tahminlerinde USDA Değerlerini Kullan"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Використовувати значення USDA для оцінок ШІ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI 估算使用 USDA 数值"
+          }
+        }
+      }
+    },
+    "When the AI names a matching generic food, Fud AI replaces its calorie and macro estimate with values from USDA FoodData Central, calculated from the estimated weight. The data is stored in the app, so nothing extra is sent and no key is needed. Portion weights are still estimates.": {
+      "comment": "Settings footer explaining the USDA Reference Values toggle. USDA FoodData Central and Fud AI are names.",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عندما يسمّي الذكاء الاصطناعي طعامًا عامًا مطابقًا، يستبدل Fud AI تقديره للسعرات والمغذيات الكبرى بقيم من USDA FoodData Central محسوبة من الوزن المقدَّر. البيانات مخزّنة داخل التطبيق، لذلك لا يُرسل أي شيء إضافي ولا حاجة إلى مفتاح. أوزان الحصص تبقى تقديرية."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI uyğun ümumi qidanın adını verdikdə, Fud AI onun kalori və makro təxminini təxmin edilən çəkiyə görə hesablanmış USDA FoodData Central dəyərləri ilə əvəz edir. Məlumatlar tətbiqdə saxlanılır, buna görə əlavə heç nə göndərilmir və açar lazım deyil. Porsiya çəkiləri yenə də təxminidir."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Když AI pojmenuje odpovídající obecnou potravinu, Fud AI nahradí její odhad kalorií a makroživin hodnotami z USDA FoodData Central vypočítanými z odhadnuté hmotnosti. Data jsou uložena v aplikaci, takže se neodesílá nic navíc a není potřeba žádný klíč. Hmotnosti porcí zůstávají odhadem."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn die KI ein passendes generisches Lebensmittel nennt, ersetzt Fud AI ihre Kalorien- und Makroschätzung durch Werte aus USDA FoodData Central, berechnet aus dem geschätzten Gewicht. Die Daten sind in der App gespeichert, es wird also nichts zusätzlich gesendet und kein Schlüssel benötigt. Portionsgewichte bleiben Schätzungen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When the AI names a matching generic food, Fud AI replaces its calorie and macro estimate with values from USDA FoodData Central, calculated from the estimated weight. The data is stored in the app, so nothing extra is sent and no key is needed. Portion weights are still estimates."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuando la IA nombra un alimento genérico que coincide, Fud AI sustituye su estimación de calorías y macros por valores de USDA FoodData Central, calculados a partir del peso estimado. Los datos están guardados en la app, así que no se envía nada más ni hace falta una clave. Los pesos de las porciones siguen siendo estimaciones."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lorsque l’IA nomme un aliment générique correspondant, Fud AI remplace son estimation des calories et des macros par des valeurs de USDA FoodData Central, calculées à partir du poids estimé. Les données sont stockées dans l’app : rien de plus n’est envoyé et aucune clé n’est nécessaire. Le poids des portions reste une estimation."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जब AI किसी मिलते-जुलते सामान्य खाद्य का नाम बताता है, तो Fud AI उसकी कैलोरी और मैक्रो के अनुमान की जगह USDA FoodData Central के मान रखता है, जो अनुमानित वज़न से निकाले जाते हैं। डेटा ऐप में ही संग्रहीत है, इसलिए कुछ भी अतिरिक्त नहीं भेजा जाता और किसी कुंजी की ज़रूरत नहीं है। पोर्शन का वज़न अब भी अनुमान ही है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando l’IA indica un alimento generico corrispondente, Fud AI sostituisce la sua stima di calorie e macro con i valori di USDA FoodData Central, calcolati sul peso stimato. I dati sono salvati nell’app, quindi non viene inviato nulla in più e non serve alcuna chiave. I pesi delle porzioni restano stime."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AIが一致する一般的な食品名を挙げた場合、Fud AIはカロリーとマクロの推定値を、推定重量から計算したUSDA FoodData Centralの値に置き換えます。データはアプリ内に保存されているため、追加で送信されるものはなく、キーも不要です。分量の重さは引き続き推定値です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI가 일치하는 일반 식품 이름을 제시하면 Fud AI는 칼로리와 매크로 추정값을 추정 중량으로 계산한 USDA FoodData Central 값으로 바꿉니다. 데이터는 앱에 저장되어 있어 추가로 전송되는 것이 없고 키도 필요하지 않습니다. 분량의 무게는 여전히 추정값입니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als de AI een passend generiek voedingsmiddel noemt, vervangt Fud AI de calorie- en macroschatting door waarden uit USDA FoodData Central, berekend op basis van het geschatte gewicht. De gegevens staan in de app, dus er wordt niets extra verstuurd en er is geen sleutel nodig. Portiegewichten blijven schattingen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gdy AI poda pasujący ogólny produkt, Fud AI zastępuje jej szacunek kalorii i makroskładników wartościami z USDA FoodData Central, obliczonymi na podstawie szacowanej wagi. Dane są zapisane w aplikacji, więc nic dodatkowego nie jest wysyłane i nie jest potrzebny żaden klucz. Wagi porcji pozostają szacunkami."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando a IA indica um alimento genérico correspondente, o Fud AI substitui a estimativa de calorias e macros por valores do USDA FoodData Central, calculados a partir do peso estimado. Os dados ficam armazenados no app, então nada a mais é enviado e nenhuma chave é necessária. Os pesos das porções continuam sendo estimativas."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Când AI numește un aliment generic potrivit, Fud AI înlocuiește estimarea sa de calorii și macronutrienți cu valori din USDA FoodData Central, calculate din greutatea estimată. Datele sunt stocate în aplicație, deci nu se trimite nimic în plus și nu este nevoie de nicio cheie. Greutățile porțiilor rămân estimări."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Когда ИИ называет подходящий обычный продукт, Fud AI заменяет его оценку калорий и макронутриентов значениями из USDA FoodData Central, рассчитанными по оценённому весу. Данные хранятся в приложении, поэтому ничего дополнительно не отправляется и ключ не нужен. Вес порций по-прежнему остаётся оценкой."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yapay zekâ eşleşen genel bir besin adı verdiğinde Fud AI, kalori ve makro tahminini tahmini ağırlığa göre hesaplanan USDA FoodData Central değerleriyle değiştirir. Veriler uygulamada saklanır; bu yüzden ek hiçbir şey gönderilmez ve anahtar gerekmez. Porsiyon ağırlıkları yine tahmindir."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Коли ШІ називає відповідний звичайний продукт, Fud AI замінює його оцінку калорій і макронутрієнтів значеннями з USDA FoodData Central, розрахованими за оціненою вагою. Дані зберігаються в застосунку, тож нічого додатково не надсилається і ключ не потрібен. Вага порцій, як і раніше, є оцінкою."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当 AI 给出匹配的通用食物名称时，Fud AI 会用 USDA FoodData Central 的数值替换其热量和宏量营养素估算，并按估算重量计算。数据存储在应用内，因此不会额外发送任何内容，也不需要密钥。份量重量仍为估算值。"
+          }
+        }
+      }
+    },
+    "Nutrition from USDA FoodData Central: %@": {
+      "comment": "Food review: note under the nutrition values of a single food whose values came from the bundled USDA database. The placeholder is USDA's English description of the food.",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التغذية من USDA FoodData Central: %@"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qida dəyərləri USDA FoodData Central-dan: %@"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Výživové hodnoty z USDA FoodData Central: %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nährwerte aus USDA FoodData Central: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nutrition from USDA FoodData Central: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nutrición de USDA FoodData Central: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valeurs nutritionnelles de USDA FoodData Central : %@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पोषण USDA FoodData Central से: %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valori nutrizionali da USDA FoodData Central: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "栄養値の出典（USDA FoodData Central）：%@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "영양 정보 출처(USDA FoodData Central): %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voedingswaarden uit USDA FoodData Central: %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wartości odżywcze z USDA FoodData Central: %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nutrição do USDA FoodData Central: %@"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valori nutriționale din USDA FoodData Central: %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пищевая ценность из USDA FoodData Central: %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Besin değerleri USDA FoodData Central’dan: %@"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Харчова цінність з USDA FoodData Central: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "营养数据来自 USDA FoodData Central：%@"
+          }
+        }
+      }
+    },
+    "USDA marks ingredients whose calories and macros come from USDA FoodData Central for the estimated weight.": {
+      "comment": "Ingredients section footer explaining the USDA mark shown on some ingredients.",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "علامة USDA تشير إلى المكوّنات التي تأتي سعراتها ومغذياتها الكبرى من USDA FoodData Central بحسب الوزن المقدَّر."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "USDA işarəsi kalori və makroları təxmin edilən çəkiyə görə USDA FoodData Central-dan götürülən tərkib hissələrini göstərir."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Značka USDA označuje ingredience, jejichž kalorie a makroživiny pocházejí z USDA FoodData Central pro odhadnutou hmotnost."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "USDA kennzeichnet Zutaten, deren Kalorien und Makros für das geschätzte Gewicht aus USDA FoodData Central stammen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "USDA marks ingredients whose calories and macros come from USDA FoodData Central for the estimated weight."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "USDA marca los ingredientes cuyas calorías y macros provienen de USDA FoodData Central para el peso estimado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "USDA signale les ingrédients dont les calories et les macros proviennent de USDA FoodData Central pour le poids estimé."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "USDA उन सामग्रियों को चिह्नित करता है जिनकी कैलोरी और मैक्रो अनुमानित वज़न के लिए USDA FoodData Central से लिए गए हैं।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "USDA indica gli ingredienti le cui calorie e macro provengono da USDA FoodData Central per il peso stimato."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "USDAマークは、カロリーとマクロが推定重量に対するUSDA FoodData Centralの値である材料を示します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "USDA 표시는 칼로리와 매크로가 추정 중량 기준 USDA FoodData Central 값인 재료를 나타냅니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "USDA markeert ingrediënten waarvan de calorieën en macro’s voor het geschatte gewicht uit USDA FoodData Central komen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "USDA oznacza składniki, których kalorie i makroskładniki pochodzą z USDA FoodData Central dla szacowanej wagi."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "USDA marca os ingredientes cujas calorias e macros vêm do USDA FoodData Central para o peso estimado."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "USDA marchează ingredientele ale căror calorii și macronutrienți provin din USDA FoodData Central pentru greutatea estimată."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Метка USDA отмечает ингредиенты, калории и макронутриенты которых взяты из USDA FoodData Central для оценённого веса."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "USDA işareti, kalori ve makroları tahmini ağırlık için USDA FoodData Central’dan gelen malzemeleri gösterir."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Позначка USDA вказує інгредієнти, калорії та макронутрієнти яких узято з USDA FoodData Central для оціненої ваги."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "USDA 标记表示该配料的热量和宏量营养素按估算重量取自 USDA FoodData Central。"
+          }
+        }
+      }
+    },
+    "Values from USDA FoodData Central": {
+      "comment": "Accessibility label of the USDA mark on an ingredient whose calories and macros come from the bundled USDA database.",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قيم من USDA FoodData Central"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "USDA FoodData Central dəyərləri"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hodnoty z USDA FoodData Central"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Werte aus USDA FoodData Central"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Values from USDA FoodData Central"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valores de USDA FoodData Central"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valeurs de USDA FoodData Central"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "USDA FoodData Central के मान"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valori da USDA FoodData Central"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "USDA FoodData Centralの値"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "USDA FoodData Central 값"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waarden uit USDA FoodData Central"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wartości z USDA FoodData Central"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valores do USDA FoodData Central"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valori din USDA FoodData Central"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Значения из USDA FoodData Central"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "USDA FoodData Central değerleri"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Значення з USDA FoodData Central"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "来自 USDA FoodData Central 的数值"
+          }
+        }
+      }
     }
   },
   "version": "1.1"

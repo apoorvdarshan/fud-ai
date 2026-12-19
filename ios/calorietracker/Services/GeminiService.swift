@@ -46,6 +46,9 @@ struct GeminiService {
         var ingredients: [MealIngredient] = []
         var productMetadata: FoodProductMetadata? = nil
         var aiAllergens: [String] = []
+        /// For a single food: the USDA description its values came from (#762).
+        /// Ingredients carry their own; see `MealIngredient.referenceFood`.
+        var referenceFood: String? = nil
 
         /// When the model also returned a breakdown, the header macros are the sum of that list.
         func withIngredientMacroTotals() -> FoodAnalysis {
@@ -245,6 +248,19 @@ struct GeminiService {
     ingredients is required. For a meal with multiple meaningful foods, return each food once using this exact object shape: {"name":"...","grams":0.0,"calories":0,"protein":0.0,"carbs":0.0,"fat":0.0}. Ingredient grams and macros must describe the analyzed amount and add up approximately to the meal totals. Return [] for a nutrition label, a single simple food, or when a reliable breakdown is not possible. Every ingredient must have a positive grams estimate even when no weight is shown. For screenshots or photos of menus, recipes, meal plans, or food-logging apps that list several dishes, return each listed dish as its own ingredient using its listed calories/macros. Return at most 20 ingredients; when there are more foods or dishes, combine similar or minor ones so the list still covers the whole meal. Never add a total or subtotal row as an ingredient.
     """
 
+    /// The shared tail of every food-analysis prompt: the allergen instruction, and
+    /// the USDA name only while that setting is on, so everyone else keeps exactly
+    /// the same prompts (#762).
+    static func withFoodAnalysisAddenda(
+        _ prompt: String,
+        referenceFoods: Bool = ReferenceFoodSettings.isEnabled
+    ) -> String {
+        let result = prompt + "\n\n" + CanonicalFoodAllergens.prompt
+        guard referenceFoods else { return result }
+        ReferenceFoodSettings.preloadIfEnabled()
+        return result + "\n\n" + ReferenceFoodSettings.promptInstruction
+    }
+
     // MARK: - Public API (unchanged interface)
 
     static func suggestMealWhatIf(
@@ -351,7 +367,7 @@ struct GeminiService {
         progress?(AnalysisProgressUpdate(stage: .preparing))
         return try await runWithHostedQuota(.textFood, skip: skipHostedMetering) {
             let analysis = try await callTextFoodAnalysis(
-                prompt: prompt + "\n\n" + CanonicalFoodAllergens.prompt,
+                prompt: withFoodAnalysisAddenda(prompt),
                 description: description,
                 progress: progress
             )
@@ -388,7 +404,7 @@ struct GeminiService {
         """
         progress?(AnalysisProgressUpdate(stage: .preparing))
         return try await runWithHostedQuota(.photoFood) {
-            let text = try await callAI(prompt: prompt + "\n\n" + CanonicalFoodAllergens.prompt, image: image, progress: progress)
+            let text = try await callAI(prompt: withFoodAnalysisAddenda(prompt), image: image, progress: progress)
             let analysis = try parseFoodAnalysis(from: text)
             let repaired = await addingFallbackServingUnits(
                 to: analysis,
@@ -440,7 +456,7 @@ struct GeminiService {
                 progress?(AnalysisProgressUpdate(stage: .validating))
                 return repaired
             }
-            let text = try await callAI(prompt: prompt + "\n\n" + CanonicalFoodAllergens.prompt, image: image, progress: progress)
+            let text = try await callAI(prompt: withFoodAnalysisAddenda(prompt), image: image, progress: progress)
             let analysis = try parseFoodAnalysis(from: text)
             let repaired = await addingFallbackServingUnits(
                 to: analysis,
@@ -539,7 +555,7 @@ struct GeminiService {
                 progress?(AnalysisProgressUpdate(stage: .validating))
                 return result
             }
-            let text = try await callAI(prompt: prompt + "\n\n" + CanonicalFoodAllergens.prompt, images: images, labelText: labelText, progress: progress)
+            let text = try await callAI(prompt: withFoodAnalysisAddenda(prompt), images: images, labelText: labelText, progress: progress)
             let analysis = try parseFoodAnalysis(from: text)
             var result = await addingFallbackServingUnits(
                 to: analysis,
@@ -1765,7 +1781,12 @@ struct GeminiService {
         return cleaned
     }
 
-    static func parseFoodAnalysis(from text: String) throws -> FoodAnalysis {
+    /// `referenceFoods` is the USDA catalog while that setting is on (#762); nil leaves
+    /// the model's numbers alone.
+    static func parseFoodAnalysis(
+        from text: String,
+        referenceFoods: ReferenceFoodCatalog? = ReferenceFoodSettings.activeCatalog
+    ) throws -> FoodAnalysis {
         let jsonString = extractJSON(from: text)
         guard let data = jsonString.data(using: .utf8),
               let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
@@ -1796,7 +1817,7 @@ struct GeminiService {
             mealCalories: calories,
             mealGrams: responseServingSizeGrams
         )
-        return FoodAnalysis(
+        let analysis = FoodAnalysis(
             name: name, calories: calories, protein: protein, carbs: carbs, fat: fat,
             servingSizeGrams: servingSizeGrams,
             emoji: json["emoji"] as? String,
@@ -1831,6 +1852,13 @@ struct GeminiService {
             requiresServingUnitFallback: parsedUnitOptions.requiresFallback,
             ingredients: ingredients,
             aiAllergens: allergenIDs(from: json["allergens"])
+        )
+        guard let referenceFoods else { return analysis.withIngredientMacroTotals() }
+        return applyingReferenceFoods(
+            referenceFoods,
+            to: analysis,
+            json: json,
+            servingSizeGrams: responseServingSizeGrams
         ).withIngredientMacroTotals()
     }
 

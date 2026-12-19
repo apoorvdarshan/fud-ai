@@ -82,7 +82,9 @@ class FoodAnalysisService(
     private val keyStore: KeyStore,
     private val okHttp: OkHttpClient = defaultClient,
     private val localGemma: LocalGemmaRuntime? = null,
-    private val hosted: HostedAiAccess? = null
+    private val hosted: HostedAiAccess? = null,
+    /** The bundled USDA catalog (#762); null leaves every analysis the model's own. */
+    private val referenceFoods: ReferenceFoodCatalogLoader? = null
 ) {
 
     suspend fun analyzeWorkout(
@@ -406,15 +408,7 @@ class FoodAnalysisService(
             For "emoji" pick the single most specific food emoji that depicts this dish — e.g. 🥚 for eggs, 🍕 for pizza, 🍎 for an apple, 🥗 for a salad, 🍔 for a burger, 🍜 for ramen, 🍰 for cake, 🥑 for avocado, ☕ for coffee, 🍣 for sushi. Only fall back to 🍽️ when the food truly cannot be represented by any specific emoji. Use null for any nutrient you cannot estimate.
         """.trimIndent()
         progress?.onProgress(AnalysisProgressUpdate(AnalysisStage.PREPARING))
-        val parsed = FoodJsonParser.parseFoodResponse(
-            callAi(
-                "$prompt\n\n${CanonicalFoodAllergens.prompt}",
-                null,
-                aminoAcidInstruction = AminoAcidEstimates.foodPromptInstruction,
-                progress = progress,
-                kind = AnalysisDurationEstimate.Kind.TEXT
-            )
-        )
+        val parsed = requestFoodAnalysis(prompt, emptyList(), progress, AnalysisDurationEstimate.Kind.TEXT)
         val analysis = addingFallbackServingUnits(
             analysis = parsed.analysis,
             imageBytes = null,
@@ -452,15 +446,7 @@ class FoodAnalysisService(
             Use null for any nutrient you cannot estimate.
         """.trimIndent()
         progress?.onProgress(AnalysisProgressUpdate(AnalysisStage.PREPARING))
-        val parsed = FoodJsonParser.parseFoodResponse(
-            callAi(
-                "$prompt\n\n${CanonicalFoodAllergens.prompt}",
-                imageBytes,
-                aminoAcidInstruction = AminoAcidEstimates.foodPromptInstruction,
-                progress = progress,
-                kind = AnalysisDurationEstimate.Kind.IMAGE
-            )
-        )
+        val parsed = requestFoodAnalysis(prompt, listOf(imageBytes), progress, AnalysisDurationEstimate.Kind.IMAGE)
         val analysis = addingFallbackServingUnits(
             analysis = parsed.analysis,
             imageBytes = imageBytes,
@@ -496,15 +482,7 @@ class FoodAnalysisService(
             prompt += "\n\nAdditional context from the user about this meal: $description\nUse this context to improve accuracy of identification, portion size, and nutrition estimates."
         }
         progress?.onProgress(AnalysisProgressUpdate(AnalysisStage.PREPARING))
-        val parsed = FoodJsonParser.parseFoodResponse(
-            callAi(
-                "$prompt\n\n${CanonicalFoodAllergens.prompt}",
-                imageBytes,
-                aminoAcidInstruction = AminoAcidEstimates.foodPromptInstruction,
-                progress = progress,
-                kind = AnalysisDurationEstimate.Kind.IMAGE
-            )
-        )
+        val parsed = requestFoodAnalysis(prompt, listOf(imageBytes), progress, AnalysisDurationEstimate.Kind.IMAGE)
         val analysis = addingFallbackServingUnits(
             analysis = parsed.analysis,
             imageBytes = imageBytes,
@@ -527,15 +505,7 @@ class FoodAnalysisService(
         val images = imageBytesList.filter { it.isNotEmpty() }
         if (images.isEmpty()) throw AiError.InvalidResponse
         progress?.onProgress(AnalysisProgressUpdate(AnalysisStage.PREPARING))
-        val parsed = FoodJsonParser.parseFoodResponse(
-            callAi(
-                "$prompt\n\n${CanonicalFoodAllergens.prompt}",
-                images,
-                aminoAcidInstruction = AminoAcidEstimates.foodPromptInstruction,
-                progress = progress,
-                kind = AnalysisDurationEstimate.Kind.IMAGE
-            )
-        )
+        val parsed = requestFoodAnalysis(prompt, images, progress, AnalysisDurationEstimate.Kind.IMAGE)
         val analysis = addingFallbackServingUnits(
             analysis = parsed.analysis,
             imageBytes = images.first(),
@@ -603,6 +573,37 @@ class FoodAnalysisService(
 
     // -- Internal dispatch ------------------------------------------------
 
+    /** Set by [callAi] when the request asked the model for USDA names (#762). */
+    private class ReferenceFoodRequest {
+        var asked = false
+    }
+
+    /**
+     * One standard food-JSON request (text, photo, photos, auto). The allergen instruction is
+     * always added; the amino acid and USDA instructions only while their opt-in settings are
+     * on. The reply is matched against the USDA catalog only when this request asked for the
+     * names, so the prompt and the parse always agree.
+     */
+    private suspend fun requestFoodAnalysis(
+        prompt: String,
+        images: List<ByteArray>,
+        progress: AnalysisProgressReporter?,
+        kind: AnalysisDurationEstimate.Kind
+    ): ParsedFoodResponse {
+        val referenceFoodRequest = ReferenceFoodRequest()
+        val text = callAi(
+            "$prompt\n\n${CanonicalFoodAllergens.prompt}",
+            images,
+            aminoAcidInstruction = AminoAcidEstimates.foodPromptInstruction,
+            referenceFoodRequest = referenceFoodRequest,
+            progress = progress,
+            kind = kind
+        )
+        // A catalog that cannot be read is null here: the analysis then stays the model's own.
+        val catalog = if (referenceFoodRequest.asked) referenceFoods?.catalog() else null
+        return FoodJsonParser.parseFoodResponse(text, catalog)
+    }
+
     private suspend fun callAi(
         prompt: String,
         imageBytes: ByteArray?,
@@ -627,6 +628,9 @@ class FoodAnalysisService(
      * prose. Pass false for the few plain-English prompts.
      * @param aminoAcidInstruction food analyses pass the amino acid keys to request; they are
      * added only while the opt-in setting is on (#491), read in the same settings snapshot.
+     * @param referenceFoodRequest food analyses that can use USDA values pass one; the "usda"
+     * instruction is added only while that opt-in setting is on (#762), read in the same
+     * settings snapshot, and the request is told so it parses the reply to match.
      * @param automatic true for a request the user did not start themselves. Hosted AI does
      * not spend a free action on one: for someone without a plan it fails before any network
      * call (see [HostedAiAccess.requireEntitlement]).
@@ -636,6 +640,7 @@ class FoodAnalysisService(
         imageBytesList: List<ByteArray>,
         jsonResponse: Boolean = true,
         aminoAcidInstruction: String? = null,
+        referenceFoodRequest: ReferenceFoodRequest? = null,
         progress: AnalysisProgressReporter? = null,
         kind: AnalysisDurationEstimate.Kind = AnalysisDurationEstimate.Kind.TEXT,
         automatic: Boolean = false
@@ -660,7 +665,18 @@ class FoodAnalysisService(
             }
             Triple(settingsDeferred.await(), imagesDeferred.await(), estimateDeferred.await())
         }
-        val requestPrompt = AminoAcidEstimates.prompt(prompt, aminoAcidInstruction, settings.aminoAcidEstimates)
+        val asksForUsdaNames = referenceFoodRequest != null && settings.usdaReferenceValues &&
+            referenceFoods != null && !referenceFoods.isUnavailable
+        if (asksForUsdaNames) {
+            referenceFoodRequest.asked = true
+            // Reading the catalog takes a moment; do it while the provider is answering.
+            referenceFoods.preload()
+        }
+        val requestPrompt = AminoAcidEstimates.prompt(
+            ReferenceFoodSettings.prompt(prompt, asksForUsdaNames),
+            aminoAcidInstruction,
+            settings.aminoAcidEstimates
+        )
         if (settings.accessMode == AiAccessMode.HOSTED && hosted != null) {
             // Hosted AI (Plus/Pro): the Worker picks the model and meters the call.
             // No BYOK key, fallback chain, or on-device model is involved.

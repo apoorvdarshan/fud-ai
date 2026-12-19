@@ -119,7 +119,9 @@ data class FoodAiCallSettings(
     val openRouterReasoningEffort: OpenRouterReasoningEffort,
     /** Opt-in amino acid estimates (#491); off leaves food-analysis prompts unchanged. */
     val aminoAcidEstimates: Boolean = false,
-    val geminiTimeoutSeconds: Int = 0
+    val geminiTimeoutSeconds: Int = 0,
+    /** Opt-in USDA reference values (#762); off leaves food-analysis prompts and results unchanged. */
+    val usdaReferenceValues: Boolean = false
 )
 
 internal fun executableAIProviderOrDefault(
@@ -1080,6 +1082,13 @@ class PreferencesStore(
     val aminoAcidEstimatesEnabled: Flow<Boolean> = ds.data.map { it[Keys.AMINO_ACID_ESTIMATES_ENABLED] ?: false }
     suspend fun setAminoAcidEstimatesEnabled(v: Boolean) { ds.edit { it[Keys.AMINO_ACID_ESTIMATES_ENABLED] = v } }
 
+    /**
+     * Opt-in: replace AI calorie and macro estimates with bundled USDA FoodData Central values
+     * when the model names a matching generic food (#762). Mirrors iOS "usdaReferenceValuesEnabled"; off by default.
+     */
+    val usdaReferenceValuesEnabled: Flow<Boolean> = ds.data.map { it[Keys.USDA_REFERENCE_VALUES_ENABLED] ?: false }
+    suspend fun setUsdaReferenceValuesEnabled(v: Boolean) { ds.edit { it[Keys.USDA_REFERENCE_VALUES_ENABLED] = v } }
+
     /** Goals for nutrients outside the calorie/protein/carb/fat calculator. */
     val optionalNutrientGoals: Flow<OptionalNutrientGoals> = ds.data.map { prefs ->
         prefs[Keys.OPTIONAL_NUTRIENT_GOALS]?.let {
@@ -1511,7 +1520,8 @@ class PreferencesStore(
                 prefs[Keys.OPENROUTER_REASONING_EFFORT]
             ),
             aminoAcidEstimates = prefs[Keys.AMINO_ACID_ESTIMATES_ENABLED] ?: false,
-            geminiTimeoutSeconds = prefs[geminiTimeoutKey] ?: 0
+            geminiTimeoutSeconds = prefs[geminiTimeoutKey] ?: 0,
+            usdaReferenceValues = prefs[Keys.USDA_REFERENCE_VALUES_ENABLED] ?: false
         )
     }
 
@@ -2210,6 +2220,7 @@ class PreferencesStore(
         val WEIGHT_UNIT = stringPreferencesKey("weightUnit")
         val PREFER_GRAMS_BY_DEFAULT = booleanPreferencesKey("foodMeasurementPreferGramsByDefault")
         val AMINO_ACID_ESTIMATES_ENABLED = booleanPreferencesKey("aminoAcidEstimatesEnabled")
+        val USDA_REFERENCE_VALUES_ENABLED = booleanPreferencesKey("usdaReferenceValuesEnabled")
         val PRODUCT_INFO_SHOWN = booleanPreferencesKey("productInfoShown")
         val PRODUCT_INFO_HIDDEN_FIELDS = stringPreferencesKey("productInfoHiddenFields")
         val SAVE_MEAL_PHOTOS_TO_GALLERY = booleanPreferencesKey("saveMealPhotosToGallery")

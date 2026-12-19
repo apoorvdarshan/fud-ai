@@ -50,6 +50,7 @@ Its Dun & Bradstreet D-U-N-S Number is **311099925**, issued on **28 October 202
 - **Multi-photo Camera** — keep taking photos, review them horizontally, add an optional note, then analyze up to 10 separate images together
 - **iOS Share Extension** — send a food photo from Photos or another app directly into Fud AI for review and logging
 - **Barcode lookup** — scan packaged foods on iOS and Android and fill nutrition from Open Food Facts when product data is available
+- **USDA reference values (optional)** — when the AI names a generic food that matches the USDA database bundled in the app, its calorie and macro estimate is replaced with USDA values for the estimated weight. Matched ingredients are marked USDA; it works offline, needs no key and is off by default
 - **Multi-photo library import** — select up to 10 existing images, add an optional note, and analyze them together
 - **Text input** — type food descriptions
 - **Voice input** — speak your meals hands-free (6 STT options with per-provider language selection, see below)

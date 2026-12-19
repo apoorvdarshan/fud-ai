@@ -136,6 +136,12 @@
     <string name="usda_fdc_api_key_placeholder">Chave de API (opcional)</string>
     <string name="usda_fdc_get_key">Obter uma chave de API gratuita</string>
     <string name="usda_fdc_settings_footer">Quando nem o Open Food Facts nem seus rótulos salvos têm informações nutricionais de um código de barras escaneado, o Fud AI o procura no USDA FoodData Central (principalmente produtos dos EUA) com sua própria chave gratuita. Só o código de barras é enviado, e nada é enviado sem uma chave.</string>
+    <string name="usda_reference_values_title">Valores de referência da USDA</string>
+    <string name="usda_reference_values_toggle">Usar valores da USDA nas estimativas da IA</string>
+    <string name="usda_reference_values_footer">Quando a IA indica um alimento genérico correspondente, o Fud AI substitui a estimativa de calorias e macros dela por valores do USDA FoodData Central, calculados a partir do peso estimado. Os dados ficam armazenados no app, então nada a mais é enviado e nenhuma chave é necessária. Os pesos das porções continuam sendo estimativas.</string>
+    <string name="usda_reference_mark_description">Valores do USDA FoodData Central</string>
+    <string name="usda_reference_ingredients_caption">USDA marca os ingredientes cujas calorias e macros vêm do USDA FoodData Central para o peso estimado.</string>
+    <string name="usda_reference_single_food_caption">Informação nutricional do USDA FoodData Central: %1$s</string>
 
     <!-- Macros / Goal labels -->
     <string name="macro_protein">Proteína</string>

@@ -136,6 +136,12 @@
     <string name="usda_fdc_api_key_placeholder">API 密钥（可选）</string>
     <string name="usda_fdc_get_key">获取免费 API 密钥</string>
     <string name="usda_fdc_settings_footer">当 Open Food Facts 和你保存的标签都没有所扫条形码的营养数据时，Fud AI 会用你自己的免费密钥在 USDA FoodData Central（主要是美国产品）中查找。只会发送条形码，没有密钥时不会发送任何内容。</string>
+    <string name="usda_reference_values_title">USDA 参考值</string>
+    <string name="usda_reference_values_toggle">AI 估算使用 USDA 数值</string>
+    <string name="usda_reference_values_footer">当 AI 给出匹配的通用食物名称时，Fud AI 会用 USDA FoodData Central 的数值替换其卡路里和宏量营养素估算，并按估算重量计算。数据存储在应用内，因此不会额外发送任何内容，也不需要密钥。份量重量仍为估算值。</string>
+    <string name="usda_reference_mark_description">数值来自 USDA FoodData Central</string>
+    <string name="usda_reference_ingredients_caption">USDA 标记表示该配料的卡路里和宏量营养素来自 USDA FoodData Central，并按估算重量计算。</string>
+    <string name="usda_reference_single_food_caption">营养数据来自 USDA FoodData Central：%1$s</string>
 
     <!-- Macros / Goal labels -->
     <string name="macro_protein">蛋白质</string>

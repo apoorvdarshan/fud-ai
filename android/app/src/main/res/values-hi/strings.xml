@@ -136,6 +136,12 @@
     <string name="usda_fdc_api_key_placeholder">API कुंजी (वैकल्पिक)</string>
     <string name="usda_fdc_get_key">मुफ़्त API कुंजी पाएँ</string>
     <string name="usda_fdc_settings_footer">जब Open Food Facts और आपके सहेजे गए लेबल में स्कैन किए गए बारकोड का पोषण डेटा नहीं होता, तो Fud AI आपकी अपनी मुफ़्त कुंजी से उसे USDA FoodData Central (ज़्यादातर अमेरिकी उत्पाद) में खोजता है। सिर्फ़ बारकोड भेजा जाता है, और कुंजी के बिना कुछ भी नहीं भेजा जाता।</string>
+    <string name="usda_reference_values_title">USDA संदर्भ मान</string>
+    <string name="usda_reference_values_toggle">AI अनुमानों के लिए USDA मान इस्तेमाल करें</string>
+    <string name="usda_reference_values_footer">जब AI किसी मेल खाने वाले सामान्य खाद्य पदार्थ का नाम देता है, तो Fud AI उसके कैलोरी और मैक्रो अनुमान की जगह USDA FoodData Central के मान रखता है, जो अनुमानित वज़न से निकाले जाते हैं। डेटा ऐप में ही संग्रहीत है, इसलिए कुछ भी अतिरिक्त नहीं भेजा जाता और किसी कुंजी की ज़रूरत नहीं होती। सर्विंग के वज़न अब भी अनुमान हैं।</string>
+    <string name="usda_reference_mark_description">मान USDA FoodData Central से हैं</string>
+    <string name="usda_reference_ingredients_caption">USDA उन सामग्रियों को चिह्नित करता है जिनकी कैलोरी और मैक्रो अनुमानित वज़न के लिए USDA FoodData Central से लिए गए हैं।</string>
+    <string name="usda_reference_single_food_caption">पोषण USDA FoodData Central से: %1$s</string>
 
     <!-- Macros / Goal labels -->
     <string name="macro_protein">प्रोटीन</string>

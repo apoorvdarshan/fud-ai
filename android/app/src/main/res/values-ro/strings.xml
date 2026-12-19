@@ -136,6 +136,12 @@
     <string name="usda_fdc_api_key_placeholder">Cheie API (opțională)</string>
     <string name="usda_fdc_get_key">Obține o cheie API gratuită</string>
     <string name="usda_fdc_settings_footer">Când nici Open Food Facts, nici etichetele salvate nu au valori nutriționale pentru un cod de bare scanat, Fud AI îl caută în USDA FoodData Central (mai ales produse din SUA) cu propria ta cheie gratuită. Se trimite doar codul de bare, iar fără cheie nu se trimite nimic.</string>
+    <string name="usda_reference_values_title">Valori de referință USDA</string>
+    <string name="usda_reference_values_toggle">Folosește valorile USDA pentru estimările AI</string>
+    <string name="usda_reference_values_footer">Când AI numește un aliment generic care se potrivește, Fud AI îi înlocuiește estimarea de calorii și macros cu valori din USDA FoodData Central, calculate pe baza greutății estimate. Datele sunt stocate în aplicație, așa că nu se trimite nimic în plus și nu este nevoie de nicio cheie. Greutățile porțiilor rămân estimări.</string>
+    <string name="usda_reference_mark_description">Valori din USDA FoodData Central</string>
+    <string name="usda_reference_ingredients_caption">USDA marchează ingredientele ale căror calorii și macros provin din USDA FoodData Central pentru greutatea estimată.</string>
+    <string name="usda_reference_single_food_caption">Valori nutriționale din USDA FoodData Central: %1$s</string>
 
     <!-- Macros / Goal labels -->
     <string name="macro_protein">Proteine</string>

@@ -101,6 +101,12 @@
     <string name="usda_fdc_api_key_placeholder">Ключ API (необов’язково)</string>
     <string name="usda_fdc_get_key">Отримати безкоштовний ключ API</string>
     <string name="usda_fdc_settings_footer">Якщо ні в Open Food Facts, ні у ваших збережених етикетках немає харчової цінності для відсканованого штрихкоду, Fud AI шукає його в USDA FoodData Central (переважно товари зі США) з вашим власним безкоштовним ключем. Надсилається лише штрихкод, а без ключа нічого не надсилається.</string>
+    <string name="usda_reference_values_title">Довідкові значення USDA</string>
+    <string name="usda_reference_values_toggle">Використовувати значення USDA для оцінок ШІ</string>
+    <string name="usda_reference_values_footer">Коли ШІ називає відповідний звичайний продукт, Fud AI замінює його оцінку калорій і макросів значеннями з USDA FoodData Central, розрахованими за оціненою вагою. Дані зберігаються в застосунку, тому нічого додатково не надсилається і ключ не потрібен. Вага порцій, як і раніше, є оцінкою.</string>
+    <string name="usda_reference_mark_description">Значення з USDA FoodData Central</string>
+    <string name="usda_reference_ingredients_caption">Позначка USDA відмічає інгредієнти, калорії та макроси яких узято з USDA FoodData Central для оціненої ваги.</string>
+    <string name="usda_reference_single_food_caption">Харчова цінність з USDA FoodData Central: %1$s</string>
 
     <!-- Macros / Goal labels -->
     <string name="macro_protein">Білки</string>

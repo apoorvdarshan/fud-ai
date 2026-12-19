@@ -266,6 +266,9 @@ struct MealIngredient: Identifiable, Codable, Equatable, Sendable {
     var additionalImageFilenames: [String]?
     var emoji: String?
     var aiAllergens: [String]?
+    /// The USDA description whose per-100 g values gave this ingredient's calories
+    /// and macros (#762). Nil for the model's own estimate and for hand-edited values.
+    var referenceFood: String?
 
     nonisolated init(
         id: UUID = UUID(),
@@ -278,7 +281,8 @@ struct MealIngredient: Identifiable, Codable, Equatable, Sendable {
         imageFilename: String? = nil,
         additionalImageFilenames: [String]? = nil,
         emoji: String? = nil,
-        aiAllergens: [String]? = nil
+        aiAllergens: [String]? = nil,
+        referenceFood: String? = nil
     ) {
         self.id = id
         self.name = name
@@ -291,6 +295,7 @@ struct MealIngredient: Identifiable, Codable, Equatable, Sendable {
         self.additionalImageFilenames = additionalImageFilenames
         self.emoji = emoji
         self.aiAllergens = aiAllergens.flatMap { $0.isEmpty ? nil : $0 }
+        self.referenceFood = referenceFood
     }
 
     nonisolated var allImageFilenames: [String] {

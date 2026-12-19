@@ -110,6 +110,12 @@
     <string name="usda_fdc_api_key_placeholder">API klíč (volitelné)</string>
     <string name="usda_fdc_get_key">Získat bezplatný API klíč</string>
     <string name="usda_fdc_settings_footer">Když Open Food Facts ani tvoje uložené štítky nemají pro naskenovaný čárový kód nutriční hodnoty, Fud AI ho vyhledá v USDA FoodData Central (převážně produkty z USA) s tvým vlastním bezplatným klíčem. Odesílá se jen čárový kód a bez klíče se neodesílá nic.</string>
+    <string name="usda_reference_values_title">Referenční hodnoty USDA</string>
+    <string name="usda_reference_values_toggle">Používat hodnoty USDA pro odhady AI</string>
+    <string name="usda_reference_values_footer">Když AI pojmenuje odpovídající obecnou potravinu, Fud AI nahradí její odhad kalorií a maker hodnotami z USDA FoodData Central vypočítanými z odhadnuté hmotnosti. Data jsou uložená v aplikaci, takže se neodesílá nic navíc a není potřeba žádný klíč. Hmotnosti porcí zůstávají odhadem.</string>
+    <string name="usda_reference_mark_description">Hodnoty z USDA FoodData Central</string>
+    <string name="usda_reference_ingredients_caption">Značka USDA označuje ingredience, jejichž kalorie a makra pocházejí z USDA FoodData Central pro odhadnutou hmotnost.</string>
+    <string name="usda_reference_single_food_caption">Nutriční hodnoty z USDA FoodData Central: %1$s</string>
 
     <!-- Macros / Goal labels -->
     <string name="macro_protein">Bílkoviny</string>

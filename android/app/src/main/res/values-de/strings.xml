@@ -136,6 +136,12 @@
     <string name="usda_fdc_api_key_placeholder">API-Schlüssel (optional)</string>
     <string name="usda_fdc_get_key">Kostenlosen API-Schlüssel holen</string>
     <string name="usda_fdc_settings_footer">Wenn weder Open Food Facts noch deine gespeicherten Nährwertangaben Nährwerte für einen gescannten Barcode haben, sucht Fud AI ihn mit deinem eigenen kostenlosen Schlüssel in USDA FoodData Central (überwiegend US-Produkte). Gesendet wird nur der Barcode, und ohne Schlüssel wird nichts gesendet.</string>
+    <string name="usda_reference_values_title">USDA-Referenzwerte</string>
+    <string name="usda_reference_values_toggle">USDA-Werte für KI-Schätzungen verwenden</string>
+    <string name="usda_reference_values_footer">Wenn die KI ein passendes generisches Lebensmittel nennt, ersetzt Fud AI ihre Kalorien- und Makroschätzung durch Werte aus USDA FoodData Central, berechnet aus dem geschätzten Gewicht. Die Daten sind in der App gespeichert, es wird also nichts zusätzlich gesendet und kein Schlüssel benötigt. Die Portionsgewichte bleiben Schätzungen.</string>
+    <string name="usda_reference_mark_description">Werte aus USDA FoodData Central</string>
+    <string name="usda_reference_ingredients_caption">USDA kennzeichnet Zutaten, deren Kalorien und Makros für das geschätzte Gewicht aus USDA FoodData Central stammen.</string>
+    <string name="usda_reference_single_food_caption">Nährwerte aus USDA FoodData Central: %1$s</string>
 
     <!-- Macros / Goal labels -->
     <string name="macro_protein">Protein</string>

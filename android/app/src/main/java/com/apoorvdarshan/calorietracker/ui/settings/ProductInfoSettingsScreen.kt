@@ -52,7 +52,8 @@ import kotlinx.coroutines.launch
  * Settings → App Preferences → Product information (#427), the Android port of iOS
  * ProductInfoSettingsView: turn off the barcode product details block or choose which
  * Open Food Facts fields it shows. Allergen check is not one of these fields. Also holds the
- * optional USDA FoodData Central key for barcodes Open Food Facts cannot use (#533).
+ * opt-in USDA reference values for AI estimates (#762) and the optional USDA FoodData Central
+ * key for barcodes Open Food Facts cannot use (#533).
  */
 @Composable
 fun ProductInfoSettingsScreen(
@@ -62,6 +63,7 @@ fun ProductInfoSettingsScreen(
     // null until DataStore answers, so a disabled block never flashes as enabled.
     val shown by container.prefs.productInfoShown.collectAsState<Boolean, Boolean?>(initial = null)
     val hidden by container.prefs.productInfoHiddenFields.collectAsState(initial = emptySet())
+    val usdaReferenceValues by container.prefs.usdaReferenceValuesEnabled.collectAsState<Boolean, Boolean?>(initial = null)
     val scope = rememberCoroutineScope()
 
     Scaffold(containerColor = MaterialTheme.colorScheme.background) { padding ->
@@ -140,8 +142,40 @@ fun ProductInfoSettingsScreen(
                     }
                 }
             }
+            usdaReferenceValues?.let { enabled ->
+                item {
+                    UsdaReferenceValuesSection(
+                        enabled = enabled,
+                        onChange = { value -> scope.launch { container.prefs.setUsdaReferenceValuesEnabled(value) } }
+                    )
+                }
+            }
             item { UsdaFoodDataCentralKeySection(container) }
         }
+    }
+}
+
+/**
+ * The opt-in USDA reference values for AI estimates (#762), the Android port of the iOS
+ * section of the same name. The data is bundled, so it needs neither the key below nor a
+ * network request.
+ */
+@Composable
+private fun UsdaReferenceValuesSection(enabled: Boolean, onChange: (Boolean) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        SectionCard(title = stringResource(R.string.usda_reference_values_title)) {
+            ToggleRow(
+                label = stringResource(R.string.usda_reference_values_toggle),
+                checked = enabled,
+                onChange = onChange
+            )
+        }
+        Text(
+            stringResource(R.string.usda_reference_values_footer),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.58f),
+            modifier = Modifier.padding(horizontal = 4.dp)
+        )
     }
 }
 

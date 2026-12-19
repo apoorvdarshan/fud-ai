@@ -65,7 +65,12 @@ data class FoodAnalysis(
     val progressiveMeal: Boolean = false,
     val ingredients: List<MealIngredient> = emptyList(),
     val productMetadata: FoodProductMetadata? = null,
-    val aiAllergens: List<String> = emptyList()
+    val aiAllergens: List<String> = emptyList(),
+    /**
+     * For a single food (no ingredients): the USDA FoodData Central description whose values
+     * replaced the model's estimate (#762). Shown on the fresh review only, never stored.
+     */
+    val referenceFood: String? = null
 ) {
     /** When the model also returned a breakdown, the header macros are the sum of that list. */
     fun withIngredientMacroTotals(): FoodAnalysis {
@@ -226,7 +231,12 @@ internal object FoodJsonParser {
 
     fun parseFood(text: String): FoodAnalysis = parseFoodResponse(text).analysis
 
-    fun parseFoodResponse(text: String): ParsedFoodResponse {
+    /**
+     * @param referenceFoods the USDA catalog while the opt-in setting is on (#762): a food the
+     *   model named that matches exactly one USDA food takes its calories and macros from it.
+     *   Null leaves the model's numbers untouched.
+     */
+    fun parseFoodResponse(text: String, referenceFoods: ReferenceFoodCatalog? = null): ParsedFoodResponse {
         val extractedJson = extractJson(text)
         val json = runCatching { JSONObject(extractedJson) }.getOrNull()
             ?: throw AiError.InvalidResponse
@@ -238,50 +248,91 @@ internal object FoodJsonParser {
         val selectedOption = unitOptions.firstOrNull()
         fun optDouble(key: String): Double? =
             optDouble(json, key)
+        // The breakdown is validated on the model's own numbers; USDA values replace them after.
+        val estimates = parseIngredientEstimates(
+            extractedJson,
+            mealCalories = json.optInt("calories"),
+            mealGrams = responseServingSizeGrams
+        )
+        var ingredients = estimates.map { it.ingredient }
+        var singleFood: ReferencePortion? = null
+        var referenceNutrients = emptyMap<String, Double>()
+        if (referenceFoods != null) {
+            val portions = mutableListOf<ReferencePortion>()
+            if (estimates.isNotEmpty()) {
+                ingredients = estimates.map { estimate ->
+                    // Only a weight the model gave itself: a weight estimated from the
+                    // calories would make the energy check circular.
+                    val food = referenceFoods.food(estimate.usda, estimate.listedGrams, estimate.calories)
+                    val grams = estimate.listedGrams
+                    if (food == null || grams == null) return@map estimate.ingredient
+                    val portion = ReferencePortion(food, grams)
+                    portions.add(portion)
+                    estimate.ingredient.copy(
+                        calories = portion.calories,
+                        protein = portion.protein,
+                        carbs = portion.carbs,
+                        fat = portion.fat,
+                        referenceFood = food.description
+                    )
+                }
+            } else if (!listsIngredients(extractedJson)) {
+                // A single food. A meal whose breakdown was dropped as unreliable is not one,
+                // so its meal-level name is ignored like any other meal's.
+                singleFood = referenceFoods.food(
+                    json.opt("usda") as? String,
+                    responseServingSizeGrams,
+                    optDouble("calories") ?: json.optInt("calories").toDouble()
+                )?.let { ReferencePortion(it, servingSizeGrams) }
+                singleFood?.let(portions::add)
+            }
+            // Other nutrients change only when everything was matched.
+            if (portions.size == maxOf(1, estimates.size)) {
+                referenceNutrients = referenceFoods.nutrients(portions)
+            }
+        }
+        fun nutrient(key: String): Double? = referenceNutrients[key] ?: optDouble(key)
         val analysis = FoodAnalysis(
             name = name,
-            calories = json.optInt("calories"),
-            protein = optDouble("protein") ?: 0.0,
-            carbs = optDouble("carbs") ?: 0.0,
-            fat = optDouble("fat") ?: 0.0,
+            calories = singleFood?.calories ?: json.optInt("calories"),
+            protein = singleFood?.protein ?: optDouble("protein") ?: 0.0,
+            carbs = singleFood?.carbs ?: optDouble("carbs") ?: 0.0,
+            fat = singleFood?.fat ?: optDouble("fat") ?: 0.0,
             servingSizeGrams = servingSizeGrams,
             emoji = json.optString("emoji").takeIf { it.isNotEmpty() },
-            sugar = optDouble("sugar"),
+            sugar = nutrient("sugar"),
             addedSugar = optDouble("added_sugar"),
-            fiber = optDouble("fiber"),
-            saturatedFat = optDouble("saturated_fat"),
-            monounsaturatedFat = optDouble("monounsaturated_fat"),
-            polyunsaturatedFat = optDouble("polyunsaturated_fat"),
-            cholesterol = optDouble("cholesterol"),
-            caffeine = optDouble("caffeine"),
+            fiber = nutrient("fiber"),
+            saturatedFat = nutrient("saturated_fat"),
+            monounsaturatedFat = nutrient("monounsaturated_fat"),
+            polyunsaturatedFat = nutrient("polyunsaturated_fat"),
+            cholesterol = nutrient("cholesterol"),
+            caffeine = nutrient("caffeine"),
             supplementalNutrients = SupplementalNutrient.values().mapNotNull { nutrient ->
                 optDouble(nutrient.apiKey)?.let { nutrient.storageKey to it }
             }.toMap() + AminoAcidEstimates.parse(extractedJson, limitGrams = responseServingSizeGrams),
             sodium = optDouble("sodium"),
-            potassium = optDouble("potassium"),
-            transFat = optDouble("trans_fat"),
-            calcium = optDouble("calcium"),
-            iron = optDouble("iron"),
-            magnesium = optDouble("magnesium"),
-            zinc = optDouble("zinc"),
-            vitaminA = optDouble("vitamin_a"),
-            vitaminC = optDouble("vitamin_c"),
-            vitaminD = optDouble("vitamin_d"),
-            vitaminB12 = optDouble("vitamin_b12"),
-            vitaminE = optDouble("vitamin_e"),
-            vitaminK = optDouble("vitamin_k"),
-            folate = optDouble("folate"),
-            omega3 = optDouble("omega_3"),
-            ingredients = parseIngredients(
-                extractedJson,
-                mealCalories = json.optInt("calories"),
-                mealGrams = responseServingSizeGrams
-            ),
+            potassium = nutrient("potassium"),
+            transFat = nutrient("trans_fat"),
+            calcium = nutrient("calcium"),
+            iron = nutrient("iron"),
+            magnesium = nutrient("magnesium"),
+            zinc = nutrient("zinc"),
+            vitaminA = nutrient("vitamin_a"),
+            vitaminC = nutrient("vitamin_c"),
+            vitaminD = nutrient("vitamin_d"),
+            vitaminB12 = nutrient("vitamin_b12"),
+            vitaminE = nutrient("vitamin_e"),
+            vitaminK = nutrient("vitamin_k"),
+            folate = nutrient("folate"),
+            omega3 = nutrient("omega_3"),
+            ingredients = ingredients,
             servingUnitOptions = unitOptions,
             selectedServingUnit = if (responseServingSizeGrams == null) "serving" else selectedOption?.unit,
             selectedServingQuantity = if (responseServingSizeGrams == null) 1.0 else selectedOption?.quantityFor(servingSizeGrams),
             servingSizeIsKnown = responseServingSizeGrams != null,
-            aiAllergens = allergenIds(json.optJSONArray("allergens"))
+            aiAllergens = allergenIds(json.optJSONArray("allergens")),
+            referenceFood = singleFood?.food?.description
         ).withIngredientMacroTotals()
         return ParsedFoodResponse(
             analysis = analysis,
@@ -307,8 +358,26 @@ internal object FoodJsonParser {
         val protein: Double,
         val carbs: Double,
         val fat: Double,
-        val allergenIds: List<String>
+        val allergenIds: List<String>,
+        val usda: String?
     )
+
+    /**
+     * A validated ingredient with what a USDA match needs (#762): the name the model gave for
+     * it, the weight the model listed (null when the app had to estimate it) and the model's
+     * own calories before rounding.
+     */
+    private class IngredientEstimate(
+        val ingredient: MealIngredient,
+        val usda: String?,
+        val listedGrams: Double?,
+        val calories: Double
+    )
+
+    /** True when the response lists ingredients at all, valid or not. */
+    private fun listsIngredients(text: String): Boolean =
+        runCatching { (Json.parseToJsonElement(text) as? JsonObject)?.get("ingredients") as? JsonArray }
+            .getOrNull()?.isNotEmpty() == true
 
     /**
      * The breakdown replaces the meal macros, so it must be complete or absent (#343): any
@@ -321,7 +390,13 @@ internal object FoodJsonParser {
         text: String,
         mealCalories: Int,
         mealGrams: Double?
-    ): List<MealIngredient> {
+    ): List<MealIngredient> = parseIngredientEstimates(text, mealCalories, mealGrams).map { it.ingredient }
+
+    private fun parseIngredientEstimates(
+        text: String,
+        mealCalories: Int,
+        mealGrams: Double?
+    ): List<IngredientEstimate> {
         val json = runCatching { Json.parseToJsonElement(extractJson(text)) as? JsonObject }
             .getOrNull() ?: return emptyList()
         val array = json["ingredients"] as? JsonArray ?: return emptyList()
@@ -343,7 +418,8 @@ internal object FoodJsonParser {
             val grams = listedGrams?.takeIf { it > 0 }
             // Without a weight or calories there is nothing to estimate the weight from.
             if (grams == null && calories <= 0) return emptyList()
-            drafts.add(IngredientDraft(name, grams, calories, protein, carbs, fat, allergenIds(item["allergens"] as? JsonArray)))
+            val usda = (item["usda"] as? JsonPrimitive)?.takeIf { it.isString }?.content
+            drafts.add(IngredientDraft(name, grams, calories, protein, carbs, fat, allergenIds(item["allergens"] as? JsonArray), usda))
         }
 
         var gramsPerMissingCalorie = 0.0
@@ -360,18 +436,23 @@ internal object FoodJsonParser {
         }
 
         val ingredients = drafts.map { draft ->
-            MealIngredient(
-                name = draft.name,
-                grams = draft.grams ?: (round(draft.calories * gramsPerMissingCalorie * 10) / 10),
-                calories = draft.calories.roundToInt(),
-                protein = draft.protein,
-                carbs = draft.carbs,
-                fat = draft.fat,
-                aiAllergens = draft.allergenIds
+            IngredientEstimate(
+                ingredient = MealIngredient(
+                    name = draft.name,
+                    grams = draft.grams ?: (round(draft.calories * gramsPerMissingCalorie * 10) / 10),
+                    calories = draft.calories.roundToInt(),
+                    protein = draft.protein,
+                    carbs = draft.carbs,
+                    fat = draft.fat,
+                    aiAllergens = draft.allergenIds
+                ),
+                usda = draft.usda,
+                listedGrams = draft.grams,
+                calories = draft.calories
             )
         }
         if (mealCalories > 0) {
-            val coverage = ingredients.totals().calories.toDouble() / mealCalories
+            val coverage = ingredients.sumOf { it.ingredient.calories }.toDouble() / mealCalories
             if (coverage < MIN_INGREDIENT_CALORIE_COVERAGE || coverage > MAX_INGREDIENT_CALORIE_COVERAGE) {
                 return emptyList()
             }

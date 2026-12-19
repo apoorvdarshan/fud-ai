@@ -98,6 +98,12 @@
     <string name="usda_fdc_api_key_placeholder">Ключ API (необязательно)</string>
     <string name="usda_fdc_get_key">Получить бесплатный ключ API</string>
     <string name="usda_fdc_settings_footer">Если ни в Open Food Facts, ни в ваших сохранённых этикетках нет пищевой ценности для отсканированного штрихкода, Fud AI ищет его в USDA FoodData Central (в основном товары из США) с вашим собственным бесплатным ключом. Отправляется только штрихкод, а без ключа ничего не отправляется.</string>
+    <string name="usda_reference_values_title">Справочные значения USDA</string>
+    <string name="usda_reference_values_toggle">Использовать значения USDA для оценок ИИ</string>
+    <string name="usda_reference_values_footer">Когда ИИ называет подходящий обычный продукт, Fud AI заменяет его оценку калорий и макросов значениями из USDA FoodData Central, рассчитанными по оценённому весу. Данные хранятся в приложении, поэтому ничего дополнительно не отправляется и ключ не нужен. Вес порций по-прежнему остаётся оценкой.</string>
+    <string name="usda_reference_mark_description">Значения из USDA FoodData Central</string>
+    <string name="usda_reference_ingredients_caption">Метка USDA отмечает ингредиенты, калории и макросы которых взяты из USDA FoodData Central для оценённого веса.</string>
+    <string name="usda_reference_single_food_caption">Пищевая ценность из USDA FoodData Central: %1$s</string>
 
     <!-- Macros / Goal labels -->
     <string name="macro_protein">Белок</string>

@@ -6,6 +6,7 @@ import SwiftUI
 struct ProductInfoSettingsView: View {
     @AppStorage(ProductInfoSettings.isShownKey) private var isShown = true
     @AppStorage(ProductInfoSettings.hiddenFieldsKey) private var hiddenFieldsRaw = ""
+    @AppStorage(ReferenceFoodSettings.enabledKey) private var usesReferenceFoods = false
     @State private var usdaAPIKey = FoodDataCentralSettings.apiKey ?? ""
     @State private var showsUSDAAPIKey = false
 
@@ -31,10 +32,23 @@ struct ProductInfoSettingsView: View {
                 }
             }
 
+            referenceFoodsSection
             usdaSection
         }
         .navigationTitle("Product Information")
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    /// Off by default (#762). The database is bundled, so this never contacts USDA.
+    private var referenceFoodsSection: some View {
+        Section {
+            Toggle("Use USDA Values for AI Estimates", isOn: $usesReferenceFoods)
+                .tint(AppColors.calorie)
+        } header: {
+            Text("USDA Reference Values")
+        } footer: {
+            Text("When the AI names a matching generic food, Fud AI replaces its calorie and macro estimate with values from USDA FoodData Central, calculated from the estimated weight. The data is stored in the app, so nothing extra is sent and no key is needed. Portion weights are still estimates.")
+        }
     }
 
     /// Stored in the Keychain; with no key the app never contacts FoodData Central.

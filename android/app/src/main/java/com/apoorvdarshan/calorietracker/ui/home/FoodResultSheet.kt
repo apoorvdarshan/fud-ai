@@ -689,6 +689,20 @@ fun FoodResultSheet(
                     )
                 }
             }
+            // A single food whose values came from USDA (#762). Only on this fresh review and
+            // only while the numbers are still USDA's: a new serving size keeps the line, a
+            // value typed by hand or an added ingredient removes it.
+            analysis.referenceFood?.takeIf {
+                editableIngredients.isEmpty() &&
+                    editableCalories == reviewMacros.calories &&
+                    editableProtein == reviewMacros.protein &&
+                    editableCarbs == reviewMacros.carbs &&
+                    editableFat == reviewMacros.fat
+            }?.let { referenceFood ->
+                item {
+                    UsdaReferenceCaption(stringResource(R.string.usda_reference_single_food_caption, referenceFood))
+                }
+            }
 
             item { SheetSectionHeader(stringResource(R.string.ingredients_title)) }
             item {

@@ -138,6 +138,12 @@
     <string name="usda_fdc_api_key_placeholder">Klucz API (opcjonalnie)</string>
     <string name="usda_fdc_get_key">Uzyskaj bezpłatny klucz API</string>
     <string name="usda_fdc_settings_footer">Gdy ani Open Food Facts, ani zapisane etykiety nie mają wartości odżywczych dla zeskanowanego kodu kreskowego, Fud AI szuka go w USDA FoodData Central (głównie produkty z USA) z użyciem własnego bezpłatnego klucza. Wysyłany jest tylko kod kreskowy, a bez klucza nic nie jest wysyłane.</string>
+    <string name="usda_reference_values_title">Wartości referencyjne USDA</string>
+    <string name="usda_reference_values_toggle">Używaj wartości USDA w szacunkach AI</string>
+    <string name="usda_reference_values_footer">Gdy AI poda nazwę pasującego produktu ogólnego, Fud AI zastępuje jej szacunek kalorii i makroskładników wartościami z USDA FoodData Central, obliczonymi z szacowanej wagi. Dane są zapisane w aplikacji, więc nic dodatkowego nie jest wysyłane i nie jest potrzebny żaden klucz. Wagi porcji nadal są szacunkami.</string>
+    <string name="usda_reference_mark_description">Wartości z USDA FoodData Central</string>
+    <string name="usda_reference_ingredients_caption">USDA oznacza składniki, których kalorie i makroskładniki pochodzą z USDA FoodData Central dla szacowanej wagi.</string>
+    <string name="usda_reference_single_food_caption">Wartości odżywcze z USDA FoodData Central: %1$s</string>
 
     <!-- Macros / Goal labels -->
     <string name="macro_protein">Białko</string>

@@ -136,6 +136,12 @@
     <string name="usda_fdc_api_key_placeholder">API-sleutel (optioneel)</string>
     <string name="usda_fdc_get_key">Gratis API-sleutel aanvragen</string>
     <string name="usda_fdc_settings_footer">Als Open Food Facts en je opgeslagen labels geen voedingswaarden hebben voor een gescande barcode, zoekt Fud AI die op in USDA FoodData Central (vooral Amerikaanse producten) met je eigen gratis sleutel. Alleen de barcode wordt verzonden, en zonder sleutel wordt niets verzonden.</string>
+    <string name="usda_reference_values_title">USDA-referentiewaarden</string>
+    <string name="usda_reference_values_toggle">USDA-waarden gebruiken voor AI-schattingen</string>
+    <string name="usda_reference_values_footer">Als de AI een passend generiek voedingsmiddel noemt, vervangt Fud AI de geschatte calorieën en macro\'s door waarden uit USDA FoodData Central, berekend op basis van het geschatte gewicht. De gegevens staan in de app, dus er wordt niets extra verzonden en er is geen sleutel nodig. Portiegewichten blijven schattingen.</string>
+    <string name="usda_reference_mark_description">Waarden uit USDA FoodData Central</string>
+    <string name="usda_reference_ingredients_caption">USDA markeert ingrediënten waarvan de calorieën en macro\'s voor het geschatte gewicht uit USDA FoodData Central komen.</string>
+    <string name="usda_reference_single_food_caption">Voedingswaarden uit USDA FoodData Central: %1$s</string>
 
     <!-- Macros / Goal labels -->
     <string name="macro_protein">Eiwit</string>

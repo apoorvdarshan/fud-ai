@@ -173,6 +173,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
@@ -197,6 +198,9 @@ import com.apoorvdarshan.calorietracker.models.QuickActionRequest
 import com.apoorvdarshan.calorietracker.models.ServingUnitOption
 import com.apoorvdarshan.calorietracker.models.WaterEntry
 import com.apoorvdarshan.calorietracker.models.WaterUnit
+import com.apoorvdarshan.calorietracker.services.CalorieBalanceDirection
+import com.apoorvdarshan.calorietracker.services.DailySummaryPolicy
+import com.apoorvdarshan.calorietracker.services.health.HealthDailyEnergy
 import com.apoorvdarshan.calorietracker.services.ai.AnalysisProgressState
 import com.apoorvdarshan.calorietracker.services.ai.FoodAnalysis
 import com.apoorvdarshan.calorietracker.ui.components.LocalEnergyUnit
@@ -703,7 +707,8 @@ DisposableEffect(lifecycleOwner, vm) {
                     CalorieHero(
                         current = ui.caloriesToday,
                         goal = ui.profile?.effectiveCalories ?: 2000,
-                        burnSummary = ui.homeBurnSummary
+                        maintenance = ui.learnedMaintenance ?: ui.profile?.maintenanceBreakdown?.maintenanceCalories,
+                        healthEnergy = ui.healthEnergy?.takeIf { it.first == ui.date }?.second
                     )
                     ui.dailySteps?.let { steps ->
                         Spacer(Modifier.height(8.dp))
@@ -1870,7 +1875,8 @@ private fun DailyStepsRow(steps: Int) {
 private fun CalorieHero(
     current: Int,
     goal: Int,
-    burnSummary: HomeBurnSummary? = null
+    maintenance: Int?,
+    healthEnergy: HealthDailyEnergy?
 ) {
     val ratio = if (goal > 0) (current.toFloat() / goal).coerceIn(0f, 1f) else 0f
     val energyUnit = LocalEnergyUnit.current
@@ -1989,9 +1995,27 @@ private fun CalorieHero(
                     color = AppColors.Calorie
                 )
             }
-            burnSummary?.let { summary ->
+            if (maintenance != null && maintenance > 0) {
                 Text(
-                    text = homeBurnLineText(summary),
+                    text = homeMaintenanceLine(current, maintenance),
+                    textAlign = TextAlign.Center,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            healthEnergy?.let { energy ->
+                val total = energy.totalCalories
+                val burn = when {
+                    total != null && total > 0 ->
+                        stringResource(R.string.home_burned, energyUnit.number(total))
+                    energy.activeCalories > 0 ->
+                        "${stringResource(R.string.weekly_recap_active_burn)}: ${energyUnit.number(energy.activeCalories)}"
+                    else -> return@let
+                }
+                Text(
+                    text = burn,
+                    textAlign = TextAlign.Center,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Medium,
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f)
@@ -2002,26 +2026,18 @@ private fun CalorieHero(
 }
 
 @Composable
-private fun homeBurnLineText(summary: HomeBurnSummary): String {
+private fun homeMaintenanceLine(eaten: Int, maintenance: Int): String {
     val energyUnit = LocalEnergyUnit.current
-    val burned = energyUnit.displayValue(summary.burnedCalories).formattedWholeNumber()
-    val difference = energyUnit.displayValue(summary.differenceCalories).formattedWholeNumber()
-    return when (summary.direction) {
-        com.apoorvdarshan.calorietracker.services.CalorieBalanceDirection.DEFICIT ->
-            stringResource(
-                R.string.home_burn_deficit,
-                burned,
-                difference
-            )
-        com.apoorvdarshan.calorietracker.services.CalorieBalanceDirection.SURPLUS ->
-            stringResource(
-                R.string.home_burn_surplus,
-                burned,
-                difference
-            )
-        com.apoorvdarshan.calorietracker.services.CalorieBalanceDirection.BALANCED ->
-            stringResource(R.string.home_burn_balanced, burned)
+    val label = "${stringResource(R.string.settings_estimated_maintenance)}: ${energyUnit.number(maintenance)}"
+    if (eaten <= 0) return label
+    val balance = DailySummaryPolicy.balance(eatenCalories = eaten, burnedCalories = maintenance)
+    val difference = energyUnit.number(balance.differenceCalories)
+    val status = when (balance.direction) {
+        CalorieBalanceDirection.DEFICIT -> stringResource(R.string.home_deficit, difference)
+        CalorieBalanceDirection.SURPLUS -> stringResource(R.string.home_surplus, difference)
+        CalorieBalanceDirection.BALANCED -> stringResource(R.string.home_balanced)
     }
+    return "$label · $status"
 }
 
 // ── Macro card (iOS port) ────────────────────────────────────────────

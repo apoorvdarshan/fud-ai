@@ -385,9 +385,10 @@
     <string name="home_macro_no_goal">Без цели</string>
     <string name="home_macro_goal_reached">Цель достигнута</string>
     <string name="home_view_more">Показать больше</string>
-    <string name="home_burn_deficit">Сожжено %1$s · дефицит %2$s</string>
-    <string name="home_burn_surplus">Сожжено %1$s · профицит %2$s</string>
-    <string name="home_burn_balanced">Сожжено %1$s · баланс</string>
+    <string name="home_burned">Сожжено %1$s</string>
+    <string name="home_deficit">дефицит %1$s</string>
+    <string name="home_surplus">профицит %1$s</string>
+    <string name="home_balanced">баланс</string>
     <string name="home_todays_food">Еда за сегодня</string>
     <string name="home_no_foods_logged">Нет записей о еде</string>
     <string name="home_swipe_delete">Удалить</string>

@@ -26,8 +26,8 @@ import com.apoorvdarshan.calorietracker.models.WaterEntry
 import com.apoorvdarshan.calorietracker.models.WaterQuickAddPresets
 import com.apoorvdarshan.calorietracker.models.WaterUnit
 import com.apoorvdarshan.calorietracker.services.BarcodeProductLookup
-import com.apoorvdarshan.calorietracker.services.CalorieBalanceDirection
-import com.apoorvdarshan.calorietracker.services.DailySummaryPolicy
+import com.apoorvdarshan.calorietracker.services.EmpiricalMaintenance
+import com.apoorvdarshan.calorietracker.services.health.HealthDailyEnergy
 import com.apoorvdarshan.calorietracker.services.FoodDataCentralService
 import com.apoorvdarshan.calorietracker.services.OpenFoodFactsService
 import com.apoorvdarshan.calorietracker.ui.components.autoSaveMealPhotoIfEnabled
@@ -51,8 +51,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.flatMapLatest
-import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
@@ -65,13 +64,6 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.util.UUID
 import java.util.concurrent.atomic.AtomicBoolean
-import kotlin.math.roundToInt
-
-data class HomeBurnSummary(
-    val burnedCalories: Int,
-    val direction: CalorieBalanceDirection,
-    val differenceCalories: Int
-)
 
 enum class FoodLogSortOrder(val storageValue: String, val displayName: String, val displayNameRes: Int) {
     STANDARD("standard", "Breakfast → Lunch → Dinner", R.string.sort_standard),
@@ -140,7 +132,8 @@ data class HomeUiState(
     val errorOffersScanLabel: Boolean = false,
 /** Daily step total from Health Connect for [date]; null when health is off, unreadable, or loading. */
     val dailySteps: Int? = null,
-    val homeBurnSummary: HomeBurnSummary? = null,
+    val learnedMaintenance: Int? = null,
+    val healthEnergy: Pair<LocalDate, HealthDailyEnergy>? = null,
     val addMenuConfig: AddMenuConfig = AddMenuConfig.Default
 ) {
     val caloriesToday: Int get() = todayEntries.sumOf { it.calories }
@@ -374,56 +367,30 @@ viewModelScope.launch {
         }
 
         combine(
-            container.prefs.healthConnectEnabled,
-            _selectedDate,
-            container.foodRepository.entries,
             container.profileRepository.profile,
+            container.foodRepository.entries,
+            container.weightRepository.entries,
             _burnRefreshTick
-        ) { healthEnabled, day, entries, profile, _ ->
-            BurnRefreshInputs(healthEnabled, day, entries, profile)
+        ) { profile, foods, weights, _ ->
+            profile?.let { EmpiricalMaintenance.estimate(it, foods, weights)?.calories }
         }
-            .flatMapLatest { inputs ->
-                flow { emit(computeHomeBurnSummary(inputs)) }
+            .flowOn(Dispatchers.Default)
+            .onEach { _ui.value = _ui.value.copy(learnedMaintenance = it) }
+            .launchIn(viewModelScope)
+
+        combine(container.prefs.healthConnectEnabled, _selectedDate, _burnRefreshTick) { enabled, day, _ ->
+            day.takeIf { enabled }
+        }
+            .mapLatest { day ->
+                day?.let { container.health.readEnergyForDay(day)?.let { energy -> day to energy } }
             }
             .flowOn(Dispatchers.Default)
-            .onEach { summary ->
-                _ui.value = _ui.value.copy(homeBurnSummary = summary)
-            }
+            .onEach { _ui.value = _ui.value.copy(healthEnergy = it) }
             .launchIn(viewModelScope)
     }
 
     fun refreshDailySteps() {
         _stepsRefreshEpoch.value += 1
-    }
-
-    private data class BurnRefreshInputs(
-        val healthEnabled: Boolean,
-        val day: LocalDate,
-        val entries: List<FoodEntry>,
-        val profile: UserProfile?
-    )
-
-    private suspend fun computeHomeBurnSummary(inputs: BurnRefreshInputs): HomeBurnSummary? {
-        if (!inputs.healthEnabled) return null
-        val zone = ZoneId.systemDefault()
-        val eaten = inputs.entries
-            .filter { it.timestamp.atZone(zone).toLocalDate() == inputs.day }
-            .sumOf { it.calories }
-        val energy = container.health.readEnergyForDay(inputs.day) ?: return null
-        val burned = DailySummaryPolicy.resolveBurnedCalories(
-            measuredTotalCalories = energy.totalCalories,
-            externalActiveCalories = energy.activeCalories,
-            profileBmrCalories = inputs.profile?.bmr?.roundToInt()
-        ) ?: return null
-        val balance = DailySummaryPolicy.balance(
-            eatenCalories = eaten,
-            burnedCalories = burned
-        )
-        return HomeBurnSummary(
-            burnedCalories = balance.burnedCalories,
-            direction = balance.direction,
-            differenceCalories = balance.differenceCalories
-        )
     }
 
     fun setSelectedDate(date: LocalDate) {

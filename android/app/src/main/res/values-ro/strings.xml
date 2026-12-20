@@ -428,9 +428,10 @@
     <string name="home_macro_no_goal">Fără obiectiv</string>
     <string name="home_macro_goal_reached">Obiectiv atins</string>
     <string name="home_view_more">Vezi mai multe</string>
-    <string name="home_burn_deficit">%1$s arse · deficit de %2$s</string>
-    <string name="home_burn_surplus">%1$s arse · surplus de %2$s</string>
-    <string name="home_burn_balanced">%1$s arse · echilibrat</string>
+    <string name="home_burned">%1$s arse</string>
+    <string name="home_deficit">deficit de %1$s</string>
+    <string name="home_surplus">surplus de %1$s</string>
+    <string name="home_balanced">echilibrat</string>
     <string name="home_todays_food">Mâncarea de azi</string>
     <string name="home_no_foods_logged">Niciun aliment înregistrat</string>
     <string name="home_swipe_delete">Șterge</string>

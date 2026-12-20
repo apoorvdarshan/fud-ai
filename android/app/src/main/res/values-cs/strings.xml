@@ -421,9 +421,10 @@
     <string name="home_delete_fasting_title">Smazat záznam půstu?</string>
     <string name="home_delete_fasting_message">Dokončený půst se odstraní z deníku.</string>
     <string name="home_view_more">Zobrazit více</string>
-    <string name="home_burn_deficit">Spáleno %1$s · deficit %2$s</string>
-    <string name="home_burn_surplus">Spáleno %1$s · přebytek %2$s</string>
-    <string name="home_burn_balanced">Spáleno %1$s · vyrovnáno</string>
+    <string name="home_burned">Spáleno %1$s</string>
+    <string name="home_deficit">deficit %1$s</string>
+    <string name="home_surplus">přebytek %1$s</string>
+    <string name="home_balanced">vyrovnáno</string>
     <string name="home_todays_food">Dnešní jídlo</string>
     <string name="home_no_foods_logged">Žádná zapsaná jídla</string>
     <string name="home_swipe_delete">Smazat</string>

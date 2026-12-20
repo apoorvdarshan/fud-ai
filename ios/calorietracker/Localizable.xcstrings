@@ -100861,338 +100861,450 @@
         }
       }
     },
-    "%@ burned · %@ deficit": {
+    "%@ burned": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ quemadas · %@ de déficit"
+            "value": "%@ quemadas"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ спалено · дефіцит %@"
+            "value": "%@ спалено"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ yakıldı · %@ açık"
+            "value": "%@ yakıldı"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ محروقة · عجز %@"
+            "value": "%@ محروقة"
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ yandırıldı · %@ kəsir"
+            "value": "%@ yandırıldı"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spáleno %@ · deficit %@"
+            "value": "Spáleno %@"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ verbrannt · %@ Defizit"
+            "value": "%@ verbrannt"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ brûlées · déficit de %@"
+            "value": "%@ brûlées"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ बर्न · %@ डेफ़िसिट"
+            "value": "%@ बर्न"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ bruciate · deficit di %@"
+            "value": "%@ bruciate"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "消費 %@ · 不足 %@"
+            "value": "消費 %@"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ 소모 · %@ 적자"
+            "value": "%@ 소모"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ verbrand · %@ tekort"
+            "value": "%@ verbrand"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spalono %@ · deficyt %@"
+            "value": "Spalono %@"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ queimadas · déficit de %@"
+            "value": "%@ queimadas"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ arse · deficit de %@"
+            "value": "%@ arse"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Сожжено %@ · дефицит %@"
+            "value": "Сожжено %@"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "消耗 %@ · 缺口 %@"
+            "value": "消耗 %@"
           }
         }
       }
     },
-    "%@ burned · %@ surplus": {
+    "%@ deficit": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ quemadas · %@ de superávit"
+            "value": "%@ de déficit"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ спалено · профіцит %@"
+            "value": "дефіцит %@"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ yakıldı · %@ fazla"
+            "value": "%@ açık"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ محروقة · فائض %@"
+            "value": "عجز %@"
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ yandırıldı · %@ artıq"
+            "value": "%@ kəsir"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spáleno %@ · přebytek %@"
+            "value": "deficit %@"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ verbrannt · %@ Überschuss"
+            "value": "%@ Defizit"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ brûlées · surplus de %@"
+            "value": "déficit de %@"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ बर्न · %@ सरप्लस"
+            "value": "%@ डेफ़िसिट"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ bruciate · surplus di %@"
+            "value": "deficit di %@"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "消費 %@ · 超過 %@"
+            "value": "不足 %@"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ 소모 · %@ 잉여"
+            "value": "%@ 적자"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ verbrand · %@ overschot"
+            "value": "%@ tekort"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spalono %@ · nadwyżka %@"
+            "value": "deficyt %@"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ queimadas · superávit de %@"
+            "value": "déficit de %@"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ arse · surplus de %@"
+            "value": "deficit de %@"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Сожжено %@ · профицит %@"
+            "value": "дефицит %@"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "消耗 %@ · 盈余 %@"
+            "value": "缺口 %@"
           }
         }
       }
     },
-    "%@ burned · balanced": {
+    "%@ surplus": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ quemadas · equilibrado"
+            "value": "%@ de superávit"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ спалено · збалансовано"
+            "value": "профіцит %@"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ yakıldı · dengede"
+            "value": "%@ fazla"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ محروقة · متوازن"
+            "value": "فائض %@"
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ yandırıldı · balansda"
+            "value": "%@ artıq"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spáleno %@ · vyrovnáno"
+            "value": "přebytek %@"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ verbrannt · ausgeglichen"
+            "value": "%@ Überschuss"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ brûlées · équilibré"
+            "value": "surplus de %@"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ बर्न · संतुलित"
+            "value": "%@ सरप्लस"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ bruciate · in pari"
+            "value": "surplus di %@"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "消費 %@ · バランス良好"
+            "value": "超過 %@"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ 소모 · 균형"
+            "value": "%@ 잉여"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ verbrand · in balans"
+            "value": "%@ overschot"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spalono %@ · bilans zerowy"
+            "value": "nadwyżka %@"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ queimadas · equilibrado"
+            "value": "superávit de %@"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ arse · echilibrat"
+            "value": "surplus de %@"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Сожжено %@ · баланс"
+            "value": "профицит %@"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "消耗 %@ · 平衡"
+            "value": "盈余 %@"
+          }
+        }
+      }
+    },
+    "Balanced": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "equilibrado"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "збалансовано"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dengede"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متوازن"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "balansda"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "vyrovnáno"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ausgeglichen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "équilibré"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "संतुलित"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in pari"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バランス良好"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "균형"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in balans"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bilans zerowy"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "equilibrado"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "echilibrat"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "баланс"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "平衡"
           }
         }
       }

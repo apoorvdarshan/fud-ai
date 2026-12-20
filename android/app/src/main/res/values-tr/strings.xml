@@ -405,9 +405,10 @@
     <string name="home_macro_no_goal">Hedef yok</string>
     <string name="home_macro_goal_reached">Hedefe ulaşıldı</string>
     <string name="home_view_more">Daha Fazla Gör</string>
-    <string name="home_burn_deficit">%1$s yakıldı · %2$s açık</string>
-    <string name="home_burn_surplus">%1$s yakıldı · %2$s fazla</string>
-    <string name="home_burn_balanced">%1$s yakıldı · dengeli</string>
+    <string name="home_burned">%1$s yakıldı</string>
+    <string name="home_deficit">%1$s açık</string>
+    <string name="home_surplus">%1$s fazla</string>
+    <string name="home_balanced">dengeli</string>
     <string name="home_todays_food">Bugünün Yiyecekleri</string>
     <string name="home_no_foods_logged">Kaydedilen yiyecek yok</string>
     <string name="home_swipe_delete">Sil</string>

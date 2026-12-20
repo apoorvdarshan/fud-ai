@@ -282,7 +282,9 @@ struct HomeView: View {
     @AppStorage("hideBarcodePhoto") private var hideBarcodePhoto = false
     @AppStorage("notificationsEnabled") private var notificationsEnabled = false
     @Environment(ProfileStore.self) private var profileStore
-    @State private var homeBurnLine: String?
+    @Environment(WeightStore.self) private var weightStore
+    @State private var learnedMaintenance: Int?
+    @State private var homeEnergy: (date: Date, energy: HealthDailyEnergy)?
     @State private var homeBurnRefreshGeneration = 0
 
     /// Force a body re-evaluation whenever profileStore.profile changes by reading it
@@ -352,70 +354,31 @@ struct HomeView: View {
         dailySteps = steps
     }
 
-    private var homeBurnRefreshToken: String {
-        let profileBmr = Int(userProfile.bmr.rounded())
-        return "\(healthKitEnabled)-\(selectedDate.timeIntervalSince1970)-\(selectedCalories)-\(profileBmr)-\(homeBurnRefreshGeneration)-\(energyUnit.rawValue)"
+    private var maintenanceRefreshKey: String {
+        let today = Calendar.current.startOfDay(for: .now)
+        return "\(today)-\(foodStore.entriesRevision)-\(EmpiricalMaintenance.signature(of: weightStore.entries))-\(userProfile.tdee)-\(calorieGoal)"
     }
 
-    private func formattedHomeBurnLine(from balance: DailyCalorieBalance) -> String {
-        let burned = energyUnit.number(kcal: balance.burnedCalories)
-        let difference = energyUnit.number(kcal: balance.differenceCalories)
-        switch balance.direction {
-        case .deficit:
-            return String(
-                format: String(localized: "%@ burned · %@ deficit"),
-                burned,
-                difference
-            )
-        case .surplus:
-            return String(
-                format: String(localized: "%@ burned · %@ surplus"),
-                burned,
-                difference
-            )
-        case .balanced:
-            return String(format: String(localized: "%@ burned · balanced"), burned)
+    private var homeBurnLine: String? {
+        guard healthKitEnabled, let homeEnergy,
+              Calendar.current.isDate(homeEnergy.date, inSameDayAs: selectedDate) else { return nil }
+        if let total = homeEnergy.energy.totalCalories, total > 0 {
+            return String(localized: "\(energyUnit.number(kcal: total)) burned")
         }
+        let active = homeEnergy.energy.activeCalories
+        guard active > 0 else { return nil }
+        return "\(String(localized: "Active burn")): \(energyUnit.number(kcal: active))"
     }
 
-    private func refreshHomeBurnLine() async {
-        let requestDate = selectedDate
-        let requestCalories = selectedCalories
-        let requestBmr = Int(userProfile.bmr.rounded())
-        let requestHealthEnabled = healthKitEnabled
-
-        func inputsStillMatch() -> Bool {
-            healthKitEnabled == requestHealthEnabled
-                && Calendar.current.isDate(selectedDate, inSameDayAs: requestDate)
-                && selectedCalories == requestCalories
-                && Int(userProfile.bmr.rounded()) == requestBmr
-        }
-
-        guard requestHealthEnabled else {
-            homeBurnLine = nil
+    private func refreshHomeEnergy() async {
+        guard healthKitEnabled else {
+            homeEnergy = nil
             return
         }
-        guard let energy = await healthKitManager.readEnergyForDay(requestDate) else {
-            guard !Task.isCancelled, inputsStillMatch() else { return }
-            homeBurnLine = nil
-            return
-        }
-        guard !Task.isCancelled, inputsStillMatch() else { return }
-        guard let burned = DailySummaryPolicy.resolveBurnedCalories(
-            measuredTotalCalories: energy.totalCalories,
-            externalActiveCalories: energy.activeCalories,
-            profileBmrCalories: requestBmr
-        ) else {
-            guard inputsStillMatch() else { return }
-            homeBurnLine = nil
-            return
-        }
-        guard inputsStillMatch() else { return }
-        let balance = DailySummaryPolicy.balance(
-            eatenCalories: requestCalories,
-            burnedCalories: burned
-        )
-        homeBurnLine = formattedHomeBurnLine(from: balance)
+        let date = selectedDate
+        let energy = await healthKitManager.readEnergyForDay(date)
+        guard !Task.isCancelled, healthKitEnabled, selectedDate == date else { return }
+        homeEnergy = energy.map { (date, $0) }
     }
 
     private func logDate(on day: Date, now: Date = .now) -> Date {
@@ -778,14 +741,20 @@ struct HomeView: View {
                         CalorieGauge(
                             eaten: selectedCalories,
                             goal: calorieGoal,
+                            maintenance: learnedMaintenance ?? userProfile.maintenanceBreakdown.maintenanceCalories,
                             burnLine: homeBurnLine,
                             launchFillEpoch: launchFillEpoch
                         )
                             .frame(maxWidth: .infinity)
                             .padding(.top, -8)
                             .contentShape(Rectangle())
-                            .task(id: homeBurnRefreshToken) {
-                                await refreshHomeBurnLine()
+                            .task(id: maintenanceRefreshKey) {
+                                learnedMaintenance = EmpiricalMaintenance.estimate(
+                                    foods: foodStore.entries, weights: weightStore.entries, profile: userProfile
+                                )?.calories
+                            }
+                            .task(id: "\(dailyStepsTaskKey)-\(homeBurnRefreshGeneration)") {
+                                await refreshHomeEnergy()
                             }
 
                         if let dailySteps {

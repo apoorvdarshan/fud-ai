@@ -427,9 +427,10 @@
     <string name="home_macro_no_goal">Nessun obiettivo</string>
     <string name="home_macro_goal_reached">Obiettivo raggiunto</string>
     <string name="home_view_more">Vedi di più</string>
-    <string name="home_burn_deficit">%1$s bruciate · deficit di %2$s</string>
-    <string name="home_burn_surplus">%1$s bruciate · surplus di %2$s</string>
-    <string name="home_burn_balanced">%1$s bruciate · in pari</string>
+    <string name="home_burned">%1$s bruciate</string>
+    <string name="home_deficit">deficit di %1$s</string>
+    <string name="home_surplus">surplus di %1$s</string>
+    <string name="home_balanced">in pari</string>
     <string name="home_todays_food">Cibo di oggi</string>
     <string name="home_no_foods_logged">Nessun cibo registrato</string>
     <string name="home_swipe_delete">Elimina</string>

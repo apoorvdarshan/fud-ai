@@ -558,7 +558,8 @@ struct MacroCard: View {
 struct CalorieGauge: View {
     let eaten: Int
     let goal: Int
-    /// Secondary display-only burn/deficit line when Health energy is available.
+    let maintenance: Int
+    /// Health energy is independent of the full-day maintenance estimate.
     var burnLine: String? = nil
     /// Increments when the app is opened; drives the fill-from-zero reveal.
     var launchFillEpoch: Int = 0
@@ -582,6 +583,20 @@ struct CalorieGauge: View {
 
     private var shownEaten: Int { energyUnit.displayValue(kcal: eaten) }
     private var shownGoal: Int { energyUnit.displayValue(kcal: goal) }
+
+    private var maintenanceLine: String {
+        let label = "\(String(localized: "Estimated Maintenance")): \(energyUnit.number(kcal: maintenance))"
+        guard eaten > 0 else { return label }
+        let balance = DailySummaryPolicy.balance(eatenCalories: eaten, burnedCalories: maintenance)
+        let difference = energyUnit.number(kcal: balance.differenceCalories)
+        let status: String
+        switch balance.direction {
+        case .deficit: status = String(localized: "\(difference) deficit")
+        case .surplus: status = String(localized: "\(difference) surplus")
+        case .balanced: status = String(localized: "Balanced")
+        }
+        return "\(label) · \(status)"
+    }
 
     private var statusText: String {
         guard goal > 0 else { return String(localized: "No goal") }
@@ -659,6 +674,14 @@ struct CalorieGauge: View {
             }
             .frame(width: diameter)
 
+            if maintenance > 0 {
+                Text(maintenanceLine)
+                    .font(.system(.caption, design: .rounded, weight: .medium))
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("home.maintenance")
+            }
             if let burnLine {
                 Text(burnLine)
                     .font(.system(.caption2, design: .rounded, weight: .medium))

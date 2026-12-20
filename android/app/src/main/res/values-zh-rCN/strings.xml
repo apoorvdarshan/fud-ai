@@ -425,9 +425,10 @@
     <string name="home_macro_no_goal">无目标</string>
     <string name="home_macro_goal_reached">已达成目标</string>
     <string name="home_view_more">查看更多</string>
-    <string name="home_burn_deficit">消耗 %1$s · 缺口 %2$s</string>
-    <string name="home_burn_surplus">消耗 %1$s · 盈余 %2$s</string>
-    <string name="home_burn_balanced">消耗 %1$s · 平衡</string>
+    <string name="home_burned">消耗 %1$s</string>
+    <string name="home_deficit">缺口 %1$s</string>
+    <string name="home_surplus">盈余 %1$s</string>
+    <string name="home_balanced">平衡</string>
     <string name="home_todays_food">今日饮食</string>
     <string name="home_no_foods_logged">尚未记录食物</string>
     <string name="home_swipe_delete">删除</string>

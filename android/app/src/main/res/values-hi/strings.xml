@@ -426,9 +426,10 @@
     <string name="home_macro_no_goal">कोई लक्ष्य नहीं</string>
     <string name="home_macro_goal_reached">लक्ष्य पूरा हुआ</string>
     <string name="home_view_more">और देखें</string>
-    <string name="home_burn_deficit">%1$s बर्न · %2$s डेफ़िसिट</string>
-    <string name="home_burn_surplus">%1$s बर्न · %2$s सरप्लस</string>
-    <string name="home_burn_balanced">%1$s बर्न · संतुलित</string>
+    <string name="home_burned">%1$s बर्न</string>
+    <string name="home_deficit">%1$s डेफ़िसिट</string>
+    <string name="home_surplus">%1$s सरप्लस</string>
+    <string name="home_balanced">संतुलित</string>
     <string name="home_todays_food">आज का भोजन</string>
     <string name="home_no_foods_logged">कोई भोजन लॉग नहीं किया गया</string>
     <string name="home_swipe_delete">हटाएं</string>

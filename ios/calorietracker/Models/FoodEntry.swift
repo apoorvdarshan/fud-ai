@@ -131,6 +131,10 @@ struct MealSchedule: Equatable, Sendable {
             && snackStartMinutes < 1440
     }
 
+    nonisolated func mealType(for date: Date, overridingWith selection: MealType?) -> MealType {
+        selection ?? mealType(for: date)
+    }
+
     nonisolated func mealType(for date: Date, calendar: Calendar = .current) -> MealType {
         let components = calendar.dateComponents([.hour, .minute], from: date)
         let minutes = (components.hour ?? 0) * 60 + (components.minute ?? 0)

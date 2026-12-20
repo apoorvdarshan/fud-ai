@@ -282,11 +282,14 @@ class AppFlowsTest {
     @Test
     fun homeKeepsLoggingMethodsInClassicAddMenu() {
         launchFresh()
-        val calendar = compose.onNodeWithTag("home.calendar").fetchSemanticsNode().boundsInRoot
-        for (method in listOf("camera", "voice")) {
+        val add = compose.onNodeWithTag("home.add").fetchSemanticsNode().boundsInRoot
+        var leadingEdge = add.left
+        for (method in listOf("voice", "camera")) {
             val shortcut = compose.onNodeWithTag("home.foodShortcut.$method")
                 .assertIsDisplayed().fetchSemanticsNode().boundsInRoot
-            assertEquals(calendar.center.y, shortcut.center.y, 2f)
+            assertEquals(add.center.y, shortcut.center.y, 2f)
+            assertTrue(shortcut.right < leadingEdge)
+            leadingEdge = shortcut.left
         }
         compose.onNodeWithTag("home.favorites").assertDoesNotExist()
         openManualEntry()

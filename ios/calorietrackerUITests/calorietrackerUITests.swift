@@ -1016,11 +1016,14 @@ final class calorietrackerUITests: XCTestCase {
         let app = makeApp()
         app.launch()
         XCTAssertTrue(app.buttons["home.add"].waitForExistence(timeout: 10))
-        let calendar = app.buttons["home.calendar"]
-        for method in ["camera", "voice"] {
+        let add = app.buttons["home.add"]
+        var leadingEdge = add.frame.minX
+        for method in ["voice", "camera"] {
             let shortcut = app.buttons["home.foodShortcut.\(method)"]
             XCTAssertTrue(shortcut.isHittable)
-            XCTAssertEqual(shortcut.frame.midY, calendar.frame.midY, accuracy: 2)
+            XCTAssertEqual(shortcut.frame.midY, add.frame.midY, accuracy: 2)
+            XCTAssertLessThan(shortcut.frame.maxX, leadingEdge)
+            leadingEdge = shortcut.frame.minX
         }
         XCTAssertFalse(app.buttons["home.favorites"].exists)
         app.buttons["home.add"].tap()

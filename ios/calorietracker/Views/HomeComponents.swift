@@ -611,40 +611,42 @@ struct CalorieGauge: View {
 
     var body: some View {
         VStack(spacing: 16) {
-            if maintenance > 0 {
-                ViewThatFits(in: .horizontal) {
-                    HStack(spacing: 26) {
+            ViewThatFits(in: .horizontal) {
+                if hasActivity {
+                    HStack(spacing: 18) {
                         dial
-                        VStack(alignment: .trailing, spacing: 8) {
-                            maintenanceValue
-                            if eaten > 0 {
+                        VStack(alignment: .trailing, spacing: 9) {
+                            if maintenance > 0 {
+                                estimates
                                 Divider()
-                                balanceValue
                             }
+                            VStack(alignment: .trailing, spacing: 5) {
+                                activityValues
+                            }
+                            .font(.system(.caption, design: .rounded, weight: .medium))
                         }
                         .fixedSize(horizontal: true, vertical: false)
                     }
-                    VStack(spacing: 14) {
-                        dial
-                        summaryRow {
-                            maintenanceValue
-                            if eaten > 0 { balanceValue }
-                        }
-                    }
                 }
-            } else {
-                dial
-            }
-            if burn != nil || steps != nil {
-                summaryRow {
-                    if let burn {
-                        activity(burn, icon: "flame.fill")
-                            .accessibilityIdentifier("home.burn")
+                VStack(spacing: 16) {
+                    if maintenance > 0 {
+                        ViewThatFits(in: .horizontal) {
+                            HStack(spacing: 26) {
+                                dial
+                                estimates.fixedSize(horizontal: true, vertical: false)
+                            }
+                            VStack(spacing: 14) {
+                                dial
+                                summaryRow {
+                                    maintenanceValue
+                                    if eaten > 0 { balanceValue }
+                                }
+                            }
+                        }
+                    } else {
+                        dial
                     }
-                    if let steps {
-                        activity(String(localized: "\(steps) steps"), icon: "figure.walk")
-                            .accessibilityIdentifier("home.steps")
-                    }
+                    if hasActivity { summaryRow { activityValues } }
                 }
             }
         }
@@ -722,6 +724,29 @@ struct CalorieGauge: View {
             .padding(.top, 21)
         }
         .frame(width: diameter)
+    }
+
+    private var hasActivity: Bool { burn != nil || steps != nil }
+
+    private var estimates: some View {
+        VStack(alignment: .trailing, spacing: 8) {
+            maintenanceValue
+            if eaten > 0 {
+                if !hasActivity { Divider() }
+                balanceValue
+            }
+        }
+    }
+
+    @ViewBuilder private var activityValues: some View {
+        if let burn {
+            activity(burn, icon: "flame.fill")
+                .accessibilityIdentifier("home.burn")
+        }
+        if let steps {
+            activity(String(localized: "\(steps) steps"), icon: "figure.walk")
+                .accessibilityIdentifier("home.steps")
+        }
     }
 
     private var maintenanceValue: some View {

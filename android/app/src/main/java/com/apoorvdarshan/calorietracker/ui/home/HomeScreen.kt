@@ -177,6 +177,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -678,23 +679,7 @@ DisposableEffect(lifecycleOwner, vm) {
             // Week strip — verbatim port of WeekEnergyStrip in HomeComponents.swift,
             // with horizontal pagination across 53 weeks of history.
             item {
-                DiaryDateHeader(selectedDate, onPick = pickDay) {
-                    if (!selectionMode && ui.activeFast == null) {
-                        shortcuts.methods.filterNotNull().forEach { method ->
-                            IconButton(
-                                modifier = Modifier.testTag("home.foodShortcut.${method.storageKey}"),
-                                onClick = { performFoodLogMethod(method) }
-                            ) {
-                                Box(
-                                    Modifier.size(36.dp).background(AppColors.Calorie.copy(alpha = 0.12f), CircleShape),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Icon(method.icon, stringResource(method.titleRes), Modifier.size(19.dp), tint = AppColors.Calorie)
-                                }
-                            }
-                        }
-                    }
-                }
+                DiaryDateHeader(selectedDate, onPick = pickDay)
                 Box(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
                     WeekEnergyStrip(
                         selectedDate = selectedDate,
@@ -909,6 +894,17 @@ DisposableEffect(lifecycleOwner, vm) {
                 val mascots by container.prefs.voiceMascotPreferences.collectAsState(initial = com.apoorvdarshan.calorietracker.services.voice.VoiceMascotPreferences())
                 VoiceAssistantButton(onClick = container.voiceAssistant::requestStart, profile = mascots.profile)
             }
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (ui.activeFast == null) {
+                    shortcuts.methods.filterNotNull().forEach { method ->
+                        Box(
+                            Modifier.testTag("home.foodShortcut.${method.storageKey}")
+                                .size(48.dp).shadow(4.dp, CircleShape).background(AppColors.Calorie)
+                                .clickable { performFoodLogMethod(method) },
+                            contentAlignment = Alignment.Center
+                        ) { Icon(method.icon, stringResource(method.titleRes), tint = Color.White) }
+                    }
+                }
             Box {
             Box(
                 modifier = Modifier
@@ -1034,6 +1030,7 @@ DisposableEffect(lifecycleOwner, vm) {
                     }
                 }
             }
+        }
         }
         }
         }
@@ -1838,31 +1835,57 @@ private fun CalorieHero(
     healthEnergy: HealthDailyEnergy?,
     steps: Int?
 ) {
+    val energyUnit = LocalEnergyUnit.current
+    val total = healthEnergy?.totalCalories
+    val burn = when {
+        total != null && total > 0 -> stringResource(R.string.home_burned, energyUnit.number(total))
+        healthEnergy != null && healthEnergy.activeCalories > 0 ->
+            "${stringResource(R.string.weekly_recap_active_burn)}: ${energyUnit.number(healthEnergy.activeCalories)}"
+        else -> null
+    }
+    val stepLabel = steps?.let { pluralStringResource(R.plurals.home_daily_steps, it, it.formattedWholeNumber()) }
+    val hasActivity = burn != null || stepLabel != null
     BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 16.dp), contentAlignment = Alignment.Center) {
-        val sideBySide = maxWidth >= 222.dp + 80.dp * LocalDensity.current.fontScale
-        if (sideBySide) {
-            Row(horizontalArrangement = Arrangement.spacedBy(26.dp), verticalAlignment = Alignment.CenterVertically) {
-                CalorieDial(current, goal)
-                if (maintenance != null && maintenance > 0) {
-                    Column(
-                        Modifier.width(IntrinsicSize.Max),
-                        horizontalAlignment = Alignment.End,
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        HomeEstimates(current, maintenance, stacked = true)
+        val density = LocalDensity.current
+        val sideBySide = maxWidth >= 222.dp + 80.dp * density.fontScale
+        val activityOnRight = sideBySide && hasActivity && run {
+            val measurer = rememberTextMeasurer()
+            val style = androidx.compose.material3.LocalTextStyle.current.copy(fontSize = 12.sp, fontWeight = FontWeight.Medium)
+            // Reserve the dial, gap, activity icon and its spacing before fitting localized text.
+            val available = with(density) { (maxWidth - 196.dp - 18.dp - 20.dp).roundToPx() }
+            listOfNotNull(burn, stepLabel).all { measurer.measure(it, style, softWrap = false).size.width <= available }
+        }
+        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            if (sideBySide) {
+                Row(horizontalArrangement = Arrangement.spacedBy(if (activityOnRight) 18.dp else 26.dp), verticalAlignment = Alignment.CenterVertically) {
+                    CalorieDial(current, goal)
+                    if (activityOnRight || (maintenance != null && maintenance > 0)) {
+                        Column(
+                            Modifier.width(IntrinsicSize.Max),
+                            horizontalAlignment = Alignment.End,
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            if (maintenance != null && maintenance > 0) {
+                                HomeEstimates(current, maintenance, stacked = !activityOnRight)
+                                if (activityOnRight) androidx.compose.material3.HorizontalDivider(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.14f))
+                            }
+                            if (activityOnRight) {
+                                Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                                    HomeActivitySummary(burn, stepLabel, compact = true)
+                                }
+                            }
+                        }
                     }
                 }
-            }
-        } else {
-            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            } else {
                 CalorieDial(current, goal)
                 if (maintenance != null && maintenance > 0) {
                     SummaryRow { HomeEstimates(current, maintenance) }
                 }
             }
+            if (hasActivity && !activityOnRight) SummaryRow { HomeActivitySummary(burn, stepLabel) }
         }
     }
-    HomeActivitySummary(healthEnergy, steps)
 }
 
 @Composable
@@ -2005,26 +2028,9 @@ private fun HomeEstimates(eaten: Int, maintenance: Int, stacked: Boolean = false
 }
 
 @Composable
-private fun HomeActivitySummary(energy: HealthDailyEnergy?, steps: Int?) {
-    val energyUnit = LocalEnergyUnit.current
-    val total = energy?.totalCalories
-    val burn = when {
-        total != null && total > 0 -> stringResource(R.string.home_burned, energyUnit.number(total))
-        energy != null && energy.activeCalories > 0 ->
-            "${stringResource(R.string.weekly_recap_active_burn)}: ${energyUnit.number(energy.activeCalories)}"
-        else -> null
-    }
-    if (burn != null || steps != null) {
-        SummaryRow(Modifier.padding(horizontal = 16.dp).padding(top = 16.dp)) {
-            if (burn != null) ActivityValue(Icons.Filled.LocalFireDepartment, burn)
-            if (steps != null) {
-                ActivityValue(
-                    Icons.AutoMirrored.Outlined.DirectionsWalk,
-                    pluralStringResource(R.plurals.home_daily_steps, steps, steps.formattedWholeNumber())
-                )
-            }
-        }
-    }
+private fun HomeActivitySummary(burn: String?, steps: String?, compact: Boolean = false) {
+    if (burn != null) ActivityValue(Icons.Filled.LocalFireDepartment, burn, compact)
+    if (steps != null) ActivityValue(Icons.AutoMirrored.Outlined.DirectionsWalk, steps, compact)
 }
 
 @Composable
@@ -2047,10 +2053,10 @@ private fun EnergyValue(label: String, value: String) {
 }
 
 @Composable
-private fun ActivityValue(icon: ImageVector, label: String) {
+private fun ActivityValue(icon: ImageVector, label: String, compact: Boolean) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         Icon(icon, contentDescription = null, tint = AppColors.Calorie, modifier = Modifier.size(16.dp))
-        Text(label, fontSize = 13.sp, lineHeight = 17.sp, fontWeight = FontWeight.Medium,
+        Text(label, fontSize = if (compact) 12.sp else 13.sp, lineHeight = 17.sp, fontWeight = FontWeight.Medium,
             color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
     }
 }

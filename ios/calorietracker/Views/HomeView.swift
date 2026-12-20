@@ -502,7 +502,23 @@ struct HomeView: View {
             if showsAssistantShortcut {
                 VoiceAssistantHomeButton(controller: voiceAssistant)
             }
-            homeAddMenu
+            HStack(spacing: 10) {
+                if fastingStore.activeSession == nil {
+                    ForEach(HomeFoodShortcuts(stored: shortcutRaw).methods.compactMap { $0 }) { method in
+                        Button {
+                            presentFoodDestination { performFoodLogMethod(method) }
+                        } label: {
+                            Image(systemName: method.systemImageName)
+                                .frame(width: 48, height: 48)
+                                .foregroundStyle(.white)
+                                .background(AppColors.calorie, in: Circle())
+                        }
+                        .accessibilityLabel(method.title)
+                        .accessibilityIdentifier("home.foodShortcut.\(method.rawValue)")
+                    }
+                }
+                homeAddMenu
+            }
         }
         .shadow(color: .black.opacity(0.16), radius: 5, y: 2)
         .padding(.trailing, 20)
@@ -530,23 +546,7 @@ struct HomeView: View {
                     .presentationCompactAdaptation(.popover)
                     .accessibilityIdentifier("home.calendarPopup")
             }
-            Spacer(minLength: 4)
-            if !isFoodSelectionMode && fastingStore.activeSession == nil {
-                ForEach(HomeFoodShortcuts(stored: shortcutRaw).methods.compactMap { $0 }) { method in
-                    Button {
-                        presentFoodDestination { performFoodLogMethod(method) }
-                    } label: {
-                        Image(systemName: method.systemImageName)
-                            .font(.system(size: 16, weight: .semibold))
-                            .frame(width: 36, height: 36)
-                            .background(AppColors.calorie.opacity(0.12), in: Circle())
-                            .frame(width: 44, height: 44)
-                            .contentShape(Rectangle())
-                    }
-                    .accessibilityLabel(method.title)
-                    .accessibilityIdentifier("home.foodShortcut.\(method.rawValue)")
-                }
-            }
+            Spacer(minLength: 0)
         }
         .buttonStyle(.borderless)
         .tint(AppColors.calorie)

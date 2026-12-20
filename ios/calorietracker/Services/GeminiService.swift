@@ -248,14 +248,19 @@ struct GeminiService {
     ingredients is required. For a meal with multiple meaningful foods, return each food once using this exact object shape: {"name":"...","grams":0.0,"calories":0,"protein":0.0,"carbs":0.0,"fat":0.0}. Ingredient grams and macros must describe the analyzed amount and add up approximately to the meal totals. Return [] for a nutrition label, a single simple food, or when a reliable breakdown is not possible. Every ingredient must have a positive grams estimate even when no weight is shown. For screenshots or photos of menus, recipes, meal plans, or food-logging apps that list several dishes, return each listed dish as its own ingredient using its listed calories/macros. Return at most 20 ingredients; when there are more foods or dishes, combine similar or minor ones so the list still covers the whole meal. Never add a total or subtotal row as an ingredient.
     """
 
-    /// The shared tail of every food-analysis prompt: the allergen instruction, and
-    /// the USDA name only while that setting is on, so everyone else keeps exactly
-    /// the same prompts (#762).
+    static func foodNameInstruction(
+        localization: String = Bundle.main.preferredLocalizations.first(where: { $0 != "Base" }) ?? "en"
+    ) -> String {
+        let language = Locale(identifier: "en").localizedString(forIdentifier: localization) ?? localization
+        return "Write the meal name and all ingredient names in \(language) (\(localization)). Preserve brand names, JSON keys, unit codes, allergen identifiers and English USDA lookup names."
+    }
+
+    /// Keep the USDA lookup instruction opt-in (#762).
     static func withFoodAnalysisAddenda(
         _ prompt: String,
         referenceFoods: Bool = ReferenceFoodSettings.isEnabled
     ) -> String {
-        let result = prompt + "\n\n" + CanonicalFoodAllergens.prompt
+        let result = prompt + "\n\n" + foodNameInstruction() + "\n\n" + CanonicalFoodAllergens.prompt
         guard referenceFoods else { return result }
         ReferenceFoodSettings.preloadIfEnabled()
         return result + "\n\n" + ReferenceFoodSettings.promptInstruction

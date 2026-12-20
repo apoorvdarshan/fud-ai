@@ -257,7 +257,7 @@ private struct ZoomableMealPhotoPage: View {
     }
 }
 
-private final class LayoutAwareMealPhotoScrollView: UIScrollView {
+final class LayoutAwareMealPhotoScrollView: UIScrollView {
     var onLayoutSubviews: (() -> Void)?
 
     override func layoutSubviews() {
@@ -266,7 +266,7 @@ private final class LayoutAwareMealPhotoScrollView: UIScrollView {
     }
 }
 
-private struct ZoomableMealPhotoScrollView: UIViewRepresentable {
+struct ZoomableMealPhotoScrollView: UIViewRepresentable {
     let image: UIImage
     let doubleTapZoomScale: CGFloat
     let isActive: Bool
@@ -376,7 +376,9 @@ private struct ZoomableMealPhotoScrollView: UIViewRepresentable {
             let imageSize = image.size
             guard imageSize.width > 0, imageSize.height > 0 else { return }
 
-            imageView.frame = CGRect(origin: .zero, size: imageSize)
+            // UIScrollView owns the zoom transform. Setting frame to the original
+            // size while scaled enlarges the image on every height-only relayout.
+            imageView.bounds = CGRect(origin: .zero, size: imageSize)
 
             let widthScale = bounds.width / imageSize.width
             let heightScale = bounds.height / imageSize.height
@@ -386,7 +388,8 @@ private struct ZoomableMealPhotoScrollView: UIViewRepresentable {
             scrollView.minimumZoomScale = minScale
             scrollView.maximumZoomScale = maxScale
             scrollView.zoomScale = minScale
-            scrollView.contentSize = imageSize
+            scrollView.contentSize = imageView.frame.size
+            scrollView.contentOffset = .zero
 
             lastLayoutBounds = bounds.size
             lastLayoutImage = parent.image
@@ -397,16 +400,11 @@ private struct ZoomableMealPhotoScrollView: UIViewRepresentable {
         private func centerImage(in scrollView: UIScrollView) {
             guard let imageView else { return }
             let boundsSize = scrollView.bounds.size
-            var frame = imageView.frame
-
-            frame.origin.x = frame.size.width < boundsSize.width
-                ? (boundsSize.width - frame.size.width) / 2
-                : frame.origin.x
-            frame.origin.y = frame.size.height < boundsSize.height
-                ? (boundsSize.height - frame.size.height) / 2
-                : frame.origin.y
-
-            imageView.frame = frame
+            let size = imageView.frame.size
+            imageView.center = CGPoint(
+                x: max(size.width, boundsSize.width) / 2,
+                y: max(size.height, boundsSize.height) / 2
+            )
         }
 
         private func zoomRect(for scale: CGFloat, center: CGPoint, in scrollView: UIScrollView) -> CGRect {

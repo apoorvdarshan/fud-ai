@@ -117,6 +117,8 @@ import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.NorthEast
+import androidx.compose.material.icons.filled.SouthEast
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -128,6 +130,9 @@ import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.LocalTextStyle
+import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.LinearProgressIndicator
@@ -175,6 +180,7 @@ import com.apoorvdarshan.calorietracker.ui.util.formattedWholeNumber
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -1844,46 +1850,52 @@ private fun CalorieHero(
         else -> null
     }
     val stepLabel = steps?.let { pluralStringResource(R.plurals.home_daily_steps, it, it.formattedWholeNumber()) }
-    val hasActivity = burn != null || stepLabel != null
-    BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 16.dp), contentAlignment = Alignment.Center) {
-        val density = LocalDensity.current
-        val sideBySide = maxWidth >= 222.dp + 80.dp * density.fontScale
-        val activityOnRight = sideBySide && hasActivity && run {
-            val measurer = rememberTextMeasurer()
-            val style = androidx.compose.material3.LocalTextStyle.current.copy(fontSize = 12.sp, fontWeight = FontWeight.Medium)
-            // Reserve the dial, gap, activity icon and its spacing before fitting localized text.
-            val available = with(density) { (maxWidth - 196.dp - 18.dp - 20.dp).roundToPx() }
-            listOfNotNull(burn, stepLabel).all { measurer.measure(it, style, softWrap = false).size.width <= available }
+    val estimates = buildList<HomeEstimate> {
+        if (maintenance != null && maintenance > 0) {
+            add(HomeEstimate(energyUnit.number(maintenance), stringResource(R.string.home_maintenance)))
+            if (current > 0) {
+                val balance = DailySummaryPolicy.balance(eatenCalories = current, burnedCalories = maintenance)
+                val label = when (balance.direction) {
+                    CalorieBalanceDirection.DEFICIT -> R.string.home_deficit
+                    CalorieBalanceDirection.SURPLUS -> R.string.home_surplus
+                    CalorieBalanceDirection.BALANCED -> R.string.home_balanced
+                }
+                add(HomeEstimate(energyUnit.number(balance.differenceCalories), stringResource(label), balance.direction))
+            }
         }
-        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    }
+    val hasActivity = burn != null || stepLabel != null
+    BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 12.dp), contentAlignment = Alignment.Center) {
+        val density = LocalDensity.current
+        val measurer = rememberTextMeasurer()
+        val style = LocalTextStyle.current.copy(
+            fontSize = 12.sp, lineHeight = 16.sp, letterSpacing = 0.sp, fontWeight = FontWeight.Medium
+        )
+        // Measure the actual translated labels before placing the four rows beside the dial.
+        val available = with(density) { (maxWidth - 196.dp - 14.dp - 20.dp).roundToPx() }
+        fun fits(text: String) = measurer.measure(text, style, softWrap = false).size.width <= available
+        val sideBySide = (estimates.isNotEmpty() || hasActivity) &&
+            listOfNotNull(burn, stepLabel).all(::fits) &&
+            estimates.all { fits(it.value) && fits(it.label) }
+        ProvideTextStyle(style) {
             if (sideBySide) {
-                Row(horizontalArrangement = Arrangement.spacedBy(if (activityOnRight) 18.dp else 26.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
                     CalorieDial(current, goal)
-                    if (activityOnRight || (maintenance != null && maintenance > 0)) {
-                        Column(
-                            Modifier.width(IntrinsicSize.Max),
-                            horizontalAlignment = Alignment.End,
-                            verticalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            if (maintenance != null && maintenance > 0) {
-                                HomeEstimates(current, maintenance, stacked = !activityOnRight)
-                                if (activityOnRight) androidx.compose.material3.HorizontalDivider(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.14f))
-                            }
-                            if (activityOnRight) {
-                                Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                                    HomeActivitySummary(burn, stepLabel, compact = true)
-                                }
-                            }
+                    Column(Modifier.width(IntrinsicSize.Max), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        estimates.forEach { EnergyValue(it, wrap = !fits(it.text)) }
+                        if (estimates.isNotEmpty() && hasActivity) {
+                            HorizontalDivider(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.14f))
                         }
+                        HomeActivitySummary(burn, stepLabel)
                     }
                 }
             } else {
-                CalorieDial(current, goal)
-                if (maintenance != null && maintenance > 0) {
-                    SummaryRow { HomeEstimates(current, maintenance) }
+                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    CalorieDial(current, goal)
+                    if (estimates.isNotEmpty()) SummaryRow { estimates.forEach { EnergyValue(it) } }
+                    if (hasActivity) SummaryRow { HomeActivitySummary(burn, stepLabel) }
                 }
             }
-            if (hasActivity && !activityOnRight) SummaryRow { HomeActivitySummary(burn, stepLabel) }
         }
     }
 }
@@ -2011,26 +2023,14 @@ private fun CalorieDial(current: Int, goal: Int) {
     }
 }
 
-@Composable
-private fun HomeEstimates(eaten: Int, maintenance: Int, stacked: Boolean = false) {
-    val energyUnit = LocalEnergyUnit.current
-    EnergyValue(stringResource(R.string.home_maintenance), "≈${energyUnit.number(maintenance)}")
-    if (eaten > 0) {
-        if (stacked) androidx.compose.material3.HorizontalDivider(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.14f))
-        val balance = DailySummaryPolicy.balance(eatenCalories = eaten, burnedCalories = maintenance)
-        val label = when (balance.direction) {
-            CalorieBalanceDirection.DEFICIT -> R.string.home_deficit
-            CalorieBalanceDirection.SURPLUS -> R.string.home_surplus
-            CalorieBalanceDirection.BALANCED -> R.string.home_balanced
-        }
-        EnergyValue(stringResource(label), energyUnit.number(balance.differenceCalories))
-    }
+private data class HomeEstimate(val value: String, val label: String, val direction: CalorieBalanceDirection? = null) {
+    val text = "$value $label"
 }
 
 @Composable
-private fun HomeActivitySummary(burn: String?, steps: String?, compact: Boolean = false) {
-    if (burn != null) ActivityValue(Icons.Filled.LocalFireDepartment, burn, compact)
-    if (steps != null) ActivityValue(Icons.AutoMirrored.Outlined.DirectionsWalk, steps, compact)
+private fun HomeActivitySummary(burn: String?, steps: String?) {
+    if (burn != null) ActivityValue(Icons.Filled.LocalFireDepartment, burn)
+    if (steps != null) ActivityValue(Icons.AutoMirrored.Outlined.DirectionsWalk, steps)
 }
 
 @Composable
@@ -2043,21 +2043,31 @@ private fun SummaryRow(modifier: Modifier = Modifier, content: @Composable () ->
 }
 
 @Composable
-private fun EnergyValue(label: String, value: String) {
-    Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text(label, fontSize = 12.sp, lineHeight = 15.sp, fontWeight = FontWeight.Medium,
+private fun EnergyValue(estimate: HomeEstimate, wrap: Boolean = false) {
+    Row(
+        Modifier.semantics(mergeDescendants = true) {},
+        verticalAlignment = if (wrap) Alignment.Top else Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(4.dp)
+    ) {
+        when (estimate.direction) {
+            CalorieBalanceDirection.DEFICIT -> Icon(Icons.Filled.SouthEast, null, Modifier.size(16.dp), tint = AppColors.Calorie)
+            CalorieBalanceDirection.SURPLUS -> Icon(Icons.Filled.NorthEast, null, Modifier.size(16.dp), tint = AppColors.Calorie)
+            else -> Text(
+                if (estimate.direction == null) "≈" else "=",
+                Modifier.width(16.dp), fontSize = 15.sp, fontWeight = FontWeight.Bold,
+                color = AppColors.Calorie, textAlign = TextAlign.Center
+            )
+        }
+        Text(if (wrap) "${estimate.value}\n${estimate.label}" else estimate.text,
             color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text(value, fontSize = 20.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold,
-            color = AppColors.Calorie)
     }
 }
 
 @Composable
-private fun ActivityValue(icon: ImageVector, label: String, compact: Boolean) {
+private fun ActivityValue(icon: ImageVector, label: String) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         Icon(icon, contentDescription = null, tint = AppColors.Calorie, modifier = Modifier.size(16.dp))
-        Text(label, fontSize = if (compact) 12.sp else 13.sp, lineHeight = 17.sp, fontWeight = FontWeight.Medium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+        Text(label, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 

@@ -610,46 +610,18 @@ struct CalorieGauge: View {
     }
 
     var body: some View {
-        VStack(spacing: 16) {
-            ViewThatFits(in: .horizontal) {
-                if hasActivity {
-                    HStack(spacing: 18) {
-                        dial
-                        VStack(alignment: .trailing, spacing: 9) {
-                            if maintenance > 0 {
-                                estimates
-                                Divider()
-                            }
-                            VStack(alignment: .trailing, spacing: 5) {
-                                activityValues
-                            }
-                            .font(.system(.caption, design: .rounded, weight: .medium))
-                        }
-                        .fixedSize(horizontal: true, vertical: false)
-                    }
-                }
-                VStack(spacing: 16) {
-                    if maintenance > 0 {
-                        ViewThatFits(in: .horizontal) {
-                            HStack(spacing: 26) {
-                                dial
-                                estimates.fixedSize(horizontal: true, vertical: false)
-                            }
-                            VStack(spacing: 14) {
-                                dial
-                                summaryRow {
-                                    maintenanceValue
-                                    if eaten > 0 { balanceValue }
-                                }
-                            }
-                        }
-                    } else {
-                        dial
-                    }
-                    if hasActivity { summaryRow { activityValues } }
-                }
+        ViewThatFits(in: .horizontal) {
+            if maintenance > 0 || hasActivity {
+                summaryBesideDial(wrapMaintenance: false)
+            }
+            if maintenance > 0 { summaryBesideDial(wrapMaintenance: true) }
+            VStack(spacing: 12) {
+                dial
+                if maintenance > 0 { summaryRow { estimates() } }
+                if hasActivity { summaryRow { activityValues } }
             }
         }
+        .font(.system(.caption, design: .rounded, weight: .medium))
         .onAppear {
             if lastEpoch != launchFillEpoch { playLaunchFill() } else { shownProgress = progress }
         }
@@ -728,14 +700,24 @@ struct CalorieGauge: View {
 
     private var hasActivity: Bool { burn != nil || steps != nil }
 
-    private var estimates: some View {
-        VStack(alignment: .trailing, spacing: 8) {
-            maintenanceValue
-            if eaten > 0 {
-                if !hasActivity { Divider() }
-                balanceValue
+    private func summaryBesideDial(wrapMaintenance: Bool) -> some View {
+        HStack(spacing: 14) {
+            dial
+            VStack(alignment: .leading, spacing: 8) {
+                if maintenance > 0 { estimates(wrapMaintenance: wrapMaintenance) }
+                if maintenance > 0 && hasActivity { Divider() }
+                activityValues
             }
+            .fixedSize(horizontal: true, vertical: false)
         }
+    }
+
+    @ViewBuilder private func estimates(wrapMaintenance: Bool = false) -> some View {
+        let value = energyUnit.number(kcal: maintenance)
+        energyValue(String(localized: "Maintenance"), value, symbol: "≈", wrap: wrapMaintenance)
+            .accessibilityValue(Text(verbatim: "≈\(value)"))
+            .accessibilityIdentifier("home.maintenance")
+        if eaten > 0 { balanceValue }
     }
 
     @ViewBuilder private var activityValues: some View {
@@ -749,35 +731,36 @@ struct CalorieGauge: View {
         }
     }
 
-    private var maintenanceValue: some View {
-        energyValue(String(localized: "Maintenance"), "≈\(energyUnit.number(kcal: maintenance))")
-            .accessibilityIdentifier("home.maintenance")
-    }
-
     private var balanceValue: some View {
         let balance = DailySummaryPolicy.balance(eatenCalories: eaten, burnedCalories: maintenance)
-        let label = switch balance.direction {
-        case .deficit: String(localized: "Deficit")
-        case .surplus: String(localized: "Surplus")
-        case .balanced: String(localized: "Balanced")
+        let (label, symbol) = switch balance.direction {
+        case .deficit: (String(localized: "Deficit"), "↘")
+        case .surplus: (String(localized: "Surplus"), "↗")
+        case .balanced: (String(localized: "Balanced"), "=")
         }
-        return energyValue(label, energyUnit.number(kcal: balance.differenceCalories))
+        return energyValue(label, energyUnit.number(kcal: balance.differenceCalories), symbol: symbol)
             .accessibilityIdentifier("home.balance")
     }
 
-    private func energyValue(_ label: String, _ value: String) -> some View {
-        VStack(alignment: .trailing, spacing: 2) {
-            Text(label).font(.system(.caption, design: .rounded, weight: .medium)).foregroundStyle(.secondary)
-            Text(value).font(.system(.title3, design: .rounded, weight: .semibold))
-                .monospacedDigit()
+    private func energyValue(_ label: String, _ value: String, symbol: String, wrap: Bool = false) -> some View {
+        HStack(alignment: wrap ? .firstTextBaseline : .center, spacing: 4) {
+            Text(verbatim: symbol)
+                .font(.system(.footnote, design: .rounded, weight: .bold))
+                .frame(width: 15)
                 .foregroundStyle(AppColors.calorie)
+                .accessibilityHidden(true)
+            Text(verbatim: value + (wrap ? "\n" : " ") + label)
+                .monospacedDigit()
+                .foregroundStyle(.secondary)
         }
         .accessibilityElement(children: .combine)
+        .accessibilityLabel(Text(label))
+        .accessibilityValue(Text(verbatim: value))
     }
 
     private func activity(_ text: String, icon: String) -> some View {
-        HStack(spacing: 5) {
-            Image(systemName: icon).foregroundStyle(AppColors.calorie).accessibilityHidden(true)
+        HStack(spacing: 4) {
+            Image(systemName: icon).frame(width: 15).foregroundStyle(AppColors.calorie).accessibilityHidden(true)
             Text(text).foregroundStyle(.secondary)
         }
         .accessibilityElement(children: .combine)
@@ -788,7 +771,6 @@ struct CalorieGauge: View {
             HStack(spacing: 24, content: content)
             VStack(spacing: 8, content: content)
         }
-        .font(.system(.footnote, design: .rounded, weight: .medium))
         .multilineTextAlignment(.center)
         .fixedSize(horizontal: false, vertical: true)
     }

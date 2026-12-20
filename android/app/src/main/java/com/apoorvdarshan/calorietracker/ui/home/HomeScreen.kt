@@ -48,6 +48,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.only
@@ -75,7 +79,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.TextAutoSize
@@ -147,13 +150,11 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
@@ -246,6 +247,9 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+
+// The card already has 16 dp outside and 14 dp inside. Leave 8 dp before the floating buttons.
+private val diaryActionClearance = 58.dp
 
 private sealed interface AddMenuDestination {
     data class FoodGroup(val index: Int) : AddMenuDestination
@@ -657,44 +661,40 @@ DisposableEffect(lifecycleOwner, vm) {
             }
         },
     ) { padding ->
-        Column(Modifier.fillMaxSize().padding(padding)) {
+        Box(Modifier.fillMaxSize().padding(padding)) {
         val showAssistant = !selectionMode && !voiceUi.visible && !hideVoiceShortcut
-        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
-        val diaryState = rememberLazyListState()
-        var viewMoreHeight by remember { mutableIntStateOf(0) }
-        val density = LocalDensity.current
-        val assistantClearance = 72.dp
-        val topPadding = 8.dp
-        // A meal heading or the centered View More link can sit beside the assistant.
-        // Keep the nutrient bars and full-width diary entries above it as the list scrolls.
-        val bottom = with(density) { (maxHeight - topPadding).roundToPx() }
-        val limit = bottom - with(density) { assistantClearance.roundToPx() }
-        val clearance by remember(diaryState, limit, bottom, density) {
-            derivedStateOf {
-                val item = diaryState.layoutInfo.visibleItemsInfo.firstOrNull {
-                    it.offset <= limit && it.offset + it.size > limit
-                } ?: return@derivedStateOf assistantClearance
-                val end = item.offset + item.size
-                when {
-                    item.key == "nutrition" && end - viewMoreHeight <= limit -> 0.dp
-                    (item.key as? String)?.startsWith("header-") == true ->
-                        with(density) { (bottom - end).coerceAtLeast(0).toDp() }
-                    else -> assistantClearance
-                }
-            }
-        }
-        val inset = if (showAssistant) clearance else 0.dp
+        val actionBottom = BottomNavDockedControlPadding + 12.dp
+        val actionSize = 60.dp
+        val actionGap = 12.dp
+        // Only pad the end of the list. Its viewport stays full height behind the controls.
+        val endPadding = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() +
+            actionBottom + actionSize + actionGap + if (showAssistant) actionSize + actionGap else 0.dp
         LazyColumn(
-            state = diaryState,
-            modifier = Modifier.fillMaxSize().padding(bottom = inset).testTag("home.diary"),
+            modifier = Modifier.fillMaxSize().testTag("home.diary"),
             contentPadding = androidx.compose.foundation.layout.PaddingValues(
-                top = topPadding, bottom = if (showAssistant) 80.dp - inset else 8.dp
+                top = 8.dp, bottom = if (selectionMode) 8.dp else endPadding
             )
         ) {
             // Week strip — verbatim port of WeekEnergyStrip in HomeComponents.swift,
             // with horizontal pagination across 53 weeks of history.
             item {
-                DiaryDateHeader(selectedDate, onPick = pickDay)
+                DiaryDateHeader(selectedDate, onPick = pickDay) {
+                    if (!selectionMode && ui.activeFast == null) {
+                        shortcuts.methods.filterNotNull().forEach { method ->
+                            IconButton(
+                                modifier = Modifier.testTag("home.foodShortcut.${method.storageKey}"),
+                                onClick = { performFoodLogMethod(method) }
+                            ) {
+                                Box(
+                                    Modifier.size(36.dp).background(AppColors.Calorie.copy(alpha = 0.12f), CircleShape),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Icon(method.icon, stringResource(method.titleRes), Modifier.size(19.dp), tint = AppColors.Calorie)
+                                }
+                            }
+                        }
+                    }
+                }
                 Box(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
                     WeekEnergyStrip(
                         selectedDate = selectedDate,
@@ -707,7 +707,7 @@ DisposableEffect(lifecycleOwner, vm) {
             // Calorie hero + macros + View More — grouped so the day-swipe gesture covers only
             // this top region, not the food log below "View More". Swipe left/right to change day;
             // the horizontal-only detector lets the LazyColumn keep scrolling vertically.
-            item(key = "nutrition") {
+            item {
                 Column(
                     modifier = Modifier.fillMaxWidth().pointerInput(selectedDate, today) {
                         val threshold = 60.dp.toPx()
@@ -769,7 +769,6 @@ DisposableEffect(lifecycleOwner, vm) {
                     Box(
                         Modifier
                             .fillMaxWidth()
-                            .onSizeChanged { viewMoreHeight = it.height }
                             .padding(vertical = 6.dp),
                         contentAlignment = Alignment.Center
                     ) {
@@ -813,7 +812,7 @@ DisposableEffect(lifecycleOwner, vm) {
                         val foodEntries = group.foodEntries
                         MealSectionHeader(
                             meal = group.meal,
-                            reserveAssistantSpace = showAssistant,
+                            reserveActionSpace = !selectionMode,
                             totalCalories = group.totalCalories.takeIf { foodEntries.isNotEmpty() },
                             totalProtein = group.totalProtein,
                             totalCarbs = group.totalCarbs,
@@ -897,42 +896,25 @@ DisposableEffect(lifecycleOwner, vm) {
             }
         }
 
-        if (showAssistant) {
-            val mascots by container.prefs.voiceMascotPreferences.collectAsState(initial = com.apoorvdarshan.calorietracker.services.voice.VoiceMascotPreferences())
-            VoiceAssistantButton(
-                onClick = container.voiceAssistant::requestStart,
-                profile = mascots.profile,
-                modifier = Modifier.align(Alignment.BottomEnd).padding(end = 20.dp, bottom = 6.dp)
-            )
-        }
-        }
-        // Keep the logging shortcuts outside the scroll viewport.
         if (!selectionMode) {
-        Row(
+        Column(
             modifier = Modifier
-                .fillMaxWidth()
+                .align(Alignment.BottomEnd)
                 .navigationBarsPadding()
-                .padding(bottom = BottomNavDockedControlPadding)
-                .padding(horizontal = 20.dp, vertical = 6.dp),
-            verticalAlignment = Alignment.CenterVertically
+                .padding(end = 20.dp, bottom = actionBottom),
+            verticalArrangement = Arrangement.spacedBy(actionGap),
+            horizontalAlignment = Alignment.End
         ) {
-            Spacer(Modifier.weight(1f))
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                if (ui.activeFast == null) {
-                    shortcuts.methods.filterNotNull().forEach { method ->
-                        Box(
-                            Modifier.size(48.dp).clip(CircleShape).background(AppColors.Calorie)
-                                .clickable { performFoodLogMethod(method) },
-                            contentAlignment = Alignment.Center
-                        ) { Icon(method.icon, stringResource(method.titleRes), tint = Color.White) }
-                    }
-                }
+            if (showAssistant) {
+                val mascots by container.prefs.voiceMascotPreferences.collectAsState(initial = com.apoorvdarshan.calorietracker.services.voice.VoiceMascotPreferences())
+                VoiceAssistantButton(onClick = container.voiceAssistant::requestStart, profile = mascots.profile)
+            }
             Box {
             Box(
                 modifier = Modifier
                     .testTag("home.add")
-                    .size(60.dp)
-                    .clip(CircleShape)
+                    .size(actionSize)
+                    .shadow(5.dp, CircleShape)
                     .background(AppColors.Calorie)
                     .clickable {
                         pendingCaptureMethod = null
@@ -1052,7 +1034,6 @@ DisposableEffect(lifecycleOwner, vm) {
                     }
                 }
             }
-        }
         }
         }
         }
@@ -1513,6 +1494,7 @@ private fun ActiveFastingRow(
             )
             .clickable(onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 12.dp)
+            .padding(end = diaryActionClearance)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             FastingEmojiTile()
@@ -1574,7 +1556,8 @@ private fun CompletedFastingRow(
                 rowShape
             )
             .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 12.dp),
+            .padding(horizontal = 14.dp, vertical = 12.dp)
+            .padding(end = diaryActionClearance),
         verticalAlignment = Alignment.CenterVertically
     ) {
         FastingEmojiTile()
@@ -1856,13 +1839,17 @@ private fun CalorieHero(
     steps: Int?
 ) {
     BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 16.dp), contentAlignment = Alignment.Center) {
-        val sideBySide = maxWidth >= 218.dp + 80.dp * LocalDensity.current.fontScale
+        val sideBySide = maxWidth >= 222.dp + 80.dp * LocalDensity.current.fontScale
         if (sideBySide) {
-            Row(horizontalArrangement = Arrangement.spacedBy(22.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(horizontalArrangement = Arrangement.spacedBy(26.dp), verticalAlignment = Alignment.CenterVertically) {
                 CalorieDial(current, goal)
                 if (maintenance != null && maintenance > 0) {
-                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        HomeEstimates(current, maintenance)
+                    Column(
+                        Modifier.width(IntrinsicSize.Max),
+                        horizontalAlignment = Alignment.End,
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        HomeEstimates(current, maintenance, stacked = true)
                     }
                 }
             }
@@ -2002,10 +1989,11 @@ private fun CalorieDial(current: Int, goal: Int) {
 }
 
 @Composable
-private fun HomeEstimates(eaten: Int, maintenance: Int) {
+private fun HomeEstimates(eaten: Int, maintenance: Int, stacked: Boolean = false) {
     val energyUnit = LocalEnergyUnit.current
     EnergyValue(stringResource(R.string.home_maintenance), "≈${energyUnit.number(maintenance)}")
     if (eaten > 0) {
+        if (stacked) androidx.compose.material3.HorizontalDivider(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.14f))
         val balance = DailySummaryPolicy.balance(eatenCalories = eaten, burnedCalories = maintenance)
         val label = when (balance.direction) {
             CalorieBalanceDirection.DEFICIT -> R.string.home_deficit
@@ -2050,7 +2038,7 @@ private fun SummaryRow(modifier: Modifier = Modifier, content: @Composable () ->
 
 @Composable
 private fun EnergyValue(label: String, value: String) {
-    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+    Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(label, fontSize = 12.sp, lineHeight = 15.sp, fontWeight = FontWeight.Medium,
             color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(value, fontSize = 20.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold,
@@ -2114,7 +2102,7 @@ private fun SectionHeader(title: String) {
 @Composable
 private fun MealSectionHeader(
     meal: MealType,
-    reserveAssistantSpace: Boolean = false,
+    reserveActionSpace: Boolean = false,
     totalCalories: Int? = null,
     totalProtein: Double = 0.0,
     totalCarbs: Double = 0.0,
@@ -2130,7 +2118,7 @@ private fun MealSectionHeader(
     Column(
         Modifier
             .fillMaxWidth()
-            .padding(start = 22.dp, end = if (reserveAssistantSpace) 90.dp else 22.dp, top = 10.dp, bottom = 10.dp)
+            .padding(start = 22.dp, end = if (reserveActionSpace) 90.dp else 22.dp, top = 10.dp, bottom = 10.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(
@@ -2508,6 +2496,7 @@ private fun SwipeableFoodRow(
                     entry = entry,
                     isFavorite = isFavorite,
                     rowShape = rowShape,
+                    compactMetadata = !selectionMode,
                     selectionMode = selectionMode,
                     selected = selected
                 )
@@ -2711,6 +2700,7 @@ private fun WaterLogRow(
         }
         Text(
             unit.format(entry.milliliters),
+            modifier = Modifier.padding(end = diaryActionClearance),
             fontSize = 17.sp,
             fontWeight = FontWeight.SemiBold,
             color = AppColors.Calorie
@@ -2725,6 +2715,7 @@ internal fun FoodRow(
     entry: FoodEntry,
     isFavorite: Boolean = false,
     rowShape: RoundedCornerShape = RoundedCornerShape(22.dp),
+    compactMetadata: Boolean = false,
     selectionMode: Boolean = false,
     selected: Boolean = false
 ) {
@@ -2739,8 +2730,7 @@ internal fun FoodRow(
     val bitmap = thumbnail?.second
     var previewPhotos by remember { mutableStateOf<Pair<List<android.graphics.Bitmap>, Int>?>(null) }
     var isLoadingPreview by remember { mutableStateOf(false) }
-    // iOS layout: large 76dp square thumb · column with (Name + heart on left,
-    // time on right) · pink kcal · serving · macro tag pills row.
+    val time = timeFmt.format(entry.timestamp).lowercase()
     Row(
         Modifier
             .testTag("diary.food.${entry.id}")
@@ -2762,7 +2752,8 @@ internal fun FoodRow(
                 ),
                 rowShape
             )
-            .padding(horizontal = 14.dp, vertical = 12.dp),
+            .padding(horizontal = 14.dp, vertical = 12.dp)
+            .padding(end = if (compactMetadata) diaryActionClearance else 0.dp),
         verticalAlignment = Alignment.Top,
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
@@ -2778,7 +2769,7 @@ internal fun FoodRow(
         }
         Box(
             Modifier
-                .size(76.dp).testTag("diary.food.${entry.id}.thumbnail")
+                .size(if (compactMetadata) 56.dp else 76.dp).testTag("diary.food.${entry.id}.thumbnail")
                 .clip(RoundedCornerShape(14.dp))
                 .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
                 .then(
@@ -2841,7 +2832,7 @@ internal fun FoodRow(
             Modifier.weight(1f).padding(top = 2.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            // Name (+ heart) on the left, time on the top-right.
+            // Home keeps the time beside the serving so long names can use the available width.
             Row(
                 verticalAlignment = Alignment.Top,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -2866,18 +2857,15 @@ internal fun FoodRow(
                         )
                     }
                 }
-                Text(
-                    timeFmt.format(entry.timestamp).lowercase(),
+                if (!compactMetadata) Text(
+                    time,
                     fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f)
                 )
             }
 
             // Pink kcal · gray serving size.
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(
                     energyText(entry.calories),
                     fontSize = 14.sp,
@@ -2900,6 +2888,11 @@ internal fun FoodRow(
                         color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
                     )
                 }
+                if (compactMetadata) Text(
+                    time,
+                    fontSize = 12.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
 
             // Macro pills (P / C / F) — tinted dark capsules with gray text.

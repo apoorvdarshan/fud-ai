@@ -58,6 +58,7 @@ struct HomeView: View {
     @Environment(NotificationManager.self) private var notificationManager
     @Environment(HealthKitManager.self) private var healthKitManager
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @AppStorage("healthKitEnabled") private var healthKitEnabled = false
     @State private var dailySteps: Int?
     @State private var dailyStepsFetchGeneration = 0
@@ -492,32 +493,63 @@ struct HomeView: View {
         }
     }
 
+    private var showsAssistantShortcut: Bool {
+        !voiceAssistant.isActive && !hideVoiceShortcut
+    }
+
     private var homeActionBar: some View {
         VStack(alignment: .trailing, spacing: 12) {
-            if !voiceAssistant.isActive && !hideVoiceShortcut {
+            if showsAssistantShortcut {
                 VoiceAssistantHomeButton(controller: voiceAssistant)
             }
-            HStack(spacing: 10) {
-                if fastingStore.activeSession == nil {
-                    ForEach(HomeFoodShortcuts(stored: shortcutRaw).methods.compactMap { $0 }) { method in
-                        Button {
-                            presentFoodDestination { performFoodLogMethod(method) }
-                        } label: {
-                            Image(systemName: method.systemImageName)
-                                .frame(width: 48, height: 48)
-                                .foregroundStyle(.white)
-                                .background(AppColors.calorie, in: Circle())
-                        }
-                        .accessibilityLabel(method.title)
+            homeAddMenu
+        }
+        .shadow(color: .black.opacity(0.16), radius: 5, y: 2)
+        .padding(.trailing, 20)
+        .padding(.bottom, 12)
+    }
+
+    private var diaryDateHeader: some View {
+        @Bindable var navigator = assistantNavigator
+        return HStack(spacing: 4) {
+            Button {
+                showDiaryCalendar = true
+            } label: {
+                Label(navigationTitle, systemImage: "calendar")
+                    .font(.subheadline.weight(.semibold))
+                    .frame(minHeight: 44)
+            }
+            .accessibilityIdentifier("home.calendar")
+            .popover(isPresented: $showDiaryCalendar) {
+                DatePicker("Date", selection: $navigator.homeDiaryDate, in: ...Date.now, displayedComponents: .date)
+                    .datePickerStyle(.graphical)
+                    .frame(width: 320)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.vertical, 8)
+                    .onChange(of: selectedDate) { showDiaryCalendar = false }
+                    .presentationCompactAdaptation(.popover)
+                    .accessibilityIdentifier("home.calendarPopup")
+            }
+            Spacer(minLength: 4)
+            if !isFoodSelectionMode && fastingStore.activeSession == nil {
+                ForEach(HomeFoodShortcuts(stored: shortcutRaw).methods.compactMap { $0 }) { method in
+                    Button {
+                        presentFoodDestination { performFoodLogMethod(method) }
+                    } label: {
+                        Image(systemName: method.systemImageName)
+                            .font(.system(size: 16, weight: .semibold))
+                            .frame(width: 36, height: 36)
+                            .background(AppColors.calorie.opacity(0.12), in: Circle())
+                            .frame(width: 44, height: 44)
+                            .contentShape(Rectangle())
                     }
+                    .accessibilityLabel(method.title)
+                    .accessibilityIdentifier("home.foodShortcut.\(method.rawValue)")
                 }
-                homeAddMenu
             }
         }
-        .frame(maxWidth: .infinity, alignment: .trailing)
-        .padding(.horizontal, 20)
-        .padding(.vertical, 6)
-        .background(AppColors.appBackground)
+        .buttonStyle(.borderless)
+        .tint(AppColors.calorie)
     }
 
     private var homeAddMenu: some View {
@@ -702,25 +734,10 @@ struct HomeView: View {
             List {
                 // Week energy strip
                 Section {
-                    Button {
-                        showDiaryCalendar = true
-                    } label: {
-                        Label(navigationTitle, systemImage: "calendar")
-                            .font(.subheadline.weight(.semibold))
-                    }
-                    .accessibilityIdentifier("home.calendar")
-                    .listRowBackground(Color.clear)
-                    .listRowSeparator(.hidden)
-                    .popover(isPresented: $showDiaryCalendar) {
-                        DatePicker("Date", selection: $navigator.homeDiaryDate, in: ...Date.now, displayedComponents: .date)
-                            .datePickerStyle(.graphical)
-                            .frame(width: 320)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .padding(.vertical, 8)
-                            .onChange(of: selectedDate) { showDiaryCalendar = false }
-                            .presentationCompactAdaptation(.popover)
-                            .accessibilityIdentifier("home.calendarPopup")
-                    }
+                    diaryDateHeader
+                        .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 4, trailing: 12))
+                        .listRowBackground(Color.clear)
+                        .listRowSeparator(.hidden)
                     WeekEnergyStrip(
                         selectedDate: $navigator.homeDiaryDate,
                         caloriesForDate: { foodStore.calories(for: $0) },
@@ -838,7 +855,7 @@ struct HomeView: View {
                                                     .font(.title2)
                                                     .foregroundStyle(selectedFoodIDs.contains(entry.id) ? AppColors.calorie : .secondary)
                                             }
-                                            FoodRow(entry: entry) { preview in
+                                            FoodRow(entry: entry, compactMetadata: !isFoodSelectionMode) { preview in
                                                 guard !diaryPreviewInFlight, quickActionRequest == nil,
                                                       foodLogMethodRequest == nil, !showCamera else { return }
                                                 diaryPreviewInFlight = true
@@ -923,6 +940,7 @@ struct HomeView: View {
                                         }
                                     }
                                 }
+                                .padding(.trailing, isFoodSelectionMode ? 0 : 54)
                                 .listRowBackground(AppColors.appCard)
                             }
                         } header: {
@@ -941,10 +959,13 @@ struct HomeView: View {
                                             HStack(spacing: 6) {
                                                 Image(systemName: "arrow.up.arrow.down")
                                                     .font(.system(.caption2, design: .rounded, weight: .semibold))
-                                                Text("Sort")
-                                                    .font(.system(.subheadline, design: .rounded, weight: .semibold))
+                                                if dynamicTypeSize <= .xLarge {
+                                                    Text("Sort")
+                                                        .font(.system(.subheadline, design: .rounded, weight: .semibold))
+                                                }
                                             }
                                         }
+                                        .accessibilityLabel("Sort")
                                         .tint(AppColors.calorie)
                                         .textCase(nil)
                                         .padding(.leading, 8)
@@ -980,6 +1001,7 @@ struct HomeView: View {
                                     .textCase(nil)
                                 }
                             }
+                            .padding(.trailing, isFoodSelectionMode ? 0 : 54)
                         }
                     }
                 }
@@ -993,7 +1015,8 @@ struct HomeView: View {
                 await refreshDailySteps()
             }
             .contentMargins(.top, 4, for: .scrollContent)
-            .contentMargins(.bottom, 8, for: .scrollContent)
+            // Extra travel at the end, without clipping the list behind the floating buttons.
+            .contentMargins(.bottom, isFoodSelectionMode ? 8 : (showsAssistantShortcut ? 156 : 84), for: .scrollContent)
             .sensoryFeedback(.selection, trigger: selectedFoodIDs) { _, selection in
                 !selection.isEmpty
             }
@@ -1015,12 +1038,13 @@ struct HomeView: View {
                     .padding(.horizontal, 16)
                     .padding(.vertical, 8)
                     .background(AppColors.appBackground)
-                } else {
-                    homeActionBar
                 }
             }
             .navigationTitle("")
             .navigationBarTitleDisplayMode(.inline)
+            .overlay(alignment: .bottomTrailing) {
+                if !isFoodSelectionMode { homeActionBar }
+            }
             .fullScreenImagePreview($diaryPreview, onDismiss: {
                 diaryPreviewInFlight = false
             })

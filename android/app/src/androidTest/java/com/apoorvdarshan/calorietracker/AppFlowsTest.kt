@@ -282,7 +282,12 @@ class AppFlowsTest {
     @Test
     fun homeKeepsLoggingMethodsInClassicAddMenu() {
         launchFresh()
-        compose.onNodeWithTag("home.foodShortcut.0").assertDoesNotExist()
+        val calendar = compose.onNodeWithTag("home.calendar").fetchSemanticsNode().boundsInRoot
+        for (method in listOf("camera", "voice")) {
+            val shortcut = compose.onNodeWithTag("home.foodShortcut.$method")
+                .assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+            assertEquals(calendar.center.y, shortcut.center.y, 2f)
+        }
         compose.onNodeWithTag("home.favorites").assertDoesNotExist()
         openManualEntry()
     }
@@ -489,8 +494,8 @@ class AppFlowsTest {
         val voiceBounds = compose.onNodeWithTag("voiceAssistantButton").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
         assertEquals(addBounds.center.x, voiceBounds.center.x, 1f)
         assertTrue("The live assistant sits above add", voiceBounds.bottom < addBounds.top)
-        assertTrue("The meal list ends above the action row",
-            compose.onNodeWithTag("home.diary").fetchSemanticsNode().boundsInRoot.bottom <= addBounds.top)
+        assertTrue("The diary scrolls behind the floating buttons",
+            compose.onNodeWithTag("home.diary").fetchSemanticsNode().boundsInRoot.bottom > addBounds.bottom)
         assertTrue("The action row stays above the tabs", addBounds.bottom <=
             compose.onNodeWithTag("nav.home").fetchSemanticsNode().boundsInRoot.top)
         for (tab in listOf("progress", "coach", "settings", "workouts", "home")) {

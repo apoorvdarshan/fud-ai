@@ -37,7 +37,7 @@ import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 
 @Composable
-internal fun DiaryDateHeader(date: LocalDate, onPick: (LocalDate) -> Unit) {
+internal fun DiaryDateHeader(date: LocalDate, onPick: (LocalDate) -> Unit, shortcuts: @Composable () -> Unit = {}) {
     val locale = LocalConfiguration.current.locales[0]
     val today = LocalDate.now()
     var showCalendar by rememberSaveable { mutableStateOf(false) }
@@ -55,6 +55,7 @@ internal fun DiaryDateHeader(date: LocalDate, onPick: (LocalDate) -> Unit) {
             style = androidx.compose.material3.MaterialTheme.typography.titleMedium,
             modifier = Modifier.weight(1f).testTag("home.dateHeading").semantics { heading() }
         )
+        shortcuts()
         IconButton(
             onClick = { showCalendar = true },
             modifier = Modifier.testTag("home.calendar").size(48.dp)

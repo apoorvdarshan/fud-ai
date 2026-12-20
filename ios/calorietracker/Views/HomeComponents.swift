@@ -613,14 +613,23 @@ struct CalorieGauge: View {
         VStack(spacing: 16) {
             if maintenance > 0 {
                 ViewThatFits(in: .horizontal) {
-                    HStack(spacing: 22) {
+                    HStack(spacing: 26) {
                         dial
-                        VStack(alignment: .leading, spacing: 12) { estimates }
-                            .fixedSize(horizontal: true, vertical: false)
+                        VStack(alignment: .trailing, spacing: 8) {
+                            maintenanceValue
+                            if eaten > 0 {
+                                Divider()
+                                balanceValue
+                            }
+                        }
+                        .fixedSize(horizontal: true, vertical: false)
                     }
                     VStack(spacing: 14) {
                         dial
-                        summaryRow { estimates }
+                        summaryRow {
+                            maintenanceValue
+                            if eaten > 0 { balanceValue }
+                        }
                     }
                 }
             } else {
@@ -715,25 +724,28 @@ struct CalorieGauge: View {
         .frame(width: diameter)
     }
 
-    @ViewBuilder private var estimates: some View {
+    private var maintenanceValue: some View {
         energyValue(String(localized: "Maintenance"), "≈\(energyUnit.number(kcal: maintenance))")
             .accessibilityIdentifier("home.maintenance")
-        if eaten > 0 {
-            let balance = DailySummaryPolicy.balance(eatenCalories: eaten, burnedCalories: maintenance)
-            let label = switch balance.direction {
-            case .deficit: String(localized: "Deficit")
-            case .surplus: String(localized: "Surplus")
-            case .balanced: String(localized: "Balanced")
-            }
-            energyValue(label, energyUnit.number(kcal: balance.differenceCalories))
-                .accessibilityIdentifier("home.balance")
+    }
+
+    private var balanceValue: some View {
+        let balance = DailySummaryPolicy.balance(eatenCalories: eaten, burnedCalories: maintenance)
+        let label = switch balance.direction {
+        case .deficit: String(localized: "Deficit")
+        case .surplus: String(localized: "Surplus")
+        case .balanced: String(localized: "Balanced")
         }
+        return energyValue(label, energyUnit.number(kcal: balance.differenceCalories))
+            .accessibilityIdentifier("home.balance")
     }
 
     private func energyValue(_ label: String, _ value: String) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .trailing, spacing: 2) {
             Text(label).font(.system(.caption, design: .rounded, weight: .medium)).foregroundStyle(.secondary)
-            Text(value).font(.system(.title3, design: .rounded, weight: .semibold)).foregroundStyle(AppColors.calorie)
+            Text(value).font(.system(.title3, design: .rounded, weight: .semibold))
+                .monospacedDigit()
+                .foregroundStyle(AppColors.calorie)
         }
         .accessibilityElement(children: .combine)
     }

@@ -3,6 +3,7 @@ import SwiftUI
 // MARK: - Food Row
 struct FoodRow: View {
     let entry: FoodEntry
+    var compactMetadata = false
     var onPreview: ((FullScreenImagePreview) -> Void)? = nil
     @Environment(FoodStore.self) private var foodStore
     @AppStorage(EnergyUnit.storageKey) private var energyUnit = EnergyUnit.defaultUnit
@@ -80,23 +81,16 @@ struct FoodRow: View {
                         }
                     }
                     Spacer()
-                    Text(entry.timeString)
-                        .font(.system(.caption, design: .rounded))
-                        .foregroundStyle(.tertiary)
+                    if !compactMetadata { timeLabel }
                 }
 
-                HStack(spacing: 6) {
-                    Text(energyUnit.format(kcal: entry.calories))
-                        .font(.system(.subheadline, design: .rounded, weight: .semibold))
-                        .foregroundStyle(AppColors.calorie)
-
-                    if let serving = servingText {
-                        Text("·")
-                            .foregroundStyle(.tertiary)
-                        Text(serving)
-                            .font(.system(.caption, design: .rounded))
-                            .foregroundStyle(.secondary)
+                if compactMetadata {
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 8) { servingLabel; timeLabel }
+                        VStack(alignment: .leading, spacing: 2) { servingLabel; timeLabel }
                     }
+                } else {
+                    servingLabel
                 }
 
                 HStack(spacing: 8) {
@@ -108,6 +102,26 @@ struct FoodRow: View {
         }
         .padding(.vertical, 4)
         .fullScreenImagePreview($imagePreview)
+    }
+
+    private var timeLabel: some View {
+        Text(entry.timeString)
+            .font(.system(.caption, design: .rounded))
+            .foregroundStyle(.secondary)
+    }
+
+    private var servingLabel: some View {
+        HStack(spacing: 6) {
+            Text(energyUnit.format(kcal: entry.calories))
+                .font(.system(.subheadline, design: .rounded, weight: .semibold))
+                .foregroundStyle(AppColors.calorie)
+            if let serving = servingText {
+                Text("·").foregroundStyle(.tertiary)
+                Text(serving)
+                    .font(.system(.caption, design: .rounded))
+                    .foregroundStyle(.secondary)
+            }
+        }
     }
 }
 

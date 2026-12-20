@@ -419,8 +419,11 @@ struct ZoomableMealPhotoScrollView: UIViewRepresentable {
 }
 
 extension View {
-    func fullScreenImagePreview(_ preview: Binding<FullScreenImagePreview?>) -> some View {
-        fullScreenCover(item: preview) { session in
+    func fullScreenImagePreview(
+        _ preview: Binding<FullScreenImagePreview?>,
+        onDismiss: (() -> Void)? = nil
+    ) -> some View {
+        fullScreenCover(item: preview, onDismiss: onDismiss) { session in
             FullScreenImageViewer(images: session.images, initialIndex: session.initialIndex)
         }
     }

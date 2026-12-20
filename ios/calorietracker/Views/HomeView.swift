@@ -64,6 +64,10 @@ struct HomeView: View {
     @State private var dailyStepsFetchGeneration = 0
     @State private var diaryPreview: FullScreenImagePreview?
     @State private var diaryPreviewInFlight = false
+    private nonisolated enum DiaryOpening: Sendable { case header, firstRow, full }
+    @State private var diaryOpening = DiaryOpening.firstRow
+    @State private var shortcutTop: CGFloat = 0
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOverEnabled
     @State private var showCamera = false
     /// Falls back to the standard camera for this session if ARKit can't run (#601).
     @State private var foodCameraARFailed = false
@@ -518,6 +522,9 @@ struct HomeView: View {
                     }
                 }
                 homeAddMenu
+                    .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).minY } action: {
+                        shortcutTop = $0
+                    }
             }
         }
         .shadow(color: .black.opacity(0.16), radius: 5, y: 2)
@@ -730,11 +737,14 @@ struct HomeView: View {
         // so SwiftUI invalidates this view on every profile mutation.
         let _ = profileStore.profile
         @Bindable var navigator = assistantNavigator
+        let actionEdge = shortcutTop
+        let opening: DiaryOpening = isFoodSelectionMode || voiceOverEnabled ? .full : diaryOpening
         return NavigationStack {
             List {
                 // Week energy strip
                 Section {
                     diaryDateHeader
+                        .onDisappear { diaryOpening = .full }
                         .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 4, trailing: 12))
                         .listRowBackground(Color.clear)
                         .listRowSeparator(.hidden)
@@ -760,7 +770,7 @@ struct HomeView: View {
                             launchFillEpoch: launchFillEpoch
                         )
                             .frame(maxWidth: .infinity)
-                            .padding(.top, -8)
+                            .padding(.top, -12)
                             .contentShape(Rectangle())
                             .task(id: maintenanceRefreshKey) {
                                 learnedMaintenance = EmpiricalMaintenance.estimate(
@@ -818,7 +828,7 @@ struct HomeView: View {
                     .frame(maxWidth: .infinity)
                     .contentShape(Rectangle())
                     .simultaneousGesture(daySwipeGesture)
-                    .listRowInsets(EdgeInsets(top: 8, leading: 8, bottom: 8, trailing: 8))
+                    .listRowInsets(EdgeInsets(top: 8, leading: 8, bottom: 4, trailing: 8))
                     .listRowBackground(Color.clear)
                     .listRowSeparator(.hidden)
                 }
@@ -844,8 +854,11 @@ struct HomeView: View {
                     }
                 } else {
                     ForEach(mealGroups) { group in
+                        let firstGroup = group.id == mealGroups.first?.id
                         Section {
                             ForEach(group.items) { item in
+                                let first = firstGroup && item.id == group.items.first?.id
+                                let hidden = opening == .header || (opening == .firstRow && !first)
                                 Group {
                                     switch item {
                                     case .food(let entry):
@@ -879,7 +892,7 @@ struct HomeView: View {
                                             selectedFoodIDs.insert(entry.id)
                                         }
                                         .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-                                            if !isFoodSelectionMode {
+                                            if !isFoodSelectionMode && !hidden {
                                                 Button {
                                                     pendingDiaryDeletion = .food(entry)
                                                 } label: {
@@ -897,12 +910,14 @@ struct HomeView: View {
                                     case .water(let entry):
                                         WaterLogRow(entry: entry, unit: waterUnit)
                                             .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-                                                Button {
-                                                    pendingDiaryDeletion = .water(entry)
-                                                } label: {
-                                                    Label("Delete", systemImage: "trash.fill")
+                                                if !hidden {
+                                                    Button {
+                                                        pendingDiaryDeletion = .water(entry)
+                                                    } label: {
+                                                        Label("Delete", systemImage: "trash.fill")
+                                                    }
+                                                    .tint(.red)
                                                 }
-                                                .tint(.red)
                                             }
                                     case .fasting(let session):
                                         Button {
@@ -916,7 +931,9 @@ struct HomeView: View {
                                         }
                                         .buttonStyle(.plain)
                                         .swipeActions(edge: .trailing, allowsFullSwipe: !session.isActive) {
-                                            if session.isActive {
+                                            if hidden {
+                                                EmptyView()
+                                            } else if session.isActive {
                                                 Button {
                                                     endFast()
                                                 } label: {
@@ -941,7 +958,27 @@ struct HomeView: View {
                                     }
                                 }
                                 .padding(.trailing, isFoodSelectionMode ? 0 : 54)
-                                .listRowBackground(AppColors.appCard)
+                                // Retain the full list geometry. As the first row moves up, the
+                                // following rows have room to appear above the fixed shortcuts.
+                                .onGeometryChange(for: DiaryOpening?.self) { proxy in
+                                    guard first, actionEdge > 0 else { return nil }
+                                    let row = proxy.frame(in: .global)
+                                    // Keep exceptionally tall rows reachable even when they cannot fit at once.
+                                    if row.maxY > actionEdge - 4 && row.minY > actionEdge - 144 { return .header }
+                                    return row.maxY > actionEdge - 96 ? .firstRow : .full
+                                } action: { next in
+                                    if let next {
+                                        withAnimation(.easeOut(duration: 0.14)) { diaryOpening = next }
+                                    }
+                                }
+                                .opacity(hidden ? 0 : 1)
+                                .allowsHitTesting(!hidden)
+                                .accessibilityHidden(hidden)
+                                .listRowSeparator(opening == .full ? .automatic : .hidden)
+                                .listRowBackground(
+                                    RoundedRectangle(cornerRadius: opening == .firstRow && first && group.items.count > 1 ? 22 : 0)
+                                        .fill(AppColors.appCard.opacity(hidden ? 0 : 1))
+                                )
                             }
                         } header: {
                             VStack(alignment: .leading, spacing: 4) {
@@ -1002,6 +1039,9 @@ struct HomeView: View {
                                 }
                             }
                             .padding(.trailing, isFoodSelectionMode ? 0 : 54)
+                            .opacity(opening != .full && !firstGroup ? 0 : 1)
+                            .allowsHitTesting(opening == .full || firstGroup)
+                            .accessibilityHidden(opening != .full && !firstGroup)
                         }
                     }
                 }

@@ -14,6 +14,7 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.lifecycle.Lifecycle
@@ -79,6 +80,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.TextAutoSize
@@ -149,6 +151,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableFloatStateOf
@@ -160,6 +163,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
@@ -258,6 +262,7 @@ import androidx.compose.ui.window.DialogProperties
 
 // The card already has 16 dp outside and 14 dp inside. Leave 8 dp before the floating buttons.
 private val diaryActionClearance = 58.dp
+private enum class DiaryOpening { HEADER, FIRST_ROW, FULL }
 
 private sealed interface AddMenuDestination {
     data class FoodGroup(val index: Int) : AddMenuDestination
@@ -686,13 +691,49 @@ DisposableEffect(lifecycleOwner, vm) {
         }
         val summaryGap = when (barStyle) {
             MacroBarStyle.HORIZONTAL -> 10.dp
-            MacroBarStyle.COMPACT -> 14.dp
+            MacroBarStyle.COMPACT -> 18.dp
             MacroBarStyle.VERTICAL -> 20.dp
+        }
+        val diaryState = rememberLazyListState()
+        val firstId = diaryMealGroups.firstOrNull()?.items?.firstOrNull()?.stableId
+        val density = LocalDensity.current
+        val touchExploration = LocalContext.current
+            .getSystemService(android.view.accessibility.AccessibilityManager::class.java)?.isTouchExplorationEnabled == true
+        // If the next row would open underneath the shortcuts, reveal it as the first row
+        // scrolls up. Keep every item's measured height so scroll range and position stay stable.
+        val opening by remember(firstId, density, roomAboveActions, selectionMode, touchExploration) {
+            derivedStateOf {
+                if (selectionMode || touchExploration || firstId == null || diaryState.firstVisibleItemIndex != 0) {
+                    return@derivedStateOf DiaryOpening.FULL
+                }
+                val info = diaryState.layoutInfo
+                val first = info.visibleItemsInfo.firstOrNull { it.key == firstId } ?: return@derivedStateOf DiaryOpening.FULL
+                val top = with(density) { (first.offset + info.beforeContentPadding).toDp() }
+                val bottom = top + with(density) { first.size.toDp() }
+                when {
+                    bottom > roomAboveActions && top > roomAboveActions - 144.dp -> DiaryOpening.HEADER
+                    bottom > roomAboveActions - 96.dp -> DiaryOpening.FIRST_ROW
+                    else -> DiaryOpening.FULL
+                }
+            }
+        }
+        val continuationAlpha = animateFloatAsState(
+            if (opening == DiaryOpening.FULL) 1f else 0f, tween(140), label = "Diary rows"
+        )
+        val concealed = Modifier.layout { measurable, constraints ->
+            val row = measurable.measure(constraints)
+            layout(row.width, row.height) { /* Unplaced rows cannot intercept taps. */ }
+        }
+        val continuation = if (opening == DiaryOpening.FULL) {
+            Modifier.graphicsLayer { alpha = continuationAlpha.value }
+        } else {
+            concealed
         }
         // Only pad the end of the list. Its viewport stays full height behind the controls.
         val endPadding = navigationInset +
             actionBottom + actionSize + actionGap + if (showAssistant) actionSize + actionGap else 0.dp
         LazyColumn(
+            state = diaryState,
             modifier = Modifier.fillMaxSize().testTag("home.diary"),
             contentPadding = androidx.compose.foundation.layout.PaddingValues(
                 top = if (compactHome) 0.dp else 8.dp, bottom = if (selectionMode) 8.dp else endPadding
@@ -702,7 +743,7 @@ DisposableEffect(lifecycleOwner, vm) {
             // with horizontal pagination across 53 weeks of history.
             item {
                 DiaryDateHeader(selectedDate, onPick = pickDay)
-                Box(Modifier.padding(horizontal = 16.dp, vertical = if (compactHome) 0.dp else 4.dp)) {
+                Box(Modifier.padding(horizontal = 16.dp, vertical = if (barStyle == MacroBarStyle.HORIZONTAL) 0.dp else 4.dp)) {
                     WeekEnergyStrip(
                         selectedDate = selectedDate,
                         onSelect = vm::setSelectedDate,
@@ -821,6 +862,7 @@ DisposableEffect(lifecycleOwner, vm) {
                         val foodEntries = group.foodEntries
                         MealSectionHeader(
                             meal = group.meal,
+                            modifier = if (groupIndex == 0) Modifier else continuation,
                             reserveActionSpace = !selectionMode,
                             totalCalories = group.totalCalories.takeIf { foodEntries.isNotEmpty() },
                             totalProtein = group.totalProtein,
@@ -843,9 +885,16 @@ DisposableEffect(lifecycleOwner, vm) {
                     items(group.items, key = { it.stableId }) { item ->
                         val index = group.items.indexOf(item)
                         val isFirst = index == 0
-                        val isLast = index == group.items.lastIndex
+                        val isLast = index == group.items.lastIndex || (item.stableId == firstId && opening == DiaryOpening.FIRST_ROW)
                         val rowShape = sectionCardShape(isFirst, isLast)
-                        SectionCardWrapper(isFirst = isFirst, isLast = isLast, transparent = true) {
+                        SectionCardWrapper(
+                            isFirst = isFirst, isLast = isLast, transparent = true,
+                            modifier = when {
+                                item.stableId != firstId -> continuation
+                                opening == DiaryOpening.HEADER -> concealed
+                                else -> Modifier
+                            }
+                        ) {
                             when (item) {
                                 is HomeDiaryItem.Food -> {
                                     val entry = item.entry
@@ -2138,6 +2187,7 @@ private fun SectionHeader(title: String) {
 @Composable
 private fun MealSectionHeader(
     meal: MealType,
+    modifier: Modifier = Modifier,
     reserveActionSpace: Boolean = false,
     totalCalories: Int? = null,
     totalProtein: Double = 0.0,
@@ -2152,7 +2202,7 @@ private fun MealSectionHeader(
     onSortOrderSelected: (FoodLogSortOrder) -> Unit = {}
 ) {
     Column(
-        Modifier
+        modifier
             .fillMaxWidth()
             .padding(start = 22.dp, end = if (reserveActionSpace) 90.dp else 22.dp,
                 top = if (showSortMenu) 2.dp else 14.dp, bottom = 8.dp)
@@ -2439,11 +2489,12 @@ private fun SectionCardWrapper(
     isFirst: Boolean,
     isLast: Boolean,
     transparent: Boolean = false,
+    modifier: Modifier = Modifier,
     content: @Composable () -> Unit
 ) {
     val shape = sectionCardShape(isFirst, isLast)
     Box(
-        Modifier
+        modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp)
             .clip(shape)

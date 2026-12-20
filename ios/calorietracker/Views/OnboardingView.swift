@@ -1174,7 +1174,7 @@ struct OnboardingView: View {
     @ViewBuilder
     private var aiProviderContinueButton: some View {
         let canContinue = hasAcceptedTerms && (aiSubstep != .byok || !byokApiKeySaveFailed)
-        return VStack(spacing: 10) {
+        VStack(spacing: 10) {
             if hasAcceptedTerms, aiSubstep == .byok, !byokFieldsReady {
                 Text("Paste your \(byokProvider.apiKeyBrandName) API key in the field above. The hint text is not a key.")
                     .font(.system(.footnote, design: .rounded, weight: .medium))

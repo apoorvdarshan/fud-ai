@@ -186,6 +186,7 @@ private fun DayTile(
         Text(
             date.dayOfWeek.getDisplayName(TextStyle.NARROW, LocalConfiguration.current.locales[0]),
             fontSize = 11.sp,
+            lineHeight = 14.sp,
             fontWeight = FontWeight.Medium,
             color = if (isSelected) AppColors.Calorie
                     else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f * 0.6f)

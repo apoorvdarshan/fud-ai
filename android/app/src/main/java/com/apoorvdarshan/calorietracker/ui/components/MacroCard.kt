@@ -39,11 +39,9 @@ import com.apoorvdarshan.calorietracker.models.MacroValueFormatter
 import com.apoorvdarshan.calorietracker.ui.navigation.LocalLaunchFillEpoch
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 
-/**
- * A single macro shown as a vertical fill bar (rounded tube that fills bottom-up toward the goal),
- * with the value above and the name + remaining/over status beneath. Port of iOS
- * `MacroVerticalBar`.
- */
+enum class MacroBarStyle { VERTICAL, COMPACT, HORIZONTAL }
+
+/** Show the nutrient value above its progress bar and the remaining amount below. */
 @Composable
 fun MacroCard(
     label: String,
@@ -51,7 +49,8 @@ fun MacroCard(
     goal: Double,
     unit: String = "g",
     modifier: Modifier = Modifier,
-    gradientColors: List<Color> = listOf(AppColors.CalorieStart, AppColors.CalorieEnd)
+    gradientColors: List<Color> = listOf(AppColors.CalorieStart, AppColors.CalorieEnd),
+    barStyle: MacroBarStyle = MacroBarStyle.VERTICAL
 ) {
     val progress = if (goal > 0) (current / goal).toFloat().coerceIn(0f, 1f) else 0f
     // Fill-from-zero on app open (see CalorieHero). Saveable lastEpoch survives tab
@@ -69,7 +68,7 @@ fun MacroCard(
             animatable.animateTo(progress, spec)
         }
     }
-    val animated = animatable.value
+    val animated = animatable.value.coerceIn(0f, 1f)
     val firstColor = gradientColors.firstOrNull() ?: AppColors.Calorie
     val goalValue = goal
     val statusText = when {
@@ -85,10 +84,15 @@ fun MacroCard(
         )
     }
 
+    val gap = when (barStyle) {
+        MacroBarStyle.VERTICAL -> 8.dp
+        MacroBarStyle.COMPACT -> 6.dp
+        MacroBarStyle.HORIZONTAL -> 4.dp
+    }
     Column(
         modifier = modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        verticalArrangement = Arrangement.spacedBy(gap)
     ) {
         // Value (gradient), above the bar
         Text(
@@ -102,10 +106,12 @@ fun MacroCard(
             maxLines = 1
         )
 
-        // Vertical fill bar (rounded tube, fills bottom-up)
+        val horizontal = barStyle == MacroBarStyle.HORIZONTAL
+        val barWidth = if (barStyle == MacroBarStyle.COMPACT) 14.dp else 16.dp
+        val barHeight = barWidth * 4
         Box(
-            modifier = Modifier.size(width = 16.dp, height = 64.dp),
-            contentAlignment = Alignment.BottomCenter
+            modifier = if (horizontal) Modifier.fillMaxWidth(0.8f).height(6.dp) else Modifier.size(barWidth, barHeight),
+            contentAlignment = if (horizontal) Alignment.CenterStart else Alignment.BottomCenter
         ) {
             Box(
                 Modifier
@@ -113,11 +119,13 @@ fun MacroCard(
                     .clip(CircleShape)
                     .background(firstColor.copy(alpha = 0.12f))
             )
-            val fillHeight = (64.dp * animated).coerceAtLeast(16.dp)
+            val fill = if (horizontal) {
+                Modifier.fillMaxWidth(animated).height(6.dp)
+            } else {
+                Modifier.width(barWidth).height((barHeight * animated).coerceAtLeast(barWidth))
+            }
             Box(
-                Modifier
-                    .width(16.dp)
-                    .height(fillHeight)
+                fill
                     .shadow(
                         elevation = 5.dp,
                         shape = CircleShape,
@@ -125,15 +133,14 @@ fun MacroCard(
                         spotColor = firstColor.copy(alpha = 0.4f)
                     )
                     .clip(CircleShape)
-                    // iOS fills bottom-up with the base color at the BOTTOM
-                    // (LinearGradient startPoint: .bottom). verticalGradient puts the
-                    // first color at the top, so reverse to match.
-                    .background(Brush.verticalGradient(gradientColors.reversed()))
+                    .background(
+                        if (horizontal) Brush.horizontalGradient(gradientColors)
+                        else Brush.verticalGradient(gradientColors.reversed())
+                    )
             )
         }
 
-        // Name + status — a tight pair (iOS groups them in an inner VStack(spacing: 1)
-        // inside the outer VStack(spacing: 8)).
+        // Group the name and status tightly, as on iOS.
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(1.dp)

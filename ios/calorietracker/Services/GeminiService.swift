@@ -1561,7 +1561,7 @@ struct GeminiService {
                 "messages": messages,
             ]
             body[provider.openAICompatibleTokenLimitKey(for: model)] = AIProviderSettings.maxResponseTokens
-            body.merge(provider.openAICompatibleExtraBody(model: model)) { current, _ in current }
+            body.merge(provider.openAICompatibleExtraBody(model: model, endpoint: url)) { current, _ in current }
             if let limit = provider.compatibleRequestByteLimit,
                try JSONSerialization.data(withJSONObject: body).count > limit {
                 throw AnalysisError.apiError(String(localized: "The AI request is too large. Try fewer or smaller photos."))

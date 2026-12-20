@@ -486,8 +486,11 @@ extension AIProvider {
         self == .qwen ? ["enable_thinking": false] : [:]
     }
 
-    func openAICompatibleExtraBody(model: String) -> [String: Any] {
-        if self == .deepseek { return ["thinking": ["type": "disabled"]] }
+    func openAICompatibleExtraBody(model: String, endpoint: URL? = nil) -> [String: Any] {
+        // A custom connection to DeepSeek shares the same analysis token budget.
+        if self == .deepseek || (self == .customOpenAI && endpoint?.host?.lowercased() == "api.deepseek.com") {
+            return ["thinking": ["type": "disabled"]]
+        }
         if (self == .mistral && model == "mistral-large-4-0") || (self == .xai && model == "grok-4.7")
             || needsResponsesForTools(model) {
             return ["reasoning_effort": "low"]

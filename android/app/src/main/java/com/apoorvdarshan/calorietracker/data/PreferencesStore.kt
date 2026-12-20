@@ -1724,14 +1724,36 @@ class PreferencesStore(
     suspend fun updateFoodEntries(transform: (List<FoodEntry>) -> List<FoodEntry>): List<FoodEntry> =
         updateJsonList(Keys.FOOD_ENTRIES, FoodEntry.serializer(), transform)
 
-    internal suspend fun appendFoodEntry(entry: FoodEntry) {
+    /** Check the fast in the same transaction that logs the meal, before reading the diary. */
+    private suspend fun editUnlessFasting(edit: (MutablePreferences, PersistedListDecode<FoodEntry>) -> Unit) {
         ds.edit { prefs ->
             // DataStore runs the transform in the caller's context, often the review screen.
             // Keep a cold decode and the copy of a large array off the UI thread.
             kotlinx.coroutines.withContext(Dispatchers.Default) {
+                // An unreadable fasting list reads as no fast, as the fastingSessions flow does.
+                val fasts = cachedList(Keys.FASTING_SESSIONS, FastingSession.serializer(), prefs[Keys.FASTING_SESSIONS])
+                if (fasts.itemsOrEmpty.any { it.isActive }) return@withContext
                 val decoded = cachedList(Keys.FOOD_ENTRIES, FoodEntry.serializer(), prefs[Keys.FOOD_ENTRIES])
-                appendFoodEntries(prefs, decoded, listOf(entry))
+                edit(prefs, decoded)
             }
+        }
+    }
+
+    internal suspend fun appendFoodEntry(entry: FoodEntry): Boolean {
+        var appended = false
+        editUnlessFasting { prefs, decoded ->
+            appendFoodEntries(prefs, decoded, listOf(entry))
+            appended = true
+        }
+        return appended
+    }
+
+    /** A missing selection or an active fast must leave the original rows untouched. */
+    internal suspend fun mergeFoodEntriesUnlessFasting(transform: (List<FoodEntry>) -> List<FoodEntry>?) {
+        editUnlessFasting { prefs, decoded ->
+            val merged = transform(decoded.itemsOrEmpty) ?: return@editUnlessFasting
+            preserveIfUnreadable(prefs, Keys.FOOD_ENTRIES, decoded)
+            prefs[Keys.FOOD_ENTRIES] = json.encodeToString(ListSerializer(FoodEntry.serializer()), merged)
         }
     }
 
@@ -1776,13 +1798,10 @@ class PreferencesStore(
      */
     internal suspend fun appendFoodEntriesWith(plan: ScheduledEntriesPlan): List<FoodEntry> {
         var added = emptyList<FoodEntry>()
-        ds.edit { prefs ->
-            val fasts = decodeList(prefs[Keys.FASTING_SESSIONS], FastingSession.serializer(), Keys.FASTING_SESSIONS.name)
-            if (fasts.itemsOrEmpty.any { it.isActive }) return@edit
-            val decoded = cachedList(Keys.FOOD_ENTRIES, FoodEntry.serializer(), prefs[Keys.FOOD_ENTRIES])
-            if (decoded is PersistedListDecode.Corrupt) return@edit
+        editUnlessFasting { prefs, decoded ->
+            if (decoded is PersistedListDecode.Corrupt) return@editUnlessFasting
             added = plan(prefs, decoded.itemsOrEmpty)
-            if (added.isEmpty()) return@edit
+            if (added.isEmpty()) return@editUnlessFasting
             appendFoodEntries(prefs, decoded, added)
         }
         return added

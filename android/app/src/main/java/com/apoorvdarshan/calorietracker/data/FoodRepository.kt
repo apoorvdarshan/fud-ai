@@ -76,8 +76,7 @@ class FoodRepository(
         }
 
     suspend fun addEntry(entry: FoodEntry): Boolean {
-        if (prefs.fastingSessions.first().any { it.isActive }) return false
-        prefs.appendFoodEntry(entry)
+        if (!prefs.appendFoodEntry(entry)) return false
         // Don't hold Log on Health Connect: a stalled binder call froze the Review Food sheet.
         healthRetry.syncInBackground(entry, isUpdate = false)
         // One-time organic review moment: the first successful food log (iOS parity).
@@ -150,15 +149,14 @@ class FoodRepository(
      * originals so macros are not double-counted.
      */
     suspend fun combineIntoMeal(entryIds: Collection<UUID>): FoodEntry? {
-        if (prefs.fastingSessions.first().any { it.isActive }) return null
         ensureFavoritesMigrated()
         val idSet = entryIds.toSet()
         if (idSet.size < 2) return null
         var selected: List<FoodEntry> = emptyList()
         var combined: FoodEntry? = null
-        prefs.updateFoodEntries { current ->
+        prefs.mergeFoodEntriesUnlessFasting { current ->
             selected = current.filter { it.id in idSet }
-            if (selected.size < 2) return@updateFoodEntries current
+            if (selected.size < 2) return@mergeFoodEntriesUnlessFasting null
             val merged = combineFoodEntries(selected)
             combined = merged
             current.filter { it.id !in idSet } + merged

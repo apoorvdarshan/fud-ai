@@ -600,66 +600,74 @@ struct CalorieGauge: View {
     }
 
     var body: some View {
-        ZStack {
-            // Top-semicircle track (9 o'clock -> 12 -> 3 o'clock). The .padding keeps the stroke
-            // inside the frame so the arc ends aren't clipped flat on each side.
-            Circle()
-                .trim(from: 0.5, to: 1.0)
-                .stroke(AppColors.calorie.opacity(0.12), style: dashedStroke)
-                .padding(lineWidth / 2)
+        VStack(spacing: 2) {
+            ZStack(alignment: .top) {
+                ZStack {
+                    // Top-semicircle track (9 o'clock -> 12 -> 3 o'clock). The .padding keeps the stroke
+                    // inside the frame so the arc ends aren't clipped flat on each side.
+                    Circle()
+                        .trim(from: 0.5, to: 1.0)
+                        .stroke(AppColors.calorie.opacity(0.12), style: dashedStroke)
+                        .padding(lineWidth / 2)
 
-            // Progress sweep — driven by shownProgress so it fills from zero on app open.
-            Circle()
-                .trim(from: 0.5, to: 0.5 + 0.5 * shownProgress)
-                .stroke(
-                    LinearGradient(colors: AppColors.calorieGradient,
-                                   startPoint: .leading, endPoint: .trailing),
-                    style: dashedStroke
-                )
-                .padding(lineWidth / 2)
-                .shadow(color: AppColors.calorie.opacity(0.35), radius: 6, y: 2)
-                // Implicit animation on the trim — the reliable way to animate a
-                // Shape's .trim (withAnimation from an async block does not take here).
-                .animation(.spring(response: 0.9, dampingFraction: 0.85), value: shownProgress)
-
-            // Readout, lifted up into the dome so nothing is cropped at the bottom.
-            VStack(spacing: 2) {
-                Text(heading)
-                    .font(.system(.caption, design: .rounded, weight: .semibold))
-                    .textCase(.uppercase)
-                    .tracking(0.5)
-                    .foregroundStyle(.secondary)
-
-                Text(shownEaten.formatted())
-                    .font(.system(size: 50, weight: .bold, design: .rounded))
-                    .foregroundStyle(
-                        LinearGradient(colors: AppColors.calorieGradient,
-                                       startPoint: .topLeading, endPoint: .bottomTrailing)
-                    )
-                    .contentTransition(.numericText())
-                    .animation(.snappy, value: shownEaten)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.6)
-
-                HStack(spacing: 5) {
-                    Image(systemName: "flame.fill")
-                        .font(.system(size: 11, weight: .semibold))
-                    Text(statusText)
-                        .font(.system(.footnote, design: .rounded, weight: .semibold))
+                    // Progress sweep — driven by shownProgress so it fills from zero on app open.
+                    Circle()
+                        .trim(from: 0.5, to: 0.5 + 0.5 * shownProgress)
+                        .stroke(
+                            LinearGradient(colors: AppColors.calorieGradient,
+                                           startPoint: .leading, endPoint: .trailing),
+                            style: dashedStroke
+                        )
+                        .padding(lineWidth / 2)
+                        .shadow(color: AppColors.calorie.opacity(0.35), radius: 6, y: 2)
+                        // Implicit animation on the trim — the reliable way to animate a
+                        // Shape's .trim (withAnimation from an async block does not take here).
+                        .animation(.spring(response: 0.9, dampingFraction: 0.85), value: shownProgress)
                 }
-                .foregroundStyle(AppColors.calorie)
+                .frame(width: diameter, height: diameter)
+                .frame(height: diameter / 2, alignment: .top)
+                .clipped()
 
-                if let burnLine {
-                    Text(burnLine)
-                        .font(.system(.caption2, design: .rounded, weight: .medium))
-                        .foregroundStyle(.tertiary)
+                // Crop only the arc. Let the readout grow with Dynamic Type.
+                VStack(spacing: 2) {
+                    Text(heading)
+                        .font(.system(.caption, design: .rounded, weight: .semibold))
+                        .textCase(.uppercase)
+                        .tracking(0.5)
+                        .foregroundStyle(.secondary)
+
+                    Text(shownEaten.formatted())
+                        .font(.system(size: 50, weight: .bold, design: .rounded))
+                        .foregroundStyle(
+                            LinearGradient(colors: AppColors.calorieGradient,
+                                           startPoint: .topLeading, endPoint: .bottomTrailing)
+                        )
+                        .contentTransition(.numericText())
+                        .animation(.snappy, value: shownEaten)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
+
+                    HStack(spacing: 5) {
+                        Image(systemName: "flame.fill")
+                            .font(.system(size: 11, weight: .semibold))
+                        Text(statusText)
+                            .font(.system(.footnote, design: .rounded, weight: .semibold))
+                    }
+                    .foregroundStyle(AppColors.calorie)
                 }
+                .padding(.top, 24)
             }
-            .offset(y: -diameter * 0.14)
+            .frame(width: diameter)
+
+            if let burnLine {
+                Text(burnLine)
+                    .font(.system(.caption2, design: .rounded, weight: .medium))
+                    .foregroundStyle(.tertiary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
-        .frame(width: diameter, height: diameter)
-        .frame(height: diameter * 0.58, alignment: .top)
-        .clipped()
+        .frame(minHeight: diameter * 0.58, alignment: .top)
         .onAppear {
             if lastEpoch != launchFillEpoch { playLaunchFill() } else { shownProgress = progress }
         }

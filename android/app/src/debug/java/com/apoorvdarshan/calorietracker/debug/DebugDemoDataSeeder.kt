@@ -60,6 +60,27 @@ internal class DebugDemoDataSeeder(private val application: FudAIApp) {
     private val container get() = application.container
     private val zone: ZoneId = ZoneId.systemDefault()
 
+    /** Fill only empty diary days. No changes to the profile, tracking settings, or Health Connect. */
+    suspend fun seedHomeWeek(): String {
+        val today = LocalDate.now(zone)
+        val now = Instant.now()
+        val candidates = (6 downTo 0).associate { offset ->
+            val day = today.minusDays(offset.toLong())
+            day to foodsForDate(day.dayOfYear, day)
+                .filter { !it.timestamp.isAfter(now) }
+                .map { it.copy(customNote = SampleDataSeeder.homeSampleNote(day)) }
+        }
+        var added = 0
+        container.prefs.updateFoodEntries { existing ->
+            val occupied = existing.mapTo(mutableSetOf()) { it.timestamp.atZone(zone).toLocalDate() }
+            val ids = existing.mapTo(mutableSetOf()) { it.id }
+            val meals = candidates.filterKeys { it !in occupied }.values.flatten().filterNot { it.id in ids }
+            added = meals.size
+            if (meals.isEmpty()) existing else (existing + meals).sortedBy { it.timestamp }
+        }
+        return "Home demo: added $added meals through $today"
+    }
+
     suspend fun seed(futureDays: Int = 0): DebugSeedReport {
         require(futureDays in 0..YEAR_DAYS) { "futureDays must be between 0 and $YEAR_DAYS" }
         val anchor = LocalDate.now(zone)

@@ -6,6 +6,7 @@ import com.apoorvdarshan.calorietracker.models.FoodSource
 import com.apoorvdarshan.calorietracker.models.MealType
 import com.apoorvdarshan.calorietracker.models.WaterEntry
 import com.apoorvdarshan.calorietracker.models.WeightEntry
+import com.apoorvdarshan.calorietracker.services.health.HealthDailyEnergy
 import kotlinx.coroutines.flow.first
 import java.time.DayOfWeek
 import java.time.Instant
@@ -26,6 +27,21 @@ import kotlin.random.Random
  * Connect.
  */
 object SampleDataSeeder {
+    fun homeSampleNote(day: LocalDate) = "Fud AI Debug: sample meal and activity for $day"
+
+    data class HomeActivity(val energy: HealthDailyEnergy, val steps: Int)
+
+    /** Display-only fallback for the debug seeder's --ez home_only true dates. */
+    fun homeActivity(day: LocalDate, meals: List<FoodEntry>): HomeActivity? {
+        // Copying a meal to another day must not copy its demo activity.
+        val note = homeSampleNote(day)
+        if (meals.none { it.customNote == note }) return null
+        val random = Random(day.toEpochDay())
+        val steps = random.nextInt(3_000, 12_000)
+        val active = 120 + steps / 24
+        return HomeActivity(HealthDailyEnergy(active, 1_620 + active), steps)
+    }
+
     /**
      * One sample food. Besides macros it carries fiber, sugar (and added sugar), saturated and
      * unsaturated fat, sodium and omega-3 where it has any, so the Health tab's diet quality

@@ -185,6 +185,8 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.AppContainer
+import com.apoorvdarshan.calorietracker.BuildConfig
+import com.apoorvdarshan.calorietracker.debug.SampleDataSeeder
 import com.apoorvdarshan.calorietracker.models.FoodEntry
 import com.apoorvdarshan.calorietracker.models.FastingSession
 import com.apoorvdarshan.calorietracker.models.formatFastingDuration
@@ -707,12 +709,15 @@ DisposableEffect(lifecycleOwner, vm) {
                     }
                 ) {
                     Spacer(Modifier.height(32.dp))
+                    val demo = if (BuildConfig.DEBUG) {
+                        remember(ui.date, ui.todayEntries) { SampleDataSeeder.homeActivity(ui.date, ui.todayEntries) }
+                    } else null
                     CalorieHero(
                         current = ui.caloriesToday,
                         goal = ui.profile?.effectiveCalories ?: 2000,
                         maintenance = ui.learnedMaintenance ?: ui.profile?.maintenanceBreakdown?.maintenanceCalories,
-                        healthEnergy = ui.healthEnergy?.takeIf { it.first == ui.date }?.second,
-                        steps = ui.dailySteps
+                        healthEnergy = ui.healthEnergy?.takeIf { it.first == ui.date }?.second ?: demo?.energy,
+                        steps = ui.dailySteps ?: demo?.steps
                     )
                     Spacer(Modifier.height(16.dp))
                     Row(

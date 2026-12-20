@@ -18,17 +18,17 @@ class DebugSeedDataActivity : ComponentActivity() {
         lifecycleScope.launch {
             runCatching {
                 withContext(Dispatchers.IO) {
-                    DebugDemoDataSeeder(
-                        application = application as FudAIApp
-                    ).seed(futureDays = intent.getIntExtra("future_days", 0))
+                    val seeder = DebugDemoDataSeeder(application as FudAIApp)
+                    if (intent.getBooleanExtra("home_only", false)) {
+                        seeder.seedHomeWeek()
+                    } else {
+                        val report = seeder.seed(futureDays = intent.getIntExtra("future_days", 0))
+                        "Debug demo data ready (${report.foodEntries} food logs, through ${report.throughDate})"
+                    }
                 }
             }.onSuccess { report ->
                 Log.i(TAG, "Demo seed complete: $report")
-                Toast.makeText(
-                    this@DebugSeedDataActivity,
-                    "Debug demo data ready (${report.foodEntries} food logs, through ${report.throughDate})",
-                    Toast.LENGTH_LONG
-                ).show()
+                Toast.makeText(this@DebugSeedDataActivity, report, Toast.LENGTH_LONG).show()
             }.onFailure { error ->
                 Log.e(TAG, "Demo seed failed", error)
                 Toast.makeText(

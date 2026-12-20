@@ -1002,8 +1002,8 @@ final class calorietrackerUITests: XCTestCase {
 
         let voice = app.buttons["voiceAssistantButton"]
         XCTAssertTrue(voice.isHittable)
-        XCTAssertEqual(voice.frame.midY, addButton.frame.midY, accuracy: 1)
-        XCTAssertLessThan(voice.frame.maxX, addButton.frame.minX)
+        XCTAssertEqual(voice.frame.midX, addButton.frame.midX, accuracy: 1)
+        XCTAssertLessThan(voice.frame.maxY, addButton.frame.minY)
         XCTAssertTrue(meal.isHittable)
 
         relaunchPreservingData(app)

@@ -492,14 +492,11 @@ struct HomeView: View {
         }
     }
 
-    /// Reserve a single row above the tabs so shortcuts never cover the meal actions.
     private var homeActionBar: some View {
-        HStack(spacing: 10) {
-            // The live session uses its own floating controls.
-            if !voiceAssistant.isActive, !hideVoiceShortcut {
+        VStack(alignment: .trailing, spacing: 12) {
+            if !voiceAssistant.isActive && !hideVoiceShortcut {
                 VoiceAssistantHomeButton(controller: voiceAssistant)
             }
-            Spacer(minLength: 0)
             HStack(spacing: 10) {
                 if fastingStore.activeSession == nil {
                     ForEach(HomeFoodShortcuts(stored: shortcutRaw).methods.compactMap { $0 }) { method in
@@ -517,6 +514,7 @@ struct HomeView: View {
                 homeAddMenu
             }
         }
+        .frame(maxWidth: .infinity, alignment: .trailing)
         .padding(.horizontal, 20)
         .padding(.vertical, 6)
         .background(AppColors.appBackground)
@@ -735,7 +733,7 @@ struct HomeView: View {
 
                 // One hit area covers the gauge, steps, nutrients, and the spaces between them.
                 Section {
-                    VStack(spacing: 12) {
+                    VStack(spacing: 16) {
                         CalorieGauge(
                             eaten: selectedCalories,
                             goal: calorieGoal,
@@ -780,7 +778,6 @@ struct HomeView: View {
                                 )
                             }
                         }
-                        .padding(.vertical, 4)
                         .contentShape(Rectangle())
 
                         Group {
@@ -804,6 +801,7 @@ struct HomeView: View {
                     .frame(maxWidth: .infinity)
                     .contentShape(Rectangle())
                     .simultaneousGesture(daySwipeGesture)
+                    .listRowInsets(EdgeInsets(top: 8, leading: 8, bottom: 8, trailing: 8))
                     .listRowBackground(Color.clear)
                     .listRowSeparator(.hidden)
                 }
@@ -966,7 +964,7 @@ struct HomeView: View {
                                     Spacer(minLength: 0)
                                 }
                                 if !group.foodEntries.isEmpty {
-                                    // Keep food totals on the leading side, clear of the floating controls.
+                                    // Align totals with the leading edge of the meal header.
                                     VStack(alignment: .leading, spacing: 1) {
                                         Text(energyUnit.format(kcal: group.totalCalories))
                                             .font(.system(.subheadline, design: .rounded, weight: .semibold))
@@ -979,7 +977,6 @@ struct HomeView: View {
                                     }
                                     .fixedSize(horizontal: false, vertical: true)
                                     .frame(maxWidth: .infinity, alignment: .leading)
-                                    .padding(.trailing, isFoodSelectionMode ? 0 : 72)
                                     .textCase(nil)
                                 }
                             }
@@ -995,6 +992,7 @@ struct HomeView: View {
             .task(id: dailyStepsTaskKey) {
                 await refreshDailySteps()
             }
+            .contentMargins(.top, 4, for: .scrollContent)
             .contentMargins(.bottom, 8, for: .scrollContent)
             .sensoryFeedback(.selection, trigger: selectedFoodIDs) { _, selection in
                 !selection.isEmpty

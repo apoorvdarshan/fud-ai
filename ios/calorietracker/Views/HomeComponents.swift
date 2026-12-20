@@ -565,10 +565,8 @@ struct CalorieGauge: View {
     /// Increments when the app is opened; drives the fill-from-zero reveal.
     var launchFillEpoch: Int = 0
 
-    // Keep the calorie dome as Home's signature, but at a tighter proportion so the first
-    // meal enters the initial viewport sooner. Android uses the same 240 / 14 geometry.
-    private let diameter: CGFloat = 240
-    private let lineWidth: CGFloat = 14
+    private let diameter: CGFloat = 196
+    private let lineWidth: CGFloat = 11
 
     @State private var shownProgress: Double = 0
     @State private var lastEpoch = 0
@@ -608,122 +606,39 @@ struct CalorieGauge: View {
     }
 
     private var dashedStroke: StrokeStyle {
-        StrokeStyle(lineWidth: lineWidth, lineCap: .butt, dash: [4, 6])
+        StrokeStyle(lineWidth: lineWidth, lineCap: .butt, dash: [3.5, 5])
     }
 
     var body: some View {
-        VStack(spacing: 7) {
-            ZStack(alignment: .top) {
-                ZStack {
-                    // Top-semicircle track (9 o'clock -> 12 -> 3 o'clock). The .padding keeps the stroke
-                    // inside the frame so the arc ends aren't clipped flat on each side.
-                    Circle()
-                        .trim(from: 0.5, to: 1.0)
-                        .stroke(AppColors.calorie.opacity(0.12), style: dashedStroke)
-                        .padding(lineWidth / 2)
-
-                    // Progress sweep — driven by shownProgress so it fills from zero on app open.
-                    Circle()
-                        .trim(from: 0.5, to: 0.5 + 0.5 * shownProgress)
-                        .stroke(
-                            LinearGradient(colors: AppColors.calorieGradient,
-                                           startPoint: .leading, endPoint: .trailing),
-                            style: dashedStroke
-                        )
-                        .padding(lineWidth / 2)
-                        .shadow(color: AppColors.calorie.opacity(0.35), radius: 6, y: 2)
-                        // Implicit animation on the trim — the reliable way to animate a
-                        // Shape's .trim (withAnimation from an async block does not take here).
-                        .animation(.spring(response: 0.9, dampingFraction: 0.85), value: shownProgress)
-                }
-                .frame(width: diameter, height: diameter)
-                .frame(height: diameter / 2, alignment: .top)
-                .clipped()
-
-                // Crop only the arc. Let the readout grow with Dynamic Type.
-                VStack(spacing: 2) {
-                    Text(heading)
-                        .font(.system(.caption, design: .rounded, weight: .semibold))
-                        .textCase(.uppercase)
-                        .tracking(0.5)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.4)
-                        .frame(maxWidth: 108)
-
-                    Text(shownEaten.formatted())
-                        .font(.system(size: 50, weight: .bold, design: .rounded))
-                        .foregroundStyle(
-                            LinearGradient(colors: AppColors.calorieGradient,
-                                           startPoint: .topLeading, endPoint: .bottomTrailing)
-                        )
-                        .contentTransition(.numericText())
-                        .animation(.snappy, value: shownEaten)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.6)
-                        .frame(maxWidth: 180)
-
-                    let goalLabel = "\(String(localized: "Goal")) \(shownGoal.formatted())"
-                    let status = Text(statusText).foregroundStyle(AppColors.calorie)
-                    ViewThatFits(in: .horizontal) {
-                        HStack(spacing: 6) {
-                            if goal > 0, eaten != goal {
-                                Text(goalLabel).foregroundStyle(.secondary)
-                                Text(verbatim: "·").foregroundStyle(.secondary)
-                            }
-                            status
-                        }
-                        VStack(spacing: 2) {
-                            if goal > 0, eaten != goal { Text(goalLabel).foregroundStyle(.secondary) }
-                            status
-                        }
-                    }
-                    .font(.system(.footnote, design: .rounded, weight: .semibold))
-                    .multilineTextAlignment(.center)
-                    .frame(maxWidth: diameter - 40)
-                }
-                .padding(.top, 24)
-            }
-            .frame(width: diameter)
-
+        VStack(spacing: 16) {
             if maintenance > 0 {
-                summaryRow {
-                    energyValue(String(localized: "Maintenance"), "≈\(energyUnit.number(kcal: maintenance))")
-                        .accessibilityIdentifier("home.maintenance")
-                    if eaten > 0 {
-                        let balance = DailySummaryPolicy.balance(eatenCalories: eaten, burnedCalories: maintenance)
-                        let label = switch balance.direction {
-                        case .deficit: String(localized: "Deficit")
-                        case .surplus: String(localized: "Surplus")
-                        case .balanced: String(localized: "Balanced")
-                        }
-                        energyValue(label, energyUnit.number(kcal: balance.differenceCalories))
-                            .accessibilityIdentifier("home.balance")
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 22) {
+                        dial
+                        VStack(alignment: .leading, spacing: 12) { estimates }
+                            .fixedSize(horizontal: true, vertical: false)
+                    }
+                    VStack(spacing: 14) {
+                        dial
+                        summaryRow { estimates }
                     }
                 }
+            } else {
+                dial
             }
             if burn != nil || steps != nil {
                 summaryRow {
                     if let burn {
-                        Label {
-                            Text(burn)
-                        } icon: {
-                            Image(systemName: "flame.fill").foregroundStyle(AppColors.calorie)
-                        }
-                        .accessibilityIdentifier("home.burn")
+                        activity(burn, icon: "flame.fill")
+                            .accessibilityIdentifier("home.burn")
                     }
                     if let steps {
-                        Label {
-                            Text(String(localized: "\(steps) steps"))
-                        } icon: {
-                            Image(systemName: "figure.walk").foregroundStyle(AppColors.calorie)
-                        }
-                        .accessibilityIdentifier("home.steps")
+                        activity(String(localized: "\(steps) steps"), icon: "figure.walk")
+                            .accessibilityIdentifier("home.steps")
                     }
                 }
             }
         }
-        .frame(minHeight: diameter * 0.58, alignment: .top)
         .onAppear {
             if lastEpoch != launchFillEpoch { playLaunchFill() } else { shownProgress = progress }
         }
@@ -731,22 +646,112 @@ struct CalorieGauge: View {
         .onChange(of: progress) { _, newValue in shownProgress = newValue }
     }
 
+    private var dial: some View {
+        ZStack(alignment: .top) {
+            ZStack {
+                Circle()
+                    .trim(from: 0.5, to: 1.0)
+                    .stroke(AppColors.calorie.opacity(0.12), style: dashedStroke)
+                    .padding(lineWidth / 2)
+                Circle()
+                    .trim(from: 0.5, to: 0.5 + 0.5 * shownProgress)
+                    .stroke(
+                        LinearGradient(colors: AppColors.calorieGradient,
+                                       startPoint: .leading, endPoint: .trailing),
+                        style: dashedStroke
+                    )
+                    .padding(lineWidth / 2)
+                    .shadow(color: AppColors.calorie.opacity(0.35), radius: 6, y: 2)
+                    .animation(.spring(response: 0.9, dampingFraction: 0.85), value: shownProgress)
+            }
+            .frame(width: diameter, height: diameter)
+            .frame(height: diameter / 2, alignment: .top)
+            .clipped()
+
+            // Crop only the arc. Let the readout grow with Dynamic Type.
+            VStack(spacing: 2) {
+                Text(heading)
+                    .font(.system(.caption, design: .rounded, weight: .semibold))
+                    .textCase(.uppercase)
+                    .tracking(0.5)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.4)
+                    .frame(maxWidth: 94)
+
+                Text(shownEaten.formatted())
+                    .font(.system(size: 42, weight: .bold, design: .rounded))
+                    .foregroundStyle(
+                        LinearGradient(colors: AppColors.calorieGradient,
+                                       startPoint: .topLeading, endPoint: .bottomTrailing)
+                    )
+                    .contentTransition(.numericText())
+                    .animation(.snappy, value: shownEaten)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
+                    .frame(maxWidth: 148)
+
+                let goalLabel = "\(String(localized: "Goal")) \(shownGoal.formatted())"
+                let status = Text(statusText).foregroundStyle(AppColors.calorie)
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 6) {
+                        if goal > 0, eaten != goal {
+                            Text(goalLabel).foregroundStyle(.secondary)
+                            Text(verbatim: "·").foregroundStyle(.secondary)
+                        }
+                        status
+                    }
+                    VStack(spacing: 2) {
+                        if goal > 0, eaten != goal { Text(goalLabel).foregroundStyle(.secondary) }
+                        status
+                    }
+                }
+                .font(.system(.caption, design: .rounded, weight: .semibold))
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: diameter - 40)
+            }
+            .padding(.top, 21)
+        }
+        .frame(width: diameter)
+    }
+
+    @ViewBuilder private var estimates: some View {
+        energyValue(String(localized: "Maintenance"), "≈\(energyUnit.number(kcal: maintenance))")
+            .accessibilityIdentifier("home.maintenance")
+        if eaten > 0 {
+            let balance = DailySummaryPolicy.balance(eatenCalories: eaten, burnedCalories: maintenance)
+            let label = switch balance.direction {
+            case .deficit: String(localized: "Deficit")
+            case .surplus: String(localized: "Surplus")
+            case .balanced: String(localized: "Balanced")
+            }
+            energyValue(label, energyUnit.number(kcal: balance.differenceCalories))
+                .accessibilityIdentifier("home.balance")
+        }
+    }
+
     private func energyValue(_ label: String, _ value: String) -> some View {
-        HStack(spacing: 4) {
-            Text(label)
-            Text(value).fontWeight(.semibold).foregroundStyle(AppColors.calorie)
+        VStack(alignment: .leading, spacing: 2) {
+            Text(label).font(.system(.caption, design: .rounded, weight: .medium)).foregroundStyle(.secondary)
+            Text(value).font(.system(.title3, design: .rounded, weight: .semibold)).foregroundStyle(AppColors.calorie)
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    private func activity(_ text: String, icon: String) -> some View {
+        HStack(spacing: 5) {
+            Image(systemName: icon).foregroundStyle(AppColors.calorie).accessibilityHidden(true)
+            Text(text).foregroundStyle(.secondary)
         }
         .accessibilityElement(children: .combine)
     }
 
     private func summaryRow<Content: View>(@ViewBuilder content: () -> Content) -> some View {
         ViewThatFits(in: .horizontal) {
-            HStack(spacing: 16, content: content)
-            VStack(spacing: 4, content: content)
+            HStack(spacing: 24, content: content)
+            VStack(spacing: 8, content: content)
         }
         .font(.system(.footnote, design: .rounded, weight: .medium))
-        .labelStyle(.titleAndIcon)
-        .foregroundStyle(.secondary)
         .multilineTextAlignment(.center)
         .fixedSize(horizontal: false, vertical: true)
     }

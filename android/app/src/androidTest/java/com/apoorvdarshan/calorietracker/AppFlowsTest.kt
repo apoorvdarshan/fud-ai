@@ -487,8 +487,8 @@ class AppFlowsTest {
         compose.onNodeWithTag("home.add").assertIsDisplayed()
         val addBounds = compose.onNodeWithTag("home.add").fetchSemanticsNode().boundsInRoot
         val voiceBounds = compose.onNodeWithTag("voiceAssistantButton").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
-        assertEquals(addBounds.center.y, voiceBounds.center.y, 1f)
-        assertTrue("Voice and add have separate targets", !voiceBounds.overlaps(addBounds))
+        assertEquals(addBounds.center.x, voiceBounds.center.x, 1f)
+        assertTrue("The live assistant sits above add", voiceBounds.bottom < addBounds.top)
         assertTrue("The meal list ends above the action row",
             compose.onNodeWithTag("home.diary").fetchSemanticsNode().boundsInRoot.bottom <= addBounds.top)
         assertTrue("The action row stays above the tabs", addBounds.bottom <=

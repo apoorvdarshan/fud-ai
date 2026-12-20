@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -92,6 +93,7 @@ fun MacroCard(
         // Value (gradient), above the bar
         Text(
             MacroValueFormatter.display(current),
+            autoSize = TextAutoSize.StepBased(11.sp, 18.sp, 0.5.sp),
             style = TextStyle(
                 brush = Brush.verticalGradient(gradientColors),
                 fontSize = 18.sp,
@@ -138,6 +140,7 @@ fun MacroCard(
         ) {
             Text(
                 label,
+                autoSize = TextAutoSize.StepBased(8.sp, 11.sp, 0.5.sp),
                 fontSize = 11.sp,
                 lineHeight = 15.sp,
                 fontWeight = FontWeight.SemiBold,
@@ -146,6 +149,7 @@ fun MacroCard(
             )
             Text(
                 statusText,
+                autoSize = TextAutoSize.StepBased(7.sp, 10.sp, 0.5.sp),
                 fontSize = 10.sp,
                 lineHeight = 13.sp,
                 fontWeight = FontWeight.Medium,

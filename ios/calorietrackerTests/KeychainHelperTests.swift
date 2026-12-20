@@ -4,7 +4,20 @@ import Testing
 @testable import calorietracker
 
 struct KeychainHelperTests {
-    @Test func replacingAValuePreservesTheKeychainItem() throws {
+    /// Unsigned simulator builds (`scripts/test-ios.sh` passes `CODE_SIGNING_ALLOWED=NO`) have no
+    /// keychain access group, so every keychain call there fails with `errSecMissingEntitlement`.
+    private static let keychainIsAvailable: Bool = {
+        let query: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: "com.apoorvdarshan.calorietracker",
+            kSecAttrAccount as String: "keychain-availability-probe",
+            kSecMatchLimit as String: kSecMatchLimitOne,
+        ]
+        return SecItemCopyMatching(query as CFDictionary, nil) != errSecMissingEntitlement
+    }()
+
+    @Test(.enabled(if: keychainIsAvailable, "The keychain is unavailable in unsigned test builds."))
+    func replacingAValuePreservesTheKeychainItem() throws {
         let account = UUID().uuidString
         defer { KeychainHelper.delete(key: account) }
 

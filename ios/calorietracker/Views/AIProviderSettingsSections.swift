@@ -3,6 +3,7 @@ import SwiftUI
 struct AIProviderSettingsSections: View {
     @State private var selectedProvider: AIProvider = AIProviderSettings.selectedProvider
     @State private var selectedModel: String = AIProviderSettings.selectedModel
+    @State private var apiKeyTextSaveFailed = false
     @State private var apiKeyText: String = AIProviderSettings.apiKey(for: AIProviderSettings.selectedProvider) ?? ""
     @State private var customBaseURL: String = AIProviderSettings.customBaseURL(for: AIProviderSettings.selectedProvider) ?? ""
     @AppStorage("openRouterReasoningEffort") private var openRouterReasoningEffort: OpenRouterReasoningEffort = .auto
@@ -13,6 +14,7 @@ struct AIProviderSettingsSections: View {
     @State private var separateTextProviderEnabled: Bool = AIProviderSettings.separateTextProviderEnabled
     @State private var selectedTextProvider: AIProvider = AIProviderSettings.selectedTextProvider
     @State private var selectedTextModel: String = AIProviderSettings.selectedTextModel
+    @State private var textApiKeyTextSaveFailed = false
     @State private var textApiKeyText: String = AIProviderSettings.apiKey(for: AIProviderSettings.selectedTextProvider) ?? ""
     @State private var textBaseURL: String = AIProviderSettings.customBaseURL(for: AIProviderSettings.selectedTextProvider) ?? ""
     @State private var showTextAPIKey = false
@@ -22,12 +24,14 @@ struct AIProviderSettingsSections: View {
     @State private var fallbackEnabled: Bool = AIProviderSettings.fallbackEnabled
     @State private var selectedFallbackProvider: AIProvider = AIProviderSettings.selectedFallbackProvider
     @State private var selectedFallbackModel: String = AIProviderSettings.selectedFallbackModel
+    @State private var fallbackApiKeyTextSaveFailed = false
     @State private var fallbackApiKeyText: String = AIProviderSettings.apiKey(for: AIProviderSettings.selectedFallbackProvider) ?? ""
     @State private var fallbackBaseURL: String = AIProviderSettings.fallbackCustomBaseURL(for: AIProviderSettings.selectedFallbackProvider) ?? ""
     @State private var showFallbackAPIKey = false
     @State private var textFallbackEnabled: Bool = AIProviderSettings.textFallbackEnabled
     @State private var selectedTextFallbackProvider: AIProvider = AIProviderSettings.selectedTextFallbackProvider
     @State private var selectedTextFallbackModel: String = AIProviderSettings.selectedTextFallbackModel
+    @State private var textFallbackApiKeyTextSaveFailed = false
     @State private var textFallbackApiKeyText: String = AIProviderSettings.apiKey(for: AIProviderSettings.selectedTextFallbackProvider) ?? ""
     @State private var textFallbackBaseURL: String = AIProviderSettings.fallbackCustomBaseURL(for: AIProviderSettings.selectedTextFallbackProvider) ?? ""
     @State private var showTextFallbackAPIKey = false
@@ -64,6 +68,7 @@ struct AIProviderSettingsSections: View {
             .id("primary-provider-\(localModelAvailabilityRevision)")
             .onChange(of: selectedProvider) { _, newProvider in
                 selectedModel = AIProviderSettings.switchPrimaryProvider(to: newProvider)
+                apiKeyTextSaveFailed = false
                 apiKeyText = AIProviderSettings.apiKey(for: newProvider) ?? ""
                 customBaseURL = AIProviderSettings.customBaseURL(for: newProvider) ?? ""
             }
@@ -156,7 +161,7 @@ struct AIProviderSettingsSections: View {
                     .textInputAutocapitalization(.never)
                     .onChange(of: apiKeyText) { _, newValue in
                         let t = newValue.trimmingCharacters(in: .whitespacesAndNewlines)
-                        AIProviderSettings.setAPIKey(t.isEmpty ? nil : t, for: selectedProvider)
+                        apiKeyTextSaveFailed = !AIProviderSettings.setAPIKey(t.isEmpty ? nil : t, for: selectedProvider)
                     }
                     Button {
                         showAPIKey.toggle()
@@ -166,6 +171,11 @@ struct AIProviderSettingsSections: View {
                             .font(.system(size: 14))
                     }
                     .buttonStyle(.plain)
+                }
+                if apiKeyTextSaveFailed {
+                    Text("Couldn't save this change. Try again.")
+                        .font(.footnote)
+                        .foregroundStyle(.red)
                 }
             }
 
@@ -317,6 +327,7 @@ struct AIProviderSettingsSections: View {
                 AIProviderSettings.selectedTextProvider = newProvider
                 selectedTextModel = newProvider.defaultTextModel
                 AIProviderSettings.selectedTextModel = selectedTextModel
+                textApiKeyTextSaveFailed = false
                 textApiKeyText = AIProviderSettings.apiKey(for: newProvider) ?? ""
                 textBaseURL = AIProviderSettings.customBaseURL(for: newProvider) ?? ""
             }
@@ -397,7 +408,7 @@ struct AIProviderSettingsSections: View {
                     .textInputAutocapitalization(.never)
                     .onChange(of: textApiKeyText) { _, newValue in
                         let trimmed = newValue.trimmingCharacters(in: .whitespacesAndNewlines)
-                        AIProviderSettings.setAPIKey(trimmed.isEmpty ? nil : trimmed, for: selectedTextProvider)
+                        textApiKeyTextSaveFailed = !AIProviderSettings.setAPIKey(trimmed.isEmpty ? nil : trimmed, for: selectedTextProvider)
                     }
                     Button {
                         showTextAPIKey.toggle()
@@ -406,6 +417,11 @@ struct AIProviderSettingsSections: View {
                             .foregroundStyle(.secondary)
                     }
                     .buttonStyle(.plain)
+                }
+                if textApiKeyTextSaveFailed {
+                    Text("Couldn't save this change. Try again.")
+                        .font(.footnote)
+                        .foregroundStyle(.red)
                 }
             }
 
@@ -598,7 +614,7 @@ struct AIProviderSettingsSections: View {
                         .autocorrectionDisabled()
                         .textInputAutocapitalization(.never)
                         .onChange(of: fallbackApiKeyText) { _, newValue in
-                            AIProviderSettings.setAPIKey(newValue.isEmpty ? nil : newValue, for: selectedFallbackProvider)
+                            fallbackApiKeyTextSaveFailed = !AIProviderSettings.setAPIKey(newValue.isEmpty ? nil : newValue, for: selectedFallbackProvider)
                         }
                         Button {
                             showFallbackAPIKey.toggle()
@@ -608,6 +624,11 @@ struct AIProviderSettingsSections: View {
                                 .font(.system(size: 14))
                         }
                         .buttonStyle(.plain)
+                    }
+                    if fallbackApiKeyTextSaveFailed {
+                        Text("Couldn't save this change. Try again.")
+                            .font(.footnote)
+                            .foregroundStyle(.red)
                     }
                 }
 
@@ -816,7 +837,7 @@ struct AIProviderSettingsSections: View {
                     .autocorrectionDisabled()
                     .textInputAutocapitalization(.never)
                     .onChange(of: textFallbackApiKeyText) { _, newValue in
-                        AIProviderSettings.setAPIKey(newValue.isEmpty ? nil : newValue, for: selectedTextFallbackProvider)
+                        textFallbackApiKeyTextSaveFailed = !AIProviderSettings.setAPIKey(newValue.isEmpty ? nil : newValue, for: selectedTextFallbackProvider)
                     }
                     Button {
                         showTextFallbackAPIKey.toggle()
@@ -825,6 +846,11 @@ struct AIProviderSettingsSections: View {
                             .foregroundStyle(.secondary)
                     }
                     .buttonStyle(.plain)
+                }
+                if textFallbackApiKeyTextSaveFailed {
+                    Text("Couldn't save this change. Try again.")
+                        .font(.footnote)
+                        .foregroundStyle(.red)
                 }
             }
 
@@ -998,6 +1024,7 @@ struct AIProviderSettingsSections: View {
             selectedFallbackModel = alternateModel
             AIProviderSettings.selectedFallbackModel = alternateModel
         }
+        fallbackApiKeyTextSaveFailed = false
         fallbackApiKeyText = AIProviderSettings.apiKey(for: newProvider) ?? ""
         fallbackBaseURL = AIProviderSettings.fallbackCustomBaseURL(for: newProvider) ?? ""
     }
@@ -1021,6 +1048,7 @@ struct AIProviderSettingsSections: View {
             selectedTextFallbackModel = alternate
             AIProviderSettings.selectedTextFallbackModel = alternate
         }
+        textFallbackApiKeyTextSaveFailed = false
         textFallbackApiKeyText = AIProviderSettings.apiKey(for: newProvider) ?? ""
         textFallbackBaseURL = AIProviderSettings.fallbackCustomBaseURL(for: newProvider) ?? ""
     }

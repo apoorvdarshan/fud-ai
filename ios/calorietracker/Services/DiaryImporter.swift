@@ -378,7 +378,9 @@ enum DiaryImporter {
             selectedServingQuantity: old?.selectedServingQuantity,
             customNote: imported.customNote,
             progressiveMeal: old?.progressiveMeal ?? false,
-            ingredients: imported.ingredients
+            ingredients: imported.ingredients,
+            // Only a row that keeps its old entry's id keeps that entry's repeating food.
+            repeatingFoodID: old?.id == id ? old?.repeatingFoodID : nil
         )
     }
 

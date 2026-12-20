@@ -219,7 +219,9 @@ extension FoodEntry {
             progressiveMeal: progressiveMeal,
             ingredients: factor == 1 ? ingredients : ingredients.map { $0.scaled(by: factor) },
             productMetadata: productMetadata,
-            aiAllergens: aiAllergens
+            aiAllergens: aiAllergens,
+            // The same entry keeps its repeating food; a copy under a new id is a new entry.
+            repeatingFoodID: (id ?? self.id) == self.id ? repeatingFoodID : nil
         )
     }
 }

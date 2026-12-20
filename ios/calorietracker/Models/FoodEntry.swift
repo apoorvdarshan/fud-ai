@@ -395,6 +395,11 @@ struct FoodEntry: Identifiable, Codable {
     var productMetadata: FoodProductMetadata?
     /// Possible allergens inferred by AI, not manufacturer declarations.
     var aiAllergens: [String]
+    /// The repeating food (#805) that logged this entry on its schedule, nil for every
+    /// other entry. It stays with the entry when an edit moves it to another day, so the
+    /// entry still shows that it repeats; a copy (Log Again, Copy From Day, a favorite)
+    /// is a new entry and never carries it. Stored under Android's key.
+    var repeatingFoodID: UUID?
 
     /// HealthKit/Health Connect can restore nutrition totals without restoring
     /// the food's original mass. Keep that state explicit instead of silently
@@ -474,7 +479,8 @@ struct FoodEntry: Identifiable, Codable {
         progressiveMeal: Bool = false,
         ingredients: [MealIngredient] = [],
         productMetadata: FoodProductMetadata? = nil,
-        aiAllergens: [String] = []
+        aiAllergens: [String] = [],
+        repeatingFoodID: UUID? = nil
     ) {
         self.id = id
         self.name = name
@@ -523,6 +529,7 @@ struct FoodEntry: Identifiable, Codable {
         self.ingredients = ingredients
         self.productMetadata = productMetadata
         self.aiAllergens = aiAllergens
+        self.repeatingFoodID = repeatingFoodID
     }
 
     private enum CodingKeys: String, CodingKey {
@@ -539,6 +546,7 @@ struct FoodEntry: Identifiable, Codable {
         case servingSizeGrams
         case servingUnitOptions, selectedServingUnit, selectedServingQuantity, customNote, progressiveMeal, ingredients
         case productMetadata, aiAllergens
+        case repeatingFoodID = "repeatingFoodId"
     }
 
     private static func decodeDouble(
@@ -612,6 +620,9 @@ struct FoodEntry: Identifiable, Codable {
         ingredients = try container.decodeIfPresent([MealIngredient].self, forKey: .ingredients) ?? []
         productMetadata = try container.decodeIfPresent(FoodProductMetadata.self, forKey: .productMetadata)
         aiAllergens = CanonicalFoodAllergens.clean((try? container.decode([String].self, forKey: .aiAllergens)) ?? [])
+        // Lenient: an unreadable link (an Android id that is not a UUID) only drops the link,
+        // never the entry.
+        repeatingFoodID = try? container.decodeIfPresent(UUID.self, forKey: .repeatingFoodID)
     }
 
     func encode(to encoder: Encoder) throws {
@@ -673,6 +684,7 @@ struct FoodEntry: Identifiable, Codable {
         }
         try container.encodeIfPresent(productMetadata, forKey: .productMetadata)
         if !aiAllergens.isEmpty { try container.encode(aiAllergens, forKey: .aiAllergens) }
+        try container.encodeIfPresent(repeatingFoodID, forKey: .repeatingFoodID)
     }
 
     var timeString: String {
@@ -840,7 +852,8 @@ extension FoodEntry {
             progressiveMeal: progressiveMeal,
             ingredients: ingredients,
             productMetadata: productMetadata,
-            aiAllergens: aiAllergens
+            aiAllergens: aiAllergens,
+            repeatingFoodID: repeatingFoodID
         )
     }
 }

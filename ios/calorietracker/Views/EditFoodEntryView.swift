@@ -841,7 +841,9 @@ struct EditFoodEntryView: View {
             progressiveMeal: entry.progressiveMeal,
             ingredients: scaledIngredients,
             productMetadata: entry.productMetadata,
-            aiAllergens: aiAllergens
+            aiAllergens: aiAllergens,
+            // Moving the entry to another day keeps it linked to the food that logged it.
+            repeatingFoodID: entry.repeatingFoodID
         )
     }
 }

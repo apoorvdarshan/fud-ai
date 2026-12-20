@@ -260,14 +260,22 @@ enum RepeatingFoodRules {
         copy(entry, id: id, timestamp: entry.timestamp, mealType: mealType)
     }
 
-    /// The diary entry `food` logs on `day`.
+    /// The diary entry `food` logs on `day`, marked as logged by `food` so it stays linked
+    /// to it if an edit later moves it to another day.
     static func entry(for food: RepeatingFood, on day: RepeatingDay, calendar: Calendar) -> FoodEntry {
-        copy(
+        var entry = copy(
             food.food,
             id: entryID(foodID: food.id, day: day),
             timestamp: day.date(atMinuteOfDay: food.minuteOfDay, calendar: calendar),
             mealType: food.food.mealType
         )
+        entry.repeatingFoodID = food.id
+        return entry
+    }
+
+    /// Older automatic entries have a version 8 ID but no stored schedule link.
+    static func mayBeLegacyEntry(_ entry: FoodEntry) -> Bool {
+        entry.repeatingFoodID == nil && (entry.id.uuid.6 >> 4) == 0x8
     }
 
     /// What one food has to log, oldest day first.

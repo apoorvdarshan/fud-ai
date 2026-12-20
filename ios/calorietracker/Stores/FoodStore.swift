@@ -368,6 +368,8 @@ class FoodStore {
             // FoodEntry.encode drops raw bytes by design, the favorite would
             // come back image-less on the next launch.
             var favorite = entry
+            // A favorite is a template for new entries, not one the repeating food logged.
+            favorite.repeatingFoodID = nil
             offloadImageToDiskIfNeeded(&favorite)
             favorites.append(favorite)
         }
@@ -443,6 +445,14 @@ class FoodStore {
         let previous = entries[index]
         let previousFilenames = Set(previous.allImageFilenames)
         var entry = entry
+        // The same row stays logged by the same repeating food (#805), whichever screen
+        // rebuilt it and whatever day it moved to.
+        if entry.repeatingFoodID == nil { entry.repeatingFoodID = previous.repeatingFoodID }
+        // Resolve a legacy ID against the original date before the edit moves it out of range.
+        if entry.repeatingFoodID == nil, previous.timestamp != entry.timestamp,
+           RepeatingFoodRules.mayBeLegacyEntry(previous) {
+            entry.repeatingFoodID = RepeatingFoodStore(defaults: defaults).repeatingFood(for: previous)?.id
+        }
         offloadImageToDiskIfNeeded(&entry)
         entries[index] = entry
         guard saveEntries() else {
@@ -629,7 +639,9 @@ class FoodStore {
     static func mergingByID(_ existing: [FoodEntry], with incoming: [FoodEntry]) -> [FoodEntry] {
         var order: [UUID] = []
         var byID: [UUID: FoodEntry] = [:]
-        for entry in existing + incoming {
+        for var entry in existing + incoming {
+            // A copy from Apple Health has no repeating food link; the row it replaces keeps it.
+            if entry.repeatingFoodID == nil { entry.repeatingFoodID = byID[entry.id]?.repeatingFoodID }
             if byID.updateValue(entry, forKey: entry.id) == nil {
                 order.append(entry.id)
             }

@@ -540,6 +540,135 @@ struct RepeatingFoodsTests {
         }
     }
 
+    // MARK: - Moved entries and copies
+
+    @Test func aLoggedEntryMovedToAnotherDayKeepsItsRepeatingFood() throws {
+        try withStores { defaults, foods, store, backupDir in
+            let created = try #require(store.add(
+                vitamin(), weekdays: [1, 2, 3, 4, 5], minuteOfDay: 8 * 60, mealType: .breakfast,
+                loggingInto: foods, now: date(2026, 12, 14, 7, 0), calendar: calendar
+            ))
+            #expect(store.logDueFoods(into: foods, now: date(2026, 12, 15, 9, 0), calendar: calendar) == 2)
+            let logged = try #require(foods.entries.first { $0.timestamp == date(2026, 12, 14, 8, 0) })
+            #expect(logged.repeatingFoodID == created.id)
+            let scheduleBefore = try #require(store.foods.first)
+
+            // The Edit Food screen rebuilds the entry under its id at the new date and time.
+            let edited = FoodEntry(
+                id: logged.id, name: logged.name, calories: logged.calories, protein: logged.protein,
+                carbs: logged.carbs, fat: logged.fat, timestamp: date(2026, 12, 11, 20, 0),
+                source: logged.source, mealType: .dinner, repeatingFoodID: logged.repeatingFoodID
+            )
+            #expect(foods.updateEntry(edited))
+            let moved = try #require(foods.entries.first { $0.id == logged.id })
+            #expect(store.repeatingFood(for: moved, calendar: calendar)?.id == created.id)
+
+            // A path that rebuilds the entry under its id without the link still keeps it.
+            let rebuilt = FoodEntry(
+                id: logged.id, name: "Vitamin", calories: 5, protein: 0, carbs: 1, fat: 0,
+                timestamp: date(2026, 12, 9, 8, 0), source: .manual, mealType: .breakfast
+            )
+            #expect(foods.updateEntry(rebuilt))
+            let movedAgain = try #require(foods.entries.first { $0.id == logged.id })
+            #expect(movedAgain.repeatingFoodID == created.id)
+            #expect(store.repeatingFood(for: movedAgain, calendar: calendar)?.id == created.id)
+            let byVoice = movedAgain.voiceAssistantCopy(timestamp: date(2026, 12, 2, 8, 0))
+            #expect(byVoice.repeatingFoodID == created.id)
+
+            // The schedule is untouched and the day the entry left is not logged again.
+            #expect(store.logDueFoods(into: foods, now: date(2026, 12, 15, 10, 0), calendar: calendar) == 0)
+            #expect(foods.entries.count == 2)
+            let scheduleAfter = try #require(store.foods.first)
+            #expect(store.foods.count == 1)
+            #expect(scheduleAfter.weekdays == scheduleBefore.weekdays)
+            #expect(scheduleAfter.minuteOfDay == scheduleBefore.minuteOfDay)
+            #expect(scheduleAfter.lastLoggedDay == scheduleBefore.lastLoggedDay)
+
+            // The link is saved with the diary.
+            let reloaded = FoodStore(observesExternalChanges: false, defaults: defaults, corruptBackupDirectory: backupDir)
+            let saved = try #require(reloaded.entries.first { $0.id == logged.id })
+            #expect(saved.repeatingFoodID == created.id)
+            #expect(store.repeatingFood(for: saved, calendar: calendar)?.id == created.id)
+        }
+    }
+
+    @Test func copiesOfALoggedEntryDoNotRepeat() throws {
+        try withStores { _, foods, store, _ in
+            let created = try #require(store.add(
+                vitamin(), weekdays: RepeatingFoodRules.allWeekdays, minuteOfDay: 8 * 60, mealType: .breakfast,
+                loggingInto: foods, now: date(2026, 12, 14, 7, 0), calendar: calendar
+            ))
+            #expect(store.logDueFoods(into: foods, now: date(2026, 12, 14, 9, 0), calendar: calendar) == 1)
+            let logged = try #require(foods.entries.first)
+            #expect(store.repeatingFood(for: logged, calendar: calendar)?.id == created.id)
+
+            // Log Again and Copy From Day, onto another day and onto the same day.
+            for timestamp in [date(2026, 12, 20, 8, 0), date(2026, 12, 14, 8, 0)] {
+                let copy = logged.duplicatedForLogging(at: timestamp, mealType: .breakfast)
+                #expect(copy.repeatingFoodID == nil)
+                #expect(foods.addEntry(copy))
+                #expect(store.repeatingFood(for: copy, calendar: calendar) == nil)
+            }
+            // A Voice copy under a new id, a favorite, and a new repeating food's template.
+            #expect(logged.voiceAssistantCopy(id: UUID()).repeatingFoodID == nil)
+            foods.toggleFavorite(logged)
+            #expect(foods.favorites.last?.repeatingFoodID == nil)
+            #expect(RepeatingFoodRules.template(from: logged, id: UUID(), mealType: .snack).repeatingFoodID == nil)
+            // A combined meal is a new entry too.
+            #expect(CombinedMeal.combine([logged, vitamin()]).repeatingFoodID == nil)
+        }
+    }
+
+    @Test func anEntryLoggedBeforeTheLinkStillRepeatsAfterAMove() throws {
+        try withStores { _, foods, store, _ in
+            let created = try #require(store.add(
+                vitamin(), weekdays: RepeatingFoodRules.allWeekdays, minuteOfDay: 8 * 60, mealType: .breakfast,
+                loggingInto: foods, now: date(2026, 12, 10, 7, 0), calendar: calendar
+            ))
+            #expect(store.logDueFoods(into: foods, now: date(2026, 12, 15, 9, 0), calendar: calendar) == 6)
+            // An older build logged it without the link, and an edit then moved it.
+            var legacy = try #require(foods.entries.first { $0.timestamp == date(2026, 12, 12, 8, 0) })
+            legacy.repeatingFoodID = nil
+            #expect(store.repeatingFood(for: legacy, calendar: calendar)?.id == created.id)
+            for timestamp in [date(2026, 12, 9, 22, 0), date(2026, 12, 15, 7, 0), date(2026, 11, 20, 8, 0)] {
+                let moved = legacy.voiceAssistantCopy(timestamp: timestamp)
+                #expect(moved.repeatingFoodID == nil)
+                #expect(store.repeatingFood(for: moved, calendar: calendar)?.id == created.id)
+            }
+            // An ordinary entry on a logged day is not mistaken for one.
+            let other = vitamin(timestamp: date(2026, 12, 12, 8, 0))
+            #expect(store.repeatingFood(for: other, calendar: calendar) == nil)
+
+            // A move made now can recover the link before the old date is lost.
+            #expect(foods.deleteEntry(legacy))
+            #expect(foods.addEntry(legacy))
+            #expect(foods.updateEntry(legacy.voiceAssistantCopy(timestamp: date(2026, 1, 1))))
+            let distant = try #require(foods.entries.first { $0.id == legacy.id })
+            #expect(distant.repeatingFoodID == created.id)
+        }
+    }
+
+    @Test func theLinkIsStoredUnderAndroidsKeyAndReadLeniently() throws {
+        let foodID = UUID()
+        var entry = vitamin(timestamp: date(2026, 12, 15, 8, 0))
+        entry.repeatingFoodID = foodID
+        let data = try JSONEncoder().encode(entry)
+        let object = try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
+        #expect(object["repeatingFoodId"] as? String == foodID.uuidString)
+        #expect(try JSONDecoder().decode(FoodEntry.self, from: data).repeatingFoodID == foodID)
+
+        // An entry saved before the link, and one with an id this build cannot read.
+        let unlinked = try JSONEncoder().encode(vitamin())
+        let plain = try #require(try JSONSerialization.jsonObject(with: unlinked) as? [String: Any])
+        #expect(plain["repeatingFoodId"] == nil)
+        #expect(try JSONDecoder().decode(FoodEntry.self, from: unlinked).repeatingFoodID == nil)
+        var foreign = plain
+        foreign["repeatingFoodId"] = "vitamin"
+        let decoded = try JSONDecoder().decode(FoodEntry.self, from: JSONSerialization.data(withJSONObject: foreign))
+        #expect(decoded.repeatingFoodID == nil)
+        #expect(decoded.name == "Multivitamin")
+    }
+
     @Test func aWipeOrRestoreUnderneathIsPickedUp() throws {
         try withStores { defaults, foods, store, _ in
             _ = try #require(store.add(

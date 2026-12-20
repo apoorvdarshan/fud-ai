@@ -173,13 +173,29 @@ final class RepeatingFoodStore {
     }
 
     /// The repeating food behind a diary entry: the one that logged it, or the one that
-    /// was made from it.
+    /// was made from it. An entry moved to another day keeps its repeating food; a copy
+    /// of it is a new entry with a new id and has none.
     func repeatingFood(for entry: FoodEntry, calendar: Calendar = .current) -> RepeatingFood? {
         guard !foods.isEmpty else { return nil }
-        let day = RepeatingDay(entry.timestamp, calendar: calendar)
-        return foods.first {
-            $0.sourceEntryID == entry.id || RepeatingFoodRules.entryID(foodID: $0.id, day: day) == entry.id
+        if let linkedID = entry.repeatingFoodID, let linked = foods.first(where: { $0.id == linkedID }) {
+            return linked
         }
+        if let source = foods.first(where: { $0.sourceEntryID == entry.id }) { return source }
+        guard RepeatingFoodRules.mayBeLegacyEntry(entry) else { return nil }
+        let day = RepeatingDay(entry.timestamp, calendar: calendar)
+        if let exact = foods.first(where: { RepeatingFoodRules.entryID(foodID: $0.id, day: day) == entry.id }) {
+            return exact
+        }
+        // A time-zone change or an edit in an older build may have shifted the date.
+        // Bound the work for entries whose original schedule has since been deleted.
+        for distance in 1...RepeatingFoodRules.catchUpLimitDays {
+            for candidate in [day.adding(days: -distance), day.adding(days: distance)] {
+                if let match = foods.first(where: {
+                    candidate <= $0.lastLoggedDay && RepeatingFoodRules.entryID(foodID: $0.id, day: candidate) == entry.id
+                }) { return match }
+            }
+        }
+        return nil
     }
 
     // MARK: - Internals

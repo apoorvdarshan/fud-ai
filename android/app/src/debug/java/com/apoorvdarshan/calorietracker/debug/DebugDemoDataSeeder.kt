@@ -62,12 +62,15 @@ internal class DebugDemoDataSeeder(private val application: FudAIApp) {
 
     /** Fill only empty diary days. No changes to the profile, tracking settings, or Health Connect. */
     suspend fun seedHomeWeek(): String {
-        val today = LocalDate.now(zone)
         val now = Instant.now()
+        val today = now.atZone(zone).toLocalDate()
         val candidates = (6 downTo 0).associate { offset ->
             val day = today.minusDays(offset.toLong())
-            day to foodsForDate(day.dayOfYear, day)
+            val menu = foodsForDate(day.dayOfYear, day)
+            day to menu
                 .filter { !it.timestamp.isAfter(now) }
+                // Before breakfast, show a sample immediately without logging a future meal.
+                .ifEmpty { listOf(menu.first().copy(timestamp = now)) }
                 .map { it.copy(customNote = SampleDataSeeder.homeSampleNote(day)) }
         }
         var added = 0

@@ -3,6 +3,7 @@ import SwiftUI
 // MARK: - Food Row
 struct FoodRow: View {
     let entry: FoodEntry
+    var onPreview: ((FullScreenImagePreview) -> Void)? = nil
     @Environment(FoodStore.self) private var foodStore
     @AppStorage(EnergyUnit.storageKey) private var energyUnit = EnergyUnit.defaultUnit
     @State private var imagePreview: FullScreenImagePreview?
@@ -36,7 +37,11 @@ struct FoodRow: View {
                         let preview = await FoodEntryPhotoLoader.viewerPreview(for: entry, matching: thumbnailPhotoID)
                         guard let preview else { return }
                         await MainActor.run {
-                            imagePreview = preview
+                            if let onPreview {
+                                onPreview(preview)
+                            } else {
+                                imagePreview = preview
+                            }
                         }
                     }
                 } label: {

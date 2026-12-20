@@ -61,6 +61,8 @@ struct HomeView: View {
     @AppStorage("healthKitEnabled") private var healthKitEnabled = false
     @State private var dailySteps: Int?
     @State private var dailyStepsFetchGeneration = 0
+    @State private var diaryPreview: FullScreenImagePreview?
+    @State private var diaryPreviewInFlight = false
     @State private var showCamera = false
     /// Falls back to the standard camera for this session if ARKit can't run (#601).
     @State private var foodCameraARFailed = false
@@ -875,7 +877,12 @@ struct HomeView: View {
                                                     .font(.title2)
                                                     .foregroundStyle(selectedFoodIDs.contains(entry.id) ? AppColors.calorie : .secondary)
                                             }
-                                            FoodRow(entry: entry)
+                                            FoodRow(entry: entry) { preview in
+                                                guard !diaryPreviewInFlight, quickActionRequest == nil,
+                                                      foodLogMethodRequest == nil, !showCamera else { return }
+                                                diaryPreviewInFlight = true
+                                                diaryPreview = preview
+                                            }
                                         }
                                         .contentShape(Rectangle())
                                         .onTapGesture {
@@ -1056,6 +1063,9 @@ struct HomeView: View {
                     homeActionBar
                 }
             }
+            .fullScreenImagePreview($diaryPreview, onDismiss: {
+                diaryPreviewInFlight = false
+            })
             .fullScreenCover(isPresented: $showCamera) {
                 let title: String? = captureImages.isEmpty ? nil : "Photo \(captureImages.count + 1)"
                 let onCancel = {
@@ -1451,10 +1461,10 @@ struct HomeView: View {
                 checkAndConsumeSharedImage()
                 prewarmFoodDestinations()
             }
-            .task(id: quickActionRequest?.id) {
+            .task(id: loggingRequestID(quickActionRequest?.id)) {
                 presentQuickActionIfPossible()
             }
-            .task(id: foodLogMethodRequest?.id) {
+            .task(id: loggingRequestID(foodLogMethodRequest?.id)) {
                 presentFoodLogMethodIfPossible()
             }
             .onChange(of: activeSheet) { oldValue, newValue in
@@ -1497,9 +1507,25 @@ struct HomeView: View {
         }
     }
 
+    // Clearing the item starts dismissal. Wait for onDismiss before allowing
+    // a second full-screen cover, then retry with the current scene and request.
+    private func loggingRequestID(_ id: UUID?) -> UUID? {
+        guard scenePhase == .active, !diaryPreviewInFlight || diaryPreview != nil else { return nil }
+        return id
+    }
+
+    private func prepareForLoggingRequest() -> Bool {
+        guard scenePhase == .active else { return false }
+        if diaryPreviewInFlight {
+            diaryPreview = nil
+            return false
+        }
+        return true
+    }
+
     @MainActor
     private func presentQuickActionIfPossible() {
-        guard let request = quickActionRequest, activeSheet == nil else { return }
+        guard let request = quickActionRequest, activeSheet == nil, prepareForLoggingRequest() else { return }
 
         let hadOpenDestination = showCamera || showBarcodeScanner || showPhotoPicker
             || showVoicePopover || showTextPopover || showManualPopover
@@ -1583,7 +1609,7 @@ struct HomeView: View {
 
     @MainActor
     private func presentFoodLogMethodIfPossible() {
-        guard let request = foodLogMethodRequest, activeSheet == nil else { return }
+        guard let request = foodLogMethodRequest, activeSheet == nil, prepareForLoggingRequest() else { return }
 
         let hadOpenDestination = showCamera || showBarcodeScanner || showPhotoPicker
             || showVoicePopover || showTextPopover || showManualPopover

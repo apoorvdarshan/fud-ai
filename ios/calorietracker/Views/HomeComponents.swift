@@ -810,7 +810,7 @@ private struct HomeEnergyMetrics: View {
     }
 
     let metrics: [Metric]
-    @ScaledMetric(relativeTo: .caption) private var columnWidth: CGFloat = 76
+    @ScaledMetric(relativeTo: .caption) private var columnWidth: CGFloat = 80
 
     var body: some View {
         ViewThatFits(in: .horizontal) {

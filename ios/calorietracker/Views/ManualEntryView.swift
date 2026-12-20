@@ -16,7 +16,10 @@ struct ManualEntryView: View {
     @State private var carbs = ""
     @State private var fat = ""
     @State private var fiber = ""
-    @State private var mealType: MealType = .currentMeal
+    @State private var mealTypeOverride: MealType?
+    private var mealType: MealType {
+        MealScheduleSettings.current.mealType(for: logDate, overridingWith: mealTypeOverride)
+    }
     @State private var submissionGate = FoodSubmissionGate()
     @FocusState private var focused: Field?
     /// Calories are typed in the energy unit in use and stored as kcal.
@@ -69,7 +72,7 @@ struct ManualEntryView: View {
                         HStack {
                             Text("Meal Type")
                             Spacer()
-                            Picker("Meal Type", selection: $mealType) {
+                            Picker("Meal Type", selection: Binding(get: { mealType }, set: { mealTypeOverride = $0 })) {
                                 ForEach(MealType.allCases, id: \.self) { meal in
                                     Label(meal.displayName, systemImage: meal.icon).tag(meal)
                                 }

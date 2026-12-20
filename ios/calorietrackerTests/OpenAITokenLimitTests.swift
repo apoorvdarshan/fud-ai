@@ -1,7 +1,25 @@
+import Foundation
 import Testing
 @testable import calorietracker
 
 struct OpenAITokenLimitTests {
+    @Test func customDeepSeekAnalysisMatchesTheBuiltInProviderOnlyOnTheOfficialHost() throws {
+        let model = "deepseek-flash"
+        let builtIn = AIProvider.deepseek.openAICompatibleExtraBody(model: model)
+        #expect((builtIn["thinking"] as? [String: String])?["type"] == "disabled")
+        for url in ["https://api.deepseek.com/chat/completions", "https://API.DEEPSEEK.COM/v1/chat/completions"] {
+            let endpoint = try #require(URL(string: url))
+            let body = AIProvider.customOpenAI.openAICompatibleExtraBody(model: model, endpoint: endpoint)
+            #expect((body["thinking"] as? [String: String])?["type"] == "disabled")
+        }
+        for url in ["https://api.deepseek.com.example.org", "https://example.org/api.deepseek.com"] {
+            let endpoint = try #require(URL(string: url))
+            let body = AIProvider.customOpenAI.openAICompatibleExtraBody(model: model, endpoint: endpoint)
+            #expect(body["thinking"] == nil)
+        }
+        #expect(AIProvider.customOpenAI.openAICompatibleExtraBody(model: model)["thinking"] == nil)
+    }
+
     @Test func customGPT6ModelsUseCompletionTokens() {
         for model in ["gpt-6", "gpt-6-sol", "gpt-6-luna", "gpt-6-astra", "gpt-6.1-sol", "gateway/openai/gpt-6-sol", "  OpenAI/GPT-6-LUNA  "] {
             #expect(AIProvider.customOpenAI.openAICompatibleTokenLimitKey(for: model) == "max_completion_tokens")

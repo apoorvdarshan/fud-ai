@@ -4,32 +4,42 @@ Fud AI's App Store and Google Play releases run on
 [apoorvdarshan/store-release](https://github.com/apoorvdarshan/store-release), a
 shared set of reusable workflows and Python tooling that started as this
 repository's own pipeline. Three thin caller workflows pin it by commit SHA, with
-the version in a `# vX.Y.Z` comment (v0.3.0 today):
+the version in a `# vX.Y.Z` comment: **v0.6.0**
+(`ef647eae9a28a7d190e45f59c6a2114d88f4a55a`).
 
 | Workflow | Trigger | What it does |
 |----------|---------|--------------|
-| [`ios-release.yml`](../.github/workflows/ios-release.yml) | `ios-vX.Y` tag | release run; the tag must equal `MARKETING_VERSION` |
-| | **Run workflow** | validation only: archive, cloud-signed export and App Store Connect validation of the IPA, plus a read-only store plan. Never uploads |
-| [`android-release.yml`](../.github/workflows/android-release.yml) | `android-vX.Y` tag | release run; the tag must equal `versionName` |
-| | **Run workflow** | validation only: the signed AAB and APK, verified, plus a read-only store plan. Never uploads, signs with Sigstore or releases |
+| [`ios-release.yml`](../.github/workflows/ios-release.yml) | `ios-v<version>` tag, e.g. `ios-v9.2.0` | **release run**: does whatever the current switches allow (see below); the tag must equal `MARKETING_VERSION` |
+| | **Run workflow** | validation only: archive, cloud-signed export and App Store Connect validation of the IPA, plus a read-only store plan. Never uploads, whatever the switches say |
+| [`android-release.yml`](../.github/workflows/android-release.yml) | `android-v<version>` tag, e.g. `android-v9.2.0` | **release run**: does whatever the current switches allow; the tag must equal `versionName` |
+| | **Run workflow** | validation only: the signed AAB and APK, verified, plus a read-only store plan. Never uploads, signs with Sigstore or releases, whatever the switches say |
 | [`store-checks.yml`](../.github/workflows/store-checks.yml) | **Run workflow** | checks the store data, [`store-release.toml`](store-release.toml) and the callers against the pinned version. Never uploads |
+
+**Pushing a tag can publish.** With the repository variables listed below,
+an `ios-v*` tag submits the version for App Review
+and releases it automatically once Apple approves, and an `android-v*` tag rolls the
+build out on Play production. Check the live values before tagging
+(`gh variable list`, or a **Run workflow** store plan).
 
 **Nothing reaches a store unless its switch is on**, and merging never releases:
 only a tag push does. The callers are rendered by store-release
 (`run.py callers render`); Store checks fails when one is edited by hand or pins
-anything but a store-release release. Update all three pins together. The pinned generator
+anything but a store-release release. Update all three pins together, by hand:
+this repository has no Dependabot configuration for these pins. The pinned generator
 requires push and pull request triggers for Store checks, so the configured
 path filters exclude every file. Use **Run workflow** to start it manually.
 
-How the pipeline behaves is documented in store-release (v0.3.0):
-[switches](https://github.com/apoorvdarshan/store-release/blob/v0.3.0/docs/switches.md),
-[secrets](https://github.com/apoorvdarshan/store-release/blob/v0.3.0/docs/secrets.md),
-[jobs and checks](https://github.com/apoorvdarshan/store-release/blob/v0.3.0/docs/workflows.md),
-[store plan](https://github.com/apoorvdarshan/store-release/blob/v0.3.0/docs/plan.md),
-[re-runs](https://github.com/apoorvdarshan/store-release/blob/v0.3.0/docs/rerun.md),
-[verifying downloads](https://github.com/apoorvdarshan/store-release/blob/v0.3.0/docs/verification.md),
-[the config file](https://github.com/apoorvdarshan/store-release/blob/v0.3.0/docs/config.md)
-and [how a new release reaches this repository](https://github.com/apoorvdarshan/store-release/blob/v0.3.0/docs/release-process.md#how-apps-receive-a-release).
+How the pipeline behaves is documented in store-release (v0.6.0):
+[switches](https://github.com/apoorvdarshan/store-release/blob/v0.6.0/docs/switches.md),
+[secrets](https://github.com/apoorvdarshan/store-release/blob/v0.6.0/docs/secrets.md),
+[jobs and checks](https://github.com/apoorvdarshan/store-release/blob/v0.6.0/docs/workflows.md),
+[store plan](https://github.com/apoorvdarshan/store-release/blob/v0.6.0/docs/plan.md),
+[re-runs](https://github.com/apoorvdarshan/store-release/blob/v0.6.0/docs/rerun.md),
+[verifying downloads](https://github.com/apoorvdarshan/store-release/blob/v0.6.0/docs/verification.md),
+[the config file](https://github.com/apoorvdarshan/store-release/blob/v0.6.0/docs/config.md)
+and [how a new release reaches an app](https://github.com/apoorvdarshan/store-release/blob/v0.6.0/docs/release-process.md#how-apps-receive-a-release)
+(it describes a Dependabot bump PR; here, make the same pin change by hand and follow
+the same validation steps).
 This file keeps only Fud AI's own facts.
 
 ## What this repository keeps
@@ -53,7 +63,8 @@ This file keeps only Fud AI's own facts.
 ## Current switches
 
 Repository **Variables** (Settings → Secrets and variables → Actions → Variables),
-as of 2026-10-21. Missing means off; any value other than
+as read with `gh variable list` on 2026-12-20. This is a snapshot: the live variables
+always win, so re-check them before tagging. Missing means off; any value other than
 `true/false/yes/no/on/off/1/0` fails the run.
 
 | Variable | Value |
@@ -61,29 +72,43 @@ as of 2026-10-21. Missing means off; any value other than
 | `IOS_RELEASE_AUTOMATION` | `true` |
 | `IOS_CREATE_VERSION` | `true` |
 | `IOS_UPLOAD_BUILD` | `true` |
-| `IOS_UPLOAD_LISTING`, `IOS_UPLOAD_WHATS_NEW`, `IOS_UPLOAD_SCREENSHOTS`, `IOS_UPLOAD_CREATIVE_ASSETS`, `IOS_SUBMIT_REVIEW`, `IOS_PUBLIC_RELEASE` | not set (off) |
+| `IOS_UPLOAD_LISTING`, `IOS_UPLOAD_WHATS_NEW` | `true` |
+| `IOS_UPLOAD_SCREENSHOTS`, `IOS_UPLOAD_CREATIVE_ASSETS` | `true` |
+| `IOS_SUBMIT_REVIEW` | `true` |
+| `IOS_PUBLIC_RELEASE` | `true` |
 | `IOS_BUILD_POLL_SECONDS`, `IOS_BUILD_WAIT_MINUTES` | not set (30 s, 120 min) |
 | `ANDROID_RELEASE_AUTOMATION` | `true` |
-| `ANDROID_UPLOAD_LISTING` | `true` |
-| `ANDROID_UPLOAD_WHATS_NEW`, `ANDROID_UPLOAD_SCREENSHOTS` | `false` |
-| `ANDROID_INTERNAL_TESTING`, `ANDROID_CLOSED_TESTING`, `ANDROID_PRODUCTION_ROLLOUT` | `false` |
+| `ANDROID_UPLOAD_LISTING`, `ANDROID_UPLOAD_WHATS_NEW` | `true` |
+| `ANDROID_UPLOAD_SCREENSHOTS` | `false` |
+| `ANDROID_PRODUCTION_ROLLOUT` | `true` |
+| `ANDROID_INTERNAL_TESTING`, `ANDROID_CLOSED_TESTING` | `false` |
 | `STORE_SYNC_REVENUECAT` | not set (off; on fails the run, since RevenueCat sync is not implemented) |
 
-With these values:
+With these values, a matching tag starts a production release once checks pass:
 
-- An `ios-vX.Y` tag creates App Store version X.Y when App Store Connect does not have
-  it yet, builds, signs and uploads the binary, and waits until App Store Connect has
-  processed it. The listing, What's New, screenshots, header and search results
-  images and review submission are left alone. The GitHub Release
-  `iOS X.Y (build N)` is created, marked Latest when X.Y is the highest iOS version.
-- An `android-vX.Y` tag builds, verifies and Sigstore-signs the AAB and APK, updates
-  the Play title, short and full description from `PLAYSTORE.md`, uploads to no Play
-  track, and creates the GitHub Release as a pre-release.
+- An `ios-v<version>` tag creates that App Store version when App Store Connect does
+  not have it yet, builds, signs and uploads the binary, and waits until App Store
+  Connect has processed it. It then updates the listing and What's New from
+  `APPSTORE.md`, replaces each screenshot set whose files differ, attaches the header
+  and search results images to the same review submission (`review_mode =
+  "with-version"`), and submits the version, with the catalog's Ready-to-Submit
+  products, for App Review. Release is set to automatic after approval, so **the
+  version goes live as soon as Apple approves it**. The GitHub Release
+  `iOS <version> (build N)` is created, marked Latest when it is the highest iOS version.
+- An `android-v<version>` tag builds, verifies and Sigstore-signs the AAB and APK,
+  updates the Play title, short and full description from `PLAYSTORE.md`, **uploads
+  the build to the Play production track** with What's New from `PLAYSTORE.md`, and
+  creates the GitHub Release marked Latest (when it is the highest version). Play
+  screenshots are left alone. Confirm availability separately after Google Play review.
 
 Each **Run workflow** prints this plan for the switches as they are at that moment
-(the `store-plan` job's summary). Try `ANDROID_INTERNAL_TESTING` before
-`ANDROID_PRODUCTION_ROLLOUT`, and leave `IOS_SUBMIT_REVIEW` and `IOS_PUBLIC_RELEASE`
-off until you intend that release.
+(the `store-plan` job's summary). For an upload-only or testing release, turn the
+relevant switches off before pushing the tag (for example `IOS_SUBMIT_REVIEW`, or
+`ANDROID_PRODUCTION_ROLLOUT` in favour of `ANDROID_INTERNAL_TESTING`), and leave them
+alone until that run has finished.
+
+The October 21, 2026 snapshot described an iOS build upload and an Android
+listing update with a GitHub pre-release. Both stores now have production enabled.
 
 ## Secrets
 
@@ -107,11 +132,12 @@ automation that does not exist yet and is not set.
 
 The CI Apple Development identity is certificate "Apple Development: Created via
 API", ID `NVNGDQGCKK`, **expiring 2027-10-14**. The same identity signs the archives
-of Verceltics, Abysm, iitjee, Quit All and Scowld, because Apple allows one
+of Verceltics, Abysm, iitjee, Quit All, Scowld and Sesslet (per store-release
+v0.6.0's provenance notes), because Apple allows one
 API-created development certificate per API key. Renewing it:
-[the shared CI signing identity](https://github.com/apoorvdarshan/store-release/blob/v0.3.0/docs/provenance.md#facts-that-only-concern-the-six-apps);
+[the shared CI signing identity](https://github.com/apoorvdarshan/store-release/blob/v0.6.0/docs/provenance.md#facts-that-only-concern-the-six-apps);
 giving another app repository a copy without the private key leaving GitHub:
-[sharing one development identity](https://github.com/apoorvdarshan/store-release/blob/v0.3.0/docs/secrets.md#sharing-one-development-identity-across-your-apps).
+[sharing one development identity](https://github.com/apoorvdarshan/store-release/blob/v0.6.0/docs/secrets.md#sharing-one-development-identity-across-your-apps).
 When it is replaced, update both `IOS_DEV_SIGNING_*` secrets here and in every
 repository listed above.
 
@@ -124,7 +150,7 @@ reset, change the pin in the same change as the new keystore secret.
 ## Release procedure
 
 1. Keep `APPSTORE.md`, `PLAYSTORE.md` and `RELEASE_NOTES.md` in sync. The tag's
-   `## ios-vX.Y` / `## android-vX.Y` section of `RELEASE_NOTES.md` becomes the
+   `## ios-v<version>` / `## android-v<version>` section of `RELEASE_NOTES.md` becomes the
    GitHub Release body; a tag without one gets GitHub's generated notes, and an
    empty or duplicated section fails the run. Store What's New comes from the What's
    New blocks in `APPSTORE.md` and `PLAYSTORE.md`, and is read (and checked, before
@@ -132,20 +158,25 @@ reset, change the pin in the same change as the new keystore secret.
 2. Bump the version: iOS `MARKETING_VERSION`; Android `versionName` and a
    `versionCode` higher than any Play has seen and than every earlier `android-v*`
    GitHub Release's.
-3. iOS: the listing, What's New, screenshot, image and review switches need App Store
-   version X.Y to exist. With `IOS_CREATE_VERSION` on, the tag run creates it.
+3. iOS: the listing, What's New, screenshot, image and review switches need the App
+   Store version to exist. With `IOS_CREATE_VERSION` on, the tag run creates it.
 4. Run **iOS Release → Run workflow** and **Android Release → Run workflow**. Both
    only validate. Apple refuses versions it has already approved, so while the
    project still has the released version, set the iOS run's `marketing_version` to
-   the next one (e.g. `7.2`); the build is validated as that version without changing
-   the project. Read each `store-plan` job's summary: it lists every write the tag
-   run would make with the current switches, and anything that would stop it.
-5. Check that the commit you tag passed **Quality checks** and, for iOS, **iOS
+   the next one (e.g. `9.3.0` while the project is on the released 9.2.0); the build
+   is validated as that version without changing the project. Read each `store-plan`
+   job's summary: it lists every write the tag run would make with the current
+   switches, and anything that would stop it.
+5. Decide what the tag should do and set the switches to match **before** tagging
+   (see [Current switches](#current-switches)). With today's values the tag submits
+   iOS for review with automatic release and rolls Android out to production.
+6. Check that the commit you tag passed **Quality checks** and, for iOS, **iOS
    tests** (start both with **Run workflow**). The tag run repeats them and
    builds nothing if one fails.
-6. Push `ios-vX.Y` / `android-vX.Y`, one tag at a time.
-7. If a later step fails, fix the cause and use **Re-run failed jobs**
-   ([re-runs](https://github.com/apoorvdarshan/store-release/blob/v0.3.0/docs/rerun.md)).
+7. Push `ios-v<version>` / `android-v<version>`, one tag at a time (GitHub creates no
+   push events when more than three tags are pushed at once).
+8. If a later step fails, fix the cause and use **Re-run failed jobs**
+   ([re-runs](https://github.com/apoorvdarshan/store-release/blob/v0.6.0/docs/rerun.md)).
 
 **Xcode Cloud** no longer builds Fud AI: its tag-triggered "Release" workflow was
 removed in App Store Connect. Xcode Cloud triggers live in App Store Connect, not in
@@ -168,7 +199,7 @@ and the archived app is checked again right after archiving.
 ## Catalog
 
 - [`catalog/products.json`](catalog/products.json): App Store and Play product ids
-  (4 subscriptions, 3 credit packs, 4 tips).
+  (4 subscriptions, 3 credit packs, 5 tips).
 - [`catalog/revenuecat.json`](catalog/revenuecat.json): RevenueCat entitlements
   (`plus`, `pro`) and offerings.
 
@@ -192,12 +223,12 @@ selection recheck. Only products listed in `products.json` are ever submitted.
 ## Store files
 
 ```
-store/screenshots/     # listing images, as live on the stores (the source of truth)
-  ios/                 # 10 App Store iPhone screenshots, 1290×2796, NN-name.png
-  ipad/                # 7 App Store 13" iPad screenshots, 2064×2752
-  iphone-duo/          # 7 App Store iPhone Duo screenshots, 1398×2034
-  watch/               # 1 Apple Watch screenshot, 416×496 (APP_WATCH_SERIES_10)
-  play/                # 8 Play phone screenshots, 1290×2796 (padded to 9:16 when staged)
+store/screenshots/     # listing images used for uploads
+  ios/                 # 8 App Store iPhone screenshots, 1320×2868, NN-name.png (APP_IPHONE_67)
+  ipad/                # 8 App Store 13" iPad screenshots, 2064×2752 (APP_IPAD_PRO_3GEN_129)
+  iphone-duo/          # 10 App Store iPhone Duo screenshots (APP_IPHONE_DUO): 5 inner 2007×2853, 5 outer 1398×2034
+  watch/               # 1 Apple Watch screenshot, 422×514 (WATCH)
+  play/                # 8 Play phone screenshots, 1080×1920 (already 9:16; pad_to_9_16 is on)
 store/creative/ios/    # App Store product page images (Asset Library)
   header/              # one header PNG, exactly 3840×1646
   search-results/      # one search results PNG or JPEG, 3:2, 1920 to 3840 wide
@@ -206,9 +237,9 @@ store/graphics/play/
 ```
 
 Each screenshot upload replaces that store's set with these files, so to change a
-listing, replace the files here first and a switch can never upload an older set.
-The app supports iPad, and App Store Connect will not submit a version without 13"
-iPad screenshots. iPhone Duo screenshots are optional until April 2027. Website and
+listing, replace the files here first. The release configuration in
+[`store-release.toml`](store-release.toml) marks the iPhone, iPad and iPhone Duo
+sets `required = true` (Watch is optional), so all three must be present. Website and
 README screenshots live in [`web/assets/screenshots/`](../web/assets/screenshots/);
 promo, social and launch graphics do not belong in the repository.
 
@@ -259,7 +290,7 @@ Earlier Android releases have no Sigstore bundle.
 With Python 3.11 or later (CI uses 3.13), from the repository root:
 
 ```bash
-git clone --branch v0.3.0 https://github.com/apoorvdarshan/store-release ../store-release
+git clone --branch v0.6.0 https://github.com/apoorvdarshan/store-release ../store-release
 python3 -I -u ../store-release/run.py --app-root . config check --files
 python3 -I -u ../store-release/run.py --app-root . catalog check
 python3 -I -u ../store-release/run.py --app-root . listing prepare --platform all --out /tmp/listing

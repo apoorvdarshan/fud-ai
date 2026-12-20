@@ -43,6 +43,7 @@ jobs:
             /ios/calorietracker/Resources/FreeExerciseDB/dist/
             /ios/calorietracker/Resources/ExerciseLabels/
             /ios/calorietracker/Resources/WaitingFactsData/
+            /ios/calorietracker/Resources/ReferenceFoods/
             /local-models/legal/
             /scripts/ci/
             /scripts/check_voice_assistant_tools.py
@@ -51,6 +52,7 @@ jobs:
             /scripts/health_insights_reference.py
             /shared/health-insights/
             /shared/nutrition-goals/
+            /shared/reference-foods/examples.json
             /ios/calorietrackerTests/HealthInsightsVectors.json
             /shared/workout-vectors/
             !/shared/workout-vectors/*_v2_*.png
@@ -129,6 +131,7 @@ jobs:
             /ios/calorietracker/Resources/FreeExerciseDB/dist/
             /ios/calorietracker/Resources/ExerciseLabels/
             /ios/calorietracker/Resources/WaitingFactsData/
+            /ios/calorietracker/Resources/ReferenceFoods/
             /local-models/legal/
             /scripts/ci/
             /shared/workout-vectors/

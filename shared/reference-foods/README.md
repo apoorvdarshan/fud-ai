@@ -137,6 +137,10 @@ with `floor(x + 0.5)`; grams and nutrients to one decimal with
   end, and only if every one of those foods lists that nutrient. Otherwise it
   stays the model's value.
 
+Sums add plain doubles from left to right, in the order of the ingredients,
+with no compensated summation, so a total that lands near a rounding boundary
+rounds the same way in the apps and in the generator.
+
 The stored USDA description on an ingredient is what the review and edit
 screens use to show the "USDA" mark. Editing an ingredient's name, calories or
 macros by hand removes it; changing only the weight keeps it. A matched single

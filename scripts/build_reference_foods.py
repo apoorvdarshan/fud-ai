@@ -166,6 +166,15 @@ def round_whole(value):
     return int(math.floor(value + 0.5))
 
 
+def sequential_sum(values):
+    """Left-to-right addition, like the apps' `+=` loops. Python 3.12+ `sum()` compensates
+    float rounding, which can move a total across a rounding boundary (688.4 vs 688.5)."""
+    total = 0
+    for value in values:
+        total += value
+    return total
+
+
 def matched_food(foods, query, grams, calories):
     if not isinstance(query, str) or not query.strip() or not grams or grams <= 0:
         return None
@@ -201,7 +210,7 @@ def apply_reference(foods, response):
                 row["referenceFood"] = None
             result["ingredients"].append(row)
         for key in ("calories", "protein", "carbs", "fat"):
-            result[key] = sum(row[key] for row in result["ingredients"])
+            result[key] = sequential_sum(row[key] for row in result["ingredients"])
         complete = len(portions) == len(ingredients)
     else:
         grams = response.get("serving_size_grams")
@@ -218,7 +227,7 @@ def apply_reference(foods, response):
     if complete:
         for name in nutrient_names:
             if all(food.values.get(name) is not None for food, _ in portions):
-                nutrients[name] = round_tenth(sum(food.values[name] * grams / 100 for food, grams in portions))
+                nutrients[name] = round_tenth(sequential_sum(food.values[name] * grams / 100 for food, grams in portions))
     result["nutrients"] = nutrients
     return result
 

@@ -426,9 +426,10 @@
     <string name="home_macro_no_goal">Kein Ziel</string>
     <string name="home_macro_goal_reached">Ziel erreicht</string>
     <string name="home_view_more">Mehr anzeigen</string>
-    <string name="home_burned">%1$s verbrannt</string>
-    <string name="home_deficit">%1$s Defizit</string>
-    <string name="home_surplus">%1$s Überschuss</string>
+    <string name="home_maintenance">Erhaltung</string>
+    <string name="home_deficit">Defizit</string>
+    <string name="home_surplus">Überschuss</string>
+    <string name="home_burned">Verbrannt</string>
     <string name="home_balanced">ausgeglichen</string>
     <string name="home_todays_food">Heutiges Essen</string>
     <string name="home_no_foods_logged">Keine Lebensmittel erfasst</string>

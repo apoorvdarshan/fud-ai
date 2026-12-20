@@ -74,18 +74,17 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.DirectionsRun
-import androidx.compose.material.icons.automirrored.outlined.DirectionsWalk
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.AddAPhoto
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.Calculate
-import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.DriveFileRenameOutline
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.CameraAlt
@@ -171,7 +170,11 @@ import com.apoorvdarshan.calorietracker.ui.util.formattedWholeNumber
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.res.pluralStringResource
@@ -708,13 +711,10 @@ DisposableEffect(lifecycleOwner, vm) {
                         current = ui.caloriesToday,
                         goal = ui.profile?.effectiveCalories ?: 2000,
                         maintenance = ui.learnedMaintenance ?: ui.profile?.maintenanceBreakdown?.maintenanceCalories,
-                        healthEnergy = ui.healthEnergy?.takeIf { it.first == ui.date }?.second
+                        healthEnergy = ui.healthEnergy?.takeIf { it.first == ui.date }?.second,
+                        steps = ui.dailySteps
                     )
-                    ui.dailySteps?.let { steps ->
-                        Spacer(Modifier.height(8.dp))
-                        DailyStepsRow(steps = steps)
-                    }
-                    Spacer(Modifier.height(12.dp))
+                    Spacer(Modifier.height(16.dp))
                     Row(
                         Modifier
                             .fillMaxWidth()
@@ -1814,69 +1814,13 @@ private fun shortDay(dow: DayOfWeek): String =
 
 // ── Calorie hero ─────────────────────────────────────────────────────
 
-/**
- * Verbatim port of the calorie hero block in HomeView.body
- * (ios/calorietracker/ContentView.swift, lines ~322–362):
- *
- *   VStack(spacing: 20) {
- *     VStack(spacing: 4) {
- *       Text("\(selectedCalories)")
- *         .font(.system(size: 72, weight: .bold, design: .rounded))
- *         .foregroundStyle(LinearGradient(colors: AppColors.calorieGradient,
- *                                         startPoint: .topLeading,
- *                                         endPoint: .bottomTrailing))
- *         .contentTransition(.numericText())
- *         .animation(.snappy, value: selectedCalories)
- *       Text("of \(calorieGoal) kcal")
- *         .font(.system(.callout, design: .rounded, weight: .medium))
- *         .foregroundStyle(.tertiary)
- *     }
- *     GeometryReader { geo in
- *       ZStack(alignment: .leading) {
- *         Capsule().fill(AppColors.calorie.opacity(0.10)).frame(height: 10)
- *         Capsule().fill(LinearGradient(.leading, .trailing))
- *                  .frame(width: max(10, geo.size.width * progress), height: 10)
- *                  .shadow(color: AppColors.calorie.opacity(0.35), radius: 8, y: 3)
- *                  .animation(.spring(response: 0.8, dampingFraction: 0.75), value: selectedCalories)
- *       }
- *     }.frame(height: 10).padding(.horizontal, 24)
- *     Text("\(caloriesRemaining) left")
- *       .font(.system(.footnote, design: .rounded, weight: .medium))
- *       .foregroundStyle(.secondary)
- *   }
- *   .padding(.vertical, 20)
- */
-@Composable
-private fun DailyStepsRow(steps: Int) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp),
-        horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Icon(
-            imageVector = Icons.AutoMirrored.Outlined.DirectionsWalk,
-            contentDescription = null,
-            modifier = Modifier.size(18.dp),
-            tint = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        Spacer(Modifier.width(6.dp))
-        Text(
-            text = pluralStringResource(R.plurals.home_daily_steps, steps, steps.formattedWholeNumber()),
-            style = MaterialTheme.typography.bodyMedium,
-            fontWeight = FontWeight.Medium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-    }
-}
-
 @Composable
 private fun CalorieHero(
     current: Int,
     goal: Int,
     maintenance: Int?,
-    healthEnergy: HealthDailyEnergy?
+    healthEnergy: HealthDailyEnergy?,
+    steps: Int?
 ) {
     val ratio = if (goal > 0) (current.toFloat() / goal).coerceIn(0f, 1f) else 0f
     val energyUnit = LocalEnergyUnit.current
@@ -1975,69 +1919,85 @@ private fun CalorieHero(
                 ),
                 maxLines = 1
             )
-            // Flame + calorie status, mirroring iOS HStack(spacing: 5) { flame.fill (11pt) ;
-            // Text(statusText) } tinted to AppColors.calorie — a pink monochrome
-            // glyph, not a multicolor emoji.
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(5.dp)
-            ) {
-                Icon(
-                    Icons.Filled.LocalFireDepartment,
-                    contentDescription = null,
-                    tint = AppColors.Calorie,
-                    modifier = Modifier.size(13.dp)
-                )
-                Text(
-                    statusText,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = AppColors.Calorie
-                )
-            }
-            if (maintenance != null && maintenance > 0) {
-                Text(
-                    text = homeMaintenanceLine(current, maintenance),
-                    textAlign = TextAlign.Center,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Medium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            healthEnergy?.let { energy ->
-                val total = energy.totalCalories
-                val burn = when {
-                    total != null && total > 0 ->
-                        stringResource(R.string.home_burned, energyUnit.number(total))
-                    energy.activeCalories > 0 ->
-                        "${stringResource(R.string.weekly_recap_active_burn)}: ${energyUnit.number(energy.activeCalories)}"
-                    else -> return@let
+            val goalLabel = stringResource(R.string.progress_stat_goal)
+            val accent = AppColors.Calorie
+            Text(
+                text = buildAnnotatedString {
+                    if (goal > 0 && current != goal) append("$goalLabel ${shownGoal.formattedWholeNumber()}  ·  ")
+                    withStyle(SpanStyle(color = accent)) { append(statusText) }
+                },
+                modifier = Modifier.widthIn(max = 200.dp),
+                textAlign = TextAlign.Center,
+                fontSize = 13.sp,
+                lineHeight = 17.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
+    HomeEnergyMetrics(current, maintenance, healthEnergy, steps)
+}
+
+private data class EnergyMetric(val label: Int, val value: String)
+
+@Composable
+private fun HomeEnergyMetrics(eaten: Int, maintenance: Int?, energy: HealthDailyEnergy?, steps: Int?) {
+    val energyUnit = LocalEnergyUnit.current
+    val metrics = buildList {
+        if (maintenance != null && maintenance > 0) {
+            add(EnergyMetric(R.string.home_maintenance, "≈${energyUnit.number(maintenance)}"))
+            if (eaten > 0) {
+                val balance = DailySummaryPolicy.balance(eatenCalories = eaten, burnedCalories = maintenance)
+                val label = when (balance.direction) {
+                    CalorieBalanceDirection.DEFICIT -> R.string.home_deficit
+                    CalorieBalanceDirection.SURPLUS -> R.string.home_surplus
+                    CalorieBalanceDirection.BALANCED -> R.string.home_balanced
                 }
-                Text(
-                    text = burn,
-                    textAlign = TextAlign.Center,
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Medium,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f)
-                )
+                add(EnergyMetric(label, energyUnit.number(balance.differenceCalories)))
+            }
+        }
+        val total = energy?.totalCalories
+        if (total != null && total > 0) {
+            add(EnergyMetric(R.string.home_burned, energyUnit.number(total)))
+        } else if (energy != null && energy.activeCalories > 0) {
+            add(EnergyMetric(R.string.weekly_recap_active_burn, energyUnit.number(energy.activeCalories)))
+        }
+        if (steps != null) add(EnergyMetric(R.string.progress_metric_steps, steps.formattedWholeNumber()))
+    }
+    if (metrics.isEmpty()) return
+    BoxWithConstraints(
+        Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(top = 14.dp),
+        contentAlignment = Alignment.TopCenter
+    ) {
+        val minimum = 76.dp * LocalDensity.current.fontScale
+        val columns = when {
+            maxWidth >= minimum * metrics.size -> metrics.size
+            maxWidth >= minimum * 2 -> 2
+            else -> 1
+        }
+        Column(Modifier.widthIn(max = 120.dp * metrics.size), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            metrics.chunked(columns).forEach { row ->
+                Row(Modifier.fillMaxWidth()) {
+                    row.forEachIndexed { index, item ->
+                        if (index > 0) {
+                            Box(Modifier.padding(top = 4.dp).width(1.dp).height(30.dp)
+                                .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.14f)))
+                        }
+                        Column(
+                            Modifier.weight(1f).padding(horizontal = 3.dp).semantics(mergeDescendants = true) {},
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(3.dp)
+                        ) {
+                            Text(item.value, fontSize = 16.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Center)
+                            Text(stringResource(item.label), fontSize = 12.sp, lineHeight = 15.sp, fontWeight = FontWeight.Medium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+                        }
+                    }
+                }
             }
         }
     }
-}
-
-@Composable
-private fun homeMaintenanceLine(eaten: Int, maintenance: Int): String {
-    val energyUnit = LocalEnergyUnit.current
-    val label = "${stringResource(R.string.settings_estimated_maintenance)}: ${energyUnit.number(maintenance)}"
-    if (eaten <= 0) return label
-    val balance = DailySummaryPolicy.balance(eatenCalories = eaten, burnedCalories = maintenance)
-    val difference = energyUnit.number(balance.differenceCalories)
-    val status = when (balance.direction) {
-        CalorieBalanceDirection.DEFICIT -> stringResource(R.string.home_deficit, difference)
-        CalorieBalanceDirection.SURPLUS -> stringResource(R.string.home_surplus, difference)
-        CalorieBalanceDirection.BALANCED -> stringResource(R.string.home_balanced)
-    }
-    return "$label · $status"
 }
 
 // ── Macro card (iOS port) ────────────────────────────────────────────

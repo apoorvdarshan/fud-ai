@@ -359,15 +359,10 @@ struct HomeView: View {
         return "\(today)-\(foodStore.entriesRevision)-\(EmpiricalMaintenance.signature(of: weightStore.entries))-\(userProfile.tdee)-\(calorieGoal)"
     }
 
-    private var homeBurnLine: String? {
+    private var selectedEnergy: HealthDailyEnergy? {
         guard healthKitEnabled, let homeEnergy,
               Calendar.current.isDate(homeEnergy.date, inSameDayAs: selectedDate) else { return nil }
-        if let total = homeEnergy.energy.totalCalories, total > 0 {
-            return String(localized: "\(energyUnit.number(kcal: total)) burned")
-        }
-        let active = homeEnergy.energy.activeCalories
-        guard active > 0 else { return nil }
-        return "\(String(localized: "Active burn")): \(energyUnit.number(kcal: active))"
+        return homeEnergy.energy
     }
 
     private func refreshHomeEnergy() async {
@@ -742,7 +737,8 @@ struct HomeView: View {
                             eaten: selectedCalories,
                             goal: calorieGoal,
                             maintenance: learnedMaintenance ?? userProfile.maintenanceBreakdown.maintenanceCalories,
-                            burnLine: homeBurnLine,
+                            healthEnergy: selectedEnergy,
+                            steps: dailySteps,
                             launchFillEpoch: launchFillEpoch
                         )
                             .frame(maxWidth: .infinity)
@@ -756,11 +752,6 @@ struct HomeView: View {
                             .task(id: "\(dailyStepsTaskKey)-\(homeBurnRefreshGeneration)") {
                                 await refreshHomeEnergy()
                             }
-
-                        if let dailySteps {
-                            DailyStepsRow(steps: dailySteps)
-                                .accessibilityIdentifier("home.steps")
-                        }
 
                         HStack(alignment: .top, spacing: 4) {
                             ForEach(displayedHomeNutrients) { nutrient in

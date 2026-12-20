@@ -453,9 +453,10 @@
     <string name="home_delete_fasting_title">Delete Fasting Log?</string>
     <string name="home_delete_fasting_message">This removes the completed fast from your diary.</string>
     <string name="home_view_more">View More</string>
-    <string name="home_burned">%1$s burned</string>
-    <string name="home_deficit">%1$s deficit</string>
-    <string name="home_surplus">%1$s surplus</string>
+    <string name="home_maintenance">Maintenance</string>
+    <string name="home_deficit">Deficit</string>
+    <string name="home_surplus">Surplus</string>
+    <string name="home_burned">Burned</string>
     <string name="home_balanced">Balanced</string>
     <string name="home_todays_food">Today\'s Food</string>
     <string name="home_no_foods_logged">No foods logged</string>

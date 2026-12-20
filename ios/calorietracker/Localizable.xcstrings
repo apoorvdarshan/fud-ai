@@ -100861,338 +100861,450 @@
         }
       }
     },
-    "%@ burned": {
+    "Maintenance": {
       "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ quemadas"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ спалено"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ yakıldı"
-          }
-        },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ محروقة"
+            "value": "الحفاظ"
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ yandırıldı"
+            "value": "Saxlama"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spáleno %@"
+            "value": "Udržování"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ verbrannt"
+            "value": "Erhaltung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantenimiento"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ brûlées"
+            "value": "Maintien"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ बर्न"
+            "value": "मेंटेनेंस"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ bruciate"
+            "value": "Mantenimento"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "消費 %@"
+            "value": "維持カロリー"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ 소모"
+            "value": "유지 칼로리"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ verbrand"
+            "value": "Onderhoud"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spalono %@"
+            "value": "Utrzymanie"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ queimadas"
+            "value": "Manutenção"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ arse"
+            "value": "Menținere"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Сожжено %@"
+            "value": "Поддержание"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koruma"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Підтримка"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "消耗 %@"
+            "value": "维持热量"
           }
         }
       }
     },
-    "%@ deficit": {
+    "Deficit": {
       "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ de déficit"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "дефіцит %@"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ açık"
-          }
-        },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "عجز %@"
+            "value": "العجز"
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ kəsir"
+            "value": "Kəsir"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "deficit %@"
+            "value": "Deficit"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ Defizit"
+            "value": "Defizit"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déficit"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "déficit de %@"
+            "value": "Déficit"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ डेफ़िसिट"
+            "value": "डेफ़िसिट"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "deficit di %@"
+            "value": "Deficit"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "不足 %@"
+            "value": "不足"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ 적자"
+            "value": "적자"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ tekort"
+            "value": "Tekort"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "deficyt %@"
+            "value": "Deficyt"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "déficit de %@"
+            "value": "Déficit"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "deficit de %@"
+            "value": "Deficit"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "дефицит %@"
+            "value": "Дефицит"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açık"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дефіцит"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "缺口 %@"
+            "value": "缺口"
           }
         }
       }
     },
-    "%@ surplus": {
+    "Surplus": {
       "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ de superávit"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "профіцит %@"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ fazla"
-          }
-        },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "فائض %@"
+            "value": "الفائض"
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ artıq"
+            "value": "Artıqlıq"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "přebytek %@"
+            "value": "Přebytek"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ Überschuss"
+            "value": "Überschuss"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Superávit"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "surplus de %@"
+            "value": "Surplus"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ सरप्लस"
+            "value": "सरप्लस"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "surplus di %@"
+            "value": "Surplus"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "超過 %@"
+            "value": "超過"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ 잉여"
+            "value": "잉여"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ overschot"
+            "value": "Overschot"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "nadwyżka %@"
+            "value": "Nadwyżka"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "superávit de %@"
+            "value": "Superávit"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "surplus de %@"
+            "value": "Surplus"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "профицит %@"
+            "value": "Профицит"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fazla"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Профіцит"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "盈余 %@"
+            "value": "盈余"
+          }
+        }
+      }
+    },
+    "Burned": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحرق"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yandırılan"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spáleno"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbrannt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quemadas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brûlées"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बर्न"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bruciate"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "消費"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "소모"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbrand"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spalono"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Queimadas"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arse"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сожжено"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yakılan"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Спалено"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "消耗"
           }
         }
       }

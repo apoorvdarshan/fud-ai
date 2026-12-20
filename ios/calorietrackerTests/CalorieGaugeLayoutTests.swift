@@ -5,14 +5,14 @@ import UIKit
 
 @MainActor
 struct CalorieGaugeLayoutTests {
-    @Test func multilineBurnReadoutCanGrowBelowTheArc() {
-        func height(_ line: String?) -> CGFloat {
-            let gauge = CalorieGauge(eaten: 1200, goal: 2000, maintenance: 2500, burnLine: line)
+    @Test func healthMetricsCanWrapBelowTheArcAtLargeTextSizes() {
+        func height(_ energy: HealthDailyEnergy?) -> CGFloat {
+            let gauge = CalorieGauge(eaten: 1900, goal: 1692, maintenance: 2470, healthEnergy: energy, steps: energy == nil ? nil : 128)
                 .dynamicTypeSize(.xxxLarge)
             return UIHostingController(rootView: gauge)
                 .sizeThatFits(in: CGSize(width: 280, height: 800)).height
         }
 
-        #expect(height("2,880\nburned") > height(nil))
+        #expect(height(.init(activeCalories: 300, totalCalories: 1407)) > height(nil))
     }
 }

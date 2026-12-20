@@ -434,9 +434,10 @@
     <string name="home_macro_no_goal">بلا هدف</string>
     <string name="home_macro_goal_reached">تم بلوغ الهدف</string>
     <string name="home_view_more">عرض المزيد</string>
-    <string name="home_burned">%1$s محروقة</string>
-    <string name="home_deficit">عجز %1$s</string>
-    <string name="home_surplus">فائض %1$s</string>
+    <string name="home_maintenance">الحفاظ</string>
+    <string name="home_deficit">العجز</string>
+    <string name="home_surplus">الفائض</string>
+    <string name="home_burned">الحرق</string>
     <string name="home_balanced">متوازن</string>
     <string name="home_todays_food">طعام اليوم</string>
     <string name="home_no_foods_logged">لم يتم تسجيل أي طعام</string>

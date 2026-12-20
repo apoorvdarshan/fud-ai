@@ -115,10 +115,19 @@ struct ReferenceFoodParityTests {
         #expect(analysis.fiber == 3)
 
         let off = GeminiService.withFoodAnalysisAddenda("Prompt", referenceFoods: false)
-        #expect(off == "Prompt\n\n" + CanonicalFoodAllergens.prompt)
+        #expect(off == "Prompt\n\n" + GeminiService.foodNameInstruction() + "\n\n" + CanonicalFoodAllergens.prompt)
         let on = GeminiService.withFoodAnalysisAddenda("Prompt", referenceFoods: true)
         #expect(on == off + "\n\n" + ReferenceFoodSettings.promptInstruction)
         #expect(ReferenceFoodSettings.promptInstruction.contains("\"usda\""))
+    }
+
+    @Test func foodNamesFollowTheAppLocalization() {
+        let instruction = GeminiService.foodNameInstruction(localization: "zh-Hans")
+        #expect(instruction.contains("zh-Hans"))
+        #expect(instruction.contains("ingredient names"))
+        #expect(instruction.contains("allergen identifiers"))
+        #expect(instruction.contains("English USDA"))
+        #expect(GeminiService.foodNameInstruction(localization: "fr").contains("(fr)"))
     }
 
     @Test func droppedBreakdownIsNotASingleFood() throws {

@@ -172,6 +172,8 @@ struct OnDeviceFoodService {
         You are a precise nutrition database. Given a food description or meal photo(s) in any language, \
         return accurate nutritional values using these rules:
 
+        \(GeminiService.foodNameInstruction())
+
         QUANTITY PARSING
         - Parse the quantity stated or clearly implied in the description or visible in the image(s).
         - "2 eggs" means 2 × ~50 g = 100 g total; calories and all nutrients must reflect the full amount.

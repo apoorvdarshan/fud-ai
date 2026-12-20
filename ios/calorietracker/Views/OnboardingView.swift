@@ -58,6 +58,7 @@ struct OnboardingView: View {
     // BYOK setup captured in onboarding (step 11) so AI is ready for the plan calc.
     @State private var byokProvider: AIProvider = AIProviderSettings.selectedProvider
     @State private var byokModel: String = AIProviderSettings.selectedModel
+    @State private var byokApiKeySaveFailed = false
     @State private var byokApiKey: String = AIProviderSettings.currentAPIKey ?? ""
     @State private var byokBaseURL: String = AIProviderSettings.customBaseURL(for: AIProviderSettings.selectedProvider) ?? ""
     @State private var showByokKey = false
@@ -1172,6 +1173,7 @@ struct OnboardingView: View {
 
     @ViewBuilder
     private var aiProviderContinueButton: some View {
+        let canContinue = hasAcceptedTerms && (aiSubstep != .byok || !byokApiKeySaveFailed)
         VStack(spacing: 10) {
             if hasAcceptedTerms, aiSubstep == .byok, !byokFieldsReady {
                 Text("Paste your \(byokProvider.apiKeyBrandName) API key in the field above. The hint text is not a key.")
@@ -1198,8 +1200,8 @@ struct OnboardingView: View {
                     )
                     .shadow(color: AppColors.calorie.opacity(0.3), radius: 8, y: 4)
             }
-            .disabled(!hasAcceptedTerms)
-            .opacity(hasAcceptedTerms ? 1 : 0.45)
+            .disabled(!canContinue)
+            .opacity(canContinue ? 1 : 0.45)
             .padding(.horizontal, 24)
             .padding(.bottom, 36)
         }
@@ -1244,6 +1246,7 @@ struct OnboardingView: View {
                     AIProviderSettings.selectedProvider = newProvider
                     byokModel = newProvider.defaultModel
                     AIProviderSettings.selectedModel = newProvider.defaultModel
+                    byokApiKeySaveFailed = false
                     byokApiKey = AIProviderSettings.apiKey(for: newProvider) ?? ""
                     byokBaseURL = AIProviderSettings.customBaseURL(for: newProvider) ?? ""
                 }
@@ -1305,13 +1308,18 @@ struct OnboardingView: View {
                     .textInputAutocapitalization(.never)
                     .onChange(of: byokApiKey) { _, k in
                         let t = k.trimmingCharacters(in: .whitespacesAndNewlines)
-                        AIProviderSettings.setAPIKey(t.isEmpty ? nil : t, for: byokProvider)
+                        byokApiKeySaveFailed = !AIProviderSettings.setAPIKey(t.isEmpty ? nil : t, for: byokProvider)
                     }
                     Button { showByokKey.toggle() } label: {
                         Image(systemName: showByokKey ? "eye.fill" : "eye.slash.fill")
                             .foregroundStyle(.secondary).font(.system(size: 14))
                     }
                     .buttonStyle(.plain)
+                }
+                if byokApiKeySaveFailed {
+                    Text("Couldn't save this change. Try again.")
+                        .font(.footnote)
+                        .foregroundStyle(.red)
                 }
             }
 

@@ -806,12 +806,13 @@ struct AIProviderSettings {
         KeychainHelper.load(key: apiKeyKeychainPrefix + provider.rawValue)
     }
 
-    static func setAPIKey(_ key: String?, for provider: AIProvider) {
+    @discardableResult
+    static func setAPIKey(_ key: String?, for provider: AIProvider) -> Bool {
         let keychainKey = apiKeyKeychainPrefix + provider.rawValue
         if let key, !key.isEmpty {
-            KeychainHelper.save(key: keychainKey, value: key)
+            return KeychainHelper.save(key: keychainKey, value: key)
         } else {
-            KeychainHelper.delete(key: keychainKey)
+            return KeychainHelper.delete(key: keychainKey)
         }
     }
 

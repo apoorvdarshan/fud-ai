@@ -101197,114 +101197,114 @@
         }
       }
     },
-    "Burned": {
+    "%@ burned": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "الحرق"
+            "value": "%@ محروقة"
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yandırılan"
+            "value": "%@ yandırıldı"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spáleno"
+            "value": "Spáleno %@"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verbrannt"
+            "value": "%@ verbrannt"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quemadas"
+            "value": "%@ quemadas"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Brûlées"
+            "value": "%@ brûlées"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "बर्न"
+            "value": "%@ बर्न"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bruciate"
+            "value": "%@ bruciate"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "消費"
+            "value": "消費 %@"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "소모"
+            "value": "%@ 소모"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verbrand"
+            "value": "%@ verbrand"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spalono"
+            "value": "Spalono %@"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Queimadas"
+            "value": "%@ queimadas"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Arse"
+            "value": "%@ arse"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Сожжено"
+            "value": "Сожжено %@"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yakılan"
+            "value": "%@ yakıldı"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Спалено"
+            "value": "%@ спалено"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "消耗"
+            "value": "消耗 %@"
           }
         }
       }

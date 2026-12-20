@@ -492,13 +492,14 @@ struct HomeView: View {
         }
     }
 
-    /// The diary scrolls behind these floating controls and can scroll fully above them.
+    /// Reserve a single row above the tabs so shortcuts never cover the meal actions.
     private var homeActionBar: some View {
-        VStack(alignment: .trailing, spacing: 12) {
+        HStack(spacing: 10) {
             // The live session uses its own floating controls.
             if !voiceAssistant.isActive, !hideVoiceShortcut {
                 VoiceAssistantHomeButton(controller: voiceAssistant)
             }
+            Spacer(minLength: 0)
             HStack(spacing: 10) {
                 if fastingStore.activeSession == nil {
                     ForEach(HomeFoodShortcuts(stored: shortcutRaw).methods.compactMap { $0 }) { method in
@@ -516,7 +517,9 @@ struct HomeView: View {
                 homeAddMenu
             }
         }
-        .padding(24)
+        .padding(.horizontal, 20)
+        .padding(.vertical, 6)
+        .background(AppColors.appBackground)
     }
 
     private var homeAddMenu: some View {
@@ -992,7 +995,7 @@ struct HomeView: View {
             .task(id: dailyStepsTaskKey) {
                 await refreshDailySteps()
             }
-            .contentMargins(.bottom, isFoodSelectionMode ? 8 : (voiceAssistant.isActive || hideVoiceShortcut ? 96 : 168), for: .scrollContent)
+            .contentMargins(.bottom, 8, for: .scrollContent)
             .sensoryFeedback(.selection, trigger: selectedFoodIDs) { _, selection in
                 !selection.isEmpty
             }
@@ -1014,15 +1017,12 @@ struct HomeView: View {
                     .padding(.horizontal, 16)
                     .padding(.vertical, 8)
                     .background(AppColors.appBackground)
+                } else {
+                    homeActionBar
                 }
             }
             .navigationTitle("")
             .navigationBarTitleDisplayMode(.inline)
-            .overlay(alignment: .bottomTrailing) {
-                if !isFoodSelectionMode {
-                    homeActionBar
-                }
-            }
             .fullScreenImagePreview($diaryPreview, onDismiss: {
                 diaryPreviewInFlight = false
             })

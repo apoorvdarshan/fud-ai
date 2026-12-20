@@ -424,7 +424,7 @@
     <string name="home_maintenance">Udržování</string>
     <string name="home_deficit">Deficit</string>
     <string name="home_surplus">Přebytek</string>
-    <string name="home_burned">Spáleno</string>
+    <string name="home_burned">Spáleno %1$s</string>
     <string name="home_balanced">vyrovnáno</string>
     <string name="home_todays_food">Dnešní jídlo</string>
     <string name="home_no_foods_logged">Žádná zapsaná jídla</string>

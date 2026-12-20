@@ -429,7 +429,7 @@
     <string name="home_maintenance">मेंटेनेंस</string>
     <string name="home_deficit">डेफ़िसिट</string>
     <string name="home_surplus">सरप्लस</string>
-    <string name="home_burned">बर्न</string>
+    <string name="home_burned">%1$s बर्न</string>
     <string name="home_balanced">संतुलित</string>
     <string name="home_todays_food">आज का भोजन</string>
     <string name="home_no_foods_logged">कोई भोजन लॉग नहीं किया गया</string>

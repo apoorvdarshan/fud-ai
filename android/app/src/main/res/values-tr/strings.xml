@@ -408,7 +408,7 @@
     <string name="home_maintenance">Koruma</string>
     <string name="home_deficit">Açık</string>
     <string name="home_surplus">Fazla</string>
-    <string name="home_burned">Yakılan</string>
+    <string name="home_burned">%1$s yakıldı</string>
     <string name="home_balanced">dengeli</string>
     <string name="home_todays_food">Bugünün Yiyecekleri</string>
     <string name="home_no_foods_logged">Kaydedilen yiyecek yok</string>

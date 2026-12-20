@@ -435,7 +435,7 @@
     <string name="home_maintenance">Utrzymanie</string>
     <string name="home_deficit">Deficyt</string>
     <string name="home_surplus">Nadwyżka</string>
-    <string name="home_burned">Spalono</string>
+    <string name="home_burned">Spalono %1$s</string>
     <string name="home_balanced">bilans zerowy</string>
     <string name="home_todays_food">Dzisiejsze jedzenie</string>
     <string name="home_no_foods_logged">Brak dodanych posiłków</string>

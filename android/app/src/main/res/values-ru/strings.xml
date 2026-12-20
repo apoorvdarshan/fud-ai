@@ -388,7 +388,7 @@
     <string name="home_maintenance">Поддержание</string>
     <string name="home_deficit">Дефицит</string>
     <string name="home_surplus">Профицит</string>
-    <string name="home_burned">Сожжено</string>
+    <string name="home_burned">Сожжено %1$s</string>
     <string name="home_balanced">баланс</string>
     <string name="home_todays_food">Еда за сегодня</string>
     <string name="home_no_foods_logged">Нет записей о еде</string>

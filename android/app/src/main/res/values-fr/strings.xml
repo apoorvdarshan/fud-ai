@@ -430,7 +430,7 @@
     <string name="home_maintenance">Maintien</string>
     <string name="home_deficit">Déficit</string>
     <string name="home_surplus">Surplus</string>
-    <string name="home_burned">Brûlées</string>
+    <string name="home_burned">%1$s brûlées</string>
     <string name="home_balanced">équilibré</string>
     <string name="home_todays_food">Aliments du jour</string>
     <string name="home_no_foods_logged">Aucun aliment enregistré</string>

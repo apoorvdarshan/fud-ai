@@ -487,11 +487,10 @@ class AppFlowsTest {
         compose.onNodeWithTag("home.add").assertIsDisplayed()
         val addBounds = compose.onNodeWithTag("home.add").fetchSemanticsNode().boundsInRoot
         val voiceBounds = compose.onNodeWithTag("voiceAssistantButton").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
-        assertEquals(addBounds.left, voiceBounds.left, 1f)
-        assertEquals(addBounds.right, voiceBounds.right, 1f)
-        assertTrue("Voice sits above the add button", voiceBounds.bottom < addBounds.top)
-        assertTrue("The diary keeps its full viewport behind the floating controls",
-            compose.onNodeWithTag("home.diary").fetchSemanticsNode().boundsInRoot.bottom > addBounds.bottom)
+        assertEquals(addBounds.center.y, voiceBounds.center.y, 1f)
+        assertTrue("Voice and add have separate targets", !voiceBounds.overlaps(addBounds))
+        assertTrue("The meal list ends above the action row",
+            compose.onNodeWithTag("home.diary").fetchSemanticsNode().boundsInRoot.bottom <= addBounds.top)
         assertTrue("The action row stays above the tabs", addBounds.bottom <=
             compose.onNodeWithTag("nav.home").fetchSemanticsNode().boundsInRoot.top)
         for (tab in listOf("progress", "coach", "settings", "workouts", "home")) {

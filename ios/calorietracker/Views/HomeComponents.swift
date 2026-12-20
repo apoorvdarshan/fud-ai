@@ -585,31 +585,14 @@ struct CalorieGauge: View {
     private var shownEaten: Int { energyUnit.displayValue(kcal: eaten) }
     private var shownGoal: Int { energyUnit.displayValue(kcal: goal) }
 
-    private var metrics: [HomeEnergyMetrics.Metric] {
-        var result: [HomeEnergyMetrics.Metric] = []
-        if maintenance > 0 {
-            result.append(.init(id: "home.maintenance", label: String(localized: "Maintenance"),
-                                value: "≈\(energyUnit.number(kcal: maintenance))"))
-            if eaten > 0 {
-                let balance = DailySummaryPolicy.balance(eatenCalories: eaten, burnedCalories: maintenance)
-                let label = switch balance.direction {
-                case .deficit: String(localized: "Deficit")
-                case .surplus: String(localized: "Surplus")
-                case .balanced: String(localized: "Balanced")
-                }
-                result.append(.init(id: "home.balance", label: label,
-                                    value: energyUnit.number(kcal: balance.differenceCalories)))
-            }
-        }
+    private var burn: String? {
         if let total = healthEnergy?.totalCalories, total > 0 {
-            result.append(.init(id: "home.burn", label: String(localized: "Burned"), value: energyUnit.number(kcal: total)))
-        } else if let active = healthEnergy?.activeCalories, active > 0 {
-            result.append(.init(id: "home.burn", label: String(localized: "Active burn"), value: energyUnit.number(kcal: active)))
+            return String(localized: "\(energyUnit.number(kcal: total)) burned")
         }
-        if let steps {
-            result.append(.init(id: "home.steps", label: String(localized: "Steps"), value: steps.formatted()))
+        if let active = healthEnergy?.activeCalories, active > 0 {
+            return "\(String(localized: "Active burn")): \(energyUnit.number(kcal: active))"
         }
-        return result
+        return nil
     }
 
     private var statusText: String {
@@ -629,7 +612,7 @@ struct CalorieGauge: View {
     }
 
     var body: some View {
-        VStack(spacing: 14) {
+        VStack(spacing: 7) {
             ZStack(alignment: .top) {
                 ZStack {
                     // Top-semicircle track (9 o'clock -> 12 -> 3 o'clock). The .padding keeps the stroke
@@ -664,6 +647,9 @@ struct CalorieGauge: View {
                         .textCase(.uppercase)
                         .tracking(0.5)
                         .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.4)
+                        .frame(maxWidth: 108)
 
                     Text(shownEaten.formatted())
                         .font(.system(size: 50, weight: .bold, design: .rounded))
@@ -675,6 +661,7 @@ struct CalorieGauge: View {
                         .animation(.snappy, value: shownEaten)
                         .lineLimit(1)
                         .minimumScaleFactor(0.6)
+                        .frame(maxWidth: 180)
 
                     let goalLabel = "\(String(localized: "Goal")) \(shownGoal.formatted())"
                     let status = Text(statusText).foregroundStyle(AppColors.calorie)
@@ -699,7 +686,42 @@ struct CalorieGauge: View {
             }
             .frame(width: diameter)
 
-            HomeEnergyMetrics(metrics: metrics)
+            if maintenance > 0 {
+                summaryRow {
+                    energyValue(String(localized: "Maintenance"), "≈\(energyUnit.number(kcal: maintenance))")
+                        .accessibilityIdentifier("home.maintenance")
+                    if eaten > 0 {
+                        let balance = DailySummaryPolicy.balance(eatenCalories: eaten, burnedCalories: maintenance)
+                        let label = switch balance.direction {
+                        case .deficit: String(localized: "Deficit")
+                        case .surplus: String(localized: "Surplus")
+                        case .balanced: String(localized: "Balanced")
+                        }
+                        energyValue(label, energyUnit.number(kcal: balance.differenceCalories))
+                            .accessibilityIdentifier("home.balance")
+                    }
+                }
+            }
+            if burn != nil || steps != nil {
+                summaryRow {
+                    if let burn {
+                        Label {
+                            Text(burn)
+                        } icon: {
+                            Image(systemName: "flame.fill").foregroundStyle(AppColors.calorie)
+                        }
+                        .accessibilityIdentifier("home.burn")
+                    }
+                    if let steps {
+                        Label {
+                            Text(String(localized: "\(steps) steps"))
+                        } icon: {
+                            Image(systemName: "figure.walk").foregroundStyle(AppColors.calorie)
+                        }
+                        .accessibilityIdentifier("home.steps")
+                    }
+                }
+            }
         }
         .frame(minHeight: diameter * 0.58, alignment: .top)
         .onAppear {
@@ -707,6 +729,26 @@ struct CalorieGauge: View {
         }
         .onChange(of: launchFillEpoch) { _, _ in playLaunchFill() }
         .onChange(of: progress) { _, newValue in shownProgress = newValue }
+    }
+
+    private func energyValue(_ label: String, _ value: String) -> some View {
+        HStack(spacing: 4) {
+            Text(label)
+            Text(value).fontWeight(.semibold).foregroundStyle(AppColors.calorie)
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    private func summaryRow<Content: View>(@ViewBuilder content: () -> Content) -> some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 16, content: content)
+            VStack(spacing: 4, content: content)
+        }
+        .font(.system(.footnote, design: .rounded, weight: .medium))
+        .labelStyle(.titleAndIcon)
+        .foregroundStyle(.secondary)
+        .multilineTextAlignment(.center)
+        .fixedSize(horizontal: false, vertical: true)
     }
 
     /// Snap to empty, then let the arc's implicit .animation spring it up to the
@@ -798,68 +840,6 @@ struct MacroVerticalBar: View {
         shownProgress = 0
         DispatchQueue.main.async {
             withAnimation(.spring(response: 0.9, dampingFraction: 0.85)) { shownProgress = progress }
-        }
-    }
-}
-
-private struct HomeEnergyMetrics: View {
-    struct Metric: Identifiable {
-        let id: String
-        let label: String
-        let value: String
-    }
-
-    let metrics: [Metric]
-    @ScaledMetric(relativeTo: .caption) private var columnWidth: CGFloat = 80
-
-    var body: some View {
-        ViewThatFits(in: .horizontal) {
-            row(metrics).frame(minWidth: columnWidth * CGFloat(metrics.count))
-            if metrics.count > 2 {
-                VStack(spacing: 12) {
-                    row(Array(metrics.prefix(2)))
-                    row(Array(metrics.dropFirst(2)))
-                }
-                .frame(minWidth: columnWidth * 2)
-            }
-            VStack(spacing: 10) {
-                ForEach(metrics) { metric in row([metric]) }
-            }
-        }
-        .frame(maxWidth: CGFloat(metrics.count) * columnWidth * 1.6)
-        .multilineTextAlignment(.center)
-    }
-
-    private func row(_ items: [Metric]) -> some View {
-        HStack(alignment: .top, spacing: 0) {
-            ForEach(items) { item in
-                VStack(spacing: 3) {
-                    Text(item.value)
-                        .font(.system(.callout, design: .rounded, weight: .semibold))
-                        .monospacedDigit()
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.85)
-                    Text(item.label)
-                        .font(.system(.caption, design: .rounded, weight: .medium))
-                        .foregroundStyle(.secondary)
-                        .minimumScaleFactor(0.85)
-                }
-                .padding(.horizontal, 3)
-                .frame(minWidth: 0, maxWidth: .infinity)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel(item.label)
-                .accessibilityValue(item.value)
-                .accessibilityIdentifier(item.id)
-                .overlay(alignment: .trailing) {
-                    if item.id != items.last?.id {
-                        Rectangle()
-                            .fill(.primary.opacity(0.15))
-                            .frame(width: 1)
-                            .padding(.vertical, 4)
-                    }
-                }
-            }
         }
     }
 }

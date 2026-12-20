@@ -139,6 +139,7 @@ fun MacroCard(
             Text(
                 label,
                 fontSize = 11.sp,
+                lineHeight = 15.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 1
@@ -146,6 +147,7 @@ fun MacroCard(
             Text(
                 statusText,
                 fontSize = 10.sp,
+                lineHeight = 13.sp,
                 fontWeight = FontWeight.Medium,
                 color = if (goal > 0 && current > goal) {
                     AppColors.Calorie

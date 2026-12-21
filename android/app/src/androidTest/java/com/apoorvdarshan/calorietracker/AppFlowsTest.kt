@@ -297,7 +297,16 @@ class AppFlowsTest {
             leadingEdge = shortcut.left
         }
         compose.onNodeWithTag("home.favorites").assertDoesNotExist()
-        openManualEntry()
+        // Camera scans barcodes too, so Photo & Scan has no separate Barcode row.
+        compose.onNodeWithTag("home.add").performClick()
+        clickText(R.string.home_menu_photo_scan)
+        compose.onNodeWithText(string(R.string.home_menu_camera_note)).assertIsDisplayed()
+        compose.onNodeWithText(string(R.string.home_menu_from_photos)).assertIsDisplayed()
+        compose.onNodeWithText(string(R.string.home_menu_barcode)).assertDoesNotExist()
+        clickText(R.string.back)
+        clickText(R.string.home_menu_describe_meal)
+        clickText(R.string.home_menu_manual_entry)
+        waitFor(hasTestTag("manual.name"))
     }
 
     @Test

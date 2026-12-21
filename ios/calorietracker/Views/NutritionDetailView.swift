@@ -60,7 +60,8 @@ struct NutritionDetailView: View {
                             label: "Water",
                             value: waterUnit.displayValue(forMilliliters: waterStore.total(on: date)),
                             unit: waterUnit.symbol,
-                            goal: waterUnit.displayValue(forMilliliters: waterDailyGoal)
+                            goal: waterUnit.displayValue(forMilliliters: waterDailyGoal),
+                            progress: Self.fraction(Double(waterStore.total(on: date)), of: Double(waterDailyGoal))
                         )
                     } header: {
                         Text("Water")
@@ -71,10 +72,10 @@ struct NutritionDetailView: View {
                 }
 
                 Section("Macros") {
-                    NutritionDetailRow(icon: "flame.fill", label: "Calories", value: "\(energyUnit.displayValue(kcal: foodStore.calories(for: date)))", unit: energyUnit.symbol, goal: "\(energyUnit.displayValue(kcal: userProfile.effectiveCalories))")
-                    NutritionDetailRow(icon: "p.circle.fill", label: "Protein", value: MacroValueFormatter.string(foodStore.protein(for: date)), unit: "g", goal: "\(userProfile.effectiveProtein)")
-                    NutritionDetailRow(icon: "c.circle.fill", label: "Carbs", value: MacroValueFormatter.string(foodStore.carbs(for: date)), unit: "g", goal: "\(userProfile.effectiveCarbs)")
-                    NutritionDetailRow(icon: "f.circle.fill", label: "Fat", value: MacroValueFormatter.string(foodStore.fat(for: date)), unit: "g", goal: "\(userProfile.effectiveFat)")
+                    NutritionDetailRow(icon: "flame.fill", label: "Calories", value: "\(energyUnit.displayValue(kcal: foodStore.calories(for: date)))", unit: energyUnit.symbol, goal: "\(energyUnit.displayValue(kcal: userProfile.effectiveCalories))", progress: Self.fraction(Double(foodStore.calories(for: date)), of: Double(userProfile.effectiveCalories)))
+                    NutritionDetailRow(icon: "p.circle.fill", label: "Protein", value: MacroValueFormatter.string(foodStore.protein(for: date)), unit: "g", goal: "\(userProfile.effectiveProtein)", progress: Self.fraction(foodStore.protein(for: date), of: Double(userProfile.effectiveProtein)))
+                    NutritionDetailRow(icon: "c.circle.fill", label: "Carbs", value: MacroValueFormatter.string(foodStore.carbs(for: date)), unit: "g", goal: "\(userProfile.effectiveCarbs)", progress: Self.fraction(foodStore.carbs(for: date), of: Double(userProfile.effectiveCarbs)))
+                    NutritionDetailRow(icon: "f.circle.fill", label: "Fat", value: MacroValueFormatter.string(foodStore.fat(for: date)), unit: "g", goal: "\(userProfile.effectiveFat)", progress: Self.fraction(foodStore.fat(for: date), of: Double(userProfile.effectiveFat)))
                 }
                 .listRowBackground(AppColors.appCard)
 
@@ -158,8 +159,14 @@ struct NutritionDetailView: View {
             label: nutrient.displayName,
             value: formatMicro(value),
             unit: nutrient.unit,
-            goal: "\(optionalNutrientGoals.goal(for: nutrient))"
+            goal: "\(optionalNutrientGoals.goal(for: nutrient))",
+            progress: Self.fraction(value, of: Double(optionalNutrientGoals.goal(for: nutrient)))
         )
+    }
+
+    /// Nil without a goal, so the row shows no bar.
+    static func fraction(_ value: Double, of goal: Double) -> Double? {
+        goal > 0 ? value / goal : nil
     }
 }
 
@@ -169,8 +176,20 @@ struct NutritionDetailRow: View {
     let value: String
     let unit: String
     var goal: String? = nil
+    /// How far toward the goal, 0–1 or more; shows a slanted bar under the row.
+    var progress: Double? = nil
 
     var body: some View {
+        VStack(alignment: .leading, spacing: 7) {
+            row
+            if let progress {
+                SlantedProgressBar(progress: progress, colors: AppColors.calorieGradient, height: 6, count: 20, gap: 2, glows: false)
+                    .padding(.leading, icon == nil ? 0 : 36)
+            }
+        }
+    }
+
+    private var row: some View {
         HStack(spacing: 12) {
             if let icon {
                 Image(systemName: icon)

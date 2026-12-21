@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.ui.progress
 
+import com.apoorvdarshan.calorietracker.ui.components.SlantedSegmentBar
 import com.apoorvdarshan.calorietracker.models.WeeklyChallengeLeaderboard
 import com.apoorvdarshan.calorietracker.data.WeeklyChallengeResult
 import androidx.compose.ui.text.style.TextDirection
@@ -428,16 +429,13 @@ private fun WeekCalendarStrip(weekStart: LocalDate) {
                     color = if (isToday) AppColors.Calorie else MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1
                 )
-                Box(
-                    Modifier
-                        .padding(top = 4.dp)
-                        .fillMaxWidth()
-                        .height(if (isToday) 8.dp else 6.dp)
-                        .clip(RoundedCornerShape(50))
-                        .background(
-                            if (passed) AppColors.Calorie
-                            else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)
-                        )
+                SlantedSegmentBar(
+                    if (passed) 1f else 0f,
+                    listOf(AppColors.Calorie),
+                    Modifier.padding(top = 4.dp),
+                    height = if (isToday) 8.dp else 6.dp,
+                    count = 1,
+                    track = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)
                 )
             }
         }
@@ -747,20 +745,13 @@ private fun WeekScoreBar(
             )
             Text(valueText, fontWeight = FontWeight.Bold, color = bar)
         }
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .height(if (emphasized) 10.dp else 8.dp)
-                .clip(RoundedCornerShape(50))
-                .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f))
-        ) {
-            Box(
-                Modifier
-                    .fillMaxWidth(fraction.coerceIn(0f, 1f))
-                    .fillMaxHeight()
-                    .background(bar)
-            )
-        }
+        SlantedSegmentBar(
+            fraction,
+            if (emphasized) AppColors.CalorieGradientColors else listOf(bar),
+            height = if (emphasized) 10.dp else 8.dp,
+            count = 16,
+            track = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)
+        )
     }
 }
 
@@ -791,23 +782,15 @@ private fun WeekDayTrack(
                 textAlign = TextAlign.End
             )
         }
-        Row(
-            modifier = Modifier.fillMaxWidth().height(if (emphasized) 10.dp else 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(4.dp)
-        ) {
-            repeat(7) { index ->
-                Box(
-                    Modifier
-                        .weight(1f)
-                        .fillMaxHeight()
-                        .clip(RoundedCornerShape(50))
-                        .background(
-                            if (index < filled) bar
-                            else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)
-                        )
-                )
-            }
-        }
+        SlantedSegmentBar(
+            filled / 7f,
+            if (emphasized) AppColors.CalorieGradientColors else listOf(bar),
+            height = if (emphasized) 10.dp else 8.dp,
+            count = 7,
+            gap = 4.dp,
+            wholeSegments = true,
+            track = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)
+        )
     }
 }
 

@@ -5,16 +5,17 @@ import android.graphics.Canvas
 import android.graphics.Color as AndroidColor
 import android.graphics.DashPathEffect
 import android.graphics.LinearGradient
+import android.graphics.Path
 import android.graphics.Paint
 import android.graphics.RectF
 import android.graphics.Shader
 
 /**
  * Glance has no Canvas / arc primitives, so the Home-style dashed speedometer
- * gauge and the vertical nutrient bars are rasterized into Bitmaps in the
+ * gauge and the slanted nutrient bars are rasterized into Bitmaps in the
  * widget update path and drawn via Image(provider = ImageProvider(bitmap)).
  * Colors come from the snapshot's synced theme (Fud Pink fallback), mirroring
- * the iOS widget's SpeedometerGauge / VerticalNutrientBar pair.
+ * the iOS widget's SpeedometerGauge / NutrientLoadingBar pair.
  */
 
 const val DEFAULT_THEME_START = 0xFF375F
@@ -72,36 +73,42 @@ fun speedometerBitmap(
     return bitmap
 }
 
-/** Vertical fill tube — dim theme track with a bottom-up gradient fill. */
-fun verticalBarBitmap(
+/** Slanted segments in a row, like the app's Home loading bars: a dim theme track
+ *  with a left-to-right gradient fill clipped at [progress]. Mirrors iOS `SlantedProgressBar`. */
+fun slantedBarBitmap(
     widthPx: Int,
     heightPx: Int,
     progress: Float,
     startRgb: Int,
-    endRgb: Int
+    endRgb: Int,
+    count: Int = 10,
+    gapPx: Float = heightPx * 0.3f
 ): Bitmap {
-    val bitmap = Bitmap.createBitmap(widthPx.coerceAtLeast(1), heightPx.coerceAtLeast(1), Bitmap.Config.ARGB_8888)
+    val w = widthPx.coerceAtLeast(2)
+    val h = heightPx.coerceAtLeast(2)
+    val bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
     val canvas = Canvas(bitmap)
-    val radius = widthPx / 2f
-
-    val trackPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        style = Paint.Style.FILL
-        color = track(startRgb)
+    val skew = h * 0.45f
+    val segment = (w - skew - gapPx * (count - 1)) / count
+    val path = Path().apply {
+        for (index in 0 until count) {
+            val x = index * (segment + gapPx)
+            moveTo(x + skew, 0f)
+            lineTo(x + skew + segment, 0f)
+            lineTo(x + segment, h.toFloat())
+            lineTo(x, h.toFloat())
+            close()
+        }
     }
-    canvas.drawRoundRect(RectF(0f, 0f, widthPx.toFloat(), heightPx.toFloat()), radius, radius, trackPaint)
-
+    canvas.drawPath(path, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = track(startRgb) })
     val clamped = progress.coerceIn(0f, 1f)
     if (clamped > 0f) {
-        val fillH = (heightPx * clamped).coerceAtLeast(widthPx.toFloat())
-        val fg = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            style = Paint.Style.FILL
-            shader = LinearGradient(
-                0f, heightPx.toFloat(), 0f, heightPx - fillH,
-                opaque(startRgb), opaque(endRgb),
-                Shader.TileMode.CLAMP
-            )
-        }
-        canvas.drawRoundRect(RectF(0f, heightPx - fillH, widthPx.toFloat(), heightPx.toFloat()), radius, radius, fg)
+        canvas.save()
+        canvas.clipRect(0f, 0f, w * clamped, h.toFloat())
+        canvas.drawPath(path, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            shader = LinearGradient(0f, 0f, w.toFloat(), 0f, opaque(startRgb), opaque(endRgb), Shader.TileMode.CLAMP)
+        })
+        canvas.restore()
     }
     return bitmap
 }

@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.ui.progress
 
+import com.apoorvdarshan.calorietracker.ui.components.SlantedSegmentBar
 import com.apoorvdarshan.calorietracker.ui.navigation.FudAIRoutes
 import android.text.format.DateUtils
 import androidx.compose.animation.core.Spring
@@ -2314,27 +2315,7 @@ private fun MacroProgressRow(label: String, current: Double, goal: Int, unit: St
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
             )
         }
-        BoxWithConstraints(Modifier.fillMaxWidth().height(8.dp)) {
-            val w = maxWidth
-            Box(
-                Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp))
-                    .background(AppColors.Calorie.copy(alpha = 0.12f))
-            )
-            val barWidth = (w * progress).coerceAtLeast(6.dp)
-            Box(
-                Modifier
-                    .width(barWidth)
-                    .height(8.dp)
-                    .shadow(
-                        elevation = 4.dp,
-                        shape = RoundedCornerShape(4.dp),
-                        ambientColor = AppColors.Calorie.copy(alpha = 0.3f),
-                        spotColor = AppColors.Calorie.copy(alpha = 0.3f)
-                    )
-                    .clip(RoundedCornerShape(4.dp))
-                    .background(AppColors.CalorieGradient)
-            )
-        }
+        SlantedSegmentBar(progress, AppColors.CalorieGradientColors, height = 8.dp, count = 16)
     }
 }
 

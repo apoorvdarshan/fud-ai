@@ -765,15 +765,10 @@ private struct WeeklyChallengeWeekTrack: View {
                     .font(.system(.subheadline, design: .rounded, weight: .bold))
                     .foregroundStyle(bar)
             }
-            GeometryReader { proxy in
-                ZStack(alignment: .leading) {
-                    Capsule().fill(Color.primary.opacity(0.12))
-                    Capsule()
-                        .fill(bar)
-                        .frame(width: proxy.size.width * min(max(fraction, 0), 1))
-                }
-            }
-            .frame(height: emphasized ? 10 : 8)
+            SlantedProgressBar(
+                progress: fraction, colors: emphasized ? AppColors.calorieGradient : [bar],
+                height: emphasized ? 10 : 8, count: 16, glows: emphasized, track: Color.primary.opacity(0.12)
+            )
         }
     }
 }
@@ -799,13 +794,11 @@ private struct WeeklyChallengeDayTrack: View {
                     .font(.system(.subheadline, design: .rounded, weight: .semibold))
                     .foregroundStyle(emphasized ? bar : Color.primary)
             }
-            HStack(spacing: 4) {
-                ForEach(0..<7, id: \.self) { index in
-                    Capsule()
-                        .fill(index < filled ? bar : Color.primary.opacity(0.12))
-                        .frame(height: emphasized ? 10 : 8)
-                }
-            }
+            SlantedProgressBar(
+                progress: Double(filled) / 7, colors: emphasized ? AppColors.calorieGradient : [bar],
+                height: emphasized ? 10 : 8, count: 7, gap: 4, glows: emphasized,
+                wholeSegments: true, track: Color.primary.opacity(0.12)
+            )
         }
     }
 }
@@ -920,7 +913,7 @@ private struct WeekCalendarStrip: View {
                         .foregroundStyle(isToday ? AppColors.calorie : Color.secondary)
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
-                    Capsule()
+                    SlantedSegments(count: 1)
                         .fill(passed ? AppColors.calorie : Color.primary.opacity(0.12))
                         .frame(height: isToday ? 8 : 6)
                 }

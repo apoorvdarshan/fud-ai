@@ -823,27 +823,6 @@ struct CalorieGauge: View {
     }
 }
 
-/// Slanted segments in a row, like a loading bar.
-struct SlantedSegments: Shape {
-    var count = 10
-    var gap: CGFloat = 2.5
-
-    func path(in rect: CGRect) -> Path {
-        var path = Path()
-        let skew = rect.height * 0.45
-        let width = (rect.width - skew - gap * CGFloat(count - 1)) / CGFloat(count)
-        for index in 0..<count {
-            let x = rect.minX + CGFloat(index) * (width + gap)
-            path.move(to: CGPoint(x: x + skew, y: rect.minY))
-            path.addLine(to: CGPoint(x: x + skew + width, y: rect.minY))
-            path.addLine(to: CGPoint(x: x + width, y: rect.maxY))
-            path.addLine(to: CGPoint(x: x, y: rect.maxY))
-            path.closeSubpath()
-        }
-        return path
-    }
-}
-
 /// One nutrient on Home: name and amount, what's left or over, and a slanted-segment bar
 /// filling toward the goal.
 struct MacroLoadingBar: View {
@@ -873,17 +852,7 @@ struct MacroLoadingBar: View {
     }
 
     private var bar: some View {
-        let tint = gradient.first ?? AppColors.calorie
-        return ZStack(alignment: .leading) {
-            SlantedSegments().fill(tint.opacity(0.14))
-            SlantedSegments()
-                .fill(LinearGradient(colors: gradient, startPoint: .leading, endPoint: .trailing))
-                .mask(alignment: .leading) {
-                    GeometryReader { proxy in Rectangle().frame(width: proxy.size.width * shownProgress) }
-                }
-                .shadow(color: tint.opacity(0.35), radius: 3)
-        }
-        .frame(height: 9)
+        SlantedProgressBar(progress: shownProgress, colors: gradient)
     }
 
     var body: some View {

@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -200,17 +202,29 @@ private fun animatedProgress(progress: Float): Float {
     return animatable.value.coerceIn(0f, 1f)
 }
 
-/** Slanted segments in a row, like a loading bar, filled to [progress]. Mirrors iOS `SlantedSegments`. */
+/** Slanted segments in a row, like a loading bar, filled to [progress] (0–1). With
+ *  [wholeSegments] only complete segments fill (`progress × count`, rounded down). The track is
+ *  a faint tint of the fill unless [track] is given. Mirrors iOS `SlantedProgressBar`. */
 @Composable
-fun SlantedSegmentBar(progress: Float, colors: List<Color>, modifier: Modifier = Modifier, count: Int = 10) {
+fun SlantedSegmentBar(
+    progress: Float,
+    colors: List<Color>,
+    modifier: Modifier = Modifier,
+    height: Dp = 9.dp,
+    count: Int = 10,
+    gap: Dp = 2.5.dp,
+    wholeSegments: Boolean = false,
+    track: Color? = null,
+) {
     val tint = colors.firstOrNull() ?: AppColors.Calorie
-    Canvas(modifier.fillMaxWidth().height(9.dp)) {
-        val gap = 2.5.dp.toPx()
+    val fraction = progress.coerceIn(0f, 1f)
+    Canvas(modifier.fillMaxWidth().height(height)) {
+        val gapPx = gap.toPx()
         val skew = size.height * 0.45f
-        val width = (size.width - skew - gap * (count - 1)) / count
-        val path = Path().apply {
-            for (index in 0 until count) {
-                val x = index * (width + gap)
+        val width = (size.width - skew - gapPx * (count - 1)) / count
+        fun segments(upTo: Int) = Path().apply {
+            for (index in 0 until upTo.coerceAtMost(count)) {
+                val x = index * (width + gapPx)
                 moveTo(x + skew, 0f)
                 lineTo(x + skew + width, 0f)
                 lineTo(x + width, size.height)
@@ -218,9 +232,14 @@ fun SlantedSegmentBar(progress: Float, colors: List<Color>, modifier: Modifier =
                 close()
             }
         }
-        drawPath(path, tint.copy(alpha = 0.14f))
-        clipRect(right = size.width * progress) {
-            drawPath(path, Brush.horizontalGradient(colors, startX = 0f, endX = size.width))
+        val all = segments(count)
+        drawPath(all, track ?: tint.copy(alpha = 0.14f))
+        val brush = if (colors.size > 1) Brush.horizontalGradient(colors, startX = 0f, endX = size.width)
+        else SolidColor(tint)
+        if (wholeSegments) {
+            drawPath(segments((fraction * count).toInt()), brush)
+        } else {
+            clipRect(right = size.width * fraction) { drawPath(all, brush) }
         }
     }
 }

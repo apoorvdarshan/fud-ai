@@ -38,15 +38,7 @@ struct ActiveFastingRow: View {
                         .foregroundStyle(.tertiary)
                 }
 
-                GeometryReader { proxy in
-                    ZStack(alignment: .leading) {
-                        Capsule().fill(AppColors.calorie.opacity(0.16))
-                        Capsule()
-                            .fill(AppColors.calorie)
-                            .frame(width: proxy.size.width * progress)
-                    }
-                }
-                .frame(height: 5)
+                SlantedProgressBar(progress: progress, colors: AppColors.calorieGradient, height: 7, count: 16)
             }
             .padding(.vertical, 4)
         }

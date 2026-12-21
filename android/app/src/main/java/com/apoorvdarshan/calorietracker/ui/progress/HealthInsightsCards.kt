@@ -55,6 +55,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.platform.testTag
+import com.apoorvdarshan.calorietracker.ui.components.SlantedSegmentBar
 import com.apoorvdarshan.calorietracker.AppContainer
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.BodyFatEntry
@@ -425,20 +426,7 @@ private fun DietComponentBar(label: String, value: Double) {
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         Text(label, fontSize = 14.sp, fontWeight = FontWeight.Medium)
-        BoxWithConstraints(Modifier.fillMaxWidth().height(8.dp)) {
-            val width = maxWidth
-            Box(
-                Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp))
-                    .background(AppColors.Calorie.copy(alpha = 0.12f))
-            )
-            Box(
-                Modifier
-                    .width((width * value.coerceIn(0.0, 1.0).toFloat()).coerceAtLeast(6.dp))
-                    .height(8.dp)
-                    .clip(RoundedCornerShape(4.dp))
-                    .background(AppColors.CalorieGradient)
-            )
-        }
+        SlantedSegmentBar(value.coerceIn(0.0, 1.0).toFloat(), AppColors.CalorieGradientColors, height = 8.dp, count = 16)
     }
 }
 

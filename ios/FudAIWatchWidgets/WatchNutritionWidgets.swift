@@ -385,16 +385,8 @@ private struct MacroMiniLine: View {
             Text(label)
                 .font(.system(size: 8, weight: .bold, design: .rounded))
                 .frame(width: 8, alignment: .leading)
-            GeometryReader { geometry in
-                Capsule()
-                    .fill(color.opacity(0.28))
-                    .overlay(alignment: .leading) {
-                        Capsule()
-                            .fill(color)
-                            .frame(width: max(3, geometry.size.width * progress))
-                    }
-            }
-            .frame(height: 4)
+            SlantedProgressBar(progress: progress, colors: [color], height: 4, count: 6, gap: 1.5, glows: false, track: color.opacity(0.28))
+                .widgetAccentable()
             Text(WatchWidgetFormat.macro(value))
                 .font(.system(size: 8, weight: .semibold, design: .rounded))
                 .minimumScaleFactor(0.6)
@@ -417,16 +409,8 @@ private struct MacroBar: View {
             Text(label)
                 .font(compact ? .system(size: 11, weight: .bold) : .caption2.weight(.bold))
                 .frame(width: 10, alignment: .leading)
-            GeometryReader { geometry in
-                Capsule()
-                    .fill(color.opacity(0.24))
-                    .overlay(alignment: .leading) {
-                        Capsule()
-                            .fill(color)
-                            .frame(width: max(4, geometry.size.width * progress))
-                    }
-            }
-            .frame(height: compact ? 4 : 5)
+            SlantedProgressBar(progress: progress, colors: [color], height: compact ? 4 : 5, count: 8, gap: 1.5, glows: false, track: color.opacity(0.24))
+                .widgetAccentable()
             Text("\(WatchWidgetFormat.macro(value))/\(goal)")
                 .font(compact ? .system(size: 11).monospacedDigit() : .caption2.monospacedDigit())
                 .foregroundStyle(.secondary)

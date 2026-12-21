@@ -24,7 +24,7 @@ struct WatchNutritionView: View {
                 gradient: themeGradient
             )
 
-            HStack(alignment: .top, spacing: 6) {
+            LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)], spacing: 7) {
                 ForEach(receiver.snapshot.displayedHomeNutrients) { nutrient in
                     if nutrient.id == "water" {
                         Button {
@@ -193,50 +193,33 @@ private struct WatchCalorieGauge: View {
     }
 }
 
-/// One nutrient as a vertical fill tube, like the iPhone Home macro bars:
-/// value on top, tube in the middle, name + goal beneath.
+/// One nutrient as a slanted-segment loading bar, like the iPhone Home bars:
+/// name and amount on top, the bar beneath.
 private struct WatchNutrientBar: View {
     let nutrient: WidgetNutrientValue
     let gradient: [Color]
 
-    private let barWidth: CGFloat = 10
-    private let barHeight: CGFloat = 42
-
     var body: some View {
-        VStack(spacing: 4) {
-            Text(nutrient.displayValue)
-                .font(.system(size: 13, weight: .bold, design: .rounded).monospacedDigit())
-                .foregroundStyle(
-                    LinearGradient(colors: gradient, startPoint: .top, endPoint: .bottom)
-                )
-                .lineLimit(1)
-                .minimumScaleFactor(0.6)
-
-            ZStack(alignment: .bottom) {
-                Capsule()
-                    .fill((gradient.first ?? .pink).opacity(0.15))
-                    .frame(width: barWidth, height: barHeight)
-
-                if nutrient.progress > 0 {
-                    Capsule()
-                        .fill(LinearGradient(colors: gradient, startPoint: .bottom, endPoint: .top))
-                        .frame(width: barWidth, height: max(barWidth, barHeight * nutrient.progress))
-                        .shadow(color: (gradient.first ?? .pink).opacity(0.4), radius: 3)
-                }
-            }
-
-            VStack(spacing: 0) {
+        VStack(alignment: .leading, spacing: 3) {
+            HStack(alignment: .firstTextBaseline, spacing: 2) {
                 Text(nutrient.label)
                     .font(.system(size: 9, weight: .semibold))
-                    .foregroundStyle(.primary)
-                Text("/\(nutrient.displayGoal)\(nutrient.unit)")
+                    .foregroundStyle(.secondary)
+                Spacer(minLength: 1)
+                Text(nutrient.displayValue)
+                    .font(.system(size: 12, weight: .bold, design: .rounded).monospacedDigit())
+                    .foregroundStyle(LinearGradient(colors: gradient, startPoint: .leading, endPoint: .trailing))
+                Text("/\(nutrient.displayGoal)")
                     .font(.system(size: 8, weight: .medium, design: .rounded))
                     .foregroundStyle(.secondary)
             }
             .lineLimit(1)
             .minimumScaleFactor(0.55)
+
+            SlantedProgressBar(progress: nutrient.progress, colors: gradient, height: 6, count: 8, gap: 2)
         }
         .frame(maxWidth: .infinity)
+        .contentShape(Rectangle())
     }
 }
 

@@ -103,15 +103,9 @@ private struct MediumProteinView: View {
             }
             .frame(width: 128)
 
-            HStack(alignment: .center, spacing: 6) {
+            VStack(alignment: .leading, spacing: 7) {
                 ForEach(snapshot.displayedHomeNutrients) { nutrient in
-                    VerticalNutrientBar(
-                        nutrient: nutrient,
-                        colors: snapshot.themeColors,
-                        barHeight: 52,
-                        barWidth: 11,
-                        valueSize: 14
-                    )
+                    NutrientLoadingBar(nutrient: nutrient, colors: snapshot.themeColors, barHeight: 6, valueSize: 12)
                 }
             }
             .frame(maxWidth: .infinity)

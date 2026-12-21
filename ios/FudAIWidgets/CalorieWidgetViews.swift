@@ -72,47 +72,33 @@ struct SpeedometerGauge<Center: View>: View {
     }
 }
 
-/// One nutrient as a vertical fill tube, like the app's Home macro bars:
-/// value on top, tube in the middle, name + goal beneath.
-struct VerticalNutrientBar: View {
+/// One nutrient as a slanted-segment loading bar, like the app's Home bars:
+/// name and amount of goal on top, the bar beneath.
+struct NutrientLoadingBar: View {
     let nutrient: WidgetNutrientValue
     let colors: [Color]
-    let barHeight: CGFloat
-    var barWidth: CGFloat = 12
-    var valueSize: CGFloat = 15
+    var barHeight: CGFloat = 7
+    var valueSize: CGFloat = 13
 
     var body: some View {
-        VStack(spacing: 5) {
-            Text(nutrient.displayValue)
-                .font(.system(size: valueSize, weight: .bold, design: .rounded).monospacedDigit())
-                .foregroundStyle(
-                    LinearGradient(colors: colors, startPoint: .top, endPoint: .bottom)
-                )
-                .lineLimit(1)
-                .minimumScaleFactor(0.6)
-
-            ZStack(alignment: .bottom) {
-                Capsule()
-                    .fill((colors.first ?? WidgetPalette.calorie).opacity(0.14))
-                    .frame(width: barWidth, height: barHeight)
-
-                if nutrient.progress > 0 {
-                    Capsule()
-                        .fill(LinearGradient(colors: colors, startPoint: .bottom, endPoint: .top))
-                        .frame(width: barWidth, height: max(barWidth, barHeight * nutrient.progress))
-                }
-            }
-
-            VStack(spacing: 0) {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(alignment: .firstTextBaseline, spacing: 4) {
                 Text(nutrient.label)
-                    .font(.system(size: 10, weight: .semibold, design: .rounded))
+                    .font(.system(size: 11, weight: .semibold, design: .rounded))
                     .foregroundStyle(.primary)
+                Spacer(minLength: 2)
+                Text(nutrient.displayValue)
+                    .font(.system(size: valueSize, weight: .bold, design: .rounded).monospacedDigit())
+                    .foregroundStyle(LinearGradient(colors: colors, startPoint: .leading, endPoint: .trailing))
                 Text("/\(nutrient.displayGoal)\(nutrient.unit)")
                     .font(.system(size: 9, weight: .medium, design: .rounded))
                     .foregroundStyle(.secondary)
             }
             .lineLimit(1)
-            .minimumScaleFactor(0.55)
+            .minimumScaleFactor(0.6)
+
+            SlantedProgressBar(progress: nutrient.progress, colors: colors, height: barHeight, gap: 2, glows: false)
+                .widgetAccentable()
         }
         .frame(maxWidth: .infinity)
     }
@@ -231,15 +217,9 @@ private struct MediumCalorieView: View {
             }
             .frame(width: 128)
 
-            HStack(alignment: .center, spacing: 6) {
+            VStack(alignment: .leading, spacing: 7) {
                 ForEach(snapshot.displayedHomeNutrients) { nutrient in
-                    VerticalNutrientBar(
-                        nutrient: nutrient,
-                        colors: snapshot.themeColors,
-                        barHeight: 52,
-                        barWidth: 11,
-                        valueSize: 14
-                    )
+                    NutrientLoadingBar(nutrient: nutrient, colors: snapshot.themeColors, barHeight: 6, valueSize: 12)
                 }
             }
             .frame(maxWidth: .infinity)
@@ -328,15 +308,15 @@ private struct LargeCalorieView: View {
             }
             .frame(maxWidth: .infinity)
 
-            HStack(alignment: .center, spacing: 10) {
-                ForEach(snapshot.displayedHomeNutrients) { nutrient in
-                    VerticalNutrientBar(
-                        nutrient: nutrient,
-                        colors: snapshot.themeColors,
-                        barHeight: 84,
-                        barWidth: 14,
-                        valueSize: 18
-                    )
+            let nutrients = snapshot.displayedHomeNutrients
+            Grid(horizontalSpacing: 16, verticalSpacing: 12) {
+                ForEach(Array(stride(from: 0, to: nutrients.count, by: 2)), id: \.self) { start in
+                    GridRow {
+                        ForEach(nutrients[start..<min(start + 2, nutrients.count)]) { nutrient in
+                            NutrientLoadingBar(nutrient: nutrient, colors: snapshot.themeColors, barHeight: 8, valueSize: 15)
+                        }
+                        if start + 1 >= nutrients.count { Color.clear.gridCellUnsizedAxes(.vertical) }
+                    }
                 }
             }
 

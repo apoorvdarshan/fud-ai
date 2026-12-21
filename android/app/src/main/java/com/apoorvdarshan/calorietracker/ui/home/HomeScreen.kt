@@ -1,4 +1,5 @@
 package com.apoorvdarshan.calorietracker.ui.home
+import com.apoorvdarshan.calorietracker.ui.components.SlantedSegmentBar
 import com.apoorvdarshan.calorietracker.ui.components.WaitingFactCard
 
 import android.Manifest
@@ -1560,12 +1561,7 @@ private fun ActiveFastingRow(
             Icon(Icons.Filled.ChevronRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f))
         }
         Spacer(Modifier.height(9.dp))
-        LinearProgressIndicator(
-            progress = { progress },
-            modifier = Modifier.fillMaxWidth().height(5.dp).clip(CircleShape),
-            color = AppColors.Calorie,
-            trackColor = AppColors.Calorie.copy(alpha = 0.16f)
-        )
+        SlantedSegmentBar(progress, AppColors.CalorieGradientColors, height = 7.dp, count = 16)
     }
 }
 

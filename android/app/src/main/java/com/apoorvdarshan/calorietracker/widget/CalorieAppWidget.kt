@@ -11,6 +11,7 @@ import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.GlanceTheme
 import androidx.glance.Image
+import androidx.glance.layout.ContentScale
 import androidx.glance.ImageProvider
 import androidx.glance.LocalContext
 import androidx.glance.LocalSize
@@ -133,7 +134,6 @@ private fun CalorieMedium(snapshot: WidgetSnapshot) {
     val size = LocalSize.current
     val contentH = size.height.value - 28f
     val gaugeW = minOf(size.width.value * 0.40f, (contentH - 22f) / 0.58f).toInt().coerceAtLeast(90)
-    val barH = (contentH - 58f).toInt().coerceAtLeast(36)
 
     Row(
         modifier = GlanceModifier.fillMaxSize(),
@@ -162,9 +162,8 @@ private fun CalorieMedium(snapshot: WidgetSnapshot) {
         Box(modifier = GlanceModifier.defaultWeight()) {
             NutrientBarsRow(
                 snapshot,
-                barHeightDp = barH,
-                barWidthDp = (barH * 0.26f).toInt().coerceIn(11, 18),
-                valueFontSp = 15
+                widthDp = (size.width.value - 28f - gaugeW - 10f).toInt(),
+                rowSpacingDp = ((contentH - 96f) / 3f).toInt().coerceIn(2, 8)
             )
         }
     }
@@ -283,85 +282,101 @@ internal fun gaugeSecondaryFontSizeSp(gaugeWidthDp: Int, text: String): Int {
 }
 
 /** Home's 4 visible nutrients as vertical fill tubes, including fixed-slot Water when enabled. */
+/** The Home nutrients as slanted loading bars, in [columns] columns across [widthDp]. */
 @Composable
 internal fun NutrientBarsRow(
     snapshot: WidgetSnapshot,
-    barHeightDp: Int,
-    barWidthDp: Int = 11,
-    valueFontSp: Int = 13
+    widthDp: Int,
+    columns: Int = 1,
+    valueFontSp: Int = 12,
+    barHeightDp: Int = 6,
+    rowSpacingDp: Int = 6
 ) {
-    Row(
-        modifier = GlanceModifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        snapshot.displayedHomeNutrients(AppLocalization.context(LocalContext.current).getString(R.string.widget_water)).forEach { nutrient ->
-            Box(modifier = GlanceModifier.defaultWeight()) {
-                VerticalNutrientBarCell(
-                    nutrient = nutrient,
-                    startHex = snapshot.themeStartHex,
-                    endHex = snapshot.themeEndHex,
-                    barHeightDp = barHeightDp,
-                    barWidthDp = barWidthDp,
-                    valueFontSp = valueFontSp
-                )
+    val nutrients = snapshot.displayedHomeNutrients(
+        AppLocalization.context(LocalContext.current).getString(R.string.widget_water)
+    )
+    val cellWidth = ((widthDp - (columns - 1) * 12) / columns).coerceAtLeast(40)
+    Column(modifier = GlanceModifier.fillMaxWidth()) {
+        nutrients.chunked(columns).forEachIndexed { rowIndex, row ->
+            if (rowIndex > 0) Spacer(modifier = GlanceModifier.height(rowSpacingDp.dp))
+            Row(modifier = GlanceModifier.fillMaxWidth()) {
+                row.forEachIndexed { index, nutrient ->
+                    if (index > 0) Spacer(modifier = GlanceModifier.width(12.dp))
+                    Box(modifier = GlanceModifier.defaultWeight()) {
+                        NutrientLoadingBarCell(
+                            nutrient = nutrient,
+                            startHex = snapshot.themeStartHex,
+                            endHex = snapshot.themeEndHex,
+                            widthDp = cellWidth,
+                            barHeightDp = barHeightDp,
+                            valueFontSp = valueFontSp
+                        )
+                    }
+                }
+                repeat(columns - row.size) {
+                    Spacer(modifier = GlanceModifier.width(12.dp))
+                    Box(modifier = GlanceModifier.defaultWeight()) {}
+                }
             }
         }
     }
 }
 
+/** One nutrient: name, amount of goal, and a slanted-segment bar. Mirrors iOS `NutrientLoadingBar`. */
 @Composable
-internal fun VerticalNutrientBarCell(
+internal fun NutrientLoadingBarCell(
     nutrient: WidgetNutrient,
     startHex: Int?,
     endHex: Int?,
+    widthDp: Int,
     barHeightDp: Int,
-    barWidthDp: Int,
     valueFontSp: Int
 ) {
     val density = Resources.getSystem().displayMetrics.density
-    val bitmap = verticalBarBitmap(
-        widthPx = (barWidthDp * density).toInt().coerceAtLeast(2),
-        heightPx = (barHeightDp * density).toInt().coerceAtLeast(2),
+    val bitmap = slantedBarBitmap(
+        widthPx = (widthDp * density).toInt(),
+        heightPx = (barHeightDp * density).toInt(),
         progress = nutrient.progress.toFloat(),
         startRgb = WidgetTheme.themeStart(startHex),
-        endRgb = WidgetTheme.themeEnd(endHex)
+        endRgb = WidgetTheme.themeEnd(endHex),
+        gapPx = 2 * density
     )
-    Column(
-        modifier = GlanceModifier.fillMaxWidth(),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text(
-            text = MacroValueFormatter.display(nutrient.value),
-            style = TextStyle(
-                color = WidgetTheme.themeTextProvider(startHex),
-                fontWeight = FontWeight.Bold,
-                fontSize = valueFontSp.sp
-            ),
-            maxLines = 1
-        )
+    Column(modifier = GlanceModifier.fillMaxWidth()) {
+        Row(modifier = GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom) {
+            Text(
+                text = nutrient.label,
+                style = TextStyle(
+                    color = WidgetTheme.primaryTextProvider,
+                    fontWeight = FontWeight.Medium,
+                    fontSize = (valueFontSp - 2).coerceAtLeast(10).sp
+                ),
+                maxLines = 1,
+                modifier = GlanceModifier.defaultWeight()
+            )
+            Text(
+                text = MacroValueFormatter.display(nutrient.value),
+                style = TextStyle(
+                    color = WidgetTheme.themeTextProvider(startHex),
+                    fontWeight = FontWeight.Bold,
+                    fontSize = valueFontSp.sp
+                ),
+                maxLines = 1
+            )
+            Text(
+                text = "/" + LocalContext.current.valueWithUnit(MacroValueFormatter.display(nutrient.goal), nutrient.unit),
+                style = TextStyle(
+                    color = WidgetTheme.secondaryTextProvider,
+                    fontSize = (valueFontSp - 3).coerceAtLeast(9).sp
+                ),
+                maxLines = 1
+            )
+        }
         Spacer(modifier = GlanceModifier.height(3.dp))
         Image(
             provider = ImageProvider(bitmap),
             contentDescription = null,
-            modifier = GlanceModifier.size(barWidthDp.dp, barHeightDp.dp)
-        )
-        Spacer(modifier = GlanceModifier.height(3.dp))
-        Text(
-            text = nutrient.label,
-            style = TextStyle(
-                color = WidgetTheme.primaryTextProvider,
-                fontWeight = FontWeight.Medium,
-                fontSize = (valueFontSp - 3).coerceAtLeast(10).sp
-            ),
-            maxLines = 1
-        )
-        Text(
-            text = "/" + LocalContext.current.valueWithUnit(MacroValueFormatter.display(nutrient.goal), nutrient.unit),
-            style = TextStyle(
-                color = WidgetTheme.secondaryTextProvider,
-                fontSize = (valueFontSp - 4).coerceAtLeast(9).sp
-            ),
-            maxLines = 1
+            contentScale = ContentScale.FillBounds,
+            modifier = GlanceModifier.fillMaxWidth().height(barHeightDp.dp)
         )
     }
 }

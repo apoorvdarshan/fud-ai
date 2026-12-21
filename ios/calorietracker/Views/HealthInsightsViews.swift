@@ -513,15 +513,7 @@ private struct DietQualityComponentBar: View {
                     .foregroundStyle(.secondary)
                     .monospacedDigit()
             }
-            GeometryReader { geo in
-                ZStack(alignment: .leading) {
-                    Capsule().fill(AppColors.calorie.opacity(0.12))
-                    Capsule()
-                        .fill(LinearGradient(colors: AppColors.calorieGradient, startPoint: .leading, endPoint: .trailing))
-                        .frame(width: max(6, geo.size.width * HealthInsightsMath.clamp01(score)))
-                }
-            }
-            .frame(height: 8)
+            SlantedProgressBar(progress: HealthInsightsMath.clamp01(score), colors: AppColors.calorieGradient, height: 8, count: 16)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(verbatim: HealthInsightsText.title(of: component)))

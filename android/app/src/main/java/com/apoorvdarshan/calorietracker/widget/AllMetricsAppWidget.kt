@@ -94,7 +94,6 @@ private fun AllMetricsWide(snapshot: WidgetSnapshot) {
     val size = LocalSize.current
     val contentH = size.height.value - 28f
     val gaugeW = minOf(size.width.value * 0.36f, (contentH - 20f) / 0.58f).toInt().coerceAtLeast(80)
-    val barH = (contentH - 54f).toInt().coerceAtLeast(30)
 
     Row(
         modifier = GlanceModifier.fillMaxSize(),
@@ -124,9 +123,8 @@ private fun AllMetricsWide(snapshot: WidgetSnapshot) {
         Box(modifier = GlanceModifier.defaultWeight()) {
             NutrientBarsRow(
                 snapshot,
-                barHeightDp = barH,
-                barWidthDp = (barH * 0.28f).toInt().coerceIn(10, 18),
-                valueFontSp = 14
+                widthDp = (size.width.value - 28f - gaugeW - 10f).toInt(),
+                rowSpacingDp = ((contentH - 96f) / 3f).toInt().coerceIn(2, 8)
             )
         }
     }
@@ -138,7 +136,6 @@ private fun AllMetricsTall(snapshot: WidgetSnapshot) {
     val contentW = size.width.value - 28f
     val contentH = size.height.value - 28f
     val gaugeW = minOf(contentW * 0.60f, contentH * 0.42f / 0.58f).toInt().coerceAtLeast(96)
-    val barH = (contentH - 34f - gaugeW * 0.58f - 66f).toInt().coerceAtLeast(40)
 
     Column(modifier = GlanceModifier.fillMaxSize()) {
         WidgetHeader(iconRes = R.drawable.ic_widget_flame, label = AppLocalization.context(LocalContext.current).getString(R.string.widget_today))
@@ -172,9 +169,11 @@ private fun AllMetricsTall(snapshot: WidgetSnapshot) {
         Spacer(modifier = GlanceModifier.height(8.dp))
         NutrientBarsRow(
             snapshot,
-            barHeightDp = barH,
-            barWidthDp = (barH * 0.26f).toInt().coerceIn(11, 18),
-            valueFontSp = 15
+            widthDp = contentW.toInt(),
+            columns = 2,
+            valueFontSp = 14,
+            barHeightDp = 8,
+            rowSpacingDp = 10
         )
     }
 }

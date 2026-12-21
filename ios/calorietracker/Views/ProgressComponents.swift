@@ -1226,18 +1226,7 @@ struct MacroProgressRow: View {
                     .foregroundStyle(.secondary)
             }
 
-            GeometryReader { geo in
-                ZStack(alignment: .leading) {
-                    Capsule()
-                        .fill(color.opacity(0.12))
-
-                    Capsule()
-                        .fill(LinearGradient(colors: gradientColors, startPoint: .leading, endPoint: .trailing))
-                        .frame(width: max(6, geo.size.width * progress))
-                        .shadow(color: color.opacity(0.3), radius: 4, y: 2)
-                }
-            }
-            .frame(height: 8)
+            SlantedProgressBar(progress: progress, colors: gradientColors, height: 8, count: 16)
         }
     }
 }

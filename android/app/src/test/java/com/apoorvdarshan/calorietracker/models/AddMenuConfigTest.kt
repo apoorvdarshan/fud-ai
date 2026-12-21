@@ -21,12 +21,12 @@ class AddMenuConfigTest {
     }
 
     @Test
-    fun defaultMatchesLegacyThreeGroups() {
+    fun defaultUsesCameraForPhotoAndBarcode() {
         val config = AddMenuConfig.Default
         assertEquals(3, config.groups.size)
         assertEquals(AddMenuConfig.DEFAULT_GROUP_PHOTO_SCAN, config.groups[0].name)
         assertEquals(
-            listOf("camera", "photos", "barcode"),
+            listOf("camera", "photos"),
             config.groups[0].methods
         )
         assertEquals(AddMenuConfig.DEFAULT_GROUP_DESCRIBE_MEAL, config.groups[1].name)
@@ -39,6 +39,20 @@ class AddMenuConfigTest {
             listOf("recent", "frequent", "favorites", "copy_from_day"),
             config.groups[2].methods
         )
+    }
+
+    @Test
+    fun onlyOldDefaultPhotoGroupLosesSeparateBarcode() {
+        val raw = """
+            {"version":2,"groups":[{"id":"g1","name":"__default_photo_scan__","methods":["camera","photos","barcode"]}],"flatMethods":["text"]}
+        """.trimIndent()
+        val migrated = AddMenuConfig.decode(raw)
+        assertEquals("g1", migrated.groups.single().id)
+        assertEquals(listOf("camera", "photos"), migrated.groups.single().methods)
+        assertEquals(listOf("text"), migrated.flatMethods)
+        val restored = migrated.withRestoredMethod(FoodLogMethod.BARCODE, groupIndex = 0)
+        assertEquals(listOf("camera", "photos", "barcode"), AddMenuConfig.decode(AddMenuConfig.encode(restored)).groups.single().methods)
+        assertEquals(restored.groups.single().methods, AddMenuConfig.decode(raw.replace("__default_photo_scan__", "Custom")).groups.single().methods)
     }
 
     @Test

@@ -46,7 +46,7 @@ Its Dun & Bradstreet D-U-N-S Number is **311099925**, issued on **28 October 202
 ## Features
 
 ### Logging
-- **Photo & Scan menu** — a focused submenu for Camera, Photos, and Barcode
+- **Photo & Scan menu** — open Camera to take a photo or scan a barcode, or choose Photos to import an image
 - **Multi-photo Camera** — keep taking photos, review them horizontally, add an optional note, then analyze up to 10 separate images together
 - **iOS Share Extension** — send a food photo from Photos or another app directly into Fud AI for review and logging
 - **Barcode lookup** — scan packaged foods on iOS and Android and fill nutrition from Open Food Facts when product data is available

@@ -24,9 +24,26 @@ struct AddMenuConfigTests {
     @Test func defaultMatchesAndroidOrderAndKeepsSiriPhrases() {
         let config = AddMenuConfig.iOSDefault
         #expect(config.groups.count == 3)
-        #expect(config.groups[0].methods == [.camera, .photos, .barcode])
+        #expect(config.groups[0].methods == [.camera, .photos])
         #expect(config.groups[1].methods == [.text, .voice, .manual, .siriPhrases])
         #expect(config.groups[2].methods == [.recent, .frequent, .favorites, .copyFromDay])
+    }
+
+    @Test func onlyOldDefaultPhotoGroupLosesSeparateBarcode() throws {
+        var menu = AddMenuConfig.iOSDefault
+        menu.version = 3
+        menu.groups[0].methods.append(.barcode)
+        menu.groups[1].name = "My meals"
+        let encoder = JSONEncoder()
+        let migrated = AddMenuSettings.decode(try encoder.encode(menu))
+        #expect(migrated.groups[0].id == menu.groups[0].id)
+        #expect(migrated.groups[0].methods == [.camera, .photos])
+        #expect(migrated.groups[1] == menu.groups[1])
+
+        let restored = migrated.assigning(.barcode, to: .group(menu.groups[0].id))
+        #expect(AddMenuSettings.decode(try encoder.encode(restored)).groups == menu.groups)
+        menu.groups[0].name = "Custom"
+        #expect(AddMenuSettings.decode(try encoder.encode(menu)).groups == menu.groups)
     }
 
     @Test func onlyTheExactLegacyDefaultGetsReordered() throws {

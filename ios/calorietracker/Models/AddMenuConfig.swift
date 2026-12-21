@@ -34,7 +34,8 @@ struct AddMenuGroupConfig: Codable, Equatable, Identifiable, Sendable {
 struct AddMenuConfig: Codable, Equatable, Sendable {
     /// Version 2 shows `flatMethods` next to `groups`; version 1 ignored them whenever a group existed.
     /// Version 3 distinguishes explicitly saved orders from the old iOS default.
-    static let currentVersion = 3
+    /// Version 4 folds the default Barcode row into Camera. Explicit shortcuts remain available.
+    static let currentVersion = 4
     static let storageKey = "addMenu.config"
 
     var version: Int
@@ -72,7 +73,7 @@ struct AddMenuConfig: Codable, Equatable, Sendable {
         groups: [
             AddMenuGroupConfig(
                 name: String(localized: "Photo & Scan", comment: "Default add menu group"),
-                methods: [.camera, .photos, .barcode]
+                methods: [.camera, .photos]
             ),
             AddMenuGroupConfig(
                 name: String(localized: "Describe Meal", comment: "Default add menu group"),
@@ -122,7 +123,11 @@ struct AddMenuConfig: Codable, Equatable, Sendable {
         }
 
         let trimmedGroups: [AddMenuGroupConfig] = groups.prefix(3).compactMap { group in
-            let methods = filterMethods(group.methods)
+            var methods = filterMethods(group.methods)
+            if version < 4, group.name == Self.iOSDefault.groups[0].name,
+               methods == [.camera, .photos, .barcode] {
+                methods.removeLast()
+            }
             guard !methods.isEmpty else { return nil }
             return AddMenuGroupConfig(
                 id: group.id,

@@ -43,7 +43,11 @@ data class AddMenuConfig(
         }
 
         val trimmedGroups = groups.take(3).mapNotNull { group ->
-            val methods = filterMethods(group.methods)
+            val methods = filterMethods(group.methods).let { keys ->
+                if (version < 3 && group.name == DEFAULT_GROUP_PHOTO_SCAN &&
+                    keys == listOf("camera", "photos", "barcode")
+                ) keys.dropLast(1) else keys
+            }
             if (methods.isEmpty() && !forEditor) return@mapNotNull null
             AddMenuGroupConfig(
                 id = group.id.ifBlank { UUID.randomUUID().toString() },
@@ -118,8 +122,8 @@ data class AddMenuConfig(
     }
 
     companion object {
-        /** Version 2 shows [flatMethods] next to [groups]; version 1 ignored them whenever a group existed. */
-        const val CURRENT_VERSION = 2
+        /** Version 3 folds the default Barcode row into Camera. Explicit shortcuts remain available. */
+        const val CURRENT_VERSION = 3
         const val STORAGE_KEY = "addMenu.config"
 
         /** Stable identifiers for default group names — resolved to localized strings at display time. */
@@ -128,15 +132,14 @@ data class AddMenuConfig(
         const val DEFAULT_GROUP_REUSE_MEAL = "__default_reuse_meal__"
         const val DEFAULT_GROUP_FALLBACK_NAME = "__default_group__"
 
-        /** Matches the pre-customization Android Home + food menu. */
+        /** The food camera handles both photos and barcodes. */
         val Default = AddMenuConfig(
             groups = listOf(
                 AddMenuGroupConfig(
                     name = DEFAULT_GROUP_PHOTO_SCAN,
                     methods = listOf(
                         FoodLogMethod.CAMERA.storageKey,
-                        FoodLogMethod.PHOTOS.storageKey,
-                        FoodLogMethod.BARCODE.storageKey
+                        FoodLogMethod.PHOTOS.storageKey
                     )
                 ),
                 AddMenuGroupConfig(

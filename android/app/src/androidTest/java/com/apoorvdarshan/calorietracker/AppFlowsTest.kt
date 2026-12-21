@@ -392,13 +392,8 @@ class AppFlowsTest {
         compose.onNodeWithText("Newest message").assertIsDisplayed()
     }
 
-    @Test
-    fun coachKeyboardKeepsInputVisibleAndAllowsReturningHome() {
-        launchFresh()
-        openTab("coach")
-        val home = compose.onNodeWithTag("nav.home")
+    private fun waitForKeyboard(visible: Boolean) {
         val imeVisible = AtomicReference(false)
-        compose.onNodeWithTag("coach.input").performClick()
         compose.waitUntil(timeoutMillis = 8_000) {
             activity!!.onActivity { main ->
                 imeVisible.set(
@@ -406,8 +401,17 @@ class AppFlowsTest {
                         ?.isVisible(WindowInsetsCompat.Type.ime()) == true
                 )
             }
-            imeVisible.get()
+            imeVisible.get() == visible
         }
+    }
+
+    @Test
+    fun coachKeyboardKeepsInputVisibleAndAllowsReturningHome() {
+        launchFresh()
+        openTab("coach")
+        val home = compose.onNodeWithTag("nav.home")
+        compose.onNodeWithTag("coach.input").performClick()
+        waitForKeyboard(visible = true)
         compose.onNodeWithTag("coach.input").assertIsDisplayed()
         closeSoftKeyboard()
         home.performClick()
@@ -973,9 +977,13 @@ class AppFlowsTest {
         openTab("settings")
         val search = compose.onNodeWithTag("settings.search")
         waitFor(hasTestTag("settings.search"))
+        search.performClick()
+        waitForKeyboard(visible = true)
         search.performTextReplacement("usda")
-        closeSoftKeyboard()
         val products = "settings.result.APP_PREFERENCES.PRODUCTS"
+        compose.onNodeWithTag(products).performTouchInput { swipeUp() }
+        waitForKeyboard(visible = false)
+        search.assertIsNotFocused().assertTextContains("usda")
         compose.onNodeWithTag(products).assertIsDisplayed().performClick()
         waitFor(hasText(string(R.string.product_info_settings_show)))
         compose.waitForIdle()

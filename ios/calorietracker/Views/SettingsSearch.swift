@@ -130,32 +130,10 @@ struct SettingsHub: View {
     let hasUpdate: Bool
     let open: (ProfileSettingsCategory, SettingsTarget) -> Void
     @State private var query = ""
-    @FocusState private var focused: Bool
     private static let index = SettingsIndex()
 
     var body: some View {
         List {
-            HStack(spacing: 10) {
-                Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
-                TextField("Search", text: $query)
-                    .textFieldStyle(.plain)
-                    .focused($focused)
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
-                    .submitLabel(.search)
-                    .accessibilityIdentifier("settings.search")
-                if !query.isEmpty {
-                    Button { query = "" } label: {
-                        Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary)
-                            .frame(width: 36, height: 44)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("Clear search")
-                }
-            }
-            .frame(minHeight: 46)
-            .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 8))
-            .listRowBackground(AppColors.appCard)
             if query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                 categories(ProfileSettingsCategory.preferenceCases)
                 categories(ProfileSettingsCategory.appInfoCases)
@@ -169,7 +147,6 @@ struct SettingsHub: View {
                     Section {
                         ForEach(matches) { match in
                             Button {
-                                focused = false
                                 open(match.category, match.target)
                             } label: {
                                 HStack {
@@ -196,10 +173,14 @@ struct SettingsHub: View {
             }
             Color.clear.frame(height: 72).listRowBackground(Color.clear).listRowSeparator(.hidden)
         }
-        .scrollDismissesKeyboard(.interactively)
+        .scrollDismissesKeyboard(.immediately)
         .scrollContentBackground(.hidden)
         .background(AppColors.appBackground)
-        .toolbar(.hidden, for: .navigationBar)
+        .navigationTitle("Settings")
+        .navigationBarTitleDisplayMode(.inline)
+        .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search")
+        .textInputAutocapitalization(.never)
+        .autocorrectionDisabled()
     }
 
     private func categories(_ categories: [ProfileSettingsCategory]) -> some View {

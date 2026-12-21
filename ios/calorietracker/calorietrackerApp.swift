@@ -258,9 +258,12 @@ struct calorietrackerApp: App {
             Group {
                 if hasCompletedOnboarding {
                     if #available(iOS 27.1, *), UIDevice.current.userInterfaceIdiom == .phone {
+                        let navigation = VoiceAssistantNavigator.shared
+                        let settingsRoot = navigation.currentScreen == .settings && navigation.settingsSection == nil
                         HorizontalTabHost(content: mainContent)
-                            // The hosted TabView handles its own home-indicator inset.
-                            .ignoresSafeArea(.container, edges: .bottom)
+                            // Search hides the tabs. Let its native list handle the keyboard once,
+                            // without also shrinking the host mid-transition. Other screens lift the tabs.
+                            .ignoresSafeArea(settingsRoot ? .all : .container, edges: .bottom)
                     } else {
                         mainContent
                     }

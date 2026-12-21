@@ -11,6 +11,7 @@ import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.data.AnalysisDurationEstimate
 import com.apoorvdarshan.calorietracker.models.BarcodeLabelMemory
 import com.apoorvdarshan.calorietracker.models.FoodEntry
+import com.apoorvdarshan.calorietracker.models.WeightEntry
 import com.apoorvdarshan.calorietracker.models.FastingSession
 import com.apoorvdarshan.calorietracker.models.LabelScanBarcodeHandoff
 import com.apoorvdarshan.calorietracker.models.RecipeServings
@@ -26,6 +27,7 @@ import com.apoorvdarshan.calorietracker.models.WaterEntry
 import com.apoorvdarshan.calorietracker.models.WaterQuickAddPresets
 import com.apoorvdarshan.calorietracker.models.WaterUnit
 import com.apoorvdarshan.calorietracker.services.BarcodeProductLookup
+import com.apoorvdarshan.calorietracker.models.MaintenanceRecord
 import com.apoorvdarshan.calorietracker.services.EmpiricalMaintenance
 import com.apoorvdarshan.calorietracker.services.health.HealthDailyEnergy
 import com.apoorvdarshan.calorietracker.services.FoodDataCentralService
@@ -74,6 +76,13 @@ enum class FoodLogSortOrder(val storageValue: String, val displayName: String, v
             values().firstOrNull { it.storageValue == value } ?: STANDARD
     }
 }
+
+data class DiaryMaintenance(val date: LocalDate, val calories: Int, val record: MaintenanceRecord?)
+
+private class MaintenanceTimeline(
+    val today: LocalDate, val calories: Int, val history: List<MaintenanceRecord>,
+    val profile: UserProfile, val foods: List<FoodEntry>, val weights: List<WeightEntry>
+)
 
 data class HomeUiState(
     val date: LocalDate = LocalDate.now(),
@@ -132,7 +141,7 @@ data class HomeUiState(
     val errorOffersScanLabel: Boolean = false,
 /** Daily step total from Health Connect for [date]; null when health is off, unreadable, or loading. */
     val dailySteps: Int? = null,
-    val learnedMaintenance: Int? = null,
+    val maintenance: DiaryMaintenance? = null,
     val healthEnergy: Pair<LocalDate, HealthDailyEnergy>? = null,
     val addMenuConfig: AddMenuConfig = AddMenuConfig.Default
 ) {
@@ -366,16 +375,38 @@ viewModelScope.launch {
                 }
         }
 
-        combine(
+        val timeline = combine(
             container.profileRepository.profile,
             container.foodRepository.entries,
             container.weightRepository.entries,
-            _burnRefreshTick
-        ) { profile, foods, weights, _ ->
-            profile?.let { EmpiricalMaintenance.estimate(it, foods, weights)?.calories }
+            _burnRefreshTick,
+            container.navigator.currentDay
+        ) { profile, foods, weights, _, _ ->
+            if (profile == null) return@combine null
+            val now = java.time.ZonedDateTime.now()
+            val today = now.toLocalDate()
+            val calories = EmpiricalMaintenance.estimate(profile, foods, weights, today, now.zone)?.calories
+                ?: profile.maintenanceBreakdown.maintenanceCalories
+            val next = MaintenanceRecord(calories, now.toInstant().toEpochMilli(), now.offset.totalSeconds)
+            val history = try {
+                container.prefs.recordMaintenance(profile, next)
+            } catch (error: java.io.IOException) {
+                android.util.Log.w("Home", "Could not save maintenance history", error)
+                emptyList()
+            }
+            MaintenanceTimeline(today, calories, history, profile, foods, weights)
+        }
+        // Changing the selected day only reads history; it cannot timestamp an old day.
+        combine(timeline, _selectedDate, container.bodyFatRepository.entries) { live, date, bodyFat ->
+            if (live == null) return@combine null
+            val record = MaintenanceRecord.effective(live.history, date)
+            val value = record?.calories ?: if (date == live.today) live.calories else {
+                EmpiricalMaintenance.reconstructedCalories(date, live.profile, live.foods, live.weights, bodyFat)
+            }
+            DiaryMaintenance(date, value, record)
         }
             .flowOn(Dispatchers.Default)
-            .onEach { _ui.value = _ui.value.copy(learnedMaintenance = it) }
+            .onEach { _ui.value = _ui.value.copy(maintenance = it) }
             .launchIn(viewModelScope)
 
         combine(container.prefs.healthConnectEnabled, _selectedDate, _burnRefreshTick) { enabled, day, _ ->

@@ -421,6 +421,7 @@
     <string name="home_delete_fasting_title">Smazat záznam půstu?</string>
     <string name="home_delete_fasting_message">Dokončený půst se odstraní z deníku.</string>
     <string name="home_view_more">Zobrazit více</string>
+    <string name="home_maintenance_recalculated">Přepočteno</string>
     <string name="home_maintenance">Udržování</string>
     <string name="home_deficit">Deficit</string>
     <string name="home_surplus">Přebytek</string>

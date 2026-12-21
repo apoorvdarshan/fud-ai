@@ -425,6 +425,7 @@
     <string name="home_macro_no_goal">목표 없음</string>
     <string name="home_macro_goal_reached">목표 달성</string>
     <string name="home_view_more">더 보기</string>
+    <string name="home_maintenance_recalculated">다시 계산됨</string>
     <string name="home_maintenance">유지 칼로리</string>
     <string name="home_deficit">적자</string>
     <string name="home_surplus">잉여</string>

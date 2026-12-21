@@ -48,6 +48,7 @@ enum CameraMode {
 
 // MARK: - Home View (Main Dashboard)
 struct HomeView: View {
+    let maintenanceHistory: [MaintenanceRecord]
     let quickActionRequest: QuickActionRequest?
     let onQuickActionHandled: (UUID) -> Void
     var foodLogMethodRequest: FoodLogMethodRequest?
@@ -284,7 +285,8 @@ struct HomeView: View {
     @AppStorage("notificationsEnabled") private var notificationsEnabled = false
     @Environment(ProfileStore.self) private var profileStore
     @Environment(WeightStore.self) private var weightStore
-    @State private var learnedMaintenance: Int?
+    @Environment(BodyFatStore.self) private var bodyFatStore
+    @State private var reconstructedMaintenance: (date: Date, calories: Int)?
     @State private var homeEnergy: (date: Date, energy: HealthDailyEnergy)?
     @State private var homeBurnRefreshGeneration = 0
 
@@ -355,9 +357,20 @@ struct HomeView: View {
         dailySteps = steps
     }
 
-    private var maintenanceRefreshKey: String {
-        let today = Calendar.current.startOfDay(for: .now)
-        return "\(today)-\(foodStore.entriesRevision)-\(EmpiricalMaintenance.signature(of: weightStore.entries))-\(userProfile.tdee)-\(calorieGoal)"
+    private var maintenanceRecord: MaintenanceRecord? {
+        MaintenanceRecord.effective(in: maintenanceHistory, on: selectedDate)
+    }
+
+    private var selectedMaintenance: Int {
+        if let maintenanceRecord { return maintenanceRecord.calories }
+        if isToday { return userProfile.maintenanceBreakdown.maintenanceCalories }
+        guard let reconstructedMaintenance, reconstructedMaintenance.date == selectedDate else { return 0 }
+        return reconstructedMaintenance.calories
+    }
+
+    private var reconstructionKey: String? {
+        guard !isToday, maintenanceRecord == nil else { return nil }
+        return "\(selectedDate)-\(foodStore.entriesRevision)-\(EmpiricalMaintenance.signature(of: weightStore.entries))-\(bodyFatStore.entriesRevision)-\(userProfile.tdee)-\(calorieGoal)"
     }
 
     private var selectedEnergy: HealthDailyEnergy? {
@@ -754,7 +767,8 @@ struct HomeView: View {
                         CalorieGauge(
                             eaten: selectedCalories,
                             goal: calorieGoal,
-                            maintenance: learnedMaintenance ?? userProfile.maintenanceBreakdown.maintenanceCalories,
+                            maintenance: selectedMaintenance,
+                            maintenanceRecord: maintenanceRecord,
                             healthEnergy: selectedEnergy,
                             steps: dailySteps,
                             launchFillEpoch: launchFillEpoch
@@ -762,10 +776,12 @@ struct HomeView: View {
                             .frame(maxWidth: .infinity)
                             .padding(.top, -12)
                             .contentShape(Rectangle())
-                            .task(id: maintenanceRefreshKey) {
-                                learnedMaintenance = EmpiricalMaintenance.estimate(
-                                    foods: foodStore.entries, weights: weightStore.entries, profile: userProfile
-                                )?.calories
+                            .task(id: reconstructionKey) {
+                                guard !Task.isCancelled, !isToday, maintenanceRecord == nil else { return }
+                                reconstructedMaintenance = (selectedDate, MaintenanceRecord.reconstructedCalories(
+                                    on: selectedDate, foods: foodStore.entries, weights: weightStore.entries,
+                                    bodyFat: bodyFatStore.entries, profile: userProfile
+                                ))
                             }
                             .task(id: "\(dailyStepsTaskKey)-\(homeBurnRefreshGeneration)") {
                                 await refreshHomeEnergy()

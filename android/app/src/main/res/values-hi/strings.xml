@@ -426,6 +426,7 @@
     <string name="home_macro_no_goal">कोई लक्ष्य नहीं</string>
     <string name="home_macro_goal_reached">लक्ष्य पूरा हुआ</string>
     <string name="home_view_more">और देखें</string>
+    <string name="home_maintenance_recalculated">फिर से गणना की गई</string>
     <string name="home_maintenance">मेंटेनेंस</string>
     <string name="home_deficit">डेफ़िसिट</string>
     <string name="home_surplus">सरप्लस</string>

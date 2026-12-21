@@ -427,6 +427,7 @@
     <string name="home_macro_no_goal">Sin objetivo</string>
     <string name="home_macro_goal_reached">Objetivo alcanzado</string>
     <string name="home_view_more">Ver más</string>
+    <string name="home_maintenance_recalculated">Recalculado</string>
     <string name="home_maintenance">Mantenimiento</string>
     <string name="home_deficit">Déficit</string>
     <string name="home_surplus">Superávit</string>

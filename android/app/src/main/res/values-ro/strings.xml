@@ -428,6 +428,7 @@
     <string name="home_macro_no_goal">Fără obiectiv</string>
     <string name="home_macro_goal_reached">Obiectiv atins</string>
     <string name="home_view_more">Vezi mai multe</string>
+    <string name="home_maintenance_recalculated">Recalculat</string>
     <string name="home_maintenance">Menținere</string>
     <string name="home_deficit">Deficit</string>
     <string name="home_surplus">Surplus</string>

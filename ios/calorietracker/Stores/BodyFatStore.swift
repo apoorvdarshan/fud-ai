@@ -10,7 +10,10 @@ import SwiftUI
 ///     BMR/TDEE re-evaluates every time the user logs a new reading
 @Observable
 class BodyFatStore {
-    private(set) var entries: [BodyFatEntry] = []
+    private(set) var entries: [BodyFatEntry] = [] {
+        didSet { entriesRevision &+= 1 }
+    }
+    private(set) var entriesRevision = 0
     /// Wired in calorietrackerApp.swift → HealthKitManager.writeBodyFat(for:)
     /// when HealthKit sync is enabled. Mirrors WeightStore.onEntryAdded.
     var onEntryAdded: ((BodyFatEntry) -> Void)?

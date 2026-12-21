@@ -405,6 +405,7 @@
     <string name="home_macro_no_goal">Hedef yok</string>
     <string name="home_macro_goal_reached">Hedefe ulaşıldı</string>
     <string name="home_view_more">Daha Fazla Gör</string>
+    <string name="home_maintenance_recalculated">Yeniden hesaplandı</string>
     <string name="home_maintenance">Koruma</string>
     <string name="home_deficit">Açık</string>
     <string name="home_surplus">Fazla</string>

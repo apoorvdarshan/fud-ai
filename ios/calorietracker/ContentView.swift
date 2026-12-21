@@ -33,6 +33,13 @@ struct ContentView: View {
         ? .available(current: AppUpdateChecker.currentVersion, latest: "99.0", url: fudAIAppStoreURL)
         : .idle
     @State private var selectedTab: AppTab = .home
+    @State private var maintenanceHistory: [MaintenanceRecord] = []
+    @State private var maintenanceDay = Calendar.current.startOfDay(for: .now)
+
+    private var maintenanceRefreshKey: String {
+        let profile = profileStore.profile
+        return "\(maintenanceDay)-\(foodStore.entriesRevision)-\(EmpiricalMaintenance.signature(of: weightStore.entries))-\(profile.tdee)-\(profile.effectiveCalories)"
+    }
     @State private var progressOverviewMode: ProgressOverviewMode = .myProgress
     @State private var quickActionRequest: QuickActionRequest?
     @State private var foodLogMethodRequest: FoodLogMethodRequest?
@@ -70,6 +77,16 @@ struct ContentView: View {
 
     var body: some View {
         appTabs
+            // Keep recording while a profile edit or weigh-in happens outside Home.
+            .task(id: maintenanceRefreshKey) {
+                guard !Task.isCancelled else { return }
+                let profile = profileStore.profile
+                let now = Date.now
+                let calories = EmpiricalMaintenance.estimate(
+                    foods: foodStore.entries, weights: weightStore.entries, profile: profile, now: now
+                )?.calories ?? profile.maintenanceBreakdown.maintenanceCalories
+                maintenanceHistory = MaintenanceRecord.record(calories: calories, now: now)
+            }
             // "Logged from your scale" and its Undo, wherever the user is in the app.
             .overlay(alignment: .top) {
                 ScaleNoticeBanner()
@@ -85,6 +102,7 @@ struct ContentView: View {
             }
             .onChange(of: scenePhase) { _, newPhase in
                 if newPhase == .active {
+                    maintenanceDay = Calendar.current.startOfDay(for: .now)
                     assistantNavigator.refreshDiaryDates()
                     consumePendingLaunchRoutes()
                 }
@@ -95,9 +113,11 @@ struct ContentView: View {
                 if noFast { repeatingFoodStore?.logDueFoods(into: foodStore) }
             }
             .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in
+                maintenanceDay = Calendar.current.startOfDay(for: .now)
                 assistantNavigator.refreshDiaryDates()
             }
             .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
+                maintenanceDay = Calendar.current.startOfDay(for: .now)
                 assistantNavigator.refreshDiaryDates()
             }
             .onChange(of: voiceAssistant.presentation, initial: true) { _, presentation in
@@ -170,6 +190,7 @@ struct ContentView: View {
     private var standardTabView: some View {
         TabView(selection: $selectedTab) {
             HomeView(
+                maintenanceHistory: maintenanceHistory,
                 quickActionRequest: quickActionRequest,
                 onQuickActionHandled: { requestID in
                     if quickActionRequest?.id == requestID { quickActionRequest = nil }

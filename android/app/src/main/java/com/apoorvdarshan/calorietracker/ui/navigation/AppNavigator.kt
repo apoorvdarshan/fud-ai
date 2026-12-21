@@ -35,8 +35,9 @@ class AppNavigator(private val today: () -> LocalDate = { LocalDate.now() }) {
     val settingsSection = MutableStateFlow<VoiceSettingsSection?>(null)
 
     /** Home's diary day. Home reads and writes it, so the assistant sees and sets the same day. */
-    private var lastObservedToday = today()
-    val homeDiaryDate = MutableStateFlow(lastObservedToday)
+    private val lastObservedToday = MutableStateFlow(today())
+    val currentDay: kotlinx.coroutines.flow.StateFlow<LocalDate> = lastObservedToday
+    val homeDiaryDate = MutableStateFlow(lastObservedToday.value)
 
     /** The Workouts diary's selected day, published by the Workouts screen. */
     val workoutDiaryDate = MutableStateFlow<LocalDate?>(null)
@@ -55,9 +56,9 @@ class AppNavigator(private val today: () -> LocalDate = { LocalDate.now() }) {
     /** Follow the new local day only if the diary was following today's date. */
     fun refreshDiaryDates() {
         val day = today()
-        val previous = lastObservedToday
+        val previous = lastObservedToday.value
         if (previous == day) return
-        lastObservedToday = day
+        lastObservedToday.value = day
         homeDiaryDate.compareAndSet(previous, day)
         val workout = pendingWorkoutDiaryDate.value ?: workoutDiaryDate.value
         if (workout == previous) {

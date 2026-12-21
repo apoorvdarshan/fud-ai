@@ -5,6 +5,44 @@ import Testing
 /// Maintenance worked out from the diary and the scale: what it takes to say
 /// anything, and that what it says is the arithmetic of energy balance.
 struct EmpiricalMaintenanceTests {
+    @Test func maintenanceChangesPersistByDiaryDay() throws {
+        let suite = "maintenance-\(UUID())"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let zone = try #require(TimeZone(secondsFromGMT: 19_800))
+        let first = try #require(ISO8601DateFormatter().date(from: "2026-12-14T19:00:00Z"))
+        func save(_ kcal: Int, _ date: Date) -> [MaintenanceRecord] {
+            MaintenanceRecord.record(calories: kcal, now: date, zone: zone, defaults: defaults)
+        }
+        let original = save(2400, first)
+        let weekLater = first.addingTimeInterval(7 * 86_400)
+        #expect(save(2400, weekLater) == original)
+        _ = save(2300, weekLater)
+        let revised = weekLater.addingTimeInterval(600)
+        let history = save(2200, revised)
+        #expect(history.count == 2)
+        #expect(MaintenanceRecord.effective(in: history, on: first.addingTimeInterval(-3600), zone: zone) == nil)
+        #expect(MaintenanceRecord.effective(in: history, on: weekLater.addingTimeInterval(-3600), zone: zone) == original.first)
+        #expect(MaintenanceRecord.effective(in: history, on: weekLater, zone: zone)?.calories == 2200)
+        #expect(save(2200, revised.addingTimeInterval(86_400)).last?.updatedAt == revised)
+    }
+
+    @Test func reconstructionIgnoresLaterMeasurements() {
+        var profile = UserProfile.default
+        profile.weightKg = 80
+        profile.bodyFatPercentage = 0.25
+        var prior = profile
+        prior.weightKg = 70
+        prior.bodyFatPercentage = 0.18
+        let value = MaintenanceRecord.reconstructedCalories(
+            on: day(1), foods: [],
+            weights: [.init(date: day(1), weightKg: 70), .init(date: today, weightKg: 80)],
+            bodyFat: [.init(date: day(2), bodyFatFraction: 0.18), .init(date: today, bodyFatFraction: 0.25)],
+            profile: profile
+        )
+        #expect(value == prior.maintenanceBreakdown.maintenanceCalories)
+    }
+
     private let calendar = Calendar.current
     private var today: Date { calendar.startOfDay(for: Date(timeIntervalSince1970: 1_796_000_000)) }
     private var now: Date { today.addingTimeInterval(9 * 3600) }

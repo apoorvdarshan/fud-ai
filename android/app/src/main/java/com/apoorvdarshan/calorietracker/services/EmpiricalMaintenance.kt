@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.services
 
+import com.apoorvdarshan.calorietracker.models.BodyFatEntry
 import com.apoorvdarshan.calorietracker.models.FoodEntry
 import com.apoorvdarshan.calorietracker.models.GoalEnergyMath
 import com.apoorvdarshan.calorietracker.models.UserProfile
@@ -154,6 +155,22 @@ data class EmpiricalMaintenance(
                 formulaCalories = formulaCalories,
                 today = today,
             )
+
+        /** A date before the first saved change has no genuine update time. Estimate it
+         * with the measurements available then and the current profile settings. */
+        fun reconstructedCalories(
+            date: LocalDate, profile: UserProfile, foods: List<FoodEntry>,
+            weights: List<WeightEntry>, bodyFat: List<BodyFatEntry>, zone: ZoneId = ZoneId.systemDefault()
+        ): Int {
+            val end = date.plusDays(1).atStartOfDay(zone).toInstant()
+            val readings = weights.filter { it.date < end }
+            val prior = profile.copy(
+                weightKg = readings.maxByOrNull { it.date }?.weightKg ?: profile.weightKg,
+                bodyFatPercentage = if (bodyFat.isEmpty()) profile.bodyFatPercentage
+                    else bodyFat.filter { it.date < end }.maxByOrNull { it.date }?.bodyFatFraction
+            )
+            return estimate(prior, foods, readings, date, zone)?.calories ?: prior.maintenanceBreakdown.maintenanceCalories
+        }
 
         /** From the diary and the weight history, with the same idea of a complete diary
          *  day as the goal evidence. */

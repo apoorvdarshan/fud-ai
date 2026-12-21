@@ -35,6 +35,7 @@ import com.apoorvdarshan.calorietracker.models.FoodEntry
 import com.apoorvdarshan.calorietracker.models.FastingSession
 import com.apoorvdarshan.calorietracker.models.HomeTopNutrient
 import com.apoorvdarshan.calorietracker.models.MealSchedule
+import com.apoorvdarshan.calorietracker.models.MaintenanceRecord
 import com.apoorvdarshan.calorietracker.models.OptionalNutrientGoals
 import com.apoorvdarshan.calorietracker.models.PendingFoodAnalysisDraft
 import com.apoorvdarshan.calorietracker.models.ProductInfoField
@@ -324,6 +325,18 @@ class PreferencesStore(
 
     val userProfile: Flow<UserProfile?> = ds.data.map { it[Keys.USER_PROFILE] }
         .distinctUntilChanged().map(::decodeProfile).flowOn(Dispatchers.Default)
+
+    private val maintenanceHistory = jsonListFlow(Keys.MAINTENANCE_HISTORY, MaintenanceRecord.serializer())
+
+    suspend fun recordMaintenance(profile: UserProfile, next: MaintenanceRecord): List<MaintenanceRecord> {
+        val saved = maintenanceHistory.first()
+        if (MaintenanceRecord.effective(saved, next.localUpdate.toLocalDate())?.calories == next.calories) return saved
+        return updateJsonListReading(Keys.MAINTENANCE_HISTORY, MaintenanceRecord.serializer()) { prefs, history ->
+            // A cleared or restored profile must not inherit a pending calculation.
+            if (decodeProfile(prefs[Keys.USER_PROFILE]) == profile) MaintenanceRecord.recording(history, next)
+            else history
+        }
+    }
 
     /** Read the inputs to the first frame together, not in separate blocking calls. */
     internal suspend fun startupPreferences(): StartupPreferences {
@@ -2159,6 +2172,7 @@ class PreferencesStore(
     private object Keys {
         val VOICE_MASCOTS = stringPreferencesKey(VoiceMascotPreferences.STORAGE_KEY)
         val USER_PROFILE = stringPreferencesKey("userProfile")
+        val MAINTENANCE_HISTORY = stringPreferencesKey("maintenanceHistory")
         val LAST_RECALC_GOAL_SIGNATURE = stringPreferencesKey("lastRecalcGoalSignature")
         val ONBOARDING_COMPLETED = booleanPreferencesKey("hasCompletedOnboarding")
         val NOTIFICATIONS_ENABLED = booleanPreferencesKey("notificationsEnabled")

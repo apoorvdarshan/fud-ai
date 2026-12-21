@@ -1,11 +1,18 @@
 package com.apoorvdarshan.calorietracker.services
 
+import com.apoorvdarshan.calorietracker.models.BodyFatEntry
+import com.apoorvdarshan.calorietracker.models.MaintenanceRecord
+import com.apoorvdarshan.calorietracker.models.UserProfile
+import com.apoorvdarshan.calorietracker.models.WeightEntry
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.encodeToString
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDate
+import java.time.ZoneOffset
 import kotlin.math.abs
 
 /**
@@ -15,6 +22,37 @@ import kotlin.math.abs
  */
 class EmpiricalMaintenanceTest {
     private val today: LocalDate = LocalDate.of(2026, 12, 5)
+
+    @Test fun changesPersistByDiaryDay() {
+        val zone = ZoneOffset.ofHoursMinutes(5, 30)
+        fun record(day: LocalDate, kcal: Int, minute: Int = 30) =
+            MaintenanceRecord(kcal, day.atTime(0, minute).toInstant(zone).toEpochMilli(), zone.totalSeconds)
+        val first = record(today.minusWeeks(1), 2400)
+        val saved = MaintenanceRecord.recording(emptyList(), first)
+        assertEquals(saved, MaintenanceRecord.recording(saved, record(today, 2400)))
+        val changed = MaintenanceRecord.recording(saved, record(today, 2300))
+        val revised = record(today, 2200, 40)
+        val encoded = Json.encodeToString(MaintenanceRecord.recording(changed, revised))
+        val history = Json.decodeFromString<List<MaintenanceRecord>>(encoded)
+        assertEquals(listOf(first, revised), history)
+        assertNull(MaintenanceRecord.effective(history, today.minusDays(8)))
+        assertEquals(first, MaintenanceRecord.effective(history, today.minusDays(1)))
+        assertEquals(revised, MaintenanceRecord.effective(history, today))
+        assertEquals(revised, MaintenanceRecord.effective(history, today.plusDays(1)))
+    }
+
+    @Test fun reconstructionIgnoresLaterMeasurements() {
+        val profile = UserProfile(weightKg = 80.0, bodyFatPercentage = 0.25)
+        val prior = profile.copy(weightKg = 70.0, bodyFatPercentage = 0.18)
+        val end = today.atStartOfDay().toInstant(ZoneOffset.UTC)
+        val value = EmpiricalMaintenance.reconstructedCalories(
+            today.minusDays(1), profile, emptyList(),
+            listOf(WeightEntry(date = end.minusSeconds(1), weightKg = 70.0), WeightEntry(date = end, weightKg = 80.0)),
+            listOf(BodyFatEntry(date = end.minusSeconds(1), bodyFatFraction = 0.18), BodyFatEntry(date = end, bodyFatFraction = 0.25)),
+            ZoneOffset.UTC
+        )
+        assertEquals(prior.maintenanceBreakdown.maintenanceCalories, value)
+    }
 
     /** [count] completed days ending yesterday, each eating [calories] give or take [wobble]. */
     private fun diary(count: Int, calories: Int, wobble: Int = 0, completeEvery: Int = 1) = (1..count).map { back ->

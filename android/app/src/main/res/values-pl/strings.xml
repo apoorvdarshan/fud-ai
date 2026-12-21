@@ -432,7 +432,6 @@
     <string name="home_macro_no_goal">Brak celu</string>
     <string name="home_macro_goal_reached">Cel osiągnięty</string>
     <string name="home_view_more">Zobacz więcej</string>
-    <string name="home_maintenance_recalculated">Przeliczono</string>
     <string name="home_maintenance">Utrzymanie</string>
     <string name="home_deficit">Deficyt</string>
     <string name="home_surplus">Nadwyżka</string>

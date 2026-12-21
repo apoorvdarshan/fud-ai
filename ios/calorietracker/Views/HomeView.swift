@@ -768,7 +768,6 @@ struct HomeView: View {
                             eaten: selectedCalories,
                             goal: calorieGoal,
                             maintenance: selectedMaintenance,
-                            maintenanceRecord: maintenanceRecord,
                             healthEnergy: selectedEnergy,
                             steps: dailySteps,
                             launchFillEpoch: launchFillEpoch

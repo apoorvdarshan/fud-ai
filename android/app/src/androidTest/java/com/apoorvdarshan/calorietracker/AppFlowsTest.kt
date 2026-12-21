@@ -111,8 +111,9 @@ class AppFlowsTest {
         val viewMore = compose.onNodeWithTag("home.viewMore")
         val todayLabel = hasTestTag("home.week.today") and isSelected()
         val details = hasText(string(R.string.nutrition_details_title))
-        val updated = hasContentDescription(string(R.string.challenge_last_updated, "").trim(), substring = true)
-        waitFor(updated, useUnmergedTree = true)
+        val maintenance = hasText(string(R.string.home_maintenance), substring = true)
+        waitFor(maintenance, useUnmergedTree = true)
+        compose.onNodeWithTag("home.maintenance.timestamp", useUnmergedTree = true).assertDoesNotExist()
         diary.performScrollToNode(hasTestTag("home.viewMore"))
         viewMore.performTouchInput { swipe(center, center + Offset(30.dp.toPx(), 0f)) }
         compose.onNode(details).assertDoesNotExist()
@@ -123,13 +124,13 @@ class AppFlowsTest {
         compose.onNode(details).assertDoesNotExist()
         diary.performScrollToIndex(0)
         waitFor(hasTestTag("home.week.day") and isSelected())
-        waitFor(hasContentDescription(string(R.string.home_maintenance_recalculated)), useUnmergedTree = true)
+        waitFor(maintenance, useUnmergedTree = true)
+        compose.onNodeWithTag("home.maintenance.timestamp", useUnmergedTree = true).assertDoesNotExist()
         diary.performScrollToNode(hasTestTag("home.viewMore"))
         viewMore.performTouchInput { swipeLeft() }
         compose.onNode(details).assertDoesNotExist()
         diary.performScrollToIndex(0)
         waitFor(todayLabel)
-        waitFor(updated, useUnmergedTree = true)
         diary.performScrollToNode(hasTestTag("home.viewMore"))
         viewMore.performTouchInput { swipeLeft() }
         compose.onNode(details).assertDoesNotExist()

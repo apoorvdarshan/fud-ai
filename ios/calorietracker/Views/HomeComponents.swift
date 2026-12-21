@@ -559,7 +559,6 @@ struct CalorieGauge: View {
     let eaten: Int
     let goal: Int
     let maintenance: Int
-    var maintenanceRecord: MaintenanceRecord?
     /// Health energy is independent of the full-day maintenance estimate.
     var healthEnergy: HealthDailyEnergy?
     var steps: Int?
@@ -704,7 +703,7 @@ struct CalorieGauge: View {
     private func summaryBesideDial(wrapMaintenance: Bool) -> some View {
         HStack(spacing: 14) {
             dial
-            VStack(alignment: .leading, spacing: 5) {
+            VStack(alignment: .leading, spacing: 8) {
                 if maintenance > 0 { estimates(wrapMaintenance: wrapMaintenance) }
                 if maintenance > 0 && hasActivity { Divider() }
                 activityValues
@@ -715,40 +714,10 @@ struct CalorieGauge: View {
 
     @ViewBuilder private func estimates(wrapMaintenance: Bool = false) -> some View {
         let value = energyUnit.number(kcal: maintenance)
-        VStack(alignment: .leading, spacing: 1) {
-            energyValue(String(localized: "Maintenance"), value, symbol: "≈", wrap: wrapMaintenance)
-                .accessibilityValue(Text(verbatim: "≈\(value)"))
-                .accessibilityIdentifier("home.maintenance")
-            maintenanceTimestamp
-                .font(.system(.caption2, design: .rounded))
-                .foregroundStyle(.secondary)
-                .accessibilityIdentifier("home.maintenance.timestamp")
-        }
+        energyValue(String(localized: "Maintenance"), value, symbol: "≈", wrap: wrapMaintenance)
+            .accessibilityValue(Text(verbatim: "≈\(value)"))
+            .accessibilityIdentifier("home.maintenance")
         if eaten > 0 { balanceValue }
-    }
-
-    @ViewBuilder private var maintenanceTimestamp: some View {
-        if let record = maintenanceRecord {
-            let stamp = formattedUpdate(record)
-            HStack(spacing: 4) {
-                Image(systemName: "clock").frame(width: 15)
-                Text(verbatim: stamp)
-            }
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(Text(verbatim: WeeklyChallengeL10n.format("Last updated %1$@", stamp)))
-        } else {
-            Text("Recalculated").padding(.leading, 19)
-        }
-    }
-
-    private func formattedUpdate(_ record: MaintenanceRecord) -> String {
-        var calendar = Calendar.current
-        calendar.timeZone = record.timeZone
-        var format = Date.FormatStyle(timeZone: record.timeZone).month(.abbreviated).day().hour().minute()
-        if !calendar.isDate(record.updatedAt, equalTo: .now, toGranularity: .year) {
-            format = format.year()
-        }
-        return record.updatedAt.formatted(format)
     }
 
     @ViewBuilder private var activityValues: some View {

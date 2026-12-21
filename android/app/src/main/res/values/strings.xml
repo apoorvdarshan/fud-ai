@@ -453,7 +453,6 @@
     <string name="home_delete_fasting_title">Delete Fasting Log?</string>
     <string name="home_delete_fasting_message">This removes the completed fast from your diary.</string>
     <string name="home_view_more">View More</string>
-    <string name="home_maintenance_recalculated">Recalculated</string>
     <string name="home_maintenance">Maintenance</string>
     <string name="home_deficit">Deficit</string>
     <string name="home_surplus">Surplus</string>

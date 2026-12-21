@@ -434,7 +434,6 @@
     <string name="home_macro_no_goal">بلا هدف</string>
     <string name="home_macro_goal_reached">تم بلوغ الهدف</string>
     <string name="home_view_more">عرض المزيد</string>
-    <string name="home_maintenance_recalculated">أُعيد الحساب</string>
     <string name="home_maintenance">الحفاظ</string>
     <string name="home_deficit">العجز</string>
     <string name="home_surplus">الفائض</string>

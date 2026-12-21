@@ -77,7 +77,7 @@ enum class FoodLogSortOrder(val storageValue: String, val displayName: String, v
     }
 }
 
-data class DiaryMaintenance(val date: LocalDate, val calories: Int, val record: MaintenanceRecord?)
+data class DiaryMaintenance(val date: LocalDate, val calories: Int)
 
 private class MaintenanceTimeline(
     val today: LocalDate, val calories: Int, val history: List<MaintenanceRecord>,
@@ -403,7 +403,7 @@ viewModelScope.launch {
             val value = record?.calories ?: if (date == live.today) live.calories else {
                 EmpiricalMaintenance.reconstructedCalories(date, live.profile, live.foods, live.weights, bodyFat)
             }
-            DiaryMaintenance(date, value, record)
+            DiaryMaintenance(date, value)
         }
             .flowOn(Dispatchers.Default)
             .onEach { _ui.value = _ui.value.copy(maintenance = it) }

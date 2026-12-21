@@ -102,7 +102,6 @@ import androidx.compose.material.icons.filled.ImageSearch
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Repeat
 import androidx.compose.material.icons.filled.Bedtime
 import androidx.compose.material.icons.filled.LightMode
@@ -177,13 +176,10 @@ import com.apoorvdarshan.calorietracker.ui.util.clockTimePattern
 import com.apoorvdarshan.calorietracker.ui.util.gramsText
 import com.apoorvdarshan.calorietracker.ui.util.localizedDatePattern
 import com.apoorvdarshan.calorietracker.ui.util.monthDayFormatter
-import com.apoorvdarshan.calorietracker.ui.util.mediumDateFormatter
 import com.apoorvdarshan.calorietracker.ui.util.formattedWholeNumber
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
@@ -747,7 +743,7 @@ DisposableEffect(lifecycleOwner, vm) {
                     CalorieHero(
                         current = ui.caloriesToday,
                         goal = ui.profile?.effectiveCalories ?: 2000,
-                        maintenance = ui.maintenance?.takeIf { it.date == ui.date },
+                        maintenance = ui.maintenance?.takeIf { it.date == ui.date }?.calories,
                         healthEnergy = ui.healthEnergy?.takeIf { it.first == ui.date }?.second ?: demo?.energy,
                         steps = ui.dailySteps ?: demo?.steps
                     )
@@ -1859,7 +1855,7 @@ private fun shortDay(dow: DayOfWeek): String =
 private fun CalorieHero(
     current: Int,
     goal: Int,
-    maintenance: DiaryMaintenance?,
+    maintenance: Int?,
     healthEnergy: HealthDailyEnergy?,
     steps: Int?
 ) {
@@ -1873,16 +1869,10 @@ private fun CalorieHero(
     }
     val stepLabel = steps?.let { pluralStringResource(R.plurals.home_daily_steps, it, it.formattedWholeNumber()) }
     val estimates = buildList<HomeEstimate> {
-        if (maintenance != null && maintenance.calories > 0) {
-            val stamp = maintenance.record?.localUpdate?.let { update ->
-                val locale = LocalConfiguration.current.locales[0]
-                val date = if (update.year == LocalDate.now().year) monthDayFormatter(locale) else mediumDateFormatter(locale)
-                val time = DateTimeFormatter.ofPattern(clockTimePattern(LocalContext.current), locale)
-                "${date.format(update)} · ${time.format(update)}"
-            }
-            add(HomeEstimate(energyUnit.number(maintenance.calories), stringResource(R.string.home_maintenance), timestamp = stamp))
+        if (maintenance != null && maintenance > 0) {
+            add(HomeEstimate(energyUnit.number(maintenance), stringResource(R.string.home_maintenance)))
             if (current > 0) {
-                val balance = DailySummaryPolicy.balance(eatenCalories = current, burnedCalories = maintenance.calories)
+                val balance = DailySummaryPolicy.balance(eatenCalories = current, burnedCalories = maintenance)
                 val label = when (balance.direction) {
                     CalorieBalanceDirection.DEFICIT -> R.string.home_deficit
                     CalorieBalanceDirection.SURPLUS -> R.string.home_surplus
@@ -1900,8 +1890,7 @@ private fun CalorieHero(
             fontSize = 12.sp, lineHeight = 16.sp, letterSpacing = 0.sp, fontWeight = FontWeight.Medium
         )
         // Measure the actual translated labels before placing the four rows beside the dial.
-        val summaryWidth = maxWidth - 196.dp - 14.dp
-        val available = with(density) { (summaryWidth - 20.dp).roundToPx() }
+        val available = with(density) { (maxWidth - 196.dp - 14.dp - 20.dp).roundToPx() }
         fun fits(text: String) = measurer.measure(text, style, softWrap = false).size.width <= available
         val sideBySide = (estimates.isNotEmpty() || hasActivity) &&
             listOfNotNull(burn, stepLabel).all(::fits) &&
@@ -1910,8 +1899,8 @@ private fun CalorieHero(
             if (sideBySide) {
                 Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
                     CalorieDial(current, goal)
-                    val gap = if (density.fontScale > 1.15f) 3.dp else 5.dp
-                    Column(Modifier.widthIn(max = summaryWidth).width(IntrinsicSize.Max), verticalArrangement = Arrangement.spacedBy(gap)) {
+                    val gap = if (density.fontScale > 1.15f) 4.dp else 8.dp
+                    Column(Modifier.width(IntrinsicSize.Max), verticalArrangement = Arrangement.spacedBy(gap)) {
                         estimates.forEach { EnergyValue(it, wrap = !fits(it.text)) }
                         if (estimates.isNotEmpty() && hasActivity) {
                             HorizontalDivider(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.14f))
@@ -2053,10 +2042,7 @@ private fun CalorieDial(current: Int, goal: Int) {
     }
 }
 
-private data class HomeEstimate(
-    val value: String, val label: String, val direction: CalorieBalanceDirection? = null,
-    val timestamp: String? = null
-) {
+private data class HomeEstimate(val value: String, val label: String, val direction: CalorieBalanceDirection? = null) {
     val text = "$value $label"
 }
 
@@ -2091,23 +2077,8 @@ private fun EnergyValue(estimate: HomeEstimate, wrap: Boolean = false) {
                 color = AppColors.Calorie, textAlign = TextAlign.Center
             )
         }
-        Column {
-            Text(if (wrap) "${estimate.value}\n${estimate.label}" else estimate.text,
-                color = MaterialTheme.colorScheme.onSurfaceVariant)
-            if (estimate.direction == null) {
-                val stamp = estimate.timestamp
-                val description = stamp?.let { stringResource(R.string.challenge_last_updated, it) }
-                    ?: stringResource(R.string.home_maintenance_recalculated)
-                Row(
-                    modifier = Modifier.testTag("home.maintenance.timestamp").clearAndSetSemantics { contentDescription = description },
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(3.dp)
-                ) {
-                    if (stamp != null) Icon(Icons.Filled.Schedule, null, Modifier.size(11.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Text(stamp ?: description, fontSize = 11.sp, lineHeight = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-            }
-        }
+        Text(if (wrap) "${estimate.value}\n${estimate.label}" else estimate.text,
+            color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 

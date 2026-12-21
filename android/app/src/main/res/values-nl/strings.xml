@@ -426,7 +426,6 @@
     <string name="home_macro_no_goal">Geen doel</string>
     <string name="home_macro_goal_reached">Doel bereikt</string>
     <string name="home_view_more">Meer bekijken</string>
-    <string name="home_maintenance_recalculated">Herberekend</string>
     <string name="home_maintenance">Onderhoud</string>
     <string name="home_deficit">Tekort</string>
     <string name="home_surplus">Overschot</string>

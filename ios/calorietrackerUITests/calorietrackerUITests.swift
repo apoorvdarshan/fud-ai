@@ -223,10 +223,9 @@ final class calorietrackerUITests: XCTestCase {
         let today = app.buttons["home.week.today"]
         XCTAssertTrue(today.waitForExistence(timeout: 8))
         XCTAssertTrue(today.isSelected)
-        let stamp = app.descendants(matching: .any)["home.maintenance.timestamp"].firstMatch
-        XCTAssertTrue(stamp.waitForExistence(timeout: 5))
-        let updated = stamp.label
-        XCTAssertTrue(updated.hasPrefix("Last updated "))
+        let maintenance = app.descendants(matching: .any)["home.maintenance"].firstMatch
+        XCTAssertTrue(maintenance.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.descendants(matching: .any)["home.maintenance.timestamp"].firstMatch.exists)
         let viewMore = app.buttons["home.viewMore"]
         let details = app.navigationBars["Nutrition Details"]
         reveal(viewMore, in: app)
@@ -242,7 +241,8 @@ final class calorietrackerUITests: XCTestCase {
         // On the first day of the week, yesterday is in the previous week: the strip
         // turns to it and today's button is off screen. So it is checked, not revealed.
         XCTAssertFalse(today.exists && today.isSelected)
-        XCTAssertTrue(app.staticTexts["Recalculated"].waitForExistence(timeout: 5))
+        XCTAssertTrue(maintenance.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.staticTexts["Recalculated"].exists)
         reveal(viewMore, in: app)
         viewMore.swipeLeft()
         XCTAssertFalse(details.exists)
@@ -251,7 +251,6 @@ final class calorietrackerUITests: XCTestCase {
         XCTAssertFalse(details.exists)
         reveal(today, in: app)
         XCTAssertTrue(today.isSelected)
-        XCTAssertEqual(stamp.label, updated)
         reveal(viewMore, in: app)
         viewMore.tap()
         XCTAssertTrue(details.waitForExistence(timeout: 5))

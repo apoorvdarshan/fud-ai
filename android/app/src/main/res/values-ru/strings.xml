@@ -385,7 +385,6 @@
     <string name="home_macro_no_goal">Без цели</string>
     <string name="home_macro_goal_reached">Цель достигнута</string>
     <string name="home_view_more">Показать больше</string>
-    <string name="home_maintenance_recalculated">Пересчитано</string>
     <string name="home_maintenance">Поддержание</string>
     <string name="home_deficit">Дефицит</string>
     <string name="home_surplus">Профицит</string>

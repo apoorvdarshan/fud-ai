@@ -425,7 +425,6 @@
     <string name="home_macro_no_goal">目標なし</string>
     <string name="home_macro_goal_reached">目標達成</string>
     <string name="home_view_more">もっと見る</string>
-    <string name="home_maintenance_recalculated">再計算済み</string>
     <string name="home_maintenance">維持カロリー</string>
     <string name="home_deficit">不足</string>
     <string name="home_surplus">超過</string>

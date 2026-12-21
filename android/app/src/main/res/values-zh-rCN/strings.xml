@@ -425,7 +425,6 @@
     <string name="home_macro_no_goal">无目标</string>
     <string name="home_macro_goal_reached">已达成目标</string>
     <string name="home_view_more">查看更多</string>
-    <string name="home_maintenance_recalculated">已重新计算</string>
     <string name="home_maintenance">维持热量</string>
     <string name="home_deficit">缺口</string>
     <string name="home_surplus">盈余</string>

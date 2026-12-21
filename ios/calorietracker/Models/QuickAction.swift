@@ -17,7 +17,7 @@ enum QuickAction: String, CaseIterable, Identifiable, Sendable {
 
     var title: String {
         switch self {
-        case .camera: "Camera + Note"
+        case .camera: "Camera"
         case .photos: "Photos"
         case .voice: "Voice"
         case .text: "Text"

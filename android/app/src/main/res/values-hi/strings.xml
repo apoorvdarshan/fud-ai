@@ -410,7 +410,6 @@
 
     <string name="home_add_food">भोजन जोड़ें</string>
     <string name="home_menu_camera">कैमरा</string>
-    <string name="home_menu_camera_note">कैमरा + नोट</string>
     <string name="home_menu_nutrition_label">पोषण लेबल</string>
     <string name="home_menu_from_photos">फ़ोटो से</string>
     <string name="home_menu_text_input">टेक्स्ट इनपुट</string>

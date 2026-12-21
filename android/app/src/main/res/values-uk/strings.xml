@@ -392,7 +392,6 @@
     <string name="home_add_food">Додати їжу</string>
     <string name="home_menu_camera">Камера</string>
     <string name="home_menu_barcode">Штрихкод</string>
-    <string name="home_menu_camera_note">Камера + нотатка</string>
     <string name="home_menu_nutrition_label">Харчова цінність</string>
     <string name="home_menu_from_photos">З фотографій</string>
     <string name="home_menu_text_input">Введення тексту</string>

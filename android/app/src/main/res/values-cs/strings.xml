@@ -399,7 +399,6 @@
     <string name="home_add_food">Přidat jídlo</string>
     <string name="home_menu_camera">Fotoaparát</string>
     <string name="home_menu_barcode">Čárový kód</string>
-    <string name="home_menu_camera_note">Fotoaparát + poznámka</string>
     <string name="home_menu_nutrition_label">Výživový štítek</string>
     <string name="home_menu_from_photos">Z galerie</string>
     <string name="home_menu_text_input">Zadat text</string>

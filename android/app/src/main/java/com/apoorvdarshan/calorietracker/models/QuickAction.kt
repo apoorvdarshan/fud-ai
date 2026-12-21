@@ -1,7 +1,7 @@
 package com.apoorvdarshan.calorietracker.models
 
 enum class QuickAction(val title: String) {
-    CAMERA("Camera + Note"),
+    CAMERA("Camera"),
     PHOTOS("Photos"),
     VOICE("Voice"),
     TEXT("Text"),

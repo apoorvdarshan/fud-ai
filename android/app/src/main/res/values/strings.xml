@@ -431,7 +431,6 @@
     <string name="home_add_food">Add food</string>
     <string name="home_menu_camera">Camera</string>
     <string name="home_menu_barcode">Barcode</string>
-    <string name="home_menu_camera_note">Camera + Note</string>
     <string name="home_menu_nutrition_label">Nutrition Label</string>
     <string name="home_menu_from_photos">From Photos</string>
     <string name="home_menu_text_input">Text Input</string>

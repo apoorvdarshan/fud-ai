@@ -411,7 +411,6 @@
 
     <string name="home_add_food">Ajouter un aliment</string>
     <string name="home_menu_camera">Appareil photo</string>
-    <string name="home_menu_camera_note">Appareil photo + note</string>
     <string name="home_menu_nutrition_label">Étiquette nutritionnelle</string>
     <string name="home_menu_from_photos">Depuis Photos</string>
     <string name="home_menu_text_input">Saisie de texte</string>

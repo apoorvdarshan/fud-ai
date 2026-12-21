@@ -409,7 +409,6 @@
 
     <string name="home_add_food">음식 추가</string>
     <string name="home_menu_camera">카메라</string>
-    <string name="home_menu_camera_note">카메라 + 메모</string>
     <string name="home_menu_nutrition_label">영양성분 라벨</string>
     <string name="home_menu_from_photos">사진에서</string>
     <string name="home_menu_text_input">텍스트 입력</string>

@@ -389,7 +389,6 @@
     <string name="home_add_food">Yiyecek ekle</string>
     <string name="home_menu_camera">Kamera</string>
     <string name="home_menu_barcode">Barkod</string>
-    <string name="home_menu_camera_note">Kamera + Not</string>
     <string name="home_menu_nutrition_label">Besin Etiketi</string>
     <string name="home_menu_from_photos">Fotoğraflardan</string>
     <string name="home_menu_text_input">Metin Girişi</string>

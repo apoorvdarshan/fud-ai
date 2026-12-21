@@ -410,7 +410,6 @@
 
     <string name="home_add_food">Yemək əlavə et</string>
     <string name="home_menu_camera">Kamera</string>
-    <string name="home_menu_camera_note">Kamera + Qeyd</string>
     <string name="home_menu_nutrition_label">Qidalanma Etiketi</string>
     <string name="home_menu_from_photos">Fotolardan</string>
     <string name="home_menu_text_input">Mətn Daxil Et</string>

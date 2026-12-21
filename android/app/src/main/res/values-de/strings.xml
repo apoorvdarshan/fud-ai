@@ -410,7 +410,6 @@
 
     <string name="home_add_food">Essen hinzufügen</string>
     <string name="home_menu_camera">Kamera</string>
-    <string name="home_menu_camera_note">Kamera + Notiz</string>
     <string name="home_menu_nutrition_label">Nährwertkennzeichnung</string>
     <string name="home_menu_from_photos">Aus Fotos</string>
     <string name="home_menu_text_input">Texteingabe</string>

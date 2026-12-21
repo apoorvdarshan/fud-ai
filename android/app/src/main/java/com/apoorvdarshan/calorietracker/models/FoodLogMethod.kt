@@ -22,7 +22,7 @@ enum class FoodLogMethod(
     @StringRes val titleRes: Int,
     val icon: ImageVector
 ) {
-    CAMERA("camera", R.string.home_menu_camera_note, Icons.Filled.CameraAlt),
+    CAMERA("camera", R.string.home_menu_camera, Icons.Filled.CameraAlt),
     PHOTOS("photos", R.string.home_menu_from_photos, Icons.Filled.PhotoLibrary),
     BARCODE("barcode", R.string.home_menu_barcode, Icons.Filled.QrCodeScanner),
     TEXT("text", R.string.home_menu_text_input, Icons.Filled.Edit),

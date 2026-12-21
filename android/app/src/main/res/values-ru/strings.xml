@@ -369,7 +369,6 @@
 
     <string name="home_add_food">Добавить еду</string>
     <string name="home_menu_camera">Камера</string>
-    <string name="home_menu_camera_note">Камера + заметка</string>
     <string name="home_menu_nutrition_label">Этикетка питания</string>
     <string name="home_menu_from_photos">Из фото</string>
     <string name="home_menu_text_input">Ввод текста</string>

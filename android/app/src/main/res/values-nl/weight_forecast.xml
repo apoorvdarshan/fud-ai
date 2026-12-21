@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Weight forecast (Progress card and Home line). Kept in step with iOS WeightForecast.xcstrings. -->
+<resources>
+    <string name="weight_forecast_title">Gewichtsvoorspelling</string>
+    <string name="weight_forecast_locked">Log 7 dagen je eten en weeg je op 2 dagen om te zien wanneer je je volgende gewicht bereikt.</string>
+    <string name="weight_forecast_progress">Eetlogs %1$d/7 · Wegingen %2$d/2</string>
+    <string name="weight_forecast_last_week">Vorige week: %1$s</string>
+    <string name="weight_forecast_footnote">Gebaseerd op je recente eetlogs, wegingen en onderhoud. Water en zout laten de weegschaal per dag schommelen, dus de datums zijn schattingen.</string>
+    <string name="weight_forecast_next">Volgende</string>
+    <string name="weight_forecast_steady">Stabiel</string>
+    <string name="weight_forecast_levels_here">Vlakt hier af</string>
+    <string name="weight_forecast_goal">Doel</string>
+    <string name="weight_forecast_reached">Doel bereikt</string>
+    <string name="weight_forecast_away">Je beweegt weg van je doel</string>
+    <string name="weight_forecast_levels_near">Vlakt af rond %1$s</string>
+    <string name="weight_forecast_beyond">Niet binnen 2 jaar met deze inname</string>
+    <string name="weight_forecast_from">Vanaf %1$s</string>
+    <string name="weight_forecast_home_a11y">Volgend gewicht %1$s rond %2$s</string>
+</resources>

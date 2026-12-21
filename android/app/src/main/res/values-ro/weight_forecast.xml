@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Weight forecast (Progress card and Home line). Kept in step with iOS WeightForecast.xcstrings. -->
+<resources>
+    <string name="weight_forecast_title">Prognoza greutății</string>
+    <string name="weight_forecast_locked">Înregistrează mesele timp de 7 zile și cântărește-te în 2 zile ca să vezi când ajungi la următoarea greutate.</string>
+    <string name="weight_forecast_progress">Zile cu mese %1$d/7 · Cântăriri %2$d/2</string>
+    <string name="weight_forecast_last_week">Săptămâna trecută: %1$s</string>
+    <string name="weight_forecast_footnote">Pe baza meselor recente, a cântăririlor și a necesarului de menținere. Apa și sarea modifică cântarul de la o zi la alta, așa că datele sunt estimări.</string>
+    <string name="weight_forecast_next">Următoarea</string>
+    <string name="weight_forecast_steady">Stabil</string>
+    <string name="weight_forecast_levels_here">Se stabilizează aici</string>
+    <string name="weight_forecast_goal">Obiectiv</string>
+    <string name="weight_forecast_reached">Obiectiv atins</string>
+    <string name="weight_forecast_away">Te îndepărtezi de obiectiv</string>
+    <string name="weight_forecast_levels_near">Se stabilizează în jur de %1$s</string>
+    <string name="weight_forecast_beyond">Nu în 2 ani la acest aport</string>
+    <string name="weight_forecast_from">De la %1$s</string>
+    <string name="weight_forecast_home_a11y">Următoarea greutate %1$s în jurul datei %2$s</string>
+</resources>

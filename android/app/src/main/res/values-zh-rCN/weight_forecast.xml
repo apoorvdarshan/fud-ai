@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Weight forecast (Progress card and Home line). Kept in step with iOS WeightForecast.xcstrings. -->
+<resources>
+    <string name="weight_forecast_title">体重预测</string>
+    <string name="weight_forecast_locked">记录 7 天饮食并在 2 天称重，即可看到何时达到下一个体重。</string>
+    <string name="weight_forecast_progress">饮食记录 %1$d/7 · 称重 %2$d/2</string>
+    <string name="weight_forecast_last_week">上周：%1$s</string>
+    <string name="weight_forecast_footnote">根据你最近的饮食记录、称重和维持热量计算。水分和盐分会让体重每天波动，所以日期只是估计。</string>
+    <string name="weight_forecast_next">下一个</string>
+    <string name="weight_forecast_steady">保持稳定</string>
+    <string name="weight_forecast_levels_here">在此趋于稳定</string>
+    <string name="weight_forecast_goal">目标</string>
+    <string name="weight_forecast_reached">已达成目标</string>
+    <string name="weight_forecast_away">正在远离目标</string>
+    <string name="weight_forecast_levels_near">将稳定在 %1$s 左右</string>
+    <string name="weight_forecast_beyond">按此摄入 2 年内无法达到</string>
+    <string name="weight_forecast_from">%1$s 起</string>
+    <string name="weight_forecast_home_a11y">下一个体重 %1$s，约 %2$s</string>
+</resources>

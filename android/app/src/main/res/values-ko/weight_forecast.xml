@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Weight forecast (Progress card and Home line). Kept in step with iOS WeightForecast.xcstrings. -->
+<resources>
+    <string name="weight_forecast_title">체중 예측</string>
+    <string name="weight_forecast_locked">다음 체중에 언제 도달할지 보려면 7일 동안 식사를 기록하고 2일 체중을 재세요.</string>
+    <string name="weight_forecast_progress">식사 기록 %1$d/7 · 체중 측정 %2$d/2</string>
+    <string name="weight_forecast_last_week">지난주: %1$s</string>
+    <string name="weight_forecast_footnote">최근 식사 기록, 체중 측정, 유지 칼로리를 바탕으로 합니다. 수분과 염분 때문에 체중은 매일 달라지므로 날짜는 예상치입니다.</string>
+    <string name="weight_forecast_next">다음</string>
+    <string name="weight_forecast_steady">유지 중</string>
+    <string name="weight_forecast_levels_here">여기서 정체</string>
+    <string name="weight_forecast_goal">목표</string>
+    <string name="weight_forecast_reached">목표 달성</string>
+    <string name="weight_forecast_away">목표에서 멀어지는 중</string>
+    <string name="weight_forecast_levels_near">%1$s 근처에서 정체</string>
+    <string name="weight_forecast_beyond">이 섭취량으로는 2년 안에 어려워요</string>
+    <string name="weight_forecast_from">%1$s부터</string>
+    <string name="weight_forecast_home_a11y">다음 체중 %1$s, %2$s경</string>
+</resources>

@@ -1,0 +1,515 @@
+[
+  {
+    "name": "steady loss in kilograms",
+    "intake": [
+      1880,
+      1950,
+      1820,
+      null,
+      2010,
+      1870,
+      1930,
+      1890,
+      1960,
+      1840,
+      1910,
+      1880,
+      1990,
+      1850
+    ],
+    "weighIns": [
+      [
+        20,
+        83.1
+      ],
+      [
+        16,
+        82.8
+      ],
+      [
+        12,
+        82.6
+      ],
+      [
+        9,
+        82.2
+      ],
+      [
+        5,
+        82.0
+      ],
+      [
+        2,
+        81.7
+      ],
+      [
+        0,
+        81.6
+      ]
+    ],
+    "maintenance": 2450,
+    "margin": 110,
+    "activityFactor": 1.375,
+    "goal": "lose",
+    "goalKg": 75,
+    "unit": "kg",
+    "expected": {
+      "completeDays": 13,
+      "weighInDays": 7,
+      "status": "ready",
+      "startKg": 81.584521,
+      "todayKg": 81.584521,
+      "dailyBalance": -543.846154,
+      "margin": 111.191325,
+      "levelOffKg": 42.032073,
+      "direction": -1,
+      "next": {
+        "kg": 81.0,
+        "isGoal": false,
+        "days": 9,
+        "earliest": 7,
+        "latest": 11
+      },
+      "goal": {
+        "status": "onTrack",
+        "days": 102,
+        "earliest": 84,
+        "latest": 132
+      }
+    }
+  },
+  {
+    "name": "gain in pounds",
+    "intake": [
+      2900,
+      3050,
+      2980,
+      3100,
+      2950,
+      3020,
+      2990,
+      3060,
+      2970,
+      3010
+    ],
+    "weighIns": [
+      [
+        14,
+        68.0
+      ],
+      [
+        10,
+        68.3
+      ],
+      [
+        6,
+        68.4
+      ],
+      [
+        1,
+        68.7
+      ]
+    ],
+    "maintenance": 2600,
+    "margin": 150,
+    "activityFactor": 1.55,
+    "goal": "gain",
+    "goalKg": 72,
+    "unit": "lb",
+    "expected": {
+      "completeDays": 10,
+      "weighInDays": 4,
+      "status": "ready",
+      "startKg": 68.695687,
+      "todayKg": 68.747972,
+      "dailyBalance": 403.0,
+      "margin": 151.122099,
+      "levelOffKg": 94.695687,
+      "direction": 1,
+      "next": {
+        "kg": 69.399715,
+        "isGoal": false,
+        "days": 13,
+        "earliest": 9,
+        "latest": 22
+      },
+      "goal": {
+        "status": "onTrack",
+        "days": 67,
+        "earliest": 48,
+        "latest": 112
+      }
+    }
+  },
+  {
+    "name": "not enough food logs yet",
+    "intake": [
+      2000,
+      2100,
+      null,
+      2050,
+      1950,
+      2000
+    ],
+    "weighIns": [
+      [
+        6,
+        80.0
+      ],
+      [
+        1,
+        79.6
+      ]
+    ],
+    "maintenance": 2300,
+    "margin": 120,
+    "activityFactor": 1.2,
+    "goal": "lose",
+    "goalKg": 70,
+    "unit": "kg",
+    "expected": {
+      "completeDays": 5,
+      "weighInDays": 2,
+      "status": "locked"
+    }
+  },
+  {
+    "name": "one weigh-in is not enough",
+    "intake": [
+      2000,
+      2000,
+      2000,
+      2000,
+      2000,
+      2000,
+      2000,
+      2000,
+      2000,
+      2000
+    ],
+    "weighIns": [
+      [
+        3,
+        80.0
+      ],
+      [
+        3,
+        80.4
+      ]
+    ],
+    "maintenance": 2300,
+    "margin": 120,
+    "activityFactor": 1.2,
+    "goal": "lose",
+    "goalKg": 70,
+    "unit": "kg",
+    "expected": {
+      "completeDays": 10,
+      "weighInDays": 1,
+      "status": "locked"
+    }
+  },
+  {
+    "name": "small deficit levels off above the goal",
+    "intake": [
+      2280,
+      2320,
+      2300,
+      2290,
+      2310,
+      2300,
+      2305,
+      2295
+    ],
+    "weighIns": [
+      [
+        7,
+        90.2
+      ],
+      [
+        0,
+        90.0
+      ]
+    ],
+    "maintenance": 2400,
+    "margin": 140,
+    "activityFactor": 1.2,
+    "goal": "lose",
+    "goalKg": 80,
+    "unit": "kg",
+    "expected": {
+      "completeDays": 8,
+      "weighInDays": 2,
+      "status": "ready",
+      "startKg": 90.0,
+      "todayKg": 90.0,
+      "dailyBalance": -100.0,
+      "margin": 140.066948,
+      "levelOffKg": 81.666667,
+      "direction": -1,
+      "next": {
+        "kg": 89.0,
+        "isGoal": false,
+        "days": 83,
+        "earliest": 33,
+        "latest": null
+      },
+      "goal": {
+        "status": "levelsOff"
+      }
+    }
+  },
+  {
+    "name": "surplus while trying to lose",
+    "intake": [
+      2700,
+      2650,
+      2800,
+      2750,
+      2700,
+      2720,
+      2680
+    ],
+    "weighIns": [
+      [
+        10,
+        70.0
+      ],
+      [
+        0,
+        70.4
+      ]
+    ],
+    "maintenance": 2300,
+    "margin": 100,
+    "activityFactor": 1.375,
+    "goal": "lose",
+    "goalKg": 65,
+    "unit": "kg",
+    "expected": {
+      "completeDays": 7,
+      "weighInDays": 2,
+      "status": "ready",
+      "startKg": 70.4,
+      "todayKg": 70.4,
+      "dailyBalance": 414.285714,
+      "margin": 101.696494,
+      "levelOffKg": 100.52987,
+      "direction": 1,
+      "next": {
+        "kg": 71.0,
+        "isGoal": false,
+        "days": 12,
+        "earliest": 10,
+        "latest": 15
+      },
+      "goal": {
+        "status": "away"
+      }
+    }
+  },
+  {
+    "name": "holding steady at maintenance",
+    "intake": [
+      2310,
+      2290,
+      2330,
+      2300,
+      2280,
+      2320,
+      2310
+    ],
+    "weighIns": [
+      [
+        9,
+        72.0
+      ],
+      [
+        4,
+        72.1
+      ],
+      [
+        0,
+        72.0
+      ]
+    ],
+    "maintenance": 2290,
+    "margin": 120,
+    "activityFactor": 1.375,
+    "goal": "maintain",
+    "goalKg": null,
+    "unit": "kg",
+    "expected": {
+      "completeDays": 7,
+      "weighInDays": 3,
+      "status": "ready",
+      "startKg": 72.036885,
+      "todayKg": 72.036885,
+      "dailyBalance": 15.714286,
+      "margin": 120.175608,
+      "levelOffKg": 73.179742,
+      "direction": 0,
+      "next": null,
+      "goal": {
+        "status": "none"
+      }
+    }
+  },
+  {
+    "name": "next whole number is past the goal",
+    "intake": [
+      1700,
+      1750,
+      1720,
+      1690,
+      1710,
+      1730,
+      1700,
+      1740
+    ],
+    "weighIns": [
+      [
+        8,
+        75.9
+      ],
+      [
+        0,
+        75.5
+      ]
+    ],
+    "maintenance": 2200,
+    "margin": 90,
+    "activityFactor": 1.465,
+    "goal": "lose",
+    "goalKg": 75.2,
+    "unit": "kg",
+    "expected": {
+      "completeDays": 8,
+      "weighInDays": 2,
+      "status": "ready",
+      "startKg": 75.5,
+      "todayKg": 75.5,
+      "dailyBalance": -482.5,
+      "margin": 90.311959,
+      "levelOffKg": 42.564846,
+      "direction": -1,
+      "next": {
+        "kg": 75.2,
+        "isGoal": true,
+        "days": 5,
+        "earliest": 5,
+        "latest": 6
+      },
+      "goal": {
+        "status": "onTrack",
+        "days": 5,
+        "earliest": 5,
+        "latest": 6
+      }
+    }
+  },
+  {
+    "name": "goal already reached",
+    "intake": [
+      1800,
+      1800,
+      1800,
+      1800,
+      1800,
+      1800,
+      1800,
+      1800
+    ],
+    "weighIns": [
+      [
+        5,
+        65.4
+      ],
+      [
+        0,
+        64.8
+      ]
+    ],
+    "maintenance": 2100,
+    "margin": 100,
+    "activityFactor": 1.2,
+    "goal": "lose",
+    "goalKg": 65,
+    "unit": "kg",
+    "expected": {
+      "completeDays": 8,
+      "weighInDays": 2,
+      "status": "ready",
+      "startKg": 64.8,
+      "todayKg": 64.8,
+      "dailyBalance": -300.0,
+      "margin": 100.0,
+      "levelOffKg": 39.8,
+      "direction": -1,
+      "next": {
+        "kg": 64.0,
+        "isGoal": false,
+        "days": 21,
+        "earliest": 16,
+        "latest": 32
+      },
+      "goal": {
+        "status": "reached"
+      }
+    }
+  },
+  {
+    "name": "last weigh-in weeks ago",
+    "intake": [
+      1900,
+      1950,
+      1880,
+      1920,
+      1910,
+      1940,
+      1890,
+      1930,
+      1900
+    ],
+    "weighIns": [
+      [
+        45,
+        88.0
+      ],
+      [
+        30,
+        87.0
+      ]
+    ],
+    "maintenance": 2500,
+    "margin": 130,
+    "activityFactor": 1.375,
+    "goal": "lose",
+    "goalKg": 80,
+    "unit": "lb",
+    "expected": {
+      "completeDays": 9,
+      "weighInDays": 2,
+      "status": "ready",
+      "startKg": 87.0,
+      "todayKg": 84.774431,
+      "dailyBalance": -586.666667,
+      "margin": 130.234831,
+      "levelOffKg": 44.333333,
+      "direction": -1,
+      "next": {
+        "kg": 84.368281,
+        "isGoal": false,
+        "days": 6,
+        "earliest": 1,
+        "latest": 17
+      },
+      "goal": {
+        "status": "onTrack",
+        "days": 71,
+        "earliest": 51,
+        "latest": 103
+      }
+    }
+  }
+]

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Weight forecast (Progress card and Home line). Kept in step with iOS WeightForecast.xcstrings. -->
+<resources>
+    <string name="weight_forecast_title">Kilo Tahmini</string>
+    <string name="weight_forecast_locked">Bir sonraki kilona ne zaman ulaşacağını görmek için 7 gün yemeklerini kaydet ve 2 gün tartıl.</string>
+    <string name="weight_forecast_progress">Yemek kayıtları %1$d/7 · Tartılmalar %2$d/2</string>
+    <string name="weight_forecast_last_week">Geçen hafta: %1$s</string>
+    <string name="weight_forecast_footnote">Son yemek kayıtlarına, tartılmalarına ve koruma kalorine göre hesaplanır. Su ve tuz teraziyi günden güne değiştirir, bu yüzden tarihler tahminidir.</string>
+    <string name="weight_forecast_next">Sonraki</string>
+    <string name="weight_forecast_steady">Sabit</string>
+    <string name="weight_forecast_levels_here">Burada dengelenir</string>
+    <string name="weight_forecast_goal">Hedef</string>
+    <string name="weight_forecast_reached">Hedefe ulaşıldı</string>
+    <string name="weight_forecast_away">Hedefinden uzaklaşıyorsun</string>
+    <string name="weight_forecast_levels_near">%1$s civarında dengelenir</string>
+    <string name="weight_forecast_beyond">Bu alımla 2 yıl içinde değil</string>
+    <string name="weight_forecast_from">%1$s itibarıyla</string>
+    <string name="weight_forecast_home_a11y">Sonraki kilo %1$s, yaklaşık %2$s</string>
+</resources>

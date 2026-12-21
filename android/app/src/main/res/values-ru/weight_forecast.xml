@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Weight forecast (Progress card and Home line). Kept in step with iOS WeightForecast.xcstrings. -->
+<resources>
+    <string name="weight_forecast_title">Прогноз веса</string>
+    <string name="weight_forecast_locked">Записывайте питание 7 дней и взвесьтесь в 2 разных дня, чтобы увидеть, когда вы достигнете следующего веса.</string>
+    <string name="weight_forecast_progress">Дни с питанием %1$d/7 · Взвешивания %2$d/2</string>
+    <string name="weight_forecast_last_week">На прошлой неделе: %1$s</string>
+    <string name="weight_forecast_footnote">На основе ваших недавних записей питания, взвешиваний и поддерживающей калорийности. Вода и соль меняют показания весов день ото дня, поэтому даты приблизительны.</string>
+    <string name="weight_forecast_next">Следующий</string>
+    <string name="weight_forecast_steady">Стабильно</string>
+    <string name="weight_forecast_levels_here">Здесь стабилизируется</string>
+    <string name="weight_forecast_goal">Цель</string>
+    <string name="weight_forecast_reached">Цель достигнута</string>
+    <string name="weight_forecast_away">Вы удаляетесь от цели</string>
+    <string name="weight_forecast_levels_near">Стабилизируется около %1$s</string>
+    <string name="weight_forecast_beyond">Не в течение 2 лет при таком питании</string>
+    <string name="weight_forecast_from">С %1$s</string>
+    <string name="weight_forecast_home_a11y">Следующий вес %1$s примерно %2$s</string>
+</resources>

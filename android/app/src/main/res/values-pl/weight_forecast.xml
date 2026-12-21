@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Weight forecast (Progress card and Home line). Kept in step with iOS WeightForecast.xcstrings. -->
+<resources>
+    <string name="weight_forecast_title">Prognoza wagi</string>
+    <string name="weight_forecast_locked">Zapisuj posiłki przez 7 dni i zważ się w 2 dni, aby zobaczyć, kiedy osiągniesz kolejną wagę.</string>
+    <string name="weight_forecast_progress">Dni z posiłkami %1$d/7 · Ważenia %2$d/2</string>
+    <string name="weight_forecast_last_week">W zeszłym tygodniu: %1$s</string>
+    <string name="weight_forecast_footnote">Na podstawie ostatnich posiłków, ważeń i zapotrzebowania. Woda i sól zmieniają wskazania wagi z dnia na dzień, więc daty są szacunkowe.</string>
+    <string name="weight_forecast_next">Następna</string>
+    <string name="weight_forecast_steady">Stabilnie</string>
+    <string name="weight_forecast_levels_here">Tu się stabilizuje</string>
+    <string name="weight_forecast_goal">Cel</string>
+    <string name="weight_forecast_reached">Cel osiągnięty</string>
+    <string name="weight_forecast_away">Oddalasz się od celu</string>
+    <string name="weight_forecast_levels_near">Stabilizuje się w okolicy %1$s</string>
+    <string name="weight_forecast_beyond">Nie w ciągu 2 lat przy tej podaży</string>
+    <string name="weight_forecast_from">Od %1$s</string>
+    <string name="weight_forecast_home_a11y">Następna waga %1$s około %2$s</string>
+</resources>

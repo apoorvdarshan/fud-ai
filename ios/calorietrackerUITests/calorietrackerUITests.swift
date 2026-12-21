@@ -271,6 +271,36 @@ final class calorietrackerUITests: XCTestCase {
     }
 
     @MainActor
+    func testWeightForecastShowsOnHomeAndOpensProgress() {
+        for appearance in ["light", "dark"] {
+            let app = makeApp(defaults: ["--screenshot-demo", "-screenshotScene", "home", "-appearanceMode", appearance])
+            app.launch()
+            let line = app.buttons["home.weightForecast"]
+            XCTAssertTrue(line.waitForExistence(timeout: 20))
+            let home = XCTAttachment(screenshot: app.screenshot())
+            home.name = "Home forecast - \(appearance)"
+            home.lifetime = .keepAlways
+            add(home)
+
+            line.tap()
+            let next = app.descendants(matching: .any)["progress.weightForecast.next"].firstMatch
+            XCTAssertTrue(next.waitForExistence(timeout: 10))
+            // Drag in the side margin: the weight card's own swipe (to Body Fat) takes drags on it.
+            for _ in 0..<8 where next.frame.maxY > app.frame.maxY - 140 {
+                let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.015, dy: 0.7))
+                start.press(forDuration: 0.05, thenDragTo: start.withOffset(CGVector(dx: 0, dy: -260)))
+            }
+            XCTAssertTrue(next.exists && next.frame.maxY < app.frame.maxY, "The forecast card must scroll into view: \(next.frame)")
+            XCTAssertTrue(app.descendants(matching: .any)["progress.weightForecast.goal"].firstMatch.exists)
+            let progress = XCTAttachment(screenshot: app.screenshot())
+            progress.name = "Progress forecast - \(appearance)"
+            progress.lifetime = .keepAlways
+            add(progress)
+            app.terminate()
+        }
+    }
+
+    @MainActor
     func testHomeCalendarOpensAsAPopup() {
         let app = makeApp()
         app.launch()

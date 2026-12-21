@@ -29,6 +29,7 @@ import com.apoorvdarshan.calorietracker.models.WaterUnit
 import com.apoorvdarshan.calorietracker.services.BarcodeProductLookup
 import com.apoorvdarshan.calorietracker.models.MaintenanceRecord
 import com.apoorvdarshan.calorietracker.services.EmpiricalMaintenance
+import com.apoorvdarshan.calorietracker.services.WeightPrediction
 import com.apoorvdarshan.calorietracker.services.health.HealthDailyEnergy
 import com.apoorvdarshan.calorietracker.services.FoodDataCentralService
 import com.apoorvdarshan.calorietracker.services.OpenFoodFactsService
@@ -142,6 +143,8 @@ data class HomeUiState(
 /** Daily step total from Health Connect for [date]; null when health is off, unreadable, or loading. */
     val dailySteps: Int? = null,
     val maintenance: DiaryMaintenance? = null,
+    /** The next whole kilogram or pound the weight forecast reaches today; null until it can tell. */
+    val weightForecastNext: WeightPrediction.Target? = null,
     val healthEnergy: Pair<LocalDate, HealthDailyEnergy>? = null,
     val addMenuConfig: AddMenuConfig = AddMenuConfig.Default
 ) {
@@ -407,6 +410,22 @@ viewModelScope.launch {
         }
             .flowOn(Dispatchers.Default)
             .onEach { _ui.value = _ui.value.copy(maintenance = it) }
+            .launchIn(viewModelScope)
+
+        combine(
+            container.profileRepository.profile,
+            container.foodRepository.entries,
+            container.weightRepository.entries,
+            container.prefs.weightUnit,
+            container.navigator.currentDay
+        ) { profile, foods, weights, unit, _ ->
+            profile ?: return@combine null
+            WeightPrediction.make(profile, foods, weights, usesPounds = unit != "kg").let { result ->
+                with(WeightPrediction) { result.forecast }?.next?.takeIf { it.days != null }
+            }
+        }
+            .flowOn(Dispatchers.Default)
+            .onEach { _ui.value = _ui.value.copy(weightForecastNext = it) }
             .launchIn(viewModelScope)
 
         combine(container.prefs.healthConnectEnabled, _selectedDate, _burnRefreshTick) { enabled, day, _ ->

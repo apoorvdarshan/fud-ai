@@ -553,6 +553,12 @@ struct MacroCard: View {
     }
 }
 
+/// The Home calorie dial's forecast line: "80 kg · Jan 3".
+struct HomeWeightForecast: Equatable {
+    let weight: String
+    let date: String
+}
+
 /// Semicircle speedometer-style gauge for total calories — segmented (dashed) accent arc with the
 /// calorie count, "Calories" label, and remaining read out in the center. Flat, no card.
 struct CalorieGauge: View {
@@ -564,6 +570,9 @@ struct CalorieGauge: View {
     var steps: Int?
     /// Increments when the app is opened; drives the fill-from-zero reveal.
     var launchFillEpoch: Int = 0
+    /// The next weight the forecast reaches, and when; opens Progress.
+    var forecast: HomeWeightForecast? = nil
+    var onForecastTap: () -> Void = {}
 
     private let diameter: CGFloat = 196
     private let lineWidth: CGFloat = 11
@@ -611,7 +620,7 @@ struct CalorieGauge: View {
 
     var body: some View {
         ViewThatFits(in: .horizontal) {
-            if maintenance > 0 || hasActivity {
+            if maintenance > 0 || hasActivity || forecast != nil {
                 summaryBesideDial(wrapMaintenance: false)
             }
             if maintenance > 0 { summaryBesideDial(wrapMaintenance: true) }
@@ -619,6 +628,7 @@ struct CalorieGauge: View {
                 dial
                 if maintenance > 0 { summaryRow { estimates() } }
                 if hasActivity { summaryRow { activityValues } }
+                if let forecast { forecastRow(forecast) }
             }
         }
         .font(.system(.caption, design: .rounded, weight: .medium))
@@ -707,6 +717,10 @@ struct CalorieGauge: View {
                 if maintenance > 0 { estimates(wrapMaintenance: wrapMaintenance) }
                 if maintenance > 0 && hasActivity { Divider() }
                 activityValues
+                if let forecast {
+                    if maintenance > 0 || hasActivity { Divider() }
+                    forecastRow(forecast)
+                }
             }
             .fixedSize(horizontal: true, vertical: false)
         }
@@ -756,6 +770,29 @@ struct CalorieGauge: View {
         .accessibilityElement(children: .combine)
         .accessibilityLabel(Text(label))
         .accessibilityValue(Text(verbatim: value))
+    }
+
+    private func forecastRow(_ forecast: HomeWeightForecast) -> some View {
+        Button(action: onForecastTap) {
+            HStack(spacing: 4) {
+                Image(systemName: "scalemass.fill")
+                    .frame(width: 15)
+                    .foregroundStyle(AppColors.calorie)
+                Text(verbatim: "\(forecast.weight) · \(forecast.date)")
+                    .monospacedDigit()
+                    .foregroundStyle(.secondary)
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 9, weight: .bold))
+                    .foregroundStyle(AppColors.calorie.opacity(0.6))
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("Next weight \(forecast.weight) around \(forecast.date)", tableName: WeightForecastText.table,
+                                 comment: "Home: the forecast's next weight and its date; opens Progress."))
+        .accessibilityAddTraits(.isButton)
+        .accessibilityIdentifier("home.weightForecast")
     }
 
     private func activity(_ text: String, icon: String) -> some View {

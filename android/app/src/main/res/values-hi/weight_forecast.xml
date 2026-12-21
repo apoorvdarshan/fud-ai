@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Weight forecast (Progress card and Home line). Kept in step with iOS WeightForecast.xcstrings. -->
+<resources>
+    <string name="weight_forecast_title">वज़न पूर्वानुमान</string>
+    <string name="weight_forecast_locked">अपना अगला वज़न कब पहुँचेगा यह देखने के लिए 7 दिन खाना लॉग करें और 2 दिन वज़न करें।</string>
+    <string name="weight_forecast_progress">खाने के लॉग %1$d/7 · वज़न %2$d/2</string>
+    <string name="weight_forecast_last_week">पिछले हफ़्ते: %1$s</string>
+    <string name="weight_forecast_footnote">आपके हाल के खाने के लॉग, वज़न और मेंटेनेंस पर आधारित। पानी और नमक से तराज़ू रोज़ बदलता है, इसलिए तारीखें अनुमान हैं।</string>
+    <string name="weight_forecast_next">अगला</string>
+    <string name="weight_forecast_steady">स्थिर</string>
+    <string name="weight_forecast_levels_here">यहीं स्थिर होगा</string>
+    <string name="weight_forecast_goal">लक्ष्य</string>
+    <string name="weight_forecast_reached">लक्ष्य पूरा</string>
+    <string name="weight_forecast_away">आप लक्ष्य से दूर जा रहे हैं</string>
+    <string name="weight_forecast_levels_near">लगभग %1$s पर स्थिर होगा</string>
+    <string name="weight_forecast_beyond">इस सेवन पर 2 साल में नहीं</string>
+    <string name="weight_forecast_from">%1$s से</string>
+    <string name="weight_forecast_home_a11y">अगला वज़न %1$s, लगभग %2$s</string>
+</resources>

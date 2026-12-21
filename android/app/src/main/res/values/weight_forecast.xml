@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Weight forecast (Progress card and Home line). Kept in step with iOS WeightForecast.xcstrings. -->
+<resources>
+    <string name="weight_forecast_title">Weight Forecast</string>
+    <string name="weight_forecast_locked">Log food for 7 days and weigh in on 2 days to see when you\'ll reach your next weight.</string>
+    <string name="weight_forecast_progress">Food logs %1$d/7 · Weigh-ins %2$d/2</string>
+    <string name="weight_forecast_last_week">Last week: %1$s</string>
+    <string name="weight_forecast_footnote">Based on your recent food logs, weigh-ins and maintenance. Water and salt move the scale day to day, so dates are estimates.</string>
+    <string name="weight_forecast_next">Next</string>
+    <string name="weight_forecast_steady">Holding steady</string>
+    <string name="weight_forecast_levels_here">Levels off here</string>
+    <string name="weight_forecast_goal">Goal</string>
+    <string name="weight_forecast_reached">Goal reached</string>
+    <string name="weight_forecast_away">Heading away from your goal</string>
+    <string name="weight_forecast_levels_near">Levels off near %1$s</string>
+    <string name="weight_forecast_beyond">Not within 2 years at this intake</string>
+    <string name="weight_forecast_from">From %1$s</string>
+    <string name="weight_forecast_home_a11y">Next weight %1$s around %2$s</string>
+</resources>

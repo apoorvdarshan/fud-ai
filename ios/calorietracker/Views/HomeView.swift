@@ -287,6 +287,7 @@ struct HomeView: View {
     @Environment(WeightStore.self) private var weightStore
     @Environment(BodyFatStore.self) private var bodyFatStore
     @State private var reconstructedMaintenance: (date: Date, calories: Int)?
+    @State private var weightForecast: HomeWeightForecast?
     @State private var homeEnergy: (date: Date, energy: HealthDailyEnergy)?
     @State private var homeBurnRefreshGeneration = 0
 
@@ -355,6 +356,11 @@ struct HomeView: View {
         guard generation == dailyStepsFetchGeneration else { return }
         guard Calendar.current.isDate(selectedDate, inSameDayAs: requestedDate) else { return }
         dailySteps = steps
+    }
+
+    /// The forecast line is worked out again when the diary, the scale, the profile, the unit or the day changes.
+    private var weightForecastTaskKey: String {
+        "\(foodStore.entriesRevision)-\(EmpiricalMaintenance.signature(of: weightStore.entries))-\(userProfile.goal)-\(userProfile.goalWeightKg ?? 0)-\(userProfile.tdee)-\(userProfile.planMaintenance ?? 0)-\(userProfile.effectiveCalories)-\(weightUnitRaw)-\(Calendar.current.startOfDay(for: .now))"
     }
 
     private var maintenanceRecord: MaintenanceRecord? {
@@ -771,7 +777,9 @@ struct HomeView: View {
                             maintenance: selectedMaintenance,
                             healthEnergy: selectedEnergy,
                             steps: dailySteps,
-                            launchFillEpoch: launchFillEpoch
+                            launchFillEpoch: launchFillEpoch,
+                            forecast: isToday ? weightForecast : nil,
+                            onForecastTap: { assistantNavigator.show(.progress) }
                         )
                             .frame(maxWidth: .infinity)
                             .contentShape(Rectangle())
@@ -781,6 +789,18 @@ struct HomeView: View {
                                     on: selectedDate, foods: foodStore.entries, weights: weightStore.entries,
                                     bodyFat: bodyFatStore.entries, profile: userProfile
                                 ))
+                            }
+                            .task(id: weightForecastTaskKey) {
+                                await Task.yield()
+                                let result = WeightPrediction.make(
+                                    foods: foodStore.entries, weights: weightStore.entries,
+                                    profile: userProfile, usesPounds: weightUnitRaw != "kg"
+                                )
+                                guard !Task.isCancelled else { return }
+                                let format = WeightForecastFormat(usesPounds: weightUnitRaw != "kg")
+                                weightForecast = result.forecast?.next.flatMap { next in
+                                    next.days.map { HomeWeightForecast(weight: format.weight(next.kg), date: format.date(daysFromToday: $0)) }
+                                }
                             }
                             .task(id: "\(dailyStepsTaskKey)-\(homeBurnRefreshGeneration)") {
                                 await refreshHomeEnergy()

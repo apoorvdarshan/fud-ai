@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Weight forecast (Progress card and Home line). Kept in step with iOS WeightForecast.xcstrings. -->
+<resources>
+    <string name="weight_forecast_title">توقع الوزن</string>
+    <string name="weight_forecast_locked">سجّل طعامك لمدة 7 أيام وزِن نفسك في يومين لترى متى ستصل إلى وزنك التالي.</string>
+    <string name="weight_forecast_progress">سجلات الطعام %1$d/7 · مرات الوزن %2$d/2</string>
+    <string name="weight_forecast_last_week">الأسبوع الماضي: %1$s</string>
+    <string name="weight_forecast_footnote">يعتمد على سجلات طعامك الأخيرة ومرات الوزن والسعرات اللازمة للثبات. الماء والملح يغيّران قراءة الميزان من يوم لآخر، لذا التواريخ تقديرية.</string>
+    <string name="weight_forecast_next">التالي</string>
+    <string name="weight_forecast_steady">ثابت</string>
+    <string name="weight_forecast_levels_here">يستقر هنا</string>
+    <string name="weight_forecast_goal">الهدف</string>
+    <string name="weight_forecast_reached">تم بلوغ الهدف</string>
+    <string name="weight_forecast_away">تبتعد عن هدفك</string>
+    <string name="weight_forecast_levels_near">يستقر قرب %1$s</string>
+    <string name="weight_forecast_beyond">ليس خلال سنتين بهذا المدخول</string>
+    <string name="weight_forecast_from">من %1$s</string>
+    <string name="weight_forecast_home_a11y">الوزن التالي %1$s في حوالي %2$s</string>
+</resources>

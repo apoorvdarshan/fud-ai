@@ -9,6 +9,9 @@ import com.apoorvdarshan.calorietracker.models.BodyMeasurement
 import com.apoorvdarshan.calorietracker.models.UserProfile
 import com.apoorvdarshan.calorietracker.models.WeightEntry
 import com.apoorvdarshan.calorietracker.models.WorkoutSession
+import com.apoorvdarshan.calorietracker.services.WeightPrediction
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -28,7 +31,8 @@ data class ProgressUiState(
     val bodyMeasurements: List<BodyMeasurement> = emptyList(),
     val workoutBurnSessions: List<WorkoutSession> = emptyList(),
     val profile: UserProfile? = null,
-    val goalReached: Boolean = false
+    val goalReached: Boolean = false,
+    val weightForecast: WeightPrediction.Summary? = null
 )
 
 class ProgressViewModel(private val container: AppContainer) : ViewModel() {
@@ -51,6 +55,20 @@ class ProgressViewModel(private val container: AppContainer) : ViewModel() {
                 workoutBurnSessions = workouts
             )
         }.onEach { _ui.value = it }.launchIn(viewModelScope)
+
+        // Worked out again when the diary, the scale, the profile, the unit or the day changes.
+        combine(
+            container.profileRepository.profile,
+            container.foodRepository.entries,
+            container.weightRepository.entries,
+            container.prefs.weightUnit,
+            container.navigator.currentDay
+        ) { profile, foods, weights, unit, _ ->
+            profile?.let { WeightPrediction.summary(it, foods, weights, usesPounds = unit != "kg") }
+        }
+            .flowOn(Dispatchers.Default)
+            .onEach { _ui.value = _ui.value.copy(weightForecast = it) }
+            .launchIn(viewModelScope)
     }
 
     fun addWeight(kg: Double, day: LocalDate = LocalDate.now()) {

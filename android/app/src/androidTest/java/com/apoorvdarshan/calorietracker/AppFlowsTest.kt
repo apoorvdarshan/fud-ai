@@ -1149,6 +1149,60 @@ class AppFlowsTest {
         compose.onNodeWithTag("nav.home").assertIsSelected()
     }
 
+    @Test
+    fun weightForecastShowsOnHomeAndOpensProgress() {
+        FudAITestState.reset()
+        val zone = java.time.ZoneId.systemDefault()
+        val today = java.time.LocalDate.now(zone)
+        runBlocking {
+            prefs.setUserProfile(prefs.userProfile.first()!!.copy(
+                weightKg = 80.0,
+                goal = com.apoorvdarshan.calorietracker.models.WeightGoal.LOSE,
+                goalWeightKg = 74.0
+            ))
+            prefs.setWeightUnit("kg")
+            val container = (context.applicationContext as FudAIApp).container
+            // Three weeks of full diaries well under maintenance, and weigh-ins trending down.
+            container.foodRepository.replaceAll((1..21L).flatMap { ago ->
+                val day = today.minusDays(ago).atStartOfDay(zone)
+                listOf(8L to 450, 13L to 620, 19L to 680).map { (hour, kcal) ->
+                    FoodEntry(
+                        name = "Meal", calories = kcal, protein = 30.0, carbs = 60.0, fat = 15.0,
+                        timestamp = day.plusHours(hour).toInstant(), source = FoodSource.TEXT_INPUT
+                    )
+                }
+            })
+            container.weightRepository.replaceAll((0..42L step 3).map { ago ->
+                com.apoorvdarshan.calorietracker.models.WeightEntry(
+                    date = today.minusDays(ago).atStartOfDay(zone).plusHours(7).toInstant(),
+                    weightKg = 80.0 + ago * 0.06 + (if (ago % 2 == 0L) 0.2 else -0.2)
+                )
+            }.sortedBy { it.date })
+        }
+        launchActivity()
+        waitForHome()
+        waitFor(hasTestTag("home.weightForecast"))
+        saveScreenshot("forecast-home")
+
+        compose.onNodeWithTag("home.weightForecast").performClick()
+        waitFor(hasTestTag("nav.progress") and isSelected())
+        showOnProgress(hasTestTag("progress.weightForecast"))
+        waitFor(hasTestTag("progress.weightForecast.next"))
+        waitFor(hasTestTag("progress.weightForecast.goal"))
+        compose.onNodeWithTag("progress.list").performScrollToNode(hasTestTag("progress.weightForecast.goal"))
+        compose.waitForIdle()
+        saveScreenshot("forecast-progress")
+    }
+
+    private fun saveScreenshot(name: String) {
+        compose.waitForIdle()
+        val directory = File(context.getExternalFilesDir(null), "screenshots").apply { mkdirs() }
+        instrumentation.uiAutomation.takeScreenshot()?.let { bitmap ->
+            File(directory, "$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            bitmap.recycle()
+        }
+    }
+
     private fun openTab(tab: String) {
         waitFor(hasTestTag("nav.$tab"))
         compose.onNodeWithTag("nav.$tab").performClick()

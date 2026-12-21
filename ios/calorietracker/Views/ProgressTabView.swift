@@ -52,6 +52,7 @@ struct ProgressTabView: View {
         ProgressOverviewMode.allCases.filter { $0 != .health || showHealthAge || showDietQualityScore }
     }
     @State private var foodRangeStats: ProgressFoodRangeStats?
+    @State private var weightForecast: WeightPrediction.Summary?
     @State private var healthAgeReport: HealthAgeReport?
     @State private var isLoadingFoodRangeStats = false
     /// Daily steps for the selected window; nil while loading.
@@ -66,6 +67,12 @@ struct ProgressTabView: View {
     @Environment(\.scenePhase) private var scenePhase
 
     private var userProfile: UserProfile { profileStore.profile }
+
+    /// The forecast is worked out again when the diary, the scale, the profile, the unit or the day changes.
+    private var weightForecastTaskKey: String {
+        "\(progressOverviewMode)-\(foodStore.entriesRevision)-\(EmpiricalMaintenance.signature(of: weightStore.entries))-\(userProfile.goal)-\(userProfile.goalWeightKg ?? 0)-\(userProfile.tdee)-\(userProfile.planMaintenance ?? 0)-\(userProfile.effectiveCalories)-\(weightUnitRaw)-\(Calendar.current.startOfDay(for: .now))"
+    }
+
     @AppStorage(OptionalNutrientGoals.storageKey) private var nutrientGoalsData = Data()
 
     private var foodRangeStatsTaskKey: String {
@@ -348,6 +355,15 @@ struct ProgressTabView: View {
                     }
                     .padding(.horizontal)
 
+                    if let weightForecast {
+                        WeightForecastCard(
+                            summary: weightForecast,
+                            pastWeights: weightStore.entries,
+                            goalKg: userProfile.goal == .maintain ? nil : userProfile.goalWeightKg
+                        )
+                        .padding(.horizontal)
+                    }
+
                     // Calorie / macro / nutrient stats load asynchronously so the
                     // range picker stays instant and interruptible mid-load.
                     if isLoadingFoodRangeStats && foodRangeStats == nil {
@@ -465,6 +481,16 @@ struct ProgressTabView: View {
                 guard !Task.isCancelled else { return }
                 foodRangeStats = stats
                 isLoadingFoodRangeStats = false
+            }
+            .task(id: weightForecastTaskKey) {
+                guard progressOverviewMode == .myProgress else { return }
+                await Task.yield()
+                let summary = WeightPrediction.summary(
+                    foods: foodStore.entries, weights: weightStore.entries,
+                    profile: userProfile, usesPounds: weightUnitRaw != "kg"
+                )
+                guard !Task.isCancelled else { return }
+                weightForecast = summary
             }
             .task(id: stepsTaskKey) {
                 // Steps come from Apple Health on demand, only while the Steps

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Weight forecast (Progress card and Home line). Kept in step with iOS WeightForecast.xcstrings. -->
+<resources>
+    <string name="weight_forecast_title">Previsione del peso</string>
+    <string name="weight_forecast_locked">Registra i pasti per 7 giorni e pesati in 2 giorni per vedere quando raggiungerai il prossimo peso.</string>
+    <string name="weight_forecast_progress">Pasti registrati %1$d/7 · Pesate %2$d/2</string>
+    <string name="weight_forecast_last_week">Settimana scorsa: %1$s</string>
+    <string name="weight_forecast_footnote">Basata sui pasti registrati di recente, sulle pesate e sul mantenimento. Acqua e sale fanno variare la bilancia da un giorno all\'altro, quindi le date sono stime.</string>
+    <string name="weight_forecast_next">Prossimo</string>
+    <string name="weight_forecast_steady">Stabile</string>
+    <string name="weight_forecast_levels_here">Si stabilizza qui</string>
+    <string name="weight_forecast_goal">Obiettivo</string>
+    <string name="weight_forecast_reached">Obiettivo raggiunto</string>
+    <string name="weight_forecast_away">Ti stai allontanando dall\'obiettivo</string>
+    <string name="weight_forecast_levels_near">Si stabilizza intorno a %1$s</string>
+    <string name="weight_forecast_beyond">Non entro 2 anni con questo apporto</string>
+    <string name="weight_forecast_from">Dal %1$s</string>
+    <string name="weight_forecast_home_a11y">Prossimo peso %1$s intorno al %2$s</string>
+</resources>

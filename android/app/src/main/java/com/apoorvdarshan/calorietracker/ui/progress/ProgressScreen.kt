@@ -144,6 +144,7 @@ import com.apoorvdarshan.calorietracker.models.HomeTopNutrient
 import com.apoorvdarshan.calorietracker.models.MacroValueFormatter
 import com.apoorvdarshan.calorietracker.models.OptionalNutrientGoals
 import com.apoorvdarshan.calorietracker.models.WeightEntry
+import com.apoorvdarshan.calorietracker.models.WeightGoal
 import com.apoorvdarshan.calorietracker.services.CumulativeEnergyBalance
 import com.apoorvdarshan.calorietracker.services.EmpiricalMaintenance
 import com.apoorvdarshan.calorietracker.models.MaintenanceRecord
@@ -612,6 +613,19 @@ private fun MyProgressContent(container: AppContainer, healthOnly: Boolean = fal
                         }
                     }
                     ProgressMetric.STEPS -> Unit
+                }
+
+                ui.weightForecast?.let { forecast ->
+                    item(key = "weightForecast") {
+                        CardSection {
+                            WeightForecastCard(
+                                summary = forecast,
+                                pastWeights = ui.entries,
+                                goalKg = ui.profile?.takeIf { it.goal != WeightGoal.MAINTAIN }?.goalWeightKg,
+                                useMetric = weightMetric
+                            )
+                        }
+                    }
                 }
 
                 // 5–7. Nutrition sections: show a loading card while computing so

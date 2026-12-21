@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Weight forecast (Progress card and Home line). Kept in step with iOS WeightForecast.xcstrings. -->
+<resources>
+    <string name="weight_forecast_title">体重予測</string>
+    <string name="weight_forecast_locked">次の体重に届く日を知るには、7日分の食事を記録し、2日間体重を測ってください。</string>
+    <string name="weight_forecast_progress">食事記録 %1$d/7 · 体重測定 %2$d/2</string>
+    <string name="weight_forecast_last_week">先週: %1$s</string>
+    <string name="weight_forecast_footnote">最近の食事記録、体重測定、維持カロリーをもとに計算しています。水分や塩分で体重は日々変わるため、日付は目安です。</string>
+    <string name="weight_forecast_next">次</string>
+    <string name="weight_forecast_steady">横ばい</string>
+    <string name="weight_forecast_levels_here">ここで横ばい</string>
+    <string name="weight_forecast_goal">目標</string>
+    <string name="weight_forecast_reached">目標達成</string>
+    <string name="weight_forecast_away">目標から遠ざかっています</string>
+    <string name="weight_forecast_levels_near">%1$s前後で横ばい</string>
+    <string name="weight_forecast_beyond">この摂取量では2年以内に届きません</string>
+    <string name="weight_forecast_from">%1$s以降</string>
+    <string name="weight_forecast_home_a11y">次の体重 %1$s、%2$sごろ</string>
+</resources>

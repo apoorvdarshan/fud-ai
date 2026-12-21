@@ -83,7 +83,7 @@
     <string name="voice_notice_setup_title">वॉइस असिस्टेंट</string>
     <string name="voice_notice_setup_body">बोलकर भोजन लॉग करें, खाना और बारकोड स्कैन करें और अपनी प्रगति के बारे में पूछें। वॉइस असिस्टेंट Fud AI Plus या Pro प्लान पर, या आपकी अपनी Gemini, OpenAI, xAI या Qwen API कुंजी पर चलता है।</string>
     <string name="voice_notice_missing_key_title">अपनी %1$s कुंजी जोड़ें</string>
-    <string name="voice_notice_missing_key_body">वॉइस असिस्टेंट %1$s पर सेट है, जिसके लिए आपकी API कुंजी चाहिए। इसे AI प्रदाता में जोड़ें या वॉइस असिस्टेंट की सेटिंग में कोई दूसरा प्रदाता चुनें।</string>
+    <string name="voice_notice_missing_key_body">वॉइस असिस्टेंट %1$s पर सेट है, जिसके लिए आपकी API कुंजी चाहिए। इसे AI मॉडल में जोड़ें या वॉइस असिस्टेंट की सेटिंग में कोई दूसरा प्रदाता चुनें।</string>
     <string name="voice_notice_subscription_title">Fud AI वॉइस के लिए Plus या Pro प्लान चाहिए</string>
     <string name="voice_notice_subscription_body">Fud AI की होस्ट की गई वॉइस सेवा Plus (महीने में 20 मिनट) और Pro (महीने में 100 मिनट) में शामिल है। आप अपनी Gemini, OpenAI, xAI या Qwen कुंजी भी इस्तेमाल कर सकते हैं।</string>
     <string name="voice_notice_minutes_title">आपके वॉइस मिनट खत्म हो गए हैं</string>
@@ -95,7 +95,7 @@
     <string name="voice_notice_mic_busy_title">माइक्रोफ़ोन उपलब्ध नहीं है।</string>
     <string name="voice_notice_mic_busy_body">शायद कोई दूसरा ऐप माइक्रोफ़ोन इस्तेमाल कर रहा है। उसे बंद करके फिर कोशिश करें।</string>
     <string name="voice_notice_key_rejected_title">%1$s ने कुंजी अस्वीकार कर दी</string>
-    <string name="voice_notice_key_rejected_body">AI प्रदाता में अपनी %1$s API कुंजी, उसकी बिलिंग और लाइव वॉइस मॉडल का ऐक्सेस जाँचें।</string>
+    <string name="voice_notice_key_rejected_body">AI मॉडल में अपनी %1$s API कुंजी, उसकी बिलिंग और लाइव वॉइस मॉडल का ऐक्सेस जाँचें।</string>
     <string name="voice_notice_unauthorized_title">आपका प्लान सत्यापित नहीं हो सका</string>
     <string name="voice_notice_unauthorized_body">Fud AI आपकी सदस्यता सत्यापित नहीं कर सका। सेटिंग्स → AI एक्सेस में खरीदारी पुनर्स्थापित करें आज़माएँ।</string>
     <string name="voice_notice_busy_title">बहुत ज़्यादा अनुरोध</string>
@@ -116,11 +116,11 @@
     <string name="voice_settings_language_auto">स्वचालित</string>
     <string name="voice_settings_language_app">ऐप की भाषा</string>
     <string name="voice_settings_using">%1$s का इस्तेमाल हो रहा है</string>
-    <string name="voice_settings_add_key">AI प्रदाता में अपनी %1$s कुंजी जोड़ें</string>
+    <string name="voice_settings_add_key">AI मॉडल में अपनी %1$s कुंजी जोड़ें</string>
     <string name="voice_settings_key_missing">कोई %1$s API कुंजी सहेजी नहीं गई</string>
     <string name="voice_settings_needs_plan">Fud AI वॉइस के लिए Plus या Pro प्लान चाहिए</string>
     <string name="voice_settings_needs_setup">Plus या Pro की सदस्यता लें, या Gemini, OpenAI, xAI या Qwen API कुंजी जोड़ें</string>
-    <string name="voice_settings_automatic_footer">स्वचालित, AI प्रदाता में चुने गए प्रदाता का उपयोग करता है जब वह Gemini, OpenAI, xAI या Qwen हो और उसकी कुंजी सहेजी गई हो; वरना Plus या Pro प्लान के साथ Fud AI। आपकी अपनी कुंजियाँ वही हैं जो AI प्रदाता में सहेजी गई हैं।</string>
+    <string name="voice_settings_automatic_footer">स्वचालित, AI मॉडल में चुने गए प्रदाता का उपयोग करता है जब वह Gemini, OpenAI, xAI या Qwen हो और उसकी कुंजी सहेजी गई हो; वरना Plus या Pro प्लान के साथ Fud AI। आपकी अपनी कुंजियाँ वही हैं जो AI मॉडल में सहेजी गई हैं।</string>
     <string name="voice_settings_auto_capture">फ़ोटो अपने-आप लेना</string>
     <string name="voice_settings_auto_capture_footer">कैमरा खुला होने पर असिस्टेंट खाना दिखते ही फ़ोटो ले लेता है। Gemini, Qwen और Fud AI कैमरा लगातार देखते हैं; OpenAI हर बार जब आप बोलते हैं; xAI और GPT-Live इसे नहीं देख सकते।</string>
     <string name="voice_settings_confirm_saves">सहेजने से पहले पुष्टि</string>

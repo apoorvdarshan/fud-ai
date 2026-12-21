@@ -612,7 +612,7 @@ final class VoiceAssistantController {
                 end(.failure(VoiceAssistantFailure(message: String(localized: "Voice is unavailable right now. Try again later."), action: .retry)))
             case (false, 401), (false, 403):
                 end(.failure(VoiceAssistantFailure(
-                    message: String(localized: "\(provider?.displayName ?? "") rejected your API key or doesn't allow this voice model. Check it in Settings → AI Providers & Fallbacks."),
+                    message: String(localized: "\(provider?.displayName ?? "") rejected your API key or doesn't allow this voice model. Check it in Settings → AI Models."),
                     action: .openAISettings
                 )))
             default:

@@ -1,241 +1,504 @@
 import SwiftUI
 
+private typealias Settings = AIProviderSettings
+
+private enum ModelSlot: String, Identifiable {
+    case photo, photoBackup, text, textBackup
+    var id: String { rawValue }
+    var backup: Bool { self == .photoBackup || self == .textBackup }
+    var photoInput: Bool { self == .photo || self == .photoBackup }
+    var title: LocalizedStringKey { backup ? "Backup" : "Primary" }
+    var group: LocalizedStringKey { photoInput ? "Photos & Images" : "Text & Chat" }
+    var selection: ModelChoice? {
+        switch self {
+        case .photo: ModelChoice(Settings.selectedProvider, Settings.selectedModel)
+        case .photoBackup: Settings.fallbackEnabled ? ModelChoice(Settings.selectedFallbackProvider, Settings.selectedFallbackModel) : nil
+        case .text: Settings.separateTextProviderEnabled ? ModelChoice(Settings.selectedTextProvider, Settings.selectedTextModel) : nil
+        case .textBackup: Settings.textFallbackEnabled ? ModelChoice(Settings.selectedTextFallbackProvider, Settings.selectedTextFallbackModel) : nil
+        }
+    }
+
+    func conflicts(_ choice: ModelChoice?, url: String = "") -> Bool {
+        let image = self == .photo ? choice : ModelSlot.photo.selection
+        let text = (self == .text ? choice : ModelSlot.text.selection) ?? image
+        let photoBackup = self == .photoBackup ? choice : ModelSlot.photoBackup.selection
+        let textBackup = self == .textBackup ? choice : ModelSlot.textBackup.selection
+        func duplicate(_ primary: ModelChoice?, _ fallback: ModelChoice?) -> Bool {
+            guard let primary, primary == fallback else { return false }
+            let editingServer = choice?.provider == primary.provider
+            let main = editingServer && !backup ? url : primary.endpoint(backup: false)
+            let other = editingServer && backup ? url : primary.endpoint(backup: true)
+            return main.trimmingCharacters(in: CharacterSet(charactersIn: "/")) == other.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+        }
+        // Server overrides are shared by the two primary (or two backup) slots.
+        let sharedURL = choice?.provider.usesConfigurableRequestTimeout == true
+        return (photoInput || sharedURL) && duplicate(image, photoBackup)
+            || (!photoInput || sharedURL || (self == .photo && !Settings.separateTextProviderEnabled)) && duplicate(text, textBackup)
+    }
+
+    func save(_ choice: ModelChoice?) {
+        guard let choice else {
+            switch self {
+            case .photo: return
+            case .photoBackup: Settings.fallbackEnabled = false
+            case .text: Settings.separateTextProviderEnabled = false
+            case .textBackup: Settings.textFallbackEnabled = false
+            }
+            return
+        }
+        switch self {
+        case .photo:
+            _ = Settings.switchPrimaryProvider(to: choice.provider)
+            Settings.selectedModel = choice.model
+        case .photoBackup:
+            Settings.selectedFallbackProvider = choice.provider
+            Settings.selectedFallbackModel = choice.model
+            Settings.fallbackEnabled = true
+        case .text:
+            Settings.selectedTextProvider = choice.provider
+            Settings.selectedTextModel = choice.model
+            Settings.separateTextProviderEnabled = true
+        case .textBackup:
+            Settings.selectedTextFallbackProvider = choice.provider
+            Settings.selectedTextFallbackModel = choice.model
+            Settings.textFallbackEnabled = true
+        }
+    }
+}
+
+private struct ModelChoice: Hashable {
+    let provider: AIProvider
+    let model: String
+    init(_ provider: AIProvider, _ model: String) {
+        self.provider = provider
+        self.model = model
+    }
+
+    func endpoint(backup: Bool) -> String {
+        (backup ? Settings.fallbackCustomBaseURL(for: provider) : Settings.customBaseURL(for: provider)) ?? provider.baseURL
+    }
+    var retiring: Bool { provider == .openrouter && model == "google/gemini-3.7-flash" }
+    var available: Bool {
+        if provider == .appleIntelligence {
+            #if canImport(FoundationModels)
+            if #available(iOS 26, *) { return OnDeviceAIService.isAvailable }
+            #endif
+            return false
+        }
+        return provider.isAvailableOnCurrentDevice
+    }
+}
+
 struct AIProviderSettingsSections: View {
-    @State private var selectedProvider: AIProvider = AIProviderSettings.selectedProvider
-    @State private var selectedModel: String = AIProviderSettings.selectedModel
-    @State private var apiKeyTextSaveFailed = false
-    @State private var apiKeyText: String = AIProviderSettings.apiKey(for: AIProviderSettings.selectedProvider) ?? ""
-    @State private var customBaseURL: String = AIProviderSettings.customBaseURL(for: AIProviderSettings.selectedProvider) ?? ""
+    @State private var slot: ModelSlot?
+    @State private var revision = 0
+    @AppStorage(AIModeSettings.modeKey) private var access = AIMode.byok.rawValue
+
+    var body: some View {
+        if access == AIMode.hosted.rawValue {
+            Section {
+                Label("Hosted AI is active. These choices apply when you use your own key.", systemImage: "cloud")
+                    .font(.subheadline)
+                Button("AI Access") {
+                    VoiceAssistantNavigator.shared.show(.settings, settingsSection: .aiAccess)
+                }
+            }.listRowBackground(AppColors.appCard)
+        }
+        routes(.photo, .photoBackup, icon: "photo")
+            .id("photo-\(revision)")
+        routes(.text, .textBackup, icon: "text.bubble")
+            .id("text-\(revision)")
+        Section {
+            NavigationLink {
+                ProviderKeys { revision += 1 }
+            } label: {
+                Label("API Keys", systemImage: "key")
+            }
+            DisclosureGroup {
+                Gemma4ModelSettingsView { revision += 1 }
+                Gemma4ModelSettingsView(modelManager: .e4b) { revision += 1 }
+            } label: {
+                Label("On-Device Models", systemImage: "arrow.down.circle")
+            }
+        }
+        .listRowBackground(AppColors.appCard)
+        ModelOptions()
+    }
+
+    private func routes(_ primary: ModelSlot, _ backup: ModelSlot, icon: String) -> some View {
+        Section {
+            route(primary)
+            route(backup)
+        } header: {
+            Label(primary.group, systemImage: icon).foregroundStyle(AppColors.calorie)
+        } footer: {
+            if primary == .text { Text("Typed food, Coach, voice transcripts and Adaptive Goals") }
+        }
+        .listRowBackground(AppColors.appCard)
+    }
+
+    private func route(_ target: ModelSlot) -> some View {
+        let selected = target.selection
+        let effective = selected ?? (target == .text ? ModelSlot.photo.selection : nil)
+        return Button {
+            slot = target
+        } label: {
+            HStack(spacing: 14) {
+                if let effective {
+                    AIProviderBrandIcon(provider: effective.provider, size: 23)
+                } else {
+                    Image(systemName: "plus.circle").frame(width: 23).foregroundStyle(.secondary)
+                }
+                VStack(alignment: .leading, spacing: 3) {
+                    HStack {
+                        Text(target.title).font(.subheadline.weight(.semibold))
+                        if let effective { status(effective, slot: target) }
+                    }
+                    if let effective {
+                        if selected == nil { Text("Same as photo primary").font(.caption).foregroundStyle(.secondary) }
+                        Text(verbatim: "\(effective.provider.displayName) · \(effective.model)")
+                            .font(.subheadline).foregroundStyle(.secondary)
+                        if effective.provider.usesConfigurableRequestTimeout,
+                           let url = URLComponents(string: effective.endpoint(backup: target.backup)),
+                           let host = url.host {
+                            Text(verbatim: host + (url.port.map { ":\($0)" } ?? ""))
+                                .font(.caption).foregroundStyle(.secondary)
+                        }
+                    } else { Text("None").font(.subheadline).foregroundStyle(.secondary) }
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary)
+            }
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .foregroundStyle(.primary)
+        .accessibilityIdentifier("settings.ai.\(target.rawValue)")
+        .accessibilityValue(Text(verbatim: effective.map { "\($0.provider.rawValue) · \($0.model)" } ?? String(localized: "None")))
+        .sheet(isPresented: Binding(get: { slot == target }, set: { if !$0 { slot = nil } })) {
+            ModelPicker(slot: target) {
+                slot = nil
+                revision += 1
+            }
+        }
+    }
+
+    private func status(_ choice: ModelChoice, slot: ModelSlot) -> some View {
+        let provider = choice.provider
+        let url = choice.endpoint(backup: slot.backup)
+        let missing = provider.requiresAPIKey && Settings.apiKey(for: provider) == nil
+        let issue: LocalizedStringKey? = {
+            if missing { return "Missing API key" }
+            if !choice.available { return provider == .appleIntelligence ? "Unavailable" : "Download required" }
+            if choice.model.isEmpty || (provider.requiresCustomEndpoint && url.isEmpty) { return "Setup required" }
+            if slot.backup && slot.conflicts(choice, url: url) { return "Choose a different backup" }
+            if choice.retiring { return "Ends 2027-01-28" }
+            return nil
+        }()
+        return Text(issue ?? "Ready").font(.caption).foregroundStyle(issue == nil ? Color.secondary : .orange)
+    }
+}
+
+private struct ModelPicker: View {
+    let slot: ModelSlot
+    let finish: () -> Void
+    @State private var search = ""
+    @Environment(\.dismiss) private var dismiss
+
+    private var providers: [AIProvider] {
+        AIProvider.allCases.filter { provider in
+            if let variant = provider.localGemmaVariant {
+                return Gemma4LocalModelManager.isEligible(physicalMemoryBytes: ProcessInfo.processInfo.physicalMemory, variant: variant)
+            }
+            return slot.photoInput ? provider.supportsVision : !provider.textModels.isEmpty || provider.requiresCustomModelName
+        }
+    }
+
+    var body: some View {
+        NavigationStack {
+            List {
+                if search.isEmpty {
+                    Section {
+                        if slot != .photo {
+                            Button {
+                                slot.save(nil)
+                                finish()
+                            } label: {
+                                HStack {
+                                    Text(slot.backup ? "None" : "Same as photo primary")
+                                    Spacer()
+                                    if slot.selection == nil { Image(systemName: "checkmark") }
+                                }
+                            }
+                            .disabled(slot.conflicts(nil))
+                            if slot.conflicts(nil) { Text("Choose a different backup").foregroundStyle(.orange) }
+                        }
+                        if let choice = slot.selection { option(choice, current: true) }
+                    } header: { Text(slot.title) }
+                }
+                ForEach(providers) { provider in
+                    let models = choices(for: provider)
+                    if !models.isEmpty {
+                        Section {
+                            ForEach(models, id: \.self) { model in
+                                option(ModelChoice(provider, model), current: false)
+                            }
+                        } header: {
+                            HStack {
+                                AIProviderBrandIcon(provider: provider)
+                                Text(provider.displayName)
+                                if provider.requiresAPIKey && Settings.apiKey(for: provider) == nil {
+                                    Text("Missing API key").font(.caption2).foregroundStyle(.orange)
+                                } else if provider.localGemmaVariant != nil && !provider.isAvailableOnCurrentDevice {
+                                    Text("Download required").font(.caption2).foregroundStyle(.orange)
+                                }
+                            }.textCase(nil)
+                        }
+                    }
+                }
+            }
+            .overlay {
+                if !search.isEmpty && providers.allSatisfy({ choices(for: $0).isEmpty }) {
+                    ContentUnavailableView.search(text: search)
+                }
+            }
+            .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always))
+            .navigationTitle(slot.group)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }
+            .navigationDestination(for: ModelChoice.self) { choice in
+                ModelEditor(slot: slot, choice: choice, finish: finish)
+            }
+        }
+        .tint(AppColors.calorie)
+    }
+
+    private func choices(for provider: AIProvider) -> [String] {
+        var models = slot.photoInput ? provider.models : provider.textModels
+        if provider.supportsCustomModelName { models.append("") }
+        return models.filter {
+            search.isEmpty || "\(provider.displayName) \($0)".localizedCaseInsensitiveContains(search)
+        }
+    }
+
+    private func option(_ choice: ModelChoice, current: Bool) -> some View {
+        NavigationLink(value: choice) {
+            HStack {
+                if current { AIProviderBrandIcon(provider: choice.provider) }
+                VStack(alignment: .leading) {
+                    if current { Text(choice.provider.displayName).font(.caption).foregroundStyle(.secondary) }
+                    if choice.model.isEmpty { Text("Custom") } else { Text(verbatim: choice.model) }
+                    if choice.retiring { Text("Ends 2027-01-28").font(.caption).foregroundStyle(.orange) }
+                }
+                if !current && slot.selection == choice { Image(systemName: "checkmark").foregroundStyle(AppColors.calorie) }
+            }
+        }
+        .accessibilityIdentifier(current ? "settings.ai.current" : "settings.ai.model.\(choice.provider.rawValue).\(choice.model)")
+    }
+}
+
+private struct ModelEditor: View {
+    let slot: ModelSlot
+    let choice: ModelChoice
+    let finish: () -> Void
+    @State private var model: String
+    @State private var server: String
+    @State private var key = ""
+    @State private var failed = false
+    @State private var testing = false
+    @State private var connected: Bool?
+    @State private var probe: Task<Void, Never>?
+    @State private var downloadRevision = 0
+
+    init(slot: ModelSlot, choice: ModelChoice, finish: @escaping () -> Void) {
+        self.slot = slot
+        self.choice = choice
+        self.finish = finish
+        let last = choice.provider == .customOpenAI && slot == .photo ? Settings.lastCustomModel : nil
+        _model = State(initialValue: choice.model.isEmpty ? last ?? "" : choice.model)
+        _server = State(initialValue: choice.endpoint(backup: slot.backup))
+    }
+
+    private var provider: AIProvider { choice.provider }
+    private var draft: ModelChoice { ModelChoice(provider, model.trimmingCharacters(in: .whitespacesAndNewlines)) }
+    private var endpoint: String {
+        let value = server.trimmingCharacters(in: .whitespacesAndNewlines).trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+        return value.isEmpty ? provider.baseURL : value
+    }
+    private var newKey: String { key.trimmingCharacters(in: .whitespacesAndNewlines) }
+    private var valid: Bool {
+        if !choice.available || draft.model.isEmpty || slot.conflicts(draft, url: endpoint) { return false }
+        if slot.photoInput && AIProvider.isKnownTextOnlyModel(provider: provider, model: draft.model) { return false }
+        if provider.requiresAPIKey && newKey.isEmpty && Settings.apiKey(for: provider) == nil { return false }
+        if provider.usesConfigurableRequestTimeout {
+            guard let url = URLComponents(string: endpoint), ["http", "https"].contains(url.scheme),
+                  url.host?.isEmpty == false, url.user == nil, url.password == nil, url.query == nil, url.fragment == nil
+            else { return false }
+        }
+        return true
+    }
+
+    var body: some View {
+        Form {
+            Section {
+                Label { Text(provider.displayName) } icon: { AIProviderBrandIcon(provider: provider) }
+                if provider.supportsCustomModelName {
+                    TextField("Model", text: $model).textInputAutocapitalization(.never).autocorrectionDisabled()
+                } else { Text(verbatim: model) }
+                if provider.usesConfigurableRequestTimeout {
+                    TextField("Server URL", text: $server).keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled()
+                }
+                if provider.requiresAPIKey && Settings.apiKey(for: provider) == nil {
+                    SecureField(provider.apiKeyPlaceholder, text: $key).textInputAutocapitalization(.never).autocorrectionDisabled()
+                }
+                if slot.conflicts(draft, url: endpoint) { Text("Choose a different backup").foregroundStyle(.orange) }
+                if slot.photoInput && AIProvider.isKnownTextOnlyModel(provider: provider, model: draft.model) {
+                    Text(AIErrorKind.modelTextOnly.message).foregroundStyle(.orange)
+                }
+                if !choice.available && provider.localGemmaVariant == nil {
+                    Text("Unavailable").foregroundStyle(.orange)
+                }
+                if failed { Text("Couldn't save this change. Try again.").foregroundStyle(.red) }
+            } header: { Text(slot.group) }
+            .disabled(testing)
+            if provider.localGemmaVariant != nil && !choice.available {
+                Section("On-Device Models") {
+                    Gemma4ModelSettingsView(modelManager: .manager(for: provider)) { downloadRevision += 1 }
+                        .id(downloadRevision)
+                }
+            }
+            Section {
+                Button(action: test) {
+                    HStack {
+                        Text("Test Connection")
+                        Spacer()
+                        if testing { ProgressView() }
+                        if let connected { Text(connected ? "Connected" : "Connection failed") }
+                    }
+                }.disabled(!valid || testing)
+            } footer: { Text("Sends a sample request to this model. Provider charges may apply.") }
+        }
+        .onChange(of: model) { connected = nil }
+        .onChange(of: server) { connected = nil }
+        .onChange(of: key) { connected = nil }
+        .onDisappear { probe?.cancel() }
+        .navigationTitle(slot.title)
+        .toolbar {
+            ToolbarItem(placement: .confirmationAction) {
+                Button("Save", action: save).disabled(!valid || testing)
+            }
+        }
+    }
+
+    private func save() {
+        if !newKey.isEmpty && !Settings.setAPIKey(newKey, for: provider) { failed = true; return }
+        if provider.usesConfigurableRequestTimeout {
+            if slot.backup { Settings.setFallbackCustomBaseURL(endpoint, for: provider) }
+            else { Settings.setCustomBaseURL(endpoint, for: provider) }
+        }
+        slot.save(draft)
+        finish()
+    }
+
+    private func test() {
+        testing = true
+        connected = nil
+        let config = Settings.RequestConfig(provider: provider, model: draft.model, baseURL: endpoint,
+                                            apiKey: newKey.isEmpty ? Settings.apiKey(for: provider) : newKey)
+        probe = Task {
+            defer { testing = false }
+            do {
+                try await GeminiService.testConnection(config, photo: slot.photoInput)
+                connected = true
+            } catch { if !Task.isCancelled { connected = false } }
+        }
+    }
+}
+
+private struct ProviderKeys: View {
+    let changed: () -> Void
+    @State private var editing: AIProvider?
+    var body: some View {
+        List(AIProvider.allCases.filter(\.requiresAPIKey)) { provider in
+            Button { editing = provider } label: {
+                HStack {
+                    AIProviderBrandIcon(provider: provider)
+                    Text(provider.displayName)
+                    Spacer()
+                    Text(Settings.apiKey(for: provider) == nil ? "Missing API key" : "Ready")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+            }.foregroundStyle(.primary)
+        }
+        .navigationTitle("API Keys")
+        .sheet(item: $editing) { provider in
+            KeyEditor(provider: provider) { editing = nil; changed() }
+        }
+    }
+}
+
+private struct KeyEditor: View {
+    let provider: AIProvider
+    let finish: () -> Void
+    @Environment(\.dismiss) private var dismiss
+    @State private var key = ""
+    @State private var failed = false
+    @State private var confirm = false
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    SecureField(provider.apiKeyPlaceholder, text: $key)
+                        .textInputAutocapitalization(.never).autocorrectionDisabled()
+                    if failed { Text("Couldn't save this change. Try again.").foregroundStyle(.red) }
+                    if Settings.apiKey(for: provider) != nil {
+                        Button("Delete", role: .destructive) { confirm = true }
+                            .confirmationDialog("Delete", isPresented: $confirm) {
+                                Button("Delete", role: .destructive) { write(nil) }
+                            }
+                    }
+                } footer: { Text("All models from this provider share one API key.") }
+            }
+            .navigationTitle(provider.displayName)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Save") { write(key.trimmingCharacters(in: .whitespacesAndNewlines)) }
+                        .disabled(key.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                }
+            }
+        }
+    }
+    private func write(_ value: String?) {
+        if Settings.setAPIKey(value, for: provider) { finish() } else { failed = true }
+    }
+}
+
+private struct ModelOptions: View {
     @AppStorage("openRouterReasoningEffort") private var openRouterReasoningEffort: OpenRouterReasoningEffort = .auto
     @State private var maxResponseTokensText: String = String(AIProviderSettings.maxResponseTokens)
     @State private var requestTimeoutSecondsText: String = String(AIProviderSettings.requestTimeoutSeconds)
     @AppStorage(AIProviderSettings.geminiTimeoutSecondsKey) private var geminiTimeoutSeconds = 0
-    @State private var showAPIKey = false
-    @State private var separateTextProviderEnabled: Bool = AIProviderSettings.separateTextProviderEnabled
-    @State private var selectedTextProvider: AIProvider = AIProviderSettings.selectedTextProvider
-    @State private var selectedTextModel: String = AIProviderSettings.selectedTextModel
-    @State private var textApiKeyTextSaveFailed = false
-    @State private var textApiKeyText: String = AIProviderSettings.apiKey(for: AIProviderSettings.selectedTextProvider) ?? ""
-    @State private var textBaseURL: String = AIProviderSettings.customBaseURL(for: AIProviderSettings.selectedTextProvider) ?? ""
-    @State private var showTextAPIKey = false
     @State private var customAIInstructions: String = AIProviderSettings.userContext
     @State private var savedAIInstructions: String = AIProviderSettings.userContext
     @FocusState private var customInstructionsFocused: Bool
-    @State private var fallbackEnabled: Bool = AIProviderSettings.fallbackEnabled
-    @State private var selectedFallbackProvider: AIProvider = AIProviderSettings.selectedFallbackProvider
-    @State private var selectedFallbackModel: String = AIProviderSettings.selectedFallbackModel
-    @State private var fallbackApiKeyTextSaveFailed = false
-    @State private var fallbackApiKeyText: String = AIProviderSettings.apiKey(for: AIProviderSettings.selectedFallbackProvider) ?? ""
-    @State private var fallbackBaseURL: String = AIProviderSettings.fallbackCustomBaseURL(for: AIProviderSettings.selectedFallbackProvider) ?? ""
-    @State private var showFallbackAPIKey = false
-    @State private var textFallbackEnabled: Bool = AIProviderSettings.textFallbackEnabled
-    @State private var selectedTextFallbackProvider: AIProvider = AIProviderSettings.selectedTextFallbackProvider
-    @State private var selectedTextFallbackModel: String = AIProviderSettings.selectedTextFallbackModel
-    @State private var textFallbackApiKeyTextSaveFailed = false
-    @State private var textFallbackApiKeyText: String = AIProviderSettings.apiKey(for: AIProviderSettings.selectedTextFallbackProvider) ?? ""
-    @State private var textFallbackBaseURL: String = AIProviderSettings.fallbackCustomBaseURL(for: AIProviderSettings.selectedTextFallbackProvider) ?? ""
-    @State private var showTextFallbackAPIKey = false
-    @State private var localModelAvailabilityRevision = 0
 
     var body: some View {
         Section {
-            AISettingsSubsectionHeader(
-                title: "Primary AI",
-                systemImage: "sparkles",
-                infoTopic: .primaryAI
-            )
-
-            Picker(selection: $selectedProvider) {
-                ForEach(AIProvider.visionProviders) { provider in
-                    Label {
-                        Text(provider.displayName)
-                    } icon: {
-                        AIProviderBrandIcon(provider: provider)
-                    }
-                    .tag(provider)
-                }
-            } label: {
-                Label {
-                    Text("Provider")
-                } icon: {
-                    AIProviderBrandIcon(provider: selectedProvider)
-                }
-            }
-            .pickerStyle(.menu)
-            .tint(.secondary)
-            .accessibilityIdentifier("settings.ai.primaryProvider")
-            .accessibilityValue(Text(selectedProvider.rawValue))
-            .id("primary-provider-\(localModelAvailabilityRevision)")
-            .onChange(of: selectedProvider) { _, newProvider in
-                selectedModel = AIProviderSettings.switchPrimaryProvider(to: newProvider)
-                apiKeyTextSaveFailed = false
-                apiKeyText = AIProviderSettings.apiKey(for: newProvider) ?? ""
-                customBaseURL = AIProviderSettings.customBaseURL(for: newProvider) ?? ""
-            }
-
-            if selectedProvider == .appleIntelligence {
-                appleIntelligenceAvailabilityRow
-            }
-
-            if selectedProvider.supportsCustomModelName {
-                // Free-form TextField for any model ID, with optional preset suggestions menu
-                // (e.g., OpenRouter has presets but lets user type any of openrouter.ai/models).
+            DisclosureGroup {
                 HStack {
-                    Label {
-                        Text("Model")
-                    } icon: {
-                        Image(systemName: "brain")
-                            .foregroundStyle(AppColors.calorie)
-                    }
-                    Spacer()
-                    TextField(
-                        primaryModelPlaceholder,
-                        text: $selectedModel
-                    )
-                        .textFieldStyle(.plain)
-                        .multilineTextAlignment(.trailing)
-                        .autocorrectionDisabled()
-                        .textInputAutocapitalization(.never)
-                        .onChange(of: selectedModel) { _, newModel in
-                            AIProviderSettings.selectedModel = newModel
-                        }
-                    if !selectedProvider.models.isEmpty {
-                        Menu {
-                            ForEach(selectedProvider.models, id: \.self) { model in
-                                Button(model) {
-                                    selectedModel = model
-                                    AIProviderSettings.selectedModel = model
-                                }
-                            }
-                        } label: {
-                            Image(systemName: "list.bullet.circle")
-                                .foregroundStyle(AppColors.calorie)
-                        }
-                    }
-                }
-            } else {
-                Picker(selection: $selectedModel) {
-                    ForEach(selectedProvider.models, id: \.self) { model in
-                        Text(model).tag(model)
-                    }
-                } label: {
-                    Label {
-                        Text("Model")
-                    } icon: {
-                        Image(systemName: "brain")
-                            .foregroundStyle(AppColors.calorie)
-                    }
-                }
-                .pickerStyle(.menu)
-                .tint(.secondary)
-                .onAppear {
-                    if !selectedProvider.models.contains(selectedModel) {
-                        selectedModel = selectedProvider.defaultModel
-                        AIProviderSettings.selectedModel = selectedModel
-                    }
-                }
-                .onChange(of: selectedModel) { _, newModel in
-                    AIProviderSettings.selectedModel = newModel
-                }
-            }
-
-            if selectedProvider.requiresAPIKey {
-                HStack {
-                    Label {
-                        Text("API Key")
-                    } icon: {
-                        Image(systemName: "key.fill")
-                            .foregroundStyle(AppColors.calorie)
-                    }
-                    Spacer()
-                    Group {
-                        if showAPIKey {
-                            TextField(selectedProvider.apiKeyPlaceholder, text: $apiKeyText)
-                        } else {
-                            SecureField(selectedProvider.apiKeyPlaceholder, text: $apiKeyText)
-                        }
-                    }
-                    .textFieldStyle(.plain)
-                    .multilineTextAlignment(.trailing)
-                    .autocorrectionDisabled()
-                    .textInputAutocapitalization(.never)
-                    .onChange(of: apiKeyText) { _, newValue in
-                        let t = newValue.trimmingCharacters(in: .whitespacesAndNewlines)
-                        apiKeyTextSaveFailed = !AIProviderSettings.setAPIKey(t.isEmpty ? nil : t, for: selectedProvider)
-                    }
-                    Button {
-                        showAPIKey.toggle()
-                    } label: {
-                        Image(systemName: showAPIKey ? "eye.fill" : "eye.slash.fill")
-                            .foregroundStyle(.secondary)
-                            .font(.system(size: 14))
-                    }
-                    .buttonStyle(.plain)
-                }
-                if apiKeyTextSaveFailed {
-                    Text("Couldn't save this change. Try again.")
-                        .font(.footnote)
-                        .foregroundStyle(.red)
-                }
-            }
-
-            if selectedProvider == .ollama || selectedProvider.requiresCustomEndpoint {
-                HStack {
-                    Label {
-                        Text(selectedProvider.requiresCustomEndpoint ? "Base URL" : "Server URL")
-                    } icon: {
-                        Image(systemName: "link")
-                            .foregroundStyle(AppColors.calorie)
-                    }
-                    Spacer()
-                    TextField(
-                        selectedProvider.requiresCustomEndpoint
-                            ? "https://your-endpoint.com/v1"
-                            : selectedProvider.baseURL,
-                        text: $customBaseURL
-                    )
-                        .textFieldStyle(.plain)
-                        .multilineTextAlignment(.trailing)
-                        .autocorrectionDisabled()
-                        .textInputAutocapitalization(.never)
-                        .keyboardType(.URL)
-                        .onChange(of: customBaseURL) { _, newValue in
-                            let t = newValue.trimmingCharacters(in: .whitespacesAndNewlines)
-                            AIProviderSettings.setCustomBaseURL(t.isEmpty ? nil : t, for: selectedProvider)
-                            reconcileImageFallbackModelIfDuplicate()
-                            reconcileTextFallbackModelIfDuplicate()
-                        }
-                }
-
-                HStack {
-                    Label {
-                        Text("Request Timeout")
-                    } icon: {
-                        Image(systemName: "timer")
-                            .foregroundStyle(AppColors.calorie)
-                    }
+                    Text("Request Timeout")
                     Spacer()
                     requestTimeoutInput
                     Text("sec")
-                        .foregroundStyle(.secondary)
                 }
-            }
-
-            if selectedProvider == .gemini
-                || (separateTextProviderEnabled && selectedTextProvider == .gemini)
-                || (fallbackEnabled && selectedFallbackProvider == .gemini)
-                || (textFallbackEnabled && selectedTextFallbackProvider == .gemini) {
                 Picker("Gemini request timeout", selection: $geminiTimeoutSeconds) {
                     Text("System default").tag(0)
                     ForEach([120, 180, 300, 600], id: \.self) { seconds in
                         Text(verbatim: Duration.seconds(seconds).formatted(.units(allowed: [.minutes]))).tag(seconds)
                     }
                 }
-            }
-            if selectedProvider == .openrouter
-                || (separateTextProviderEnabled && selectedTextProvider == .openrouter)
-                || (fallbackEnabled && selectedFallbackProvider == .openrouter)
-                || (textFallbackEnabled && selectedTextFallbackProvider == .openrouter) {
                 Picker("OpenRouter Reasoning Effort", selection: $openRouterReasoningEffort) {
                     ForEach(OpenRouterReasoningEffort.allCases) { effort in
                         Text(effort.title).tag(effort)
@@ -244,13 +507,6 @@ struct AIProviderSettingsSections: View {
                 Text("Applies to all OpenRouter requests. Supported levels vary by model. Higher effort may take longer and cost more. Auto keeps the model default; incomplete responses retry with Low.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
-            }
-
-            // The shared limit already applies to compatible fallback requests, too.
-            if selectedProvider.apiFormat != .gemini
-                || (separateTextProviderEnabled && selectedTextProvider.apiFormat != .gemini)
-                || (fallbackEnabled && selectedFallbackProvider.apiFormat != .gemini)
-                || (textFallbackEnabled && selectedTextFallbackProvider.apiFormat != .gemini) {
                 HStack {
                     Label {
                         Text("Max Response Tokens")
@@ -261,457 +517,46 @@ struct AIProviderSettingsSections: View {
                     Spacer()
                     maxResponseTokensInput
                 }
-            }
-
-            Label(
-                LocalModelStrings.text(
-                    "settings.onDeviceModel",
-                    defaultValue: "On-Device Model"
-                ),
-                systemImage: "iphone.gen3.radiowaves.left.and.right"
-            )
-                .font(.system(.subheadline, design: .rounded, weight: .bold))
-                .foregroundStyle(AppColors.calorie)
-                .textCase(.uppercase)
-                .accessibilityAddTraits(.isHeader)
-
-            Gemma4ModelSettingsView(onAvailabilityChange: refreshLocalAIModels)
-            Gemma4ModelSettingsView(modelManager: .e4b, onAvailabilityChange: refreshLocalAIModels)
-
-            AISettingsSubsectionHeader(
-                title: "Text AI",
-                systemImage: "text.bubble.fill",
-                infoTopic: .textAI
-            )
-
-        Toggle(isOn: $separateTextProviderEnabled) {
-            Label {
-                Text("Use Separate Text Provider")
-            } icon: {
-                Image(systemName: "text.bubble.fill")
-                    .foregroundStyle(AppColors.calorie)
-            }
-        }
-        .tint(AppColors.calorie)
-        .accessibilityIdentifier("settings.ai.useSeparateText")
-        .onChange(of: separateTextProviderEnabled) { _, isEnabled in
-            AIProviderSettings.separateTextProviderEnabled = isEnabled
-        }
-
-        if separateTextProviderEnabled {
-            Menu {
-                ForEach(AIProvider.textProviders) { provider in
-                    Button {
-                        selectedTextProvider = provider
-                    } label: {
-                        if provider == selectedTextProvider {
-                            Label(provider.displayName, systemImage: "checkmark")
-                        } else {
-                            Text(provider.displayName)
-                        }
-                    }
-                    .accessibilityIdentifier("settings.ai.textOption." + provider.rawValue)
-                }
             } label: {
-                LabeledContent {
-                    Text(selectedTextProvider.displayName)
-                } label: {
-                    Label { Text("Provider") } icon: { AIProviderBrandIcon(provider: selectedTextProvider) }
-                }
-            }
-            .tint(.secondary)
-            .accessibilityIdentifier("settings.ai.textProvider")
-            .accessibilityValue(Text(selectedTextProvider.rawValue))
-            .id("text-provider-\(localModelAvailabilityRevision)")
-            .onChange(of: selectedTextProvider) { _, newProvider in
-                AIProviderSettings.selectedTextProvider = newProvider
-                selectedTextModel = newProvider.defaultTextModel
-                AIProviderSettings.selectedTextModel = selectedTextModel
-                textApiKeyTextSaveFailed = false
-                textApiKeyText = AIProviderSettings.apiKey(for: newProvider) ?? ""
-                textBaseURL = AIProviderSettings.customBaseURL(for: newProvider) ?? ""
-            }
-
-            if selectedTextProvider == .appleIntelligence {
-                HStack {
-                    Label("Model", systemImage: "brain")
-                    Spacer()
-                    Text(selectedTextProvider.defaultTextModel)
-                        .accessibilityIdentifier("settings.ai.systemTextModel")
-                        .foregroundStyle(.secondary)
-                }
-
-                appleIntelligenceAvailabilityRow
-            } else if selectedTextProvider.supportsCustomModelName {
-                HStack {
-                    Label("Model", systemImage: "brain")
-                    Spacer()
-                    TextField(textModelPlaceholder, text: $selectedTextModel)
-                        .textFieldStyle(.plain)
-                        .multilineTextAlignment(.trailing)
-                        .autocorrectionDisabled()
-                        .textInputAutocapitalization(.never)
-                        .onChange(of: selectedTextModel) { _, newModel in
-                            AIProviderSettings.selectedTextModel = newModel
-                        }
-                    if !selectedTextProvider.textModels.isEmpty {
-                        Menu {
-                            ForEach(selectedTextProvider.textModels, id: \.self) { model in
-                                Button(model) {
-                                    selectedTextModel = model
-                                    AIProviderSettings.selectedTextModel = model
-                                }
-                            }
-                        } label: {
-                            Image(systemName: "list.bullet.circle")
-                                .foregroundStyle(AppColors.calorie)
-                        }
-                    }
-                }
-            } else {
-                Picker(selection: $selectedTextModel) {
-                    ForEach(selectedTextProvider.textModels, id: \.self) { model in
-                        Text(model).tag(model)
-                    }
-                } label: {
-                    Label("Model", systemImage: "brain")
-                }
-                .pickerStyle(.menu)
-                .tint(.secondary)
-                .accessibilityIdentifier("settings.ai.textModel")
-                .accessibilityValue(Text(selectedTextModel))
-                .onAppear {
-                    if !selectedTextProvider.textModels.contains(selectedTextModel) {
-                        selectedTextModel = selectedTextProvider.defaultTextModel
-                        AIProviderSettings.selectedTextModel = selectedTextModel
-                    }
-                }
-                .onChange(of: selectedTextModel) { _, newModel in
-                    AIProviderSettings.selectedTextModel = newModel
-                }
-            }
-
-            if selectedTextProvider.requiresAPIKey {
-                HStack {
-                    Label("API Key", systemImage: "key.fill")
-                    Spacer()
-                    Group {
-                        if showTextAPIKey {
-                            TextField(selectedTextProvider.apiKeyPlaceholder, text: $textApiKeyText)
-                        } else {
-                            SecureField(selectedTextProvider.apiKeyPlaceholder, text: $textApiKeyText)
-                        }
-                    }
-                    .textFieldStyle(.plain)
-                    .multilineTextAlignment(.trailing)
-                    .autocorrectionDisabled()
-                    .textInputAutocapitalization(.never)
-                    .onChange(of: textApiKeyText) { _, newValue in
-                        let trimmed = newValue.trimmingCharacters(in: .whitespacesAndNewlines)
-                        textApiKeyTextSaveFailed = !AIProviderSettings.setAPIKey(trimmed.isEmpty ? nil : trimmed, for: selectedTextProvider)
-                    }
-                    Button {
-                        showTextAPIKey.toggle()
-                    } label: {
-                        Image(systemName: showTextAPIKey ? "eye.fill" : "eye.slash.fill")
-                            .foregroundStyle(.secondary)
-                    }
-                    .buttonStyle(.plain)
-                }
-                if textApiKeyTextSaveFailed {
-                    Text("Couldn't save this change. Try again.")
-                        .font(.footnote)
-                        .foregroundStyle(.red)
-                }
-            }
-
-            if selectedTextProvider == .ollama || selectedTextProvider.requiresCustomEndpoint {
-                HStack {
-                    Label(
-                        selectedTextProvider.requiresCustomEndpoint ? "Base URL" : "Server URL",
-                        systemImage: "link"
-                    )
-                    Spacer()
-                    TextField(
-                        selectedTextProvider.requiresCustomEndpoint
-                            ? "https://your-endpoint.com/v1"
-                            : selectedTextProvider.baseURL,
-                        text: $textBaseURL
-                    )
-                    .textFieldStyle(.plain)
-                    .multilineTextAlignment(.trailing)
-                    .autocorrectionDisabled()
-                    .textInputAutocapitalization(.never)
-                    .keyboardType(.URL)
-                    .onChange(of: textBaseURL) { _, newValue in
-                        let trimmed = newValue.trimmingCharacters(in: .whitespacesAndNewlines)
-                        AIProviderSettings.setCustomBaseURL(trimmed.isEmpty ? nil : trimmed, for: selectedTextProvider)
-                        reconcileTextFallbackModelIfDuplicate()
-                    }
-                }
-
-                if !selectedProvider.usesConfigurableRequestTimeout {
-                    HStack {
-                        Label("Request Timeout", systemImage: "timer")
-                        Spacer()
-                        requestTimeoutInput
-                        Text("sec").foregroundStyle(.secondary)
-                    }
-                }
-            }
-        }
-
-            AISettingsSubsectionHeader(
-                title: "Text AI Fallback",
-                systemImage: "text.bubble.fill",
-                infoTopic: .textFallback
-            )
-            textFallbackSettingsRows
-
-            AISettingsSubsectionHeader(
-                title: "Image AI Fallback",
-                systemImage: "photo.badge.arrow.down",
-                infoTopic: .imageFallback
-            )
-
-            Toggle(isOn: $fallbackEnabled) {
-                Label {
-                    Text("Enable Image Fallback")
-                } icon: {
-                    Image(systemName: "arrow.triangle.2.circlepath")
-                        .foregroundStyle(AppColors.calorie)
-                }
-            }
-            .tint(AppColors.calorie)
-            .onChange(of: fallbackEnabled) { _, newValue in
-                AIProviderSettings.fallbackEnabled = newValue
-            }
-
-            if fallbackEnabled {
-                // Fallback provider list shows all currently available vision providers;
-                // the same provider as primary IS allowed
-                // (so e.g. Gemini Pro primary + Gemini Flash fallback works for capacity diversity).
-                // The collision is handled at the model layer below + at the runtime check in
-                // AIProviderSettings.currentImageFallbackConfig.
-                Picker(selection: $selectedFallbackProvider) {
-                    ForEach(AIProvider.visionProviders) { provider in
-                        Label {
-                            Text(provider.displayName)
-                        } icon: {
-                            AIProviderBrandIcon(provider: provider)
-                        }
-                        .tag(provider)
-                    }
-                } label: {
-                    Label {
-                        Text("Provider")
-                    } icon: {
-                        AIProviderBrandIcon(provider: selectedFallbackProvider)
-                    }
-                }
-                .pickerStyle(.menu)
-                .tint(.secondary)
-                .id("image-fallback-provider-\(localModelAvailabilityRevision)")
-                .onChange(of: selectedFallbackProvider) { _, newProvider in
-                    selectFallbackProvider(newProvider)
-                }
-
-                if selectedFallbackProvider == .appleIntelligence {
-                    appleIntelligenceAvailabilityRow
-                }
-
-                if selectedFallbackProvider.supportsCustomModelName {
-                    // Free-form TextField + preset Menu, mirrors primary AI Provider section.
-                    // When fallback provider == primary, the preset menu hides the primary's model.
-                    HStack {
-                        Label {
-                            Text("Model")
-                        } icon: {
-                            Image(systemName: "brain")
-                                .foregroundStyle(AppColors.calorie)
-                        }
-                        Spacer()
-                        TextField(
-                            fallbackModelPlaceholder,
-                            text: $selectedFallbackModel
-                        )
-                        .textFieldStyle(.plain)
-                        .multilineTextAlignment(.trailing)
-                        .autocorrectionDisabled()
-                        .textInputAutocapitalization(.never)
-                        .onChange(of: selectedFallbackModel) { _, newModel in
-                            AIProviderSettings.selectedFallbackModel = newModel
-                        }
-                        if !fallbackModelPresetOptions.isEmpty {
-                            Menu {
-                                ForEach(fallbackModelPresetOptions, id: \.self) { model in
-                                    Button(model) {
-                                        selectedFallbackModel = model
-                                        AIProviderSettings.selectedFallbackModel = model
-                                    }
-                                }
-                            } label: {
-                                Image(systemName: "list.bullet.circle")
-                                    .foregroundStyle(AppColors.calorie)
-                            }
-                        }
-                    }
-                } else {
-                    // Same provider + same server → exclude the primary's model so
-                    // user can't accidentally pick an identical config.
-                    let modelOptions: [String] = {
-                        if fallbackSharesPrimaryServer {
-                            return selectedFallbackProvider.models.filter { $0 != selectedModel }
-                        }
-                        return selectedFallbackProvider.models
-                    }()
-                    if !modelOptions.isEmpty {
-                        Picker(selection: $selectedFallbackModel) {
-                            ForEach(modelOptions, id: \.self) { model in
-                                Text(model).tag(model)
-                            }
-                        } label: {
-                            Label {
-                                Text("Model")
-                            } icon: {
-                                Image(systemName: "brain")
-                                    .foregroundStyle(AppColors.calorie)
-                            }
-                        }
-                        .pickerStyle(.menu)
-                        .tint(.secondary)
-                        .onChange(of: selectedFallbackModel) { _, newModel in
-                            AIProviderSettings.selectedFallbackModel = newModel
-                        }
-                        .onAppear {
-                            if !modelOptions.contains(selectedFallbackModel),
-                               let first = modelOptions.first {
-                                selectedFallbackModel = first
-                                AIProviderSettings.selectedFallbackModel = first
-                            }
-                        }
-                    }
-                }
-
-                if selectedFallbackProvider.requiresAPIKey {
-                    HStack {
-                        Label {
-                            Text("API Key")
-                        } icon: {
-                            Image(systemName: "key.fill")
-                                .foregroundStyle(AppColors.calorie)
-                        }
-                        Spacer()
-                        Group {
-                            if showFallbackAPIKey {
-                                TextField(selectedFallbackProvider.apiKeyPlaceholder, text: $fallbackApiKeyText)
-                            } else {
-                                SecureField(selectedFallbackProvider.apiKeyPlaceholder, text: $fallbackApiKeyText)
-                            }
-                        }
-                        .textFieldStyle(.plain)
-                        .multilineTextAlignment(.trailing)
-                        .autocorrectionDisabled()
-                        .textInputAutocapitalization(.never)
-                        .onChange(of: fallbackApiKeyText) { _, newValue in
-                            fallbackApiKeyTextSaveFailed = !AIProviderSettings.setAPIKey(newValue.isEmpty ? nil : newValue, for: selectedFallbackProvider)
-                        }
-                        Button {
-                            showFallbackAPIKey.toggle()
-                        } label: {
-                            Image(systemName: showFallbackAPIKey ? "eye.fill" : "eye.slash.fill")
-                                .foregroundStyle(.secondary)
-                                .font(.system(size: 14))
-                        }
-                        .buttonStyle(.plain)
-                    }
-                    if fallbackApiKeyTextSaveFailed {
-                        Text("Couldn't save this change. Try again.")
-                            .font(.footnote)
-                            .foregroundStyle(.red)
-                    }
-                }
-
-                if selectedFallbackProvider == .ollama || selectedFallbackProvider.requiresCustomEndpoint {
-                    HStack {
-                        Label {
-                            Text(selectedFallbackProvider.requiresCustomEndpoint ? "Base URL" : "Server URL")
-                        } icon: {
-                            Image(systemName: "link")
-                                .foregroundStyle(AppColors.calorie)
-                        }
-                        Spacer()
-                        TextField(
-                            selectedFallbackProvider.requiresCustomEndpoint
-                                ? "https://your-endpoint.com/v1"
-                                : selectedFallbackProvider.baseURL,
-                            text: $fallbackBaseURL
-                        )
-                        .textFieldStyle(.plain)
-                        .multilineTextAlignment(.trailing)
-                        .autocorrectionDisabled()
-                        .textInputAutocapitalization(.never)
-                        .keyboardType(.URL)
-                        .onChange(of: fallbackBaseURL) { _, newValue in
-                            let t = newValue.trimmingCharacters(in: .whitespacesAndNewlines)
-                            AIProviderSettings.setFallbackCustomBaseURL(t.isEmpty ? nil : t, for: selectedFallbackProvider)
-                            reconcileImageFallbackModelIfDuplicate()
-                        }
-                    }
-
-                    if !selectedProvider.usesConfigurableRequestTimeout {
-                        HStack {
-                            Label {
-                                Text("Request Timeout")
-                            } icon: {
-                                Image(systemName: "timer")
-                                    .foregroundStyle(AppColors.calorie)
-                            }
-                            Spacer()
-                            requestTimeoutInput
-                            Text("sec")
-                                .foregroundStyle(.secondary)
-                        }
-                    }
-                }
+                Label("Advanced Settings", systemImage: "slider.horizontal.3")
             }
         }
         .listRowBackground(AppColors.appCard)
-
         Section {
-            TextField(
-                "I live in Germany, assume European portion sizes. I'm on a bodybuilding cut.",
-                text: $customAIInstructions,
-                axis: .vertical
-            )
-            .lineLimit(3...6)
-            .autocorrectionDisabled(false)
-            .focused($customInstructionsFocused)
+            DisclosureGroup {
+                TextField(
+                    "I live in Germany, assume European portion sizes. I'm on a bodybuilding cut.",
+                    text: $customAIInstructions,
+                    axis: .vertical
+                )
+                .lineLimit(3...6)
+                .autocorrectionDisabled(false)
+                .focused($customInstructionsFocused)
 
-            Button {
-                AIProviderSettings.userContext = customAIInstructions
-                let canonical = AIProviderSettings.userContext
-                customAIInstructions = canonical
-                savedAIInstructions = canonical
-                customInstructionsFocused = false
-            } label: {
-                HStack {
-                    Spacer()
-                    Label("Save", systemImage: "checkmark.circle.fill")
-                        .font(.system(.body, design: .rounded, weight: .semibold))
-                        .foregroundStyle(customAIInstructions == savedAIInstructions ? .secondary : AppColors.calorie)
-                    Spacer()
+                Button {
+                    AIProviderSettings.userContext = customAIInstructions
+                    let canonical = AIProviderSettings.userContext
+                    customAIInstructions = canonical
+                    savedAIInstructions = canonical
+                    customInstructionsFocused = false
+                } label: {
+                    HStack {
+                        Spacer()
+                        Label("Save", systemImage: "checkmark.circle.fill")
+                            .font(.system(.body, design: .rounded, weight: .semibold))
+                            .foregroundStyle(customAIInstructions == savedAIInstructions ? .secondary : AppColors.calorie)
+                        Spacer()
+                    }
                 }
+                .disabled(customAIInstructions == savedAIInstructions)
+                Text("Optional context sent with every AI request — region, diet, athletic goals, anything you'd otherwise repeat each time. Leave empty to disable.")
+                    .font(.footnote).foregroundStyle(.secondary)
+            } label: {
+                Label("Custom AI Instructions", systemImage: "text.alignleft")
             }
-            .disabled(customAIInstructions == savedAIInstructions)
-        } header: {
-            Text("Custom AI Instructions")
-        } footer: {
-            Text("Optional context sent with every AI request — region, diet, athletic goals, anything you'd otherwise repeat each time. Leave empty to disable.")
         }
         .listRowBackground(AppColors.appCard)
     }
-
     private var requestTimeoutInput: some View {
         EndEditingDecimalTextField(
             text: $requestTimeoutSecondsText,
@@ -729,176 +574,6 @@ struct AIProviderSettingsSections: View {
                     AIProviderSettings.requestTimeoutSeconds = seconds
                 }
             }
-    }
-
-    @ViewBuilder
-    private var textFallbackSettingsRows: some View {
-        Toggle(isOn: $textFallbackEnabled) {
-            Label("Enable Text Fallback", systemImage: "arrow.triangle.2.circlepath")
-        }
-        .tint(AppColors.calorie)
-        .onChange(of: textFallbackEnabled) { _, newValue in
-            AIProviderSettings.textFallbackEnabled = newValue
-        }
-
-        if textFallbackEnabled {
-            Picker(selection: $selectedTextFallbackProvider) {
-                ForEach(AIProvider.textProviders) { provider in
-                    Label {
-                        Text(provider.displayName)
-                    } icon: {
-                        AIProviderBrandIcon(provider: provider)
-                    }
-                    .tag(provider)
-                }
-            } label: {
-                Label {
-                    Text("Provider")
-                } icon: {
-                    AIProviderBrandIcon(provider: selectedTextFallbackProvider)
-                }
-            }
-            .pickerStyle(.menu)
-            .tint(.secondary)
-            .id("text-fallback-provider-\(localModelAvailabilityRevision)")
-            .onChange(of: selectedTextFallbackProvider) { _, newProvider in
-                selectTextFallbackProvider(newProvider)
-            }
-
-            if selectedTextFallbackProvider == .appleIntelligence {
-                HStack {
-                    Label("Model", systemImage: "brain")
-                    Spacer()
-                    Text(selectedTextFallbackProvider.defaultTextModel)
-                        .foregroundStyle(.secondary)
-                }
-                appleIntelligenceAvailabilityRow
-            } else if selectedTextFallbackProvider.supportsCustomModelName {
-                HStack {
-                    Label("Model", systemImage: "brain")
-                    Spacer()
-                    TextField(textFallbackModelPlaceholder, text: $selectedTextFallbackModel)
-                        .textFieldStyle(.plain)
-                        .multilineTextAlignment(.trailing)
-                        .autocorrectionDisabled()
-                        .textInputAutocapitalization(.never)
-                        .onChange(of: selectedTextFallbackModel) { _, newModel in
-                            AIProviderSettings.selectedTextFallbackModel = newModel
-                        }
-                    if !textFallbackModelPresetOptions.isEmpty {
-                        Menu {
-                            ForEach(textFallbackModelPresetOptions, id: \.self) { model in
-                                Button(model) {
-                                    selectedTextFallbackModel = model
-                                    AIProviderSettings.selectedTextFallbackModel = model
-                                }
-                            }
-                        } label: {
-                            Image(systemName: "list.bullet.circle")
-                                .foregroundStyle(AppColors.calorie)
-                        }
-                    }
-                }
-            } else if !textFallbackModelPresetOptions.isEmpty {
-                Picker(selection: $selectedTextFallbackModel) {
-                    ForEach(textFallbackModelPresetOptions, id: \.self) { model in
-                        Text(model).tag(model)
-                    }
-                } label: {
-                    Label("Model", systemImage: "brain")
-                }
-                .pickerStyle(.menu)
-                .tint(.secondary)
-                .onChange(of: selectedTextFallbackModel) { _, newModel in
-                    AIProviderSettings.selectedTextFallbackModel = newModel
-                }
-                .onAppear {
-                    if !textFallbackModelPresetOptions.contains(selectedTextFallbackModel),
-                       let first = textFallbackModelPresetOptions.first {
-                        selectedTextFallbackModel = first
-                        AIProviderSettings.selectedTextFallbackModel = first
-                    }
-                }
-            }
-
-            if selectedTextFallbackProvider.requiresAPIKey {
-                HStack {
-                    Label("API Key", systemImage: "key.fill")
-                    Spacer()
-                    Group {
-                        if showTextFallbackAPIKey {
-                            TextField(selectedTextFallbackProvider.apiKeyPlaceholder, text: $textFallbackApiKeyText)
-                        } else {
-                            SecureField(selectedTextFallbackProvider.apiKeyPlaceholder, text: $textFallbackApiKeyText)
-                        }
-                    }
-                    .textFieldStyle(.plain)
-                    .multilineTextAlignment(.trailing)
-                    .autocorrectionDisabled()
-                    .textInputAutocapitalization(.never)
-                    .onChange(of: textFallbackApiKeyText) { _, newValue in
-                        textFallbackApiKeyTextSaveFailed = !AIProviderSettings.setAPIKey(newValue.isEmpty ? nil : newValue, for: selectedTextFallbackProvider)
-                    }
-                    Button {
-                        showTextFallbackAPIKey.toggle()
-                    } label: {
-                        Image(systemName: showTextFallbackAPIKey ? "eye.fill" : "eye.slash.fill")
-                            .foregroundStyle(.secondary)
-                    }
-                    .buttonStyle(.plain)
-                }
-                if textFallbackApiKeyTextSaveFailed {
-                    Text("Couldn't save this change. Try again.")
-                        .font(.footnote)
-                        .foregroundStyle(.red)
-                }
-            }
-
-            if selectedTextFallbackProvider == .ollama || selectedTextFallbackProvider.requiresCustomEndpoint {
-                HStack {
-                    Label(selectedTextFallbackProvider.requiresCustomEndpoint ? "Base URL" : "Server URL", systemImage: "link")
-                    Spacer()
-                    TextField(
-                        selectedTextFallbackProvider.requiresCustomEndpoint
-                            ? "https://your-endpoint.com/v1"
-                            : selectedTextFallbackProvider.baseURL,
-                        text: $textFallbackBaseURL
-                    )
-                    .textFieldStyle(.plain)
-                    .multilineTextAlignment(.trailing)
-                    .autocorrectionDisabled()
-                    .textInputAutocapitalization(.never)
-                    .keyboardType(.URL)
-                    .onChange(of: textFallbackBaseURL) { _, newValue in
-                        let t = newValue.trimmingCharacters(in: .whitespacesAndNewlines)
-                        AIProviderSettings.setFallbackCustomBaseURL(t.isEmpty ? nil : t, for: selectedTextFallbackProvider)
-                        reconcileTextFallbackModelIfDuplicate()
-                    }
-                }
-            }
-        }
-    }
-
-    @ViewBuilder
-    private var appleIntelligenceAvailabilityRow: some View {
-        if #available(iOS 26.0, *) {
-            #if canImport(FoundationModels)
-            let available = OnDeviceAIService.isAvailable
-            Label {
-                Text(OnDeviceAIService.availabilityDescription)
-                    .foregroundStyle(.secondary)
-            } icon: {
-                Image(systemName: available ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
-                    .foregroundStyle(available ? Color.green : Color.orange)
-            }
-            #else
-            Label("Apple Intelligence is unavailable in this build", systemImage: "exclamationmark.triangle.fill")
-                .foregroundStyle(.secondary)
-            #endif
-        } else {
-            Label("Requires iOS 26 or later", systemImage: "exclamationmark.triangle.fill")
-                .foregroundStyle(.secondary)
-        }
     }
 
     private var maxResponseTokensInput: some View {
@@ -920,158 +595,4 @@ struct AIProviderSettingsSections: View {
             }
     }
 
-    private var resolvedPrimaryBaseURL: String {
-        let trimmed = customBaseURL.trimmingCharacters(in: .whitespacesAndNewlines)
-        return trimmed.isEmpty ? selectedProvider.baseURL : trimmed
-    }
-
-    private var resolvedFallbackBaseURL: String {
-        let trimmed = fallbackBaseURL.trimmingCharacters(in: .whitespacesAndNewlines)
-        return trimmed.isEmpty ? selectedFallbackProvider.baseURL : trimmed
-    }
-
-    /// True when fallback would hit the same provider, model, and server as primary.
-    private var fallbackSharesPrimaryServer: Bool {
-        selectedFallbackProvider == selectedProvider && resolvedPrimaryBaseURL == resolvedFallbackBaseURL
-    }
-
-    private var fallbackModelPresetOptions: [String] {
-        guard fallbackSharesPrimaryServer else {
-            return selectedFallbackProvider.models
-        }
-        return selectedFallbackProvider.models.filter { $0 != selectedModel }
-    }
-
-    private var resolvedTextPrimaryBaseURL: String {
-        let provider = separateTextProviderEnabled ? selectedTextProvider : selectedProvider
-        let url = separateTextProviderEnabled ? textBaseURL : customBaseURL
-        let trimmed = url.trimmingCharacters(in: .whitespacesAndNewlines)
-        return trimmed.isEmpty ? provider.baseURL : trimmed
-    }
-
-    private var resolvedTextFallbackBaseURL: String {
-        let trimmed = textFallbackBaseURL.trimmingCharacters(in: .whitespacesAndNewlines)
-        return trimmed.isEmpty ? selectedTextFallbackProvider.baseURL : trimmed
-    }
-
-    private var textFallbackSharesPrimaryServer: Bool {
-        let primaryProvider = separateTextProviderEnabled ? selectedTextProvider : selectedProvider
-        return selectedTextFallbackProvider == primaryProvider &&
-            resolvedTextPrimaryBaseURL == resolvedTextFallbackBaseURL
-    }
-
-    private var textFallbackModelPresetOptions: [String] {
-        guard textFallbackSharesPrimaryServer else {
-            return selectedTextFallbackProvider.textModels
-        }
-        let primaryModel = separateTextProviderEnabled ? selectedTextModel : selectedModel
-        return selectedTextFallbackProvider.textModels.filter { $0 != primaryModel }
-    }
-
-    private var primaryModelPlaceholder: String {
-        selectedProvider == .openrouter
-            ? "e.g. anthropic/claude-sonnet-4"
-            : "e.g. gpt-4o-mini"
-    }
-
-    private var textModelPlaceholder: String {
-        selectedTextProvider == .openrouter
-            ? "e.g. openai/gpt-oss-120b"
-            : "e.g. llama3.2"
-    }
-
-    private var fallbackModelPlaceholder: String {
-        selectedFallbackProvider == .openrouter
-            ? "e.g. anthropic/claude-sonnet-4"
-            : "e.g. gpt-4o-mini"
-    }
-
-    private var textFallbackModelPlaceholder: String {
-        selectedTextFallbackProvider == .openrouter
-            ? "e.g. openai/gpt-oss-120b"
-            : "e.g. llama3.2"
-    }
-
-    private func refreshLocalAIModels() {
-        selectedProvider = AIProviderSettings.selectedProvider
-        selectedModel = AIProviderSettings.selectedModel
-        selectedTextProvider = AIProviderSettings.selectedTextProvider
-        selectedTextModel = AIProviderSettings.selectedTextModel
-        separateTextProviderEnabled = AIProviderSettings.separateTextProviderEnabled
-        selectedFallbackProvider = AIProviderSettings.selectedFallbackProvider
-        selectedFallbackModel = AIProviderSettings.selectedFallbackModel
-        fallbackEnabled = AIProviderSettings.fallbackEnabled
-        selectedTextFallbackProvider = AIProviderSettings.selectedTextFallbackProvider
-        selectedTextFallbackModel = AIProviderSettings.selectedTextFallbackModel
-        textFallbackEnabled = AIProviderSettings.textFallbackEnabled
-        localModelAvailabilityRevision += 1
-    }
-
-    private func selectFallbackProvider(_ newProvider: AIProvider) {
-        AIProviderSettings.selectedFallbackProvider = newProvider
-        if !newProvider.supportsCustomModelName,
-           !newProvider.models.contains(selectedFallbackModel) {
-            selectedFallbackModel = newProvider.defaultModel
-            AIProviderSettings.selectedFallbackModel = selectedFallbackModel
-        }
-        // Same provider + same server + same model would be a pointless retry — pick an alternate.
-        let sharesServer = newProvider == selectedProvider &&
-            (AIProviderSettings.fallbackCustomBaseURL(for: newProvider) ?? newProvider.baseURL) ==
-            (AIProviderSettings.customBaseURL(for: selectedProvider) ?? selectedProvider.baseURL)
-        if sharesServer,
-           selectedFallbackModel == selectedModel,
-           let alternateModel = newProvider.models.first(where: { $0 != selectedModel }) {
-            selectedFallbackModel = alternateModel
-            AIProviderSettings.selectedFallbackModel = alternateModel
-        }
-        fallbackApiKeyTextSaveFailed = false
-        fallbackApiKeyText = AIProviderSettings.apiKey(for: newProvider) ?? ""
-        fallbackBaseURL = AIProviderSettings.fallbackCustomBaseURL(for: newProvider) ?? ""
-    }
-
-    private func selectTextFallbackProvider(_ newProvider: AIProvider) {
-        AIProviderSettings.selectedTextFallbackProvider = newProvider
-        let options = newProvider.textModels
-        if !newProvider.supportsCustomModelName,
-           !options.contains(selectedTextFallbackModel) {
-            selectedTextFallbackModel = newProvider.defaultTextModel
-            AIProviderSettings.selectedTextFallbackModel = selectedTextFallbackModel
-        }
-        let primaryProvider = separateTextProviderEnabled ? selectedTextProvider : selectedProvider
-        let primaryModel = separateTextProviderEnabled ? selectedTextModel : selectedModel
-        let sharesServer = newProvider == primaryProvider &&
-            (AIProviderSettings.fallbackCustomBaseURL(for: newProvider) ?? newProvider.baseURL) ==
-            (AIProviderSettings.customBaseURL(for: primaryProvider) ?? primaryProvider.baseURL)
-        if sharesServer,
-           selectedTextFallbackModel == primaryModel,
-           let alternate = options.first(where: { $0 != primaryModel }) {
-            selectedTextFallbackModel = alternate
-            AIProviderSettings.selectedTextFallbackModel = alternate
-        }
-        textFallbackApiKeyTextSaveFailed = false
-        textFallbackApiKeyText = AIProviderSettings.apiKey(for: newProvider) ?? ""
-        textFallbackBaseURL = AIProviderSettings.fallbackCustomBaseURL(for: newProvider) ?? ""
-    }
-
-    private func reconcileImageFallbackModelIfDuplicate() {
-        guard fallbackEnabled else { return }
-        guard selectedFallbackProvider == selectedProvider,
-              selectedFallbackModel == selectedModel,
-              resolvedPrimaryBaseURL == resolvedFallbackBaseURL else { return }
-        guard let alternate = selectedFallbackProvider.models.first(where: { $0 != selectedModel }) else { return }
-        selectedFallbackModel = alternate
-        AIProviderSettings.selectedFallbackModel = alternate
-    }
-
-    private func reconcileTextFallbackModelIfDuplicate() {
-        guard textFallbackEnabled else { return }
-        let primaryProvider = separateTextProviderEnabled ? selectedTextProvider : selectedProvider
-        let primaryModel = separateTextProviderEnabled ? selectedTextModel : selectedModel
-        guard selectedTextFallbackProvider == primaryProvider,
-              selectedTextFallbackModel == primaryModel,
-              resolvedTextPrimaryBaseURL == resolvedTextFallbackBaseURL else { return }
-        guard let alternate = selectedTextFallbackProvider.textModels.first(where: { $0 != primaryModel }) else { return }
-        selectedTextFallbackModel = alternate
-        AIProviderSettings.selectedTextFallbackModel = alternate
-    }
 }

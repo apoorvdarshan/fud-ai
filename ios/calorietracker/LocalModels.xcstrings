@@ -3546,115 +3546,115 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "لم يتم تنزيل Gemma 4. نزّله من الإعدادات ← موفرو الذكاء الاصطناعي."
+            "value": "لم يتم تنزيل Gemma 4. نزّله من الإعدادات ← نماذج الذكاء الاصطناعي."
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gemma 4 endirilməyib. Onu Parametrlər → Süni intellekt təminatçıları bölməsindən endirin."
+            "value": "Gemma 4 endirilməyib. Onu Parametrlər → Süni intellekt modelləri bölməsindən endirin."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gemma 4 wurde nicht heruntergeladen. Lade es unter Einstellungen → KI-Anbieter herunter."
+            "value": "Gemma 4 wurde nicht heruntergeladen. Lade es unter Einstellungen → KI-Modelle herunter."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gemma 4 is not downloaded. Download it in Settings → AI Providers."
+            "value": "Gemma 4 is not downloaded. Download it in Settings → AI Models."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gemma 4 no está descargado. Descárgalo en Ajustes → Proveedores de IA."
+            "value": "Gemma 4 no está descargado. Descárgalo en Ajustes → Modelos de IA."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gemma 4 n’est pas téléchargé. Téléchargez-le dans Réglages → Fournisseurs d’IA."
+            "value": "Gemma 4 n’est pas téléchargé. Téléchargez-le dans Réglages → Modèles d’IA."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gemma 4 डाउनलोड नहीं किया गया है। इसे सेटिंग्स → AI प्रोवाइडर में डाउनलोड करें।"
+            "value": "Gemma 4 डाउनलोड नहीं किया गया है। इसे सेटिंग्स → AI मॉडल में डाउनलोड करें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gemma 4 non è stato scaricato. Scaricalo in Impostazioni → Provider IA."
+            "value": "Gemma 4 non è stato scaricato. Scaricalo in Impostazioni → Modelli IA."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gemma 4 はダウンロードされていません。「設定」→「AI プロバイダ」でダウンロードしてください。"
+            "value": "Gemma 4 はダウンロードされていません。「設定」→「AIモデル」でダウンロードしてください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gemma 4가 다운로드되지 않았습니다. 설정 → AI 제공업체에서 다운로드하세요."
+            "value": "Gemma 4가 다운로드되지 않았습니다. 설정 → AI 모델에서 다운로드하세요."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gemma 4 is niet gedownload. Download het via Instellingen → AI-providers."
+            "value": "Gemma 4 is niet gedownload. Download het via Instellingen → AI-modellen."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Model Gemma 4 nie został pobrany. Pobierz go w Ustawienia → Dostawcy AI."
+            "value": "Model Gemma 4 nie został pobrany. Pobierz go w Ustawienia → Modele AI."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Gemma 4 não foi baixado. Baixe-o em Ajustes → Provedores de IA."
+            "value": "O Gemma 4 não foi baixado. Baixe-o em Ajustes → Modelos de IA."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gemma 4 nu este descărcat. Descărcați-l din Configurări → Furnizori AI."
+            "value": "Gemma 4 nu este descărcat. Descărcați-l din Configurări → Modele AI."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gemma 4 не загружена. Загрузите её в разделе «Настройки → Поставщики ИИ»."
+            "value": "Gemma 4 не загружена. Загрузите её в разделе «Настройки → Модели ИИ»."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gemma 4 не завантажено. Завантажте її в розділі «Налаштування → Провайдери ШІ»."
+            "value": "Gemma 4 не завантажено. Завантажте її в розділі «Налаштування → Моделі ШІ»."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gemma 4 尚未下载。请前往“设置”→“AI 提供商”下载。"
+            "value": "Gemma 4 尚未下载。请前往“设置”→“AI 模型”下载。"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gemma 4 indirilmedi. Ayarlar → Yapay Zeka Sağlayıcıları'ndan indirin."
+            "value": "Gemma 4 indirilmedi. Ayarlar → Yapay zekâ modelleri bölümünden indirin."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gemma 4 není stažená. Stáhni ji v Nastavení → Poskytovatelé AI."
+            "value": "Gemma 4 není stažená. Stáhni ji v Nastavení → Modely AI."
           }
         }
       }

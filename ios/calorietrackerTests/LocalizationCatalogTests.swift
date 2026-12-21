@@ -31,7 +31,7 @@ struct LocalizationCatalogTests {
     /// Every LocalizedError message localized for #507, with its format arguments.
     static let errorKeys = [
         // ChatService.ChatError, SpeechService.SpeechError
-        "No API key configured. Add your key in Settings → AI Provider.",
+        "No API key configured. Add your key in Settings → AI Models.",
         "Network error: %@",
         "API error: %@",
         "Could not understand the AI response. Please try again.",

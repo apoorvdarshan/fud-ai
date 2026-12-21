@@ -820,7 +820,27 @@
     <string name="settings_section_daily_targets">Daily Targets</string>
     <string name="settings_section_app">App Settings</string>
     <string name="settings_section_tracking_notifications">Tracking &amp; Notifications</string>
-    <string name="settings_category_ai_providers">AI Providers &amp; Fallbacks</string>
+    <string name="settings_category_ai_providers">AI Models</string>
+    <string name="model_photos">Photos &amp; Images</string>
+    <string name="model_text">Text &amp; Chat</string>
+    <string name="model_backup">Backup</string>
+    <string name="model_same">Same as photo primary</string>
+    <string name="model_no_matches">No matching models</string>
+    <string name="model_keys">API Keys</string>
+    <string name="model_advanced">Advanced Settings</string>
+    <string name="model_missing">Missing API key</string>
+    <string name="model_ready">Ready</string>
+    <string name="model_download">Download required</string>
+    <string name="model_setup">Setup required</string>
+    <string name="model_duplicate">Choose a different backup</string>
+    <string name="model_test">Test Connection</string>
+    <string name="model_connected">Connected</string>
+    <string name="model_failed">Connection failed</string>
+    <string name="model_ends">Ends 2027-01-28</string>
+    <string name="model_text_note">Typed food, Coach, voice transcripts and Adaptive Goals</string>
+    <string name="model_hosted">Hosted AI is active. These choices apply when you use your own key.</string>
+    <string name="model_shared_key">All models from this provider share one API key.</string>
+    <string name="model_test_note">Sends a sample request to this model. Provider charges may apply.</string>
     <string name="settings_section_ai_voice">AI &amp; Voice</string>
     <string name="settings_section_ai">Primary AI</string>
     <string name="settings_on_device_models">On-device models</string>
@@ -849,11 +869,7 @@
     <string name="settings_model_processor_unsupported">This device’s processor is not supported</string>
     <string name="settings_section_text_ai">Text AI</string>
     <string name="settings_info_about_format" translatable="false">About %1$s</string>
-    <string name="settings_info_primary_ai" translatable="false">Handles every request that includes a photo. It also handles text-only requests when Use Separate Text Provider is off. When that switch is on, Text AI handles text-only work instead.</string>
-    <string name="settings_info_text_ai" translatable="false">An optional provider for requests without photos, including typed food, Coach chat, voice transcripts, goals, and advice. When Use Separate Text Provider is off, Primary AI handles these requests.</string>
-    <string name="settings_info_text_fallback" translatable="false">Retries a failed text-only request once. It backs up Text AI when the separate provider is enabled; otherwise it backs up Primary AI for text-only work. It never receives photos.</string>
-    <string name="settings_info_image_fallback" translatable="false">Retries a failed request containing one or more photos. The first attempt always uses Primary AI. This fallback is never used for text-only requests. You may use the same provider with a different model.</string>
-    <string name="settings_info_speech_to_text" translatable="false">Converts microphone audio into text only. The transcript then follows the normal text route: Text AI when enabled, otherwise Primary AI. Matching provider API keys are reused unless you save a separate STT key.</string>
+    <string name="settings_info_speech_to_text" translatable="false">Converts microphone audio into text only. Text &amp; Chat handles the transcript. Matching provider API keys are reused unless you save a separate STT key.</string>
     <string name="settings_info_speech_fallback">Retries transcription when the selected recorded-audio STT provider fails. It only produces a transcript; that transcript still follows the normal text AI route. Native Android speech already has its own recognition recovery.</string>
     <string name="settings_use_separate_text_provider">Use Separate Text Provider</string>
     <string name="settings_text_provider_footer">When enabled, requests without images—including typed food, voice transcripts, Coach chat, goals, and advice—use this provider. Photo requests keep using the AI Provider above. API keys are shared per provider.</string>

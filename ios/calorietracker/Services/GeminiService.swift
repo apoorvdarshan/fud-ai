@@ -1300,7 +1300,25 @@ struct GeminiService {
         return data
     }
 
-    private static func dispatch(provider: AIProvider, model: String, baseURL: String, apiKey: String?, prompt: String, imageDataList: [Data], jsonResponse: Bool = true) async throws -> String {
+    /// Exercise only the chosen model, without diary data, instructions, Hosted AI or backups.
+    static func testConnection(_ config: AIProviderSettings.RequestConfig, photo: Bool) async throws {
+        var images: [Data] = []
+        if photo {
+            let sample = UIGraphicsImageRenderer(size: CGSize(width: 128, height: 128)).image { context in
+                UIColor.red.setFill()
+                context.fill(CGRect(x: 0, y: 0, width: 128, height: 128))
+            }
+            images = [try encodedJPEGData(for: sample)]
+        }
+        let result = try await dispatch(
+            provider: config.provider, model: config.model, baseURL: config.baseURL, apiKey: config.apiKey,
+            prompt: "Reply with OK.", imageDataList: images, jsonResponse: false, includeInstructions: false
+        )
+        guard !result.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { throw AnalysisError.invalidResponse }
+    }
+
+    private static func dispatch(provider: AIProvider, model: String, baseURL: String, apiKey: String?, prompt: String, imageDataList: [Data], jsonResponse: Bool = true, includeInstructions: Bool = true) async throws -> String {
+        let instructions = includeInstructions ? AIProviderSettings.currentUserContext : nil
         switch provider.apiFormat {
         case .onDevice:
             if !imageDataList.isEmpty {
@@ -1309,7 +1327,7 @@ struct GeminiService {
                     return try await OnDeviceAIService.respond(
                         to: prompt,
                         imageDataList: imageDataList,
-                        instructions: AIProviderSettings.currentUserContext
+                        instructions: instructions
                     )
                 }
                 #endif
@@ -1319,7 +1337,7 @@ struct GeminiService {
             if #available(iOS 26.0, *) {
                 return try await OnDeviceAIService.respond(
                     to: prompt,
-                    instructions: AIProviderSettings.currentUserContext
+                    instructions: instructions
                 )
             }
             #endif
@@ -1330,18 +1348,18 @@ struct GeminiService {
                 try await manager.generate(
                     prompt: attemptPrompt,
                     images: imageDataList,
-                    systemPrompt: AIProviderSettings.currentUserContext,
+                    systemPrompt: instructions,
                     maxOutputTokens: AIProviderSettings.maxResponseTokens
                 )
             }
         case .gemini:
             guard let key = apiKey else { throw AnalysisError.noAPIKey }
-            return try await callGemini(baseURL: baseURL, model: model, apiKey: key, prompt: prompt, imageDataList: imageDataList, jsonResponse: jsonResponse)
+            return try await callGemini(baseURL: baseURL, model: model, apiKey: key, prompt: prompt, imageDataList: imageDataList, jsonResponse: jsonResponse, userContext: instructions)
         case .openaiCompatible:
-            return try await callOpenAICompatible(baseURL: baseURL, model: model, apiKey: apiKey, provider: provider, prompt: prompt, imageDataList: imageDataList, structuredOutput: jsonResponse)
+            return try await callOpenAICompatible(baseURL: baseURL, model: model, apiKey: apiKey, provider: provider, prompt: prompt, imageDataList: imageDataList, structuredOutput: jsonResponse, userContext: instructions)
         case .anthropic:
             guard let key = apiKey else { throw AnalysisError.noAPIKey }
-            return try await callAnthropic(baseURL: baseURL, model: model, apiKey: key, prompt: prompt, imageDataList: imageDataList)
+            return try await callAnthropic(baseURL: baseURL, model: model, apiKey: key, prompt: prompt, imageDataList: imageDataList, userContext: instructions)
         }
     }
 
@@ -1386,7 +1404,7 @@ struct GeminiService {
 
     // MARK: - Gemini Format
 
-    private static func callGemini(baseURL: String, model: String, apiKey: String?, prompt: String, imageDataList: [Data], jsonResponse: Bool) async throws -> String {
+    private static func callGemini(baseURL: String, model: String, apiKey: String?, prompt: String, imageDataList: [Data], jsonResponse: Bool, userContext: String?) async throws -> String {
         // Send the API key in the X-goog-api-key header, not the URL query string,
         // so it doesn't end up in server logs / proxies.
         guard let apiKey else { throw AnalysisError.noAPIKey }
@@ -1415,7 +1433,7 @@ struct GeminiService {
             var body: [String: Any] = [
                 "contents": [["parts": parts]]
             ]
-            if let userContext = AIProviderSettings.currentUserContext {
+            if let userContext {
                 body["systemInstruction"] = ["parts": [["text": userContext]]]
             }
             if let generationConfig {
@@ -1507,7 +1525,7 @@ struct GeminiService {
         """
     }
 
-    private static func callOpenAICompatible(baseURL: String, model: String, apiKey: String?, provider: AIProvider, prompt: String, imageDataList: [Data], structuredOutput: Bool) async throws -> String {
+    private static func callOpenAICompatible(baseURL: String, model: String, apiKey: String?, provider: AIProvider, prompt: String, imageDataList: [Data], structuredOutput: Bool, userContext: String?) async throws -> String {
         if !imageDataList.isEmpty, AIProvider.isKnownTextOnlyModel(provider: provider, model: model) {
             throw AnalysisError.requestFailed(.modelTextOnly)
         }
@@ -1534,7 +1552,7 @@ struct GeminiService {
             content.append(["type": "text", "text": requestPrompt])
 
             var messages: [[String: Any]] = []
-            if let userContext = AIProviderSettings.currentUserContext {
+            if let userContext {
                 messages.append(["role": "system", "content": userContext])
             }
             messages.append(["role": "user", "content": content])
@@ -1601,7 +1619,7 @@ struct GeminiService {
         """
     }
 
-    private static func callAnthropic(baseURL: String, model: String, apiKey: String, prompt: String, imageDataList: [Data]) async throws -> String {
+    private static func callAnthropic(baseURL: String, model: String, apiKey: String, prompt: String, imageDataList: [Data], userContext: String?) async throws -> String {
         guard let url = URL(string: "\(baseURL)/messages") else {
             throw AnalysisError.requestFailed(.invalidURL)
         }
@@ -1630,7 +1648,7 @@ struct GeminiService {
                 "max_tokens": AIProviderSettings.maxResponseTokens,
                 "messages": [["role": "user", "content": content]],
             ]
-            if let userContext = AIProviderSettings.currentUserContext {
+            if let userContext {
                 body["system"] = userContext
             }
             let data = try await makeRequest(url: url, headers: headers, body: body, provider: .anthropic)

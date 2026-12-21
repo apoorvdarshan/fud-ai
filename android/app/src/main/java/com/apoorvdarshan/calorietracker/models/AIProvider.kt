@@ -7,6 +7,21 @@ import com.apoorvdarshan.calorietracker.R
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
+enum class ModelSlot(val photo: Boolean, val backup: Boolean) {
+    PHOTO(true, false), PHOTO_BACKUP(true, true), TEXT(false, false), TEXT_BACKUP(false, true)
+}
+
+data class ModelChoice(val provider: AIProvider, val model: String) {
+    val retiring get() = provider == AIProvider.OPENROUTER && model == "google/gemini-3.7-flash"
+}
+
+data class ModelServers(
+    val urls: Map<Pair<AIProvider, Boolean>, String> = emptyMap(),
+    val lastCustomModel: String = ""
+) {
+    fun endpoint(provider: AIProvider, backup: Boolean) = urls[provider to backup] ?: provider.baseUrl
+}
+
 @Serializable
 enum class AIProvider {
     @SerialName("Google Gemini") GEMINI,
@@ -84,6 +99,7 @@ enum class AIProvider {
             "gemini-4-neon",
             "gemini-4-argon",
             "gemini-4-carbon",
+            "gemini-helium",
             "gemini-flash-latest",
             "gemini-flash-lite-latest",
             "gemini-3.1-pro-preview"
@@ -96,6 +112,7 @@ enum class AIProvider {
             "gpt-6.1-terra",
             "gpt-6.2-sol",
             "gpt-6.2-astra",
+            "gpt-6.3-astra",
             "gpt-5.6-sol",
             "gpt-5.6-terra",
             "gpt-5.6-luna",
@@ -108,6 +125,8 @@ enum class AIProvider {
             "claude-opus-5-5",
             "claude-opus-5",
             "claude-fable-5",
+            "claude-fable-5-2",
+            "claude-fable-5-1",
             "claude-opus-4-8",
             "claude-haiku-4-5"
         )
@@ -118,6 +137,10 @@ enum class AIProvider {
         )
         OPENROUTER -> listOf(
             "openrouter/free",
+            "openai/gpt-6.3-astra",
+            "google/gemini-4-neon",
+            "qwen/qwen4-35b-a3b",
+            "deepseek/deepseek-v4.1-flash-1214",
             "google/gemini-3.5-flash-lite",
             "google/gemini-3.8-flash",
             "google/gemini-3.7-flash",
@@ -138,6 +161,9 @@ enum class AIProvider {
         )
         HUGGING_FACE -> listOf(
             "google/gemma-4-31B-it",
+            "Qwen/Qwen4-35B-A3B",
+            "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+            "moonshotai/Kimi-K3.1-Pro",
             "Qwen/Qwen3.8-27B",
             "moonshotai/Kimi-K3",
             "google/gemma-3-27b-it",
@@ -146,12 +172,15 @@ enum class AIProvider {
         FIREWORKS -> listOf(
             "accounts/fireworks/models/kimi-k3",
             "accounts/fireworks/models/minimax-m3p1-flash",
+            "accounts/fireworks/models/deepseek-v4p1-flash-1214",
             "accounts/fireworks/models/kimi-k3p1-pro"
         )
         DEEP_INFRA -> listOf(
             "google/gemma-3-27b-it",
             "Qwen/Qwen3.8-27B",
             "MiniMaxAI/MiniMax-M3",
+            "Qwen/Qwen4-35B-A3B",
+            "deepseek-ai/DeepSeek-V4.1-Flash-1214",
             "google/gemma-4-31B-it",
             "google/gemma-4-26B-A4B-it"
         )
@@ -159,7 +188,9 @@ enum class AIProvider {
             "mistral-small-2603",
             "mistral-large-4-0",
             "ministral-14b-2512",
-            "ministral-8b-2512"
+            "ministral-8b-2512",
+            "ministral-3b-2512",
+            "deepseek-v4-1-flash-1017"
         )
         QWEN -> listOf(
             "qwen3.7-plus",
@@ -172,6 +203,7 @@ enum class AIProvider {
         LOCAL_GEMMA_E4B -> listOf("gemma-4-E4B-it")
         OLLAMA -> listOf(
             "qwen3-vl",
+            "qwen4",
             "qwen3.8",
             "gemma4",
             "gemma4:e2b",
@@ -195,16 +227,17 @@ enum class AIProvider {
         )
         TOGETHER_AI -> listOf(
             "Qwen/Qwen3.5-9B",
-            "Qwen/Qwen3.7-Max",
-            "Qwen/Qwen3.6-Plus",
-            "openai/gpt-oss-120b",
+            "moonshotai/Kimi-K3",
+            "moonshotai/Kimi-K3.1-Pro",
             "MiniMaxAI/MiniMax-M3.1-Flash",
-            "deepseek-ai/DeepSeek-V4-Pro-0813"
+            "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+            "zai-org/GLM-5.3",
+            "zai-org/GLM-5.3-Flash"
         )
-        FIREWORKS -> models + "accounts/fireworks/models/minimax-m3"
+        FIREWORKS -> models + listOf("accounts/fireworks/models/minimax-m3", "accounts/fireworks/models/glm-5p3")
         DEEPSEEK -> listOf("deepseek-flash", "deepseek-v4-pro")
         QWEN -> listOf("qwen3.8-flash", "qwen3.7-plus", "qwen3.8-max", "qwen4-max")
-        OPENAI -> models // Coach routes 6.1/6.2 through the Responses API.
+        OPENAI -> models // Coach routes 6.1–6.3 through the Responses API.
         CEREBRAS -> listOf("gpt-oss-120b", "qwen-3.8-27b")
         OLLAMA -> (listOf("qwen3.8", "gemma4", "llama3.2", "qwen3", "mistral-small3.2") + models).distinct()
         CUSTOM_OPENAI -> emptyList()
@@ -213,7 +246,7 @@ enum class AIProvider {
 
     val defaultTextModel: String get() = textModels.firstOrNull() ?: defaultModel
     fun needsResponsesForTools(model: String): Boolean =
-        this == OPENAI && (model.startsWith("gpt-6.1-") || model.startsWith("gpt-6.2-"))
+        this == OPENAI && (model.startsWith("gpt-6.1-") || model.startsWith("gpt-6.2-") || model.startsWith("gpt-6.3-"))
     val supportsVision: Boolean get() = models.isNotEmpty() || requiresCustomModelName
 
     fun supportedModelOrDefault(model: String?): String {
@@ -410,9 +443,10 @@ enum class AIProvider {
                 }
                 TOGETHER_AI -> when (normalized) {
                     "MiniMaxAI/MiniMax-M2.7", "Qwen/Qwen3.5-397B-A17B", "zai-org/GLM-5", "zai-org/GLM-5.1" -> "Qwen/Qwen3.5-9B"
-                    "moonshotai/Kimi-K2.6" -> if (text) "Qwen/Qwen3.7-Max" else "moonshotai/Kimi-K3"
-                    "openai/gpt-oss-20b" -> if (text) "openai/gpt-oss-120b" else null
-                    "deepseek-ai/DeepSeek-V4-Pro" -> if (text) "deepseek-ai/DeepSeek-V4-Pro-0813" else null
+                    "moonshotai/Kimi-K2.6" -> "moonshotai/Kimi-K3"
+                    "Qwen/Qwen3.7-Max", "Qwen/Qwen3.6-Plus", "openai/gpt-oss-20b", "openai/gpt-oss-120b" -> "Qwen/Qwen3.5-9B"
+                    "deepseek-ai/DeepSeek-V4-Pro", "deepseek-ai/DeepSeek-V4-Pro-0813" ->
+                        if (text) "deepseek-ai/DeepSeek-V4.1-Flash-1214" else "Qwen/Qwen3.5-9B"
                     "Qwen/Qwen3.8-2.4T-A95B", "google/gemma-4-31B-it", "MiniMaxAI/MiniMax-M3" -> "Qwen/Qwen3.5-9B"
                     else -> null
                 }

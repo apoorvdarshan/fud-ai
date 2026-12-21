@@ -569,7 +569,7 @@ fun SettingsScreen(
             }
 
             if (selectedCategory == SettingsCategory.AI_PROVIDERS) {
-                AiProviderSettings(ui, vm, geminiTimeout) { sheet = it }
+                AiProviderSettings(ui, vm, geminiTimeout, { selectedCategory = SettingsCategory.AI_ACCESS }) { sheet = it }
             }
 
             if (selectedCategory == SettingsCategory.SPEECH_TO_TEXT) {

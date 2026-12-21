@@ -48,7 +48,7 @@ enum ProfileSettingsCategory: String, CaseIterable, Identifiable, Hashable {
         case .goalsNutrition: "Goals & Nutrition"
         case .trackingNotifications: "Tracking & Notifications"
         case .aiAccess: "AI Access"
-        case .aiProviders: "AI Providers & Fallbacks"
+        case .aiProviders: "AI Models"
         case .speechToText: "Speech-to-Text"
         case .voiceAssistant: "Voice Assistant"
         case .appPreferences: "App Settings"

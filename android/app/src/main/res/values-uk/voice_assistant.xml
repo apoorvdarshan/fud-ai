@@ -85,7 +85,7 @@
     <string name="voice_notice_setup_title">Голосовий асистент</string>
     <string name="voice_notice_setup_body">Говоріть, щоб записувати прийоми їжі, сканувати їжу й штрихкоди та питати про прогрес. Голосовий асистент працює з планом Fud AI Plus або Pro чи з вашим власним API-ключем Gemini, OpenAI, xAI або Qwen.</string>
     <string name="voice_notice_missing_key_title">Додайте ключ %1$s</string>
-    <string name="voice_notice_missing_key_body">Голосовий помічник налаштований на %1$s, для якого потрібен ваш ключ API. Додайте його в розділі «Провайдери ШІ» або виберіть іншого постачальника в налаштуваннях голосового помічника.</string>
+    <string name="voice_notice_missing_key_body">Голосовий помічник налаштований на %1$s, для якого потрібен ваш ключ API. Додайте його в розділі «Моделі ШІ» або виберіть іншого постачальника в налаштуваннях голосового помічника.</string>
     <string name="voice_notice_subscription_title">Для голосового режиму Fud AI потрібен план Plus або Pro</string>
     <string name="voice_notice_subscription_body">Голосові розмови через сервер Fud AI входять до планів Plus (20 хвилин на місяць) і Pro (100 хвилин на місяць). Також можна використовувати власний ключ Gemini, OpenAI, xAI або Qwen.</string>
     <string name="voice_notice_minutes_title">Голосові хвилини закінчилися</string>
@@ -97,7 +97,7 @@
     <string name="voice_notice_mic_busy_title">Мікрофон недоступний.</string>
     <string name="voice_notice_mic_busy_body">Можливо, мікрофон використовує інший застосунок. Закрийте його та спробуйте ще раз.</string>
     <string name="voice_notice_key_rejected_title">%1$s відхилив ключ</string>
-    <string name="voice_notice_key_rejected_body">У розділі «Провайдери ШІ» перевірте ключ API %1$s, його платіжні налаштування та доступ до моделей для голосового спілкування в реальному часі.</string>
+    <string name="voice_notice_key_rejected_body">У розділі «Моделі ШІ» перевірте ключ API %1$s, його платіжні налаштування та доступ до моделей для голосового спілкування в реальному часі.</string>
     <string name="voice_notice_unauthorized_title">Не вдалося перевірити ваш план</string>
     <string name="voice_notice_unauthorized_body">Fud AI не вдалося підтвердити вашу підписку. Спробуйте «Відновити покупки» в розділі «Налаштування» → «Доступ до ШІ».</string>
     <string name="voice_notice_busy_title">Забагато запитів</string>
@@ -118,11 +118,11 @@
     <string name="voice_settings_language_auto">Автоматично</string>
     <string name="voice_settings_language_app">Мова програми</string>
     <string name="voice_settings_using">Використовується %1$s</string>
-    <string name="voice_settings_add_key">Додайте ключ %1$s у розділі «Провайдери ШІ»</string>
+    <string name="voice_settings_add_key">Додайте ключ %1$s у розділі «Моделі ШІ»</string>
     <string name="voice_settings_key_missing">API-ключ %1$s не збережено</string>
     <string name="voice_settings_needs_plan">Для голосового режиму Fud AI потрібен план Plus або Pro</string>
     <string name="voice_settings_needs_setup">Оформіть Plus або Pro чи додайте API-ключ Gemini, OpenAI, xAI або Qwen</string>
-    <string name="voice_settings_automatic_footer">В автоматичному режимі використовується провайдер, вибраний у розділі «Провайдери ШІ», якщо це Gemini, OpenAI, xAI або Qwen і його ключ збережено; інакше — Fud AI з планом Plus або Pro. Власні ключі — це ключі, збережені в розділі «Провайдери ШІ».</string>
+    <string name="voice_settings_automatic_footer">В автоматичному режимі використовується провайдер, вибраний у розділі «Моделі ШІ», якщо це Gemini, OpenAI, xAI або Qwen і його ключ збережено; інакше — Fud AI з планом Plus або Pro. Власні ключі — це ключі, збережені в розділі «Моделі ШІ».</string>
     <string name="voice_settings_auto_capture">Автоматична зйомка</string>
     <string name="voice_settings_auto_capture_footer">Коли камеру відкрито, асистент робить знімок, щойно бачить їжу. Gemini, Qwen і Fud AI бачать камеру постійно, OpenAI — щоразу, коли ви говорите, а xAI і GPT-Live її не бачать.</string>
     <string name="voice_settings_confirm_saves">Підтвердження перед збереженням</string>

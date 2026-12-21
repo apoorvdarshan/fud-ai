@@ -26,6 +26,9 @@ import com.apoorvdarshan.calorietracker.services.voice.VoiceMascotPreferences
 import com.apoorvdarshan.calorietracker.models.ImportedHealthWorkout
 import com.apoorvdarshan.calorietracker.models.TabBarSettings
 import com.apoorvdarshan.calorietracker.models.AIProvider
+import com.apoorvdarshan.calorietracker.models.ModelChoice
+import com.apoorvdarshan.calorietracker.models.ModelServers
+import com.apoorvdarshan.calorietracker.models.ModelSlot
 import com.apoorvdarshan.calorietracker.models.AutoBalanceMacro
 import com.apoorvdarshan.calorietracker.models.BodyFatEntry
 import com.apoorvdarshan.calorietracker.models.DeletedScaleWeighIn
@@ -1265,6 +1268,42 @@ class PreferencesStore(
         ds.edit { it[Keys.SELECTED_TEXT_AI_MODEL] = model }
     }
 
+    val modelServers = ds.data.map { prefs ->
+        val urls = buildMap {
+            for (provider in AIProvider.entries) {
+                prefs[stringPreferencesKey(CUSTOM_BASE_URL_PREFIX + provider.name)]?.let { put(provider to false, it) }
+                prefs[stringPreferencesKey(FALLBACK_BASE_URL_PREFIX + provider.name)]?.let { put(provider to true, it) }
+            }
+        }
+        ModelServers(urls, prefs[Keys.LAST_PRIMARY_CUSTOM_MODEL].orEmpty())
+    }.distinctUntilChanged()
+
+    /** Commit the route together. None and inheritance keep the old selection for later. */
+    suspend fun saveModelChoice(slot: ModelSlot, choice: ModelChoice?, endpoint: String) {
+        val (providerKey, modelKey, enabledKey) = when (slot) {
+            ModelSlot.PHOTO -> Triple(Keys.SELECTED_AI_PROVIDER, Keys.SELECTED_AI_MODEL, null)
+            ModelSlot.PHOTO_BACKUP -> Triple(Keys.FALLBACK_PROVIDER, Keys.FALLBACK_MODEL, Keys.FALLBACK_ENABLED)
+            ModelSlot.TEXT -> Triple(Keys.SELECTED_TEXT_AI_PROVIDER, Keys.SELECTED_TEXT_AI_MODEL, Keys.SEPARATE_TEXT_PROVIDER_ENABLED)
+            ModelSlot.TEXT_BACKUP -> Triple(Keys.TEXT_FALLBACK_PROVIDER, Keys.TEXT_FALLBACK_MODEL, Keys.TEXT_FALLBACK_ENABLED)
+        }
+        require(choice != null || enabledKey != null)
+        ds.edit { prefs ->
+            if (enabledKey != null) prefs[enabledKey] = choice != null
+            if (choice == null) return@edit
+            val provider = choice.provider
+            require(provider.localModelId?.let(isLocalModelExecutable) != false)
+            if (slot == ModelSlot.PHOTO && prefs[providerKey] == AIProvider.CUSTOM_OPENAI.name) {
+                prefs[modelKey]?.let { prefs[Keys.LAST_PRIMARY_CUSTOM_MODEL] = it }
+            }
+            if (provider.usesConfigurableRequestTimeout) {
+                val prefix = if (slot.backup) FALLBACK_BASE_URL_PREFIX else CUSTOM_BASE_URL_PREFIX
+                prefs[stringPreferencesKey(prefix + provider.name)] = endpoint
+            }
+            prefs[providerKey] = provider.name
+            prefs[modelKey] = choice.model
+        }
+    }
+
     /** Upgrade removed AI model presets exactly once, including the fallback model. */
     suspend fun migrateAIModelSelections() {
         ds.edit { prefs ->
@@ -1290,7 +1329,7 @@ class PreferencesStore(
                 prefs[Keys.GEMINI_MODEL_MIGRATION_VERSION] = 1
             }
 
-            if ((prefs[Keys.AI_MODEL_REGISTRY_MIGRATION_VERSION] ?: 0) < 3) {
+            if ((prefs[Keys.AI_MODEL_REGISTRY_MIGRATION_VERSION] ?: 0) < 4) {
                 for ((providerKey, modelKey, text) in listOf(
                     Triple(Keys.SELECTED_AI_PROVIDER, Keys.SELECTED_AI_MODEL, false),
                     Triple(Keys.FALLBACK_PROVIDER, Keys.FALLBACK_MODEL, false),
@@ -1305,7 +1344,7 @@ class PreferencesStore(
                     }
                 }
 
-                prefs[Keys.AI_MODEL_REGISTRY_MIGRATION_VERSION] = 3
+                prefs[Keys.AI_MODEL_REGISTRY_MIGRATION_VERSION] = 4
             }
         }
     }

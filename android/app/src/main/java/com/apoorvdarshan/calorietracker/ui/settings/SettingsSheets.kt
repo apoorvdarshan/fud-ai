@@ -61,15 +61,10 @@ import com.apoorvdarshan.calorietracker.models.WorkoutSplit
 import com.apoorvdarshan.calorietracker.ui.components.LocalEnergyUnit
 import com.apoorvdarshan.calorietracker.ui.components.energyUnitLabel
 import java.time.Instant
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.runBlocking
 
 internal enum class SettingsSheet {
     SPEECH_MODEL, SPEECH_FALLBACK_MODEL,
-    AI_PROVIDER, AI_MODEL, REASONING_EFFORT, MAX_TOKENS, REQUEST_TIMEOUT, GEMINI_TIMEOUT, API_KEY, CUSTOM_BASE_URL, SPEECH_PROVIDER, SPEECH_LANGUAGE, SPEECH_KEY,
-    TEXT_PROVIDER, TEXT_MODEL, TEXT_KEY, TEXT_BASE_URL,
-    TEXT_FALLBACK_PROVIDER, TEXT_FALLBACK_MODEL, TEXT_FALLBACK_KEY, TEXT_FALLBACK_BASE_URL,
-    FALLBACK_PROVIDER, FALLBACK_MODEL, FALLBACK_KEY, FALLBACK_BASE_URL,
+    REASONING_EFFORT, MAX_TOKENS, REQUEST_TIMEOUT, GEMINI_TIMEOUT, SPEECH_PROVIDER, SPEECH_LANGUAGE, SPEECH_KEY,
     SPEECH_FALLBACK_PROVIDER, SPEECH_FALLBACK_LANGUAGE, SPEECH_FALLBACK_KEY,
     GENDER, BIRTHDAY, HEIGHT, WEIGHT, BODY_FAT, GOAL_BODY_FAT, ACTIVITY, GOAL, GOAL_WEIGHT, GOAL_SPEED,
     CALORIES, PROTEIN, CARBS, FAT, OPTIONAL_NUTRIENTS,
@@ -121,134 +116,6 @@ internal fun SettingsSheets(
     ) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp)) {
             when (sheet) {
-                SettingsSheet.AI_PROVIDER -> ListSheet(
-                    title = stringResource(R.string.sheet_ai_provider),
-                    items = ui.availableVisionProviders,
-                    label = { stringResource(it.displayNameRes) },
-                    selected = { it == ui.selectedAI },
-                    onSelect = { vm.selectProvider(it); onDismiss() },
-                    leadingContent = { AIProviderBrandIcon(it, Modifier.size(20.dp)) }
-                )
-                SettingsSheet.AI_MODEL -> ListSheet(
-                    title = stringResource(R.string.sheet_model),
-                    items = ui.selectedAI.models,
-                    label = { it },
-                    selected = { it == ui.selectedModel },
-                    onSelect = { vm.selectModel(it); onDismiss() },
-                    footer = if (ui.selectedAI.supportsCustomModelName) stringResource(R.string.sheet_model_footer) else null,
-                    customField = if (ui.selectedAI.supportsCustomModelName) {
-                        { m -> vm.selectModel(m); onDismiss() }
-                    } else null
-                )
-                SettingsSheet.API_KEY -> ApiKeySheet(
-                    title = stringResource(R.string.sheet_api_key_format, stringResource(ui.selectedAI.displayNameRes)),
-                    placeholder = stringResource(ui.selectedAI.apiKeyPlaceholderRes),
-                    onSave = { vm.setApiKey(it); onDismiss() }
-                )
-                SettingsSheet.CUSTOM_BASE_URL -> {
-                    val existing = remember { runBlocking { vm.container.prefs.customBaseUrl(ui.selectedAI).first().orEmpty() } }
-                    TextFieldSheet(
-                        title = stringResource(R.string.settings_custom_url_title),
-                        initial = existing,
-                        placeholder = stringResource(R.string.settings_custom_url_placeholder),
-                        onSave = { vm.setCustomBaseUrl(ui.selectedAI, it); onDismiss() }
-                    )
-                }
-                SettingsSheet.TEXT_PROVIDER -> ListSheet(
-                    title = stringResource(R.string.settings_section_text_ai),
-                    items = ui.availableTextProviders,
-                    label = { stringResource(it.displayNameRes) },
-                    selected = { it == ui.selectedTextAI },
-                    onSelect = { vm.selectTextProvider(it); onDismiss() },
-                    leadingContent = { AIProviderBrandIcon(it, Modifier.size(20.dp)) }
-                )
-                SettingsSheet.TEXT_MODEL -> ListSheet(
-                    title = stringResource(R.string.sheet_model),
-                    items = ui.selectedTextAI.textModels,
-                    label = { it },
-                    selected = { it == ui.selectedTextModel },
-                    onSelect = { vm.selectTextModel(it); onDismiss() },
-                    footer = if (ui.selectedTextAI.supportsCustomModelName) stringResource(R.string.sheet_model_footer) else null,
-                    customField = if (ui.selectedTextAI.supportsCustomModelName) {
-                        { model -> vm.selectTextModel(model); onDismiss() }
-                    } else null
-                )
-                SettingsSheet.TEXT_KEY -> ApiKeySheet(
-                    title = stringResource(R.string.sheet_api_key_format, stringResource(ui.selectedTextAI.displayNameRes)),
-                    placeholder = stringResource(ui.selectedTextAI.apiKeyPlaceholderRes),
-                    onSave = { vm.setTextApiKey(it); onDismiss() }
-                )
-                SettingsSheet.TEXT_BASE_URL -> {
-                    val existing = remember { runBlocking { vm.container.prefs.customBaseUrl(ui.selectedTextAI).first().orEmpty() } }
-                    TextFieldSheet(
-                        title = stringResource(R.string.settings_custom_url_title),
-                        initial = existing,
-                        placeholder = stringResource(R.string.settings_custom_url_placeholder),
-                        onSave = { vm.setCustomBaseUrl(ui.selectedTextAI, it); onDismiss() }
-                    )
-                }
-                SettingsSheet.TEXT_FALLBACK_PROVIDER -> ListSheet(
-                    title = stringResource(R.string.settings_section_text_fallback),
-                    items = ui.availableTextProviders,
-                    label = { stringResource(it.displayNameRes) },
-                    selected = { it == ui.textFallbackProvider },
-                    onSelect = { vm.selectTextFallbackProvider(it); onDismiss() },
-                    leadingContent = { AIProviderBrandIcon(it, Modifier.size(20.dp)) }
-                )
-                SettingsSheet.TEXT_FALLBACK_MODEL -> {
-                    val primaryTextProvider = if (ui.separateTextProviderEnabled) ui.selectedTextAI else ui.selectedAI
-                    val primaryTextModel = if (ui.separateTextProviderEnabled) ui.selectedTextModel else ui.selectedModel
-                    val primaryBaseUrl = remember(primaryTextProvider) {
-                        runBlocking {
-                            vm.container.prefs.migrateFallbackBaseUrls()
-                            vm.container.prefs.customBaseUrl(primaryTextProvider).first()
-                                ?.takeIf { it.isNotEmpty() } ?: primaryTextProvider.baseUrl
-                        }
-                    }
-                    val fallbackBaseUrl = remember(ui.textFallbackProvider) {
-                        runBlocking {
-                            vm.container.prefs.migrateFallbackBaseUrls()
-                            vm.container.prefs.fallbackCustomBaseUrl(ui.textFallbackProvider).first()
-                                ?.takeIf { it.isNotEmpty() } ?: ui.textFallbackProvider.baseUrl
-                        }
-                    }
-                    val sameServer = ui.textFallbackProvider == primaryTextProvider && primaryBaseUrl == fallbackBaseUrl
-                    val options = if (sameServer) {
-                        ui.textFallbackProvider.textModels.filter { it != primaryTextModel }
-                    } else {
-                        ui.textFallbackProvider.textModels
-                    }
-                    ListSheet(
-                        title = stringResource(R.string.sheet_model),
-                        items = options,
-                        label = { it },
-                        selected = { it == ui.textFallbackModel },
-                        onSelect = { vm.selectTextFallbackModel(it); onDismiss() },
-                        footer = if (ui.textFallbackProvider.supportsCustomModelName) stringResource(R.string.sheet_model_footer) else null,
-                        customField = if (ui.textFallbackProvider.supportsCustomModelName) {
-                            { model -> vm.selectTextFallbackModel(model); onDismiss() }
-                        } else null
-                    )
-                }
-                SettingsSheet.TEXT_FALLBACK_KEY -> ApiKeySheet(
-                    title = stringResource(R.string.sheet_api_key_format, stringResource(ui.textFallbackProvider.displayNameRes)),
-                    placeholder = stringResource(ui.textFallbackProvider.apiKeyPlaceholderRes),
-                    onSave = { vm.setTextFallbackApiKey(it); onDismiss() }
-                )
-                SettingsSheet.TEXT_FALLBACK_BASE_URL -> {
-                    val existing = remember(ui.textFallbackProvider) {
-                        runBlocking {
-                            vm.container.prefs.migrateFallbackBaseUrls()
-                            vm.container.prefs.fallbackCustomBaseUrl(ui.textFallbackProvider).first().orEmpty()
-                        }
-                    }
-                    TextFieldSheet(
-                        title = stringResource(R.string.settings_custom_url_title),
-                        initial = existing,
-                        placeholder = stringResource(R.string.settings_custom_url_placeholder),
-                        onSave = { vm.setFallbackCustomBaseUrl(ui.textFallbackProvider, it); onDismiss() }
-                    )
-                }
                 SettingsSheet.REASONING_EFFORT -> ListSheet(
                     title = stringResource(R.string.settings_reasoning_effort),
                     items = OpenRouterReasoningEffort.entries,
@@ -386,66 +253,6 @@ internal fun SettingsSheets(
                     onSelect = { vm.selectWorkoutRpeScale(it); onDismiss() },
                     subtitle = { it.inputPlaceholder }
                 )
-                SettingsSheet.FALLBACK_PROVIDER -> ListSheet(
-                    title = stringResource(R.string.sheet_ai_provider),
-                    items = ui.availableVisionProviders,
-                    label = { stringResource(it.displayNameRes) },
-                    selected = { it == ui.fallbackProvider },
-                    onSelect = { vm.selectFallbackProvider(it); onDismiss() },
-                    leadingContent = { AIProviderBrandIcon(it, Modifier.size(20.dp)) }
-                )
-                SettingsSheet.FALLBACK_MODEL -> {
-                    // Same provider + same server → exclude primary's model so fallback
-                    // can't be a literal duplicate config. Different servers may share a model.
-                    val primaryBaseUrl = remember(ui.selectedAI) {
-                        runBlocking {
-                            vm.container.prefs.migrateFallbackBaseUrls()
-                            vm.container.prefs.customBaseUrl(ui.selectedAI).first()
-                                ?.takeIf { it.isNotEmpty() } ?: ui.selectedAI.baseUrl
-                        }
-                    }
-                    val fallbackBaseUrl = remember(ui.fallbackProvider) {
-                        runBlocking {
-                            vm.container.prefs.migrateFallbackBaseUrls()
-                            vm.container.prefs.fallbackCustomBaseUrl(ui.fallbackProvider).first()
-                                ?.takeIf { it.isNotEmpty() } ?: ui.fallbackProvider.baseUrl
-                        }
-                    }
-                    val sameServer = ui.fallbackProvider == ui.selectedAI && primaryBaseUrl == fallbackBaseUrl
-                    val opts = if (sameServer)
-                        ui.fallbackProvider.models.filter { it != ui.selectedModel }
-                    else ui.fallbackProvider.models
-                    ListSheet(
-                        title = stringResource(R.string.sheet_model),
-                        items = opts,
-                        label = { it },
-                        selected = { it == ui.fallbackModel },
-                        onSelect = { vm.selectFallbackModel(it); onDismiss() },
-                        footer = if (ui.fallbackProvider.supportsCustomModelName) stringResource(R.string.sheet_model_footer) else null,
-                        customField = if (ui.fallbackProvider.supportsCustomModelName) {
-                            { m -> vm.selectFallbackModel(m); onDismiss() }
-                        } else null
-                    )
-                }
-                SettingsSheet.FALLBACK_KEY -> ApiKeySheet(
-                    title = stringResource(R.string.sheet_api_key_format, stringResource(ui.fallbackProvider.displayNameRes)),
-                    placeholder = stringResource(ui.fallbackProvider.apiKeyPlaceholderRes),
-                    onSave = { vm.setFallbackApiKey(it); onDismiss() }
-                )
-                SettingsSheet.FALLBACK_BASE_URL -> {
-                    val existing = remember(ui.fallbackProvider) {
-                        runBlocking {
-                            vm.container.prefs.migrateFallbackBaseUrls()
-                            vm.container.prefs.fallbackCustomBaseUrl(ui.fallbackProvider).first().orEmpty()
-                        }
-                    }
-                    TextFieldSheet(
-                        title = stringResource(R.string.settings_custom_url_title),
-                        initial = existing,
-                        placeholder = stringResource(R.string.settings_custom_url_placeholder),
-                        onSave = { vm.setFallbackCustomBaseUrl(ui.fallbackProvider, it); onDismiss() }
-                    )
-                }
                 SettingsSheet.GENDER -> ListSheet(
                     title = stringResource(R.string.sheet_gender),
                     items = Gender.values().toList(),

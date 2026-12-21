@@ -84,7 +84,7 @@
     <string name="voice_notice_setup_title">Assistant vocal</string>
     <string name="voice_notice_setup_body">Parlez pour enregistrer vos repas, scanner aliments et codes-barres, et poser des questions sur vos progrès. L’assistant vocal fonctionne avec un forfait Fud AI Plus ou Pro, ou avec votre propre clé API Gemini, OpenAI, xAI ou Qwen.</string>
     <string name="voice_notice_missing_key_title">Ajoutez votre clé %1$s</string>
-    <string name="voice_notice_missing_key_body">L’assistant vocal est réglé sur %1$s, qui nécessite votre clé API. Ajoutez-la dans Fournisseurs d’IA ou choisissez un autre fournisseur dans les réglages de l’assistant vocal.</string>
+    <string name="voice_notice_missing_key_body">L’assistant vocal est réglé sur %1$s, qui nécessite votre clé API. Ajoutez-la dans Modèles d’IA ou choisissez un autre fournisseur dans les réglages de l’assistant vocal.</string>
     <string name="voice_notice_subscription_title">La voix Fud AI nécessite un forfait Plus ou Pro</string>
     <string name="voice_notice_subscription_body">La voix hébergée par Fud AI est incluse dans Plus (20 minutes par mois) et Pro (100 minutes par mois). Vous pouvez aussi utiliser votre propre clé Gemini, OpenAI, xAI ou Qwen.</string>
     <string name="voice_notice_minutes_title">Vous n’avez plus de minutes vocales</string>
@@ -96,7 +96,7 @@
     <string name="voice_notice_mic_busy_title">Le micro n’est pas disponible.</string>
     <string name="voice_notice_mic_busy_body">Une autre application utilise peut-être le microphone. Fermez-la et réessayez.</string>
     <string name="voice_notice_key_rejected_title">%1$s a refusé la clé</string>
-    <string name="voice_notice_key_rejected_body">Vérifiez votre clé API %1$s, sa facturation et son accès aux modèles vocaux en direct dans Fournisseurs d’IA.</string>
+    <string name="voice_notice_key_rejected_body">Vérifiez votre clé API %1$s, sa facturation et son accès aux modèles vocaux en direct dans Modèles d’IA.</string>
     <string name="voice_notice_unauthorized_title">Impossible de vérifier votre forfait</string>
     <string name="voice_notice_unauthorized_body">Fud AI n’a pas pu valider votre abonnement. Essayez Restaurer les achats dans Réglages → Accès à l’IA.</string>
     <string name="voice_notice_busy_title">Trop de demandes</string>
@@ -117,11 +117,11 @@
     <string name="voice_settings_language_auto">Automatique</string>
     <string name="voice_settings_language_app">Langue de l’app</string>
     <string name="voice_settings_using">Utilisation de %1$s</string>
-    <string name="voice_settings_add_key">Ajoutez votre clé %1$s dans Fournisseurs d’IA</string>
+    <string name="voice_settings_add_key">Ajoutez votre clé %1$s dans Modèles d’IA</string>
     <string name="voice_settings_key_missing">Aucune clé API %1$s enregistrée</string>
     <string name="voice_settings_needs_plan">La voix Fud AI nécessite un forfait Plus ou Pro</string>
     <string name="voice_settings_needs_setup">Abonnez-vous à Plus ou Pro, ou ajoutez une clé API Gemini, OpenAI, xAI ou Qwen</string>
-    <string name="voice_settings_automatic_footer">Automatique utilise le fournisseur choisi dans Fournisseurs d’IA s’il s’agit de Gemini, OpenAI, xAI ou Qwen et que sa clé est enregistrée ; sinon Fud AI avec un forfait Plus ou Pro. Vos propres clés sont celles enregistrées dans Fournisseurs d’IA.</string>
+    <string name="voice_settings_automatic_footer">Automatique utilise le fournisseur choisi dans Modèles d’IA s’il s’agit de Gemini, OpenAI, xAI ou Qwen et que sa clé est enregistrée ; sinon Fud AI avec un forfait Plus ou Pro. Vos propres clés sont celles enregistrées dans Modèles d’IA.</string>
     <string name="voice_settings_auto_capture">Capture automatique des photos</string>
     <string name="voice_settings_auto_capture_footer">Quand l’appareil photo est ouvert, l’assistant prend la photo dès qu’il voit le plat. Gemini, Qwen et Fud AI voient la caméra en continu, OpenAI à chaque fois que vous parlez, et xAI et GPT-Live ne la voient pas.</string>
     <string name="voice_settings_confirm_saves">Confirmation avant enregistrement</string>

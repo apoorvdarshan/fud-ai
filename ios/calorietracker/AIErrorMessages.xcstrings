@@ -31,115 +31,115 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No API key configured. Add your key in Settings → AI Provider."
+            "value": "No API key configured. Add your key in Settings → AI Models."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No hay ninguna clave API configurada. Añade tu clave en Ajustes → Proveedor de IA."
+            "value": "No hay ninguna clave API configurada. Añade tu clave en Ajustes → Modelos de IA."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ключ API не налаштовано. Додайте ключ у Налаштування → Провайдер ШІ."
+            "value": "Ключ API не налаштовано. Додайте ключ у Налаштування → Моделі ШІ."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "API anahtarı yapılandırılmadı. Anahtarınızı Ayarlar → Yapay Zeka Sağlayıcısı'ndan ekleyin."
+            "value": "API anahtarı yapılandırılmadı. Anahtarınızı Ayarlar → Yapay zekâ modelleri bölümünden ekleyin."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "لم يتم إعداد مفتاح API. أضف مفتاحك في الإعدادات ← مزود الذكاء الاصطناعي."
+            "value": "لم يتم إعداد مفتاح API. أضف مفتاحك في الإعدادات ← نماذج الذكاء الاصطناعي."
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "API açarı təyin edilməyib. Açarınızı Ayarlar → AI Təminatçısı bölməsində əlavə edin."
+            "value": "API açarı təyin edilməyib. Açarınızı Ayarlar → Süni intellekt modelləri bölməsində əlavə edin."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Není nastavený žádný API klíč. Přidej svůj API klíč v Nastavení → Poskytovatel AI."
+            "value": "Není nastavený žádný API klíč. Přidej svůj API klíč v Nastavení → Modely AI."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kein API-Schlüssel eingerichtet. Füge deinen Schlüssel unter Einstellungen → KI-Anbieter hinzu."
+            "value": "Kein API-Schlüssel eingerichtet. Füge deinen Schlüssel unter Einstellungen → KI-Modelle hinzu."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aucune clé API configurée. Ajoute ta clé dans Réglages → Fournisseur d’IA."
+            "value": "Aucune clé API configurée. Ajoute ta clé dans Réglages → Modèles d’IA."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "कोई API कुंजी सेट नहीं है। सेटिंग्स → AI प्रदाता में अपनी कुंजी जोड़ें।"
+            "value": "कोई API कुंजी सेट नहीं है। सेटिंग्स → AI मॉडल में अपनी कुंजी जोड़ें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nessuna chiave API configurata. Aggiungi la tua chiave in Impostazioni → Fornitore IA."
+            "value": "Nessuna chiave API configurata. Aggiungi la tua chiave in Impostazioni → Modelli IA."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "APIキーが設定されていません。設定 → AIプロバイダ でキーを追加してください。"
+            "value": "APIキーが設定されていません。設定 → AIモデル でキーを追加してください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "API 키가 설정되지 않았습니다. 설정 → AI 제공자에서 키를 추가하세요."
+            "value": "API 키가 설정되지 않았습니다. 설정 → AI 모델에서 키를 추가하세요."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Geen API-sleutel ingesteld. Voeg je sleutel toe via Instellingen → AI-provider."
+            "value": "Geen API-sleutel ingesteld. Voeg je sleutel toe via Instellingen → AI-modellen."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nie skonfigurowano klucza API. Dodaj klucz w Ustawienia → Dostawca AI."
+            "value": "Nie skonfigurowano klucza API. Dodaj klucz w Ustawienia → Modele AI."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nenhuma chave de API configurada. Adicione sua chave em Ajustes → Provedor de IA."
+            "value": "Nenhuma chave de API configurada. Adicione sua chave em Ajustes → Modelos de IA."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nu este configurată nicio cheie API. Adaugă cheia în Setări → Furnizor AI."
+            "value": "Nu este configurată nicio cheie API. Adaugă cheia în Setări → Modele AI."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "API-ключ не настроен. Добавьте ключ в разделе «Настройки» → «Поставщик ИИ»."
+            "value": "API-ключ не настроен. Добавьте ключ в разделе «Настройки» → «Модели ИИ»."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "尚未配置 API 密钥。请在“设置 → AI 提供商”中添加密钥。"
+            "value": "尚未配置 API 密钥。请在“设置 → AI 模型”中添加密钥。"
           }
         }
       }
@@ -745,115 +745,115 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The AI took too long to respond. Try again, or raise the request timeout in Settings → AI Provider."
+            "value": "The AI took too long to respond. Try again, or raise the request timeout in Settings → AI Models."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "La IA tardó demasiado en responder. Inténtalo de nuevo o aumenta el tiempo de espera de la solicitud en Ajustes → Proveedor de IA."
+            "value": "La IA tardó demasiado en responder. Inténtalo de nuevo o aumenta el tiempo de espera de la solicitud en Ajustes → Modelos de IA."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "ШІ занадто довго відповідав. Спробуйте ще раз або збільште тайм-аут запиту в Налаштування → Провайдер ШІ."
+            "value": "ШІ занадто довго відповідав. Спробуйте ще раз або збільште тайм-аут запиту в Налаштування → Моделі ШІ."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yapay zeka yanıt vermek için çok uzun sürdü. Tekrar deneyin veya Ayarlar → Yapay Zeka Sağlayıcısı'ndan istek zaman aşımını artırın."
+            "value": "Yapay zeka yanıt vermek için çok uzun sürdü. Tekrar deneyin veya Ayarlar → Yapay zekâ modelleri bölümünden istek zaman aşımını artırın."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "استغرق الذكاء الاصطناعي وقتًا طويلًا للرد. حاول مرة أخرى، أو زِد مهلة الطلب في الإعدادات ← مزود الذكاء الاصطناعي."
+            "value": "استغرق الذكاء الاصطناعي وقتًا طويلًا للرد. حاول مرة أخرى، أو زِد مهلة الطلب في الإعدادات ← نماذج الذكاء الاصطناعي."
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "AI cavab vermək üçün çox vaxt sərf etdi. Yenidən cəhd edin və ya Parametrlər → AI Təminatçısı bölməsində sorğu vaxt limitini artırın."
+            "value": "AI cavab vermək üçün çox vaxt sərf etdi. Yenidən cəhd edin və ya Parametrlər → Süni intellekt modelləri bölməsində sorğu vaxt limitini artırın."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "AI odpovídala příliš dlouho. Zkus to znovu, nebo zvyš časový limit požadavku v Nastavení → Poskytovatel AI."
+            "value": "AI odpovídala příliš dlouho. Zkus to znovu, nebo zvyš časový limit požadavku v Nastavení → Modely AI."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die KI hat zu lange gebraucht. Versuche es erneut oder erhöhe das Anfrage-Timeout unter Einstellungen → KI-Anbieter."
+            "value": "Die KI hat zu lange gebraucht. Versuche es erneut oder erhöhe das Anfrage-Timeout unter Einstellungen → KI-Modelle."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "L’IA a mis trop de temps à répondre. Réessayez ou augmentez le délai de requête dans Réglages → Fournisseur d’IA."
+            "value": "L’IA a mis trop de temps à répondre. Réessayez ou augmentez le délai de requête dans Réglages → Modèles d’IA."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "AI ने जवाब देने में बहुत समय लिया। फिर से कोशिश करें, या सेटिंग्स → AI प्रदाता में अनुरोध टाइमआउट बढ़ाएं।"
+            "value": "AI ने जवाब देने में बहुत समय लिया। फिर से कोशिश करें, या सेटिंग्स → AI मॉडल में अनुरोध टाइमआउट बढ़ाएं।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "L’IA ha impiegato troppo a rispondere. Riprova oppure aumenta il timeout della richiesta in Impostazioni → Fornitore IA."
+            "value": "L’IA ha impiegato troppo a rispondere. Riprova oppure aumenta il timeout della richiesta in Impostazioni → Modelli IA."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "AIの応答に時間がかかりすぎました。もう一度試すか、設定 → AIプロバイダでリクエストのタイムアウトを延ばしてください。"
+            "value": "AIの応答に時間がかかりすぎました。もう一度試すか、設定 → AIモデルでリクエストのタイムアウトを延ばしてください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "AI 응답 시간이 너무 오래 걸렸습니다. 다시 시도하거나 설정 → AI 제공자에서 요청 제한 시간을 늘리세요."
+            "value": "AI 응답 시간이 너무 오래 걸렸습니다. 다시 시도하거나 설정 → AI 모델에서 요청 제한 시간을 늘리세요."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "De AI deed er te lang over om te antwoorden. Probeer het opnieuw of verhoog de time-out in Instellingen → AI-provider."
+            "value": "De AI deed er te lang over om te antwoorden. Probeer het opnieuw of verhoog de time-out in Instellingen → AI-modellen."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "AI odpowiadało zbyt długo. Spróbuj ponownie lub zwiększ limit czasu żądania w Ustawienia → Dostawca AI."
+            "value": "AI odpowiadało zbyt długo. Spróbuj ponownie lub zwiększ limit czasu żądania w Ustawienia → Modele AI."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A IA demorou demais para responder. Tente novamente ou aumente o tempo limite em Ajustes → Provedor de IA."
+            "value": "A IA demorou demais para responder. Tente novamente ou aumente o tempo limite em Ajustes → Modelos de IA."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "AI-ul a răspuns prea greu. Încearcă din nou sau mărește limita de timp a solicitării în Setări → Furnizor AI."
+            "value": "AI-ul a răspuns prea greu. Încearcă din nou sau mărește limita de timp a solicitării în Setări → Modele AI."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "ИИ отвечал слишком долго. Повторите попытку или увеличьте тайм-аут запроса в «Настройки → Поставщик ИИ»."
+            "value": "ИИ отвечал слишком долго. Повторите попытку или увеличьте тайм-аут запроса в «Настройки → Модели ИИ»."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "AI 响应时间过长。请重试，或在“设置 → AI 提供商”中延长请求超时时间。"
+            "value": "AI 响应时间过长。请重试，或在“设置 → AI 模型”中延长请求超时时间。"
           }
         }
       }
@@ -864,115 +864,115 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your AI account is out of credits. Top up, or switch provider in Settings → AI Provider."
+            "value": "Your AI account is out of credits. Top up, or switch provider in Settings → AI Models."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tu cuenta de IA se quedó sin créditos. Recarga saldo o cambia de proveedor en Ajustes → Proveedor de IA."
+            "value": "Tu cuenta de IA se quedó sin créditos. Recarga saldo o cambia de proveedor en Ajustes → Modelos de IA."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "На вашому обліковому записі ШІ закінчилися кредити. Поповніть баланс або змініть провайдера в Налаштування → Провайдер ШІ."
+            "value": "На вашому обліковому записі ШІ закінчилися кредити. Поповніть баланс або змініть провайдера в Налаштування → Моделі ШІ."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yapay zeka hesabınızın kredisi bitti. Kredi yükleyin veya Ayarlar → Yapay Zeka Sağlayıcısı'ndan sağlayıcı değiştirin."
+            "value": "Yapay zeka hesabınızın kredisi bitti. Kredi yükleyin veya Ayarlar → Yapay zekâ modelleri bölümünden sağlayıcı değiştirin."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "نفد رصيد حسابك لدى مزود الذكاء الاصطناعي. اشحن الرصيد، أو غيّر المزود في الإعدادات ← مزود الذكاء الاصطناعي."
+            "value": "نفد رصيد حسابك لدى مزود الذكاء الاصطناعي. اشحن الرصيد، أو غيّر المزود في الإعدادات ← نماذج الذكاء الاصطناعي."
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "AI hesabınızda kredit qalmayıb. Balansı artırın və ya Parametrlər → AI Təminatçısı bölməsində təminatçını dəyişin."
+            "value": "AI hesabınızda kredit qalmayıb. Balansı artırın və ya Parametrlər → Süni intellekt modelləri bölməsində təminatçını dəyişin."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Na tvém AI účtu došly kredity. Dobij je, nebo změň poskytovatele v Nastavení → Poskytovatel AI."
+            "value": "Na tvém AI účtu došly kredity. Dobij je, nebo změň poskytovatele v Nastavení → Modely AI."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dein KI-Konto hat kein Guthaben mehr. Lade es auf oder wechsle den Anbieter unter Einstellungen → KI-Anbieter."
+            "value": "Dein KI-Konto hat kein Guthaben mehr. Lade es auf oder wechsle den Anbieter unter Einstellungen → KI-Modelle."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Votre compte d’IA n’a plus de crédits. Rechargez-le ou changez de fournisseur dans Réglages → Fournisseur d’IA."
+            "value": "Votre compte d’IA n’a plus de crédits. Rechargez-le ou changez de fournisseur dans Réglages → Modèles d’IA."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "आपके AI खाते के क्रेडिट खत्म हो गए हैं। टॉप अप करें, या सेटिंग्स → AI प्रदाता में प्रदाता बदलें।"
+            "value": "आपके AI खाते के क्रेडिट खत्म हो गए हैं। टॉप अप करें, या सेटिंग्स → AI मॉडल में प्रदाता बदलें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Il tuo account IA ha esaurito i crediti. Ricarica oppure cambia fornitore in Impostazioni → Fornitore IA."
+            "value": "Il tuo account IA ha esaurito i crediti. Ricarica oppure cambia fornitore in Impostazioni → Modelli IA."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "AIアカウントのクレジットが不足しています。チャージするか、設定 → AIプロバイダでプロバイダを切り替えてください。"
+            "value": "AIアカウントのクレジットが不足しています。チャージするか、設定 → AIモデルでプロバイダを切り替えてください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "AI 계정의 크레딧이 소진되었습니다. 충전하거나 설정 → AI 제공자에서 제공자를 변경하세요."
+            "value": "AI 계정의 크레딧이 소진되었습니다. 충전하거나 설정 → AI 모델에서 제공자를 변경하세요."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Je AI-account heeft geen tegoed meer. Waardeer op of kies een andere provider in Instellingen → AI-provider."
+            "value": "Je AI-account heeft geen tegoed meer. Waardeer op of kies een andere provider in Instellingen → AI-modellen."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Na Twoim koncie AI skończyły się kredyty. Doładuj je lub zmień dostawcę w Ustawienia → Dostawca AI."
+            "value": "Na Twoim koncie AI skończyły się kredyty. Doładuj je lub zmień dostawcę w Ustawienia → Modele AI."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sua conta de IA ficou sem créditos. Recarregue ou troque de provedor em Ajustes → Provedor de IA."
+            "value": "Sua conta de IA ficou sem créditos. Recarregue ou troque de provedor em Ajustes → Modelos de IA."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Contul tău AI a rămas fără credite. Reîncarcă sau schimbă furnizorul în Setări → Furnizor AI."
+            "value": "Contul tău AI a rămas fără credite. Reîncarcă sau schimbă furnizorul în Setări → Modele AI."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "На аккаунте ИИ закончились кредиты. Пополните баланс или смените провайдера в «Настройки → Поставщик ИИ»."
+            "value": "На аккаунте ИИ закончились кредиты. Пополните баланс или смените провайдера в «Настройки → Модели ИИ»."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "你的 AI 账户点数已用完。请充值，或在“设置 → AI 提供商”中切换提供商。"
+            "value": "你的 AI 账户点数已用完。请充值，或在“设置 → AI 模型”中切换提供商。"
           }
         }
       }
@@ -983,115 +983,115 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your AI account’s daily quota is used up. Try again tomorrow, or switch provider in Settings → AI Provider."
+            "value": "Your AI account’s daily quota is used up. Try again tomorrow, or switch provider in Settings → AI Models."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se agotó la cuota diaria de tu cuenta de IA. Inténtalo de nuevo mañana o cambia de proveedor en Ajustes → Proveedor de IA."
+            "value": "Se agotó la cuota diaria de tu cuenta de IA. Inténtalo de nuevo mañana o cambia de proveedor en Ajustes → Modelos de IA."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Щоденну квоту вашого облікового запису ШІ вичерпано. Спробуйте завтра або змініть провайдера в Налаштування → Провайдер ШІ."
+            "value": "Щоденну квоту вашого облікового запису ШІ вичерпано. Спробуйте завтра або змініть провайдера в Налаштування → Моделі ШІ."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yapay zeka hesabınızın günlük kotası doldu. Yarın tekrar deneyin veya Ayarlar → Yapay Zeka Sağlayıcısı'ndan sağlayıcı değiştirin."
+            "value": "Yapay zeka hesabınızın günlük kotası doldu. Yarın tekrar deneyin veya Ayarlar → Yapay zekâ modelleri bölümünden sağlayıcı değiştirin."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تم استهلاك الحصة اليومية لحسابك لدى مزود الذكاء الاصطناعي. حاول غدًا، أو غيّر المزود في الإعدادات ← مزود الذكاء الاصطناعي."
+            "value": "تم استهلاك الحصة اليومية لحسابك لدى مزود الذكاء الاصطناعي. حاول غدًا، أو غيّر المزود في الإعدادات ← نماذج الذكاء الاصطناعي."
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "AI hesabınızın gündəlik limiti bitib. Sabah yenidən cəhd edin və ya Parametrlər → AI Təminatçısı bölməsində təminatçını dəyişin."
+            "value": "AI hesabınızın gündəlik limiti bitib. Sabah yenidən cəhd edin və ya Parametrlər → Süni intellekt modelləri bölməsində təminatçını dəyişin."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Denní kvóta tvého AI účtu je vyčerpaná. Zkus to zítra, nebo změň poskytovatele v Nastavení → Poskytovatel AI."
+            "value": "Denní kvóta tvého AI účtu je vyčerpaná. Zkus to zítra, nebo změň poskytovatele v Nastavení → Modely AI."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Das Tageskontingent deines KI-Kontos ist aufgebraucht. Versuche es morgen erneut oder wechsle den Anbieter unter Einstellungen → KI-Anbieter."
+            "value": "Das Tageskontingent deines KI-Kontos ist aufgebraucht. Versuche es morgen erneut oder wechsle den Anbieter unter Einstellungen → KI-Modelle."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le quota quotidien de votre compte d’IA est épuisé. Réessayez demain ou changez de fournisseur dans Réglages → Fournisseur d’IA."
+            "value": "Le quota quotidien de votre compte d’IA est épuisé. Réessayez demain ou changez de fournisseur dans Réglages → Modèles d’IA."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "आपके AI खाते का दैनिक कोटा खत्म हो गया है। कल फिर कोशिश करें, या सेटिंग्स → AI प्रदाता में प्रदाता बदलें।"
+            "value": "आपके AI खाते का दैनिक कोटा खत्म हो गया है। कल फिर कोशिश करें, या सेटिंग्स → AI मॉडल में प्रदाता बदलें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "La quota giornaliera del tuo account IA è esaurita. Riprova domani oppure cambia fornitore in Impostazioni → Fornitore IA."
+            "value": "La quota giornaliera del tuo account IA è esaurita. Riprova domani oppure cambia fornitore in Impostazioni → Modelli IA."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "AIアカウントの1日の割り当てを使い切りました。明日もう一度試すか、設定 → AIプロバイダでプロバイダを切り替えてください。"
+            "value": "AIアカウントの1日の割り当てを使い切りました。明日もう一度試すか、設定 → AIモデルでプロバイダを切り替えてください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "AI 계정의 일일 할당량을 모두 사용했습니다. 내일 다시 시도하거나 설정 → AI 제공자에서 제공자를 변경하세요."
+            "value": "AI 계정의 일일 할당량을 모두 사용했습니다. 내일 다시 시도하거나 설정 → AI 모델에서 제공자를 변경하세요."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Het dagelijkse quotum van je AI-account is op. Probeer het morgen opnieuw of kies een andere provider in Instellingen → AI-provider."
+            "value": "Het dagelijkse quotum van je AI-account is op. Probeer het morgen opnieuw of kies een andere provider in Instellingen → AI-modellen."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dzienny limit Twojego konta AI został wykorzystany. Spróbuj jutro lub zmień dostawcę w Ustawienia → Dostawca AI."
+            "value": "Dzienny limit Twojego konta AI został wykorzystany. Spróbuj jutro lub zmień dostawcę w Ustawienia → Modele AI."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A cota diária da sua conta de IA acabou. Tente amanhã ou troque de provedor em Ajustes → Provedor de IA."
+            "value": "A cota diária da sua conta de IA acabou. Tente amanhã ou troque de provedor em Ajustes → Modelos de IA."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cota zilnică a contului tău AI s-a epuizat. Încearcă mâine sau schimbă furnizorul în Setări → Furnizor AI."
+            "value": "Cota zilnică a contului tău AI s-a epuizat. Încearcă mâine sau schimbă furnizorul în Setări → Modele AI."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Дневная квота аккаунта ИИ исчерпана. Попробуйте завтра или смените провайдера в «Настройки → Поставщик ИИ»."
+            "value": "Дневная квота аккаунта ИИ исчерпана. Попробуйте завтра или смените провайдера в «Настройки → Модели ИИ»."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "你的 AI 账户今日配额已用完。请明天再试，或在“设置 → AI 提供商”中切换提供商。"
+            "value": "你的 AI 账户今日配额已用完。请明天再试，或在“设置 → AI 模型”中切换提供商。"
           }
         }
       }
@@ -1102,115 +1102,115 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your AI account’s usage quota was exceeded. Check your provider’s limits, or switch provider in Settings → AI Provider."
+            "value": "Your AI account’s usage quota was exceeded. Check your provider’s limits, or switch provider in Settings → AI Models."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se superó la cuota de uso de tu cuenta de IA. Revisa los límites de tu proveedor o cambia de proveedor en Ajustes → Proveedor de IA."
+            "value": "Se superó la cuota de uso de tu cuenta de IA. Revisa los límites de tu proveedor o cambia de proveedor en Ajustes → Modelos de IA."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Перевищено квоту використання вашого облікового запису ШІ. Перевірте ліміти провайдера або змініть провайдера в Налаштування → Провайдер ШІ."
+            "value": "Перевищено квоту використання вашого облікового запису ШІ. Перевірте ліміти провайдера або змініть провайдера в Налаштування → Моделі ШІ."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yapay zeka hesabınızın kullanım kotası aşıldı. Sağlayıcınızın sınırlarını kontrol edin veya Ayarlar → Yapay Zeka Sağlayıcısı'ndan sağlayıcı değiştirin."
+            "value": "Yapay zeka hesabınızın kullanım kotası aşıldı. Sağlayıcınızın sınırlarını kontrol edin veya Ayarlar → Yapay zekâ modelleri bölümünden sağlayıcı değiştirin."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تم تجاوز حصة الاستخدام لحسابك لدى مزود الذكاء الاصطناعي. تحقق من حدود المزود، أو غيّر المزود في الإعدادات ← مزود الذكاء الاصطناعي."
+            "value": "تم تجاوز حصة الاستخدام لحسابك لدى مزود الذكاء الاصطناعي. تحقق من حدود المزود، أو غيّر المزود في الإعدادات ← نماذج الذكاء الاصطناعي."
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "AI hesabınızın istifadə limiti aşılıb. Təminatçının limitlərini yoxlayın və ya Parametrlər → AI Təminatçısı bölməsində təminatçını dəyişin."
+            "value": "AI hesabınızın istifadə limiti aşılıb. Təminatçının limitlərini yoxlayın və ya Parametrlər → Süni intellekt modelləri bölməsində təminatçını dəyişin."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kvóta využití tvého AI účtu byla překročena. Zkontroluj limity poskytovatele, nebo ho změň v Nastavení → Poskytovatel AI."
+            "value": "Kvóta využití tvého AI účtu byla překročena. Zkontroluj limity poskytovatele, nebo ho změň v Nastavení → Modely AI."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Das Nutzungskontingent deines KI-Kontos wurde überschritten. Prüfe die Limits deines Anbieters oder wechsle den Anbieter unter Einstellungen → KI-Anbieter."
+            "value": "Das Nutzungskontingent deines KI-Kontos wurde überschritten. Prüfe die Limits deines Anbieters oder wechsle den Anbieter unter Einstellungen → KI-Modelle."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le quota d’utilisation de votre compte d’IA a été dépassé. Vérifiez les limites de votre fournisseur ou changez-en dans Réglages → Fournisseur d’IA."
+            "value": "Le quota d’utilisation de votre compte d’IA a été dépassé. Vérifiez les limites de votre fournisseur ou changez-en dans Réglages → Modèles d’IA."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "आपके AI खाते का उपयोग कोटा पार हो गया है। अपने प्रदाता की सीमाएँ जाँचें, या सेटिंग्स → AI प्रदाता में प्रदाता बदलें।"
+            "value": "आपके AI खाते का उपयोग कोटा पार हो गया है। अपने प्रदाता की सीमाएँ जाँचें, या सेटिंग्स → AI मॉडल में प्रदाता बदलें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "La quota di utilizzo del tuo account IA è stata superata. Controlla i limiti del fornitore oppure cambialo in Impostazioni → Fornitore IA."
+            "value": "La quota di utilizzo del tuo account IA è stata superata. Controlla i limiti del fornitore oppure cambialo in Impostazioni → Modelli IA."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "AIアカウントの使用量の上限を超えました。プロバイダの制限を確認するか、設定 → AIプロバイダでプロバイダを切り替えてください。"
+            "value": "AIアカウントの使用量の上限を超えました。プロバイダの制限を確認するか、設定 → AIモデルでプロバイダを切り替えてください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "AI 계정의 사용 할당량을 초과했습니다. 제공자의 한도를 확인하거나 설정 → AI 제공자에서 제공자를 변경하세요."
+            "value": "AI 계정의 사용 할당량을 초과했습니다. 제공자의 한도를 확인하거나 설정 → AI 모델에서 제공자를 변경하세요."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Het gebruiksquotum van je AI-account is overschreden. Controleer de limieten van je provider of kies een andere in Instellingen → AI-provider."
+            "value": "Het gebruiksquotum van je AI-account is overschreden. Controleer de limieten van je provider of kies een andere in Instellingen → AI-modellen."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przekroczono limit użycia Twojego konta AI. Sprawdź limity dostawcy lub zmień go w Ustawienia → Dostawca AI."
+            "value": "Przekroczono limit użycia Twojego konta AI. Sprawdź limity dostawcy lub zmień go w Ustawienia → Modele AI."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A cota de uso da sua conta de IA foi excedida. Verifique os limites do provedor ou troque de provedor em Ajustes → Provedor de IA."
+            "value": "A cota de uso da sua conta de IA foi excedida. Verifique os limites do provedor ou troque de provedor em Ajustes → Modelos de IA."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cota de utilizare a contului tău AI a fost depășită. Verifică limitele furnizorului sau schimbă-l în Setări → Furnizor AI."
+            "value": "Cota de utilizare a contului tău AI a fost depășită. Verifică limitele furnizorului sau schimbă-l în Setări → Modele AI."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Квота использования аккаунта ИИ превышена. Проверьте лимиты провайдера или смените его в «Настройки → Поставщик ИИ»."
+            "value": "Квота использования аккаунта ИИ превышена. Проверьте лимиты провайдера или смените его в «Настройки → Модели ИИ»."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "你的 AI 账户已超出用量配额。请检查提供商的限制，或在“设置 → AI 提供商”中切换提供商。"
+            "value": "你的 AI 账户已超出用量配额。请检查提供商的限制，或在“设置 → AI 模型”中切换提供商。"
           }
         }
       }
@@ -1221,115 +1221,115 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The selected model or API endpoint is unavailable. Check the model and API URL in Settings → AI Provider."
+            "value": "The selected model or API endpoint is unavailable. Check the model and API URL in Settings → AI Models."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "El modelo o el endpoint de la API seleccionado no está disponible. Revisa el modelo y la URL de la API en Ajustes → Proveedor de IA."
+            "value": "El modelo o el endpoint de la API seleccionado no está disponible. Revisa el modelo y la URL de la API en Ajustes → Modelos de IA."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Обрана модель або кінцева точка API недоступна. Перевірте модель і URL API в Налаштування → Провайдер ШІ."
+            "value": "Обрана модель або кінцева точка API недоступна. Перевірте модель і URL API в Налаштування → Моделі ШІ."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Seçilen model veya API uç noktası kullanılamıyor. Ayarlar → Yapay Zeka Sağlayıcısı'ndan modeli ve API URL'sini kontrol edin."
+            "value": "Seçilen model veya API uç noktası kullanılamıyor. Ayarlar → Yapay zekâ modelleri bölümünden modeli ve API URL'sini kontrol edin."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "النموذج المحدد أو نقطة نهاية API غير متاحة. تحقق من النموذج وعنوان URL لواجهة API في الإعدادات ← مزود الذكاء الاصطناعي."
+            "value": "النموذج المحدد أو نقطة نهاية API غير متاحة. تحقق من النموذج وعنوان URL لواجهة API في الإعدادات ← نماذج الذكاء الاصطناعي."
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Seçilmiş model və ya API son nöqtəsi əlçatan deyil. Parametrlər → AI Təminatçısı bölməsində modeli və API URL-ini yoxlayın."
+            "value": "Seçilmiş model və ya API son nöqtəsi əlçatan deyil. Parametrlər → Süni intellekt modelləri bölməsində modeli və API URL-ini yoxlayın."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vybraný model nebo koncový bod API není dostupný. Zkontroluj model a URL API v Nastavení → Poskytovatel AI."
+            "value": "Vybraný model nebo koncový bod API není dostupný. Zkontroluj model a URL API v Nastavení → Modely AI."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Das ausgewählte Modell oder der API-Endpunkt ist nicht verfügbar. Prüfe Modell und API-URL unter Einstellungen → KI-Anbieter."
+            "value": "Das ausgewählte Modell oder der API-Endpunkt ist nicht verfügbar. Prüfe Modell und API-URL unter Einstellungen → KI-Modelle."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le modèle sélectionné ou le point d’accès de l’API est indisponible. Vérifiez le modèle et l’URL de l’API dans Réglages → Fournisseur d’IA."
+            "value": "Le modèle sélectionné ou le point d’accès de l’API est indisponible. Vérifiez le modèle et l’URL de l’API dans Réglages → Modèles d’IA."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "चुना गया मॉडल या API एंडपॉइंट उपलब्ध नहीं है। सेटिंग्स → AI प्रदाता में मॉडल और API URL जाँचें।"
+            "value": "चुना गया मॉडल या API एंडपॉइंट उपलब्ध नहीं है। सेटिंग्स → AI मॉडल में मॉडल और API URL जाँचें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Il modello selezionato o l’endpoint dell’API non è disponibile. Controlla modello e URL dell’API in Impostazioni → Fornitore IA."
+            "value": "Il modello selezionato o l’endpoint dell’API non è disponibile. Controlla modello e URL dell’API in Impostazioni → Modelli IA."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "選択したモデルまたはAPIエンドポイントを利用できません。設定 → AIプロバイダでモデルとAPI URLを確認してください。"
+            "value": "選択したモデルまたはAPIエンドポイントを利用できません。設定 → AIモデルでモデルとAPI URLを確認してください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "선택한 모델 또는 API 엔드포인트를 사용할 수 없습니다. 설정 → AI 제공자에서 모델과 API URL을 확인하세요."
+            "value": "선택한 모델 또는 API 엔드포인트를 사용할 수 없습니다. 설정 → AI 모델에서 모델과 API URL을 확인하세요."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Het geselecteerde model of API-eindpunt is niet beschikbaar. Controleer het model en de API-URL in Instellingen → AI-provider."
+            "value": "Het geselecteerde model of API-eindpunt is niet beschikbaar. Controleer het model en de API-URL in Instellingen → AI-modellen."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wybrany model lub punkt końcowy API jest niedostępny. Sprawdź model i adres URL API w Ustawienia → Dostawca AI."
+            "value": "Wybrany model lub punkt końcowy API jest niedostępny. Sprawdź model i adres URL API w Ustawienia → Modele AI."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O modelo selecionado ou o endpoint da API não está disponível. Verifique o modelo e a URL da API em Ajustes → Provedor de IA."
+            "value": "O modelo selecionado ou o endpoint da API não está disponível. Verifique o modelo e a URL da API em Ajustes → Modelos de IA."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Modelul selectat sau endpointul API nu este disponibil. Verifică modelul și URL-ul API în Setări → Furnizor AI."
+            "value": "Modelul selectat sau endpointul API nu este disponibil. Verifică modelul și URL-ul API în Setări → Modele AI."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Выбранная модель или конечная точка API недоступна. Проверьте модель и URL API в «Настройки → Поставщик ИИ»."
+            "value": "Выбранная модель или конечная точка API недоступна. Проверьте модель и URL API в «Настройки → Модели ИИ»."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "所选模型或 API 端点不可用。请在“设置 → AI 提供商”中检查模型和 API URL。"
+            "value": "所选模型或 API 端点不可用。请在“设置 → AI 模型”中检查模型和 API URL。"
           }
         }
       }
@@ -1340,115 +1340,115 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rate limit hit on your API key. Wait a minute, or switch provider in Settings → AI Provider. If you use a free tier, check whether its daily quota is used up."
+            "value": "Rate limit hit on your API key. Wait a minute, or switch provider in Settings → AI Models. If you use a free tier, check whether its daily quota is used up."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se alcanzó el límite de solicitudes de tu clave API. Espera un minuto o cambia de proveedor en Ajustes → Proveedor de IA. Si usas un plan gratuito, comprueba si se agotó su cuota diaria."
+            "value": "Se alcanzó el límite de solicitudes de tu clave API. Espera un minuto o cambia de proveedor en Ajustes → Modelos de IA. Si usas un plan gratuito, comprueba si se agotó su cuota diaria."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Досягнуто ліміт запитів для вашого ключа API. Зачекайте хвилину або змініть провайдера в Налаштування → Провайдер ШІ. Якщо ви використовуєте безкоштовний тариф, перевірте, чи не вичерпано щоденну квоту."
+            "value": "Досягнуто ліміт запитів для вашого ключа API. Зачекайте хвилину або змініть провайдера в Налаштування → Моделі ШІ. Якщо ви використовуєте безкоштовний тариф, перевірте, чи не вичерпано щоденну квоту."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "API anahtarınızda hız sınırına ulaşıldı. Bir dakika bekleyin veya Ayarlar → Yapay Zeka Sağlayıcısı'ndan sağlayıcı değiştirin. Ücretsiz katman kullanıyorsanız günlük kotasının dolup dolmadığını kontrol edin."
+            "value": "API anahtarınızda hız sınırına ulaşıldı. Bir dakika bekleyin veya Ayarlar → Yapay zekâ modelleri bölümünden sağlayıcı değiştirin. Ücretsiz katman kullanıyorsanız günlük kotasının dolup dolmadığını kontrol edin."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تم بلوغ حد المعدل لمفتاح API الخاص بك. انتظر دقيقة، أو غيّر المزود في الإعدادات ← مزود الذكاء الاصطناعي. إذا كنت تستخدم فئة مجانية، فتحقق مما إذا كانت حصتها اليومية قد استُهلكت."
+            "value": "تم بلوغ حد المعدل لمفتاح API الخاص بك. انتظر دقيقة، أو غيّر المزود في الإعدادات ← نماذج الذكاء الاصطناعي. إذا كنت تستخدم فئة مجانية، فتحقق مما إذا كانت حصتها اليومية قد استُهلكت."
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "API açarınız sorğu limitinə çatdı. Bir dəqiqə gözləyin və ya Parametrlər → AI Təminatçısı bölməsində təminatçını dəyişin. Pulsuz plandan istifadə edirsinizsə, gündəlik limitin bitib-bitmədiyini yoxlayın."
+            "value": "API açarınız sorğu limitinə çatdı. Bir dəqiqə gözləyin və ya Parametrlər → Süni intellekt modelləri bölməsində təminatçını dəyişin. Pulsuz plandan istifadə edirsinizsə, gündəlik limitin bitib-bitmədiyini yoxlayın."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tvůj API klíč narazil na limit počtu požadavků. Počkej minutu, nebo změň poskytovatele v Nastavení → Poskytovatel AI. Pokud používáš bezplatnou úroveň, zkontroluj, zda není vyčerpaná její denní kvóta."
+            "value": "Tvůj API klíč narazil na limit počtu požadavků. Počkej minutu, nebo změň poskytovatele v Nastavení → Modely AI. Pokud používáš bezplatnou úroveň, zkontroluj, zda není vyčerpaná její denní kvóta."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Das Anfragelimit für deinen API-Schlüssel wurde erreicht. Warte eine Minute oder wechsle den Anbieter unter Einstellungen → KI-Anbieter. Wenn du eine kostenlose Stufe nutzt, prüfe, ob das Tageskontingent aufgebraucht ist."
+            "value": "Das Anfragelimit für deinen API-Schlüssel wurde erreicht. Warte eine Minute oder wechsle den Anbieter unter Einstellungen → KI-Modelle. Wenn du eine kostenlose Stufe nutzt, prüfe, ob das Tageskontingent aufgebraucht ist."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Limite de requêtes atteinte pour votre clé API. Patientez une minute ou changez de fournisseur dans Réglages → Fournisseur d’IA. Si vous utilisez une offre gratuite, vérifiez si son quota quotidien est épuisé."
+            "value": "Limite de requêtes atteinte pour votre clé API. Patientez une minute ou changez de fournisseur dans Réglages → Modèles d’IA. Si vous utilisez une offre gratuite, vérifiez si son quota quotidien est épuisé."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "आपकी API कुंजी की रेट लिमिट पूरी हो गई है। एक मिनट रुकें, या सेटिंग्स → AI प्रदाता में प्रदाता बदलें। अगर आप फ़्री टियर इस्तेमाल करते हैं, तो जाँचें कि उसका दैनिक कोटा खत्म तो नहीं हुआ।"
+            "value": "आपकी API कुंजी की रेट लिमिट पूरी हो गई है। एक मिनट रुकें, या सेटिंग्स → AI मॉडल में प्रदाता बदलें। अगर आप फ़्री टियर इस्तेमाल करते हैं, तो जाँचें कि उसका दैनिक कोटा खत्म तो नहीं हुआ।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Limite di richieste raggiunto per la tua chiave API. Attendi un minuto oppure cambia fornitore in Impostazioni → Fornitore IA. Se usi un piano gratuito, verifica se la quota giornaliera è esaurita."
+            "value": "Limite di richieste raggiunto per la tua chiave API. Attendi un minuto oppure cambia fornitore in Impostazioni → Modelli IA. Se usi un piano gratuito, verifica se la quota giornaliera è esaurita."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "APIキーのレート制限に達しました。1分待つか、設定 → AIプロバイダでプロバイダを切り替えてください。無料枠を利用している場合は、1日の割り当てを使い切っていないか確認してください。"
+            "value": "APIキーのレート制限に達しました。1分待つか、設定 → AIモデルでプロバイダを切り替えてください。無料枠を利用している場合は、1日の割り当てを使い切っていないか確認してください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "API 키의 요청 한도에 도달했습니다. 1분 기다리거나 설정 → AI 제공자에서 제공자를 변경하세요. 무료 등급을 사용 중이라면 일일 할당량을 모두 썼는지 확인하세요."
+            "value": "API 키의 요청 한도에 도달했습니다. 1분 기다리거나 설정 → AI 모델에서 제공자를 변경하세요. 무료 등급을 사용 중이라면 일일 할당량을 모두 썼는지 확인하세요."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Je API-sleutel heeft de limiet bereikt. Wacht een minuut of kies een andere provider in Instellingen → AI-provider. Gebruik je een gratis abonnement, controleer dan of het dagelijkse quotum op is."
+            "value": "Je API-sleutel heeft de limiet bereikt. Wacht een minuut of kies een andere provider in Instellingen → AI-modellen. Gebruik je een gratis abonnement, controleer dan of het dagelijkse quotum op is."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Osiągnięto limit żądań dla Twojego klucza API. Odczekaj minutę lub zmień dostawcę w Ustawienia → Dostawca AI. Jeśli korzystasz z darmowego planu, sprawdź, czy dzienny limit nie został wykorzystany."
+            "value": "Osiągnięto limit żądań dla Twojego klucza API. Odczekaj minutę lub zmień dostawcę w Ustawienia → Modele AI. Jeśli korzystasz z darmowego planu, sprawdź, czy dzienny limit nie został wykorzystany."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sua chave de API atingiu o limite de solicitações. Aguarde um minuto ou troque de provedor em Ajustes → Provedor de IA. Se você usa um plano gratuito, verifique se a cota diária acabou."
+            "value": "Sua chave de API atingiu o limite de solicitações. Aguarde um minuto ou troque de provedor em Ajustes → Modelos de IA. Se você usa um plano gratuito, verifique se a cota diária acabou."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cheia ta API a atins limita de solicitări. Așteaptă un minut sau schimbă furnizorul în Setări → Furnizor AI. Dacă folosești un nivel gratuit, verifică dacă i s-a epuizat cota zilnică."
+            "value": "Cheia ta API a atins limita de solicitări. Așteaptă un minut sau schimbă furnizorul în Setări → Modele AI. Dacă folosești un nivel gratuit, verifică dacă i s-a epuizat cota zilnică."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Для вашего ключа API достигнут лимит запросов. Подождите минуту или смените провайдера в «Настройки → Поставщик ИИ». Если вы используете бесплатный тариф, проверьте, не исчерпана ли дневная квота."
+            "value": "Для вашего ключа API достигнут лимит запросов. Подождите минуту или смените провайдера в «Настройки → Модели ИИ». Если вы используете бесплатный тариф, проверьте, не исчерпана ли дневная квота."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "你的 API 密钥已达到速率限制。请等待一分钟，或在“设置 → AI 提供商”中切换提供商。如果你使用的是免费套餐，请检查每日配额是否已用完。"
+            "value": "你的 API 密钥已达到速率限制。请等待一分钟，或在“设置 → AI 模型”中切换提供商。如果你使用的是免费套餐，请检查每日配额是否已用完。"
           }
         }
       }
@@ -1459,115 +1459,115 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your API key was rejected. Open Settings → AI Provider and re-paste a valid key."
+            "value": "Your API key was rejected. Open Settings → AI Models and re-paste a valid key."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tu clave API fue rechazada. Abre Ajustes → Proveedor de IA y vuelve a pegar una clave válida."
+            "value": "Tu clave API fue rechazada. Abre Ajustes → Modelos de IA y vuelve a pegar una clave válida."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ваш ключ API відхилено. Відкрийте Налаштування → Провайдер ШІ і вставте дійсний ключ."
+            "value": "Ваш ключ API відхилено. Відкрийте Налаштування → Моделі ШІ і вставте дійсний ключ."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "API anahtarınız reddedildi. Ayarlar → Yapay Zeka Sağlayıcısı'nı açın ve geçerli bir anahtarı yeniden yapıştırın."
+            "value": "API anahtarınız reddedildi. Ayarlar → Yapay zekâ modelleri'nı açın ve geçerli bir anahtarı yeniden yapıştırın."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تم رفض مفتاح API الخاص بك. افتح الإعدادات ← مزود الذكاء الاصطناعي والصق مفتاحًا صالحًا مرة أخرى."
+            "value": "تم رفض مفتاح API الخاص بك. افتح الإعدادات ← نماذج الذكاء الاصطناعي والصق مفتاحًا صالحًا مرة أخرى."
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "API açarınız rədd edildi. Parametrlər → AI Təminatçısı bölməsini açın və etibarlı açarı yenidən yapışdırın."
+            "value": "API açarınız rədd edildi. Parametrlər → Süni intellekt modelləri bölməsini açın və etibarlı açarı yenidən yapışdırın."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tvůj API klíč byl odmítnut. Otevři Nastavení → Poskytovatel AI a znovu vlož platný klíč."
+            "value": "Tvůj API klíč byl odmítnut. Otevři Nastavení → Modely AI a znovu vlož platný klíč."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dein API-Schlüssel wurde abgelehnt. Öffne Einstellungen → KI-Anbieter und füge einen gültigen Schlüssel erneut ein."
+            "value": "Dein API-Schlüssel wurde abgelehnt. Öffne Einstellungen → KI-Modelle und füge einen gültigen Schlüssel erneut ein."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Votre clé API a été refusée. Ouvrez Réglages → Fournisseur d’IA et collez à nouveau une clé valide."
+            "value": "Votre clé API a été refusée. Ouvrez Réglages → Modèles d’IA et collez à nouveau une clé valide."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "आपकी API कुंजी अस्वीकार कर दी गई। सेटिंग्स → AI प्रदाता खोलें और एक मान्य कुंजी फिर से पेस्ट करें।"
+            "value": "आपकी API कुंजी अस्वीकार कर दी गई। सेटिंग्स → AI मॉडल खोलें और एक मान्य कुंजी फिर से पेस्ट करें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "La tua chiave API è stata rifiutata. Apri Impostazioni → Fornitore IA e incolla di nuovo una chiave valida."
+            "value": "La tua chiave API è stata rifiutata. Apri Impostazioni → Modelli IA e incolla di nuovo una chiave valida."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "APIキーが拒否されました。設定 → AIプロバイダを開き、有効なキーを貼り付け直してください。"
+            "value": "APIキーが拒否されました。設定 → AIモデルを開き、有効なキーを貼り付け直してください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "API 키가 거부되었습니다. 설정 → AI 제공자를 열고 유효한 키를 다시 붙여넣으세요."
+            "value": "API 키가 거부되었습니다. 설정 → AI 모델를 열고 유효한 키를 다시 붙여넣으세요."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Je API-sleutel is geweigerd. Open Instellingen → AI-provider en plak opnieuw een geldige sleutel."
+            "value": "Je API-sleutel is geweigerd. Open Instellingen → AI-modellen en plak opnieuw een geldige sleutel."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Twój klucz API został odrzucony. Otwórz Ustawienia → Dostawca AI i wklej ponownie prawidłowy klucz."
+            "value": "Twój klucz API został odrzucony. Otwórz Ustawienia → Modele AI i wklej ponownie prawidłowy klucz."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sua chave de API foi rejeitada. Abra Ajustes → Provedor de IA e cole novamente uma chave válida."
+            "value": "Sua chave de API foi rejeitada. Abra Ajustes → Modelos de IA e cole novamente uma chave válida."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cheia ta API a fost respinsă. Deschide Setări → Furnizor AI și lipește din nou o cheie validă."
+            "value": "Cheia ta API a fost respinsă. Deschide Setări → Modele AI și lipește din nou o cheie validă."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ваш ключ API отклонён. Откройте «Настройки → Поставщик ИИ» и снова вставьте действительный ключ."
+            "value": "Ваш ключ API отклонён. Откройте «Настройки → Модели ИИ» и снова вставьте действительный ключ."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "你的 API 密钥被拒绝。请打开“设置 → AI 提供商”，重新粘贴有效的密钥。"
+            "value": "你的 API 密钥被拒绝。请打开“设置 → AI 模型”，重新粘贴有效的密钥。"
           }
         }
       }
@@ -1578,115 +1578,115 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The AI provider is overloaded right now. We retried a few times — try again in a minute, or switch provider/model in Settings → AI Provider."
+            "value": "The AI provider is overloaded right now. We retried a few times — try again in a minute, or switch provider/model in Settings → AI Models."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "El proveedor de IA está saturado en este momento. Lo reintentamos varias veces; inténtalo de nuevo en un minuto o cambia de proveedor o modelo en Ajustes → Proveedor de IA."
+            "value": "El proveedor de IA está saturado en este momento. Lo reintentamos varias veces; inténtalo de nuevo en un minuto o cambia de proveedor o modelo en Ajustes → Modelos de IA."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Провайдер ШІ зараз перевантажений. Ми повторили кілька разів — спробуйте через хвилину або змініть провайдера/модель у Налаштування → Провайдер ШІ."
+            "value": "Провайдер ШІ зараз перевантажений. Ми повторили кілька разів — спробуйте через хвилину або змініть провайдера/модель у Налаштування → Моделі ШІ."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yapay zeka sağlayıcısı şu anda aşırı yüklü. Birkaç kez yeniden denedik — bir dakika sonra tekrar deneyin veya Ayarlar → Yapay Zeka Sağlayıcısı'ndan sağlayıcı/model değiştirin."
+            "value": "Yapay zeka sağlayıcısı şu anda aşırı yüklü. Birkaç kez yeniden denedik — bir dakika sonra tekrar deneyin veya Ayarlar → Yapay zekâ modelleri bölümünden sağlayıcı/model değiştirin."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "مزود الذكاء الاصطناعي مثقل الآن. أعدنا المحاولة عدة مرات — حاول بعد دقيقة، أو غيّر المزود/النموذج في الإعدادات ← مزود الذكاء الاصطناعي."
+            "value": "مزود الذكاء الاصطناعي مثقل الآن. أعدنا المحاولة عدة مرات — حاول بعد دقيقة، أو غيّر المزود/النموذج في الإعدادات ← نماذج الذكاء الاصطناعي."
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "AI təminatçısı hazırda həddən artıq yüklənib. Bir neçə dəfə yenidən cəhd etdik — bir dəqiqədən sonra yenidən cəhd edin və ya Parametrlər → AI Təminatçısı bölməsində təminatçını/modeli dəyişin."
+            "value": "AI təminatçısı hazırda həddən artıq yüklənib. Bir neçə dəfə yenidən cəhd etdik — bir dəqiqədən sonra yenidən cəhd edin və ya Parametrlər → Süni intellekt modelləri bölməsində təminatçını/modeli dəyişin."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Poskytovatel AI je teď přetížený. Několikrát jsme to zkusili znovu — zkus to za minutu, nebo změň poskytovatele či model v Nastavení → Poskytovatel AI."
+            "value": "Poskytovatel AI je teď přetížený. Několikrát jsme to zkusili znovu — zkus to za minutu, nebo změň poskytovatele či model v Nastavení → Modely AI."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Der KI-Anbieter ist gerade überlastet. Wir haben es mehrmals versucht – probiere es in einer Minute erneut oder wechsle Anbieter/Modell unter Einstellungen → KI-Anbieter."
+            "value": "Der KI-Anbieter ist gerade überlastet. Wir haben es mehrmals versucht – probiere es in einer Minute erneut oder wechsle Anbieter/Modell unter Einstellungen → KI-Modelle."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le fournisseur d’IA est surchargé pour le moment. Nous avons réessayé plusieurs fois — réessayez dans une minute ou changez de fournisseur/modèle dans Réglages → Fournisseur d’IA."
+            "value": "Le fournisseur d’IA est surchargé pour le moment. Nous avons réessayé plusieurs fois — réessayez dans une minute ou changez de fournisseur/modèle dans Réglages → Modèles d’IA."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "AI प्रदाता अभी ओवरलोड है। हमने कुछ बार दोबारा कोशिश की — एक मिनट बाद फिर कोशिश करें, या सेटिंग्स → AI प्रदाता में प्रदाता/मॉडल बदलें।"
+            "value": "AI प्रदाता अभी ओवरलोड है। हमने कुछ बार दोबारा कोशिश की — एक मिनट बाद फिर कोशिश करें, या सेटिंग्स → AI मॉडल में प्रदाता/मॉडल बदलें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Il fornitore IA è sovraccarico in questo momento. Abbiamo riprovato alcune volte: riprova tra un minuto oppure cambia fornitore/modello in Impostazioni → Fornitore IA."
+            "value": "Il fornitore IA è sovraccarico in questo momento. Abbiamo riprovato alcune volte: riprova tra un minuto oppure cambia fornitore/modello in Impostazioni → Modelli IA."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "AIプロバイダが現在混み合っています。数回再試行しました。1分後にもう一度試すか、設定 → AIプロバイダでプロバイダやモデルを切り替えてください。"
+            "value": "AIプロバイダが現在混み合っています。数回再試行しました。1分後にもう一度試すか、設定 → AIモデルでプロバイダやモデルを切り替えてください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "현재 AI 제공자가 과부하 상태입니다. 몇 번 다시 시도했습니다. 1분 후 다시 시도하거나 설정 → AI 제공자에서 제공자/모델을 변경하세요."
+            "value": "현재 AI 제공자가 과부하 상태입니다. 몇 번 다시 시도했습니다. 1분 후 다시 시도하거나 설정 → AI 모델에서 제공자/모델을 변경하세요."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "De AI-provider is momenteel overbelast. We hebben het een paar keer opnieuw geprobeerd — probeer het over een minuut opnieuw of kies een andere provider/ander model in Instellingen → AI-provider."
+            "value": "De AI-provider is momenteel overbelast. We hebben het een paar keer opnieuw geprobeerd — probeer het over een minuut opnieuw of kies een andere provider/ander model in Instellingen → AI-modellen."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dostawca AI jest teraz przeciążony. Ponowiliśmy próbę kilka razy — spróbuj za minutę lub zmień dostawcę/model w Ustawienia → Dostawca AI."
+            "value": "Dostawca AI jest teraz przeciążony. Ponowiliśmy próbę kilka razy — spróbuj za minutę lub zmień dostawcę/model w Ustawienia → Modele AI."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O provedor de IA está sobrecarregado agora. Tentamos algumas vezes — tente de novo em um minuto ou troque de provedor/modelo em Ajustes → Provedor de IA."
+            "value": "O provedor de IA está sobrecarregado agora. Tentamos algumas vezes — tente de novo em um minuto ou troque de provedor/modelo em Ajustes → Modelos de IA."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Furnizorul AI este suprasolicitat acum. Am reîncercat de câteva ori — încearcă din nou peste un minut sau schimbă furnizorul/modelul în Setări → Furnizor AI."
+            "value": "Furnizorul AI este suprasolicitat acum. Am reîncercat de câteva ori — încearcă din nou peste un minut sau schimbă furnizorul/modelul în Setări → Modele AI."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Провайдер ИИ сейчас перегружен. Мы повторили попытку несколько раз — попробуйте через минуту или смените провайдера/модель в «Настройки → Поставщик ИИ»."
+            "value": "Провайдер ИИ сейчас перегружен. Мы повторили попытку несколько раз — попробуйте через минуту или смените провайдера/модель в «Настройки → Модели ИИ»."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "AI 提供商当前负载过高。我们已重试数次——请一分钟后再试，或在“设置 → AI 提供商”中切换提供商/模型。"
+            "value": "AI 提供商当前负载过高。我们已重试数次——请一分钟后再试，或在“设置 → AI 模型”中切换提供商/模型。"
           }
         }
       }
@@ -1697,115 +1697,115 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The AI request failed. Try again, or switch provider in Settings → AI Provider."
+            "value": "The AI request failed. Try again, or switch provider in Settings → AI Models."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "La solicitud a la IA falló. Inténtalo de nuevo o cambia de proveedor en Ajustes → Proveedor de IA."
+            "value": "La solicitud a la IA falló. Inténtalo de nuevo o cambia de proveedor en Ajustes → Modelos de IA."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Запит до ШІ не вдався. Спробуйте ще раз або змініть провайдера в Налаштування → Провайдер ШІ."
+            "value": "Запит до ШІ не вдався. Спробуйте ще раз або змініть провайдера в Налаштування → Моделі ШІ."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yapay zeka isteği başarısız oldu. Tekrar deneyin veya Ayarlar → Yapay Zeka Sağlayıcısı'ndan sağlayıcı değiştirin."
+            "value": "Yapay zeka isteği başarısız oldu. Tekrar deneyin veya Ayarlar → Yapay zekâ modelleri bölümünden sağlayıcı değiştirin."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "فشل طلب الذكاء الاصطناعي. حاول مرة أخرى، أو غيّر المزود في الإعدادات ← مزود الذكاء الاصطناعي."
+            "value": "فشل طلب الذكاء الاصطناعي. حاول مرة أخرى، أو غيّر المزود في الإعدادات ← نماذج الذكاء الاصطناعي."
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "AI sorğusu uğursuz oldu. Yenidən cəhd edin və ya Parametrlər → AI Təminatçısı bölməsində təminatçını dəyişin."
+            "value": "AI sorğusu uğursuz oldu. Yenidən cəhd edin və ya Parametrlər → Süni intellekt modelləri bölməsində təminatçını dəyişin."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Požadavek na AI selhal. Zkus to znovu, nebo změň poskytovatele v Nastavení → Poskytovatel AI."
+            "value": "Požadavek na AI selhal. Zkus to znovu, nebo změň poskytovatele v Nastavení → Modely AI."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die KI-Anfrage ist fehlgeschlagen. Versuche es erneut oder wechsle den Anbieter unter Einstellungen → KI-Anbieter."
+            "value": "Die KI-Anfrage ist fehlgeschlagen. Versuche es erneut oder wechsle den Anbieter unter Einstellungen → KI-Modelle."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "La requête à l’IA a échoué. Réessayez ou changez de fournisseur dans Réglages → Fournisseur d’IA."
+            "value": "La requête à l’IA a échoué. Réessayez ou changez de fournisseur dans Réglages → Modèles d’IA."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "AI अनुरोध विफल हुआ। फिर से कोशिश करें, या सेटिंग्स → AI प्रदाता में प्रदाता बदलें।"
+            "value": "AI अनुरोध विफल हुआ। फिर से कोशिश करें, या सेटिंग्स → AI मॉडल में प्रदाता बदलें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "La richiesta all’IA non è riuscita. Riprova oppure cambia fornitore in Impostazioni → Fornitore IA."
+            "value": "La richiesta all’IA non è riuscita. Riprova oppure cambia fornitore in Impostazioni → Modelli IA."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "AIリクエストに失敗しました。もう一度試すか、設定 → AIプロバイダでプロバイダを切り替えてください。"
+            "value": "AIリクエストに失敗しました。もう一度試すか、設定 → AIモデルでプロバイダを切り替えてください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "AI 요청에 실패했습니다. 다시 시도하거나 설정 → AI 제공자에서 제공자를 변경하세요."
+            "value": "AI 요청에 실패했습니다. 다시 시도하거나 설정 → AI 모델에서 제공자를 변경하세요."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Het AI-verzoek is mislukt. Probeer het opnieuw of kies een andere provider in Instellingen → AI-provider."
+            "value": "Het AI-verzoek is mislukt. Probeer het opnieuw of kies een andere provider in Instellingen → AI-modellen."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Żądanie do AI nie powiodło się. Spróbuj ponownie lub zmień dostawcę w Ustawienia → Dostawca AI."
+            "value": "Żądanie do AI nie powiodło się. Spróbuj ponownie lub zmień dostawcę w Ustawienia → Modele AI."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A solicitação à IA falhou. Tente novamente ou troque de provedor em Ajustes → Provedor de IA."
+            "value": "A solicitação à IA falhou. Tente novamente ou troque de provedor em Ajustes → Modelos de IA."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Solicitarea AI a eșuat. Încearcă din nou sau schimbă furnizorul în Setări → Furnizor AI."
+            "value": "Solicitarea AI a eșuat. Încearcă din nou sau schimbă furnizorul în Setări → Modele AI."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Запрос к ИИ не выполнен. Повторите попытку или смените провайдера в «Настройки → Поставщик ИИ»."
+            "value": "Запрос к ИИ не выполнен. Повторите попытку или смените провайдера в «Настройки → Модели ИИ»."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "AI 请求失败。请重试，或在“设置 → AI 提供商”中切换提供商。"
+            "value": "AI 请求失败。请重试，或在“设置 → AI 模型”中切换提供商。"
           }
         }
       }
@@ -1816,115 +1816,115 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The on-device AI runtime is unavailable. Check the downloaded model in Settings → AI Provider."
+            "value": "The on-device AI runtime is unavailable. Check the downloaded model in Settings → AI Models."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "El motor de IA en el dispositivo no está disponible. Revisa el modelo descargado en Ajustes → Proveedor de IA."
+            "value": "El motor de IA en el dispositivo no está disponible. Revisa el modelo descargado en Ajustes → Modelos de IA."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Локальне середовище ШІ недоступне. Перевірте завантажену модель у Налаштування → Провайдер ШІ."
+            "value": "Локальне середовище ШІ недоступне. Перевірте завантажену модель у Налаштування → Моделі ШІ."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cihaz üzerindeki yapay zeka çalışma zamanı kullanılamıyor. Ayarlar → Yapay Zeka Sağlayıcısı'ndan indirilen modeli kontrol edin."
+            "value": "Cihaz üzerindeki yapay zeka çalışma zamanı kullanılamıyor. Ayarlar → Yapay zekâ modelleri bölümünden indirilen modeli kontrol edin."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "بيئة تشغيل الذكاء الاصطناعي على الجهاز غير متاحة. تحقق من النموذج الذي تم تنزيله في الإعدادات ← مزود الذكاء الاصطناعي."
+            "value": "بيئة تشغيل الذكاء الاصطناعي على الجهاز غير متاحة. تحقق من النموذج الذي تم تنزيله في الإعدادات ← نماذج الذكاء الاصطناعي."
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cihazdaxili AI mühiti əlçatan deyil. Parametrlər → AI Təminatçısı bölməsində endirilmiş modeli yoxlayın."
+            "value": "Cihazdaxili AI mühiti əlçatan deyil. Parametrlər → Süni intellekt modelləri bölməsində endirilmiş modeli yoxlayın."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Prostředí AI v zařízení není dostupné. Zkontroluj stažený model v Nastavení → Poskytovatel AI."
+            "value": "Prostředí AI v zařízení není dostupné. Zkontroluj stažený model v Nastavení → Modely AI."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die KI-Laufzeit auf dem Gerät ist nicht verfügbar. Prüfe das heruntergeladene Modell unter Einstellungen → KI-Anbieter."
+            "value": "Die KI-Laufzeit auf dem Gerät ist nicht verfügbar. Prüfe das heruntergeladene Modell unter Einstellungen → KI-Modelle."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le moteur d’IA sur l’appareil est indisponible. Vérifiez le modèle téléchargé dans Réglages → Fournisseur d’IA."
+            "value": "Le moteur d’IA sur l’appareil est indisponible. Vérifiez le modèle téléchargé dans Réglages → Modèles d’IA."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "ऑन-डिवाइस AI रनटाइम उपलब्ध नहीं है। सेटिंग्स → AI प्रदाता में डाउनलोड किया गया मॉडल जाँचें।"
+            "value": "ऑन-डिवाइस AI रनटाइम उपलब्ध नहीं है। सेटिंग्स → AI मॉडल में डाउनलोड किया गया मॉडल जाँचें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Il runtime IA sul dispositivo non è disponibile. Controlla il modello scaricato in Impostazioni → Fornitore IA."
+            "value": "Il runtime IA sul dispositivo non è disponibile. Controlla il modello scaricato in Impostazioni → Modelli IA."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "オンデバイスAIのランタイムを利用できません。設定 → AIプロバイダでダウンロード済みのモデルを確認してください。"
+            "value": "オンデバイスAIのランタイムを利用できません。設定 → AIモデルでダウンロード済みのモデルを確認してください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "온디바이스 AI 런타임을 사용할 수 없습니다. 설정 → AI 제공자에서 다운로드한 모델을 확인하세요."
+            "value": "온디바이스 AI 런타임을 사용할 수 없습니다. 설정 → AI 모델에서 다운로드한 모델을 확인하세요."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "De AI-runtime op het apparaat is niet beschikbaar. Controleer het gedownloade model in Instellingen → AI-provider."
+            "value": "De AI-runtime op het apparaat is niet beschikbaar. Controleer het gedownloade model in Instellingen → AI-modellen."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Środowisko AI na urządzeniu jest niedostępne. Sprawdź pobrany model w Ustawienia → Dostawca AI."
+            "value": "Środowisko AI na urządzeniu jest niedostępne. Sprawdź pobrany model w Ustawienia → Modele AI."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O ambiente de IA no dispositivo não está disponível. Verifique o modelo baixado em Ajustes → Provedor de IA."
+            "value": "O ambiente de IA no dispositivo não está disponível. Verifique o modelo baixado em Ajustes → Modelos de IA."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mediul AI de pe dispozitiv nu este disponibil. Verifică modelul descărcat în Setări → Furnizor AI."
+            "value": "Mediul AI de pe dispozitiv nu este disponibil. Verifică modelul descărcat în Setări → Modele AI."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Среда ИИ на устройстве недоступна. Проверьте загруженную модель в «Настройки → Поставщик ИИ»."
+            "value": "Среда ИИ на устройстве недоступна. Проверьте загруженную модель в «Настройки → Модели ИИ»."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "设备端 AI 运行环境不可用。请在“设置 → AI 提供商”中检查已下载的模型。"
+            "value": "设备端 AI 运行环境不可用。请在“设置 → AI 模型”中检查已下载的模型。"
           }
         }
       }

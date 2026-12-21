@@ -665,32 +665,46 @@ final class calorietrackerUITests: XCTestCase {
 
         openSettingsCategory("aiProviders", in: app)
 
-        XCTAssertTrue(app.navigationBars["AI Providers & Fallbacks"].exists)
-        let primary = app.buttons["settings.ai.primaryProvider"]
+        XCTAssertTrue(app.navigationBars["AI Models"].exists)
+        let primary = app.buttons["settings.ai.photo"]
         reveal(primary, in: app)
-        waitForValue("Google Gemini", in: primary)
+        XCTAssertTrue((primary.value as? String)?.hasPrefix("Google Gemini · ") == true)
+        let text = app.buttons["settings.ai.text"]
+        reveal(text, in: app)
+        waitForValue("DeepSeek · deepseek-flash", in: text)
+        waitForValue("None", in: app.buttons["settings.ai.photoBackup"])
+        waitForValue("None", in: app.buttons["settings.ai.textBackup"])
+        let overview = XCTAttachment(screenshot: app.screenshot())
+        overview.name = "AI Models"
+        overview.lifetime = .keepAlways
+        add(overview)
+        let backup = app.buttons["settings.ai.photoBackup"]
+        backup.tap()
+        let search = app.searchFields.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        type("Ollama", into: search, app: app)
+        let local = app.descendants(matching: .any)["settings.ai.model.Ollama (Local).qwen4"].firstMatch
+        XCTAssertTrue(local.waitForExistence(timeout: 5))
+        local.tap()
+        app.buttons["Save"].tap()
+        waitForValue("Ollama (Local) · qwen4", in: backup)
+        waitForValue("DeepSeek · deepseek-flash", in: text)
+        backup.tap()
+        app.buttons["None"].tap()
+        waitForValue("None", in: backup)
+        let downloads = app.buttons["On-Device Models"]
+        reveal(downloads, in: app)
+        downloads.tap()
 
         let source = app.descendants(matching: .any)["settings.localModel.gemma.source"].firstMatch
         reveal(source, in: app)
         // AX frame subtraction can report exactly 44 pt as 43.999999999999986.
         XCTAssertGreaterThanOrEqual(source.frame.height + 1e-9, 44)
         let modelScreenshot = XCTAttachment(screenshot: app.screenshot())
-        modelScreenshot.name = "AI Providers model source"
+        modelScreenshot.name = "AI Models model source"
         modelScreenshot.lifetime = .keepAlways
         add(modelScreenshot)
 
-        // Scroll to the actual controls: the lazy section header may appear
-        // before its rows, and a native picker combines its label and value.
-        let separate = app.switches["settings.ai.useSeparateText"]
-        reveal(separate, in: app)
-        waitForValue("1", in: separate)
-        let textProvider = app.buttons["settings.ai.textProvider"]
-        reveal(textProvider, in: app)
-        waitForValue("DeepSeek", in: textProvider)
-        let textModel = app.buttons["settings.ai.textModel"]
-        reveal(textModel, in: app)
-        // The saved legacy ID above must migrate to the current DeepSeek preset.
-        waitForValue("deepseek-flash", in: textModel)
     }
 
     @MainActor
@@ -699,26 +713,24 @@ final class calorietrackerUITests: XCTestCase {
         app.launchArguments += [
             "-AppleLanguages", "(en)",
             "-separateTextProviderEnabled", "YES",
-            // A long native menu can open scrolled to its selection. Start
-            // near Apple Intelligence so this test does not depend on the
-            // OS's popup hierarchy or scroll position.
             "-selectedTextAIProvider", "Google Gemini",
         ]
         app.launch()
 
         openSettingsCategory("aiProviders", in: app)
 
-        let provider = app.buttons["settings.ai.textProvider"]
+        let provider = app.buttons["settings.ai.text"]
         reveal(provider, in: app)
-        waitForValue("Google Gemini", in: provider)
+        XCTAssertTrue((provider.value as? String)?.hasPrefix("Google Gemini · ") == true)
         provider.tap()
-        let appleIntelligence = app.buttons["settings.ai.textOption.Apple Intelligence (On-Device)"]
+        let search = app.searchFields.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        type("Apple", into: search, app: app)
+        let appleIntelligence = app.descendants(matching: .any)["settings.ai.model.Apple Intelligence (On-Device).System Language Model"].firstMatch
         XCTAssertTrue(appleIntelligence.waitForExistence(timeout: 5))
         appleIntelligence.tap()
-        waitForValue("Apple Intelligence (On-Device)", in: provider)
-        let systemModel = app.staticTexts["settings.ai.systemTextModel"]
-        reveal(systemModel, in: app)
-        XCTAssertEqual(systemModel.label, "System Language Model")
+        XCTAssertTrue(app.staticTexts["System Language Model"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Test Connection"].exists)
     }
 
     @MainActor

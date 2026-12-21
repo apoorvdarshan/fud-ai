@@ -242,7 +242,7 @@ struct VoiceAssistantSettingsView: View {
     private var addKeyLink: some View {
         NavigationLink(value: ProfileSettingsCategory.aiProviders) {
             Label {
-                Text("Add an API Key in AI Providers")
+                Text("Add an API Key in AI Models")
             } icon: {
                 Image(systemName: "key.horizontal")
                     .foregroundStyle(AppColors.calorie)

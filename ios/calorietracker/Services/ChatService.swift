@@ -20,8 +20,8 @@ struct ChatService {
             switch self {
             case .noAPIKey:
                 return String(
-                    localized: "No API key configured. Add your key in Settings → AI Provider.",
-                    comment: "Coach chat error when no AI provider API key is saved. Settings → AI Provider is the screen path."
+                    localized: "No API key configured. Add your key in Settings → AI Models.",
+                    comment: "Coach chat error when no AI provider API key is saved. Settings → AI Models is the screen path."
                 )
             case .networkError(let err):
                 return String(
@@ -456,7 +456,7 @@ struct ChatService {
     /// The user's own instructions from AI provider settings, when they wrote any.
     static func userContextLines() -> [String] {
         guard let userContext = AIProviderSettings.currentUserContext else { return [] }
-        return ["", "## User-supplied context (Settings → AI Provider)", userContext]
+        return ["", "## User-supplied context (Settings → AI Models)", userContext]
     }
 
     // MARK: - OpenAI-compatible (/chat/completions) — covers 10 of 13 providers
@@ -805,7 +805,7 @@ struct ChatService {
                 "contents": contents,
                 "tools": [toolsObj],
             ]
-            if model.hasPrefix("gemini-4-") {
+            if model.hasPrefix("gemini-4-") || model == "gemini-helium" {
                 body["generationConfig"] = ["thinkingConfig": ["thinkingLevel": "low"]]
             }
             let data = try await send(
@@ -1088,7 +1088,7 @@ struct ChatService {
     }
 
     private static func friendlyMessage(for status: Int, raw: String) -> String {
-        let keyRejected = "Your API key was rejected. Open Settings → AI Provider and re-paste a valid key."
+        let keyRejected = "Your API key was rejected. Open Settings → AI Models and re-paste a valid key."
         // A bad/expired Gemini key comes back as HTTP 400 (INVALID_ARGUMENT), not 401/403, so
         // match the key-invalid markers in the provider message (mirrors Android #99/#113).
         let hasKeyInvalidMarker = raw.range(of: "api key not valid", options: .caseInsensitive) != nil
@@ -1097,9 +1097,9 @@ struct ChatService {
             || raw.range(of: "api_key_expired", options: .caseInsensitive) != nil
         switch status {
         case 503, 529:
-            return "The AI provider is overloaded right now. We retried a few times — please try again in a minute, or switch to a different provider/model in Settings → AI Provider."
+            return "The AI provider is overloaded right now. We retried a few times — please try again in a minute, or switch to a different provider/model in Settings → AI Models."
         case 429:
-            return "Rate limit hit on your API key. Wait a minute, or switch to another provider in Settings → AI Provider."
+            return "Rate limit hit on your API key. Wait a minute, or switch to another provider in Settings → AI Models."
         case 400 where hasKeyInvalidMarker:
             return keyRejected
         case 401, 403:

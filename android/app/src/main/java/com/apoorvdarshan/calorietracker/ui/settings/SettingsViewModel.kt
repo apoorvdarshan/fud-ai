@@ -10,6 +10,8 @@ import androidx.lifecycle.viewModelScope
 import com.apoorvdarshan.calorietracker.AppContainer
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.AIProvider
+import com.apoorvdarshan.calorietracker.models.ModelChoice
+import com.apoorvdarshan.calorietracker.models.ModelSlot
 import com.apoorvdarshan.calorietracker.models.AddMenuConfig
 import com.apoorvdarshan.calorietracker.models.FoodLogMethod
 import com.apoorvdarshan.calorietracker.models.WorkoutDockAction
@@ -571,107 +573,41 @@ class SettingsViewModel(val container: AppContainer) : ViewModel() {
         }
     }
 
-    fun setFallbackEnabled(v: Boolean) {
-        viewModelScope.launch {
-            container.prefs.setFallbackEnabled(v)
-            _ui.value = _ui.value.copy(fallbackEnabled = v)
-        }
+    fun saveProviderKey(provider: AIProvider, value: String?) {
+        val store = container.keyStore
+        store.setApiKey(provider, value)
+        val state = _ui.value
+        _ui.value = state.copy(
+            apiKeyMasked = maskKey(store.apiKey(state.selectedAI)),
+            textApiKeyMasked = maskKey(store.apiKey(state.selectedTextAI)),
+            fallbackApiKeyMasked = maskKey(store.apiKey(state.fallbackProvider)),
+            textFallbackApiKeyMasked = maskKey(store.apiKey(state.textFallbackProvider)),
+            speechApiKeyMasked = maskKey(store.speechApiKey(state.selectedSpeech)),
+            speechFallbackApiKeyMasked = maskKey(store.speechApiKey(state.speechFallbackProvider))
+        )
     }
 
-    fun selectFallbackProvider(p: AIProvider) {
-        if (p !in _ui.value.availableVisionProviders) return
-        viewModelScope.launch {
-            container.prefs.setSelectedFallbackProvider(p)
-            // Reset model to provider default if old model isn't in the new provider's list.
-            var newModel = p.supportedModelOrDefault(_ui.value.fallbackModel)
-            val primary = _ui.value.selectedAI
-            val primaryUrl = container.prefs.customBaseUrl(primary).first()?.takeIf { it.isNotEmpty() }
-                ?: primary.baseUrl
-            val fallbackUrl = container.prefs.fallbackCustomBaseUrl(p).first()?.takeIf { it.isNotEmpty() }
-                ?: p.baseUrl
-            if (p == primary && newModel == _ui.value.selectedModel && primaryUrl == fallbackUrl) {
-                newModel = p.models.firstOrNull { it != _ui.value.selectedModel } ?: newModel
-            }
-            container.prefs.setSelectedFallbackModel(newModel)
-            val masked = maskKey(container.keyStore.apiKey(p))
-            _ui.value = _ui.value.copy(fallbackProvider = p, fallbackModel = newModel, fallbackApiKeyMasked = masked)
-        }
-    }
-
-    fun selectFallbackModel(m: String) {
-        viewModelScope.launch {
-            val model = _ui.value.fallbackProvider.supportedModelOrDefault(m)
-            container.prefs.setSelectedFallbackModel(model)
-            _ui.value = _ui.value.copy(fallbackModel = model)
-        }
-    }
-
-    fun setFallbackApiKey(raw: String) {
-        viewModelScope.launch {
-            val p = _ui.value.fallbackProvider
-            container.keyStore.setApiKey(p, raw.takeIf { it.isNotBlank() })
-            val masked = maskKey(raw.takeIf { it.isNotBlank() })
-            _ui.value = _ui.value.copy(
-                fallbackApiKeyMasked = masked,
-                apiKeyMasked = if (p == _ui.value.selectedAI) masked else _ui.value.apiKeyMasked,
-                textApiKeyMasked = if (p == _ui.value.selectedTextAI) masked else _ui.value.textApiKeyMasked,
-                textFallbackApiKeyMasked = if (p == _ui.value.textFallbackProvider) masked else _ui.value.textFallbackApiKeyMasked
+    suspend fun saveModel(slot: ModelSlot, choice: ModelChoice?, endpoint: String, newKey: String) {
+        if (choice != null && newKey.isNotBlank()) saveProviderKey(choice.provider, newKey)
+        container.prefs.saveModelChoice(slot, choice, endpoint)
+        val state = _ui.value
+        val masked = choice?.let { maskKey(container.keyStore.apiKey(it.provider)) }
+        _ui.value = when (slot) {
+            ModelSlot.PHOTO -> state.copy(
+                selectedAI = requireNotNull(choice).provider, selectedModel = choice.model, apiKeyMasked = masked.orEmpty()
             )
-        }
-    }
-
-    fun setTextFallbackEnabled(enabled: Boolean) {
-        viewModelScope.launch {
-            container.prefs.setTextFallbackEnabled(enabled)
-            _ui.value = _ui.value.copy(textFallbackEnabled = enabled)
-        }
-    }
-
-    fun selectTextFallbackProvider(provider: AIProvider) {
-        if (provider !in _ui.value.availableTextProviders) return
-        viewModelScope.launch {
-            container.prefs.setSelectedTextFallbackProvider(provider)
-            var model = provider.supportedTextModelOrDefault(_ui.value.textFallbackModel)
-            val primary = if (_ui.value.separateTextProviderEnabled) _ui.value.selectedTextAI else _ui.value.selectedAI
-            val primaryModel = if (_ui.value.separateTextProviderEnabled) {
-                _ui.value.selectedTextModel
-            } else {
-                _ui.value.selectedModel
-            }
-            val primaryUrl = container.prefs.customBaseUrl(primary).first()?.takeIf { it.isNotEmpty() }
-                ?: primary.baseUrl
-            val fallbackUrl = container.prefs.fallbackCustomBaseUrl(provider).first()?.takeIf { it.isNotEmpty() }
-                ?: provider.baseUrl
-            if (provider == primary && model == primaryModel && primaryUrl == fallbackUrl) {
-                model = provider.textModels.firstOrNull { it != primaryModel } ?: model
-            }
-            container.prefs.setSelectedTextFallbackModel(model)
-            _ui.value = _ui.value.copy(
-                textFallbackProvider = provider,
-                textFallbackModel = model,
-                textFallbackApiKeyMasked = maskKey(container.keyStore.apiKey(provider))
+            ModelSlot.TEXT -> state.copy(
+                separateTextProviderEnabled = choice != null, selectedTextAI = choice?.provider ?: state.selectedTextAI,
+                selectedTextModel = choice?.model ?: state.selectedTextModel, textApiKeyMasked = masked ?: state.textApiKeyMasked
             )
-        }
-    }
-
-    fun selectTextFallbackModel(model: String) {
-        viewModelScope.launch {
-            val resolved = _ui.value.textFallbackProvider.supportedTextModelOrDefault(model)
-            container.prefs.setSelectedTextFallbackModel(resolved)
-            _ui.value = _ui.value.copy(textFallbackModel = resolved)
-        }
-    }
-
-    fun setTextFallbackApiKey(raw: String) {
-        viewModelScope.launch {
-            val provider = _ui.value.textFallbackProvider
-            container.keyStore.setApiKey(provider, raw.takeIf { it.isNotBlank() })
-            val masked = maskKey(raw.takeIf { it.isNotBlank() })
-            _ui.value = _ui.value.copy(
-                textFallbackApiKeyMasked = masked,
-                apiKeyMasked = if (provider == _ui.value.selectedAI) masked else _ui.value.apiKeyMasked,
-                textApiKeyMasked = if (provider == _ui.value.selectedTextAI) masked else _ui.value.textApiKeyMasked,
-                fallbackApiKeyMasked = if (provider == _ui.value.fallbackProvider) masked else _ui.value.fallbackApiKeyMasked
+            ModelSlot.PHOTO_BACKUP -> state.copy(
+                fallbackEnabled = choice != null, fallbackProvider = choice?.provider ?: state.fallbackProvider,
+                fallbackModel = choice?.model ?: state.fallbackModel, fallbackApiKeyMasked = masked ?: state.fallbackApiKeyMasked
+            )
+            ModelSlot.TEXT_BACKUP -> state.copy(
+                textFallbackEnabled = choice != null, textFallbackProvider = choice?.provider ?: state.textFallbackProvider,
+                textFallbackModel = choice?.model ?: state.textFallbackModel,
+                textFallbackApiKeyMasked = masked ?: state.textFallbackApiKeyMasked
             )
         }
     }
@@ -764,104 +700,6 @@ class SettingsViewModel(val container: AppContainer) : ViewModel() {
             container.prefs.setMealSchedule(validated)
             CurrentMealSchedule.value = validated
             _ui.value = _ui.value.copy(mealSchedule = validated)
-        }
-    }
-
-    fun selectProvider(p: AIProvider) {
-        if (p !in _ui.value.availableVisionProviders) return
-        viewModelScope.launch {
-            val model = container.prefs.switchPrimaryAIProvider(p)
-            val masked = maskKey(container.keyStore.apiKey(p))
-            _ui.value = _ui.value.copy(selectedAI = p, selectedModel = model, apiKeyMasked = masked)
-        }
-    }
-
-    fun selectModel(m: String) {
-        viewModelScope.launch {
-            val model = _ui.value.selectedAI.supportedModelOrDefault(m)
-            container.prefs.setSelectedAIModel(model)
-            _ui.value = _ui.value.copy(selectedModel = model)
-        }
-    }
-
-    fun setApiKey(raw: String) {
-        viewModelScope.launch {
-            val p = _ui.value.selectedAI
-            container.keyStore.setApiKey(p, raw.takeIf { it.isNotBlank() })
-            val masked = maskKey(raw.takeIf { it.isNotBlank() })
-            val speechMasked = if (_ui.value.selectedSpeech.matchingAIProvider == p) {
-                maskKey(container.keyStore.speechApiKey(_ui.value.selectedSpeech))
-            } else {
-                _ui.value.speechApiKeyMasked
-            }
-            val speechFallbackMasked = if (_ui.value.speechFallbackProvider.matchingAIProvider == p) {
-                maskKey(container.keyStore.speechApiKey(_ui.value.speechFallbackProvider))
-            } else {
-                _ui.value.speechFallbackApiKeyMasked
-            }
-            _ui.value = _ui.value.copy(
-                apiKeyMasked = masked,
-                textApiKeyMasked = if (p == _ui.value.selectedTextAI) masked else _ui.value.textApiKeyMasked,
-                fallbackApiKeyMasked = if (p == _ui.value.fallbackProvider) masked else _ui.value.fallbackApiKeyMasked,
-                textFallbackApiKeyMasked = if (p == _ui.value.textFallbackProvider) masked else _ui.value.textFallbackApiKeyMasked,
-                speechApiKeyMasked = speechMasked,
-                speechFallbackApiKeyMasked = speechFallbackMasked
-            )
-        }
-    }
-
-    fun setSeparateTextProviderEnabled(enabled: Boolean) {
-        viewModelScope.launch {
-            container.prefs.setSeparateTextProviderEnabled(enabled)
-            _ui.value = _ui.value.copy(separateTextProviderEnabled = enabled)
-        }
-    }
-
-    fun selectTextProvider(provider: AIProvider) {
-        if (provider !in _ui.value.availableTextProviders) return
-        viewModelScope.launch {
-            container.prefs.setSelectedTextAIProvider(provider)
-            val model = provider.defaultTextModel
-            container.prefs.setSelectedTextAIModel(model)
-            _ui.value = _ui.value.copy(
-                selectedTextAI = provider,
-                selectedTextModel = model,
-                textApiKeyMasked = maskKey(container.keyStore.apiKey(provider))
-            )
-        }
-    }
-
-    fun selectTextModel(model: String) {
-        viewModelScope.launch {
-            val resolved = _ui.value.selectedTextAI.supportedTextModelOrDefault(model)
-            container.prefs.setSelectedTextAIModel(resolved)
-            _ui.value = _ui.value.copy(selectedTextModel = resolved)
-        }
-    }
-
-    fun setTextApiKey(raw: String) {
-        viewModelScope.launch {
-            val provider = _ui.value.selectedTextAI
-            container.keyStore.setApiKey(provider, raw.takeIf { it.isNotBlank() })
-            val masked = maskKey(raw.takeIf { it.isNotBlank() })
-            val speechMasked = if (_ui.value.selectedSpeech.matchingAIProvider == provider) {
-                maskKey(container.keyStore.speechApiKey(_ui.value.selectedSpeech))
-            } else {
-                _ui.value.speechApiKeyMasked
-            }
-            val speechFallbackMasked = if (_ui.value.speechFallbackProvider.matchingAIProvider == provider) {
-                maskKey(container.keyStore.speechApiKey(_ui.value.speechFallbackProvider))
-            } else {
-                _ui.value.speechFallbackApiKeyMasked
-            }
-            _ui.value = _ui.value.copy(
-                textApiKeyMasked = masked,
-                apiKeyMasked = if (provider == _ui.value.selectedAI) masked else _ui.value.apiKeyMasked,
-                fallbackApiKeyMasked = if (provider == _ui.value.fallbackProvider) masked else _ui.value.fallbackApiKeyMasked,
-                textFallbackApiKeyMasked = if (provider == _ui.value.textFallbackProvider) masked else _ui.value.textFallbackApiKeyMasked,
-                speechApiKeyMasked = speechMasked,
-                speechFallbackApiKeyMasked = speechFallbackMasked
-            )
         }
     }
 
@@ -1685,57 +1523,6 @@ class SettingsViewModel(val container: AppContainer) : ViewModel() {
      *  total to the sum of the macros. */
     fun resetCaloriesLock() {
         updateProfile { it.resetCaloriesToBalance() }
-    }
-
-    fun setCustomBaseUrl(provider: AIProvider, url: String) {
-        viewModelScope.launch {
-            container.prefs.setCustomBaseUrl(provider, url.takeIf { it.isNotBlank() })
-            reconcileImageFallbackAfterUrlChange()
-            reconcileTextFallbackAfterUrlChange()
-        }
-    }
-
-    fun setFallbackCustomBaseUrl(provider: AIProvider, url: String) {
-        viewModelScope.launch {
-            container.prefs.setFallbackCustomBaseUrl(provider, url.takeIf { it.isNotBlank() })
-            reconcileImageFallbackAfterUrlChange()
-            reconcileTextFallbackAfterUrlChange()
-        }
-    }
-
-    private suspend fun reconcileImageFallbackAfterUrlChange() {
-        if (!_ui.value.fallbackEnabled) return
-        val primary = _ui.value.selectedAI
-        val fallback = _ui.value.fallbackProvider
-        if (fallback != primary || _ui.value.fallbackModel != _ui.value.selectedModel) return
-        val primaryUrl = container.prefs.customBaseUrl(primary).first()?.takeIf { it.isNotEmpty() }
-            ?: primary.baseUrl
-        val fallbackUrl = container.prefs.fallbackCustomBaseUrl(fallback).first()?.takeIf { it.isNotEmpty() }
-            ?: fallback.baseUrl
-        if (primaryUrl != fallbackUrl) return
-        val alternate = fallback.models.firstOrNull { it != _ui.value.selectedModel } ?: return
-        container.prefs.setSelectedFallbackModel(alternate)
-        _ui.value = _ui.value.copy(fallbackModel = alternate)
-    }
-
-    private suspend fun reconcileTextFallbackAfterUrlChange() {
-        if (!_ui.value.textFallbackEnabled) return
-        val primary = if (_ui.value.separateTextProviderEnabled) _ui.value.selectedTextAI else _ui.value.selectedAI
-        val primaryModel = if (_ui.value.separateTextProviderEnabled) {
-            _ui.value.selectedTextModel
-        } else {
-            _ui.value.selectedModel
-        }
-        val fallback = _ui.value.textFallbackProvider
-        if (fallback != primary || _ui.value.textFallbackModel != primaryModel) return
-        val primaryUrl = container.prefs.customBaseUrl(primary).first()?.takeIf { it.isNotEmpty() }
-            ?: primary.baseUrl
-        val fallbackUrl = container.prefs.fallbackCustomBaseUrl(fallback).first()?.takeIf { it.isNotEmpty() }
-            ?: fallback.baseUrl
-        if (primaryUrl != fallbackUrl) return
-        val alternate = fallback.textModels.firstOrNull { it != primaryModel } ?: return
-        container.prefs.setSelectedTextFallbackModel(alternate)
-        _ui.value = _ui.value.copy(textFallbackModel = alternate)
     }
 
     private fun maskKey(key: String?): String =

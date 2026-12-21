@@ -92,7 +92,7 @@ object GeminiClient {
     fun thinkingLevel(model: String): String? {
         val id = model.trim().lowercase().substringAfterLast('/')
         when (id) {
-            "gemini-flash-lite-latest" -> return "minimal"
+            "gemini-flash-lite-latest", "gemini-helium" -> return "minimal"
             "gemini-flash-latest" -> return "low"
         }
         val match = geminiModelPattern.find(id) ?: return null

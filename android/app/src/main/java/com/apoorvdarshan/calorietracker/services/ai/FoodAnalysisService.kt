@@ -872,6 +872,22 @@ class FoodAnalysisService(
         )
     }
 
+    /** A direct, user-initiated probe. Never include user context, diary data or a fallback. */
+    suspend fun testConnection(provider: AIProvider, model: String, baseUrl: String, key: String?, photo: Boolean) {
+        val images = if (photo) {
+            val sample = android.graphics.Bitmap.createBitmap(128, 128, android.graphics.Bitmap.Config.ARGB_8888)
+            sample.eraseColor(android.graphics.Color.RED)
+            val output = java.io.ByteArrayOutputStream()
+            if (!sample.compress(android.graphics.Bitmap.CompressFormat.JPEG, 85, output)) throw AiError.ImageConversionFailed
+            listOf(output.toByteArray())
+        } else emptyList()
+        val reply = dispatch(
+            provider, model, baseUrl, key, "Reply with OK.", images, prefs.maxResponseTokens.first(),
+            prefs.aiRequestTimeoutSeconds.first(), false, prefs.openRouterReasoningEffort.first()
+        )
+        if (reply.isBlank()) throw AiError.InvalidResponse
+    }
+
     private suspend fun dispatch(
         provider: AIProvider,
         model: String,

@@ -83,7 +83,7 @@
     <string name="voice_notice_setup_title">Spraakassistent</string>
     <string name="voice_notice_setup_body">Praat om maaltijden te loggen, eten en barcodes te scannen en naar je voortgang te vragen. De spraakassistent werkt met een Fud AI Plus- of Pro-abonnement, of met je eigen API-sleutel van Gemini, OpenAI, xAI of Qwen.</string>
     <string name="voice_notice_missing_key_title">Voeg je %1$s-sleutel toe</string>
-    <string name="voice_notice_missing_key_body">De spraakassistent is ingesteld op %1$s. Daarvoor is je API-sleutel nodig. Voeg die toe bij AI-providers of kies een andere provider in de instellingen van de spraakassistent.</string>
+    <string name="voice_notice_missing_key_body">De spraakassistent is ingesteld op %1$s. Daarvoor is je API-sleutel nodig. Voeg die toe bij AI-modellen of kies een andere provider in de instellingen van de spraakassistent.</string>
     <string name="voice_notice_subscription_title">Fud AI-spraak vereist een Plus- of Pro-abonnement</string>
     <string name="voice_notice_subscription_body">Spraakgesprekken die door Fud AI worden gehost, zijn inbegrepen bij Plus (20 minuten per maand) en Pro (100 minuten per maand). Je kunt ook je eigen Gemini-, OpenAI-, xAI- of Qwen-sleutel gebruiken.</string>
     <string name="voice_notice_minutes_title">Je spraakminuten zijn op</string>
@@ -95,7 +95,7 @@
     <string name="voice_notice_mic_busy_title">De microfoon is niet beschikbaar.</string>
     <string name="voice_notice_mic_busy_body">Mogelijk gebruikt een andere app de microfoon. Sluit die app en probeer het opnieuw.</string>
     <string name="voice_notice_key_rejected_title">%1$s heeft de sleutel geweigerd</string>
-    <string name="voice_notice_key_rejected_body">Controleer bij AI-providers je API-sleutel voor %1$s, de facturering en de toegang tot modellen voor live spraakgesprekken.</string>
+    <string name="voice_notice_key_rejected_body">Controleer bij AI-modellen je API-sleutel voor %1$s, de facturering en de toegang tot modellen voor live spraakgesprekken.</string>
     <string name="voice_notice_unauthorized_title">Je abonnement kon niet worden geverifieerd</string>
     <string name="voice_notice_unauthorized_body">Fud AI kon je abonnement niet bevestigen. Probeer Aankopen herstellen in Instellingen → AI-toegang.</string>
     <string name="voice_notice_busy_title">Te veel verzoeken</string>
@@ -116,11 +116,11 @@
     <string name="voice_settings_language_auto">Automatisch</string>
     <string name="voice_settings_language_app">Taal van de app</string>
     <string name="voice_settings_using">%1$s wordt gebruikt</string>
-    <string name="voice_settings_add_key">Voeg je %1$s-sleutel toe bij AI-providers</string>
+    <string name="voice_settings_add_key">Voeg je %1$s-sleutel toe bij AI-modellen</string>
     <string name="voice_settings_key_missing">Geen API-sleutel voor %1$s bewaard</string>
     <string name="voice_settings_needs_plan">Fud AI-spraak vereist een Plus- of Pro-abonnement</string>
     <string name="voice_settings_needs_setup">Neem Plus of Pro, of voeg een API-sleutel van Gemini, OpenAI, xAI of Qwen toe</string>
-    <string name="voice_settings_automatic_footer">Automatisch gebruikt de provider die bij AI-providers is gekozen als dat Gemini, OpenAI, xAI of Qwen is en de sleutel is bewaard; anders Fud AI met een Plus- of Pro-abonnement. Eigen sleutels zijn de sleutels die bij AI-providers zijn bewaard.</string>
+    <string name="voice_settings_automatic_footer">Automatisch gebruikt de provider die bij AI-modellen is gekozen als dat Gemini, OpenAI, xAI of Qwen is en de sleutel is bewaard; anders Fud AI met een Plus- of Pro-abonnement. Eigen sleutels zijn de sleutels die bij AI-modellen zijn bewaard.</string>
     <string name="voice_settings_auto_capture">Foto’s automatisch maken</string>
     <string name="voice_settings_auto_capture_footer">Als de camera open is, maakt de assistent de foto zodra hij het eten ziet. Gemini, Qwen en Fud AI zien de camera doorlopend, OpenAI telkens als je praat, xAI en GPT-Live kunnen hem niet zien.</string>
     <string name="voice_settings_confirm_saves">Bevestigen vóór bewaren</string>

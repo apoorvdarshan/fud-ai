@@ -40,6 +40,7 @@ class AIRequestConfigurationTest {
                 "gemini-3.8-flash",
                 "gemini-3.6-flash",
                 "gemini-4-hydrogen", "gemini-4-neon", "gemini-4-argon", "gemini-4-carbon",
+                "gemini-helium",
                 "gemini-flash-latest",
                 "gemini-flash-lite-latest",
                 "gemini-3.1-pro-preview"
@@ -49,6 +50,7 @@ class AIRequestConfigurationTest {
                 "gpt-6-luna",
                 "gpt-6-sol",
                 "gpt-6.1-terra", "gpt-6.2-sol", "gpt-6.2-astra",
+                "gpt-6.3-astra",
                 "gpt-5.6-sol",
                 "gpt-5.6-terra",
                 "gpt-5.6-luna",
@@ -59,12 +61,18 @@ class AIRequestConfigurationTest {
                 "claude-sonnet-5-5", "claude-haiku-5-5", "claude-opus-5-5",
                 "claude-opus-5",
                 "claude-fable-5",
+                "claude-fable-5-2",
+                "claude-fable-5-1",
                 "claude-opus-4-8",
                 "claude-haiku-4-5"
             ),
             AIProvider.XAI to listOf("grok-4.6", "grok-4.3", "grok-4.7"),
             AIProvider.OPENROUTER to listOf(
                 "openrouter/free",
+                "openai/gpt-6.3-astra",
+                "google/gemini-4-neon",
+                "qwen/qwen4-35b-a3b",
+                "deepseek/deepseek-v4.1-flash-1214",
                 "google/gemini-3.5-flash-lite",
                 "google/gemini-3.8-flash",
                 "google/gemini-3.7-flash",
@@ -82,6 +90,9 @@ class AIRequestConfigurationTest {
             AIProvider.GROQ to listOf("qwen/qwen3.8-27b"),
             AIProvider.HUGGING_FACE to listOf(
                 "google/gemma-4-31B-it",
+                "Qwen/Qwen4-35B-A3B",
+                "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+                "moonshotai/Kimi-K3.1-Pro",
                 "Qwen/Qwen3.8-27B",
                 "moonshotai/Kimi-K3",
                 "google/gemma-3-27b-it",
@@ -90,19 +101,24 @@ class AIRequestConfigurationTest {
             AIProvider.FIREWORKS to listOf(
                 "accounts/fireworks/models/kimi-k3",
                 "accounts/fireworks/models/minimax-m3p1-flash",
+                "accounts/fireworks/models/deepseek-v4p1-flash-1214",
                 "accounts/fireworks/models/kimi-k3p1-pro"
             ),
             AIProvider.DEEP_INFRA to listOf(
                 "google/gemma-3-27b-it",
                 "Qwen/Qwen3.8-27B",
                 "MiniMaxAI/MiniMax-M3",
+                "Qwen/Qwen4-35B-A3B",
+                "deepseek-ai/DeepSeek-V4.1-Flash-1214",
                 "google/gemma-4-31B-it",
                 "google/gemma-4-26B-A4B-it"
             ),
             AIProvider.MISTRAL to listOf(
                 "mistral-small-2603",
                 "mistral-large-4-0",
-                "ministral-14b-2512", "ministral-8b-2512"
+                "ministral-14b-2512", "ministral-8b-2512",
+                "ministral-3b-2512",
+                "deepseek-v4-1-flash-1017"
             ),
             AIProvider.DEEPSEEK to listOf("deepseek-flash"),
             AIProvider.QWEN to listOf(
@@ -116,6 +132,7 @@ class AIRequestConfigurationTest {
             AIProvider.LOCAL_GEMMA_E4B to listOf("gemma-4-E4B-it"),
             AIProvider.OLLAMA to listOf(
                 "qwen3-vl",
+                "qwen4",
                 "qwen3.8",
                 "gemma4",
                 "gemma4:e2b", "qwen3-vl:2b",
@@ -148,7 +165,7 @@ class AIRequestConfigurationTest {
         assertEquals("openai/gpt-oss-20b", AIProvider.GROQ.defaultTextModel)
         assertEquals(true, AIProvider.GROQ.textModels.contains("openai/gpt-oss-120b"))
         assertEquals("Qwen/Qwen3.5-9B", AIProvider.TOGETHER_AI.defaultTextModel)
-        assertEquals(true, AIProvider.TOGETHER_AI.textModels.contains("deepseek-ai/DeepSeek-V4-Pro-0813"))
+        assertEquals(true, AIProvider.TOGETHER_AI.textModels.contains("deepseek-ai/DeepSeek-V4.1-Flash-1214"))
         assertEquals("deepseek-flash", AIProvider.DEEPSEEK.supportedTextModelOrDefault("retired-model"))
         assertEquals(2, AIProvider.requestImageLimit(AIProvider.CEREBRAS, "qwen-3.8-27b"))
         assertEquals(null, AIProvider.requestImageLimit(AIProvider.CEREBRAS, "gpt-oss-120b"))
@@ -156,6 +173,14 @@ class AIRequestConfigurationTest {
 
     @Test
     fun removedPresetsHaveProviderScopedReplacements() {
+        for (id in listOf("Qwen/Qwen3.7-Max", "Qwen/Qwen3.6-Plus", "deepseek-ai/DeepSeek-V4-Pro-0813", "openai/gpt-oss-120b")) {
+            assertEquals(false, AIProvider.TOGETHER_AI.textModels.contains(id))
+            assertEquals(AIProvider.upgradedLegacyModel(AIProvider.TOGETHER_AI, id, text = true),
+                AIProvider.TOGETHER_AI.supportedTextModelOrDefault(id))
+            assertEquals(id, AIProvider.CUSTOM_OPENAI.supportedTextModelOrDefault(id))
+        }
+        assertEquals(true, AIProvider.OPENAI.needsResponsesForTools("gpt-6.3-astra"))
+        assertEquals("minimal", GeminiClient.thinkingLevel("gemini-helium"))
         assertEquals(
             "gemini-3.5-flash-lite",
             AIProvider.upgradedLegacyModel(AIProvider.GEMINI, "gemini-3.1-flash-lite")

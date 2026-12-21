@@ -87,7 +87,7 @@
     <string name="voice_notice_setup_title">المساعد الصوتي</string>
     <string name="voice_notice_setup_body">تحدّث لتسجيل الوجبات ومسح الطعام والرموز الشريطية والسؤال عن تقدّمك. يعمل المساعد الصوتي مع خطة Fud AI Plus أو Pro، أو بمفتاح API الخاص بك من Gemini أو OpenAI أو xAI أو Qwen.</string>
     <string name="voice_notice_missing_key_title">أضف مفتاح %1$s الخاص بك</string>
-    <string name="voice_notice_missing_key_body">المساعد الصوتي مضبوط على %1$s، ويحتاج إلى مفتاح API الخاص بك. أضفه في موفري الذكاء الاصطناعي، أو اختر موفرًا آخر في إعدادات المساعد الصوتي.</string>
+    <string name="voice_notice_missing_key_body">المساعد الصوتي مضبوط على %1$s، ويحتاج إلى مفتاح API الخاص بك. أضفه في نماذج الذكاء الاصطناعي، أو اختر موفرًا آخر في إعدادات المساعد الصوتي.</string>
     <string name="voice_notice_subscription_title">يتطلب صوت Fud AI خطة Plus أو Pro</string>
     <string name="voice_notice_subscription_body">تتوفر الخدمة الصوتية المستضافة لدى Fud AI ضمن Plus (20 دقيقة شهريًا) وPro (100 دقيقة شهريًا). يمكنك أيضًا استخدام مفتاح Gemini أو OpenAI أو xAI أو Qwen الخاص بك.</string>
     <string name="voice_notice_minutes_title">نفدت دقائقك الصوتية</string>
@@ -99,7 +99,7 @@
     <string name="voice_notice_mic_busy_title">الميكروفون غير متاح.</string>
     <string name="voice_notice_mic_busy_body">قد يكون تطبيق آخر يستخدم الميكروفون. أغلقه وحاول مجددًا.</string>
     <string name="voice_notice_key_rejected_title">رفض %1$s المفتاح</string>
-    <string name="voice_notice_key_rejected_body">تحقق من مفتاح API الخاص بك لدى %1$s، وإعدادات الفوترة وإمكانية الوصول إلى النماذج الصوتية المباشرة في موفري الذكاء الاصطناعي.</string>
+    <string name="voice_notice_key_rejected_body">تحقق من مفتاح API الخاص بك لدى %1$s، وإعدادات الفوترة وإمكانية الوصول إلى النماذج الصوتية المباشرة في نماذج الذكاء الاصطناعي.</string>
     <string name="voice_notice_unauthorized_title">تعذر التحقق من خطتك</string>
     <string name="voice_notice_unauthorized_body">تعذّر على Fud AI التحقق من اشتراكك. جرّب استعادة المشتريات في الإعدادات ← الوصول إلى الذكاء الاصطناعي.</string>
     <string name="voice_notice_busy_title">طلبات كثيرة جدًا</string>
@@ -120,11 +120,11 @@
     <string name="voice_settings_language_auto">تلقائي</string>
     <string name="voice_settings_language_app">لغة التطبيق</string>
     <string name="voice_settings_using">يُستخدم %1$s</string>
-    <string name="voice_settings_add_key">أضف مفتاح %1$s الخاص بك في موفري الذكاء الاصطناعي</string>
+    <string name="voice_settings_add_key">أضف مفتاح %1$s الخاص بك في نماذج الذكاء الاصطناعي</string>
     <string name="voice_settings_key_missing">لا يوجد مفتاح API محفوظ لـ %1$s</string>
     <string name="voice_settings_needs_plan">يتطلب صوت Fud AI خطة Plus أو Pro</string>
     <string name="voice_settings_needs_setup">اشترك في Plus أو Pro، أو أضف مفتاح API من Gemini أو OpenAI أو xAI أو Qwen</string>
-    <string name="voice_settings_automatic_footer">يستخدم الخيار التلقائي المزوّد المحدد في موفري الذكاء الاصطناعي إذا كان Gemini أو OpenAI أو xAI أو Qwen ومفتاحه محفوظ؛ وإلا فيستخدم Fud AI مع خطة Plus أو Pro. المفاتيح الخاصة هي تلك المحفوظة في موفري الذكاء الاصطناعي.</string>
+    <string name="voice_settings_automatic_footer">يستخدم الخيار التلقائي المزوّد المحدد في نماذج الذكاء الاصطناعي إذا كان Gemini أو OpenAI أو xAI أو Qwen ومفتاحه محفوظ؛ وإلا فيستخدم Fud AI مع خطة Plus أو Pro. المفاتيح الخاصة هي تلك المحفوظة في نماذج الذكاء الاصطناعي.</string>
     <string name="voice_settings_auto_capture">الالتقاط التلقائي للصور</string>
     <string name="voice_settings_auto_capture_footer">عندما تكون الكاميرا مفتوحة، يلتقط المساعد الصورة فور رؤية الطعام. يرى Gemini وQwen وFud AI الكاميرا باستمرار، ويراها OpenAI في كل مرة تتحدث فيها، ولا يستطيع xAI وGPT-Live رؤيتها.</string>
     <string name="voice_settings_confirm_saves">التأكيد قبل الحفظ</string>

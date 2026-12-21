@@ -60,7 +60,7 @@ final class Gemma4LocalModelManager {
             case .notDownloaded:
                 LocalModelStrings.text(
                     "gemma.error.notDownloaded",
-                    defaultValue: "Gemma 4 is not downloaded. Download it in Settings → AI Providers."
+                    defaultValue: "Gemma 4 is not downloaded. Download it in Settings → AI Models."
                 )
             case .busy:
                 LocalModelStrings.text(

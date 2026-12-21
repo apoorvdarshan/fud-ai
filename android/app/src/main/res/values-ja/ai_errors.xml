@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="ai_error_no_key">APIキーが設定されていません。設定 → AIプロバイダ でキーを追加してください。</string>
+    <string name="ai_error_no_key">APIキーが設定されていません。設定 → AIモデル でキーを追加してください。</string>
     <string name="ai_error_image_conversion">画像を処理できませんでした。別の写真を試してください。</string>
     <string name="ai_error_invalid_response">AIの応答を解析できませんでした。もう一度お試しください。</string>
     <string name="ai_error_invalid_url">API URLが無効です。プロバイダの設定を確認してください。</string>
     <string name="ai_error_offline">オフラインのようです。接続を確認して、もう一度お試しください。</string>
     <string name="ai_error_connection">AIプロバイダに接続できませんでした。接続とプロバイダのURLを確認して、もう一度お試しください。</string>
-    <string name="ai_error_timeout">AIの応答に時間がかかりすぎました。もう一度試すか、設定 → AIプロバイダでリクエストのタイムアウトを延ばしてください。</string>
-    <string name="ai_error_credits">AIアカウントのクレジットが不足しています。チャージするか、設定 → AIプロバイダでプロバイダを切り替えてください。</string>
-    <string name="ai_error_daily_quota">AIアカウントの1日の割り当てを使い切りました。明日もう一度試すか、設定 → AIプロバイダでプロバイダを切り替えてください。</string>
-    <string name="ai_error_quota">AIアカウントの使用量の上限を超えました。プロバイダの制限を確認するか、設定 → AIプロバイダでプロバイダを切り替えてください。</string>
-    <string name="ai_error_model">選択したモデルまたはAPIエンドポイントを利用できません。設定 → AIプロバイダでモデルとAPI URLを確認してください。</string>
-    <string name="ai_error_rate_limit">APIキーのレート制限に達しました。1分待つか、設定 → AIプロバイダでプロバイダを切り替えてください。無料枠を利用している場合は、1日の割り当てを使い切っていないか確認してください。</string>
-    <string name="ai_error_key_rejected">APIキーが拒否されました。設定 → AIプロバイダを開き、有効なキーを貼り付け直してください。</string>
-    <string name="ai_error_overloaded">AIプロバイダが現在混み合っています。数回再試行しました。1分後にもう一度試すか、設定 → AIプロバイダでプロバイダやモデルを切り替えてください。</string>
-    <string name="ai_error_generic">AIリクエストに失敗しました。もう一度試すか、設定 → AIプロバイダでプロバイダを切り替えてください。</string>
-    <string name="ai_error_local_unavailable">オンデバイスAIのランタイムを利用できません。設定 → AIプロバイダでダウンロード済みのモデルを確認してください。</string>
+    <string name="ai_error_timeout">AIの応答に時間がかかりすぎました。もう一度試すか、設定 → AIモデルでリクエストのタイムアウトを延ばしてください。</string>
+    <string name="ai_error_credits">AIアカウントのクレジットが不足しています。チャージするか、設定 → AIモデルでプロバイダを切り替えてください。</string>
+    <string name="ai_error_daily_quota">AIアカウントの1日の割り当てを使い切りました。明日もう一度試すか、設定 → AIモデルでプロバイダを切り替えてください。</string>
+    <string name="ai_error_quota">AIアカウントの使用量の上限を超えました。プロバイダの制限を確認するか、設定 → AIモデルでプロバイダを切り替えてください。</string>
+    <string name="ai_error_model">選択したモデルまたはAPIエンドポイントを利用できません。設定 → AIモデルでモデルとAPI URLを確認してください。</string>
+    <string name="ai_error_rate_limit">APIキーのレート制限に達しました。1分待つか、設定 → AIモデルでプロバイダを切り替えてください。無料枠を利用している場合は、1日の割り当てを使い切っていないか確認してください。</string>
+    <string name="ai_error_key_rejected">APIキーが拒否されました。設定 → AIモデルを開き、有効なキーを貼り付け直してください。</string>
+    <string name="ai_error_overloaded">AIプロバイダが現在混み合っています。数回再試行しました。1分後にもう一度試すか、設定 → AIモデルでプロバイダやモデルを切り替えてください。</string>
+    <string name="ai_error_generic">AIリクエストに失敗しました。もう一度試すか、設定 → AIモデルでプロバイダを切り替えてください。</string>
+    <string name="ai_error_local_unavailable">オンデバイスAIのランタイムを利用できません。設定 → AIモデルでダウンロード済みのモデルを確認してください。</string>
     <string name="ai_error_truncated">AIの応答が2回途中で切れました。入力を短くするか、別のモデルを試してください。</string>
     <string name="ai_error_both_failed">%1$sとフォールバックの%2$sの両方が失敗しました。%3$s</string>
 </resources>

@@ -84,7 +84,7 @@
     <string name="voice_notice_setup_title">Asistent vocal</string>
     <string name="voice_notice_setup_body">Vorbește ca să înregistrezi mese, să scanezi alimente și coduri de bare și să întrebi despre progresul tău. Asistentul vocal funcționează cu un plan Fud AI Plus sau Pro ori cu propria ta cheie API Gemini, OpenAI, xAI sau Qwen.</string>
     <string name="voice_notice_missing_key_title">Adaugă cheia ta %1$s</string>
-    <string name="voice_notice_missing_key_body">Asistentul vocal este setat pe %1$s, care necesită cheia ta API. Adaug-o la Furnizori AI sau alege alt furnizor în setările asistentului vocal.</string>
+    <string name="voice_notice_missing_key_body">Asistentul vocal este setat pe %1$s, care necesită cheia ta API. Adaug-o la Modele AI sau alege alt furnizor în setările asistentului vocal.</string>
     <string name="voice_notice_subscription_title">Vocea Fud AI necesită un plan Plus sau Pro</string>
     <string name="voice_notice_subscription_body">Vocea găzduită de Fud AI este inclusă în Plus (20 de minute pe lună) și Pro (100 de minute pe lună). Poți folosi și propria cheie Gemini, OpenAI, xAI sau Qwen.</string>
     <string name="voice_notice_minutes_title">Ai rămas fără minute vocale</string>
@@ -96,7 +96,7 @@
     <string name="voice_notice_mic_busy_title">Microfonul nu este disponibil.</string>
     <string name="voice_notice_mic_busy_body">Este posibil ca altă aplicație să folosească microfonul. Închide-o și încearcă din nou.</string>
     <string name="voice_notice_key_rejected_title">%1$s a respins cheia</string>
-    <string name="voice_notice_key_rejected_body">Verifică cheia API %1$s, facturarea și accesul la modelele vocale în timp real în Furnizori AI.</string>
+    <string name="voice_notice_key_rejected_body">Verifică cheia API %1$s, facturarea și accesul la modelele vocale în timp real în Modele AI.</string>
     <string name="voice_notice_unauthorized_title">Planul tău nu a putut fi verificat</string>
     <string name="voice_notice_unauthorized_body">Fud AI nu ți-a putut confirma abonamentul. Încearcă Restaurează achizițiile în Setări → Acces AI.</string>
     <string name="voice_notice_busy_title">Prea multe cereri</string>
@@ -117,11 +117,11 @@
     <string name="voice_settings_language_auto">Automat</string>
     <string name="voice_settings_language_app">Limba aplicației</string>
     <string name="voice_settings_using">Se folosește %1$s</string>
-    <string name="voice_settings_add_key">Adaugă cheia ta %1$s la Furnizori AI</string>
+    <string name="voice_settings_add_key">Adaugă cheia ta %1$s la Modele AI</string>
     <string name="voice_settings_key_missing">Nicio cheie API %1$s salvată</string>
     <string name="voice_settings_needs_plan">Vocea Fud AI necesită un plan Plus sau Pro</string>
     <string name="voice_settings_needs_setup">Abonează-te la Plus sau Pro ori adaugă o cheie API Gemini, OpenAI, xAI sau Qwen</string>
-    <string name="voice_settings_automatic_footer">Automat folosește furnizorul ales în Furnizori AI dacă este Gemini, OpenAI, xAI sau Qwen și are cheia salvată; altfel, Fud AI cu un plan Plus sau Pro. Cheile proprii sunt cele salvate în Furnizori AI.</string>
+    <string name="voice_settings_automatic_footer">Automat folosește furnizorul ales în Modele AI dacă este Gemini, OpenAI, xAI sau Qwen și are cheia salvată; altfel, Fud AI cu un plan Plus sau Pro. Cheile proprii sunt cele salvate în Modele AI.</string>
     <string name="voice_settings_auto_capture">Fotografiere automată</string>
     <string name="voice_settings_auto_capture_footer">Când camera este deschisă, asistentul face fotografia imediat ce vede mâncarea. Gemini, Qwen și Fud AI văd camera continuu, OpenAI de fiecare dată când vorbești, iar xAI și GPT-Live nu o pot vedea.</string>
     <string name="voice_settings_confirm_saves">Confirmare înainte de salvare</string>

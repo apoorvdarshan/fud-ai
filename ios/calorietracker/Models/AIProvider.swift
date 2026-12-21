@@ -199,9 +199,12 @@ enum AIProvider: String, CaseIterable, Codable, Identifiable {
              (.togetherai, "Qwen/Qwen3.8-2.4T-A95B"), (.togetherai, "google/gemma-4-31B-it"),
              (.togetherai, "MiniMaxAI/MiniMax-M3"):
             return "Qwen/Qwen3.5-9B"
-        case (.togetherai, "moonshotai/Kimi-K2.6"): return text ? "Qwen/Qwen3.7-Max" : "moonshotai/Kimi-K3"
-        case (.togetherai, "openai/gpt-oss-20b") where text: return "openai/gpt-oss-120b"
-        case (.togetherai, "deepseek-ai/DeepSeek-V4-Pro") where text: return "deepseek-ai/DeepSeek-V4-Pro-0813"
+        case (.togetherai, "moonshotai/Kimi-K2.6"): return "moonshotai/Kimi-K3"
+        case (.togetherai, "Qwen/Qwen3.7-Max"), (.togetherai, "Qwen/Qwen3.6-Plus"),
+             (.togetherai, "openai/gpt-oss-20b"), (.togetherai, "openai/gpt-oss-120b"):
+            return "Qwen/Qwen3.5-9B"
+        case (.togetherai, "deepseek-ai/DeepSeek-V4-Pro"), (.togetherai, "deepseek-ai/DeepSeek-V4-Pro-0813"):
+            return text ? "deepseek-ai/DeepSeek-V4.1-Flash-1214" : "Qwen/Qwen3.5-9B"
         case (.fireworks, "accounts/fireworks/models/qwen3p7-plus"),
              (.fireworks, "accounts/fireworks/models/muse-glimmer-30b"),
              (.fireworks, "accounts/fireworks/models/kimi-k2p6"):
@@ -252,6 +255,7 @@ enum AIProvider: String, CaseIterable, Codable, Identifiable {
             "gemini-4-neon",
             "gemini-4-argon",
             "gemini-4-carbon",
+            "gemini-helium",
             "gemini-flash-latest",           // vision, Google's alias for the newest Flash (#358)
             "gemini-flash-lite-latest",      // vision, Google's alias for the newest Flash-Lite (#358)
             "gemini-3.1-pro-preview",
@@ -264,6 +268,7 @@ enum AIProvider: String, CaseIterable, Codable, Identifiable {
             "gpt-6.1-terra",
             "gpt-6.2-sol",
             "gpt-6.2-astra",
+            "gpt-6.3-astra",
             "gpt-5.6-sol",               // vision, previous Sol model
             "gpt-5.6-terra",             // vision, balanced
             "gpt-5.6-luna",              // vision, lowest-cost 5.6 model
@@ -276,6 +281,8 @@ enum AIProvider: String, CaseIterable, Codable, Identifiable {
             "claude-opus-5-5",
             "claude-opus-5",               // vision, latest flagship
             "claude-fable-5",
+            "claude-fable-5-2",
+            "claude-fable-5-1",
             "claude-opus-4-8",             // vision, prior flagship
             "claude-haiku-4-5",            // vision, current Haiku, fastest
         ]
@@ -286,6 +293,10 @@ enum AIProvider: String, CaseIterable, Codable, Identifiable {
         ]
         case .openrouter: [
             "openrouter/free",           // availability depends on routing and capacity
+            "openai/gpt-6.3-astra",
+            "google/gemini-4-neon",
+            "qwen/qwen4-35b-a3b",
+            "deepseek/deepseek-v4.1-flash-1214",
             "google/gemini-3.5-flash-lite",
             "google/gemini-3.8-flash",
             "google/gemini-3.7-flash",
@@ -306,6 +317,9 @@ enum AIProvider: String, CaseIterable, Codable, Identifiable {
         ]
         case .huggingface: [
             "google/gemma-4-31B-it",
+            "Qwen/Qwen4-35B-A3B",
+            "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+            "moonshotai/Kimi-K3.1-Pro",
             "Qwen/Qwen3.8-27B",                                   // vision, tool calling
             "moonshotai/Kimi-K3",                                 // vision, tool calling
             "google/gemma-3-27b-it",                              // vision, open-weight Gemma 3
@@ -314,12 +328,15 @@ enum AIProvider: String, CaseIterable, Codable, Identifiable {
         case .fireworks: [
             "accounts/fireworks/models/kimi-k3",                  // vision, serverless
             "accounts/fireworks/models/minimax-m3p1-flash",
+            "accounts/fireworks/models/deepseek-v4p1-flash-1214",
             "accounts/fireworks/models/kimi-k3p1-pro",
         ]
         case .deepinfra: [
             "google/gemma-3-27b-it",
             "Qwen/Qwen3.8-27B",                                   // vision
             "MiniMaxAI/MiniMax-M3",                               // vision
+            "Qwen/Qwen4-35B-A3B",
+            "deepseek-ai/DeepSeek-V4.1-Flash-1214",
             "google/gemma-4-31B-it",                              // vision
             "google/gemma-4-26B-A4B-it",                          // vision
         ]
@@ -328,9 +345,12 @@ enum AIProvider: String, CaseIterable, Codable, Identifiable {
             "mistral-large-4-0",
             "ministral-14b-2512",                                 // vision, small
             "ministral-8b-2512",
+            "ministral-3b-2512",
+            "deepseek-v4-1-flash-1017",
         ]
         case .ollama: [
             "qwen3-vl",
+            "qwen4",
             "qwen3.8",
             "gemma4",
             "gemma4:e2b",
@@ -367,14 +387,15 @@ enum AIProvider: String, CaseIterable, Codable, Identifiable {
         case .togetherai:
             return [
                 "Qwen/Qwen3.5-9B",
-                "Qwen/Qwen3.7-Max",
-                "Qwen/Qwen3.6-Plus",
-                "openai/gpt-oss-120b",
+                "moonshotai/Kimi-K3",
+                "moonshotai/Kimi-K3.1-Pro",
                 "MiniMaxAI/MiniMax-M3.1-Flash",
-                "deepseek-ai/DeepSeek-V4-Pro-0813",
+                "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+                "zai-org/GLM-5.3",
+                "zai-org/GLM-5.3-Flash",
             ]
         case .fireworks:
-            return models + ["accounts/fireworks/models/minimax-m3"]
+            return models + ["accounts/fireworks/models/minimax-m3", "accounts/fireworks/models/glm-5p3"]
         case .deepseek:
             return ["deepseek-flash", "deepseek-v4-pro"]
         case .qwen:
@@ -478,7 +499,7 @@ enum AIProvider: String, CaseIterable, Codable, Identifiable {
 
 extension AIProvider {
     func needsResponsesForTools(_ model: String) -> Bool {
-        self == .openai && (model.hasPrefix("gpt-6.1-") || model.hasPrefix("gpt-6.2-"))
+        self == .openai && (model.hasPrefix("gpt-6.1-") || model.hasPrefix("gpt-6.2-") || model.hasPrefix("gpt-6.3-"))
     }
     /// Qwen's hybrid models think by default, which slows replies and is refused
     /// for non-streaming requests, so their requests turn it off.
@@ -588,6 +609,7 @@ struct AIProviderSettings {
     private static let providerKey = "selectedAIProvider"
     private static let modelKey = "selectedAIModel"
     private static let lastPrimaryCustomModelKey = "lastPrimaryCustomAIModel"
+    static var lastCustomModel: String? { UserDefaults.standard.string(forKey: lastPrimaryCustomModelKey) }
     private static let separateTextProviderEnabledKey = "separateTextProviderEnabled"
     private static let textProviderKey = "selectedTextAIProvider"
     private static let textModelKey = "selectedTextAIModel"
@@ -604,7 +626,7 @@ struct AIProviderSettings {
     private static let fallbackBaseURLMigrationVersionKey = "fallbackBaseURLMigrationVersion"
     private static let geminiModelMigrationVersionKey = "geminiModelMigrationVersion"
     private static let modelRegistryMigrationVersionKey = "aiModelRegistryMigrationVersion"
-    private static let currentModelRegistryMigrationVersion = 3
+    private static let currentModelRegistryMigrationVersion = 4
     private static let maxResponseTokensKey = "aiMaxResponseTokens"
     private static let requestTimeoutSecondsKey = "aiRequestTimeoutSeconds"
     static let geminiTimeoutSecondsKey = "byokGeminiRequestTimeoutSeconds"

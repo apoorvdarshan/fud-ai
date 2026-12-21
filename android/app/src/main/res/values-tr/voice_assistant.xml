@@ -83,7 +83,7 @@
     <string name="voice_notice_setup_title">Sesli Asistan</string>
     <string name="voice_notice_setup_body">Öğün kaydetmek, yiyecek ve barkod taramak ve ilerlemenizi sormak için konuşun. Sesli asistan Fud AI Plus veya Pro planıyla ya da kendi Gemini, OpenAI, xAI veya Qwen API anahtarınızla çalışır.</string>
     <string name="voice_notice_missing_key_title">%1$s anahtarınızı ekleyin</string>
-    <string name="voice_notice_missing_key_body">Sesli asistan %1$s kullanacak şekilde ayarlı ve bunun için API anahtarınız gerekiyor. Anahtarınızı Yapay Zeka Sağlayıcıları bölümünde ekleyin veya Sesli Asistan ayarlarından başka bir sağlayıcı seçin.</string>
+    <string name="voice_notice_missing_key_body">Sesli asistan %1$s kullanacak şekilde ayarlı ve bunun için API anahtarınız gerekiyor. Anahtarınızı Yapay zekâ modelleri bölümünde ekleyin veya Sesli Asistan ayarlarından başka bir sağlayıcı seçin.</string>
     <string name="voice_notice_subscription_title">Fud AI sesi için Plus veya Pro planı gerekir</string>
     <string name="voice_notice_subscription_body">Fud AI tarafından barındırılan sesli asistan, Plus (ayda 20 dakika) ve Pro (ayda 100 dakika) planlarına dahildir. Kendi Gemini, OpenAI, xAI veya Qwen anahtarınızı da kullanabilirsiniz.</string>
     <string name="voice_notice_minutes_title">Ses dakikalarınız bitti</string>
@@ -95,7 +95,7 @@
     <string name="voice_notice_mic_busy_title">Mikrofon kullanılamıyor.</string>
     <string name="voice_notice_mic_busy_body">Mikrofonu başka bir uygulama kullanıyor olabilir. O uygulamayı kapatıp tekrar deneyin.</string>
     <string name="voice_notice_key_rejected_title">%1$s anahtarı reddetti</string>
-    <string name="voice_notice_key_rejected_body">Yapay Zeka Sağlayıcıları bölümünde %1$s API anahtarınızı, faturalandırma durumunu ve canlı ses modellerine erişimini kontrol edin.</string>
+    <string name="voice_notice_key_rejected_body">Yapay zekâ modelleri bölümünde %1$s API anahtarınızı, faturalandırma durumunu ve canlı ses modellerine erişimini kontrol edin.</string>
     <string name="voice_notice_unauthorized_title">Planınız doğrulanamadı</string>
     <string name="voice_notice_unauthorized_body">Fud AI aboneliğinizi doğrulayamadı. Ayarlar → Yapay Zekâ Erişimi bölümünde Satın Alımları Geri Yükle’yi deneyin.</string>
     <string name="voice_notice_busy_title">Çok fazla istek</string>
@@ -116,11 +116,11 @@
     <string name="voice_settings_language_auto">Otomatik</string>
     <string name="voice_settings_language_app">Uygulama dili</string>
     <string name="voice_settings_using">%1$s kullanılıyor</string>
-    <string name="voice_settings_add_key">%1$s anahtarınızı Yapay Zeka Sağlayıcıları bölümünde ekleyin</string>
+    <string name="voice_settings_add_key">%1$s anahtarınızı Yapay zekâ modelleri bölümünde ekleyin</string>
     <string name="voice_settings_key_missing">Kayıtlı %1$s API anahtarı yok</string>
     <string name="voice_settings_needs_plan">Fud AI sesi için Plus veya Pro planı gerekir</string>
     <string name="voice_settings_needs_setup">Plus veya Pro’ya abone olun ya da bir Gemini, OpenAI, xAI veya Qwen API anahtarı ekleyin</string>
-    <string name="voice_settings_automatic_footer">Otomatik, Yapay Zekâ Sağlayıcıları’nda seçili sağlayıcı Gemini, OpenAI, xAI veya Qwen ise ve anahtarı kayıtlıysa onu kullanır; değilse Plus veya Pro planıyla Fud AI’ı kullanır. Kendi anahtarlarınız Yapay Zekâ Sağlayıcıları’nda kayıtlı olanlardır.</string>
+    <string name="voice_settings_automatic_footer">Otomatik, Yapay zekâ modelleri bölümünde seçili sağlayıcı Gemini, OpenAI, xAI veya Qwen ise ve anahtarı kayıtlıysa onu kullanır; değilse Plus veya Pro planıyla Fud AI’ı kullanır. Kendi anahtarlarınız Yapay zekâ modelleri bölümünde kayıtlı olanlardır.</string>
     <string name="voice_settings_auto_capture">Otomatik fotoğraf çekme</string>
     <string name="voice_settings_auto_capture_footer">Kamera açıkken asistan yiyeceği görür görmez fotoğrafı çeker. Gemini, Qwen ve Fud AI kamerayı sürekli görür; OpenAI her konuştuğunuzda görür; xAI ve GPT-Live ise göremez.</string>
     <string name="voice_settings_confirm_saves">Kaydetmeden önce onay</string>

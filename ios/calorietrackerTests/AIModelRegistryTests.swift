@@ -11,6 +11,7 @@ struct AIModelRegistryTests {
                 "gemini-3.8-flash",
                 "gemini-3.6-flash",
                 "gemini-4-hydrogen", "gemini-4-neon", "gemini-4-argon", "gemini-4-carbon",
+                "gemini-helium",
                 "gemini-flash-latest",
                 "gemini-flash-lite-latest",
                 "gemini-3.1-pro-preview",
@@ -20,6 +21,7 @@ struct AIModelRegistryTests {
                 "gpt-6-luna",
                 "gpt-6-sol",
                 "gpt-6.1-terra", "gpt-6.2-sol", "gpt-6.2-astra",
+                "gpt-6.3-astra",
                 "gpt-5.6-sol",
                 "gpt-5.6-terra",
                 "gpt-5.6-luna",
@@ -30,6 +32,8 @@ struct AIModelRegistryTests {
                 "claude-sonnet-5-5", "claude-haiku-5-5", "claude-opus-5-5",
                 "claude-opus-5",
                 "claude-fable-5",
+                "claude-fable-5-2",
+                "claude-fable-5-1",
                 "claude-opus-4-8",
                 "claude-haiku-4-5",
             ]),
@@ -40,6 +44,10 @@ struct AIModelRegistryTests {
             ]),
             (.openrouter, [
                 "openrouter/free",
+                "openai/gpt-6.3-astra",
+                "google/gemini-4-neon",
+                "qwen/qwen4-35b-a3b",
+                "deepseek/deepseek-v4.1-flash-1214",
                 "google/gemini-3.5-flash-lite",
                 "google/gemini-3.8-flash",
                 "google/gemini-3.7-flash",
@@ -59,6 +67,9 @@ struct AIModelRegistryTests {
             ]),
             (.huggingface, [
                 "google/gemma-4-31B-it",
+                "Qwen/Qwen4-35B-A3B",
+                "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+                "moonshotai/Kimi-K3.1-Pro",
                 "Qwen/Qwen3.8-27B",
                 "moonshotai/Kimi-K3",
                 "google/gemma-3-27b-it",
@@ -67,12 +78,15 @@ struct AIModelRegistryTests {
             (.fireworks, [
                 "accounts/fireworks/models/kimi-k3",
                 "accounts/fireworks/models/minimax-m3p1-flash",
+                "accounts/fireworks/models/deepseek-v4p1-flash-1214",
                 "accounts/fireworks/models/kimi-k3p1-pro",
             ]),
             (.deepinfra, [
                 "google/gemma-3-27b-it",
                 "Qwen/Qwen3.8-27B",
                 "MiniMaxAI/MiniMax-M3",
+                "Qwen/Qwen4-35B-A3B",
+                "deepseek-ai/DeepSeek-V4.1-Flash-1214",
                 "google/gemma-4-31B-it",
                 "google/gemma-4-26B-A4B-it",
             ]),
@@ -80,6 +94,8 @@ struct AIModelRegistryTests {
                 "mistral-small-2603",
                 "mistral-large-4-0",
                 "ministral-14b-2512", "ministral-8b-2512",
+                "ministral-3b-2512",
+                "deepseek-v4-1-flash-1017",
             ]),
             (.deepseek, ["deepseek-flash"]),
             (.qwen, [
@@ -91,6 +107,7 @@ struct AIModelRegistryTests {
             (.cerebras, ["qwen-3.8-27b"]),
             (.ollama, [
                 "qwen3-vl",
+                "qwen4",
                 "qwen3.8",
                 "gemma4",
                 "gemma4:e2b", "qwen3-vl:2b",
@@ -154,13 +171,21 @@ struct AIModelRegistryTests {
         #expect(AIProvider.groq.defaultTextModel == "openai/gpt-oss-20b")
         #expect(AIProvider.groq.textModels.contains("openai/gpt-oss-120b"))
         #expect(AIProvider.togetherai.defaultTextModel == "Qwen/Qwen3.5-9B")
-        #expect(AIProvider.togetherai.textModels.contains("deepseek-ai/DeepSeek-V4-Pro-0813"))
+        #expect(AIProvider.togetherai.textModels.contains("deepseek-ai/DeepSeek-V4.1-Flash-1214"))
         #expect(AIProvider.deepseek.supportedTextModelOrDefault("retired-model") == "deepseek-flash")
         #expect(AIProvider.requestImageLimit(provider: .cerebras, model: "qwen-3.8-27b") == 2)
         #expect(AIProvider.requestImageLimit(provider: .cerebras, model: "gpt-oss-120b") == nil)
     }
 
     @Test func removedPresetsHaveProviderScopedReplacements() {
+        for id in ["Qwen/Qwen3.7-Max", "Qwen/Qwen3.6-Plus", "deepseek-ai/DeepSeek-V4-Pro-0813", "openai/gpt-oss-120b"] {
+            #expect(!AIProvider.togetherai.textModels.contains(id))
+            let replacement = AIProvider.upgradedLegacyModel(for: .togetherai, model: id, text: true)
+            #expect(replacement == AIProvider.togetherai.supportedTextModelOrDefault(id))
+            #expect(AIProvider.customOpenAI.supportedTextModelOrDefault(id) == id)
+        }
+        #expect(AIProvider.openai.needsResponsesForTools("gpt-6.3-astra"))
+        #expect(GeminiRequestConfiguration.thinkingLevel(for: "gemini-helium") == "minimal")
         #expect(AIProvider.upgradedLegacyModel(for: .gemini, model: "gemini-3.1-flash-lite") == "gemini-3.5-flash-lite")
         #expect(AIProvider.upgradedLegacyModel(for: .openrouter, model: "google/gemini-3.1-flash-lite") == nil)
         #expect(AIProvider.upgradedLegacyModel(for: .huggingface, model: "Qwen/Qwen2.5-VL-72B-Instruct") == nil)

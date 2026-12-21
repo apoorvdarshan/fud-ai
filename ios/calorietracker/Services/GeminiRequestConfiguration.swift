@@ -19,7 +19,7 @@ enum GeminiRequestConfiguration {
         let id = model.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         let bare = id.split(separator: "/").last.map(String.init) ?? id
         switch bare {
-        case "gemini-flash-lite-latest": return "minimal"
+        case "gemini-flash-lite-latest", "gemini-helium": return "minimal"
         case "gemini-flash-latest": return "low"
         default: break
         }

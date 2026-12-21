@@ -83,7 +83,7 @@
     <string name="voice_notice_setup_title">Səsli köməkçi</string>
     <string name="voice_notice_setup_body">Yeməkləri qeyd etmək, qidanı və ştrix-kodları skan etmək, irəliləyişiniz barədə soruşmaq üçün danışın. Səsli köməkçi Fud AI Plus və ya Pro planı ilə, yaxud öz Gemini, OpenAI, xAI və ya Qwen API açarınızla işləyir.</string>
     <string name="voice_notice_missing_key_title">%1$s açarını əlavə et</string>
-    <string name="voice_notice_missing_key_body">Səsli köməkçi %1$s üçün qurulub və API açarına ehtiyacı var. Onu Süni intellekt provayderləri bölməsində əlavə et və ya Səsli köməkçi ayarlarında başqa provayder seç.</string>
+    <string name="voice_notice_missing_key_body">Səsli köməkçi %1$s üçün qurulub və API açarına ehtiyacı var. Onu Süni intellekt modelləri bölməsində əlavə et və ya Səsli köməkçi ayarlarında başqa provayder seç.</string>
     <string name="voice_notice_subscription_title">Fud AI səsi üçün Plus və ya Pro planı lazımdır</string>
     <string name="voice_notice_subscription_body">Fud AI tərəfindən təmin edilən səs xidməti Plus (ayda 20 dəqiqə) və Pro (ayda 100 dəqiqə) planlarına daxildir. Öz Gemini, OpenAI, xAI və ya Qwen açarından da istifadə edə bilərsən.</string>
     <string name="voice_notice_minutes_title">Səs dəqiqələriniz bitdi</string>
@@ -95,7 +95,7 @@
     <string name="voice_notice_mic_busy_title">Mikrofon əlçatan deyil.</string>
     <string name="voice_notice_mic_busy_body">Mikrofondan başqa tətbiq istifadə edə bilər. Onu bağla və yenidən cəhd et.</string>
     <string name="voice_notice_key_rejected_title">%1$s açarı rədd etdi</string>
-    <string name="voice_notice_key_rejected_body">Süni intellekt provayderləri bölməsində %1$s API açarını, ödəniş vəziyyətini və canlı səs modellərinə girişini yoxla.</string>
+    <string name="voice_notice_key_rejected_body">Süni intellekt modelləri bölməsində %1$s API açarını, ödəniş vəziyyətini və canlı səs modellərinə girişini yoxla.</string>
     <string name="voice_notice_unauthorized_title">Planını yoxlamaq mümkün olmadı</string>
     <string name="voice_notice_unauthorized_body">Fud AI abunəliyinizi təsdiqləyə bilmədi. Ayarlar → Süni İntellektə Giriş bölməsində Alışları Bərpa Et seçimini sınayın.</string>
     <string name="voice_notice_busy_title">Həddən artıq sorğu</string>
@@ -116,11 +116,11 @@
     <string name="voice_settings_language_auto">Avtomatik</string>
     <string name="voice_settings_language_app">Tətbiq dili</string>
     <string name="voice_settings_using">%1$s istifadə olunur</string>
-    <string name="voice_settings_add_key">Süni intellekt provayderləri bölməsində %1$s açarını əlavə et</string>
+    <string name="voice_settings_add_key">Süni intellekt modelləri bölməsində %1$s açarını əlavə et</string>
     <string name="voice_settings_key_missing">Saxlanmış %1$s API açarı yoxdur</string>
     <string name="voice_settings_needs_plan">Fud AI səsi üçün Plus və ya Pro planı lazımdır</string>
     <string name="voice_settings_needs_setup">Plus və ya Pro-ya abunə olun, ya da Gemini, OpenAI, xAI və ya Qwen API açarı əlavə edin</string>
-    <string name="voice_settings_automatic_footer">Avtomatik rejim Süni İntellekt Təminatçılarında seçilmiş təminatçını istifadə edir, əgər o Gemini, OpenAI, xAI və ya Qwen-dirsə və açarı saxlanıbsa; əks halda Plus və ya Pro planı ilə Fud AI istifadə olunur. Öz açarlarınız Süni İntellekt Təminatçılarında saxlanmış açarlardır.</string>
+    <string name="voice_settings_automatic_footer">Avtomatik rejim Süni intellekt modelləri bölməsində seçilmiş təminatçını istifadə edir, əgər o Gemini, OpenAI, xAI və ya Qwen-dirsə və açarı saxlanıbsa; əks halda Plus və ya Pro planı ilə Fud AI istifadə olunur. Öz açarlarınız Süni intellekt modelləri bölməsində saxlanmış açarlardır.</string>
     <string name="voice_settings_auto_capture">Şəkilləri avtomatik çəkmə</string>
     <string name="voice_settings_auto_capture_footer">Kamera açıq olanda köməkçi qidanı görən kimi şəkli çəkir. Gemini, Qwen və Fud AI kameranı daim görür; OpenAI hər dəfə danışanda; xAI və GPT-Live isə onu görə bilmir.</string>
     <string name="voice_settings_confirm_saves">Saxlamazdan əvvəl təsdiq</string>

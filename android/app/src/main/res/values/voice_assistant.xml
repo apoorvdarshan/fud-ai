@@ -83,7 +83,7 @@
     <string name="voice_notice_setup_title">Voice Assistant</string>
     <string name="voice_notice_setup_body">Talk to log meals, scan food and barcodes, and ask about your progress. The voice assistant runs on a Fud AI Plus or Pro plan, or on your own Gemini, OpenAI, xAI or Qwen API key.</string>
     <string name="voice_notice_missing_key_title">Add your %1$s key</string>
-    <string name="voice_notice_missing_key_body">The voice assistant is set to %1$s, which needs your API key. Add it in AI Providers, or choose another provider in Voice Assistant settings.</string>
+    <string name="voice_notice_missing_key_body">The voice assistant is set to %1$s, which needs your API key. Add it in AI Models, or choose another provider in Voice Assistant settings.</string>
     <string name="voice_notice_subscription_title">Fud AI voice needs a Plus or Pro plan</string>
     <string name="voice_notice_subscription_body">Voice hosted by Fud AI comes with Plus (20 minutes a month) and Pro (100 minutes a month). You can also use your own Gemini, OpenAI, xAI or Qwen key.</string>
     <string name="voice_notice_minutes_title">You\'re out of voice minutes</string>
@@ -95,7 +95,7 @@
     <string name="voice_notice_mic_busy_title">The microphone isn\'t available.</string>
     <string name="voice_notice_mic_busy_body">Another app may be using the microphone. Close it and try again.</string>
     <string name="voice_notice_key_rejected_title">%1$s rejected the key</string>
-    <string name="voice_notice_key_rejected_body">Check your %1$s API key, its billing and its access to live voice models in AI Providers.</string>
+    <string name="voice_notice_key_rejected_body">Check your %1$s API key, its billing and its access to live voice models in AI Models.</string>
     <string name="voice_notice_unauthorized_title">Couldn’t verify your plan</string>
     <string name="voice_notice_unauthorized_body">Fud AI couldn\'t verify your subscription. Try Restore Purchases in Settings → AI Access.</string>
     <string name="voice_notice_busy_title">Too many requests</string>
@@ -116,7 +116,7 @@
     <string name="voice_settings_language_auto">Automatic</string>
     <string name="voice_settings_language_app">App Language</string>
     <string name="voice_settings_using">Using %1$s</string>
-    <string name="voice_settings_add_key">Add your %1$s key in AI Providers</string>
+    <string name="voice_settings_add_key">Add your %1$s key in AI Models</string>
     <string name="voice_settings_key_missing">No %1$s API key saved</string>
     <string name="voice_settings_needs_plan">Fud AI voice needs a Plus or Pro plan</string>
     <string name="voice_settings_needs_setup">Subscribe to Plus or Pro, or add a Gemini, OpenAI, xAI or Qwen API key</string>

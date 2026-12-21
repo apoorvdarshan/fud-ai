@@ -751,7 +751,27 @@
     <string name="settings_section_daily_targets">Щоденні цілі</string>
     <string name="settings_section_app">Налаштування застосунку</string>
     <string name="settings_section_tracking_notifications">Відстеження та сповіщення</string>
-    <string name="settings_category_ai_providers">Провайдери ШІ та резервні варіанти</string>
+    <string name="settings_category_ai_providers">Моделі ШІ</string>
+    <string name="model_photos">Фото й зображення</string>
+    <string name="model_text">Текст і чат</string>
+    <string name="model_backup">Резервна</string>
+    <string name="model_same">Як основна для фото</string>
+    <string name="model_no_matches">Відповідних моделей немає</string>
+    <string name="model_keys">Ключі API</string>
+    <string name="model_advanced">Додаткові параметри</string>
+    <string name="model_missing">Немає ключа API</string>
+    <string name="model_ready">Готово</string>
+    <string name="model_download">Потрібне завантаження</string>
+    <string name="model_setup">Потрібне налаштування</string>
+    <string name="model_duplicate">Виберіть іншу резервну модель</string>
+    <string name="model_test">Перевірити з’єднання</string>
+    <string name="model_connected">Підключено</string>
+    <string name="model_failed">Помилка з’єднання</string>
+    <string name="model_ends">До 28.01.2027</string>
+    <string name="model_text_note">Їжа, введена текстом, тренер, розшифровки мовлення й адаптивні цілі</string>
+    <string name="model_hosted">Активний хмарний ШІ. Ці параметри діють, коли ви використовуєте власний ключ.</string>
+    <string name="model_shared_key">Усі моделі цього постачальника використовують один ключ API.</string>
+    <string name="model_test_note">Надсилає тестовий запит цій моделі. Постачальник може стягувати плату.</string>
     <string name="settings_section_ai_voice">ШІ та голос</string>
     <string name="settings_section_ai">Постачальник ШІ</string>
     <string name="settings_on_device_models">Моделі на пристрої</string>
@@ -767,11 +787,7 @@
     <string name="settings_model_processor_unsupported">Процесор цього пристрою не підтримується</string>
     <string name="settings_section_text_ai">Текстовий ШІ</string>
     <string name="settings_info_about_format" translatable="false">About %1$s</string>
-    <string name="settings_info_primary_ai" translatable="false">Handles every request that includes a photo. It also handles text-only requests when Use Separate Text Provider is off. When that switch is on, Text AI handles text-only work instead.</string>
-    <string name="settings_info_text_ai" translatable="false">An optional provider for requests without photos, including typed food, Coach chat, voice transcripts, goals, and advice. When Use Separate Text Provider is off, Primary AI handles these requests.</string>
-    <string name="settings_info_text_fallback" translatable="false">Retries a failed text-only request once. It backs up Text AI when the separate provider is enabled; otherwise it backs up Primary AI for text-only work. It never receives photos.</string>
-    <string name="settings_info_image_fallback" translatable="false">Retries a failed request containing one or more photos. The first attempt always uses Primary AI. This fallback is never used for text-only requests. You may use the same provider with a different model.</string>
-    <string name="settings_info_speech_to_text" translatable="false">Converts microphone audio into text only. The transcript then follows the normal text route: Text AI when enabled, otherwise Primary AI. Matching provider API keys are reused unless you save a separate STT key.</string>
+    <string name="settings_info_speech_to_text" translatable="false">Converts microphone audio into text only. Text &amp; Chat handles the transcript. Matching provider API keys are reused unless you save a separate STT key.</string>
     <string name="settings_info_speech_fallback">Повторює транскрипцію, якщо обраний провайдер STT для записаного аудіо не спрацював. Він лише створює транскрипт; далі транскрипт проходить звичайний маршрут текстового ШІ. Вбудоване розпізнавання мовлення Android уже має власне відновлення.</string>
     <string name="settings_use_separate_text_provider">Окремий текстовий провайдер</string>
     <string name="settings_text_provider_footer">Коли увімкнено, запити без зображень — включно з введенням їжі, голосовими транскриптами, чатом Coach, цілями та порадами — використовують цього провайдера. Запити з фото як і раніше використовують основний ШІ вище. Ключі API спільні для кожного провайдера.</string>

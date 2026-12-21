@@ -206,7 +206,7 @@ class ChatService(
                 val url = "$baseUrl/models/$model:generateContent"
                 val key = apiKey!!
                 runGeminiToolLoop(systemPrompt, history, newUserMessage, tools, imageBytes) { body ->
-                    if (model.startsWith("gemini-4-")) {
+                    if (model.startsWith("gemini-4-") || model == "gemini-helium") {
                         body.put("generationConfig", JSONObject().put("thinkingConfig", JSONObject().put("thinkingLevel", "low")))
                     }
                     RetryPolicy.execute {

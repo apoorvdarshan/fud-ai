@@ -87024,31 +87024,31 @@
         }
       }
     },
-    "Your currently selected provider: %@. You can change this anytime in Settings → AI Provider. Each provider has its own privacy policy and may log requests.": {
+    "Your currently selected provider: %@. You can change this anytime in Settings → AI Models. Each provider has its own privacy policy and may log requests.": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "المزوّد المحدد حاليًا: %@. يمكنك تغيير هذا في أي وقت من الإعدادات ← مزوّد الذكاء الاصطناعي. لكل مزوّد سياسة خصوصية خاصة به وقد يسجّل الطلبات."
+            "value": "المزوّد المحدد حاليًا: %@. يمكنك تغيير هذا في أي وقت من الإعدادات ← نماذج الذكاء الاصطناعي. لكل مزوّد سياسة خصوصية خاصة به وقد يسجّل الطلبات."
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hazırda seçilmiş provayder: %@. Bunu istənilən vaxt Ayarlar → AI Provayderi bölməsindən dəyişə bilərsiniz. Hər provayderin öz məxfilik siyasəti var və sorğuları qeyd edə bilər."
+            "value": "Hazırda seçilmiş provayder: %@. Bunu istənilən vaxt Ayarlar → Süni intellekt modelləri bölməsindən dəyişə bilərsiniz. Hər provayderin öz məxfilik siyasəti var və sorğuları qeyd edə bilər."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aktuell ausgewählter Anbieter: %@. Du kannst dies jederzeit unter Einstellungen → KI-Anbieter ändern. Jeder Anbieter hat seine eigene Datenschutzrichtlinie und kann Anfragen protokollieren."
+            "value": "Aktuell ausgewählter Anbieter: %@. Du kannst dies jederzeit unter Einstellungen → KI-Modelle ändern. Jeder Anbieter hat seine eigene Datenschutzrichtlinie und kann Anfragen protokollieren."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Proveedor seleccionado actualmente: %@. Puedes cambiarlo en cualquier momento en Ajustes → Proveedor de IA. Cada proveedor tiene su propia política de privacidad y puede registrar las solicitudes."
+            "value": "Proveedor seleccionado actualmente: %@. Puedes cambiarlo en cualquier momento en Ajustes → Modelos de IA. Cada proveedor tiene su propia política de privacidad y puede registrar las solicitudes."
           }
         },
         "fr": {
@@ -87060,79 +87060,79 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "आपका वर्तमान में चयनित प्रदाता: %@। आप इसे कभी भी सेटिंग्स → AI प्रदाता में बदल सकते हैं। प्रत्येक प्रदाता की अपनी गोपनीयता नीति है और वह अनुरोधों को लॉग कर सकता है।"
+            "value": "आपका वर्तमान में चयनित प्रदाता: %@। आप इसे कभी भी सेटिंग्स → AI मॉडल में बदल सकते हैं। प्रत्येक प्रदाता की अपनी गोपनीयता नीति है और वह अनुरोधों को लॉग कर सकता है।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fornitore attualmente selezionato: %@. Puoi modificarlo in qualsiasi momento in Impostazioni → Fornitore IA. Ogni fornitore ha la propria informativa sulla privacy e può registrare le richieste."
+            "value": "Fornitore attualmente selezionato: %@. Puoi modificarlo in qualsiasi momento in Impostazioni → Modelli IA. Ogni fornitore ha la propria informativa sulla privacy e può registrare le richieste."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在選択されているプロバイダー: %@。設定 → AIプロバイダー からいつでも変更できます。各プロバイダーには独自のプライバシーポリシーがあり、リクエストを記録する場合があります。"
+            "value": "現在選択されているプロバイダー: %@。設定 → AIモデル からいつでも変更できます。各プロバイダーには独自のプライバシーポリシーがあり、リクエストを記録する場合があります。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "현재 선택된 제공업체: %@. 설정 → AI 제공업체에서 언제든지 변경할 수 있습니다. 각 제공업체에는 자체 개인정보 처리방침이 있으며 요청을 기록할 수 있습니다."
+            "value": "현재 선택된 제공업체: %@. 설정 → AI 모델에서 언제든지 변경할 수 있습니다. 각 제공업체에는 자체 개인정보 처리방침이 있으며 요청을 기록할 수 있습니다."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Huidige geselecteerde provider: %@. Je kunt dit op elk moment wijzigen in Instellingen → AI-provider. Elke provider heeft zijn eigen privacybeleid en kan verzoeken loggen."
+            "value": "Huidige geselecteerde provider: %@. Je kunt dit op elk moment wijzigen in Instellingen → AI-modellen. Elke provider heeft zijn eigen privacybeleid en kan verzoeken loggen."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aktualnie wybrany dostawca: %@. Możesz to zmienić w dowolnym momencie w Ustawienia → Dostawca AI. Każdy dostawca ma własną politykę prywatności i może logować żądania."
+            "value": "Aktualnie wybrany dostawca: %@. Możesz to zmienić w dowolnym momencie w Ustawienia → Modele AI. Każdy dostawca ma własną politykę prywatności i może logować żądania."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Provedor selecionado atualmente: %@. Você pode alterar isso a qualquer momento em Configurações → Provedor de IA. Cada provedor tem sua própria política de privacidade e pode registrar solicitações."
+            "value": "Provedor selecionado atualmente: %@. Você pode alterar isso a qualquer momento em Configurações → Modelos de IA. Cada provedor tem sua própria política de privacidade e pode registrar solicitações."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Furnizorul selectat în prezent: %@. Îl poți schimba oricând din Setări → Furnizor AI. Fiecare furnizor are propria politică de confidențialitate și poate înregistra solicitările."
+            "value": "Furnizorul selectat în prezent: %@. Îl poți schimba oricând din Setări → Modele AI. Fiecare furnizor are propria politică de confidențialitate și poate înregistra solicitările."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Текущий выбранный провайдер: %@. Вы можете изменить его в любое время в Настройки → Провайдер ИИ. У каждого провайдера своя политика конфиденциальности, и он может вести журнал запросов."
+            "value": "Текущий выбранный провайдер: %@. Вы можете изменить его в любое время в Настройки → Модели ИИ. У каждого провайдера своя политика конфиденциальности, и он может вести журнал запросов."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Поточний вибраний провайдер: %@. Ви можете змінити його будь-коли в Налаштування → Провайдер ШІ. Кожен провайдер має власну політику конфіденційності й може записувати запити."
+            "value": "Поточний вибраний провайдер: %@. Ви можете змінити його будь-коли в Налаштування → Моделі ШІ. Кожен провайдер має власну політику конфіденційності й може записувати запити."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "你当前选择的提供商:%@。你可以随时在 设置 → AI 提供商 中更改。每个提供商都有自己的隐私政策,并可能记录请求。"
+            "value": "你当前选择的提供商:%@。你可以随时在 设置 → AI 模型 中更改。每个提供商都有自己的隐私政策,并可能记录请求。"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aktuálně vybraný poskytovatel: %@. Kdykoli ho můžeš změnit v Nastavení → Poskytovatel AI. Každý poskytovatel má vlastní zásady ochrany soukromí a může logovat požadavky."
+            "value": "Aktuálně vybraný poskytovatel: %@. Kdykoli ho můžeš změnit v Nastavení → Modely AI. Každý poskytovatel má vlastní zásady ochrany soukromí a může logovat požadavky."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Şu anda seçili sağlayıcınız: %@. Bunu istediğiniz zaman Ayarlar → Yapay Zekâ Sağlayıcısı bölümünden değiştirebilirsiniz. Her sağlayıcının kendi gizlilik politikası vardır ve istekleri kaydedebilir."
+            "value": "Şu anda seçili sağlayıcınız: %@. Bunu istediğiniz zaman Ayarlar → Yapay zekâ modelleri bölümünden değiştirebilirsiniz. Her sağlayıcının kendi gizlilik politikası vardır ve istekleri kaydedebilir."
           }
         }
       }
@@ -93368,120 +93368,2242 @@
         }
       }
     },
-    "AI Providers & Fallbacks": {
+    "AI Models": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "موفرو الذكاء الاصطناعي والخيارات الاحتياطية"
+            "value": "نماذج الذكاء الاصطناعي"
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Süni İntellekt Təminatçıları və Ehtiyat Seçimlər"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "KI-Anbieter & Ausweichoptionen"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AI Providers & Fallbacks"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Proveedores de IA y alternativas"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fournisseurs d’IA et solutions de secours"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AI प्रदाता और फ़ॉलबैक"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Provider IA e alternative"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AIプロバイダーとフォールバック"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AI 제공업체 및 대체 옵션"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AI-providers en terugvalopties"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dostawcy AI i opcje awaryjne"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Provedores de IA e alternativas"
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Furnizori AI și opțiuni de rezervă"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Провайдеры ИИ и резервные варианты"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Провайдери ШІ та резервні варіанти"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AI 提供商与回退选项"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yapay Zekâ Sağlayıcıları ve Yedekleri"
+            "value": "Süni intellekt modelləri"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Poskytovatelé AI a záložní možnosti"
+            "value": "Modely AI"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KI-Modelle"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modelos de IA"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modèles d’IA"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI मॉडल"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modelli IA"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AIモデル"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI 모델"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI-modellen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modele AI"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modelos de IA"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modele AI"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Модели ИИ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yapay zekâ modelleri"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Моделі ШІ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI 模型"
+          }
+        }
+      }
+    },
+    "Photos & Images": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصور واللقطات"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotolar və şəkillər"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotky a obrázky"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotos & Bilder"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotos e imágenes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos et images"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ोटो और इमेज"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foto e immagini"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "写真と画像"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사진 및 이미지"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foto’s en afbeeldingen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zdjęcia i obrazy"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotos e imagens"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotografii și imagini"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Фото и изображения"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğraflar ve görseller"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Фото й зображення"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "照片和图像"
+          }
+        }
+      }
+    },
+    "Text & Chat": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النص والمحادثة"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mətn və söhbət"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text a chat"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text & Chat"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texto y chat"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texte et chat"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "टेक्स्ट और चैट"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testo e chat"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "テキストとチャット"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "텍스트 및 채팅"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tekst en chat"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tekst i czat"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texto e chat"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text și chat"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Текст и чат"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metin ve sohbet"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Текст і чат"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文本和聊天"
+          }
+        }
+      }
+    },
+    "Backup": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "احتياطي"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ehtiyat"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Záložní"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ersatz"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Respaldo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Secours"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बैकअप"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riserva"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "予備"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "예비"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reserve"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapasowy"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reserva"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rezervă"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Резервная"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedek"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Резервна"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "备用"
+          }
+        }
+      }
+    },
+    "Same as photo primary": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نفس النموذج الأساسي للصور"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotolar üçün əsas modellə eyni"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stejný jako hlavní pro fotky"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie das Hauptmodell für Fotos"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Igual que el principal de fotos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comme le modèle principal des photos"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ोटो के मुख्य मॉडल जैसा"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Come il principale per le foto"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "写真のメインモデルと同じ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사진 기본 모델과 동일"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelijk aan het hoofdmodel voor foto’s"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jak główny model zdjęć"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Igual ao principal de fotos"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ca modelul principal pentru fotografii"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Как основная для фото"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğrafların birincil modeliyle aynı"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Як основна для фото"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "与照片主模型相同"
+          }
+        }
+      }
+    },
+    "API Keys": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مفاتيح API"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API açarları"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klíče API"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API-Schlüssel"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claves de API"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clés API"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API कुंजियाँ"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiavi API"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "APIキー"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API 키"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API-sleutels"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klucze API"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaves de API"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chei API"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ключи API"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API anahtarları"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ключі API"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API 密钥"
+          }
+        }
+      }
+    },
+    "Advanced Settings": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إعدادات متقدمة"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Əlavə parametrlər"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokročilá nastavení"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erweiterte Einstellungen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustes avanzados"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réglages avancés"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "उन्नत सेटिंग्स"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impostazioni avanzate"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "詳細設定"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "고급 설정"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geavanceerde instellingen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ustawienia zaawansowane"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configurações avançadas"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Setări avansate"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Расширенные настройки"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelişmiş ayarlar"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Додаткові параметри"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高级设置"
+          }
+        }
+      }
+    },
+    "Missing API key": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مفتاح API مفقود"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API açarı yoxdur"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chybí klíč API"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API-Schlüssel fehlt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falta la clave de API"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clé API manquante"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API कुंजी नहीं है"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiave API mancante"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "APIキーがありません"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API 키 없음"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API-sleutel ontbreekt"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak klucza API"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falta a chave de API"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lipsește cheia API"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нет ключа API"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API anahtarı eksik"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Немає ключа API"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "缺少 API 密钥"
+          }
+        }
+      }
+    },
+    "Download required": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يلزم التنزيل"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endirmək lazımdır"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vyžaduje stažení"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download nötig"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Requiere descarga"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Téléchargement requis"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "डाउनलोड ज़रूरी है"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download richiesto"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ダウンロードが必要です"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다운로드 필요"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download vereist"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wymaga pobrania"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download necessário"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Necesită descărcare"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нужна загрузка"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İndirme gerekli"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Потрібне завантаження"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要下载"
+          }
+        }
+      }
+    },
+    "Setup required": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يلزم الإعداد"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quraşdırma tələb olunur"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vyžaduje nastavení"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einrichtung nötig"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Requiere configuración"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configuration requise"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सेटअप ज़रूरी है"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configurazione richiesta"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定が必要です"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "설정 필요"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instellen vereist"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wymaga konfiguracji"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configuração necessária"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Necesită configurare"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нужна настройка"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurulum gerekli"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Потрібне налаштування"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要设置"
+          }
+        }
+      }
+    },
+    "Choose a different backup": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر نموذجًا احتياطيًا مختلفًا"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başqa ehtiyat model seçin"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vyberte jiný záložní model"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anderes Ersatzmodell wählen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige otro modelo de respaldo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez un autre modèle de secours"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दूसरा बैकअप मॉडल चुनें"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli un altro modello di riserva"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "別の予備モデルを選択してください"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다른 예비 모델을 선택하세요"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies een ander reservemodel"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz inny model zapasowy"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha outro modelo de reserva"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alege alt model de rezervă"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите другую резервную модель"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Farklı bir yedek model seçin"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Виберіть іншу резервну модель"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请选择其他备用模型"
+          }
+        }
+      }
+    },
+    "Test Connection": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختبار الاتصال"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantını yoxla"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otestovat připojení"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbindung testen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Probar conexión"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tester la connexion"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कनेक्शन जाँचें"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prova connessione"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接続をテスト"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연결 테스트"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbinding testen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testuj połączenie"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testar conexão"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testează conexiunea"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверить подключение"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantıyı test et"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перевірити з’єднання"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "测试连接"
+          }
+        }
+      }
+    },
+    "Connected": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم الاتصال"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qoşuldu"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Připojeno"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbunden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecté"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कनेक्ट हुआ"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connesso"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接続済み"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연결됨"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbonden"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Połączono"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectado"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectat"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подключено"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlandı"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Підключено"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已连接"
+          }
+        }
+      }
+    },
+    "Connection failed": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فشل الاتصال"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantı alınmadı"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Připojení se nezdařilo"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbindung fehlgeschlagen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error de conexión"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Échec de la connexion"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कनेक्शन विफल"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connessione non riuscita"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接続に失敗しました"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연결 실패"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbinding mislukt"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Błąd połączenia"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falha na conexão"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conexiune eșuată"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ошибка подключения"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantı başarısız"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Помилка з’єднання"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连接失败"
+          }
+        }
+      }
+    },
+    "Ends 2027-01-28": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ينتهي في 2027-01-28"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitir: 2027-01-28"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Končí 28. 1. 2027"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endet am 28.01.2027"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finaliza el 28/01/2027"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fin le 28/01/2027"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "28/01/2027 को समाप्त"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scade il 28/01/2027"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2027年1月28日終了"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2027년 1월 28일 종료"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopt op 28-01-2027"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koniec 28.01.2027"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Termina em 28/01/2027"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expiră pe 28.01.2027"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "До 28.01.2027"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitiş: 28.01.2027"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "До 28.01.2027"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2027 年 1 月 28 日停用"
+          }
+        }
+      }
+    },
+    "Typed food, Coach, voice transcripts and Adaptive Goals": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الطعام المُدخل نصيًا والمدرب والنصوص الصوتية والأهداف التكيفية"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yazılı qida qeydləri, məşqçi, səs transkriptləri və adaptiv hədəflər"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ručně zadané jídlo, trenér, přepisy hlasu a adaptivní cíle"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Getippte Mahlzeiten, Coach, Sprachtranskripte und adaptive Ziele"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comidas escritas, Coach, transcripciones de voz y objetivos adaptativos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repas saisis, Coach, transcriptions vocales et objectifs adaptatifs"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "टाइप किया गया खाना, कोच, आवाज़ का टेक्स्ट और अनुकूल लक्ष्य"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cibi digitati, Coach, trascrizioni vocali e obiettivi adattivi"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "食事のテキスト入力、コーチ、音声の文字起こし、適応型目標"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "직접 입력한 음식, 코치, 음성 기록 및 적응형 목표"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Getypte voeding, Coach, spraaktranscripties en adaptieve doelen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wpisane posiłki, trener, transkrypcje głosu i cele adaptacyjne"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alimentos digitados, Coach, transcrições de voz e metas adaptativas"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alimente tastate, antrenor, transcrieri vocale și obiective adaptive"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Еда, введённая текстом, тренер, расшифровки речи и адаптивные цели"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yazılan yemekler, koç, ses dökümleri ve uyarlanabilir hedefler"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Їжа, введена текстом, тренер, розшифровки мовлення й адаптивні цілі"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文字录入食物、教练、语音转写和自适应目标"
+          }
+        }
+      }
+    },
+    "Hosted AI is active. These choices apply when you use your own key.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الذكاء الاصطناعي المستضاف نشط. تنطبق هذه الخيارات عند استخدام مفتاحك الخاص."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hostinqli süni intellekt aktivdir. Bu seçimlər öz açarınızdan istifadə etdikdə tətbiq olunur."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hostovaná AI je aktivní. Tyto volby platí při použití vlastního klíče."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gehostete KI ist aktiv. Diese Auswahl gilt, wenn du deinen eigenen Schlüssel verwendest."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La IA alojada está activa. Estas opciones se aplican cuando usas tu propia clave."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’IA hébergée est active. Ces choix s’appliquent quand vous utilisez votre propre clé."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "होस्टेड AI चालू है। ये विकल्प अपनी कुंजी इस्तेमाल करते समय लागू होते हैं।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’IA ospitata è attiva. Queste scelte si applicano quando usi la tua chiave."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ホスト型AIが有効です。これらの設定は自分のキーを使用するときに適用されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "호스팅 AI가 활성화되어 있습니다. 이 선택은 본인 키를 사용할 때 적용됩니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gehoste AI is actief. Deze keuzes gelden als je je eigen sleutel gebruikt."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hostowana AI jest aktywna. Te opcje dotyczą korzystania z własnego klucza."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A IA hospedada está ativa. Estas escolhas se aplicam quando você usa sua própria chave."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI găzduită este activă. Aceste alegeri se aplică atunci când folosești propria cheie."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Активен облачный ИИ. Эти настройки действуют при использовании своего ключа."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barındırılan yapay zekâ etkin. Bu seçimler kendi anahtarınızı kullandığınızda geçerlidir."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Активний хмарний ШІ. Ці параметри діють, коли ви використовуєте власний ключ."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "托管 AI 已启用。这些选项在使用自己的密钥时生效。"
+          }
+        }
+      }
+    },
+    "All models from this provider share one API key.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تستخدم جميع نماذج هذا الموفّر مفتاح API واحدًا."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu provayderin bütün modelləri bir API açarından istifadə edir."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Všechny modely tohoto poskytovatele sdílejí jeden klíč API."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Modelle dieses Anbieters nutzen denselben API-Schlüssel."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todos los modelos de este proveedor comparten una clave de API."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tous les modèles de ce fournisseur partagent une clé API."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस प्रदाता के सभी मॉडल एक ही API कुंजी इस्तेमाल करते हैं।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutti i modelli di questo provider condividono una chiave API."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このプロバイダーの全モデルで1つのAPIキーを共有します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 제공업체의 모든 모델은 하나의 API 키를 공유합니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle modellen van deze aanbieder delen één API-sleutel."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wszystkie modele tego dostawcy korzystają z jednego klucza API."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todos os modelos deste provedor compartilham uma chave de API."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toate modelele acestui furnizor folosesc aceeași cheie API."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Все модели этого поставщика используют один ключ API."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu sağlayıcının tüm modelleri aynı API anahtarını kullanır."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Усі моделі цього постачальника використовують один ключ API."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此提供商的所有模型共用一个 API 密钥。"
+          }
+        }
+      }
+    },
+    "Sends a sample request to this model. Provider charges may apply.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يرسل طلبًا تجريبيًا إلى هذا النموذج. قد يفرض الموفّر رسومًا."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu modelə sınaq sorğusu göndərilir. Provayder ödəniş tələb edə bilər."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odešle tomuto modelu zkušební požadavek. Poskytovatel může účtovat poplatek."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sendet eine Testanfrage an dieses Modell. Der Anbieter kann Gebühren berechnen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envía una solicitud de prueba a este modelo. El proveedor podría cobrarte."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoie une requête de test à ce modèle. Le fournisseur peut facturer des frais."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस मॉडल को एक परीक्षण अनुरोध भेजा जाएगा। प्रदाता शुल्क ले सकता है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invia una richiesta di prova a questo modello. Il provider potrebbe addebitare costi."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このモデルにテスト用のリクエストを送ります。プロバイダーの料金が発生する場合があります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 모델에 테스트 요청을 보냅니다. 제공업체에서 요금을 청구할 수 있습니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stuurt een testverzoek naar dit model. De aanbieder kan kosten in rekening brengen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wysyła próbne żądanie do tego modelu. Dostawca może naliczyć opłaty."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envia uma solicitação de teste para este modelo. O provedor pode cobrar pelo uso."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trimite o solicitare de test către acest model. Furnizorul poate percepe taxe."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отправляет тестовый запрос этой модели. Поставщик может взимать плату."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu modele örnek bir istek gönderir. Sağlayıcı ücret alabilir."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Надсилає тестовий запит цій моделі. Постачальник може стягувати плату."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "向此模型发送测试请求。提供商可能会收费。"
+          }
+        }
+      }
+    },
+    "Unavailable": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "غير متاح"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Əlçatan deyil"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nedostupné"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht verfügbar"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No disponible"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indisponible"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "उपलब्ध नहीं है"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non disponibile"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "利用不可"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사용 불가"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niet beschikbaar"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niedostępny"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indisponível"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indisponibil"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Недоступно"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kullanılamıyor"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Недоступно"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不可用"
           }
         }
       }
@@ -166584,114 +168706,114 @@
         }
       }
     },
-    "%@ rejected your API key or doesn't allow this voice model. Check it in Settings → AI Providers & Fallbacks.": {
+    "%@ rejected your API key or doesn't allow this voice model. Check it in Settings → AI Models.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "رفض %@ مفتاح API الخاص بك أو لا يسمح بنموذج الصوت هذا. تحقّق منه في الإعدادات ← موفرو الذكاء الاصطناعي والخيارات الاحتياطية."
+            "value": "رفض %@ مفتاح API الخاص بك أو لا يسمح بنموذج الصوت هذا. تحقّق منه في الإعدادات ← نماذج الذكاء الاصطناعي."
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ API açarınızı rədd etdi və ya bu səs modelinə icazə vermir. Ayarlar → Süni İntellekt Təminatçıları və Ehtiyat Seçimlər bölməsində yoxlayın."
+            "value": "%@ API açarınızı rədd etdi və ya bu səs modelinə icazə vermir. Ayarlar → Süni intellekt modelləri bölməsində yoxlayın."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Poskytovatel %@ odmítl tvůj API klíč nebo nepovoluje tento hlasový model. Zkontroluj ho v Nastavení → Poskytovatelé AI a záložní možnosti."
+            "value": "Poskytovatel %@ odmítl tvůj API klíč nebo nepovoluje tento hlasový model. Zkontroluj ho v Nastavení → Modely AI."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ hat deinen API-Schlüssel abgelehnt oder erlaubt dieses Sprachmodell nicht. Prüfe ihn in Einstellungen → KI-Anbieter & Ausweichoptionen."
+            "value": "%@ hat deinen API-Schlüssel abgelehnt oder erlaubt dieses Sprachmodell nicht. Prüfe ihn in Einstellungen → KI-Modelle."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ rechazó tu clave API o no permite este modelo de voz. Revísala en Ajustes → Proveedores de IA y alternativas."
+            "value": "%@ rechazó tu clave API o no permite este modelo de voz. Revísala en Ajustes → Modelos de IA."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ a refusé votre clé API ou n’autorise pas ce modèle vocal. Vérifiez-la dans Réglages → Fournisseurs d’IA et solutions de secours."
+            "value": "%@ a refusé votre clé API ou n’autorise pas ce modèle vocal. Vérifiez-la dans Réglages → Modèles d’IA."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ने आपकी API कुंजी अस्वीकार कर दी या यह वॉइस मॉडल अनुमति नहीं देता। सेटिंग्स → AI प्रदाता और फ़ॉलबैक में इसे जाँचें।"
+            "value": "%@ ने आपकी API कुंजी अस्वीकार कर दी या यह वॉइस मॉडल अनुमति नहीं देता। सेटिंग्स → AI मॉडल में इसे जाँचें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ha rifiutato la tua chiave API o non consente questo modello vocale. Controllala in Impostazioni → Provider IA e alternative."
+            "value": "%@ ha rifiutato la tua chiave API o non consente questo modello vocale. Controllala in Impostazioni → Modelli IA."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@がAPIキーを拒否したか、この音声モデルを利用できません。「設定」→「AIプロバイダーとフォールバック」で確認してください。"
+            "value": "%@がAPIキーを拒否したか、この音声モデルを利用できません。「設定」→「AIモデル」で確認してください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@에서 API 키를 거부했거나 이 음성 모델을 허용하지 않습니다. 설정 → AI 제공업체 및 대체 옵션에서 확인하세요."
+            "value": "%@에서 API 키를 거부했거나 이 음성 모델을 허용하지 않습니다. 설정 → AI 모델에서 확인하세요."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ heeft je API-sleutel geweigerd of staat dit spraakmodel niet toe. Controleer hem in Instellingen → AI-providers en terugvalopties."
+            "value": "%@ heeft je API-sleutel geweigerd of staat dit spraakmodel niet toe. Controleer hem in Instellingen → AI-modellen."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ odrzucił twój klucz API lub nie pozwala na ten model głosowy. Sprawdź go w Ustawienia → Dostawcy AI i opcje awaryjne."
+            "value": "%@ odrzucił twój klucz API lub nie pozwala na ten model głosowy. Sprawdź go w Ustawienia → Modele AI."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ recusou sua chave de API ou não permite este modelo de voz. Confira em Ajustes → Provedores de IA e alternativas."
+            "value": "%@ recusou sua chave de API ou não permite este modelo de voz. Confira em Ajustes → Modelos de IA."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ți-a respins cheia API sau nu permite acest model vocal. Verific-o în Setări → Furnizori AI și opțiuni de rezervă."
+            "value": "%@ ți-a respins cheia API sau nu permite acest model vocal. Verific-o în Setări → Modele AI."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ отклонил ваш API-ключ или не разрешает эту голосовую модель. Проверьте его в разделе «Настройки» → «Провайдеры ИИ и резервные варианты»."
+            "value": "%@ отклонил ваш API-ключ или не разрешает эту голосовую модель. Проверьте его в разделе «Настройки» → «Модели ИИ»."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ API anahtarınızı reddetti veya bu ses modeline izin vermiyor. Ayarlar → Yapay Zekâ Sağlayıcıları ve Yedekleri bölümünden kontrol edin."
+            "value": "%@ API anahtarınızı reddetti veya bu ses modeline izin vermiyor. Ayarlar → Yapay zekâ modelleri bölümünden kontrol edin."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ відхилив ваш API-ключ або не дозволяє цю голосову модель. Перевірте його в розділі «Налаштування» → «Провайдери ШІ та резервні варіанти»."
+            "value": "%@ відхилив ваш API-ключ або не дозволяє цю голосову модель. Перевірте його в розділі «Налаштування» → «Моделі ШІ»."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ 拒绝了你的 API 密钥，或不允许使用此语音模型。请在“设置 → AI 提供商与回退选项”中检查。"
+            "value": "%@ 拒绝了你的 API 密钥，或不允许使用此语音模型。请在“设置 → AI 模型”中检查。"
           }
         }
       }
@@ -171400,114 +173522,114 @@
         }
       }
     },
-    "Automatic uses the provider selected in AI Providers when it's Gemini, OpenAI, xAI or Qwen and its key is saved; otherwise Fud AI with a Plus or Pro plan. Own keys are the ones saved in AI Providers.": {
+    "Automatic uses the provider selected in AI Models when it's Gemini, OpenAI, xAI or Qwen and its key is saved; otherwise Fud AI with a Plus or Pro plan. Own keys are the ones saved in AI Models.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "يستخدم الخيار التلقائي المزوّد المحدد في موفري الذكاء الاصطناعي إذا كان Gemini أو OpenAI أو xAI أو Qwen ومفتاحه محفوظ؛ وإلا فيستخدم Fud AI مع خطة Plus أو Pro. المفاتيح الخاصة هي تلك المحفوظة في موفري الذكاء الاصطناعي."
+            "value": "يستخدم الخيار التلقائي المزوّد المحدد في نماذج الذكاء الاصطناعي إذا كان Gemini أو OpenAI أو xAI أو Qwen ومفتاحه محفوظ؛ وإلا فيستخدم Fud AI مع خطة Plus أو Pro. المفاتيح الخاصة هي تلك المحفوظة في نماذج الذكاء الاصطناعي."
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Avtomatik rejim Süni İntellekt Təminatçılarında seçilmiş təminatçını istifadə edir, əgər o Gemini, OpenAI, xAI və ya Qwen-dirsə və açarı saxlanıbsa; əks halda Plus və ya Pro planı ilə Fud AI istifadə olunur. Öz açarlarınız Süni İntellekt Təminatçılarında saxlanmış açarlardır."
+            "value": "Avtomatik rejim Süni intellekt modelləri bölməsində seçilmiş təminatçını istifadə edir, əgər o Gemini, OpenAI, xAI və ya Qwen-dirsə və açarı saxlanıbsa; əks halda Plus və ya Pro planı ilə Fud AI istifadə olunur. Öz açarlarınız Süni intellekt modelləri bölməsində saxlanmış açarlardır."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Automaticky používá poskytovatele vybraného v Poskytovatelích AI, pokud je to Gemini, OpenAI, xAI nebo Qwen a má uložený klíč; jinak Fud AI s plánem Plus nebo Pro. Vlastní klíče jsou ty uložené v Poskytovatelích AI."
+            "value": "Automaticky používá poskytovatele vybraného v části Modely AI, pokud je to Gemini, OpenAI, xAI nebo Qwen a má uložený klíč; jinak Fud AI s plánem Plus nebo Pro. Vlastní klíče jsou ty uložené v části Modely AI."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Automatisch nutzt den in KI-Anbieter gewählten Anbieter, wenn es Gemini, OpenAI, xAI oder Qwen ist und sein Schlüssel gespeichert ist; sonst Fud AI mit einem Plus- oder Pro-Abo. Eigene Schlüssel sind die in KI-Anbieter gespeicherten."
+            "value": "Automatisch nutzt den in KI-Modelle gewählten Anbieter, wenn es Gemini, OpenAI, xAI oder Qwen ist und sein Schlüssel gespeichert ist; sonst Fud AI mit einem Plus- oder Pro-Abo. Eigene Schlüssel sind die in KI-Modelle gespeicherten."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Automático usa el proveedor elegido en Proveedores de IA si es Gemini, OpenAI, xAI o Qwen y su clave está guardada; si no, Fud AI con un plan Plus o Pro. Las claves propias son las guardadas en Proveedores de IA."
+            "value": "Automático usa el proveedor elegido en Modelos de IA si es Gemini, OpenAI, xAI o Qwen y su clave está guardada; si no, Fud AI con un plan Plus o Pro. Las claves propias son las guardadas en Modelos de IA."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Automatique utilise le fournisseur choisi dans Fournisseurs d’IA s’il s’agit de Gemini, OpenAI, xAI ou Qwen et que sa clé est enregistrée ; sinon Fud AI avec un forfait Plus ou Pro. Vos propres clés sont celles enregistrées dans Fournisseurs d’IA."
+            "value": "Automatique utilise le fournisseur choisi dans Modèles d’IA s’il s’agit de Gemini, OpenAI, xAI ou Qwen et que sa clé est enregistrée ; sinon Fud AI avec un forfait Plus ou Pro. Vos propres clés sont celles enregistrées dans Modèles d’IA."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "स्वचालित, AI प्रदाता में चुने गए प्रदाता का उपयोग करता है जब वह Gemini, OpenAI, xAI या Qwen हो और उसकी कुंजी सहेजी गई हो; वरना Plus या Pro प्लान के साथ Fud AI। आपकी अपनी कुंजियाँ वही हैं जो AI प्रदाता में सहेजी गई हैं।"
+            "value": "स्वचालित, AI मॉडल में चुने गए प्रदाता का उपयोग करता है जब वह Gemini, OpenAI, xAI या Qwen हो और उसकी कुंजी सहेजी गई हो; वरना Plus या Pro प्लान के साथ Fud AI। आपकी अपनी कुंजियाँ वही हैं जो AI मॉडल में सहेजी गई हैं।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Automatico usa il provider scelto in Provider IA se è Gemini, OpenAI, xAI o Qwen e la sua chiave è salvata; altrimenti Fud AI con un piano Plus o Pro. Le chiavi personali sono quelle salvate in Provider IA."
+            "value": "Automatico usa il provider scelto in Modelli IA se è Gemini, OpenAI, xAI o Qwen e la sua chiave è salvata; altrimenti Fud AI con un piano Plus o Pro. Le chiavi personali sono quelle salvate in Modelli IA."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "「自動」は、AIプロバイダーで選択中のプロバイダーがGemini・OpenAI・xAI・Qwenのいずれかでキーが保存されていればそれを使い、そうでなければPlusまたはProプランのFud AIを使います。自分のキーとはAIプロバイダーに保存したキーのことです。"
+            "value": "「自動」は、AIモデルで選択中のプロバイダーがGemini・OpenAI・xAI・Qwenのいずれかでキーが保存されていればそれを使い、そうでなければPlusまたはProプランのFud AIを使います。自分のキーとはAIモデルに保存したキーのことです。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "자동은 AI 제공업체에서 선택한 제공업체가 Gemini, OpenAI, xAI, Qwen 중 하나이고 키가 저장되어 있으면 그것을 사용하고, 그렇지 않으면 Plus 또는 Pro 요금제의 Fud AI를 사용합니다. 본인 키는 AI 제공업체에 저장된 키입니다."
+            "value": "자동은 AI 모델에서 선택한 제공업체가 Gemini, OpenAI, xAI, Qwen 중 하나이고 키가 저장되어 있으면 그것을 사용하고, 그렇지 않으면 Plus 또는 Pro 요금제의 Fud AI를 사용합니다. 본인 키는 AI 모델에 저장된 키입니다."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Automatisch gebruikt de provider die bij AI-providers is gekozen als dat Gemini, OpenAI, xAI of Qwen is en de sleutel is bewaard; anders Fud AI met een Plus- of Pro-abonnement. Eigen sleutels zijn de sleutels die bij AI-providers zijn bewaard."
+            "value": "Automatisch gebruikt de provider die bij AI-modellen is gekozen als dat Gemini, OpenAI, xAI of Qwen is en de sleutel is bewaard; anders Fud AI met een Plus- of Pro-abonnement. Eigen sleutels zijn de sleutels die bij AI-modellen zijn bewaard."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tryb automatyczny używa dostawcy wybranego w Dostawcach AI, jeśli to Gemini, OpenAI, xAI lub Qwen i ma zapisany klucz; w przeciwnym razie Fud AI z planem Plus lub Pro. Własne klucze to te zapisane w Dostawcach AI."
+            "value": "Tryb automatyczny używa dostawcy wybranego w sekcji Modele AI, jeśli to Gemini, OpenAI, xAI lub Qwen i ma zapisany klucz; w przeciwnym razie Fud AI z planem Plus lub Pro. Własne klucze to te zapisane w sekcji Modele AI."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Automático usa o provedor escolhido em Provedores de IA quando é Gemini, OpenAI, xAI ou Qwen e a chave está salva; caso contrário, o Fud AI com um plano Plus ou Pro. As chaves próprias são as salvas em Provedores de IA."
+            "value": "Automático usa o provedor escolhido em Modelos de IA quando é Gemini, OpenAI, xAI ou Qwen e a chave está salva; caso contrário, o Fud AI com um plano Plus ou Pro. As chaves próprias são as salvas em Modelos de IA."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Automat folosește furnizorul ales în Furnizori AI dacă este Gemini, OpenAI, xAI sau Qwen și are cheia salvată; altfel, Fud AI cu un plan Plus sau Pro. Cheile proprii sunt cele salvate în Furnizori AI."
+            "value": "Automat folosește furnizorul ales în Modele AI dacă este Gemini, OpenAI, xAI sau Qwen și are cheia salvată; altfel, Fud AI cu un plan Plus sau Pro. Cheile proprii sunt cele salvate în Modele AI."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "В автоматическом режиме используется провайдер, выбранный в разделе «Провайдеры ИИ», если это Gemini, OpenAI, xAI или Qwen и его ключ сохранён; иначе — Fud AI с планом Plus или Pro. Собственные ключи — это ключи, сохранённые в разделе «Провайдеры ИИ»."
+            "value": "В автоматическом режиме используется провайдер, выбранный в разделе «Модели ИИ», если это Gemini, OpenAI, xAI или Qwen и его ключ сохранён; иначе — Fud AI с планом Plus или Pro. Собственные ключи — это ключи, сохранённые в разделе «Модели ИИ»."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otomatik, Yapay Zekâ Sağlayıcıları’nda seçili sağlayıcı Gemini, OpenAI, xAI veya Qwen ise ve anahtarı kayıtlıysa onu kullanır; değilse Plus veya Pro planıyla Fud AI’ı kullanır. Kendi anahtarlarınız Yapay Zekâ Sağlayıcıları’nda kayıtlı olanlardır."
+            "value": "Otomatik, Yapay zekâ modelleri bölümünde seçili sağlayıcı Gemini, OpenAI, xAI veya Qwen ise ve anahtarı kayıtlıysa onu kullanır; değilse Plus veya Pro planıyla Fud AI’ı kullanır. Kendi anahtarlarınız Yapay zekâ modelleri bölümünde kayıtlı olanlardır."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "В автоматичному режимі використовується провайдер, вибраний у розділі «Провайдери ШІ», якщо це Gemini, OpenAI, xAI або Qwen і його ключ збережено; інакше — Fud AI з планом Plus або Pro. Власні ключі — це ключі, збережені в розділі «Провайдери ШІ»."
+            "value": "В автоматичному режимі використовується провайдер, вибраний у розділі «Моделі ШІ», якщо це Gemini, OpenAI, xAI або Qwen і його ключ збережено; інакше — Fud AI з планом Plus або Pro. Власні ключі — це ключі, збережені в розділі «Моделі ШІ»."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "“自动”会在 AI 提供商中所选的提供商为 Gemini、OpenAI、xAI 或 Qwen 且已保存密钥时使用它；否则使用 Plus 或 Pro 订阅的 Fud AI。自己的密钥即保存在 AI 提供商中的密钥。"
+            "value": "“自动”会在 AI 模型中所选的提供商为 Gemini、OpenAI、xAI 或 Qwen 且已保存密钥时使用它；否则使用 Plus 或 Pro 订阅的 Fud AI。自己的密钥即保存在 AI 模型中的密钥。"
           }
         }
       }
@@ -172072,114 +174194,114 @@
         }
       }
     },
-    "Add an API Key in AI Providers": {
+    "Add an API Key in AI Models": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "أضف مفتاح API في موفري الذكاء الاصطناعي"
+            "value": "أضف مفتاح API في نماذج الذكاء الاصطناعي"
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Süni İntellekt Təminatçılarında API açarı əlavə edin"
+            "value": "Süni intellekt modelləri bölməsində API açarı əlavə edin"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Přidat API klíč v Poskytovatelích AI"
+            "value": "Přidat API klíč v části Modely AI"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "API-Schlüssel in KI-Anbieter hinzufügen"
+            "value": "API-Schlüssel in KI-Modelle hinzufügen"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Añadir una clave API en Proveedores de IA"
+            "value": "Añadir una clave API en Modelos de IA"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ajouter une clé API dans Fournisseurs d’IA"
+            "value": "Ajouter une clé API dans Modèles d’IA"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "AI प्रदाता में API कुंजी जोड़ें"
+            "value": "AI मॉडल में API कुंजी जोड़ें"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aggiungi una chiave API in Provider IA"
+            "value": "Aggiungi una chiave API in Modelli IA"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "AIプロバイダーでAPIキーを追加"
+            "value": "AIモデルでAPIキーを追加"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "AI 제공업체에서 API 키 추가"
+            "value": "AI 모델에서 API 키 추가"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Voeg een API-sleutel toe bij AI-providers"
+            "value": "Voeg een API-sleutel toe bij AI-modellen"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dodaj klucz API w Dostawcach AI"
+            "value": "Dodaj klucz API w sekcji Modele AI"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Adicionar uma chave de API em Provedores de IA"
+            "value": "Adicionar uma chave de API em Modelos de IA"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Adaugă o cheie API în Furnizori AI"
+            "value": "Adaugă o cheie API în Modele AI"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Добавить API-ключ в разделе «Провайдеры ИИ»"
+            "value": "Добавить API-ключ в разделе «Модели ИИ»"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yapay Zekâ Sağlayıcıları’nda API anahtarı ekle"
+            "value": "Yapay zekâ modelleri bölümünde API anahtarı ekle"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Додати API-ключ у розділі «Провайдери ШІ»"
+            "value": "Додати API-ключ у розділі «Моделі ШІ»"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在 AI 提供商中添加 API 密钥"
+            "value": "在 AI 模型中添加 API 密钥"
           }
         }
       }
@@ -183348,115 +185470,115 @@
         }
       }
     },
-    "No API key configured. Add your key in Settings → AI Provider.": {
-      "comment": "Coach chat error when no AI provider API key is saved. Settings → AI Provider is the screen path.",
+    "No API key configured. Add your key in Settings → AI Models.": {
+      "comment": "Coach chat error when no AI provider API key is saved. Settings → AI Models is the screen path.",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "لم يتم إعداد مفتاح API. أضف مفتاحك في الإعدادات ← مزود الذكاء الاصطناعي."
+            "value": "لم يتم إعداد مفتاح API. أضف مفتاحك في الإعدادات ← نماذج الذكاء الاصطناعي."
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "API açarı təyin edilməyib. Açarınızı Ayarlar → AI Təminatçısı bölməsində əlavə edin."
+            "value": "API açarı təyin edilməyib. Açarınızı Ayarlar → Süni intellekt modelləri bölməsində əlavə edin."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Není nastavený žádný API klíč. Přidej svůj klíč v Nastavení → Poskytovatel AI."
+            "value": "Není nastavený žádný API klíč. Přidej svůj klíč v Nastavení → Modely AI."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kein API-Schlüssel eingerichtet. Füge deinen Schlüssel unter Einstellungen → KI-Anbieter hinzu."
+            "value": "Kein API-Schlüssel eingerichtet. Füge deinen Schlüssel unter Einstellungen → KI-Modelle hinzu."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No hay ninguna clave API configurada. Añade tu clave en Ajustes → Proveedor de IA."
+            "value": "No hay ninguna clave API configurada. Añade tu clave en Ajustes → Modelos de IA."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aucune clé API configurée. Ajoute ta clé dans Réglages → Fournisseur d’IA."
+            "value": "Aucune clé API configurée. Ajoute ta clé dans Réglages → Modèles d’IA."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "कोई API कुंजी सेट नहीं है। सेटिंग्स → AI प्रदाता में अपनी कुंजी जोड़ें।"
+            "value": "कोई API कुंजी सेट नहीं है। सेटिंग्स → AI मॉडल में अपनी कुंजी जोड़ें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nessuna chiave API configurata. Aggiungi la tua chiave in Impostazioni → Fornitore IA."
+            "value": "Nessuna chiave API configurata. Aggiungi la tua chiave in Impostazioni → Modelli IA."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "APIキーが設定されていません。設定 → AIプロバイダ でキーを追加してください。"
+            "value": "APIキーが設定されていません。設定 → AIモデル でキーを追加してください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "API 키가 설정되지 않았습니다. 설정 → AI 제공자에서 키를 추가하세요."
+            "value": "API 키가 설정되지 않았습니다. 설정 → AI 모델에서 키를 추가하세요."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Geen API-sleutel ingesteld. Voeg je sleutel toe via Instellingen → AI-provider."
+            "value": "Geen API-sleutel ingesteld. Voeg je sleutel toe via Instellingen → AI-modellen."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nie skonfigurowano klucza API. Dodaj klucz w Ustawienia → Dostawca AI."
+            "value": "Nie skonfigurowano klucza API. Dodaj klucz w Ustawienia → Modele AI."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nenhuma chave de API configurada. Adicione sua chave em Ajustes → Provedor de IA."
+            "value": "Nenhuma chave de API configurada. Adicione sua chave em Ajustes → Modelos de IA."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nu este configurată nicio cheie API. Adaugă cheia în Setări → Furnizor AI."
+            "value": "Nu este configurată nicio cheie API. Adaugă cheia în Setări → Modele AI."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "API-ключ не настроен. Добавьте ключ в разделе «Настройки» → «Поставщик ИИ»."
+            "value": "API-ключ не настроен. Добавьте ключ в разделе «Настройки» → «Модели ИИ»."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yapılandırılmış API anahtarı yok. Anahtarınızı Ayarlar → Yapay Zekâ Sağlayıcısı bölümünden ekleyin."
+            "value": "Yapılandırılmış API anahtarı yok. Anahtarınızı Ayarlar → Yapay zekâ modelleri bölümünden ekleyin."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ключ API не налаштовано. Додайте ключ у розділі «Налаштування» → «Постачальник ШІ»."
+            "value": "Ключ API не налаштовано. Додайте ключ у розділі «Налаштування» → «Моделі ШІ»."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "尚未配置 API 密钥。请在“设置 → AI 提供商”中添加密钥。"
+            "value": "尚未配置 API 密钥。请在“设置 → AI 模型”中添加密钥。"
           }
         }
       }

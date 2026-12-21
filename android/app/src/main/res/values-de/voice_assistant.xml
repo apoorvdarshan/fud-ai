@@ -83,7 +83,7 @@
     <string name="voice_notice_setup_title">Sprachassistent</string>
     <string name="voice_notice_setup_body">Sprich, um Mahlzeiten einzutragen, Essen und Barcodes zu scannen und nach deinem Fortschritt zu fragen. Der Sprachassistent läuft mit einem Fud AI Plus- oder Pro-Abo oder mit deinem eigenen API-Schlüssel von Gemini, OpenAI, xAI oder Qwen.</string>
     <string name="voice_notice_missing_key_title">Deinen %1$s-Schlüssel hinzufügen</string>
-    <string name="voice_notice_missing_key_body">Der Sprachassistent ist auf %1$s eingestellt und benötigt deinen API-Schlüssel. Füge ihn unter KI-Anbieter hinzu oder wähle in den Einstellungen des Sprachassistenten einen anderen Anbieter.</string>
+    <string name="voice_notice_missing_key_body">Der Sprachassistent ist auf %1$s eingestellt und benötigt deinen API-Schlüssel. Füge ihn unter KI-Modelle hinzu oder wähle in den Einstellungen des Sprachassistenten einen anderen Anbieter.</string>
     <string name="voice_notice_subscription_title">Die Sprachfunktion von Fud AI braucht ein Plus- oder Pro-Abo</string>
     <string name="voice_notice_subscription_body">Der von Fud AI bereitgestellte Sprachassistent ist in Plus (20 Minuten im Monat) und Pro (100 Minuten im Monat) enthalten. Du kannst auch deinen eigenen Gemini-, OpenAI-, xAI- oder Qwen-Schlüssel verwenden.</string>
     <string name="voice_notice_minutes_title">Deine Sprachminuten sind aufgebraucht</string>
@@ -95,7 +95,7 @@
     <string name="voice_notice_mic_busy_title">Das Mikrofon ist nicht verfügbar.</string>
     <string name="voice_notice_mic_busy_body">Möglicherweise verwendet eine andere App das Mikrofon. Schließe sie und versuche es erneut.</string>
     <string name="voice_notice_key_rejected_title">%1$s hat den Schlüssel abgelehnt</string>
-    <string name="voice_notice_key_rejected_body">Prüfe unter KI-Anbieter deinen %1$s-API-Schlüssel, dessen Abrechnung und den Zugriff auf Live-Sprachmodelle.</string>
+    <string name="voice_notice_key_rejected_body">Prüfe unter KI-Modelle deinen %1$s-API-Schlüssel, dessen Abrechnung und den Zugriff auf Live-Sprachmodelle.</string>
     <string name="voice_notice_unauthorized_title">Dein Abo konnte nicht überprüft werden</string>
     <string name="voice_notice_unauthorized_body">Fud AI konnte dein Abo nicht bestätigen. Tippe in Einstellungen → KI-Zugang auf „Käufe wiederherstellen“.</string>
     <string name="voice_notice_busy_title">Zu viele Anfragen</string>
@@ -116,11 +116,11 @@
     <string name="voice_settings_language_auto">Automatisch</string>
     <string name="voice_settings_language_app">App-Sprache</string>
     <string name="voice_settings_using">%1$s wird verwendet</string>
-    <string name="voice_settings_add_key">Füge deinen %1$s-Schlüssel unter KI-Anbieter hinzu</string>
+    <string name="voice_settings_add_key">Füge deinen %1$s-Schlüssel unter KI-Modelle hinzu</string>
     <string name="voice_settings_key_missing">Kein API-Schlüssel für %1$s gespeichert</string>
     <string name="voice_settings_needs_plan">Die Sprachfunktion von Fud AI braucht ein Plus- oder Pro-Abo</string>
     <string name="voice_settings_needs_setup">Schließe Plus oder Pro ab oder füge einen API-Schlüssel von Gemini, OpenAI, xAI oder Qwen hinzu</string>
-    <string name="voice_settings_automatic_footer">Automatisch nutzt den in KI-Anbieter gewählten Anbieter, wenn es Gemini, OpenAI, xAI oder Qwen ist und sein Schlüssel gespeichert ist; sonst Fud AI mit einem Plus- oder Pro-Abo. Eigene Schlüssel sind die in KI-Anbieter gespeicherten.</string>
+    <string name="voice_settings_automatic_footer">Automatisch nutzt den in KI-Modelle gewählten Anbieter, wenn es Gemini, OpenAI, xAI oder Qwen ist und sein Schlüssel gespeichert ist; sonst Fud AI mit einem Plus- oder Pro-Abo. Eigene Schlüssel sind die in KI-Modelle gespeicherten.</string>
     <string name="voice_settings_auto_capture">Fotos automatisch aufnehmen</string>
     <string name="voice_settings_auto_capture_footer">Ist die Kamera offen, macht der Assistent das Foto, sobald er das Essen sieht. Gemini, Qwen und Fud AI sehen die Kamera durchgehend, OpenAI bei jedem Sprechen, xAI und GPT-Live gar nicht.</string>
     <string name="voice_settings_confirm_saves">Vor dem Speichern bestätigen</string>

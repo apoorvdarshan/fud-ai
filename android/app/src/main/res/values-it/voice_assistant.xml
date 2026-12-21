@@ -84,7 +84,7 @@
     <string name="voice_notice_setup_title">Assistente vocale</string>
     <string name="voice_notice_setup_body">Parla per registrare i pasti, scansionare cibi e codici a barre e chiedere dei tuoi progressi. L’assistente vocale funziona con un piano Fud AI Plus o Pro, oppure con la tua chiave API di Gemini, OpenAI, xAI o Qwen.</string>
     <string name="voice_notice_missing_key_title">Aggiungi la tua chiave %1$s</string>
-    <string name="voice_notice_missing_key_body">L’assistente vocale è impostato su %1$s, che richiede la tua chiave API. Aggiungila in Provider IA oppure scegli un altro provider nelle impostazioni dell’assistente vocale.</string>
+    <string name="voice_notice_missing_key_body">L’assistente vocale è impostato su %1$s, che richiede la tua chiave API. Aggiungila in Modelli IA oppure scegli un altro provider nelle impostazioni dell’assistente vocale.</string>
     <string name="voice_notice_subscription_title">La voce di Fud AI richiede un piano Plus o Pro</string>
     <string name="voice_notice_subscription_body">La voce ospitata da Fud AI è inclusa in Plus (20 minuti al mese) e Pro (100 minuti al mese). Puoi anche usare la tua chiave Gemini, OpenAI, xAI o Qwen.</string>
     <string name="voice_notice_minutes_title">Hai finito i minuti vocali</string>
@@ -96,7 +96,7 @@
     <string name="voice_notice_mic_busy_title">Il microfono non è disponibile.</string>
     <string name="voice_notice_mic_busy_body">Un’altra app potrebbe usare il microfono. Chiudila e riprova.</string>
     <string name="voice_notice_key_rejected_title">%1$s ha rifiutato la chiave</string>
-    <string name="voice_notice_key_rejected_body">Controlla la tua chiave API %1$s, la fatturazione e l’accesso ai modelli vocali in tempo reale in Provider IA.</string>
+    <string name="voice_notice_key_rejected_body">Controlla la tua chiave API %1$s, la fatturazione e l’accesso ai modelli vocali in tempo reale in Modelli IA.</string>
     <string name="voice_notice_unauthorized_title">Impossibile verificare il tuo piano</string>
     <string name="voice_notice_unauthorized_body">Fud AI non è riuscito a verificare il tuo abbonamento. Prova Ripristina acquisti in Impostazioni → Accesso IA.</string>
     <string name="voice_notice_busy_title">Troppe richieste</string>
@@ -117,11 +117,11 @@
     <string name="voice_settings_language_auto">Automatico</string>
     <string name="voice_settings_language_app">Lingua dell’app</string>
     <string name="voice_settings_using">In uso: %1$s</string>
-    <string name="voice_settings_add_key">Aggiungi la tua chiave %1$s in Provider IA</string>
+    <string name="voice_settings_add_key">Aggiungi la tua chiave %1$s in Modelli IA</string>
     <string name="voice_settings_key_missing">Nessuna chiave API di %1$s salvata</string>
     <string name="voice_settings_needs_plan">La voce di Fud AI richiede un piano Plus o Pro</string>
     <string name="voice_settings_needs_setup">Abbonati a Plus o Pro, oppure aggiungi una chiave API di Gemini, OpenAI, xAI o Qwen</string>
-    <string name="voice_settings_automatic_footer">Automatico usa il provider scelto in Provider IA se è Gemini, OpenAI, xAI o Qwen e la sua chiave è salvata; altrimenti Fud AI con un piano Plus o Pro. Le chiavi personali sono quelle salvate in Provider IA.</string>
+    <string name="voice_settings_automatic_footer">Automatico usa il provider scelto in Modelli IA se è Gemini, OpenAI, xAI o Qwen e la sua chiave è salvata; altrimenti Fud AI con un piano Plus o Pro. Le chiavi personali sono quelle salvate in Modelli IA.</string>
     <string name="voice_settings_auto_capture">Scatto automatico delle foto</string>
     <string name="voice_settings_auto_capture_footer">Con la fotocamera aperta, l’assistente scatta la foto appena vede il cibo. Gemini, Qwen e Fud AI vedono la fotocamera di continuo, OpenAI ogni volta che parli, xAI e GPT-Live non possono vederla.</string>
     <string name="voice_settings_confirm_saves">Conferma prima di salvare</string>

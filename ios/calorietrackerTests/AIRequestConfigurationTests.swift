@@ -329,12 +329,8 @@ struct AIRequestConfigurationTests {
         #expect(text?.model == "System Language Model")
     }
 
-    @Test func aiSettingsInfoExplainsEveryRequestRoute() {
+    @Test func speechSettingsInfoExplainsTranscription() {
         let expectedPhrases: [(AISettingsInfoTopic, String)] = [
-            (.primaryAI, "includes a photo"),
-            (.textAI, "requests without photos"),
-            (.textFallback, "backs up Primary AI"),
-            (.imageFallback, "never used for text-only requests"),
             (.speechToText, "Converts microphone audio into text only"),
             (.speechFallback, "only produces a transcript"),
         ]

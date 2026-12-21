@@ -41,7 +41,7 @@ struct VoiceAssistantCard: Identifiable {
             case none
             /// Out of hosted actions: buy credits or upgrade.
             case buyCredits
-            /// Open Settings → AI Providers & Fallbacks.
+            /// Open Settings → AI Models.
             case openAISettings
         }
 

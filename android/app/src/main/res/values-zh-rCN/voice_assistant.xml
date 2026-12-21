@@ -82,7 +82,7 @@
     <string name="voice_notice_setup_title">语音助手</string>
     <string name="voice_notice_setup_body">开口即可记录餐食、扫描食物和条形码，并询问你的进展。语音助手需要 Fud AI Plus 或 Pro 订阅，或你自己的 Gemini、OpenAI、xAI 或 Qwen API 密钥。</string>
     <string name="voice_notice_missing_key_title">添加你的 %1$s 密钥</string>
-    <string name="voice_notice_missing_key_body">语音助手已设为 %1$s，需要你的 API 密钥。请在“AI 提供商”中添加，或在语音助手设置中选择其他提供商。</string>
+    <string name="voice_notice_missing_key_body">语音助手已设为 %1$s，需要你的 API 密钥。请在“AI 模型”中添加，或在语音助手设置中选择其他提供商。</string>
     <string name="voice_notice_subscription_title">Fud AI 语音需要 Plus 或 Pro 订阅</string>
     <string name="voice_notice_subscription_body">Fud AI 托管语音包含在 Plus（每月 20 分钟）和 Pro（每月 100 分钟）中。你也可以使用自己的 Gemini、OpenAI、xAI 或 Qwen 密钥。</string>
     <string name="voice_notice_minutes_title">语音时长已用完</string>
@@ -94,7 +94,7 @@
     <string name="voice_notice_mic_busy_title">麦克风不可用。</string>
     <string name="voice_notice_mic_busy_body">其他应用可能正在使用麦克风。请关闭该应用后重试。</string>
     <string name="voice_notice_key_rejected_title">%1$s 拒绝了该密钥</string>
-    <string name="voice_notice_key_rejected_body">请在“AI 提供商”中检查你的 %1$s API 密钥、计费状态以及实时语音模型的访问权限。</string>
+    <string name="voice_notice_key_rejected_body">请在“AI 模型”中检查你的 %1$s API 密钥、计费状态以及实时语音模型的访问权限。</string>
     <string name="voice_notice_unauthorized_title">无法验证你的套餐</string>
     <string name="voice_notice_unauthorized_body">Fud AI 无法验证你的订阅。请在“设置 → AI 访问”中尝试“恢复购买”。</string>
     <string name="voice_notice_busy_title">请求过多</string>
@@ -115,11 +115,11 @@
     <string name="voice_settings_language_auto">自动</string>
     <string name="voice_settings_language_app">App 语言</string>
     <string name="voice_settings_using">正在使用 %1$s</string>
-    <string name="voice_settings_add_key">在“AI 提供商”中添加你的 %1$s 密钥</string>
+    <string name="voice_settings_add_key">在“AI 模型”中添加你的 %1$s 密钥</string>
     <string name="voice_settings_key_missing">未保存 %1$s API 密钥</string>
     <string name="voice_settings_needs_plan">Fud AI 语音需要 Plus 或 Pro 订阅</string>
     <string name="voice_settings_needs_setup">订阅 Plus 或 Pro，或添加 Gemini、OpenAI、xAI 或 Qwen API 密钥</string>
-    <string name="voice_settings_automatic_footer">“自动”会在 AI 提供商中所选的提供商为 Gemini、OpenAI、xAI 或 Qwen 且已保存密钥时使用它；否则使用 Plus 或 Pro 订阅的 Fud AI。自己的密钥即保存在 AI 提供商中的密钥。</string>
+    <string name="voice_settings_automatic_footer">“自动”会在 AI 模型中所选的提供商为 Gemini、OpenAI、xAI 或 Qwen 且已保存密钥时使用它；否则使用 Plus 或 Pro 订阅的 Fud AI。自己的密钥即保存在 AI 模型中的密钥。</string>
     <string name="voice_settings_auto_capture">自动拍照</string>
     <string name="voice_settings_auto_capture_footer">相机打开时，助手一看到食物就会拍照。Gemini、Qwen 和 Fud AI 会持续看到相机画面；OpenAI 在你每次说话时看到；xAI 和 GPT-Live 看不到。</string>
     <string name="voice_settings_confirm_saves">保存前确认</string>

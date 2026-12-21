@@ -812,7 +812,7 @@
     <string name="progress_total_surplus">إجمالي الفائض</string>
     <string name="progress_balance_fat_format">نحو %1$s من دهون الجسم</string>
     <string name="progress_balance_to_goal_format">%1$s إضافية لبلوغ وزنك المستهدف</string>
-    <string name="progress_balance_footer_format">يجمع الأيام التي سجّلت فيها طعامك، مقارنةً بسعرات حفاظ قدرها %1$s يوميًا.</string>
+    <string name="progress_balance_footer_format">متوسط سعرات الثبات في أيام تسجيل الطعام: %1$s.</string>
     <string name="settings_estimated_maintenance_learned_info">هذا ما تقوله سجلاتك عن ما تحرقه في يوم عادي: متوسط ما تناولته خلال آخر %1$d يومًا، مطروحًا منه ما يفسّره تغيّر وزنك خلال الأيام نفسها، مع موازنته بمعادلة ملفك الشخصي (%2$s). يزداد دقةً كلما واصلت تسجيل الطعام والوزن.</string>
     <string name="settings_macro_pinned_format">%1$dg</string>
     <string name="settings_macro_auto_format">%1$dg · تلقائي</string>
@@ -1161,7 +1161,9 @@
     <string name="settings_needs_health_connect">يتطلب Health Connect</string>
     <string name="settings_energy_goals_info">عند التفعيل، يستخدم Fud AI نافذة بيانات الطاقة المقاسة الحديثة من Health Connect كمرجع لسعرات الحفاظ عند حساب الأهداف بدلًا من تقدير المعادلة: إجمالي الطاقة المقاس عند توفر أيام كافية، وإلا فمتوسط الطاقة النشطة المقاسة + BMR المحسوب بالمعادلة. لا يُستخدم الذكاء الاصطناعي لقراءة بيانات الحرق. يتطلب Health Connect. يعمل مع زر إعادة الحساب ومع Adaptive Goals.</string>
     <string name="settings_adaptive_goals">الأهداف التكيفية</string>
-    <string name="settings_adaptive_goals_info">مرة واحدة تقريبًا في الأسبوع عند فتح التطبيق، يعيد Fud AI تلقائيًا تشغيل حساب الأهداف الكامل — وهو نفس الحساب الذي يستخدمه زر إعادة الحساب — استنادًا إلى ملفك الشخصي والطعام المسجّل مؤخرًا واتجاه وزنك. إذا كان Energy Burn مفعّلًا، يُستخدم حرقك المقاس كمرجع لسعرات الثبات. إذا لم يكن الذكاء الاصطناعي متاحًا، يتم التخطي بصمت. عند إيقاف هذه الميزة تُستعاد الأهداف التي كانت قبل أول تغيير أجرته. هذه ليست نصيحة طبية.</string>
+    <string name="settings_adaptive_goals_info">عند فتح التطبيق بعد 7 أيام، يحدّث الذكاء الاصطناعي سعرات الثبات والسعرات المستهدفة والمغذيات الكبرى وبقية المغذيات معًا. عند تعذّره تُستخدم معادلات محلية. تبقى أهداف المغذيات المخصصة كما هي. يعيد إيقاف الميزة خطتك السابقة. هذه ليست نصيحة طبية.</string>
+    <string name="plan_maintenance_info">سعرات الثبات هي تقدير لما تحرقه في يوم كامل. تعتمد خطتك على ملفك واتجاهات الأكل والوزن والطاقة المقاسة عند تفعيلها.</string>
+    <string name="goal_formula_fallback">تعذّر استخدام الذكاء الاصطناعي. حُسبت سعرات الثبات والسعرات المستهدفة والمغذيات الكبرى محليًا. لم تتغير أهداف المغذيات الأخرى.</string>
     <string name="settings_refresh_energy_goals">تحديث أهداف حرق الطاقة</string>
     <string name="ad_label">إعلان</string>
     <string name="onboarding_plan_adaptive_note">تتعدّل خطتك تلقائيًا كل أسبوع حسب تسجيلاتك — أوقف Adaptive Goals من الإعدادات لإبقائها ثابتة.</string>
@@ -1502,7 +1504,7 @@
     <string name="settings_tap_to_update">اضغط للتحديث</string>
     <string name="settings_save_photos_to_gallery">حفظ في الصور</string>
     <string name="settings_save_photos_to_gallery_subtitle">احفظ أيضًا صور الوجبات في المعرض عند التسجيل</string>
-    <string name="settings_other_nutrients_note">منفصل عن أهداف السعرات الحرارية والبروتين والكربوهيدرات والدهون.</string>
+    <string name="settings_other_nutrients_note">تبقى قيمك المخصصة عند تحديث الأهداف. أعد العنصر الغذائي إلى قيمته الافتراضية ليتمكن الذكاء الاصطناعي من تعديله مجددًا.</string>
     <string name="settings_amino_acids_note">عند التفعيل، تقدّر تحليلات الطعام بالذكاء الاصطناعي أيضًا الأحماض الأمينية الأساسية التسعة. القيم تقديرات بالذكاء الاصطناعي وليست قياسات.</string>
     <string name="settings_reset_defaults">إعادة التعيين إلى الإعدادات الافتراضية</string>
     <string name="copy_from">النسخ من</string>

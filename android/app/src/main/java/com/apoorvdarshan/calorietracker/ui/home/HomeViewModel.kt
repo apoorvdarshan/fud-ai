@@ -385,7 +385,7 @@ viewModelScope.launch {
             if (profile == null) return@combine null
             val now = java.time.ZonedDateTime.now()
             val today = now.toLocalDate()
-            val calories = EmpiricalMaintenance.estimate(profile, foods, weights, today, now.zone)?.calories
+            val calories = profile.planMaintenance ?: EmpiricalMaintenance.estimate(profile, foods, weights, today, now.zone)?.calories
                 ?: profile.maintenanceBreakdown.maintenanceCalories
             val next = MaintenanceRecord(calories, now.toInstant().toEpochMilli(), now.offset.totalSeconds)
             val history = try {
@@ -400,7 +400,7 @@ viewModelScope.launch {
         combine(timeline, _selectedDate, container.bodyFatRepository.entries) { live, date, bodyFat ->
             if (live == null) return@combine null
             val record = MaintenanceRecord.effective(live.history, date)
-            val value = record?.calories ?: if (date == live.today) live.calories else {
+            val value = if (date == live.today) live.calories else record?.calories ?: run {
                 EmpiricalMaintenance.reconstructedCalories(date, live.profile, live.foods, live.weights, bodyFat)
             }
             DiaryMaintenance(date, value)

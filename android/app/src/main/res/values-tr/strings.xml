@@ -804,7 +804,7 @@
     <string name="progress_total_surplus">Toplam fazla</string>
     <string name="progress_balance_fat_format">Yaklaşık %1$s vücut yağı</string>
     <string name="progress_balance_to_goal_format">Hedef kilona ulaşmak için %1$s daha</string>
-    <string name="progress_balance_footer_format">Yemek kaydettiğin günleri, günde %1$s koruma kalorisine göre toplar.</string>
+    <string name="progress_balance_footer_format">Yemek kaydı olan günlerde ortalama koruma kalorisi: %1$s.</string>
     <string name="settings_estimated_maintenance_learned_info">Kendi kayıtlarına göre sıradan bir günde yaktığın miktar: son %1$d günün ortalama alımından, aynı günlerdeki kilo değişiminin açıkladığı kısım çıkarılır ve profilindeki formülle (%2$s) tartılır. Yemek ve kilo kaydetmeyi sürdürdükçe daha isabetli olur.</string>
     <string name="settings_macro_pinned_format">%1$dg</string>
     <string name="settings_macro_auto_format">%1$dg · otomatik</string>
@@ -952,7 +952,9 @@
     <string name="settings_needs_health_connect">Health Connect Gerekir</string>
     <string name="settings_energy_goals_info">Açıldığında, Fud AI hedefleri hesaplarken formül tahmini yerine bakım referansı olarak Health Connect\'in son ölçülen enerji penceresini kullanır: yeterli gün varsa ölçülen toplam enerji; aksi halde ortalama ölçülen aktif enerji + formül BMR. Yakımınızı okumak için yapay zeka kullanılmaz. Health Connect gerektirir. Yeniden Hesapla düğmesi ve Uyarlanabilir Hedefler ile çalışır.</string>
     <string name="settings_adaptive_goals">Uyarlanabilir Hedefler</string>
-    <string name="settings_adaptive_goals_info">Uygulamayı açtığınızda yaklaşık haftada bir kez, Fud AI profilinizden, son kaydedilen yiyeceklerden ve kilo trendinden — Yeniden Hesapla düğmesinin kullandığı aynı hesaplamayı — otomatik olarak yeniden çalıştırır. Enerji Yakımı açıksa, bakım referansı olarak ölçülen yakımınızı kullanır. Yapay zeka kullanılamıyorsa sessizce atlar. Bunu kapatmak, hedefleri Uyarlanabilir Hedefler ilk değiştirmeden önceki haline geri getirir. Bu tıbbi tavsiye değildir.</string>
+    <string name="settings_adaptive_goals_info">7 gün sonra uygulamayı açtığınızda yapay zekâ koruma kalorisini, kalori hedefini, makroları ve diğer besin öğelerini birlikte günceller. Kullanılamıyorsa yerel formüller devreye girer. Özel besin hedefleriniz korunur. Kapatınca önceki planınız geri yüklenir. Bu tıbbi tavsiye değildir.</string>
+    <string name="plan_maintenance_info">Koruma kalorisi tam gün boyunca harcadığınız enerjinin tahminidir. Planınız profilinize, beslenme ve kilo eğilimlerinize ve açıksa ölçülen enerji harcamanıza dayanır.</string>
+    <string name="goal_formula_fallback">Yapay zekâ kullanılamadı. Koruma kalorisi, kalori hedefi ve makrolar yerel olarak hesaplandı. Diğer besin hedefleri değişmedi.</string>
     <string name="settings_refresh_energy_goals">Enerji Yakım Hedeflerini Yenile</string>
     <string name="settings_clear_food_log">Yiyecek Günlüğünü Temizle</string>
     <string name="settings_delete_all_data">Tüm Verileri Sil</string>
@@ -1217,7 +1219,7 @@
     <string name="export_action">Dışa Aktar</string>
     <string name="settings_other_nutrients">Diğer Besinler</string>
     <string name="settings_other_nutrient_goals">Diğer Besin Hedefleri</string>
-    <string name="settings_other_nutrients_note">Kalori, protein, karbonhidrat ve yağ hedeflerinden ayrıdır.</string>
+    <string name="settings_other_nutrients_note">Hedefler güncellenirken özel değerleriniz korunur. Yapay zekânın tekrar ayarlayabilmesi için besin öğesini varsayılan değerine döndürün.</string>
     <string name="settings_amino_acids_note">Açıkken Yapay Zeka yemek analizleri 9 temel amino asidi de tahmin eder. Değerler ölçüm değil, Yapay Zeka tahminidir.</string>
     <string name="settings_reset_defaults">Varsayılanlara Sıfırla</string>
     <string name="copy_from">Şuradan Kopyala</string>

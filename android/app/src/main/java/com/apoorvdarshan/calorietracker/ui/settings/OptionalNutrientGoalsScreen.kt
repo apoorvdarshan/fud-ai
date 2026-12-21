@@ -179,7 +179,7 @@ fun OptionalNutrientGoalsScreen(
                 guidanceUpperLimit = nutrient.generalAdultUpperLimit(),
                 customValueDetail = nutrient::customValueDetail,
                 onSave = { value ->
-                    vm.setOptionalNutrientGoals(ui.optionalNutrientGoals.withValue(nutrient, value))
+                    vm.setOptionalNutrientGoals(ui.optionalNutrientGoals.edited(nutrient, value))
                     editing = null
                 }
             )
@@ -217,7 +217,7 @@ internal fun OptionalNutrientGoalsSheet(
             guidanceUpperLimit = nutrient.generalAdultUpperLimit(),
             customValueDetail = nutrient::customValueDetail,
             onSave = { value ->
-                onChange(goals.withValue(nutrient, value))
+                onChange(goals.edited(nutrient, value))
                 editing = null
             }
         )

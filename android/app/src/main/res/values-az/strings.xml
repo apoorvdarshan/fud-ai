@@ -780,7 +780,7 @@
     <string name="progress_total_surplus">Ümumi artıq</string>
     <string name="progress_balance_fat_format">Təxminən %1$s bədən yağı</string>
     <string name="progress_balance_to_goal_format">Hədəf çəkinizə çatmaq üçün daha %1$s</string>
-    <string name="progress_balance_footer_format">Qida qeyd etdiyiniz günləri gündə %1$s saxlama kalorisinə qarşı toplayır.</string>
+    <string name="progress_balance_footer_format">Qida qeyd olunan günlərdə orta çəki saxlama kalorisi: %1$s.</string>
     <string name="settings_estimated_maintenance_learned_info">Bu, öz qeydlərinizə görə adi bir gündə yandırdığınız enerjidir: son %1$d gündəki orta qəbulunuzdan həmin günlərdəki çəki dəyişikliyinizin izah etdiyi hissə çıxılır və profilinizdəki düsturla (%2$s) tutuşdurulur. Qida və çəkini qeyd etdikcə daha dəqiq olur.</string>
     <string name="settings_macro_pinned_format">%1$dg</string>
     <string name="settings_macro_auto_format">%1$dg · avto</string>
@@ -1121,7 +1121,9 @@
     <string name="settings_needs_health_connect">Health Connect tələb olunur</string>
     <string name="settings_energy_goals_info">Aktiv olduqda Fud AI hədəfləri hesablayarkən düstur təxmini əvəzinə Health Connect-də son ölçülmüş enerji məlumatları dövrünü saxlama istinadı kimi istifadə edir: kifayət qədər gün olduqda ölçülmüş ümumi enerji, əks halda ölçülmüş aktiv enerjinin ortalaması + düsturla hesablanan BMR. Sərfiyyatınızı oxumaq üçün Sİ istifadə olunmur. Health Connect tələb olunur. Yenidən Hesabla düyməsi və Adaptive Goals ilə işləyir.</string>
     <string name="settings_adaptive_goals">Adaptiv hədəflər</string>
-    <string name="settings_adaptive_goals_info">Təxminən həftədə bir dəfə, tətbiqi açanda Fud AI profilinizə, son qeyd olunmuş yeməklərə və çəki trendinizə əsasən tam hədəf hesablamasını — Yenidən Hesabla düyməsinin istifadə etdiyi eyni hesablamanı — avtomatik yenidən işə salır. Energy Burn aktivdirsə, ölçülmüş sərfiyyatınız saxlanma kalorisi üçün istinad kimi istifadə olunur. Sİ əlçatan olmadıqda addım səssizcə ötürülür. Bunu söndürdükdə bu funksiyanın ilk dəyişikliyindən əvvəlki hədəflər bərpa olunur. Bu, tibbi məsləhət deyil.</string>
+    <string name="settings_adaptive_goals_info">7 gün sonra tətbiqi açanda süni intellekt çəki saxlama kalorilərini, kalori hədəfini, makroları və digər qida maddələrini birlikdə yeniləyir. O, əlçatan olmadıqda yerli düsturlar işləyir. Fərdi qida hədəfləri saxlanılır. Söndürəndə əvvəlki plan bərpa olunur. Bu, tibbi məsləhət deyil.</string>
+    <string name="plan_maintenance_info">Çəki saxlama kaloriləri tam gün ərzində sərf etdiyiniz enerjinin təxminidir. Plan profilinizə, qidalanma və çəki tendensiyalarına, aktivdirsə, ölçülmüş enerjiyə əsaslanır.</string>
+    <string name="goal_formula_fallback">Süni intellekt əlçatan deyildi. Çəki saxlama kaloriləri, kalori hədəfi və makrolar yerli düsturlarla hesablandı. Digər qida hədəfləri dəyişmədi.</string>
     <string name="settings_refresh_energy_goals">Enerji sərfi hədəflərini yenilə</string>
     <string name="ad_label">Reklam</string>
     <string name="onboarding_plan_adaptive_note">Planınız qeydlərinizə əsasən hər həftə avtomatik tənzimlənir — sabit saxlamaq üçün Parametrlərdə Adaptive Goals-u söndürün.</string>
@@ -1454,7 +1456,7 @@
     <string name="settings_tap_to_update">Yeniləmək üçün toxunun</string>
     <string name="settings_save_photos_to_gallery">Fotolarda saxla</string>
     <string name="settings_save_photos_to_gallery_subtitle">Qeyd edərkən yemək fotolarını qalereyada da saxla</string>
-    <string name="settings_other_nutrients_note">Kalori, protein, karbohidrat və yağ hədəflərindən ayrıdır.</string>
+    <string name="settings_other_nutrients_note">Hədəflər yenilənəndə fərdi dəyərləriniz saxlanılır. Süni intellektin yenidən tənzimləməsi üçün qida maddəsinin ilkin dəyərini bərpa edin.</string>
     <string name="settings_amino_acids_note">Aktiv olduqda AI qida analizləri 9 əvəzolunmaz amin turşusunu da təxmin edir. Dəyərlər ölçmə deyil, AI təxminləridir.</string>
     <string name="settings_reset_defaults">Defoltlara sıfırla</string>
     <string name="copy_from">Buradan kopyala</string>

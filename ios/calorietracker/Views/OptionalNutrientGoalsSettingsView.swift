@@ -39,7 +39,7 @@ struct OptionalNutrientGoalsSettingsView: View {
             } header: {
                 Text("Other Nutrients")
             } footer: {
-                Text("Separate from calorie, protein, carb, and fat goals.")
+                Text("Goal updates keep your custom values. Set a nutrient back to its default to let AI adjust it again.")
             }
             .listRowBackground(AppColors.appCard)
 

@@ -774,7 +774,7 @@
     <string name="progress_total_surplus">累计盈余</string>
     <string name="progress_balance_fat_format">约 %1$s 体脂</string>
     <string name="progress_balance_to_goal_format">距目标体重还差 %1$s</string>
-    <string name="progress_balance_footer_format">累计你记录了饮食的日子，以每天 %1$s 的维持热量为基准。</string>
+    <string name="progress_balance_footer_format">记录饮食当天的平均维持热量：%1$s。</string>
     <string name="settings_estimated_maintenance_learned_info">这是根据你自己的记录得出的日常消耗：最近 %1$d 天的平均摄入，减去同期体重变化所对应的部分，并与个人资料公式（%2$s）加权。持续记录饮食和体重会让它更准确。</string>
     <string name="settings_macro_pinned_format">%1$dg</string>
     <string name="settings_macro_auto_format">%1$dg · 自动</string>
@@ -1114,7 +1114,9 @@
     <string name="settings_needs_health_connect">需要 Health Connect</string>
     <string name="settings_energy_goals_info">开启后，Fud AI 会在计算目标时使用 Health Connect 的近期实测能量窗口作为维持热量基准，而不是公式估算：有足够天数时使用实测总能量，否则使用实测活动能量平均值 + 公式 BMR。读取消耗数据不使用 AI。需要 Health Connect。与“重新计算”按钮及 Adaptive Goals 配合使用。</string>
     <string name="settings_adaptive_goals">自适应目标</string>
-    <string name="settings_adaptive_goals_info">大约每周一次，当你打开应用时，Fud AI 会根据你的资料、最近记录的饮食和体重趋势，自动重新运行完整的目标计算（与“重新计算”按钮相同）。如果已开启 Energy Burn，则会以实测消耗作为维持热量的基准。若 AI 不可用则静默跳过。关闭后会恢复到该功能首次更改前的目标。这不是医疗建议。</string>
+    <string name="settings_adaptive_goals_info">7 天后打开应用时，AI 会一起更新维持热量、目标热量、宏量营养素及其他营养素。AI 不可用时会使用本地公式。自定义营养素目标会保留。关闭后将恢复之前的计划。这不是医疗建议。</string>
+    <string name="plan_maintenance_info">维持热量是你一整天的预计消耗量。计划会参考你的个人资料、饮食和体重趋势，以及启用后的实测能量消耗。</string>
+    <string name="goal_formula_fallback">AI 不可用，已在本地计算维持热量、目标热量及宏量营养素。其他营养素目标保持不变。</string>
     <string name="settings_refresh_energy_goals">刷新能量消耗目标</string>
     <string name="ad_label">广告</string>
     <string name="onboarding_plan_adaptive_note">你的计划会根据记录每周自动调整 — 想保持不变，可在设置中关闭 Adaptive Goals。</string>
@@ -1445,7 +1447,7 @@
     <string name="settings_tap_to_update">点按以更新</string>
     <string name="settings_save_photos_to_gallery">保存到照片</string>
     <string name="settings_save_photos_to_gallery_subtitle">记录时也将餐食照片保存到相册</string>
-    <string name="settings_other_nutrients_note">与卡路里、蛋白质、碳水化合物和脂肪目标分开。</string>
+    <string name="settings_other_nutrients_note">更新目标时会保留自定义值。将营养素恢复为默认值后，AI 就能再次调整它。</string>
     <string name="settings_amino_acids_note">开启后，AI 食物分析还会估算 9 种必需氨基酸。数值为 AI 估算，并非实测。</string>
     <string name="settings_reset_defaults">恢复默认值</string>
     <string name="copy_from">复制自</string>

@@ -4,6 +4,7 @@ import com.apoorvdarshan.calorietracker.models.AminoAcidEstimates
 import com.apoorvdarshan.calorietracker.models.CanonicalFoodAllergens
 import com.apoorvdarshan.calorietracker.models.ServingUnitOption
 import com.apoorvdarshan.calorietracker.models.OptionalNutrientGoals
+import com.apoorvdarshan.calorietracker.models.OptionalNutrient
 import com.apoorvdarshan.calorietracker.models.MealIngredient
 import com.apoorvdarshan.calorietracker.models.FoodProductMetadata
 import com.apoorvdarshan.calorietracker.models.totals
@@ -174,8 +175,29 @@ data class GoalCalculation(
     val protein: Int,
     val carbs: Int,
     val fat: Int,
-    val reason: String? = null
-)
+    val reason: String? = null,
+    val maintenance: Int? = null,
+    val nutrients: OptionalNutrientGoals? = null
+) {
+    fun appliedTo(profile: UserProfile) = profile.recalculatedFromFormulas().copy(
+        customCalories = calories, customProtein = protein, customCarbs = carbs,
+        customFat = fat, planMaintenance = maintenance
+    )
+
+    companion object {
+        fun local(profile: UserProfile, measured: Int?, learned: Int?): GoalCalculation {
+            val maintenance = listOfNotNull(measured, learned, profile.tdee.toInt())
+                .firstOrNull { it in 800..6000 } ?: profile.tdee.toInt().coerceIn(800, 6000)
+            val calories = (maintenance + profile.calorieAdjustment).coerceIn(800, 6000)
+            // Match the 4/4/9 sum exactly, including when a low target leaves little room.
+            val minimumFat = 10 + (calories - 10) % 4
+            val protein = profile.proteinGoal.coerceIn(10, minOf(500, (calories - minimumFat * 9) / 4))
+            val capacity = minOf(400, (calories - protein * 4) / 9)
+            val fat = (minimumFat..capacity step 4).minBy { abs(it - profile.fatGoal) }
+            return GoalCalculation(calories, protein, (calories - protein * 4 - fat * 9) / 4, fat, maintenance = maintenance)
+        }
+    }
+}
 
 internal data class ParsedFoodResponse(
     val analysis: FoodAnalysis,
@@ -562,46 +584,6 @@ internal object FoodJsonParser {
         )
     }
 
-    fun parseOptionalNutrientGoals(text: String): OptionalNutrientGoals {
-        val json = runCatching { JSONObject(extractJson(text)) }.getOrNull()
-            ?: throw AiError.InvalidResponse
-        fun optInt(vararg keys: String, fallback: Int): Int =
-            keys.firstNotNullOfOrNull { key ->
-                if (!json.has(key) || json.isNull(key)) null
-                else when (val value = json.opt(key)) {
-                    is Number -> value.toDouble().roundToInt()
-                    is String -> value.toDoubleOrNull()?.roundToInt()
-                    else -> null
-                }
-            }?.coerceAtLeast(0) ?: fallback
-        return OptionalNutrientGoals(
-            sugar = optInt("sugar", "sugar_g", fallback = OptionalNutrientGoals.Default.sugar),
-            addedSugar = optInt("added_sugar", "addedSugar", "added_sugar_g", fallback = OptionalNutrientGoals.Default.addedSugar),
-            fiber = optInt("fiber", "fiber_g", fallback = OptionalNutrientGoals.Default.fiber),
-            saturatedFat = optInt("saturated_fat", "saturatedFat", "saturated_fat_g", fallback = OptionalNutrientGoals.Default.saturatedFat),
-            cholesterol = optInt("cholesterol", "cholesterol_mg", fallback = OptionalNutrientGoals.Default.cholesterol),
-            caffeine = optInt("caffeine", "caffeine_mg", fallback = OptionalNutrientGoals.Default.caffeine),
-            sodium = optInt("sodium", "sodium_mg", fallback = OptionalNutrientGoals.Default.sodium),
-            potassium = optInt("potassium", "potassium_mg", fallback = OptionalNutrientGoals.Default.potassium),
-            transFat = optInt("trans_fat", "transFat", "trans_fat_g", fallback = OptionalNutrientGoals.Default.transFat),
-            calcium = optInt("calcium", "calcium_mg", fallback = OptionalNutrientGoals.Default.calcium),
-            iron = optInt("iron", "iron_mg", fallback = OptionalNutrientGoals.Default.iron),
-            magnesium = optInt("magnesium", "magnesium_mg", fallback = OptionalNutrientGoals.Default.magnesium),
-            zinc = optInt("zinc", "zinc_mg", fallback = OptionalNutrientGoals.Default.zinc),
-            vitaminA = optInt("vitamin_a", "vitaminA", "vitamin_a_mcg", fallback = OptionalNutrientGoals.Default.vitaminA),
-            vitaminC = optInt("vitamin_c", "vitaminC", "vitamin_c_mg", fallback = OptionalNutrientGoals.Default.vitaminC),
-            vitaminD = optInt("vitamin_d", "vitaminD", "vitamin_d_mcg", fallback = OptionalNutrientGoals.Default.vitaminD),
-            vitaminB12 = optInt("vitamin_b12", "vitaminB12", "vitamin_b12_mcg", fallback = OptionalNutrientGoals.Default.vitaminB12),
-            vitaminE = optInt("vitamin_e", "vitaminE", "vitamin_e_mg", fallback = OptionalNutrientGoals.Default.vitaminE),
-            vitaminK = optInt("vitamin_k", "vitaminK", "vitamin_k_mcg", fallback = OptionalNutrientGoals.Default.vitaminK),
-            folate = optInt("folate", "folate_mcg", fallback = OptionalNutrientGoals.Default.folate),
-            omega3 = optInt("omega_3", "omega3", "omega_3_g", fallback = OptionalNutrientGoals.Default.omega3),
-            supplementalNutrients = SupplementalNutrient.values().associate { nutrient ->
-                nutrient.storageKey to optInt(nutrient.apiKey, "${nutrient.apiKey}_g", fallback = 0)
-            }
-        )
-    }
-
     fun parseHealthEnergyGoalSuggestion(text: String): HealthEnergyGoalSuggestion {
         val json = runCatching { JSONObject(extractJson(text)) }.getOrNull()
             ?: throw AiError.InvalidResponse
@@ -634,10 +616,11 @@ internal object FoodJsonParser {
         }
     }
 
-    fun parseGoalCalculation(text: String, profile: UserProfile? = null): GoalCalculation {
+    fun parseGoalCalculation(text: String, profile: UserProfile? = null, combined: Boolean = false): GoalCalculation {
         val json = runCatching { Json.parseToJsonElement(extractJson(text)) as? JsonObject }
             .getOrNull() ?: throw AiError.InvalidResponse
         fun numberOf(key: String): Double? = (json[key] as? JsonPrimitive)
+            ?.takeUnless { combined && it.isString }
             ?.content
             ?.toDoubleOrNull()
             ?.takeIf { it.isFinite() }
@@ -645,8 +628,31 @@ internal object FoodJsonParser {
         val rawProtein = numberOf("protein") ?: throw AiError.InvalidResponse
         val rawCarbs = numberOf("carbs") ?: throw AiError.InvalidResponse
         val rawFat = numberOf("fat") ?: throw AiError.InvalidResponse
-        // Bad provider output must leave the user's existing targets untouched. Do not silently
-        // turn negative, zero-macro, extreme, or internally incoherent JSON into a plausible plan.
+        var maintenance: Int? = null
+        var nutrients: OptionalNutrientGoals? = null
+        var calories = rawCalories.roundToInt()
+        if (combined) {
+            val value = numberOf("maintenance") ?: throw AiError.InvalidResponse
+            if (profile == null || value !in 800.0..6000.0 || value / profile.tdee !in 0.5..2.0) {
+                throw AiError.InvalidResponse
+            }
+            maintenance = value.roundToInt()
+            calories = (maintenance + profile.calorieAdjustment).coerceIn(800, 6000)
+            if (abs(calories - rawCalories) > 10) throw AiError.InvalidResponse
+            val targets = json["nutrients"] as? JsonObject ?: throw AiError.InvalidResponse
+            nutrients = OptionalNutrient.values().fold(OptionalNutrientGoals.Default) { goals, nutrient ->
+                val key = if (nutrient == OptionalNutrient.OMEGA3) "omega_3" else nutrient.name.lowercase()
+                val number = (targets[key] as? JsonPrimitive)?.takeUnless { it.isString }
+                    ?.content?.toDoubleOrNull() ?: throw AiError.InvalidResponse
+                val lower = when (nutrient) {
+                    OptionalNutrient.SUGAR, OptionalNutrient.ADDED_SUGAR, OptionalNutrient.CAFFEINE,
+                    OptionalNutrient.SATURATED_FAT, OptionalNutrient.CHOLESTEROL -> 0.0
+                    else -> nutrient.defaultGoal * 0.25
+                }
+                if (number != round(number) || number !in lower..(nutrient.defaultGoal * 2.0)) throw AiError.InvalidResponse
+                goals.withValue(nutrient, number.toInt())
+            }
+        }
         if (rawCalories !in 800.0..6_000.0 || rawProtein !in 10.0..500.0 ||
             rawCarbs !in 0.0..1_500.0 || rawFat !in 10.0..400.0
         ) throw AiError.InvalidResponse
@@ -656,7 +662,6 @@ internal object FoodJsonParser {
             throw AiError.InvalidResponse
         }
 
-        val calories = rawCalories.roundToInt()
         var protein = minOf(rawProtein.roundToInt(), calories / 4)
         // Derive the stored carb value from the validated calories, protein and fat so the saved
         // plan satisfies 4P + 4C + 9F exactly after integer rounding.
@@ -693,6 +698,7 @@ internal object FoodJsonParser {
             calories = calories,
             protein = protein,
             carbs = carbs.coerceIn(0, 1500),
+            maintenance = maintenance, nutrients = nutrients,
             fat = fat,
             reason = (json["reason"] as? JsonPrimitive)
                 ?.takeIf { it.isString }

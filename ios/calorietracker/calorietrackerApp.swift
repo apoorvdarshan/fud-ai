@@ -877,28 +877,20 @@ struct calorietrackerApp: App {
                 )
                 // The provider call can take seconds. Never overwrite profile/target edits the
                 // user made while it was in flight; the next foreground can recalculate afresh.
-                guard AdaptiveGoalSettings.isEnabled,
+                guard !Task.isCancelled, AdaptiveGoalSettings.isEnabled,
                       UserDefaults.standard.bool(forKey: "healthKitEnabled") == healthOn,
                       UserDefaults.standard.bool(forKey: EnergyBurnSettings.enabledKey) == energyBurnOn,
                       let latest = UserProfile.load(), latest == profile
                 else { return }
                 AdaptiveGoalSettings.savePreviousTargetsIfNeeded(from: latest)
                 var next = latest
-                next.customCalories = result.calories
-                next.customProtein = result.protein
-                next.customCarbs = result.carbs
-                next.customFat = result.fat
-                next.autoBalanceMacro = nil
-                next.clearLocks()
+                result.apply(to: &next)
                 next.save()
+                UserDefaults.standard.set(next.goalInputSignature, forKey: "lastRecalcGoalSignature")
                 AdaptiveGoalSettings.markCheckedToday()
             } catch {
-                // AI unavailable — keep existing goals; mark checked so we don't retry every open.
-                if AdaptiveGoalSettings.isEnabled,
-                   UserDefaults.standard.bool(forKey: "healthKitEnabled") == healthOn,
-                   UserDefaults.standard.bool(forKey: EnergyBurnSettings.enabledKey) == energyBurnOn {
-                    AdaptiveGoalSettings.markCheckedToday()
-                }
+                // Cancellation leaves the check due on the next foreground.
+                return
             }
         }
     }

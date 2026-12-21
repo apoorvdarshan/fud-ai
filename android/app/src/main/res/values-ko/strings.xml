@@ -774,7 +774,7 @@
     <string name="progress_total_surplus">누적 초과분</string>
     <string name="progress_balance_fat_format">체지방 약 %1$s</string>
     <string name="progress_balance_to_goal_format">목표 체중까지 %1$s 남음</string>
-    <string name="progress_balance_footer_format">식사를 기록한 날을 하루 유지 칼로리 %1$s 기준으로 합산합니다.</string>
+    <string name="progress_balance_footer_format">식사를 기록한 날의 평균 유지 칼로리: %1$s</string>
     <string name="settings_estimated_maintenance_learned_info">내 기록으로 본 평소 하루 소모량입니다. 최근 %1$d일의 평균 섭취량에서 같은 기간 체중 변화로 설명되는 만큼을 빼고, 프로필 공식(%2$s)과 가중해 계산합니다. 식사와 체중을 계속 기록할수록 더 정확해집니다.</string>
     <string name="settings_macro_pinned_format">%1$dg</string>
     <string name="settings_macro_auto_format">%1$dg · 자동</string>
@@ -1114,7 +1114,9 @@
     <string name="settings_needs_health_connect">Health Connect 필요</string>
     <string name="settings_energy_goals_info">켜면 Fud AI가 목표를 계산할 때 공식 추정치 대신 Health Connect의 최근 측정 에너지 구간을 유지 칼로리 기준으로 사용합니다. 충분한 날짜가 있으면 측정된 총에너지를, 그렇지 않으면 측정된 활동 에너지 평균 + 공식 BMR을 사용합니다. 소모 데이터를 읽는 데 AI는 사용되지 않습니다. Health Connect가 필요합니다. 다시 계산 버튼 및 Adaptive Goals와 함께 작동합니다.</string>
     <string name="settings_adaptive_goals">적응형 목표</string>
-    <string name="settings_adaptive_goals_info">일주일에 한 번 정도 앱을 열 때 Fud AI가 프로필, 최근 기록한 음식, 체중 추세를 바탕으로 전체 목표 계산을 자동으로 다시 실행합니다 — 다시 계산 버튼과 동일한 계산입니다. Energy Burn이 켜져 있으면 측정된 소모 칼로리를 유지 기준으로 사용합니다. AI를 사용할 수 없으면 조용히 건너뜁니다. 끄면 이 기능이 처음 변경하기 전의 목표로 복원됩니다. 이는 의학적 조언이 아닙니다.</string>
+    <string name="settings_adaptive_goals_info">7일 후 앱을 열면 AI가 유지 칼로리, 목표 칼로리, 주요 영양소와 기타 영양소를 함께 업데이트합니다. AI를 사용할 수 없으면 기기에서 공식으로 계산합니다. 직접 설정한 영양소 목표는 유지됩니다. 끄면 이전 계획으로 돌아갑니다. 의학적 조언이 아닙니다.</string>
+    <string name="plan_maintenance_info">유지 칼로리는 하루 전체의 예상 소모량입니다. 계획에는 프로필, 식사와 체중 추세, 활성화한 경우 측정한 에너지 소모량이 반영됩니다.</string>
+    <string name="goal_formula_fallback">AI를 사용할 수 없어 유지 칼로리, 목표 칼로리와 주요 영양소를 기기에서 계산했습니다. 기타 영양소 목표는 그대로입니다.</string>
     <string name="settings_refresh_energy_goals">에너지 소모 목표 새로 고침</string>
     <string name="ad_label">광고</string>
     <string name="onboarding_plan_adaptive_note">플랜은 기록에 따라 매주 자동 조정됩니다 — 고정하려면 설정에서 Adaptive Goals를 끄세요.</string>
@@ -1445,7 +1447,7 @@
     <string name="settings_tap_to_update">탭하여 업데이트</string>
     <string name="settings_save_photos_to_gallery">사진에 저장</string>
     <string name="settings_save_photos_to_gallery_subtitle">기록할 때 식사 사진을 갤러리에도 저장</string>
-    <string name="settings_other_nutrients_note">칼로리, 단백질, 탄수화물, 지방 목표와 별개입니다.</string>
+    <string name="settings_other_nutrients_note">목표를 업데이트해도 직접 설정한 값은 유지됩니다. 영양소를 기본값으로 되돌리면 AI가 다시 조정할 수 있습니다.</string>
     <string name="settings_amino_acids_note">켜면 AI 음식 분석에서 9가지 필수 아미노산도 추정합니다. 값은 측정치가 아닌 AI 추정치입니다.</string>
     <string name="settings_reset_defaults">기본값으로 재설정</string>
     <string name="copy_from">복사할 날짜</string>

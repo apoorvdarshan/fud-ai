@@ -820,7 +820,7 @@
     <string name="progress_total_surplus">Загальний профіцит</string>
     <string name="progress_balance_fat_format">Близько %1$s жиру</string>
     <string name="progress_balance_to_goal_format">Ще %1$s до цільової ваги</string>
-    <string name="progress_balance_footer_format">Підсумовує дні із записами їжі відносно норми підтримання %1$s на день.</string>
+    <string name="progress_balance_footer_format">Середні калорії для підтримки ваги в дні із записами про їжу: %1$s.</string>
     <string name="settings_estimated_maintenance_learned_info">Стільки, за вашими записами, ви витрачаєте у звичайний день: середнє споживання за останні %1$d дн. мінус те, що пояснюється зміною ваги за ті самі дні, з урахуванням формули з профілю (%2$s). Оцінка уточнюється, коли ви й далі записуєте їжу та вагу.</string>
     <string name="settings_macro_pinned_format">%1$d г</string>
     <string name="settings_macro_auto_format">%1$d г · авто</string>
@@ -968,7 +968,9 @@
     <string name="settings_needs_health_connect">Потрібен Health Connect</string>
     <string name="settings_energy_goals_info">Якщо ввімкнено, Fud AI використовує виміряні спалені калорії з Health Connect — 14-денне середнє значення активної + базової енергії — як основу для розрахунку цілей замість оцінки за формулою. ШІ не використовується для зчитування ваших спалених калорій. Потрібен Health Connect. Працює з кнопкою «Перерахувати цілі» та з Адаптивними цілями.</string>
     <string name="settings_adaptive_goals">Адаптивні цілі</string>
-    <string name="settings_adaptive_goals_info">Приблизно раз на тиждень, коли ви відкриваєте застосунок, Fud AI автоматично повторно запускає повний розрахунок цілей — той самий, що й кнопка «Перерахувати» — на основі вашого профілю, останніх записаних прийомів їжі та динаміки ваги. Якщо ввімкнено «Спалювання енергії», він використовує виміряне спалювання як основу. Процес тихо пропускається, якщо ШІ недоступний. Вимкнення цієї функції відновлює цілі, які були до того, як Адаптивні цілі змінили їх уперше. Це не є медичною порадою.</string>
+    <string name="settings_adaptive_goals_info">Коли ви відкриєте застосунок через 7 днів, ШІ разом оновить калорії для підтримки ваги, цільові калорії, макро- й інші нутрієнти. Якщо ШІ недоступний, діють локальні формули. Власні цілі щодо нутрієнтів зберігаються. Вимкнення відновлює попередній план. Це не медична порада.</string>
+    <string name="plan_maintenance_info">Калорії для підтримки ваги — оцінка витрат за повну добу. План враховує профіль, динаміку харчування й ваги та виміряні витрати енергії, якщо їх увімкнено.</string>
+    <string name="goal_formula_fallback">ШІ був недоступний. Калорії для підтримки ваги, цільові калорії й макронутрієнти розраховано на пристрої. Решта цілей не змінилася.</string>
     <string name="settings_refresh_energy_goals">Оновити цілі спалювання енергії</string>
     <string name="settings_clear_food_log">Очистити журнал їжі</string>
     <string name="settings_delete_all_data">Видалити всі дані</string>
@@ -1235,7 +1237,7 @@
     <string name="export_action">Експортувати</string>
     <string name="settings_other_nutrients">Інші нутрієнти</string>
     <string name="settings_other_nutrient_goals">Цілі для інших нутрієнтів</string>
-    <string name="settings_other_nutrients_note">Окремо від цілей щодо калорій, білків, вуглеводів і жирів.</string>
+    <string name="settings_other_nutrients_note">Під час оновлення цілей ваші значення зберігаються. Поверніть стандартне значення нутрієнта, щоб ШІ знову міг його коригувати.</string>
     <string name="settings_amino_acids_note">Якщо увімкнено, аналіз їжі за допомогою ШІ також оцінює 9 незамінних амінокислот. Значення — це оцінки ШІ, а не вимірювання.</string>
     <string name="settings_reset_defaults">Скинути до стандартних</string>
     <string name="copy_from">Копіювати з</string>

@@ -649,15 +649,18 @@ struct CumulativeBalanceSection: View {
     @Environment(WeightStore.self) private var weightStore: WeightStore?
     @AppStorage(EnergyUnit.storageKey) private var energyUnit = EnergyUnit.defaultUnit
     @AppStorage(WeightUnit.storageKey) private var weightUnit = WeightUnit.kg.rawValue
-    @State private var learned: EmpiricalMaintenance?
+    @Environment(BodyFatStore.self) private var bodyFatStore: BodyFatStore?
+    @AppStorage("maintenanceHistory") private var historyData = Data()
+    @State private var maintenanceByDay: [Date: Int] = [:]
     /// The day under the finger while it is dragged across the chart.
     @State private var inspectedDay: Date?
 
     private var balance: CumulativeEnergyBalance {
         CumulativeEnergyBalance.build(
             dailyCalories: dailyCalories,
-            maintenance: learned?.calories ?? Int(profile.tdee),
-            goal: profile.goal, currentKg: currentKg, goalKg: profile.goalWeightKg
+            maintenance: Int(profile.tdee),
+            goal: profile.goal, currentKg: currentKg, goalKg: profile.goalWeightKg,
+            maintenanceByDay: maintenanceByDay
         )
     }
 
@@ -747,18 +750,38 @@ struct CumulativeBalanceSection: View {
                     Text("\(energyUnit.format(kcal: remaining)) more to reach your goal weight")
                         .font(.system(.subheadline, design: .rounded, weight: .medium))
                 }
-                Text("Adds up the days you logged food, against maintenance of \(energyUnit.format(kcal: balance.maintenance)) a day.")
+                Text("Average maintenance on days with food logged: \(energyUnit.format(kcal: balance.maintenance)).")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
             .padding()
             .progressCardStyle()
             .accessibilityIdentifier("progress.cumulativeBalance")
-            .task(id: "\(foodStore?.entriesRevision ?? 0)-\(EmpiricalMaintenance.signature(of: weightStore?.entries ?? []))-\(Int(profile.tdee))") {
+            .task(id: maintenanceKey) {
                 guard let foodStore, let weightStore else { return }
-                learned = EmpiricalMaintenance.estimate(foods: foodStore.entries, weights: weightStore.entries, profile: profile)
+                let history = (try? JSONDecoder().decode([MaintenanceRecord].self, from: historyData)) ?? []
+                let foods = foodStore.entries, weights = weightStore.entries, bodyFat = bodyFatStore?.entries ?? []
+                var values: [Date: Int] = [:]
+                for day in dailyCalories where day.calories > 0 {
+                    if Task.isCancelled { return }
+                    let planned = Calendar.current.isDateInToday(day.date) ? profile.planMaintenance : nil
+                    if let saved = planned ?? MaintenanceRecord.effective(in: history, on: day.date)?.calories {
+                        values[day.date] = saved
+                    } else {
+                        values[day.date] = MaintenanceRecord.reconstructedCalories(
+                            on: day.date, foods: foods, weights: weights, bodyFat: bodyFat, profile: profile
+                        )
+                        await Task.yield()
+                    }
+                }
+                if !Task.isCancelled { maintenanceByDay = values }
             }
         }
+    }
+
+    private var maintenanceKey: String {
+        let inputs = "\(foodStore?.entriesRevision ?? 0)-\(EmpiricalMaintenance.signature(of: weightStore?.entries ?? []))-\(bodyFatStore?.entriesRevision ?? 0)"
+        return "\(inputs)-\(profile.tdee)-\(profile.planMaintenance ?? 0)-\(historyData.hashValue)-\(dailyCalories.map(\.date).hashValue)"
     }
 
     /// The card's headline for a running total: the period's, or the total up to the

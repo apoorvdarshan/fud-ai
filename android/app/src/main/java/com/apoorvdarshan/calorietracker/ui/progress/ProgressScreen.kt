@@ -146,6 +146,7 @@ import com.apoorvdarshan.calorietracker.models.OptionalNutrientGoals
 import com.apoorvdarshan.calorietracker.models.WeightEntry
 import com.apoorvdarshan.calorietracker.services.CumulativeEnergyBalance
 import com.apoorvdarshan.calorietracker.services.EmpiricalMaintenance
+import com.apoorvdarshan.calorietracker.models.MaintenanceRecord
 import com.apoorvdarshan.calorietracker.models.WorkoutSession
 import com.apoorvdarshan.calorietracker.ui.home.SheetDatePickerDialog
 import com.apoorvdarshan.calorietracker.ui.navigation.BottomNavScrollPadding
@@ -282,15 +283,8 @@ private fun MyProgressContent(container: AppContainer, healthOnly: Boolean = fal
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
     val weightMetric = weightUnit == "kg"
-    // Maintenance from the diary and the scale where there is enough of both, for the
-    // running total of the deficit; the formula otherwise.
+    val history by container.prefs.maintenanceHistory.collectAsState(initial = emptyList())
     val allWeights by container.weightRepository.entries.collectAsState(initial = emptyList())
-    val learnedMaintenance by androidx.compose.runtime.produceState<EmpiricalMaintenance?>(null, ui.profile, foods, allWeights) {
-        val profile = ui.profile
-        value = if (profile == null) null else kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
-            EmpiricalMaintenance.estimate(profile, foods, allWeights)
-        }
-    }
 
     // Fud AI Wrapped 2026: a banner while its season lasts (shared/wrapped/README.md).
     val wrappedBanner = com.apoorvdarshan.calorietracker.ui.wrapped.rememberWrappedBannerData(container)
@@ -429,6 +423,20 @@ private fun MyProgressContent(container: AppContainer, healthOnly: Boolean = fal
     // Nutrition aggregates load on a background dispatcher. Changing `range`
     // cancels the previous LaunchedEffect so the picker stays interruptible.
     var foodRangeStats by remember { mutableStateOf<ProgressFoodRangeStats?>(null) }
+    val maintenanceByDay by androidx.compose.runtime.produceState<Map<LocalDate, Int>>(
+        emptyMap(), foodRangeStats, history, ui.profile, allWeights, ui.bodyFatEntries, zone
+    ) {
+        val profile = ui.profile ?: return@produceState
+        val days = foodRangeStats?.dailyCalories ?: return@produceState
+        val today = LocalDate.now(zone)
+        value = withContext(Dispatchers.Default) {
+            days.filter { it.second > 0 }.associate { (date, _) ->
+                val planned = profile.planMaintenance?.takeIf { date == today }
+                date to (planned ?: MaintenanceRecord.effective(history, date)?.calories
+                    ?: EmpiricalMaintenance.reconstructedCalories(date, profile, foods, allWeights, ui.bodyFatEntries, zone))
+            }
+        }
+    }
     var isLoadingFoodRangeStats by remember { mutableStateOf(false) }
     LaunchedEffect(foods, range, rangeStartDate, rangeEndDate, zone, ui.profile, optionalNutrientGoals) {
         if (healthOnly) return@LaunchedEffect
@@ -640,7 +648,8 @@ private fun MyProgressContent(container: AppContainer, healthOnly: Boolean = fal
                         if (profile != null) {
                             val balance = CumulativeEnergyBalance.build(
                                 dailyCalories = stats.dailyCalories,
-                                maintenance = learnedMaintenance?.calories ?: profile.tdee.toInt(),
+                                maintenance = profile.tdee.toInt(),
+                                maintenanceByDay = maintenanceByDay,
                                 goal = profile.goal,
                                 currentKg = ui.entries.maxByOrNull { it.date }?.weightKg ?: profile.weightKg,
                                 goalKg = profile.goalWeightKg

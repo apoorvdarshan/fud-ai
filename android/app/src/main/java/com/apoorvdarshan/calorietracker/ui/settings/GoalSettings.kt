@@ -133,8 +133,8 @@ internal fun GoalSettings(
             )
             HorizontalDivider()
             MaintenanceEstimateRow(
-                MaintenanceBreakdown(learnedMaintenance?.calories ?: p.maintenanceBreakdown.maintenanceCalories, p.effectiveCalories),
-                learnedMargin = learnedMaintenance?.margin
+                MaintenanceBreakdown(p.planMaintenance ?: learnedMaintenance?.calories ?: p.maintenanceBreakdown.maintenanceCalories, p.effectiveCalories),
+                learnedMargin = learnedMaintenance?.margin?.takeIf { p.planMaintenance == null }
             ) { onMaintenanceInfo() }
             HorizontalDivider()
             CalorieRangeSettings(vm.container.prefs)

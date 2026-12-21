@@ -66,10 +66,11 @@ struct ProgressTabView: View {
     @Environment(\.scenePhase) private var scenePhase
 
     private var userProfile: UserProfile { profileStore.profile }
+    @AppStorage(OptionalNutrientGoals.storageKey) private var nutrientGoalsData = Data()
 
     private var foodRangeStatsTaskKey: String {
-        let latest = foodStore.entries.first?.id.uuidString ?? "none"
-        return "\(progressOverviewMode.rawValue)|\(rangeTaskKey)|\(foodStore.entries.count)|\(latest)"
+        let targets = "\(userProfile.effectiveCalories)-\(userProfile.effectiveProtein)-\(userProfile.effectiveCarbs)-\(userProfile.effectiveFat)"
+        return "\(progressOverviewMode.rawValue)|\(rangeTaskKey)|\(foodStore.entriesRevision)|\(targets)|\(nutrientGoalsData.hashValue)"
     }
 
     /// Switching ranges always lands on the current window, in the same

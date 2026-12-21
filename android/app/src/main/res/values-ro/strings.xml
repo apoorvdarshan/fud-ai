@@ -788,7 +788,7 @@
     <string name="progress_total_surplus">Surplus total</string>
     <string name="progress_balance_fat_format">Aproximativ %1$s grăsime corporală</string>
     <string name="progress_balance_to_goal_format">Încă %1$s până la greutatea țintă</string>
-    <string name="progress_balance_footer_format">Adună zilele în care ai înregistrat mâncarea, față de o menținere de %1$s pe zi.</string>
+    <string name="progress_balance_footer_format">Media de menținere în zilele cu mese înregistrate: %1$s.</string>
     <string name="settings_estimated_maintenance_learned_info">Atât arată propriile tale jurnale că arzi într-o zi obișnuită: aportul tău mediu din ultimele %1$d zile, minus ceea ce explică schimbarea greutății tale în aceleași zile, ponderat cu formula din profilul tău (%2$s). Devine mai precis pe măsură ce continui să înregistrezi mâncarea și greutatea.</string>
     <string name="settings_macro_pinned_format">%1$dg</string>
     <string name="settings_macro_auto_format">%1$dg · auto</string>
@@ -1131,7 +1131,9 @@
     <string name="settings_needs_health_connect">Necesită Health Connect</string>
     <string name="settings_energy_goals_info">Când este activat, Fud AI folosește intervalul recent de energie măsurată din Health Connect ca bază de menținere la calcularea obiectivelor, în locul estimării prin formulă: energia totală măsurată când sunt disponibile suficiente zile; altfel, media energiei active măsurate + BMR calculat prin formulă. Nu se folosește IA pentru citirea consumului. Necesită Health Connect. Funcționează cu butonul Recalculează și cu Adaptive Goals.</string>
     <string name="settings_adaptive_goals">Obiective adaptive</string>
-    <string name="settings_adaptive_goals_info">Aproximativ o dată pe săptămână, la deschiderea aplicației, Fud AI reia automat calculul complet al obiectivelor — același folosit de butonul Recalculează — pe baza profilului tău, a alimentelor înregistrate recent și a tendinței greutății. Dacă Energy Burn este activat, consumul tău măsurat este folosit ca ancoră de întreținere. Dacă IA nu este disponibilă, rularea este omisă silențios. Dezactivarea restaurează obiectivele de dinainte de prima modificare făcută de această funcție. Acesta nu este un sfat medical.</string>
+    <string name="settings_adaptive_goals_info">Când deschizi aplicația după 7 zile, IA actualizează împreună menținerea, caloriile, macronutrienții și ceilalți nutrienți. Dacă IA nu este disponibilă, se folosesc formule locale. Obiectivele personalizate pentru nutrienți se păstrează. Dezactivarea restabilește planul anterior. Acesta nu este un sfat medical.</string>
+    <string name="plan_maintenance_info">Menținerea estimează consumul unei zile întregi. Planul folosește profilul, tendințele alimentare și de greutate și, dacă este activat, consumul măsurat.</string>
+    <string name="goal_formula_fallback">IA nu a fost disponibilă. Menținerea, caloriile și macronutrienții au fost calculate local. Celelalte obiective nutriționale au rămas neschimbate.</string>
     <string name="settings_refresh_energy_goals">Actualizează obiectivele de ardere de energie</string>
     <string name="ad_label">Reclamă</string>
     <string name="onboarding_plan_adaptive_note">Planul tău se ajustează automat săptămânal pe măsură ce înregistrezi — dezactivează Adaptive Goals din Setări pentru a-l păstra fix.</string>
@@ -1466,7 +1468,7 @@
     <string name="settings_tap_to_update">Atinge pentru a actualiza</string>
     <string name="settings_save_photos_to_gallery">Salvează în Fotografii</string>
     <string name="settings_save_photos_to_gallery_subtitle">Salvează și fotografiile meselor în galerie la înregistrare</string>
-    <string name="settings_other_nutrients_note">Separat de obiectivele de calorii, proteine, carbohidrați și grăsimi.</string>
+    <string name="settings_other_nutrients_note">Actualizarea obiectivelor păstrează valorile personalizate. Restabilește valoarea implicită a unui nutrient pentru ca IA să o poată ajusta din nou.</string>
     <string name="settings_amino_acids_note">Când este activat, analizele alimentelor cu AI estimează și cei 9 aminoacizi esențiali. Valorile sunt estimări AI, nu măsurători.</string>
     <string name="settings_reset_defaults">Resetează la valorile implicite</string>
     <string name="copy_from">Copiază din</string>

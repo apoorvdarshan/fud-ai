@@ -301,6 +301,20 @@ struct OptionalNutrientGoals: Codable, Equatable {
     static let maximumCustomGoal = 999_999
 
     private var values: [String: Int]
+    // Older saves didn't distinguish custom values from suggestions. Keep non-default values.
+    private var custom: Set<String>?
+
+    private var overrides: Set<String> {
+        custom ?? Set(OptionalNutrient.allCases.filter { goal(for: $0) != $0.defaultGoal }.map(\.rawValue))
+    }
+
+    func applying(_ suggestion: Self) -> Self {
+        var result = suggestion
+        let keys = overrides
+        result.custom = keys
+        for key in keys { result.values[key] = values[key] }
+        return result
+    }
 
     init(values: [String: Int] = [:]) {
         self.values = values
@@ -340,6 +354,9 @@ struct OptionalNutrientGoals: Codable, Equatable {
 
     func settingGoal(_ value: Int, for nutrient: OptionalNutrient) -> OptionalNutrientGoals {
         var copy = self
+        copy.custom = overrides
+        if value == nutrient.defaultGoal { copy.custom?.remove(nutrient.rawValue) }
+        else { copy.custom?.insert(nutrient.rawValue) }
         copy.setGoal(value, for: nutrient)
         return copy
     }
@@ -351,7 +368,9 @@ struct OptionalNutrientGoals: Codable, Equatable {
                 merged[nutrient.rawValue] = Self.sanitized(value, for: nutrient)
             }
         }
-        return OptionalNutrientGoals(values: merged)
+        var result = OptionalNutrientGoals(values: merged)
+        result.custom = custom
+        return result
     }
 
     static func save(_ goals: OptionalNutrientGoals) {

@@ -742,7 +742,7 @@
     <string name="progress_total_surplus">Общий профицит</string>
     <string name="progress_balance_fat_format">Около %1$s жира</string>
     <string name="progress_balance_to_goal_format">Ещё %1$s до целевого веса</string>
-    <string name="progress_balance_footer_format">Суммирует дни с записями еды относительно нормы поддержания %1$s в день.</string>
+    <string name="progress_balance_footer_format">Средний расход для поддержания веса в дни с записями о еде: %1$s.</string>
     <string name="settings_estimated_maintenance_learned_info">Столько, судя по вашим записям, вы тратите в обычный день: среднее потребление за последние %1$d дн. минус то, что объясняется изменением веса за те же дни, с учётом формулы из профиля (%2$s). Оценка уточняется по мере записи еды и веса.</string>
     <string name="settings_macro_pinned_format">%1$dg</string>
     <string name="settings_macro_auto_format">%1$dg · авто</string>
@@ -992,7 +992,9 @@
     <string name="widget_all_metrics_description">Смотрите калории, белки, углеводы и жиры за сегодня в одном виджете.</string>
     <string name="settings_needs_health_connect">Требуется Health Connect</string>
     <string name="settings_energy_goals_info">Когда функция включена, Fud AI использует данные об энергии из Health Connect за недавний период как ориентир поддержания при расчёте целей вместо оценки по формуле: измеренный общий расход энергии, если доступно достаточно дней; иначе среднее измеренной активной энергии + BMR по формуле. ИИ не используется для чтения данных о расходе. Требуется Health Connect. Работает с кнопкой «Пересчитать» и с Adaptive Goals.</string>
-    <string name="settings_adaptive_goals_info">Примерно раз в неделю при открытии приложения Fud AI автоматически заново выполняет полный расчёт целей — тот же, что и кнопка «Пересчитать», — на основе вашего профиля, недавно записанной еды и тренда веса. Если включён Energy Burn, измеренный расход используется как ориентир поддержания. Если ИИ недоступен, запуск тихо пропускается. При выключении восстанавливаются цели, действовавшие до первого изменения этой функцией. Это не медицинская рекомендация.</string>
+    <string name="settings_adaptive_goals_info">Когда вы откроете приложение через 7 дней, ИИ обновит калории для поддержания веса, целевые калории, БЖУ и другие нутриенты вместе. Если ИИ недоступен, используются локальные формулы. Ваши собственные цели по нутриентам сохраняются. Отключение вернёт предыдущий план. Это не медицинская рекомендация.</string>
+    <string name="plan_maintenance_info">Калории для поддержания веса — оценка расхода за полные сутки. План учитывает профиль, динамику питания и веса, а также измеренный расход энергии, если он включён.</string>
+    <string name="goal_formula_fallback">ИИ был недоступен. Калории для поддержания веса, целевые калории и БЖУ рассчитаны на устройстве. Остальные цели по нутриентам не изменились.</string>
     <string name="ad_label">Реклама</string>
     <string name="onboarding_plan_adaptive_note">Ваш план автоматически корректируется каждую неделю по мере записей — отключите Адаптивные цели в настройках, чтобы он оставался неизменным.</string>
     <string name="onboarding_feature_snap">Сфотографируйте — ИИ запишет</string>
@@ -1161,7 +1163,7 @@
     <string name="export_action">Экспортировать</string>
     <string name="settings_other_nutrients">Другие нутриенты</string>
     <string name="settings_other_nutrient_goals">Цели по другим нутриентам</string>
-    <string name="settings_other_nutrients_note">Отдельно от целей по калориям, белкам, углеводам и жирам.</string>
+    <string name="settings_other_nutrients_note">При обновлении целей ваши значения сохраняются. Верните значение нутриента по умолчанию, чтобы ИИ снова мог его менять.</string>
     <string name="settings_amino_acids_note">Если включено, анализ еды с помощью ИИ также оценивает 9 незаменимых аминокислот. Значения — это оценки ИИ, а не измерения.</string>
     <string name="settings_reset_defaults">Сбросить по умолчанию</string>
     <string name="copy_from">Копировать из</string>

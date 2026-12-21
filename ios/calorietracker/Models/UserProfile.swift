@@ -223,6 +223,8 @@ struct UserProfile: Codable, Equatable {
     /// to balance. A locked macro is never auto-adjusted during a rebalance. Optional/`nil` for
     /// back-compat (→ none locked). Cleared by Recalculate and the Adaptive auto-run.
     var lockedMacros: Set<AutoBalanceMacro>? = nil
+    /// Full-day estimate held constant until the next goal calculation.
+    var planMaintenance: Int? = nil
 
     var displayName: String {
         if let name, !name.isEmpty { return name }
@@ -538,6 +540,7 @@ struct UserProfile: Codable, Equatable {
     /// Recompute calories from weight/activity/goal formulas and reset all three macros to auto.
     /// Clears every user lock — a fresh calculation starts unlocked.
     mutating func recalculateGoalsFromFormulas() {
+        planMaintenance = nil
         customCalories = dailyCalories
         customProtein = nil
         customFat = nil
@@ -588,6 +591,7 @@ struct UserProfile: Codable, Equatable {
 
     func save() {
         guard Self.storageBlob.save(self) else { return }
+        if let planMaintenance { _ = MaintenanceRecord.record(calories: planMaintenance) }
         NotificationCenter.default.post(name: .userProfileDidChange, object: nil)
     }
 }
@@ -613,6 +617,8 @@ struct AdaptiveGoalSettings {
     }
 
     private struct TargetSnapshot: Codable {
+        var planMaintenance: Int?
+        var nutrients: OptionalNutrientGoals?
         var customCalories: Int?
         var customProtein: Int?
         var customFat: Int?
@@ -627,6 +633,8 @@ struct AdaptiveGoalSettings {
     static func savePreviousTargetsIfNeeded(from profile: UserProfile) {
         guard !hasPreviousTargets else { return }
         let snapshot = TargetSnapshot(
+            planMaintenance: profile.planMaintenance,
+            nutrients: .current,
             customCalories: profile.customCalories,
             customProtein: profile.customProtein,
             customFat: profile.customFat,
@@ -645,6 +653,10 @@ struct AdaptiveGoalSettings {
             return false
         }
         profile.customCalories = snapshot.customCalories
+        profile.planMaintenance = snapshot.planMaintenance
+        if let nutrients = snapshot.nutrients {
+            OptionalNutrientGoals.save(OptionalNutrientGoals.current.applying(nutrients))
+        }
         profile.customProtein = snapshot.customProtein
         profile.customFat = snapshot.customFat
         profile.customCarbs = snapshot.customCarbs

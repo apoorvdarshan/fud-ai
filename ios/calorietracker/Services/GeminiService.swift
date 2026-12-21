@@ -147,6 +147,34 @@ struct GeminiService {
         var carbs: Int
         var fat: Int
         var reason: String?
+        var maintenance: Int?
+        var nutrients: OptionalNutrientGoals?
+
+        static func local(profile: UserProfile, measured: Int?, learned: Int?) -> Self {
+            let maintenance = [measured, learned, Int(profile.tdee)].compactMap { $0 }
+                .first { (800...6000).contains($0) } ?? min(6000, max(800, Int(profile.tdee)))
+            let calories = min(6000, max(800, maintenance + profile.calorieAdjustment))
+            // Match the 4/4/9 sum exactly, including when a low target leaves little room.
+            let minimumFat = 10 + (calories - 10) % 4
+            let protein = min(max(10, profile.proteinGoal), 500, (calories - minimumFat * 9) / 4)
+            let capacity = min(400, (calories - protein * 4) / 9)
+            let fat = max(minimumFat, GeminiService.closestFat(
+                to: min(capacity, max(10, profile.fatGoal)), maximum: capacity, requiredRemainder: calories % 4
+            ))
+            return Self(calories: calories, protein: protein, carbs: (calories - protein * 4 - fat * 9) / 4,
+                        fat: fat, maintenance: maintenance)
+        }
+
+        func apply(to profile: inout UserProfile) {
+            profile.planMaintenance = maintenance
+            profile.customCalories = calories
+            profile.customProtein = protein
+            profile.customCarbs = carbs
+            profile.customFat = fat
+            profile.autoBalanceMacro = nil
+            profile.clearLocks()
+            if let nutrients { OptionalNutrientGoals.save(OptionalNutrientGoals.current.applying(nutrients)) }
+        }
     }
 
     private struct MacroTotals {
@@ -633,74 +661,11 @@ struct GeminiService {
         }
     }
 
-    static func suggestOptionalNutrientGoals(
-        profile: UserProfile,
-        currentGoals: OptionalNutrientGoals,
-        heightMetric: Bool,
-        weightMetric: Bool
-    ) async throws -> OptionalNutrientGoals {
-        let weight = weightMetric
-            ? String(format: "%.1f kg", profile.weightKg)
-            : String(format: "%.1f lb", profile.weightKg * 2.20462)
-        let height = heightMetric
-            ? String(format: "%.0f cm", profile.heightCm)
-            : String(format: "%.1f in", profile.heightCm / 2.54)
-        let canonicalWeight = String(format: "%.1f kg", profile.weightKg)
-        let canonicalHeight = String(format: "%.1f cm", profile.heightCm)
-        let bodyFat = profile.bodyFatPercentage.map {
-            "\(Int(($0 * 100).rounded()))% (fraction \(String(format: "%.3f", $0)))"
-        } ?? "not set"
-        let goalWeight = profile.goalWeightKg.map { kg in
-            let preferred = weightMetric
-                ? String(format: "%.1f kg", kg)
-                : String(format: "%.1f lb", kg * 2.20462)
-            return "\(String(format: "%.1f kg", kg)) (preferred display: \(preferred))"
-        } ?? "not set"
-        let currentGoalLines = OptionalNutrient.allCases
-            .map { "- \($0.displayName): \(currentGoals.goal(for: $0)) \($0.unit) (\($0.goalStyle))" }
-            .joined(separator: "\n")
-
-        let prompt = """
-        You are setting daily non-macro nutrient goals for a food tracking app.
-        Return ONLY valid JSON with these exact numeric keys:
-        {"fiber":30,"sugar":50,"added_sugar":25,"saturated_fat":20,"cholesterol":300,"caffeine":400,"creatine":0,"beta_alanine":0,"l_citrulline":0,"l_carnitine":0,"l_arginine":0,"taurine":0,"betaine":0,"hmb":0,"sodium":2300,"potassium":3500,"trans_fat":0,"calcium":1000,"iron":18,"magnesium":400,"zinc":11,"vitamin_a":900,"vitamin_c":90,"vitamin_d":20,"vitamin_b12":3,"vitamin_e":15,"vitamin_k":120,"folate":400,"omega_3":2}
-
-        Do not include calories, protein, carbs, or fat. Do not change calorie or macro targets.
-        Use reasonable general-adult nutrition targets unless the user's profile strongly suggests a small adjustment.
-        Treat fiber, potassium, calcium, iron, magnesium, zinc, vitamins, folate, and omega-3 as target/minimum style goals. Treat sugar, added sugar, saturated fat, trans fat, cholesterol, caffeine, and sodium as daily limit-style goals.
-        Keep creatine, beta-alanine, L-citrulline, L-carnitine, L-arginine, taurine, betaine, and HMB at 0 unless the profile explicitly requests a custom target.
-        Units: sugar, added_sugar, fiber, saturated_fat, trans_fat, and omega_3 are grams; cholesterol, caffeine, sodium, potassium, calcium, iron, magnesium, zinc, vitamin_c, and vitamin_e are milligrams; vitamin_a, vitamin_d, vitamin_b12, vitamin_k, and folate are micrograms.
-        Keep values in normal consumer-tracker ranges and round to practical app-friendly numbers.
-        Use integers only.
-
-        User profile:
-        - Gender: \(profile.gender.displayName)
-        - Age: \(profile.age)
-        - Height: \(canonicalHeight) (preferred display: \(height))
-        - Weight: \(canonicalWeight) (preferred display: \(weight))
-        - Activity: \(profile.activityLevel.displayName)
-        - Weight goal: \(profile.goal.displayName)
-        - Goal weight: \(goalWeight)
-        - Body fat: \(bodyFat)
-        - Current calorie target: \(profile.effectiveCalories) kcal
-        - Current macro targets: \(profile.effectiveProtein)g protein, \(profile.effectiveCarbs)g carbs, \(profile.effectiveFat)g fat
-
-        Current non-macro nutrient defaults/custom values:
-        \(currentGoalLines)
-        """
-
-        let text = try await callAI(prompt: prompt, image: nil)
-        return try parseOptionalNutrientGoals(from: text, fallback: currentGoals)
-    }
-
     // MARK: - AI Goal Calculation
 
     /// AI-driven daily target calculation. Sends the app's full formula set, the user's
     /// profile / goals / settings plus a completeness-aware, privacy-safe evidence pack, so the
     /// model can use longer-term real signals without treating partial diary days as true intake.
-    /// Routes through the
-    /// user's selected provider. If AI is unavailable, callers preserve the
-    /// existing saved targets. ONLY for goal targets — does not touch food estimation.
     static func calculateGoals(
         profile: UserProfile,
         measuredTdee: Int? = nil,
@@ -769,7 +734,7 @@ struct GeminiService {
         let prompt = """
         You are the goal calculator for a calorie & macro tracking app. Using the FORMULAS, USER PROFILE, and GOAL EVIDENCE below, compute the user's daily targets.
         Return ONLY valid JSON with these exact keys (integers, plus a short reason):
-        {"calories":2000,"protein":150,"carbs":200,"fat":60,"reason":"Short reason under 100 characters"}
+        {"maintenance":2000,"calories":2000,"protein":150,"carbs":215,"fat":60,"nutrients":{"fiber":30,"sugar":50,"added_sugar":25,"saturated_fat":20,"cholesterol":300,"caffeine":400,"creatine":0,"beta_alanine":0,"l_citrulline":0,"l_carnitine":0,"l_arginine":0,"taurine":0,"betaine":0,"hmb":0,"sodium":2300,"potassium":3500,"trans_fat":0,"calcium":1000,"iron":18,"magnesium":400,"zinc":11,"vitamin_a":900,"vitamin_c":90,"vitamin_d":20,"vitamin_b12":3,"vitamin_e":15,"vitamin_k":120,"folate":400,"omega_3":2},"reason":"Short reason under 100 characters"}
 
         Use the app's formulas as the basis. Use empirical signals only according to the evidence confidence/completeness labels; never infer low intake from partial or missing diary days.
         FORMULAS
@@ -782,7 +747,11 @@ struct GeminiService {
         - Fat: 0.6 g/kg of full bodyweight.
         - Carbs: the calories remaining after protein (4 kcal/g) and fat (9 kcal/g), divided by 4. Keep 4*protein + 4*carbs + 9*fat approximately equal to calories.
         BMR method in effect for this user: \(bmrMethod).
-        Keep calories within 800-6000. Use integers only. Output no keys other than calories, protein, carbs, fat, reason.
+        Estimate maintenance (full-day kcal before goal adjustment) using the evidence above and below.
+        Calories MUST equal maintenance plus the signed daily adjustment (\(profile.calorieAdjustment) kcal), clamped to 800-6000.
+        Return every nutrient as an integer daily goal, using the example as general adult guidance. Adjust modestly for the profile.
+        Sugar, added sugar, saturated fat, cholesterol, caffeine, sodium and trans fat are limits. Keep all eight optional supplements at zero.
+        Use grams for fiber, sugars, fats, omega_3 and supplements; micrograms for vitamin_a, vitamin_d, vitamin_b12, vitamin_k and folate; milligrams for the rest.
 
         USER PROFILE
         - Gender: \(profile.gender.displayName)
@@ -811,21 +780,28 @@ struct GeminiService {
         \(evidenceSection)
         """
 
-        let text = try await callAI(prompt: prompt, image: nil)
-        return try parseGoalCalculation(from: text, profile: profile)
+        let text = try await callAI(prompt: prompt, images: [], validatePrimary: {
+            _ = try parseGoalCalculation(from: $0, profile: profile, combined: true)
+        })
+        return try parseGoalCalculation(from: text, profile: profile, combined: true)
         }
 
-        if countTowardHostedQuota {
-            return try await runWithHostedQuota(.manualRecalculateGoals(llmCalls: 1)) {
-                try await compute()
+        do {
+            if countTowardHostedQuota {
+                return try await runWithHostedQuota(.manualRecalculateGoals(llmCalls: 1)) {
+                    try await compute()
+                }
             }
+            // Never spend free scans on a weekly or onboarding request.
+            if AIModeSettings.isHosted, !(await AIGate.hostedPlanConfirmedForAutomaticWork()) {
+                throw HostedAIQuotaError.noActiveSubscription
+            }
+            return try await compute()
+        } catch {
+            if error is CancellationError || Task.isCancelled { throw CancellationError() }
+            let learned = evidence.flatMap { EmpiricalMaintenance.estimate(evidence: $0, formulaCalories: profile.tdee) }
+            return .local(profile: profile, measured: measuredTdee, learned: learned?.calories)
         }
-        // A run the user did not start (weekly Adaptive Goals) is never paid for with
-        // their free scans: it goes to hosted only with a confirmed plan.
-        if AIModeSettings.isHosted, !(await AIGate.hostedPlanConfirmedForAutomaticWork()) {
-            throw HostedAIQuotaError.noActiveSubscription
-        }
-        return try await compute()
     }
 
     // MARK: - Weight Forecast Insight
@@ -1139,6 +1115,7 @@ struct GeminiService {
         images: [UIImage],
         jsonResponse: Bool = true,
         labelText: OnDeviceLabelText? = nil,
+        validatePrimary: ((String) throws -> Void)? = nil,
         progress: AnalysisProgressReporter? = nil
     ) async throws -> String {
         let kind: AnalysisKind = images.isEmpty ? .text : .image
@@ -1164,10 +1141,9 @@ struct GeminiService {
         // The provider and model are resolved before the request starts; the optional
         // estimate is read from the local history only for a real meal analysis.
         let primary = AIProviderSettings.currentConfig(requiresVision: !images.isEmpty)
-        if primary.provider.requiresAPIKey, primary.apiKey == nil {
+        if validatePrimary == nil, primary.provider.requiresAPIKey, primary.apiKey == nil {
             throw AnalysisError.noAPIKey
         }
-
         let imageDataList = try images.map {
             try encodedJPEGData(for: $0)
         }
@@ -1218,6 +1194,7 @@ struct GeminiService {
         }
 
         do {
+            if primary.provider.requiresAPIKey, primary.apiKey == nil { throw AnalysisError.noAPIKey }
             let text = try await dispatch(
                 provider: primary.provider,
                 model: primary.model,
@@ -1227,6 +1204,7 @@ struct GeminiService {
                 imageDataList: imageDataList,
                 jsonResponse: jsonResponse
             )
+            try validatePrimary?(text)
             progress?(AnalysisProgressUpdate(stage: .responding))
             return text
         } catch {
@@ -2048,30 +2026,7 @@ struct GeminiService {
         )
     }
 
-    private static func parseOptionalNutrientGoals(
-        from text: String,
-        fallback: OptionalNutrientGoals
-    ) throws -> OptionalNutrientGoals {
-        let jsonString = extractJSON(from: text)
-        guard let data = jsonString.data(using: .utf8),
-              let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any]
-        else { throw AnalysisError.invalidResponse }
-
-        var goals = fallback.mergedWithDefaults()
-        var parsedAnyValue = false
-
-        for nutrient in OptionalNutrient.allCases {
-            let rawValue = json[nutrient.jsonKey] ?? json[nutrient.rawValue]
-            guard let number = rawValue as? NSNumber else { continue }
-            goals.setGoal(number.intValue, for: nutrient)
-            parsedAnyValue = true
-        }
-
-        guard parsedAnyValue else { throw AnalysisError.invalidResponse }
-        return goals.mergedWithDefaults()
-    }
-
-    static func parseGoalCalculation(from text: String, profile: UserProfile? = nil) throws -> GoalCalculation {
+    static func parseGoalCalculation(from text: String, profile: UserProfile? = nil, combined: Bool = false) throws -> GoalCalculation {
         let jsonString = extractJSON(from: text)
         guard let data = jsonString.data(using: .utf8),
               let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
@@ -2081,8 +2036,31 @@ struct GeminiService {
               let rawFat = strictJSONNumber(json["fat"])
         else { throw AnalysisError.invalidResponse }
 
-        // Bad provider output must leave the user's existing targets untouched. Do not silently
-        // turn negative, zero-macro, extreme, or internally incoherent JSON into a plausible plan.
+        var maintenance: Int?
+        var nutrients: OptionalNutrientGoals?
+        var calories = Int(min(6000, max(800, rawCalories)).rounded())
+        if combined {
+            guard let profile, let value = strictJSONNumber(json["maintenance"]),
+                  (800...6000).contains(value), (0.5...2).contains(value / profile.tdee),
+                  let targets = json["nutrients"] as? [String: Any]
+            else { throw AnalysisError.invalidResponse }
+            maintenance = Int(value.rounded())
+            calories = min(6000, max(800, Int(value.rounded()) + profile.calorieAdjustment))
+            guard abs(Double(calories) - rawCalories) <= 10 else { throw AnalysisError.invalidResponse }
+            var goals = OptionalNutrientGoals.defaults
+            for nutrient in OptionalNutrient.allCases {
+                let lower: Double = switch nutrient {
+                case .sugar, .addedSugar, .caffeine, .saturatedFat, .cholesterol: 0
+                default: Double(nutrient.defaultGoal) * 0.25
+                }
+                guard let number = strictJSONNumber(targets[nutrient.jsonKey]),
+                      number.rounded() == number, (lower...Double(nutrient.defaultGoal * 2)).contains(number)
+                else { throw AnalysisError.invalidResponse }
+                goals.setGoal(Int(number), for: nutrient)
+            }
+            nutrients = goals
+        }
+
         guard (800...6_000).contains(rawCalories),
               (10...500).contains(rawProtein),
               (0...1_500).contains(rawCarbs),
@@ -2094,7 +2072,6 @@ struct GeminiService {
             throw AnalysisError.invalidResponse
         }
 
-        let calories = Int(rawCalories.rounded())
         var protein = min(Int(rawProtein.rounded()), calories / 4)
 
         // Exact 4/4/9 consistency requires fat grams to have the same modulo-4
@@ -2136,7 +2113,8 @@ struct GeminiService {
             // Do not apply a lower independent cap: that would break 4/4/9 equality.
             carbs: carbs,
             fat: fat,
-            reason: json["reason"] as? String
+            reason: json["reason"] as? String,
+            maintenance: maintenance, nutrients: nutrients
         )
     }
 

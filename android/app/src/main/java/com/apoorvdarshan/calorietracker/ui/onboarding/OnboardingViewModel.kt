@@ -100,7 +100,7 @@ data class OnboardingState(
     val byokSetupComplete: Boolean
         get() = !aiProvider.requiresApiKey || apiKey.trim().isNotEmpty()
 
-    /** AI is required for goal calculation, so BYOK users must enter an API key before leaving
+    /** BYOK users must enter an API key before leaving
      *  the provider step (Ollama needs none). Starting free needs neither a key nor a plan.
      *  All other steps advance freely. */
     val canAdvance: Boolean get() = when (step) {
@@ -280,31 +280,25 @@ class OnboardingViewModel(private val container: AppContainer) : ViewModel() {
     /** The user hand-tuned the plan — Adaptive Goals then stays off at completion
      *  so its first weekly run can't overwrite their numbers. */
     private var planEdited = false
+    private var initialPlan: com.apoorvdarshan.calorietracker.services.ai.GoalCalculation? = null
 
-    /** Building Plan step: compute calorie + macro targets with AI (forecast is null for a new
-     *  user). On success seeds the custom targets the Plan Ready screen shows; on failure leaves
-     *  them null so the formula values are used. Calls [onDone] either way. The step runs on
-     *  its own, so on Hosted AI it never spends a free scan. */
+    /** Build the same plan as Adaptive Goals without spending a free scan. */
     fun buildPlanWithAI(onDone: () -> Unit) {
         viewModelScope.launch {
             val state = _ui.value
-            val result = runCatching {
-                container.foodAnalysis.calculateGoals(
-                    state.buildProfile(),
-                    heightMetric = state.heightMetric,
-                    weightMetric = state.weightMetric,
-                    automatic = true
-                )
-            }.getOrNull()
-            if (result != null) {
-                val carbs = maxOf(0, (result.calories - result.protein * 4 - result.fat * 9) / 4)
-                _ui.value = _ui.value.copy(
-                    customCalories = result.calories,
-                    customProtein = result.protein,
-                    customFat = result.fat,
-                    customCarbs = carbs
-                )
-            }
+            val result = container.foodAnalysis.calculateGoals(
+                state.buildProfile(),
+                heightMetric = state.heightMetric,
+                weightMetric = state.weightMetric,
+                automatic = true
+            )
+            initialPlan = result
+            _ui.value = _ui.value.copy(
+                customCalories = result.calories,
+                customProtein = result.protein,
+                customFat = result.fat,
+                customCarbs = result.carbs
+            )
             onDone()
         }
     }
@@ -638,7 +632,10 @@ class OnboardingViewModel(private val container: AppContainer) : ViewModel() {
         viewModelScope.launch {
             _ui.value = _ui.value.copy(submitting = true)
             val state = _ui.value
-            val profile = state.buildProfile()
+            val profile = state.buildProfile().copy(planMaintenance = initialPlan?.maintenance)
+            initialPlan?.nutrients?.let {
+                container.prefs.setOptionalNutrientGoals(container.prefs.optionalNutrientGoals.first().applying(it))
+            }
             container.profileRepository.save(profile)
             container.weightRepository.seedInitialWeightIfEmpty(profile.weightKg)
             // Only seed body fat when the user actually entered one in onboarding

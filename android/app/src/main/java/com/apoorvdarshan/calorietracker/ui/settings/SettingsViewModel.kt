@@ -227,6 +227,12 @@ class SettingsViewModel(val container: AppContainer) : ViewModel() {
         // Keep the profile reactive just like Home/Progress. This also primes the two profile
         // sections immediately from DataStore instead of waiting behind Health Connect work.
         viewModelScope.launch {
+            container.prefs.lastRecalcGoalSignature.collect { signature ->
+                if (signature != null) lastRecalcSignature = signature
+                _ui.value = _ui.value.copy(goalsNeedRecalc = needsRecalc(_ui.value.profile))
+            }
+        }
+        viewModelScope.launch {
             container.profileRepository.profile.collect { profile ->
                 _ui.value = _ui.value.copy(
                     profile = profile,
@@ -1539,8 +1545,7 @@ class SettingsViewModel(val container: AppContainer) : ViewModel() {
             val weightMetric = container.prefs.weightUnit.first() == "kg"
             val healthEnabledAtStart = container.prefs.healthConnectEnabled.first()
             val energyEnabledAtStart = container.prefs.healthEnergyGoalsEnabled.first()
-            // AI-only — no formula fallback. If the AI provider is unavailable, leave the
-            // existing goals untouched and tell the user so they can fix their key and retry.
+            val adaptive = container.prefs.adaptiveGoalsEnabled.first()
             val result = try {
                 // One privacy-safe snapshot supplies the weight trend, daily nutrition aggregates,
                 // measurements, workout activity, and (when enabled) measured Health energy.
@@ -1585,58 +1590,27 @@ class SettingsViewModel(val container: AppContainer) : ViewModel() {
                 )
                 return@launch
             }
-            // The provider call can take seconds. Never overwrite profile/target edits the user
-            // made while it was in flight; leave the latest profile intact and let them rerun.
-            val latest = container.profileRepository.current()
-            if (latest == null || latest != current ||
-                container.prefs.healthConnectEnabled.first() != healthEnabledAtStart ||
-                container.prefs.healthEnergyGoalsEnabled.first() != energyEnabledAtStart
-            ) {
-                _ui.value = _ui.value.copy(
-                    recalculatingGoals = false,
-                    profile = latest ?: _ui.value.profile,
-                    goalsNeedRecalc = true
-                )
+            val next = result.appliedTo(current)
+            if (!container.prefs.saveGoalPlan(
+                    current, next, result.nutrients, adaptive, healthEnabledAtStart, energyEnabledAtStart,
+                    adaptiveCheckDayAfterManualRecalculation(adaptive, LocalDate.now())
+                )) {
+                _ui.value = _ui.value.copy(recalculatingGoals = false)
                 return@launch
             }
-            // Store the AI's full plan as a fixed snapshot: calories + all three macros. Protein is
-            // the AI's choice within a range near the activity multiplier. Freezing carbs and fat too
-            // means editing a profile input (weight, pace, …) no longer reshuffles macros — they only
-            // change on the next Recalculate.
-            val next = latest.recalculatedFromFormulas().copy(
-                customCalories = result.calories,
-                customProtein = result.protein,
-                customCarbs = result.carbs,
-                customFat = result.fat
-            )
             val energy = container.prefs.energyUnit.first().format(container.appContext.resources, result.calories)
             // The application context keeps the device language on Android 12 and
             // earlier, so resolve the message through a localized context.
             val message = AppLocalization.context(container.appContext)
                 .getString(R.string.vm_goals_updated_format, energy) + (result.reason?.let { " $it" } ?: "")
-            container.profileRepository.save(next)
-            // Goals are now fresh — capture this input baseline so the recalc nudge clears.
             lastRecalcSignature = next.goalInputSignature
-            container.prefs.setLastRecalcGoalSignature(next.goalInputSignature)
-            // A successful manual run satisfies Adaptive's weekly check too. Without this marker,
-            // the same tap could immediately trigger a second AI request through Adaptive Goals.
-            adaptiveCheckDayAfterManualRecalculation(
-                adaptiveEnabled = container.prefs.adaptiveGoalsEnabled.first(),
-                today = LocalDate.now()
-            )?.let { container.prefs.setAdaptiveGoalsLastCheckDay(it) }
-            // Also AI-refresh the optional Other Nutrients; keep existing values on failure.
-            // The user asked for one recalculation, so this second request is the app's
-            // own: on the free scans it is skipped rather than spend another one.
-            try {
-                val goals = container.foodAnalysis.estimateOptionalNutrientGoals(next, automatic = true)
-                container.prefs.setOptionalNutrientGoals(goals)
-                _ui.value = _ui.value.copy(optionalNutrientGoals = goals)
-            } catch (_: Throwable) { /* keep existing nutrient goals */ }
             _ui.value = _ui.value.copy(
                 recalculatingGoals = false,
                 profile = next,
                 adaptiveGoalAlertTitle = container.appContext.getString(R.string.vm_goals_recalculated),
-                adaptiveGoalAlertMessage = message,
+                adaptiveGoalAlertMessage = if (result.nutrients == null) {
+                    AppLocalization.context(container.appContext).getString(R.string.goal_formula_fallback)
+                } else message,
                 goalsNeedRecalc = false
             )
         }

@@ -3,6 +3,37 @@ import Testing
 @testable import calorietracker
 
 struct GoalEvidenceTests {
+    @Test func combinedPlanValidatesMaintenanceAndAllNutrients() throws {
+        var profile = UserProfile.default
+        profile.goal = .lose
+        profile.weeklyChangeKg = 0.5
+        let local = GeminiService.GoalCalculation.local(profile: profile, measured: nil, learned: 2550)
+        #expect(local.calories == 2000)
+        #expect(local.protein * 4 + local.carbs * 4 + local.fat * 9 == local.calories)
+        #expect(local.nutrients == nil)
+        #expect(GeminiService.GoalCalculation.local(profile: profile, measured: 2600, learned: 2550).maintenance == 2600)
+        #expect(GeminiService.GoalCalculation.local(profile: profile, measured: nil, learned: nil).maintenance == Int(profile.tdee))
+        var nutrients = Dictionary(uniqueKeysWithValues: OptionalNutrient.allCases.map { ($0.jsonKey, $0.defaultGoal) })
+        nutrients["fiber"] = 35
+        func parse(_ maintenance: Int) throws -> GeminiService.GoalCalculation {
+            let payload: [String: Any] = ["maintenance": maintenance, "calories": local.calories,
+                "protein": local.protein, "carbs": local.carbs, "fat": local.fat, "nutrients": nutrients]
+            let text = String(decoding: try JSONSerialization.data(withJSONObject: payload), as: UTF8.self)
+            return try GeminiService.parseGoalCalculation(from: text, profile: profile, combined: true)
+        }
+        let result = try parse(2550)
+        #expect(result.maintenance == 2550)
+        let goals = try #require(result.nutrients)
+        let first = OptionalNutrientGoals.defaults.settingGoal(1200, for: .sodium).applying(goals)
+        #expect(first.goal(for: .fiber) == 35)
+        let second = OptionalNutrientGoals.decoded(from: first.encodedData).applying(.defaults)
+        #expect(second.goal(for: .fiber) == 30)
+        #expect(second.goal(for: .sodium) == 1200)
+        #expect(throws: Error.self) { try parse(2000) }
+        nutrients["iron"] = nil
+        #expect(throws: Error.self) { try parse(2550) }
+    }
+
     @Test func evidenceUsesNinetyCompletedCalendarDaysAndExcludesToday() throws {
         let calendar = utcCalendar
         let now = try #require(calendar.date(from: DateComponents(year: 2026, month: 8, day: 31, hour: 12)))

@@ -897,9 +897,7 @@ class AppContainer(app: FudAIApp) {
      * Adaptive Goals: automatically re-runs the FULL AI goal calculation (the same one the
      * Recalculate button uses) about once a week, from the latest logged food + weight trend
      * (hit-and-trial) and — when Energy Burn is on — the measured Health maintenance anchor.
-     * Silent and non-destructive on AI failure (keeps existing goals; marks checked so it does not
-     * retry on every app open). Returned targets are validated against the same formula references
-     * and plausibility bounds used by manual recalculation.
+     * The same local formulas cover unavailable providers on both paths.
      *
      * @param force the run that follows turning Adaptive Goals on in Settings. That one the user
      *   started by hand; the weekly run is the app's own, so on Hosted AI it is not paid for
@@ -939,38 +937,23 @@ class AppContainer(app: FudAIApp) {
                     measurement = bodyMeasurementRepository.latestSnapshot(),
                     evidence = context.evidence
                 )
-            }.getOrNull()
-            if (result == null) {
-                // Mark provider failure checked so a bad key is not hit on every foreground.
-                if (prefs.adaptiveGoalsEnabled.first() &&
-                    prefs.healthConnectEnabled.first() == healthEnabledAtStart &&
-                    prefs.healthEnergyGoalsEnabled.first() == energyEnabledAtStart
-                ) {
-                    prefs.setAdaptiveGoalsLastCheckDay(today.toString())
-                }
+            }.getOrElse {
+                if (it is kotlinx.coroutines.CancellationException) throw it
+                // Providers already fall back locally. If evidence couldn't be read, leave
+                // the check due rather than committing a plan with incomplete inputs.
                 return null
             }
 
-            // Never overwrite profile/target edits made while the provider request was in flight.
-            val latest = profileRepository.current() ?: return null
-            if (latest != profile || !prefs.adaptiveGoalsEnabled.first() ||
-                prefs.healthConnectEnabled.first() != healthEnabledAtStart ||
-                prefs.healthEnergyGoalsEnabled.first() != energyEnabledAtStart
-            ) return null
-            prefs.setAdaptiveGoalsLastCheckDay(today.toString())
-            prefs.saveAdaptiveGoalPreviousTargetsIfNeeded(latest)
-            val next = latest.recalculatedFromFormulas().copy(
-                customCalories = result.calories,
-                customProtein = result.protein,
-                customCarbs = result.carbs,
-                customFat = result.fat
-            )
-            profileRepository.save(next)
+            val next = result.appliedTo(profile)
+            if (!prefs.saveGoalPlan(
+                    profile, next, result.nutrients, true, healthEnabledAtStart, energyEnabledAtStart,
+                    java.time.LocalDate.now().toString()
+                )) return null
             return AdaptiveGoalResult(
                 profile = next,
                 changed = true,
                 updatedCalories = result.calories,
-                message = appContext.getString(
+                message = if (result.nutrients == null) appContext.getString(R.string.goal_formula_fallback) else appContext.getString(
                     R.string.adaptive_goals_updated_format,
                     prefs.energyUnit.first().format(appContext.resources, result.calories)
                 ) + (result.reason?.let { " $it" } ?: "")

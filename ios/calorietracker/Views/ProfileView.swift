@@ -471,7 +471,7 @@ struct ProfileView: View {
                         Toggle("", isOn: $adaptiveGoalsEnabled)
                             .labelsHidden()
                             .tint(AppColors.calorie)
-                            .disabled(isApplyingAdaptiveGoals)
+                            .disabled(isRecalculatingGoals)
                             .onChange(of: adaptiveGoalsEnabled) { oldValue, enabled in
                                 handleAdaptiveGoalsToggle(enabled, wasEnabled: oldValue)
                             }
@@ -1303,7 +1303,7 @@ struct ProfileView: View {
             .alert("Adaptive Goals", isPresented: $showAdaptiveGoalsInfo) {
                 Button("OK", role: .cancel) { }
             } message: {
-                Text("About once a week when you open the app, Fud AI automatically re-runs the full goal calculation — the same one the Recalculate button uses — from your profile, recent logged food, and weight trend. If Energy Burn is on, it uses your measured burn as the maintenance anchor. It skips silently if the AI is unavailable. Turning this off restores the targets from before Adaptive Goals first changed them. This is not medical advice.")
+                Text("When you open the app after 7 days, AI updates maintenance, calories, macros and other nutrients together. Local formulas take over if AI is unavailable. Custom nutrient goals are kept. Turning this off restores your previous plan. This is not medical advice.")
             }
             .alert("Energy Burn", isPresented: $showEnergyBurnInfo) {
                 Button("OK", role: .cancel) { }
@@ -1504,24 +1504,16 @@ struct ProfileView: View {
         Task { await recalculateGoalsWithAI() }
     }
 
-    /// AI-driven goal recalculation. Sends the profile + the app's formulas to the user's
-    /// selected provider and applies the returned calorie
-    /// and protein/fat targets; carbs auto-balances so totals stay consistent. AI-only — when
-    /// the provider is unavailable (no key / offline / bad response) the
-    /// existing goals are left unchanged and the user is told to fix their provider/key, with
-    /// NO silent formula fallback. Then recomputes the optional "Other Nutrients"
-    /// (fiber/sugar/sodium/…) via AI, leaving them untouched if that call fails (no clobbering
-    /// of user customizations). The whole recalc is aborted if the user edits a goal input
-    /// mid-call. Food calorie estimation is untouched.
-    private func recalculateGoalsWithAI() async {
-        guard !isRecalculatingGoals else { return }
+    /// Manual recalculation and switching on Adaptive Goals share one complete plan.
+    private func recalculateGoalsWithAI(enablingAdaptive: Bool = false) async {
+        guard !isRecalculatingGoals, !isApplyingAdaptiveGoals else { return }
+        isApplyingAdaptiveGoals = enablingAdaptive
         isRecalculatingGoals = true
-        defer { isRecalculatingGoals = false }
-
-        // Snapshot the inputs the AI computes against. The profile is shared (ProfileStore)
-        // and can be reloaded/edited on the main actor during the await, so we apply results
-        // only if the calc-relevant inputs are still unchanged — otherwise the concurrent
-        // edit (which already reset goals) wins, avoiding a stale/lost-update.
+        defer {
+            isRecalculatingGoals = false
+            isApplyingAdaptiveGoals = false
+        }
+        let adaptive = adaptiveGoalsEnabled
         let snapshot = profile
         let energyBurnSnapshot = energyBurnEnabled
         let healthKitSnapshot = healthKitEnabled
@@ -1529,77 +1521,27 @@ struct ProfileView: View {
         // Energy Burn toggle: when on, anchor maintenance to the user's measured Apple Health burn.
         let measuredTdee = measuredEnergyTdee(for: snapshot, history: healthEnergy)
         let evidence = makeGoalEvidence(profile: snapshot, healthEnergy: healthEnergy)
-        guard energyBurnEnabled == energyBurnSnapshot,
-              healthKitEnabled == healthKitSnapshot
+        guard adaptive == adaptiveGoalsEnabled, !enablingAdaptive || adaptive,
+              energyBurnEnabled == energyBurnSnapshot, healthKitEnabled == healthKitSnapshot
         else { return }
-        do {
-            let result = try await GeminiService.calculateGoals(
-                profile: snapshot,
-                measuredTdee: measuredTdee,
-                measurement: bodyMeasurementStore.latestEntry,
-                evidence: evidence,
-                heightMetric: heightMetric,
-                weightMetric: weightMetric
-            )
-            guard goalInputsUnchanged(snapshot, profile),
-                  energyBurnEnabled == energyBurnSnapshot,
-                  healthKitEnabled == healthKitSnapshot
-            else { return }
-            // Apply the AI's calorie + protein targets. Protein is the AI's choice within a range
-            // near the activity multiplier (it can flex with the goal + history), not a rigid lock.
-            // Carbs and fat stay auto-balanced (unlocked) and absorb the remaining calories.
-            profile.customCalories = result.calories
-            profile.customProtein = result.protein
-            profile.customCarbs = result.carbs
-            profile.customFat = result.fat
-            profile.autoBalanceMacro = nil
-            profile.clearLocks()
-            saveProfile()
-            markGoalsRecalculated()
-            if adaptiveGoalsEnabled {
-                // A successful manual run satisfies this week's Adaptive check; otherwise one tap
-                // can be followed by a second identical provider request on the next foreground.
-                AdaptiveGoalSettings.markCheckedToday()
-            }
-        } catch {
-            guard goalInputsUnchanged(snapshot, profile),
-                  energyBurnEnabled == energyBurnSnapshot,
-                  healthKitEnabled == healthKitSnapshot
-            else { return }
-            // Goals are AI-only now — no formula fallback. Leave the existing goals
-            // untouched and tell the user so they can fix their provider/key and retry.
-            showAdaptiveGoalAlert(
-                title: "Couldn't Recalculate",
-                message: "Fud AI couldn't reach your AI provider, so your goals are unchanged. Check your AI provider and API key in Settings, then try Recalculate again."
-            )
-            return
+        guard let result = try? await GeminiService.calculateGoals(
+            profile: snapshot, measuredTdee: measuredTdee, measurement: bodyMeasurementStore.latestEntry,
+            evidence: evidence, heightMetric: heightMetric, weightMetric: weightMetric
+        ), !Task.isCancelled, profile == snapshot, adaptive == adaptiveGoalsEnabled,
+           energyBurnEnabled == energyBurnSnapshot, healthKitEnabled == healthKitSnapshot
+        else { return }
+        if adaptive { AdaptiveGoalSettings.savePreviousTargetsIfNeeded(from: profile) }
+        result.apply(to: &profile)
+        saveProfile()
+        markGoalsRecalculated()
+        if adaptive { AdaptiveGoalSettings.markCheckedToday() }
+        if result.nutrients == nil {
+            showAdaptiveGoalAlert(title: String(localized: "Recalculate Goals"), message:
+                String(localized: "AI was unavailable. Local formulas set maintenance, calories and macros. Other nutrient goals stayed the same."))
+        } else if enablingAdaptive {
+            showAdaptiveGoalAlert(title: String(localized: "Adaptive Goals"), message:
+                String(localized: "Updated to \(energyUnit.format(kcal: result.calories)) from your latest data.") + (result.reason.map { " \($0)" } ?? ""))
         }
-
-        // Also recompute the optional "Other Nutrients" (fiber, sugar, sodium, …) via AI,
-        // falling back to the standard defaults when AI is unavailable. These live in a
-        // separate store from the calorie/macro goals. It is a second request, so on the
-        // free scans it is left out: one Recalculate never costs two of them.
-        if await MainActor.run(body: { AIGate.hostedNeedsPlan }) { return }
-        do {
-            let suggested = try await GeminiService.suggestOptionalNutrientGoals(
-                profile: profile,
-                currentGoals: OptionalNutrientGoals.current,
-                heightMetric: heightMetric,
-                weightMetric: weightMetric
-            )
-            OptionalNutrientGoals.save(suggested)
-        } catch {
-            // AI unavailable — leave the existing Other Nutrients goals untouched rather than
-            // clobbering any user customizations with defaults.
-        }
-        // Note: we do NOT chain Adaptive here. Adaptive Goals now *is* this same calculation on a
-        // weekly timer, so chaining would fire a second identical AI call.
-    }
-
-    /// Discard an in-flight AI result after *any* profile or target edit. Comparing only formula
-    /// inputs would still overwrite a user's concurrent calorie/macro/lock changes.
-    private func goalInputsUnchanged(_ a: UserProfile, _ b: UserProfile) -> Bool {
-        a == b
     }
 
     private func handleHealthKitToggle(_ enabled: Bool) {
@@ -1680,7 +1622,7 @@ struct ProfileView: View {
                 profile.clearLocks()
                 saveProfile()
             }
-            Task { await applyAdaptiveGoalsIfDue(force: !wasEnabled, showAlert: true) }
+            if !wasEnabled { Task { await recalculateGoalsWithAI(enablingAdaptive: true) } }
         } else {
             if AdaptiveGoalSettings.restorePreviousTargets(to: &profile) {
                 saveProfile()
@@ -1752,69 +1694,6 @@ struct ProfileView: View {
             healthEnergy: healthEnergy,
             profile: profile
         )
-    }
-
-    /// Adaptive Goals: automatically re-runs the FULL AI goal calculation (the same one the
-    /// Recalculate button uses) about once a week, from the latest logged food + weight trend
-    /// (hit-and-trial) and — when Energy Burn is on — the measured Health maintenance anchor.
-    /// Silent and non-destructive on AI failure (keeps existing goals; marks checked so it doesn't
-    /// retry every app open).
-    private func applyAdaptiveGoalsIfDue(force: Bool, showAlert: Bool) async {
-        guard adaptiveGoalsEnabled, !isApplyingAdaptiveGoals else { return }
-        guard force || AdaptiveGoalSettings.shouldCheckThisWeek() else { return }
-
-        isApplyingAdaptiveGoals = true
-        defer { isApplyingAdaptiveGoals = false }
-
-        let snapshot = profile
-        let energyBurnSnapshot = energyBurnEnabled
-        let healthKitSnapshot = healthKitEnabled
-        let healthEnergy = await measuredEnergyHistory()
-        let measuredTdee = measuredEnergyTdee(for: snapshot, history: healthEnergy)
-        let evidence = makeGoalEvidence(profile: snapshot, healthEnergy: healthEnergy)
-        guard adaptiveGoalsEnabled,
-              energyBurnEnabled == energyBurnSnapshot,
-              healthKitEnabled == healthKitSnapshot
-        else { return }
-        do {
-            let result = try await GeminiService.calculateGoals(
-                profile: snapshot,
-                measuredTdee: measuredTdee,
-                measurement: bodyMeasurementStore.latestEntry,
-                evidence: evidence,
-                heightMetric: heightMetric,
-                weightMetric: weightMetric
-            )
-            guard adaptiveGoalsEnabled,
-                  goalInputsUnchanged(snapshot, profile),
-                  energyBurnEnabled == energyBurnSnapshot,
-                  healthKitEnabled == healthKitSnapshot
-            else { return }
-            AdaptiveGoalSettings.savePreviousTargetsIfNeeded(from: profile)
-            profile.customCalories = result.calories
-            profile.customProtein = result.protein
-            profile.customCarbs = result.carbs
-            profile.customFat = result.fat
-            profile.autoBalanceMacro = nil
-            profile.clearLocks()
-            saveProfile()
-            markGoalsRecalculated()
-            AdaptiveGoalSettings.markCheckedToday()
-            if showAlert {
-                showAdaptiveGoalAlert(title: String(localized: "Adaptive Goals"), message: String(localized: "Updated to \(energyUnit.format(kcal: result.calories)) from your latest data.") + (result.reason.map { " \($0)" } ?? ""))
-            }
-        } catch {
-            guard adaptiveGoalsEnabled,
-                  energyBurnEnabled == energyBurnSnapshot,
-                  healthKitEnabled == healthKitSnapshot
-            else { return }
-            // AI unavailable — keep existing goals. Mark checked so the auto-run doesn't hammer a
-            // misconfigured provider on every app open; the user can still Recalculate manually.
-            AdaptiveGoalSettings.markCheckedToday()
-            if showAlert {
-                showAdaptiveGoalAlert(title: String(localized: "Adaptive Goals"), message: String(localized: "Couldn't reach your AI provider — your goals are unchanged. Check your AI provider and API key in Settings."))
-            }
-        }
     }
 
     private func showAdaptiveGoalAlert(title: String, message: String) {

@@ -75,6 +75,8 @@ import java.io.File
 
 @Serializable
 private data class HealthEnergyGoalTargetSnapshot(
+    val planMaintenance: Int? = null,
+    val nutrients: OptionalNutrientGoals? = null,
     val customCalories: Int? = null,
     val customProtein: Int? = null,
     val customFat: Int? = null,
@@ -326,7 +328,21 @@ class PreferencesStore(
     val userProfile: Flow<UserProfile?> = ds.data.map { it[Keys.USER_PROFILE] }
         .distinctUntilChanged().map(::decodeProfile).flowOn(Dispatchers.Default)
 
-    private val maintenanceHistory = jsonListFlow(Keys.MAINTENANCE_HISTORY, MaintenanceRecord.serializer())
+    val maintenanceHistory = jsonListFlow(Keys.MAINTENANCE_HISTORY, MaintenanceRecord.serializer())
+
+    /** A scheduled refresh can finish without Home ever being opened that day. */
+    private fun recordPlanMaintenance(prefs: MutablePreferences, calories: Int) {
+        val key = Keys.MAINTENANCE_HISTORY
+        val serializer = MaintenanceRecord.serializer()
+        val decoded = cachedList(key, serializer, prefs[key])
+        val now = java.time.ZonedDateTime.now()
+        val next = MaintenanceRecord(calories, now.toInstant().toEpochMilli(), now.offset.totalSeconds)
+        val history = decoded.itemsOrEmpty
+        val updated = MaintenanceRecord.recording(history, next)
+        if (updated === history) return
+        preserveIfUnreadable(prefs, key, decoded)
+        prefs[key] = json.encodeToString(ListSerializer(serializer), updated)
+    }
 
     suspend fun recordMaintenance(profile: UserProfile, next: MaintenanceRecord): List<MaintenanceRecord> {
         val saved = maintenanceHistory.first()
@@ -358,6 +374,7 @@ class PreferencesStore(
     suspend fun setUserProfile(profile: UserProfile) {
         ds.edit {
             preserveIfUndecodable(it, Keys.USER_PROFILE, UserProfile.serializer())
+            profile.planMaintenance?.let { calories -> recordPlanMaintenance(it, calories) }
             it[Keys.USER_PROFILE] = json.encodeToString(UserProfile.serializer(), profile)
         }
     }
@@ -841,26 +858,49 @@ class PreferencesStore(
         ds.edit { it[Keys.ADAPTIVE_GOALS_LAST_CHECK_DAY] = v }
     }
 
-    suspend fun saveAdaptiveGoalPreviousTargetsIfNeeded(profile: UserProfile) {
+    /** Commit only against the inputs we actually calculated with. Read custom nutrients
+     * inside the same transaction so an edit during the request always wins. */
+    suspend fun saveGoalPlan(
+        profile: UserProfile, next: UserProfile, nutrients: OptionalNutrientGoals?,
+        adaptive: Boolean, health: Boolean, energy: Boolean, checkDay: String?
+    ): Boolean {
+        var saved = false
         ds.edit { prefs ->
-            if (prefs[Keys.ADAPTIVE_GOALS_PREVIOUS_TARGETS] != null) return@edit
-            val snapshot = HealthEnergyGoalTargetSnapshot(
-                customCalories = profile.customCalories,
-                customProtein = profile.customProtein,
-                customFat = profile.customFat,
-                customCarbs = profile.customCarbs,
-                autoBalanceMacro = profile.autoBalanceMacro
-            )
-            prefs[Keys.ADAPTIVE_GOALS_PREVIOUS_TARGETS] =
-                json.encodeToString(HealthEnergyGoalTargetSnapshot.serializer(), snapshot)
+            if (decodeProfile(prefs[Keys.USER_PROFILE]) != profile ||
+                (prefs[Keys.ADAPTIVE_GOALS_ENABLED] ?: true) != adaptive ||
+                (prefs[Keys.HEALTH_CONNECT_ENABLED] ?: false) != health ||
+                (prefs[Keys.HEALTH_ENERGY_GOALS_ENABLED] ?: false) != energy
+            ) return@edit
+            val current = readNutrients(prefs)
+            if (adaptive && prefs[Keys.ADAPTIVE_GOALS_PREVIOUS_TARGETS] == null) {
+                val snapshot = HealthEnergyGoalTargetSnapshot(
+                    planMaintenance = profile.planMaintenance, nutrients = current,
+                    customCalories = profile.customCalories, customProtein = profile.customProtein,
+                    customFat = profile.customFat, customCarbs = profile.customCarbs,
+                    autoBalanceMacro = profile.autoBalanceMacro
+                )
+                prefs[Keys.ADAPTIVE_GOALS_PREVIOUS_TARGETS] =
+                    json.encodeToString(HealthEnergyGoalTargetSnapshot.serializer(), snapshot)
+            }
+            if (nutrients != null) writeNutrients(prefs, current.applying(nutrients))
+            next.planMaintenance?.let { recordPlanMaintenance(prefs, it) }
+            prefs[Keys.USER_PROFILE] = json.encodeToString(UserProfile.serializer(), next)
+            prefs[Keys.LAST_RECALC_GOAL_SIGNATURE] = next.goalInputSignature
+            if (checkDay != null) prefs[Keys.ADAPTIVE_GOALS_LAST_CHECK_DAY] = checkDay
+            saved = true
         }
+        return saved
     }
 
     suspend fun restoreAdaptiveGoalPreviousTargets(profile: UserProfile): UserProfile {
         val snapshot = ds.data.first()[Keys.ADAPTIVE_GOALS_PREVIOUS_TARGETS]
             ?.let { runCatching { json.decodeFromString<HealthEnergyGoalTargetSnapshot>(it) }.getOrNull() }
             ?: return profile
+        snapshot.nutrients?.let { previous ->
+            ds.edit { writeNutrients(it, readNutrients(it).applying(previous)) }
+        }
         return profile.copy(
+            planMaintenance = snapshot.planMaintenance,
             customCalories = snapshot.customCalories,
             customProtein = snapshot.customProtein,
             customFat = snapshot.customFat,
@@ -1103,17 +1143,17 @@ class PreferencesStore(
     suspend fun setUsdaReferenceValuesEnabled(v: Boolean) { ds.edit { it[Keys.USDA_REFERENCE_VALUES_ENABLED] = v } }
 
     /** Goals for nutrients outside the calorie/protein/carb/fat calculator. */
-    val optionalNutrientGoals: Flow<OptionalNutrientGoals> = ds.data.map { prefs ->
+    val optionalNutrientGoals: Flow<OptionalNutrientGoals> = ds.data.map { readNutrients(it) }
+    private fun readNutrients(prefs: Preferences): OptionalNutrientGoals =
         prefs[Keys.OPTIONAL_NUTRIENT_GOALS]?.let {
             runCatching { json.decodeFromString<OptionalNutrientGoals>(it) }.getOrNull()
         } ?: OptionalNutrientGoals.Default
+    private fun writeNutrients(prefs: MutablePreferences, goals: OptionalNutrientGoals) {
+        preserveIfUndecodable(prefs, Keys.OPTIONAL_NUTRIENT_GOALS, OptionalNutrientGoals.serializer())
+        prefs[Keys.OPTIONAL_NUTRIENT_GOALS] = json.encodeToString(OptionalNutrientGoals.serializer(), goals)
     }
     suspend fun setOptionalNutrientGoals(goals: OptionalNutrientGoals) {
-        ds.edit {
-            preserveIfUndecodable(it, Keys.OPTIONAL_NUTRIENT_GOALS, OptionalNutrientGoals.serializer())
-            it[Keys.OPTIONAL_NUTRIENT_GOALS] =
-                json.encodeToString(OptionalNutrientGoals.serializer(), goals)
-        }
+        ds.edit { writeNutrients(it, goals) }
     }
 
     private val hideVoiceShortcutKey = booleanPreferencesKey("hideVoiceShortcut")

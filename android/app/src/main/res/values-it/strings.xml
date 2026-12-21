@@ -781,7 +781,7 @@
     <string name="progress_total_surplus">Surplus totale</string>
     <string name="progress_balance_fat_format">Circa %1$s di grasso corporeo</string>
     <string name="progress_balance_to_goal_format">Ancora %1$s per raggiungere il peso obiettivo</string>
-    <string name="progress_balance_footer_format">Somma i giorni in cui hai registrato il cibo, rispetto a un mantenimento di %1$s al giorno.</string>
+    <string name="progress_balance_footer_format">Mantenimento medio nei giorni con pasti registrati: %1$s.</string>
     <string name="settings_estimated_maintenance_learned_info">È ciò che i tuoi registri dicono che bruci in un giorno tipico: il tuo apporto medio degli ultimi %1$d giorni, meno quanto è spiegato dalla variazione di peso negli stessi giorni, pesato con la formula del tuo profilo (%2$s). Diventa più preciso continuando a registrare cibo e peso.</string>
     <string name="settings_macro_pinned_format">%1$dg</string>
     <string name="settings_macro_auto_format">%1$dg · auto</string>
@@ -1123,7 +1123,9 @@
     <string name="settings_needs_health_connect">Richiede Health Connect</string>
     <string name="settings_energy_goals_info">Quando è attivo, Fud AI usa la finestra recente dei dati energetici misurati da Health Connect come riferimento di mantenimento nel calcolo degli obiettivi, invece della stima con formula: energia totale misurata quando sono disponibili abbastanza giorni; altrimenti, media dell’energia attiva misurata + BMR calcolato con la formula. Nessuna IA viene usata per leggere il tuo consumo. Richiede Health Connect. Funziona con il pulsante Ricalcola e con Adaptive Goals.</string>
     <string name="settings_adaptive_goals">Obiettivi adattivi</string>
-    <string name="settings_adaptive_goals_info">Circa una volta a settimana, all\'apertura dell\'app, Fud AI riesegue automaticamente il calcolo completo degli obiettivi — lo stesso del pulsante Ricalcola — in base al tuo profilo, ai pasti registrati di recente e al trend del peso. Se Energy Burn è attivo, usa il tuo consumo misurato come àncora di mantenimento. Se l\'IA non è disponibile, l\'esecuzione viene saltata in silenzio. Disattivandolo vengono ripristinati gli obiettivi precedenti alla prima modifica fatta da questa funzione. Questo non è un consiglio medico.</string>
+    <string name="settings_adaptive_goals_info">Quando apri l’app dopo 7 giorni, l’IA aggiorna insieme mantenimento, calorie, macro e altri nutrienti. Se non è disponibile, si usano formule locali. Gli obiettivi personalizzati dei nutrienti restano invariati. Disattivando la funzione ripristini il piano precedente. Non è un consiglio medico.</string>
+    <string name="plan_maintenance_info">Il mantenimento stima il consumo di un’intera giornata. Il piano usa il tuo profilo, l’andamento di alimentazione e peso e, se attivo, il dispendio misurato.</string>
+    <string name="goal_formula_fallback">IA non disponibile. Mantenimento, calorie e macro sono stati calcolati localmente. Gli altri obiettivi nutrizionali sono rimasti invariati.</string>
     <string name="settings_refresh_energy_goals">Aggiorna obiettivi di consumo energetico</string>
     <string name="ad_label">Annuncio</string>
     <string name="onboarding_plan_adaptive_note">Il tuo piano si adatta automaticamente ogni settimana in base ai log — disattiva Adaptive Goals nelle Impostazioni per mantenerlo fisso.</string>
@@ -1458,7 +1460,7 @@
     <string name="settings_tap_to_update">Tocca per aggiornare</string>
     <string name="settings_save_photos_to_gallery">Salva in Foto</string>
     <string name="settings_save_photos_to_gallery_subtitle">Salva anche le foto dei pasti nella galleria quando registri</string>
-    <string name="settings_other_nutrients_note">Separato dagli obiettivi di calorie, proteine, carboidrati e grassi.</string>
+    <string name="settings_other_nutrients_note">I valori personalizzati restano invariati quando aggiorni gli obiettivi. Ripristina il valore predefinito di un nutriente per consentire all’IA di modificarlo di nuovo.</string>
     <string name="settings_amino_acids_note">Se attivo, le analisi degli alimenti con l’IA stimano anche i 9 amminoacidi essenziali. I valori sono stime dell’IA, non misurazioni.</string>
     <string name="settings_reset_defaults">Ripristina valori predefiniti</string>
     <string name="copy_from">Copia da</string>

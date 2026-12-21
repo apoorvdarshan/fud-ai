@@ -8,6 +8,16 @@ import org.junit.Test
 import java.time.LocalDate
 
 class CumulativeEnergyBalanceTest {
+    @Test
+    fun weeklyChangesOnlyAffectTheDaysTheyApplyTo() {
+        val balance = CumulativeEnergyBalance.build(
+            listOf(day(0, 2100), day(1, 0), day(2, 2100)), 2700, WeightGoal.MAINTAIN, null, null,
+            mapOf(start to 2000, start.plusDays(2) to 2400)
+        )
+        assertEquals(listOf(-100, 200), balance.points.map { it.second })
+        assertEquals(2200, balance.maintenance)
+    }
+
     private val start: LocalDate = LocalDate.of(2026, 12, 1)
     private fun day(offset: Long, calories: Int) = start.plusDays(offset) to calories
 

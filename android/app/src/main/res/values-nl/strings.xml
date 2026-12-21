@@ -780,7 +780,7 @@
     <string name="progress_total_surplus">Totaal overschot</string>
     <string name="progress_balance_fat_format">Ongeveer %1$s lichaamsvet</string>
     <string name="progress_balance_to_goal_format">Nog %1$s tot je streefgewicht</string>
-    <string name="progress_balance_footer_format">Telt de dagen op waarop je eten hebt gelogd, tegenover een onderhoud van %1$s per dag.</string>
+    <string name="progress_balance_footer_format">Gemiddeld onderhoud op dagen met geregistreerde voeding: %1$s.</string>
     <string name="settings_estimated_maintenance_learned_info">Dit verbrand je volgens je eigen logboek op een gewone dag: je gemiddelde inname van de laatste %1$d dagen, min wat je gewichtsverandering in diezelfde dagen verklaart, afgewogen tegen de formule uit je profiel (%2$s). Het wordt nauwkeuriger naarmate je eten en gewicht blijft bijhouden.</string>
     <string name="settings_macro_pinned_format">%1$dg</string>
     <string name="settings_macro_auto_format">%1$dg · auto</string>
@@ -1121,7 +1121,9 @@
     <string name="settings_needs_health_connect">Vereist Health Connect</string>
     <string name="settings_energy_goals_info">Wanneer ingeschakeld gebruikt Fud AI het recente meetvenster voor energie uit Health Connect als onderhoudsbasis bij het berekenen van doelen, in plaats van de formuleschatting: gemeten totale energie wanneer er genoeg dagen beschikbaar zijn; anders de gemiddelde gemeten actieve energie + de formule-BMR. Er wordt geen AI gebruikt om je verbruik te lezen. Vereist Health Connect. Werkt met de knop Opnieuw berekenen en met Adaptive Goals.</string>
     <string name="settings_adaptive_goals">Adaptieve doelen</string>
-    <string name="settings_adaptive_goals_info">Ongeveer één keer per week, wanneer je de app opent, voert Fud AI automatisch de volledige doelberekening opnieuw uit — dezelfde als de knop Opnieuw berekenen — op basis van je profiel, recent gelogde voeding en je gewichtstrend. Als Energy Burn aanstaat, wordt je gemeten verbruik gebruikt als onderhoudsanker. Als de AI niet beschikbaar is, wordt de run stilletjes overgeslagen. Bij uitschakelen worden de doelen hersteld van vóór de eerste wijziging door deze functie. Dit is geen medisch advies.</string>
+    <string name="settings_adaptive_goals_info">Als je de app na 7 dagen opent, werkt AI je onderhoud, calorieën, macro’s en andere voedingsstoffen tegelijk bij. Zonder AI gebruikt de app lokale formules. Eigen voedingsstofdoelen blijven behouden. Uitschakelen herstelt je vorige plan. Dit is geen medisch advies.</string>
+    <string name="plan_maintenance_info">Onderhoud is een schatting van wat je in een hele dag verbrandt. Je plan gebruikt je profiel, trends in voeding en gewicht en, indien ingeschakeld, je gemeten energieverbruik.</string>
+    <string name="goal_formula_fallback">AI was niet beschikbaar. Onderhoud, calorieën en macro’s zijn lokaal berekend. De andere voedingsstofdoelen zijn gelijk gebleven.</string>
     <string name="settings_refresh_energy_goals">Doelen voor energieverbruik vernieuwen</string>
     <string name="ad_label">Advertentie</string>
     <string name="onboarding_plan_adaptive_note">Je plan past zich wekelijks aan op basis van je logs — zet Adaptive Goals uit in Instellingen om het vast te houden.</string>
@@ -1454,7 +1456,7 @@
     <string name="settings_tap_to_update">Tik om bij te werken</string>
     <string name="settings_save_photos_to_gallery">Opslaan in Foto\u2019s</string>
     <string name="settings_save_photos_to_gallery_subtitle">Sla maaltijdfoto\u2019s ook op in je galerij bij het loggen</string>
-    <string name="settings_other_nutrients_note">Los van de doelen voor calorieën, eiwitten, koolhydraten en vet.</string>
+    <string name="settings_other_nutrients_note">Je eigen waarden blijven behouden als doelen worden bijgewerkt. Zet een voedingsstof terug op de standaardwaarde om AI deze weer te laten aanpassen.</string>
     <string name="settings_amino_acids_note">Als dit aan staat, schatten AI-voedselanalyses ook de 9 essentiële aminozuren. De waarden zijn AI-schattingen, geen metingen.</string>
     <string name="settings_reset_defaults">Standaardwaarden herstellen</string>
     <string name="copy_from">Kopiëren van</string>

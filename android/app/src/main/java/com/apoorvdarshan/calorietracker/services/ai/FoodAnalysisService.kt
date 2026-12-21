@@ -8,7 +8,6 @@ import com.apoorvdarshan.calorietracker.models.AIProvider
 import com.apoorvdarshan.calorietracker.models.AminoAcidEstimates
 import com.apoorvdarshan.calorietracker.models.BodyMeasurement
 import com.apoorvdarshan.calorietracker.models.FoodEntry
-import com.apoorvdarshan.calorietracker.models.OptionalNutrientGoals
 import com.apoorvdarshan.calorietracker.models.UserProfile
 import com.apoorvdarshan.calorietracker.services.EmpiricalMaintenance
 import com.apoorvdarshan.calorietracker.services.GoalEvidence
@@ -100,53 +99,6 @@ class FoodAnalysisService(
         return com.apoorvdarshan.calorietracker.models.WorkoutTextDraft.parse(callAi(prompt, emptyList()), library)
     }
 
-    /**
-     * @param automatic true when the user did not ask for this themselves (it follows a goal
-     *   recalculation): on the free scans Hosted AI then leaves it out rather than spend
-     *   another one on it.
-     */
-    suspend fun estimateOptionalNutrientGoals(profile: UserProfile?, automatic: Boolean): OptionalNutrientGoals {
-        val profileContext = profile?.let {
-            """
-                Profile:
-                - age: ${it.age}
-                - gender: ${it.gender.name.lowercase()}
-                - height_cm: ${String.format(java.util.Locale.US, "%.1f", it.heightCm)}
-                - weight_kg: ${String.format(java.util.Locale.US, "%.1f", it.weightKg)}
-                - activity_level: ${it.activityLevel.name.lowercase()}
-                - weight_goal: ${it.goal.name.lowercase()}
-                - daily_calories: ${it.effectiveCalories}
-                - daily_protein_g: ${it.effectiveProtein}
-                - daily_carbs_g: ${it.effectiveCarbs}
-                - daily_fat_g: ${it.effectiveFat}
-            """.trimIndent()
-        } ?: "No user profile is available. Use conservative general adult defaults."
-        val prompt = """
-            Estimate practical daily goals for nutrients outside the app's calorie/protein/carbs/fat calculator.
-
-            $profileContext
-
-            Return ONLY JSON in this exact shape:
-            {"sugar":50,"added_sugar":25,"fiber":30,"saturated_fat":20,"cholesterol":300,"caffeine":400,"creatine":0,"beta_alanine":0,"l_citrulline":0,"l_carnitine":0,"l_arginine":0,"taurine":0,"betaine":0,"hmb":0,"sodium":2300,"potassium":3500,"trans_fat":0,"calcium":1000,"iron":18,"magnesium":400,"zinc":11,"vitamin_a":900,"vitamin_c":90,"vitamin_d":20,"vitamin_b12":3,"vitamin_e":15,"vitamin_k":120,"folate":400,"omega_3":2}
-
-            Rules:
-            - Do not return calories, protein, carbs, or fat.
-            - Keep this independent from macro calculation; only estimate the listed optional nutrient goals.
-            - sugar, added_sugar, fiber, saturated_fat, trans_fat, and omega_3 are grams per day.
-            - creatine, beta_alanine, l_citrulline, l_carnitine, l_arginine, taurine, betaine, and hmb are optional gram targets; return 0 unless explicitly requested by the user profile.
-            - cholesterol, caffeine, sodium, potassium, calcium, iron, magnesium, zinc, vitamin_c, and vitamin_e are milligrams per day.
-            - vitamin_a, vitamin_d, vitamin_b12, vitamin_k, and folate are micrograms per day.
-            - Use realistic non-medical nutrition targets for an average adult adjusted by profile and calorie target.
-            - Keep added_sugar and saturated_fat near or below 10% of calories when possible.
-            - Fiber should generally scale around 14g per 1000 kcal, with a practical adult range.
-            - Treat sugar, added_sugar, saturated_fat, trans_fat, cholesterol, caffeine, and sodium as daily limits; keep caffeine at a conservative general-adult limit.
-            - Sodium should usually stay near general adult guidance unless the profile strongly suggests otherwise.
-            - Potassium, calcium, iron, magnesium, zinc, vitamins, folate, and omega-3 should use practical daily targets, not food-log intake.
-            - Use integers only.
-        """.trimIndent()
-        return FoodJsonParser.parseOptionalNutrientGoals(callAi(prompt, imageBytes = null, automatic = automatic))
-    }
-
     suspend fun suggestHealthEnergyGoals(
         profile: UserProfile,
         energy: HealthEnergySummary,
@@ -214,7 +166,7 @@ class FoodAnalysisService(
      * AI-driven daily target calculation (port of iOS GeminiService.calculateGoals). Sends the
      * app's formulas, the profile, and a completeness-aware privacy-safe evidence pack so the
      * model can use longer-term real signals without treating partial diary days as true intake.
-     * A thrown error leaves the caller's existing goals unchanged.
+     * Use the local estimate after the configured providers have been exhausted.
      *
      * @param automatic true for a run the user did not start themselves (Adaptive Goals,
      *   onboarding's plan): Hosted AI then does not spend a free action on it, and for
@@ -276,7 +228,7 @@ class FoodAnalysisService(
         val prompt = """
             You are the goal calculator for a calorie & macro tracking app. Using the FORMULAS, USER PROFILE, and GOAL EVIDENCE below, compute the user's daily targets.
             Return ONLY valid JSON with these exact keys (integers, plus a short reason):
-            {"calories":2000,"protein":150,"carbs":200,"fat":60,"reason":"Short reason under 100 characters"}
+            {"maintenance":2000,"calories":2000,"protein":150,"carbs":215,"fat":60,"nutrients":{"fiber":30,"sugar":50,"added_sugar":25,"saturated_fat":20,"cholesterol":300,"caffeine":400,"creatine":0,"beta_alanine":0,"l_citrulline":0,"l_carnitine":0,"l_arginine":0,"taurine":0,"betaine":0,"hmb":0,"sodium":2300,"potassium":3500,"trans_fat":0,"calcium":1000,"iron":18,"magnesium":400,"zinc":11,"vitamin_a":900,"vitamin_c":90,"vitamin_d":20,"vitamin_b12":3,"vitamin_e":15,"vitamin_k":120,"folate":400,"omega_3":2},"reason":"Short reason under 100 characters"}
 
             Use the app's formulas as the basis. Use empirical signals only according to the evidence confidence/completeness labels; never infer low intake from partial or missing diary days.
             FORMULAS
@@ -289,7 +241,11 @@ class FoodAnalysisService(
             - Fat: 0.6 g/kg of full bodyweight.
             - Carbs: the calories remaining after protein (4 kcal/g) and fat (9 kcal/g), divided by 4. Keep 4*protein + 4*carbs + 9*fat approximately equal to calories.
             BMR method in effect for this user: $bmrMethod.
-            Keep calories within 800-6000. Use integers only. Output no keys other than calories, protein, carbs, fat, reason.
+            Estimate maintenance (full-day kcal before goal adjustment) using the evidence above and below.
+            Calories MUST equal maintenance plus the signed daily adjustment (${profile.calorieAdjustment} kcal), clamped to 800-6000.
+            Return every nutrient as an integer daily goal, using the example as general adult guidance. Adjust modestly for the profile.
+            Sugar, added sugar, saturated fat, cholesterol, caffeine, sodium and trans fat are limits. Keep all eight optional supplements at zero.
+            Use grams for fiber, sugars, fats, omega_3 and supplements; micrograms for vitamin_a, vitamin_d, vitamin_b12, vitamin_k and folate; milligrams for the rest.
 
             USER PROFILE
             - Gender: ${profile.gender.name.lowercase()}
@@ -317,7 +273,16 @@ class FoodAnalysisService(
             $measurementsSection
             $evidenceSection
         """.trimIndent()
-        return FoodJsonParser.parseGoalCalculation(callAi(prompt, imageBytes = null, automatic = automatic), profile)
+        return try {
+            val text = callAi(prompt, emptyList(), automatic = automatic, validatePrimary = {
+                FoodJsonParser.parseGoalCalculation(it, profile, combined = true)
+            })
+            FoodJsonParser.parseGoalCalculation(text, profile, combined = true)
+        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            GoalCalculation.local(profile, measuredTdee, learned?.calories)
+        }
     }
 
     suspend fun suggestMealWhatIf(
@@ -641,6 +606,7 @@ class FoodAnalysisService(
         jsonResponse: Boolean = true,
         aminoAcidInstruction: String? = null,
         referenceFoodRequest: ReferenceFoodRequest? = null,
+        validatePrimary: ((String) -> Unit)? = null,
         progress: AnalysisProgressReporter? = null,
         kind: AnalysisDurationEstimate.Kind = AnalysisDurationEstimate.Kind.TEXT,
         automatic: Boolean = false
@@ -708,7 +674,7 @@ class FoodAnalysisService(
             requestPrompt
         }
         val primaryKey = keyStore.apiKey(settings.provider)
-        if (settings.provider.requiresApiKey && primaryKey.isNullOrEmpty()) throw AiError.NoApiKey
+        if (validatePrimary == null && settings.provider.requiresApiKey && primaryKey.isNullOrEmpty()) throw AiError.NoApiKey
 
         progress?.onProgress(
             AnalysisProgressUpdate(
@@ -749,6 +715,7 @@ class FoodAnalysisService(
             throw AiError.PhotoLimit(primaryLimit)
         }
         return try {
+            if (settings.provider.requiresApiKey && primaryKey.isNullOrEmpty()) throw AiError.NoApiKey
             val text = dispatch(
                 settings.provider,
                 settings.model,
@@ -761,6 +728,7 @@ class FoodAnalysisService(
                 jsonResponse,
                 settings.openRouterReasoningEffort
             )
+            validatePrimary?.invoke(text)
             progress?.onProgress(AnalysisProgressUpdate(AnalysisStage.RESPONDING))
             text
         } catch (primaryError: Throwable) {

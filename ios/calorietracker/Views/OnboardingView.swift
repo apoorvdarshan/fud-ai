@@ -1616,6 +1616,10 @@ struct OnboardingView: View {
     /// Saves the plan and enters the app.
     private func finishOnboarding() {
         var editedProfile = profile
+        editedProfile.planMaintenance = aiGoal?.maintenance
+        if let nutrients = aiGoal?.nutrients {
+            OptionalNutrientGoals.save(OptionalNutrientGoals.current.applying(nutrients))
+        }
         editedProfile.customCalories = editedCalories
         editedProfile.customProtein = editedProtein
         editedProfile.customFat = editedFat

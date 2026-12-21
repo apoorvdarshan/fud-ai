@@ -13367,114 +13367,338 @@
         }
       }
     },
-    "About once a week when you open the app, Fud AI automatically re-runs the full goal calculation — the same one the Recalculate button uses — from your profile, recent logged food, and weight trend. If Energy Burn is on, it uses your measured burn as the maintenance anchor. It skips silently if the AI is unavailable. Turning this off restores the targets from before Adaptive Goals first changed them. This is not medical advice.": {
+    "When you open the app after 7 days, AI updates maintenance, calories, macros and other nutrients together. Local formulas take over if AI is unavailable. Custom nutrient goals are kept. Turning this off restores your previous plan. This is not medical advice.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "مرة واحدة تقريبًا في الأسبوع عند فتح التطبيق، يعيد Fud AI تلقائيًا تشغيل حساب الأهداف الكامل — وهو نفس الحساب الذي يستخدمه زر إعادة الحساب — استنادًا إلى ملفك الشخصي والطعام المسجّل مؤخرًا واتجاه وزنك. إذا كان Energy Burn مفعّلًا، يُستخدم حرقك المقاس كمرجع لسعرات الثبات. إذا لم يكن الذكاء الاصطناعي متاحًا، يتم التخطي بصمت. عند إيقاف هذه الميزة تُستعاد الأهداف التي كانت قبل أول تغيير أجرته. هذه ليست نصيحة طبية."
+            "value": "عند فتح التطبيق بعد 7 أيام، يحدّث الذكاء الاصطناعي سعرات الثبات والسعرات المستهدفة والمغذيات الكبرى وبقية المغذيات معًا. عند تعذّره تُستخدم معادلات محلية. تبقى أهداف المغذيات المخصصة كما هي. يعيد إيقاف الميزة خطتك السابقة. هذه ليست نصيحة طبية."
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Təxminən həftədə bir dəfə, tətbiqi açanda Fud AI profilinizə, son qeyd olunmuş yeməklərə və çəki trendinizə əsasən tam hədəf hesablamasını — Yenidən Hesabla düyməsinin istifadə etdiyi eyni hesablamanı — avtomatik yenidən işə salır. Energy Burn aktivdirsə, ölçülmüş sərfiyyatınız saxlanma kalorisi üçün istinad kimi istifadə olunur. Sİ əlçatan olmadıqda addım səssizcə ötürülür. Bunu söndürdükdə bu funksiyanın ilk dəyişikliyindən əvvəlki hədəflər bərpa olunur. Bu, tibbi məsləhət deyil."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Etwa einmal pro Woche führt Fud AI beim Öffnen der App automatisch die vollständige Zielberechnung erneut aus — dieselbe wie die Schaltfläche „Neu berechnen“ — auf Basis deines Profils, deiner zuletzt protokollierten Mahlzeiten und deines Gewichtstrends. Wenn Energy Burn aktiviert ist, dient dein gemessener Verbrauch als Erhaltungs-Anker. Ist die KI nicht verfügbar, wird der Lauf still übersprungen. Beim Ausschalten werden die Ziele von vor der ersten Änderung durch diese Funktion wiederhergestellt. Dies ist keine medizinische Beratung."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aproximadamente una vez a la semana, al abrir la app, Fud AI vuelve a ejecutar automáticamente el cálculo completo de objetivos — el mismo que usa el botón Recalcular — a partir de tu perfil, tus comidas registradas recientes y tu tendencia de peso. Si Energy Burn está activado, usa tu gasto medido como ancla de mantenimiento. Si la IA no está disponible, se omite silenciosamente. Al desactivarlo se restauran los objetivos previos al primer cambio hecho por esta función. Esto no es un consejo médico."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Environ une fois par semaine, à l'ouverture de l'app, Fud AI relance automatiquement le calcul complet des objectifs — le même que le bouton Recalculer — à partir de votre profil, de vos repas récemment enregistrés et de votre tendance de poids. Si Energy Burn est activé, votre dépense mesurée sert d'ancre de maintenance. Si l'IA est indisponible, l'exécution est ignorée silencieusement. La désactivation restaure les objectifs antérieurs au premier changement effectué par cette fonction. Ceci n'est pas un avis médical."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "हफ़्ते में लगभग एक बार, ऐप खोलने पर Fud AI आपकी प्रोफ़ाइल, हाल में लॉग किए गए खाने और वज़न के ट्रेंड के आधार पर पूरा लक्ष्य कैलकुलेशन अपने आप दोबारा चलाता है — वही जो पुनः गणना करें बटन चलाता है। अगर Energy Burn चालू है, तो आपकी मापी गई बर्न को मेंटेनेंस का आधार बनाया जाता है। AI उपलब्ध न होने पर यह चुपचाप छूट जाता है। इसे बंद करने पर वे लक्ष्य वापस आ जाते हैं जो इस फ़ीचर के पहले बदलाव से पहले थे। यह चिकित्सा सलाह नहीं है।"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Circa una volta a settimana, all'apertura dell'app, Fud AI riesegue automaticamente il calcolo completo degli obiettivi — lo stesso del pulsante Ricalcola — in base al tuo profilo, ai pasti registrati di recente e al trend del peso. Se Energy Burn è attivo, usa il tuo consumo misurato come àncora di mantenimento. Se l'IA non è disponibile, l'esecuzione viene saltata in silenzio. Disattivandolo vengono ripristinati gli obiettivi precedenti alla prima modifica fatta da questa funzione. Questo non è un consiglio medico."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "週に1回ほど、アプリを開いたときに、Fud AIがプロフィール・最近の食事記録・体重トレンドをもとに、「再計算」ボタンと同じ目標計算全体を自動で再実行します。Energy Burnがオンの場合は、実測の消費カロリーを維持カロリーの基準として使います。AIが利用できないときは何もせずスキップします。オフにすると、この機能が最初に変更する前の目標に戻ります。これは医療アドバイスではありません。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "일주일에 한 번 정도 앱을 열 때 Fud AI가 프로필, 최근 기록한 음식, 체중 추세를 바탕으로 전체 목표 계산을 자동으로 다시 실행합니다 — 다시 계산 버튼과 동일한 계산입니다. Energy Burn이 켜져 있으면 측정된 소모 칼로리를 유지 기준으로 사용합니다. AI를 사용할 수 없으면 조용히 건너뜁니다. 끄면 이 기능이 처음 변경하기 전의 목표로 복원됩니다. 이는 의학적 조언이 아닙니다."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ongeveer één keer per week, wanneer je de app opent, voert Fud AI automatisch de volledige doelberekening opnieuw uit — dezelfde als de knop Opnieuw berekenen — op basis van je profiel, recent gelogde voeding en je gewichtstrend. Als Energy Burn aanstaat, wordt je gemeten verbruik gebruikt als onderhoudsanker. Als de AI niet beschikbaar is, wordt de run stilletjes overgeslagen. Bij uitschakelen worden de doelen hersteld van vóór de eerste wijziging door deze functie. Dit is geen medisch advies."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mniej więcej raz w tygodniu, po otwarciu aplikacji, Fud AI automatycznie ponawia pełne obliczanie celów — to samo, którego używa przycisk Przelicz — na podstawie Twojego profilu, ostatnio zapisanych posiłków i trendu wagi. Jeśli Energy Burn jest włączone, zmierzone spalanie służy jako punkt odniesienia podtrzymania. Gdy AI jest niedostępne, uruchomienie jest pomijane po cichu. Wyłączenie przywraca cele sprzed pierwszej zmiany dokonanej przez tę funkcję. To nie jest porada medyczna."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cerca de uma vez por semana, ao abrir o app, o Fud AI reexecuta automaticamente o cálculo completo de metas — o mesmo do botão Recalcular — com base no seu perfil, nas refeições registradas recentemente e na tendência de peso. Se o Energy Burn estiver ativado, usa seu gasto medido como âncora de manutenção. Se a IA estiver indisponível, a execução é ignorada silenciosamente. Ao desativar, são restauradas as metas de antes da primeira alteração feita por este recurso. Isto não é aconselhamento médico."
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aproximativ o dată pe săptămână, la deschiderea aplicației, Fud AI reia automat calculul complet al obiectivelor — același folosit de butonul Recalculează — pe baza profilului tău, a alimentelor înregistrate recent și a tendinței greutății. Dacă Energy Burn este activat, consumul tău măsurat este folosit ca ancoră de întreținere. Dacă IA nu este disponibilă, rularea este omisă silențios. Dezactivarea restaurează obiectivele de dinainte de prima modificare făcută de această funcție. Acesta nu este un sfat medical."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Примерно раз в неделю при открытии приложения Fud AI автоматически заново выполняет полный расчёт целей — тот же, что и кнопка «Пересчитать», — на основе вашего профиля, недавно записанной еды и тренда веса. Если включён Energy Burn, измеренный расход используется как ориентир поддержания. Если ИИ недоступен, запуск тихо пропускается. При выключении восстанавливаются цели, действовавшие до первого изменения этой функцией. Это не медицинская рекомендация."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Приблизно раз на тиждень, коли ви відкриваєте застосунок, Fud AI автоматично повторно запускає повний розрахунок цілей — той самий, що й кнопка «Перерахувати» — на основі вашого профілю, останніх записаних прийомів їжі та динаміки ваги. Якщо ввімкнено «Спалювання енергії», він використовує виміряне спалювання як основу. Процес тихо пропускається, якщо ШІ недоступний. Вимкнення цієї функції відновлює цілі, які були до того, як Адаптивні цілі змінили їх уперше. Це не є медичною порадою."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "大约每周一次，当你打开应用时，Fud AI 会根据你的资料、最近记录的饮食和体重趋势，自动重新运行完整的目标计算（与“重新计算”按钮相同）。如果已开启 Energy Burn，则会以实测消耗作为维持热量的基准。若 AI 不可用则静默跳过。关闭后会恢复到该功能首次更改前的目标。这不是医疗建议。"
+            "value": "7 gün sonra tətbiqi açanda süni intellekt çəki saxlama kalorilərini, kalori hədəfini, makroları və digər qida maddələrini birlikdə yeniləyir. O, əlçatan olmadıqda yerli düsturlar işləyir. Fərdi qida hədəfləri saxlanılır. Söndürəndə əvvəlki plan bərpa olunur. Bu, tibbi məsləhət deyil."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Přibližně jednou týdně při otevření aplikace Fud AI automaticky znovu spustí celý výpočet cílů — stejný, jaký používá tlačítko Přepočítat — z tvého profilu, nedávno zapsaného jídla a trendu váhy. Pokud je zapnutá Spálená energie, použije jako základ udržovacího příjmu naměřený výdej. Když AI není dostupná, kontrola se tiše přeskočí. Vypnutím se obnoví hodnoty z doby, než je Adaptivní cíle poprvé změnily. Nejde o lékařské doporučení."
+            "value": "Když po 7 dnech otevřete aplikaci, AI společně upraví udržovací příjem, kalorie, makroživiny a další živiny. Pokud AI není dostupná, použijí se místní vzorce. Vlastní cíle živin zůstanou zachované. Vypnutím obnovíte předchozí plán. Nejde o lékařskou radu."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn du die App nach 7 Tagen öffnest, aktualisiert die KI Erhaltungsbedarf, Kalorien, Makros und weitere Nährstoffe gemeinsam. Ist die KI nicht verfügbar, greifen lokale Formeln. Eigene Nährstoffziele bleiben erhalten. Beim Ausschalten wird dein vorheriger Plan wiederhergestellt. Dies ist keine medizinische Beratung."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Al abrir la app tras 7 días, la IA actualiza a la vez el mantenimiento, las calorías, los macros y los demás nutrientes. Si no está disponible, se usan fórmulas locales. Se conservan tus objetivos personalizados de nutrientes. Al desactivar la opción, se restaura el plan anterior. Esto no es consejo médico."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À l’ouverture de l’app après 7 jours, l’IA ajuste ensemble le maintien, les calories, les macros et les autres nutriments. Si elle est indisponible, des formules locales prennent le relais. Les objectifs nutritionnels personnalisés sont conservés. La désactivation rétablit le plan précédent. Ceci ne constitue pas un avis médical."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 दिन बाद ऐप खोलने पर AI वज़न बनाए रखने की कैलोरी, कैलोरी लक्ष्य, मैक्रो और अन्य पोषक तत्वों को एक साथ अपडेट करता है। AI उपलब्ध न होने पर स्थानीय फ़ॉर्मूले इस्तेमाल होते हैं। आपके तय किए पोषक लक्ष्य बने रहते हैं। इसे बंद करने पर पिछला प्लान लौट आता है। यह चिकित्सा सलाह नहीं है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando apri l’app dopo 7 giorni, l’IA aggiorna insieme mantenimento, calorie, macro e altri nutrienti. Se non è disponibile, si usano formule locali. Gli obiettivi personalizzati dei nutrienti restano invariati. Disattivando la funzione ripristini il piano precedente. Non è un consiglio medico."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7日後にアプリを開くと、AIが維持カロリー、目標カロリー、三大栄養素、その他の栄養素をまとめて更新します。AIが使えない場合は端末で計算します。手動で設定した栄養素の目標は維持されます。オフにすると以前のプランに戻ります。医療上の助言ではありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7일 후 앱을 열면 AI가 유지 칼로리, 목표 칼로리, 주요 영양소와 기타 영양소를 함께 업데이트합니다. AI를 사용할 수 없으면 기기에서 공식으로 계산합니다. 직접 설정한 영양소 목표는 유지됩니다. 끄면 이전 계획으로 돌아갑니다. 의학적 조언이 아닙니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als je de app na 7 dagen opent, werkt AI je onderhoud, calorieën, macro’s en andere voedingsstoffen tegelijk bij. Zonder AI gebruikt de app lokale formules. Eigen voedingsstofdoelen blijven behouden. Uitschakelen herstelt je vorige plan. Dit is geen medisch advies."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Po otwarciu aplikacji po 7 dniach AI aktualizuje jednocześnie zapotrzebowanie na utrzymanie wagi, kalorie, makroskładniki i inne składniki odżywcze. Gdy AI jest niedostępna, działają lokalne wzory. Własne cele składników pozostają bez zmian. Wyłączenie przywraca poprzedni plan. To nie jest porada medyczna."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ao abrir o app após 7 dias, a IA atualiza a manutenção, as calorias, os macros e os outros nutrientes juntos. Se a IA estiver indisponível, o app usa fórmulas locais. Metas personalizadas de nutrientes são mantidas. Desativar restaura o plano anterior. Isto não é orientação médica."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Când deschizi aplicația după 7 zile, IA actualizează împreună menținerea, caloriile, macronutrienții și ceilalți nutrienți. Dacă IA nu este disponibilă, se folosesc formule locale. Obiectivele personalizate pentru nutrienți se păstrează. Dezactivarea restabilește planul anterior. Acesta nu este un sfat medical."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Когда вы откроете приложение через 7 дней, ИИ обновит калории для поддержания веса, целевые калории, БЖУ и другие нутриенты вместе. Если ИИ недоступен, используются локальные формулы. Ваши собственные цели по нутриентам сохраняются. Отключение вернёт предыдущий план. Это не медицинская рекомендация."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fud AI, uygulamayı açtığınızda yaklaşık haftada bir kez profilinize, son kaydettiğiniz yiyeceklere ve kilo eğiliminize göre tüm hedefleri yeniden hesaplar. Bu, Yeniden Hesapla düğmesinin kullandığı hesaplamanın aynısıdır. Enerji Harcaması açıksa, ölçülen enerji harcamanızı koruma kalorisi için temel alır. Yapay zekâ kullanılamıyorsa işlem sessizce atlanır. Bu özelliği kapatırsanız, Uyarlanabilir Hedefler hedeflerinizi ilk değiştirmeden önceki değerler geri yüklenir. Bu tıbbi tavsiye değildir."
+            "value": "7 gün sonra uygulamayı açtığınızda yapay zekâ koruma kalorisini, kalori hedefini, makroları ve diğer besin öğelerini birlikte günceller. Kullanılamıyorsa yerel formüller devreye girer. Özel besin hedefleriniz korunur. Kapatınca önceki planınız geri yüklenir. Bu tıbbi tavsiye değildir."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Коли ви відкриєте застосунок через 7 днів, ШІ разом оновить калорії для підтримки ваги, цільові калорії, макро- й інші нутрієнти. Якщо ШІ недоступний, діють локальні формули. Власні цілі щодо нутрієнтів зберігаються. Вимкнення відновлює попередній план. Це не медична порада."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 天后打开应用时，AI 会一起更新维持热量、目标热量、宏量营养素及其他营养素。AI 不可用时会使用本地公式。自定义营养素目标会保留。关闭后将恢复之前的计划。这不是医疗建议。"
+          }
+        }
+      }
+    },
+    "Maintenance estimates what you burn in a full day. Your plan uses your profile, food and weight trends, and measured energy when enabled.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سعرات الثبات هي تقدير لما تحرقه في يوم كامل. تعتمد خطتك على ملفك واتجاهات الأكل والوزن والطاقة المقاسة عند تفعيلها."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çəki saxlama kaloriləri tam gün ərzində sərf etdiyiniz enerjinin təxminidir. Plan profilinizə, qidalanma və çəki tendensiyalarına, aktivdirsə, ölçülmüş enerjiyə əsaslanır."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Udržovací příjem je odhad výdeje za celý den. Plán vychází z profilu, vývoje příjmu a váhy a při zapnutém měření také z naměřeného výdeje."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Erhaltungsbedarf schätzt deinen Verbrauch für einen ganzen Tag. Dein Plan berücksichtigt dein Profil, Ernährungs- und Gewichtstrends und bei aktivierter Messung deinen Energieverbrauch."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El mantenimiento estima lo que gastas en un día completo. Tu plan usa tu perfil, las tendencias de alimentación y peso y, si lo activas, el gasto medido."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le maintien estime vos dépenses sur une journée entière. Votre plan tient compte de votre profil, des tendances de votre alimentation et de votre poids et, si activée, de la dépense mesurée."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मेंटेनेंस पूरे दिन में खर्च होने वाली कैलोरी का अनुमान है। आपका प्लान प्रोफ़ाइल, खानपान और वज़न के रुझान और विकल्प चालू होने पर मापी गई ऊर्जा पर आधारित है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il mantenimento stima il consumo di un’intera giornata. Il piano usa il tuo profilo, l’andamento di alimentazione e peso e, se attivo, il dispendio misurato."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "維持カロリーは1日の推定消費量です。プロフィール、食事と体重の傾向、有効な場合は実測の消費エネルギーを使います。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "유지 칼로리는 하루 전체의 예상 소모량입니다. 계획에는 프로필, 식사와 체중 추세, 활성화한 경우 측정한 에너지 소모량이 반영됩니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onderhoud is een schatting van wat je in een hele dag verbrandt. Je plan gebruikt je profiel, trends in voeding en gewicht en, indien ingeschakeld, je gemeten energieverbruik."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapotrzebowanie na utrzymanie wagi szacuje wydatek energii przez całą dobę. Plan uwzględnia profil, trendy diety i wagi oraz pomiar wydatku energii, jeśli go włączono."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A manutenção estima o gasto de um dia inteiro. Seu plano usa o perfil, as tendências de alimentação e peso e, se ativado, o gasto medido."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menținerea estimează consumul unei zile întregi. Planul folosește profilul, tendințele alimentare și de greutate și, dacă este activat, consumul măsurat."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Калории для поддержания веса — оценка расхода за полные сутки. План учитывает профиль, динамику питания и веса, а также измеренный расход энергии, если он включён."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koruma kalorisi tam gün boyunca harcadığınız enerjinin tahminidir. Planınız profilinize, beslenme ve kilo eğilimlerinize ve açıksa ölçülen enerji harcamanıza dayanır."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Калорії для підтримки ваги — оцінка витрат за повну добу. План враховує профіль, динаміку харчування й ваги та виміряні витрати енергії, якщо їх увімкнено."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "维持热量是你一整天的预计消耗量。计划会参考你的个人资料、饮食和体重趋势，以及启用后的实测能量消耗。"
+          }
+        }
+      }
+    },
+    "AI was unavailable. Local formulas set maintenance, calories and macros. Other nutrient goals stayed the same.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر استخدام الذكاء الاصطناعي. حُسبت سعرات الثبات والسعرات المستهدفة والمغذيات الكبرى محليًا. لم تتغير أهداف المغذيات الأخرى."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Süni intellekt əlçatan deyildi. Çəki saxlama kaloriləri, kalori hədəfi və makrolar yerli düsturlarla hesablandı. Digər qida hədəfləri dəyişmədi."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI nebyla dostupná. Udržovací příjem, kalorie a makroživiny se vypočítaly místně. Ostatní cíle živin se nezměnily."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die KI war nicht verfügbar. Erhaltungsbedarf, Kalorien und Makros wurden lokal berechnet. Die übrigen Nährstoffziele blieben gleich."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La IA no estaba disponible. El mantenimiento, las calorías y los macros se calcularon localmente. Los demás objetivos de nutrientes no cambiaron."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’IA était indisponible. Le maintien, les calories et les macros ont été calculés localement. Les autres objectifs nutritionnels sont inchangés."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI उपलब्ध नहीं था। मेंटेनेंस, कैलोरी और मैक्रो की गणना स्थानीय फ़ॉर्मूलों से हुई। अन्य पोषक लक्ष्यों में बदलाव नहीं हुआ।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IA non disponibile. Mantenimento, calorie e macro sono stati calcolati localmente. Gli altri obiettivi nutrizionali sono rimasti invariati."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AIが使えなかったため、維持カロリー、目標カロリー、三大栄養素を端末で計算しました。その他の栄養素の目標は変更していません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI를 사용할 수 없어 유지 칼로리, 목표 칼로리와 주요 영양소를 기기에서 계산했습니다. 기타 영양소 목표는 그대로입니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI was niet beschikbaar. Onderhoud, calorieën en macro’s zijn lokaal berekend. De andere voedingsstofdoelen zijn gelijk gebleven."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI była niedostępna. Zapotrzebowanie, kalorie i makroskładniki obliczono lokalnie. Pozostałe cele żywieniowe nie zmieniły się."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A IA estava indisponível. A manutenção, as calorias e os macros foram calculados localmente. As outras metas de nutrientes não mudaram."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IA nu a fost disponibilă. Menținerea, caloriile și macronutrienții au fost calculate local. Celelalte obiective nutriționale au rămas neschimbate."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ИИ был недоступен. Калории для поддержания веса, целевые калории и БЖУ рассчитаны на устройстве. Остальные цели по нутриентам не изменились."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yapay zekâ kullanılamadı. Koruma kalorisi, kalori hedefi ve makrolar yerel olarak hesaplandı. Diğer besin hedefleri değişmedi."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ШІ був недоступний. Калорії для підтримки ваги, цільові калорії й макронутрієнти розраховано на пристрої. Решта цілей не змінилася."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI 不可用，已在本地计算维持热量、目标热量及宏量营养素。其他营养素目标保持不变。"
           }
         }
       }
@@ -69845,116 +70069,114 @@
         }
       }
     },
-    "Separate from calorie, protein, carb, and fat goals.": {
-      "comment": "A description of the other nutrients section.",
-      "isCommentAutoGenerated": true,
+    "Goal updates keep your custom values. Set a nutrient back to its default to let AI adjust it again.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "منفصل عن أهداف السعرات الحرارية والبروتين والكربوهيدرات والدهون."
+            "value": "تبقى قيمك المخصصة عند تحديث الأهداف. أعد العنصر الغذائي إلى قيمته الافتراضية ليتمكن الذكاء الاصطناعي من تعديله مجددًا."
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kalori, protein, karbohidrat və yağ hədəflərindən ayrıdır."
+            "value": "Hədəflər yenilənəndə fərdi dəyərləriniz saxlanılır. Süni intellektin yenidən tənzimləməsi üçün qida maddəsinin ilkin dəyərini bərpa edin."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Odděleno od cílů kalorií, bílkovin, sacharidů a tuků."
+            "value": "Při aktualizaci cílů se vlastní hodnoty zachovají. Obnovte výchozí hodnotu živiny, aby ji AI mohla znovu upravovat."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Getrennt von den Zielen für Kalorien, Protein, Kohlenhydrate und Fett."
+            "value": "Eigene Werte bleiben bei Zieländerungen erhalten. Setze einen Nährstoff auf den Standardwert zurück, damit die KI ihn wieder anpassen kann."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Independiente de los objetivos de calorías, proteínas, carbohidratos y grasas."
+            "value": "Al actualizar los objetivos se mantienen tus valores personalizados. Restablece el valor predeterminado de un nutriente para que la IA vuelva a ajustarlo."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Distinct des objectifs de calories, protéines, glucides et lipides."
+            "value": "Vos valeurs personnalisées sont conservées lors des mises à jour. Rétablissez la valeur par défaut d’un nutriment pour permettre à l’IA de l’ajuster à nouveau."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "कैलोरी, प्रोटीन, कार्ब्स और वसा के लक्ष्यों से अलग।"
+            "value": "लक्ष्य अपडेट होने पर आपकी तय की गई मात्राएँ बनी रहती हैं। AI को फिर से बदलाव करने देने के लिए पोषक तत्व की डिफ़ॉल्ट मात्रा सेट करें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Separato dagli obiettivi di calorie, proteine, carboidrati e grassi."
+            "value": "I valori personalizzati restano invariati quando aggiorni gli obiettivi. Ripristina il valore predefinito di un nutriente per consentire all’IA di modificarlo di nuovo."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "カロリー・タンパク質・炭水化物・脂質の目標とは別です。"
+            "value": "目標を更新しても手動で設定した値は維持されます。栄養素を初期値に戻すと、AIが再び調整できるようになります。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "칼로리, 단백질, 탄수화물, 지방 목표와 별개입니다."
+            "value": "목표를 업데이트해도 직접 설정한 값은 유지됩니다. 영양소를 기본값으로 되돌리면 AI가 다시 조정할 수 있습니다."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Los van de doelen voor calorieën, eiwitten, koolhydraten en vet."
+            "value": "Je eigen waarden blijven behouden als doelen worden bijgewerkt. Zet een voedingsstof terug op de standaardwaarde om AI deze weer te laten aanpassen."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Oddzielnie od celów kalorii, białka, węglowodanów i tłuszczu."
+            "value": "Aktualizacja celów zachowuje własne wartości. Przywróć domyślną wartość składnika, aby AI mogła znów ją dostosowywać."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Separado das metas de calorias, proteínas, carboidratos e gorduras."
+            "value": "Suas metas personalizadas são mantidas nas atualizações. Restaure o valor padrão de um nutriente para que a IA volte a ajustá-lo."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Separat de obiectivele de calorii, proteine, carbohidrați și grăsimi."
+            "value": "Actualizarea obiectivelor păstrează valorile personalizate. Restabilește valoarea implicită a unui nutrient pentru ca IA să o poată ajusta din nou."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Отдельно от целей по калориям, белкам, углеводам и жирам."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "与卡路里、蛋白质、碳水化合物和脂肪目标分开。"
+            "value": "При обновлении целей ваши значения сохраняются. Верните значение нутриента по умолчанию, чтобы ИИ снова мог его менять."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kalori, protein, karbonhidrat ve yağ hedeflerinden ayrıdır."
+            "value": "Hedefler güncellenirken özel değerleriniz korunur. Yapay zekânın tekrar ayarlayabilmesi için besin öğesini varsayılan değerine döndürün."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Окремо від цілей щодо калорій, білків, вуглеводів і жирів."
+            "value": "Під час оновлення цілей ваші значення зберігаються. Поверніть стандартне значення нутрієнта, щоб ШІ знову міг його коригувати."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新目标时会保留自定义值。将营养素恢复为默认值后，AI 就能再次调整它。"
           }
         }
       }
@@ -74608,114 +74830,114 @@
         }
       }
     },
-    "Adds up the days you logged food, against maintenance of %@ a day.": {
+    "Average maintenance on days with food logged: %@.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "يجمع الأيام التي سجّلت فيها طعامك، مقارنةً بسعرات حفاظ قدرها %@ يوميًا."
+            "value": "متوسط سعرات الثبات في أيام تسجيل الطعام: %@."
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Qida qeyd etdiyiniz günləri gündə %@ saxlama kalorisinə qarşı toplayır."
+            "value": "Qida qeyd olunan günlərdə orta çəki saxlama kalorisi: %@."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sčítá dny, kdy jste zapsali jídlo, oproti udržovacímu příjmu %@ denně."
+            "value": "Průměrný udržovací příjem ve dnech se záznamy jídla: %@."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Summiert die Tage, an denen du Essen eingetragen hast, gegenüber einem Erhaltungsbedarf von %@ pro Tag."
+            "value": "Durchschnittlicher Erhaltungsbedarf an Tagen mit Essenseinträgen: %@."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Suma los días en que registraste comida, frente a un mantenimiento de %@ al día."
+            "value": "Mantenimiento medio en días con comidas registradas: %@."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Additionne les jours où vous avez enregistré vos repas, par rapport à un maintien de %@ par jour."
+            "value": "Maintien moyen les jours avec des repas enregistrés : %@."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "जिन दिनों आपने भोजन लॉग किया उन्हें जोड़ता है, प्रतिदिन %@ मेंटेनेंस के मुक़ाबले।"
+            "value": "खाना दर्ज किए गए दिनों का औसत मेंटेनेंस: %@।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Somma i giorni in cui hai registrato il cibo, rispetto a un mantenimento di %@ al giorno."
+            "value": "Mantenimento medio nei giorni con pasti registrati: %@."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "食事を記録した日を、1日%@の維持カロリーと比べて合計しています。"
+            "value": "食事を記録した日の平均維持カロリー：%@"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "식사를 기록한 날을 하루 유지 칼로리 %@ 기준으로 합산합니다."
+            "value": "식사를 기록한 날의 평균 유지 칼로리: %@"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Telt de dagen op waarop je eten hebt gelogd, tegenover een onderhoud van %@ per dag."
+            "value": "Gemiddeld onderhoud op dagen met geregistreerde voeding: %@."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sumuje dni, w których zapisano jedzenie, względem zapotrzebowania %@ dziennie."
+            "value": "Średnie zapotrzebowanie na utrzymanie wagi w dniach z zapisanymi posiłkami: %@."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Soma os dias em que você registrou comida, em relação a uma manutenção de %@ por dia."
+            "value": "Manutenção média nos dias com refeições registradas: %@."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Adună zilele în care ai înregistrat mâncarea, față de o menținere de %@ pe zi."
+            "value": "Media de menținere în zilele cu mese înregistrate: %@."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Суммирует дни с записями еды относительно нормы поддержания %@ в день."
+            "value": "Средний расход для поддержания веса в дни с записями о еде: %@."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yemek kaydettiğin günleri, günde %@ koruma kalorisine göre toplar."
+            "value": "Yemek kaydı olan günlerde ortalama koruma kalorisi: %@."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Підсумовує дні із записами їжі відносно норми підтримання %@ на день."
+            "value": "Середні калорії для підтримки ваги в дні із записами про їжу: %@."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "累计你记录了饮食的日子，以每天 %@ 的维持热量为基准。"
+            "value": "记录饮食当天的平均维持热量：%@。"
           }
         }
       }

@@ -791,7 +791,7 @@
     <string name="progress_total_surplus">Gesamtüberschuss</string>
     <string name="progress_balance_fat_format">Etwa %1$s Körperfett</string>
     <string name="progress_balance_to_goal_format">Noch %1$s bis zu deinem Zielgewicht</string>
-    <string name="progress_balance_footer_format">Summiert die Tage, an denen du Essen eingetragen hast, gegenüber einem Erhaltungsbedarf von %1$s pro Tag.</string>
+    <string name="progress_balance_footer_format">Durchschnittlicher Erhaltungsbedarf an Tagen mit Essenseinträgen: %1$s.</string>
     <string name="settings_estimated_maintenance_learned_info">Das verbrennst du laut deinen eigenen Einträgen an einem typischen Tag: deine durchschnittliche Aufnahme der letzten %1$d Tage, abzüglich dessen, was deine Gewichtsveränderung in denselben Tagen erklärt, abgewogen gegen die Formel aus deinem Profil (%2$s). Es wird genauer, je länger du Essen und Gewicht einträgst.</string>
     <string name="settings_macro_pinned_format">%1$dg</string>
     <string name="settings_macro_auto_format">%1$dg · auto</string>
@@ -1132,7 +1132,9 @@
     <string name="settings_needs_health_connect">Benötigt Health Connect</string>
     <string name="settings_energy_goals_info">Wenn aktiviert, verwendet Fud AI das jüngste Messfenster für Energiedaten aus Health Connect als Erhaltungsanker bei der Zielberechnung anstelle der Formelschätzung: den gemessenen Gesamtenergieverbrauch, wenn genügend Tage verfügbar sind, andernfalls den durchschnittlichen gemessenen aktiven Energieverbrauch + den Formel-BMR. Zum Auslesen deines Verbrauchs wird keine KI verwendet. Erfordert Health Connect. Funktioniert mit der Schaltfläche „Neu berechnen“ und mit Adaptive Goals.</string>
     <string name="settings_adaptive_goals">Adaptive Ziele</string>
-    <string name="settings_adaptive_goals_info">Etwa einmal pro Woche führt Fud AI beim Öffnen der App automatisch die vollständige Zielberechnung erneut aus — dieselbe wie die Schaltfläche „Neu berechnen“ — auf Basis deines Profils, deiner zuletzt protokollierten Mahlzeiten und deines Gewichtstrends. Wenn Energy Burn aktiviert ist, dient dein gemessener Verbrauch als Erhaltungs-Anker. Ist die KI nicht verfügbar, wird der Lauf still übersprungen. Beim Ausschalten werden die Ziele von vor der ersten Änderung durch diese Funktion wiederhergestellt. Dies ist keine medizinische Beratung.</string>
+    <string name="settings_adaptive_goals_info">Wenn du die App nach 7 Tagen öffnest, aktualisiert die KI Erhaltungsbedarf, Kalorien, Makros und weitere Nährstoffe gemeinsam. Ist die KI nicht verfügbar, greifen lokale Formeln. Eigene Nährstoffziele bleiben erhalten. Beim Ausschalten wird dein vorheriger Plan wiederhergestellt. Dies ist keine medizinische Beratung.</string>
+    <string name="plan_maintenance_info">Der Erhaltungsbedarf schätzt deinen Verbrauch für einen ganzen Tag. Dein Plan berücksichtigt dein Profil, Ernährungs- und Gewichtstrends und bei aktivierter Messung deinen Energieverbrauch.</string>
+    <string name="goal_formula_fallback">Die KI war nicht verfügbar. Erhaltungsbedarf, Kalorien und Makros wurden lokal berechnet. Die übrigen Nährstoffziele blieben gleich.</string>
     <string name="settings_refresh_energy_goals">Energieverbrauchsziele aktualisieren</string>
     <string name="ad_label">Anzeige</string>
     <string name="onboarding_plan_adaptive_note">Dein Plan passt sich wöchentlich an, während du loggst — deaktiviere Adaptive Goals in den Einstellungen, um ihn fest zu lassen.</string>
@@ -1465,7 +1467,7 @@
     <string name="settings_tap_to_update">Zum Aktualisieren tippen</string>
     <string name="settings_save_photos_to_gallery">In Fotos speichern</string>
     <string name="settings_save_photos_to_gallery_subtitle">Mahlzeitfotos beim Protokollieren auch in deiner Galerie speichern</string>
-    <string name="settings_other_nutrients_note">Getrennt von den Zielen für Kalorien, Protein, Kohlenhydrate und Fett.</string>
+    <string name="settings_other_nutrients_note">Eigene Werte bleiben bei Zieländerungen erhalten. Setze einen Nährstoff auf den Standardwert zurück, damit die KI ihn wieder anpassen kann.</string>
     <string name="settings_amino_acids_note">Wenn aktiviert, schätzen KI-Lebensmittelanalysen auch die 9 essenziellen Aminosäuren. Die Werte sind KI-Schätzungen, keine Messungen.</string>
     <string name="settings_reset_defaults">Auf Standardwerte zurücksetzen</string>
     <string name="copy_from">Kopieren von</string>

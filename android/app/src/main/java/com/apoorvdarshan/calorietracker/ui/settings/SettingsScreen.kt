@@ -144,13 +144,12 @@ fun SettingsScreen(
     var showHealthEnergyGoalsInfo by remember { mutableStateOf(false) }
     var showAdaptiveGoalsInfo by remember { mutableStateOf(false) }
     var showMaintenanceInfo by remember { mutableStateOf(false) }
-    // Maintenance worked out from the diary and the scale, once there is enough of both;
-    // until then the row shows the formula. Worked out off the main thread.
+    // Older profiles use local estimates until their first complete plan.
     val maintenanceFoods by container.foodRepository.entries.collectAsState(initial = emptyList())
     val maintenanceWeights by container.weightRepository.entries.collectAsState(initial = emptyList())
     val learnedMaintenance by produceState<EmpiricalMaintenance?>(null, ui.profile, maintenanceFoods, maintenanceWeights) {
         val profile = ui.profile
-        value = if (profile == null) null else withContext(Dispatchers.Default) {
+        value = if (profile == null || profile.planMaintenance != null) null else withContext(Dispatchers.Default) {
             EmpiricalMaintenance.estimate(profile, maintenanceFoods, maintenanceWeights)
         }
     }
@@ -1171,7 +1170,9 @@ fun SettingsScreen(
             Text(stringResource(R.string.settings_estimated_maintenance), fontSize = 21.sp, fontWeight = FontWeight.Bold)
             val learned = learnedMaintenance
             Text(
-                if (learned != null) {
+                if (ui.profile?.planMaintenance != null) {
+                    stringResource(R.string.plan_maintenance_info)
+                } else if (learned != null) {
                     stringResource(
                         R.string.settings_estimated_maintenance_learned_info,
                         learned.windowDays, energyText(ui.profile?.tdee?.toInt() ?: 0)

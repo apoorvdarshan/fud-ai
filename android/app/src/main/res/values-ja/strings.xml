@@ -774,7 +774,7 @@
     <string name="progress_total_surplus">累計の超過分</string>
     <string name="progress_balance_fat_format">体脂肪 約%1$s</string>
     <string name="progress_balance_to_goal_format">目標体重まであと%1$s</string>
-    <string name="progress_balance_footer_format">食事を記録した日を、1日%1$sの維持カロリーと比べて合計しています。</string>
+    <string name="progress_balance_footer_format">食事を記録した日の平均維持カロリー：%1$s</string>
     <string name="settings_estimated_maintenance_learned_info">あなたの記録から見た、通常の1日の消費カロリーです。過去%1$d日間の平均摂取量から、同じ期間の体重変化で説明できる分を差し引き、プロフィールの計算式（%2$s）と重み付けしています。食事と体重を記録し続けるほど精度が上がります。</string>
     <string name="settings_macro_pinned_format">%1$dg</string>
     <string name="settings_macro_auto_format">%1$dg · 自動</string>
@@ -1114,7 +1114,9 @@
     <string name="settings_needs_health_connect">Health Connectが必要</string>
     <string name="settings_energy_goals_info">オンにすると、Fud AIは目標計算で、式による推定値の代わりにHealth Connectの最近の実測エネルギーデータ期間を維持カロリーの基準として使います。十分な日数がある場合は実測の総エネルギー、そうでない場合は実測アクティブエネルギーの平均＋式で求めたBMRを使います。消費データの読み取りにAIは使いません。Health Connectが必要です。「再計算」ボタンおよびAdaptive Goalsと連動します。</string>
     <string name="settings_adaptive_goals">適応型目標</string>
-    <string name="settings_adaptive_goals_info">週に1回ほど、アプリを開いたときに、Fud AIがプロフィール・最近の食事記録・体重トレンドをもとに、「再計算」ボタンと同じ目標計算全体を自動で再実行します。Energy Burnがオンの場合は、実測の消費カロリーを維持カロリーの基準として使います。AIが利用できないときは何もせずスキップします。オフにすると、この機能が最初に変更する前の目標に戻ります。これは医療アドバイスではありません。</string>
+    <string name="settings_adaptive_goals_info">7日後にアプリを開くと、AIが維持カロリー、目標カロリー、三大栄養素、その他の栄養素をまとめて更新します。AIが使えない場合は端末で計算します。手動で設定した栄養素の目標は維持されます。オフにすると以前のプランに戻ります。医療上の助言ではありません。</string>
+    <string name="plan_maintenance_info">維持カロリーは1日の推定消費量です。プロフィール、食事と体重の傾向、有効な場合は実測の消費エネルギーを使います。</string>
+    <string name="goal_formula_fallback">AIが使えなかったため、維持カロリー、目標カロリー、三大栄養素を端末で計算しました。その他の栄養素の目標は変更していません。</string>
     <string name="settings_refresh_energy_goals">消費エネルギーの目標を更新</string>
     <string name="ad_label">広告</string>
     <string name="onboarding_plan_adaptive_note">プランは記録に合わせて週1回自動調整されます。固定したい場合は設定でAdaptive Goalsをオフにしてください。</string>
@@ -1445,7 +1447,7 @@
     <string name="settings_tap_to_update">タップしてアップデート</string>
     <string name="settings_save_photos_to_gallery">写真に保存</string>
     <string name="settings_save_photos_to_gallery_subtitle">記録時に食事写真をギャラリーにも保存</string>
-    <string name="settings_other_nutrients_note">カロリー・タンパク質・炭水化物・脂質の目標とは別です。</string>
+    <string name="settings_other_nutrients_note">目標を更新しても手動で設定した値は維持されます。栄養素を初期値に戻すと、AIが再び調整できるようになります。</string>
     <string name="settings_amino_acids_note">オンにすると、AIによる食品分析で9種類の必須アミノ酸も推定します。値はAIによる推定で、測定値ではありません。</string>
     <string name="settings_reset_defaults">デフォルトに戻す</string>
     <string name="copy_from">コピー元</string>

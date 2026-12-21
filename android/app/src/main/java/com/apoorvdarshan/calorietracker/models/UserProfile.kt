@@ -68,7 +68,9 @@ data class UserProfile(
     /** User locks over individual macros — at most two at once, so at least one stays free to
      *  balance. A locked macro is never auto-adjusted during a rebalance. Defaults empty for
      *  back-compat. Cleared by Recalculate and the Adaptive auto-run. */
-    val lockedMacros: Set<AutoBalanceMacro> = emptySet()
+    val lockedMacros: Set<AutoBalanceMacro> = emptySet(),
+    /** Full-day estimate held constant until the next goal calculation. */
+    val planMaintenance: Int? = null
 ) {
     val displayName: String get() = name?.takeIf { it.isNotEmpty() } ?: "User"
 
@@ -319,6 +321,7 @@ data class UserProfile(
      * every user lock cleared — a fresh calculation starts unlocked.
      */
     fun recalculatedFromFormulas(): UserProfile = copy(
+        planMaintenance = null,
         customCalories = dailyCalories,
         customProtein = null,
         customFat = null,

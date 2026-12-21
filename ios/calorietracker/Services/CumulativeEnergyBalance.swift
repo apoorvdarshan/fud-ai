@@ -14,7 +14,7 @@ struct CumulativeEnergyBalance: Equatable {
     }
 
     let points: [Point]
-    /// The maintenance each day is measured against.
+    /// Average maintenance across the logged days.
     let maintenance: Int
     /// Deficit still needed to get from the current weight to the goal weight, by the
     /// same arithmetic; nil without a goal weight, when maintaining, or once it is reached.
@@ -38,14 +38,18 @@ struct CumulativeEnergyBalance: Equatable {
         maintenance: Int,
         goal: WeightGoal,
         currentKg: Double?,
-        goalKg: Double?
+        goalKg: Double?,
+        maintenanceByDay: [Date: Int] = [:]
     ) -> CumulativeEnergyBalance {
         var running = 0
+        var sum = 0
         let points = dailyCalories
             .filter { $0.calories > 0 }
             .sorted { $0.date < $1.date }
             .map { day -> Point in
-                running += maintenance - day.calories
+                let estimate = maintenanceByDay[day.date] ?? maintenance
+                sum += estimate
+                running += estimate - day.calories
                 return Point(date: day.date, total: running)
             }
         var remaining: Int?
@@ -53,6 +57,6 @@ struct CumulativeEnergyBalance: Equatable {
             let kgToGo = goal == .lose ? currentKg - goalKg : goalKg - currentKg
             if kgToGo > 0 { remaining = Int((kgToGo * GoalEnergyMath.kilocaloriesPerKilogram).rounded()) }
         }
-        return CumulativeEnergyBalance(points: points, maintenance: maintenance, remainingToGoal: remaining)
+        return CumulativeEnergyBalance(points: points, maintenance: points.isEmpty ? maintenance : sum / points.count, remainingToGoal: remaining)
     }
 }

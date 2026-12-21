@@ -362,6 +362,7 @@ struct HomeView: View {
     }
 
     private var selectedMaintenance: Int {
+        if isToday, let planned = userProfile.planMaintenance { return planned }
         if let maintenanceRecord { return maintenanceRecord.calories }
         if isToday { return userProfile.maintenanceBreakdown.maintenanceCalories }
         guard let reconstructedMaintenance, reconstructedMaintenance.date == selectedDate else { return 0 }

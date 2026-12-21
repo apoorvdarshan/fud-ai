@@ -14,7 +14,7 @@ import kotlin.math.roundToInt
 data class CumulativeEnergyBalance(
     /** Maintenance minus intake, summed up to and including each day. Positive is a deficit. */
     val points: List<Pair<LocalDate, Int>>,
-    /** The maintenance each day is measured against. */
+    /** Average maintenance across the logged days. */
     val maintenance: Int,
     /** Deficit still needed to get from the current weight to the goal weight; null without
      *  a goal weight, when maintaining, or once it is reached. */
@@ -79,10 +79,14 @@ data class CumulativeEnergyBalance(
             goal: WeightGoal,
             currentKg: Double?,
             goalKg: Double?,
+            maintenanceByDay: Map<LocalDate, Int> = emptyMap(),
         ): CumulativeEnergyBalance {
             var running = 0
+            var sum = 0
             val points = dailyCalories.filter { it.second > 0 }.sortedBy { it.first }.map { (date, calories) ->
-                running += maintenance - calories
+                val estimate = maintenanceByDay[date] ?: maintenance
+                sum += estimate
+                running += estimate - calories
                 date to running
             }
             val kgToGo = when {
@@ -92,7 +96,7 @@ data class CumulativeEnergyBalance(
                 else -> null
             }
             val remaining = kgToGo?.takeIf { it > 0 }?.let { (it * GoalEnergyMath.KILOCALORIES_PER_KILOGRAM).roundToInt() }
-            return CumulativeEnergyBalance(points, maintenance, remaining)
+            return CumulativeEnergyBalance(points, if (points.isEmpty()) maintenance else sum / points.size, remaining)
         }
     }
 }

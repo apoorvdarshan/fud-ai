@@ -20,6 +20,16 @@ struct CumulativeEnergyBalanceTests {
         #expect(balance.remainingToGoal == 38_500, "5 kg at 7,700 kcal each")
     }
 
+    @Test func weeklyChangesOnlyAffectTheDaysTheyApplyTo() {
+        let balance = CumulativeEnergyBalance.build(
+            dailyCalories: [day(0, 2100), day(1, 0), day(2, 2100)],
+            maintenance: 2700, goal: .maintain, currentKg: nil, goalKg: nil,
+            maintenanceByDay: [start: 2000, day(2, 0).date: 2400]
+        )
+        #expect(balance.points.map(\.total) == [-100, 200])
+        #expect(balance.maintenance == 2200)
+    }
+
     @Test func daysWithNothingLoggedAreNotDaysOfEatingNothing() {
         let balance = CumulativeEnergyBalance.build(
             dailyCalories: [day(0, 2_000), day(1, 0), day(2, 2_000)],

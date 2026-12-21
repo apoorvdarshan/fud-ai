@@ -835,7 +835,7 @@
     <string name="progress_total_surplus">Celkový přebytek</string>
     <string name="progress_balance_fat_format">Asi %1$s tělesného tuku</string>
     <string name="progress_balance_to_goal_format">Ještě %1$s k dosažení cílové hmotnosti</string>
-    <string name="progress_balance_footer_format">Sčítá dny, kdy jste zapsali jídlo, oproti udržovacímu příjmu %1$s denně.</string>
+    <string name="progress_balance_footer_format">Průměrný udržovací příjem ve dnech se záznamy jídla: %1$s.</string>
     <string name="settings_estimated_maintenance_learned_info">Tolik podle vašich vlastních záznamů spálíte za běžný den: váš průměrný příjem za posledních %1$d dní minus to, co vysvětluje změna vaší hmotnosti za stejné dny, zvážené proti vzorci z vašeho profilu (%2$s). Zpřesňuje se, když dál zapisujete jídlo a hmotnost.</string>
     <string name="settings_macro_pinned_format">%1$d g</string>
     <string name="settings_macro_auto_format">%1$d g · auto</string>
@@ -943,7 +943,9 @@
     <string name="settings_needs_health_connect">Vyžaduje Health Connect</string>
     <string name="settings_energy_goals_info">Když je zapnuto, použije Fud AI při výpočtu cílů jako základ udržovacího příjmu nedávné naměřené hodnoty spálené energie z Health Connect místo odhadu ze vzorce: naměřenou celkovou energii, pokud je k dispozici dost dní, jinak průměrnou naměřenou aktivní energii + BMR ze vzorce. Ke čtení spálené energie se nepoužívá žádná AI. Vyžaduje Health Connect. Funguje s tlačítkem Přepočítat i s Adaptivními cíli.</string>
     <string name="settings_adaptive_goals">Adaptivní cíle</string>
-    <string name="settings_adaptive_goals_info">Přibližně jednou týdně při otevření aplikace Fud AI automaticky znovu spustí celý výpočet cílů — stejný, jaký používá tlačítko Přepočítat — z tvého profilu, nedávno zapsaného jídla a trendu váhy. Pokud je zapnutá Spálená energie, použije jako základ udržovacího příjmu naměřený výdej. Když AI není dostupná, kontrola se tiše přeskočí. Vypnutím se obnoví hodnoty z doby, než je Adaptivní cíle poprvé změnily. Nejde o lékařské doporučení.</string>
+    <string name="settings_adaptive_goals_info">Když po 7 dnech otevřete aplikaci, AI společně upraví udržovací příjem, kalorie, makroživiny a další živiny. Pokud AI není dostupná, použijí se místní vzorce. Vlastní cíle živin zůstanou zachované. Vypnutím obnovíte předchozí plán. Nejde o lékařskou radu.</string>
+    <string name="plan_maintenance_info">Udržovací příjem je odhad výdeje za celý den. Plán vychází z profilu, vývoje příjmu a váhy a při zapnutém měření také z naměřeného výdeje.</string>
+    <string name="goal_formula_fallback">AI nebyla dostupná. Udržovací příjem, kalorie a makroživiny se vypočítaly místně. Ostatní cíle živin se nezměnily.</string>
     <string name="adaptive_goals_updated_format">Aktualizováno na %1$s podle tvých posledních dat.</string>
     <string name="settings_refresh_energy_goals">Obnovit cíle ze spálené energie</string>
     <string name="settings_clear_food_log">Vymazat deník jídel</string>
@@ -1209,7 +1211,7 @@
     <string name="export_action">Exportovat</string>
     <string name="settings_other_nutrients">Další živiny</string>
     <string name="settings_other_nutrient_goals">Cíle dalších živin</string>
-    <string name="settings_other_nutrients_note">Odděleno od cílů kalorií, bílkovin, sacharidů a tuků.</string>
+    <string name="settings_other_nutrients_note">Při aktualizaci cílů se vlastní hodnoty zachovají. Obnovte výchozí hodnotu živiny, aby ji AI mohla znovu upravovat.</string>
     <string name="settings_amino_acids_note">Když je zapnuto, analýzy jídla pomocí AI odhadnou také 9 esenciálních aminokyselin. Hodnoty jsou odhady AI, ne měření.</string>
     <string name="settings_reset_defaults">Obnovit výchozí</string>
     <string name="copy_from">Zkopírovat z</string>

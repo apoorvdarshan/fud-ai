@@ -780,7 +780,7 @@
     <string name="progress_total_surplus">कुल सरप्लस</string>
     <string name="progress_balance_fat_format">लगभग %1$s बॉडी फैट</string>
     <string name="progress_balance_to_goal_format">लक्ष्य वज़न तक पहुँचने के लिए %1$s और</string>
-    <string name="progress_balance_footer_format">जिन दिनों आपने भोजन लॉग किया उन्हें जोड़ता है, प्रतिदिन %1$s मेंटेनेंस के मुक़ाबले।</string>
+    <string name="progress_balance_footer_format">खाना दर्ज किए गए दिनों का औसत मेंटेनेंस: %1$s।</string>
     <string name="settings_estimated_maintenance_learned_info">आपके अपने लॉग के अनुसार आप एक सामान्य दिन में इतना खर्च करते हैं: पिछले %1$d दिनों का आपका औसत सेवन, उन्हीं दिनों में आपके वज़न में आए बदलाव का हिस्सा घटाकर, और आपकी प्रोफ़ाइल के फ़ॉर्मूले (%2$s) के साथ तौलकर। भोजन और वज़न लॉग करते रहने से यह और सटीक होता जाता है।</string>
     <string name="settings_macro_pinned_format">%1$dg</string>
     <string name="settings_macro_auto_format">%1$dg · ऑटो</string>
@@ -1121,7 +1121,9 @@
     <string name="settings_needs_health_connect">Health Connect ज़रूरी है</string>
     <string name="settings_energy_goals_info">चालू होने पर, Fud AI लक्ष्य कैलकुलेट करते समय फ़ॉर्मूला अनुमान की जगह Health Connect के हाल में मापे गए ऊर्जा डेटा की अवधि को मेंटेनेंस आधार के रूप में इस्तेमाल करता है: पर्याप्त दिनों का डेटा होने पर मापी गई कुल ऊर्जा; अन्यथा, मापी गई सक्रिय ऊर्जा का औसत + फ़ॉर्मूला BMR। बर्न पढ़ने के लिए कोई AI इस्तेमाल नहीं होता। Health Connect ज़रूरी है। पुनः गणना करें बटन और Adaptive Goals के साथ काम करता है।</string>
     <string name="settings_adaptive_goals">अनुकूली लक्ष्य</string>
-    <string name="settings_adaptive_goals_info">हफ़्ते में लगभग एक बार, ऐप खोलने पर Fud AI आपकी प्रोफ़ाइल, हाल में लॉग किए गए खाने और वज़न के ट्रेंड के आधार पर पूरा लक्ष्य कैलकुलेशन अपने आप दोबारा चलाता है — वही जो पुनः गणना करें बटन चलाता है। अगर Energy Burn चालू है, तो आपकी मापी गई बर्न को मेंटेनेंस का आधार बनाया जाता है। AI उपलब्ध न होने पर यह चुपचाप छूट जाता है। इसे बंद करने पर वे लक्ष्य वापस आ जाते हैं जो इस फ़ीचर के पहले बदलाव से पहले थे। यह चिकित्सा सलाह नहीं है।</string>
+    <string name="settings_adaptive_goals_info">7 दिन बाद ऐप खोलने पर AI वज़न बनाए रखने की कैलोरी, कैलोरी लक्ष्य, मैक्रो और अन्य पोषक तत्वों को एक साथ अपडेट करता है। AI उपलब्ध न होने पर स्थानीय फ़ॉर्मूले इस्तेमाल होते हैं। आपके तय किए पोषक लक्ष्य बने रहते हैं। इसे बंद करने पर पिछला प्लान लौट आता है। यह चिकित्सा सलाह नहीं है।</string>
+    <string name="plan_maintenance_info">मेंटेनेंस पूरे दिन में खर्च होने वाली कैलोरी का अनुमान है। आपका प्लान प्रोफ़ाइल, खानपान और वज़न के रुझान और विकल्प चालू होने पर मापी गई ऊर्जा पर आधारित है।</string>
+    <string name="goal_formula_fallback">AI उपलब्ध नहीं था। मेंटेनेंस, कैलोरी और मैक्रो की गणना स्थानीय फ़ॉर्मूलों से हुई। अन्य पोषक लक्ष्यों में बदलाव नहीं हुआ।</string>
     <string name="settings_refresh_energy_goals">एनर्जी बर्न लक्ष्य रीफ़्रेश करें</string>
     <string name="ad_label">विज्ञापन</string>
     <string name="onboarding_plan_adaptive_note">आपका प्लान आपकी लॉगिंग के अनुसार हर हफ़्ते अपने आप एडजस्ट होता है — इसे स्थिर रखने के लिए सेटिंग्स में Adaptive Goals बंद करें।</string>
@@ -1454,7 +1456,7 @@
     <string name="settings_tap_to_update">अपडेट करने के लिए टैप करें</string>
     <string name="settings_save_photos_to_gallery">फ़ोटो में सहेजें</string>
     <string name="settings_save_photos_to_gallery_subtitle">लॉग करते समय भोजन की फ़ोटो गैलरी में भी सहेजें</string>
-    <string name="settings_other_nutrients_note">कैलोरी, प्रोटीन, कार्ब्स और वसा के लक्ष्यों से अलग।</string>
+    <string name="settings_other_nutrients_note">लक्ष्य अपडेट होने पर आपकी तय की गई मात्राएँ बनी रहती हैं। AI को फिर से बदलाव करने देने के लिए पोषक तत्व की डिफ़ॉल्ट मात्रा सेट करें।</string>
     <string name="settings_amino_acids_note">चालू होने पर, AI भोजन विश्लेषण 9 आवश्यक अमीनो एसिड का भी अनुमान लगाता है। मान AI अनुमान हैं, माप नहीं।</string>
     <string name="settings_reset_defaults">डिफ़ॉल्ट पर रीसेट करें</string>
     <string name="copy_from">यहाँ से कॉपी करें</string>

@@ -1,9 +1,7 @@
 import SwiftUI
 
 /// Read-only Daily Targets row showing estimated maintenance and the daily deficit or surplus of
-/// the calorie target against it. With enough food and weight logged, maintenance is worked out
-/// from those logs (`EmpiricalMaintenance`); until then it is the formula (BMR × activity).
-/// Tapping explains which, and how.
+/// the calorie target against it. Older profiles use local estimates until their first plan.
 struct MaintenanceEstimateRow: View {
     let profile: UserProfile
 
@@ -15,7 +13,7 @@ struct MaintenanceEstimateRow: View {
 
     var body: some View {
         let breakdown = MaintenanceBreakdown(
-            maintenanceCalories: learned?.calories ?? profile.maintenanceBreakdown.maintenanceCalories,
+            maintenanceCalories: profile.planMaintenance ?? learned?.calories ?? profile.maintenanceBreakdown.maintenanceCalories,
             targetCalories: profile.effectiveCalories
         )
         Button {
@@ -31,7 +29,7 @@ struct MaintenanceEstimateRow: View {
                     balanceText(breakdown)
                         .font(.caption)
                         .foregroundStyle(.secondary)
-                    if let learned {
+                    if profile.planMaintenance == nil, let learned {
                         Text("From your food and weight logs, ±\(energyUnit.format(kcal: learned.margin))")
                             .font(.caption)
                             .foregroundStyle(.secondary)
@@ -52,21 +50,24 @@ struct MaintenanceEstimateRow: View {
         .alert("Estimated Maintenance", isPresented: $showInfo) {
             Button("OK", role: .cancel) { }
         } message: {
-            if let learned {
+            if profile.planMaintenance != nil {
+                Text("Maintenance estimates what you burn in a full day. Your plan uses your profile, food and weight trends, and measured energy when enabled.")
+            } else if let learned {
                 Text("This is what your own logs say you burn on a typical day: your average intake over the last \(learned.windowDays) days, less what your weight change over the same days accounts for, weighed against the formula from your profile (\(energyUnit.format(kcal: Int(profile.tdee)))). It sharpens as you keep logging food and weight.")
             } else {
                 formulaExplanation
             }
         }
         .task(id: refreshKey) {
-            guard let foodStore, let weightStore else { return }
+            guard profile.planMaintenance == nil, let foodStore, let weightStore else { learned = nil; return }
             learned = EmpiricalMaintenance.estimate(foods: foodStore.entries, weights: weightStore.entries, profile: profile)
         }
     }
 
     /// Changes when anything the estimate is worked out from does.
     private var refreshKey: String {
-        "\(foodStore?.entriesRevision ?? 0)-\(EmpiricalMaintenance.signature(of: weightStore?.entries ?? []))-\(Int(profile.tdee))-\(profile.effectiveCalories)"
+        if let planned = profile.planMaintenance { return "plan-\(planned)" }
+        return "\(foodStore?.entriesRevision ?? 0)-\(EmpiricalMaintenance.signature(of: weightStore?.entries ?? []))-\(Int(profile.tdee))-\(profile.effectiveCalories)"
     }
 
     private var formulaExplanation: Text {

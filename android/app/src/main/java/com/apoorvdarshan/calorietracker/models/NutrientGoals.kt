@@ -202,8 +202,27 @@ data class OptionalNutrientGoals(
     val vitaminK: Int = OptionalNutrient.VITAMIN_K.defaultGoal,
     val folate: Int = OptionalNutrient.FOLATE.defaultGoal,
     val omega3: Int = OptionalNutrient.OMEGA3.defaultGoal,
-    val supplementalNutrients: Map<String, Int> = emptyMap()
+    val supplementalNutrients: Map<String, Int> = emptyMap(),
+    private val custom: Set<String>? = null
 ) {
+    // Older saves didn't distinguish custom values from suggestions. Keep non-default values.
+    private fun overrides() = custom ?: OptionalNutrient.values()
+        .filter { valueFor(it) != it.defaultGoal }.map { it.name }.toSet()
+
+    fun applying(suggestion: OptionalNutrientGoals): OptionalNutrientGoals {
+        val keys = overrides()
+        return OptionalNutrient.values().filter { it.name in keys }
+            .fold(suggestion) { result, nutrient -> result.withValue(nutrient, valueFor(nutrient)) }
+            .copy(custom = keys)
+    }
+
+    fun edited(nutrient: OptionalNutrient, value: Int): OptionalNutrientGoals {
+        val keys = overrides()
+        return withValue(nutrient, value).copy(
+            custom = if (value == nutrient.defaultGoal) keys - nutrient.name else keys + nutrient.name
+        )
+    }
+
     fun valueFor(nutrient: OptionalNutrient): Int = when (nutrient) {
         OptionalNutrient.SUGAR -> sugar
         OptionalNutrient.ADDED_SUGAR -> addedSugar

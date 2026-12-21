@@ -30,78 +30,80 @@ struct FoodRow: View {
     }
 
     var body: some View {
-        HStack(spacing: 12) {
-            // Thumbnail — tap opens full-screen viewer without opening edit.
-            if !entry.thumbnailPhotoCandidates.isEmpty {
-                Button {
-                    Task {
-                        let preview = await FoodEntryPhotoLoader.viewerPreview(for: entry, matching: thumbnailPhotoID)
-                        guard let preview else { return }
-                        await MainActor.run {
-                            if let onPreview {
-                                onPreview(preview)
-                            } else {
-                                imagePreview = preview
-                            }
-                        }
-                    }
-                } label: {
-                    FoodEntryThumbnailView(
-                        photos: entry.thumbnailPhotoCandidates,
-                        additionalCount: entry.listThumbnailAdditionalPhotoCount,
-                        onPhotoLoaded: { thumbnailPhotoID = $0 }
-                    )
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("View full photo")
-            } else if let emoji = entry.emoji {
-                Text(emoji)
-                    .font(.system(size: 28))
-                    .frame(width: 56, height: 56)
-                    .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-            } else {
-                Image(systemName: "fork.knife")
-                    .font(.title3)
-                    .foregroundStyle(AppColors.calorie)
-                    .frame(width: 56, height: 56)
-                    .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        HStack(spacing: compactMetadata ? 10 : 12) {
+            VStack(spacing: 3) {
+                thumbnail
+                if compactMetadata { timeLabel }
             }
-
-            // Info
-            VStack(alignment: .leading, spacing: 3) {
-                HStack {
-                    HStack(spacing: 4) {
-                        Text(entry.name)
-                            .font(.system(.body, design: .rounded, weight: .medium))
-                            .fixedSize(horizontal: false, vertical: true)
-                        if foodStore.isFavorite(entry) {
-                            Image(systemName: "heart.fill")
-                                .font(.caption2)
-                                .foregroundStyle(AppColors.calorie)
-                        }
-                    }
-                    Spacer()
-                    if !compactMetadata { timeLabel }
-                }
-
-                if compactMetadata {
-                    ViewThatFits(in: .horizontal) {
-                        HStack(spacing: 8) { servingLabel; timeLabel }
-                        VStack(alignment: .leading, spacing: 2) { servingLabel; timeLabel }
-                    }
-                } else {
-                    servingLabel
-                }
-
-                HStack(spacing: 8) {
-                    MacroPill(label: String(localized: "P", comment: "Abbreviation for protein."), value: entry.protein)
-                    MacroPill(label: String(localized: "C", comment: "Abbreviation for carbs."), value: entry.carbs)
-                    MacroPill(label: String(localized: "F", comment: "Abbreviation for fat."), value: entry.fat)
-                }
-            }
+            info
         }
         .padding(.vertical, 4)
         .fullScreenImagePreview($imagePreview)
+    }
+
+    @ViewBuilder
+    private var thumbnail: some View {
+        if !entry.thumbnailPhotoCandidates.isEmpty {
+            Button {
+                Task {
+                    let preview = await FoodEntryPhotoLoader.viewerPreview(for: entry, matching: thumbnailPhotoID)
+                    guard let preview else { return }
+                    await MainActor.run {
+                        if let onPreview {
+                            onPreview(preview)
+                        } else {
+                            imagePreview = preview
+                        }
+                    }
+                }
+            } label: {
+                FoodEntryThumbnailView(
+                    photos: entry.thumbnailPhotoCandidates,
+                    additionalCount: entry.listThumbnailAdditionalPhotoCount,
+                    onPhotoLoaded: { thumbnailPhotoID = $0 }
+                )
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("View full photo")
+        } else if let emoji = entry.emoji {
+            Text(emoji)
+                .font(.system(size: 28))
+                .frame(width: 56, height: 56)
+                .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        } else {
+            Image(systemName: "fork.knife")
+                .font(.title3)
+                .foregroundStyle(AppColors.calorie)
+                .frame(width: 56, height: 56)
+                .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        }
+    }
+
+    private var info: some View {
+        VStack(alignment: .leading, spacing: 3) {
+            HStack {
+                HStack(spacing: 4) {
+                    Text(entry.name)
+                        .font(.system(.body, design: .rounded, weight: .medium))
+                        .fixedSize(horizontal: false, vertical: true)
+                    if foodStore.isFavorite(entry) {
+                        Image(systemName: "heart.fill")
+                            .font(.caption2)
+                            .foregroundStyle(AppColors.calorie)
+                    }
+                }
+                Spacer()
+                if !compactMetadata { timeLabel }
+            }
+
+            servingLabel
+
+            HStack(spacing: compactMetadata ? 3 : 8) {
+                MacroPill(label: String(localized: "P", comment: "Abbreviation for protein."), value: entry.protein)
+                MacroPill(label: String(localized: "C", comment: "Abbreviation for carbs."), value: entry.carbs)
+                MacroPill(label: String(localized: "F", comment: "Abbreviation for fat."), value: entry.fat)
+            }
+        }
     }
 
     private var timeLabel: some View {

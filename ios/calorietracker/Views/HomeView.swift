@@ -64,10 +64,6 @@ struct HomeView: View {
     @State private var dailyStepsFetchGeneration = 0
     @State private var diaryPreview: FullScreenImagePreview?
     @State private var diaryPreviewInFlight = false
-    private nonisolated enum DiaryOpening: Sendable { case header, firstRow, full }
-    @State private var diaryOpening = DiaryOpening.firstRow
-    @State private var shortcutTop: CGFloat = 0
-    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOverEnabled
     @State private var showCamera = false
     /// Falls back to the standard camera for this session if ARKit can't run (#601).
     @State private var foodCameraARFailed = false
@@ -506,14 +502,14 @@ struct HomeView: View {
             if showsAssistantShortcut {
                 VoiceAssistantHomeButton(controller: voiceAssistant)
             }
-            HStack(spacing: 10) {
+            HStack(spacing: 6) {
                 if fastingStore.activeSession == nil {
                     ForEach(HomeFoodShortcuts(stored: shortcutRaw).methods.compactMap { $0 }) { method in
                         Button {
                             presentFoodDestination { performFoodLogMethod(method) }
                         } label: {
                             Image(systemName: method.systemImageName)
-                                .frame(width: 48, height: 48)
+                                .frame(width: 44, height: 44)
                                 .foregroundStyle(.white)
                                 .background(AppColors.calorie, in: Circle())
                         }
@@ -522,13 +518,10 @@ struct HomeView: View {
                     }
                 }
                 homeAddMenu
-                    .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).minY } action: {
-                        shortcutTop = $0
-                    }
             }
         }
         .shadow(color: .black.opacity(0.16), radius: 5, y: 2)
-        .padding(.trailing, 20)
+        .padding(.trailing, 16)
         .padding(.bottom, 12)
     }
 
@@ -737,14 +730,11 @@ struct HomeView: View {
         // so SwiftUI invalidates this view on every profile mutation.
         let _ = profileStore.profile
         @Bindable var navigator = assistantNavigator
-        let actionEdge = shortcutTop
-        let opening: DiaryOpening = isFoodSelectionMode || voiceOverEnabled ? .full : diaryOpening
         return NavigationStack {
             List {
                 // Week energy strip
                 Section {
                     diaryDateHeader
-                        .onDisappear { diaryOpening = .full }
                         .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 4, trailing: 12))
                         .listRowBackground(Color.clear)
                         .listRowSeparator(.hidden)
@@ -760,7 +750,7 @@ struct HomeView: View {
 
                 // One hit area covers the gauge, steps, nutrients, and the spaces between them.
                 Section {
-                    VStack(spacing: 16) {
+                    VStack(spacing: dynamicTypeSize > .xLarge ? 12 : 16) {
                         CalorieGauge(
                             eaten: selectedCalories,
                             goal: calorieGoal,
@@ -854,11 +844,8 @@ struct HomeView: View {
                     }
                 } else {
                     ForEach(mealGroups) { group in
-                        let firstGroup = group.id == mealGroups.first?.id
                         Section {
                             ForEach(group.items) { item in
-                                let first = firstGroup && item.id == group.items.first?.id
-                                let hidden = opening == .header || (opening == .firstRow && !first)
                                 Group {
                                     switch item {
                                     case .food(let entry):
@@ -892,7 +879,7 @@ struct HomeView: View {
                                             selectedFoodIDs.insert(entry.id)
                                         }
                                         .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-                                            if !isFoodSelectionMode && !hidden {
+                                            if !isFoodSelectionMode {
                                                 Button {
                                                     pendingDiaryDeletion = .food(entry)
                                                 } label: {
@@ -910,14 +897,12 @@ struct HomeView: View {
                                     case .water(let entry):
                                         WaterLogRow(entry: entry, unit: waterUnit)
                                             .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-                                                if !hidden {
-                                                    Button {
-                                                        pendingDiaryDeletion = .water(entry)
-                                                    } label: {
-                                                        Label("Delete", systemImage: "trash.fill")
-                                                    }
-                                                    .tint(.red)
+                                                Button {
+                                                    pendingDiaryDeletion = .water(entry)
+                                                } label: {
+                                                    Label("Delete", systemImage: "trash.fill")
                                                 }
+                                                .tint(.red)
                                             }
                                     case .fasting(let session):
                                         Button {
@@ -931,9 +916,7 @@ struct HomeView: View {
                                         }
                                         .buttonStyle(.plain)
                                         .swipeActions(edge: .trailing, allowsFullSwipe: !session.isActive) {
-                                            if hidden {
-                                                EmptyView()
-                                            } else if session.isActive {
+                                            if session.isActive {
                                                 Button {
                                                     endFast()
                                                 } label: {
@@ -958,27 +941,7 @@ struct HomeView: View {
                                     }
                                 }
                                 .padding(.trailing, isFoodSelectionMode ? 0 : 54)
-                                // Retain the full list geometry. As the first row moves up, the
-                                // following rows have room to appear above the fixed shortcuts.
-                                .onGeometryChange(for: DiaryOpening?.self) { proxy in
-                                    guard first, actionEdge > 0 else { return nil }
-                                    let row = proxy.frame(in: .global)
-                                    // Keep exceptionally tall rows reachable even when they cannot fit at once.
-                                    if row.maxY > actionEdge - 4 && row.minY > actionEdge - 144 { return .header }
-                                    return row.maxY > actionEdge - 96 ? .firstRow : .full
-                                } action: { next in
-                                    if let next {
-                                        withAnimation(.easeOut(duration: 0.14)) { diaryOpening = next }
-                                    }
-                                }
-                                .opacity(hidden ? 0 : 1)
-                                .allowsHitTesting(!hidden)
-                                .accessibilityHidden(hidden)
-                                .listRowSeparator(opening == .full ? .automatic : .hidden)
-                                .listRowBackground(
-                                    RoundedRectangle(cornerRadius: opening == .firstRow && first && group.items.count > 1 ? 22 : 0)
-                                        .fill(AppColors.appCard.opacity(hidden ? 0 : 1))
-                                )
+                                .listRowBackground(AppColors.appCard)
                             }
                         } header: {
                             VStack(alignment: .leading, spacing: 4) {
@@ -1022,16 +985,19 @@ struct HomeView: View {
                                     Spacer(minLength: 0)
                                 }
                                 if !group.foodEntries.isEmpty {
-                                    // Align totals with the leading edge of the meal header.
-                                    VStack(alignment: .leading, spacing: 1) {
-                                        Text(energyUnit.format(kcal: group.totalCalories))
-                                            .font(.system(.subheadline, design: .rounded, weight: .semibold))
-                                            .foregroundStyle(AppColors.calorie)
-                                            .accessibilityIdentifier("home.meal.calories")
-                                        Text("\(Int(group.totalProtein.rounded()))P · \(Int(group.totalCarbs.rounded()))C · \(Int(group.totalFat.rounded()))F")
-                                            .font(.system(.caption2, design: .rounded, weight: .medium))
-                                            .foregroundStyle(.secondary)
-                                            .accessibilityIdentifier("home.meal.macros")
+                                    let calories = Text(energyUnit.format(kcal: group.totalCalories))
+                                        .font(.system(.subheadline, design: .rounded, weight: .semibold))
+                                        .foregroundStyle(AppColors.calorie)
+                                        .accessibilityIdentifier("home.meal.calories")
+                                    let macros = Text("\(Int(group.totalProtein.rounded()))P · \(Int(group.totalCarbs.rounded()))C · \(Int(group.totalFat.rounded()))F")
+                                        .font(.system(.caption2, design: .rounded, weight: .medium))
+                                        .foregroundStyle(.secondary)
+                                        .accessibilityIdentifier("home.meal.macros")
+                                    ViewThatFits(in: .horizontal) {
+                                        if group.id == mealGroups.first?.id {
+                                            HStack(alignment: .firstTextBaseline, spacing: 10) { calories; macros }
+                                        }
+                                        VStack(alignment: .leading, spacing: 1) { calories; macros }
                                     }
                                     .fixedSize(horizontal: false, vertical: true)
                                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -1039,13 +1005,11 @@ struct HomeView: View {
                                 }
                             }
                             .padding(.trailing, isFoodSelectionMode ? 0 : 54)
-                            .opacity(opening != .full && !firstGroup ? 0 : 1)
-                            .allowsHitTesting(opening == .full || firstGroup)
-                            .accessibilityHidden(opening != .full && !firstGroup)
                         }
                     }
                 }
             }
+            .listSectionSpacing(dynamicTypeSize > .xLarge ? .compact : .default)
             .scrollContentBackground(.hidden)
             .background(AppColors.appBackground)
             .readableWidth()

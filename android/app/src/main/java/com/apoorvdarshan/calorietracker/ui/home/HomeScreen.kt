@@ -14,7 +14,6 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.lifecycle.Lifecycle
@@ -80,7 +79,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.TextAutoSize
@@ -151,7 +149,6 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableFloatStateOf
@@ -163,7 +160,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
@@ -262,7 +258,6 @@ import androidx.compose.ui.window.DialogProperties
 
 // The card already has 16 dp outside and 14 dp inside. Leave 8 dp before the floating buttons.
 private val diaryActionClearance = 58.dp
-private enum class DiaryOpening { HEADER, FIRST_ROW, FULL }
 
 private sealed interface AddMenuDestination {
     data class FoodGroup(val index: Int) : AddMenuDestination
@@ -685,55 +680,19 @@ DisposableEffect(lifecycleOwner, vm) {
         val compactHome = roomAboveActions < 650.dp
         // Short displays and larger text need room for the first food's serving and macros.
         val barStyle = when {
-            roomAboveActions < 560.dp || (compactHome && LocalDensity.current.fontScale > 1.15f) -> MacroBarStyle.HORIZONTAL
+            roomAboveActions < 540.dp || (compactHome && LocalDensity.current.fontScale > 1.15f) -> MacroBarStyle.HORIZONTAL
             compactHome -> MacroBarStyle.COMPACT
             else -> MacroBarStyle.VERTICAL
         }
         val summaryGap = when (barStyle) {
             MacroBarStyle.HORIZONTAL -> 10.dp
-            MacroBarStyle.COMPACT -> 18.dp
+            MacroBarStyle.COMPACT -> if (roomAboveActions < 560.dp) 12.dp else 18.dp
             MacroBarStyle.VERTICAL -> 20.dp
-        }
-        val diaryState = rememberLazyListState()
-        val firstId = diaryMealGroups.firstOrNull()?.items?.firstOrNull()?.stableId
-        val density = LocalDensity.current
-        val touchExploration = LocalContext.current
-            .getSystemService(android.view.accessibility.AccessibilityManager::class.java)?.isTouchExplorationEnabled == true
-        // If the next row would open underneath the shortcuts, reveal it as the first row
-        // scrolls up. Keep every item's measured height so scroll range and position stay stable.
-        val opening by remember(firstId, density, roomAboveActions, selectionMode, touchExploration) {
-            derivedStateOf {
-                if (selectionMode || touchExploration || firstId == null || diaryState.firstVisibleItemIndex != 0) {
-                    return@derivedStateOf DiaryOpening.FULL
-                }
-                val info = diaryState.layoutInfo
-                val first = info.visibleItemsInfo.firstOrNull { it.key == firstId } ?: return@derivedStateOf DiaryOpening.FULL
-                val top = with(density) { (first.offset + info.beforeContentPadding).toDp() }
-                val bottom = top + with(density) { first.size.toDp() }
-                when {
-                    bottom > roomAboveActions && top > roomAboveActions - 144.dp -> DiaryOpening.HEADER
-                    bottom > roomAboveActions - 96.dp -> DiaryOpening.FIRST_ROW
-                    else -> DiaryOpening.FULL
-                }
-            }
-        }
-        val continuationAlpha = animateFloatAsState(
-            if (opening == DiaryOpening.FULL) 1f else 0f, tween(140), label = "Diary rows"
-        )
-        val concealed = Modifier.layout { measurable, constraints ->
-            val row = measurable.measure(constraints)
-            layout(row.width, row.height) { /* Unplaced rows cannot intercept taps. */ }
-        }
-        val continuation = if (opening == DiaryOpening.FULL) {
-            Modifier.graphicsLayer { alpha = continuationAlpha.value }
-        } else {
-            concealed
         }
         // Only pad the end of the list. Its viewport stays full height behind the controls.
         val endPadding = navigationInset +
             actionBottom + actionSize + actionGap + if (showAssistant) actionSize + actionGap else 0.dp
         LazyColumn(
-            state = diaryState,
             modifier = Modifier.fillMaxSize().testTag("home.diary"),
             contentPadding = androidx.compose.foundation.layout.PaddingValues(
                 top = if (compactHome) 0.dp else 8.dp, bottom = if (selectionMode) 8.dp else endPadding
@@ -862,7 +821,6 @@ DisposableEffect(lifecycleOwner, vm) {
                         val foodEntries = group.foodEntries
                         MealSectionHeader(
                             meal = group.meal,
-                            modifier = if (groupIndex == 0) Modifier else continuation,
                             reserveActionSpace = !selectionMode,
                             totalCalories = group.totalCalories.takeIf { foodEntries.isNotEmpty() },
                             totalProtein = group.totalProtein,
@@ -885,16 +843,9 @@ DisposableEffect(lifecycleOwner, vm) {
                     items(group.items, key = { it.stableId }) { item ->
                         val index = group.items.indexOf(item)
                         val isFirst = index == 0
-                        val isLast = index == group.items.lastIndex || (item.stableId == firstId && opening == DiaryOpening.FIRST_ROW)
+                        val isLast = index == group.items.lastIndex
                         val rowShape = sectionCardShape(isFirst, isLast)
-                        SectionCardWrapper(
-                            isFirst = isFirst, isLast = isLast, transparent = true,
-                            modifier = when {
-                                item.stableId != firstId -> continuation
-                                opening == DiaryOpening.HEADER -> concealed
-                                else -> Modifier
-                            }
-                        ) {
+                        SectionCardWrapper(isFirst = isFirst, isLast = isLast, transparent = true) {
                             when (item) {
                                 is HomeDiaryItem.Food -> {
                                     val entry = item.entry
@@ -959,7 +910,7 @@ DisposableEffect(lifecycleOwner, vm) {
             modifier = Modifier
                 .align(Alignment.BottomEnd)
                 .navigationBarsPadding()
-                .padding(end = 20.dp, bottom = actionBottom),
+                .padding(end = 16.dp, bottom = actionBottom),
             verticalArrangement = Arrangement.spacedBy(actionGap),
             horizontalAlignment = Alignment.End
         ) {
@@ -967,7 +918,7 @@ DisposableEffect(lifecycleOwner, vm) {
                 val mascots by container.prefs.voiceMascotPreferences.collectAsState(initial = com.apoorvdarshan.calorietracker.services.voice.VoiceMascotPreferences())
                 VoiceAssistantButton(onClick = container.voiceAssistant::requestStart, profile = mascots.profile)
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                 if (ui.activeFast == null) {
                     shortcuts.methods.filterNotNull().forEach { method ->
                         Box(
@@ -2187,7 +2138,6 @@ private fun SectionHeader(title: String) {
 @Composable
 private fun MealSectionHeader(
     meal: MealType,
-    modifier: Modifier = Modifier,
     reserveActionSpace: Boolean = false,
     totalCalories: Int? = null,
     totalProtein: Double = 0.0,
@@ -2202,7 +2152,7 @@ private fun MealSectionHeader(
     onSortOrderSelected: (FoodLogSortOrder) -> Unit = {}
 ) {
     Column(
-        modifier
+        Modifier
             .fillMaxWidth()
             .padding(start = 22.dp, end = if (reserveActionSpace) 90.dp else 22.dp,
                 top = if (showSortMenu) 2.dp else 14.dp, bottom = 8.dp)
@@ -2273,9 +2223,10 @@ private fun MealSectionHeader(
                 )
             }
         }
-        // Keep the totals together, allowing a second line for larger type or long translations.
+        // Later meal headers can sit beside the shortcuts when the diary opens.
         if (totalCalories != null) {
             FlowRow(
+                maxItemsInEachRow = if (reserveActionSpace && !showSortMenu) 1 else 2,
                 modifier = Modifier
                     .padding(top = 2.dp)
                     .fillMaxWidth()
@@ -2489,12 +2440,11 @@ private fun SectionCardWrapper(
     isFirst: Boolean,
     isLast: Boolean,
     transparent: Boolean = false,
-    modifier: Modifier = Modifier,
     content: @Composable () -> Unit
 ) {
     val shape = sectionCardShape(isFirst, isLast)
     Box(
-        modifier
+        Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp)
             .clip(shape)
@@ -2844,7 +2794,7 @@ internal fun FoodRow(
                 ),
                 rowShape
             )
-            .padding(horizontal = if (largeText) 10.dp else 14.dp, vertical = if (compactMetadata) 8.dp else 12.dp)
+            .padding(horizontal = if (largeText) 10.dp else 14.dp, vertical = if (compactMetadata) 9.dp else 12.dp)
             .padding(end = if (compactMetadata) diaryActionClearance else 0.dp),
         verticalAlignment = if (compactMetadata) Alignment.CenterVertically else Alignment.Top,
         horizontalArrangement = Arrangement.spacedBy(if (largeText) 8.dp else 12.dp)
@@ -2859,73 +2809,81 @@ internal fun FoodRow(
                     .size(26.dp)
             )
         }
-        Box(
-            Modifier
-                .size(if (largeText) 48.dp else if (compactMetadata) 56.dp else 76.dp)
-                .testTag("diary.food.${entry.id}.thumbnail")
-                .clip(RoundedCornerShape(14.dp))
-                .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
-                .then(
-                    if (hasPhotos && !selectionMode) {
-                        Modifier.clickable {
-                            scope.launch {
-                                isLoadingPreview = true
-                                val loaded = withContext(Dispatchers.IO) {
-                                    entry.allImageFilenames.mapNotNull { filename ->
-                                        container.imageStore.loadForViewer(filename)?.let { filename to it }
+        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Box(
+                Modifier
+                    .size(if (largeText) 48.dp else if (compactMetadata) 56.dp else 76.dp)
+                    .testTag("diary.food.${entry.id}.thumbnail")
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
+                    .then(
+                        if (hasPhotos && !selectionMode) {
+                            Modifier.clickable {
+                                scope.launch {
+                                    isLoadingPreview = true
+                                    val loaded = withContext(Dispatchers.IO) {
+                                        entry.allImageFilenames.mapNotNull { filename ->
+                                            container.imageStore.loadForViewer(filename)?.let { filename to it }
+                                        }
+                                    }
+                                    isLoadingPreview = false
+                                    if (loaded.isNotEmpty()) {
+                                        val initialIndex = foodPhotoViewerInitialIndex(
+                                            loaded.map { (filename, _) -> filename },
+                                            thumbnail?.first
+                                        )
+                                        previewPhotos = loaded.map { (_, photo) -> photo } to initialIndex
                                     }
                                 }
-                                isLoadingPreview = false
-                                if (loaded.isNotEmpty()) {
-                                    val initialIndex = foodPhotoViewerInitialIndex(
-                                        loaded.map { (filename, _) -> filename },
-                                        thumbnail?.first
-                                    )
-                                    previewPhotos = loaded.map { (_, photo) -> photo } to initialIndex
-                                }
                             }
+                        } else {
+                            Modifier
                         }
-                    } else {
-                        Modifier
-                    }
-                ),
-            contentAlignment = Alignment.Center
-        ) {
-            when {
-                bitmap != null -> androidx.compose.foundation.Image(
-                    bitmap = bitmap.asImageBitmap(),
-                    contentDescription = stringResource(R.string.cd_view_full_photo),
-                    contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-                    modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(14.dp))
-                )
-                entry.emoji != null -> Text(entry.emoji ?: "", fontSize = if (largeText) 28.sp else 36.sp)
-                else -> Icon(
-                    Icons.Filled.Restaurant,
-                    contentDescription = null,
-                    tint = AppColors.Calorie,
-                    modifier = Modifier.size(28.dp)
-                )
+                    ),
+                contentAlignment = Alignment.Center
+            ) {
+                when {
+                    bitmap != null -> androidx.compose.foundation.Image(
+                        bitmap = bitmap.asImageBitmap(),
+                        contentDescription = stringResource(R.string.cd_view_full_photo),
+                        contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(14.dp))
+                    )
+                    entry.emoji != null -> Text(entry.emoji ?: "", fontSize = if (largeText) 28.sp else 36.sp)
+                    else -> Icon(
+                        Icons.Filled.Restaurant,
+                        contentDescription = null,
+                        tint = AppColors.Calorie,
+                        modifier = Modifier.size(28.dp)
+                    )
+                }
+                if (entry.allImageFilenames.size > 1) {
+                    Text(
+                        "+${entry.allImageFilenames.size - 1}",
+                        color = Color.White,
+                        fontSize = 10.sp,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier
+                            .align(Alignment.BottomEnd)
+                            .padding(5.dp)
+                            .background(Color.Black.copy(alpha = 0.62f), RoundedCornerShape(50))
+                            .padding(horizontal = 6.dp, vertical = 3.dp)
+                    )
+                }
             }
-            if (entry.allImageFilenames.size > 1) {
-                Text(
-                    "+${entry.allImageFilenames.size - 1}",
-                    color = Color.White,
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier
-                        .align(Alignment.BottomEnd)
-                        .padding(5.dp)
-                        .background(Color.Black.copy(alpha = 0.62f), RoundedCornerShape(50))
-                        .padding(horizontal = 6.dp, vertical = 3.dp)
-                )
-            }
+            if (compactMetadata) Text(
+                time,
+                fontSize = 12.sp,
+                lineHeight = 16.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
 
         Column(
             Modifier.weight(1f).padding(top = if (compactMetadata) 0.dp else 2.dp),
             verticalArrangement = Arrangement.spacedBy(if (compactMetadata) 4.dp else 6.dp)
         ) {
-            // Home keeps the time beside the serving so long names can use the available width.
+            // Home puts the time under the thumbnail to keep serving details near the leading edge.
             Row(
                 verticalAlignment = Alignment.Top,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -2977,13 +2935,6 @@ internal fun FoodRow(
                     fontSize = 12.sp,
                     lineHeight = 16.sp,
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
-                )
-                if (compactMetadata) Text(
-                    time,
-                    modifier = Modifier.alignByBaseline(),
-                    fontSize = 12.sp,
-                    lineHeight = 16.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
 

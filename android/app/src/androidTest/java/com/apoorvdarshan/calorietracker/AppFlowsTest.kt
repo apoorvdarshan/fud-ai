@@ -977,8 +977,17 @@ class AppFlowsTest {
         openTab("settings")
         val search = compose.onNodeWithTag("settings.search")
         waitFor(hasTestTag("settings.search"))
+        val pinnedTop = search.getUnclippedBoundsInRoot().top
+        compose.onNodeWithTag("settings.category.LEGAL").performScrollTo()
+        compose.onNodeWithTag("settings.category.PERSONAL_INFO").assertIsNotDisplayed()
+        search.assertIsDisplayed().assertTopPositionInRootIsEqualTo(pinnedTop)
         search.performClick()
         waitForKeyboard(visible = true)
+        search.performTextReplacement("a")
+        compose.onNodeWithTag("settings.result.PERSONAL_INFO.TOP").assertIsDisplayed()
+        compose.onNodeWithTag("settings.result.LEGAL.TOP").performScrollTo()
+        compose.onNodeWithTag("settings.result.PERSONAL_INFO.TOP").assertIsNotDisplayed()
+        search.assertTopPositionInRootIsEqualTo(pinnedTop)
         search.performTextReplacement("usda")
         val products = "settings.result.APP_PREFERENCES.PRODUCTS"
         compose.onNodeWithTag(products).performTouchInput { swipeUp() }

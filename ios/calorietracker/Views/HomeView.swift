@@ -774,7 +774,6 @@ struct HomeView: View {
                             launchFillEpoch: launchFillEpoch
                         )
                             .frame(maxWidth: .infinity)
-                            .padding(.top, -12)
                             .contentShape(Rectangle())
                             .task(id: reconstructionKey) {
                                 guard !Task.isCancelled, !isToday, maintenanceRecord == nil else { return }
@@ -834,7 +833,7 @@ struct HomeView: View {
                     .frame(maxWidth: .infinity)
                     .contentShape(Rectangle())
                     .simultaneousGesture(daySwipeGesture)
-                    .listRowInsets(EdgeInsets(top: 8, leading: 8, bottom: 4, trailing: 8))
+                    .listRowInsets(EdgeInsets(top: 4, leading: 8, bottom: 4, trailing: 8))
                     .listRowBackground(Color.clear)
                     .listRowSeparator(.hidden)
                 }

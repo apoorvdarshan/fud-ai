@@ -130,6 +130,7 @@ struct SettingsHub: View {
     let hasUpdate: Bool
     let open: (ProfileSettingsCategory, SettingsTarget) -> Void
     @State private var query = ""
+    @State private var searchPresented = false
     private static let index = SettingsIndex()
 
     var body: some View {
@@ -171,14 +172,18 @@ struct SettingsHub: View {
                     }.listRowBackground(AppColors.appCard)
                 }
             }
-            Color.clear.frame(height: 72).listRowBackground(Color.clear).listRowSeparator(.hidden)
         }
+        .contentMargins(.top, 12, for: .scrollContent)
         .scrollDismissesKeyboard(.immediately)
         .scrollContentBackground(.hidden)
         .background(AppColors.appBackground)
         .navigationTitle("Settings")
         .navigationBarTitleDisplayMode(.inline)
-        .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search")
+        .toolbarBackground(AppColors.appBackground, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
+        .toolbar(searchPresented ? .hidden : .automatic, for: .tabBar)
+        .searchable(text: $query, isPresented: $searchPresented,
+                    placement: .navigationBarDrawer(displayMode: .always), prompt: "Search")
         .textInputAutocapitalization(.never)
         .autocorrectionDisabled()
     }

@@ -138,10 +138,13 @@ internal enum class SettingsCategory(
 }
 
 @Composable
-internal fun SettingsCategoryHub(hasUnreadUpdate: Boolean, query: String, onQuery: (String) -> Unit,
-                                 onSelect: (SettingsCategory, SettingsTarget) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
-        SettingsSearchBar(query, onQuery)
+internal fun SettingsCategoryHub(
+    hasUnreadUpdate: Boolean,
+    query: String,
+    modifier: Modifier = Modifier,
+    onSelect: (SettingsCategory, SettingsTarget) -> Unit
+) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(18.dp)) {
         if (query.isBlank()) {
             SectionCard { SettingsCategoryRows(SettingsCategory.preferenceEntries, onSelect) }
             SectionCard { SettingsCategoryRows(SettingsCategory.appInfoEntries, onSelect, hasUnreadUpdate) }

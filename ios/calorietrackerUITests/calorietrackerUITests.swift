@@ -522,6 +522,27 @@ final class calorietrackerUITests: XCTestCase {
     }
 
     @MainActor
+    func testSettingsSearchKeepsTabsOutOfTheKeyboardArea() {
+        let app = makeApp(defaults: ["-appearanceMode", "dark"])
+        app.launch()
+        let settings = app.tabBars.buttons["Settings"]
+        settings.tap()
+        let search = app.searchFields.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        search.tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
+        captureSettings("Focused", in: app)
+        XCTAssertTrue(settings.waitForNonExistence(timeout: 3))
+        let first = app.buttons["settings.category.personalInfo"]
+        XCTAssertGreaterThan(first.frame.minY, search.frame.maxY)
+        app.buttons["settings.category.aiAccess"].swipeUp()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 4))
+        captureSettings("Scrolled", in: app)
+        app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(settings.waitForExistence(timeout: 4))
+    }
+
+    @MainActor
     func testSearchOpensNestedSettingsAndPreservesQuery() {
         let app = makeApp()
         app.launch()
@@ -533,6 +554,7 @@ final class calorietrackerUITests: XCTestCase {
         type("usda", into: search, app: app)
         let product = app.buttons["settings.result.appPreferences.products"]
         XCTAssertTrue(product.waitForExistence(timeout: 4))
+        captureSettings("Results", in: app)
         product.swipeUp()
         XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 4))
         XCTAssertEqual(search.value as? String, "usda")

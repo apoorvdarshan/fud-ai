@@ -20,13 +20,13 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CloudUpload
@@ -192,7 +192,8 @@ fun SettingsScreen(
     DisposableEffect(Unit) {
         onDispose { container.navigator.settingsSection.value = null }
     }
-    val settingsHomeScrollState = rememberScrollState()
+    // A new query starts at its first match. Returning from a result keeps the list position.
+    val settingsHomeScrollState = rememberSaveable(query, saver = ScrollState.Saver) { ScrollState(0) }
     val keyboard = LocalSoftwareKeyboardController.current
     LaunchedEffect(settingsHomeScrollState, keyboard, focus) {
         settingsHomeScrollState.interactionSource.interactions.collect { interaction ->
@@ -515,21 +516,19 @@ fun SettingsScreen(
 
     CompositionLocalProvider(LocalSettingsTarget provides searchTarget) {
     Scaffold(containerColor = MaterialTheme.colorScheme.background) { padding ->
-        Column(
-            Modifier
-                .fillMaxSize()
-                .padding(padding)
-                // Keep search targets above the floating tabs when scrolling them into view.
-                .padding(bottom = if (selectedCategory != null) BottomNavScrollPadding else 0.dp)
-                .verticalScroll(
-                    if (selectedCategory == null) settingsHomeScrollState
-                    else settingsDetailScrollState
-                )
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(18.dp)
-        ) {
-            if (selectedCategory == null) {
-                SettingsCategoryHub(unreadUpdate != null, query, { query = it }) { category, target ->
+        if (selectedCategory == null) {
+            Column(
+                Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding).imePadding()
+                    .padding(horizontal = 16.dp).padding(top = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                SettingsSearchBar(query) { query = it }
+                SettingsCategoryHub(
+                    hasUnreadUpdate = unreadUpdate != null,
+                    query = query,
+                    modifier = Modifier.fillMaxSize().verticalScroll(settingsHomeScrollState)
+                        .padding(bottom = BottomNavScrollPadding)
+                ) { category, target ->
                     focus.clearFocus()
                     if (target.route != null) nav.navigate(target.route)
                     else {
@@ -537,10 +536,19 @@ fun SettingsScreen(
                         selectedCategory = category
                     }
                 }
-                Spacer(Modifier.height(BottomNavScrollPadding))
-                return@Column
             }
-
+            return@Scaffold
+        }
+        Column(
+            Modifier
+                .fillMaxSize()
+                .padding(padding)
+                // Keep search targets above the floating tabs when scrolling them into view.
+                .padding(bottom = BottomNavScrollPadding)
+                .verticalScroll(settingsDetailScrollState)
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(18.dp)
+        ) {
             SettingsCategoryHeader(
                 category = selectedCategory!!,
                 onBack = { selectedCategory = null }

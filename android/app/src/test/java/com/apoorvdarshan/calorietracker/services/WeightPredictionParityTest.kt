@@ -25,6 +25,20 @@ class WeightPredictionParityTest {
     private data class Goal(val status: String, val days: Int? = null, val earliest: Int? = null, val latest: Int? = null)
 
     @Serializable
+    private data class Extra(val kcal: Double, val days: Int, val isGoal: Boolean)
+
+    @Serializable
+    private data class Habit(
+        val intake: Double,
+        val balance: Double,
+        val todayBalance: Double,
+        val levelOffKg: Double,
+        val worse: Boolean,
+        val nextDays: Int?,
+        val goal: Goal,
+    )
+
+    @Serializable
     private data class Expected(
         val status: String,
         val completeDays: Int,
@@ -32,11 +46,14 @@ class WeightPredictionParityTest {
         val startKg: Double? = null,
         val todayKg: Double? = null,
         val dailyBalance: Double? = null,
+        val todayBalance: Double? = null,
         val margin: Double? = null,
         val levelOffKg: Double? = null,
         val direction: Int? = null,
         val next: Target? = null,
         val goal: Goal? = null,
+        val todayExtra: Extra? = null,
+        val habit: Habit? = null,
     )
 
     @Serializable
@@ -47,6 +64,9 @@ class WeightPredictionParityTest {
         val maintenance: Double,
         val margin: Double,
         val activityFactor: Double,
+        val plan: Double,
+        val today: Double,
+        val partial: Map<String, Int>? = null,
         val goal: WeightGoal,
         val goalKg: Double?,
         val unit: String,
@@ -61,19 +81,29 @@ class WeightPredictionParityTest {
         return Json { ignoreUnknownKeys = true }.decodeFromString(File(dir, "shared/weight-forecast/examples.json").readText())
     }
 
+    private fun status(goal: Goal): WeightPrediction.GoalStatus = when (goal.status) {
+        "reached" -> WeightPrediction.GoalStatus.Reached
+        "away" -> WeightPrediction.GoalStatus.Away
+        "levelsOff" -> WeightPrediction.GoalStatus.LevelsOff
+        "beyondHorizon" -> WeightPrediction.GoalStatus.BeyondHorizon
+        "onTrack" -> WeightPrediction.GoalStatus.OnTrack(goal.days!!, goal.earliest, goal.latest)
+        else -> WeightPrediction.GoalStatus.None
+    }
+
     @Test
     fun forecastsMatchSharedExamples() {
         val examples = examples()
         assertTrue(examples.isNotEmpty())
         for (example in examples) {
             val days = example.intake.mapIndexed { index, calories ->
-                EmpiricalMaintenance.Day(today.minusDays((example.intake.size - index).toLong()), calories ?: 0, calories != null)
+                val ago = example.intake.size - index
+                EmpiricalMaintenance.Day(today.minusDays(ago.toLong()), calories ?: example.partial?.get(ago.toString()) ?: 0, calories != null)
             }
             val weighIns = example.weighIns.map { EmpiricalMaintenance.WeighIn(today.minusDays(it[0].toLong()), it[1]) }
             val result = WeightPrediction.compute(
                 WeightPrediction.Inputs(
                     days, weighIns, example.maintenance, example.margin, example.activityFactor,
-                    example.goal, example.goalKg, example.unit == "lb",
+                    example.plan, example.today, example.goal, example.goalKg, example.unit == "lb",
                 ),
                 today,
             )
@@ -89,6 +119,7 @@ class WeightPredictionParityTest {
             assertEquals(name, expected.startKg!!, forecast.startKg, 1e-5)
             assertEquals(name, expected.todayKg!!, forecast.todayKg, 1e-5)
             assertEquals(name, expected.dailyBalance!!, forecast.dailyBalance, 1e-5)
+            assertEquals(name, expected.todayBalance!!, forecast.todayBalance, 1e-5)
             assertEquals(name, expected.margin!!, forecast.margin, 1e-5)
             assertEquals(name, expected.levelOffKg!!, forecast.levelOffKg, 1e-5)
             assertEquals(name, expected.direction, forecast.direction)
@@ -106,25 +137,39 @@ class WeightPredictionParityTest {
                 assertEquals(name, next.latest, actual.latest)
             }
 
-            val goal = expected.goal!!
-            val expectedGoal = when (goal.status) {
-                "reached" -> WeightPrediction.GoalStatus.Reached
-                "away" -> WeightPrediction.GoalStatus.Away
-                "levelsOff" -> WeightPrediction.GoalStatus.LevelsOff
-                "beyondHorizon" -> WeightPrediction.GoalStatus.BeyondHorizon
-                "onTrack" -> WeightPrediction.GoalStatus.OnTrack(goal.days!!, goal.earliest, goal.latest)
-                else -> WeightPrediction.GoalStatus.None
+            assertEquals(name, status(expected.goal!!), forecast.goal)
+
+            val extra = expected.todayExtra
+            if (extra == null) {
+                assertNull(name, forecast.todayExtra)
+            } else {
+                val actual = forecast.todayExtra!!
+                assertEquals(name, extra.kcal, actual.kilocalories, 1e-5)
+                assertEquals(name, extra.days, actual.days)
+                assertEquals(name, extra.isGoal, actual.isGoal)
             }
-            assertEquals(name, expectedGoal, forecast.goal)
+
+            val habit = expected.habit!!
+            val actual = forecast.habit
+            assertEquals(name, habit.intake, actual.intake, 1e-5)
+            assertEquals(name, habit.balance, actual.dailyBalance, 1e-5)
+            assertEquals(name, habit.todayBalance, actual.todayBalance, 1e-5)
+            assertEquals(name, habit.levelOffKg, actual.levelOffKg, 1e-5)
+            assertEquals(name, habit.worse, actual.worse)
+            assertEquals(name, habit.nextDays, actual.nextDays)
+            assertEquals(name, status(habit.goal), actual.goal)
+
+            // The curve before today joins the weigh-in, where the chart's dashed line starts.
+            assertEquals(name, forecast.startKg, forecast.weight(-forecast.todayOffset.toDouble()), 1e-9)
         }
     }
 
     @Test
-    fun storeForecastUsesCompleteDaysAndReportsTheWeeksShift() {
+    fun storeForecastFollowsThePlanAndWarnsAboutTodayAndTheHabit() {
         val zone = ZoneOffset.UTC
-        val profile = UserProfile(weightKg = 84.0, goal = WeightGoal.LOSE, goalWeightKg = 78.0)
-        // Three 500 kcal meals a day for three weeks, 650 kcal meals in the last week, and a
-        // scale falling half a kilo a week.
+        val profile = UserProfile(weightKg = 84.0, goal = WeightGoal.LOSE, goalWeightKg = 78.0, customCalories = 1500)
+        // Three 500 kcal meals a day for three weeks, 650 kcal meals in the last week, a
+        // 2,400 kcal lunch today, and a scale falling half a kilo a week.
         val foods = (1..28).flatMap { ago ->
             val day = today.minusDays(ago.toLong()).atStartOfDay(zone).toInstant()
             listOf(8L, 13L, 19L).map { hour ->
@@ -134,7 +179,10 @@ class WeightPredictionParityTest {
                     timestamp = day.plusSeconds(hour * 3600), source = FoodSource.TEXT_INPUT
                 )
             }
-        }
+        } + FoodEntry(
+            name = "Lunch", calories = 2400, protein = 80.0, carbs = 250.0, fat = 110.0,
+            timestamp = today.atStartOfDay(zone).toInstant().plusSeconds(12 * 3600), source = FoodSource.TEXT_INPUT
+        )
         val weights = (28 downTo 0 step 4).map { ago ->
             WeightEntry(
                 date = today.minusDays(ago.toLong()).atStartOfDay(zone).toInstant().plusSeconds(7 * 3600),
@@ -145,8 +193,20 @@ class WeightPredictionParityTest {
         val forecast = summary.result.forecast!!
         assertTrue(forecast.completeDays >= 7)
         assertEquals(-1, forecast.direction)
-        // Eating more this week than the week before moves the goal later.
-        assertTrue(summary.goalShiftDays!! > 0)
+        // From tomorrow the plan applies; today counts what was eaten.
+        assertEquals(900.0, forecast.todayBalance - forecast.dailyBalance, 1e-9)
+        val extra = forecast.todayExtra!!
+        assertEquals(900.0, extra.kilocalories, 1e-9)
+        assertTrue(extra.days >= 1)
+        assertTrue(extra.isGoal)
+        // The last three weeks averaged 1,650 kcal, over the 1,500 plan, so the goal comes later at that pace.
+        val habit = forecast.habit
+        assertTrue(habit.worse)
+        assertEquals(1650.0, habit.intake, 1e-9)
+        val planDays = (forecast.goal as WeightPrediction.GoalStatus.OnTrack).days
+        val habitDays = (habit.goal as WeightPrediction.GoalStatus.OnTrack).days
+        assertTrue(habitDays > planDays)
+        assertTrue(summary.goalShiftDays != null)
 
         val locked = WeightPrediction.make(profile, emptyList(), weights, usesPounds = false, today = today, zone = zone)
         assertEquals(WeightPrediction.Result.Locked(0, 8), locked)

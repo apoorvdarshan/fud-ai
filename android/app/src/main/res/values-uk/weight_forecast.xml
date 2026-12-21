@@ -5,7 +5,7 @@
     <string name="weight_forecast_locked">Записуйте харчування 7 днів і зважтеся у 2 різні дні, щоб побачити, коли досягнете наступної ваги.</string>
     <string name="weight_forecast_progress">Дні з харчуванням %1$d/7 · Зважування %2$d/2</string>
     <string name="weight_forecast_last_week">Минулого тижня: %1$s</string>
-    <string name="weight_forecast_footnote">На основі ваших нещодавніх записів харчування, зважувань і підтримувальної калорійності. Вода й сіль змінюють показники ваг щодня, тож дати приблизні.</string>
+    <string name="weight_forecast_footnote">Обидві лінії враховують їжу, записану з останнього зважування, включно з сьогоднішньою. Вода й сіль змінюють показники ваг щодня, тож дати приблизні.</string>
     <string name="weight_forecast_next">Наступна</string>
     <string name="weight_forecast_steady">Стабільно</string>
     <string name="weight_forecast_levels_here">Тут стабілізується</string>
@@ -17,4 +17,12 @@
     <string name="weight_forecast_from">З %1$s</string>
     <string name="weight_forecast_home_a11y">Наступна вага %1$s приблизно %2$s</string>
     <string name="weight_forecast_no_weigh_ins_in_range">Немає зважувань за цей період</string>
+    <string name="weight_forecast_legend_plan">Ваша ціль за калоріями (%1$s ккал)</string>
+    <string name="weight_forecast_legend_habit">Останні 3 тижні (%1$s ккал)</string>
+    <string name="weight_forecast_habit_date">Нещодавній темп ≈ %1$s</string>
+    <string name="weight_forecast_habit_levels">Нещодавній темп: зупиниться біля %1$s</string>
+    <string name="weight_forecast_habit_not_reached">Нещодавній темп: не досягається</string>
+    <string name="weight_forecast_today_extra">Сьогоднішні зайві %1$s ккал зсувають %2$s з %3$s на %4$s.</string>
+    <string name="weight_forecast_habit_over">Останнім часом ви з\'їдаєте в середньому %1$s ккал на день — більше за вашу ціль %2$s ккал.</string>
+    <string name="weight_forecast_habit_under">Останнім часом ви з\'їдаєте в середньому %1$s ккал на день — менше за вашу ціль %2$s ккал.</string>
 </resources>

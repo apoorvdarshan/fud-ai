@@ -50,6 +50,8 @@
     "maintenance": 2450,
     "margin": 110,
     "activityFactor": 1.375,
+    "plan": 1900,
+    "today": 1200,
     "goal": "lose",
     "goalKg": 75,
     "unit": "kg",
@@ -59,9 +61,10 @@
       "status": "ready",
       "startKg": 81.584521,
       "todayKg": 81.584521,
-      "dailyBalance": -543.846154,
-      "margin": 111.191325,
-      "levelOffKg": 42.032073,
+      "dailyBalance": -550,
+      "todayBalance": -550,
+      "margin": 110,
+      "levelOffKg": 41.584521,
       "direction": -1,
       "next": {
         "kg": 81.0,
@@ -72,9 +75,22 @@
       },
       "goal": {
         "status": "onTrack",
-        "days": 102,
-        "earliest": 84,
-        "latest": 132
+        "days": 101,
+        "earliest": 83,
+        "latest": 130
+      },
+      "todayExtra": null,
+      "habit": {
+        "intake": 1906.153846,
+        "balance": -543.846154,
+        "todayBalance": -543.846154,
+        "levelOffKg": 42.032073,
+        "worse": false,
+        "nextDays": 9,
+        "goal": {
+          "status": "onTrack",
+          "days": 102
+        }
       }
     }
   },
@@ -113,6 +129,8 @@
     "maintenance": 2600,
     "margin": 150,
     "activityFactor": 1.55,
+    "plan": 3000,
+    "today": 900,
     "goal": "gain",
     "goalKg": 72,
     "unit": "lb",
@@ -121,23 +139,37 @@
       "weighInDays": 4,
       "status": "ready",
       "startKg": 68.695687,
-      "todayKg": 68.747972,
-      "dailyBalance": 403.0,
-      "margin": 151.122099,
-      "levelOffKg": 94.695687,
+      "todayKg": 68.748881,
+      "dailyBalance": 400,
+      "todayBalance": 400,
+      "margin": 150,
+      "levelOffKg": 94.502139,
       "direction": 1,
       "next": {
         "kg": 69.399715,
         "isGoal": false,
         "days": 13,
-        "earliest": 9,
-        "latest": 22
+        "earliest": 10,
+        "latest": 21
       },
       "goal": {
         "status": "onTrack",
-        "days": 67,
+        "days": 68,
         "earliest": 48,
-        "latest": 112
+        "latest": 113
+      },
+      "todayExtra": null,
+      "habit": {
+        "intake": 3003.0,
+        "balance": 403.0,
+        "todayBalance": 403.0,
+        "levelOffKg": 94.695687,
+        "worse": false,
+        "nextDays": 13,
+        "goal": {
+          "status": "onTrack",
+          "days": 67
+        }
       }
     }
   },
@@ -164,6 +196,8 @@
     "maintenance": 2300,
     "margin": 120,
     "activityFactor": 1.2,
+    "plan": 1800,
+    "today": 0,
     "goal": "lose",
     "goalKg": 70,
     "unit": "kg",
@@ -200,6 +234,8 @@
     "maintenance": 2300,
     "margin": 120,
     "activityFactor": 1.2,
+    "plan": 1800,
+    "today": 0,
     "goal": "lose",
     "goalKg": 70,
     "unit": "kg",
@@ -234,6 +270,8 @@
     "maintenance": 2400,
     "margin": 140,
     "activityFactor": 1.2,
+    "plan": 2300,
+    "today": 1500,
     "goal": "lose",
     "goalKg": 80,
     "unit": "kg",
@@ -243,8 +281,9 @@
       "status": "ready",
       "startKg": 90.0,
       "todayKg": 90.0,
-      "dailyBalance": -100.0,
-      "margin": 140.066948,
+      "dailyBalance": -100,
+      "todayBalance": -100,
+      "margin": 140,
       "levelOffKg": 81.666667,
       "direction": -1,
       "next": {
@@ -256,11 +295,23 @@
       },
       "goal": {
         "status": "levelsOff"
+      },
+      "todayExtra": null,
+      "habit": {
+        "intake": 2300.0,
+        "balance": -100.0,
+        "todayBalance": -100.0,
+        "levelOffKg": 81.666667,
+        "worse": false,
+        "nextDays": 83,
+        "goal": {
+          "status": "levelsOff"
+        }
       }
     }
   },
   {
-    "name": "surplus while trying to lose",
+    "name": "eating well over the goal while trying to lose",
     "intake": [
       2700,
       2650,
@@ -283,6 +334,8 @@
     "maintenance": 2300,
     "margin": 100,
     "activityFactor": 1.375,
+    "plan": 1900,
+    "today": 2500,
     "goal": "lose",
     "goalKg": 65,
     "unit": "kg",
@@ -292,19 +345,39 @@
       "status": "ready",
       "startKg": 70.4,
       "todayKg": 70.4,
-      "dailyBalance": 414.285714,
-      "margin": 101.696494,
-      "levelOffKg": 100.52987,
-      "direction": 1,
+      "dailyBalance": -400,
+      "todayBalance": 200,
+      "margin": 100,
+      "levelOffKg": 41.309091,
+      "direction": -1,
       "next": {
-        "kg": 71.0,
+        "kg": 69.0,
         "isGoal": false,
-        "days": 12,
-        "earliest": 10,
-        "latest": 15
+        "days": 30,
+        "earliest": 24,
+        "latest": 40
       },
       "goal": {
-        "status": "away"
+        "status": "onTrack",
+        "days": 117,
+        "earliest": 92,
+        "latest": 162
+      },
+      "todayExtra": {
+        "kcal": 600,
+        "days": 2,
+        "isGoal": true
+      },
+      "habit": {
+        "intake": 2714.285714,
+        "balance": 414.285714,
+        "todayBalance": 414.285714,
+        "levelOffKg": 100.52987,
+        "worse": true,
+        "nextDays": null,
+        "goal": {
+          "status": "away"
+        }
       }
     }
   },
@@ -336,6 +409,8 @@
     "maintenance": 2290,
     "margin": 120,
     "activityFactor": 1.375,
+    "plan": 2300,
+    "today": 1000,
     "goal": "maintain",
     "goalKg": null,
     "unit": "kg",
@@ -345,13 +420,26 @@
       "status": "ready",
       "startKg": 72.036885,
       "todayKg": 72.036885,
-      "dailyBalance": 15.714286,
-      "margin": 120.175608,
-      "levelOffKg": 73.179742,
+      "dailyBalance": 10,
+      "todayBalance": 10,
+      "margin": 120,
+      "levelOffKg": 72.764158,
       "direction": 0,
       "next": null,
       "goal": {
         "status": "none"
+      },
+      "todayExtra": null,
+      "habit": {
+        "intake": 2305.714286,
+        "balance": 15.714286,
+        "todayBalance": 15.714286,
+        "levelOffKg": 73.179742,
+        "worse": false,
+        "nextDays": null,
+        "goal": {
+          "status": "none"
+        }
       }
     }
   },
@@ -380,6 +468,8 @@
     "maintenance": 2200,
     "margin": 90,
     "activityFactor": 1.465,
+    "plan": 1720,
+    "today": 600,
     "goal": "lose",
     "goalKg": 75.2,
     "unit": "kg",
@@ -389,9 +479,10 @@
       "status": "ready",
       "startKg": 75.5,
       "todayKg": 75.5,
-      "dailyBalance": -482.5,
-      "margin": 90.311959,
-      "levelOffKg": 42.564846,
+      "dailyBalance": -480,
+      "todayBalance": -480,
+      "margin": 90,
+      "levelOffKg": 42.735495,
       "direction": -1,
       "next": {
         "kg": 75.2,
@@ -405,6 +496,19 @@
         "days": 5,
         "earliest": 5,
         "latest": 6
+      },
+      "todayExtra": null,
+      "habit": {
+        "intake": 1717.5,
+        "balance": -482.5,
+        "todayBalance": -482.5,
+        "levelOffKg": 42.564846,
+        "worse": false,
+        "nextDays": 5,
+        "goal": {
+          "status": "onTrack",
+          "days": 5
+        }
       }
     }
   },
@@ -433,6 +537,8 @@
     "maintenance": 2100,
     "margin": 100,
     "activityFactor": 1.2,
+    "plan": 1800,
+    "today": 0,
     "goal": "lose",
     "goalKg": 65,
     "unit": "kg",
@@ -442,8 +548,9 @@
       "status": "ready",
       "startKg": 64.8,
       "todayKg": 64.8,
-      "dailyBalance": -300.0,
-      "margin": 100.0,
+      "dailyBalance": -300,
+      "todayBalance": -300,
+      "margin": 100,
       "levelOffKg": 39.8,
       "direction": -1,
       "next": {
@@ -455,6 +562,18 @@
       },
       "goal": {
         "status": "reached"
+      },
+      "todayExtra": null,
+      "habit": {
+        "intake": 1800.0,
+        "balance": -300.0,
+        "todayBalance": -300.0,
+        "levelOffKg": 39.8,
+        "worse": false,
+        "nextDays": 21,
+        "goal": {
+          "status": "reached"
+        }
       }
     }
   },
@@ -484,6 +603,8 @@
     "maintenance": 2500,
     "margin": 130,
     "activityFactor": 1.375,
+    "plan": 1900,
+    "today": 1900,
     "goal": "lose",
     "goalKg": 80,
     "unit": "lb",
@@ -492,23 +613,262 @@
       "weighInDays": 2,
       "status": "ready",
       "startKg": 87.0,
-      "todayKg": 84.774431,
-      "dailyBalance": -586.666667,
-      "margin": 130.234831,
-      "levelOffKg": 44.333333,
+      "todayKg": 84.774427,
+      "dailyBalance": -600,
+      "todayBalance": -600,
+      "margin": 130,
+      "levelOffKg": 43.363636,
       "direction": -1,
       "next": {
         "kg": 84.368281,
         "isGoal": false,
         "days": 6,
-        "earliest": 1,
-        "latest": 17
+        "earliest": 5,
+        "latest": 8
+      },
+      "goal": {
+        "status": "onTrack",
+        "days": 69,
+        "earliest": 56,
+        "latest": 91
+      },
+      "todayExtra": null,
+      "habit": {
+        "intake": 1913.333333,
+        "balance": -586.666667,
+        "todayBalance": -586.666667,
+        "levelOffKg": 44.333333,
+        "worse": false,
+        "nextDays": 6,
+        "goal": {
+          "status": "onTrack",
+          "days": 71
+        }
+      }
+    }
+  },
+  {
+    "name": "recent eating is above the goal",
+    "intake": [
+      2100,
+      2200,
+      2150,
+      2250,
+      2100,
+      2180,
+      2120,
+      2160,
+      2140,
+      2200
+    ],
+    "weighIns": [
+      [
+        14,
+        86.0
+      ],
+      [
+        9,
+        85.6
+      ],
+      [
+        4,
+        85.3
+      ],
+      [
+        0,
+        85.1
+      ]
+    ],
+    "maintenance": 2500,
+    "margin": 120,
+    "activityFactor": 1.375,
+    "plan": 1900,
+    "today": 2600,
+    "goal": "lose",
+    "goalKg": 80,
+    "unit": "kg",
+    "expected": {
+      "completeDays": 10,
+      "weighInDays": 4,
+      "status": "ready",
+      "startKg": 85.067269,
+      "todayKg": 85.067269,
+      "dailyBalance": -600,
+      "todayBalance": 100,
+      "margin": 120,
+      "levelOffKg": 41.430905,
+      "direction": -1,
+      "next": {
+        "kg": 84.0,
+        "isGoal": false,
+        "days": 16,
+        "earliest": 13,
+        "latest": 19
       },
       "goal": {
         "status": "onTrack",
         "days": 71,
-        "earliest": 51,
-        "latest": 103
+        "earliest": 58,
+        "latest": 90
+      },
+      "todayExtra": {
+        "kcal": 700,
+        "days": 1,
+        "isGoal": true
+      },
+      "habit": {
+        "intake": 2160.0,
+        "balance": -340.0,
+        "todayBalance": 100,
+        "levelOffKg": 60.339996,
+        "worse": true,
+        "nextDays": 27,
+        "goal": {
+          "status": "onTrack",
+          "days": 130
+        }
+      }
+    }
+  },
+  {
+    "name": "a big partial day since the weigh-in counts",
+    "intake": [
+      1900,
+      1950,
+      1880,
+      1920,
+      1910,
+      1940,
+      1890,
+      null,
+      1900
+    ],
+    "partial": {
+      "2": 3400
+    },
+    "weighIns": [
+      [
+        12,
+        81.0
+      ],
+      [
+        3,
+        80.4
+      ]
+    ],
+    "maintenance": 2400,
+    "margin": 110,
+    "activityFactor": 1.2,
+    "plan": 1900,
+    "today": 400,
+    "goal": "lose",
+    "goalKg": 76,
+    "unit": "kg",
+    "expected": {
+      "completeDays": 8,
+      "weighInDays": 2,
+      "status": "ready",
+      "startKg": 80.4,
+      "todayKg": 80.398706,
+      "dailyBalance": -500,
+      "todayBalance": -500,
+      "margin": 110,
+      "levelOffKg": 38.733333,
+      "direction": -1,
+      "next": {
+        "kg": 79.0,
+        "isGoal": false,
+        "days": 22,
+        "earliest": 18,
+        "latest": 29
+      },
+      "goal": {
+        "status": "onTrack",
+        "days": 72,
+        "earliest": 59,
+        "latest": 94
+      },
+      "todayExtra": null,
+      "habit": {
+        "intake": 1911.25,
+        "balance": -488.75,
+        "todayBalance": -488.75,
+        "levelOffKg": 39.670833,
+        "worse": false,
+        "nextDays": 23,
+        "goal": {
+          "status": "onTrack",
+          "days": 74
+        }
+      }
+    }
+  },
+  {
+    "name": "eating under the goal while trying to gain",
+    "intake": [
+      2650,
+      2700,
+      2720,
+      2680,
+      2700,
+      2690,
+      2710,
+      2700
+    ],
+    "weighIns": [
+      [
+        10,
+        62.0
+      ],
+      [
+        0,
+        62.2
+      ]
+    ],
+    "maintenance": 2600,
+    "margin": 130,
+    "activityFactor": 1.55,
+    "plan": 3000,
+    "today": 1200,
+    "goal": "gain",
+    "goalKg": 66,
+    "unit": "kg",
+    "expected": {
+      "completeDays": 8,
+      "weighInDays": 2,
+      "status": "ready",
+      "startKg": 62.2,
+      "todayKg": 62.2,
+      "dailyBalance": 400,
+      "todayBalance": 400,
+      "margin": 130,
+      "levelOffKg": 88.006452,
+      "direction": 1,
+      "next": {
+        "kg": 63.0,
+        "isGoal": false,
+        "days": 16,
+        "earliest": 12,
+        "latest": 24
+      },
+      "goal": {
+        "status": "onTrack",
+        "days": 80,
+        "earliest": 59,
+        "latest": 123
+      },
+      "todayExtra": null,
+      "habit": {
+        "intake": 2693.75,
+        "balance": 93.75,
+        "todayBalance": 93.75,
+        "levelOffKg": 68.248387,
+        "worse": true,
+        "nextDays": 71,
+        "goal": {
+          "status": "onTrack",
+          "days": 492
+        }
       }
     }
   }

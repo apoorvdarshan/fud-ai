@@ -18,6 +18,20 @@ struct WeightPredictionParityTests {
             let earliest: Int?
             let latest: Int?
         }
+        struct Extra: Decodable {
+            let kcal: Double
+            let days: Int
+            let isGoal: Bool
+        }
+        struct Habit: Decodable {
+            let intake: Double
+            let balance: Double
+            let todayBalance: Double
+            let levelOffKg: Double
+            let worse: Bool
+            let nextDays: Int?
+            let goal: Goal
+        }
         struct Expected: Decodable {
             let status: String
             let completeDays: Int
@@ -25,11 +39,14 @@ struct WeightPredictionParityTests {
             let startKg: Double?
             let todayKg: Double?
             let dailyBalance: Double?
+            let todayBalance: Double?
             let margin: Double?
             let levelOffKg: Double?
             let direction: Int?
             let next: Target?
             let goal: Goal?
+            let todayExtra: Extra?
+            let habit: Habit?
         }
         let name: String
         let intake: [Int?]
@@ -37,6 +54,9 @@ struct WeightPredictionParityTests {
         let maintenance: Double
         let margin: Double
         let activityFactor: Double
+        let plan: Double
+        let today: Double
+        let partial: [String: Int]?
         let goal: WeightGoal
         let goalKg: Double?
         let unit: String
@@ -56,6 +76,17 @@ struct WeightPredictionParityTests {
         return try JSONDecoder().decode([Example].self, from: Data(contentsOf: url))
     }
 
+    private static func status(_ goal: Example.Goal) -> WeightPrediction.GoalStatus {
+        switch goal.status {
+        case "reached": .reached
+        case "away": .away
+        case "levelsOff": .levelsOff
+        case "beyondHorizon": .beyondHorizon
+        case "onTrack": .onTrack(days: goal.days!, earliest: goal.earliest, latest: goal.latest)
+        default: .none
+        }
+    }
+
     @Test func forecastsMatchSharedExamples() throws {
         let calendar = Self.calendar
         let now = try #require(calendar.date(from: DateComponents(year: 2026, month: 12, day: 21, hour: 13)))
@@ -65,9 +96,10 @@ struct WeightPredictionParityTests {
 
         for example in examples {
             let days = example.intake.enumerated().map { index, calories in
-                EmpiricalMaintenance.Day(
-                    date: calendar.date(byAdding: .day, value: -(example.intake.count - index), to: today)!,
-                    calories: calories ?? 0,
+                let ago = example.intake.count - index
+                return EmpiricalMaintenance.Day(
+                    date: calendar.date(byAdding: .day, value: -ago, to: today)!,
+                    calories: calories ?? example.partial?[String(ago)] ?? 0,
                     isComplete: calories != nil
                 )
             }
@@ -80,7 +112,9 @@ struct WeightPredictionParityTests {
             let result = WeightPrediction.compute(.init(
                 days: days, weighIns: weighIns,
                 maintenance: example.maintenance, maintenanceMargin: example.margin,
-                activityFactor: example.activityFactor, goal: example.goal, goalKg: example.goalKg,
+                activityFactor: example.activityFactor,
+                plannedCalories: example.plan, todayCalories: example.today,
+                goal: example.goal, goalKg: example.goalKg,
                 usesPounds: example.unit == "lb"
             ), now: now, calendar: calendar)
             let expected = example.expected
@@ -95,6 +129,7 @@ struct WeightPredictionParityTests {
             #expect(abs(forecast.startKg - expected.startKg!) < 1e-5, "\(example.name)")
             #expect(abs(forecast.todayKg - expected.todayKg!) < 1e-5, "\(example.name)")
             #expect(abs(forecast.dailyBalance - expected.dailyBalance!) < 1e-5, "\(example.name)")
+            #expect(abs(forecast.todayBalance - expected.todayBalance!) < 1e-5, "\(example.name)")
             #expect(abs(forecast.margin - expected.margin!) < 1e-5, "\(example.name)")
             #expect(abs(forecast.levelOffKg - expected.levelOffKg!) < 1e-5, "\(example.name)")
             #expect(forecast.direction == expected.direction, "\(example.name)")
@@ -111,20 +146,34 @@ struct WeightPredictionParityTests {
                 #expect(forecast.next == nil, "\(example.name)")
             }
 
-            let goal = try #require(expected.goal)
-            let expectedGoal: WeightPrediction.GoalStatus = switch goal.status {
-            case "reached": .reached
-            case "away": .away
-            case "levelsOff": .levelsOff
-            case "beyondHorizon": .beyondHorizon
-            case "onTrack": .onTrack(days: goal.days!, earliest: goal.earliest, latest: goal.latest)
-            default: .none
-            }
+            let expectedGoal = Self.status(try #require(expected.goal))
             #expect(forecast.goal == expectedGoal, "\(example.name)")
+
+            if let extra = expected.todayExtra {
+                let actual = try #require(forecast.todayExtra, "\(example.name)")
+                #expect(abs(actual.kilocalories - extra.kcal) < 1e-5, "\(example.name)")
+                #expect(actual.days == extra.days, "\(example.name)")
+                #expect(actual.isGoal == extra.isGoal, "\(example.name)")
+            } else {
+                #expect(forecast.todayExtra == nil, "\(example.name)")
+            }
+
+            let habit = try #require(expected.habit, "\(example.name)")
+            let actual = forecast.habit
+            #expect(abs(actual.intake - habit.intake) < 1e-5, "\(example.name)")
+            #expect(abs(actual.dailyBalance - habit.balance) < 1e-5, "\(example.name)")
+            #expect(abs(actual.todayBalance - habit.todayBalance) < 1e-5, "\(example.name)")
+            #expect(abs(actual.levelOffKg - habit.levelOffKg) < 1e-5, "\(example.name)")
+            #expect(actual.worse == habit.worse, "\(example.name)")
+            #expect(actual.nextDays == habit.nextDays, "\(example.name)")
+            #expect(actual.goal == Self.status(habit.goal), "\(example.name)")
+
+            // The curve before today joins the weigh-in, and the chart's first point is on it.
+            #expect(abs(forecast.weight(daysFromToday: Double(-forecast.todayOffset)) - forecast.startKg) < 1e-9, "\(example.name)")
         }
     }
 
-    @Test func storeForecastUsesCompleteDaysAndReportsTheWeeksShift() throws {
+    @Test func storeForecastFollowsThePlanAndWarnsAboutTodayAndTheHabit() throws {
         let calendar = Self.calendar
         let now = try #require(calendar.date(from: DateComponents(year: 2026, month: 12, day: 21, hour: 13)))
         let today = calendar.startOfDay(for: now)
@@ -132,10 +181,10 @@ struct WeightPredictionParityTests {
         profile.weightKg = 84
         profile.goal = .lose
         profile.goalWeightKg = 78
-        profile.customCalories = nil
+        profile.customCalories = 1500
 
-        // Three 500 kcal meals a day for three weeks, 650 kcal meals in the last week, and a
-        // scale falling half a kilo a week.
+        // Three 500 kcal meals a day for three weeks, 650 kcal meals in the last week, a
+        // 2,400 kcal lunch today, and a scale falling half a kilo a week.
         var foods: [FoodEntry] = []
         for ago in 1...28 {
             let day = calendar.date(byAdding: .day, value: -ago, to: today)!
@@ -147,6 +196,10 @@ struct WeightPredictionParityTests {
                 ))
             }
         }
+        foods.append(FoodEntry(
+            name: "Lunch", calories: 2400, protein: 80, carbs: 250, fat: 110,
+            timestamp: calendar.date(byAdding: .hour, value: 12, to: today)!, source: .manual
+        ))
         let weights = stride(from: 28, through: 0, by: -4).map { ago in
             WeightEntry(date: calendar.date(byAdding: .hour, value: 7, to: calendar.date(byAdding: .day, value: -ago, to: today)!)!,
                         weightKg: 84 - Double(28 - ago) * 0.5 / 7)
@@ -156,9 +209,22 @@ struct WeightPredictionParityTests {
         let forecast = try #require(summary.result.forecast)
         #expect(forecast.completeDays >= 7)
         #expect(forecast.direction == -1)
-        // Eating more this week than the week before moves the goal later.
-        let shift = try #require(summary.goalShiftDays)
-        #expect(shift > 0)
+        // From tomorrow the plan applies; today counts what was eaten.
+        #expect(abs(forecast.todayBalance - forecast.dailyBalance - 900) < 1e-9)
+        let extra = try #require(forecast.todayExtra)
+        #expect(extra.kilocalories == 900)
+        #expect(extra.days >= 1)
+        #expect(extra.isGoal)
+        // The last three weeks averaged 1,650 kcal, over the 1,500 plan, so the goal comes later at that pace.
+        let habit = forecast.habit
+        #expect(habit.worse)
+        #expect(abs(habit.intake - 1650) < 1e-9)
+        guard case let .onTrack(planDays, _, _) = forecast.goal, case let .onTrack(habitDays, _, _) = habit.goal else {
+            Issue.record("expected goal dates, got \(forecast.goal) and \(habit.goal)")
+            return
+        }
+        #expect(habitDays > planDays)
+        #expect(summary.goalShiftDays != nil)
 
         let locked = WeightPrediction.make(foods: [], weights: weights, profile: profile, usesPounds: false, now: now, calendar: calendar)
         #expect(locked == .locked(completeDays: 0, weighInDays: 8))

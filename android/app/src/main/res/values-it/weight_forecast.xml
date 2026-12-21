@@ -5,7 +5,7 @@
     <string name="weight_forecast_locked">Registra i pasti per 7 giorni e pesati in 2 giorni per vedere quando raggiungerai il prossimo peso.</string>
     <string name="weight_forecast_progress">Pasti registrati %1$d/7 · Pesate %2$d/2</string>
     <string name="weight_forecast_last_week">Settimana scorsa: %1$s</string>
-    <string name="weight_forecast_footnote">Basata sui pasti registrati di recente, sulle pesate e sul mantenimento. Acqua e sale fanno variare la bilancia da un giorno all\'altro, quindi le date sono stime.</string>
+    <string name="weight_forecast_footnote">Entrambe le linee contano il cibo registrato dall\'ultima pesata, oggi compreso. Acqua e sale fanno variare la bilancia da un giorno all\'altro, quindi le date sono stime.</string>
     <string name="weight_forecast_next">Prossimo</string>
     <string name="weight_forecast_steady">Stabile</string>
     <string name="weight_forecast_levels_here">Si stabilizza qui</string>
@@ -17,4 +17,12 @@
     <string name="weight_forecast_from">Dal %1$s</string>
     <string name="weight_forecast_home_a11y">Prossimo peso %1$s intorno al %2$s</string>
     <string name="weight_forecast_no_weigh_ins_in_range">Nessuna pesata in questo periodo</string>
+    <string name="weight_forecast_legend_plan">Il tuo obiettivo calorico (%1$s kcal)</string>
+    <string name="weight_forecast_legend_habit">Ultime 3 settimane (%1$s kcal)</string>
+    <string name="weight_forecast_habit_date">Ritmo recente ≈ %1$s</string>
+    <string name="weight_forecast_habit_levels">Ritmo recente: si stabilizza intorno a %1$s</string>
+    <string name="weight_forecast_habit_not_reached">Ritmo recente: non raggiunto</string>
+    <string name="weight_forecast_today_extra">Le %1$s kcal in più di oggi spostano %2$s dal %3$s al %4$s.</string>
+    <string name="weight_forecast_habit_over">Ultimamente hai mangiato in media %1$s kcal al giorno, sopra il tuo obiettivo di %2$s kcal.</string>
+    <string name="weight_forecast_habit_under">Ultimamente hai mangiato in media %1$s kcal al giorno, sotto il tuo obiettivo di %2$s kcal.</string>
 </resources>

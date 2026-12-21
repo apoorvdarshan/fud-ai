@@ -5,7 +5,7 @@
     <string name="weight_forecast_locked">Zapisujte jídlo 7 dní a zvažte se ve 2 dnech, abyste viděli, kdy dosáhnete další váhy.</string>
     <string name="weight_forecast_progress">Dny s jídlem %1$d/7 · Vážení %2$d/2</string>
     <string name="weight_forecast_last_week">Minulý týden: %1$s</string>
-    <string name="weight_forecast_footnote">Podle vašich nedávných záznamů jídla, vážení a udržovacího příjmu. Voda a sůl mění údaj na váze ze dne na den, takže data jsou odhady.</string>
+    <string name="weight_forecast_footnote">Obě čáry počítají s jídlem zapsaným od posledního vážení včetně dneška. Voda a sůl mění údaj na váze ze dne na den, takže data jsou odhady.</string>
     <string name="weight_forecast_next">Další</string>
     <string name="weight_forecast_steady">Stabilní</string>
     <string name="weight_forecast_levels_here">Tady se ustálí</string>
@@ -17,4 +17,12 @@
     <string name="weight_forecast_from">Od %1$s</string>
     <string name="weight_forecast_home_a11y">Další váha %1$s kolem %2$s</string>
     <string name="weight_forecast_no_weigh_ins_in_range">V tomto období žádné vážení</string>
+    <string name="weight_forecast_legend_plan">Váš kalorický cíl (%1$s kcal)</string>
+    <string name="weight_forecast_legend_habit">Poslední 3 týdny (%1$s kcal)</string>
+    <string name="weight_forecast_habit_date">Nedávné tempo ≈ %1$s</string>
+    <string name="weight_forecast_habit_levels">Nedávné tempo: ustálí se kolem %1$s</string>
+    <string name="weight_forecast_habit_not_reached">Nedávné tempo: nedosaženo</string>
+    <string name="weight_forecast_today_extra">Dnešních %1$s kcal navíc posouvá %2$s z %3$s na %4$s.</string>
+    <string name="weight_forecast_habit_over">V poslední době jíte v průměru %1$s kcal denně, víc než váš cíl %2$s kcal.</string>
+    <string name="weight_forecast_habit_under">V poslední době jíte v průměru %1$s kcal denně, méně než váš cíl %2$s kcal.</string>
 </resources>

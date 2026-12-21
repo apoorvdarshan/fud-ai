@@ -5,7 +5,7 @@
     <string name="weight_forecast_locked">سجّل طعامك لمدة 7 أيام وزِن نفسك في يومين لترى متى ستصل إلى وزنك التالي.</string>
     <string name="weight_forecast_progress">سجلات الطعام %1$d/7 · مرات الوزن %2$d/2</string>
     <string name="weight_forecast_last_week">الأسبوع الماضي: %1$s</string>
-    <string name="weight_forecast_footnote">يعتمد على سجلات طعامك الأخيرة ومرات الوزن والسعرات اللازمة للثبات. الماء والملح يغيّران قراءة الميزان من يوم لآخر، لذا التواريخ تقديرية.</string>
+    <string name="weight_forecast_footnote">يحتسب الخطّان الطعام المسجّل منذ آخر وزن لك، بما في ذلك اليوم. الماء والملح يغيّران قراءة الميزان من يوم لآخر، لذا التواريخ تقديرية.</string>
     <string name="weight_forecast_next">التالي</string>
     <string name="weight_forecast_steady">ثابت</string>
     <string name="weight_forecast_levels_here">يستقر هنا</string>
@@ -17,4 +17,12 @@
     <string name="weight_forecast_from">من %1$s</string>
     <string name="weight_forecast_home_a11y">الوزن التالي %1$s في حوالي %2$s</string>
     <string name="weight_forecast_no_weigh_ins_in_range">لا توجد أوزان مسجلة في هذه الفترة</string>
+    <string name="weight_forecast_legend_plan">هدف السعرات (%1$s سعرة)</string>
+    <string name="weight_forecast_legend_habit">آخر 3 أسابيع (%1$s سعرة)</string>
+    <string name="weight_forecast_habit_date">بالوتيرة الأخيرة ≈ %1$s</string>
+    <string name="weight_forecast_habit_levels">بالوتيرة الأخيرة: يستقر قرب %1$s</string>
+    <string name="weight_forecast_habit_not_reached">بالوتيرة الأخيرة: لن يتحقق</string>
+    <string name="weight_forecast_today_extra">السعرات الزائدة اليوم (%1$s سعرة) تؤخر %2$s من %3$s إلى %4$s.</string>
+    <string name="weight_forecast_habit_over">متوسطك مؤخرًا %1$s سعرة يوميًا، أعلى من هدفك البالغ %2$s سعرة.</string>
+    <string name="weight_forecast_habit_under">متوسطك مؤخرًا %1$s سعرة يوميًا، أقل من هدفك البالغ %2$s سعرة.</string>
 </resources>

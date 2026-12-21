@@ -1,8 +1,10 @@
 import Foundation
 
 /// When the next whole kilogram or pound comes off (or goes on), and when the goal weight is
-/// reached, from logged food, weigh-ins and maintenance. The rules and shared test cases are in
-/// shared/weight-forecast; Android's `WeightPrediction` follows the same rules.
+/// reached, if the calorie goal is eaten from today on, beside the same forecast at the recent
+/// average. What was eaten since the last weigh-in,
+/// today included, counts. The rules and shared test cases are in shared/weight-forecast;
+/// Android's `WeightPrediction` follows the same rules.
 enum WeightPrediction {
     static let kilocaloriesPerKilogram = GoalEnergyMath.kilocaloriesPerKilogram
     static let poundsPerKilogram = 2.20462
@@ -19,12 +21,17 @@ enum WeightPrediction {
     static let formulaSpread = EmpiricalMaintenance.formulaSpread
 
     struct Inputs {
+        /// Diary days before today; incomplete days carry whatever was logged.
         var days: [EmpiricalMaintenance.Day]
         var weighIns: [EmpiricalMaintenance.WeighIn]
         /// Maintenance at the current weight, kcal a day, and how far off it may be.
         var maintenance: Double
         var maintenanceMargin: Double
         var activityFactor: Double
+        /// The calorie goal, eaten every day from tomorrow.
+        var plannedCalories: Double
+        /// Calories logged today so far.
+        var todayCalories: Double
         var goal: WeightGoal
         var goalKg: Double?
         var usesPounds: Bool
@@ -48,6 +55,27 @@ enum WeightPrediction {
         case beyondHorizon
     }
 
+    /// Today's calories past the plan, and how many days they move the goal (or the next weight) back.
+    struct TodayExtra: Equatable {
+        let kilocalories: Double
+        let days: Int
+        let isGoal: Bool
+    }
+
+    /// The forecast at the recent average instead of the plan, without a range.
+    struct Habit: Equatable {
+        let intake: Double
+        let plannedCalories: Double
+        let dailyBalance: Double
+        let todayBalance: Double
+        let levelOffKg: Double
+        /// The average is behind the plan for the goal.
+        let worse: Bool
+        /// When the plan's next target is reached at this pace.
+        let nextDays: Int?
+        let goal: GoalStatus
+    }
+
     struct Forecast: Equatable {
         let completeDays: Int
         let weighInDays: Int
@@ -57,22 +85,42 @@ enum WeightPrediction {
         let todayKg: Double
         /// Days from the last weigh-in to today.
         let todayOffset: Int
+        /// Each day's balance from the weigh-in day to yesterday, against maintenance at `startKg`.
+        let pastBalances: [Double]
+        /// Today's balance: the plan, or what has been eaten if that is more.
+        let todayBalance: Double
+        /// The plan's balance, every day from tomorrow.
         let dailyBalance: Double
-        /// The daily balance's uncertainty: the range uses `dailyBalance ± margin`.
+        /// The balance's uncertainty: the range moves today's and the plan's balance by it.
         let margin: Double
         /// Kcal a day that maintenance moves for each kilogram of weight.
         let slope: Double
         let levelOffKg: Double
-        /// −1 losing, 1 gaining, 0 holding steady.
+        /// −1 losing, 1 gaining, 0 holding steady, on the plan.
         let direction: Int
         let next: Target?
         let goal: GoalStatus
+        let todayExtra: TodayExtra?
+        let habit: Habit
 
-        /// Weight `daysFromToday` days from today, with the balance moved by `marginShift` margins.
-        func weight(daysFromToday: Double, marginShift: Double = 0) -> Double {
-            let balance = dailyBalance + marginShift * margin
-            let t = Double(todayOffset) + daysFromToday
-            return startKg + (balance / slope) * (1 - exp(-slope * t / WeightPrediction.kilocaloriesPerKilogram))
+        /// Weight `daysFromToday` days from today, on the plan or at the recent average (`habit`).
+        /// From today on the balances are moved by `marginShift` margins; before today the logged days apply.
+        func weight(daysFromToday: Double, marginShift: Double = 0, habit atHabit: Bool = false) -> Double {
+            let curve = Curve(startKg: startKg, slope: slope, past: pastBalances)
+            if daysFromToday <= 0 {
+                var t = Double(todayOffset) + daysFromToday
+                var w = startKg
+                for balance in pastBalances where t > 0 {
+                    w = curve.step(w, balance, min(t, 1))
+                    t -= 1
+                }
+                return w
+            }
+            let shift = marginShift * margin
+            let first = (atHabit ? habit.todayBalance : todayBalance) + shift
+            let then = (atHabit ? habit.dailyBalance : dailyBalance) + shift
+            if daysFromToday <= 1 { return curve.step(todayKg, first, daysFromToday) }
+            return curve.step(curve.step(todayKg, first, 1), then, daysFromToday - 1)
         }
     }
 
@@ -85,16 +133,72 @@ enum WeightPrediction {
         }
     }
 
+    /// Weight from the last weigh-in: a day's balance pulls weight toward `startKg + balance / slope`.
+    struct Curve {
+        let startKg: Double
+        let slope: Double
+        let todayKg: Double
+
+        init(startKg: Double, slope: Double, past: [Double]) {
+            self.startKg = startKg
+            self.slope = slope
+            var w = startKg
+            let level = { (balance: Double) in startKg + balance / slope }
+            for balance in past {
+                w = level(balance) + (w - level(balance)) * exp(-slope / WeightPrediction.kilocaloriesPerKilogram)
+            }
+            todayKg = w
+        }
+
+        func step(_ w: Double, _ balance: Double, _ days: Double) -> Double {
+            let level = startKg + balance / slope
+            return level + (w - level) * exp(-slope * days / WeightPrediction.kilocaloriesPerKilogram)
+        }
+
+        /// Days from today (today is day 1) until weight first reaches `target`, or nil.
+        /// Today has its own balance; every later day has `balance`.
+        func crossing(_ target: Double, today todayBalance: Double, then balance: Double) -> Int? {
+            let tomorrow = step(todayKg, todayBalance, 1)
+            if (target - todayKg) * (tomorrow - todayKg) > 0, abs(target - todayKg) <= abs(tomorrow - todayKg) { return 1 }
+            let gap = target - tomorrow
+            let reach = startKg + balance / slope - tomorrow
+            guard reach != 0, gap * reach > 0, abs(gap) < abs(reach) else { return nil }
+            let t = -(WeightPrediction.kilocaloriesPerKilogram / slope) * log(1 - gap / reach)
+            let day = 1 + Int((t - 1e-9).rounded(.up))
+            return day <= WeightPrediction.horizonDays ? day : nil
+        }
+
+        /// The goal's status when every day from tomorrow has `balance`, with a range `balance ± margin`.
+        func goalStatus(goal: WeightGoal, goalKg: Double?, today todayBalance: Double, then balance: Double, margin: Double) -> GoalStatus {
+            guard let goalKg, goal != .maintain else { return .none }
+            if goal == .lose ? todayKg <= goalKg : todayKg >= goalKg { return .reached }
+            let direction = abs(balance) < WeightPrediction.steadyKilocalories ? 0 : (balance > 0 ? 1 : -1)
+            guard direction == (goal == .lose ? -1 : 1) else { return .away }
+            let d = Double(direction)
+            if let days = crossing(goalKg, today: todayBalance, then: balance) {
+                let slow = balance - d * margin
+                return .onTrack(
+                    days: days,
+                    earliest: crossing(goalKg, today: todayBalance + d * margin, then: balance + d * margin),
+                    latest: slow * d > 0 ? crossing(goalKg, today: todayBalance - d * margin, then: slow) : nil
+                )
+            }
+            return (goalKg - (startKg + balance / slope)) * d >= 0 ? .levelsOff : .beyondHorizon
+        }
+    }
+
     static func compute(_ inputs: Inputs, now: Date = .now, calendar: Calendar = .current) -> Result {
         let today = calendar.startOfDay(for: now)
         func daysBefore(_ date: Date) -> Int {
             calendar.dateComponents([.day], from: calendar.startOfDay(for: date), to: today).day ?? 0
         }
 
-        let intake = inputs.days.filter { day in
+        var logged: [Int: EmpiricalMaintenance.Day] = [:]
+        for day in inputs.days {
             let ago = daysBefore(day.date)
-            return day.isComplete && ago >= 1 && ago <= intakeWindowDays
-        }.map { Double($0.calories) }
+            if ago >= 1 { logged[ago] = day }
+        }
+        let intake = logged.filter { $0.key <= intakeWindowDays && $0.value.isComplete }.map { Double($0.value.calories) }
 
         var readings: [Int: [Double]] = [:]
         for weighIn in inputs.weighIns {
@@ -108,10 +212,7 @@ enum WeightPrediction {
             return .locked(completeDays: intake.count, weighInDays: points.count)
         }
 
-        let n = Double(intake.count)
-        let mean = intake.reduce(0, +) / n
-        let variance = intake.reduce(0) { $0 + ($1 - mean) * ($1 - mean) } / (n - 1)
-        let intakeError = (variance / n).squareRoot()
+        let habit = intake.reduce(0, +) / Double(intake.count)
 
         let trend = points.filter { $0.x >= Double(-trendWindowDays) }
         let startKg: Double
@@ -128,26 +229,28 @@ enum WeightPrediction {
         }
 
         let slope = 10 * inputs.activityFactor
-        let balance = mean - inputs.maintenance
-        let margin = (intakeError * intakeError + inputs.maintenanceMargin * inputs.maintenanceMargin).squareRoot()
+        let maintenance = inputs.maintenance
         let todayOffset = Int(-last.x)
-        let todayKg = startKg + (balance / slope) * (1 - exp(-slope * Double(todayOffset) / kilocaloriesPerKilogram))
+        // The weigh-in day to yesterday: complete days as logged, the rest at the recent average
+        // or their partial log, whichever is more.
+        let pastBalances = stride(from: todayOffset, to: 0, by: -1).map { ago -> Double in
+            guard let day = logged[ago] else { return habit - maintenance }
+            return (day.isComplete ? Double(day.calories) : max(habit, Double(day.calories))) - maintenance
+        }
+        let curve = Curve(startKg: startKg, slope: slope, past: pastBalances)
+        let todayKg = curve.todayKg
+        let plan = inputs.plannedCalories
+        let balance = plan - maintenance
+        let todayBalance = max(inputs.todayCalories, plan) - maintenance
+        let margin = inputs.maintenanceMargin
         let direction = abs(balance) < steadyKilocalories ? 0 : (balance > 0 ? 1 : -1)
 
-        func crossing(_ target: Double, _ balance: Double) -> Int? {
-            let reach = balance / slope
-            let gap = target - startKg
-            guard balance != 0, gap * balance > 0, abs(gap) < abs(reach) else { return nil }
-            let t = -(kilocaloriesPerKilogram / slope) * log(1 - gap / reach)
-            let day = Int((t - 1e-9).rounded(.up))
-            guard day - todayOffset <= horizonDays else { return nil }
-            return max(1, day - todayOffset)
-        }
         func dates(_ target: Double) -> (Int?, Int?, Int?) {
-            let fast = balance + Double(direction) * margin
-            let slow = balance - Double(direction) * margin
-            return (crossing(target, balance), crossing(target, fast),
-                    slow * Double(direction) > 0 ? crossing(target, slow) : nil)
+            let d = Double(direction)
+            let slow = balance - d * margin
+            return (curve.crossing(target, today: todayBalance, then: balance),
+                    curve.crossing(target, today: todayBalance + d * margin, then: balance + d * margin),
+                    slow * d > 0 ? curve.crossing(target, today: todayBalance - d * margin, then: slow) : nil)
         }
 
         let goalKg = inputs.goalKg
@@ -174,25 +277,37 @@ enum WeightPrediction {
             next = Target(kg: target, isGoal: isGoal, days: days, earliest: earliest, latest: latest)
         }
 
-        let goal: GoalStatus
-        if let goalKg, inputs.goal != .maintain {
-            if inputs.goal == .lose ? todayKg <= goalKg : todayKg >= goalKg {
-                goal = .reached
-            } else if !towardGoal {
-                goal = .away
+        let goal = curve.goalStatus(goal: inputs.goal, goalKg: goalKg, today: todayBalance, then: balance, margin: margin)
+
+        var todayExtra: TodayExtra?
+        if inputs.todayCalories > plan {
+            let reached: (kg: Double, days: Int, isGoal: Bool)? = if case let .onTrack(days, _, _) = goal, let goalKg {
+                (goalKg, days, true)
+            } else if let next, let days = next.days {
+                (next.kg, days, next.isGoal)
             } else {
-                let (days, earliest, latest) = dates(goalKg)
-                if let days {
-                    goal = .onTrack(days: days, earliest: earliest, latest: latest)
-                } else if abs(goalKg - startKg) >= abs(balance / slope) {
-                    goal = .levelsOff
-                } else {
-                    goal = .beyondHorizon
-                }
+                nil
             }
-        } else {
-            goal = .none
+            if let reached, let without = curve.crossing(reached.kg, today: balance, then: balance), reached.days > without {
+                todayExtra = TodayExtra(kilocalories: inputs.todayCalories - plan, days: reached.days - without, isGoal: reached.isGoal)
+            }
         }
+
+        let habitBalance = habit - maintenance
+        let habitToday = max(inputs.todayCalories, habit) - maintenance
+        var habitGoal = curve.goalStatus(goal: inputs.goal, goalKg: goalKg, today: habitToday, then: habitBalance, margin: 0)
+        if case let .onTrack(days, _, _) = habitGoal { habitGoal = .onTrack(days: days, earliest: nil, latest: nil) }
+        let habitForecast = Habit(
+            intake: habit,
+            plannedCalories: plan,
+            dailyBalance: habitBalance,
+            todayBalance: habitToday,
+            levelOffKg: startKg + habitBalance / slope,
+            worse: (inputs.goal == .lose && habit - plan >= steadyKilocalories)
+                || (inputs.goal == .gain && plan - habit >= steadyKilocalories),
+            nextDays: next.flatMap { curve.crossing($0.kg, today: habitToday, then: habitBalance) },
+            goal: habitGoal
+        )
 
         return .ready(Forecast(
             completeDays: intake.count,
@@ -201,13 +316,17 @@ enum WeightPrediction {
             startKg: startKg,
             todayKg: todayKg,
             todayOffset: todayOffset,
+            pastBalances: pastBalances,
+            todayBalance: todayBalance,
             dailyBalance: balance,
             margin: margin,
             slope: slope,
             levelOffKg: startKg + balance / slope,
             direction: direction,
             next: next,
-            goal: goal
+            goal: goal,
+            todayExtra: todayExtra,
+            habit: habitForecast
         ))
     }
 }
@@ -261,6 +380,7 @@ extension WeightPrediction {
             EmpiricalMaintenance.Day(date: $0.date, calories: $0.calories, isComplete: $0.coverage == .likelyComplete)
         }
         let weighIns = weights.filter { $0.date < tomorrow }.map { EmpiricalMaintenance.WeighIn(date: $0.date, kg: $0.weightKg) }
+        let todayCalories = foods.filter { $0.timestamp >= today && $0.timestamp < tomorrow }.reduce(0) { $0 + $1.calories }
         let maintenance: Double
         let margin: Double
         if let measured = EmpiricalMaintenance.estimate(
@@ -278,6 +398,8 @@ extension WeightPrediction {
             maintenance: maintenance,
             maintenanceMargin: margin,
             activityFactor: profile.activityLevel.multiplier,
+            plannedCalories: Double(profile.effectiveCalories),
+            todayCalories: Double(todayCalories),
             goal: profile.goal,
             goalKg: profile.goalWeightKg,
             usesPounds: usesPounds

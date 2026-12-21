@@ -5,7 +5,7 @@
     <string name="weight_forecast_locked">Registre sua alimentação por 7 dias e pese-se em 2 dias para ver quando vai chegar ao próximo peso.</string>
     <string name="weight_forecast_progress">Registros de comida %1$d/7 · Pesagens %2$d/2</string>
     <string name="weight_forecast_last_week">Semana passada: %1$s</string>
-    <string name="weight_forecast_footnote">Baseado nos seus registros recentes de comida, pesagens e manutenção. Água e sal mudam a balança de um dia para o outro, então as datas são estimativas.</string>
+    <string name="weight_forecast_footnote">As duas linhas contam a comida registrada desde a sua última pesagem, incluindo hoje. Água e sal mudam a balança de um dia para o outro, então as datas são estimativas.</string>
     <string name="weight_forecast_next">Próximo</string>
     <string name="weight_forecast_steady">Estável</string>
     <string name="weight_forecast_levels_here">Estabiliza aqui</string>
@@ -17,4 +17,12 @@
     <string name="weight_forecast_from">A partir de %1$s</string>
     <string name="weight_forecast_home_a11y">Próximo peso %1$s por volta de %2$s</string>
     <string name="weight_forecast_no_weigh_ins_in_range">Nenhuma pesagem neste período</string>
+    <string name="weight_forecast_legend_plan">Sua meta de calorias (%1$s kcal)</string>
+    <string name="weight_forecast_legend_habit">Últimas 3 semanas (%1$s kcal)</string>
+    <string name="weight_forecast_habit_date">Ritmo recente ≈ %1$s</string>
+    <string name="weight_forecast_habit_levels">Ritmo recente: estabiliza perto de %1$s</string>
+    <string name="weight_forecast_habit_not_reached">Ritmo recente: não alcançado</string>
+    <string name="weight_forecast_today_extra">As %1$s kcal a mais de hoje mudam %2$s de %3$s para %4$s.</string>
+    <string name="weight_forecast_habit_over">Ultimamente você comeu em média %1$s kcal por dia, acima da sua meta de %2$s kcal.</string>
+    <string name="weight_forecast_habit_under">Ultimamente você comeu em média %1$s kcal por dia, abaixo da sua meta de %2$s kcal.</string>
 </resources>

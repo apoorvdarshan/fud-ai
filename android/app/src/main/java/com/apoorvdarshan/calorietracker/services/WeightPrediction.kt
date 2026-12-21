@@ -14,12 +14,12 @@ import kotlin.math.exp
 import kotlin.math.floor
 import kotlin.math.ln
 import kotlin.math.max
-import kotlin.math.sqrt
 
 /**
  * When the next whole kilogram or pound comes off (or goes on), and when the goal weight is
- * reached, from logged food, weigh-ins and maintenance. The rules and shared test cases are in
- * shared/weight-forecast; the iOS app's `WeightPrediction` follows the same rules.
+ * reached, if the calorie goal is eaten from today on, beside the same forecast at the recent
+ * average. What was eaten since the last weigh-in, today included, counts. The rules and shared
+ * test cases are in shared/weight-forecast; the iOS app's `WeightPrediction` follows the same rules.
  */
 object WeightPrediction {
     const val POUNDS_PER_KILOGRAM = 2.20462
@@ -35,12 +35,17 @@ object WeightPrediction {
     private const val KCAL_PER_KG = GoalEnergyMath.KILOCALORIES_PER_KILOGRAM
 
     data class Inputs(
+        /** Diary days before today; incomplete days carry whatever was logged. */
         val days: List<EmpiricalMaintenance.Day>,
         val weighIns: List<EmpiricalMaintenance.WeighIn>,
         /** Maintenance at the current weight, kcal a day, and how far off it may be. */
         val maintenance: Double,
         val maintenanceMargin: Double,
         val activityFactor: Double,
+        /** The calorie goal, eaten every day from tomorrow. */
+        val plannedCalories: Double,
+        /** Calories logged today so far. */
+        val todayCalories: Double,
         val goal: WeightGoal,
         val goalKg: Double?,
         val usesPounds: Boolean,
@@ -58,6 +63,70 @@ object WeightPrediction {
         data object BeyondHorizon : GoalStatus
     }
 
+    /** Today's calories past the plan, and how many days they move the goal (or the next weight) back. */
+    data class TodayExtra(val kilocalories: Double, val days: Int, val isGoal: Boolean)
+
+    /** The forecast at the recent average instead of the plan, without a range. [worse]: the
+     *  average is behind the plan for the goal. */
+    data class Habit(
+        val intake: Double,
+        val plannedCalories: Double,
+        val dailyBalance: Double,
+        val todayBalance: Double,
+        val levelOffKg: Double,
+        val worse: Boolean,
+        /** When the plan's next target is reached at this pace. */
+        val nextDays: Int?,
+        val goal: GoalStatus,
+    )
+
+    /** Weight from the last weigh-in: a day's balance pulls weight toward `startKg + balance / slope`. */
+    class Curve(val startKg: Double, val slope: Double, past: List<Double>) {
+        val todayKg: Double = past.fold(startKg) { w, balance -> step(w, balance, 1.0) }
+
+        fun step(w: Double, balance: Double, days: Double): Double {
+            val level = startKg + balance / slope
+            return level + (w - level) * exp(-slope * days / KCAL_PER_KG)
+        }
+
+        /** Days from today (today is day 1) until weight first reaches [target], or null.
+         *  Today has its own balance; every later day has [balance]. */
+        fun crossing(target: Double, todayBalance: Double, balance: Double): Int? {
+            val tomorrow = step(todayKg, todayBalance, 1.0)
+            if ((target - todayKg) * (tomorrow - todayKg) > 0 && abs(target - todayKg) <= abs(tomorrow - todayKg)) return 1
+            val gap = target - tomorrow
+            val reach = startKg + balance / slope - tomorrow
+            if (reach == 0.0 || gap * reach <= 0 || abs(gap) >= abs(reach)) return null
+            val t = -(KCAL_PER_KG / slope) * ln(1 - gap / reach)
+            val day = 1 + ceil(t - 1e-9).toInt()
+            return if (day <= HORIZON_DAYS) day else null
+        }
+
+        /** The goal's status when every day from tomorrow has [balance], with a range `balance ± margin`. */
+        fun goalStatus(goal: WeightGoal, goalKg: Double?, todayBalance: Double, balance: Double, margin: Double): GoalStatus {
+            if (goalKg == null || goal == WeightGoal.MAINTAIN) return GoalStatus.None
+            if (if (goal == WeightGoal.LOSE) todayKg <= goalKg else todayKg >= goalKg) return GoalStatus.Reached
+            val direction = direction(balance)
+            if (direction != (if (goal == WeightGoal.LOSE) -1 else 1)) return GoalStatus.Away
+            val days = crossing(goalKg, todayBalance, balance)
+            if (days != null) {
+                val slow = balance - direction * margin
+                return GoalStatus.OnTrack(
+                    days,
+                    crossing(goalKg, todayBalance + direction * margin, balance + direction * margin),
+                    if (slow * direction > 0) crossing(goalKg, todayBalance - direction * margin, slow) else null,
+                )
+            }
+            return if ((goalKg - (startKg + balance / slope)) * direction >= 0) GoalStatus.LevelsOff else GoalStatus.BeyondHorizon
+        }
+    }
+
+    private fun direction(balance: Double) = when {
+        abs(balance) < STEADY_KILOCALORIES -> 0
+        balance > 0 -> 1
+        else -> -1
+    }
+
     data class Forecast(
         val completeDays: Int,
         val weighInDays: Int,
@@ -67,22 +136,43 @@ object WeightPrediction {
         val todayKg: Double,
         /** Days from the last weigh-in to today. */
         val todayOffset: Int,
+        /** Each day's balance from the weigh-in day to yesterday, against maintenance at [startKg]. */
+        val pastBalances: List<Double>,
+        /** Today's balance: the plan, or what has been eaten if that is more. */
+        val todayBalance: Double,
+        /** The plan's balance, every day from tomorrow. */
         val dailyBalance: Double,
-        /** The daily balance's uncertainty: the range uses `dailyBalance ± margin`. */
+        /** The balance's uncertainty: the range moves today's and the plan's balance by it. */
         val margin: Double,
         /** Kcal a day that maintenance moves for each kilogram of weight. */
         val slope: Double,
         val levelOffKg: Double,
-        /** −1 losing, 1 gaining, 0 holding steady. */
+        /** −1 losing, 1 gaining, 0 holding steady, on the plan. */
         val direction: Int,
         val next: Target?,
         val goal: GoalStatus,
+        val todayExtra: TodayExtra?,
+        val habit: Habit,
     ) {
-        /** Weight [daysFromToday] days from today, with the balance moved by [marginShift] margins. */
-        fun weight(daysFromToday: Double, marginShift: Double = 0.0): Double {
-            val balance = dailyBalance + marginShift * margin
-            val t = todayOffset + daysFromToday
-            return startKg + (balance / slope) * (1 - exp(-slope * t / KCAL_PER_KG))
+        /** Weight [daysFromToday] days from today, on the plan or at the recent average ([habit]).
+         *  From today on the balances are moved by [marginShift] margins; before today the logged days apply. */
+        fun weight(daysFromToday: Double, marginShift: Double = 0.0, habit: Boolean = false): Double {
+            val curve = Curve(startKg, slope, pastBalances)
+            if (daysFromToday <= 0) {
+                var t = todayOffset + daysFromToday
+                var w = startKg
+                for (balance in pastBalances) {
+                    if (t <= 0) break
+                    w = curve.step(w, balance, minOf(t, 1.0))
+                    t -= 1
+                }
+                return w
+            }
+            val shift = marginShift * margin
+            val first = (if (habit) this.habit.todayBalance else todayBalance) + shift
+            val then = (if (habit) this.habit.dailyBalance else dailyBalance) + shift
+            if (daysFromToday <= 1) return curve.step(todayKg, first, daysFromToday)
+            return curve.step(curve.step(todayKg, first, 1.0), then, daysFromToday - 1)
         }
     }
 
@@ -94,10 +184,11 @@ object WeightPrediction {
     val Result.forecast: Forecast? get() = (this as? Result.Ready)?.forecast
 
     fun compute(inputs: Inputs, today: LocalDate = LocalDate.now()): Result {
-        val intake = inputs.days.filter { day ->
-            val ago = ChronoUnit.DAYS.between(day.date, today)
-            day.isComplete && ago in 1..INTAKE_WINDOW_DAYS.toLong()
-        }.map { it.calories.toDouble() }
+        val logged = inputs.days
+            .map { ChronoUnit.DAYS.between(it.date, today).toInt() to it }
+            .filter { it.first >= 1 }
+            .toMap()
+        val intake = logged.filter { it.key <= INTAKE_WINDOW_DAYS && it.value.isComplete }.map { it.value.calories.toDouble() }
 
         // x is days relative to today: −3 is three days ago.
         val points = inputs.weighIns
@@ -109,11 +200,7 @@ object WeightPrediction {
             return Result.Locked(intake.size, points.size)
         }
         val last = points.last()
-
-        val n = intake.size.toDouble()
-        val mean = intake.sum() / n
-        val variance = intake.sumOf { (it - mean) * (it - mean) } / (n - 1)
-        val intakeError = sqrt(variance / n)
+        val habit = intake.average()
 
         val trend = points.filter { it.first >= -TREND_WINDOW_DAYS.toDouble() }
         val startKg = if (trend.size >= TREND_MINIMUM_POINTS && trend.last().first - trend.first().first >= TREND_MINIMUM_SPAN_DAYS) {
@@ -128,33 +215,32 @@ object WeightPrediction {
         }
 
         val slope = 10 * inputs.activityFactor
-        val balance = mean - inputs.maintenance
-        val margin = sqrt(intakeError * intakeError + inputs.maintenanceMargin * inputs.maintenanceMargin)
+        val maintenance = inputs.maintenance
         val todayOffset = (-last.first).toInt()
-        val todayKg = startKg + (balance / slope) * (1 - exp(-slope * todayOffset / KCAL_PER_KG))
-        val direction = when {
-            abs(balance) < STEADY_KILOCALORIES -> 0
-            balance > 0 -> 1
-            else -> -1
+        // The weigh-in day to yesterday: complete days as logged, the rest at the recent average
+        // or their partial log, whichever is more.
+        val pastBalances = (todayOffset downTo 1).map { ago ->
+            val day = logged[ago]
+            when {
+                day == null -> habit
+                day.isComplete -> day.calories.toDouble()
+                else -> max(habit, day.calories.toDouble())
+            } - maintenance
         }
-
-        fun crossing(target: Double, balance: Double): Int? {
-            val reach = balance / slope
-            val gap = target - startKg
-            if (balance == 0.0 || gap * balance <= 0 || abs(gap) >= abs(reach)) return null
-            val t = -(KCAL_PER_KG / slope) * ln(1 - gap / reach)
-            val day = ceil(t - 1e-9).toInt()
-            if (day - todayOffset > HORIZON_DAYS) return null
-            return max(1, day - todayOffset)
-        }
+        val curve = Curve(startKg, slope, pastBalances)
+        val todayKg = curve.todayKg
+        val plan = inputs.plannedCalories
+        val balance = plan - maintenance
+        val todayBalance = max(inputs.todayCalories, plan) - maintenance
+        val margin = inputs.maintenanceMargin
+        val direction = direction(balance)
 
         fun dates(target: Double): Triple<Int?, Int?, Int?> {
-            val fast = balance + direction * margin
             val slow = balance - direction * margin
             return Triple(
-                crossing(target, balance),
-                crossing(target, fast),
-                if (slow * direction > 0) crossing(target, slow) else null,
+                curve.crossing(target, todayBalance, balance),
+                curve.crossing(target, todayBalance + direction * margin, balance + direction * margin),
+                if (slow * direction > 0) curve.crossing(target, todayBalance - direction * margin, slow) else null,
             )
         }
 
@@ -178,19 +264,37 @@ object WeightPrediction {
             Target(target, isGoal, days, earliest, latest)
         }
 
-        val goal: GoalStatus = when {
-            goalKg == null || inputs.goal == WeightGoal.MAINTAIN -> GoalStatus.None
-            if (inputs.goal == WeightGoal.LOSE) todayKg <= goalKg else todayKg >= goalKg -> GoalStatus.Reached
-            !towardGoal -> GoalStatus.Away
-            else -> {
-                val (days, earliest, latest) = dates(goalKg)
-                when {
-                    days != null -> GoalStatus.OnTrack(days, earliest, latest)
-                    abs(goalKg - startKg) >= abs(balance / slope) -> GoalStatus.LevelsOff
-                    else -> GoalStatus.BeyondHorizon
-                }
+        val goal = curve.goalStatus(inputs.goal, goalKg, todayBalance, balance, margin)
+
+        val todayExtra = if (inputs.todayCalories <= plan) null else {
+            val reached: Triple<Double, Int, Boolean>? = when {
+                goal is GoalStatus.OnTrack && goalKg != null -> Triple(goalKg, goal.days, true)
+                next?.days != null -> Triple(next.kg, next.days, next.isGoal)
+                else -> null
+            }
+            reached?.let { (kg, days, isGoal) ->
+                val without = curve.crossing(kg, balance, balance)
+                if (without != null && days > without) TodayExtra(inputs.todayCalories - plan, days - without, isGoal) else null
             }
         }
+
+        val habitBalance = habit - maintenance
+        val habitToday = max(inputs.todayCalories, habit) - maintenance
+        val worse = (inputs.goal == WeightGoal.LOSE && habit - plan >= STEADY_KILOCALORIES) ||
+            (inputs.goal == WeightGoal.GAIN && plan - habit >= STEADY_KILOCALORIES)
+        val habitGoal = curve.goalStatus(inputs.goal, goalKg, habitToday, habitBalance, 0.0).let {
+            if (it is GoalStatus.OnTrack) GoalStatus.OnTrack(it.days, null, null) else it
+        }
+        val habitForecast = Habit(
+            intake = habit,
+            plannedCalories = plan,
+            dailyBalance = habitBalance,
+            todayBalance = habitToday,
+            levelOffKg = startKg + habitBalance / slope,
+            worse = worse,
+            nextDays = next?.let { curve.crossing(it.kg, habitToday, habitBalance) },
+            goal = habitGoal,
+        )
 
         return Result.Ready(
             Forecast(
@@ -200,6 +304,8 @@ object WeightPrediction {
                 startKg = startKg,
                 todayKg = todayKg,
                 todayOffset = todayOffset,
+                pastBalances = pastBalances,
+                todayBalance = todayBalance,
                 dailyBalance = balance,
                 margin = margin,
                 slope = slope,
@@ -207,6 +313,8 @@ object WeightPrediction {
                 direction = direction,
                 next = next,
                 goal = goal,
+                todayExtra = todayExtra,
+                habit = habitForecast,
             )
         )
     }
@@ -246,6 +354,7 @@ object WeightPrediction {
         }
         val weighIns = weights.map { EmpiricalMaintenance.WeighIn(it.date.atZone(zone).toLocalDate(), it.weightKg) }
             .filter { !it.date.isAfter(today) }
+        val todayCalories = foods.filter { it.timestamp.atZone(zone).toLocalDate() == today }.sumOf { it.calories }
         val measured = EmpiricalMaintenance.estimate(days, weighIns, profile.tdee, today)
         val maintenance = measured?.calories?.toDouble() ?: (profile.planMaintenance ?: profile.tdee.toInt()).toDouble()
         val margin = measured?.margin?.toDouble() ?: (maintenance * EmpiricalMaintenance.FORMULA_SPREAD)
@@ -256,6 +365,8 @@ object WeightPrediction {
                 maintenance = maintenance,
                 maintenanceMargin = margin,
                 activityFactor = profile.activityLevel.multiplier,
+                plannedCalories = profile.effectiveCalories.toDouble(),
+                todayCalories = todayCalories.toDouble(),
                 goal = profile.goal,
                 goalKg = profile.goalWeightKg,
                 usesPounds = usesPounds,

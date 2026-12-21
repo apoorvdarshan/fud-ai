@@ -5,7 +5,7 @@
     <string name="weight_forecast_locked">Növbəti çəkinə nə vaxt çatacağını görmək üçün 7 gün yeməyini qeyd et və 2 gün çəkil.</string>
     <string name="weight_forecast_progress">Yemək qeydləri %1$d/7 · Çəkilmələr %2$d/2</string>
     <string name="weight_forecast_last_week">Keçən həftə: %1$s</string>
-    <string name="weight_forecast_footnote">Son yemək qeydlərinə, çəkilmələrinə və saxlanma kalorisinə əsaslanır. Su və duz tərəzini gündən-günə dəyişir, ona görə tarixlər təxminidir.</string>
+    <string name="weight_forecast_footnote">Hər iki xətt son çəkilmədən bəri, bu gün də daxil, qeyd olunan yeməyi sayır. Su və duz tərəzini gündən-günə dəyişir, ona görə tarixlər təxminidir.</string>
     <string name="weight_forecast_next">Növbəti</string>
     <string name="weight_forecast_steady">Sabit</string>
     <string name="weight_forecast_levels_here">Burada sabitləşir</string>
@@ -17,4 +17,12 @@
     <string name="weight_forecast_from">%1$s tarixindən</string>
     <string name="weight_forecast_home_a11y">Növbəti çəki %1$s, təxminən %2$s</string>
     <string name="weight_forecast_no_weigh_ins_in_range">Bu dövrdə çəkilmə yoxdur</string>
+    <string name="weight_forecast_legend_plan">Kalori hədəfin (%1$s kkal)</string>
+    <string name="weight_forecast_legend_habit">Son 3 həftə (%1$s kkal)</string>
+    <string name="weight_forecast_habit_date">Son temp ≈ %1$s</string>
+    <string name="weight_forecast_habit_levels">Son temp: %1$s ətrafında sabitləşir</string>
+    <string name="weight_forecast_habit_not_reached">Son temp: çatılmır</string>
+    <string name="weight_forecast_today_extra">Bu günkü əlavə %1$s kkal %2$s tarixini %3$s-dən %4$s-ə keçirir.</string>
+    <string name="weight_forecast_habit_over">Son vaxtlar gündə orta hesabla %1$s kkal yeyirsən, %2$s kkal hədəfindən çox.</string>
+    <string name="weight_forecast_habit_under">Son vaxtlar gündə orta hesabla %1$s kkal yeyirsən, %2$s kkal hədəfindən az.</string>
 </resources>

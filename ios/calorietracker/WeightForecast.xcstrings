@@ -1,115 +1,115 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "Based on your recent food logs, weigh-ins and maintenance. Water and salt move the scale day to day, so dates are estimates." : {
+    "Both lines count the food logged since your last weigh-in, today included. Water and salt move the scale day to day, so dates are estimates." : {
       "comment" : "Weight forecast: how it is worked out, under the card.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يعتمد على سجلات طعامك الأخيرة ومرات الوزن والسعرات اللازمة للثبات. الماء والملح يغيّران قراءة الميزان من يوم لآخر، لذا التواريخ تقديرية."
+            "value" : "يحتسب الخطّان الطعام المسجّل منذ آخر وزن لك، بما في ذلك اليوم. الماء والملح يغيّران قراءة الميزان من يوم لآخر، لذا التواريخ تقديرية."
           }
         },
         "az" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Son yemək qeydlərinə, çəkilmələrinə və saxlanma kalorisinə əsaslanır. Su və duz tərəzini gündən-günə dəyişir, ona görə tarixlər təxminidir."
+            "value" : "Hər iki xətt son çəkilmədən bəri, bu gün də daxil, qeyd olunan yeməyi sayır. Su və duz tərəzini gündən-günə dəyişir, ona görə tarixlər təxminidir."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Podle vašich nedávných záznamů jídla, vážení a udržovacího příjmu. Voda a sůl mění údaj na váze ze dne na den, takže data jsou odhady."
+            "value" : "Obě čáry počítají s jídlem zapsaným od posledního vážení včetně dneška. Voda a sůl mění údaj na váze ze dne na den, takže data jsou odhady."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Basiert auf deinen letzten Essensprotokollen, Wiegungen und deinem Erhaltungsbedarf. Wasser und Salz verändern die Waage von Tag zu Tag, daher sind die Daten Schätzungen."
+            "value" : "Beide Linien zählen das Essen seit deiner letzten Wiegung mit, heute eingeschlossen. Wasser und Salz verändern die Waage von Tag zu Tag, daher sind die Daten Schätzungen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Basado en tus registros de comida recientes, pesajes y mantenimiento. El agua y la sal mueven la báscula de un día a otro, así que las fechas son estimaciones."
+            "value" : "Ambas líneas cuentan la comida registrada desde tu último pesaje, incluido hoy. El agua y la sal mueven la báscula de un día a otro, así que las fechas son estimaciones."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Basé sur vos repas récents, vos pesées et votre maintenance. L'eau et le sel font varier la balance d'un jour à l'autre, ces dates sont donc des estimations."
+            "value" : "Les deux courbes comptent les repas saisis depuis votre dernière pesée, aujourd'hui compris. L'eau et le sel font varier la balance d'un jour à l'autre, ces dates sont donc des estimations."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "आपके हाल के खाने के लॉग, वज़न और मेंटेनेंस पर आधारित। पानी और नमक से तराज़ू रोज़ बदलता है, इसलिए तारीखें अनुमान हैं।"
+            "value" : "दोनों लाइनें आपके पिछले वज़न के बाद से, आज समेत, लॉग किया गया खाना गिनती हैं। पानी और नमक से तराज़ू रोज़ बदलता है, इसलिए तारीखें अनुमान हैं।"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Basata sui pasti registrati di recente, sulle pesate e sul mantenimento. Acqua e sale fanno variare la bilancia da un giorno all'altro, quindi le date sono stime."
+            "value" : "Entrambe le linee contano il cibo registrato dall'ultima pesata, oggi compreso. Acqua e sale fanno variare la bilancia da un giorno all'altro, quindi le date sono stime."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "最近の食事記録、体重測定、維持カロリーをもとに計算しています。水分や塩分で体重は日々変わるため、日付は目安です。"
+            "value" : "どちらの線も、前回の体重測定以降(今日を含む)に記録した食事を反映しています。水分や塩分で体重は日々変わるため、日付は目安です。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "최근 식사 기록, 체중 측정, 유지 칼로리를 바탕으로 합니다. 수분과 염분 때문에 체중은 매일 달라지므로 날짜는 예상치입니다."
+            "value" : "두 선 모두 마지막 체중 측정 이후 오늘까지 기록한 식사를 반영합니다. 수분과 염분 때문에 체중은 매일 달라지므로 날짜는 예상치입니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gebaseerd op je recente eetlogs, wegingen en onderhoud. Water en zout laten de weegschaal per dag schommelen, dus de datums zijn schattingen."
+            "value" : "Beide lijnen tellen het eten mee dat je sinds je laatste weging hebt gelogd, vandaag inbegrepen. Water en zout laten de weegschaal per dag schommelen, dus de datums zijn schattingen."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Na podstawie ostatnich posiłków, ważeń i zapotrzebowania. Woda i sól zmieniają wskazania wagi z dnia na dzień, więc daty są szacunkowe."
+            "value" : "Obie linie uwzględniają posiłki zapisane od ostatniego ważenia, łącznie z dzisiejszymi. Woda i sól zmieniają wskazania wagi z dnia na dzień, więc daty są szacunkowe."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Baseado nos seus registros recentes de comida, pesagens e manutenção. Água e sal mudam a balança de um dia para o outro, então as datas são estimativas."
+            "value" : "As duas linhas contam a comida registrada desde a sua última pesagem, incluindo hoje. Água e sal mudam a balança de um dia para o outro, então as datas são estimativas."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pe baza meselor recente, a cântăririlor și a necesarului de menținere. Apa și sarea modifică cântarul de la o zi la alta, așa că datele sunt estimări."
+            "value" : "Ambele linii iau în calcul mâncarea înregistrată de la ultima cântărire, inclusiv azi. Apa și sarea modifică cântarul de la o zi la alta, așa că datele sunt estimări."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "На основе ваших недавних записей питания, взвешиваний и поддерживающей калорийности. Вода и соль меняют показания весов день ото дня, поэтому даты приблизительны."
+            "value" : "Обе линии учитывают еду, записанную с последнего взвешивания, включая сегодня. Вода и соль меняют показания весов день ото дня, поэтому даты приблизительны."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Son yemek kayıtlarına, tartılmalarına ve koruma kalorine göre hesaplanır. Su ve tuz teraziyi günden güne değiştirir, bu yüzden tarihler tahminidir."
+            "value" : "İki çizgi de son tartılmandan bu yana, bugün dahil, kaydettiğin yemeği hesaba katar. Su ve tuz teraziyi günden güne değiştirir, bu yüzden tarihler tahminidir."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "На основі ваших нещодавніх записів харчування, зважувань і підтримувальної калорійності. Вода й сіль змінюють показники ваг щодня, тож дати приблизні."
+            "value" : "Обидві лінії враховують їжу, записану з останнього зважування, включно з сьогоднішньою. Вода й сіль змінюють показники ваг щодня, тож дати приблизні."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "根据你最近的饮食记录、称重和维持热量计算。水分和盐分会让体重每天波动，所以日期只是估计。"
+            "value" : "两条线都计入了你上次称重以来(包括今天)记录的饮食。水分和盐分会让体重每天波动，所以日期只是估计。"
           }
         }
       }
@@ -792,6 +792,119 @@
         }
       }
     },
+    "Last 3 weeks (%@ kcal)" : {
+      "comment" : "Weight forecast chart legend: the line if the last three weeks' average calories carry on.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آخر 3 أسابيع (%@ سعرة)"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son 3 həftə (%@ kkal)"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poslední 3 týdny (%@ kcal)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzte 3 Wochen (%@ kcal)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Últimas 3 semanas (%@ kcal)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3 dernières semaines (%@ kcal)"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पिछले 3 हफ़्ते (%@ kcal)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ultime 3 settimane (%@ kcal)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直近3週間 (%@ kcal)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 3주 (%@ kcal)"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laatste 3 weken (%@ kcal)"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ostatnie 3 tygodnie (%@ kcal)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Últimas 3 semanas (%@ kcal)"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ultimele 3 săptămâni (%@ kcal)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Последние 3 недели (%@ ккал)"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son 3 hafta (%@ kcal)"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Останні 3 тижні (%@ ккал)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近 3 周 (%@ 千卡)"
+          }
+        }
+      }
+    },
     "Last week: %@" : {
       "comment" : "Weight forecast: the goal date the forecast gave a week ago.",
       "localizations" : {
@@ -901,6 +1014,232 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "上周：%1$@"
+          }
+        }
+      }
+    },
+    "Lately you've averaged %@ kcal a day, over your %@ kcal goal." : {
+      "comment" : "Weight forecast: the last three weeks' average calories are over the calorie goal.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "متوسطك مؤخرًا %1$@ سعرة يوميًا، أعلى من هدفك البالغ %2$@ سعرة."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son vaxtlar gündə orta hesabla %1$@ kkal yeyirsən, %2$@ kkal hədəfindən çox."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V poslední době jíte v průměru %1$@ kcal denně, víc než váš cíl %2$@ kcal."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zuletzt hast du im Schnitt %1$@ kcal am Tag gegessen, mehr als dein Ziel von %2$@ kcal."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Últimamente has comido una media de %1$@ kcal al día, por encima de tu objetivo de %2$@ kcal."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ces derniers temps, vous mangez en moyenne %1$@ kcal par jour, au-dessus de votre objectif de %2$@ kcal."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हाल में आपने औसतन रोज़ %1$@ kcal खाईं, जो आपके %2$@ kcal लक्ष्य से ज़्यादा है।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ultimamente hai mangiato in media %1$@ kcal al giorno, sopra il tuo obiettivo di %2$@ kcal."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近の平均は1日 %1$@ kcal で、目標の %2$@ kcal を上回っています。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 하루 평균 %1$@ kcal를 드셔서 목표 %2$@ kcal보다 많아요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De laatste tijd eet je gemiddeld %1$@ kcal per dag, boven je doel van %2$@ kcal."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ostatnio jesz średnio %1$@ kcal dziennie, więcej niż Twój cel %2$@ kcal."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ultimamente você comeu em média %1$@ kcal por dia, acima da sua meta de %2$@ kcal."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "În ultima vreme ai mâncat în medie %1$@ kcal pe zi, peste obiectivul tău de %2$@ kcal."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В последнее время вы съедаете в среднем %1$@ ккал в день — больше вашей цели в %2$@ ккал."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son zamanlarda günde ortalama %1$@ kcal yiyorsun, %2$@ kcal hedefinin üzerinde."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Останнім часом ви з'їдаєте в середньому %1$@ ккал на день — більше за вашу ціль %2$@ ккал."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你最近平均每天摄入 %1$@ 千卡，高于 %2$@ 千卡的目标。"
+          }
+        }
+      }
+    },
+    "Lately you've averaged %@ kcal a day, under your %@ kcal goal." : {
+      "comment" : "Weight forecast: the last three weeks' average calories are under the calorie goal.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "متوسطك مؤخرًا %1$@ سعرة يوميًا، أقل من هدفك البالغ %2$@ سعرة."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son vaxtlar gündə orta hesabla %1$@ kkal yeyirsən, %2$@ kkal hədəfindən az."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V poslední době jíte v průměru %1$@ kcal denně, méně než váš cíl %2$@ kcal."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zuletzt hast du im Schnitt %1$@ kcal am Tag gegessen, weniger als dein Ziel von %2$@ kcal."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Últimamente has comido una media de %1$@ kcal al día, por debajo de tu objetivo de %2$@ kcal."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ces derniers temps, vous mangez en moyenne %1$@ kcal par jour, en dessous de votre objectif de %2$@ kcal."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हाल में आपने औसतन रोज़ %1$@ kcal खाईं, जो आपके %2$@ kcal लक्ष्य से कम है।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ultimamente hai mangiato in media %1$@ kcal al giorno, sotto il tuo obiettivo di %2$@ kcal."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近の平均は1日 %1$@ kcal で、目標の %2$@ kcal を下回っています。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 하루 평균 %1$@ kcal를 드셔서 목표 %2$@ kcal보다 적어요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De laatste tijd eet je gemiddeld %1$@ kcal per dag, onder je doel van %2$@ kcal."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ostatnio jesz średnio %1$@ kcal dziennie, mniej niż Twój cel %2$@ kcal."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ultimamente você comeu em média %1$@ kcal por dia, abaixo da sua meta de %2$@ kcal."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "În ultima vreme ai mâncat în medie %1$@ kcal pe zi, sub obiectivul tău de %2$@ kcal."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В последнее время вы съедаете в среднем %1$@ ккал в день — меньше вашей цели в %2$@ ккал."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son zamanlarda günde ortalama %1$@ kcal yiyorsun, %2$@ kcal hedefinin altında."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Останнім часом ви з'їдаєте в середньому %1$@ ккал на день — менше за вашу ціль %2$@ ккал."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你最近平均每天摄入 %1$@ 千卡，低于 %2$@ 千卡的目标。"
           }
         }
       }
@@ -1696,6 +2035,458 @@
         }
       }
     },
+    "Recent pace ≈ %@" : {
+      "comment" : "Weight forecast: the date if the last three weeks' average calories carry on.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بالوتيرة الأخيرة ≈ %@"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son temp ≈ %@"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nedávné tempo ≈ %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktuelles Tempo ≈ %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ritmo reciente ≈ %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rythme récent ≈ %@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हाल की रफ़्तार ≈ %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ritmo recente ≈ %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近のペース ≈ %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 속도 ≈ %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recent tempo ≈ %@"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ostatnie tempo ≈ %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ritmo recente ≈ %@"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ritmul recent ≈ %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Текущий темп ≈ %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son tempo ≈ %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нещодавній темп ≈ %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按最近节奏 ≈ %@"
+          }
+        }
+      }
+    },
+    "Recent pace: levels off near %@" : {
+      "comment" : "Weight forecast: at the last three weeks' average weight settles before this.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بالوتيرة الأخيرة: يستقر قرب %@"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son temp: %@ ətrafında sabitləşir"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nedávné tempo: ustálí se kolem %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktuelles Tempo: pendelt sich bei etwa %@ ein"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ritmo reciente: se estabiliza cerca de %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rythme récent : se stabilise vers %@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हाल की रफ़्तार: %@ के आसपास रुक जाएगा"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ritmo recente: si stabilizza intorno a %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近のペース: %@付近で横ばい"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 속도: %@ 근처에서 정체"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recent tempo: stabiliseert rond %@"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ostatnie tempo: ustabilizuje się przy %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ritmo recente: estabiliza perto de %@"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ritmul recent: se stabilizează în jur de %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Текущий темп: остановится около %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son tempo: %@ civarında sabitlenir"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нещодавній темп: зупиниться біля %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按最近节奏：在 %@ 附近趋于稳定"
+          }
+        }
+      }
+    },
+    "Recent pace: not reached" : {
+      "comment" : "Weight forecast: at the last three weeks' average this weight is not reached.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بالوتيرة الأخيرة: لن يتحقق"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son temp: çatılmır"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nedávné tempo: nedosaženo"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktuelles Tempo: nicht erreicht"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ritmo reciente: no se alcanza"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rythme récent : non atteint"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हाल की रफ़्तार: नहीं पहुँचेंगे"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ritmo recente: non raggiunto"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近のペース: 到達しません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 속도: 도달하지 못함"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recent tempo: niet bereikt"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ostatnie tempo: nieosiągalne"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ritmo recente: não alcançado"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ritmul recent: nu se atinge"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Текущий темп: не достигается"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son tempo: ulaşılmıyor"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нещодавній темп: не досягається"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按最近节奏：无法达到"
+          }
+        }
+      }
+    },
+    "Today's extra %@ kcal moves %@ from %@ to %@." : {
+      "comment" : "Weight forecast: today's food is over the calorie goal. The calories, the weight, the date without the extra, the date with it.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "السعرات الزائدة اليوم (%1$@ سعرة) تؤخر %2$@ من %3$@ إلى %4$@."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu günkü əlavə %1$@ kkal %2$@ tarixini %3$@-dən %4$@-ə keçirir."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dnešních %1$@ kcal navíc posouvá %2$@ z %3$@ na %4$@."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine %1$@ kcal zu viel heute verschieben %2$@ vom %3$@ auf den %4$@."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las %1$@ kcal de más de hoy mueven %2$@ del %3$@ al %4$@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos %1$@ kcal en trop aujourd'hui repoussent %2$@ du %3$@ au %4$@."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आज की अतिरिक्त %1$@ kcal से %2$@ %3$@ से खिसककर %4$@ हो गया है।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le %1$@ kcal in più di oggi spostano %2$@ dal %3$@ al %4$@."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日の超過分 %1$@ kcal で、%2$@ の予定日が %3$@ から %4$@ に延びました。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘 초과한 %1$@ kcal로 %2$@ 도달일이 %3$@에서 %4$@(으)로 늦어졌어요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je %1$@ kcal extra van vandaag schuiven %2$@ op van %3$@ naar %4$@."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dzisiejsze dodatkowe %1$@ kcal przesuwa %2$@ z %3$@ na %4$@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As %1$@ kcal a mais de hoje mudam %2$@ de %3$@ para %4$@."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cele %1$@ kcal în plus de azi mută %2$@ de pe %3$@ pe %4$@."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сегодняшние лишние %1$@ ккал сдвигают %2$@ с %3$@ на %4$@."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bugünkü fazladan %1$@ kcal, %2$@ tarihini %3$@ yerine %4$@ yapıyor."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сьогоднішні зайві %1$@ ккал зсувають %2$@ з %3$@ на %4$@."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今天多吃的 %1$@ 千卡让 %2$@ 从 %3$@ 推迟到 %4$@。"
+          }
+        }
+      }
+    },
     "Weight Forecast" : {
       "comment" : "Progress: title of the card predicting future weight.",
       "localizations" : {
@@ -1805,6 +2596,119 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "体重预测"
+          }
+        }
+      }
+    },
+    "Your calorie goal (%@ kcal)" : {
+      "comment" : "Weight forecast chart legend: the line if the calorie goal is eaten every day.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هدف السعرات (%@ سعرة)"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalori hədəfin (%@ kkal)"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Váš kalorický cíl (%@ kcal)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Kalorienziel (%@ kcal)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu objetivo de calorías (%@ kcal)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre objectif calorique (%@ kcal)"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपका कैलोरी लक्ष्य (%@ kcal)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il tuo obiettivo calorico (%@ kcal)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カロリー目標 (%@ kcal)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "칼로리 목표 (%@ kcal)"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je caloriedoel (%@ kcal)"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twój cel kaloryczny (%@ kcal)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sua meta de calorias (%@ kcal)"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obiectivul tău caloric (%@ kcal)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваша цель по калориям (%@ ккал)"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalori hedefin (%@ kcal)"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваша ціль за калоріями (%@ ккал)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的热量目标 (%@ 千卡)"
           }
         }
       }

@@ -15,6 +15,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.TrendingDown
 import androidx.compose.material.icons.automirrored.filled.TrendingUp
 import androidx.compose.material.icons.filled.DragHandle
+import androidx.compose.material.icons.filled.Restaurant
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material.icons.filled.ShowChart
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -78,8 +80,9 @@ class WeightForecastFormat(val usesPounds: Boolean, val today: LocalDate = Local
     }
 }
 
-/** Progress: where weight is heading at the current intake, when the next whole kilogram or
- *  pound is reached, and when the goal is. Mirrors the iOS `WeightForecastCard`. */
+/** Progress: where weight is heading on the calorie goal and at the last three weeks' average,
+ *  when the next whole kilogram or pound is reached, and when the goal is. Mirrors the iOS
+ *  `WeightForecastCard`. */
 @Composable
 fun WeightForecastCard(
     summary: WeightPrediction.Summary,
@@ -131,12 +134,15 @@ private fun Ready(
     format: WeightForecastFormat,
 ) {
     ForecastChart(forecast, pastWeights, goalKg, horizonDays(forecast), format)
+    Legend(forecast)
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         NextTile(forecast, format, Modifier.weight(1f))
         if (goalKg != null && forecast.goal != WeightPrediction.GoalStatus.None) {
             GoalTile(forecast, goalKg, format, Modifier.weight(1f))
         }
     }
+    forecast.todayExtra?.let { TodayExtraNote(it, forecast, goalKg, format) }
+    if (forecast.habit.worse) HabitWarning(forecast.habit)
     val goal = forecast.goal
     if (shift != null && goal is WeightPrediction.GoalStatus.OnTrack) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.testTag("progress.weightForecast.shift")) {
@@ -156,9 +162,100 @@ private fun Ready(
     Text(stringResource(R.string.weight_forecast_footnote), fontSize = 11.sp, color = secondary(), lineHeight = 14.sp)
 }
 
+private fun kcal(value: Double): String = NumberFormat.getIntegerInstance().format(value.roundToInt())
+
+/** Orange when the recent average is behind the goal, otherwise grey. */
+@Composable
+private fun habitColor(forecast: WeightPrediction.Forecast) = if (forecast.habit.worse) AwayOrange else secondary()
+
+/** Which line is which: the calorie goal, and the last three weeks' average. */
+@Composable
+private fun Legend(forecast: WeightPrediction.Forecast) {
+    Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
+        LegendItem(AppColors.Calorie, stringResource(R.string.weight_forecast_legend_plan, kcal(forecast.habit.plannedCalories)))
+        LegendItem(habitColor(forecast), stringResource(R.string.weight_forecast_legend_habit, kcal(forecast.habit.intake)))
+    }
+}
+
+@Composable
+private fun LegendItem(color: Color, text: String) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        androidx.compose.foundation.layout.Box(
+            Modifier.width(14.dp).height(3.dp).clip(RoundedCornerShape(2.dp)).background(color)
+        )
+        androidx.compose.foundation.layout.Spacer(Modifier.width(5.dp))
+        Text(text, fontSize = 11.sp, fontWeight = FontWeight.Medium, color = secondary(), maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
+}
+
+@Composable
+private fun WarningRow(icon: androidx.compose.ui.graphics.vector.ImageVector, tag: String, text: String) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .background(AwayOrange.copy(alpha = 0.08f))
+            .padding(10.dp)
+            .testTag(tag)
+            .semantics(mergeDescendants = true) {},
+        verticalAlignment = Alignment.Top
+    ) {
+        Icon(icon, null, tint = AwayOrange, modifier = Modifier.size(14.dp).padding(top = 1.dp))
+        androidx.compose.foundation.layout.Spacer(Modifier.width(8.dp))
+        Text(text, fontSize = 12.sp, fontWeight = FontWeight.Medium, lineHeight = 16.sp)
+    }
+}
+
+/** Today's calories past the goal, and how far they move the date. */
+@Composable
+private fun TodayExtraNote(extra: WeightPrediction.TodayExtra, forecast: WeightPrediction.Forecast, goalKg: Double?, format: WeightForecastFormat) {
+    val goal = forecast.goal
+    val days = if (extra.isGoal && goal is WeightPrediction.GoalStatus.OnTrack) goal.days else forecast.next?.days
+    val kg = if (extra.isGoal) goalKg else forecast.next?.kg
+    if (days == null || kg == null) return
+    WarningRow(
+        Icons.Filled.Restaurant, "progress.weightForecast.todayExtra",
+        stringResource(
+            R.string.weight_forecast_today_extra, kcal(extra.kilocalories), format.weight(kg),
+            format.date(days - extra.days), format.date(days),
+        )
+    )
+}
+
+/** The last three weeks' average is behind the calorie goal. */
+@Composable
+private fun HabitWarning(habit: WeightPrediction.Habit) {
+    val res = if (habit.intake > habit.plannedCalories) R.string.weight_forecast_habit_over else R.string.weight_forecast_habit_under
+    WarningRow(Icons.Filled.Warning, "progress.weightForecast.habit", stringResource(res, kcal(habit.intake), kcal(habit.plannedCalories)))
+}
+
+/** The date at the last three weeks' average, under the calorie goal's. */
+@Composable
+private fun HabitLine(forecast: WeightPrediction.Forecast, days: Int?, levelsOffKg: Double?, format: WeightForecastFormat) {
+    val text = when {
+        days != null -> stringResource(R.string.weight_forecast_habit_date, format.date(days))
+        levelsOffKg != null -> stringResource(R.string.weight_forecast_habit_levels, format.weight(levelsOffKg))
+        else -> stringResource(R.string.weight_forecast_habit_not_reached)
+    }
+    Text(text, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = habitColor(forecast), maxLines = 2)
+}
+
+@Composable
+private fun HabitGoalLine(forecast: WeightPrediction.Forecast, format: WeightForecastFormat) {
+    when (val goal = forecast.habit.goal) {
+        is WeightPrediction.GoalStatus.OnTrack -> HabitLine(forecast, goal.days, null, format)
+        WeightPrediction.GoalStatus.LevelsOff -> HabitLine(forecast, null, forecast.habit.levelOffKg, format)
+        WeightPrediction.GoalStatus.Away, WeightPrediction.GoalStatus.BeyondHorizon -> HabitLine(forecast, null, null, format)
+        WeightPrediction.GoalStatus.None, WeightPrediction.GoalStatus.Reached -> Unit
+    }
+}
+
 private fun horizonDays(forecast: WeightPrediction.Forecast): Int {
     val goal = forecast.goal
-    if (goal is WeightPrediction.GoalStatus.OnTrack) return (goal.latest ?: goal.days).coerceIn(30, 365)
+    if (goal is WeightPrediction.GoalStatus.OnTrack) {
+        val habitDays = (forecast.habit.goal as? WeightPrediction.GoalStatus.OnTrack)?.days ?: 0
+        return max(goal.latest ?: goal.days, habitDays).coerceIn(30, 365)
+    }
     val next = forecast.next?.latest ?: forecast.next?.days
     return next?.let { (it * 3).coerceIn(30, 180) } ?: 60
 }
@@ -211,6 +308,7 @@ private fun NextTile(forecast: WeightPrediction.Forecast, format: WeightForecast
                 BigValue(format.weight(next.kg))
                 DateValue("≈ ${format.date(days)}")
                 rangeText(next.earliest, next.latest, format)?.let { SmallValue(it) }
+                HabitLine(forecast, forecast.habit.nextDays, null, format)
             }
             forecast.direction == 0 -> {
                 BigValue(format.weight(forecast.todayKg))
@@ -232,6 +330,7 @@ private fun GoalTile(forecast: WeightPrediction.Forecast, goalKg: Double, format
             is WeightPrediction.GoalStatus.OnTrack -> {
                 DateValue("≈ ${format.date(goal.days)}")
                 rangeText(goal.earliest, goal.latest, format)?.let { SmallValue(it) }
+                HabitGoalLine(forecast, format)
             }
             WeightPrediction.GoalStatus.Reached -> Status(stringResource(R.string.weight_forecast_reached), GoalGreen)
             WeightPrediction.GoalStatus.Away -> Status(stringResource(R.string.weight_forecast_away), AwayOrange)
@@ -239,6 +338,11 @@ private fun GoalTile(forecast: WeightPrediction.Forecast, goalKg: Double, format
                 Status(stringResource(R.string.weight_forecast_levels_near, format.weight(forecast.levelOffKg)), AwayOrange)
             WeightPrediction.GoalStatus.BeyondHorizon -> Status(stringResource(R.string.weight_forecast_beyond), AwayOrange)
             WeightPrediction.GoalStatus.None -> Unit
+        }
+        val goal = forecast.goal
+        if (goal == WeightPrediction.GoalStatus.Away || goal == WeightPrediction.GoalStatus.LevelsOff ||
+            goal == WeightPrediction.GoalStatus.BeyondHorizon) {
+            HabitGoalLine(forecast, format)
         }
     }
 }
@@ -272,9 +376,14 @@ private fun ForecastChart(
             Triple(day.toDouble(), shown(forecast.weight(day.toDouble())), min(a, b) to max(a, b))
         }
     }
+    val habitFuture = remember(forecast, horizonDays, format) {
+        ((0 until horizonDays step step) + horizonDays).map { day -> day.toDouble() to shown(forecast.weight(day.toDouble(), habit = true)) }
+    }
+    val habitLineColor = habitColor(forecast)
     val next = forecast.next?.let { target -> target.days?.takeIf { it <= horizonDays }?.let { it.toDouble() to shown(target.kg) } }
     val goal = goalKg?.let(shown)
-    val values = past.map { it.second } + future.flatMap { listOf(it.third.first, it.third.second) } + listOfNotNull(goal)
+    val values = past.map { it.second } + future.flatMap { listOf(it.third.first, it.third.second) } +
+        habitFuture.map { it.second } + listOfNotNull(goal)
     val low = values.minOrNull() ?: 0.0
     val high = values.maxOrNull() ?: 1.0
     val pad = max((high - low) * 0.12, 1.0)
@@ -322,6 +431,11 @@ private fun ForecastChart(
                 drawPath(line, AppColors.Calorie, style = Stroke(width = 4f, cap = StrokeCap.Round))
             }
             past.forEach { (day, value) -> drawCircle(AppColors.Calorie, 5f, Offset(x(day), y(value))) }
+            val habitPath = Path().apply {
+                habitFuture.forEachIndexed { i, (day, value) -> if (i == 0) moveTo(x(day), y(value)) else lineTo(x(day), y(value)) }
+            }
+            drawPath(habitPath, habitLineColor, style = Stroke(width = 4f, cap = StrokeCap.Round,
+                pathEffect = PathEffect.dashPathEffect(floatArrayOf(4f, 10f))))
             val dashed = Path().apply {
                 future.forEachIndexed { i, (day, value, _) -> if (i == 0) moveTo(x(day), y(value)) else lineTo(x(day), y(value)) }
             }

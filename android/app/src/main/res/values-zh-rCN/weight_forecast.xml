@@ -5,7 +5,7 @@
     <string name="weight_forecast_locked">记录 7 天饮食并在 2 天称重，即可看到何时达到下一个体重。</string>
     <string name="weight_forecast_progress">饮食记录 %1$d/7 · 称重 %2$d/2</string>
     <string name="weight_forecast_last_week">上周：%1$s</string>
-    <string name="weight_forecast_footnote">根据你最近的饮食记录、称重和维持热量计算。水分和盐分会让体重每天波动，所以日期只是估计。</string>
+    <string name="weight_forecast_footnote">两条线都计入了你上次称重以来(包括今天)记录的饮食。水分和盐分会让体重每天波动，所以日期只是估计。</string>
     <string name="weight_forecast_next">下一个</string>
     <string name="weight_forecast_steady">保持稳定</string>
     <string name="weight_forecast_levels_here">在此趋于稳定</string>
@@ -17,4 +17,12 @@
     <string name="weight_forecast_from">%1$s 起</string>
     <string name="weight_forecast_home_a11y">下一个体重 %1$s，约 %2$s</string>
     <string name="weight_forecast_no_weigh_ins_in_range">此期间没有称重记录</string>
+    <string name="weight_forecast_legend_plan">你的热量目标 (%1$s 千卡)</string>
+    <string name="weight_forecast_legend_habit">最近 3 周 (%1$s 千卡)</string>
+    <string name="weight_forecast_habit_date">按最近节奏 ≈ %1$s</string>
+    <string name="weight_forecast_habit_levels">按最近节奏：在 %1$s 附近趋于稳定</string>
+    <string name="weight_forecast_habit_not_reached">按最近节奏：无法达到</string>
+    <string name="weight_forecast_today_extra">今天多吃的 %1$s 千卡让 %2$s 从 %3$s 推迟到 %4$s。</string>
+    <string name="weight_forecast_habit_over">你最近平均每天摄入 %1$s 千卡，高于 %2$s 千卡的目标。</string>
+    <string name="weight_forecast_habit_under">你最近平均每天摄入 %1$s 千卡，低于 %2$s 千卡的目标。</string>
 </resources>

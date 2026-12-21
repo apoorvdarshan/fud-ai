@@ -5,7 +5,7 @@
     <string name="weight_forecast_locked">अपना अगला वज़न कब पहुँचेगा यह देखने के लिए 7 दिन खाना लॉग करें और 2 दिन वज़न करें।</string>
     <string name="weight_forecast_progress">खाने के लॉग %1$d/7 · वज़न %2$d/2</string>
     <string name="weight_forecast_last_week">पिछले हफ़्ते: %1$s</string>
-    <string name="weight_forecast_footnote">आपके हाल के खाने के लॉग, वज़न और मेंटेनेंस पर आधारित। पानी और नमक से तराज़ू रोज़ बदलता है, इसलिए तारीखें अनुमान हैं।</string>
+    <string name="weight_forecast_footnote">दोनों लाइनें आपके पिछले वज़न के बाद से, आज समेत, लॉग किया गया खाना गिनती हैं। पानी और नमक से तराज़ू रोज़ बदलता है, इसलिए तारीखें अनुमान हैं।</string>
     <string name="weight_forecast_next">अगला</string>
     <string name="weight_forecast_steady">स्थिर</string>
     <string name="weight_forecast_levels_here">यहीं स्थिर होगा</string>
@@ -17,4 +17,12 @@
     <string name="weight_forecast_from">%1$s से</string>
     <string name="weight_forecast_home_a11y">अगला वज़न %1$s, लगभग %2$s</string>
     <string name="weight_forecast_no_weigh_ins_in_range">इस अवधि में कोई वज़न दर्ज नहीं</string>
+    <string name="weight_forecast_legend_plan">आपका कैलोरी लक्ष्य (%1$s kcal)</string>
+    <string name="weight_forecast_legend_habit">पिछले 3 हफ़्ते (%1$s kcal)</string>
+    <string name="weight_forecast_habit_date">हाल की रफ़्तार ≈ %1$s</string>
+    <string name="weight_forecast_habit_levels">हाल की रफ़्तार: %1$s के आसपास रुक जाएगा</string>
+    <string name="weight_forecast_habit_not_reached">हाल की रफ़्तार: नहीं पहुँचेंगे</string>
+    <string name="weight_forecast_today_extra">आज की अतिरिक्त %1$s kcal से %2$s %3$s से खिसककर %4$s हो गया है।</string>
+    <string name="weight_forecast_habit_over">हाल में आपने औसतन रोज़ %1$s kcal खाईं, जो आपके %2$s kcal लक्ष्य से ज़्यादा है।</string>
+    <string name="weight_forecast_habit_under">हाल में आपने औसतन रोज़ %1$s kcal खाईं, जो आपके %2$s kcal लक्ष्य से कम है।</string>
 </resources>

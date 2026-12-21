@@ -40,8 +40,8 @@ struct WeightForecastFormat {
     }
 }
 
-/// Progress: where weight is heading at the current intake, when the next whole kilogram or
-/// pound is reached, and when the goal is.
+/// Progress: where weight is heading on the calorie goal and at the last three weeks' average,
+/// when the next whole kilogram or pound is reached, and when the goal is.
 struct WeightForecastCard: View {
     let summary: WeightPrediction.Summary
     let pastWeights: [WeightEntry]
@@ -101,11 +101,15 @@ struct WeightForecastCard: View {
     private func ready(_ forecast: WeightPrediction.Forecast) -> some View {
         WeightForecastChart(forecast: forecast, pastWeights: pastWeights, goalKg: goalKg,
                             horizonDays: horizonDays(forecast), format: format)
+        legend(forecast)
 
         HStack(alignment: .top, spacing: 8) {
             nextTile(forecast)
             if goalKg != nil, forecast.goal != .none { goalTile(forecast) }
         }
+
+        if let extra = forecast.todayExtra { todayExtraNote(extra, forecast: forecast) }
+        if forecast.habit.worse { habitWarning(forecast.habit) }
 
         if let shift = summary.goalShiftDays, case let .onTrack(days, _, _) = forecast.goal {
             let before = format.date(daysFromToday: days - shift)
@@ -121,7 +125,7 @@ struct WeightForecastCard: View {
             .accessibilityIdentifier("progress.weightForecast.shift")
         }
 
-        Text("Based on your recent food logs, weigh-ins and maintenance. Water and salt move the scale day to day, so dates are estimates.",
+        Text("Both lines count the food logged since your last weigh-in, today included. Water and salt move the scale day to day, so dates are estimates.",
              tableName: WeightForecastText.table,
              comment: "Weight forecast: how it is worked out, under the card.")
             .font(.system(.caption2, design: .rounded))
@@ -129,9 +133,105 @@ struct WeightForecastCard: View {
             .fixedSize(horizontal: false, vertical: true)
     }
 
+    /// Today's calories past the goal, and how far they move the date.
+    private func todayExtraNote(_ extra: WeightPrediction.TodayExtra, forecast: WeightPrediction.Forecast) -> some View {
+        let days: Int? = if extra.isGoal, case let .onTrack(days, _, _) = forecast.goal { days } else { forecast.next?.days }
+        let kg: Double? = extra.isGoal ? goalKg : forecast.next?.kg
+        return Group {
+            if let days, let kg {
+                warningRow(icon: "fork.knife") {
+                    Text("Today's extra \(Int(extra.kilocalories.rounded()).formatted()) kcal moves \(format.weight(kg)) from \(format.date(daysFromToday: days - extra.days)) to \(format.date(daysFromToday: days)).",
+                         tableName: WeightForecastText.table,
+                         comment: "Weight forecast: today's food is over the calorie goal. The calories, the weight, the date without the extra, the date with it.")
+                }
+                .accessibilityIdentifier("progress.weightForecast.todayExtra")
+            }
+        }
+    }
+
+    /// The last three weeks' average is behind the calorie goal.
+    private func habitWarning(_ habit: WeightPrediction.Habit) -> some View {
+        let average = Int(habit.intake.rounded()).formatted()
+        let plan = Int(habit.plannedCalories.rounded()).formatted()
+        return warningRow(icon: "exclamationmark.triangle.fill") {
+            Group {
+                if habit.intake > habit.plannedCalories {
+                    Text("Lately you've averaged \(average) kcal a day, over your \(plan) kcal goal.", tableName: WeightForecastText.table,
+                         comment: "Weight forecast: the last three weeks' average calories are over the calorie goal.")
+                } else {
+                    Text("Lately you've averaged \(average) kcal a day, under your \(plan) kcal goal.", tableName: WeightForecastText.table,
+                         comment: "Weight forecast: the last three weeks' average calories are under the calorie goal.")
+                }
+            }
+        }
+        .accessibilityIdentifier("progress.weightForecast.habit")
+    }
+
+    private func warningRow<Content: View>(icon: String, @ViewBuilder content: () -> Content) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            Image(systemName: icon)
+                .foregroundStyle(.orange)
+                .accessibilityHidden(true)
+            content()
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .font(.system(.caption, design: .rounded, weight: .medium))
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(10)
+        .background(Color.orange.opacity(0.08), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .accessibilityElement(children: .combine)
+    }
+
+    /// Which line is which: the calorie goal, and the last three weeks' average.
+    private func legend(_ forecast: WeightPrediction.Forecast) -> some View {
+        HStack(spacing: 14) {
+            legendItem(color: AppColors.calorie,
+                       Text("Your calorie goal (\(Int(forecast.habit.plannedCalories.rounded()).formatted()) kcal)", tableName: WeightForecastText.table,
+                            comment: "Weight forecast chart legend: the line if the calorie goal is eaten every day."))
+            legendItem(color: habitColor(forecast),
+                       Text("Last 3 weeks (\(Int(forecast.habit.intake.rounded()).formatted()) kcal)", tableName: WeightForecastText.table,
+                            comment: "Weight forecast chart legend: the line if the last three weeks' average calories carry on."))
+        }
+        .font(.system(.caption2, design: .rounded, weight: .medium))
+        .foregroundStyle(.secondary)
+        .accessibilityElement(children: .combine)
+    }
+
+    private func legendItem(color: Color, _ text: Text) -> some View {
+        HStack(spacing: 5) {
+            Capsule().fill(color).frame(width: 14, height: 3).accessibilityHidden(true)
+            text.lineLimit(1).minimumScaleFactor(0.8)
+        }
+    }
+
+    /// Orange when the recent average is behind the goal, otherwise grey.
+    private func habitColor(_ forecast: WeightPrediction.Forecast) -> Color {
+        forecast.habit.worse ? .orange : .secondary
+    }
+
+    /// The date at the last three weeks' average, under the calorie goal's.
+    private func habitLine(_ forecast: WeightPrediction.Forecast, days: Int?, levelsOffKg: Double?) -> some View {
+        Group {
+            if let days {
+                Text("Recent pace ≈ \(format.date(daysFromToday: days))", tableName: WeightForecastText.table,
+                     comment: "Weight forecast: the date if the last three weeks' average calories carry on.")
+            } else if let levelsOffKg {
+                Text("Recent pace: levels off near \(format.weight(levelsOffKg))", tableName: WeightForecastText.table,
+                     comment: "Weight forecast: at the last three weeks' average weight settles before this.")
+            } else {
+                Text("Recent pace: not reached", tableName: WeightForecastText.table,
+                     comment: "Weight forecast: at the last three weeks' average this weight is not reached.")
+            }
+        }
+        .font(.system(.caption2, design: .rounded, weight: .semibold))
+        .foregroundStyle(habitColor(forecast))
+    }
+
     private func horizonDays(_ forecast: WeightPrediction.Forecast) -> Int {
         if case let .onTrack(days, _, latest) = forecast.goal {
-            return min(max(latest ?? days, 30), 365)
+            var end = latest ?? days
+            if case let .onTrack(habitDays, _, _) = forecast.habit.goal { end = max(end, habitDays) }
+            return min(max(end, 30), 365)
         }
         if let next = forecast.next?.latest ?? forecast.next?.days { return min(max(next * 3, 30), 180) }
         return 60
@@ -148,6 +248,7 @@ struct WeightForecastCard: View {
                 if let range = format.range(earliest: next.earliest, latest: next.latest) {
                     Text(range).font(.system(.caption2, design: .rounded)).foregroundStyle(.secondary)
                 }
+                habitLine(forecast, days: forecast.habit.nextDays, levelsOffKg: nil)
             } else if forecast.direction == 0 {
                 Text(format.weight(forecast.todayKg))
                     .font(.system(.title3, design: .rounded, weight: .bold))
@@ -181,6 +282,7 @@ struct WeightForecastCard: View {
                 if let range = format.range(earliest: earliest, latest: latest) {
                     Text(range).font(.system(.caption2, design: .rounded)).foregroundStyle(.secondary)
                 }
+                habitGoalLine(forecast)
             case .reached:
                 status(Text("Goal reached", tableName: WeightForecastText.table, comment: "Weight forecast: the goal weight is reached."), color: .green)
             case .away:
@@ -195,8 +297,21 @@ struct WeightForecastCard: View {
             case .none:
                 EmptyView()
             }
+            if forecast.goal == .away || forecast.goal == .levelsOff || forecast.goal == .beyondHorizon {
+                habitGoalLine(forecast)
+            }
         }
         .accessibilityIdentifier("progress.weightForecast.goal")
+    }
+
+    @ViewBuilder
+    private func habitGoalLine(_ forecast: WeightPrediction.Forecast) -> some View {
+        switch forecast.habit.goal {
+        case let .onTrack(days, _, _): habitLine(forecast, days: days, levelsOffKg: nil)
+        case .levelsOff: habitLine(forecast, days: nil, levelsOffKg: forecast.habit.levelOffKg)
+        case .away, .beyondHorizon: habitLine(forecast, days: nil, levelsOffKg: nil)
+        case .none, .reached: EmptyView()
+        }
     }
 
     private func status(_ text: Text, color: Color) -> some View {
@@ -266,6 +381,16 @@ private struct WeightForecastChart: View {
         }
     }
 
+    /// The last three weeks' average carried on, from today.
+    private var habitFuture: [Point] {
+        let step = max(1, horizonDays / 40)
+        return (stride(from: 0, to: horizonDays, by: step).map { $0 } + [horizonDays]).map { day in
+            let date = format.calendar.date(byAdding: .day, value: day, to: today) ?? today
+            let value = shown(forecast.weight(daysFromToday: Double(day), habit: true))
+            return Point(date: date, value: value, low: value, high: value)
+        }
+    }
+
     private var nextPoint: (date: Date, value: Double)? {
         guard let next = forecast.next, let days = next.days, days <= horizonDays,
               let date = format.calendar.date(byAdding: .day, value: days, to: today) else { return nil }
@@ -273,7 +398,7 @@ private struct WeightForecastChart: View {
     }
 
     private var yDomain: ClosedRange<Double> {
-        var values = past.map(\.value) + future.flatMap { [$0.low, $0.high] }
+        var values = past.map(\.value) + future.flatMap { [$0.low, $0.high] } + habitFuture.map(\.value)
         if let goalKg { values.append(shown(goalKg)) }
         let low = values.min() ?? 0
         let high = values.max() ?? 1
@@ -284,6 +409,7 @@ private struct WeightForecastChart: View {
     var body: some View {
         let past = past
         let future = future
+        let habitFuture = habitFuture
         Chart {
             ForEach(future) { point in
                 AreaMark(
@@ -303,6 +429,12 @@ private struct WeightForecastChart: View {
                 PointMark(x: .value("Date", point.date), y: .value("Weight", point.value))
                     .foregroundStyle(AppColors.calorie)
                     .symbolSize(22)
+            }
+            ForEach(habitFuture) { point in
+                LineMark(x: .value("Date", point.date), y: .value("Recent pace", point.value), series: .value("Series", "habit"))
+                    .foregroundStyle(forecast.habit.worse ? Color.orange : Color.secondary)
+                    .lineStyle(StrokeStyle(lineWidth: 2, lineCap: .round, dash: [2, 4]))
+                    .interpolationMethod(.monotone)
             }
             ForEach(future) { point in
                 LineMark(x: .value("Date", point.date), y: .value("Forecast", point.value), series: .value("Series", "forecast"))

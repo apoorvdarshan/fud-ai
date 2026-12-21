@@ -5,7 +5,7 @@
     <string name="weight_forecast_locked">Enregistrez vos repas pendant 7 jours et pesez-vous 2 jours pour savoir quand vous atteindrez votre prochain poids.</string>
     <string name="weight_forecast_progress">Repas enregistrés %1$d/7 · Pesées %2$d/2</string>
     <string name="weight_forecast_last_week">La semaine dernière : %1$s</string>
-    <string name="weight_forecast_footnote">Basé sur vos repas récents, vos pesées et votre maintenance. L\'eau et le sel font varier la balance d\'un jour à l\'autre, ces dates sont donc des estimations.</string>
+    <string name="weight_forecast_footnote">Les deux courbes comptent les repas saisis depuis votre dernière pesée, aujourd\'hui compris. L\'eau et le sel font varier la balance d\'un jour à l\'autre, ces dates sont donc des estimations.</string>
     <string name="weight_forecast_next">Prochain</string>
     <string name="weight_forecast_steady">Stable</string>
     <string name="weight_forecast_levels_here">Se stabilise ici</string>
@@ -17,4 +17,12 @@
     <string name="weight_forecast_from">À partir du %1$s</string>
     <string name="weight_forecast_home_a11y">Prochain poids %1$s vers le %2$s</string>
     <string name="weight_forecast_no_weigh_ins_in_range">Aucune pesée sur cette période</string>
+    <string name="weight_forecast_legend_plan">Votre objectif calorique (%1$s kcal)</string>
+    <string name="weight_forecast_legend_habit">3 dernières semaines (%1$s kcal)</string>
+    <string name="weight_forecast_habit_date">Rythme récent ≈ %1$s</string>
+    <string name="weight_forecast_habit_levels">Rythme récent : se stabilise vers %1$s</string>
+    <string name="weight_forecast_habit_not_reached">Rythme récent : non atteint</string>
+    <string name="weight_forecast_today_extra">Vos %1$s kcal en trop aujourd\'hui repoussent %2$s du %3$s au %4$s.</string>
+    <string name="weight_forecast_habit_over">Ces derniers temps, vous mangez en moyenne %1$s kcal par jour, au-dessus de votre objectif de %2$s kcal.</string>
+    <string name="weight_forecast_habit_under">Ces derniers temps, vous mangez en moyenne %1$s kcal par jour, en dessous de votre objectif de %2$s kcal.</string>
 </resources>

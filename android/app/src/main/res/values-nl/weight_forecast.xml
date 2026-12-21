@@ -5,7 +5,7 @@
     <string name="weight_forecast_locked">Log 7 dagen je eten en weeg je op 2 dagen om te zien wanneer je je volgende gewicht bereikt.</string>
     <string name="weight_forecast_progress">Eetlogs %1$d/7 · Wegingen %2$d/2</string>
     <string name="weight_forecast_last_week">Vorige week: %1$s</string>
-    <string name="weight_forecast_footnote">Gebaseerd op je recente eetlogs, wegingen en onderhoud. Water en zout laten de weegschaal per dag schommelen, dus de datums zijn schattingen.</string>
+    <string name="weight_forecast_footnote">Beide lijnen tellen het eten mee dat je sinds je laatste weging hebt gelogd, vandaag inbegrepen. Water en zout laten de weegschaal per dag schommelen, dus de datums zijn schattingen.</string>
     <string name="weight_forecast_next">Volgende</string>
     <string name="weight_forecast_steady">Stabiel</string>
     <string name="weight_forecast_levels_here">Vlakt hier af</string>
@@ -17,4 +17,12 @@
     <string name="weight_forecast_from">Vanaf %1$s</string>
     <string name="weight_forecast_home_a11y">Volgend gewicht %1$s rond %2$s</string>
     <string name="weight_forecast_no_weigh_ins_in_range">Geen wegingen in deze periode</string>
+    <string name="weight_forecast_legend_plan">Je caloriedoel (%1$s kcal)</string>
+    <string name="weight_forecast_legend_habit">Laatste 3 weken (%1$s kcal)</string>
+    <string name="weight_forecast_habit_date">Recent tempo ≈ %1$s</string>
+    <string name="weight_forecast_habit_levels">Recent tempo: stabiliseert rond %1$s</string>
+    <string name="weight_forecast_habit_not_reached">Recent tempo: niet bereikt</string>
+    <string name="weight_forecast_today_extra">Je %1$s kcal extra van vandaag schuiven %2$s op van %3$s naar %4$s.</string>
+    <string name="weight_forecast_habit_over">De laatste tijd eet je gemiddeld %1$s kcal per dag, boven je doel van %2$s kcal.</string>
+    <string name="weight_forecast_habit_under">De laatste tijd eet je gemiddeld %1$s kcal per dag, onder je doel van %2$s kcal.</string>
 </resources>

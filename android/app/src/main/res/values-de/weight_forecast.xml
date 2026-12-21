@@ -5,7 +5,7 @@
     <string name="weight_forecast_locked">Protokolliere 7 Tage lang dein Essen und wiege dich an 2 Tagen, um zu sehen, wann du dein nächstes Gewicht erreichst.</string>
     <string name="weight_forecast_progress">Essensprotokolle %1$d/7 · Wiegungen %2$d/2</string>
     <string name="weight_forecast_last_week">Letzte Woche: %1$s</string>
-    <string name="weight_forecast_footnote">Basiert auf deinen letzten Essensprotokollen, Wiegungen und deinem Erhaltungsbedarf. Wasser und Salz verändern die Waage von Tag zu Tag, daher sind die Daten Schätzungen.</string>
+    <string name="weight_forecast_footnote">Beide Linien zählen das Essen seit deiner letzten Wiegung mit, heute eingeschlossen. Wasser und Salz verändern die Waage von Tag zu Tag, daher sind die Daten Schätzungen.</string>
     <string name="weight_forecast_next">Nächstes</string>
     <string name="weight_forecast_steady">Stabil</string>
     <string name="weight_forecast_levels_here">Pendelt sich hier ein</string>
@@ -17,4 +17,12 @@
     <string name="weight_forecast_from">Ab %1$s</string>
     <string name="weight_forecast_home_a11y">Nächstes Gewicht %1$s etwa am %2$s</string>
     <string name="weight_forecast_no_weigh_ins_in_range">Keine Wiegungen in diesem Zeitraum</string>
+    <string name="weight_forecast_legend_plan">Dein Kalorienziel (%1$s kcal)</string>
+    <string name="weight_forecast_legend_habit">Letzte 3 Wochen (%1$s kcal)</string>
+    <string name="weight_forecast_habit_date">Aktuelles Tempo ≈ %1$s</string>
+    <string name="weight_forecast_habit_levels">Aktuelles Tempo: pendelt sich bei etwa %1$s ein</string>
+    <string name="weight_forecast_habit_not_reached">Aktuelles Tempo: nicht erreicht</string>
+    <string name="weight_forecast_today_extra">Deine %1$s kcal zu viel heute verschieben %2$s vom %3$s auf den %4$s.</string>
+    <string name="weight_forecast_habit_over">Zuletzt hast du im Schnitt %1$s kcal am Tag gegessen, mehr als dein Ziel von %2$s kcal.</string>
+    <string name="weight_forecast_habit_under">Zuletzt hast du im Schnitt %1$s kcal am Tag gegessen, weniger als dein Ziel von %2$s kcal.</string>
 </resources>

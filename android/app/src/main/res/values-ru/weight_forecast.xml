@@ -5,7 +5,7 @@
     <string name="weight_forecast_locked">Записывайте питание 7 дней и взвесьтесь в 2 разных дня, чтобы увидеть, когда вы достигнете следующего веса.</string>
     <string name="weight_forecast_progress">Дни с питанием %1$d/7 · Взвешивания %2$d/2</string>
     <string name="weight_forecast_last_week">На прошлой неделе: %1$s</string>
-    <string name="weight_forecast_footnote">На основе ваших недавних записей питания, взвешиваний и поддерживающей калорийности. Вода и соль меняют показания весов день ото дня, поэтому даты приблизительны.</string>
+    <string name="weight_forecast_footnote">Обе линии учитывают еду, записанную с последнего взвешивания, включая сегодня. Вода и соль меняют показания весов день ото дня, поэтому даты приблизительны.</string>
     <string name="weight_forecast_next">Следующий</string>
     <string name="weight_forecast_steady">Стабильно</string>
     <string name="weight_forecast_levels_here">Здесь стабилизируется</string>
@@ -17,4 +17,12 @@
     <string name="weight_forecast_from">С %1$s</string>
     <string name="weight_forecast_home_a11y">Следующий вес %1$s примерно %2$s</string>
     <string name="weight_forecast_no_weigh_ins_in_range">Нет взвешиваний за этот период</string>
+    <string name="weight_forecast_legend_plan">Ваша цель по калориям (%1$s ккал)</string>
+    <string name="weight_forecast_legend_habit">Последние 3 недели (%1$s ккал)</string>
+    <string name="weight_forecast_habit_date">Текущий темп ≈ %1$s</string>
+    <string name="weight_forecast_habit_levels">Текущий темп: остановится около %1$s</string>
+    <string name="weight_forecast_habit_not_reached">Текущий темп: не достигается</string>
+    <string name="weight_forecast_today_extra">Сегодняшние лишние %1$s ккал сдвигают %2$s с %3$s на %4$s.</string>
+    <string name="weight_forecast_habit_over">В последнее время вы съедаете в среднем %1$s ккал в день — больше вашей цели в %2$s ккал.</string>
+    <string name="weight_forecast_habit_under">В последнее время вы съедаете в среднем %1$s ккал в день — меньше вашей цели в %2$s ккал.</string>
 </resources>

@@ -5,7 +5,7 @@
     <string name="weight_forecast_locked">다음 체중에 언제 도달할지 보려면 7일 동안 식사를 기록하고 2일 체중을 재세요.</string>
     <string name="weight_forecast_progress">식사 기록 %1$d/7 · 체중 측정 %2$d/2</string>
     <string name="weight_forecast_last_week">지난주: %1$s</string>
-    <string name="weight_forecast_footnote">최근 식사 기록, 체중 측정, 유지 칼로리를 바탕으로 합니다. 수분과 염분 때문에 체중은 매일 달라지므로 날짜는 예상치입니다.</string>
+    <string name="weight_forecast_footnote">두 선 모두 마지막 체중 측정 이후 오늘까지 기록한 식사를 반영합니다. 수분과 염분 때문에 체중은 매일 달라지므로 날짜는 예상치입니다.</string>
     <string name="weight_forecast_next">다음</string>
     <string name="weight_forecast_steady">유지 중</string>
     <string name="weight_forecast_levels_here">여기서 정체</string>
@@ -17,4 +17,12 @@
     <string name="weight_forecast_from">%1$s부터</string>
     <string name="weight_forecast_home_a11y">다음 체중 %1$s, %2$s경</string>
     <string name="weight_forecast_no_weigh_ins_in_range">이 기간에는 체중 기록이 없어요</string>
+    <string name="weight_forecast_legend_plan">칼로리 목표 (%1$s kcal)</string>
+    <string name="weight_forecast_legend_habit">최근 3주 (%1$s kcal)</string>
+    <string name="weight_forecast_habit_date">최근 속도 ≈ %1$s</string>
+    <string name="weight_forecast_habit_levels">최근 속도: %1$s 근처에서 정체</string>
+    <string name="weight_forecast_habit_not_reached">최근 속도: 도달하지 못함</string>
+    <string name="weight_forecast_today_extra">오늘 초과한 %1$s kcal로 %2$s 도달일이 %3$s에서 %4$s(으)로 늦어졌어요.</string>
+    <string name="weight_forecast_habit_over">최근 하루 평균 %1$s kcal를 드셔서 목표 %2$s kcal보다 많아요.</string>
+    <string name="weight_forecast_habit_under">최근 하루 평균 %1$s kcal를 드셔서 목표 %2$s kcal보다 적어요.</string>
 </resources>

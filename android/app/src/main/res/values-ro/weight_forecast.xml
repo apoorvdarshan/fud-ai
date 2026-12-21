@@ -5,7 +5,7 @@
     <string name="weight_forecast_locked">Înregistrează mesele timp de 7 zile și cântărește-te în 2 zile ca să vezi când ajungi la următoarea greutate.</string>
     <string name="weight_forecast_progress">Zile cu mese %1$d/7 · Cântăriri %2$d/2</string>
     <string name="weight_forecast_last_week">Săptămâna trecută: %1$s</string>
-    <string name="weight_forecast_footnote">Pe baza meselor recente, a cântăririlor și a necesarului de menținere. Apa și sarea modifică cântarul de la o zi la alta, așa că datele sunt estimări.</string>
+    <string name="weight_forecast_footnote">Ambele linii iau în calcul mâncarea înregistrată de la ultima cântărire, inclusiv azi. Apa și sarea modifică cântarul de la o zi la alta, așa că datele sunt estimări.</string>
     <string name="weight_forecast_next">Următoarea</string>
     <string name="weight_forecast_steady">Stabil</string>
     <string name="weight_forecast_levels_here">Se stabilizează aici</string>
@@ -17,4 +17,12 @@
     <string name="weight_forecast_from">De la %1$s</string>
     <string name="weight_forecast_home_a11y">Următoarea greutate %1$s în jurul datei %2$s</string>
     <string name="weight_forecast_no_weigh_ins_in_range">Nicio cântărire în această perioadă</string>
+    <string name="weight_forecast_legend_plan">Obiectivul tău caloric (%1$s kcal)</string>
+    <string name="weight_forecast_legend_habit">Ultimele 3 săptămâni (%1$s kcal)</string>
+    <string name="weight_forecast_habit_date">Ritmul recent ≈ %1$s</string>
+    <string name="weight_forecast_habit_levels">Ritmul recent: se stabilizează în jur de %1$s</string>
+    <string name="weight_forecast_habit_not_reached">Ritmul recent: nu se atinge</string>
+    <string name="weight_forecast_today_extra">Cele %1$s kcal în plus de azi mută %2$s de pe %3$s pe %4$s.</string>
+    <string name="weight_forecast_habit_over">În ultima vreme ai mâncat în medie %1$s kcal pe zi, peste obiectivul tău de %2$s kcal.</string>
+    <string name="weight_forecast_habit_under">În ultima vreme ai mâncat în medie %1$s kcal pe zi, sub obiectivul tău de %2$s kcal.</string>
 </resources>

@@ -5,7 +5,7 @@
     <string name="weight_forecast_locked">Zapisuj posiłki przez 7 dni i zważ się w 2 dni, aby zobaczyć, kiedy osiągniesz kolejną wagę.</string>
     <string name="weight_forecast_progress">Dni z posiłkami %1$d/7 · Ważenia %2$d/2</string>
     <string name="weight_forecast_last_week">W zeszłym tygodniu: %1$s</string>
-    <string name="weight_forecast_footnote">Na podstawie ostatnich posiłków, ważeń i zapotrzebowania. Woda i sól zmieniają wskazania wagi z dnia na dzień, więc daty są szacunkowe.</string>
+    <string name="weight_forecast_footnote">Obie linie uwzględniają posiłki zapisane od ostatniego ważenia, łącznie z dzisiejszymi. Woda i sól zmieniają wskazania wagi z dnia na dzień, więc daty są szacunkowe.</string>
     <string name="weight_forecast_next">Następna</string>
     <string name="weight_forecast_steady">Stabilnie</string>
     <string name="weight_forecast_levels_here">Tu się stabilizuje</string>
@@ -17,4 +17,12 @@
     <string name="weight_forecast_from">Od %1$s</string>
     <string name="weight_forecast_home_a11y">Następna waga %1$s około %2$s</string>
     <string name="weight_forecast_no_weigh_ins_in_range">Brak ważeń w tym okresie</string>
+    <string name="weight_forecast_legend_plan">Twój cel kaloryczny (%1$s kcal)</string>
+    <string name="weight_forecast_legend_habit">Ostatnie 3 tygodnie (%1$s kcal)</string>
+    <string name="weight_forecast_habit_date">Ostatnie tempo ≈ %1$s</string>
+    <string name="weight_forecast_habit_levels">Ostatnie tempo: ustabilizuje się przy %1$s</string>
+    <string name="weight_forecast_habit_not_reached">Ostatnie tempo: nieosiągalne</string>
+    <string name="weight_forecast_today_extra">Dzisiejsze dodatkowe %1$s kcal przesuwa %2$s z %3$s na %4$s.</string>
+    <string name="weight_forecast_habit_over">Ostatnio jesz średnio %1$s kcal dziennie, więcej niż Twój cel %2$s kcal.</string>
+    <string name="weight_forecast_habit_under">Ostatnio jesz średnio %1$s kcal dziennie, mniej niż Twój cel %2$s kcal.</string>
 </resources>

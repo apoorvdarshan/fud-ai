@@ -5,7 +5,7 @@
     <string name="weight_forecast_locked">次の体重に届く日を知るには、7日分の食事を記録し、2日間体重を測ってください。</string>
     <string name="weight_forecast_progress">食事記録 %1$d/7 · 体重測定 %2$d/2</string>
     <string name="weight_forecast_last_week">先週: %1$s</string>
-    <string name="weight_forecast_footnote">最近の食事記録、体重測定、維持カロリーをもとに計算しています。水分や塩分で体重は日々変わるため、日付は目安です。</string>
+    <string name="weight_forecast_footnote">どちらの線も、前回の体重測定以降(今日を含む)に記録した食事を反映しています。水分や塩分で体重は日々変わるため、日付は目安です。</string>
     <string name="weight_forecast_next">次</string>
     <string name="weight_forecast_steady">横ばい</string>
     <string name="weight_forecast_levels_here">ここで横ばい</string>
@@ -17,4 +17,12 @@
     <string name="weight_forecast_from">%1$s以降</string>
     <string name="weight_forecast_home_a11y">次の体重 %1$s、%2$sごろ</string>
     <string name="weight_forecast_no_weigh_ins_in_range">この期間の体重記録はありません</string>
+    <string name="weight_forecast_legend_plan">カロリー目標 (%1$s kcal)</string>
+    <string name="weight_forecast_legend_habit">直近3週間 (%1$s kcal)</string>
+    <string name="weight_forecast_habit_date">最近のペース ≈ %1$s</string>
+    <string name="weight_forecast_habit_levels">最近のペース: %1$s付近で横ばい</string>
+    <string name="weight_forecast_habit_not_reached">最近のペース: 到達しません</string>
+    <string name="weight_forecast_today_extra">今日の超過分 %1$s kcal で、%2$s の予定日が %3$s から %4$s に延びました。</string>
+    <string name="weight_forecast_habit_over">最近の平均は1日 %1$s kcal で、目標の %2$s kcal を上回っています。</string>
+    <string name="weight_forecast_habit_under">最近の平均は1日 %1$s kcal で、目標の %2$s kcal を下回っています。</string>
 </resources>

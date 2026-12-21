@@ -720,15 +720,14 @@ struct AIProviderSettings {
         }
     }
 
+    // The settings list reads these values while SwiftUI renders. Persist replacements in
+    // the launch migration only: a read-only defaults override can otherwise keep firing
+    // change notifications on every redraw.
     static var selectedTextModel: String {
         get {
             let provider = selectedTextProvider
             let saved = UserDefaults.standard.string(forKey: textModelKey)
-            let resolved = provider.supportedTextModelOrDefault(saved)
-            if let saved, saved != resolved {
-                UserDefaults.standard.set(resolved, forKey: textModelKey)
-            }
-            return resolved
+            return provider.supportedTextModelOrDefault(saved)
         }
         set { UserDefaults.standard.set(newValue, forKey: textModelKey) }
     }
@@ -813,11 +812,7 @@ struct AIProviderSettings {
             let saved = UserDefaults.standard.string(forKey: modelKey)
             // Validate against the provider's supported list and fall back to default
             // if the saved one was removed (e.g., a deprecated model we no longer expose).
-            let resolved = selectedProvider.supportedModelOrDefault(saved)
-            if let saved, saved != resolved {
-                UserDefaults.standard.set(resolved, forKey: modelKey)
-            }
-            return resolved
+            return selectedProvider.supportedModelOrDefault(saved)
         }
         set {
             UserDefaults.standard.set(newValue, forKey: modelKey)
@@ -959,11 +954,7 @@ struct AIProviderSettings {
         get {
             let provider = selectedFallbackProvider
             let saved = UserDefaults.standard.string(forKey: fallbackModelKey)
-            let resolved = provider.supportedModelOrDefault(saved)
-            if let saved, saved != resolved {
-                UserDefaults.standard.set(resolved, forKey: fallbackModelKey)
-            }
-            return resolved
+            return provider.supportedModelOrDefault(saved)
         }
         set { UserDefaults.standard.set(newValue, forKey: fallbackModelKey) }
     }
@@ -1000,11 +991,7 @@ struct AIProviderSettings {
         get {
             let provider = selectedTextFallbackProvider
             let saved = UserDefaults.standard.string(forKey: textFallbackModelKey)
-            let resolved = provider.supportedTextModelOrDefault(saved)
-            if let saved, saved != resolved {
-                UserDefaults.standard.set(resolved, forKey: textFallbackModelKey)
-            }
-            return resolved
+            return provider.supportedTextModelOrDefault(saved)
         }
         set { UserDefaults.standard.set(newValue, forKey: textFallbackModelKey) }
     }

@@ -215,6 +215,7 @@ private struct ModelPicker: View {
     }
 
     var body: some View {
+        let selection = slot.selection
         NavigationStack {
             List {
                 if search.isEmpty {
@@ -227,13 +228,13 @@ private struct ModelPicker: View {
                                 HStack {
                                     Text(slot.backup ? "None" : "Same as photo primary")
                                     Spacer()
-                                    if slot.selection == nil { Image(systemName: "checkmark") }
+                                    if selection == nil { Image(systemName: "checkmark") }
                                 }
                             }
                             .disabled(slot.conflicts(nil))
                             if slot.conflicts(nil) { Text("Choose a different backup").foregroundStyle(.orange) }
                         }
-                        if let choice = slot.selection { option(choice, current: true) }
+                        if let selection { option(selection, current: true) }
                     } header: { Text(slot.title) }
                 }
                 ForEach(providers) { provider in
@@ -241,7 +242,8 @@ private struct ModelPicker: View {
                     if !models.isEmpty {
                         Section {
                             ForEach(models, id: \.self) { model in
-                                option(ModelChoice(provider, model), current: false)
+                                let choice = ModelChoice(provider, model)
+                                option(choice, current: false, selected: selection == choice)
                             }
                         } header: {
                             HStack {
@@ -281,7 +283,7 @@ private struct ModelPicker: View {
         }
     }
 
-    private func option(_ choice: ModelChoice, current: Bool) -> some View {
+    private func option(_ choice: ModelChoice, current: Bool, selected: Bool = false) -> some View {
         NavigationLink(value: choice) {
             HStack {
                 if current { AIProviderBrandIcon(provider: choice.provider) }
@@ -290,7 +292,7 @@ private struct ModelPicker: View {
                     if choice.model.isEmpty { Text("Custom") } else { Text(verbatim: choice.model) }
                     if choice.retiring { Text("Ends 2027-01-28").font(.caption).foregroundStyle(.orange) }
                 }
-                if !current && slot.selection == choice { Image(systemName: "checkmark").foregroundStyle(AppColors.calorie) }
+                if selected { Image(systemName: "checkmark").foregroundStyle(AppColors.calorie) }
             }
         }
         .accessibilityIdentifier(current ? "settings.ai.current" : "settings.ai.model.\(choice.provider.rawValue).\(choice.model)")

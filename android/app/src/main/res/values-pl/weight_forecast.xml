@@ -16,4 +16,5 @@
     <string name="weight_forecast_beyond">Nie w ciągu 2 lat przy tej podaży</string>
     <string name="weight_forecast_from">Od %1$s</string>
     <string name="weight_forecast_home_a11y">Następna waga %1$s około %2$s</string>
+    <string name="weight_forecast_no_weigh_ins_in_range">Brak ważeń w tym okresie</string>
 </resources>

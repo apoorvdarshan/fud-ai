@@ -16,4 +16,5 @@
     <string name="weight_forecast_beyond">Nu în 2 ani la acest aport</string>
     <string name="weight_forecast_from">De la %1$s</string>
     <string name="weight_forecast_home_a11y">Următoarea greutate %1$s în jurul datei %2$s</string>
+    <string name="weight_forecast_no_weigh_ins_in_range">Nicio cântărire în această perioadă</string>
 </resources>

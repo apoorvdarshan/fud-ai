@@ -16,4 +16,5 @@
     <string name="weight_forecast_beyond">Nicht innerhalb von 2 Jahren bei dieser Aufnahme</string>
     <string name="weight_forecast_from">Ab %1$s</string>
     <string name="weight_forecast_home_a11y">Nächstes Gewicht %1$s etwa am %2$s</string>
+    <string name="weight_forecast_no_weigh_ins_in_range">Keine Wiegungen in diesem Zeitraum</string>
 </resources>

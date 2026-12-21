@@ -16,4 +16,5 @@
     <string name="weight_forecast_beyond">この摂取量では2年以内に届きません</string>
     <string name="weight_forecast_from">%1$s以降</string>
     <string name="weight_forecast_home_a11y">次の体重 %1$s、%2$sごろ</string>
+    <string name="weight_forecast_no_weigh_ins_in_range">この期間の体重記録はありません</string>
 </resources>

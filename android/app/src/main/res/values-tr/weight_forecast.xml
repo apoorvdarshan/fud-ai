@@ -16,4 +16,5 @@
     <string name="weight_forecast_beyond">Bu alımla 2 yıl içinde değil</string>
     <string name="weight_forecast_from">%1$s itibarıyla</string>
     <string name="weight_forecast_home_a11y">Sonraki kilo %1$s, yaklaşık %2$s</string>
+    <string name="weight_forecast_no_weigh_ins_in_range">Bu dönemde tartılma yok</string>
 </resources>

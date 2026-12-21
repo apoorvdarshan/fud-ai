@@ -265,7 +265,8 @@ private fun ForecastChart(
     }
     val step = max(1, horizonDays / 40)
     val future = remember(forecast, horizonDays, format) {
-        (0..horizonDays step step).map { day ->
+        // From the last weigh-in, so the dashed line joins the weigh-ins with no gap.
+        ((-forecast.todayOffset until horizonDays step step) + horizonDays).map { day ->
             val a = shown(forecast.weight(day.toDouble(), -1.0))
             val b = shown(forecast.weight(day.toDouble(), 1.0))
             Triple(day.toDouble(), shown(forecast.weight(day.toDouble())), min(a, b) to max(a, b))

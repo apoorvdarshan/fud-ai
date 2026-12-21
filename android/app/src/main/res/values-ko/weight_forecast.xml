@@ -16,4 +16,5 @@
     <string name="weight_forecast_beyond">이 섭취량으로는 2년 안에 어려워요</string>
     <string name="weight_forecast_from">%1$s부터</string>
     <string name="weight_forecast_home_a11y">다음 체중 %1$s, %2$s경</string>
+    <string name="weight_forecast_no_weigh_ins_in_range">이 기간에는 체중 기록이 없어요</string>
 </resources>

@@ -412,7 +412,11 @@ struct WeightChartSection: View {
             }
 
             if weightEntries.isEmpty {
-                emptyState(String(localized: "Log your first weight to see trends"))
+                // Weigh-ins outside this range still exist: say so instead of asking for a first one.
+                emptyState(currentWeightKg == nil
+                    ? String(localized: "Log your first weight to see trends")
+                    : String(localized: "No weigh-ins in this period", table: WeightForecastText.table,
+                             comment: "Progress weight chart: there are weigh-ins, but none in the selected range."))
             } else {
                 let chartPoints = plottedPoints
 
@@ -519,23 +523,14 @@ struct WeightChartSection: View {
                         ZStack(alignment: .topLeading) {
                             Color.clear
                                 .contentShape(Rectangle())
-                                .simultaneousGesture(
-                                    DragGesture(minimumDistance: 6)
-                                        .onChanged { value in
-                                            guard abs(value.translation.width) > abs(value.translation.height),
-                                                  let plotFrame else { return }
-                                            inspectWeight(
-                                                at: value.location.x - plotFrame.minX,
-                                                proxy: proxy,
-                                                points: chartPoints
-                                            )
-                                        }
-                                        .onEnded { _ in
-                                            withAnimation(.easeOut(duration: 0.16)) {
-                                                inspectedPoint = nil
-                                            }
-                                        }
-                                )
+                                .horizontalScrub { location in
+                                    guard let plotFrame else { return }
+                                    inspectWeight(at: location.x - plotFrame.minX, proxy: proxy, points: chartPoints)
+                                } onEnded: {
+                                    withAnimation(.easeOut(duration: 0.16)) {
+                                        inspectedPoint = nil
+                                    }
+                                }
 
                             if let inspectedPoint,
                                let plotFrame,
@@ -658,7 +653,9 @@ struct CumulativeBalanceSection: View {
     private var balance: CumulativeEnergyBalance {
         CumulativeEnergyBalance.build(
             dailyCalories: dailyCalories,
-            maintenance: Int(profile.tdee),
+            // Every counted day has its own maintenance by the time the card shows; this is
+            // only the figure for a period with nothing logged, as Home has it today.
+            maintenance: profile.planMaintenance ?? profile.maintenanceBreakdown.maintenanceCalories,
             goal: profile.goal, currentKg: currentKg, goalKg: profile.goalWeightKg,
             maintenanceByDay: maintenanceByDay
         )
@@ -668,6 +665,11 @@ struct CumulativeBalanceSection: View {
         weightUnit == WeightUnit.lbs.rawValue
             ? (kg * 2.20462).formatted(.number.precision(.fractionLength(1))) + " lb"
             : kg.formatted(.number.precision(.fractionLength(1))) + " kg"
+    }
+
+    /// Each logged day's maintenance is in, so no day is counted against an old estimate.
+    private var hasEveryDaysMaintenance: Bool {
+        dailyCalories.allSatisfy { $0.calories <= 0 || maintenanceByDay[$0.date] != nil }
     }
 
     var body: some View {
@@ -726,25 +728,21 @@ struct CumulativeBalanceSection: View {
 
                         Color.clear
                             .contentShape(Rectangle())
-                            .simultaneousGesture(
-                                DragGesture(minimumDistance: 6)
-                                    .onChanged { value in
-                                        guard abs(value.translation.width) > abs(value.translation.height),
-                                              let plotFrame else { return }
-                                        inspectDay(at: value.location.x - plotFrame.minX, proxy: proxy, in: balance)
-                                    }
-                                    .onEnded { _ in
-                                        withAnimation(.easeOut(duration: 0.16)) {
-                                            inspectedDay = nil
-                                        }
-                                    }
-                            )
+                            .horizontalScrub { location in
+                                guard let plotFrame else { return }
+                                inspectDay(at: location.x - plotFrame.minX, proxy: proxy, in: balance)
+                            } onEnded: {
+                                withAnimation(.easeOut(duration: 0.16)) {
+                                    inspectedDay = nil
+                                }
+                            }
                     }
                 }
                 .animation(.snappy(duration: 0.16), value: inspectedDay)
                 .onChange(of: dailyCalories.map(\.date)) { _, _ in
                     inspectedDay = nil
                 }
+                .opacity(hasEveryDaysMaintenance ? 1 : 0)
                 .accessibilityIdentifier("progress.cumulativeBalance.chart")
                 if let remaining = balance.remainingToGoal {
                     Text("\(energyUnit.format(kcal: remaining)) more to reach your goal weight")
@@ -754,6 +752,9 @@ struct CumulativeBalanceSection: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
+            // Until each day has its own maintenance the figures would use a stand-in, so
+            // the card keeps its place but shows none of them.
+            .redacted(reason: hasEveryDaysMaintenance ? [] : .placeholder)
             .padding()
             .progressCardStyle()
             .accessibilityIdentifier("progress.cumulativeBalance")
@@ -831,10 +832,9 @@ struct CalorieChartSection: View {
     let calorieGoal: Int
     @AppStorage(EnergyUnit.storageKey) private var energyUnit = EnergyUnit.defaultUnit
     @State private var selectedDay: Date?
-    /// Axis a drag committed to at its first movement, keyed by where it began:
-    /// only a clearly horizontal drag scrubs (and clears on release), so a page
+    /// True while a sideways drag scrubs the bars (and clears on release); a page
     /// scroll that starts on the chart leaves a tap-pinned value alone.
-    @State private var dragLock: (start: CGPoint, scrubs: Bool)?
+    @State private var isScrubbing = false
 
     private var selectedItem: (date: Date, calories: Int)? {
         guard let selectedDay else { return nil }
@@ -930,28 +930,21 @@ struct CalorieChartSection: View {
                                             }
                                         }
                                 )
-                                .simultaneousGesture(
-                                    DragGesture(minimumDistance: 6)
-                                        .onChanged { value in
-                                            if dragLock?.start != value.startLocation {
-                                                dragLock = (value.startLocation, Self.isClearlyHorizontal(value.translation))
-                                            }
-                                            guard dragLock?.scrubs == true,
-                                                  let plotFrame,
-                                                  let day = nearestDay(at: value.location.x - plotFrame.minX, proxy: proxy),
-                                                  day != selectedDay else { return }
-                                            selectedDay = day
-                                            AppHaptics.selection()
-                                        }
-                                        .onEnded { value in
-                                            guard let lock = dragLock, lock.start == value.startLocation else { return }
-                                            dragLock = nil
-                                            guard lock.scrubs else { return }
-                                            withAnimation(.easeOut(duration: 0.16)) {
-                                                selectedDay = nil
-                                            }
-                                        }
-                                )
+                                .horizontalScrub { location in
+                                    isScrubbing = true
+                                    guard let plotFrame,
+                                          let day = nearestDay(at: location.x - plotFrame.minX, proxy: proxy),
+                                          day != selectedDay else { return }
+                                    selectedDay = day
+                                    AppHaptics.selection()
+                                } onEnded: {
+                                    // A scrub clears its day when it ends; a tap keeps the pinned one.
+                                    guard isScrubbing else { return }
+                                    isScrubbing = false
+                                    withAnimation(.easeOut(duration: 0.16)) {
+                                        selectedDay = nil
+                                    }
+                                }
 
                             if let selected,
                                let plotFrame,
@@ -978,7 +971,8 @@ struct CalorieChartSection: View {
     }
 
     /// Whether a drag's first movement is clearly sideways (well over its
-    /// vertical travel) rather than the start of a page scroll.
+    /// vertical travel) rather than the start of a page scroll. Used by every
+    /// Progress chart's scrub.
     static func isClearlyHorizontal(_ translation: CGSize) -> Bool {
         abs(translation.width) > abs(translation.height) * 1.5
     }
@@ -1915,23 +1909,14 @@ struct BodyFatChartSection: View {
                         ZStack(alignment: .topLeading) {
                             Color.clear
                                 .contentShape(Rectangle())
-                                .simultaneousGesture(
-                                    DragGesture(minimumDistance: 6)
-                                        .onChanged { value in
-                                            guard abs(value.translation.width) > abs(value.translation.height),
-                                                  let plotFrame else { return }
-                                            inspectBodyFat(
-                                                at: value.location.x - plotFrame.minX,
-                                                proxy: proxy,
-                                                points: plottedPoints
-                                            )
-                                        }
-                                        .onEnded { _ in
-                                            withAnimation(.easeOut(duration: 0.16)) {
-                                                inspectedPoint = nil
-                                            }
-                                        }
-                                )
+                                .horizontalScrub { location in
+                                    guard let plotFrame else { return }
+                                    inspectBodyFat(at: location.x - plotFrame.minX, proxy: proxy, points: plottedPoints)
+                                } onEnded: {
+                                    withAnimation(.easeOut(duration: 0.16)) {
+                                        inspectedPoint = nil
+                                    }
+                                }
 
                             if let inspectedPoint,
                                let plotFrame,

@@ -659,10 +659,14 @@ private fun MyProgressContent(container: AppContainer, healthOnly: Boolean = fal
                         }
 
                         val profile = ui.profile
-                        if (profile != null) {
+                        // Shown once every logged day has its own maintenance, so no day is
+                        // counted against an old estimate while they load.
+                        val everyDayEstimated = stats.dailyCalories.all { it.second <= 0 || maintenanceByDay.containsKey(it.first) }
+                        if (profile != null && everyDayEstimated) {
                             val balance = CumulativeEnergyBalance.build(
                                 dailyCalories = stats.dailyCalories,
-                                maintenance = profile.tdee.toInt(),
+                                // Only the figure for a period with nothing logged, as Home has it today.
+                                maintenance = profile.planMaintenance ?: profile.maintenanceBreakdown.maintenanceCalories,
                                 maintenanceByDay = maintenanceByDay,
                                 goal = profile.goal,
                                 currentKg = ui.entries.maxByOrNull { it.date }?.weightKg ?: profile.weightKg,
@@ -1077,8 +1081,9 @@ private fun WeightSection(
         if (entries.isEmpty()) {
             // iOS emptyState: centered secondary text inside the card.
             Box(Modifier.fillMaxWidth().padding(vertical = 24.dp), contentAlignment = Alignment.Center) {
+                // Weigh-ins outside this range still exist: say so instead of asking for a first one.
                 Text(
-                    stringResource(R.string.progress_log_first_weight),
+                    stringResource(if (latest == null) R.string.progress_log_first_weight else R.string.weight_forecast_no_weigh_ins_in_range),
                     fontSize = 15.sp,
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f)
                 )

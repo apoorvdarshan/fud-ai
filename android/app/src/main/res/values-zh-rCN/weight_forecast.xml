@@ -16,4 +16,5 @@
     <string name="weight_forecast_beyond">按此摄入 2 年内无法达到</string>
     <string name="weight_forecast_from">%1$s 起</string>
     <string name="weight_forecast_home_a11y">下一个体重 %1$s，约 %2$s</string>
+    <string name="weight_forecast_no_weigh_ins_in_range">此期间没有称重记录</string>
 </resources>

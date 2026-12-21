@@ -16,4 +16,5 @@
     <string name="weight_forecast_beyond">Bu qəbulla 2 il ərzində yox</string>
     <string name="weight_forecast_from">%1$s tarixindən</string>
     <string name="weight_forecast_home_a11y">Növbəti çəki %1$s, təxminən %2$s</string>
+    <string name="weight_forecast_no_weigh_ins_in_range">Bu dövrdə çəkilmə yoxdur</string>
 </resources>

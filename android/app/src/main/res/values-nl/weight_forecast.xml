@@ -16,4 +16,5 @@
     <string name="weight_forecast_beyond">Niet binnen 2 jaar met deze inname</string>
     <string name="weight_forecast_from">Vanaf %1$s</string>
     <string name="weight_forecast_home_a11y">Volgend gewicht %1$s rond %2$s</string>
+    <string name="weight_forecast_no_weigh_ins_in_range">Geen wegingen in deze periode</string>
 </resources>

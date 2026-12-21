@@ -16,4 +16,5 @@
     <string name="weight_forecast_beyond">Не протягом 2 років за такого харчування</string>
     <string name="weight_forecast_from">З %1$s</string>
     <string name="weight_forecast_home_a11y">Наступна вага %1$s приблизно %2$s</string>
+    <string name="weight_forecast_no_weigh_ins_in_range">Немає зважувань за цей період</string>
 </resources>

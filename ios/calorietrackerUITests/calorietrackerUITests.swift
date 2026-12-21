@@ -285,9 +285,8 @@ final class calorietrackerUITests: XCTestCase {
             line.tap()
             let next = app.descendants(matching: .any)["progress.weightForecast.next"].firstMatch
             XCTAssertTrue(next.waitForExistence(timeout: 10))
-            // Drag in the side margin: the weight card's own swipe (to Body Fat) takes drags on it.
             for _ in 0..<8 where next.frame.maxY > app.frame.maxY - 140 {
-                let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.015, dy: 0.7))
+                let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.72))
                 start.press(forDuration: 0.05, thenDragTo: start.withOffset(CGVector(dx: 0, dy: -260)))
             }
             XCTAssertTrue(next.exists && next.frame.maxY < app.frame.maxY, "The forecast card must scroll into view: \(next.frame)")
@@ -298,6 +297,41 @@ final class calorietrackerUITests: XCTestCase {
             add(progress)
             app.terminate()
         }
+    }
+
+    @MainActor
+    func testDragsOnTheWeightCardScrollProgress() {
+        let app = makeApp(defaults: ["--screenshot-demo", "-screenshotScene", "home"])
+        app.launch()
+        let progress = app.tabBars.buttons["Progress"]
+        reveal(progress, in: app)
+        progress.tap()
+        let logWeight = app.buttons["Log Weight"]
+        XCTAssertTrue(logWeight.waitForExistence(timeout: 10))
+
+        // Vertical drags starting inside the weight card move the page: beside the chart and on it.
+        let probes: [(String, CGFloat, CGFloat)] = [
+            ("margin", 6, 150), ("card edge", 24, 150), ("chart", 200, 150), ("card header", 60, 0),
+            ("history row", 200, 330),
+        ]
+        var stuck: [String] = []
+        let margin = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: 6, dy: 300))
+        for (name, x, dy) in probes {
+            // Back to the top by dragging in the side margin, which nothing else claims.
+            for _ in 0..<3 { margin.press(forDuration: 0.05, thenDragTo: margin.withOffset(CGVector(dx: 0, dy: 400))) }
+            let before = logWeight.frame.minY
+            let start = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: x, dy: before + dy))
+            start.press(forDuration: 0.05, thenDragTo: start.withOffset(CGVector(dx: 0, dy: -200)))
+            if logWeight.frame.minY > before - 80 { stuck.append(name) }
+        }
+        XCTAssertEqual(stuck, [], "Drags starting here must scroll Progress")
+
+        // A sideways drag on the chart still scrubs instead of scrolling.
+        for _ in 0..<3 { margin.press(forDuration: 0.05, thenDragTo: margin.withOffset(CGVector(dx: 0, dy: 400))) }
+        let before = logWeight.frame.minY
+        let chartPoint = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: 120, dy: before + 170))
+        chartPoint.press(forDuration: 0.05, thenDragTo: chartPoint.withOffset(CGVector(dx: 150, dy: 0)))
+        XCTAssertEqual(logWeight.frame.minY, before, accuracy: 4, "A sideways drag on the chart must not scroll")
     }
 
     @MainActor

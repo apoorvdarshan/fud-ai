@@ -16,4 +16,5 @@
     <string name="weight_forecast_beyond">इस सेवन पर 2 साल में नहीं</string>
     <string name="weight_forecast_from">%1$s से</string>
     <string name="weight_forecast_home_a11y">अगला वज़न %1$s, लगभग %2$s</string>
+    <string name="weight_forecast_no_weigh_ins_in_range">इस अवधि में कोई वज़न दर्ज नहीं</string>
 </resources>

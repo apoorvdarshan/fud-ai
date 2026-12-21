@@ -16,4 +16,5 @@
     <string name="weight_forecast_beyond">Non entro 2 anni con questo apporto</string>
     <string name="weight_forecast_from">Dal %1$s</string>
     <string name="weight_forecast_home_a11y">Prossimo peso %1$s intorno al %2$s</string>
+    <string name="weight_forecast_no_weigh_ins_in_range">Nessuna pesata in questo periodo</string>
 </resources>

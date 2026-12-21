@@ -16,4 +16,5 @@
     <string name="weight_forecast_beyond">Ne do 2 let při tomto příjmu</string>
     <string name="weight_forecast_from">Od %1$s</string>
     <string name="weight_forecast_home_a11y">Další váha %1$s kolem %2$s</string>
+    <string name="weight_forecast_no_weigh_ins_in_range">V tomto období žádné vážení</string>
 </resources>

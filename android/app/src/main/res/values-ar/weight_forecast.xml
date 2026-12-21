@@ -16,4 +16,5 @@
     <string name="weight_forecast_beyond">ليس خلال سنتين بهذا المدخول</string>
     <string name="weight_forecast_from">من %1$s</string>
     <string name="weight_forecast_home_a11y">الوزن التالي %1$s في حوالي %2$s</string>
+    <string name="weight_forecast_no_weigh_ins_in_range">لا توجد أوزان مسجلة في هذه الفترة</string>
 </resources>

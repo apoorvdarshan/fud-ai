@@ -256,7 +256,9 @@ private struct WeightForecastChart: View {
 
     private var future: [Point] {
         let step = max(1, horizonDays / 40)
-        return stride(from: 0, through: horizonDays, by: step).map { day in
+        // From the last weigh-in, so the dashed line joins the weigh-ins with no gap.
+        let first = -forecast.todayOffset
+        return (stride(from: first, to: horizonDays, by: step).map { $0 } + [horizonDays]).map { day in
             let date = format.calendar.date(byAdding: .day, value: day, to: today) ?? today
             let a = shown(forecast.weight(daysFromToday: Double(day), marginShift: -1))
             let b = shown(forecast.weight(daysFromToday: Double(day), marginShift: 1))

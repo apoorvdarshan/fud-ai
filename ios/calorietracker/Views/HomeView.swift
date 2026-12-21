@@ -295,6 +295,36 @@ struct HomeView: View {
     /// at the top of body. SwiftUI's @Observable tracking sometimes misses the access
     /// when the read is buried in a computed property; explicit access guarantees it.
     private var userProfile: UserProfile { profileStore.profile }
+    private struct HomeNutrientBar: Identifiable {
+        let id: String
+        let label: String
+        let current: Double
+        let goal: Double
+        let unit: String
+        let gradient: [Color]
+    }
+
+    /// The nutrients chosen for Home, then water when it is tracked.
+    private var homeNutrientBars: [HomeNutrientBar] {
+        var bars = displayedHomeNutrients.map { nutrient in
+            HomeNutrientBar(
+                id: nutrient.id, label: nutrient.displayName,
+                current: nutrient.value(from: foodStore, on: selectedDate),
+                goal: nutrient.goal(for: userProfile, optionalGoals: optionalNutrientGoals),
+                unit: nutrient.unit, gradient: nutrient.gradientColors
+            )
+        }
+        if waterTrackingEnabled {
+            bars.append(HomeNutrientBar(
+                id: "water", label: "Water",
+                current: waterUnit.displayAmount(forMilliliters: waterStore.total(on: selectedDate)),
+                goal: waterUnit.displayAmount(forMilliliters: waterDailyGoal),
+                unit: waterPillarUnit, gradient: AppColors.calorieGradient
+            ))
+        }
+        return bars
+    }
+
     private var calorieGoal: Int { userProfile.effectiveCalories }
     private var proteinGoal: Int { userProfile.effectiveProtein }
     private var carbsGoal: Int { userProfile.effectiveCarbs }
@@ -806,30 +836,23 @@ struct HomeView: View {
                                 await refreshHomeEnergy()
                             }
 
-                        HStack(alignment: .top, spacing: 4) {
-                            ForEach(displayedHomeNutrients) { nutrient in
-                                MacroVerticalBar(
-                                    label: nutrient.displayName,
-                                    current: nutrient.value(from: foodStore, on: selectedDate),
-                                    goal: nutrient.goal(for: userProfile, optionalGoals: optionalNutrientGoals),
-                                    unit: nutrient.unit,
-                                    gradient: nutrient.gradientColors,
-                                    launchFillEpoch: launchFillEpoch
-                                )
-                            }
-                            if waterTrackingEnabled {
-                                MacroVerticalBar(
-                                    label: "Water",
-                                    current: waterUnit.displayAmount(
-                                        forMilliliters: waterStore.total(on: selectedDate)
-                                    ),
-                                    goal: waterUnit.displayAmount(forMilliliters: waterDailyGoal),
-                                    unit: waterPillarUnit,
-                                    gradient: AppColors.calorieGradient,
-                                    launchFillEpoch: launchFillEpoch
-                                )
+                        // Two nutrients a row, each a slanted-segment loading bar.
+                        let bars = homeNutrientBars
+                        let perRow = 2
+                        Grid(horizontalSpacing: 18, verticalSpacing: 12) {
+                            ForEach(Array(stride(from: 0, to: bars.count, by: perRow)), id: \.self) { start in
+                                GridRow {
+                                    ForEach(bars[start..<min(start + perRow, bars.count)]) { bar in
+                                        MacroLoadingBar(
+                                            label: bar.label, current: bar.current, goal: bar.goal,
+                                            unit: bar.unit, gradient: bar.gradient, launchFillEpoch: launchFillEpoch
+                                        )
+                                    }
+                                    if start + 1 >= bars.count { Color.clear.gridCellUnsizedAxes(.vertical) }
+                                }
                             }
                         }
+                        .padding(.horizontal, 4)
                         .contentShape(Rectangle())
 
                         Group {

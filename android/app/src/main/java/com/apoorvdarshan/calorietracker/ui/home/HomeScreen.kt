@@ -226,7 +226,7 @@ import com.apoorvdarshan.calorietracker.ui.components.FullScreenImageViewer
 import com.apoorvdarshan.calorietracker.ui.components.rememberFoodThumbnailCandidate
 import com.apoorvdarshan.calorietracker.ui.components.foodPhotoViewerInitialIndex
 import com.apoorvdarshan.calorietracker.ui.components.MacroBarStyle
-import com.apoorvdarshan.calorietracker.ui.components.MacroCard
+import com.apoorvdarshan.calorietracker.ui.components.MacroLoadingBar
 import com.apoorvdarshan.calorietracker.ui.components.DateWheelPicker
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialog
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialogActions
@@ -760,31 +760,35 @@ DisposableEffect(lifecycleOwner, vm) {
                         onForecastTap = { container.navigator.showTab(FudAIRoutes.PROGRESS) }
                     )
                     Spacer(Modifier.height(summaryGap.coerceAtMost(18.dp)))
-                    Row(
+                    // Two nutrients a row, each a slanted-segment loading bar.
+                    val homeBars = ui.homeTopNutrients.take(4).map { nutrient ->
+                        HomeNutrientBar(
+                            label = stringResource(nutrient.displayNameRes),
+                            current = nutrient.current(ui.todayEntries),
+                            goal = nutrient.goal(ui.profile, ui.optionalNutrientGoals).toDouble(),
+                            unit = nutrient.unit,
+                        )
+                    } + listOfNotNull(
+                        if (ui.waterTrackingEnabled) HomeNutrientBar(
+                            label = stringResource(R.string.water),
+                            current = ui.waterUnit.displayAmount(ui.waterTodayMl),
+                            goal = ui.waterUnit.displayAmount(ui.waterDailyGoalMl),
+                            unit = if (ui.waterUnit == WaterUnit.FLUID_OUNCES) " fl oz" else "ml",
+                        ) else null
+                    )
+                    Column(
                         Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 16.dp),
-                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                            .padding(horizontal = 20.dp),
+                        verticalArrangement = Arrangement.spacedBy(if (barStyle == MacroBarStyle.HORIZONTAL) 8.dp else 12.dp)
                     ) {
-                        ui.homeTopNutrients.take(4).forEach { nutrient ->
-                            MacroCard(
-                                label = stringResource(nutrient.displayNameRes),
-                                current = nutrient.current(ui.todayEntries),
-                                goal = nutrient.goal(ui.profile, ui.optionalNutrientGoals).toDouble(),
-                                unit = nutrient.unit,
-                                barStyle = barStyle,
-                                modifier = Modifier.weight(1f)
-                            )
-                        }
-                        if (ui.waterTrackingEnabled) {
-                            MacroCard(
-                                label = stringResource(R.string.water),
-                                current = ui.waterUnit.displayAmount(ui.waterTodayMl),
-                                goal = ui.waterUnit.displayAmount(ui.waterDailyGoalMl),
-                                unit = if (ui.waterUnit == WaterUnit.FLUID_OUNCES) " fl oz" else "ml",
-                                barStyle = barStyle,
-                                modifier = Modifier.weight(1f)
-                            )
+                        homeBars.chunked(2).forEach { pair ->
+                            Row(horizontalArrangement = Arrangement.spacedBy(18.dp)) {
+                                pair.forEach { bar ->
+                                    MacroLoadingBar(bar.label, bar.current, bar.goal, bar.unit, Modifier.weight(1f))
+                                }
+                                if (pair.size == 1) Spacer(Modifier.weight(1f))
+                            }
                         }
                     }
                     Box(
@@ -3582,3 +3586,6 @@ private fun filterDecimalInput(value: String): String =
 
 internal fun parseOptionalManualNutritionValue(value: String): Double? =
     ServingUnitOption.parseQuantity(value)?.takeIf { it >= 0 }
+
+/** A nutrient (or water) as the Home bars show it. */
+private data class HomeNutrientBar(val label: String, val current: Double, val goal: Double, val unit: String)

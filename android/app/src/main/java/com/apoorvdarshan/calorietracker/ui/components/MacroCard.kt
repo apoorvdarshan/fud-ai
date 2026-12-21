@@ -1,6 +1,16 @@
 package com.apoorvdarshan.calorietracker.ui.components
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -168,5 +178,103 @@ fun MacroCard(
                 maxLines = 1
             )
         }
+    }
+}
+
+/** The fill-from-zero reveal on app open shared by the Home bars (see [MacroCard]). */
+@Composable
+private fun animatedProgress(progress: Float): Float {
+    val epoch = LocalLaunchFillEpoch.current
+    var lastEpoch by rememberSaveable { mutableIntStateOf(0) }
+    val animatable = remember { Animatable(if (lastEpoch == epoch) progress else 0f) }
+    LaunchedEffect(epoch, progress) {
+        val spec = spring<Float>(dampingRatio = 0.85f, stiffness = 55f)
+        if (lastEpoch != epoch) {
+            animatable.snapTo(0f)
+            animatable.animateTo(progress, spec)
+            lastEpoch = epoch
+        } else {
+            animatable.animateTo(progress, spec)
+        }
+    }
+    return animatable.value.coerceIn(0f, 1f)
+}
+
+/** Slanted segments in a row, like a loading bar, filled to [progress]. Mirrors iOS `SlantedSegments`. */
+@Composable
+fun SlantedSegmentBar(progress: Float, colors: List<Color>, modifier: Modifier = Modifier, count: Int = 10) {
+    val tint = colors.firstOrNull() ?: AppColors.Calorie
+    Canvas(modifier.fillMaxWidth().height(9.dp)) {
+        val gap = 2.5.dp.toPx()
+        val skew = size.height * 0.45f
+        val width = (size.width - skew - gap * (count - 1)) / count
+        val path = Path().apply {
+            for (index in 0 until count) {
+                val x = index * (width + gap)
+                moveTo(x + skew, 0f)
+                lineTo(x + skew + width, 0f)
+                lineTo(x + width, size.height)
+                lineTo(x, size.height)
+                close()
+            }
+        }
+        drawPath(path, tint.copy(alpha = 0.14f))
+        clipRect(right = size.width * progress) {
+            drawPath(path, Brush.horizontalGradient(colors, startX = 0f, endX = size.width))
+        }
+    }
+}
+
+/** One nutrient on Home: name and amount, what's left or over, and a slanted-segment bar
+ *  filling toward the goal. Mirrors iOS `MacroLoadingBar`. */
+@Composable
+fun MacroLoadingBar(
+    label: String,
+    current: Double,
+    goal: Double,
+    unit: String = "g",
+    modifier: Modifier = Modifier,
+    gradientColors: List<Color> = listOf(AppColors.CalorieStart, AppColors.CalorieEnd),
+) {
+    val progress = if (goal > 0) (current / goal).toFloat().coerceIn(0f, 1f) else 0f
+    val animated = animatedProgress(progress)
+    val over = goal > 0 && current > goal
+    val statusText = when {
+        goal <= 0 -> stringResource(R.string.home_macro_no_goal)
+        current == goal -> stringResource(R.string.home_macro_goal_reached)
+        current < goal -> stringResource(
+            R.string.home_macro_left_format, valueWithUnit(MacroValueFormatter.display(goal - current), unit),
+        )
+        else -> stringResource(
+            R.string.home_macro_over_format, valueWithUnit(MacroValueFormatter.display(current - goal), unit),
+        )
+    }
+    val value = MacroValueFormatter.display(current)
+    Column(
+        modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
+        verticalArrangement = Arrangement.spacedBy(5.dp)
+    ) {
+        Row(verticalAlignment = Alignment.Bottom) {
+            Text(
+                label, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f, fill = false)
+            )
+            Spacer(Modifier.width(5.dp))
+            Text(
+                value, maxLines = 1,
+                style = TextStyle(brush = Brush.horizontalGradient(gradientColors), fontSize = 15.sp, fontWeight = FontWeight.Bold)
+            )
+            Spacer(Modifier.weight(1f).width(4.dp))
+            Text(
+                statusText,
+                autoSize = TextAutoSize.StepBased(8.sp, 11.sp, 0.5.sp),
+                fontSize = 11.sp,
+                fontWeight = if (over) FontWeight.Bold else FontWeight.Medium,
+                color = if (over) AppColors.Calorie else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
+                maxLines = 1
+            )
+        }
+        SlantedSegmentBar(animated, gradientColors, Modifier.clearAndSetSemantics { contentDescription = "" })
     }
 }

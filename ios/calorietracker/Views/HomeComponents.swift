@@ -823,9 +823,30 @@ struct CalorieGauge: View {
     }
 }
 
-/// A single macro shown as a vertical fill bar (rounded tube) that fills bottom-up toward the goal.
-/// Value above, name + goal beneath.
-struct MacroVerticalBar: View {
+/// Slanted segments in a row, like a loading bar.
+struct SlantedSegments: Shape {
+    var count = 10
+    var gap: CGFloat = 2.5
+
+    func path(in rect: CGRect) -> Path {
+        var path = Path()
+        let skew = rect.height * 0.45
+        let width = (rect.width - skew - gap * CGFloat(count - 1)) / CGFloat(count)
+        for index in 0..<count {
+            let x = rect.minX + CGFloat(index) * (width + gap)
+            path.move(to: CGPoint(x: x + skew, y: rect.minY))
+            path.addLine(to: CGPoint(x: x + skew + width, y: rect.minY))
+            path.addLine(to: CGPoint(x: x + width, y: rect.maxY))
+            path.addLine(to: CGPoint(x: x, y: rect.maxY))
+            path.closeSubpath()
+        }
+        return path
+    }
+}
+
+/// One nutrient on Home: name and amount, what's left or over, and a slanted-segment bar
+/// filling toward the goal.
+struct MacroLoadingBar: View {
     let label: String
     let current: Double
     let goal: Double
@@ -834,15 +855,14 @@ struct MacroVerticalBar: View {
     /// Increments when the app is opened; drives the fill-from-zero reveal.
     var launchFillEpoch: Int = 0
 
-    private let barWidth: CGFloat = 16
-    private let barHeight: CGFloat = 64
-
     @State private var shownProgress: CGFloat = 0
     @State private var lastEpoch = 0
 
     private var progress: CGFloat {
         goal > 0 ? CGFloat(min(current / goal, 1.0)) : 0
     }
+
+    private var isOver: Bool { goal > 0 && current > goal }
 
     private var statusText: String {
         guard goal > 0 else { return String(localized: "No goal") }
@@ -852,48 +872,56 @@ struct MacroVerticalBar: View {
         return difference > 0 ? String(localized: "\(amount)\(unit) left") : String(localized: "\(amount)\(unit) over")
     }
 
+    private var bar: some View {
+        let tint = gradient.first ?? AppColors.calorie
+        return ZStack(alignment: .leading) {
+            SlantedSegments().fill(tint.opacity(0.14))
+            SlantedSegments()
+                .fill(LinearGradient(colors: gradient, startPoint: .leading, endPoint: .trailing))
+                .mask(alignment: .leading) {
+                    GeometryReader { proxy in Rectangle().frame(width: proxy.size.width * shownProgress) }
+                }
+                .shadow(color: tint.opacity(0.35), radius: 3)
+        }
+        .frame(height: 9)
+    }
+
     var body: some View {
-        VStack(spacing: 8) {
-            Text(MacroValueFormatter.string(current))
-                .font(.system(.callout, design: .rounded, weight: .bold))
-                .foregroundStyle(
-                    LinearGradient(colors: gradient, startPoint: .top, endPoint: .bottom)
-                )
-                .contentTransition(.numericText())
-                .animation(.snappy, value: current)
-                .lineLimit(1)
-                .minimumScaleFactor(0.6)
-
-            ZStack(alignment: .bottom) {
-                Capsule()
-                    .fill(AppColors.calorie.opacity(0.12))
-                    .frame(width: barWidth, height: barHeight)
-
-                Capsule()
-                    .fill(LinearGradient(colors: gradient, startPoint: .bottom, endPoint: .top))
-                    .frame(width: barWidth, height: max(barWidth, barHeight * shownProgress))
-                    .shadow(color: (gradient.first ?? AppColors.calorie).opacity(0.4), radius: 5)
+        cellBody
+            .accessibilityElement(children: .combine)
+            .onAppear {
+                if lastEpoch != launchFillEpoch { playLaunchFill() } else { shownProgress = progress }
             }
+            .onChange(of: launchFillEpoch) { _, _ in playLaunchFill() }
+            .onChange(of: progress) { _, newValue in
+                withAnimation(.spring(response: 0.8, dampingFraction: 0.78)) { shownProgress = newValue }
+            }
+    }
 
-            VStack(spacing: 1) {
+    private var cellBody: some View {
+        VStack(alignment: .leading, spacing: 5) {
+            HStack(alignment: .firstTextBaseline, spacing: 5) {
                 Text(LocalizedDisplayText.text(label))
                     .font(.system(.caption, design: .rounded, weight: .semibold))
                     .foregroundStyle(.primary)
+                Text(MacroValueFormatter.string(current))
+                    .font(.system(.subheadline, design: .rounded, weight: .bold))
+                    .foregroundStyle(LinearGradient(colors: gradient, startPoint: .leading, endPoint: .trailing))
+                    .contentTransition(.numericText())
+                    .animation(.snappy, value: current)
+                    .monospacedDigit()
+                    .layoutPriority(1)
+                Spacer(minLength: 4)
                 Text(statusText)
-                    .font(.system(.caption2, design: .rounded, weight: .medium))
-                    .foregroundStyle(current > goal && goal > 0 ? AppColors.calorie : .secondary)
+                    .font(.system(.caption2, design: .rounded, weight: isOver ? .bold : .medium))
+                    .foregroundStyle(isOver ? AppColors.calorie : .secondary)
             }
             .lineLimit(1)
-            .minimumScaleFactor(0.6)
+            .minimumScaleFactor(0.7)
+
+            bar.accessibilityHidden(true)
         }
-        .frame(maxWidth: .infinity)
-        .onAppear {
-            if lastEpoch != launchFillEpoch { playLaunchFill() } else { shownProgress = progress }
-        }
-        .onChange(of: launchFillEpoch) { _, _ in playLaunchFill() }
-        .onChange(of: progress) { _, newValue in
-            withAnimation(.spring(response: 0.8, dampingFraction: 0.78)) { shownProgress = newValue }
-        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private func playLaunchFill() {

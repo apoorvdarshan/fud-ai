@@ -762,11 +762,12 @@ class SettingsViewModel(val container: AppContainer) : ViewModel() {
     }
 
     fun selectSpeechFallbackProvider(provider: SpeechProvider) {
-        if (provider !in _ui.value.availableSpeechFallbackProviders) return
+        if (provider == _ui.value.selectedSpeech || provider !in _ui.value.availableSpeechFallbackProviders) return
         viewModelScope.launch {
-            container.prefs.setSelectedSpeechFallbackProvider(provider)
+            container.prefs.setSelectedSpeechFallbackProvider(provider, enable = true)
             val language = container.prefs.selectedSpeechLanguage(provider).first()
             _ui.value = _ui.value.copy(
+                speechFallbackEnabled = true,
                 speechFallbackProvider = provider,
                 speechFallbackLanguage = language,
                 speechFallbackApiKeyMasked = maskKey(container.keyStore.speechApiKey(provider))

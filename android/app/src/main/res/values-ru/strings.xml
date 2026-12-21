@@ -1161,6 +1161,7 @@
     <string name="label_secondary">Вспомогательные</string>
     <string name="reset">Сбросить</string>
     <string name="search">Поиск</string>
+    <string name="settings_no_matches">Подходящих настроек нет</string>
     <string name="show_details">Показать детали</string>
     <string name="sort">Сортировка</string>
     <plurals name="exercises_count">

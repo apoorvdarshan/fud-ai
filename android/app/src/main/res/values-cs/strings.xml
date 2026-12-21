@@ -1165,6 +1165,7 @@
     <string name="label_secondary">Sekundární</string>
     <string name="reset">Resetovat</string>
     <string name="search">Hledat</string>
+    <string name="settings_no_matches">Žádná odpovídající nastavení</string>
     <string name="show_details">Zobrazit detaily</string>
     <string name="sort">Řadit</string>
     <plurals name="exercises_count">

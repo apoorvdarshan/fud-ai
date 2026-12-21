@@ -18,7 +18,7 @@ struct RecordedSpeechModelPicker: View {
                 Text(verbatim: model).tag(model)
             }
         } label: {
-            Label("Transcription model", systemImage: "slider.horizontal.3")
+            Label("Model", systemImage: "slider.horizontal.3")
         }
         .pickerStyle(.menu)
         .tint(.secondary)

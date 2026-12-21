@@ -1,15 +1,58 @@
 package com.apoorvdarshan.calorietracker.ui.settings
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.apoorvdarshan.calorietracker.R
+import com.apoorvdarshan.calorietracker.models.AIProvider
+import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 
-/** Classic settings row with a standard menu for optional mascot preferences. */
+@Composable
+internal fun InlinePicker(
+    label: String, value: String, icon: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
+    options: @Composable ColumnScope.(close: () -> Unit) -> Unit
+) {
+    var open by remember { mutableStateOf(false) }
+    Box {
+        SettingRow(label, value, leadingContent = icon, inlineMenu = true, wrapValue = true,
+            modifier = modifier) { open = true }
+        Box(Modifier.align(Alignment.BottomEnd)) {
+            DropdownMenu(open, { open = false }, Modifier.heightIn(max = 420.dp),
+                containerColor = MaterialTheme.colorScheme.surface) {
+                options { open = false }
+            }
+        }
+    }
+}
+
+@Composable
+internal fun MenuOption(
+    title: String, selected: Boolean, provider: AIProvider? = null, enabled: Boolean = true,
+    subtitle: String? = null, leading: (@Composable () -> Unit)? = null, choose: () -> Unit
+) {
+    DropdownMenuItem(
+        text = {
+            Column(Modifier.padding(vertical = 4.dp)) {
+                Text(title)
+                if (!subtitle.isNullOrBlank()) Text(subtitle, style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }, enabled = enabled, onClick = choose,
+        leadingIcon = leading ?: provider?.let { { AIProviderBrandIcon(it, Modifier.size(20.dp)) } },
+        trailingIcon = if (selected) {
+            { Icon(Icons.Filled.Check, stringResource(R.string.sheet_selected_a11y), tint = AppColors.Calorie) }
+        } else null
+    )
+}
+
 @Composable
 internal fun <T> SettingChoiceRow(
     label: String,
@@ -18,28 +61,18 @@ internal fun <T> SettingChoiceRow(
     icon: ImageVector,
     modifier: Modifier = Modifier,
     optionLabel: @Composable (T) -> String,
+    subtitle: (@Composable (T) -> String?)? = null,
+    optionIcon: ((T) -> ImageVector)? = null,
     onSelect: (T) -> Unit
 ) {
-    var expanded by remember { mutableStateOf(false) }
-    Box {
-        Row(
-            modifier.fillMaxWidth().clickable { expanded = true }.padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-            Text(label, modifier = Modifier.weight(1f))
-            Text(optionLabel(selection), color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            options.forEach { option ->
-                DropdownMenuItem(
-                    text = { Text(optionLabel(option)) },
-                    onClick = {
-                        expanded = false
-                        onSelect(option)
-                    }
-                )
+    InlinePicker(label, optionLabel(selection), {
+        Icon(icon, null, Modifier.size(20.dp), tint = AppColors.Calorie)
+    }, modifier) { close ->
+        for (option in options) {
+            MenuOption(optionLabel(option), option == selection, subtitle = subtitle?.invoke(option),
+                leading = optionIcon?.let { { Icon(it(option), null, tint = AppColors.Calorie) } }) {
+                close()
+                onSelect(option)
             }
         }
     }

@@ -4,6 +4,7 @@ import SwiftUI
 /// Settings → Voice Assistant: who the assistant talks through, its voice and
 /// language, how it behaves, hosted minutes, and how to open it from the system.
 struct VoiceAssistantSettingsView: View {
+    var target: SettingsTarget = .top
     private let settings = VoiceAssistantSettings()
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.locale) private var locale
@@ -40,8 +41,16 @@ struct VoiceAssistantSettingsView: View {
     }
 
     var body: some View {
+        ScrollViewReader { reader in
+            settingsList.task {
+                if target != .top { reader.scrollTo(target, anchor: .top) }
+            }
+        }
+    }
+
+    private var settingsList: some View {
         let mascots = VoiceMascotPreferences.decode(mascotRaw)
-        List {
+        return List {
             Section {
                 VoiceMascotGallery(preferences: mascots) { selection in
                     guard selection != mascots.selected else { return }
@@ -70,16 +79,19 @@ struct VoiceAssistantSettingsView: View {
                 Text("Mascot", tableName: "VoiceMascot")
             }
             .listRowBackground(AppColors.appCard)
-            providerSection
+            providerSection.id(SettingsTarget.provider)
             if let provider = configuredProvider {
-                modelAndVoiceSection(provider)
+                modelAndVoiceSection(provider).id(SettingsTarget.voice)
+            } else {
+                Section { languagePicker }
+                    .listRowBackground(AppColors.appCard)
+                    .id(SettingsTarget.voice)
             }
-            languageSection
-            behaviorSection
+            behaviorSection.id(SettingsTarget.behavior)
             if rc.hasHostedEntitlement || choice == .hosted {
-                minutesSection
+                minutesSection.id(SettingsTarget.minutes)
             }
-            shortcutsSection
+            shortcutsSection.id(SettingsTarget.launch)
         }
         .scrollContentBackground(.hidden)
         .background(AppColors.appBackground)
@@ -115,20 +127,26 @@ struct VoiceAssistantSettingsView: View {
 
     private var providerSection: some View {
         Section {
-            Picker(selection: $choice) {
-                ForEach(VoiceAssistantProviderChoice.allCases) { option in
-                    Text(option.localizedName).tag(option)
-                }
-            } label: {
-                Label {
-                    Text("Provider")
-                } icon: {
-                    Image(systemName: "waveform.circle")
+            SpeechProviderMenu(title: "Provider", value: choice.localizedName, selection: $choice) {
+                if let keyProvider = choice.fixedProvider?.keyProvider {
+                    AIProviderBrandIcon(provider: keyProvider)
+                } else {
+                    Image(systemName: choice == .automatic ? "wand.and.stars" : "cloud")
                         .foregroundStyle(AppColors.calorie)
                 }
+            } options: {
+                ForEach(VoiceAssistantProviderChoice.allCases) { option in
+                    Label {
+                        Text(option.localizedName)
+                    } icon: {
+                        if let asset = option.fixedProvider?.keyProvider?.logoAssetName {
+                            Image(asset).renderingMode(.template)
+                        } else {
+                            Image(systemName: option == .automatic ? "wand.and.stars" : "cloud")
+                        }
+                    }.tag(option)
+                }
             }
-            .pickerStyle(.menu)
-            .tint(.secondary)
             .accessibilityIdentifier("settings.voiceAssistant.provider")
             .onChange(of: choice) { _, newValue in
                 preview.stop()
@@ -142,8 +160,6 @@ struct VoiceAssistantSettingsView: View {
             if choice == .qwen || (choice == .automatic && AIProviderSettings.selectedProvider == .qwen) {
                 qwenWorkspaceFields
             }
-        } header: {
-            Text("Provider")
         } footer: {
             Text("Automatic uses the selected voice-capable AI provider when configured. Otherwise, it uses Fud AI with a Plus or Pro plan. Qwen Live requires its own workspace setup.")
         }
@@ -321,21 +337,7 @@ struct VoiceAssistantSettingsView: View {
             .tint(.secondary)
             .accessibilityIdentifier("settings.voiceAssistant.voice")
 
-            if provider == .gemini || provider == .hosted {
-                Toggle(isOn: $geminiBargeIn) {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("Interrupt when I speak", tableName: "GeminiVoice")
-                        Text("Turn this off if background noise cuts off replies. Wait for the reply to finish before speaking.", tableName: "GeminiVoice")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                }
-                .accessibilityIdentifier("settings.voiceAssistant.geminiBargeIn")
-                .onChange(of: geminiBargeIn) { _, enabled in
-                    if assistant.isBusy { assistant.dismiss() }
-                    settings.geminiBargeIn = enabled
-                }
-            }
+            languagePicker
 
             Button {
                 if preview.isRunning {
@@ -354,6 +356,7 @@ struct VoiceAssistantSettingsView: View {
                 }
             }
             .disabled(!preview.isRunning && (route != .ready(provider) || assistant.isBusy))
+            .tint(AppColors.calorie)
             .accessibilityIdentifier("settings.voiceAssistant.preview")
 
             if preview.phase == .preparing {
@@ -385,8 +388,7 @@ struct VoiceAssistantSettingsView: View {
 
     // MARK: Language
 
-    private var languageSection: some View {
-        Section {
+    @ViewBuilder private var languagePicker: some View {
             Picker(selection: $language) {
                 Text("App Language").tag(VoiceAssistantLanguage.app)
                 Text("Automatic").tag(VoiceAssistantLanguage.automatic)
@@ -407,16 +409,33 @@ struct VoiceAssistantSettingsView: View {
                 preview.stop()
                 settings.language = newValue
             }
-        } footer: {
+        if language == .automatic {
             Text("Automatic answers in the language you speak.")
+                .font(.footnote).foregroundStyle(.secondary)
         }
-        .listRowBackground(AppColors.appCard)
     }
 
     // MARK: Behavior
 
     private var behaviorSection: some View {
         Section {
+            if configuredProvider == .gemini || configuredProvider == .hosted {
+                Toggle(isOn: $geminiBargeIn) {
+                    Label {
+                        Text("Interrupt when I speak", tableName: "GeminiVoice")
+                    } icon: {
+                        Image(systemName: "waveform").foregroundStyle(AppColors.calorie)
+                    }
+                }
+                .tint(AppColors.calorie)
+                .accessibilityIdentifier("settings.voiceAssistant.geminiBargeIn")
+                .onChange(of: geminiBargeIn) { _, enabled in
+                    if assistant.isBusy { assistant.dismiss() }
+                    settings.geminiBargeIn = enabled
+                }
+                Text("Turn this off if background noise cuts off replies. Wait for the reply to finish before speaking.", tableName: "GeminiVoice")
+                    .font(.footnote).foregroundStyle(.secondary)
+            }
             toggleRow(
                 title: "Auto-capture Photos",
                 detail: "When the camera is open, the assistant takes the photo as soon as it sees the food. Gemini, Qwen and Fud AI see the camera continuously; OpenAI each time you speak; xAI and GPT-Live can't see it.",

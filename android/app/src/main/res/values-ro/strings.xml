@@ -1115,6 +1115,7 @@
     <string name="label_secondary">Secundari</string>
     <string name="reset">Resetează</string>
     <string name="search">Căutare</string>
+    <string name="settings_no_matches">Nu s-au găsit setări corespunzătoare</string>
     <string name="show_details">Arată detaliile</string>
     <string name="sort">Sortare</string>
     <plurals name="exercises_count">

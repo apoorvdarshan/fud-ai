@@ -24,7 +24,6 @@ import androidx.compose.material.icons.outlined.LocalFireDepartment
 import androidx.compose.material.icons.outlined.Mic
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.QrCodeScanner
-import androidx.compose.material.icons.outlined.QrCodeScanner
 import androidx.compose.material.icons.outlined.Tab
 import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material.icons.outlined.Tune
@@ -53,6 +52,8 @@ import androidx.navigation.NavHostController
 import com.apoorvdarshan.calorietracker.AppContainer
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.AppLanguage
+import com.apoorvdarshan.calorietracker.models.EnergyUnit
+import com.apoorvdarshan.calorietracker.models.MealShareLinkStyle
 import com.apoorvdarshan.calorietracker.ui.components.FudIconBubble
 import com.apoorvdarshan.calorietracker.ui.navigation.FudAIRoutes
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
@@ -71,12 +72,12 @@ internal fun AppPreferenceSettings(
     hapticsEnabled: Boolean,
     hideBarcodePhoto: Boolean,
     onDefaultGramsInfo: () -> Unit,
-    onSavePhotosToGalleryChanged: (Boolean) -> Unit,
-    onSheet: (SettingsSheet) -> Unit
+    onSavePhotosToGalleryChanged: (Boolean) -> Unit
 ) {
     SectionCard {
         ToggleRow(stringResource(R.string.settings_hide_voice_shortcut), hideVoiceShortcut,
             icon = Icons.Outlined.Mic, onChange = { settingsScope.launch { container.prefs.setHideVoiceShortcut(it) } })
+        HorizontalDivider()
         ToggleRow(stringResource(R.string.settings_hide_barcode_photo), hideBarcodePhoto,
             icon = Icons.Outlined.Tune, onChange = { settingsScope.launch { container.prefs.setHideBarcodePhoto(it) } })
         HorizontalDivider()
@@ -88,25 +89,22 @@ internal fun AppPreferenceSettings(
         )
         HorizontalDivider()
         HealthInsightsSettingsRows(container.prefs)
-        HorizontalDivider()
-        SettingRow(
-            stringResource(R.string.settings_appearance),
-            when (ui.appearanceMode) {
+    }
+    SectionCard {
+        SettingChoiceRow(stringResource(R.string.settings_appearance), ui.appearanceMode,
+            listOf("system", "light", "dark", "darkGray"), Icons.Outlined.Brightness6, optionLabel = {
+            when (it) {
                 "light" -> stringResource(R.string.settings_appearance_light)
                 "dark" -> stringResource(R.string.settings_appearance_dark)
                 "darkGray" -> stringResource(R.string.settings_appearance_dark_gray)
                 else -> stringResource(R.string.settings_appearance_system)
-            },
-            icon = Icons.Outlined.Brightness6
-        ) { onSheet(SettingsSheet.APPEARANCE) }
+            }
+        }, optionIcon = ::appearanceIcon, onSelect = vm::setAppearanceMode)
         HorizontalDivider()
-        val selectedAppLanguage = currentAppLanguageTag()
-        SettingRow(
-            stringResource(R.string.settings_app_language),
-            selectedAppLanguage?.let { AppLanguage.displayName(it) }
-                ?: stringResource(R.string.settings_app_language_system),
-            icon = Icons.Outlined.Translate
-        ) { onSheet(SettingsSheet.APP_LANGUAGE) }
+        SettingChoiceRow(stringResource(R.string.settings_app_language), currentAppLanguageTag(),
+            listOf<String?>(null) + AppLanguage.supportedTags, Icons.Outlined.Translate,
+            optionLabel = { it?.let(AppLanguage::displayName) ?: stringResource(R.string.settings_app_language_system) },
+            onSelect = ::applyAppLanguage)
         HorizontalDivider()
         var themeMenuExpanded by remember { mutableStateOf(false) }
         Box {
@@ -147,7 +145,8 @@ internal fun AppPreferenceSettings(
                 }
             }
         }
-        HorizontalDivider()
+    }
+    SectionCard(target = SettingsTarget.LOGGING) {
         ToggleRowWithInfo(
             label = stringResource(R.string.settings_default_to_grams),
             checked = ui.preferGramsByDefault,
@@ -170,25 +169,22 @@ internal fun AppPreferenceSettings(
             icon = Icons.Outlined.QrCodeScanner,
             onChange = vm::setAutoDetectBarcodes
         )
+    }
+    SectionCard(target = SettingsTarget.UNITS) {
+        SettingChoiceRow(stringResource(R.string.settings_week_starts), ui.weekStartsOnMonday, listOf(false, true),
+            Icons.Outlined.CalendarToday, optionLabel = {
+                stringResource(if (it) R.string.settings_week_monday else R.string.settings_week_sunday)
+            }, onSelect = vm::setWeekStartsOnMonday)
         HorizontalDivider()
-        SettingRow(
-            stringResource(R.string.settings_week_starts),
-            if (ui.weekStartsOnMonday) stringResource(R.string.settings_week_monday) else stringResource(R.string.settings_week_sunday),
-            icon = Icons.Outlined.CalendarToday
-        ) { onSheet(SettingsSheet.WEEK_START) }
+        SettingChoiceRow(stringResource(R.string.settings_energy_unit), ui.energyUnit, EnergyUnit.entries,
+            Icons.Outlined.LocalFireDepartment, optionLabel = { stringResource(energyUnitTitleRes(it)) },
+            onSelect = vm::setEnergyUnit)
         HorizontalDivider()
-        SettingRow(
-            stringResource(R.string.settings_energy_unit),
-            stringResource(energyUnitTitleRes(ui.energyUnit)),
-            icon = Icons.Outlined.LocalFireDepartment
-        ) { onSheet(SettingsSheet.ENERGY_UNIT) }
-        HorizontalDivider()
-        SettingRow(
-            stringResource(R.string.share_links_title),
-            stringResource(ui.mealShareLinkStyle.titleRes),
-            icon = Icons.Outlined.Link
-        ) { onSheet(SettingsSheet.SHARE_LINKS) }
-        HorizontalDivider()
+        SettingChoiceRow(stringResource(R.string.share_links_title), ui.mealShareLinkStyle, MealShareLinkStyle.entries,
+            Icons.Outlined.Link, optionLabel = { stringResource(it.titleRes) }, subtitle = { stringResource(it.detailRes) },
+            onSelect = vm::setMealShareLinkStyle)
+    }
+    SectionCard(title = stringResource(R.string.settings_meal_times_customize)) {
         SettingRow(
             stringResource(R.string.settings_quick_actions),
             stringResource(R.string.settings_meal_times_customize),

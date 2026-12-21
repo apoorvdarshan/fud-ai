@@ -1100,6 +1100,7 @@
     <string name="label_secondary">次要</string>
     <string name="reset">重置</string>
     <string name="search">搜索</string>
+    <string name="settings_no_matches">没有匹配的设置</string>
     <string name="show_details">显示详情</string>
     <string name="sort">排序</string>
     <plurals name="exercises_count">

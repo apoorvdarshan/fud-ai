@@ -1100,6 +1100,7 @@
     <string name="label_secondary">보조</string>
     <string name="reset">초기화</string>
     <string name="search">검색</string>
+    <string name="settings_no_matches">일치하는 설정이 없습니다</string>
     <string name="show_details">세부 정보 보기</string>
     <string name="sort">정렬</string>
     <plurals name="exercises_count">

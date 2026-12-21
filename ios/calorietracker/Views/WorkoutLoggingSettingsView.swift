@@ -9,6 +9,15 @@ struct WorkoutLoggingSettingsSection: View {
     @State private var hasLoaded = false
 
     var body: some View {
+        sections
+            .onAppear(perform: loadPreferences)
+            .onChange(of: draft) { _, newValue in
+                guard hasLoaded else { return }
+                workoutStore.updatePreferences { $0 = newValue }
+            }
+    }
+
+    @ViewBuilder private var sections: some View {
         Section {
             HStack {
                 Label {
@@ -22,7 +31,11 @@ struct WorkoutLoggingSettingsSection: View {
                     .labelsHidden()
                     .tint(AppColors.calorie)
             }
-
+        } footer: {
+            Text("Off by default. When enabled, Walking and Running appear in the Workouts + menu for quick outdoor logging.")
+        }
+        .listRowBackground(AppColors.appCard)
+        Section {
             WorkoutSplitPickerRow(
                 title: "Training Split",
                 systemImage: "square.grid.2x2.fill",
@@ -36,7 +49,9 @@ struct WorkoutLoggingSettingsSection: View {
             )
 
             rpeScaleGuide
-
+        }
+        .listRowBackground(AppColors.appCard)
+        Section {
             WorkoutPreferenceMenuRow(
                 title: String(localized: "Rest Timer"),
                 systemImage: "hourglass",
@@ -54,17 +69,8 @@ struct WorkoutLoggingSettingsSection: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.leading, 32)
                 .padding(.vertical, 4)
-        } header: {
-            Text("Workout")
-        } footer: {
-            Text("Off by default. When enabled, Walking and Running appear in the Workouts + menu for quick outdoor logging.")
         }
         .listRowBackground(AppColors.appCard)
-        .onAppear(perform: loadPreferences)
-        .onChange(of: draft) { _, newValue in
-            guard hasLoaded else { return }
-            workoutStore.updatePreferences { $0 = newValue }
-        }
     }
 
     private func loadPreferences() {

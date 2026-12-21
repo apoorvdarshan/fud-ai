@@ -5,21 +5,15 @@ import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.graphics.drawable.Icon
 import android.os.Build
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.automirrored.outlined.AddToHomeScreen
@@ -36,16 +30,13 @@ import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material.icons.outlined.VerifiedUser
 import androidx.compose.material.icons.outlined.WorkspacePremium
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import com.apoorvdarshan.calorietracker.ui.components.FlashBottomSheet as ModalBottomSheet
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -58,7 +49,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -103,8 +93,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-private enum class VoiceSheet { MASCOT, PROVIDER, MODEL, VOICE, LANGUAGE }
-
 /** Languages offered for replies: the app's languages. */
 private val REPLY_LANGUAGES: List<String> = AppLanguage.supportedTags
 
@@ -113,7 +101,6 @@ private val REPLY_LANGUAGES: List<String> = AppLanguage.supportedTags
  * model and voice, reply language, capture/confirm/Coach switches, hosted voice minutes,
  * and how to open the assistant from the system.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun VoiceAssistantSettings(container: AppContainer, onOpenAiProviders: () -> Unit) {
     val prefs by container.prefs.voiceAssistantPreferences.collectAsState(initial = VoiceAssistantPreferences())
@@ -132,7 +119,8 @@ internal fun VoiceAssistantSettings(container: AppContainer, onOpenAiProviders: 
     val appLanguage = remember(configuration) { shownAppLanguage() }
     val talkLabel = stringResource(R.string.voice_talk_to_fud_ai)
     val scope = rememberCoroutineScope()
-    var sheet by remember { mutableStateOf<VoiceSheet?>(null) }
+    val target = LocalSettingsTarget.current
+    var customize by remember { mutableStateOf(target == SettingsTarget.MASCOT) }
 
     // Which own keys are saved, re-read whenever Settings comes back to the foreground.
     var keyEpoch by remember { mutableIntStateOf(0) }
@@ -187,16 +175,28 @@ internal fun VoiceAssistantSettings(container: AppContainer, onOpenAiProviders: 
                 }
             }
             HorizontalDivider()
-            SettingRow(
-                stringResource(R.string.settings_meal_times_customize), mascot.profile.name, icon = Icons.Outlined.Face
-            ) { sheet = VoiceSheet.MASCOT }
+            SettingRow(stringResource(R.string.settings_meal_times_customize), mascot.profile.name,
+                icon = Icons.Outlined.Face, expanded = customize, wrapValue = true) { customize = !customize }
+            if (customize) VoiceMascotSettingsContent(
+                preferences = mascot,
+                onEdit = { selection, change -> scope.launch { container.prefs.editVoiceMascot(selection, change) } }
+            )
         }
-        SectionCard {
-            SettingRow(
-                stringResource(R.string.voice_settings_provider),
-                choiceLabel(prefs.choice),
-                icon = Icons.Outlined.RecordVoiceOver
-            ) { sheet = VoiceSheet.PROVIDER }
+        SectionCard(target = SettingsTarget.PROVIDER) {
+            InlinePicker(stringResource(R.string.voice_settings_provider), choiceLabel(prefs.choice), {
+                val brand = prefs.choice.provider?.aiProvider
+                if (brand != null) AIProviderBrandIcon(brand, Modifier.size(20.dp))
+                else Icon(Icons.Outlined.RecordVoiceOver, null, tint = AppColors.Calorie)
+            }) { close ->
+                for (choice in VoiceProviderChoice.entries) {
+                    MenuOption(choiceLabel(choice), choice == prefs.choice, choice.provider?.aiProvider,
+                        subtitle = choiceSubtitle(choice, keys, entitlement.isEntitled)) {
+                        close()
+                        if (choice != prefs.choice) container.voiceAssistant.close()
+                        scope.launch { container.prefs.setVoiceAssistantProvider(choice) }
+                    }
+                }
+            }
             HorizontalDivider()
             AccessRow(
                 access = access,
@@ -223,20 +223,34 @@ internal fun VoiceAssistantSettings(container: AppContainer, onOpenAiProviders: 
                     }
                 })
             }
+        }
+        VoiceFooter(stringResource(R.string.voice_settings_automatic_footer))
+        SectionCard(target = SettingsTarget.VOICE) {
             if (provider.usesOwnKey) {
-                HorizontalDivider()
-                SettingRow(stringResource(R.string.voice_settings_model), model, icon = Icons.Outlined.Tune) {
-                    sheet = VoiceSheet.MODEL
+                SettingChoiceRow(stringResource(R.string.voice_settings_model), model, provider.models,
+                    Icons.Outlined.Tune, optionLabel = { it }) { selected ->
+                    if (selected != model) container.voiceAssistant.close()
+                    scope.launch { container.prefs.setVoiceAssistantModel(provider, selected) }
                 }
+                HorizontalDivider()
+            }
+            SettingChoiceRow(stringResource(R.string.voice_settings_voice), voice, provider.voices,
+                Icons.Outlined.GraphicEq, optionLabel = { LiveProvider.voiceDisplayName(it) }) { selected ->
+                if (selected != voice) container.voiceAssistant.close()
+                scope.launch { container.prefs.setVoiceAssistantVoice(provider, selected) }
             }
             HorizontalDivider()
-            SettingRow(
-                stringResource(R.string.voice_settings_voice),
-                LiveProvider.voiceDisplayName(voice),
-                icon = Icons.Outlined.GraphicEq
-            ) { sheet = VoiceSheet.VOICE }
+            SettingChoiceRow(stringResource(R.string.voice_settings_language), prefs.language,
+                listOf(VoiceAssistantPreferences.LANGUAGE_APP, VoiceAssistantPreferences.LANGUAGE_AUTOMATIC) + REPLY_LANGUAGES,
+                Icons.Outlined.Translate, optionLabel = { languageLabel(it) }) { language ->
+                scope.launch { container.prefs.setVoiceAssistantLanguage(language) }
+            }
+            VoicePreviewControls(previewState, access is VoiceAccess.Ready, assistantActive) {
+                if (previewState.active) preview.stop() else preview.start(previewSample, appLanguage)
+            }
+        }
+        SectionCard(target = SettingsTarget.BEHAVIOR) {
             if (provider == LiveProvider.GEMINI || provider == LiveProvider.HOSTED) {
-                HorizontalDivider()
                 VoiceToggleRow(
                     label = stringResource(R.string.voice_settings_gemini_barge_in),
                     subtitle = stringResource(R.string.voice_settings_gemini_barge_in_detail),
@@ -247,20 +261,8 @@ internal fun VoiceAssistantSettings(container: AppContainer, onOpenAiProviders: 
                     container.voiceAssistant.close()
                     scope.launch { container.prefs.setGeminiBargeIn(enabled) }
                 }
+                HorizontalDivider()
             }
-            VoicePreviewControls(previewState, access is VoiceAccess.Ready, assistantActive) {
-                if (previewState.active) preview.stop() else preview.start(previewSample, appLanguage)
-            }
-            HorizontalDivider()
-            SettingRow(
-                stringResource(R.string.voice_settings_language),
-                languageLabel(prefs.language),
-                icon = Icons.Outlined.Translate
-            ) { sheet = VoiceSheet.LANGUAGE }
-        }
-        VoiceFooter(stringResource(R.string.voice_settings_automatic_footer))
-
-        SectionCard {
             VoiceToggleRow(
                 label = stringResource(R.string.voice_settings_auto_capture),
                 subtitle = stringResource(R.string.voice_settings_auto_capture_footer),
@@ -287,7 +289,7 @@ internal fun VoiceAssistantSettings(container: AppContainer, onOpenAiProviders: 
         }
 
         if (entitlement.isEntitled || prefs.choice == VoiceProviderChoice.HOSTED) {
-            SectionCard {
+            SectionCard(target = SettingsTarget.MINUTES) {
                 SettingRow(
                     stringResource(R.string.voice_settings_minutes_left),
                     voiceQuota?.let { minutesLeftLabel(it) } ?: stringResource(R.string.voice_settings_minutes_unknown),
@@ -300,7 +302,7 @@ internal fun VoiceAssistantSettings(container: AppContainer, onOpenAiProviders: 
                 else stringResource(R.string.voice_settings_minutes_footer))
         }
 
-        SectionCard(title = stringResource(R.string.voice_settings_open_title)) {
+        SectionCard(title = stringResource(R.string.voice_settings_open_title), target = SettingsTarget.LAUNCH) {
             Text(
                 stringResource(R.string.voice_settings_open_body),
                 style = MaterialTheme.typography.bodyMedium,
@@ -333,66 +335,6 @@ internal fun VoiceAssistantSettings(container: AppContainer, onOpenAiProviders: 
         VoiceFooter(stringResource(R.string.voice_settings_privacy_footer))
     }
 
-    sheet?.let { current ->
-        ModalBottomSheet(
-            onDismissRequest = { sheet = null },
-            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-        ) {
-            Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 20.dp).padding(bottom = 20.dp)) {
-                when (current) {
-                    VoiceSheet.MASCOT -> VoiceMascotSettingsContent(
-                        preferences = mascot,
-                        onEdit = { selection, change -> scope.launch { container.prefs.editVoiceMascot(selection, change) } }
-                    )
-                    VoiceSheet.PROVIDER -> VoiceListSheet(
-                        title = stringResource(R.string.voice_settings_provider),
-                        items = VoiceProviderChoice.entries,
-                        label = { choiceLabel(it) },
-                        subtitle = { choice -> choiceSubtitle(choice, keys, entitlement.isEntitled) },
-                        selected = { it == prefs.choice }
-                    ) { choice ->
-                        if (choice != prefs.choice) container.voiceAssistant.close()
-                        scope.launch { container.prefs.setVoiceAssistantProvider(choice) }
-                        sheet = null
-                    }
-                    VoiceSheet.MODEL -> VoiceListSheet(
-                        title = stringResource(R.string.voice_settings_model),
-                        items = provider.models,
-                        label = { it },
-                        selected = { it == model }
-                    ) { model ->
-                        if (model != provider.supportedModelOrDefault(prefs.model(provider))) {
-                            container.voiceAssistant.close()
-                        }
-                        scope.launch { container.prefs.setVoiceAssistantModel(provider, model) }
-                        sheet = null
-                    }
-                    VoiceSheet.VOICE -> VoiceListSheet(
-                        title = stringResource(R.string.voice_settings_voice),
-                        items = provider.voices,
-                        label = { LiveProvider.voiceDisplayName(it) },
-                        selected = { it == voice }
-                    ) { voice ->
-                        if (voice != provider.supportedVoiceOrDefault(prefs.voice(provider))) {
-                            container.voiceAssistant.close()
-                        }
-                        scope.launch { container.prefs.setVoiceAssistantVoice(provider, voice) }
-                        sheet = null
-                    }
-                    VoiceSheet.LANGUAGE -> VoiceListSheet(
-                        title = stringResource(R.string.voice_settings_language),
-                        items = listOf(VoiceAssistantPreferences.LANGUAGE_APP, VoiceAssistantPreferences.LANGUAGE_AUTOMATIC) +
-                            REPLY_LANGUAGES,
-                        label = { languageLabel(it) },
-                        selected = { it == prefs.language }
-                    ) { language ->
-                        scope.launch { container.prefs.setVoiceAssistantLanguage(language) }
-                        sheet = null
-                    }
-                }
-            }
-        }
-    }
 }
 
 @Composable
@@ -531,51 +473,6 @@ private fun VoiceToggleRow(
             Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Switch(checked = checked, onCheckedChange = onChange, modifier = Modifier.testTag(testTag))
-    }
-}
-
-@Composable
-private fun <T> VoiceListSheet(
-    title: String,
-    items: List<T>,
-    label: @Composable (T) -> String,
-    subtitle: (@Composable (T) -> String?)? = null,
-    selected: (T) -> Boolean,
-    onSelect: (T) -> Unit
-) {
-    Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-    Spacer(Modifier.size(12.dp))
-    LazyColumn(Modifier.fillMaxWidth().heightIn(max = 460.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        items(items) { item ->
-            val isSelected = selected(item)
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(
-                        if (isSelected) AppColors.Calorie.copy(alpha = 0.13f)
-                        else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f)
-                    )
-                    .clickable { onSelect(item) }
-                    .padding(horizontal = 14.dp, vertical = 14.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column(Modifier.weight(1f)) {
-                    Text(label(item), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
-                    subtitle?.invoke(item)?.takeIf { it.isNotBlank() }?.let {
-                        Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
-                    }
-                }
-                if (isSelected) {
-                    Icon(
-                        Icons.Filled.Check,
-                        contentDescription = stringResource(R.string.sheet_selected_a11y),
-                        tint = AppColors.Calorie,
-                        modifier = Modifier.size(20.dp)
-                    )
-                }
-            }
-        }
     }
 }
 

@@ -1,244 +1,242 @@
 import SwiftUI
-import Speech
+
+/// Keep provider logos in the menu and show just one, in the leading position, on the row.
+struct SpeechProviderMenu<Selection: Hashable, Icon: View, Options: View>: View {
+    let title: LocalizedStringKey
+    let value: String
+    @Binding var selection: Selection
+    @ViewBuilder let icon: () -> Icon
+    @ViewBuilder let options: () -> Options
+
+    var body: some View {
+        Menu {
+            Picker(selection: $selection, content: options) { Text(title) }
+                .pickerStyle(.inline)
+                .labelsHidden()
+        } label: {
+            LabeledContent {
+                HStack(spacing: 5) {
+                    Text(verbatim: value)
+                    Image(systemName: "chevron.up.chevron.down").font(.caption.weight(.medium))
+                }
+                .foregroundStyle(.secondary)
+            } label: {
+                Label { Text(title) } icon: { icon() }
+            }
+        }
+        .tint(.secondary)
+        .accessibilityLabel(Text(title))
+        .accessibilityValue(Text(verbatim: value))
+    }
+}
 
 struct SpeechProviderSettingsSection: View {
-    @State private var localModelAvailabilityRevision = 0
-    @State private var selectedSpeechProvider: SpeechProvider = SpeechSettings.selectedProvider
-    @State private var selectedSpeechLanguage: SpeechLanguage = SpeechSettings.selectedLanguage(for: SpeechSettings.selectedProvider)
-    @State private var speechApiKeyText: String = SpeechSettings.apiKey(for: SpeechSettings.selectedProvider) ?? ""
-    @State private var showSpeechAPIKey = false
-    @State private var speechFallbackEnabled: Bool = SpeechSettings.fallbackEnabled
-    @State private var selectedSpeechFallbackProvider: SpeechProvider = SpeechSettings.selectedFallbackProvider
-    @State private var selectedSpeechFallbackLanguage: SpeechLanguage = SpeechSettings.selectedLanguage(for: SpeechSettings.selectedFallbackProvider)
-    @State private var speechFallbackApiKeyText: String = SpeechSettings.apiKey(for: SpeechSettings.selectedFallbackProvider) ?? ""
-    @State private var showSpeechFallbackAPIKey = false
+    @State private var primary = SpeechSettings.selectedProvider
+    @State private var backup = SpeechSettings.selectedFallbackProvider
+    @State private var enabled = SpeechSettings.fallbackEnabled
+    @State private var revision = 0
 
     var body: some View {
         Section {
-            AISettingsSubsectionHeader(
-                title: "Speech-to-Text",
-                systemImage: "waveform",
-                infoTopic: .speechToText
-            )
-
-            Picker(selection: $selectedSpeechProvider) {
+            AISettingsSubsectionHeader(title: String(localized: "Speech-to-Text"),
+                                       systemImage: "waveform", infoTopic: .speechToText)
+            SpeechProviderMenu(title: "Primary", value: primary.displayName,
+                               selection: Binding(get: { primary }, set: choosePrimary)) {
+                SpeechProviderBrandIcon(provider: primary)
+            } options: {
                 ForEach(SpeechProvider.availableProviders) { provider in
-                    Label {
-                        Text(provider.displayName)
-                    } icon: {
-                        SpeechProviderBrandIcon(provider: provider)
-                    }
-                    .tag(provider)
-                }
-            } label: {
-                Label {
-                    Text("Provider")
-                } icon: {
-                    SpeechProviderBrandIcon(provider: selectedSpeechProvider)
+                    SpeechOption(provider: provider).tag(provider)
                 }
             }
-            .pickerStyle(.menu)
             .accessibilityIdentifier("settings.speech.provider")
-            .tint(.secondary)
-            .id("speech-provider-\(localModelAvailabilityRevision)")
-            .onChange(of: selectedSpeechProvider) { _, newProvider in
-                SpeechSettings.selectedProvider = newProvider
-                speechApiKeyText = SpeechSettings.apiKey(for: newProvider) ?? ""
-                selectedSpeechLanguage = SpeechSettings.selectedLanguage(for: newProvider)
-                if newProvider == selectedSpeechFallbackProvider,
-                   let alternate = SpeechProvider.remoteProviders.first(where: { $0 != newProvider }) {
-                    selectSpeechFallbackProvider(alternate)
-                }
-            }
-
-            WhisperBaseModelSettingsView(
-                selectedProvider: $selectedSpeechProvider, onAvailabilityChange: refreshLocalSpeechModels
-            )
-            LocalSpeechModelSettingsView(manager: .parakeet, onAvailabilityChange: refreshLocalSpeechModels)
-            LocalSpeechModelSettingsView(manager: .qwen, onAvailabilityChange: refreshLocalSpeechModels)
-
-            Picker(selection: $selectedSpeechLanguage) {
-                ForEach(selectedSpeechProvider.languageChoices) { language in
-                    Text(language.displayName).tag(language)
-                }
-            } label: {
-                Label {
-                    Text("Language")
-                } icon: {
-                    Image(systemName: "globe")
-                        .foregroundStyle(AppColors.calorie)
-                }
-            }
-            .pickerStyle(.menu)
-            .tint(.secondary)
-            .onChange(of: selectedSpeechLanguage) { _, newLanguage in
-                SpeechSettings.setLanguage(newLanguage, for: selectedSpeechProvider)
-            }
-
-            if #available(iOS 26.0, *), selectedSpeechProvider == .appleSpeechAnalyzer {
-                AppleSpeechAnalyzerAssetRow(language: selectedSpeechLanguage)
-            }
-            if selectedSpeechProvider.recordedModelChoices.count > 1 {
-                RecordedSpeechModelPicker(provider: selectedSpeechProvider).id(selectedSpeechProvider)
-            }
-
-            if selectedSpeechProvider.requiresAPIKey {
-                HStack {
-                    Label {
-                        Text("API Key")
-                    } icon: {
-                        Image(systemName: "key.fill")
-                            .foregroundStyle(AppColors.calorie)
-                    }
-                    Spacer()
-                    Group {
-                        if showSpeechAPIKey {
-                            TextField(selectedSpeechProvider.apiKeyPlaceholder, text: $speechApiKeyText)
-                        } else {
-                            SecureField(selectedSpeechProvider.apiKeyPlaceholder, text: $speechApiKeyText)
-                        }
-                    }
-                    .textFieldStyle(.plain)
-                    .multilineTextAlignment(.trailing)
-                    .autocorrectionDisabled()
-                    .textInputAutocapitalization(.never)
-                    .onChange(of: speechApiKeyText) { _, newValue in
-                        SpeechSettings.setAPIKey(newValue.isEmpty ? nil : newValue, for: selectedSpeechProvider)
-                    }
-                    Button {
-                        showSpeechAPIKey.toggle()
-                    } label: {
-                        Image(systemName: showSpeechAPIKey ? "eye.fill" : "eye.slash.fill")
-                            .foregroundStyle(.secondary)
-                            .font(.system(size: 14))
-                    }
-                    .buttonStyle(.plain)
-                }
-            }
-
-            speechFallbackSettingsRows
+            .id("speech-provider-\(revision)")
+            SpeechOptions(provider: primary).id(primary)
+        } footer: {
+            Text(primary.description)
         }
         .listRowBackground(AppColors.appCard)
+
+        Section {
+            AISettingsSubsectionHeader(title: String(localized: "Backup"),
+                                       systemImage: "waveform.badge.plus", infoTopic: .speechFallback)
+                .id(SettingsTarget.fallback)
+            if primary == .nativeIOS {
+                LabeledContent("Provider") { Text("Automatic") }
+            } else {
+                SpeechProviderMenu(title: "Provider", value: enabled ? backup.displayName : String(localized: "None"),
+                                   selection: Binding(get: { enabled ? backup : nil }, set: chooseBackup)) {
+                    if enabled { SpeechProviderBrandIcon(provider: backup) }
+                    else { Image(systemName: "arrow.triangle.branch").foregroundStyle(AppColors.calorie) }
+                } options: {
+                    Text("None").tag(nil as SpeechProvider?)
+                    ForEach(SpeechProvider.availableBatchProviders.filter { $0 != primary }) { provider in
+                        SpeechOption(provider: provider).tag(Optional(provider))
+                    }
+                }
+                .accessibilityIdentifier("settings.speech.backup")
+                .id("speech-backup-\(revision)")
+                if enabled { SpeechOptions(provider: backup).id(backup) }
+            }
+        }
+        .listRowBackground(AppColors.appCard)
+        .onAppear { resolveConflict() }
+
+        Section {
+            WhisperBaseModelSettingsView(selectedProvider: $primary, onAvailabilityChange: refresh)
+            LocalSpeechModelSettingsView(manager: .parakeet, onAvailabilityChange: refresh)
+            LocalSpeechModelSettingsView(manager: .qwen, onAvailabilityChange: refresh)
+        } header: {
+            Label("On-Device Models", systemImage: "arrow.down.circle")
+        }
+        .listRowBackground(AppColors.appCard)
+        .id(SettingsTarget.downloads)
     }
 
-    @ViewBuilder
-    private var speechFallbackSettingsRows: some View {
-        AISettingsSubsectionHeader(
-            title: "STT Fallback",
-            systemImage: "waveform.badge.plus",
-            infoTopic: .speechFallback
-        )
+    private func choosePrimary(_ provider: SpeechProvider) {
+        SpeechSettings.selectedProvider = provider
+        primary = SpeechSettings.selectedProvider
+        resolveConflict()
+    }
 
-        if selectedSpeechProvider != .nativeIOS {
-            Toggle(isOn: $speechFallbackEnabled) {
-                Label("Enable STT Fallback", systemImage: "arrow.triangle.2.circlepath")
-            }
-            .tint(AppColors.calorie)
-            .onChange(of: speechFallbackEnabled) { _, newValue in
-                SpeechSettings.fallbackEnabled = newValue
-                if newValue, selectedSpeechFallbackProvider == selectedSpeechProvider,
-                   let alternate = speechFallbackProviderOptions.first {
-                    selectSpeechFallbackProvider(alternate)
-                }
-            }
+    private func chooseBackup(_ provider: SpeechProvider?) {
+        if let provider {
+            guard provider != primary else { return }
+            SpeechSettings.selectedFallbackProvider = provider
+            backup = SpeechSettings.selectedFallbackProvider
+        }
+        enabled = provider != nil
+        SpeechSettings.fallbackEnabled = enabled
+    }
 
-            if speechFallbackEnabled {
-                Picker(selection: $selectedSpeechFallbackProvider) {
-                    ForEach(speechFallbackProviderOptions) { provider in
-                        Label {
-                            Text(provider.displayName)
-                        } icon: {
-                            SpeechProviderBrandIcon(provider: provider)
-                        }
-                        .tag(provider)
-                    }
-                } label: {
-                    Label {
-                        Text("Provider")
-                    } icon: {
-                        SpeechProviderBrandIcon(provider: selectedSpeechFallbackProvider)
-                    }
-                }
-                .pickerStyle(.menu)
-                .tint(.secondary)
-                .id("speech-fallback-provider-\(localModelAvailabilityRevision)")
-                .onAppear {
-                    if !speechFallbackProviderOptions.contains(selectedSpeechFallbackProvider),
-                       let alternate = speechFallbackProviderOptions.first {
-                        selectSpeechFallbackProvider(alternate)
-                    }
-                }
-                .onChange(of: selectedSpeechFallbackProvider) { _, newProvider in
-                    selectSpeechFallbackProvider(newProvider)
-                }
-
-                Picker(selection: $selectedSpeechFallbackLanguage) {
-                    ForEach(selectedSpeechFallbackProvider.languageChoices) { language in
-                        Text(language.displayName).tag(language)
-                    }
-                } label: {
-                    Label("Language", systemImage: "globe")
-                }
-                .pickerStyle(.menu)
-                .tint(.secondary)
-                .onChange(of: selectedSpeechFallbackLanguage) { _, newLanguage in
-                    SpeechSettings.setLanguage(newLanguage, for: selectedSpeechFallbackProvider)
-                }
-
-                if #available(iOS 26.0, *), selectedSpeechFallbackProvider == .appleSpeechAnalyzer {
-                    AppleSpeechAnalyzerAssetRow(language: selectedSpeechFallbackLanguage)
-                }
-                if selectedSpeechFallbackProvider.recordedModelChoices.count > 1 {
-                    RecordedSpeechModelPicker(provider: selectedSpeechFallbackProvider).id(selectedSpeechFallbackProvider)
-                }
-
-                if selectedSpeechFallbackProvider.requiresAPIKey {
-                    HStack {
-                        Label("API Key", systemImage: "key.fill")
-                        Spacer()
-                        Group {
-                            if showSpeechFallbackAPIKey {
-                                TextField(selectedSpeechFallbackProvider.apiKeyPlaceholder, text: $speechFallbackApiKeyText)
-                            } else {
-                                SecureField(selectedSpeechFallbackProvider.apiKeyPlaceholder, text: $speechFallbackApiKeyText)
-                            }
-                        }
-                        .textFieldStyle(.plain)
-                        .multilineTextAlignment(.trailing)
-                        .autocorrectionDisabled()
-                        .textInputAutocapitalization(.never)
-                        .onChange(of: speechFallbackApiKeyText) { _, newValue in
-                            SpeechSettings.setAPIKey(newValue.isEmpty ? nil : newValue, for: selectedSpeechFallbackProvider)
-                        }
-                        Button {
-                            showSpeechFallbackAPIKey.toggle()
-                        } label: {
-                            Image(systemName: showSpeechFallbackAPIKey ? "eye.fill" : "eye.slash.fill")
-                                .foregroundStyle(.secondary)
-                        }
-                        .buttonStyle(.plain)
-                    }
-                }
-            }
+    private func resolveConflict() {
+        if enabled, backup == primary {
+            chooseBackup(SpeechProvider.remoteProviders.first { $0 != primary })
         }
     }
 
-    private var speechFallbackProviderOptions: [SpeechProvider] {
-        SpeechProvider.availableBatchProviders.filter { $0 != selectedSpeechProvider }
+    private func refresh() {
+        primary = SpeechSettings.selectedProvider
+        backup = SpeechSettings.selectedFallbackProvider
+        enabled = SpeechSettings.fallbackEnabled
+        resolveConflict()
+        revision += 1
+    }
+}
+
+private struct SpeechOption: View {
+    let provider: SpeechProvider
+    var body: some View {
+        Label {
+            Text(provider.displayName)
+        } icon: {
+            if let asset = provider.logoAssetName { Image(asset).renderingMode(.template) }
+            else { Image(systemName: provider.fallbackSystemImage) }
+        }
+    }
+}
+
+private struct SpeechOptions: View {
+    let provider: SpeechProvider
+    @State private var language: SpeechLanguage
+
+    init(provider: SpeechProvider) {
+        self.provider = provider
+        _language = State(initialValue: SpeechSettings.selectedLanguage(for: provider))
     }
 
-    private func refreshLocalSpeechModels() {
-        selectedSpeechProvider = SpeechSettings.selectedProvider
-        selectedSpeechFallbackProvider = SpeechSettings.selectedFallbackProvider
-        speechFallbackEnabled = SpeechSettings.fallbackEnabled
-        selectedSpeechLanguage = SpeechSettings.selectedLanguage(for: selectedSpeechProvider)
-        selectedSpeechFallbackLanguage = SpeechSettings.selectedLanguage(for: selectedSpeechFallbackProvider)
-        localModelAvailabilityRevision += 1
+    var body: some View {
+        if provider.recordedModelChoices.count > 1 {
+            RecordedSpeechModelPicker(provider: provider)
+        } else if !provider.defaultModel.isEmpty {
+            LabeledContent {
+                Text(verbatim: provider.defaultModel)
+            } label: {
+                Label("Model", systemImage: "brain")
+            }
+        }
+        Picker(selection: $language) {
+            ForEach(provider.languageChoices) { language in
+                Text(language.displayName).tag(language)
+            }
+        } label: {
+            Label("Language", systemImage: "globe")
+        }
+        .pickerStyle(.menu)
+        .tint(.secondary)
+        .onChange(of: language) { _, value in SpeechSettings.setLanguage(value, for: provider) }
+        if #available(iOS 26.0, *), provider == .appleSpeechAnalyzer {
+            AppleSpeechAnalyzerAssetRow(language: language)
+        }
+        if provider.requiresAPIKey { SpeechKey(provider: provider) }
+    }
+}
+
+private struct SpeechKey: View {
+    let provider: SpeechProvider
+    @State private var expanded = false
+    @State private var dedicated = false
+    @State private var saved: String?
+    @State private var reveal = false
+    @State private var failed = false
+    @State private var draft = ""
+    @State private var confirm = false
+
+    var body: some View {
+        DisclosureGroup(isExpanded: $expanded) {
+            HStack {
+                Group {
+                    if reveal { TextField(provider.apiKeyPlaceholder, text: $draft) }
+                    else { SecureField(provider.apiKeyPlaceholder, text: $draft) }
+                }
+                .textFieldStyle(.plain)
+                .autocorrectionDisabled()
+                .textInputAutocapitalization(.never)
+                .accessibilityLabel("API Key")
+                Button { reveal.toggle() } label: {
+                    Image(systemName: reveal ? "eye.slash" : "eye")
+                        .frame(width: 44, height: 44)
+                }
+                .buttonStyle(.borderless)
+                .accessibilityLabel(reveal ? Text("Hide API Key") : Text("Show API Key"))
+            }
+            HStack {
+                if dedicated {
+                    Button("Delete", role: .destructive) { confirm = true }
+                        .confirmationDialog("API Key", isPresented: $confirm, titleVisibility: .visible) {
+                            Button("Delete", role: .destructive) { save(nil) }
+                        }
+                }
+                Spacer()
+                Button("Cancel") { expanded = false }
+                Button("Save") { save(draft.trimmingCharacters(in: .whitespacesAndNewlines)) }
+                    .disabled(draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || draft == saved)
+            }.buttonStyle(.borderless)
+            if failed { Text("Couldn't save this change. Try again.").foregroundStyle(.red) }
+        } label: {
+            LabeledContent {
+                if saved == nil { Text("Missing API key").foregroundStyle(.orange) }
+                else if dedicated { Text("Saved") }
+                else { Text("AI Models") }
+            } label: {
+                Label("API Key", systemImage: "key.fill")
+            }
+        }
+        .onAppear { refresh() }
+        .onChange(of: expanded) { _, open in
+            reveal = false
+            failed = false
+            draft = open ? saved ?? "" : ""
+        }
     }
 
-    private func selectSpeechFallbackProvider(_ newProvider: SpeechProvider) {
-        SpeechSettings.selectedFallbackProvider = newProvider
-        selectedSpeechFallbackLanguage = SpeechSettings.selectedLanguage(for: newProvider)
-        speechFallbackApiKeyText = SpeechSettings.apiKey(for: newProvider) ?? ""
+    private func refresh() {
+        dedicated = SpeechSettings.dedicatedAPIKey(for: provider) != nil
+        saved = SpeechSettings.apiKey(for: provider)
+    }
+
+    private func save(_ value: String?) {
+        guard SpeechSettings.setAPIKey(value, for: provider) else { failed = true; return }
+        refresh()
+        expanded = false
     }
 }

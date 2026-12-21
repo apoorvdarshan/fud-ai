@@ -79,17 +79,20 @@ struct ProfileView: View {
     @Binding private var updateState: AppUpdateState
     private let refreshUpdateState: () async -> Void
     private let settingsCategory: ProfileSettingsCategory?
+    private let target: SettingsTarget
 
     init(
         updateState: Binding<AppUpdateState>,
         unreadUpdate: String? = nil,
         refreshUpdateState: @escaping () async -> Void,
-        settingsCategory: ProfileSettingsCategory? = nil
+        settingsCategory: ProfileSettingsCategory? = nil,
+        target: SettingsTarget = .top
     ) {
         self.unreadUpdate = unreadUpdate
         self._updateState = updateState
         self.refreshUpdateState = refreshUpdateState
         self.settingsCategory = settingsCategory
+        self.target = target
     }
 
     enum ActiveSheet: String, Identifiable {
@@ -98,6 +101,7 @@ struct ProfileView: View {
     }
     @State private var activeSheet: ActiveSheet?
     @State private var settingsPath: [ProfileSettingsCategory] = []
+    @State private var searchTarget: SettingsTarget = .top
     @State private var assistantNavigator = VoiceAssistantNavigator.shared
     @State private var showExportDiary = false
     @State private var showImportDiary = false
@@ -179,7 +183,12 @@ struct ProfileView: View {
     var body: some View {
         Group {
             if let settingsCategory {
-                settingsList
+                ScrollViewReader { reader in
+                    settingsList
+                        .task {
+                            if target != .top { reader.scrollTo(target, anchor: .top) }
+                        }
+                }
                     .readableWidth()
                     .background(AppColors.appBackground)
                     .navigationTitle(Text(settingsCategory.title))
@@ -187,25 +196,17 @@ struct ProfileView: View {
                     .toolbar(.visible, for: .navigationBar)
             } else {
                 NavigationStack(path: $settingsPath) {
-                    settingsHub
+                    SettingsHub(hasUpdate: unreadUpdate != nil) { category, target in
+                        searchTarget = target
+                        settingsPath = [category]
+                    }
                         .readableWidth()
                         .background(AppColors.appBackground)
                         .navigationDestination(for: ProfileSettingsCategory.self) { category in
-                            if category == .aiAccess {
-                                HostedAISettingsView()
-                                    .readableWidth()
-                                    .background(AppColors.appBackground)
-                            } else if category == .voiceAssistant {
-                                VoiceAssistantSettingsView()
-                                    .readableWidth()
-                                    .background(AppColors.appBackground)
+                            if settingsPath.first == .voiceAssistant && category == .aiProviders {
+                                destination(category, target: .keys)
                             } else {
-                                ProfileView(
-                                    updateState: $updateState,
-                                    unreadUpdate: unreadUpdate,
-                                    refreshUpdateState: refreshUpdateState,
-                                    settingsCategory: category
-                                )
+                                destination(category, target: settingsPath.first == category ? searchTarget : .top)
                             }
                         }
                 }
@@ -213,6 +214,7 @@ struct ProfileView: View {
                     applyAssistantSettingsRequest()
                 }
                 .onChange(of: settingsPath) { _, path in
+                    if path.isEmpty { searchTarget = .top }
                     assistantNavigator.settingsSection = path.last
                 }
                 .onAppear {
@@ -225,41 +227,39 @@ struct ProfileView: View {
     /// The voice assistant opens a Settings section (or the Settings list).
     private func applyAssistantSettingsRequest() {
         guard let request = assistantNavigator.takeSettingsRequest() else { return }
+        searchTarget = .top
         settingsPath = request.map { [$0] } ?? []
     }
 
-    private var settingsHub: some View {
-        List {
-            Section {
-                ForEach(ProfileSettingsCategory.preferenceCases) { category in
-                    ProfileSettingsCategoryRow(category: category)
-                }
+    @ViewBuilder
+    private func destination(_ category: ProfileSettingsCategory, target: SettingsTarget) -> some View {
+        switch target {
+        case .products: ProductInfoSettingsView()
+        case .quickActions: QuickActionsSettingsView()
+        case .addMenu: AddMenuSettingsView()
+        case .tabBar: TabBarSettingsView()
+        case .nutrients: OptionalNutrientGoalsSettingsView(profile: profile)
+        case .measurements: BodyMeasurementsDetailView(gender: profile.gender, heightCm: profile.heightCm)
+        case .mascot: VoiceMascotSettingsView()
+        case .allergens: allergenSettings
+        case .meals: MealTimeSettingsView()
+        default:
+            if category == .aiAccess {
+                HostedAISettingsView().readableWidth().background(AppColors.appBackground)
+            } else if category == .voiceAssistant {
+                VoiceAssistantSettingsView(target: target).readableWidth().background(AppColors.appBackground)
+            } else {
+                ProfileView(updateState: $updateState, unreadUpdate: unreadUpdate,
+                            refreshUpdateState: refreshUpdateState, settingsCategory: category, target: target)
             }
-            .listRowBackground(AppColors.appCard)
-
-            Section {
-                ForEach(ProfileSettingsCategory.appInfoCases) { category in
-                    if category == .appUpdates && unreadUpdate != nil {
-                        ProfileSettingsCategoryRow(category: category)
-                            .badge(Text(verbatim: "●").foregroundColor(AppColors.calorie))
-                            .accessibilityValue(Text("Update Available"))
-                    } else {
-                        ProfileSettingsCategoryRow(category: category)
-                    }
-                }
-            }
-            .listRowBackground(AppColors.appCard)
-
-            AboutFooterSection()
-
-            Color.clear
-                .frame(height: 72)
-                .listRowBackground(Color.clear)
-                .listRowSeparator(.hidden)
         }
-        .scrollContentBackground(.hidden)
-        .background(AppColors.appBackground)
-        .toolbar(.hidden, for: .navigationBar)
+    }
+
+    private var allergenSettings: some View {
+        AllergenSensitivitiesDetailView(current: profile.configuredAllergenSensitivities) { values in
+            profile.allergenSensitivities = values
+            saveProfile()
+        }
     }
 
     private var settingsList: some View {
@@ -317,6 +317,9 @@ struct ProfileView: View {
                         }
                     }
 
+                }
+                .listRowBackground(AppColors.appCard)
+                Section {
                     // Optional tape-measure circumferences. Extra signal for the AI goal calc +
                     // Coach (waist-to-hip, waist-to-height, Navy body-fat %, frame). Never edits BMR.
                     NavigationLink {
@@ -336,10 +339,7 @@ struct ProfileView: View {
                     }
                     let allergenSummary = profile.configuredAllergenSensitivities.joined(separator: ", ")
                     NavigationLink {
-                        AllergenSensitivitiesDetailView(current: profile.configuredAllergenSensitivities) { values in
-                            profile.allergenSensitivities = values
-                            saveProfile()
-                        }
+                        allergenSettings
                     } label: {
                         Label {
                             HStack {
@@ -515,6 +515,7 @@ struct ProfileView: View {
 
                 Section("Daily Targets") {
                     CalorieRangeSettings()
+                        .id(SettingsTarget.targets)
                     lockableGoalRow(
                         icon: "flame",
                         label: "Calories",
@@ -640,7 +641,9 @@ struct ProfileView: View {
                     }
                     .pickerStyle(.menu)
                     .tint(.secondary)
-
+                }
+                .listRowBackground(AppColors.appCard)
+                Section {
                     HStack {
                         Label {
                             HStack(spacing: 6) {
@@ -683,6 +686,10 @@ struct ProfileView: View {
                             .padding(.leading, 32)
                     }
 
+                }
+                .listRowBackground(AppColors.appCard)
+                .id(SettingsTarget.logging)
+                Section {
                     Picker(selection: $weekStartsOnMonday) {
                         Text("Sunday").tag(false)
                         Text("Monday").tag(true)
@@ -751,6 +758,10 @@ struct ProfileView: View {
                             .padding(.leading, 32)
                     }
 
+                }
+                .listRowBackground(AppColors.appCard)
+                .id(SettingsTarget.units)
+                Section("Customize") {
                     NavigationLink {
                         QuickActionsSettingsView()
                     } label: {
@@ -848,6 +859,9 @@ struct ProfileView: View {
                         }
                     }
 
+                }
+                .listRowBackground(AppColors.appCard)
+                Section {
                     HStack {
                         Label {
                             Text("Water Tracking")
@@ -933,7 +947,10 @@ struct ProfileView: View {
                         }
                         .accessibilityIdentifier("settings.water.quickAdd")
                     }
-
+                }
+                .listRowBackground(AppColors.appCard)
+                .id(SettingsTarget.water)
+                Section {
                     HStack {
                         Label {
                             Text("Fasting Tracking")
@@ -982,11 +999,13 @@ struct ProfileView: View {
                 }
                 .listRowBackground(AppColors.appCard)
 
+                .id(SettingsTarget.fasting)
                 NotificationSettingsSections()
+                    .id(SettingsTarget.notifications)
                 }
 
                 if settingsCategory == .aiProviders {
-                    AIProviderSettingsSections()
+                    AIProviderSettingsSections(target: target)
                 }
 
                 if settingsCategory == .speechToText {
@@ -1042,6 +1061,7 @@ struct ProfileView: View {
                 }
 
                 BluetoothScaleSettingsSection()
+                    .id(SettingsTarget.scale)
                 }
 
                 if settingsCategory == .dataManagement {
@@ -1073,6 +1093,10 @@ struct ProfileView: View {
                     }
                     .buttonStyle(.plain)
 
+                }
+                .listRowBackground(AppColors.appCard)
+                .id(SettingsTarget.transfer)
+                Section {
                     Button(role: .destructive) {
                         showDeleteFoodRange = true
                     } label: {
@@ -1107,7 +1131,9 @@ struct ProfileView: View {
                 }
                 .listRowBackground(AppColors.appCard)
 
+                .id(SettingsTarget.deletion)
                 StorageSettingsSection()
+                    .id(SettingsTarget.storage)
                 }
 
                 if let aboutCategory = settingsCategory?.aboutCategory {

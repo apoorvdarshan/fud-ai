@@ -44,7 +44,8 @@ internal fun TrackingSettings(
             stringResource(R.string.settings_meal_times_customize),
             icon = Icons.Outlined.Schedule
         ) { onSheet(SettingsSheet.MEAL_TIMES) }
-        HorizontalDivider()
+    }
+    SectionCard(target = SettingsTarget.WATER) {
         ToggleRow(
             stringResource(R.string.settings_water_tracking),
             ui.waterTrackingEnabled,
@@ -60,15 +61,10 @@ internal fun TrackingSettings(
                 icon = Icons.Filled.WaterDrop
             ) { onSheet(SettingsSheet.WATER_GOAL) }
             HorizontalDivider()
-            SettingRow(
-                stringResource(R.string.settings_water_unit),
-                if (ui.waterUnit == WaterUnit.MILLILITERS) {
-                    stringResource(R.string.settings_water_unit_ml)
-                } else {
-                    stringResource(R.string.settings_water_unit_fl_oz)
-                },
-                icon = Icons.Outlined.Straighten
-            ) { onSheet(SettingsSheet.WATER_UNIT) }
+            SettingChoiceRow(stringResource(R.string.settings_water_unit), ui.waterUnit, WaterUnit.entries,
+                Icons.Outlined.Straighten, optionLabel = {
+                    stringResource(if (it == WaterUnit.MILLILITERS) R.string.settings_water_unit_ml else R.string.settings_water_unit_fl_oz)
+                }, onSelect = vm::setWaterUnit)
             HorizontalDivider()
             SettingRow(
                 stringResource(R.string.settings_water_quick_add),
@@ -76,7 +72,8 @@ internal fun TrackingSettings(
                 icon = Icons.Filled.WaterDrop
             ) { onSheet(SettingsSheet.WATER_QUICK_ADD) }
         }
-        HorizontalDivider()
+    }
+    SectionCard(target = SettingsTarget.FASTING) {
         ToggleRow(
             stringResource(R.string.settings_fasting_tracking),
             ui.fastingTrackingEnabled,
@@ -93,7 +90,7 @@ internal fun TrackingSettings(
         }
         com.apoorvdarshan.calorietracker.ui.wrapped.WrappedSettingsRow(container)
     }
-    SectionCard {
+    SectionCard(target = SettingsTarget.NOTIFICATIONS) {
         ToggleRow(
             stringResource(R.string.settings_notifications),
             ui.notificationsEnabled,

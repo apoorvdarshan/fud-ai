@@ -1106,6 +1106,7 @@
     <string name="label_secondary">İkincili</string>
     <string name="reset">Sıfırla</string>
     <string name="search">Axtarış</string>
+    <string name="settings_no_matches">Uyğun parametr tapılmadı</string>
     <string name="show_details">Təfərrüatları göstər</string>
     <string name="sort">Sırala</string>
     <plurals name="exercises_count">

@@ -1277,6 +1277,7 @@
     <string name="label_secondary">Secondary</string>
     <string name="reset">Reset</string>
     <string name="search">Search</string>
+    <string name="settings_no_matches">No matching settings</string>
     <string name="show_details">Show details</string>
     <string name="sort">Sort</string>
     <plurals name="exercises_count">

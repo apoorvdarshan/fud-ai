@@ -1,127 +1,144 @@
 package com.apoorvdarshan.calorietracker.ui.settings
 
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.Key
-import androidx.compose.material.icons.outlined.Language
-import androidx.compose.material.icons.outlined.Mic
-import androidx.compose.material.icons.outlined.Refresh
-import androidx.compose.material.icons.outlined.Tune
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
+import androidx.compose.material.icons.outlined.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
-import com.apoorvdarshan.calorietracker.AppContainer
 import com.apoorvdarshan.calorietracker.R
+import com.apoorvdarshan.calorietracker.models.SpeechLanguage
 import com.apoorvdarshan.calorietracker.models.SpeechProvider
 import com.apoorvdarshan.calorietracker.services.ondevice.LocalModelId
+import com.apoorvdarshan.calorietracker.ui.components.FudGlassTextField
+import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 
 @Composable
-internal fun SpeechProviderSettings(
-    ui: SettingsUiState,
-    vm: SettingsViewModel,
-    container: AppContainer,
-    onSheet: (SettingsSheet) -> Unit
-) {
+internal fun SpeechProviderSettings(ui: SettingsUiState, vm: SettingsViewModel) {
     SectionCard {
-        val localSpeech = listOf(LocalModelId.WHISPER_BASE, LocalModelId.PARAKEET_V3, LocalModelId.QWEN3_ASR)
-            .mapNotNull(ui.localModelStates::get)
-        if (localSpeech.isNotEmpty()) {
-            SettingsSubsectionHeader(
-                title = stringResource(R.string.settings_on_device_models),
-                icon = Icons.Outlined.Download,
-                infoText = stringResource(R.string.settings_on_device_models_info)
-            )
-            for (localModel in localSpeech) {
-                LocalModelRow(
-                    state = localModel,
-                    onDownload = { vm.downloadLocalModel(localModel.descriptor.id) },
-                    onDelete = { vm.deleteLocalModel(localModel.descriptor.id) }
-                )
-                HorizontalDivider()
-            }
+        SettingsSubsectionHeader(stringResource(R.string.settings_section_speech), Icons.Outlined.Mic,
+            stringResource(R.string.settings_info_speech_to_text))
+        SpeechRows(ui, vm, backup = false)
+    }
+    Text(stringResource(ui.selectedSpeech.descriptionRes), style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 12.dp))
+    SectionCard(target = SettingsTarget.FALLBACK) {
+        SettingsSubsectionHeader(stringResource(R.string.model_backup), Icons.Outlined.Refresh,
+            stringResource(R.string.settings_info_speech_fallback))
+        if (ui.selectedSpeech == SpeechProvider.NATIVE) {
+            SettingRow(stringResource(R.string.settings_ai_provider), stringResource(R.string.voice_provider_automatic),
+                Icons.Outlined.Refresh, wrapValue = true, onClick = null)
+        } else {
+            SpeechRows(ui, vm, backup = true)
         }
-        SettingsSubsectionHeader(
-            title = stringResource(R.string.settings_section_speech),
-            icon = Icons.Outlined.Mic,
-            infoText = stringResource(R.string.settings_info_speech_to_text)
-        )
-        SettingRow(
-            stringResource(R.string.settings_ai_provider),
-            stringResource(ui.selectedSpeech.displayNameRes),
-            leadingContent = { SpeechProviderBrandIcon(ui.selectedSpeech, Modifier.size(19.dp)) }
-        ) { onSheet(SettingsSheet.SPEECH_PROVIDER) }
-        HorizontalDivider()
-        SettingRow(
-            stringResource(R.string.settings_speech_language),
-            stringResource(ui.selectedSpeechLanguage.displayNameRes),
-            icon = Icons.Outlined.Language
-        ) { onSheet(SettingsSheet.SPEECH_LANGUAGE) }
-        if (ui.selectedSpeech.recordedModelChoices.size > 1) {
-            val model by remember(ui.selectedSpeech) { container.prefs.selectedRecordedSpeechModel(ui.selectedSpeech) }
-                .collectAsState(initial = ui.selectedSpeech.defaultModel)
-            HorizontalDivider()
-            SettingRow(stringResource(R.string.settings_speech_model), model, icon = Icons.Outlined.Tune) {
-                onSheet(SettingsSheet.SPEECH_MODEL)
-            }
-        }
-        if (ui.selectedSpeech.requiresApiKey) {
-            HorizontalDivider()
-            SettingRow(
-                stringResource(R.string.settings_api_key),
-                ui.speechApiKeyMasked.ifEmpty { stringResource(R.string.settings_not_set) },
-                icon = Icons.Outlined.Key
-            ) { onSheet(SettingsSheet.SPEECH_KEY) }
-        }
-        HorizontalDivider()
-        SettingsSubsectionHeader(
-            title = stringResource(R.string.settings_section_speech_fallback),
-            icon = Icons.Outlined.Refresh,
-            infoText = stringResource(R.string.settings_info_speech_fallback)
-        )
-        if (ui.selectedSpeech != SpeechProvider.NATIVE) {
-            ToggleRow(
-                stringResource(R.string.settings_enable_fallback),
-                ui.speechFallbackEnabled,
-                icon = Icons.Outlined.Refresh,
-                onChange = vm::setSpeechFallbackEnabled
-            )
-            if (ui.speechFallbackEnabled) {
+    }
+    val local = listOf(LocalModelId.WHISPER_BASE, LocalModelId.PARAKEET_V3, LocalModelId.QWEN3_ASR)
+        .mapNotNull(ui.localModelStates::get)
+    if (local.isNotEmpty()) {
+        SectionCard(target = SettingsTarget.DOWNLOADS) {
+            SettingsSubsectionHeader(stringResource(R.string.settings_on_device_models), Icons.Outlined.Download,
+                stringResource(R.string.settings_on_device_models_info))
+            for (state in local) {
                 HorizontalDivider()
-                SettingRow(
-                    stringResource(R.string.settings_ai_provider),
-                    stringResource(ui.speechFallbackProvider.displayNameRes),
-                    leadingContent = { SpeechProviderBrandIcon(ui.speechFallbackProvider, Modifier.size(19.dp)) }
-                ) { onSheet(SettingsSheet.SPEECH_FALLBACK_PROVIDER) }
-                HorizontalDivider()
-                SettingRow(
-                    stringResource(R.string.settings_speech_language),
-                    stringResource(ui.speechFallbackLanguage.displayNameRes),
-                    icon = Icons.Outlined.Language
-                ) { onSheet(SettingsSheet.SPEECH_FALLBACK_LANGUAGE) }
-                if (ui.speechFallbackProvider.recordedModelChoices.size > 1) {
-                    val model by remember(ui.speechFallbackProvider) {
-                        container.prefs.selectedRecordedSpeechModel(ui.speechFallbackProvider)
-                    }.collectAsState(initial = ui.speechFallbackProvider.defaultModel)
-                    HorizontalDivider()
-                    SettingRow(stringResource(R.string.settings_speech_model), model, icon = Icons.Outlined.Tune) {
-                        onSheet(SettingsSheet.SPEECH_FALLBACK_MODEL)
-                    }
-                }
-                if (ui.speechFallbackProvider.requiresApiKey) {
-                    HorizontalDivider()
-                    SettingRow(
-                        stringResource(R.string.settings_api_key),
-                        ui.speechFallbackApiKeyMasked.ifEmpty { stringResource(R.string.settings_not_set) },
-                        icon = Icons.Outlined.Key
-                    ) { onSheet(SettingsSheet.SPEECH_FALLBACK_KEY) }
-                }
+                LocalModelRow(state, { vm.downloadLocalModel(state.descriptor.id) },
+                    { vm.deleteLocalModel(state.descriptor.id) })
             }
         }
     }
+}
+
+@Composable
+private fun SpeechRows(ui: SettingsUiState, vm: SettingsViewModel, backup: Boolean) {
+    val current = if (backup) ui.speechFallbackProvider.takeIf { ui.speechFallbackEnabled } else ui.selectedSpeech
+    val options = if (backup) ui.availableSpeechFallbackProviders.filter { it != ui.selectedSpeech }
+        else ui.availableSpeechProviders
+    InlinePicker(stringResource(if (backup) R.string.settings_ai_provider else R.string.label_primary),
+        stringResource(current?.displayNameRes ?: R.string.hosted_plan_none), {
+            if (current != null) SpeechProviderBrandIcon(current, Modifier.size(20.dp))
+            else Icon(Icons.Outlined.Refresh, null, tint = AppColors.Calorie)
+        }) { close ->
+        if (backup) {
+            MenuOption(stringResource(R.string.hosted_plan_none), current == null) {
+                close()
+                vm.setSpeechFallbackEnabled(false)
+            }
+        }
+        for (option in options) {
+            MenuOption(stringResource(option.displayNameRes), current == option,
+                leading = { SpeechProviderBrandIcon(option, Modifier.size(20.dp)) }) {
+                close()
+                if (backup) vm.selectSpeechFallbackProvider(option) else vm.selectSpeech(option)
+            }
+        }
+    }
+    if (current == null) return
+    key(current) {
+        if (current.recordedModelChoices.size > 1) {
+            val model by remember { vm.container.prefs.selectedRecordedSpeechModel(current) }
+                .collectAsState(initial = current.defaultModel)
+            HorizontalDivider()
+            SettingChoiceRow(stringResource(R.string.settings_ai_model), model, current.recordedModelChoices,
+                Icons.Outlined.Tune, optionLabel = { it }) { vm.selectRecordedSpeechModel(current, it) }
+        } else if (current.defaultModel.isNotBlank()) {
+            HorizontalDivider()
+            SettingRow(stringResource(R.string.settings_ai_model), current.defaultModel, Icons.Outlined.Tune,
+                wrapValue = true, onClick = null)
+        }
+        HorizontalDivider()
+        SettingChoiceRow(stringResource(R.string.settings_speech_language),
+            if (backup) ui.speechFallbackLanguage else ui.selectedSpeechLanguage,
+            SpeechLanguage.optionsFor(current), Icons.Outlined.Language,
+            optionLabel = { stringResource(it.displayNameRes) },
+            subtitle = {
+                when (it) {
+                    SpeechLanguage.PROVIDER_AUTO -> stringResource(R.string.speech_language_provider_auto_subtitle)
+                    SpeechLanguage.DEVICE -> stringResource(R.string.speech_language_device_subtitle)
+                    else -> null
+                }
+            }, onSelect = if (backup) vm::selectSpeechFallbackLanguage else vm::selectSpeechLanguage)
+        if (current.requiresApiKey) {
+            HorizontalDivider()
+            val masked = if (backup) ui.speechFallbackApiKeyMasked else ui.speechApiKeyMasked
+            SpeechKey(current, masked, vm.container.keyStore.hasDedicatedSpeechKey(current),
+                if (backup) vm::setSpeechFallbackApiKey else vm::setSpeechApiKey)
+        }
+    }
+}
+
+@Composable
+private fun SpeechKey(provider: SpeechProvider, masked: String, dedicated: Boolean, save: (String) -> Unit) {
+    var expanded by remember { mutableStateOf(false) }
+    var value by remember { mutableStateOf("") }
+    var confirm by remember { mutableStateOf(false) }
+    fun close() { expanded = false; value = ""; confirm = false }
+    val summary = when {
+        masked.isEmpty() -> stringResource(R.string.model_missing)
+        dedicated -> stringResource(R.string.settings_saved)
+        else -> stringResource(R.string.settings_category_ai_providers)
+    }
+    SettingRow(stringResource(R.string.settings_api_key), summary, Icons.Outlined.Key,
+        wrapValue = true, expanded = expanded) { if (expanded) close() else expanded = true }
+    if (!expanded) return
+    FudGlassTextField(value, { value = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp), singleLine = true,
+        placeholder = stringResource(provider.apiKeyPlaceholderRes),
+        visualTransformation = PasswordVisualTransformation(),
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password))
+    Row(Modifier.padding(horizontal = 8.dp)) {
+        if (dedicated) TextButton(onClick = { confirm = true }) { Text(stringResource(R.string.settings_clear_key)) }
+        Spacer(Modifier.weight(1f))
+        TextButton(onClick = ::close) { Text(stringResource(R.string.action_cancel)) }
+        TextButton(enabled = value.isNotBlank(), onClick = { save(value.trim()); close() }) {
+            Text(stringResource(R.string.action_save))
+        }
+    }
+    if (confirm) AlertDialog(onDismissRequest = { confirm = false },
+        title = { Text(stringResource(R.string.settings_clear_key)) },
+        text = { Text(stringResource(R.string.sheet_speech_api_key_format, stringResource(provider.displayNameRes))) },
+        confirmButton = { TextButton(onClick = { save(""); close() }) { Text(stringResource(R.string.action_delete)) } },
+        dismissButton = { TextButton(onClick = { confirm = false }) { Text(stringResource(R.string.action_cancel)) } })
 }

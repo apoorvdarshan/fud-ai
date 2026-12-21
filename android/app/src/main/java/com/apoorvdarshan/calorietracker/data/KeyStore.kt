@@ -41,6 +41,9 @@ class KeyStore(context: Context) {
     }
 
     // Speech providers
+    fun hasDedicatedSpeechKey(provider: SpeechProvider): Boolean =
+        !load(STT_PREFIX + provider.name).isNullOrEmpty()
+
     fun speechApiKey(provider: SpeechProvider): String? {
         val dedicated = load(STT_PREFIX + provider.name)
         if (!dedicated.isNullOrEmpty()) return dedicated

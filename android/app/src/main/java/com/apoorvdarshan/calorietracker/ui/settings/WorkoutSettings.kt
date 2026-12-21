@@ -18,28 +18,20 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.WorkoutRestTimerSetting
+import com.apoorvdarshan.calorietracker.models.WorkoutRpeScale
+import com.apoorvdarshan.calorietracker.models.WorkoutSplit
 
 @Composable
 internal fun WorkoutSettings(
     ui: SettingsUiState,
-    vm: SettingsViewModel,
-    onSheet: (SettingsSheet) -> Unit
+    vm: SettingsViewModel
 ) {
     SectionCard {
-        SettingRow(
-            stringResource(R.string.settings_training_split),
-            ui.workoutSplit.title,
-            icon = Icons.Outlined.FitnessCenter,
-            inlineMenu = true
-        ) { onSheet(SettingsSheet.WORKOUT_SPLIT) }
+        SettingChoiceRow(stringResource(R.string.settings_training_split), ui.workoutSplit, WorkoutSplit.SelectableValues,
+            Icons.Outlined.FitnessCenter, optionLabel = { it.title }, onSelect = vm::selectWorkoutSplit)
         HorizontalDivider()
-        SettingRow(
-            stringResource(R.string.settings_rpe_scale),
-            ui.workoutRpeScale.title,
-            icon = Icons.Outlined.Speed,
-            inlineMenu = true
-        ) { onSheet(SettingsSheet.WORKOUT_RPE) }
-        HorizontalDivider()
+        SettingChoiceRow(stringResource(R.string.settings_rpe_scale), ui.workoutRpeScale, WorkoutRpeScale.entries,
+            Icons.Outlined.Speed, optionLabel = { it.title }, subtitle = { it.inputPlaceholder }, onSelect = vm::selectWorkoutRpeScale)
         Text(
             stringResource(R.string.settings_rpe_guide),
             fontSize = 12.sp,
@@ -47,7 +39,8 @@ internal fun WorkoutSettings(
             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
         )
-        HorizontalDivider()
+    }
+    SectionCard {
         SettingChoiceRow(
             label = stringResource(R.string.settings_rest_timer),
             selection = ui.workoutRestTimerSeconds,

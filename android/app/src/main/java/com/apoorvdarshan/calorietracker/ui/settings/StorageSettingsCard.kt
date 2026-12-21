@@ -53,7 +53,7 @@ internal fun StorageSettingsCard(storage: StorageMaintenance) {
 
     fun size(bytes: Long?): String = bytes?.let { Formatter.formatShortFileSize(context, it) } ?: "…"
 
-    SectionCard(title = stringResource(R.string.storage_title)) {
+    SectionCard(title = stringResource(R.string.storage_title), target = SettingsTarget.STORAGE) {
         StorageUsageRow(Icons.Outlined.PhotoLibrary, stringResource(R.string.storage_saved_photos), size(state.usage?.photoBytes))
         HorizontalDivider()
         StorageUsageRow(Icons.Outlined.Memory, stringResource(R.string.storage_on_device_models), size(state.usage?.modelBytes))

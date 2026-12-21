@@ -1117,6 +1117,7 @@
     <string name="label_secondary">Sekundär</string>
     <string name="reset">Zurücksetzen</string>
     <string name="search">Suchen</string>
+    <string name="settings_no_matches">Keine passenden Einstellungen</string>
     <string name="show_details">Details anzeigen</string>
     <string name="sort">Sortieren</string>
     <plurals name="exercises_count">

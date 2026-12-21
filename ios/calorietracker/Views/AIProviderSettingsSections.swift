@@ -111,7 +111,16 @@ private struct ModelChoice: Hashable {
 
 struct AIProviderSettingsSections: View {
     @State private var revision = 0
+    @State private var keys: Bool
+    @State private var downloads: Bool
+    let target: SettingsTarget
     @AppStorage(AIModeSettings.modeKey) private var access = AIMode.byok.rawValue
+
+    init(target: SettingsTarget = .top) {
+        self.target = target
+        _keys = State(initialValue: target == .keys)
+        _downloads = State(initialValue: target == .downloads)
+    }
 
     var body: some View {
         if access == AIMode.hosted.rawValue {
@@ -126,20 +135,22 @@ struct AIProviderSettingsSections: View {
         routes(.photo, .photoBackup, icon: "photo")
         routes(.text, .textBackup, icon: "text.bubble")
         Section {
-            DisclosureGroup {
+            DisclosureGroup(isExpanded: $keys) {
                 ProviderKeys(revision: revision) { revision += 1 }
             } label: {
                 Label("API Keys", systemImage: "key")
             }
-            DisclosureGroup {
+            .id(SettingsTarget.keys)
+            DisclosureGroup(isExpanded: $downloads) {
                 Gemma4ModelSettingsView { revision += 1 }
                 Gemma4ModelSettingsView(modelManager: .e4b) { revision += 1 }
             } label: {
                 Label("On-Device Models", systemImage: "arrow.down.circle")
             }
+            .id(SettingsTarget.downloads)
         }
         .listRowBackground(AppColors.appCard)
-        ModelOptions()
+        ModelOptions(target: target)
     }
 
     private func routes(_ primary: ModelSlot, _ backup: ModelSlot, icon: String) -> some View {
@@ -149,6 +160,7 @@ struct AIProviderSettingsSections: View {
                 .textCase(.uppercase)
                 .foregroundStyle(AppColors.calorie)
                 .accessibilityAddTraits(.isHeader)
+                .id(primary == .text ? SettingsTarget.text : .top)
             ModelControls(slot: primary, revision: revision) { revision += 1 }
             ModelControls(slot: backup, revision: revision) { revision += 1 }
         } footer: {
@@ -457,6 +469,13 @@ private struct KeyEditor: View {
 }
 
 private struct ModelOptions: View {
+    @State private var advanced: Bool
+    @State private var instructions: Bool
+
+    init(target: SettingsTarget) {
+        _advanced = State(initialValue: target == .advanced)
+        _instructions = State(initialValue: target == .instructions)
+    }
     @AppStorage("openRouterReasoningEffort") private var openRouterReasoningEffort: OpenRouterReasoningEffort = .auto
     @State private var maxResponseTokensText: String = String(AIProviderSettings.maxResponseTokens)
     @State private var requestTimeoutSecondsText: String = String(AIProviderSettings.requestTimeoutSeconds)
@@ -467,7 +486,7 @@ private struct ModelOptions: View {
 
     var body: some View {
         Section {
-            DisclosureGroup {
+            DisclosureGroup(isExpanded: $advanced) {
                 HStack {
                     Text("Request Timeout")
                     Spacer()
@@ -501,10 +520,11 @@ private struct ModelOptions: View {
             } label: {
                 Label("Advanced Settings", systemImage: "slider.horizontal.3")
             }
+            .id(SettingsTarget.advanced)
         }
         .listRowBackground(AppColors.appCard)
         Section {
-            DisclosureGroup {
+            DisclosureGroup(isExpanded: $instructions) {
                 TextField(
                     "I live in Germany, assume European portion sizes. I'm on a bodybuilding cut.",
                     text: $customAIInstructions,
@@ -535,6 +555,7 @@ private struct ModelOptions: View {
             } label: {
                 Label("Custom AI Instructions", systemImage: "text.alignleft")
             }
+            .id(SettingsTarget.instructions)
         }
         .listRowBackground(AppColors.appCard)
     }

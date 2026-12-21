@@ -1194,6 +1194,7 @@
     <string name="label_secondary">Додаткові</string>
     <string name="reset">Скинути</string>
     <string name="search">Пошук</string>
+    <string name="settings_no_matches">Відповідних налаштувань немає</string>
     <string name="show_details">Показати деталі</string>
     <string name="sort">Сортувати</string>
     <plurals name="exercises_count">

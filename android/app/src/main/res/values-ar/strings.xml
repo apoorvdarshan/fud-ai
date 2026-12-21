@@ -1142,6 +1142,7 @@
     <string name="label_secondary">ثانوية</string>
     <string name="reset">إعادة تعيين</string>
     <string name="search">بحث</string>
+    <string name="settings_no_matches">لا توجد إعدادات مطابقة</string>
     <string name="show_details">عرض التفاصيل</string>
     <string name="sort">الترتيب</string>
     <plurals name="exercises_count">

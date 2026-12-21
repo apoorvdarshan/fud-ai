@@ -12,7 +12,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.Favorite
 import androidx.compose.material.icons.outlined.FitnessCenter
@@ -138,30 +138,42 @@ internal enum class SettingsCategory(
 }
 
 @Composable
-internal fun SettingsCategoryHub(hasUnreadUpdate: Boolean, onSelect: (SettingsCategory) -> Unit) {
+internal fun SettingsCategoryHub(hasUnreadUpdate: Boolean, query: String, onQuery: (String) -> Unit,
+                                 onSelect: (SettingsCategory, SettingsTarget) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
-        SectionCard {
-            SettingsCategoryRows(SettingsCategory.preferenceEntries, onSelect)
+        SettingsSearchBar(query, onQuery)
+        if (query.isBlank()) {
+            SectionCard { SettingsCategoryRows(SettingsCategory.preferenceEntries, onSelect) }
+            SectionCard { SettingsCategoryRows(SettingsCategory.appInfoEntries, onSelect, hasUnreadUpdate) }
+            AboutFooter()
+        } else {
+            val results = settingsResults(query)
+            if (results.isEmpty()) {
+                Text(stringResource(R.string.settings_no_matches), color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.align(Alignment.CenterHorizontally).padding(20.dp))
+            } else SectionCard {
+                SettingsCategoryRows(results.map { it.category }, onSelect, hasUnreadUpdate, results)
+            }
         }
-        SectionCard {
-            SettingsCategoryRows(SettingsCategory.appInfoEntries, onSelect, hasUnreadUpdate)
-        }
-        AboutFooter()
     }
 }
 
 @Composable
 private fun SettingsCategoryRows(
     categories: List<SettingsCategory>,
-    onSelect: (SettingsCategory) -> Unit,
-    hasUnreadUpdate: Boolean = false
+    onSelect: (SettingsCategory, SettingsTarget) -> Unit,
+    hasUnreadUpdate: Boolean = false,
+    results: List<SettingsResult> = emptyList()
 ) {
     categories.forEachIndexed { index, category ->
+        val match = results.getOrNull(index)
+        val target = match?.target ?: SettingsTarget.TOP
+        val tag = if (match == null) "settings.category.${category.name}" else "settings.result.${category.name}.$target"
         Row(
             modifier = Modifier
-                .testTag("settings.category.${category.name}")
+                .testTag(tag)
                 .fillMaxWidth()
-                .clickable { onSelect(category) }
+                .clickable { onSelect(category, target) }
                 .padding(horizontal = 16.dp, vertical = 14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -172,12 +184,13 @@ private fun SettingsCategoryRows(
                 tint = AppColors.Calorie
             )
             Spacer(Modifier.width(14.dp))
-            Text(
-                text = stringResource(category.titleRes),
-                style = MaterialTheme.typography.bodyLarge,
-                fontWeight = FontWeight.Medium,
-                modifier = Modifier.weight(1f)
-            )
+            Column(Modifier.weight(1f)) {
+                val title = stringResource(category.titleRes)
+                val label = match?.label.orEmpty()
+                Text(label.ifEmpty { title }, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
+                if (label.isNotEmpty()) Text(title, style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
             if (hasUnreadUpdate && category == SettingsCategory.APP_UPDATES) {
                 androidx.compose.foundation.Canvas(Modifier.size(8.dp), contentDescription = stringResource(R.string.about_update_available)) {
                     drawCircle(AppColors.Calorie)
@@ -185,7 +198,7 @@ private fun SettingsCategoryRows(
                 Spacer(Modifier.width(8.dp))
             }
             Icon(
-                Icons.Filled.ChevronRight,
+                Icons.AutoMirrored.Filled.KeyboardArrowRight,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.42f),
                 modifier = Modifier.size(20.dp)

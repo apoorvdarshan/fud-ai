@@ -1,14 +1,11 @@
 package com.apoorvdarshan.calorietracker.ui.settings
 
 import androidx.appcompat.app.AppCompatDelegate
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -32,9 +29,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
@@ -50,25 +44,16 @@ import com.apoorvdarshan.calorietracker.models.AppLanguage
 import com.apoorvdarshan.calorietracker.models.AutoBalanceMacro
 import com.apoorvdarshan.calorietracker.models.EnergyUnit
 import com.apoorvdarshan.calorietracker.models.Gender
-import com.apoorvdarshan.calorietracker.models.MealShareLinkStyle
-import com.apoorvdarshan.calorietracker.models.OpenRouterReasoningEffort
-import com.apoorvdarshan.calorietracker.models.SpeechLanguage
-import com.apoorvdarshan.calorietracker.models.WaterUnit
 import com.apoorvdarshan.calorietracker.models.WeightGoal
-import com.apoorvdarshan.calorietracker.models.WorkoutRestTimerSetting
-import com.apoorvdarshan.calorietracker.models.WorkoutRpeScale
-import com.apoorvdarshan.calorietracker.models.WorkoutSplit
 import com.apoorvdarshan.calorietracker.ui.components.LocalEnergyUnit
 import com.apoorvdarshan.calorietracker.ui.components.energyUnitLabel
 import java.time.Instant
 
 internal enum class SettingsSheet {
-    SPEECH_MODEL, SPEECH_FALLBACK_MODEL,
-    REASONING_EFFORT, MAX_TOKENS, REQUEST_TIMEOUT, GEMINI_TIMEOUT, SPEECH_PROVIDER, SPEECH_LANGUAGE, SPEECH_KEY,
-    SPEECH_FALLBACK_PROVIDER, SPEECH_FALLBACK_LANGUAGE, SPEECH_FALLBACK_KEY,
-    GENDER, BIRTHDAY, HEIGHT, WEIGHT, BODY_FAT, GOAL_BODY_FAT, ACTIVITY, GOAL, GOAL_WEIGHT, GOAL_SPEED,
+    MAX_TOKENS, REQUEST_TIMEOUT,
+    BIRTHDAY, HEIGHT, WEIGHT, BODY_FAT, GOAL_BODY_FAT, GOAL_WEIGHT,
     CALORIES, PROTEIN, CARBS, FAT, OPTIONAL_NUTRIENTS,
-    APPEARANCE, APP_LANGUAGE, WEEK_START, ENERGY_UNIT, SHARE_LINKS, MEAL_TIMES, WATER_GOAL, WATER_UNIT, WATER_QUICK_ADD, FASTING_GOAL, WORKOUT_SPLIT, WORKOUT_RPE, WORKOUT_REST
+    MEAL_TIMES, WATER_GOAL, WATER_QUICK_ADD, FASTING_GOAL
 }
 
 internal fun energyUnitTitleRes(unit: EnergyUnit): Int =
@@ -83,7 +68,7 @@ internal fun currentAppLanguageTag(): String? =
             .ifBlank { null }
     )
 
-private fun applyAppLanguage(tag: String?) {
+internal fun applyAppLanguage(tag: String?) {
     AppCompatDelegate.setApplicationLocales(
         if (tag.isNullOrBlank()) {
             LocaleListCompat.getEmptyLocaleList()
@@ -103,7 +88,6 @@ internal fun SettingsSheets(
     onInvalidGoalWeight: (String) -> Unit,
     onRebalanceBlocked: () -> Unit
 ) {
-    val geminiTimeout by vm.container.prefs.geminiTimeoutSeconds.collectAsState(initial = 0)
     val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val invalidLoseMsg = stringResource(R.string.settings_invalid_goal_lose)
     val invalidGainMsg = stringResource(R.string.settings_invalid_goal_gain)
@@ -116,14 +100,6 @@ internal fun SettingsSheets(
     ) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp)) {
             when (sheet) {
-                SettingsSheet.REASONING_EFFORT -> ListSheet(
-                    title = stringResource(R.string.settings_reasoning_effort),
-                    items = OpenRouterReasoningEffort.entries,
-                    label = { stringResource(it.labelRes) },
-                    selected = { it == ui.openRouterReasoningEffort },
-                    onSelect = { vm.setOpenRouterReasoningEffort(it); onDismiss() },
-                    footer = stringResource(R.string.settings_reasoning_effort_help)
-                )
                 SettingsSheet.MAX_TOKENS -> {
                     TextFieldSheet(
                         title = stringResource(R.string.settings_max_tokens),
@@ -133,19 +109,6 @@ internal fun SettingsSheets(
                         onSave = { it.trim().toIntOrNull()?.let(vm::setMaxResponseTokens); onDismiss() }
                     )
                 }
-                SettingsSheet.GEMINI_TIMEOUT -> ListSheet(
-                    title = stringResource(R.string.settings_gemini_timeout),
-                    items = listOf(0, 120, 180, 300, 600),
-                    label = {
-                        if (it == 0) stringResource(R.string.settings_app_language_system)
-                        else stringResource(R.string.settings_seconds_format, it)
-                    },
-                    selected = { it == geminiTimeout },
-                    onSelect = { seconds ->
-                        vm.setGeminiTimeoutSeconds(seconds)
-                        onDismiss()
-                    }
-                )
                 SettingsSheet.REQUEST_TIMEOUT -> {
                     TextFieldSheet(
                         title = stringResource(R.string.settings_request_timeout),
@@ -158,109 +121,6 @@ internal fun SettingsSheets(
                         }
                     )
                 }
-                SettingsSheet.SPEECH_PROVIDER -> ListSheet(
-                    title = stringResource(R.string.sheet_speech_engine),
-                    items = ui.availableSpeechProviders,
-                    label = { stringResource(it.displayNameRes) },
-                    selected = { it == ui.selectedSpeech },
-                    onSelect = { vm.selectSpeech(it); onDismiss() },
-                    leadingContent = { SpeechProviderBrandIcon(it, Modifier.size(20.dp)) }
-                )
-                SettingsSheet.SPEECH_LANGUAGE -> ListSheet(
-                    title = stringResource(R.string.sheet_speech_language),
-                    items = SpeechLanguage.optionsFor(ui.selectedSpeech),
-                    label = { stringResource(it.displayNameRes) },
-                    selected = { it == ui.selectedSpeechLanguage },
-                    onSelect = { vm.selectSpeechLanguage(it); onDismiss() },
-                    subtitle = {
-                        when (it) {
-                            SpeechLanguage.PROVIDER_AUTO -> stringResource(R.string.speech_language_provider_auto_subtitle)
-                            SpeechLanguage.DEVICE -> stringResource(R.string.speech_language_device_subtitle)
-                            else -> null
-                        }
-                    }
-                )
-                SettingsSheet.SPEECH_MODEL, SettingsSheet.SPEECH_FALLBACK_MODEL -> {
-                    val provider = if (sheet == SettingsSheet.SPEECH_MODEL) ui.selectedSpeech else ui.speechFallbackProvider
-                    val model by remember(provider) { vm.container.prefs.selectedRecordedSpeechModel(provider) }
-                        .collectAsState(initial = provider.defaultModel)
-                    ListSheet(
-                        title = stringResource(R.string.settings_speech_model),
-                        items = provider.recordedModelChoices,
-                        label = { it },
-                        selected = { it == model },
-                        onSelect = { vm.selectRecordedSpeechModel(provider, it); onDismiss() }
-                    )
-                }
-                SettingsSheet.SPEECH_KEY -> ApiKeySheet(
-                    title = stringResource(R.string.sheet_speech_api_key_format, stringResource(ui.selectedSpeech.displayNameRes)),
-                    placeholder = stringResource(ui.selectedSpeech.apiKeyPlaceholderRes),
-                    onSave = {
-                        // Route through the VM so SettingsUiState.speechApiKeyMasked
-                        // updates and the API Key row reflects the new value
-                        // (was bypassing the VM and writing straight to KeyStore,
-                        // which left the UI showing "Tap to edit" forever).
-                        vm.setSpeechApiKey(it)
-                        onDismiss()
-                    }
-                )
-                SettingsSheet.SPEECH_FALLBACK_PROVIDER -> ListSheet(
-                    title = stringResource(R.string.settings_section_speech_fallback),
-                    items = ui.availableSpeechFallbackProviders.filter { it != ui.selectedSpeech },
-                    label = { stringResource(it.displayNameRes) },
-                    selected = { it == ui.speechFallbackProvider },
-                    onSelect = { vm.selectSpeechFallbackProvider(it); onDismiss() },
-                    leadingContent = { SpeechProviderBrandIcon(it, Modifier.size(20.dp)) }
-                )
-                SettingsSheet.SPEECH_FALLBACK_LANGUAGE -> ListSheet(
-                    title = stringResource(R.string.sheet_speech_language),
-                    items = SpeechLanguage.optionsFor(ui.speechFallbackProvider),
-                    label = { stringResource(it.displayNameRes) },
-                    selected = { it == ui.speechFallbackLanguage },
-                    onSelect = { vm.selectSpeechFallbackLanguage(it); onDismiss() },
-                    subtitle = {
-                        when (it) {
-                            SpeechLanguage.PROVIDER_AUTO -> stringResource(R.string.speech_language_provider_auto_subtitle)
-                            SpeechLanguage.DEVICE -> stringResource(R.string.speech_language_device_subtitle)
-                            else -> null
-                        }
-                    }
-                )
-                SettingsSheet.SPEECH_FALLBACK_KEY -> ApiKeySheet(
-                    title = stringResource(R.string.sheet_speech_api_key_format, stringResource(ui.speechFallbackProvider.displayNameRes)),
-                    placeholder = stringResource(ui.speechFallbackProvider.apiKeyPlaceholderRes),
-                    onSave = { vm.setSpeechFallbackApiKey(it); onDismiss() }
-                )
-                SettingsSheet.WORKOUT_SPLIT -> ListSheet(
-                    title = stringResource(R.string.settings_training_split),
-                    items = WorkoutSplit.SelectableValues,
-                    label = { it.title },
-                    selected = { it == ui.workoutSplit },
-                    onSelect = { vm.selectWorkoutSplit(it); onDismiss() }
-                )
-                SettingsSheet.WORKOUT_REST -> ListSheet(
-                    title = stringResource(R.string.settings_rest_timer),
-                    items = WorkoutRestTimerSetting.Options,
-                    label = { restTimerLabel(it) },
-                    selected = { it == ui.workoutRestTimerSeconds },
-                    onSelect = { vm.selectWorkoutRestTimer(it); onDismiss() }
-                )
-                SettingsSheet.WORKOUT_RPE -> ListSheet(
-                    title = stringResource(R.string.settings_rpe_scale),
-                    items = WorkoutRpeScale.entries,
-                    label = { it.title },
-                    selected = { it == ui.workoutRpeScale },
-                    onSelect = { vm.selectWorkoutRpeScale(it); onDismiss() },
-                    subtitle = { it.inputPlaceholder }
-                )
-                SettingsSheet.GENDER -> ListSheet(
-                    title = stringResource(R.string.sheet_gender),
-                    items = Gender.values().toList(),
-                    label = { stringResource(it.displayNameRes) },
-                    selected = { it == ui.profile?.gender },
-                    onSelect = { g -> vm.updateProfile { it.copy(gender = g) }; onDismiss() },
-                    icon = { genderIcon(it) }
-                )
                 SettingsSheet.HEIGHT -> {
                     val cm = ui.profile?.heightCm?.toInt() ?: 175
                     HeightSheet(
@@ -303,48 +163,6 @@ internal fun SettingsSheets(
                     // never silently wipe the user's pinned macros.
                     onSave = { goal -> vm.updateProfile { it.copy(goalBodyFatPercentage = goal) }; onDismiss() }
                 )
-                SettingsSheet.ACTIVITY -> ListSheet(
-                    title = stringResource(R.string.sheet_activity_level),
-                    items = ActivityLevel.values().toList(),
-                    label = { stringResource(it.displayNameRes) },
-                    subtitle = { stringResource(it.subtitleRes) },
-                    selected = { it == ui.profile?.activityLevel },
-                    onSelect = { a -> vm.updateProfile { it.copy(activityLevel = a) }; onDismiss() },
-                    icon = { activityIcon(it) }
-                )
-                SettingsSheet.GOAL -> ListSheet(
-                    title = stringResource(R.string.sheet_goal),
-                    items = WeightGoal.values().toList(),
-                    label = { stringResource(it.displayNameRes) },
-                    selected = { it == ui.profile?.goal },
-                    icon = { goalIcon(it) },
-                    onSelect = { g ->
-                        // Mirrors iOS ProfileView.swift profile.goal onChange:
-                        //   - Switching to MAINTAIN clears weeklyChangeKg + goalWeightKg.
-                        //   - Switching to LOSE/GAIN seeds weeklyChangeKg if missing and
-                        //     clears goalWeightKg if it now contradicts the new direction.
-                        // Then recompute calories+macros from the new goal.
-                        vm.updateProfile { p ->
-                            when (g) {
-                                WeightGoal.MAINTAIN ->
-                                    p.copy(goal = g, weeklyChangeKg = null, goalWeightKg = null)
-                                else -> {
-                                    val gw = p.goalWeightKg
-                                    val mismatched = gw != null && (
-                                        (g == WeightGoal.LOSE && gw >= p.weightKg) ||
-                                        (g == WeightGoal.GAIN && gw <= p.weightKg)
-                                    )
-                                    p.copy(
-                                        goal = g,
-                                        weeklyChangeKg = p.weeklyChangeKg ?: 0.5,
-                                        goalWeightKg = if (mismatched) null else p.goalWeightKg
-                                    )
-                                }
-                            }
-                        }
-                        onDismiss()
-                    }
-                )
                 SettingsSheet.GOAL_WEIGHT -> {
                     val kg = ui.profile?.goalWeightKg ?: (ui.profile?.weightKg ?: 70.0)
                     WeightSheet(
@@ -377,72 +195,12 @@ internal fun SettingsSheets(
                         }
                     )
                 }
-                SettingsSheet.GOAL_SPEED -> GoalSpeedSheet(
-                    current = ui.profile?.weeklyChangeKg ?: 0.5,
-                    goal = ui.profile?.goal ?: WeightGoal.MAINTAIN,
-                    useMetric = ui.weightMetric,
-                    onSave = { kg -> vm.updateProfile { it.copy(weeklyChangeKg = kg) }; onDismiss() }
-                )
                 SettingsSheet.BIRTHDAY -> BirthdaySheet(
                     current = ui.profile?.birthday ?: Instant.now(),
                     onSave = { newInstant ->
                         vm.updateProfile { it.copy(birthday = newInstant) }
                         onDismiss()
                     }
-                )
-                SettingsSheet.APPEARANCE -> ListSheet(
-                    title = stringResource(R.string.sheet_appearance),
-                    items = listOf(
-                        "system" to stringResource(R.string.settings_appearance_system),
-                        "light" to stringResource(R.string.settings_appearance_light),
-                        "dark" to stringResource(R.string.settings_appearance_dark),
-                        "darkGray" to stringResource(R.string.settings_appearance_dark_gray)
-                    ),
-                    label = { it.second },
-                    selected = { it.first == ui.appearanceMode },
-                    onSelect = { vm.setAppearanceMode(it.first); onDismiss() },
-                    icon = { appearanceIcon(it.first) }
-                )
-                SettingsSheet.APP_LANGUAGE -> {
-                    val selectedTag = currentAppLanguageTag()
-                    ListSheet(
-                        title = stringResource(R.string.sheet_app_language),
-                        items = listOf<String?>(null) + AppLanguage.supportedTags,
-                        label = { tag ->
-                            tag?.let { AppLanguage.displayName(it) }
-                                ?: stringResource(R.string.settings_app_language_system)
-                        },
-                        selected = { it == selectedTag },
-                        onSelect = { tag ->
-                            applyAppLanguage(tag)
-                            onDismiss()
-                        }
-                    )
-                }
-                SettingsSheet.WEEK_START -> ListSheet(
-                    title = stringResource(R.string.sheet_week_starts),
-                    items = listOf(
-                        false to stringResource(R.string.settings_week_sunday),
-                        true to stringResource(R.string.settings_week_monday)
-                    ),
-                    label = { it.second },
-                    selected = { it.first == ui.weekStartsOnMonday },
-                    onSelect = { vm.setWeekStartsOnMonday(it.first); onDismiss() }
-                )
-                SettingsSheet.ENERGY_UNIT -> ListSheet(
-                    title = stringResource(R.string.settings_energy_unit),
-                    items = EnergyUnit.entries,
-                    label = { stringResource(energyUnitTitleRes(it)) },
-                    selected = { it == ui.energyUnit },
-                    onSelect = { vm.setEnergyUnit(it); onDismiss() }
-                )
-                SettingsSheet.SHARE_LINKS -> ListSheet(
-                    title = stringResource(R.string.share_links_title),
-                    items = MealShareLinkStyle.entries,
-                    label = { stringResource(it.titleRes) },
-                    subtitle = { stringResource(it.detailRes) },
-                    selected = { it == ui.mealShareLinkStyle },
-                    onSelect = { vm.setMealShareLinkStyle(it); onDismiss() }
                 )
                 SettingsSheet.MEAL_TIMES -> MealTimesSheet(
                     current = ui.mealSchedule,
@@ -458,19 +216,6 @@ internal fun SettingsSheets(
                         vm.setWaterDailyGoalMl(it)
                         onDismiss()
                     }
-                )
-                SettingsSheet.WATER_UNIT -> ListSheet(
-                    title = stringResource(R.string.settings_water_unit),
-                    items = WaterUnit.entries,
-                    label = {
-                        if (it == WaterUnit.MILLILITERS) {
-                            stringResource(R.string.settings_water_unit_ml)
-                        } else {
-                            stringResource(R.string.settings_water_unit_fl_oz)
-                        }
-                    },
-                    selected = { it == ui.waterUnit },
-                    onSelect = { vm.setWaterUnit(it); onDismiss() }
                 )
                 SettingsSheet.WATER_QUICK_ADD -> WaterQuickAddSheet(
                     current = ui.waterQuickAddPresetsMl,
@@ -552,13 +297,13 @@ internal fun SettingsSheets(
 }
 
 // Closest Material mappings for the iOS SF Symbols used in picker rows.
-private fun genderIcon(g: Gender): ImageVector = when (g) {
+internal fun genderIcon(g: Gender): ImageVector = when (g) {
     Gender.MALE -> Icons.Outlined.Male
     Gender.FEMALE -> Icons.Outlined.Female
     Gender.OTHER -> Icons.Outlined.Wc
 }
 
-private fun activityIcon(a: ActivityLevel): ImageVector = when (a) {
+internal fun activityIcon(a: ActivityLevel): ImageVector = when (a) {
     ActivityLevel.SEDENTARY -> Icons.Outlined.SelfImprovement
     ActivityLevel.LIGHT -> Icons.AutoMirrored.Outlined.DirectionsWalk
     ActivityLevel.MODERATE -> Icons.AutoMirrored.Outlined.DirectionsRun
@@ -567,13 +312,13 @@ private fun activityIcon(a: ActivityLevel): ImageVector = when (a) {
     ActivityLevel.EXTRA_ACTIVE -> Icons.Outlined.SportsMartialArts
 }
 
-private fun goalIcon(g: WeightGoal): ImageVector = when (g) {
+internal fun goalIcon(g: WeightGoal): ImageVector = when (g) {
     WeightGoal.LOSE -> Icons.AutoMirrored.Filled.TrendingDown
     WeightGoal.MAINTAIN -> Icons.AutoMirrored.Filled.TrendingFlat
     WeightGoal.GAIN -> Icons.AutoMirrored.Outlined.TrendingUp
 }
 
-private fun appearanceIcon(key: String): ImageVector = when (key) {
+internal fun appearanceIcon(key: String): ImageVector = when (key) {
     "light" -> Icons.Outlined.LightMode
     "dark", "darkGray" -> Icons.Outlined.DarkMode
     else -> Icons.Outlined.SettingsBrightness

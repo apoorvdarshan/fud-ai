@@ -15,6 +15,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavHostController
 import com.apoorvdarshan.calorietracker.R
+import com.apoorvdarshan.calorietracker.models.Gender
 import com.apoorvdarshan.calorietracker.models.BodyMeasurement
 import com.apoorvdarshan.calorietracker.models.UserProfile
 import com.apoorvdarshan.calorietracker.ui.navigation.FudAIRoutes
@@ -26,13 +27,17 @@ import java.util.Locale
 @Composable
 internal fun PersonalInfoSettings(
     ui: SettingsUiState,
+    vm: SettingsViewModel,
     nav: NavHostController,
     latestMeasurement: BodyMeasurement?,
     onSheet: (SettingsSheet) -> Unit
 ) {
-    SectionCard {
-        ui.profile?.let { p ->
-            SettingRow(stringResource(R.string.settings_gender), stringResource(p.gender.displayNameRes), icon = Icons.Outlined.Person, inlineMenu = true) { onSheet(SettingsSheet.GENDER) }
+    ui.profile?.let { p ->
+        SectionCard {
+            SettingChoiceRow(stringResource(R.string.settings_gender), p.gender, Gender.entries, Icons.Outlined.Person,
+                optionLabel = { stringResource(it.displayNameRes) }, optionIcon = ::genderIcon) { gender ->
+                vm.updateProfile { it.copy(gender = gender) }
+            }
             HorizontalDivider()
             SettingRow(stringResource(R.string.settings_birthday), birthdayDisplay(p), icon = Icons.Outlined.Cake) { onSheet(SettingsSheet.BIRTHDAY) }
             HorizontalDivider()
@@ -68,7 +73,8 @@ internal fun PersonalInfoSettings(
                     icon = Icons.Outlined.TrackChanges
                 ) { onSheet(SettingsSheet.GOAL_BODY_FAT) }
             }
-            HorizontalDivider()
+        }
+        SectionCard {
             // Optional tape-measure circumferences — extra signal for the AI goal calc +
             // Coach. Never edits BMR / the body-fat field.
             SettingRow(
@@ -85,7 +91,7 @@ internal fun PersonalInfoSettings(
                 p.allergenSensitivities.joinToString(", ").ifBlank {
                     stringResource(R.string.settings_not_set)
                 },
-                icon = Icons.Outlined.Warning
+                icon = Icons.Outlined.Warning, wrapValue = true
             ) { nav.navigate(FudAIRoutes.ALLERGEN_SENSITIVITIES) }
         }
     }

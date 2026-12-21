@@ -454,8 +454,12 @@ struct SpeechSettings {
         }
     }
 
+    static func dedicatedAPIKey(for provider: SpeechProvider) -> String? {
+        KeychainHelper.load(key: apiKeyKeychainPrefix + provider.rawValue)
+    }
+
     static func apiKey(for provider: SpeechProvider) -> String? {
-        if let dedicatedKey = KeychainHelper.load(key: apiKeyKeychainPrefix + provider.rawValue),
+        if let dedicatedKey = dedicatedAPIKey(for: provider),
            !dedicatedKey.isEmpty {
             return dedicatedKey
         }
@@ -463,12 +467,13 @@ struct SpeechSettings {
         return AIProviderSettings.apiKey(for: aiProvider)
     }
 
-    static func setAPIKey(_ key: String?, for provider: SpeechProvider) {
+    @discardableResult
+    static func setAPIKey(_ key: String?, for provider: SpeechProvider) -> Bool {
         let keychainKey = apiKeyKeychainPrefix + provider.rawValue
         if let key, !key.isEmpty {
-            KeychainHelper.save(key: keychainKey, value: key)
+            return KeychainHelper.save(key: keychainKey, value: key)
         } else {
-            KeychainHelper.delete(key: keychainKey)
+            return KeychainHelper.delete(key: keychainKey)
         }
     }
 

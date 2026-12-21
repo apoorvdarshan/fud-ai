@@ -968,6 +968,71 @@ class AppFlowsTest {
     }
 
     @Test
+    fun settingsSearchReturnsToResultsAndRevealsAdvancedControls() {
+        launchFresh()
+        openTab("settings")
+        val search = compose.onNodeWithTag("settings.search")
+        waitFor(hasTestTag("settings.search"))
+        search.performTextReplacement("usda")
+        closeSoftKeyboard()
+        val products = "settings.result.APP_PREFERENCES.PRODUCTS"
+        compose.onNodeWithTag(products).assertIsDisplayed().performClick()
+        waitFor(hasText(string(R.string.product_info_settings_show)))
+        compose.waitForIdle()
+        pressBack()
+        waitFor(hasTestTag(products))
+        search.assertTextContains("usda")
+        search.performTextReplacement("timeout")
+        closeSoftKeyboard()
+        compose.onNodeWithTag("settings.result.AI_PROVIDERS.ADVANCED").performClick()
+        val timeout = string(R.string.settings_request_timeout)
+        waitFor(hasText(timeout))
+        compose.onNodeWithText(timeout).assertIsDisplayed()
+        pressBack()
+        waitFor(hasTestTag("settings.search"))
+        search.performTextReplacement("no-such-setting")
+        compose.onNodeWithText(string(R.string.settings_no_matches)).assertIsDisplayed()
+        compose.onNodeWithContentDescription(string(R.string.clear_search)).performClick()
+        compose.onNodeWithTag("settings.category.VOICE_ASSISTANT").assertExists()
+        compose.onNodeWithTag("settings.category.VOICE_ASSISTANT").performClick()
+        waitFor(hasTestTag("voiceSettings.autoCapture"))
+    }
+
+    @Test
+    fun speechDropdownsKeepModelsAndExcludeThePrimaryFromBackup() {
+        launchFresh()
+        openTab("settings")
+        compose.onNodeWithTag("settings.category.SPEECH_TO_TEXT").performScrollTo().performClick()
+        fun select(label: String) {
+            val item = hasText(label) and hasAnyAncestor(isPopup())
+            waitFor(item)
+            compose.onNode(item).performScrollTo().performClick()
+        }
+        val primary = string(R.string.label_primary)
+        waitFor(hasText(primary))
+        compose.onNodeWithText(primary).performClick()
+        val groq = string(R.string.speech_provider_groq)
+        select(groq)
+        awaitPreference(prefs.selectedSpeechProvider) { it == SpeechProvider.GROQ }
+        val turbo = "whisper-large-v3-turbo"
+        waitFor(hasText("whisper-large-v3"))
+        compose.onNodeWithText("whisper-large-v3").performClick()
+        select(turbo)
+        awaitPreference(prefs.selectedRecordedSpeechModel(SpeechProvider.GROQ)) { it == turbo }
+        val backup = compose.onNodeWithText(string(R.string.settings_ai_provider))
+        backup.performScrollTo().performClick()
+        compose.onNode(hasText(groq) and hasAnyAncestor(isPopup())).assertDoesNotExist()
+        select(string(R.string.speech_provider_openai))
+        awaitPreference(prefs.speechFallbackEnabled) { it }
+        awaitPreference(prefs.selectedSpeechFallbackProvider) { it == SpeechProvider.OPENAI }
+        waitFor(hasText("gpt-transcribe"))
+        backup.performScrollTo().performClick()
+        select(string(R.string.hosted_plan_none))
+        awaitPreference(prefs.speechFallbackEnabled) { !it }
+        compose.onNodeWithText(turbo).assertExists()
+    }
+
+    @Test
     fun workoutRestTimerSelectsFromAnAnchoredPopup() {
         launchFresh()
         openTab("settings")

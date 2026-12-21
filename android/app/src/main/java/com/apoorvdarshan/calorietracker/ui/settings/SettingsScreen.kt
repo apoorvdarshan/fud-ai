@@ -46,6 +46,8 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -158,9 +160,17 @@ fun SettingsScreen(
     var showCloudDeleteConfirm by remember { mutableStateOf(false) }
     var cloudBackupError by remember { mutableStateOf<String?>(null) }
     var selectedCategory by rememberSaveable { mutableStateOf<SettingsCategory?>(null) }
+    var query by rememberSaveable { mutableStateOf("") }
+    var searchTarget by rememberSaveable { mutableStateOf(SettingsTarget.TOP) }
+    val focus = LocalFocusManager.current
+    var handledRootTick by rememberSaveable { mutableStateOf(0) }
     LaunchedEffect(popToRootTick) {
-        if (popToRootTick > 0) {
+        if (popToRootTick != handledRootTick) {
+            handledRootTick = popToRootTick
             selectedCategory = null
+            query = ""
+            searchTarget = SettingsTarget.TOP
+            focus.clearFocus()
         }
     }
     // The voice assistant opens a section through the app navigator and reads back which
@@ -168,6 +178,8 @@ fun SettingsScreen(
     val pendingVoiceSection by container.navigator.pendingSettingsSection.collectAsState()
     LaunchedEffect(pendingVoiceSection) {
         pendingVoiceSection?.let { section ->
+            searchTarget = SettingsTarget.TOP
+            focus.clearFocus()
             selectedCategory = SettingsCategory.forVoiceSection(section)
             container.navigator.pendingSettingsSection.value = null
         }
@@ -482,19 +494,23 @@ fun SettingsScreen(
         }
     }
 
+    BackHandler(enabled = selectedCategory == null && query.isNotEmpty()) {
+        focus.clearFocus()
+        query = ""
+    }
     BackHandler(enabled = selectedCategory != null) {
         selectedCategory = null
     }
 
     // iOS Settings: bare List, no NavigationBar visible. Match that — no TopAppBar.
+    CompositionLocalProvider(LocalSettingsTarget provides searchTarget) {
     Scaffold(containerColor = MaterialTheme.colorScheme.background) { padding ->
         Column(
             Modifier
                 .fillMaxSize()
                 .padding(padding)
-                // Keep voice switches in the touchable viewport above the floating tabs.
-                // Padding inside the scroll content alone cannot constrain bring-into-view.
-                .padding(bottom = if (selectedCategory == SettingsCategory.VOICE_ASSISTANT) BottomNavScrollPadding else 0.dp)
+                // Keep search targets above the floating tabs when scrolling them into view.
+                .padding(bottom = if (selectedCategory != null) BottomNavScrollPadding else 0.dp)
                 .verticalScroll(
                     if (selectedCategory == null) settingsHomeScrollState
                     else settingsDetailScrollState
@@ -503,7 +519,14 @@ fun SettingsScreen(
             verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
             if (selectedCategory == null) {
-                SettingsCategoryHub(hasUnreadUpdate = unreadUpdate != null, onSelect = { selectedCategory = it })
+                SettingsCategoryHub(unreadUpdate != null, query, { query = it }) { category, target ->
+                    focus.clearFocus()
+                    if (target.route != null) nav.navigate(target.route)
+                    else {
+                        searchTarget = target
+                        selectedCategory = category
+                    }
+                }
                 Spacer(Modifier.height(BottomNavScrollPadding))
                 return@Column
             }
@@ -523,7 +546,7 @@ fun SettingsScreen(
                 return@Column
             }
             if (selectedCategory == SettingsCategory.PERSONAL_INFO) {
-                PersonalInfoSettings(ui, nav, latestMeasurement) { sheet = it }
+                PersonalInfoSettings(ui, vm, nav, latestMeasurement) { sheet = it }
             }
 
             if (selectedCategory == SettingsCategory.GOALS_NUTRITION) {
@@ -545,8 +568,7 @@ fun SettingsScreen(
                     hapticsEnabled = hapticsEnabled,
                     hideBarcodePhoto = hideBarcodePhoto,
                     onDefaultGramsInfo = { showDefaultGramsInfo = true },
-                    onSavePhotosToGalleryChanged = ::onSavePhotosToGalleryChanged,
-                    onSheet = { sheet = it }
+                    onSavePhotosToGalleryChanged = ::onSavePhotosToGalleryChanged
                 )
             }
 
@@ -561,7 +583,7 @@ fun SettingsScreen(
             }
 
             if (selectedCategory == SettingsCategory.WORKOUT) {
-                WorkoutSettings(ui, vm) { sheet = it }
+                WorkoutSettings(ui, vm)
             }
 
             if (selectedCategory == SettingsCategory.AI_ACCESS) {
@@ -573,13 +595,16 @@ fun SettingsScreen(
             }
 
             if (selectedCategory == SettingsCategory.SPEECH_TO_TEXT) {
-                SpeechProviderSettings(ui, vm, container) { sheet = it }
+                SpeechProviderSettings(ui, vm)
             }
 
             if (selectedCategory == SettingsCategory.VOICE_ASSISTANT) {
                 VoiceAssistantSettings(
                     container = container,
-                    onOpenAiProviders = { selectedCategory = SettingsCategory.AI_PROVIDERS }
+                    onOpenAiProviders = {
+                        searchTarget = SettingsTarget.KEYS
+                        selectedCategory = SettingsCategory.AI_PROVIDERS
+                    }
                 )
             }
 
@@ -816,7 +841,7 @@ fun SettingsScreen(
                     }
                 }
             }
-            SectionCard {
+            SectionCard(target = SettingsTarget.TRANSFER) {
                 Row(
                     Modifier
                         .fillMaxWidth()
@@ -848,7 +873,8 @@ fun SettingsScreen(
                         style = MaterialTheme.typography.bodyLarge
                     )
                 }
-                HorizontalDivider()
+            }
+            SectionCard(target = SettingsTarget.DELETION) {
                 TextButton(onClick = { showDeleteFoodRange = true }) {
                     Text(stringResource(R.string.delete_food_by_date))
                 }
@@ -902,8 +928,8 @@ fun SettingsScreen(
                 }
             }
 
-            Spacer(Modifier.height(if (selectedCategory == SettingsCategory.VOICE_ASSISTANT) 0.dp else BottomNavScrollPadding))
         }
+    }
     }
 
     if (showExportSheet) {

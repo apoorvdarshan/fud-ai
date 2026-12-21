@@ -1,7 +1,5 @@
 package com.apoorvdarshan.calorietracker.ui.settings
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.layout.Column
@@ -28,8 +26,6 @@ import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -51,6 +47,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.AIProvider
+import com.apoorvdarshan.calorietracker.models.OpenRouterReasoningEffort
 import com.apoorvdarshan.calorietracker.models.ModelChoice
 import com.apoorvdarshan.calorietracker.models.ModelServers
 import com.apoorvdarshan.calorietracker.models.ModelSlot
@@ -99,17 +96,18 @@ internal fun AiProviderSettings(
     val mode by vm.container.prefs.aiAccessMode.collectAsState(initial = null)
     val servers by vm.container.prefs.modelServers.collectAsState(initial = null)
     val activeServers = servers ?: return
-    var keys by remember { mutableStateOf(false) }
-    var downloads by remember { mutableStateOf(false) }
-    var advanced by remember { mutableStateOf(false) }
-    var instructions by remember { mutableStateOf(false) }
+    val target = LocalSettingsTarget.current
+    var keys by remember { mutableStateOf(target == SettingsTarget.KEYS) }
+    var downloads by remember { mutableStateOf(target == SettingsTarget.DOWNLOADS) }
+    var advanced by remember { mutableStateOf(target == SettingsTarget.ADVANCED) }
+    var instructions by remember { mutableStateOf(target == SettingsTarget.INSTRUCTIONS) }
     if (mode == AiAccessMode.HOSTED) {
         SectionCard {
             SettingRow(stringResource(R.string.model_hosted), "", Icons.Outlined.Cloud, onClick = openAccess)
         }
     }
     for (primary in listOf(ModelSlot.PHOTO, ModelSlot.TEXT)) {
-        SectionCard {
+        SectionCard(target = if (primary.photo) null else SettingsTarget.TEXT) {
             Row(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(if (primary.photo) Icons.Outlined.Photo else Icons.Outlined.ChatBubbleOutline,
                     null, Modifier.size(19.dp), tint = AppColors.Calorie)
@@ -124,11 +122,11 @@ internal fun AiProviderSettings(
         }
         if (!primary.photo) Note(R.string.model_text_note)
     }
-    SectionCard {
-        SettingRow(stringResource(R.string.model_keys), "", Icons.Outlined.Key) { keys = !keys }
+    SectionCard(target = target.takeIf { it in listOf(SettingsTarget.KEYS, SettingsTarget.DOWNLOADS, SettingsTarget.ADVANCED, SettingsTarget.INSTRUCTIONS) }) {
+        SettingRow(stringResource(R.string.model_keys), "", Icons.Outlined.Key, expanded = keys) { keys = !keys }
         if (keys) ProviderKeys(vm, ui.providerKeyRevision, ui.selectedAI)
         HorizontalDivider()
-        SettingRow(stringResource(R.string.settings_on_device_models), "", Icons.Outlined.Download) { downloads = !downloads }
+        SettingRow(stringResource(R.string.settings_on_device_models), "", Icons.Outlined.Download, expanded = downloads) { downloads = !downloads }
         if (downloads) {
             Note(R.string.settings_on_device_models_info)
             listOf(LocalModelId.GEMMA_4_E2B, LocalModelId.GEMMA_4_E4B).mapNotNull(ui.localModelStates::get).forEach { state ->
@@ -136,22 +134,25 @@ internal fun AiProviderSettings(
             }
         }
         HorizontalDivider()
-        SettingRow(stringResource(R.string.model_advanced), "", Icons.Outlined.Tune) { advanced = !advanced }
+        SettingRow(stringResource(R.string.model_advanced), "", Icons.Outlined.Tune, expanded = advanced) { advanced = !advanced }
         if (advanced) {
             SettingRow(stringResource(R.string.settings_request_timeout),
                 stringResource(R.string.settings_seconds_format, ui.aiRequestTimeoutSeconds), Icons.Outlined.Schedule
             ) { onSheet(SettingsSheet.REQUEST_TIMEOUT) }
-            SettingRow(stringResource(R.string.settings_gemini_timeout),
-                if (geminiTimeout == 0) stringResource(R.string.settings_app_language_system)
-                else stringResource(R.string.settings_seconds_format, geminiTimeout), Icons.Outlined.Schedule
-            ) { onSheet(SettingsSheet.GEMINI_TIMEOUT) }
-            SettingRow(stringResource(R.string.settings_reasoning_effort), stringResource(ui.openRouterReasoningEffort.labelRes),
-                Icons.Outlined.Tune) { onSheet(SettingsSheet.REASONING_EFFORT) }
+            SettingChoiceRow(stringResource(R.string.settings_gemini_timeout), geminiTimeout, listOf(0, 120, 180, 300, 600),
+                Icons.Outlined.Schedule, optionLabel = {
+                    if (it == 0) stringResource(R.string.settings_app_language_system)
+                    else stringResource(R.string.settings_seconds_format, it)
+                }, onSelect = vm::setGeminiTimeoutSeconds)
+            SettingChoiceRow(stringResource(R.string.settings_reasoning_effort), ui.openRouterReasoningEffort,
+                OpenRouterReasoningEffort.entries, Icons.Outlined.Tune, optionLabel = { stringResource(it.labelRes) },
+                onSelect = vm::setOpenRouterReasoningEffort)
+            Note(R.string.settings_reasoning_effort_help)
             SettingRow(stringResource(R.string.settings_max_tokens), ui.maxResponseTokens.toString(),
                 Icons.Outlined.Numbers) { onSheet(SettingsSheet.MAX_TOKENS) }
         }
         HorizontalDivider()
-        SettingRow(stringResource(R.string.settings_section_custom_instructions), "", Icons.Outlined.Edit) { instructions = !instructions }
+        SettingRow(stringResource(R.string.settings_section_custom_instructions), "", Icons.Outlined.Edit, expanded = instructions) { instructions = !instructions }
         if (instructions) {
             CustomInstructionsBlock(ui.userContext, stringResource(R.string.settings_custom_instructions_placeholder), vm::setUserContext)
             Note(R.string.settings_custom_instructions_footer)
@@ -163,36 +164,6 @@ internal fun AiProviderSettings(
 private fun Note(message: Int) {
     Text(stringResource(message), style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
-}
-
-@Composable
-private fun InlinePicker(
-    label: String, value: String, icon: @Composable () -> Unit,
-    options: @Composable ColumnScope.(close: () -> Unit) -> Unit
-) {
-    var open by remember { mutableStateOf(false) }
-    Box {
-        SettingRow(label, value, leadingContent = icon, inlineMenu = true, wrapValue = true) { open = true }
-        Box(Modifier.align(Alignment.BottomEnd)) {
-            DropdownMenu(open, { open = false }, Modifier.heightIn(max = 420.dp),
-                containerColor = MaterialTheme.colorScheme.surface) {
-                options { open = false }
-            }
-        }
-    }
-}
-
-@Composable
-private fun MenuOption(
-    title: String, selected: Boolean, provider: AIProvider? = null, enabled: Boolean = true, choose: () -> Unit
-) {
-    DropdownMenuItem(
-        text = { Text(title) }, enabled = enabled, onClick = choose,
-        leadingIcon = provider?.let { { AIProviderBrandIcon(it, Modifier.size(20.dp)) } },
-        trailingIcon = if (selected) {
-            { Icon(Icons.Filled.Check, stringResource(R.string.sheet_selected_a11y), tint = AppColors.Calorie) }
-        } else null
-    )
 }
 
 private fun SettingsUiState.initialChoice(slot: ModelSlot, provider: AIProvider, servers: ModelServers): ModelChoice {

@@ -1178,6 +1178,7 @@
     <string name="label_secondary">İkincil</string>
     <string name="reset">Sıfırla</string>
     <string name="search">Ara</string>
+    <string name="settings_no_matches">Eşleşen ayar bulunamadı</string>
     <string name="show_details">Detayları göster</string>
     <string name="sort">Sırala</string>
     <plurals name="exercises_count">

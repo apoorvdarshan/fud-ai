@@ -13,14 +13,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.DirectionsRun
 import androidx.compose.material.icons.automirrored.outlined.TrendingUp
 import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.UnfoldMore
 import androidx.compose.material.icons.outlined.Calculate
 import androidx.compose.material.icons.outlined.DataUsage
 import androidx.compose.material.icons.outlined.Equalizer
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.LocalFireDepartment
-import androidx.compose.material.icons.outlined.LockOpen
 import androidx.compose.material.icons.outlined.LockOpen
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.Speed
@@ -39,7 +36,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.apoorvdarshan.calorietracker.R
@@ -73,19 +69,30 @@ internal fun GoalSettings(
 ) {
     SectionCard {
         ui.profile?.let { p ->
-            SettingRow(stringResource(R.string.settings_weight_goal), stringResource(p.goal.displayNameRes), icon = Icons.Outlined.Equalizer, inlineMenu = true) { onSheet(SettingsSheet.GOAL) }
+            SettingChoiceRow(stringResource(R.string.settings_weight_goal), p.goal, WeightGoal.entries,
+                Icons.Outlined.Equalizer, optionLabel = { stringResource(it.displayNameRes) }, optionIcon = ::goalIcon) { goal ->
+                vm.updateProfile { profile ->
+                    if (goal == WeightGoal.MAINTAIN) {
+                        profile.copy(goal = goal, weeklyChangeKg = null, goalWeightKg = null)
+                    } else {
+                        val target = profile.goalWeightKg?.takeIf {
+                            if (goal == WeightGoal.LOSE) it < profile.weightKg else it > profile.weightKg
+                        }
+                        profile.copy(goal = goal, weeklyChangeKg = profile.weeklyChangeKg ?: 0.5, goalWeightKg = target)
+                    }
+                }
+            }
             HorizontalDivider()
-            ActivityLevelSettingRow(p.activityLevel) { onSheet(SettingsSheet.ACTIVITY) }
+            SettingChoiceRow(stringResource(R.string.settings_activity_level), p.activityLevel, ActivityLevel.entries,
+                Icons.AutoMirrored.Outlined.DirectionsRun, optionLabel = { stringResource(it.displayNameRes) },
+                subtitle = { stringResource(it.subtitleRes) }, optionIcon = ::activityIcon) { level ->
+                vm.updateProfile { it.copy(activityLevel = level) }
+            }
             if (p.goal != WeightGoal.MAINTAIN) {
                 HorizontalDivider()
-                SettingRow(
-                    stringResource(R.string.settings_weekly_change),
-                    WeightDisplayFormatter.weeklyChange(
-                        kilograms = p.weeklyChangeKg ?: 0.5,
-                        useMetric = ui.weightMetric
-                    ),
-                    icon = Icons.Outlined.Speed
-                ) { onSheet(SettingsSheet.GOAL_SPEED) }
+                WeeklyChangeRow(p.weeklyChangeKg ?: 0.5, p.goal, ui.weightMetric) { kg ->
+                    vm.updateProfile { it.copy(weeklyChangeKg = kg) }
+                }
                 HorizontalDivider()
                 SettingRow(
                     stringResource(R.string.settings_goal_weight),
@@ -114,7 +121,7 @@ internal fun GoalSettings(
         }
     }
 
-    SectionCard(title = stringResource(R.string.settings_section_daily_targets)) {
+    SectionCard(title = stringResource(R.string.settings_section_daily_targets), target = SettingsTarget.TARGETS) {
         ui.profile?.let { p ->
             // The lock glyph is read-only. Saving a value locks it; the picker's Reset
             // releases it. While Adaptive Goals is on, tapping a row explains that it owns
@@ -218,44 +225,20 @@ internal fun GoalSettings(
 }
 
 @Composable
-private fun ActivityLevelSettingRow(
-    level: ActivityLevel,
-    onClick: () -> Unit
-) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 11.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        FudIconBubble(icon = Icons.AutoMirrored.Outlined.DirectionsRun, size = 22.dp, iconSize = 14.dp)
-        Spacer(Modifier.width(14.dp))
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .padding(end = 12.dp)
-        ) {
-            Text(
-                stringResource(R.string.settings_activity_level),
-                style = MaterialTheme.typography.bodyLarge,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
+private fun WeeklyChangeRow(current: Double, goal: WeightGoal, useMetric: Boolean, save: (Double) -> Unit) {
+    val unit = stringResource(if (useMetric) R.string.unit_kg else R.string.unit_lbs)
+    val pace = if (goal == WeightGoal.LOSE) R.string.settings_pace_loss_format else R.string.settings_pace_gain_format
+    InlinePicker(stringResource(R.string.settings_weekly_change),
+        WeightDisplayFormatter.weeklyChange(kilograms = current, useMetric = useMetric),
+        { FudIconBubble(Icons.Outlined.Speed, size = 22.dp, iconSize = 14.dp) }) { close ->
+        for ((kg, title) in listOf(0.25 to R.string.onboarding_pace_slow,
+            0.5 to R.string.onboarding_pace_recommended, 1.0 to R.string.onboarding_pace_fast)) {
+            MenuOption(stringResource(title), abs(kg - current) < 0.01,
+                subtitle = stringResource(pace, "${WeightDisplayFormatter.weeklyChangeValue(kg, useMetric)} $unit")) {
+                close()
+                save(kg)
+            }
         }
-        Text(
-            stringResource(level.displayNameRes),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.58f),
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
-        Icon(
-            Icons.Filled.UnfoldMore,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f),
-            modifier = Modifier.size(18.dp)
-        )
     }
 }
 

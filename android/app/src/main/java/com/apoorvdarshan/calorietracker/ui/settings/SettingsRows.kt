@@ -10,7 +10,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.UnfoldMore
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.Icon
@@ -25,6 +27,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -39,8 +42,8 @@ import com.apoorvdarshan.calorietracker.ui.components.FudIconBubble
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 
 @Composable
-internal fun SectionCard(title: String? = null, content: @Composable () -> Unit) {
-    Column {
+internal fun SectionCard(title: String? = null, target: SettingsTarget? = null, content: @Composable () -> Unit) {
+    Column(Modifier.settingsAnchor(target)) {
         if (title != null) {
             Text(
                 title,
@@ -127,17 +130,16 @@ internal fun SettingRow(
     value: String,
     icon: ImageVector? = null,
     leadingContent: (@Composable () -> Unit)? = null,
-    // iOS `.menu` Picker rows render a `chevron.up.chevron.down` instead of a
-    // right-chevron to signal the inline dropdown affordance. Pass inlineMenu=true
-    // for Gender, Weight Goal, and Activity Level.
     inlineMenu: Boolean = false,
     wrapValue: Boolean = false,
-    onClick: () -> Unit
+    modifier: Modifier = Modifier,
+    expanded: Boolean? = null,
+    onClick: (() -> Unit)?
 ) {
     Row(
-        Modifier
+        modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick)
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
             .padding(horizontal = 16.dp, vertical = 13.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -163,11 +165,21 @@ internal fun SettingRow(
                 maxLines = if (wrapValue) 3 else 1,
                 overflow = TextOverflow.Ellipsis,
                 textAlign = TextAlign.End,
-                modifier = (if (wrapValue) Modifier.weight(2f) else Modifier).padding(start = 12.dp)
+                // Reserve room for the label, letting short values use only the space they need.
+                modifier = Modifier.layout { measurable, constraints ->
+                    val valueWidth = (constraints.maxWidth * 0.62f).toInt()
+                    val result = measurable.measure(constraints.copy(maxWidth = valueWidth))
+                    layout(result.width, result.height) { result.placeRelative(0, 0) }
+                }.padding(start = 12.dp)
             )
         }
-        Icon(
-            if (inlineMenu) Icons.Filled.UnfoldMore else Icons.Filled.ChevronRight,
+        if (onClick != null) Icon(
+            when {
+                inlineMenu -> Icons.Filled.UnfoldMore
+                expanded == true -> Icons.Filled.ExpandLess
+                expanded == false -> Icons.Filled.ExpandMore
+                else -> Icons.AutoMirrored.Filled.KeyboardArrowRight
+            },
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f),
             modifier = if (inlineMenu) Modifier.size(18.dp) else Modifier

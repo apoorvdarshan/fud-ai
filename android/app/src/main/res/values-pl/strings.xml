@@ -1126,6 +1126,7 @@
     <string name="label_secondary">Pomocnicze</string>
     <string name="reset">Resetuj</string>
     <string name="search">Szukaj</string>
+    <string name="settings_no_matches">Brak pasujących ustawień</string>
     <string name="show_details">Pokaż szczegóły</string>
     <string name="sort">Sortuj</string>
     <plurals name="exercises_count">

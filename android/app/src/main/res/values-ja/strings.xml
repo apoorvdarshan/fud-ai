@@ -1100,6 +1100,7 @@
     <string name="label_secondary">サブ</string>
     <string name="reset">リセット</string>
     <string name="search">検索</string>
+    <string name="settings_no_matches">一致する設定はありません</string>
     <string name="show_details">詳細を表示</string>
     <string name="sort">並べ替え</string>
     <plurals name="exercises_count">

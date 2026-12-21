@@ -1737,13 +1737,16 @@ class PreferencesStore(
             SpeechProvider.GROQ
         )
     }
-    suspend fun setSelectedSpeechFallbackProvider(provider: SpeechProvider) {
+    suspend fun setSelectedSpeechFallbackProvider(provider: SpeechProvider, enable: Boolean = false) {
         val resolved = executableSpeechProviderOrDefault(
             provider.takeIf { it in SpeechProvider.recordedFallbackProviders },
             isLocalModelExecutable,
             SpeechProvider.GROQ
         )
-        ds.edit { it[Keys.SPEECH_FALLBACK_PROVIDER] = resolved.name }
+        ds.edit {
+            it[Keys.SPEECH_FALLBACK_PROVIDER] = resolved.name
+            if (enable) it[Keys.SPEECH_FALLBACK_ENABLED] = true
+        }
     }
 
     fun selectedSpeechLanguage(provider: SpeechProvider): Flow<SpeechLanguage> = ds.data.map {

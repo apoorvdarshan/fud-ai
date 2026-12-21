@@ -1106,6 +1106,7 @@
     <string name="label_secondary">Secundair</string>
     <string name="reset">Resetten</string>
     <string name="search">Zoeken</string>
+    <string name="settings_no_matches">Geen overeenkomende instellingen</string>
     <string name="show_details">Details tonen</string>
     <string name="sort">Sorteren</string>
     <plurals name="exercises_count">

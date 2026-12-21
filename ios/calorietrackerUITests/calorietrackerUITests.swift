@@ -514,6 +514,60 @@ final class calorietrackerUITests: XCTestCase {
     }
 
     @MainActor
+    private func captureSettings(_ name: String, in app: XCUIApplication) {
+        let screenshot = XCTAttachment(screenshot: app.screenshot())
+        screenshot.name = name
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+    }
+
+    @MainActor
+    func testSearchOpensNestedSettingsAndPreservesQuery() {
+        let app = makeApp()
+        app.launch()
+        app.tabBars.buttons["Settings"].tap()
+        let search = app.textFields["settings.search"]
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        captureSettings("Settings", in: app)
+        search.tap()
+        search.typeText("usda")
+        let product = app.buttons["settings.result.appPreferences.products"]
+        XCTAssertTrue(product.waitForExistence(timeout: 4))
+        captureSettings("Search", in: app)
+        product.tap()
+        XCTAssertTrue(app.navigationBars["Product Information"].waitForExistence(timeout: 4))
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(product.waitForExistence(timeout: 4))
+        app.buttons["Clear search"].tap()
+        search.tap()
+        search.typeText("timeout")
+        app.buttons["settings.result.aiProviders.advanced"].tap()
+        XCTAssertTrue(app.staticTexts["Request Timeout"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Request Timeout"].isHittable)
+    }
+
+    @MainActor
+    func testRecordedSpeechBackupCanBeSelectedAndDisabled() {
+        let app = makeApp(defaults: ["-selectedSpeechProvider", "Groq (Whisper)"])
+        app.launch()
+        openSettingsCategory("speechToText", in: app)
+        let backup = app.buttons["settings.speech.backup"]
+        reveal(backup, in: app)
+        backup.tap()
+        let option = app.buttons["OpenAI GPT-Transcribe"]
+        XCTAssertTrue(option.waitForExistence(timeout: 4))
+        XCTAssertFalse(app.buttons["Groq (Whisper)"].exists)
+        option.tap()
+        XCTAssertTrue(app.staticTexts["gpt-transcribe"].waitForExistence(timeout: 4))
+        XCTAssertEqual(backup.value as? String, "OpenAI GPT-Transcribe")
+        captureSettings("Speech", in: app)
+        backup.tap()
+        app.buttons["None"].tap()
+        XCTAssertFalse(app.staticTexts["gpt-transcribe"].exists)
+        XCTAssertEqual(backup.value as? String, "None")
+    }
+
+    @MainActor
     func testSpeechProviderPickerOpensInFocusedCategory() throws {
         let app = makeApp()
         app.launchArguments += [
@@ -538,7 +592,7 @@ final class calorietrackerUITests: XCTestCase {
         }
         XCTAssertTrue(providerPicker.waitForExistence(timeout: 3))
         providerPicker.tap()
-        let native = app.staticTexts["System Speech Recognition"]
+        let native = app.buttons["System Speech Recognition"]
         XCTAssertTrue(native.waitForExistence(timeout: 3))
         native.tap()
         let source = app.descendants(matching: .any)["settings.localModel.whisper.source"].firstMatch
@@ -1107,6 +1161,12 @@ final class calorietrackerUITests: XCTestCase {
         app.launch()
         openSettingsCategory("voiceAssistant", in: app)
 
+        let provider = app.buttons["settings.voiceAssistant.provider"]
+        reveal(provider, in: app)
+        provider.tap()
+        XCTAssertTrue(app.buttons["Qwen"].waitForExistence(timeout: 4))
+        app.buttons["Gemini"].tap()
+
         let addKey = app.buttons["settings.voiceAssistant.addKey"]
         reveal(addKey, in: app)
         XCTAssertTrue(addKey.exists)
@@ -1116,6 +1176,7 @@ final class calorietrackerUITests: XCTestCase {
         XCTAssertEqual(preview.label, "Preview Voice")
         XCTAssertFalse(preview.isEnabled, "Preview must not connect without the selected provider's key")
         XCTAssertFalse(app.staticTexts["settings.voiceAssistant.preview.preparing"].exists)
+        captureSettings("Voice", in: app)
 
         let voice = app.buttons["settings.voiceAssistant.voice"]
         reveal(voice, in: app)

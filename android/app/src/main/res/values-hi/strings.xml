@@ -1106,6 +1106,7 @@
     <string name="label_secondary">सहायक</string>
     <string name="reset">रीसेट</string>
     <string name="search">खोजें</string>
+    <string name="settings_no_matches">कोई मिलती-जुलती सेटिंग नहीं मिली</string>
     <string name="show_details">विवरण दिखाएं</string>
     <string name="sort">क्रमबद्ध करें</string>
     <plurals name="exercises_count">

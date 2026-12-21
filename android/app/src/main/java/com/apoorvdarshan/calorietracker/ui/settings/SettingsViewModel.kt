@@ -105,6 +105,7 @@ data class SettingsUiState(
     val adaptiveGoalAlertTitle: String? = null,
     val adaptiveGoalAlertMessage: String? = null,
     val apiKeyMasked: String = "",
+    val providerKeyRevision: Int = 0,
     val speechApiKeyMasked: String = "",
     val appearanceMode: String = "system",
     val appThemeColor: AppThemeColor = AppThemeColor.FUD_PINK,
@@ -578,6 +579,7 @@ class SettingsViewModel(val container: AppContainer) : ViewModel() {
         store.setApiKey(provider, value)
         val state = _ui.value
         _ui.value = state.copy(
+            providerKeyRevision = state.providerKeyRevision + 1,
             apiKeyMasked = maskKey(store.apiKey(state.selectedAI)),
             textApiKeyMasked = maskKey(store.apiKey(state.selectedTextAI)),
             fallbackApiKeyMasked = maskKey(store.apiKey(state.fallbackProvider)),

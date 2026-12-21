@@ -668,30 +668,38 @@ final class calorietrackerUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars["AI Models"].exists)
         let primary = app.buttons["settings.ai.photo"]
         reveal(primary, in: app)
-        XCTAssertTrue((primary.value as? String)?.hasPrefix("Google Gemini · ") == true)
+        waitForValue("Google Gemini", in: primary)
         let text = app.buttons["settings.ai.text"]
         reveal(text, in: app)
-        waitForValue("DeepSeek · deepseek-flash", in: text)
+        waitForValue("DeepSeek", in: text)
+        waitForValue("deepseek-flash", in: app.buttons["settings.ai.text.model"])
         waitForValue("None", in: app.buttons["settings.ai.photoBackup"])
-        waitForValue("None", in: app.buttons["settings.ai.textBackup"])
         let overview = XCTAttachment(screenshot: app.screenshot())
         overview.name = "AI Models"
         overview.lifetime = .keepAlways
         add(overview)
+        let model = app.buttons["settings.ai.photo.model"]
+        model.tap()
+        let preset = app.buttons["gemini-3.8-flash"]
+        XCTAssertTrue(preset.waitForExistence(timeout: 5))
+        preset.tap()
+        waitForValue("gemini-3.8-flash", in: model)
         let backup = app.buttons["settings.ai.photoBackup"]
         backup.tap()
-        let search = app.searchFields.firstMatch
-        XCTAssertTrue(search.waitForExistence(timeout: 5))
-        type("Ollama", into: search, app: app)
-        let local = app.descendants(matching: .any)["settings.ai.model.Ollama (Local).qwen4"].firstMatch
-        XCTAssertTrue(local.waitForExistence(timeout: 5))
-        local.tap()
-        app.buttons["Save"].tap()
-        waitForValue("Ollama (Local) · qwen4", in: backup)
-        waitForValue("DeepSeek · deepseek-flash", in: text)
+        app.buttons["settings.ai.photoBackup.option.Google Gemini"].tap()
+        waitForValue("Google Gemini", in: backup)
+        let backupModel = app.buttons["settings.ai.photoBackup.model"]
+        XCTAssertTrue(backupModel.waitForExistence(timeout: 5))
+        XCTAssertNotEqual(backupModel.value as? String, model.value as? String)
+        XCTAssertFalse(app.sheets.firstMatch.exists)
         backup.tap()
-        app.buttons["None"].tap()
+        app.buttons["settings.ai.photoBackup.off"].tap()
         waitForValue("None", in: backup)
+        reveal(text, in: app)
+        waitForValue("DeepSeek", in: text)
+        let textBackup = app.buttons["settings.ai.textBackup"]
+        reveal(textBackup, in: app)
+        waitForValue("None", in: textBackup)
         let downloads = app.buttons["On-Device Models"]
         reveal(downloads, in: app)
         downloads.tap()
@@ -710,27 +718,20 @@ final class calorietrackerUITests: XCTestCase {
     @MainActor
     func testAppleIntelligenceAppearsAsTextProvider() {
         let app = makeApp()
-        app.launchArguments += [
-            "-AppleLanguages", "(en)",
-            "-separateTextProviderEnabled", "YES",
-            "-selectedTextAIProvider", "Google Gemini",
-        ]
         app.launch()
 
         openSettingsCategory("aiProviders", in: app)
 
         let provider = app.buttons["settings.ai.text"]
         reveal(provider, in: app)
-        XCTAssertTrue((provider.value as? String)?.hasPrefix("Google Gemini · ") == true)
+        waitForValue("Same as photo primary", in: provider)
         provider.tap()
-        let search = app.searchFields.firstMatch
-        XCTAssertTrue(search.waitForExistence(timeout: 5))
-        type("Apple", into: search, app: app)
-        let appleIntelligence = app.descendants(matching: .any)["settings.ai.model.Apple Intelligence (On-Device).System Language Model"].firstMatch
+        let appleIntelligence = app.buttons["settings.ai.text.option.Apple Intelligence (On-Device)"]
         XCTAssertTrue(appleIntelligence.waitForExistence(timeout: 5))
         appleIntelligence.tap()
-        XCTAssertTrue(app.staticTexts["System Language Model"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.buttons["Test Connection"].exists)
+        waitForValue("Apple Intelligence (On-Device)", in: provider)
+        waitForValue("System Language Model", in: app.buttons["settings.ai.text.model"])
+        XCTAssertFalse(app.sheets.firstMatch.exists)
     }
 
     @MainActor

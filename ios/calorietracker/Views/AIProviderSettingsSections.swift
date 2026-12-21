@@ -2,13 +2,13 @@ import SwiftUI
 
 private typealias Settings = AIProviderSettings
 
-private enum ModelSlot: String, Identifiable {
+private enum ModelSlot: String {
     case photo, photoBackup, text, textBackup
-    var id: String { rawValue }
     var backup: Bool { self == .photoBackup || self == .textBackup }
     var photoInput: Bool { self == .photo || self == .photoBackup }
     var title: LocalizedStringKey { backup ? "Backup" : "Primary" }
     var group: LocalizedStringKey { photoInput ? "Photos & Images" : "Text & Chat" }
+    var emptyTitle: LocalizedStringKey { backup ? "None" : "Same as photo primary" }
     var selection: ModelChoice? {
         switch self {
         case .photo: ModelChoice(Settings.selectedProvider, Settings.selectedModel)
@@ -16,6 +16,26 @@ private enum ModelSlot: String, Identifiable {
         case .text: Settings.separateTextProviderEnabled ? ModelChoice(Settings.selectedTextProvider, Settings.selectedTextModel) : nil
         case .textBackup: Settings.textFallbackEnabled ? ModelChoice(Settings.selectedTextFallbackProvider, Settings.selectedTextFallbackModel) : nil
         }
+    }
+
+    func models(for provider: AIProvider) -> [String] {
+        photoInput ? provider.models : provider.textModels
+    }
+
+    func initialChoice(for provider: AIProvider) -> ModelChoice {
+        // Re-enabling a role should restore its previous model, including a typed ID.
+        let previous: String?
+        switch self {
+        case .photo: previous = provider == .customOpenAI ? Settings.lastCustomModel : nil
+        case .photoBackup: previous = Settings.selectedFallbackProvider == provider ? Settings.selectedFallbackModel : nil
+        case .text: previous = Settings.selectedTextProvider == provider ? Settings.selectedTextModel : nil
+        case .textBackup: previous = Settings.selectedTextFallbackProvider == provider ? Settings.selectedTextFallbackModel : nil
+        }
+        let presets = models(for: provider)
+        let first = ModelChoice(provider, previous ?? presets.first ?? "")
+        let url = first.endpoint(backup: backup)
+        guard conflicts(first, url: url), !provider.supportsCustomModelName else { return first }
+        return presets.lazy.map { ModelChoice(provider, $0) }.first { !conflicts($0, url: url) } ?? first
     }
 
     func conflicts(_ choice: ModelChoice?, url: String = "") -> Bool {
@@ -48,7 +68,7 @@ private enum ModelSlot: String, Identifiable {
         }
         switch self {
         case .photo:
-            _ = Settings.switchPrimaryProvider(to: choice.provider)
+            if Settings.selectedProvider != choice.provider { _ = Settings.switchPrimaryProvider(to: choice.provider) }
             Settings.selectedModel = choice.model
         case .photoBackup:
             Settings.selectedFallbackProvider = choice.provider
@@ -90,7 +110,6 @@ private struct ModelChoice: Hashable {
 }
 
 struct AIProviderSettingsSections: View {
-    @State private var slot: ModelSlot?
     @State private var revision = 0
     @AppStorage(AIModeSettings.modeKey) private var access = AIMode.byok.rawValue
 
@@ -105,12 +124,10 @@ struct AIProviderSettingsSections: View {
             }.listRowBackground(AppColors.appCard)
         }
         routes(.photo, .photoBackup, icon: "photo")
-            .id("photo-\(revision)")
         routes(.text, .textBackup, icon: "text.bubble")
-            .id("text-\(revision)")
         Section {
-            NavigationLink {
-                ProviderKeys { revision += 1 }
+            DisclosureGroup {
+                ProviderKeys(revision: revision) { revision += 1 }
             } label: {
                 Label("API Keys", systemImage: "key")
             }
@@ -127,83 +144,45 @@ struct AIProviderSettingsSections: View {
 
     private func routes(_ primary: ModelSlot, _ backup: ModelSlot, icon: String) -> some View {
         Section {
-            route(primary)
-            route(backup)
-        } header: {
-            Label(primary.group, systemImage: icon).foregroundStyle(AppColors.calorie)
+            Label(primary.group, systemImage: icon)
+                .font(.system(.subheadline, design: .rounded, weight: .bold))
+                .textCase(.uppercase)
+                .foregroundStyle(AppColors.calorie)
+                .accessibilityAddTraits(.isHeader)
+            ModelControls(slot: primary, revision: revision) { revision += 1 }
+            ModelControls(slot: backup, revision: revision) { revision += 1 }
         } footer: {
             if primary == .text { Text("Typed food, Coach, voice transcripts and Adaptive Goals") }
         }
         .listRowBackground(AppColors.appCard)
     }
 
-    private func route(_ target: ModelSlot) -> some View {
-        let selected = target.selection
-        let effective = selected ?? (target == .text ? ModelSlot.photo.selection : nil)
-        return Button {
-            slot = target
-        } label: {
-            HStack(spacing: 14) {
-                if let effective {
-                    AIProviderBrandIcon(provider: effective.provider, size: 23)
-                } else {
-                    Image(systemName: "plus.circle").frame(width: 23).foregroundStyle(.secondary)
-                }
-                VStack(alignment: .leading, spacing: 3) {
-                    HStack {
-                        Text(target.title).font(.subheadline.weight(.semibold))
-                        if let effective { status(effective, slot: target) }
-                    }
-                    if let effective {
-                        if selected == nil { Text("Same as photo primary").font(.caption).foregroundStyle(.secondary) }
-                        Text(verbatim: "\(effective.provider.displayName) · \(effective.model)")
-                            .font(.subheadline).foregroundStyle(.secondary)
-                        if effective.provider.usesConfigurableRequestTimeout,
-                           let url = URLComponents(string: effective.endpoint(backup: target.backup)),
-                           let host = url.host {
-                            Text(verbatim: host + (url.port.map { ":\($0)" } ?? ""))
-                                .font(.caption).foregroundStyle(.secondary)
-                        }
-                    } else { Text("None").font(.subheadline).foregroundStyle(.secondary) }
-                }
-                Spacer(minLength: 0)
-                Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary)
-            }
-            .frame(minHeight: 44)
-            .contentShape(Rectangle())
-        }
-        .foregroundStyle(.primary)
-        .accessibilityIdentifier("settings.ai.\(target.rawValue)")
-        .accessibilityValue(Text(verbatim: effective.map { "\($0.provider.rawValue) · \($0.model)" } ?? String(localized: "None")))
-        .sheet(isPresented: Binding(get: { slot == target }, set: { if !$0 { slot = nil } })) {
-            ModelPicker(slot: target) {
-                slot = nil
-                revision += 1
-            }
-        }
-    }
+}
 
-    private func status(_ choice: ModelChoice, slot: ModelSlot) -> some View {
-        let provider = choice.provider
-        let url = choice.endpoint(backup: slot.backup)
-        let missing = provider.requiresAPIKey && Settings.apiKey(for: provider) == nil
-        let issue: LocalizedStringKey? = {
-            if missing { return "Missing API key" }
-            if !choice.available { return provider == .appleIntelligence ? "Unavailable" : "Download required" }
-            if choice.model.isEmpty || (provider.requiresCustomEndpoint && url.isEmpty) { return "Setup required" }
-            if slot.backup && slot.conflicts(choice, url: url) { return "Choose a different backup" }
-            if choice.retiring { return "Ends 2027-01-28" }
-            return nil
-        }()
-        return Text(issue ?? "Ready").font(.caption).foregroundStyle(issue == nil ? Color.secondary : .orange)
+// A native menu uses the icon's accessibility traits for the entire option.
+// Use the image directly here; the decorative row icon hides itself from VoiceOver.
+private struct ProviderOption: View {
+    let provider: AIProvider
+    var body: some View {
+        Label {
+            Text(provider.displayName)
+        } icon: {
+            if let name = provider.logoAssetName { Image(name).renderingMode(.template) }
+            else { Image(systemName: provider.fallbackSystemImage) }
+        }
     }
 }
 
-private struct ModelPicker: View {
+private struct ModelControls: View {
     let slot: ModelSlot
-    let finish: () -> Void
-    @State private var search = ""
-    @Environment(\.dismiss) private var dismiss
+    let revision: Int
+    let changed: () -> Void
+    @State private var pending: ModelChoice?
+    @State private var server: String?
+    @State private var key = ""
+    @State private var failed = false
+    private var choice: ModelChoice? { pending ?? slot.selection }
+    private var identifier: String { "settings.ai.\(slot.rawValue)" }
 
     private var providers: [AIProvider] {
         AIProvider.allCases.filter { provider in
@@ -215,198 +194,214 @@ private struct ModelPicker: View {
     }
 
     var body: some View {
-        let selection = slot.selection
-        NavigationStack {
-            List {
-                if search.isEmpty {
-                    Section {
-                        if slot != .photo {
-                            Button {
-                                slot.save(nil)
-                                finish()
-                            } label: {
-                                HStack {
-                                    Text(slot.backup ? "None" : "Same as photo primary")
-                                    Spacer()
-                                    if selection == nil { Image(systemName: "checkmark") }
-                                }
-                            }
-                            .disabled(slot.conflicts(nil))
-                            if slot.conflicts(nil) { Text("Choose a different backup").foregroundStyle(.orange) }
-                        }
-                        if let selection { option(selection, current: true) }
-                    } header: { Text(slot.title) }
+        let selected = choice
+        Menu {
+            if slot != .photo {
+                Button { selectProvider(nil) } label: {
+                    if selected == nil { Label(slot.emptyTitle, systemImage: "checkmark") }
+                    else { Text(slot.emptyTitle) }
                 }
-                ForEach(providers) { provider in
-                    let models = choices(for: provider)
-                    if !models.isEmpty {
-                        Section {
-                            ForEach(models, id: \.self) { model in
-                                let choice = ModelChoice(provider, model)
-                                option(choice, current: false, selected: selection == choice)
-                            }
-                        } header: {
-                            HStack {
-                                AIProviderBrandIcon(provider: provider)
-                                Text(provider.displayName)
-                                if provider.requiresAPIKey && Settings.apiKey(for: provider) == nil {
-                                    Text("Missing API key").font(.caption2).foregroundStyle(.orange)
-                                } else if provider.localGemmaVariant != nil && !provider.isAvailableOnCurrentDevice {
-                                    Text("Download required").font(.caption2).foregroundStyle(.orange)
-                                }
-                            }.textCase(nil)
-                        }
+                .disabled(slot.conflicts(nil))
+                .accessibilityIdentifier("\(identifier).off")
+            }
+            ForEach(providers) { provider in
+                Button { selectProvider(provider) } label: {
+                    if selected?.provider == provider { Label(provider.displayName, systemImage: "checkmark") }
+                    else { ProviderOption(provider: provider) }
+                }
+                .accessibilityLabel(Text(provider.displayName))
+                .accessibilityIdentifier("\(identifier).option.\(provider.rawValue)")
+            }
+        } label: {
+            LabeledContent {
+                HStack(spacing: 5) {
+                    if let selected { Text(selected.provider.displayName) }
+                    else { Text(slot.emptyTitle) }
+                    Image(systemName: "chevron.up.chevron.down").font(.caption.weight(.medium))
+                }
+                .foregroundStyle(.secondary)
+            } label: {
+                Label { Text(slot.title) } icon: {
+                    if let selected { AIProviderBrandIcon(provider: selected.provider) }
+                    else {
+                        Image(systemName: slot.backup ? "arrow.triangle.branch" : "link")
+                            .foregroundStyle(AppColors.calorie)
                     }
                 }
             }
-            .overlay {
-                if !search.isEmpty && providers.allSatisfy({ choices(for: $0).isEmpty }) {
-                    ContentUnavailableView.search(text: search)
-                }
-            }
-            .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always))
-            .navigationTitle(slot.group)
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }
-            .navigationDestination(for: ModelChoice.self) { choice in
-                ModelEditor(slot: slot, choice: choice, finish: finish)
-            }
         }
-        .tint(AppColors.calorie)
-    }
-
-    private func choices(for provider: AIProvider) -> [String] {
-        var models = slot.photoInput ? provider.models : provider.textModels
-        if provider.supportsCustomModelName { models.append("") }
-        return models.filter {
-            search.isEmpty || "\(provider.displayName) \($0)".localizedCaseInsensitiveContains(search)
+        .tint(.secondary)
+        .accessibilityIdentifier(identifier)
+        .accessibilityValue(selected.map { Text(verbatim: $0.provider.rawValue) } ?? Text(slot.emptyTitle))
+        if let selected {
+            modelRow(selected)
+            configuration(selected)
         }
     }
 
-    private func option(_ choice: ModelChoice, current: Bool, selected: Bool = false) -> some View {
-        NavigationLink(value: choice) {
+    @ViewBuilder private func modelRow(_ selected: ModelChoice) -> some View {
+        let provider = selected.provider
+        let models = slot.models(for: provider)
+        let label = Label { Text("Model") } icon: { Image(systemName: "brain").foregroundStyle(AppColors.calorie) }
+        if provider.supportsCustomModelName {
             HStack {
-                if current { AIProviderBrandIcon(provider: choice.provider) }
-                VStack(alignment: .leading) {
-                    if current { Text(choice.provider.displayName).font(.caption).foregroundStyle(.secondary) }
-                    if choice.model.isEmpty { Text("Custom") } else { Text(verbatim: choice.model) }
-                    if choice.retiring { Text("Ends 2027-01-28").font(.caption).foregroundStyle(.orange) }
+                label
+                TextField("Model", text: Binding(get: { selected.model }, set: { pending = ModelChoice(provider, $0) }))
+                    .textInputAutocapitalization(.never).autocorrectionDisabled().multilineTextAlignment(.trailing)
+                if !models.isEmpty {
+                    Menu {
+                        ForEach(models, id: \.self) { model in
+                            Button(model) { select(ModelChoice(provider, model)) }
+                        }
+                    } label: { Image(systemName: "list.bullet.circle").foregroundStyle(AppColors.calorie) }
+                    .accessibilityLabel("Model")
                 }
-                if selected { Image(systemName: "checkmark").foregroundStyle(AppColors.calorie) }
+            }
+        } else {
+            Picker(selection: Binding(get: { selected.model }, set: { select(ModelChoice(provider, $0)) })) {
+                ForEach(models, id: \.self) { model in
+                    Text(verbatim: model).tag(model)
+                        .accessibilityIdentifier("\(identifier).preset.\(model)")
+                }
+            } label: { label }
+            .pickerStyle(.menu)
+            .tint(.secondary)
+            .accessibilityIdentifier("\(identifier).model")
+            .accessibilityValue(Text(verbatim: selected.model))
+        }
+        if selected.retiring { Text("Ends 2027-01-28").font(.footnote).foregroundStyle(.orange) }
+    }
+
+    @ViewBuilder private func configuration(_ selected: ModelChoice) -> some View {
+        let provider = selected.provider
+        let url = server ?? selected.endpoint(backup: slot.backup)
+        let draft = ModelChoice(provider, selected.model.trimmingCharacters(in: .whitespacesAndNewlines))
+        let endpoint = url.trimmingCharacters(in: .whitespacesAndNewlines).trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+        let missing = provider.requiresAPIKey && Settings.apiKey(for: provider) == nil
+        if provider.usesConfigurableRequestTimeout {
+            HStack {
+                Label("Server URL", systemImage: "link").layoutPriority(1)
+                TextField("Server URL", text: Binding(get: { url }, set: { server = $0 }))
+                    .textFieldStyle(.plain).keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled()
+                    .multilineTextAlignment(.trailing)
             }
         }
-        .accessibilityIdentifier(current ? "settings.ai.current" : "settings.ai.model.\(choice.provider.rawValue).\(choice.model)")
+        if missing {
+            HStack {
+                Label("API Key", systemImage: "key.fill").layoutPriority(1)
+                Spacer()
+                SecureField("Missing API key", text: $key)
+                    .textFieldStyle(.plain).textInputAutocapitalization(.never).autocorrectionDisabled()
+                    .multilineTextAlignment(.trailing)
+            }
+        }
+        if let problem = issue(draft, endpoint: endpoint) {
+            Text(problem).foregroundStyle(.orange).font(.footnote)
+            if provider.localGemmaVariant != nil && !draft.available {
+                Gemma4ModelSettingsView(modelManager: .manager(for: provider), onAvailabilityChange: changed)
+            }
+        } else if !missing && pending == nil && server == nil {
+            ConnectionTest(slot: slot, choice: draft, endpoint: endpoint)
+                .id("\(revision)-\(draft.model)-\(endpoint)")
+        }
+        if pending != nil || server != nil || (missing && !key.isEmpty) {
+            HStack {
+                Button("Cancel", action: reset)
+                Spacer()
+                Button("Save") { save(draft, endpoint: endpoint) }
+                    .disabled(issue(draft, endpoint: endpoint) != nil || (missing && key.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty))
+            }.buttonStyle(.borderless).tint(AppColors.calorie)
+        }
+        if failed { Text("Couldn't save this change. Try again.").foregroundStyle(.red) }
+    }
+
+    private func issue(_ draft: ModelChoice, endpoint: String) -> LocalizedStringKey? {
+        if !draft.available { return draft.provider.localGemmaVariant == nil ? "Unavailable" : "Download required" }
+        if draft.model.isEmpty { return "Setup required" }
+        if slot.photoInput && AIProvider.isKnownTextOnlyModel(provider: draft.provider, model: draft.model) {
+            return LocalizedStringKey(AIErrorKind.modelTextOnly.message)
+        }
+        if draft.provider.usesConfigurableRequestTimeout {
+            guard let url = URLComponents(string: endpoint), ["http", "https"].contains(url.scheme),
+                  url.host?.isEmpty == false, url.user == nil, url.password == nil, url.query == nil, url.fragment == nil
+            else { return "Setup required" }
+        }
+        return slot.conflicts(draft, url: endpoint) ? "Choose a different backup" : nil
+    }
+
+    private func reset() { pending = nil; server = nil; key = ""; failed = false }
+
+    private func selectProvider(_ provider: AIProvider?) {
+        guard provider != choice?.provider else { return }
+        reset()
+        guard provider != slot.selection?.provider else { return }
+        if let provider { select(slot.initialChoice(for: provider)) }
+        else if !slot.conflicts(nil) { slot.save(nil); changed() }
+    }
+
+    private func select(_ draft: ModelChoice) {
+        // Presets apply immediately. Keep incomplete setups inline until they can be saved.
+        if server != nil || !key.isEmpty || issue(draft, endpoint: draft.endpoint(backup: slot.backup)) != nil ||
+            (draft.provider != slot.selection?.provider && draft.provider.requiresAPIKey && Settings.apiKey(for: draft.provider) == nil) {
+            pending = draft
+        } else {
+            slot.save(draft)
+            reset()
+            changed()
+        }
+    }
+
+    private func save(_ draft: ModelChoice, endpoint: String) {
+        let newKey = key.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !newKey.isEmpty && Settings.apiKey(for: draft.provider) == nil && !Settings.setAPIKey(newKey, for: draft.provider) {
+            failed = true
+            return
+        }
+        if server != nil {
+            if slot.backup { Settings.setFallbackCustomBaseURL(endpoint, for: draft.provider) }
+            else { Settings.setCustomBaseURL(endpoint, for: draft.provider) }
+        }
+        slot.save(draft)
+        reset()
+        changed()
     }
 }
 
-private struct ModelEditor: View {
+private struct ConnectionTest: View {
     let slot: ModelSlot
     let choice: ModelChoice
-    let finish: () -> Void
-    @State private var model: String
-    @State private var server: String
-    @State private var key = ""
-    @State private var failed = false
+    let endpoint: String
     @State private var testing = false
+    @State private var confirm = false
     @State private var connected: Bool?
     @State private var probe: Task<Void, Never>?
-    @State private var downloadRevision = 0
-
-    init(slot: ModelSlot, choice: ModelChoice, finish: @escaping () -> Void) {
-        self.slot = slot
-        self.choice = choice
-        self.finish = finish
-        let last = choice.provider == .customOpenAI && slot == .photo ? Settings.lastCustomModel : nil
-        _model = State(initialValue: choice.model.isEmpty ? last ?? "" : choice.model)
-        _server = State(initialValue: choice.endpoint(backup: slot.backup))
-    }
-
-    private var provider: AIProvider { choice.provider }
-    private var draft: ModelChoice { ModelChoice(provider, model.trimmingCharacters(in: .whitespacesAndNewlines)) }
-    private var endpoint: String {
-        let value = server.trimmingCharacters(in: .whitespacesAndNewlines).trimmingCharacters(in: CharacterSet(charactersIn: "/"))
-        return value.isEmpty ? provider.baseURL : value
-    }
-    private var newKey: String { key.trimmingCharacters(in: .whitespacesAndNewlines) }
-    private var valid: Bool {
-        if !choice.available || draft.model.isEmpty || slot.conflicts(draft, url: endpoint) { return false }
-        if slot.photoInput && AIProvider.isKnownTextOnlyModel(provider: provider, model: draft.model) { return false }
-        if provider.requiresAPIKey && newKey.isEmpty && Settings.apiKey(for: provider) == nil { return false }
-        if provider.usesConfigurableRequestTimeout {
-            guard let url = URLComponents(string: endpoint), ["http", "https"].contains(url.scheme),
-                  url.host?.isEmpty == false, url.user == nil, url.password == nil, url.query == nil, url.fragment == nil
-            else { return false }
-        }
-        return true
-    }
 
     var body: some View {
-        Form {
-            Section {
-                Label { Text(provider.displayName) } icon: { AIProviderBrandIcon(provider: provider) }
-                if provider.supportsCustomModelName {
-                    TextField("Model", text: $model).textInputAutocapitalization(.never).autocorrectionDisabled()
-                } else { Text(verbatim: model) }
-                if provider.usesConfigurableRequestTimeout {
-                    TextField("Server URL", text: $server).keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled()
-                }
-                if provider.requiresAPIKey && Settings.apiKey(for: provider) == nil {
-                    SecureField(provider.apiKeyPlaceholder, text: $key).textInputAutocapitalization(.never).autocorrectionDisabled()
-                }
-                if slot.conflicts(draft, url: endpoint) { Text("Choose a different backup").foregroundStyle(.orange) }
-                if slot.photoInput && AIProvider.isKnownTextOnlyModel(provider: provider, model: draft.model) {
-                    Text(AIErrorKind.modelTextOnly.message).foregroundStyle(.orange)
-                }
-                if !choice.available && provider.localGemmaVariant == nil {
-                    Text("Unavailable").foregroundStyle(.orange)
-                }
-                if failed { Text("Couldn't save this change. Try again.").foregroundStyle(.red) }
-            } header: { Text(slot.group) }
-            .disabled(testing)
-            if provider.localGemmaVariant != nil && !choice.available {
-                Section("On-Device Models") {
-                    Gemma4ModelSettingsView(modelManager: .manager(for: provider)) { downloadRevision += 1 }
-                        .id(downloadRevision)
-                }
+        let status: LocalizedStringKey = connected.map { $0 ? "Connected" : "Connection failed" } ?? "Ready"
+        HStack {
+            Label {
+                Text(status)
+            } icon: { Image(systemName: connected == false ? "exclamationmark.circle" : "checkmark.circle").foregroundStyle(AppColors.calorie) }
+            Spacer()
+            if testing { ProgressView() }
+            else {
+                Button("Test Connection") { confirm = true }
+                    .buttonStyle(.borderless).tint(AppColors.calorie)
+                    .alert("Test Connection", isPresented: $confirm) {
+                        Button("Cancel", role: .cancel) {}
+                        Button("Test Connection", action: test)
+                    } message: { Text("Sends a sample request to this model. Provider charges may apply.") }
             }
-            Section {
-                Button(action: test) {
-                    HStack {
-                        Text("Test Connection")
-                        Spacer()
-                        if testing { ProgressView() }
-                        if let connected { Text(connected ? "Connected" : "Connection failed") }
-                    }
-                }.disabled(!valid || testing)
-            } footer: { Text("Sends a sample request to this model. Provider charges may apply.") }
         }
-        .onChange(of: model) { connected = nil }
-        .onChange(of: server) { connected = nil }
-        .onChange(of: key) { connected = nil }
+        .font(.subheadline)
         .onDisappear { probe?.cancel() }
-        .navigationTitle(slot.title)
-        .toolbar {
-            ToolbarItem(placement: .confirmationAction) {
-                Button("Save", action: save).disabled(!valid || testing)
-            }
-        }
-    }
-
-    private func save() {
-        if !newKey.isEmpty && !Settings.setAPIKey(newKey, for: provider) { failed = true; return }
-        if provider.usesConfigurableRequestTimeout {
-            if slot.backup { Settings.setFallbackCustomBaseURL(endpoint, for: provider) }
-            else { Settings.setCustomBaseURL(endpoint, for: provider) }
-        }
-        slot.save(draft)
-        finish()
     }
 
     private func test() {
         testing = true
         connected = nil
-        let config = Settings.RequestConfig(provider: provider, model: draft.model, baseURL: endpoint,
-                                            apiKey: newKey.isEmpty ? Settings.apiKey(for: provider) : newKey)
+        let config = Settings.RequestConfig(provider: choice.provider, model: choice.model, baseURL: endpoint,
+                                            apiKey: Settings.apiKey(for: choice.provider))
         probe = Task {
             defer { testing = false }
             do {
@@ -418,62 +413,46 @@ private struct ModelEditor: View {
 }
 
 private struct ProviderKeys: View {
+    let revision: Int
     let changed: () -> Void
-    @State private var editing: AIProvider?
+    @State private var provider = Settings.selectedProvider.requiresAPIKey ? Settings.selectedProvider : .gemini
     var body: some View {
-        List(AIProvider.allCases.filter(\.requiresAPIKey)) { provider in
-            Button { editing = provider } label: {
-                HStack {
-                    AIProviderBrandIcon(provider: provider)
-                    Text(provider.displayName)
-                    Spacer()
-                    Text(Settings.apiKey(for: provider) == nil ? "Missing API key" : "Ready")
-                        .font(.caption).foregroundStyle(.secondary)
-                }
-            }.foregroundStyle(.primary)
-        }
-        .navigationTitle("API Keys")
-        .sheet(item: $editing) { provider in
-            KeyEditor(provider: provider) { editing = nil; changed() }
-        }
+        Picker("Provider", selection: $provider) {
+            ForEach(AIProvider.allCases.filter(\.requiresAPIKey)) { option in
+                ProviderOption(provider: option).tag(option)
+            }
+        }.pickerStyle(.menu).tint(.secondary)
+        KeyEditor(provider: provider, saved: Settings.apiKey(for: provider) != nil, finish: changed).id(provider)
     }
 }
 
 private struct KeyEditor: View {
     let provider: AIProvider
+    let saved: Bool
     let finish: () -> Void
-    @Environment(\.dismiss) private var dismiss
     @State private var key = ""
     @State private var failed = false
     @State private var confirm = false
     var body: some View {
-        NavigationStack {
-            Form {
-                Section {
-                    SecureField(provider.apiKeyPlaceholder, text: $key)
-                        .textInputAutocapitalization(.never).autocorrectionDisabled()
-                    if failed { Text("Couldn't save this change. Try again.").foregroundStyle(.red) }
-                    if Settings.apiKey(for: provider) != nil {
-                        Button("Delete", role: .destructive) { confirm = true }
-                            .confirmationDialog("Delete", isPresented: $confirm) {
-                                Button("Delete", role: .destructive) { write(nil) }
-                            }
-                    }
-                } footer: { Text("All models from this provider share one API key.") }
+        HStack {
+            SecureField(saved ? "••••••••" : provider.apiKeyPlaceholder, text: $key)
+                .accessibilityLabel("API Key")
+                .textInputAutocapitalization(.never).autocorrectionDisabled()
+            Button("Save") { write(key.trimmingCharacters(in: .whitespacesAndNewlines)) }
+                .disabled(key.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            if saved {
+                Button("Delete", role: .destructive) { confirm = true }
+                    .confirmationDialog("Delete", isPresented: $confirm) {
+                        Button("Delete", role: .destructive) { write(nil) }
+                    } message: { Text("All models from this provider share one API key.") }
             }
-            .navigationTitle(provider.displayName)
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Save") { write(key.trimmingCharacters(in: .whitespacesAndNewlines)) }
-                        .disabled(key.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                }
-            }
-        }
+        }.buttonStyle(.borderless)
+        if failed { Text("Couldn't save this change. Try again.").foregroundStyle(.red) }
+        Text("All models from this provider share one API key.").font(.footnote).foregroundStyle(.secondary)
     }
     private func write(_ value: String?) {
-        if Settings.setAPIKey(value, for: provider) { finish() } else { failed = true }
+        failed = !Settings.setAPIKey(value, for: provider)
+        if !failed { key = ""; finish() }
     }
 }
 

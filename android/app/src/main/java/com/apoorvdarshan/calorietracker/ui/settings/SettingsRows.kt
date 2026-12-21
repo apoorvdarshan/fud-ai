@@ -28,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.apoorvdarshan.calorietracker.R
@@ -130,6 +131,7 @@ internal fun SettingRow(
     // right-chevron to signal the inline dropdown affordance. Pass inlineMenu=true
     // for Gender, Weight Goal, and Activity Level.
     inlineMenu: Boolean = false,
+    wrapValue: Boolean = false,
     onClick: () -> Unit
 ) {
     Row(
@@ -158,9 +160,10 @@ internal fun SettingRow(
                 value,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.58f),
-                maxLines = 1,
+                maxLines = if (wrapValue) 3 else 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(start = 12.dp)
+                textAlign = TextAlign.End,
+                modifier = (if (wrapValue) Modifier.weight(2f) else Modifier).padding(start = 12.dp)
             )
         }
         Icon(

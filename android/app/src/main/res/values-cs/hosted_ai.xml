@@ -5,8 +5,8 @@
     <string name="hosted_error_subscription_required">Bezplatné skeny jsou vyčerpány. Předplaťte si Plus, nebo v Nastavení → Přístup k AI přepněte na vlastní klíč.</string>
     <string name="hosted_error_quota_exceeded">Na dnešek ti došly akce hostované AI. Kup si kredity, přejdi na vyšší plán nebo přepni na BYOK.</string>
     <string name="hosted_error_rate_limited">Hostovaná AI je vytížená. Chvíli počkej a zkus to znovu.</string>
-    <string name="hosted_error_unavailable">Hostovaná AI je dočasně nedostupná. Zkus to prosím za chvíli.</string>
-    <string name="hosted_error_unauthorized">Hostovaná AI nedokázala ověřit tvé předplatné. Zkus Obnovit nákupy.</string>
+    <string name="hosted_error_unavailable">Hostovaná AI je dočasně nedostupná. Zkus to prosím za chvíli znovu.</string>
+    <string name="hosted_error_unauthorized">Hostovaná AI nemohla rozpoznat tvé předplatné. Zkus Obnovit nákupy.</string>
     <string name="hosted_error_too_many_images">Hostovaná AI přijme nejvýš 3 fotky na jeden požadavek.</string>
     <string name="hosted_error_too_large">Tento požadavek je pro hostovanou AI příliš velký. Zkus menší fotku nebo kratší text.</string>
     <string name="hosted_error_audio_too_long">Nahrávky pro hostovanou AI mohou mít nejvýš 2 minuty. Zkus kratší.</string>
@@ -67,7 +67,7 @@
     <string name="hosted_terms">Podmínky</string>
     <string name="hosted_privacy">Soukromí</string>
     <string name="hosted_close">Zavřít</string>
-    <string name="hosted_plans_loading">Načítání plánů…</string>
+    <string name="hosted_plans_loading">Načítám plány…</string>
     <string name="hosted_plans_unavailable_title">Plány teď nejsou dostupné.</string>
     <string name="hosted_plans_unavailable_body">Zkontroluj připojení a zkus to znovu.</string>
     <string name="hosted_try_again">Zkusit znovu</string>
@@ -102,7 +102,7 @@
     <string name="onboarding_ai_hosted_active">Aktivní plán: %s</string>
     <string name="onboarding_ai_hosted_inactive">Na vyzkoušení Fud AI máte 3 bezplatné AI skeny. Potom si vyberte Plus, nebo v Nastavení přepněte na vlastní klíč. Nic v aplikaci není zamčené.</string>
     <string name="onboarding_ai_hosted_use_byok">Použít raději BYOK</string>
-    <string name="onboarding_ai_hosted_notice_analysis_body">Fotky jídla, přepisy hlasu a napsaná jídla se zpracovávají přes hostovanou službu Fud AI.</string>
+    <string name="onboarding_ai_hosted_notice_analysis_body">Fotky jídla, přepisy hlasu a zadaná jídla se zpracovávají přes hostovanou službu Fud AI.</string>
     <string name="onboarding_ai_hosted_notice_local_body">Tvůj deník jídel, historie váhy a historie tělesného tuku zůstávají v tomto zařízení.</string>
 
     <!-- Tip jar (Google Play) -->

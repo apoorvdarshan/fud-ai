@@ -7,7 +7,7 @@
     <string name="fud_camera_barcode_hint">कैमरे को बारकोड की ओर करें</string>
     <string name="fud_camera_tip_title">कैमरे में नया</string>
     <string name="fud_camera_tip_switch">किसी प्रोडक्ट को स्कैन करने के लिए बारकोड पर जाएँ।</string>
-    <string name="fud_camera_tip_auto_detect">बिना बदले स्कैन करने के लिए सेटिंग्स में बारकोड अपने-आप पहचानें चालू करें।</string>
+    <string name="fud_camera_tip_auto_detect">मोड बदले बिना स्कैन करने के लिए सेटिंग्स में “बारकोड अपने-आप पहचानें” चालू करें।</string>
     <string name="fud_camera_tip_dismiss">समझ गया</string>
     <string name="fud_camera_flash">फ़्लैश</string>
     <string name="fud_camera_flash_auto">ऑटो</string>

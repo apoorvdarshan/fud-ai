@@ -218,8 +218,8 @@
 
     <string name="speech_description_native">Rozpoznávání řeči Androidu s průběžnými výsledky. Podle zařízení a jazyka může vyžadovat připojení k internetu.</string>
     <string name="speech_description_local_whisper">Stažený vícejazyčný Whisper Base. Zvuk zůstává v tomto zařízení a není potřeba žádný API klíč.</string>
-    <string name="speech_description_gemini">Gemini 3.5 Transcribe pro přesný dávkový přepis s automatickou detekcí jazyka.</string>
-    <string name="speech_description_openai">OpenAI GPT-Transcribe, aktuální vysoce přesný model pro nahraný zvuk.</string>
+    <string name="speech_description_gemini">Gemini 3.5 Transcribe pro přesný dávkový přepis s automatickým rozpoznáním jazyka.</string>
+    <string name="speech_description_openai">OpenAI GPT-Transcribe, aktuální model s vysokou přesností pro nahraný zvuk.</string>
     <string name="speech_description_groq">Whisper Large v3 hostovaný u Groq. Velmi rychlá inference, má bezplatnou úroveň.</string>
     <string name="speech_description_mistral">Voxtral Mini Transcribe 3 pro přepis nahrávek ve více jazycích.</string>
     <string name="speech_description_deepgram">Deepgram Nova-3 pro přepis po nahrání.</string>
@@ -313,7 +313,7 @@
     <string name="onboarding_pace_slow">Pomalu</string>
     <string name="onboarding_pace_recommended">Doporučeno</string>
     <string name="onboarding_pace_fast">Rychle</string>
-    <string name="onboarding_pace_reach_prefix">Cíle dosáhneš za </string>
+    <string name="onboarding_pace_reach_prefix">Cíle dosáhneš za\u0020</string>
     <plurals name="onboarding_pace_days_format">
         <item quantity="one">%1$d den</item>
         <item quantity="few">%1$d dny</item>
@@ -374,7 +374,7 @@
     <string name="onboarding_building_health_score">Skóre zdraví</string>
     <string name="onboarding_building_percent_format">%1$d%%</string>
     <string name="onboarding_building_setting_up">Všechno pro tebe\npřipravujeme</string>
-    <string name="onboarding_building_finalizing">Dokončujeme výsledky…</string>
+    <string name="onboarding_building_finalizing">Dokončuji výsledky…</string>
     <string name="onboarding_building_recommendation">Denní doporučení pro</string>
     <string name="onboarding_building_bullet">•</string>
 
@@ -414,7 +414,7 @@
     <string name="home_macro_no_goal">Bez cíle</string>
     <string name="home_macro_goal_reached">Cíl splněn</string>
     <string name="home_delete_food_title">Smazat záznam jídla?</string>
-    <string name="home_delete_food_message">Jídlo se odstraní z deníku. Uložená oblíbená jídla zůstanou.</string>
+    <string name="home_delete_food_message">Jídlo se odstraní z deníku. Uložené oblíbené zůstanou.</string>
     <string name="home_delete_water_title">Smazat záznam vody?</string>
     <string name="home_delete_water_message">Záznam vody se odstraní z deníku.</string>
     <string name="home_delete_fasting_title">Smazat záznam půstu?</string>
@@ -496,7 +496,7 @@
     <string name="context_note_title">Přidat poznámku</string>
     <string name="context_note_section">Přidej poznámku (volitelné)</string>
     <string name="context_note_placeholder">např. bez oleje, extra sýr, velká porce</string>
-    <string name="context_note_photos_title">Fotky jídla</string>
+    <string name="context_note_photos_title">Fotky jídel</string>
     <string name="context_note_photo_count_format">%1$d z %2$d fotek</string>
     <string name="context_note_add_photo">Přidat fotku</string>
     <string name="context_note_add_photos">Přidat fotky</string>
@@ -538,8 +538,8 @@
     <!-- Saved Meals sheet -->
     <string name="saved_meals_title">Uložená jídla</string>
     <string name="saved_meals_tab_recents">Nedávná</string>
-    <string name="saved_meals_tab_frequent">Častá</string>
-    <string name="saved_meals_tab_favorites">Oblíbená</string>
+    <string name="saved_meals_tab_frequent">Časté</string>
+    <string name="saved_meals_tab_favorites">Oblíbené</string>
     <string name="saved_meals_no_logs">Zatím žádná zapsaná jídla</string>
     <string name="saved_meals_no_favorites">Zatím žádná oblíbená\nPřejeď na jídle doleva a přidej ho</string>
     <string name="saved_meals_count_format">%1$d× zapsáno</string>
@@ -641,8 +641,8 @@
     <string name="weekly_recap_weight_change">Změna hmotnosti</string>
     <string name="weekly_recap_target_format">Cíl %1$s</string>
     <string name="weekly_recap_comparison_note">Změny jsou porovnány s předchozím týdnem.</string>
-    <string name="weekly_recap_empty">Tento týden nic nezaznamenáno</string>
-    <string name="weekly_recap_highlight_every_day">Zaznamenáno každý den</string>
+    <string name="weekly_recap_empty">Tento týden nic nezapsáno</string>
+    <string name="weekly_recap_highlight_every_day">Zapsáno každý den</string>
     <string name="weekly_recap_highlight_average_on_target">Průměrné kalorie v cíli</string>
     <plurals name="weekly_recap_highlight_streak">
         <item quantity="one">Nejlepší série: %1$d den v řadě</item>
@@ -669,10 +669,10 @@
         <item quantity="other">+%1$d dní se splněným cílem bílkovin oproti předchozímu týdnu</item>
     </plurals>
     <plurals name="weekly_recap_highlight_more_logged_days">
-        <item quantity="one">+%1$d zaznamenaný den oproti předchozímu týdnu</item>
-        <item quantity="few">+%1$d zaznamenané dny oproti předchozímu týdnu</item>
-        <item quantity="many">+%1$d zaznamenaného dne oproti předchozímu týdnu</item>
-        <item quantity="other">+%1$d zaznamenaných dní oproti předchozímu týdnu</item>
+        <item quantity="one">+%1$d zapsaný den oproti předchozímu týdnu</item>
+        <item quantity="few">+%1$d zapsané dny oproti předchozímu týdnu</item>
+        <item quantity="many">+%1$d zapsaného dne oproti předchozímu týdnu</item>
+        <item quantity="other">+%1$d zapsaných dní oproti předchozímu týdnu</item>
     </plurals>
 
     <string name="progress_weight_section">Váha</string>
@@ -848,7 +848,7 @@
     <string name="settings_maintenance_surplus_format">Přebytek: %1$,d kcal/den</string>
     <string name="settings_maintenance_surplus_format_kj">Přebytek: %1$,d kJ/den</string>
     <string name="settings_maintenance_close">Cíl je blízko udržovacímu příjmu</string>
-    <string name="settings_estimated_maintenance_info">Odhadovaný udržovací příjem je počet kalorií, které spálíš v běžný den: tvůj BMR z profilu vynásobený úrovní aktivity. Když jíš méně, vzniká deficit pro hubnutí; když víc, vzniká přebytek pro nabírání. Zobrazený deficit nebo přebytek je tvůj kalorický cíl minus tento odhad. Jde o odhad podle vzorce, takže skutečný výdej se může lišit, a přepočet cílů může nastavit cíl podle zapsaného jídla, trendu váhy nebo naměřeného výdeje energie. Nejde o lékařskou radu.</string>
+    <string name="settings_estimated_maintenance_info">Odhadovaný udržovací příjem je počet kalorií, které spálíš v běžný den: tvůj BMR z profilu vynásobený úrovní aktivity. Když jíš méně, vzniká deficit pro hubnutí; když víc, vzniká přebytek pro nabírání. Zobrazený deficit nebo přebytek je tvůj kalorický cíl minus tento odhad. Jde o odhad podle vzorce, takže skutečný výdej se může lišit, a přepočet cílů může cíl nastavit podle zapsaného jídla, vývoje váhy nebo naměřeného výdeje energie. Nejde o lékařskou radu.</string>
     <string name="settings_maintenance_learned_format">Z vašich záznamů jídla a hmotnosti, ±%1$s</string>
     <string name="progress_total_deficit">Celkový deficit</string>
     <string name="progress_total_surplus">Celkový přebytek</string>
@@ -1011,9 +1011,9 @@
 
     <!-- Notification copy -->
     <string name="notif_weight_log_title">Čas na vážení</string>
-    <string name="notif_weight_log_text">Zapiš dnešní váhu, ať máš graf pokroku přesný.</string>
+    <string name="notif_weight_log_text">Zapiš dnešní váhu, aby graf pokroku zůstal přesný.</string>
     <string name="notif_body_fat_log_title">Kontrola tělesného tuku</string>
-    <string name="notif_body_fat_log_text">Zapiš dnešní tělesný tuk a sleduj trend složení těla.</string>
+    <string name="notif_body_fat_log_text">Zapiš dnešní podíl tělesného tuku a sleduj vývoj složení těla.</string>
     <string name="settings_health_denied">Health Connect nepovolil přístup. Otevři Health Connect a povol datové typy, které má Fud AI synchronizovat. Cíle podle spálené energie vyžadují Aktivní i Celkové kalorie.</string>
     <string name="settings_health_unavailable">Nainstaluj nebo aktualizuj Health Connect z Google Play a pak přepínač zapni znovu.</string>
 
@@ -1189,7 +1189,7 @@
     <string name="whats_new_v30_colors">10 nových barev motivu, nově vybíraných přímo v Nastavení.</string>
     <string name="whats_new_v30_bodyfat">Historie tělesného tuku: prohlížej a maž jednotlivé záznamy, stejně jako u váhy.</string>
     <string name="whats_new_v30_units">Jednotky výšky a váhy jdou nastavit nezávisle.</string>
-    <string name="whats_new_v30_adaptive">Adaptivní cíle a Spálená energie opustily Experimentální a u nových instalací jsou zapnuté.</string>
+    <string name="whats_new_v30_adaptive">Adaptivní cíle a Spálená energie opustily sekci Experimentální a u nových instalací jsou ve výchozím nastavení zapnuté.</string>
     <string name="whats_new_v30_widgets">Nový design widgetů: tachometr jako na Domů, vykreslený ve skutečné velikosti každého widgetu.</string>
     <string name="whats_new_v30_restore">Přeinstalace nebo nový telefon? Deník jídel, váha i tělesný tuk se teď automaticky obnoví z Health Connect.</string>
     <string name="cloud_backup_title">Záloha na Disk Google</string>
@@ -1416,7 +1416,7 @@
     <string name="notif_channel_water">Připomenutí pití</string>
     <string name="notif_channel_water_desc">Denní připomenutí, ať se napiješ a zapíšeš vodu.</string>
     <string name="notif_water_title">Čas se napít</string>
-    <string name="notif_water_text">Dej si vodu a zapiš ji do Fud AI.</string>
+    <string name="notif_water_text">Napij se vody a zapiš ji do Fud AI.</string>
     <string name="water">Voda</string>
     <string name="water_log_title">Zapsat vodu</string>
     <string name="water_how_much">Kolik vody?</string>
@@ -1446,7 +1446,7 @@
     <string name="settings_calc_mifflin_used">Výchozí vzorec pro klidový metabolismus. Používá se, když nemáš zadaný tělesný tuk.</string>
     <string name="settings_calc_mifflin_formula">Muži: 10×váha(kg) + 6,25×výška(cm) − 5×věk + 5\nŽeny: 10×váha(kg) + 6,25×výška(cm) − 5×věk − 161</string>
     <string name="settings_calc_katch_name">Rovnice Katch-McArdle</string>
-    <string name="settings_calc_katch_used">Použije se, když máš zadané procento tělesného tuku. BMR odvozuje z aktivní tělesné hmoty místo celkové váhy.</string>
+    <string name="settings_calc_katch_used">Použije se vždy, když zadáš procento tělesného tuku. BMR počítá z tělesné hmotnosti bez tuku místo z celkové váhy.</string>
     <string name="settings_calc_katch_formula">BMR = 370 + 21,6 × LBM(kg)\nLBM = váha × (1 − podíl tuku)</string>
     <string name="settings_calc_tdee_name">Metoda koeficientu aktivity</string>
     <string name="settings_calc_tdee_used">TDEE = BMR × koeficient aktivity. Koeficient odpovídá zvolené úrovni aktivity. To je udržovací základ podle vzorce. Když je zapnutá Spálená energie, výpočet místo toho použije nedávné okno naměřené energie z Health Connect: naměřenou celkovou energii, pokud je k dispozici dost dní; jinak průměrnou naměřenou aktivní energii + BMR ze vzorce.</string>
@@ -1466,7 +1466,7 @@
     <string name="settings_calc_split_citation">Morton RW a kol. (2018). „A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength.“ Br J Sports Med 52(6):376–384.</string>
     <string name="settings_calc_micro_citation">Odhady vycházejí z trénovacích dat použitého modelu AI (USDA FoodData Central, údaje výrobců, odborná literatura). Přesnost se liší podle jídla, viditelnosti velikosti porce a modelu poskytovatele. U jídel, která zapisuješ často, si vždy ověř údaje na etiketě.</string>
     <string name="settings_not_medical_title">Nejde o lékařské doporučení</string>
-    <string name="settings_not_medical_body" formatted="false">Fud AI je odhadovací nástroj, ne klinický přístroj. Predikční rovnice mají přirozenou chybu (u BMR typicky ±10%). Před zásadními změnami stravy se poraď s nutričním terapeutem, lékařem nebo sportovním lékařem — zvlášť pokud máš zdravotní potíže, čekáš dítě nebo kojíš, je ti méně než 18, nebo řešíš poruchu příjmu potravy.</string>
+    <string name="settings_not_medical_body" formatted="false">Fud AI je odhadovací nástroj, ne klinický přístroj. Predikční rovnice mají přirozenou chybu (u BMR typicky ±10 %). Před zásadními změnami stravy se poraď s nutričním terapeutem, lékařem nebo sportovním lékařem — zvlášť pokud máš zdravotní potíže, čekáš dítě nebo kojíš, je ti méně než 18, nebo řešíš poruchu příjmu potravy.</string>
     <string name="settings_waist_cm_format">Pas %1$.0f cm</string>
     <string name="settings_waist_in_format">Pas %1$.0f in</string>
     <string name="export_range_today">Dnes</string>
@@ -1570,11 +1570,11 @@
     <string name="import_add_action">Přidat jako nové záznamy</string>
     <string name="import_success">Naimportováno záznamů jídel: %1$d.</string>
     <string name="import_read_failed">Vybraný soubor se nepodařilo přečíst.</string>
-    <string name="import_file_too_large">Tento soubor je na import příliš velký.</string>
+    <string name="import_file_too_large">Tento soubor je pro import příliš velký.</string>
     <string name="notif_channel_fasting">Půst</string>
     <string name="notif_channel_fasting_desc">Upozornění, když aktivní půst dosáhne cíle.</string>
     <string name="notif_fasting_goal_title">Cíl půstu splněn</string>
-    <string name="notif_fasting_goal_text">Cíl půstu %1$s je splněn. Ukonči ho, až budeš chtít.</string>
+    <string name="notif_fasting_goal_text">Cíl půstu %1$s je splněný. Ukonči půst, až budeš chtít.</string>
     <string name="nutrient_custom_amount">Vlastní množství</string>
     <string name="nutrient_use_preset_wheel">Použít přednastavené hodnoty</string>
     <string name="nutrient_custom_invalid">Zadej celé číslo od 0 do 999 999.</string>
@@ -1587,7 +1587,7 @@
     <string name="ingredients_weight">Hmotnost</string>
     <string name="ingredients_footer">Změny ingrediencí automaticky aktualizují celkové kalorie a makra jídla.</string>
     <string name="recipe_servings_title">Porce v receptu</string>
-    <string name="recipe_servings_footer">Nastav to po přidání všech ingrediencí. Fud AI recept rozdělí tak, aby se zapsala 1 porce, a Uložená jídla si tuto velikost porce ponechají.</string>
+    <string name="recipe_servings_footer">Nastav to po přidání všech ingrediencí. Fud AI recept rozdělí, takže zapíšeš 1 porci, a Uložená jídla si tuto velikost porce ponechají.</string>
     <string name="cd_recipe_servings_fewer">Méně porcí</string>
     <string name="cd_recipe_servings_more">Více porcí</string>
     <string name="combine_action">Sloučit</string>
@@ -1605,7 +1605,7 @@
     <string name="settings_add_menu_standalone_footer">Tyto metody se zobrazují přímo pod +, mimo skupiny.</string>
     <string name="settings_add_menu_hidden">Skryté metody</string>
     <string name="settings_add_menu_reset">Obnovit výchozí</string>
-    <string name="settings_add_menu_footer">Přizpůsob nabídku jídla tlačítka + na Domů. Voda a půst zůstanou samostatně, pokud jsou zapnuté. Rychlé akce ikony aplikace se tím nemění.</string>
+    <string name="settings_add_menu_footer">Přizpůsob nabídku jídla tlačítka + na Domů. Voda a půst zůstanou samostatné, pokud jsou zapnuté. Rychlé akce ikony aplikace se tím nemění.</string>
     <string name="settings_add_menu_add_method">Přidat metodu</string>
     <string name="settings_add_menu_restore_a11y">Obnovit %1$s</string>
     <string name="settings_add_menu_group_name">Název skupiny</string>

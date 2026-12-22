@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Fud AI Wrapped 2026 (shared/wrapped/README.md): the year-in-review stories and the pop-ups after them. -->
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="wrapped_banner_title">Twoje Wrapped 2026</string>
+    <string name="wrapped_banner_title">Twój Wrapped 2026</string>
     <string name="wrapped_banner_body">Twój rok w Fud AI, historia po historii</string>
     <string name="wrapped_previous">Wstecz</string>
     <string name="wrapped_next">Dalej</string>
@@ -13,11 +13,11 @@
     <string name="wrapped_share_failed">Nie udało się udostępnić obrazu</string>
     <string name="wrapped_progress">Karta %1$d z %2$d</string>
     <string name="wrapped_intro_kicker">Fud AI Wrapped</string>
-    <string name="wrapped_intro_title">Twój rok 2026 w Fud AI</string>
-    <string name="wrapped_intro_body">Spójrzmy wstecz na Twój rok</string>
+    <string name="wrapped_intro_title">Twój rok 2026 z Fud AI</string>
+    <string name="wrapped_intro_body">Zobacz, jak minął Ci ten rok</string>
     <string name="wrapped_intro_hint">Dotknij, aby zacząć →</string>
     <string name="wrapped_logs_kicker">Twój rok we wpisach</string>
-    <string name="wrapped_days_percent">To %1$s wszystkich dotychczasowych dni tego roku.</string>
+    <string name="wrapped_days_percent">To %1$s dotychczasowych dni tego roku.</string>
     <string name="wrapped_streak_title">Najdłuższa seria</string>
     <string name="wrapped_date_range">%1$s – %2$s</string>
     <string name="wrapped_food_kicker">Na Twoim talerzu</string>
@@ -25,7 +25,7 @@
     <string name="wrapped_protein_total">%1$s g białka</string>
     <string name="wrapped_protein_average">%1$s g w przeciętny dzień</string>
     <string name="wrapped_grams">%1$s g</string>
-    <string name="wrapped_top_kicker">Twoje top produkty</string>
+    <string name="wrapped_top_kicker">Twoje ulubione produkty</string>
     <string name="wrapped_top_title">W kółko to samo</string>
     <string name="wrapped_top_count">×%1$s</string>
     <string name="wrapped_rhythm_kicker">Twój rytm</string>
@@ -41,22 +41,22 @@
     <string name="wrapped_liters">%1$s L</string>
     <string name="wrapped_fluid_ounces">%1$s fl oz</string>
     <string name="wrapped_weight_title">Waga</string>
-    <string name="wrapped_weight_towards">Jesteś %1$s bliżej celu</string>
+    <string name="wrapped_weight_towards">Już %1$s bliżej celu</string>
     <string name="wrapped_kg">%1$s kg</string>
     <string name="wrapped_lbs">%1$s lbs</string>
     <string name="wrapped_workouts_title">Treningi</string>
     <string name="wrapped_personality_kicker">Twoja kulinarna osobowość</string>
-    <string name="wrapped_personality_streak_master">Mistrz Serii</string>
+    <string name="wrapped_personality_streak_master">Mistrz serii</string>
     <string name="wrapped_personality_streak_master_body">30 dni lub więcej z rzędu. Regularność to Twoja supermoc.</string>
-    <string name="wrapped_personality_protein_pro">Białkowy As</string>
+    <string name="wrapped_personality_protein_pro">Białkowy as</string>
     <string name="wrapped_personality_protein_pro_body">W przeciętny dzień cel białka był osiągnięty. Mocna robota.</string>
-    <string name="wrapped_personality_hydration_hero">Bohater Nawodnienia</string>
+    <string name="wrapped_personality_hydration_hero">Bohater nawodnienia</string>
     <string name="wrapped_personality_hydration_hero_body">Cel wody osiągnięty w co najmniej połowie dni z wpisami wody. Błyszcz dalej.</string>
-    <string name="wrapped_personality_early_bird">Ranny Ptaszek</string>
+    <string name="wrapped_personality_early_bird">Ranny ptaszek</string>
     <string name="wrapped_personality_early_bird_body">Twoje dni zaczynają się wcześnie, tak samo jak Twoje wpisy.</string>
-    <string name="wrapped_personality_explorer">Odkrywca</string>
+    <string name="wrapped_personality_explorer">Odkrywca smaków</string>
     <string name="wrapped_personality_explorer_body">Ponad 100 różnych produktów. Twój talerz to podróż dookoła świata.</string>
-    <string name="wrapped_personality_curious_foodie">Ciekawski Smakosz</string>
+    <string name="wrapped_personality_curious_foodie">Ciekawski smakosz</string>
     <string name="wrapped_personality_curious_foodie_body">Każdy wpis uczył Cię czegoś nowego o tym, co jesz.</string>
     <string name="wrapped_poster_kicker">Twój rok 2026 w pigułce</string>
     <string name="wrapped_summary_days">Dni z wpisami</string>
@@ -75,7 +75,7 @@
     <string name="wrapped_support_title">Wesprzyj Fud AI</string>
     <string name="wrapped_support_body">Fud AI tworzy jeden niezależny twórca. Napiwek pomoże aplikacji rosnąć w 2027.</string>
     <string name="wrapped_plans_title">Plus i Pro</string>
-    <string name="wrapped_plans_body">Niech Fud AI zajmie się AI za Ciebie. Bez kluczy API, bez konfiguracji.</string>
+    <string name="wrapped_plans_body">Fud AI zajmie się AI za Ciebie. Bez kluczy API, bez konfiguracji.</string>
     <string name="wrapped_rate_title">Podoba Ci się Fud AI?</string>
     <string name="wrapped_rate_body">Ocena w Google Play pomaga innym znaleźć Fud AI.</string>
     <string name="wrapped_rate_cta">Oceń Fud AI</string>
@@ -99,10 +99,10 @@
         <item quantity="other">%1$s dnia z rzędu</item>
     </plurals>
     <plurals name="wrapped_energy_pizzas">
-        <item quantity="one">To jakieś %1$s pizza</item>
-        <item quantity="few">To jakieś %1$s pizze</item>
-        <item quantity="many">To jakieś %1$s pizz</item>
-        <item quantity="other">To jakieś %1$s pizzy</item>
+        <item quantity="one">Tyle co %1$s pizza</item>
+        <item quantity="few">Tyle co %1$s pizze</item>
+        <item quantity="many">Tyle co %1$s pizz</item>
+        <item quantity="other">Tyle co %1$s pizzy</item>
     </plurals>
     <plurals name="wrapped_entries">
         <item quantity="one">%1$s zapisany produkt</item>
@@ -163,7 +163,7 @@
 
     <!-- "Your Wrapped is ready" notification -->
     <string name="wrapped_notification_title">Twój Wrapped 2026 jest gotowy 🎉</string>
-    <string name="wrapped_notification_body">Zobacz swój rok w Fud AI: ulubione jedzenie, serie i Twoją kulinarną osobowość.</string>
+    <string name="wrapped_notification_body">Zobacz swój rok w Fud AI: ulubione jedzenie, serie i Twoja kulinarna osobowość.</string>
 
     <!-- Hiding Wrapped -->
     <string name="wrapped_hide_action">Ukryj Wrapped</string>

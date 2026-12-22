@@ -9,7 +9,7 @@
     <string name="repeating_pick_days">Elige al menos un día.</string>
     <string name="repeating_day_separator">", "</string>
     <string name="repeating_schedule_format">%1$s a las %2$s</string>
-    <string name="repeating_skips_format">Omite el %1$s</string>
+    <string name="repeating_skips_format">Se omite el %1$s</string>
     <string name="repeating_skip_next">Omitir el próximo</string>
     <string name="repeating_undo">Deshacer</string>
     <string name="repeating_edit">Editar horario</string>

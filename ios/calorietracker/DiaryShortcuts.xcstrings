@@ -5582,7 +5582,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Su kaydet"
+            "value": "Su Kaydet"
           }
         },
         "uk": {
@@ -6402,7 +6402,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Имя"
+            "value": "Название"
           }
         },
         "tr": {
@@ -6880,7 +6880,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ara öğün"
+            "value": "Atıştırmalık"
           }
         },
         "uk": {
@@ -7588,7 +7588,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zaman"
+            "value": "Saat"
           }
         },
         "uk": {

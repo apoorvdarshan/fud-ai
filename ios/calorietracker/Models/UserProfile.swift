@@ -152,9 +152,9 @@ enum WeightGoal: String, Codable, CaseIterable {
 
     var displayName: String {
         switch self {
-        case .lose: LocalizedDisplayText.text("Lose Weight / Cutting", polish: "Schudnąć / Cutting")
-        case .maintain: LocalizedDisplayText.text("Maintain / Recomp", polish: "Utrzymać / Recomp")
-        case .gain: LocalizedDisplayText.text("Gain Weight / Bulking", polish: "Przybrać na wadze / Bulking")
+        case .lose: String(localized: "Lose Weight / Cutting")
+        case .maintain: String(localized: "Maintain / Recomp")
+        case .gain: String(localized: "Gain Weight / Bulking")
         }
     }
 

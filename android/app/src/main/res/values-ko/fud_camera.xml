@@ -6,8 +6,8 @@
     <string name="settings_auto_detect_barcodes">바코드 자동 감지</string>
     <string name="fud_camera_barcode_hint">카메라를 바코드에 맞추세요</string>
     <string name="fud_camera_tip_title">카메라의 새로운 기능</string>
-    <string name="fud_camera_tip_switch">제품을 스캔하려면 바코드로 전환하세요.</string>
-    <string name="fud_camera_tip_auto_detect">전환하지 않고 스캔하려면 설정에서 바코드 자동 감지를 켜세요.</string>
+    <string name="fud_camera_tip_switch">바코드로 전환해 제품을 스캔하세요.</string>
+    <string name="fud_camera_tip_auto_detect">설정에서 ‘바코드 자동 감지’를 켜면 전환하지 않고 스캔할 수 있습니다.</string>
     <string name="fud_camera_tip_dismiss">확인</string>
     <string name="fud_camera_flash">플래시</string>
     <string name="fud_camera_flash_auto">자동</string>

@@ -19,7 +19,8 @@
     <string name="widget_water">Вода</string>
     <string name="widget_kcal_left_format">осталось %1$d ккал</string>
     <string name="widget_kj_left_format">осталось %1$d кДж</string>
-    <string name="widget_g_left_format">осталось %1$d г</string>
+    <string name="widget_g_left_format">Осталось %1$d г</string>
+    <string name="widget_left_format">Осталось %1$s</string>
     <string name="widget_kcal">ккал</string>
     <string name="widget_protein_g">белок g</string>
     <string name="widget_value_unit_format">%1$d%2$s / %3$d%4$s</string>
@@ -72,8 +73,8 @@
     <string name="height_cm_format">%1$d см</string>
     <string name="feet_inches_format">%1$d\' %2$d\"</string>
     <string name="value_unit_format">%1$d %2$s</string>
-    <string name="ft_label_format">%1$d ft</string>
-    <string name="in_label_format">%1$d in</string>
+    <string name="ft_label_format">%1$d фут</string>
+    <string name="in_label_format">%1$d дюйм</string>
     <string name="bullet">·</string>
 
     <!-- Open Food Facts product metadata -->
@@ -91,6 +92,10 @@
     <string name="product_categories">Категории</string>
     <string name="product_ingredient_label">Состав на этикетке</string>
     <string name="product_possible_allergen">Возможный аллерген: %1$s</string>
+    <string name="allergen_assessment_declared">Совпадение с заявленным аллергеном</string>
+    <string name="allergen_assessment_may_contain">Может содержать</string>
+    <string name="allergen_assessment_possible">Возможный аллерген</string>
+    <string name="allergen_assessment_unable">Невозможно оценить</string>
     <string name="product_info_settings_show">Показывать информацию о продукте</string>
     <string name="product_info_settings_fields">Отображаемые сведения</string>
     <string name="product_info_settings_footer">Показывается в конце экранов проверки и редактирования продуктов, отсканированных по штрихкоду. Проверка аллергенов от этого не зависит и всегда отображается, если у вас заданы чувствительности к аллергенам.</string>
@@ -100,9 +105,9 @@
     <string name="usda_fdc_settings_footer">Если ни в Open Food Facts, ни в ваших сохранённых этикетках нет пищевой ценности для отсканированного штрихкода, Fud AI ищет его в USDA FoodData Central (в основном товары из США) с вашим собственным бесплатным ключом. Отправляется только штрихкод, а без ключа ничего не отправляется.</string>
     <string name="usda_reference_values_title">Справочные значения USDA</string>
     <string name="usda_reference_values_toggle">Использовать значения USDA для оценок ИИ</string>
-    <string name="usda_reference_values_footer">Когда ИИ называет подходящий обычный продукт, Fud AI заменяет его оценку калорий и макросов значениями из USDA FoodData Central, рассчитанными по оценённому весу. Данные хранятся в приложении, поэтому ничего дополнительно не отправляется и ключ не нужен. Вес порций по-прежнему остаётся оценкой.</string>
+    <string name="usda_reference_values_footer">Когда ИИ называет подходящий обычный продукт, Fud AI заменяет его оценку калорий и макронутриентов значениями из USDA FoodData Central, рассчитанными по оценённому весу. Данные хранятся в приложении, поэтому ничего дополнительно не отправляется и ключ не нужен. Вес порций по-прежнему остаётся оценкой.</string>
     <string name="usda_reference_mark_description">Значения из USDA FoodData Central</string>
-    <string name="usda_reference_ingredients_caption">Метка USDA отмечает ингредиенты, калории и макросы которых взяты из USDA FoodData Central для оценённого веса.</string>
+    <string name="usda_reference_ingredients_caption">Метка USDA отмечает ингредиенты, калории и макронутриенты которых взяты из USDA FoodData Central для оценённого веса.</string>
     <string name="usda_reference_single_food_caption">Пищевая ценность из USDA FoodData Central: %1$s</string>
 
     <!-- Macros / Goal labels -->
@@ -117,12 +122,12 @@
     <string name="gender_other">Другое</string>
 
     <!-- Activity Level -->
-    <string name="activity_sedentary">Сидячий</string>
+    <string name="activity_sedentary">Малоподвижный</string>
     <string name="activity_light">Лёгкий</string>
     <string name="activity_moderate">Умеренный</string>
     <string name="activity_active">Активный</string>
     <string name="activity_very_active">Очень активный</string>
-    <string name="activity_extra_active">Сверхактивный</string>
+    <string name="activity_extra_active">Максимально активный</string>
     <string name="activity_sedentary_subtitle">В основном сидячая работа и отдых; мало или совсем нет плановых тренировок.\nПримерный ориентир: менее 5 000 шагов в день.</string>
     <string name="activity_light_subtitle">В основном сидячий образ жизни; лёгкие тренировки или активный отдых 1–3 дня в неделю.\nПримерный ориентир: 5 000–7 499 шагов в день.</string>
     <string name="activity_moderate_subtitle">Регулярный зал, кардио, скалолазание, велосипед или спорт 3–5 дней в неделю.\nПримерный ориентир: 7 500–9 999 шагов в день.</string>
@@ -240,7 +245,7 @@
     <string name="onboarding_logo_description">Логотип Fud AI</string>
     <string name="onboarding_welcome_line1">Питайтесь умно,</string>
     <string name="onboarding_welcome_line2">Живите лучше</string>
-    <string name="onboarding_welcome_subtitle">Просто снимите, отслеживайте и процветайте.\nВаше питание, упрощённое.</string>
+    <string name="onboarding_welcome_subtitle">Снимайте, записывайте и будьте здоровы.\nПитание стало проще.</string>
 
     <string name="onboarding_gender_title">Какой у вас пол?</string>
     <string name="onboarding_gender_subtitle">Это поможет нам рассчитать ваш метаболизм</string>
@@ -270,7 +275,7 @@
     <string name="onboarding_yes">Да</string>
     <string name="onboarding_no">Нет</string>
     <string name="onboarding_body_fat_ranges">Обычные диапазоны: мужчины 10–25%, женщины 18–35%</string>
-    <string name="onboarding_body_fat_no_worries">Не беспокойтесь! Мы используем стандартную формулу\nна основе вашего роста, веса и возраста.</string>
+    <string name="onboarding_body_fat_no_worries">Не переживайте! Мы воспользуемся стандартной формулой\nна основе вашего роста, веса и возраста.</string>
 
     <string name="onboarding_pace_title_maintain">Ваш темп</string>
     <string name="onboarding_pace_subtitle_maintain">Мы установим сбалансированный план</string>
@@ -278,24 +283,24 @@
     <string name="onboarding_pace_subtitle_lose">Скорость снижения веса в неделю</string>
     <string name="onboarding_pace_subtitle_gain">Скорость набора веса в неделю</string>
     <string name="onboarding_pace_balanced_set">Установлен сбалансированный темп</string>
-    <string name="onboarding_pace_balanced_subtitle">Мы будем удерживать ваши калории\nдля поддержания текущего веса.</string>
+    <string name="onboarding_pace_balanced_subtitle">Мы будем поддерживать калории на стабильном уровне,\nчтобы сохранить ваш текущий вес.</string>
     <string name="onboarding_pace_per_week">в неделю</string>
     <string name="onboarding_pace_slow">Медленно</string>
     <string name="onboarding_pace_recommended">Рекомендуется</string>
     <string name="onboarding_pace_fast">Быстро</string>
-    <string name="onboarding_pace_reach_prefix">Вы достигнете цели через </string>
+    <string name="onboarding_pace_reach_prefix">Вы достигнете цели через\u0020</string>
     <plurals name="onboarding_pace_days_format">
         <item quantity="one">%1$d дн.</item>
         <item quantity="few">%1$d дн.</item>
         <item quantity="many">%1$d дн.</item>
         <item quantity="other">%1$d дн.</item>
     </plurals>
-    <string name="onboarding_pace_caption_slow">Мягко и устойчиво. Отлично для долгосрочных привычек.</string>
-    <string name="onboarding_pace_caption_fast">Агрессивно, но реально. Требует строгой дисциплины.</string>
+    <string name="onboarding_pace_caption_slow">Мягко и устойчиво. Отлично подходит для долгосрочных привычек.</string>
+    <string name="onboarding_pace_caption_fast">Агрессивно, но выполнимо. Требует высокой дисциплины.</string>
     <string name="onboarding_pace_caption_recommended">Самый сбалансированный темп — мотивирующий и устойчивый.</string>
 
-    <string name="onboarding_notifications_title">Получать напоминания\nо записи блюд</string>
-    <string name="onboarding_notifications_subtitle">Получайте мягкие напоминания во время еды,\nчтобы не забыть отслеживать.</string>
+    <string name="onboarding_notifications_title">Получайте напоминания\nо записи приёмов пищи</string>
+    <string name="onboarding_notifications_subtitle">Получайте мягкие напоминания во время еды,\nчтобы не забыть сделать запись.</string>
     <string name="onboarding_notifications_enabled">Напоминания включены</string>
     <string name="onboarding_notifications_allow">Разрешить уведомления</string>
     <string name="onboarding_notifications_change_anytime">Вы можете изменить это в любое время в Настройках.</string>
@@ -341,9 +346,9 @@
     <string name="onboarding_building_carbs">Углеводы</string>
     <string name="onboarding_building_protein">Белок</string>
     <string name="onboarding_building_fats">Жиры</string>
-    <string name="onboarding_building_health_score">Балл здоровья</string>
+    <string name="onboarding_building_health_score">Индекс здоровья</string>
     <string name="onboarding_building_percent_format">%1$d%%</string>
-    <string name="onboarding_building_setting_up">Мы готовим всё\nдля вас</string>
+    <string name="onboarding_building_setting_up">Мы настраиваем всё\nдля вас</string>
     <string name="onboarding_building_finalizing">Завершение обработки…</string>
     <string name="onboarding_building_recommendation">Дневная норма для</string>
     <string name="onboarding_building_bullet">•</string>
@@ -383,6 +388,8 @@
     <string name="home_macro_over_format">Превышение: %1$s</string>
     <string name="home_macro_no_goal">Без цели</string>
     <string name="home_macro_goal_reached">Цель достигнута</string>
+    <string name="home_delete_food_title">Удалить запись о еде?</string>
+    <string name="home_delete_food_message">Еда будет удалена из дневника. Сохранённое избранное останется.</string>
     <string name="home_view_more">Показать больше</string>
     <string name="home_maintenance">Поддержание</string>
     <string name="home_deficit">Дефицит</string>
@@ -395,9 +402,9 @@
     <string name="home_swipe_favorite">В избранное</string>
     <string name="home_swipe_unfavorite">Из избранного</string>
     <string name="home_favorited">В избранном</string>
-    <string name="home_macro_chip_format">%1$s %2$dg</string>
+    <string name="home_macro_chip_format">%1$s %2$d г</string>
     <string name="home_analyzing_food">Анализируем вашу еду…</string>
-    <string name="home_looking_up_nutrition">Ищем данные о питании…</string>
+    <string name="home_looking_up_nutrition">Поиск пищевой ценности...</string>
     <string name="home_fiber_format">Клетчатка: %1$.1fg</string>
     <string name="home_sugar_format">Сахар: %1$.1fg</string>
     <string name="home_sat_fat_format">Нас. жиры: %1$.1fg</string>
@@ -418,9 +425,9 @@
     <string name="manual_name">Название</string>
     <string name="manual_name_placeholder">напр., домашний салат</string>
     <string name="manual_calories">Калории</string>
-    <string name="manual_protein">Белок (g)</string>
-    <string name="manual_carbs">Углеводы (g)</string>
-    <string name="manual_fat">Жиры (g)</string>
+    <string name="manual_protein">Белки (г)</string>
+    <string name="manual_carbs">Углеводы (г)</string>
+    <string name="manual_fat">Жиры (г)</string>
     <string name="manual_zero_placeholder">0</string>
     <string name="manual_meal_type">Приём пищи</string>
 
@@ -447,7 +454,7 @@
     <string name="settings_add_menu_groups">Группы</string>
     <string name="sheet_nutrition">Питание</string>
     <string name="sheet_meal">Приём пищи</string>
-    <string name="sheet_more_nutrition">Больше о питании</string>
+    <string name="sheet_more_nutrition">Подробнее о нутриентах</string>
     <string name="sheet_name">Название</string>
     <string name="sheet_quantity">Количество</string>
     <string name="sheet_meal_type">Приём пищи</string>
@@ -458,8 +465,8 @@
     <string name="sheet_micro_added_sugar">Добавленный сахар</string>
     <string name="sheet_micro_fiber">Клетчатка</string>
     <string name="sheet_micro_saturated_fat">Насыщенные жиры</string>
-    <string name="sheet_micro_mono_fat">Мононенас. жиры</string>
-    <string name="sheet_micro_poly_fat">Полиненас. жиры</string>
+    <string name="sheet_micro_mono_fat">Мононенасыщ. жиры</string>
+    <string name="sheet_micro_poly_fat">Полиненасыщ. жиры</string>
     <string name="sheet_micro_cholesterol">Холестерин</string>
     <string name="sheet_micro_sodium">Натрий</string>
     <string name="sheet_micro_potassium">Калий</string>
@@ -468,10 +475,16 @@
     <string name="context_note_title">Добавить заметку</string>
     <string name="context_note_section">Добавить заметку (необязательно)</string>
     <string name="context_note_placeholder">напр., без масла, больше сыра, большая порция</string>
+    <string name="context_note_photos_title">Фото блюд</string>
+    <string name="context_note_photo_count_format">%1$d из %2$d фото</string>
+    <string name="context_note_add_photo">Добавить фото</string>
+    <string name="context_note_add_photos">Добавить фото</string>
+    <string name="context_note_analysis_section">Заметка для анализа еды (необязательно)</string>
+    <string name="context_note_analysis_placeholder">например, курица 180 г, рис 220 г, половина соуса</string>
 
     <!-- Voice input sheet -->
     <string name="voice_listening">Слушаю…</string>
-    <string name="voice_tap_to_start">Коснитесь микрофона, чтобы начать</string>
+    <string name="voice_tap_to_start">Нажмите на микрофон, чтобы начать</string>
     <string name="voice_recording_saved">Запись сохранена. Расшифруйте её, чтобы продолжить.</string>
     <string name="voice_transcribe">Расшифровать</string>
     <string name="voice_transcribing_format">Расшифровка через %1$s…</string>
@@ -506,8 +519,8 @@
     <string name="nutrition_label_added_sugar">Добавленный сахар</string>
     <string name="nutrition_label_fiber">Клетчатка</string>
     <string name="nutrition_label_saturated_fat">Насыщенные жиры</string>
-    <string name="nutrition_label_mono_fat">Мононенас. жиры</string>
-    <string name="nutrition_label_poly_fat">Полиненас. жиры</string>
+    <string name="nutrition_label_mono_fat">Мононенасыщ. жиры</string>
+    <string name="nutrition_label_poly_fat">Полиненасыщ. жиры</string>
     <string name="nutrition_label_cholesterol">Холестерин</string>
     <string name="nutrition_label_caffeine">Кофеин</string>
     <string name="nutrition_label_creatine">Креатин</string>
@@ -645,23 +658,23 @@
 
     <string name="progress_weight_section">Вес</string>
     <string name="progress_log_weight">Записать вес</string>
-    <string name="progress_stat_current">Текущий</string>
+    <string name="progress_stat_current">Сейчас</string>
     <string name="progress_stat_goal">Цель</string>
     <string name="progress_log_first_weight">Запишите первый вес, чтобы увидеть динамику</string>
 
     <string name="progress_weight_history">История веса</string>
     <string name="progress_body_fat_history">История жира тела</string>
     <plurals name="progress_history_count_format">
-        <item quantity="one">%1$d запись · коснитесь, чтобы посмотреть или удалить</item>
-        <item quantity="few">%1$d записи · коснитесь, чтобы посмотреть или удалить</item>
-        <item quantity="many">%1$d записей · коснитесь, чтобы посмотреть или удалить</item>
-        <item quantity="other">%1$d записей · коснитесь, чтобы посмотреть или удалить</item>
+        <item quantity="one">%1$d запись · нажмите, чтобы просмотреть или удалить</item>
+        <item quantity="few">%1$d записи · нажмите, чтобы просмотреть или удалить</item>
+        <item quantity="many">%1$d записей · нажмите, чтобы просмотреть или удалить</item>
+        <item quantity="other">%1$d записи · нажмите, чтобы просмотреть или удалить</item>
     </plurals>
 
     <string name="progress_calories_section">Калории</string>
     <string name="progress_include_today">Учитывать сегодня</string>
     <string name="progress_include_today_caption">График калорий и средние значения питания</string>
-    <string name="progress_avg_format">Сред.: %1$,d ккал</string>
+    <string name="progress_avg_format">Ср.: %1$,d ккал</string>
     <string name="progress_avg_format_kj">Сред.: %1$,d кДж</string>
     <string name="progress_no_food">Пока нет записей о еде</string>
 
@@ -851,8 +864,8 @@
     <string name="settings_clear_food_message">Удалит все записи о еде и фото. Профиль, веса и настройки сохранятся.</string>
     <string name="settings_delete_all_title">Удалить все локальные данные?</string>
     <string name="settings_delete_all_message">Удалит профиль, дневник питания, историю веса, чат и ключи API, после чего вернёт вас к настройке. Данные Health Connect останутся нетронутыми.</string>
-    <string name="settings_max_pinned_title">Макс. 2 закреплено</string>
-    <string name="settings_max_pinned_message">Одновременно можно закрепить не более 2 макронутриентов. Сначала открепите другой, открыв его и нажав «Сбросить на Авто-баланс».</string>
+    <string name="settings_max_pinned_title">Максимум 2 макронутриента</string>
+    <string name="settings_max_pinned_message">Одновременно можно заблокировать не более 2 макронутриентов, чтобы один оставался свободным для балансировки. Сначала разблокируйте другой макронутриент (нажмите на его значок замка).</string>
     <string name="settings_recalc_title">Пересчитать цели?</string>
     <string name="settings_recalc_message">Сбрасывает калории и макросы к значениям по формуле на основе роста, веса, активности и цели. Все закреплённые макросы будут сняты.</string>
     <string name="settings_recalc_confirm">Пересчитать</string>
@@ -865,7 +878,7 @@
 
     <!-- Notification copy -->
     <string name="notif_weight_log_title">Пора взвеситься</string>
-    <string name="notif_weight_log_text">Запишите свой вес сегодня, чтобы график прогресса оставался точным.</string>
+    <string name="notif_weight_log_text">Запишите сегодняшний вес, чтобы график прогресса оставался точным.</string>
     <string name="settings_health_unavailable">Health Connect недоступен на этом устройстве. Установите его из Play Store, затем снова коснитесь переключателя.</string>
     <string name="settings_health_profile_unsupported">Health Connect может показывать, что Fud AI разрешён, но Android не допускает работу Health Connect из рабочего профиля, личного пространства или клонированного профиля приложения. Установите и откройте Fud AI в основном профиле телефона.</string>
     <string name="settings_health_system_unavailable">Системная служба Health Connect недоступна. Нужен Android 9 или новее; на более новом телефоне установите обновления Android и системы Google Play, перезапустите устройство и повторите попытку.</string>
@@ -939,7 +952,7 @@
     <!-- Notifications -->
     <string name="notif_channel_streak">Напоминание о серии</string>
     <string name="notif_channel_streak_desc">Ежедневное напоминание записать приём пищи и поддержать серию.</string>
-    <string name="notif_channel_daily">Дневная сводка</string>
+    <string name="notif_channel_daily">Итоги дня</string>
     <string name="notif_channel_daily_desc">Сводка калорий и макросов в конце дня.</string>
     <string name="notif_channel_weight_goal">Цель по весу</string>
     <string name="notif_channel_weight_goal_desc">Поздравление при достижении целевого веса.</string>
@@ -979,7 +992,7 @@
     <string name="progress_workout_stat_workouts">Тренировки</string>
     <string name="progress_workout_stat_total">Общий расход</string>
     <string name="progress_workout_stat_average">Средний расход</string>
-    <string name="progress_workout_stat_latest">Последний</string>
+    <string name="progress_workout_stat_latest">Последнее</string>
     <string name="progress_workout_stat_days">Дни</string>
     <string name="progress_workout_no_range">За этот период нет рассчитанного расхода тренировок</string>
     <string name="progress_workout_chart_description">График расхода тренировок с %1$s по %2$s. Всего %3$d килокалорий; последнее значение %4$d килокалорий.</string>
@@ -996,12 +1009,12 @@
     <string name="progress_log_first_body_fat">Запишите первое измерение жира, чтобы увидеть динамику</string>
     <string name="progress_log_body_fat_title">Записать жир</string>
     <string name="notif_body_fat_log_title">Проверка жира</string>
-    <string name="notif_body_fat_log_text">Запишите свой % жира сегодня, чтобы отслеживать динамику состава тела.</string>
+    <string name="notif_body_fat_log_text">Запишите сегодняшний процент жира, чтобы отслеживать динамику состава тела.</string>
     <string name="saved_meals_search_placeholder">Поиск сохранённых продуктов</string>
     <string name="saved_meals_no_match">Нет подходящих продуктов</string>
     <string name="settings_section_custom_instructions">Свои инструкции для ИИ</string>
     <string name="settings_custom_instructions_placeholder">Например: живу в Германии, ориентируйся на европейские размеры порций, предпочитаю бренды ALDI/REWE. Я на сушке для бодибилдинга.</string>
-    <string name="settings_custom_instructions_footer">Необязательный контекст, отправляемый с каждым запросом к ИИ — регион, диета, спортивные цели, всё, что ты иначе повторял бы каждый раз. Оставь пустым, чтобы отключить.</string>
+    <string name="settings_custom_instructions_footer">Необязательный контекст, отправляемый с каждым запросом ИИ — регион, диета, спортивные цели, всё, что вы иначе повторяли бы каждый раз. Оставьте пустым, чтобы отключить.</string>
     <string name="settings_save">Сохранить</string>
     <string name="settings_saved">Сохранено</string>
     <string name="settings_section_fallback">Резервный провайдер</string>
@@ -1050,6 +1063,8 @@
     <string name="cloud_backup_switch_account">Сменить аккаунт Google</string>
     <string name="cloud_backup_turn_on">Включить</string>
     <string name="cloud_backup_sign_in_failed">Не удалось открыть вход в Google.</string>
+    <string name="cloud_backup_error_not_backup">Это не резервная копия Fud AI.</string>
+    <string name="cloud_backup_error_needs_newer_app">Для этой резервной копии нужна более новая версия Fud AI.</string>
     <string name="cloud_backup_restore_no_space">Недостаточно свободного места, чтобы восстановить эту резервную копию. Освободите место и повторите попытку.</string>
     <string name="action_info">Инфо</string>
     <string name="action_what_if">А что если?</string>
@@ -1118,7 +1133,7 @@
     <string name="speech_language_czech">Чешский</string>
     <string name="about_update_checking">Проверка обновлений</string>
     <string name="about_update_available">Доступно обновление</string>
-    <string name="about_update_details_format">Текущая %1$s -&gt; Новая %2$s</string>
+    <string name="about_update_details_format">Текущая %1$s → Последняя %2$s</string>
     <string name="about_update_action">Обновить</string>
     <string name="about_check_updates">Проверить обновления</string>
     <string name="about_app_version">Версия приложения</string>
@@ -1147,7 +1162,7 @@
     <string name="filter_all">Все</string>
     <string name="filter_all_count">Все %d</string>
     <string name="hide_details">Скрыть детали</string>
-    <string name="instructions">Инструкции</string>
+    <string name="instructions">Инструкция</string>
     <string name="watch_on_youtube">Смотреть на YouTube</string>
     <string name="watch_on_youtube_hint">Открывает поиск на YouTube — это не официальное видео Fud AI</string>
     <string name="label_category">Категория</string>
@@ -1178,6 +1193,7 @@
     <string name="import_add_action">Добавить как новые записи</string>
     <string name="import_success">Импортировано записей еды: %1$d.</string>
     <string name="import_read_failed">Не удалось прочитать выбранный файл.</string>
+    <string name="import_file_too_large">Этот файл слишком большой для импорта.</string>
     <string name="export_range">Диапазон</string>
     <string name="export_format">Формат</string>
     <string name="export_action">Экспортировать</string>
@@ -1190,6 +1206,10 @@
     <string name="macro_protein_format">Белки: %1$s</string>
     <string name="macro_carbs_format">Углеводы: %1$s</string>
     <string name="macro_fat_format">Жиры: %1$s</string>
+    <string name="macro_abbrev_protein">Б</string>
+    <string name="macro_abbrev_carbs">У</string>
+    <string name="macro_abbrev_fat">Ж</string>
+    <string name="home_meal_macro_summary_format">%1$dБ · %2$dУ · %3$dЖ</string>
     <string name="nutrient_fiber_format">Клетчатка: %1$s г</string>
     <string name="nutrient_sugar_format">Сахар: %1$s г</string>
     <string name="nutrient_sat_fat_format">Насыщ. жиры: %1$s г</string>
@@ -1198,10 +1218,10 @@
     <string name="nutrient_cholesterol_format">Холестерин: %1$s мг</string>
     <string name="label_date">Дата</string>
     <string name="label_time">Время</string>
-    <string name="share_meal">Поделиться блюдом</string>
+    <string name="share_meal">Поделиться приёмом пищи</string>
     <string name="label_total">Итого</string>
-    <string name="home_nutrient_cards">Карточки нутриентов на главной</string>
-    <string name="home_nutrients">Нутриенты на главной</string>
+    <string name="home_nutrient_cards">Карточки нутриентов на главном экране</string>
+    <string name="home_nutrients">Нутриенты на главном экране</string>
     <string name="measurement_history">История замеров</string>
     <string name="body_measurements_title">Замеры тела</string>
     <string name="label_derived">Расчётные</string>
@@ -1221,6 +1241,7 @@
     <string name="cd_cancel_recording">Отменить запись</string>
     <string name="cd_remove_image">Удалить изображение</string>
     <string name="cd_meal_photo">Фото %1$d</string>
+    <string name="cd_remove_photo">Удалить фото</string>
     <string name="cd_view_full_photo">Показать фото полностью</string>
     <string name="cd_add_image">Добавить изображение</string>
     <string name="cd_open_camera">Открыть камеру</string>
@@ -1234,7 +1255,7 @@
     <string name="settings_save_photos_to_gallery_subtitle">Также сохранять фото еды в галерею при записи</string>
     <!-- Localization pass: previously hardcoded UI strings -->
     <string name="unit_mcg">мкг</string>
-    <string name="home_food_log">Журнал питания</string>
+    <string name="home_food_log">Дневник питания</string>
     <string name="home_menu_copy_from_day">Копировать из дня</string>
     <string name="home_menu_from_photos_note">Из фото + заметка</string>
     <string name="copy_all">Копировать всё</string>
@@ -1252,6 +1273,10 @@
     <string name="edit_reprocess_hint">Добавьте заметку, чтобы уточнить запись — например, большая порция, много масла — и нажмите «Переанализировать»</string>
     <string name="edit_reprocess">Переанализировать</string>
     <string name="edit_reprocessing">Анализ…</string>
+    <string name="edit_section_actions">Действия</string>
+    <string name="edit_save_to_favorites">Сохранить в избранное</string>
+    <string name="edit_remove_from_favorites">Удалить из избранного</string>
+    <string name="edit_delete_food_log">Удалить запись о еде</string>
     <string name="edit_reprocessing_failed">Не удалось переанализировать</string>
     <string name="section_date_time">Дата и время</string>
     <string name="section_share">Поделиться</string>
@@ -1284,7 +1309,7 @@
     <string name="export_to">По</string>
     <string name="export_no_meals">Нет записей за выбранный период.</string>
     <string name="export_failed">Не удалось экспортировать.</string>
-    <string name="settings_tap_to_update">Нажмите, чтобы изменить</string>
+    <string name="settings_tap_to_update">Нажмите, чтобы обновить</string>
     <string name="settings_calc_methods">Методы расчёта</string>
     <string name="settings_max_tokens">Макс. токенов ответа</string>
     <string name="settings_request_timeout">Тайм-аут запроса</string>
@@ -1299,7 +1324,7 @@
     <string name="settings_notif_none_selected">Ни один тип уведомлений не выбран. Можно оставить уведомления разрешёнными и отключить все напоминания приложения.</string>
     <string name="settings_calc_calorie_target">Целевые калории</string>
     <string name="settings_calc_maintenance">Поддержание и корректировка цели</string>
-    <string name="settings_calc_macro_split">Распределение макросов</string>
+    <string name="settings_calc_macro_split">Распределение макронутриентов</string>
     <string name="settings_calc_micro_values">Значения микронутриентов</string>
     <string name="settings_not_medical_advice">Не является медицинской рекомендацией</string>
     <string name="settings_reset_autobalance">Сбросить на автобаланс</string>
@@ -1406,7 +1431,7 @@
     <string name="export_range_custom">Свой период</string>
     <string name="vm_health_connect_needed_msg">Разрешите Fud AI читать активные и общие калории в Health Connect, затем снова включите Energy Burn.</string>
     <string name="vm_not_enough_energy_msg">Fud AI нужно минимум 3 недавних дня данных об энергии из Health Connect, чтобы использовать измеренный расход.</string>
-    <string name="nutrient_short_sat_fat">Нас. жиры</string>
+    <string name="nutrient_short_sat_fat">Насыщ. жиры</string>
     <string name="nutrient_short_vit_a">Вит. A</string>
     <string name="nutrient_short_vit_c">Вит. C</string>
     <string name="nutrient_short_vit_d">Вит. D</string>
@@ -1415,7 +1440,7 @@
     <string name="nutrient_short_vit_k">Вит. K</string>
     <string name="nutrient_short_omega">Омега</string>
     <string name="sort_standard">Завтрак → Обед → Ужин</string>
-    <string name="sort_latest_first">Сначала последние</string>
+    <string name="sort_latest_first">Сначала последние приёмы пищи</string>
     <string name="copy_meal_format">Копировать: %1$s</string>
     <string name="ingredients_title">Ингредиенты</string>
     <string name="ingredients_empty">Разбивки по ингредиентам пока нет</string>

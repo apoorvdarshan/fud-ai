@@ -1,6 +1,6 @@
 <resources>
     <string name="water_reminders_repeat">반복</string>
-    <string name="water_reminders_once_a_day">하루에 한 번</string>
+    <string name="water_reminders_once_a_day">하루 한 번</string>
     <string name="water_reminders_every_hour">1시간마다</string>
     <string name="water_reminders_every_2_hours">2시간마다</string>
     <string name="water_reminders_every_3_hours">3시간마다</string>

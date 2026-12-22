@@ -17,7 +17,7 @@
     <string name="wrapped_intro_body">Ripercorriamo il tuo anno</string>
     <string name="wrapped_intro_hint">Tocca per iniziare →</string>
     <string name="wrapped_logs_kicker">Il tuo anno in registrazioni</string>
-    <string name="wrapped_days_percent">È il %1$s dei giorni di quest\'anno finora.</string>
+    <string name="wrapped_days_percent">È il %1$s dei giorni trascorsi quest\'anno.</string>
     <string name="wrapped_streak_title">Serie più lunga</string>
     <string name="wrapped_date_range">%1$s – %2$s</string>
     <string name="wrapped_food_kicker">Cosa hai mangiato</string>
@@ -29,11 +29,11 @@
     <string name="wrapped_top_title">In loop</string>
     <string name="wrapped_top_count">×%1$s</string>
     <string name="wrapped_rhythm_kicker">Il tuo ritmo</string>
-    <string name="wrapped_rhythm_start">La tua giornata di solito inizia alle %1$s</string>
+    <string name="wrapped_rhythm_start">Di solito la tua giornata inizia alle %1$s</string>
     <string name="wrapped_rhythm_favorite">Pasto preferito</string>
     <string name="wrapped_badge_early_bird">Mattiniero</string>
     <string name="wrapped_badge_on_time">Puntuale</string>
-    <string name="wrapped_badge_late_starter">Dormiglione</string>
+    <string name="wrapped_badge_late_starter">Partenza con calma</string>
     <string name="wrapped_busiest_month">Mese più attivo</string>
     <string name="wrapped_beyond_kicker">Oltre il cibo</string>
     <string name="wrapped_beyond_title">Hai tenuto traccia di altro</string>
@@ -41,14 +41,14 @@
     <string name="wrapped_liters">%1$s L</string>
     <string name="wrapped_fluid_ounces">%1$s fl oz</string>
     <string name="wrapped_weight_title">Peso</string>
-    <string name="wrapped_weight_towards">Hai percorso %1$s verso il tuo obiettivo</string>
+    <string name="wrapped_weight_towards">Ti sei avvicinato di %1$s al tuo obiettivo</string>
     <string name="wrapped_kg">%1$s kg</string>
     <string name="wrapped_lbs">%1$s lbs</string>
     <string name="wrapped_workouts_title">Allenamenti</string>
     <string name="wrapped_personality_kicker">La tua personalità a tavola</string>
-    <string name="wrapped_personality_streak_master">Il Campione di Costanza</string>
+    <string name="wrapped_personality_streak_master">Il Re delle Serie</string>
     <string name="wrapped_personality_streak_master_body">30 giorni o più di fila. Esserci è il tuo superpotere.</string>
-    <string name="wrapped_personality_protein_pro">Il Pro delle Proteine</string>
+    <string name="wrapped_personality_protein_pro">Il Campione delle Proteine</string>
     <string name="wrapped_personality_protein_pro_body">Nel giorno medio hai raggiunto l\'obiettivo proteico. Che forza.</string>
     <string name="wrapped_personality_hydration_hero">L\'Eroe dell\'Idratazione</string>
     <string name="wrapped_personality_hydration_hero_body">Hai raggiunto l\'obiettivo d\'acqua in almeno metà dei giorni registrati. Continua a brillare.</string>
@@ -67,7 +67,7 @@
     <string name="wrapped_poster_percent">%1$s dell\'anno</string>
     <string name="wrapped_poster_per_day">%1$s al giorno</string>
     <string name="wrapped_poster_day_starts">Inizio giornata</string>
-    <string name="wrapped_poster_towards_goal">verso l\'obiettivo</string>
+    <string name="wrapped_poster_towards_goal">verso il tuo obiettivo</string>
     <string name="wrapped_not_now">Non ora</string>
     <string name="wrapped_follow_title">Segui Fud AI</string>
     <string name="wrapped_follow_body">Novità, consigli e anteprime, direttamente dallo sviluppatore.</string>
@@ -75,7 +75,7 @@
     <string name="wrapped_support_title">Sostieni Fud AI</string>
     <string name="wrapped_support_body">Fud AI è creata da un unico sviluppatore indipendente. Una mancia la fa crescere nel 2027.</string>
     <string name="wrapped_plans_title">Plus e Pro</string>
-    <string name="wrapped_plans_body">Lascia che Fud AI gestisca l\'AI per te. Niente chiavi API, nessuna configurazione.</string>
+    <string name="wrapped_plans_body">Lascia che Fud AI gestisca l\'IA per te. Niente chiavi API, niente configurazione.</string>
     <string name="wrapped_rate_title">Ti piace Fud AI?</string>
     <string name="wrapped_rate_body">Una valutazione su Google Play aiuta più persone a trovare Fud AI.</string>
     <string name="wrapped_rate_cta">Valuta Fud AI</string>
@@ -150,7 +150,7 @@
 
     <!-- "Your Wrapped is ready" notification -->
     <string name="wrapped_notification_title">Il tuo Wrapped 2026 è pronto 🎉</string>
-    <string name="wrapped_notification_body">Guarda il tuo anno su Fud AI: i cibi preferiti, le serie e la tua personalità a tavola.</string>
+    <string name="wrapped_notification_body">Scopri il tuo anno su Fud AI: i tuoi cibi preferiti, le tue serie e la tua personalità a tavola.</string>
 
     <!-- Hiding Wrapped -->
     <string name="wrapped_hide_action">Nascondi Wrapped</string>

@@ -1,6 +1,6 @@
 <resources>
     <string name="returning_entry">Já usou o Fud AI?</string>
-    <string name="returning_title">Olá de novo</string>
+    <string name="returning_title">Que bom ter você de volta</string>
     <string name="returning_subtitle">Traga de volta suas refeições, seu peso e seus treinos, ou comece do zero.</string>
     <string name="returning_pick_hint">Escolha uma ou as duas.</string>
     <string name="returning_drive_title">Restaurar do Google Drive</string>
@@ -24,7 +24,7 @@
     <string name="returning_drive_unreachable">Não foi possível acessar o Google Drive. Verifique sua conexão e tente de novo.</string>
     <string name="returning_drive_not_a_backup">Este arquivo não é um backup do Fud AI.</string>
     <string name="returning_drive_needs_update">Este backup é de uma versão mais nova do Fud AI. Atualize o app e tente de novo.</string>
-    <string name="returning_drive_setup_missing">Este backup não inclui uma configuração concluída, então vamos concluí-la agora.</string>
+    <string name="returning_drive_setup_missing">Este backup não inclui uma configuração concluída, então vamos terminá-la agora.</string>
     <string name="returning_health_importing">Importando do Health Connect…</string>
     <string name="returning_health_nothing">Nada para importar do Health Connect ainda.</string>
     <string name="returning_health_nothing_new">Seu backup já tinha tudo do Health Connect.</string>

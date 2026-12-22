@@ -3,7 +3,7 @@
 <resources>
     <!-- Errors -->
     <string name="hosted_error_subscription_required">無料スキャンを使い切りました。Plusに登録するか、設定 → AIアクセスで自分のキーに切り替えてください。</string>
-    <string name="hosted_error_quota_exceeded">本日のホスト型AIアクションを使い切りました。クレジットを購入するか、アップグレードするか、BYOKに切り替えてください。</string>
+    <string name="hosted_error_quota_exceeded">今日のホスト型AIのアクションを使い切りました。クレジットを購入するか、アップグレードするか、BYOKに切り替えてください。</string>
     <string name="hosted_error_rate_limited">ホスト型AIが混み合っています。少し待ってからもう一度お試しください。</string>
     <string name="hosted_error_unavailable">ホスト型AIは一時的に利用できません。しばらくしてからもう一度お試しください。</string>
     <string name="hosted_error_unauthorized">ホスト型AIでサブスクリプションを確認できませんでした。「購入を復元」をお試しください。</string>

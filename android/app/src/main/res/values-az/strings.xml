@@ -14,12 +14,13 @@
     <string name="widget_today">Bu gün</string>
     <string name="widget_protein">Protein</string>
     <string name="widget_calories">Kalorilər</string>
-    <string name="widget_carbs">Karbohidrat</string>
+    <string name="widget_carbs">Karbohidratlar</string>
     <string name="widget_fat">Yağ</string>
     <string name="widget_water">Su</string>
     <string name="widget_kcal_left_format">%1$d kkal qalıb</string>
     <string name="widget_kj_left_format">%1$d kJ qalıb</string>
-    <string name="widget_g_left_format">%1$dq qalıb</string>
+    <string name="widget_g_left_format">%1$d q qalıb</string>
+    <string name="widget_left_format">%1$s qalıb</string>
     <string name="widget_kcal">kkal</string>
     <string name="widget_protein_g">protein q</string>
     <string name="widget_value_unit_format">%1$d%2$s / %3$d%4$s</string>
@@ -129,6 +130,10 @@
     <string name="product_categories">Kateqoriyalar</string>
     <string name="product_ingredient_label">Tərkib etiketi</string>
     <string name="product_possible_allergen">Mümkün allergen: %1$s</string>
+    <string name="allergen_assessment_declared">Bəyan edilmiş allergenlə uyğunluq</string>
+    <string name="allergen_assessment_may_contain">Tərkibində ola bilər</string>
+    <string name="allergen_assessment_possible">Mümkün allergen</string>
+    <string name="allergen_assessment_unable">Qiymətləndirmək mümkün deyil</string>
     <string name="product_info_settings_show">Məhsul məlumatını göstər</string>
     <string name="product_info_settings_fields">Göstəriləcək məlumatlar</string>
     <string name="product_info_settings_footer">Barkodla skan edilmiş qidalar üçün nəzərdən keçirmə və redaktə ekranlarının sonunda göstərilir. Allergen yoxlamasına təsir etmir və allergen həssaslıqlarınız təyin olunduqda həmişə göstərilir.</string>
@@ -138,14 +143,14 @@
     <string name="usda_fdc_settings_footer">Open Food Facts-da və saxladığınız etiketlərdə skan edilmiş barkod üçün qida dəyəri olmadıqda, Fud AI onu öz pulsuz açarınızla USDA FoodData Central-da (əsasən ABŞ məhsulları) axtarır. Yalnız barkod göndərilir, açar olmadan isə heç nə göndərilmir.</string>
     <string name="usda_reference_values_title">USDA istinad dəyərləri</string>
     <string name="usda_reference_values_toggle">AI təxminləri üçün USDA dəyərlərindən istifadə et</string>
-    <string name="usda_reference_values_footer">AI uyğun ümumi qidanın adını verdikdə, Fud AI onun kalori və makro təxminini təxmin edilən çəkiyə görə hesablanmış USDA FoodData Central dəyərləri ilə əvəz edir. Məlumatlar tətbiqdə saxlanılır, ona görə əlavə heç nə göndərilmir və açar lazım deyil. Porsiya çəkiləri yenə də təxminidir.</string>
-    <string name="usda_reference_mark_description">Dəyərlər USDA FoodData Central-dandır</string>
-    <string name="usda_reference_ingredients_caption">USDA işarəsi kalori və makroları təxmin edilən çəki üçün USDA FoodData Central-dan götürülən tərkib hissələrini göstərir.</string>
-    <string name="usda_reference_single_food_caption">Qida dəyəri USDA FoodData Central-dan: %1$s</string>
+    <string name="usda_reference_values_footer">AI uyğun ümumi qidanın adını verdikdə, Fud AI onun kalori və makro təxminini təxmin edilən çəkiyə görə hesablanmış USDA FoodData Central dəyərləri ilə əvəz edir. Məlumatlar tətbiqdə saxlanılır, buna görə əlavə heç nə göndərilmir və açar lazım deyil. Porsiya çəkiləri yenə də təxminidir.</string>
+    <string name="usda_reference_mark_description">USDA FoodData Central dəyərləri</string>
+    <string name="usda_reference_ingredients_caption">USDA işarəsi kalori və makroları təxmin edilən çəkiyə görə USDA FoodData Central-dan götürülən tərkib hissələrini göstərir.</string>
+    <string name="usda_reference_single_food_caption">Qida dəyərləri USDA FoodData Central-dan: %1$s</string>
 
     <!-- Macros / Goal labels -->
     <string name="macro_protein">Protein</string>
-    <string name="macro_carbs">Karbohidrat</string>
+    <string name="macro_carbs">Karbohidratlar</string>
     <string name="macro_fat">Yağ</string>
     <string name="macro_calories">Kalorilər</string>
 
@@ -182,7 +187,7 @@
 
     <!-- AutoBalance Macro -->
     <string name="autobalance_protein">Protein</string>
-    <string name="autobalance_carbs">Karbohidrat</string>
+    <string name="autobalance_carbs">Karbohidratlar</string>
     <string name="autobalance_fat">Yağ</string>
 
     <!-- AI Provider names -->
@@ -328,7 +333,7 @@
     <string name="onboarding_pace_slow">Yavaş</string>
     <string name="onboarding_pace_recommended">Tövsiyə Olunur</string>
     <string name="onboarding_pace_fast">Sürətli</string>
-    <string name="onboarding_pace_reach_prefix">Hədəfinizə bu müddətə çatacaqsınız: </string>
+    <string name="onboarding_pace_reach_prefix">Hədəfinizə bu müddətə çatacaqsınız:\u0020</string>
     <plurals name="onboarding_pace_days_format">
         <item quantity="one">%1$d gün</item>
         <item quantity="other">%1$d gün</item>
@@ -381,7 +386,7 @@
     <string name="onboarding_ai_terms_and">və</string>
 
     <string name="onboarding_building_calories">Kalorilər</string>
-    <string name="onboarding_building_carbs">Karbohidrat</string>
+    <string name="onboarding_building_carbs">Karbohidratlar</string>
     <string name="onboarding_building_protein">Protein</string>
     <string name="onboarding_building_fats">Yağlar</string>
     <string name="onboarding_building_health_score">Sağlamlıq Balı</string>
@@ -399,7 +404,7 @@
 
     <string name="onboarding_plan_field_calories">Gündəlik kalorilər</string>
     <string name="onboarding_plan_field_protein">Protein</string>
-    <string name="onboarding_plan_field_carbs">Karbohidrat</string>
+    <string name="onboarding_plan_field_carbs">Karbohidratlar</string>
     <string name="onboarding_plan_field_fat">Yağ</string>
 
     <!-- Home -->
@@ -414,9 +419,9 @@
     <string name="home_menu_from_photos">Fotolardan</string>
     <string name="home_menu_text_input">Mətn Daxil Et</string>
     <string name="home_menu_voice">Səs</string>
-    <string name="home_menu_manual_entry">Əl ilə Daxil Et</string>
+    <string name="home_menu_manual_entry">Əl ilə daxil etmə</string>
     <string name="home_menu_saved_meals">Saxlanılmış Yeməklər</string>
-    <string name="home_kcal_of_format">%1$s kcal-dan</string>
+    <string name="home_kcal_of_format">%1$s kkal-dan</string>
     <string name="home_kcal_left_format">%1$s qalıb</string>
     <string name="home_kj_left_format">%1$s qalıb</string>
     <string name="home_kilojoules">Kilocoullar</string>
@@ -424,6 +429,8 @@
     <string name="home_macro_over_format">%1$s artıq</string>
     <string name="home_macro_no_goal">Hədəf yoxdur</string>
     <string name="home_macro_goal_reached">Hədəfə çatıldı</string>
+    <string name="home_delete_food_title">Qida qeydi silinsin?</string>
+    <string name="home_delete_food_message">Bu, qidanı gündəliyinizdən silir. Saxlanılmış seçilmişlər qalır.</string>
     <string name="home_view_more">Daha Çoxuna Bax</string>
     <string name="home_maintenance">Saxlama</string>
     <string name="home_deficit">Kəsir</string>
@@ -438,7 +445,7 @@
     <string name="home_favorited">Sevimliyə əlavə edildi</string>
     <string name="home_macro_chip_format">%1$s %2$dg</string>
     <string name="home_analyzing_food">Yeməyiniz təhlil edilir…</string>
-    <string name="home_looking_up_nutrition">Qidalanma axtarılır…</string>
+    <string name="home_looking_up_nutrition">Qida dəyərləri axtarılır...</string>
     <string name="home_fiber_format">Lif: %1$.1fg</string>
     <string name="home_sugar_format">Şəkər: %1$.1fg</string>
     <string name="home_sat_fat_format">Doymuş yağ: %1$.1fg</string>
@@ -455,7 +462,7 @@
     <string name="text_input_placeholder_3">Domino\'s pepperoni pizza, 2 dilim</string>
     <string name="text_input_placeholder_4">Granola və göygiləmiş yunan qatığı</string>
 
-    <string name="manual_title">Əl ilə Daxil Et</string>
+    <string name="manual_title">Əl ilə daxil etmə</string>
     <string name="manual_name">Ad</string>
     <string name="manual_name_placeholder">məs. Ev salatı</string>
     <string name="manual_calories">Kalorilər</string>
@@ -516,6 +523,12 @@
     <string name="context_note_title">Qeyd əlavə et</string>
     <string name="context_note_section">Qeyd əlavə et (istəyə bağlı)</string>
     <string name="context_note_placeholder">məs. yağsız, əlavə pendir, böyük porsiya</string>
+    <string name="context_note_photos_title">Yemək fotoları</string>
+    <string name="context_note_photo_count_format">%2$d fotodan %1$d</string>
+    <string name="context_note_add_photo">Foto əlavə et</string>
+    <string name="context_note_add_photos">Fotolar əlavə et</string>
+    <string name="context_note_analysis_section">Qida təhlili üçün qeyd (istəyə bağlı)</string>
+    <string name="context_note_analysis_placeholder">məs. toyuq 180 q, düyü 220 q, sousun yarısını istifadə et</string>
 
     <!-- Voice input sheet -->
     <string name="voice_listening">Dinlənilir…</string>
@@ -533,7 +546,7 @@
     <string name="saved_meals_title">Saxlanılmış Yeməklər</string>
     <string name="saved_meals_tab_recents">Son qeydlər</string>
     <string name="saved_meals_tab_frequent">Tez-tez</string>
-    <string name="saved_meals_tab_favorites">Sevimlilər</string>
+    <string name="saved_meals_tab_favorites">Seçilmişlər</string>
     <string name="saved_meals_no_logs">Hələ heç bir yemək qeyd edilməyib</string>
     <string name="saved_meals_no_favorites">Hələ sevimli yoxdur\nƏlavə etmək üçün hər hansı yeməyi sola sürüşdürün</string>
     <string name="saved_meals_count_format">%1$d× qeyd edildi</string>
@@ -548,7 +561,7 @@
     <string name="nutrition_section_detailed">Ətraflı Qidalanma</string>
     <string name="nutrition_label_calories">Kalorilər</string>
     <string name="nutrition_label_protein">Protein</string>
-    <string name="nutrition_label_carbs">Karbohidrat</string>
+    <string name="nutrition_label_carbs">Karbohidratlar</string>
     <string name="nutrition_label_fat">Yağ</string>
     <string name="nutrition_label_sugar">Şəkər</string>
     <string name="nutrition_label_added_sugar">Əlavə Şəkər</string>
@@ -692,14 +705,14 @@
     <string name="progress_weight_history">Çəki Tarixçəsi</string>
     <string name="progress_body_fat_history">Bədən Yağı Tarixçəsi</string>
     <plurals name="progress_history_count_format">
-        <item quantity="one">%1$d qeyd · görüntüləmək və ya silmək üçün toxunun</item>
-        <item quantity="other">%1$d qeyd · görüntüləmək və ya silmək üçün toxunun</item>
+        <item quantity="one">%1$d qeyd · baxmaq və ya silmək üçün toxunun</item>
+        <item quantity="other">%1$d qeyd · baxmaq və ya silmək üçün toxunun</item>
     </plurals>
 
     <string name="progress_calories_section">Kalorilər</string>
     <string name="progress_include_today">Bu günü daxil et</string>
     <string name="progress_include_today_caption">Kalori qrafiki və qidalanma ortalamaları</string>
-    <string name="progress_avg_format">Orta: %1$,d kcal</string>
+    <string name="progress_avg_format">Orta: %1$,d kkal</string>
     <string name="progress_avg_format_kj">Orta: %1$,d kJ</string>
     <string name="progress_no_food">Hələ yemək qeyd edilməyib</string>
 
@@ -878,7 +891,7 @@
     <string name="settings_ai_model_unset">(aşağıda birini seçin)</string>
     <string name="settings_api_key">API Açarı</string>
     <string name="settings_base_url">Əsas URL</string>
-    <string name="settings_server_url">Server URL</string>
+    <string name="settings_server_url">Server URL-i</string>
     <string name="settings_tap_to_edit">Redaktə etmək üçün toxunun</string>
     <string name="settings_custom_url_placeholder">https://your-endpoint.com/v1</string>
     <string name="settings_custom_url_title">Fərdi əsas URL</string>
@@ -914,8 +927,8 @@
     <string name="settings_clear_food_message">Bütün yemək qeydləri və şəkilləri silinir. Profil, çəkilər və parametrlər qalır.</string>
     <string name="settings_delete_all_title">Bütün lokal məlumatlar silinsin?</string>
     <string name="settings_delete_all_message">Profil, yemək qeydləri, çəki tarixçəsi, söhbət və API açarları silinir, sonra sizi qeydiyyata qaytarır. Health Connect məlumatları toxunulmaz qalır.</string>
-    <string name="settings_max_pinned_title">Maks. 2 Sabitlənmiş</string>
-    <string name="settings_max_pinned_message">Eyni zamanda ən çox 2 makro sabitlənə bilər. Əvvəlcə başqa bir makronu açıb Avtomatik balansa Sıfırla düyməsinə toxunaraq çıxarın.</string>
+    <string name="settings_max_pinned_title">Ən çox 2 makro kilidlənə bilər</string>
+    <string name="settings_max_pinned_message">Eyni anda ən çox 2 makro kilidlənə bilər ki, biri balans üçün sərbəst qalsın. Əvvəlcə başqa bir makronun kilidini açın (kilid ikonuna toxunun).</string>
     <string name="settings_macro_locked">Kilidli</string>
     <string name="settings_macro_unlocked">Kilidsiz</string>
     <string name="settings_rebalance_blocked_title">Yenidən balanslamaq mümkün deyil</string>
@@ -1035,7 +1048,7 @@
     <!-- Notifications -->
     <string name="notif_channel_streak">Silsilə Xatırlatması</string>
     <string name="notif_channel_streak_desc">Yemək qeyd etmək və silsilənizi qorumaq üçün gündəlik xatırlatma.</string>
-    <string name="notif_channel_daily">Gündəlik Xülasə</string>
+    <string name="notif_channel_daily">Gündəlik xülasə</string>
     <string name="notif_channel_daily_desc">Kalorilər və makrolarınızın gün sonu xülasəsi.</string>
     <string name="notif_channel_weight_goal">Çəki Hədəfi</string>
     <string name="notif_channel_weight_goal_desc">Hədəf çəkinizə çatdığınız zaman təbrik.</string>
@@ -1124,13 +1137,13 @@
     <string name="progress_log_first_body_fat">Trendləri görmək üçün ilk bədən yağı %-ni qeyd edin</string>
     <string name="progress_log_body_fat_title">Bədən yağını qeyd et</string>
     <string name="notif_body_fat_log_title">Bədən yağı yoxlanışı</string>
-    <string name="notif_body_fat_log_text">Bədən tərkibinizin trendini izləmək üçün bu günkü bədən yağı %-ni qeyd edin.</string>
+    <string name="notif_body_fat_log_text">Bədən tərkibi trendinizi izləmək üçün bugünkü bədən yağı faizinizi qeyd edin.</string>
     <string name="settings_health_denied">Health Connect giriş icazəsi vermədi. Health Connect-i açın və Fud AI-ın sinxronlaşdırmasını istədiyiniz məlumat növlərinə icazə verin. Enerjiyə əsaslanan hədəflər həm Aktiv, həm də Ümumi kaloriləri tələb edir.</string>
     <string name="saved_meals_search_placeholder">Saxlanılan yeməklərdə axtarın</string>
     <string name="saved_meals_no_match">Uyğun yemək tapılmadı</string>
     <string name="settings_section_custom_instructions">Fərdi AI Təlimatları</string>
     <string name="settings_custom_instructions_placeholder">məsələn, Almaniyada yaşayıram, Avropa porsiya ölçülərini nəzərə al, ALDI/REWE markalarını üstün tut. Bodibildinq kəsim mərhələsindəyəm.</string>
-    <string name="settings_custom_instructions_footer">Hər AI sorğusu ilə göndərilən isteğe bağlı kontekst — region, pəhriz, idman məqsədləri, hər dəfə təkrarlamalı olduğun hər şey. Söndürmək üçün boş burax.</string>
+    <string name="settings_custom_instructions_footer">Hər AI sorğusu ilə göndərilən isteğe bağlı kontekst — region, pəhriz, idman məqsədləri, hər dəfə təkrar etdiyiniz hər hansı bir şey. Söndürmək üçün boş buraxın.</string>
     <string name="settings_save">Yadda saxla</string>
     <string name="settings_saved">Yadda saxlanıldı</string>
     <string name="settings_section_fallback">Ehtiyat Provayder</string>
@@ -1181,6 +1194,8 @@
     <string name="cloud_backup_switch_account">Google hesabını dəyiş</string>
     <string name="cloud_backup_turn_on">Aktiv et</string>
     <string name="cloud_backup_sign_in_failed">Google girişini açmaq mümkün olmadı.</string>
+    <string name="cloud_backup_error_not_backup">Bu, Fud AI ehtiyat nüsxəsi deyil.</string>
+    <string name="cloud_backup_error_needs_newer_app">Bu ehtiyat nüsxə üçün Fud AI-ın daha yeni versiyası lazımdır.</string>
     <string name="cloud_backup_restore_no_space">Bu ehtiyat nüsxəni bərpa etmək üçün kifayət qədər boş yaddaş yoxdur. Bir az yer boşaldın və yenidən cəhd edin.</string>
     <string name="export_diary_title">Qida gündəliyini ixrac et</string>
     <string name="import_diary_title">Qida gündəliyini idxal et</string>
@@ -1191,6 +1206,7 @@
     <string name="import_add_action">Yeni qeydlər kimi əlavə et</string>
     <string name="import_success">%1$d qida qeydi idxal edildi.</string>
     <string name="import_read_failed">Seçilmiş faylı oxumaq mümkün olmadı.</string>
+    <string name="import_file_too_large">Bu fayl idxal etmək üçün çox böyükdür.</string>
     <string name="export_range">Aralıq</string>
     <string name="export_format">Format</string>
     <string name="export_action">İxrac et</string>
@@ -1415,6 +1431,7 @@
     <string name="workout_rpe_help_borg">İstəyə bağlı — bu set nə qədər çətin idi. Borg şkalası: 6 = heç bir gərginlik yoxdur; 20 = maksimum gərginlik. Tam ədədlərdən istifadə edin. Əmin deyilsinizsə, boş saxlayın.</string>
     <string name="cd_remove_image">Şəkli sil</string>
     <string name="cd_meal_photo">Foto %1$d</string>
+    <string name="cd_remove_photo">Şəkli sil</string>
     <string name="cd_view_full_photo">Fotonu tam göstər</string>
     <string name="cd_add_image">Şəkil əlavə et</string>
     <string name="cd_open_camera">Kameranı aç</string>
@@ -1441,6 +1458,10 @@
     <string name="edit_reprocess_hint">Bu qeydi dəqiqləşdirmək üçün qeyd əlavə edin — məs. böyük kasa, əlavə zeytun yağı — sonra Yenidən emal et düyməsinə toxunun</string>
     <string name="edit_reprocess">Yenidən emal et</string>
     <string name="edit_reprocessing">Yenidən emal edilir…</string>
+    <string name="edit_section_actions">Əməliyyatlar</string>
+    <string name="edit_save_to_favorites">Seçilmişlərə saxla</string>
+    <string name="edit_remove_from_favorites">Seçilmişlərdən sil</string>
+    <string name="edit_delete_food_log">Qida qeydini sil</string>
     <string name="edit_reprocessing_failed">Yenidən emal alınmadı</string>
     <string name="section_date_time">Tarix və vaxt</string>
     <string name="section_share">Paylaş</string>
@@ -1483,6 +1504,10 @@
     <string name="macro_protein_format">Protein: %1$s</string>
     <string name="macro_carbs_format">Karbohidrat: %1$s</string>
     <string name="macro_fat_format">Yağ: %1$s</string>
+    <string name="macro_abbrev_protein">P</string>
+    <string name="macro_abbrev_carbs">K</string>
+    <string name="macro_abbrev_fat">Y</string>
+    <string name="home_meal_macro_summary_format">%1$dP · %2$dK · %3$dY</string>
     <string name="nutrient_fiber_format">Lif: %1$s q</string>
     <string name="nutrient_sugar_format">Şəkər: %1$s q</string>
     <string name="nutrient_sat_fat_format">Doymuş yağ: %1$s q</string>

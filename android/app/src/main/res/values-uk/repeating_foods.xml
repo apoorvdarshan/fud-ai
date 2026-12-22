@@ -6,10 +6,10 @@
     <string name="repeating_days">Дні</string>
     <string name="repeating_every_day">Щодня</string>
     <string name="repeating_chosen_days">Вибрані дні</string>
-    <string name="repeating_pick_days">Виберіть хоча б один день.</string>
+    <string name="repeating_pick_days">Виберіть принаймні один день.</string>
     <string name="repeating_day_separator">", "</string>
     <string name="repeating_schedule_format">%1$s о %2$s</string>
-    <string name="repeating_skips_format">Пропуск %1$s</string>
+    <string name="repeating_skips_format">Пропуск: %1$s</string>
     <string name="repeating_skip_next">Пропустити наступний</string>
     <string name="repeating_undo">Скасувати</string>
     <string name="repeating_edit">Змінити розклад</string>
@@ -17,7 +17,7 @@
     <string name="repeating_paused">Призупинено</string>
     <string name="repeating_switch_label">Повторювати %1$s</string>
     <string name="repeating_more_actions">Інші дії для %1$s</string>
-    <string name="repeating_empty">Продукти, які ви вживаєте щодня, як-от вітамін або ранкова кава, можуть записуватися самі. Відкрийте записаний продукт і виберіть «Повторювати».</string>
+    <string name="repeating_empty">Продукти, які ви вживаєте щодня, як-от вітаміни чи ранкова кава, можуть записуватися самі. Відкрийте записану їжу та виберіть «Повторювати».</string>
     <string name="repeating_caption">Повторюється</string>
     <string name="repeating_saved">Цей продукт записуватиметься сам за розкладом.</string>
 </resources>

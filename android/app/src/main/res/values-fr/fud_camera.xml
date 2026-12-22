@@ -3,11 +3,11 @@
 <resources>
     <string name="fud_camera_mode_photo">Photo</string>
     <string name="fud_camera_mode_barcode">Code-barres</string>
-    <string name="settings_auto_detect_barcodes">Détecter les codes-barres automatiquement</string>
+    <string name="settings_auto_detect_barcodes">Détecter automatiquement les codes-barres</string>
     <string name="fud_camera_barcode_hint">Pointez l’appareil photo vers un code-barres</string>
     <string name="fud_camera_tip_title">Nouveau dans l’appareil photo</string>
     <string name="fud_camera_tip_switch">Passez à Code-barres pour scanner un produit.</string>
-    <string name="fud_camera_tip_auto_detect">Activez Détecter les codes-barres automatiquement dans Réglages pour scanner sans changer de mode.</string>
+    <string name="fud_camera_tip_auto_detect">Activez « Détecter automatiquement les codes-barres » dans Réglages pour scanner sans changer de mode.</string>
     <string name="fud_camera_tip_dismiss">Compris</string>
     <string name="fud_camera_flash">Flash</string>
     <string name="fud_camera_flash_auto">Auto</string>

@@ -51,15 +51,15 @@
     <string name="health_insights_component_a11y">%1$s: %2$d von 100</string>
     <string name="health_insights_furthest">Am weitesten von der Empfehlung entfernt: %1$s</string>
     <string name="health_insights_diet_not_enough">Erfasse mindestens 3 Tage mit Nährwertdetails, um einen Wert zu sehen.</string>
-    <string name="health_insights_diet_footer">Bewertet aus den Nährstoffen deiner erfassten Lebensmittel im Vergleich zu allgemeinen Ernährungsempfehlungen. Tage unter 500 kcal oder ohne Nährstoffdetails werden ausgelassen.</string>
+    <string name="health_insights_diet_footer">Bewertet die Nährstoffe deiner erfassten Lebensmittel anhand allgemeiner Ernährungsempfehlungen. Tage unter 500 kcal oder ohne Nährwertdetails werden ausgelassen.</string>
     <string name="health_insights_diet_sheet_intro">Der Wert vergleicht die Nährstoffe in deinen erfassten Lebensmitteln mit allgemeinen Ernährungsempfehlungen. Er nutzt Mengen pro 1.000 kcal und Energieanteile, damit ein nur teilweise erfasster Tag nicht für fehlende Lebensmittel abgewertet wird.</string>
     <string name="health_insights_diet_sheet_parts">Er hat acht Teile: Ballaststoffe (15 Punkte), Fettqualität, also das Verhältnis von ungesättigtem zu gesättigtem Fett (15), Vitamine und Mineralstoffe im Vergleich zu ihren Tageswerten (20), Protein (10), Omega-3 (5), zugesetzter Zucker (15), gesättigtes Fett (10) und Natrium (10). Ein Teil wird nur bewertet, wenn der größte Teil der Energie des Tages aus Lebensmitteln stammt, die diesen Nährstoff angeben.</string>
     <string name="health_insights_diet_sheet_days">Ein Tag bekommt einen Wert, wenn mindestens 500 kcal erfasst sind und mindestens die Hälfte der Punkte bewertet werden kann. Der Wert für eine Woche oder einen Monat ist der Durchschnitt der bewerteten Tage und braucht mindestens 3 davon. Jeder Balken ist der Durchschnitt dieses Teils, und der Teil, der am weitesten von der Empfehlung entfernt ist, verliert die meisten Punkte.</string>
     <string name="health_insights_diet_sheet_labels">Ab 80 ist Ausgezeichnet, 60 bis 79 Gut, 40 bis 59 Mittel und unter 40 Ausbaufähig.</string>
     <string name="health_insights_diet_sheet_limits">Die Maßstäbe stammen aus den Bewertungsstandards des Healthy Eating Index, den Dietary Guidelines for Americans und den Tageswerten der FDA. Das ist nicht der Healthy Eating Index selbst: Er zählt Portionen von Lebensmittelgruppen, die ein Ernährungstagebuch nicht erfasst.</string>
     <string name="health_insights_settings_age">Gesundheitsalter</string>
-    <string name="health_insights_settings_age_desc">Zeigt ein geschätztes Gesundheitsalter in Fortschritt.</string>
+    <string name="health_insights_settings_age_desc">Zeigt ein geschätztes Gesundheitsalter unter Fortschritt.</string>
     <string name="health_insights_settings_diet">Ernährungsqualitätswert</string>
-    <string name="health_insights_settings_diet_desc">Zeigt einen Ernährungsqualitätswert in Fortschritt.</string>
+    <string name="health_insights_settings_diet_desc">Zeigt einen Ernährungsqualitätswert unter Fortschritt.</string>
     <string name="health_insights_age_needs_profile">Für das Gesundheitsalter braucht dein Profil dein Alter (ab 18), deine Größe und dein Gewicht.</string>
 </resources>

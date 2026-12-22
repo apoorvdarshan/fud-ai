@@ -195,13 +195,13 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "1日%1$lld回、%2$@〜%3$@"
+            "value": "1日%1$lld回のリマインダー、%2$@〜%3$@"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "하루 알림 %1$lld회, %2$@~%3$@"
+            "value": "하루 %1$lld회 알림, %2$@~%3$@"
           }
         },
         "nl": {

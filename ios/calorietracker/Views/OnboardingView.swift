@@ -535,10 +535,7 @@ struct OnboardingView: View {
         VStack(alignment: .leading, spacing: 0) {
             stepHeader(
                 title: String(localized: "How active are you?"),
-                subtitle: LocalizedDisplayText.text(
-                    "Choose based on your average week, including work and exercise.",
-                    polish: "Wybierz na podstawie typowego tygodnia, uwzględniając pracę i ćwiczenia."
-                )
+                subtitle: String(localized: "Choose based on your average week, including work and exercise.")
             )
             ScrollView {
                 VStack(spacing: 12) {

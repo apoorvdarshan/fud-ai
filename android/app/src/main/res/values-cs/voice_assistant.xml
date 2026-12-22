@@ -99,7 +99,7 @@
     <string name="voice_notice_key_rejected_title">%1$s odmítl klíč</string>
     <string name="voice_notice_key_rejected_body">V části Modely AI zkontroluj API klíč pro %1$s, jeho fakturaci a přístup k modelům pro hlasové konverzace v reálném čase.</string>
     <string name="voice_notice_unauthorized_title">Tvůj plán se nepodařilo ověřit</string>
-    <string name="voice_notice_unauthorized_body">Tvé předplatné se nepodařilo ověřit. Zkus Obnovit nákupy v Nastavení → Přístup k AI.</string>
+    <string name="voice_notice_unauthorized_body">Fud AI se nepodařilo ověřit tvé předplatné. Zkus Obnovit nákupy v Nastavení → Přístup k AI.</string>
     <string name="voice_notice_busy_title">Příliš mnoho požadavků</string>
     <string name="voice_notice_busy_body">Teď probíhá příliš mnoho hlasových relací. Zkus to znovu za minutu.</string>
     <string name="voice_notice_unavailable_title">Hlas teď není k dispozici. Zkus to znovu později.</string>
@@ -125,7 +125,7 @@
     <string name="voice_settings_automatic_footer">Automaticky používá poskytovatele vybraného v části Modely AI, pokud je to Gemini, OpenAI, xAI nebo Qwen a má uložený klíč; jinak Fud AI s plánem Plus nebo Pro. Vlastní klíče jsou ty uložené v části Modely AI.</string>
     <string name="voice_settings_auto_capture">Automatické focení</string>
     <string name="voice_settings_auto_capture_footer">Když je kamera otevřená, asistent vyfotí jídlo, jakmile ho uvidí. Gemini, Qwen a Fud AI vidí kameru nepřetržitě, OpenAI pokaždé, když mluvíš, a xAI ani GPT-Live ji nevidí.</string>
-    <string name="voice_settings_confirm_saves">Potvrzení před uložením</string>
+    <string name="voice_settings_confirm_saves">Potvrzovat před uložením</string>
     <string name="voice_settings_confirm_saves_footer">Zobrazí kartu pro schválení každého záznamu nebo změny. Když je tato volba vypnutá, změny se uloží ihned a po dobu 8 sekund je můžeš vrátit zpět.</string>
     <string name="voice_settings_save_to_coach">Ukládat konverzace do Kouče</string>
     <string name="voice_settings_save_to_coach_footer">Ukládá hlasové konverzace do Kouče a v případě potřeby sdílí nedávné zprávy z Kouče s poskytovatelem hlasové služby.</string>

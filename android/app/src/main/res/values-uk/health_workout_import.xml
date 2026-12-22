@@ -1,6 +1,6 @@
 <resources>
     <string name="health_workouts_title">Тренування з Health Connect</string>
-    <string name="health_workouts_imported_badge">Імпорт</string>
+    <string name="health_workouts_imported_badge">Імпортовано</string>
     <string name="health_workouts_no_range">Немає тренувань з Health Connect за цей період</string>
     <string name="health_workouts_stat_sessions">Заняття</string>
     <string name="health_workouts_chart_description">Тренування з Health Connect по днях з %1$s по %2$s. Усього занять: %3$d.</string>

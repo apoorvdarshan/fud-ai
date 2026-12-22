@@ -9,7 +9,7 @@
     <string name="repeating_pick_days">Выберите хотя бы один день.</string>
     <string name="repeating_day_separator">", "</string>
     <string name="repeating_schedule_format">%1$s в %2$s</string>
-    <string name="repeating_skips_format">Пропуск %1$s</string>
+    <string name="repeating_skips_format">Пропуск: %1$s</string>
     <string name="repeating_skip_next">Пропустить следующий</string>
     <string name="repeating_undo">Отменить</string>
     <string name="repeating_edit">Изменить расписание</string>
@@ -17,7 +17,7 @@
     <string name="repeating_paused">Приостановлено</string>
     <string name="repeating_switch_label">Повторять %1$s</string>
     <string name="repeating_more_actions">Другие действия для %1$s</string>
-    <string name="repeating_empty">Продукты, которые вы принимаете каждый день, например витамин или утренний кофе, могут записываться сами. Откройте записанный продукт и выберите «Повторять».</string>
+    <string name="repeating_empty">Продукты, которые вы едите каждый день, например витамины или утренний кофе, могут записываться сами. Откройте записанную еду и выберите «Повторять».</string>
     <string name="repeating_caption">Повторяется</string>
     <string name="repeating_saved">Этот продукт будет записываться сам по расписанию.</string>
 </resources>

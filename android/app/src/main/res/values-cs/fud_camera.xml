@@ -5,7 +5,7 @@
     <string name="fud_camera_mode_barcode">Čárový kód</string>
     <string name="settings_auto_detect_barcodes">Automaticky rozpoznávat čárové kódy</string>
     <string name="fud_camera_barcode_hint">Namiřte fotoaparát na čárový kód</string>
-    <string name="fud_camera_tip_title">Novinka ve fotoaparátu</string>
+    <string name="fud_camera_tip_title">Novinky ve fotoaparátu</string>
     <string name="fud_camera_tip_switch">Přepněte na Čárový kód a naskenujte produkt.</string>
     <string name="fud_camera_tip_auto_detect">Zapněte v Nastavení Automaticky rozpoznávat čárové kódy a skenujte bez přepínání.</string>
     <string name="fud_camera_tip_dismiss">Rozumím</string>

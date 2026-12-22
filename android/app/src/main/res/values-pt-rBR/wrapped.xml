@@ -14,7 +14,7 @@
     <string name="wrapped_progress">Card %1$d de %2$d</string>
     <string name="wrapped_intro_kicker">Fud AI Wrapped</string>
     <string name="wrapped_intro_title">Seu 2026 no Fud AI</string>
-    <string name="wrapped_intro_body">Bora relembrar o seu ano</string>
+    <string name="wrapped_intro_body">Vamos relembrar o seu ano</string>
     <string name="wrapped_intro_hint">Toque para começar →</string>
     <string name="wrapped_logs_kicker">Seu ano em registros</string>
     <string name="wrapped_days_percent">Isso é %1$s dos dias deste ano até agora.</string>
@@ -52,13 +52,13 @@
     <string name="wrapped_personality_protein_pro_body">No seu dia típico, você bateu a meta de proteína. Mandou bem.</string>
     <string name="wrapped_personality_hydration_hero">Herói da Hidratação</string>
     <string name="wrapped_personality_hydration_hero_body">Você bateu a meta de água em pelo menos metade dos dias registrados. Continue brilhando.</string>
-    <string name="wrapped_personality_early_bird">Madrugador</string>
+    <string name="wrapped_personality_early_bird">O Madrugador</string>
     <string name="wrapped_personality_early_bird_body">Seus dias começam cedo, e seus registros também.</string>
-    <string name="wrapped_personality_explorer">Explorador</string>
+    <string name="wrapped_personality_explorer">O Explorador</string>
     <string name="wrapped_personality_explorer_body">Mais de 100 alimentos diferentes. Seu prato é uma volta ao mundo.</string>
-    <string name="wrapped_personality_curious_foodie">Foodie Curioso</string>
+    <string name="wrapped_personality_curious_foodie">Gourmet Curioso</string>
     <string name="wrapped_personality_curious_foodie_body">Cada registro te ensinou algo novo sobre o que você come.</string>
-    <string name="wrapped_poster_kicker">Seu 2026, tudo em um</string>
+    <string name="wrapped_poster_kicker">Seu 2026 em um só lugar</string>
     <string name="wrapped_summary_days">Dias registrados</string>
     <string name="wrapped_summary_meals">Refeições</string>
     <string name="wrapped_summary_energy">Energia</string>
@@ -67,7 +67,7 @@
     <string name="wrapped_poster_percent">%1$s do ano</string>
     <string name="wrapped_poster_per_day">%1$s por dia</string>
     <string name="wrapped_poster_day_starts">Dia começa</string>
-    <string name="wrapped_poster_towards_goal">rumo à meta</string>
+    <string name="wrapped_poster_towards_goal">rumo à sua meta</string>
     <string name="wrapped_not_now">Agora não</string>
     <string name="wrapped_follow_title">Siga o Fud AI</string>
     <string name="wrapped_follow_body">Novidades, dicas e spoilers, direto do desenvolvedor.</string>
@@ -76,7 +76,7 @@
     <string name="wrapped_support_body">O Fud AI é feito por um único desenvolvedor independente. Uma gorjeta ajuda o app a crescer em 2027.</string>
     <string name="wrapped_plans_title">Plus e Pro</string>
     <string name="wrapped_plans_body">Deixe o Fud AI cuidar da IA para você. Sem chaves de API, sem configuração.</string>
-    <string name="wrapped_rate_title">Curtindo o Fud AI?</string>
+    <string name="wrapped_rate_title">Está curtindo o Fud AI?</string>
     <string name="wrapped_rate_body">Uma avaliação no Google Play ajuda mais pessoas a encontrar o Fud AI.</string>
     <string name="wrapped_rate_cta">Avaliar o Fud AI</string>
     <!-- A label under the number, which is shown on its own. -->
@@ -96,9 +96,9 @@
         <item quantity="other">%1$s dias seguidos</item>
     </plurals>
     <plurals name="wrapped_energy_pizzas">
-        <item quantity="one">Equivale a cerca de %1$s pizza</item>
-        <item quantity="many">Equivale a cerca de %1$s de pizzas</item>
-        <item quantity="other">Equivale a cerca de %1$s pizzas</item>
+        <item quantity="one">O equivalente a cerca de %1$s pizza</item>
+        <item quantity="many">O equivalente a cerca de %1$s pizzas</item>
+        <item quantity="other">O equivalente a cerca de %1$s pizzas</item>
     </plurals>
     <plurals name="wrapped_entries">
         <item quantity="one">%1$s alimento registrado</item>
@@ -150,7 +150,7 @@
 
     <!-- "Your Wrapped is ready" notification -->
     <string name="wrapped_notification_title">Seu Wrapped 2026 está pronto 🎉</string>
-    <string name="wrapped_notification_body">Veja seu ano no Fud AI: suas comidas favoritas, sequências e personalidade alimentar.</string>
+    <string name="wrapped_notification_body">Veja seu ano no Fud AI: suas comidas favoritas, sequências e sua personalidade alimentar.</string>
 
     <!-- Hiding Wrapped -->
     <string name="wrapped_hide_action">Ocultar Wrapped</string>

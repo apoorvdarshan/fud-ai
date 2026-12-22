@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Progress health insights: health age and diet quality score (#817, #820). Rules in shared/health-insights/README.md. -->
-    <string name="health_insights_age_title">Věk zdraví</string>
+    <string name="health_insights_age_title">Zdravotní věk</string>
     <string name="health_insights_your_age">Tvůj věk: %1$d</string>
     <string name="health_insights_younger">Méně než tvůj věk</string>
     <string name="health_insights_older">Více než tvůj věk</string>
@@ -21,7 +21,7 @@
     <string name="health_insights_reason_water_off">Sledování vody je vypnuté</string>
     <string name="health_insights_reason_water_not_enough">Zatím málo záznamů vody</string>
     <string name="health_insights_since_start">Od začátku: %1$s</string>
-    <string name="health_insights_since_start_caption">díky změně váhy</string>
+    <string name="health_insights_since_start_caption">ze změny tvé váhy</string>
     <string name="health_insights_age_footer">Odhad z toho, co zapisuješ, vycházející z populačních studií. Nejde o lékařské hodnocení.</string>
     <string name="health_insights_how_calculated">Jak se to počítá</string>
     <string name="health_insights_age_sheet_intro">Věk zdraví vychází z tvého věku a přičítá nebo odečítá roky za čtyři věci, které zapisuješ: váhu, aktivitu, kvalitu stravy a vodu. Používá posledních 28 dní. Dohromady ho tyto čtyři věci posunou nejvýš o 8 let dolů nebo o 12 let nahoru a nikdy neklesne pod 18.</string>
@@ -34,8 +34,8 @@
     <string name="health_insights_out_of_100">ze 100</string>
     <string name="health_insights_grade_excellent">Výborná</string>
     <string name="health_insights_grade_good">Dobrá</string>
-    <string name="health_insights_grade_fair">Průměrná</string>
-    <string name="health_insights_grade_needs_work">Chce to zlepšit</string>
+    <string name="health_insights_grade_fair">Ucházející</string>
+    <string name="health_insights_grade_needs_work">Je co zlepšovat</string>
     <plurals name="health_insights_scored_days">
         <item quantity="one">%1$d hodnocený den</item>
         <item quantity="few">%1$d hodnocené dny</item>
@@ -44,7 +44,7 @@
     </plurals>
     <string name="health_insights_component_fiber">Vláknina</string>
     <string name="health_insights_component_fat_quality">Kvalita tuků</string>
-    <string name="health_insights_component_micronutrients">Vitaminy a minerály</string>
+    <string name="health_insights_component_micronutrients">Vitamíny a minerály</string>
     <string name="health_insights_component_protein">Bílkoviny</string>
     <string name="health_insights_component_omega3">Omega-3</string>
     <string name="health_insights_component_added_sugar">Přidaný cukr</string>
@@ -52,16 +52,16 @@
     <string name="health_insights_component_sodium">Sodík</string>
     <string name="health_insights_component_a11y">%1$s: %2$d ze 100</string>
     <string name="health_insights_furthest">Nejdál od doporučení: %1$s</string>
-    <string name="health_insights_diet_not_enough">Zapiš aspoň 3 dny s podrobnostmi o živinách, abys viděl skóre.</string>
-    <string name="health_insights_diet_footer">Hodnoceno podle živin v zapsaném jídle ve srovnání s obecnými výživovými doporučeními. Dny pod 500 kcal nebo bez podrobností o živinách se vynechávají.</string>
+    <string name="health_insights_diet_not_enough">Pro zobrazení skóre zapiš aspoň 3 dny s podrobnými živinami.</string>
+    <string name="health_insights_diet_footer">Počítá se z živin v zapsaném jídle podle obecných výživových doporučení. Dny pod 500 kcal nebo bez podrobných živin se vynechávají.</string>
     <string name="health_insights_diet_sheet_intro">Skóre porovnává živiny v jídle, které zapisuješ, s obecnými výživovými doporučeními. Používá množství na 1 000 kcal a podíly energie, takže den zapsaný jen zčásti neztrácí body kvůli chybějícímu jídlu.</string>
     <string name="health_insights_diet_sheet_parts">Má osm částí: vláknina (15 bodů), kvalita tuků, tedy poměr nenasycených a nasycených tuků (15), vitaminy a minerály vůči denním hodnotám (20), bílkoviny (10), omega-3 (5), přidaný cukr (15), nasycené tuky (10) a sodík (10). Část se hodnotí jen tehdy, když většina energie dne pochází z jídla, které tuto živinu uvádí.</string>
     <string name="health_insights_diet_sheet_days">Den dostane skóre, když má zapsáno aspoň 500 kcal a lze ohodnotit aspoň polovinu bodů. Skóre za týden nebo měsíc je průměr hodnocených dní a potřebuje jich aspoň 3. Každý pruh je průměr dané části a nejdál od doporučení je ta část, která ztrácí nejvíc bodů.</string>
     <string name="health_insights_diet_sheet_labels">Od 80 je Výborná, 60 až 79 Dobrá, 40 až 59 Průměrná a pod 40 Chce to zlepšit.</string>
     <string name="health_insights_diet_sheet_limits">Měřítka pocházejí z bodovacích standardů Healthy Eating Index, z Dietary Guidelines for Americans a z denních hodnot FDA. Nejde o samotný Healthy Eating Index: ten počítá porce skupin potravin, které jídelníček nezaznamenává.</string>
-    <string name="health_insights_settings_age">Věk zdraví</string>
-    <string name="health_insights_settings_age_desc">Ukazuje odhadovaný věk zdraví v Pokroku.</string>
+    <string name="health_insights_settings_age">Zdravotní věk</string>
+    <string name="health_insights_settings_age_desc">Zobrazí odhadovaný zdravotní věk v Pokroku.</string>
     <string name="health_insights_settings_diet">Skóre kvality stravy</string>
-    <string name="health_insights_settings_diet_desc">Ukazuje skóre kvality stravy v Pokroku.</string>
+    <string name="health_insights_settings_diet_desc">Zobrazí skóre kvality stravy v Pokroku.</string>
     <string name="health_insights_age_needs_profile">Zdravotní věk potřebuje ve tvém profilu věk (18 nebo více), výšku a váhu.</string>
 </resources>

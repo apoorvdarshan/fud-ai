@@ -7,7 +7,7 @@
     <string name="fud_camera_barcode_hint">Richt de camera op een barcode</string>
     <string name="fud_camera_tip_title">Nieuw in de camera</string>
     <string name="fud_camera_tip_switch">Schakel over naar Barcode om een product te scannen.</string>
-    <string name="fud_camera_tip_auto_detect">Zet Barcodes automatisch herkennen aan in Instellingen om te scannen zonder te wisselen.</string>
+    <string name="fud_camera_tip_auto_detect">Zet ‘Barcodes automatisch herkennen’ aan in Instellingen om te scannen zonder over te schakelen.</string>
     <string name="fud_camera_tip_dismiss">Begrepen</string>
     <string name="fud_camera_flash">Flits</string>
     <string name="fud_camera_flash_auto">Auto</string>

@@ -102,7 +102,7 @@
     <string name="onboarding_ai_hosted_active">활성 요금제: %s</string>
     <string name="onboarding_ai_hosted_inactive">Fud AI를 체험할 수 있는 무료 AI 스캔 3회가 제공됩니다. 그 후에는 Plus를 선택하거나 설정에서 내 키로 전환하세요. 앱에서 잠긴 기능은 없습니다.</string>
     <string name="onboarding_ai_hosted_use_byok">대신 BYOK 사용</string>
-    <string name="onboarding_ai_hosted_notice_analysis_body">음식 사진, 음성 녹취록, 입력한 식사는 Fud AI의 호스팅 서비스를 통해 처리됩니다.</string>
+    <string name="onboarding_ai_hosted_notice_analysis_body">음식 사진, 음성 전사 내용, 입력한 식사는 Fud AI의 호스팅 서비스를 통해 처리됩니다.</string>
     <string name="onboarding_ai_hosted_notice_local_body">음식 기록, 체중 기록, 체지방 기록은 이 기기에 그대로 남습니다.</string>
 
     <!-- Tip jar (Google Play) -->

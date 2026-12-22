@@ -11,7 +11,7 @@
     <string name="widget_water_disabled">Activează monitorizarea apei în Fud AI</string>
     <string name="widget_open_to_refresh">Deschide aplicația pentru actualizare</string>
     <string name="widget_refresh_needed_description">Widgetul Fud AI trebuie actualizat. Deschide Fud AI.</string>
-    <string name="widget_today">Astăzi</string>
+    <string name="widget_today">Azi</string>
     <string name="widget_protein">Proteine</string>
     <string name="widget_calories">Calorii</string>
     <string name="widget_carbs">Carbohidrați</string>
@@ -19,7 +19,8 @@
     <string name="widget_water">Apă</string>
     <string name="widget_kcal_left_format">%1$d kcal rămase</string>
     <string name="widget_kj_left_format">%1$d kJ rămași</string>
-    <string name="widget_g_left_format">%1$dg rămase</string>
+    <string name="widget_g_left_format">Mai rămân %1$d g</string>
+    <string name="widget_left_format">Rămân: %1$s</string>
     <string name="widget_kcal">kcal</string>
     <string name="widget_protein_g">proteine g</string>
     <string name="widget_value_unit_format">%1$d%2$s / %3$d%4$s</string>
@@ -129,6 +130,10 @@
     <string name="product_categories">Categorii</string>
     <string name="product_ingredient_label">Lista de ingrediente</string>
     <string name="product_possible_allergen">Posibil alergen: %1$s</string>
+    <string name="allergen_assessment_declared">Potrivire cu un alergen declarat</string>
+    <string name="allergen_assessment_may_contain">Poate conține</string>
+    <string name="allergen_assessment_possible">Posibil alergen</string>
+    <string name="allergen_assessment_unable">Nu se poate evalua</string>
     <string name="product_info_settings_show">Afișează informații despre produs</string>
     <string name="product_info_settings_fields">Detalii afișate</string>
     <string name="product_info_settings_footer">Apar la finalul ecranelor de verificare și editare pentru alimentele scanate cu cod de bare. Verificarea alergenilor nu este afectată și apare mereu când ai setate sensibilități la alergeni.</string>
@@ -138,9 +143,9 @@
     <string name="usda_fdc_settings_footer">Când nici Open Food Facts, nici etichetele salvate nu au valori nutriționale pentru un cod de bare scanat, Fud AI îl caută în USDA FoodData Central (mai ales produse din SUA) cu propria ta cheie gratuită. Se trimite doar codul de bare, iar fără cheie nu se trimite nimic.</string>
     <string name="usda_reference_values_title">Valori de referință USDA</string>
     <string name="usda_reference_values_toggle">Folosește valorile USDA pentru estimările AI</string>
-    <string name="usda_reference_values_footer">Când AI numește un aliment generic care se potrivește, Fud AI îi înlocuiește estimarea de calorii și macros cu valori din USDA FoodData Central, calculate pe baza greutății estimate. Datele sunt stocate în aplicație, așa că nu se trimite nimic în plus și nu este nevoie de nicio cheie. Greutățile porțiilor rămân estimări.</string>
+    <string name="usda_reference_values_footer">Când AI numește un aliment generic potrivit, Fud AI înlocuiește estimarea sa de calorii și macronutrienți cu valori din USDA FoodData Central, calculate din greutatea estimată. Datele sunt stocate în aplicație, deci nu se trimite nimic în plus și nu este nevoie de nicio cheie. Greutățile porțiilor rămân estimări.</string>
     <string name="usda_reference_mark_description">Valori din USDA FoodData Central</string>
-    <string name="usda_reference_ingredients_caption">USDA marchează ingredientele ale căror calorii și macros provin din USDA FoodData Central pentru greutatea estimată.</string>
+    <string name="usda_reference_ingredients_caption">USDA marchează ingredientele ale căror calorii și macronutrienți provin din USDA FoodData Central pentru greutatea estimată.</string>
     <string name="usda_reference_single_food_caption">Valori nutriționale din USDA FoodData Central: %1$s</string>
 
     <!-- Macros / Goal labels -->
@@ -328,7 +333,7 @@
     <string name="onboarding_pace_slow">Lent</string>
     <string name="onboarding_pace_recommended">Recomandat</string>
     <string name="onboarding_pace_fast">Rapid</string>
-    <string name="onboarding_pace_reach_prefix">Îți vei atinge obiectivul în </string>
+    <string name="onboarding_pace_reach_prefix">Îți vei atinge obiectivul în\u0020</string>
     <plurals name="onboarding_pace_days_format">
         <item quantity="one">%1$d zi</item>
         <item quantity="few">%1$d zile</item>
@@ -416,7 +421,7 @@
     <string name="home_menu_from_photos">Din Fotografii</string>
     <string name="home_menu_text_input">Introducere text</string>
     <string name="home_menu_voice">Voce</string>
-    <string name="home_menu_manual_entry">Intrare manuală</string>
+    <string name="home_menu_manual_entry">Introducere manuală</string>
     <string name="home_menu_saved_meals">Mese salvate</string>
     <string name="home_kcal_of_format">din %1$s kcal</string>
     <string name="home_kcal_left_format">%1$s rămase</string>
@@ -426,6 +431,8 @@
     <string name="home_macro_over_format">%1$s peste</string>
     <string name="home_macro_no_goal">Fără obiectiv</string>
     <string name="home_macro_goal_reached">Obiectiv atins</string>
+    <string name="home_delete_food_title">Ștergi înregistrarea din jurnal?</string>
+    <string name="home_delete_food_message">Alimentul va fi eliminat din jurnal. Favoritele salvate se păstrează.</string>
     <string name="home_view_more">Vezi mai multe</string>
     <string name="home_maintenance">Menținere</string>
     <string name="home_deficit">Deficit</string>
@@ -440,7 +447,7 @@
     <string name="home_favorited">Adăugat la favorite</string>
     <string name="home_macro_chip_format">%1$s %2$dg</string>
     <string name="home_analyzing_food">Se analizează mâncarea ta…</string>
-    <string name="home_looking_up_nutrition">Se caută informațiile nutriționale…</string>
+    <string name="home_looking_up_nutrition">Se caută valorile nutriționale...</string>
     <string name="home_fiber_format">Fibre: %1$.1fg</string>
     <string name="home_sugar_format">Zahăr: %1$.1fg</string>
     <string name="home_sat_fat_format">Grăsimi sat.: %1$.1fg</string>
@@ -457,7 +464,7 @@
     <string name="text_input_placeholder_3">Pizza Domino\'s cu pepperoni, 2 felii</string>
     <string name="text_input_placeholder_4">Iaurt grecesc cu granola și afine</string>
 
-    <string name="manual_title">Intrare manuală</string>
+    <string name="manual_title">Introducere manuală</string>
     <string name="manual_name">Nume</string>
     <string name="manual_name_placeholder">ex. Salată de casă</string>
     <string name="manual_calories">Calorii</string>
@@ -518,6 +525,12 @@
     <string name="context_note_title">Adaugă notă</string>
     <string name="context_note_section">Adaugă o notă (opțional)</string>
     <string name="context_note_placeholder">ex. fără ulei, brânză în plus, porție mare</string>
+    <string name="context_note_photos_title">Fotografii ale meselor</string>
+    <string name="context_note_photo_count_format">%1$d din %2$d fotografii</string>
+    <string name="context_note_add_photo">Adaugă o fotografie</string>
+    <string name="context_note_add_photos">Adaugă fotografii</string>
+    <string name="context_note_analysis_section">Notă pentru analiza alimentului (opțional)</string>
+    <string name="context_note_analysis_placeholder">ex. puiul are 180 g, orezul 220 g, folosește jumătate din sos</string>
 
     <!-- Voice input sheet -->
     <string name="voice_listening">Ascult…</string>
@@ -699,15 +712,15 @@
     <string name="progress_weight_history">Istoric greutate</string>
     <string name="progress_body_fat_history">Istoric grăsime corporală</string>
     <plurals name="progress_history_count_format">
-        <item quantity="one">%1$d intrare · atinge pentru a vedea sau șterge</item>
-        <item quantity="few">%1$d intrări · atinge pentru a vedea sau șterge</item>
-        <item quantity="other">%1$d de intrări · atinge pentru a vedea sau șterge</item>
+        <item quantity="one">%1$d înregistrare · atinge pentru a vedea sau șterge</item>
+        <item quantity="few">%1$d înregistrări · atinge pentru a vedea sau șterge</item>
+        <item quantity="other">%1$d de înregistrări · atinge pentru a vedea sau șterge</item>
     </plurals>
 
     <string name="progress_calories_section">Calorii</string>
     <string name="progress_include_today">Include ziua de azi</string>
     <string name="progress_include_today_caption">Graficul caloriilor și mediile nutriționale</string>
-    <string name="progress_avg_format">Med.: %1$,d kcal</string>
+    <string name="progress_avg_format">Medie: %1$,d kcal</string>
     <string name="progress_avg_format_kj">Med.: %1$,d kJ</string>
     <string name="progress_no_food">Niciun aliment înregistrat încă</string>
 
@@ -922,8 +935,8 @@
     <string name="settings_clear_food_message">Șterge toate intrările alimentare și fotografiile. Profilul, greutățile și setările rămân.</string>
     <string name="settings_delete_all_title">Ștergi toate datele locale?</string>
     <string name="settings_delete_all_message">Șterge profilul, jurnalul alimentar, istoricul greutății, chatul și cheile API, apoi te duce înapoi la onboarding. Datele Health Connect rămân intacte.</string>
-    <string name="settings_max_pinned_title">Max 2 fixați</string>
-    <string name="settings_max_pinned_message">Se pot fixa cel mult 2 macronutrienți simultan. Elimină mai întâi fixarea altuia deschizându-l și atingând Resetează la echilibrare automată.</string>
+    <string name="settings_max_pinned_title">Maxim 2 macronutrienți blocați</string>
+    <string name="settings_max_pinned_message">Cel mult 2 macronutrienți pot fi blocați simultan, astfel încât unul să rămână liber pentru echilibrare. Deblochează mai întâi alt macronutrient (atinge pictograma lacătului).</string>
     <string name="settings_macro_locked">Blocat</string>
     <string name="settings_macro_unlocked">Deblocat</string>
     <string name="settings_rebalance_blocked_title">Nu se poate reechilibra</string>
@@ -942,7 +955,7 @@
 
     <!-- Notification copy -->
     <string name="notif_weight_log_title">Este ora cântăririi</string>
-    <string name="notif_weight_log_text">Înregistrează greutatea de azi pentru a menține graficul tău de progres precis.</string>
+    <string name="notif_weight_log_text">Înregistrează greutatea de azi ca graficul progresului să rămână corect.</string>
     <string name="settings_health_unavailable">Health Connect nu este disponibil pe acest dispozitiv. Instalează-l din Play Store, apoi atinge din nou comutatorul.</string>
     <string name="settings_health_profile_unsupported">Health Connect poate afișa Fud AI ca aprobat, dar Android nu permite Health Connect dintr-un profil de serviciu, un spațiu privat sau un profil de aplicație clonată. Instalează și deschide Fud AI în profilul principal al telefonului.</string>
     <string name="settings_health_system_unavailable">Serviciul de sistem Health Connect nu este disponibil. Necesită Android 9 sau o versiune mai nouă; pe un telefon mai nou, instalează actualizările Android și de sistem Google Play, repornește, apoi încearcă din nou.</string>
@@ -1082,7 +1095,7 @@
     <string name="progress_workout_stat_workouts">Antrenamente</string>
     <string name="progress_workout_stat_total">Consum total</string>
     <string name="progress_workout_stat_average">Consum mediu</string>
-    <string name="progress_workout_stat_latest">Recent</string>
+    <string name="progress_workout_stat_latest">Ultimul</string>
     <string name="progress_workout_stat_days">Zile</string>
     <string name="progress_workout_no_range">Nu există consumuri calculate pentru antrenamente în această perioadă</string>
     <string name="progress_workout_chart_description">Graficul consumului din antrenamente de la %1$s la %2$s. Total: %3$d kilocalorii; recent: %4$d kilocalorii.</string>
@@ -1134,7 +1147,7 @@
     <string name="progress_log_first_body_fat">Înregistrează primul tău % de grăsime corporală pentru a vedea tendințele</string>
     <string name="progress_log_body_fat_title">Înregistrează grăsimea corporală</string>
     <string name="notif_body_fat_log_title">Verificare grăsime corporală</string>
-    <string name="notif_body_fat_log_text">Înregistrează grăsimea corporală de azi pentru a urmări tendința compoziției.</string>
+    <string name="notif_body_fat_log_text">Înregistrează procentul de grăsime corporală de azi ca să urmărești evoluția compoziției corporale.</string>
     <string name="settings_health_denied">Health Connect nu a acordat acces. Deschide Health Connect și permite tipurile de date pe care vrei ca Fud AI să le sincronizeze. Obiectivele bazate pe energie necesită atât caloriile active, cât și pe cele totale.</string>
     <string name="saved_meals_search_placeholder">Caută în mâncărurile salvate</string>
     <string name="saved_meals_no_match">Nicio mâncare potrivită</string>
@@ -1191,6 +1204,8 @@
     <string name="cloud_backup_switch_account">Schimbă contul Google</string>
     <string name="cloud_backup_turn_on">Activează</string>
     <string name="cloud_backup_sign_in_failed">Nu s-a putut deschide conectarea Google.</string>
+    <string name="cloud_backup_error_not_backup">Aceasta nu este o copie de rezervă Fud AI.</string>
+    <string name="cloud_backup_error_needs_newer_app">Această copie de rezervă necesită o versiune mai nouă de Fud AI.</string>
     <string name="cloud_backup_restore_no_space">Nu există suficient spațiu liber pentru a restaura această copie de rezervă. Eliberează spațiu și încearcă din nou.</string>
     <string name="export_diary_title">Exportă jurnalul alimentar</string>
     <string name="import_diary_title">Importă jurnalul alimentar</string>
@@ -1201,6 +1216,7 @@
     <string name="import_add_action">Adaugă ca intrări noi</string>
     <string name="import_success">Au fost importate %1$d intrări alimentare.</string>
     <string name="import_read_failed">Fișierul selectat nu a putut fi citit.</string>
+    <string name="import_file_too_large">Acest fișier este prea mare pentru a fi importat.</string>
     <string name="export_range">Interval</string>
     <string name="export_format">Format</string>
     <string name="export_action">Exportă</string>
@@ -1343,7 +1359,7 @@
     <string name="settings_not_medical_body" formatted="false">Fud AI este un instrument de estimare, nu un instrument clinic. Ecuațiile predictive au o eroare inerentă (de obicei ±10% pentru BMR). Consultă un dietetician autorizat, un medic sau un specialist în medicină sportivă înainte de schimbări importante în alimentație — mai ales dacă ai o afecțiune medicală, ești însărcinată sau alăptezi, ai sub 18 ani sau te confrunți cu o tulburare de alimentație.</string>
     <string name="settings_waist_cm_format">Talie %1$.0f cm</string>
     <string name="settings_waist_in_format">Talie %1$.0f in</string>
-    <string name="export_range_today">Astăzi</string>
+    <string name="export_range_today">Azi</string>
     <string name="export_range_week">Săptămâna aceasta</string>
     <string name="export_range_month">Luna aceasta</string>
     <string name="export_range_all">Toată perioada</string>
@@ -1426,6 +1442,7 @@
     <string name="workout_rpe_help_borg">Opțional — cât de grea ți s-a părut această serie. Scala Borg: 6 = fără efort; 20 = efort maxim. Folosește numere întregi. Lasă necompletat dacă nu ești sigur.</string>
     <string name="cd_remove_image">Elimină imaginea</string>
     <string name="cd_meal_photo">Fotografia %1$d</string>
+    <string name="cd_remove_photo">Elimină fotografia</string>
     <string name="cd_view_full_photo">Vezi fotografia completă</string>
     <string name="cd_add_image">Adaugă o imagine</string>
     <string name="cd_open_camera">Deschide camera</string>
@@ -1453,6 +1470,10 @@
     <string name="edit_reprocess_hint">Adaugă o notă pentru a rafina această intrare — de ex. castron mare, ulei de măsline în plus — apoi atinge Reprocesează</string>
     <string name="edit_reprocess">Reprocesează</string>
     <string name="edit_reprocessing">Se reprocesează…</string>
+    <string name="edit_section_actions">Acțiuni</string>
+    <string name="edit_save_to_favorites">Salvează la favorite</string>
+    <string name="edit_remove_from_favorites">Elimină din favorite</string>
+    <string name="edit_delete_food_log">Șterge înregistrarea din jurnal</string>
     <string name="edit_reprocessing_failed">Reprocesarea a eșuat</string>
     <string name="section_date_time">Data și ora</string>
     <string name="section_share">Distribuie</string>
@@ -1495,6 +1516,10 @@
     <string name="macro_protein_format">Proteine: %1$s</string>
     <string name="macro_carbs_format">Carbohidrați: %1$s</string>
     <string name="macro_fat_format">Grăsimi: %1$s</string>
+    <string name="macro_abbrev_protein">P</string>
+    <string name="macro_abbrev_carbs">C</string>
+    <string name="macro_abbrev_fat">G</string>
+    <string name="home_meal_macro_summary_format">%1$dP · %2$dC · %3$dG</string>
     <string name="nutrient_fiber_format">Fibre: %1$s g</string>
     <string name="nutrient_sugar_format">Zahăr: %1$s g</string>
     <string name="nutrient_sat_fat_format">Grăsimi sat.: %1$s g</string>

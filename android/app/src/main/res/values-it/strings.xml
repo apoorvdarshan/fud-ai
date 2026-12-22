@@ -19,7 +19,8 @@
     <string name="widget_water">Acqua</string>
     <string name="widget_kcal_left_format">%1$d kcal rimaste</string>
     <string name="widget_kj_left_format">%1$d kJ rimasti</string>
-    <string name="widget_g_left_format">%1$dg rimasti</string>
+    <string name="widget_g_left_format">%1$d g rimanenti</string>
+    <string name="widget_left_format">Rimanenti: %1$s</string>
     <string name="widget_kcal">kcal</string>
     <string name="widget_protein_g">proteine g</string>
     <string name="widget_value_unit_format">%1$d%2$s / %3$d%4$s</string>
@@ -32,7 +33,7 @@
     <string name="action_cancel">Annulla</string>
     <string name="action_retry">Riprova</string>
     <string name="action_scan_label">Scansiona etichetta</string>
-    <string name="action_done">Fatto</string>
+    <string name="action_done">Fine</string>
     <string name="action_ok">OK</string>
     <string name="action_info">Info</string>
     <string name="action_clear">Cancella</string>
@@ -44,7 +45,7 @@
     <string name="action_what_if">Cosa succederebbe?</string>
     <string name="action_analyze">Analizza</string>
     <string name="action_discard">Scarta</string>
-    <string name="action_reset">Reimposta</string>
+    <string name="action_reset">Azzera</string>
     <string name="action_keep_going">Continua così</string>
     <string name="action_send">Invia</string>
     <string name="action_pin">Fissa</string>
@@ -129,6 +130,10 @@
     <string name="product_categories">Categorie</string>
     <string name="product_ingredient_label">Elenco ingredienti</string>
     <string name="product_possible_allergen">Possibile allergene: %1$s</string>
+    <string name="allergen_assessment_declared">Corrispondenza con allergene dichiarato</string>
+    <string name="allergen_assessment_may_contain">Può contenere</string>
+    <string name="allergen_assessment_possible">Possibile allergene</string>
+    <string name="allergen_assessment_unable">Impossibile valutare</string>
     <string name="product_info_settings_show">Mostra informazioni sul prodotto</string>
     <string name="product_info_settings_fields">Dettagli da mostrare</string>
     <string name="product_info_settings_footer">Mostrate alla fine delle schermate di revisione e modifica degli alimenti scansionati con codice a barre. Il controllo allergeni non cambia e compare sempre quando hai impostato delle sensibilità agli allergeni.</string>
@@ -140,7 +145,7 @@
     <string name="usda_reference_values_toggle">Usa i valori USDA per le stime dell’IA</string>
     <string name="usda_reference_values_footer">Quando l’IA indica un alimento generico corrispondente, Fud AI sostituisce la sua stima di calorie e macro con i valori di USDA FoodData Central, calcolati sul peso stimato. I dati sono salvati nell’app, quindi non viene inviato nulla in più e non serve alcuna chiave. I pesi delle porzioni restano stime.</string>
     <string name="usda_reference_mark_description">Valori da USDA FoodData Central</string>
-    <string name="usda_reference_ingredients_caption">USDA contrassegna gli ingredienti le cui calorie e i cui macro provengono da USDA FoodData Central per il peso stimato.</string>
+    <string name="usda_reference_ingredients_caption">USDA contrassegna gli ingredienti le cui calorie e macro provengono da USDA FoodData Central per il peso stimato.</string>
     <string name="usda_reference_single_food_caption">Valori nutrizionali da USDA FoodData Central: %1$s</string>
 
     <!-- Macros / Goal labels -->
@@ -150,8 +155,8 @@
     <string name="macro_calories">Calorie</string>
 
     <!-- Gender -->
-    <string name="gender_male">Maschio</string>
-    <string name="gender_female">Femmina</string>
+    <string name="gender_male">Uomo</string>
+    <string name="gender_female">Donna</string>
     <string name="gender_other">Altro</string>
 
     <!-- Activity Level -->
@@ -283,9 +288,9 @@
     <!-- Onboarding -->
     <string name="onboarding_back">Indietro</string>
     <string name="onboarding_logo_description">Logo Fud AI</string>
-    <string name="onboarding_welcome_line1">Mangia in modo intelligente,</string>
+    <string name="onboarding_welcome_line1">Mangia smart,</string>
     <string name="onboarding_welcome_line2">vivi meglio</string>
-    <string name="onboarding_welcome_subtitle">Scatta, traccia e prospera.\nLa tua nutrizione, semplificata.</string>
+    <string name="onboarding_welcome_subtitle">Scatta, registra e raggiungi i tuoi obiettivi.\nLa tua nutrizione, semplificata.</string>
 
     <string name="onboarding_gender_title">Qual è il tuo genere?</string>
     <string name="onboarding_gender_subtitle">Ci aiuta a calcolare il tuo metabolismo</string>
@@ -314,7 +319,7 @@
     <string name="onboarding_body_fat_subtitle">Ci aiuta a calcolare il tuo metabolismo in modo più preciso</string>
     <string name="onboarding_yes">Sì</string>
     <string name="onboarding_no">No</string>
-    <string name="onboarding_body_fat_ranges">Intervalli comuni: Uomini 10–25%, Donne 18–35%</string>
+    <string name="onboarding_body_fat_ranges">Intervalli comuni: uomini 10–25%, donne 18–35%</string>
     <string name="onboarding_body_fat_no_worries">Nessun problema! Useremo una formula standard\nbasata su altezza, peso ed età.</string>
 
     <string name="onboarding_pace_title_maintain">Il tuo ritmo</string>
@@ -323,23 +328,23 @@
     <string name="onboarding_pace_subtitle_lose">Velocità di perdita di peso settimanale</string>
     <string name="onboarding_pace_subtitle_gain">Velocità di aumento di peso settimanale</string>
     <string name="onboarding_pace_balanced_set">Ritmo bilanciato impostato</string>
-    <string name="onboarding_pace_balanced_subtitle">Manterremo le calorie costanti\nper conservare il tuo peso attuale.</string>
+    <string name="onboarding_pace_balanced_subtitle">Manterremo costanti le tue calorie\nper conservare il tuo peso attuale.</string>
     <string name="onboarding_pace_per_week">a settimana</string>
     <string name="onboarding_pace_slow">Lento</string>
     <string name="onboarding_pace_recommended">Consigliato</string>
     <string name="onboarding_pace_fast">Veloce</string>
-    <string name="onboarding_pace_reach_prefix">Raggiungerai il tuo obiettivo in </string>
+    <string name="onboarding_pace_reach_prefix">Raggiungerai il tuo obiettivo tra\u0020</string>
     <plurals name="onboarding_pace_days_format">
         <item quantity="one">%1$d giorno</item>
         <item quantity="many">%1$d di giorni</item>
         <item quantity="other">%1$d giorni</item>
     </plurals>
-    <string name="onboarding_pace_caption_slow">Delicato e sostenibile. Ottimo per abitudini a lungo termine.</string>
-    <string name="onboarding_pace_caption_fast">Aggressivo ma fattibile. Richiede forte disciplina.</string>
+    <string name="onboarding_pace_caption_slow">Delicato e sostenibile. Ideale per abitudini a lungo termine.</string>
+    <string name="onboarding_pace_caption_fast">Aggressivo ma fattibile. Richiede molta disciplina.</string>
     <string name="onboarding_pace_caption_recommended">Il ritmo più equilibrato, motivante e sostenibile.</string>
 
-    <string name="onboarding_notifications_title">Ricordati di\nregistrare i pasti</string>
-    <string name="onboarding_notifications_subtitle">Ricevi promemoria delicati agli orari dei pasti\nper non dimenticarti mai di tracciare.</string>
+    <string name="onboarding_notifications_title">Ricevi promemoria per\nregistrare i pasti</string>
+    <string name="onboarding_notifications_subtitle">Ricevi promemoria discreti agli orari dei pasti\nper non dimenticare di registrarli.</string>
     <string name="onboarding_notifications_enabled">Promemoria attivati</string>
     <string name="onboarding_notifications_allow">Consenti notifiche</string>
     <string name="onboarding_notifications_change_anytime">Puoi modificarlo in qualsiasi momento dalle Impostazioni.</string>
@@ -387,14 +392,14 @@
     <string name="onboarding_building_fats">Grassi</string>
     <string name="onboarding_building_health_score">Punteggio salute</string>
     <string name="onboarding_building_percent_format">%1$d%%</string>
-    <string name="onboarding_building_setting_up">Stiamo preparando tutto\nper te</string>
+    <string name="onboarding_building_setting_up">Stiamo preparando\ntutto per te</string>
     <string name="onboarding_building_finalizing">Finalizzazione dei risultati…</string>
     <string name="onboarding_building_recommendation">Raccomandazione giornaliera per</string>
     <string name="onboarding_building_bullet">•</string>
 
     <string name="onboarding_plan_title">Il tuo piano</string>
     <string name="onboarding_plan_subtitle">Tocca un valore per modificarlo</string>
-    <string name="onboarding_plan_daily_calories">calorie al giorno</string>
+    <string name="onboarding_plan_daily_calories">calorie giornaliere</string>
     <string name="onboarding_plan_doctor_title">Consulta un medico</string>
     <string name="onboarding_plan_doctor_message">La raccomandazione minima è di 1.200 calorie al giorno.</string>
 
@@ -417,7 +422,7 @@
     <string name="home_menu_voice">Voce</string>
     <string name="home_menu_manual_entry">Inserimento manuale</string>
     <string name="home_menu_saved_meals">Pasti salvati</string>
-    <string name="home_kcal_of_format">di %1$s kcal</string>
+    <string name="home_kcal_of_format">su %1$s kcal</string>
     <string name="home_kcal_left_format">%1$s rimaste</string>
     <string name="home_kj_left_format">%1$s rimasti</string>
     <string name="home_kilojoules">Kilojoule</string>
@@ -425,17 +430,19 @@
     <string name="home_macro_over_format">%1$s in eccesso</string>
     <string name="home_macro_no_goal">Nessun obiettivo</string>
     <string name="home_macro_goal_reached">Obiettivo raggiunto</string>
-    <string name="home_view_more">Vedi di più</string>
+    <string name="home_delete_food_title">Eliminare la voce dal diario?</string>
+    <string name="home_delete_food_message">L’alimento viene rimosso dal diario. I preferiti salvati restano.</string>
+    <string name="home_view_more">Vedi altro</string>
     <string name="home_maintenance">Mantenimento</string>
     <string name="home_deficit">Deficit</string>
     <string name="home_surplus">Surplus</string>
     <string name="home_burned">%1$s bruciate</string>
     <string name="home_balanced">in pari</string>
-    <string name="home_todays_food">Cibo di oggi</string>
-    <string name="home_no_foods_logged">Nessun cibo registrato</string>
+    <string name="home_todays_food">Alimenti di oggi</string>
+    <string name="home_no_foods_logged">Nessun alimento registrato</string>
     <string name="home_swipe_delete">Elimina</string>
     <string name="home_swipe_favorite">Preferito</string>
-    <string name="home_swipe_unfavorite">Rimuovi preferito</string>
+    <string name="home_swipe_unfavorite">Rimuovi dai preferiti</string>
     <string name="home_favorited">Preferito</string>
     <string name="home_macro_chip_format">%1$s %2$dg</string>
     <string name="home_analyzing_food">Analisi del tuo cibo…</string>
@@ -470,7 +477,7 @@
     <string name="error_barcode_title">Impossibile usare questo codice a barre</string>
 
     <!-- Food sheets shared primitives -->
-    <string name="sheet_food_details">Dettagli cibo</string>
+    <string name="sheet_food_details">Dettagli alimento</string>
     <string name="sheet_serving">Porzione</string>
     <string name="recipe_servings_title">Porzioni della ricetta</string>
     <string name="recipe_servings_footer">Impostalo dopo aver aggiunto tutti gli ingredienti. Fud AI divide la ricetta così registri 1 porzione, e i Pasti salvati mantengono quella dimensione della porzione.</string>
@@ -493,8 +500,8 @@
     <string name="sheet_name">Nome</string>
     <string name="sheet_quantity">Quantità</string>
     <string name="sheet_meal_type">Tipo di pasto</string>
-    <string name="sheet_review_food">Rivedi cibo</string>
-    <string name="sheet_edit_food">Modifica cibo</string>
+    <string name="sheet_review_food">Rivedi alimento</string>
+    <string name="sheet_edit_food">Modifica alimento</string>
     <string name="what_if_title">Cosa succederebbe?</string>
     <string name="what_if_subtitle">Visualizza in anteprima come questo pasto cambia la giornata prima di registrarlo.</string>
     <string name="what_if_ai_suggestion">Suggerimento dell’IA</string>
@@ -505,7 +512,7 @@
 
     <string name="sheet_micro_sugar">Zuccheri</string>
     <string name="sheet_micro_added_sugar">Zuccheri aggiunti</string>
-    <string name="sheet_micro_fiber">Fibra</string>
+    <string name="sheet_micro_fiber">Fibre</string>
     <string name="sheet_micro_saturated_fat">Grassi saturi</string>
     <string name="sheet_micro_mono_fat">Grassi monoinsaturi</string>
     <string name="sheet_micro_poly_fat">Grassi polinsaturi</string>
@@ -517,6 +524,12 @@
     <string name="context_note_title">Aggiungi nota</string>
     <string name="context_note_section">Aggiungi una nota (facoltativa)</string>
     <string name="context_note_placeholder">es. senza olio, formaggio extra, porzione grande</string>
+    <string name="context_note_photos_title">Foto dei pasti</string>
+    <string name="context_note_photo_count_format">%1$d foto su %2$d</string>
+    <string name="context_note_add_photo">Aggiungi foto</string>
+    <string name="context_note_add_photos">Aggiungi foto</string>
+    <string name="context_note_analysis_section">Nota per l’analisi del cibo (facoltativa)</string>
+    <string name="context_note_analysis_placeholder">ad es. pollo 180 g, riso 220 g, usa metà della salsa</string>
 
     <!-- Voice input sheet -->
     <string name="voice_listening">In ascolto…</string>
@@ -553,7 +566,7 @@
     <string name="nutrition_label_fat">Grassi</string>
     <string name="nutrition_label_sugar">Zuccheri</string>
     <string name="nutrition_label_added_sugar">Zuccheri aggiunti</string>
-    <string name="nutrition_label_fiber">Fibra</string>
+    <string name="nutrition_label_fiber">Fibre</string>
     <string name="nutrition_label_saturated_fat">Grassi saturi</string>
     <string name="nutrition_label_mono_fat">Grassi monoinsaturi</string>
     <string name="nutrition_label_poly_fat">Grassi polinsaturi</string>
@@ -594,9 +607,9 @@
     <string name="coach_input_placeholder">Chiedi al Coach…</string>
     <string name="coach_empty_title">Chiedi al tuo Coach</string>
     <string name="coach_empty_subtitle">Il tuo coach può vedere la cronologia del peso, il registro delle calorie e gli obiettivi. Chiedi del peso previsto, di cosa mangiare o di come raggiungere il tuo obiettivo.</string>
-    <string name="coach_reset_dialog_title">Reimposta chat</string>
-    <string name="coach_reset_dialog_message">Cancellare tutti i messaggi e ricominciare? Questa operazione non può essere annullata.</string>
-    <string name="coach_reset_confirm">Reimposta</string>
+    <string name="coach_reset_dialog_title">Azzera chat</string>
+    <string name="coach_reset_dialog_message">Cancellare tutti i messaggi e ricominciare? L\'operazione è irreversibile.</string>
+    <string name="coach_reset_confirm">Azzera</string>
     <string name="coach_no_profile_error">Nessun profilo ancora. Completa prima la configurazione iniziale.</string>
     <string name="coach_chat_failed">Chat non riuscita</string>
     <string name="coach_proposal_custom_title">Nuovo esercizio personalizzato</string>
@@ -773,7 +786,7 @@
     <string name="settings_section_health">Salute e dati</string>
     <string name="settings_section_data_management">Gestione dati</string>
 
-    <string name="settings_gender">Genere</string>
+    <string name="settings_gender">Sesso</string>
     <string name="settings_birthday">Data di nascita</string>
     <string name="settings_height">Altezza</string>
     <string name="settings_weight">Peso</string>
@@ -878,7 +891,7 @@
     <string name="settings_speech_language">Lingua</string>
     <string name="settings_ai_model_unset">(impostane uno sotto)</string>
     <string name="settings_api_key">Chiave API</string>
-    <string name="settings_base_url">URL base</string>
+    <string name="settings_base_url">URL di base</string>
     <string name="settings_server_url">URL del server</string>
     <string name="settings_tap_to_edit">Tocca per modificare</string>
     <string name="settings_custom_url_placeholder">https://tuo-endpoint.com/v1</string>
@@ -891,7 +904,7 @@
     <string name="settings_manage_health_access">Gestisci l’accesso a Health Connect</string>
     <string name="settings_permissions">Autorizzazioni</string>
     <string name="settings_energy_goals">Obiettivi di consumo energetico</string>
-    <string name="settings_clear_food_log">Cancella registro cibo</string>
+    <string name="settings_clear_food_log">Cancella diario alimentare</string>
     <string name="settings_delete_all_data">Elimina tutti i dati</string>
     <string name="storage_title">Archiviazione</string>
     <string name="storage_saved_photos">Foto salvate</string>
@@ -915,8 +928,8 @@
     <string name="settings_clear_food_message">Cancella tutte le voci di cibo e le foto. Profilo, pesi e impostazioni rimangono.</string>
     <string name="settings_delete_all_title">Eliminare tutti i dati locali?</string>
     <string name="settings_delete_all_message">Cancella profilo, registro cibo, cronologia peso, chat e chiavi API, poi ti riporta alla configurazione iniziale. I dati di Health Connect restano intatti.</string>
-    <string name="settings_max_pinned_title">Massimo 2 fissati</string>
-    <string name="settings_max_pinned_message">È possibile fissare al massimo 2 macro alla volta. Sblocca prima un\'altra macro aprendola e toccando Reimposta su bilanciamento automatico.</string>
+    <string name="settings_max_pinned_title">Max 2 macro bloccate</string>
+    <string name="settings_max_pinned_message">Si possono bloccare al massimo 2 macro alla volta, così una resta libera per il bilanciamento. Sblocca prima un\'altra macro (tocca la sua icona del lucchetto).</string>
     <string name="settings_macro_locked">Bloccato</string>
     <string name="settings_macro_unlocked">Sbloccato</string>
     <string name="settings_rebalance_blocked_title">Impossibile ribilanciare</string>
@@ -935,7 +948,7 @@
 
     <!-- Notification copy -->
     <string name="notif_weight_log_title">È ora di pesarti</string>
-    <string name="notif_weight_log_text">Registra il peso di oggi per mantenere accurato il grafico dei progressi.</string>
+    <string name="notif_weight_log_text">Registra il peso di oggi per mantenere preciso il grafico dei progressi.</string>
     <string name="settings_health_unavailable">Health Connect non è disponibile su questo dispositivo. Installalo dal Play Store, poi tocca di nuovo l\'interruttore.</string>
     <string name="settings_health_profile_unsupported">Health Connect può mostrare Fud AI come approvato, ma Android non consente Health Connect da un profilo di lavoro, uno spazio privato o un profilo di app clonata. Installa e apri Fud AI nel profilo principale del telefono.</string>
     <string name="settings_health_system_unavailable">Il servizio di sistema di Health Connect non è disponibile. Richiede Android 9 o versioni successive; su un telefono più recente installa gli aggiornamenti di Android e di sistema Google Play, riavvia e riprova.</string>
@@ -949,7 +962,7 @@
     <string name="sheet_api_key_format">Chiave API — %1$s</string>
     <string name="sheet_speech_api_key_format">Chiave API vocale — %1$s</string>
     <string name="sheet_speech_engine">Motore vocale</string>
-    <string name="sheet_gender">Genere</string>
+    <string name="sheet_gender">Sesso</string>
     <string name="sheet_activity_level">Livello di attività</string>
     <string name="sheet_goal">Obiettivo</string>
     <string name="sheet_target_weight">Peso target</string>
@@ -1018,7 +1031,7 @@
     <string name="about_request_feature_discord">Richiedi una funzione su Discord</string>
     <string name="about_contact">Contattaci</string>
         <string name="about_join_discord">Unisciti a Discord</string>
-<string name="about_follow_x">Seguici su X</string>
+<string name="about_follow_x">Segui su X</string>
     <string name="about_follow_linkedin">Segui su LinkedIn</string>
     <string name="about_follow_instagram">Segui su Instagram</string>
     <string name="about_privacy">Informativa sulla privacy</string>
@@ -1057,7 +1070,7 @@
     <string name="settings_use_body_fat_bmr">Usa grasso corporeo per BMR</string>
     <string name="settings_use_body_fat_bmr_subtitle">Acceso = Katch-McArdle (usa la massa magra per un BMR più accurato). Spento = Mifflin-St Jeor (solo altezza/peso/età). Disattiva se la tua misura del grasso corporeo è obsoleta.</string>
     <string name="sheet_goal_body_fat">Obiettivo grasso corporeo</string>
-    <string name="sheet_goal_body_fat_currently">Attuale %1$d%%</string>
+    <string name="sheet_goal_body_fat_currently">Attualmente %1$d%%</string>
     <string name="action_remove_goal">Rimuovi obiettivo</string>
     <string name="progress_metric_weight">Peso</string>
     <string name="progress_metric_body_fat">Grasso corporeo</string>
@@ -1074,7 +1087,7 @@
     <string name="progress_workout_stat_workouts">Allenamenti</string>
     <string name="progress_workout_stat_total">Consumo totale</string>
     <string name="progress_workout_stat_average">Consumo medio</string>
-    <string name="progress_workout_stat_latest">Ultimo</string>
+    <string name="progress_workout_stat_latest">Ultimo valore</string>
     <string name="progress_workout_stat_days">Giorni</string>
     <string name="progress_workout_no_range">Nessun consumo di allenamento calcolato in questo intervallo</string>
     <string name="progress_workout_chart_description">Grafico del consumo degli allenamenti dal %1$s al %2$s. Totale: %3$d chilocalorie; ultimo: %4$d chilocalorie.</string>
@@ -1104,7 +1117,7 @@
     <string name="label_name">Nome</string>
     <string name="label_primary">Primari</string>
     <string name="label_secondary">Secondari</string>
-    <string name="reset">Reimposta</string>
+    <string name="reset">Azzera</string>
     <string name="search">Cerca</string>
     <string name="settings_no_matches">Nessuna impostazione corrispondente</string>
     <string name="show_details">Mostra dettagli</string>
@@ -1126,7 +1139,7 @@
     <string name="progress_log_first_body_fat">Registra il tuo primo % di grasso corporeo per vedere le tendenze</string>
     <string name="progress_log_body_fat_title">Registra grasso corporeo</string>
     <string name="notif_body_fat_log_title">Controllo grasso corporeo</string>
-    <string name="notif_body_fat_log_text">Registra il tuo grasso corporeo oggi per seguire l\'andamento della composizione.</string>
+    <string name="notif_body_fat_log_text">Registra la percentuale di grasso corporeo di oggi per seguire l’andamento della tua composizione corporea.</string>
     <string name="settings_health_denied">Health Connect non ha concesso l’accesso. Apri Health Connect e consenti i tipi di dati che vuoi sincronizzare con Fud AI. Gli obiettivi basati sull’energia richiedono sia le calorie attive sia quelle totali.</string>
     <string name="saved_meals_search_placeholder">Cerca tra i pasti salvati</string>
     <string name="saved_meals_no_match">Nessun pasto corrispondente</string>
@@ -1136,7 +1149,7 @@
     <string name="settings_save">Salva</string>
     <string name="settings_saved">Salvato</string>
     <string name="settings_section_fallback">Provider di riserva</string>
-    <string name="settings_enable_fallback">Attiva provider di riserva</string>
+    <string name="settings_enable_fallback">Attiva fallback</string>
     <string name="settings_fallback_footer">Se il tuo provider principale fallisce (sovraccarico, limite di velocità, errore di rete), l\'app riprova automaticamente con questo provider di riserva. È consentito lo stesso provider del principale — basta scegliere un modello diverso.</string>
     <string name="widget_all_metrics_label">Fud AI Oggi</string>
     <string name="widget_all_metrics_description">Vedi calorie, proteine, carboidrati e grassi di oggi in un solo widget.</string>
@@ -1183,6 +1196,8 @@
     <string name="cloud_backup_switch_account">Cambia account Google</string>
     <string name="cloud_backup_turn_on">Attiva</string>
     <string name="cloud_backup_sign_in_failed">Impossibile aprire l’accesso a Google.</string>
+    <string name="cloud_backup_error_not_backup">Questo non è un backup di Fud AI.</string>
+    <string name="cloud_backup_error_needs_newer_app">Questo backup richiede una versione più recente di Fud AI.</string>
     <string name="cloud_backup_restore_no_space">Spazio libero insufficiente per ripristinare questo backup. Libera un po’ di spazio e riprova.</string>
     <string name="export_diary_title">Esporta diario alimentare</string>
     <string name="import_diary_title">Importa diario alimentare</string>
@@ -1193,6 +1208,7 @@
     <string name="import_add_action">Aggiungi come nuove voci</string>
     <string name="import_success">%1$d voci alimentari importate.</string>
     <string name="import_read_failed">Impossibile leggere il file selezionato.</string>
+    <string name="import_file_too_large">Questo file è troppo grande per essere importato.</string>
     <string name="export_range">Intervallo</string>
     <string name="export_format">Formato</string>
     <string name="export_action">Esporta</string>
@@ -1418,6 +1434,7 @@
     <string name="workout_rpe_help_borg">Facoltativo: quanto è stata dura questa serie. Scala di Borg: 6 = nessuno sforzo; 20 = sforzo massimo. Usa numeri interi. Lascia vuoto se non sei sicuro.</string>
     <string name="cd_remove_image">Rimuovi immagine</string>
     <string name="cd_meal_photo">Foto %1$d</string>
+    <string name="cd_remove_photo">Rimuovi foto</string>
     <string name="cd_view_full_photo">Visualizza foto intera</string>
     <string name="cd_add_image">Aggiungi immagine</string>
     <string name="cd_open_camera">Apri fotocamera</string>
@@ -1445,6 +1462,10 @@
     <string name="edit_reprocess_hint">Aggiungi una nota per perfezionare questa voce, ad es. ciotola grande, olio d’oliva in più, poi tocca Rielabora</string>
     <string name="edit_reprocess">Rielabora</string>
     <string name="edit_reprocessing">Rielaborazione…</string>
+    <string name="edit_section_actions">Azioni</string>
+    <string name="edit_save_to_favorites">Salva nei preferiti</string>
+    <string name="edit_remove_from_favorites">Rimuovi dai preferiti</string>
+    <string name="edit_delete_food_log">Elimina voce del diario</string>
     <string name="edit_reprocessing_failed">Rielaborazione non riuscita</string>
     <string name="section_date_time">Data e ora</string>
     <string name="section_share">Condividi</string>
@@ -1487,6 +1508,10 @@
     <string name="macro_protein_format">Proteine: %1$s</string>
     <string name="macro_carbs_format">Carboidrati: %1$s</string>
     <string name="macro_fat_format">Grassi: %1$s</string>
+    <string name="macro_abbrev_protein">P</string>
+    <string name="macro_abbrev_carbs">C</string>
+    <string name="macro_abbrev_fat">G</string>
+    <string name="home_meal_macro_summary_format">%1$dP · %2$dC · %3$dG</string>
     <string name="nutrient_fiber_format">Fibre: %1$s g</string>
     <string name="nutrient_sugar_format">Zuccheri: %1$s g</string>
     <string name="nutrient_sat_fat_format">Grassi saturi: %1$s g</string>
@@ -1510,7 +1535,7 @@
     <string name="cd_favorited">Preferito</string>
     <string name="cd_move_up">Sposta su</string>
     <string name="cd_move_down">Sposta giù</string>
-    <string name="cd_unfavorite">Rimuovi preferito</string>
+    <string name="cd_unfavorite">Rimuovi dai preferiti</string>
     <string name="cd_log">Registra</string>
     <string name="cd_close">Chiudi</string>
     <string name="cd_clear_quantity">Cancella quantità</string>

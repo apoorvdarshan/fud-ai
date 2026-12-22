@@ -67,7 +67,7 @@
         <item quantity="many">تمرين · عدد التمارين: %d</item>
         <item quantity="other">تمرين · عدد التمارين: %d</item>
     </plurals>
-    <string name="voice_change_cardio">تسجيل %1$s · %2$d د</string>
+    <string name="voice_change_cardio">تسجيل %1$s · %2$d دقيقة</string>
     <string name="voice_change_setting">تغيير %1$s إلى %2$s</string>
     <string name="voice_setting_units">الوحدات</string>
     <string name="voice_units_metric">متري</string>

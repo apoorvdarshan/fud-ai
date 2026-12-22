@@ -101,18 +101,18 @@
     <string name="onboarding_ai_hosted_subtitle">O Fud AI executa a IA para você, sem configurar chave de API. Você pode mudar para sua própria chave quando quiser em Ajustes.</string>
     <string name="onboarding_ai_hosted_active">Plano ativo: %s</string>
     <string name="onboarding_ai_hosted_inactive">Você tem 3 scans de IA grátis para experimentar o Fud AI. Depois, escolha o Plus ou mude para sua própria chave em Ajustes. Nada no app fica bloqueado.</string>
-    <string name="onboarding_ai_hosted_use_byok">Usar BYOK</string>
+    <string name="onboarding_ai_hosted_use_byok">Usar BYOK em vez disso</string>
     <string name="onboarding_ai_hosted_notice_analysis_body">Fotos de comida, transcrições de voz e refeições digitadas são processadas pelo serviço hospedado do Fud AI.</string>
     <string name="onboarding_ai_hosted_notice_local_body">Seu registro alimentar, histórico de peso e histórico de gordura corporal ficam neste dispositivo.</string>
 
     <!-- Tip jar (Google Play) -->
-    <string name="tip_jar_title">Deixe uma gorjeta</string>
+    <string name="tip_jar_title">Deixar uma gorjeta</string>
     <string name="tip_snack">Lanche</string>
     <string name="tip_proteinshake">Shake de proteína</string>
     <string name="tip_lunch">Almoço</string>
     <string name="tip_feast">Banquete</string>
     <string name="tip_supporter">Apoiador</string>
     <string name="tip_thanks_title">Obrigado!</string>
-    <string name="tip_thanks_body">Seu apoio mantém o Fud AI grátis para todos.</string>
+    <string name="tip_thanks_body">Seu apoio mantém o Fud AI gratuito para todos.</string>
     <string name="tip_unavailable">As gorjetas estão indisponíveis no momento.</string>
 </resources>

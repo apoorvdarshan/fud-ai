@@ -9,15 +9,15 @@
     <string name="repeating_pick_days">Ən azı bir gün seçin.</string>
     <string name="repeating_day_separator">", "</string>
     <string name="repeating_schedule_format">%1$s, saat %2$s</string>
-    <string name="repeating_skips_format">%1$s buraxılır</string>
+    <string name="repeating_skips_format">%1$s keçiləcək</string>
     <string name="repeating_skip_next">Növbətini burax</string>
     <string name="repeating_undo">Geri al</string>
     <string name="repeating_edit">Cədvəli redaktə et</string>
     <string name="repeating_stop">Təkrarı dayandır</string>
     <string name="repeating_paused">Dayandırılıb</string>
-    <string name="repeating_switch_label">%1$s təkrarlansın</string>
+    <string name="repeating_switch_label">%1$s təkrarla</string>
     <string name="repeating_more_actions">%1$s üçün digər əməliyyatlar</string>
-    <string name="repeating_empty">Hər gün qəbul etdiyiniz qidalar, məsələn vitamin və ya səhər qəhvəsi, özü qeydə alına bilər. Qeyd edilmiş qidanı açın və Təkrarla seçin.</string>
+    <string name="repeating_empty">Hər gün qəbul etdiyiniz qidalar, məsələn vitamin və ya səhər qəhvəniz, özləri qeyd oluna bilər. Qeyd olunmuş yeməyi açın və «Təkrarla» seçin.</string>
     <string name="repeating_caption">Təkrarlanır</string>
     <string name="repeating_saved">Bu qida cədvələ uyğun olaraq özü qeydə alınacaq.</string>
 </resources>

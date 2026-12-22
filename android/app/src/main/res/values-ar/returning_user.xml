@@ -9,7 +9,7 @@
     <string name="returning_health_title">الاستيراد من Health Connect</string>
     <string name="returning_health_detail">الوجبات والوزن ودهون الجسم وسعرات التمارين التي حفظها Fud AI في Health Connect. مع النسخة الاحتياطية، لا يُضاف إلا ما ينقصها.</string>
     <string name="returning_health_update">ثبّت Health Connect أو حدّثه من Play Store أولًا.</string>
-    <string name="returning_start_fresh">البدء من جديد</string>
+    <string name="returning_start_fresh">ابدأ من جديد</string>
     <string name="returning_continue_setup">متابعة الإعداد</string>
     <string name="returning_step_waiting">التالي</string>
     <string name="returning_step_drive_done">تمت استعادة النسخة الاحتياطية.</string>
@@ -24,14 +24,14 @@
     <string name="returning_drive_unreachable">تعذّر الوصول إلى Google Drive. تحقّق من اتصالك وحاول مرة أخرى.</string>
     <string name="returning_drive_not_a_backup">هذا الملف ليس نسخة احتياطية من Fud AI.</string>
     <string name="returning_drive_needs_update">هذه النسخة الاحتياطية من إصدار أحدث من Fud AI. حدّث التطبيق ثم حاول مرة أخرى.</string>
-    <string name="returning_drive_setup_missing">لا تتضمن هذه النسخة الاحتياطية إعدادًا مكتملًا، لذا لنكمله الآن.</string>
+    <string name="returning_drive_setup_missing">لا تتضمن هذه النسخة الاحتياطية إعدادًا مكتملًا، فلنُكمله الآن.</string>
     <string name="returning_health_importing">جارٍ الاستيراد من Health Connect…</string>
     <string name="returning_health_nothing">لا يوجد ما يمكن استيراده من Health Connect بعد.</string>
     <string name="returning_health_nothing_new">كانت نسختك الاحتياطية تحتوي بالفعل على كل ما في Health Connect.</string>
     <string name="returning_health_denied">لم يشارك Health Connect أي بيانات. يمكنك ربطه لاحقًا من الإعدادات.</string>
     <string name="returning_health_read_failed">تعذّرت قراءة كل البيانات من Health Connect. حاول مرة أخرى.</string>
     <string name="returning_health_imported_both">تم استيراد %1$s و%2$s.</string>
-    <string name="returning_health_imported_one">تم استيراد %1$s.</string>
+    <string name="returning_health_imported_one">تم الاستيراد: %1$s.</string>
     <string name="returning_health_imported_other">تم استيراد بيانات Health Connect.</string>
     <plurals name="returning_health_meals">
         <item quantity="zero">%1$d وجبة</item>
@@ -42,11 +42,11 @@
         <item quantity="other">%1$d وجبة</item>
     </plurals>
     <plurals name="returning_health_weigh_ins">
-        <item quantity="zero">%1$d عملية وزن</item>
-        <item quantity="one">%1$d عملية وزن</item>
-        <item quantity="two">%1$d عمليتا وزن</item>
-        <item quantity="few">%1$d عمليات وزن</item>
-        <item quantity="many">%1$d عملية وزن</item>
-        <item quantity="other">%1$d عملية وزن</item>
+        <item quantity="zero">%1$d قياسات للوزن</item>
+        <item quantity="one">%1$d قياس للوزن</item>
+        <item quantity="two">%1$d قياسان للوزن</item>
+        <item quantity="few">%1$d قياسات للوزن</item>
+        <item quantity="many">%1$d قياسًا للوزن</item>
+        <item quantity="other">%1$d قياس للوزن</item>
     </plurals>
 </resources>

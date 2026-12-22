@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="error_barcode_invalid">Bu barkodu oxumaq mümkün olmadı. Yenidən skan edin.</string>
+    <string name="error_barcode_invalid">Bu barkodu oxumaq mümkün olmadı. Onu yenidən skan edin.</string>
     <string name="error_barcode_product_not_found">Məhsul Open Food Facts bazasında tapılmadı. Əvəzinə qida dəyəri etiketini skan edin.</string>
     <string name="error_barcode_missing_nutrition">Bu barkod tapıldı, lakin qidalanma məlumatları natamamdır. Əvəzinə qida dəyəri etiketini skan edin.</string>
     <string name="error_barcode_usda_key_rejected">USDA FoodData Central API açarınızı rədd etdi. Onu Parametrlər > Məhsul məlumatı bölməsində yoxlayın və ya əvəzinə qida dəyəri etiketini skan edin.</string>

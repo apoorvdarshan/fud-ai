@@ -6,14 +6,14 @@
     <string name="wrapped_previous">Vorige</string>
     <string name="wrapped_next">Volgende</string>
     <string name="wrapped_save">Opslaan</string>
-    <string name="wrapped_share">Delen</string>
+    <string name="wrapped_share">Deel</string>
     <string name="wrapped_close">Sluiten</string>
     <string name="wrapped_saved">Opgeslagen in je galerij</string>
     <string name="wrapped_save_failed">Kan afbeelding niet opslaan</string>
     <string name="wrapped_share_failed">Kan afbeelding niet delen</string>
     <string name="wrapped_progress">Kaart %1$d van %2$d</string>
     <string name="wrapped_intro_kicker">Fud AI Wrapped</string>
-    <string name="wrapped_intro_title">Jouw 2026 op Fud AI</string>
+    <string name="wrapped_intro_title">Jouw 2026 met Fud AI</string>
     <string name="wrapped_intro_body">Tijd om terug te blikken op je jaar</string>
     <string name="wrapped_intro_hint">Tik om te beginnen →</string>
     <string name="wrapped_logs_kicker">Jouw jaar in logs</string>
@@ -45,12 +45,12 @@
     <string name="wrapped_kg">%1$s kg</string>
     <string name="wrapped_lbs">%1$s lbs</string>
     <string name="wrapped_workouts_title">Workouts</string>
-    <string name="wrapped_personality_kicker">Jouw foodpersoonlijkheid</string>
+    <string name="wrapped_personality_kicker">Jouw eetpersoonlijkheid</string>
     <string name="wrapped_personality_streak_master">De Reeksmeester</string>
     <string name="wrapped_personality_streak_master_body">30 dagen of meer op rij. Volhouden is jouw superkracht.</string>
     <string name="wrapped_personality_protein_pro">De Eiwitprof</string>
     <string name="wrapped_personality_protein_pro_body">Op een gemiddelde dag haalde je je eiwitdoel. Sterk werk.</string>
-    <string name="wrapped_personality_hydration_hero">De Hydratieheld</string>
+    <string name="wrapped_personality_hydration_hero">De Hydratatieheld</string>
     <string name="wrapped_personality_hydration_hero_body">Je haalde je waterdoel op minstens de helft van je waterdagen. Blijf stralen.</string>
     <string name="wrapped_personality_early_bird">De Vroege Vogel</string>
     <string name="wrapped_personality_early_bird_body">Je dagen beginnen vroeg, en je logs ook.</string>
@@ -76,7 +76,7 @@
     <string name="wrapped_support_body">Fud AI wordt gemaakt door één onafhankelijke ontwikkelaar. Met een fooi blijft het groeien in 2027.</string>
     <string name="wrapped_plans_title">Plus en Pro</string>
     <string name="wrapped_plans_body">Laat Fud AI de AI voor je regelen. Geen API-sleutels, geen gedoe.</string>
-    <string name="wrapped_rate_title">Geniet je van Fud AI?</string>
+    <string name="wrapped_rate_title">Vind je Fud AI leuk?</string>
     <string name="wrapped_rate_body">Een beoordeling op Google Play helpt meer mensen Fud AI te vinden.</string>
     <string name="wrapped_rate_cta">Beoordeel Fud AI</string>
     <!-- A label under the number, which is shown on its own. -->
@@ -137,13 +137,13 @@
 
     <!-- "Your Wrapped is ready" notification -->
     <string name="wrapped_notification_title">Je Wrapped 2026 staat klaar 🎉</string>
-    <string name="wrapped_notification_body">Bekijk je jaar in Fud AI: je topgerechten, reeksen en je eetpersoonlijkheid.</string>
+    <string name="wrapped_notification_body">Bekijk jouw jaar in Fud AI: je favoriete eten, je reeksen en je eetpersoonlijkheid.</string>
 
     <!-- Hiding Wrapped -->
     <string name="wrapped_hide_action">Wrapped verbergen</string>
     <string name="wrapped_hide_title">Je Wrapped 2026 verbergen?</string>
     <string name="wrapped_hide_body">De banner, het automatisch openen en de melding stoppen. Je kunt het weer aanzetten in Instellingen.</string>
-    <string name="wrapped_hide_confirm">Verbergen</string>
+    <string name="wrapped_hide_confirm">Verberg</string>
     <string name="wrapped_hide_cancel">Annuleren</string>
     <string name="wrapped_setting_subtitle">Je jaaroverzicht, tot 31 januari</string>
 </resources>

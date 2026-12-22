@@ -3,8 +3,8 @@
     <!-- Progress health insights: health age and diet quality score (#817, #820). Rules in shared/health-insights/README.md. -->
     <string name="health_insights_age_title">Вік здоров’я</string>
     <string name="health_insights_your_age">Ваш вік: %1$d</string>
-    <string name="health_insights_younger">Молодше за ваш вік</string>
-    <string name="health_insights_older">Старше за ваш вік</string>
+    <string name="health_insights_younger">Менше за ваш вік</string>
+    <string name="health_insights_older">Більше за ваш вік</string>
     <string name="health_insights_matches">Збігається з вашим віком</string>
     <string name="health_insights_factor_weight">Вага</string>
     <string name="health_insights_factor_activity">Активність</string>
@@ -18,10 +18,10 @@
     <string name="health_insights_reason_diet_score">Якість харчування %1$d</string>
     <string name="health_insights_reason_diet_not_enough">Поки замало днів із записами</string>
     <string name="health_insights_reason_water_percent">%1$d%% від цілі води</string>
-    <string name="health_insights_reason_water_off">Відстеження води вимкнено</string>
+    <string name="health_insights_reason_water_off">Облік води вимкнено</string>
     <string name="health_insights_reason_water_not_enough">Поки замало записів води</string>
     <string name="health_insights_since_start">Від початку: %1$s</string>
-    <string name="health_insights_since_start_caption">завдяки зміні ваги</string>
+    <string name="health_insights_since_start_caption">через зміну ваги</string>
     <string name="health_insights_age_footer">Оцінка за вашими записами на основі популяційних досліджень. Це не медичний висновок.</string>
     <string name="health_insights_how_calculated">Як це розраховується</string>
     <string name="health_insights_age_sheet_intro">Вік здоров’я починається з вашого віку й додає або віднімає роки за чотири речі, які ви записуєте: вагу, активність, якість харчування та воду. Враховуються останні 28 днів. Разом ці чотири чинники зсувають його щонайбільше на 8 років униз або на 12 років угору, і він ніколи не буває меншим за 18.</string>
@@ -32,15 +32,15 @@
     <string name="health_insights_age_sheet_limits">Величини — це округлені дані великих популяційних досліджень ваги, активності, кроків за день і характеру харчування. Вони описують групи людей, а не вас. Це оцінка за вашими записами, а не медичний висновок.</string>
     <string name="health_insights_diet_title">Якість харчування</string>
     <string name="health_insights_out_of_100">зі 100</string>
-    <string name="health_insights_grade_excellent">Чудово</string>
+    <string name="health_insights_grade_excellent">Відмінно</string>
     <string name="health_insights_grade_good">Добре</string>
-    <string name="health_insights_grade_fair">Посередньо</string>
-    <string name="health_insights_grade_needs_work">Є над чим попрацювати</string>
+    <string name="health_insights_grade_fair">Задовільно</string>
+    <string name="health_insights_grade_needs_work">Є над чим працювати</string>
     <plurals name="health_insights_scored_days">
-        <item quantity="one">%1$d день з оцінкою</item>
-        <item quantity="few">%1$d дні з оцінкою</item>
-        <item quantity="many">%1$d днів з оцінкою</item>
-        <item quantity="other">%1$d дня з оцінкою</item>
+        <item quantity="one">%1$d оцінений день</item>
+        <item quantity="few">%1$d оцінені дні</item>
+        <item quantity="many">%1$d оцінених днів</item>
+        <item quantity="other">%1$d оціненого дня</item>
     </plurals>
     <string name="health_insights_component_fiber">Клітковина</string>
     <string name="health_insights_component_fat_quality">Якість жирів</string>

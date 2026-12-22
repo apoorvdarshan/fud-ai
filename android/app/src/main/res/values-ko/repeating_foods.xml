@@ -17,7 +17,7 @@
     <string name="repeating_paused">일시 중지됨</string>
     <string name="repeating_switch_label">%1$s 반복</string>
     <string name="repeating_more_actions">%1$s 추가 작업</string>
-    <string name="repeating_empty">비타민이나 아침 커피처럼 매일 먹는 음식은 자동으로 기록될 수 있습니다. 기록한 음식을 열고 반복을 선택하세요.</string>
-    <string name="repeating_caption">반복됨</string>
+    <string name="repeating_empty">비타민이나 아침 커피처럼 매일 먹는 음식은 자동으로 기록될 수 있습니다. 기록한 음식을 열고 ‘반복’을 선택하세요.</string>
+    <string name="repeating_caption">반복 중</string>
     <string name="repeating_saved">이 음식은 일정에 따라 자동으로 기록됩니다.</string>
 </resources>

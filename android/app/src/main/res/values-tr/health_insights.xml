@@ -14,7 +14,7 @@
     <string name="health_insights_reason_body_fat">Vücut yağı %%%1$d</string>
     <string name="health_insights_reason_workouts">Haftada %1$s dk antrenman</string>
     <string name="health_insights_reason_steps">Günde %1$s adım</string>
-    <string name="health_insights_reason_activity_level">Aktivite seviyenize göre</string>
+    <string name="health_insights_reason_activity_level">Aktivite düzeyinize göre</string>
     <string name="health_insights_reason_diet_score">Beslenme kalitesi %1$d</string>
     <string name="health_insights_reason_diet_not_enough">Henüz yeterli kayıtlı gün yok</string>
     <string name="health_insights_reason_water_percent">Su hedefinizin %%%1$d kadarı</string>
@@ -22,7 +22,7 @@
     <string name="health_insights_reason_water_not_enough">Henüz yeterli su kaydı yok</string>
     <string name="health_insights_since_start">Başladığınızdan beri: %1$s</string>
     <string name="health_insights_since_start_caption">kilo değişiminizden</string>
-    <string name="health_insights_age_footer">Kaydettiklerinize dayanan, nüfus çalışmalarına göre yapılmış bir tahmin. Tıbbi bir değerlendirme değildir.</string>
+    <string name="health_insights_age_footer">Kaydettiklerinizden yapılan, nüfus çalışmalarına dayanan bir tahmindir. Tıbbi bir değerlendirme değildir.</string>
     <string name="health_insights_how_calculated">Nasıl hesaplanır</string>
     <string name="health_insights_age_sheet_intro">Sağlık yaşınız yaşınızdan başlar ve kaydettiğiniz dört şey için yıl ekler ya da çıkarır: kilo, aktivite, beslenme kalitesi ve su. Son 28 günü kullanır. Dördü birlikte onu en fazla 8 yıl aşağı veya 12 yıl yukarı taşıyabilir ve hiçbir zaman 18’in altına inmez.</string>
     <string name="health_insights_age_sheet_weight">Kilo: VKİ’nizden, yani kilonuzun boyunuzun karesine bölünmesinden. 20 ile 25 arasındaki bir VKİ hiçbir şey eklemez; bu aralığın altında ve üstünde yıl eklenir. VKİ’niz 25 veya üzerindeyse ve vücut yağı kaydettiyseniz, daha az yıl veriyorsa onun yerine vücut yağınız kullanılır; böylece kaslı bir yapı fazla kilo sayılmaz.</string>
@@ -45,13 +45,13 @@
     <string name="health_insights_component_micronutrients">Vitaminler ve mineraller</string>
     <string name="health_insights_component_protein">Protein</string>
     <string name="health_insights_component_omega3">Omega-3</string>
-    <string name="health_insights_component_added_sugar">Eklenmiş şeker</string>
+    <string name="health_insights_component_added_sugar">İlave şeker</string>
     <string name="health_insights_component_saturated_fat">Doymuş yağ</string>
     <string name="health_insights_component_sodium">Sodyum</string>
     <string name="health_insights_component_a11y">%1$s: 100 üzerinden %2$d</string>
-    <string name="health_insights_furthest">Önerisinden en uzak: %1$s</string>
-    <string name="health_insights_diet_not_enough">Puan görmek için en az 3 gün besin ayrıntısıyla kayıt yapın.</string>
-    <string name="health_insights_diet_footer">Kaydettiğiniz yiyeceklerin besin öğelerinin genel beslenme önerileriyle karşılaştırılmasıyla puanlanır. 500 kcal’nin altındaki veya besin ayrıntısı olmayan günler dışarıda bırakılır.</string>
+    <string name="health_insights_furthest">Önerisinden en uzak olan: %1$s</string>
+    <string name="health_insights_diet_not_enough">Puanı görmek için en az 3 günü besin ayrıntılarıyla kaydedin.</string>
+    <string name="health_insights_diet_footer">Kaydettiğiniz yiyeceklerdeki besinler genel beslenme önerilerine göre puanlanır. 500 kcal\'nin altındaki veya besin ayrıntısı olmayan günler hesaba katılmaz.</string>
     <string name="health_insights_diet_sheet_intro">Puan, kaydettiğiniz yiyeceklerdeki besin öğelerini genel beslenme önerileriyle karşılaştırır. 1.000 kcal başına miktarları ve enerji paylarını kullanır; böylece yalnızca kısmen kaydettiğiniz bir gün eksik yiyecekler yüzünden puan kaybetmez.</string>
     <string name="health_insights_diet_sheet_parts">Sekiz bölümü vardır: lif (15 puan), yağ kalitesi, yani doymamış yağın doymuş yağa oranı (15), günlük değerlerine göre vitaminler ve mineraller (20), protein (10), omega-3 (5), eklenmiş şeker (15), doymuş yağ (10) ve sodyum (10). Bir bölüm, yalnızca günün enerjisinin çoğu o besin öğesini belirten yiyeceklerden geliyorsa değerlendirilir.</string>
     <string name="health_insights_diet_sheet_days">Bir gün, en az 500 kcal kaydedilmişse ve puanların en az yarısı değerlendirilebiliyorsa puan alır. Bir haftanın veya ayın puanı, puanlı günlerinin ortalamasıdır ve en az 3 gün gerektirir. Her çubuk o bölümün ortalamasıdır; önerisinden en uzak bölüm en çok puan kaybeden bölümdür.</string>
@@ -60,6 +60,6 @@
     <string name="health_insights_settings_age">Sağlık yaşı</string>
     <string name="health_insights_settings_age_desc">İlerleme’de tahmini bir sağlık yaşı gösterir.</string>
     <string name="health_insights_settings_diet">Beslenme kalitesi puanı</string>
-    <string name="health_insights_settings_diet_desc">İlerleme’de bir beslenme kalitesi puanı gösterir.</string>
+    <string name="health_insights_settings_diet_desc">İlerleme\'de beslenme kalitesi puanı gösterir.</string>
     <string name="health_insights_age_needs_profile">Sağlık yaşı için profilinde yaşın (18 veya üzeri), boyun ve kilon olmalı.</string>
 </resources>

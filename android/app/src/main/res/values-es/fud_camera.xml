@@ -5,9 +5,9 @@
     <string name="fud_camera_mode_barcode">Código de barras</string>
     <string name="settings_auto_detect_barcodes">Detectar códigos de barras automáticamente</string>
     <string name="fud_camera_barcode_hint">Apunta la cámara a un código de barras</string>
-    <string name="fud_camera_tip_title">Novedad en la cámara</string>
+    <string name="fud_camera_tip_title">Novedades en la cámara</string>
     <string name="fud_camera_tip_switch">Cambia a Código de barras para escanear un producto.</string>
-    <string name="fud_camera_tip_auto_detect">Activa Detectar códigos de barras automáticamente en Ajustes para escanear sin cambiar.</string>
+    <string name="fud_camera_tip_auto_detect">Activa «Detectar códigos de barras automáticamente» en Ajustes para escanear sin cambiar de modo.</string>
     <string name="fud_camera_tip_dismiss">Entendido</string>
     <string name="fud_camera_flash">Flash</string>
     <string name="fud_camera_flash_auto">Auto</string>

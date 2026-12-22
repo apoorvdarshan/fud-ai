@@ -3,9 +3,9 @@
 <resources>
     <!-- Errors -->
     <string name="hosted_error_subscription_required">Je gratis scans zijn op. Abonneer je op Plus of schakel over naar je eigen sleutel in Instellingen → AI-toegang.</string>
-    <string name="hosted_error_quota_exceeded">Je gehoste AI-acties voor vandaag zijn op. Koop credits, upgrade of schakel over naar BYOK.</string>
+    <string name="hosted_error_quota_exceeded">Je gehoste AI-acties voor vandaag zijn op. Koop credits, upgrade of stap over op BYOK.</string>
     <string name="hosted_error_rate_limited">Gehoste AI is druk. Wacht even en probeer het opnieuw.</string>
-    <string name="hosted_error_unavailable">Gehoste AI is tijdelijk niet beschikbaar. Probeer het zo opnieuw.</string>
+    <string name="hosted_error_unavailable">Gehoste AI is tijdelijk niet beschikbaar. Probeer het zo meteen opnieuw.</string>
     <string name="hosted_error_unauthorized">Gehoste AI kon je abonnement niet herkennen. Probeer Aankopen herstellen.</string>
     <string name="hosted_error_too_many_images">Gehoste AI accepteert maximaal 3 foto’s per verzoek.</string>
     <string name="hosted_error_too_large">Dat verzoek is te groot voor Gehoste AI. Probeer een kleinere foto of kortere tekst.</string>
@@ -28,7 +28,7 @@
     <string name="hosted_today_value">%1$d / %2$d</string>
     <string name="hosted_credits_label">Credits</string>
     <string name="hosted_usage_footer">De server van Fud AI meet elk AI-verzoek en het dagelijkse tegoed wordt om middernacht UTC gereset. Coach-antwoorden waarvoor meerdere opzoekingen nodig zijn, gebruiken meerdere acties.</string>
-    <string name="hosted_view_plans">Abonnementen bekijken</string>
+    <string name="hosted_view_plans">Bekijk abonnementen</string>
     <string name="hosted_change_plan">Abonnement wijzigen</string>
     <string name="hosted_buy_credits">Credits kopen</string>
     <string name="hosted_restore">Aankopen herstellen</string>

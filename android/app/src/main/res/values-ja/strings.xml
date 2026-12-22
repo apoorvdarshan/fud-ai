@@ -19,7 +19,8 @@
     <string name="widget_water">水分</string>
     <string name="widget_kcal_left_format">残り %1$d kcal</string>
     <string name="widget_kj_left_format">残り %1$d kJ</string>
-    <string name="widget_g_left_format">残り %1$dg</string>
+    <string name="widget_g_left_format">残り%1$dg</string>
+    <string name="widget_left_format">残り%1$s</string>
     <string name="widget_kcal">kcal</string>
     <string name="widget_protein_g">タンパク質 g</string>
     <string name="widget_value_unit_format">%1$d%2$s / %3$d%4$s</string>
@@ -129,6 +130,10 @@
     <string name="product_categories">カテゴリ</string>
     <string name="product_ingredient_label">原材料表示</string>
     <string name="product_possible_allergen">アレルゲンの可能性: %1$s</string>
+    <string name="allergen_assessment_declared">表示アレルゲンに一致</string>
+    <string name="allergen_assessment_may_contain">含まれる可能性</string>
+    <string name="allergen_assessment_possible">アレルゲンの可能性あり</string>
+    <string name="allergen_assessment_unable">判定できません</string>
     <string name="product_info_settings_show">製品情報を表示</string>
     <string name="product_info_settings_fields">表示する項目</string>
     <string name="product_info_settings_footer">バーコードでスキャンした食品の確認画面と編集画面の最後に表示されます。アレルゲンチェックには影響せず、アレルゲン感受性を設定している場合は常に表示されます。</string>
@@ -138,10 +143,10 @@
     <string name="usda_fdc_settings_footer">スキャンしたバーコードの栄養情報がOpen Food Factsにも保存済みの表示にもない場合、Fud AIはあなた自身の無料キーでUSDA FoodData Central（主に米国の製品）を検索します。送信されるのはバーコードだけで、キーがなければ何も送信されません。</string>
     <string name="usda_reference_values_title">USDA参照値</string>
     <string name="usda_reference_values_toggle">AIの推定にUSDAの値を使う</string>
-    <string name="usda_reference_values_footer">AIが該当する一般的な食品名を挙げた場合、Fud AIはカロリーとマクロの推定値を、推定重量から計算したUSDA FoodData Centralの値に置き換えます。データはアプリ内に保存されているため、追加で送信されるものはなく、キーも不要です。分量の重さは引き続き推定値です。</string>
+    <string name="usda_reference_values_footer">AIが一致する一般的な食品名を挙げた場合、Fud AIはカロリーとマクロの推定値を、推定重量から計算したUSDA FoodData Centralの値に置き換えます。データはアプリ内に保存されているため、追加で送信されるものはなく、キーも不要です。分量の重さは引き続き推定値です。</string>
     <string name="usda_reference_mark_description">USDA FoodData Centralの値</string>
-    <string name="usda_reference_ingredients_caption">USDAは、カロリーとマクロが推定重量に対するUSDA FoodData Centralの値である材料を示します。</string>
-    <string name="usda_reference_single_food_caption">栄養情報の出典 USDA FoodData Central：%1$s</string>
+    <string name="usda_reference_ingredients_caption">USDAマークは、カロリーとマクロが推定重量に対するUSDA FoodData Centralの値である材料を示します。</string>
+    <string name="usda_reference_single_food_caption">栄養値の出典（USDA FoodData Central）：%1$s</string>
 
     <!-- Macros / Goal labels -->
     <string name="macro_protein">タンパク質</string>
@@ -234,7 +239,7 @@
     <string name="speech_key_placeholder_groq">APIキーを貼り付け</string>
     <string name="speech_key_placeholder_mistral">Mistral APIキー</string>
     <string name="speech_key_placeholder_deepgram">Token your-deepgram-key</string>
-    <string name="speech_key_placeholder_assemblyai">あなたのAssemblyAIキー</string>
+    <string name="speech_key_placeholder_assemblyai">AssemblyAIキー</string>
 
     <string name="speech_description_native">Androidの音声認識で途中結果を表示します。端末や言語によってはインターネット接続が必要です。</string>
     <string name="speech_description_openai">OpenAI GPT-Transcribe API。高精度で99以上の言語に対応、分単位の有料サービス。</string>
@@ -423,6 +428,8 @@
     <string name="home_macro_over_format">%1$sオーバー</string>
     <string name="home_macro_no_goal">目標なし</string>
     <string name="home_macro_goal_reached">目標達成</string>
+    <string name="home_delete_food_title">食事記録を削除しますか？</string>
+    <string name="home_delete_food_message">この食品を日記から削除します。保存したお気に入りは残ります。</string>
     <string name="home_view_more">もっと見る</string>
     <string name="home_maintenance">維持カロリー</string>
     <string name="home_deficit">不足</string>
@@ -515,6 +522,12 @@
     <string name="context_note_title">メモを追加</string>
     <string name="context_note_section">メモを追加（任意）</string>
     <string name="context_note_placeholder">例：油なし、チーズ多め、大盛り</string>
+    <string name="context_note_photos_title">食事の写真</string>
+    <string name="context_note_photo_count_format">写真 %1$d/%2$d枚</string>
+    <string name="context_note_add_photo">写真を追加</string>
+    <string name="context_note_add_photos">写真を追加</string>
+    <string name="context_note_analysis_section">食事分析用のメモ（任意）</string>
+    <string name="context_note_analysis_placeholder">例：鶏肉180g、ご飯220g、ソースは半分</string>
 
     <!-- Voice input sheet -->
     <string name="voice_listening">聞き取り中…</string>
@@ -686,8 +699,8 @@
     <string name="progress_weight_history">体重履歴</string>
     <string name="progress_body_fat_history">体脂肪履歴</string>
     <plurals name="progress_history_count_format">
-        <item quantity="one">%1$d件 · タップして表示・削除</item>
-        <item quantity="other">%1$d件 · タップして表示・削除</item>
+        <item quantity="one">%1$d件 · タップして表示または削除</item>
+        <item quantity="other">%1$d件 · タップして表示または削除</item>
     </plurals>
 
     <string name="progress_calories_section">カロリー</string>
@@ -908,8 +921,8 @@
     <string name="settings_clear_food_message">すべての食事記録と写真を削除します。プロフィール、体重、設定は保持されます。</string>
     <string name="settings_delete_all_title">ローカルデータをすべて削除しますか？</string>
     <string name="settings_delete_all_message">プロフィール、食事ログ、体重履歴、チャット、APIキーを削除し、オンボーディングに戻ります。Health Connect のデータはそのまま残ります。</string>
-    <string name="settings_max_pinned_title">最大2つ固定</string>
-    <string name="settings_max_pinned_message">一度に固定できるマクロは最大2つです。まず別のマクロの固定を解除してください（タップして「自動バランスにリセット」をタップ）。</string>
+    <string name="settings_max_pinned_title">ロックは最大2つまで</string>
+    <string name="settings_max_pinned_message">一度にロックできるマクロは最大2つです。1つはバランス調整のために空けておく必要があります。先に別のマクロのロックを解除してください（ロックアイコンをタップ）。</string>
     <string name="settings_macro_locked">ロック中</string>
     <string name="settings_macro_unlocked">ロック解除</string>
     <string name="settings_rebalance_blocked_title">再調整できません</string>
@@ -928,7 +941,7 @@
 
     <!-- Notification copy -->
     <string name="notif_weight_log_title">計量の時間です</string>
-    <string name="notif_weight_log_text">進捗グラフを正確に保つために、今日の体重を記録しましょう。</string>
+    <string name="notif_weight_log_text">進捗グラフを正確に保つため、今日の体重を記録しましょう。</string>
     <string name="settings_health_unavailable">この端末では Health Connect が利用できません。Play ストアからインストールしてからトグルを再度タップしてください。</string>
     <string name="settings_health_profile_unsupported">Health ConnectにはFud AIが許可済みと表示されることがありますが、Androidは仕事用プロファイル、プライベートスペース、複製されたアプリのプロファイルからのHealth Connectの利用を許可していません。スマートフォンのメインプロファイルでFud AIをインストールして開いてください。</string>
     <string name="settings_health_system_unavailable">Health Connectのシステムサービスを利用できません。Android 9以降が必要です。新しいスマートフォンでは、AndroidとGoogle Playシステムのアップデートをインストールして再起動し、もう一度お試しください。</string>
@@ -1029,7 +1042,7 @@
     <!-- Notifications -->
     <string name="notif_channel_streak">連続記録リマインダー</string>
     <string name="notif_channel_streak_desc">食事を記録して連続記録を続けるための毎日のリマインダー。</string>
-    <string name="notif_channel_daily">1日のサマリー</string>
+    <string name="notif_channel_daily">1日のまとめ</string>
     <string name="notif_channel_daily_desc">1日の終わりにカロリーとマクロのサマリーをお届け。</string>
     <string name="notif_channel_weight_goal">体重目標</string>
     <string name="notif_channel_weight_goal_desc">目標体重に到達したときのお祝い。</string>
@@ -1117,17 +1130,17 @@
     <string name="progress_log_first_body_fat">傾向を見るには、最初の体脂肪率を記録してください</string>
     <string name="progress_log_body_fat_title">体脂肪を記録</string>
     <string name="notif_body_fat_log_title">体脂肪チェックイン</string>
-    <string name="notif_body_fat_log_text">体組成の変化を追跡するために、今日の体脂肪率を記録しましょう。</string>
+    <string name="notif_body_fat_log_text">体組成の推移を追うため、今日の体脂肪率を記録しましょう。</string>
     <string name="settings_health_denied">Health Connectでアクセスが許可されませんでした。Health Connectを開き、Fud AIと同期したいデータの種類を許可してください。エネルギーに基づく目標には、アクティブカロリーと総カロリーの両方が必要です。</string>
     <string name="saved_meals_search_placeholder">保存した食事を検索</string>
     <string name="saved_meals_no_match">一致する食事がありません</string>
-    <string name="settings_section_custom_instructions">カスタムAIインストラクション</string>
+    <string name="settings_section_custom_instructions">カスタムAI指示</string>
     <string name="settings_custom_instructions_placeholder">例: ドイツ在住で、ヨーロッパの分量を想定し、ALDI/REWEのブランドを優先します。ボディビルの減量期です。</string>
     <string name="settings_custom_instructions_footer">すべてのAIリクエストと一緒に送信される任意のコンテキスト — 地域、食事制限、トレーニング目標など、毎回繰り返したくない情報。無効にするには空のままにしてください。</string>
     <string name="settings_save">保存</string>
     <string name="settings_saved">保存しました</string>
     <string name="settings_section_fallback">フォールバックプロバイダー</string>
-    <string name="settings_enable_fallback">フォールバックを有効にする</string>
+    <string name="settings_enable_fallback">フォールバックを有効化</string>
     <string name="settings_fallback_footer">プライマリプロバイダーが失敗した場合（過負荷、レート制限、ネットワークエラー）、アプリはこのフォールバックで自動的に再試行します。プライマリと同じプロバイダーも使用できます — 別のモデルを選んでください。</string>
     <string name="widget_all_metrics_label">Fud AI 今日</string>
     <string name="widget_all_metrics_description">今日のカロリー・タンパク質・炭水化物・脂質を1つのウィジェットで確認。</string>
@@ -1174,6 +1187,8 @@
     <string name="cloud_backup_switch_account">Googleアカウントを切り替え</string>
     <string name="cloud_backup_turn_on">オンにする</string>
     <string name="cloud_backup_sign_in_failed">Googleのサインインを開けませんでした。</string>
+    <string name="cloud_backup_error_not_backup">これはFud AIのバックアップではありません。</string>
+    <string name="cloud_backup_error_needs_newer_app">このバックアップには新しいバージョンのFud AIが必要です。</string>
     <string name="cloud_backup_restore_no_space">このバックアップを復元するための空き容量が足りません。空き容量を増やしてから、もう一度お試しください。</string>
     <string name="export_diary_title">食事日記を書き出す</string>
     <string name="import_diary_title">食事日記を読み込む</string>
@@ -1184,6 +1199,7 @@
     <string name="import_add_action">新しい記録として追加</string>
     <string name="import_success">%1$d件の食事記録を読み込みました。</string>
     <string name="import_read_failed">選択したファイルを読み取れませんでした。</string>
+    <string name="import_file_too_large">このファイルは大きすぎるため読み込めません。</string>
     <string name="export_range">期間</string>
     <string name="export_format">フォーマット</string>
     <string name="export_action">書き出す</string>
@@ -1407,6 +1423,7 @@
     <string name="workout_rpe_help_borg">任意 — このセットのきつさ。ボルグスケール：6 = まったくきつくない、20 = 最大限にきつい。整数で入力してください。わからない場合は空欄のままにしてください。</string>
     <string name="cd_remove_image">画像を削除</string>
     <string name="cd_meal_photo">写真%1$d</string>
+    <string name="cd_remove_photo">写真を削除</string>
     <string name="cd_view_full_photo">写真全体を表示</string>
     <string name="cd_add_image">画像を追加</string>
     <string name="cd_open_camera">カメラを開く</string>
@@ -1432,6 +1449,10 @@
     <string name="edit_reprocess_hint">メモを追加してこの記録を調整し（例：大盛り、オリーブオイル多め）、「再処理」をタップします</string>
     <string name="edit_reprocess">再処理</string>
     <string name="edit_reprocessing">再処理中…</string>
+    <string name="edit_section_actions">アクション</string>
+    <string name="edit_save_to_favorites">お気に入りに保存</string>
+    <string name="edit_remove_from_favorites">お気に入りから削除</string>
+    <string name="edit_delete_food_log">食事記録を削除</string>
     <string name="edit_reprocessing_failed">再処理に失敗しました</string>
     <string name="section_date_time">日付と時刻</string>
     <string name="section_share">共有</string>
@@ -1474,6 +1495,10 @@
     <string name="macro_protein_format">タンパク質：%1$s</string>
     <string name="macro_carbs_format">炭水化物：%1$s</string>
     <string name="macro_fat_format">脂質：%1$s</string>
+    <string name="macro_abbrev_protein">P</string>
+    <string name="macro_abbrev_carbs">C</string>
+    <string name="macro_abbrev_fat">F</string>
+    <string name="home_meal_macro_summary_format">%1$dP · %2$dC · %3$dF</string>
     <string name="nutrient_fiber_format">食物繊維：%1$sg</string>
     <string name="nutrient_sugar_format">糖質：%1$sg</string>
     <string name="nutrient_sat_fat_format">飽和脂肪：%1$sg</string>

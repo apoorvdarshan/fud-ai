@@ -125,7 +125,7 @@
     <string name="voice_settings_automatic_footer">В автоматическом режиме используется провайдер, выбранный в разделе «Модели ИИ», если это Gemini, OpenAI, xAI или Qwen и его ключ сохранён; иначе — Fud AI с планом Plus или Pro. Собственные ключи — это ключи, сохранённые в разделе «Модели ИИ».</string>
     <string name="voice_settings_auto_capture">Автоматическая съёмка</string>
     <string name="voice_settings_auto_capture_footer">Когда камера открыта, ассистент делает снимок, как только видит еду. Gemini, Qwen и Fud AI видят камеру постоянно, OpenAI — каждый раз, когда вы говорите, а xAI и GPT-Live её не видят.</string>
-    <string name="voice_settings_confirm_saves">Подтверждение перед сохранением</string>
+    <string name="voice_settings_confirm_saves">Подтверждать перед сохранением</string>
     <string name="voice_settings_confirm_saves_footer">Показывать карточку для подтверждения каждой записи или изменения. Если выключено, изменения сохраняются сразу, и их можно отменить в течение 8 секунд.</string>
     <string name="voice_settings_save_to_coach">Сохранять разговоры в «Тренере»</string>
     <string name="voice_settings_save_to_coach_footer">Сохраняет голосовые разговоры в «Тренере» и при необходимости передаёт недавние сообщения из него поставщику голосового сервиса.</string>

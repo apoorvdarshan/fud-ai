@@ -1,5 +1,5 @@
 <resources>
-    <string name="returning_entry">Vous avez déjà utilisé Fud AI ?</string>
+    <string name="returning_entry">Déjà utilisé Fud AI ?</string>
     <string name="returning_title">Bon retour parmi nous</string>
     <string name="returning_subtitle">Récupérez vos repas, votre poids et vos entraînements, ou repartez de zéro.</string>
     <string name="returning_pick_hint">Choisissez une option ou les deux.</string>
@@ -31,7 +31,7 @@
     <string name="returning_health_denied">Health Connect n’a partagé aucune donnée. Vous pourrez le connecter plus tard dans Réglages.</string>
     <string name="returning_health_read_failed">Impossible de tout lire depuis Health Connect. Réessaie.</string>
     <string name="returning_health_imported_both">Importé : %1$s et %2$s.</string>
-    <string name="returning_health_imported_one">Importé : %1$s.</string>
+    <string name="returning_health_imported_one">Importation terminée : %1$s.</string>
     <string name="returning_health_imported_other">Vos données Health Connect ont été importées.</string>
     <plurals name="returning_health_meals">
         <item quantity="one">%1$d repas</item>

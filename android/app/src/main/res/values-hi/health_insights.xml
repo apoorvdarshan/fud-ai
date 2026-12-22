@@ -13,7 +13,7 @@
     <string name="health_insights_reason_bmi">BMI %1$s</string>
     <string name="health_insights_reason_body_fat">बॉडी फैट %1$d%%</string>
     <string name="health_insights_reason_workouts">हर हफ़्ते %1$s मिनट वर्कआउट</string>
-    <string name="health_insights_reason_steps">हर दिन %1$s कदम</string>
+    <string name="health_insights_reason_steps">रोज़ %1$s कदम</string>
     <string name="health_insights_reason_activity_level">आपके गतिविधि स्तर से</string>
     <string name="health_insights_reason_diet_score">आहार गुणवत्ता %1$d</string>
     <string name="health_insights_reason_diet_not_enough">अभी पर्याप्त लॉग किए गए दिन नहीं हैं</string>
@@ -23,7 +23,7 @@
     <string name="health_insights_since_start">शुरुआत से: %1$s</string>
     <string name="health_insights_since_start_caption">आपके वज़न में बदलाव से</string>
     <string name="health_insights_age_footer">आप जो लॉग करते हैं उससे बना अनुमान, जनसंख्या अध्ययनों पर आधारित। यह चिकित्सीय आकलन नहीं है।</string>
-    <string name="health_insights_how_calculated">यह कैसे गिना जाता है</string>
+    <string name="health_insights_how_calculated">इसकी गणना कैसे होती है</string>
     <string name="health_insights_age_sheet_intro">आपकी स्वास्थ्य आयु आपकी उम्र से शुरू होती है और आपके लॉग किए चार चीज़ों के लिए साल जोड़ती या घटाती है: वज़न, गतिविधि, आहार गुणवत्ता और पानी। यह पिछले 28 दिनों का उपयोग करती है। चारों मिलकर इसे ज़्यादा से ज़्यादा 8 साल नीचे या 12 साल ऊपर ले जा सकते हैं, और यह कभी 18 से नीचे नहीं जाती।</string>
     <string name="health_insights_age_sheet_weight">वज़न: आपके BMI से, यानी आपके वज़न को आपकी लंबाई के वर्ग से भाग देकर। 20 से 25 का BMI कुछ नहीं जोड़ता, इस सीमा से नीचे और ऊपर साल जुड़ते हैं। अगर आपका BMI 25 या ज़्यादा है और आपने बॉडी फैट लॉग किया है, तो कम साल देने पर उसकी जगह बॉडी फैट लिया जाता है, ताकि मांसल शरीर को अतिरिक्त वज़न न गिना जाए।</string>
     <string name="health_insights_age_sheet_activity">गतिविधि: Fud AI में लॉग किए या Health Connect से इम्पोर्ट किए वर्कआउट से, या Health Connect में कदमों की पहुँच पहले से चालू होने पर आपके रोज़ के कदमों से, जो भी ज़्यादा गिना जाए। दोनों न हों तो आपकी प्रोफ़ाइल का गतिविधि स्तर लिया जाता है। लॉग की गई गतिविधि कभी भी आपके गतिविधि स्तर से 1 साल से ज़्यादा प्रतिकूल नहीं गिनी जाती, क्योंकि बहुत कम लोग हर हलचल लॉग करते हैं।</string>
@@ -35,7 +35,7 @@
     <string name="health_insights_grade_excellent">बेहतरीन</string>
     <string name="health_insights_grade_good">अच्छा</string>
     <string name="health_insights_grade_fair">ठीक-ठाक</string>
-    <string name="health_insights_grade_needs_work">सुधार की गुंजाइश</string>
+    <string name="health_insights_grade_needs_work">सुधार की ज़रूरत</string>
     <plurals name="health_insights_scored_days">
         <item quantity="one">स्कोर वाला %1$d दिन</item>
         <item quantity="other">स्कोर वाले %1$d दिन</item>
@@ -49,7 +49,7 @@
     <string name="health_insights_component_saturated_fat">संतृप्त फैट</string>
     <string name="health_insights_component_sodium">सोडियम</string>
     <string name="health_insights_component_a11y">%1$s: 100 में से %2$d</string>
-    <string name="health_insights_furthest">अपनी सिफ़ारिश से सबसे दूर: %1$s</string>
+    <string name="health_insights_furthest">अपने दिशानिर्देश से सबसे दूर: %1$s</string>
     <string name="health_insights_diet_not_enough">स्कोर देखने के लिए कम से कम 3 दिन पोषण विवरण के साथ लॉग करें।</string>
     <string name="health_insights_diet_footer">आपके लॉग किए भोजन के पोषक तत्वों की सामान्य आहार दिशानिर्देशों से तुलना करके स्कोर किया गया। 500 kcal से कम या पोषक विवरण के बिना वाले दिन छोड़ दिए जाते हैं।</string>
     <string name="health_insights_diet_sheet_intro">स्कोर आपके लॉग किए भोजन के पोषक तत्वों की तुलना सामान्य आहार दिशानिर्देशों से करता है। यह प्रति 1,000 kcal मात्रा और ऊर्जा के हिस्सों का उपयोग करता है, इसलिए आंशिक रूप से लॉग किए गए दिन के अंक छूटे हुए भोजन के कारण नहीं कटते।</string>

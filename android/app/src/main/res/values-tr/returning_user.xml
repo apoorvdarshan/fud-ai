@@ -1,5 +1,5 @@
 <resources>
-    <string name="returning_entry">Fud AI\'yı daha önce kullandınız mı?</string>
+    <string name="returning_entry">Fud AI\'ı daha önce kullandınız mı?</string>
     <string name="returning_title">Tekrar hoş geldiniz</string>
     <string name="returning_subtitle">Öğünlerinizi, kilonuzu ve antrenmanlarınızı geri getirin ya da sıfırdan başlayın.</string>
     <string name="returning_pick_hint">Birini ya da ikisini seçin.</string>
@@ -24,7 +24,7 @@
     <string name="returning_drive_unreachable">Google Drive\'a ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin.</string>
     <string name="returning_drive_not_a_backup">Bu dosya bir Fud AI yedeği değil.</string>
     <string name="returning_drive_needs_update">Bu yedek, Fud AI\'nın daha yeni bir sürümünden. Uygulamayı güncelleyip tekrar deneyin.</string>
-    <string name="returning_drive_setup_missing">Bu yedekte tamamlanmış bir kurulum yok, o yüzden şimdi tamamlayalım.</string>
+    <string name="returning_drive_setup_missing">Bu yedekte tamamlanmış bir kurulum yok, şimdi tamamlayalım.</string>
     <string name="returning_health_importing">Health Connect\'ten içe aktarılıyor…</string>
     <string name="returning_health_nothing">Health Connect\'te henüz içe aktarılacak bir şey yok.</string>
     <string name="returning_health_nothing_new">Yedeğinizde Health Connect\'teki her şey zaten vardı.</string>
@@ -38,7 +38,7 @@
         <item quantity="other">%1$d öğün</item>
     </plurals>
     <plurals name="returning_health_weigh_ins">
-        <item quantity="one">%1$d tartım</item>
-        <item quantity="other">%1$d tartım</item>
+        <item quantity="one">%1$d tartı kaydı</item>
+        <item quantity="other">%1$d tartı kaydı</item>
     </plurals>
 </resources>

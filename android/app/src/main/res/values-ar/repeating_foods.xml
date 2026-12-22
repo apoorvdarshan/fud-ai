@@ -17,7 +17,7 @@
     <string name="repeating_paused">متوقف مؤقتًا</string>
     <string name="repeating_switch_label">تكرار %1$s</string>
     <string name="repeating_more_actions">مزيد من الإجراءات لـ %1$s</string>
-    <string name="repeating_empty">الأطعمة التي تتناولها كل يوم، مثل الفيتامين أو قهوة الصباح، يمكن أن تُسجَّل تلقائيًا. افتح طعامًا مسجلًا واختر تكرار.</string>
+    <string name="repeating_empty">يمكن للأطعمة التي تتناولها كل يوم، مثل فيتامين أو قهوة الصباح، أن تُسجَّل تلقائيًا. افتح طعامًا مسجّلًا واختر «تكرار».</string>
     <string name="repeating_caption">يتكرر</string>
     <string name="repeating_saved">سيُسجَّل هذا الطعام تلقائيًا حسب الجدول.</string>
 </resources>

@@ -13,10 +13,10 @@
     <string name="wrapped_share_failed">Şəkli paylaşmaq alınmadı</string>
     <string name="wrapped_progress">Kart %1$d / %2$d</string>
     <string name="wrapped_intro_kicker">Fud AI Wrapped</string>
-    <string name="wrapped_intro_title">Sənin 2026-n Fud AI-da</string>
-    <string name="wrapped_intro_body">Gəl ilinə birlikdə nəzər salaq</string>
+    <string name="wrapped_intro_title">Fud AI ilə 2026-cı ilin</string>
+    <string name="wrapped_intro_body">Gəl ilinə nəzər salaq</string>
     <string name="wrapped_intro_hint">Başlamaq üçün toxun →</string>
-    <string name="wrapped_logs_kicker">İlin qeydlərdə</string>
+    <string name="wrapped_logs_kicker">Qeydlərdə ilin</string>
     <string name="wrapped_days_percent">Bu, ilin indiyədək keçən günlərinin %1$s hissəsidir.</string>
     <string name="wrapped_streak_title">Ən uzun seriya</string>
     <string name="wrapped_date_range">%1$s – %2$s</string>
@@ -24,14 +24,14 @@
     <string name="wrapped_energy_pizza_note">1 pizza ≈ %1$s</string>
     <string name="wrapped_protein_total">%1$s g protein</string>
     <string name="wrapped_protein_average">Orta gündə %1$s g</string>
-    <string name="wrapped_grams">%1$s g</string>
-    <string name="wrapped_top_kicker">Sevimli yeməklərin</string>
+    <string name="wrapped_grams">%1$s q</string>
+    <string name="wrapped_top_kicker">Ən çox yediklərin</string>
     <string name="wrapped_top_title">Təkrar-təkrar</string>
     <string name="wrapped_top_count">×%1$s</string>
     <string name="wrapped_rhythm_kicker">Ritmin</string>
     <string name="wrapped_rhythm_start">Günün adətən saat %1$s radələrində başlayır</string>
     <string name="wrapped_rhythm_favorite">Sevimli öğün</string>
-    <string name="wrapped_badge_early_bird">Tezdən duran</string>
+    <string name="wrapped_badge_early_bird">Erkən duran</string>
     <string name="wrapped_badge_on_time">Vaxtında</string>
     <string name="wrapped_badge_late_starter">Gec başlayan</string>
     <string name="wrapped_busiest_month">Ən aktiv ay</string>
@@ -46,28 +46,28 @@
     <string name="wrapped_lbs">%1$s lbs</string>
     <string name="wrapped_workouts_title">Məşqlər</string>
     <string name="wrapped_personality_kicker">Qida şəxsiyyətin</string>
-    <string name="wrapped_personality_streak_master">Seriya Ustası</string>
+    <string name="wrapped_personality_streak_master">Seriya ustası</string>
     <string name="wrapped_personality_streak_master_body">Ardıcıl 30 gün və ya daha çox. Hər gün burada olmaq sənin super gücündür.</string>
-    <string name="wrapped_personality_protein_pro">Protein Peşəkarı</string>
+    <string name="wrapped_personality_protein_pro">Protein peşəkarı</string>
     <string name="wrapped_personality_protein_pro_body">Orta günün protein hədəfini doldurdu. Əla iş.</string>
-    <string name="wrapped_personality_hydration_hero">Su Qəhrəmanı</string>
+    <string name="wrapped_personality_hydration_hero">Su qəhrəmanı</string>
     <string name="wrapped_personality_hydration_hero_body">Su qeyd etdiyin günlərin ən azı yarısında su hədəfinə çatdın. Parlamağa davam!</string>
-    <string name="wrapped_personality_early_bird">Tezdən Duran</string>
+    <string name="wrapped_personality_early_bird">Erkən duran</string>
     <string name="wrapped_personality_early_bird_body">Günlərin tez başlayır, qeydlərin də.</string>
     <string name="wrapped_personality_explorer">Kəşfiyyatçı</string>
     <string name="wrapped_personality_explorer_body">100-dən çox fərqli yemək. Boşqabın sanki dünya turudur.</string>
-    <string name="wrapped_personality_curious_foodie">Maraqlı Qurman</string>
+    <string name="wrapped_personality_curious_foodie">Maraqlı qurman</string>
     <string name="wrapped_personality_curious_foodie_body">Hər qeyd sənə yediklərin haqqında yeni nəsə öyrətdi.</string>
-    <string name="wrapped_poster_kicker">Sənin 2026-n, hamısı bir yerdə</string>
+    <string name="wrapped_poster_kicker">2026-n, hamısı bir yerdə</string>
     <string name="wrapped_summary_days">Qeyd günləri</string>
-    <string name="wrapped_summary_meals">Öğünlər</string>
+    <string name="wrapped_summary_meals">Yeməklər</string>
     <string name="wrapped_summary_energy">Enerji</string>
     <string name="wrapped_summary_protein">Protein</string>
     <string name="wrapped_summary_top_foods">Top yeməklər</string>
     <string name="wrapped_poster_percent">İlin %1$s hissəsi</string>
     <string name="wrapped_poster_per_day">Gündə %1$s</string>
     <string name="wrapped_poster_day_starts">Gün başlayır</string>
-    <string name="wrapped_poster_towards_goal">hədəfə doğru</string>
+    <string name="wrapped_poster_towards_goal">hədəfinə doğru</string>
     <string name="wrapped_not_now">İndi yox</string>
     <string name="wrapped_follow_title">Fud AI-ı izlə</string>
     <string name="wrapped_follow_body">Yeni funksiyalar, məsləhətlər və ilk baxışlar — birbaşa tərtibatçıdan.</string>
@@ -75,7 +75,7 @@
     <string name="wrapped_support_title">Fud AI-a dəstək ol</string>
     <string name="wrapped_support_body">Fud AI-ı bir müstəqil tərtibatçı hazırlayır. Bəxşişin onun 2027-də böyüməsinə kömək edir.</string>
     <string name="wrapped_plans_title">Plus və Pro</string>
-    <string name="wrapped_plans_body">Qoy AI-ı Fud AI sənin üçün idarə etsin. API açarı yox, quraşdırma yox.</string>
+    <string name="wrapped_plans_body">Süni intellekti Fud AI sənin üçün idarə etsin. Nə API açarı, nə də quraşdırma.</string>
     <string name="wrapped_rate_title">Fud AI xoşuna gəlir?</string>
     <string name="wrapped_rate_body">Google Play-də qiymətləndirmə daha çox insanın Fud AI-ı tapmasına kömək edir.</string>
     <string name="wrapped_rate_cta">Fud AI-ı qiymətləndir</string>
@@ -136,8 +136,8 @@
     </plurals>
 
     <!-- "Your Wrapped is ready" notification -->
-    <string name="wrapped_notification_title">2026 Wrapped hazırdır 🎉</string>
-    <string name="wrapped_notification_body">Fud AI-da ilini gör: ən çox yediklərin, ardıcıl günlərin və qida şəxsiyyətin.</string>
+    <string name="wrapped_notification_title">Sənin 2026 Wrapped-in hazırdır 🎉</string>
+    <string name="wrapped_notification_body">İlinə Fud AI-da bax: ən sevdiyin qidalar, seriyaların və qida şəxsiyyətin.</string>
 
     <!-- Hiding Wrapped -->
     <string name="wrapped_hide_action">Wrapped-i gizlət</string>

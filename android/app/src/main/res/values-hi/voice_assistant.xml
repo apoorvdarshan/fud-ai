@@ -123,7 +123,7 @@
     <string name="voice_settings_automatic_footer">स्वचालित, AI मॉडल में चुने गए प्रदाता का उपयोग करता है जब वह Gemini, OpenAI, xAI या Qwen हो और उसकी कुंजी सहेजी गई हो; वरना Plus या Pro प्लान के साथ Fud AI। आपकी अपनी कुंजियाँ वही हैं जो AI मॉडल में सहेजी गई हैं।</string>
     <string name="voice_settings_auto_capture">फ़ोटो अपने-आप लेना</string>
     <string name="voice_settings_auto_capture_footer">कैमरा खुला होने पर असिस्टेंट खाना दिखते ही फ़ोटो ले लेता है। Gemini, Qwen और Fud AI कैमरा लगातार देखते हैं; OpenAI हर बार जब आप बोलते हैं; xAI और GPT-Live इसे नहीं देख सकते।</string>
-    <string name="voice_settings_confirm_saves">सहेजने से पहले पुष्टि</string>
+    <string name="voice_settings_confirm_saves">सहेजने से पहले पुष्टि करें</string>
     <string name="voice_settings_confirm_saves_footer">हर लॉग या बदलाव की मंज़ूरी के लिए एक कार्ड दिखाएँ। इसे बंद करने पर बदलाव तुरंत सेव होते हैं और 8 सेकंड तक वापस किए जा सकते हैं।</string>
     <string name="voice_settings_save_to_coach">बातचीत कोच में सहेजें</string>
     <string name="voice_settings_save_to_coach_footer">वॉइस बातचीत को कोच में सेव करता है और ज़रूरत पड़ने पर कोच के हाल के मैसेज आपके वॉइस सेवा प्रदाता के साथ शेयर करता है।</string>

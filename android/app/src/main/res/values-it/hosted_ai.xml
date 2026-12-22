@@ -3,7 +3,7 @@
 <resources>
     <!-- Errors -->
     <string name="hosted_error_subscription_required">Hai esaurito le scansioni gratuite. Abbonati a Plus o passa alla tua chiave in Impostazioni → Accesso IA.</string>
-    <string name="hosted_error_quota_exceeded">Hai esaurito le azioni di IA ospitata per oggi. Acquista crediti, potenzia il piano o passa a BYOK.</string>
+    <string name="hosted_error_quota_exceeded">Hai esaurito le azioni dell’IA ospitata per oggi. Acquista crediti, passa a un piano superiore o usa BYOK.</string>
     <string name="hosted_error_rate_limited">L\'IA ospitata è occupata. Attendi un momento e riprova.</string>
     <string name="hosted_error_unavailable">L\'IA ospitata è temporaneamente non disponibile. Riprova tra poco.</string>
     <string name="hosted_error_unauthorized">L\'IA ospitata non è riuscita a identificare il tuo abbonamento. Prova Ripristina acquisti.</string>

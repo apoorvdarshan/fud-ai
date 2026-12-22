@@ -1,6 +1,6 @@
 <resources>
     <!-- Foods that log themselves on a schedule (#805). See values/repeating_foods.xml for context. -->
-    <string name="repeating_title">重复</string>
+    <string name="repeating_title">重复记录</string>
     <string name="repeating_action_repeat">重复…</string>
     <string name="repeating_editor_title">重复食物</string>
     <string name="repeating_days">日期</string>
@@ -9,15 +9,15 @@
     <string name="repeating_pick_days">请至少选择一天。</string>
     <string name="repeating_day_separator">"、"</string>
     <string name="repeating_schedule_format">%1$s %2$s</string>
-    <string name="repeating_skips_format">跳过%1$s</string>
+    <string name="repeating_skips_format">跳过 %1$s</string>
     <string name="repeating_skip_next">跳过下一次</string>
     <string name="repeating_undo">撤销</string>
     <string name="repeating_edit">编辑计划</string>
     <string name="repeating_stop">停止重复</string>
     <string name="repeating_paused">已暂停</string>
-    <string name="repeating_switch_label">重复%1$s</string>
+    <string name="repeating_switch_label">重复 %1$s</string>
     <string name="repeating_more_actions">%1$s的更多操作</string>
-    <string name="repeating_empty">每天都吃的东西，比如维生素或早晨的咖啡，可以自动记录。打开一条已记录的食物并选择“重复”。</string>
-    <string name="repeating_caption">重复</string>
+    <string name="repeating_empty">每天都吃的东西，比如维生素或早上的咖啡，可以自动记录。打开一条已记录的食物，然后选择“重复”。</string>
+    <string name="repeating_caption">重复中</string>
     <string name="repeating_saved">这个食物会按计划自动记录。</string>
 </resources>

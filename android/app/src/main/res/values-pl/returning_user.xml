@@ -24,7 +24,7 @@
     <string name="returning_drive_unreachable">Nie można połączyć się z Dyskiem Google. Sprawdź połączenie i spróbuj ponownie.</string>
     <string name="returning_drive_not_a_backup">Ten plik nie jest kopią zapasową Fud AI.</string>
     <string name="returning_drive_needs_update">Ta kopia pochodzi z nowszej wersji Fud AI. Zaktualizuj aplikację i spróbuj ponownie.</string>
-    <string name="returning_drive_setup_missing">Ta kopia nie zawiera ukończonej konfiguracji, więc dokończmy ją teraz.</string>
+    <string name="returning_drive_setup_missing">Ta kopia zapasowa nie zawiera ukończonej konfiguracji, więc dokończmy ją teraz.</string>
     <string name="returning_health_importing">Importowanie z Health Connect…</string>
     <string name="returning_health_nothing">W Health Connect nie ma jeszcze nic do zaimportowania.</string>
     <string name="returning_health_nothing_new">Kopia zapasowa zawierała już wszystko z Health Connect.</string>

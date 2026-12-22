@@ -102,7 +102,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ %2$@"
+            "value": "%1$@, saat %2$@"
           }
         },
         "uk": {
@@ -278,7 +278,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choisis au moins un jour."
+            "value": "Choisissez au moins un jour."
           }
         },
         "hi": {
@@ -296,13 +296,13 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "1日以上選んでください。"
+            "value": "曜日を1つ以上選んでください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "하루 이상 선택하세요."
+            "value": "요일을 하나 이상 선택하세요."
           }
         },
         "nl": {
@@ -1098,19 +1098,19 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Los alimentos que tomas todos los días, como una vitamina o tu café de la mañana, pueden registrarse solos. Abre una comida registrada y elige Repetir."
+            "value": "Los alimentos que tomas a diario, como una vitamina o tu café de la mañana, pueden registrarse solos. Abre un alimento registrado y elige Repetir."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les aliments que tu prends chaque jour, comme une vitamine ou ton café du matin, peuvent s’enregistrer tout seuls. Ouvre un aliment enregistré et choisis Répéter."
+            "value": "Les aliments que vous prenez chaque jour, comme une vitamine ou votre café du matin, peuvent s'enregistrer tout seuls. Ouvrez un aliment enregistré et choisissez Répéter."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "जो चीज़ें आप हर दिन लेते हैं, जैसे कोई विटामिन या सुबह की कॉफ़ी, वे अपने आप लॉग हो सकती हैं। कोई लॉग किया गया भोजन खोलें और दोहराएं चुनें।"
+            "value": "जो चीज़ें आप हर दिन लेते हैं, जैसे विटामिन या सुबह की कॉफ़ी, वे अपने आप लॉग हो सकती हैं। कोई लॉग किया गया भोजन खोलें और दोहराएँ चुनें।"
           }
         },
         "it": {
@@ -1128,7 +1128,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "비타민이나 아침 커피처럼 매일 먹는 음식은 자동으로 기록될 수 있어요. 기록한 음식을 열고 ‘반복’을 선택하세요."
+            "value": "비타민이나 아침 커피처럼 매일 먹는 음식은 자동으로 기록될 수 있습니다. 기록한 음식을 열고 ‘반복’을 선택하세요."
           }
         },
         "nl": {
@@ -1164,7 +1164,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Her gün aldığınız yiyecekler, örneğin bir vitamin ya da sabah kahveniz, kendiliğinden kaydedilebilir. Kaydedilmiş bir yiyeceği açın ve Tekrarla’yı seçin."
+            "value": "Her gün aldığınız şeyler, örneğin bir vitamin ya da sabah kahveniz, kendiliğinden kaydedilebilir. Kaydedilmiş bir yiyeceği açın ve Tekrarla'yı seçin."
           }
         },
         "uk": {
@@ -1494,7 +1494,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wstrzymano"
+            "value": "Wstrzymane"
           }
         },
         "pt-BR": {
@@ -1700,7 +1700,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ दोहराएं"
+            "value": "%@ दोहराएँ"
           }
         },
         "it": {
@@ -1776,7 +1776,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "متكررة"
+            "value": "المتكررة"
           }
         },
         "az": {
@@ -2054,7 +2054,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "दोहराएं…"
+            "value": "दोहराएँ…"
           }
         },
         "it": {
@@ -2384,7 +2384,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ausgelassen am %@"
+            "value": "Lässt %@ aus"
           }
         },
         "en": {
@@ -2402,7 +2402,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ignoré le %@"
+            "value": "Saute le %@"
           }
         },
         "hi": {
@@ -2438,7 +2438,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pominie %@"
+            "value": "Pomija %@"
           }
         },
         "pt-BR": {
@@ -2816,7 +2816,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zaman"
+            "value": "Saat"
           }
         },
         "uk": {

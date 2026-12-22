@@ -6,7 +6,7 @@
     <string name="hosted_error_quota_exceeded">Dzisiejszy limit akcji hostowanego AI został wyczerpany. Kup kredyty, przejdź na wyższy plan lub przełącz się na BYOK.</string>
     <string name="hosted_error_rate_limited">Hostowane AI jest teraz obciążone. Poczekaj chwilę i spróbuj ponownie.</string>
     <string name="hosted_error_unavailable">Hostowane AI jest chwilowo niedostępne. Spróbuj ponownie za chwilę.</string>
-    <string name="hosted_error_unauthorized">Hostowane AI nie może rozpoznać twojej subskrypcji. Spróbuj opcji Przywróć zakupy.</string>
+    <string name="hosted_error_unauthorized">Hostowane AI nie mogło rozpoznać twojej subskrypcji. Spróbuj opcji Przywróć zakupy.</string>
     <string name="hosted_error_too_many_images">Hostowane AI przyjmuje maksymalnie 3 zdjęcia na żądanie.</string>
     <string name="hosted_error_too_large">To żądanie jest za duże dla Hostowanego AI. Użyj mniejszego zdjęcia lub krótszego tekstu.</string>
     <string name="hosted_error_audio_too_long">Nagrania dla Hostowanego AI mogą trwać maksymalnie 2 minuty. Nagraj krótsze.</string>
@@ -102,7 +102,7 @@
     <string name="onboarding_ai_hosted_active">Aktywny plan: %s</string>
     <string name="onboarding_ai_hosted_inactive">Masz 3 darmowe skany AI, aby wypróbować Fud AI. Potem wybierz Plus lub przełącz się na własny klucz w Ustawieniach. Nic w aplikacji nie jest zablokowane.</string>
     <string name="onboarding_ai_hosted_use_byok">Użyj zamiast tego BYOK</string>
-    <string name="onboarding_ai_hosted_notice_analysis_body">Zdjęcia jedzenia, transkrypcje głosowe i wpisane posiłki są przetwarzane przez hostowaną usługę Fud AI.</string>
+    <string name="onboarding_ai_hosted_notice_analysis_body">Zdjęcia posiłków, transkrypcje głosu i wpisane posiłki są przetwarzane przez hostowaną usługę Fud AI.</string>
     <string name="onboarding_ai_hosted_notice_local_body">Twój dziennik jedzenia, historia wagi i historia tkanki tłuszczowej zostają na tym urządzeniu.</string>
 
     <!-- Tip jar (Google Play) -->
@@ -113,6 +113,6 @@
     <string name="tip_feast">Uczta</string>
     <string name="tip_supporter">Wspierający</string>
     <string name="tip_thanks_title">Dziękujemy!</string>
-    <string name="tip_thanks_body">Dzięki twojemu wsparciu Fud AI pozostaje darmowe dla wszystkich.</string>
+    <string name="tip_thanks_body">Dzięki Twojemu wsparciu Fud AI pozostaje darmowe dla wszystkich.</string>
     <string name="tip_unavailable">Napiwki są teraz niedostępne.</string>
 </resources>

@@ -3,8 +3,8 @@
     <!-- Progress health insights: health age and diet quality score (#817, #820). Rules in shared/health-insights/README.md. -->
     <string name="health_insights_age_title">Возраст здоровья</string>
     <string name="health_insights_your_age">Ваш возраст: %1$d</string>
-    <string name="health_insights_younger">Моложе вашего возраста</string>
-    <string name="health_insights_older">Старше вашего возраста</string>
+    <string name="health_insights_younger">Меньше вашего возраста</string>
+    <string name="health_insights_older">Больше вашего возраста</string>
     <string name="health_insights_matches">Совпадает с вашим возрастом</string>
     <string name="health_insights_factor_weight">Вес</string>
     <string name="health_insights_factor_activity">Активность</string>
@@ -35,12 +35,12 @@
     <string name="health_insights_grade_excellent">Отлично</string>
     <string name="health_insights_grade_good">Хорошо</string>
     <string name="health_insights_grade_fair">Средне</string>
-    <string name="health_insights_grade_needs_work">Есть над чем поработать</string>
+    <string name="health_insights_grade_needs_work">Есть над чем работать</string>
     <plurals name="health_insights_scored_days">
-        <item quantity="one">%1$d день с оценкой</item>
-        <item quantity="few">%1$d дня с оценкой</item>
-        <item quantity="many">%1$d дней с оценкой</item>
-        <item quantity="other">%1$d дня с оценкой</item>
+        <item quantity="one">%1$d оценённый день</item>
+        <item quantity="few">%1$d оценённых дня</item>
+        <item quantity="many">%1$d оценённых дней</item>
+        <item quantity="other">%1$d оценённого дня</item>
     </plurals>
     <string name="health_insights_component_fiber">Клетчатка</string>
     <string name="health_insights_component_fat_quality">Качество жиров</string>

@@ -22,7 +22,7 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld يوم على التوالي"
+                  "value" : "يوم واحد على التوالي"
                 }
               },
               "other" : {
@@ -34,7 +34,7 @@
               "two" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld يوم على التوالي"
+                  "value" : "يومان على التوالي"
                 }
               },
               "zero" : {
@@ -88,13 +88,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld Tag am Stück"
+                  "value" : "%lld Tag in Folge"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld Tage am Stück"
+                  "value" : "%lld Tage in Folge"
                 }
               }
             }
@@ -1006,7 +1006,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "체중 기록 %lld회"
+            "value" : "체중 %lld회 기록"
           }
         },
         "nl" : {
@@ -1564,13 +1564,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Circa %lld pizza"
+                  "value" : "Pari a circa %lld pizza"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Circa %lld pizze"
+                  "value" : "Pari a circa %lld pizze"
                 }
               }
             }
@@ -1919,7 +1919,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "食事のほかに"
+            "value" : "食事以外も"
           }
         },
         "ko" : {
@@ -1937,7 +1937,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Poza jedzeniem"
+            "value" : "Nie tylko jedzenie"
           }
         },
         "pt-BR" : {
@@ -1973,7 +1973,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "饮食之外"
+            "value" : "不止饮食"
           }
         }
       }
@@ -2026,7 +2026,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il mese più attivo"
+            "value" : "Mese più attivo"
           }
         },
         "ja" : {
@@ -2056,7 +2056,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mês mais movimentado"
+            "value" : "Mês mais ativo"
           }
         },
         "ro" : {
@@ -3019,7 +3019,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Baví tě Fud AI?"
+            "value" : "Líbí se ti Fud AI?"
           }
         },
         "de" : {
@@ -3073,7 +3073,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Podoba ci się Fud AI?"
+            "value" : "Podoba Ci się Fud AI?"
           }
         },
         "pt-BR" : {
@@ -3097,7 +3097,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fud AI'ı beğendin mi?"
+            "value" : "Fud AI'ı beğendiniz mi?"
           }
         },
         "uk" : {
@@ -3798,13 +3798,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "إخفاء Wrapped الخاص بك لعام 2026؟"
+            "value" : "هل تريد إخفاء ملخّص عامك 2026؟"
           }
         },
         "az" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "2026 Wrapped-ini gizlədək?"
+            "value" : "2026 Wrapped gizlədilsin?"
           }
         },
         "cs" : {
@@ -3816,7 +3816,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dein 2026 Wrapped ausblenden?"
+            "value" : "Dein Wrapped 2026 ausblenden?"
           }
         },
         "es" : {
@@ -3846,7 +3846,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "あなたの2026 Wrappedを非表示にしますか？"
+            "value" : "2026年のWrappedを非表示にしますか？"
           }
         },
         "ko" : {
@@ -3858,13 +3858,13 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Je 2026 Wrapped verbergen?"
+            "value" : "Je Wrapped 2026 verbergen?"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ukryć twój Wrapped 2026?"
+            "value" : "Ukryć Twój Wrapped 2026?"
           }
         },
         "pt-BR" : {
@@ -3941,7 +3941,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rejoignez la communauté"
+            "value" : "Rejoindre la communauté"
           }
         },
         "hi" : {
@@ -3965,7 +3965,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "커뮤니티에 참여하기"
+            "value" : "커뮤니티 참여하기"
           }
         },
         "nl" : {
@@ -3983,7 +3983,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Entre para a comunidade"
+            "value" : "Entre na comunidade"
           }
         },
         "ro" : {
@@ -4048,7 +4048,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De arranque tardío"
+            "value" : "Sin prisa"
           }
         },
         "fr" : {
@@ -4078,13 +4078,13 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "늦깎이형"
+            "value" : "느긋한 시작"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Laatbloeier"
+            "value" : "Laatstarter"
           }
         },
         "pl" : {
@@ -4203,7 +4203,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fud AI zajmie się AI za ciebie. Bez kluczy API, bez konfiguracji."
+            "value" : "Fud AI zajmie się AI za Ciebie. Bez kluczy API, bez konfiguracji."
           }
         },
         "pt-BR" : {
@@ -4316,7 +4316,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zobacz, jak minął ci ten rok"
+            "value" : "Zobacz, jak minął Ci ten rok"
           }
         },
         "pt-BR" : {
@@ -4352,7 +4352,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "一起回顾你的这一年"
+            "value" : "一起回顾你的这一年吧"
           }
         }
       }
@@ -4512,7 +4512,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "मील"
+            "value" : "भोजन"
           }
         },
         "it" : {
@@ -4560,7 +4560,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Записи еды"
+            "value" : "Приёмы пищи"
           }
         },
         "tr" : {
@@ -4940,7 +4940,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Akorát včas"
+            "value" : "Přesně včas"
           }
         },
         "de" : {
@@ -5030,7 +5030,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "准时开饭"
+            "value" : "准时派"
           }
         }
       }
@@ -5993,13 +5993,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fud AIであなたの1年を振り返ろう：よく食べた食品、連続記録、そしてあなたの食のタイプをチェック。"
+            "value" : "Fud AIでの1年を振り返ろう：よく食べたもの、連続記録、食のタイプ。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fud AI에서 나의 한 해를 확인해 보세요: 가장 많이 먹은 음식, 연속 기록, 나만의 식습관 유형까지."
+            "value" : "Fud AI에서 보낸 한 해를 확인하세요: 자주 먹은 음식, 연속 기록, 음식 성향까지."
           }
         },
         "nl" : {
@@ -6136,7 +6136,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Partajează"
+            "value" : "Distribuie"
           }
         },
         "ru" : {
@@ -6635,13 +6635,13 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "To je %@ letošních dní."
+            "value" : "To je %@ dosavadních dní letošního roku."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Das sind %@ aller bisherigen Tage dieses Jahres."
+            "value" : "Das sind %@ der bisherigen Tage dieses Jahres."
           }
         },
         "es" : {
@@ -6653,13 +6653,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Soit %@ des jours de l'année jusqu'ici."
+            "value" : "Soit %@ des jours écoulés cette année."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "यह इस साल अब तक के %@ दिन हैं।"
+            "value" : "यानी इस साल अब तक के %@ दिन।"
           }
         },
         "it" : {
@@ -6707,13 +6707,13 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Это %@ дней этого года."
+            "value" : "Это %@ всех дней года на сегодня."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bu, bu yıl şimdiye kadarki günlerin %@ kadarı."
+            "value" : "Bu, yılın şimdiye kadarki günlerinin %@ kadarı."
           }
         },
         "uk" : {
@@ -6784,7 +6784,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "好奇心旺盛なフーディー"
+            "value" : "好奇心いっぱいのグルメ"
           }
         },
         "ko" : {
@@ -6820,7 +6820,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Любопытный гурман"
+            "value" : "Любознательный гурман"
           }
         },
         "tr" : {
@@ -6897,7 +6897,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "朝型さん"
+            "value" : "早起きさん"
           }
         },
         "ko" : {
@@ -6998,7 +6998,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "खोजी"
+            "value" : "फ़ूड एक्सप्लोरर"
           }
         },
         "it" : {
@@ -7010,13 +7010,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "グルメ探検家"
+            "value" : "食の冒険家"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "음식 탐험가"
+            "value" : "미식 탐험가"
           }
         },
         "nl" : {
@@ -7159,7 +7159,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Герой гидратации"
+            "value" : "Герой водного баланса"
           }
         },
         "tr" : {
@@ -7230,7 +7230,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il Campione di Proteine"
+            "value" : "Il Campione delle Proteine"
           }
         },
         "ja" : {
@@ -7254,7 +7254,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Białkowy pro"
+            "value" : "Białkowy as"
           }
         },
         "pt-BR" : {
@@ -7801,7 +7801,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "あなたが食べたもの"
+            "value" : "食べたもの"
           }
         },
         "ko" : {
@@ -8767,7 +8767,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ти на %@ ближче до цілі"
+            "value" : "Ти на %@ ближче до мети"
           }
         },
         "zh-Hans" : {
@@ -8784,7 +8784,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wrapped الخاص بك لعام 2026"
+            "value" : "ملخّص عامك 2026"
           }
         },
         "az" : {
@@ -8802,7 +8802,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dein 2026 Wrapped"
+            "value" : "Dein Wrapped 2026"
           }
         },
         "es" : {
@@ -8897,7 +8897,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wrapped الخاص بك لعام 2026 جاهز 🎉"
+            "value" : "ملخّص عامك 2026 جاهز 🎉"
           }
         },
         "az" : {
@@ -8915,7 +8915,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dein 2026 Wrapped ist da 🎉"
+            "value" : "Dein Wrapped 2026 ist da 🎉"
           }
         },
         "es" : {
@@ -8945,19 +8945,19 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "あなたの2026 Wrappedが完成しました 🎉"
+            "value" : "2026年のWrappedができました 🎉"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "나의 2026 Wrapped가 준비됐어요 🎉"
+            "value" : "2026 Wrapped가 준비됐어요 🎉"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jouw 2026 Wrapped staat klaar 🎉"
+            "value" : "Je Wrapped 2026 staat klaar 🎉"
           }
         },
         "pl" : {
@@ -9088,7 +9088,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anul tău 2026 pe Fud AI"
+            "value" : "Anul tău 2026 în Fud AI"
           }
         },
         "ru" : {
@@ -9183,13 +9183,13 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jouw 2026 in één"
+            "value" : "Jouw 2026 in één oogopslag"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Twój 2026 w pigułce"
+            "value" : "Twój rok 2026 w pigułce"
           }
         },
         "pt-BR" : {
@@ -9201,7 +9201,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "2026-ul tău, într-un singur loc"
+            "value" : "Anul tău 2026, pe scurt"
           }
         },
         "ru" : {
@@ -9462,13 +9462,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يبدأ يومك عادةً في %@"
+            "value" : "يبدأ يومك عادةً الساعة %@"
           }
         },
         "az" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Günün adətən %@ başlayır"
+            "value" : "Günün adətən saat %@ radələrində başlayır"
           }
         },
         "cs" : {
@@ -9498,7 +9498,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "आपका दिन आमतौर पर %@ शुरू होता है"
+            "value" : "आपका दिन आमतौर पर %@ पर शुरू होता है"
           }
         },
         "it" : {
@@ -9552,7 +9552,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Günün genelde şu saatte başlıyor: %@"
+            "value" : "Günün genelde %@ civarında başlıyor"
           }
         },
         "uk" : {
@@ -9593,7 +9593,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dein Ernährungstyp"
+            "value" : "Deine Food-Persönlichkeit"
           }
         },
         "es" : {
@@ -9855,7 +9855,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "나의 식사 리듬"
+            "value" : "나의 리듬"
           }
         },
         "nl" : {
@@ -9950,7 +9950,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "आपके टॉप खाने"
+            "value" : "आपके टॉप फ़ूड"
           }
         },
         "it" : {
@@ -9962,7 +9962,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "あなたのトップフード"
+            "value" : "よく食べたもの"
           }
         },
         "ko" : {
@@ -10075,13 +10075,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "記録でふりかえる1年"
+            "value" : "記録で振り返る1年"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "한 해의 기록"
+            "value" : "기록으로 본 한 해"
           }
         },
         "nl" : {
@@ -10129,7 +10129,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你的记录之年"
+            "value" : "你的年度记录"
           }
         }
       }
@@ -10505,7 +10505,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "směrem k cíli"
+            "value" : "k tvému cíli"
           }
         },
         "de" : {
@@ -10589,7 +10589,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "на шляху до мети"
+            "value" : "до мети"
           }
         },
         "zh-Hans" : {
@@ -10654,13 +10654,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "回の計測"
+            "value" : "回の体重記録"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "번 측정"
+            "value" : "회 체중 기록"
           }
         },
         "nl" : {

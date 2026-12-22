@@ -2,7 +2,7 @@
     <string name="health_workouts_title">Tréninky z Health Connect</string>
     <string name="health_workouts_imported_badge">Importováno</string>
     <string name="health_workouts_no_range">V tomto období nejsou žádné tréninky z Health Connect</string>
-    <string name="health_workouts_stat_sessions">Aktivity</string>
+    <string name="health_workouts_stat_sessions">Tréninky</string>
     <string name="health_workouts_chart_description">Tréninky z Health Connect po dnech od %1$s do %2$s. Celkem aktivit: %3$d.</string>
     <string name="health_workouts_footnote">Kopie jen pro čtení z aplikací, které sdílejí tréninky s Health Connect. Upravuj nebo maž je v aplikaci, která je zaznamenala. Nemění cíle podle spálené energie ani vypočtený výdej z tréninků.</string>
     <string name="health_workouts_distance_km">%1$s km</string>

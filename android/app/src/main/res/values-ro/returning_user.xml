@@ -24,14 +24,14 @@
     <string name="returning_drive_unreachable">Nu se poate accesa Google Drive. Verifică-ți conexiunea și încearcă din nou.</string>
     <string name="returning_drive_not_a_backup">Acest fișier nu este un backup Fud AI.</string>
     <string name="returning_drive_needs_update">Acest backup provine dintr-o versiune mai nouă de Fud AI. Actualizează aplicația, apoi încearcă din nou.</string>
-    <string name="returning_drive_setup_missing">Acest backup nu include o configurare finalizată, așa că o finalizăm acum.</string>
+    <string name="returning_drive_setup_missing">Acest backup nu include o configurare finalizată, așa că hai s-o terminăm acum.</string>
     <string name="returning_health_importing">Se importă din Health Connect…</string>
     <string name="returning_health_nothing">Încă nu există nimic de importat din Health Connect.</string>
     <string name="returning_health_nothing_new">Backupul tău avea deja tot ce era în Health Connect.</string>
     <string name="returning_health_denied">Health Connect nu a partajat date. Îl poți conecta mai târziu din Setări.</string>
     <string name="returning_health_read_failed">Nu s-a putut citi tot din Health Connect. Încearcă din nou.</string>
     <string name="returning_health_imported_both">Importat: %1$s și %2$s.</string>
-    <string name="returning_health_imported_one">Importat: %1$s.</string>
+    <string name="returning_health_imported_one">Import finalizat: %1$s.</string>
     <string name="returning_health_imported_other">Datele tale din Health Connect au fost importate.</string>
     <plurals name="returning_health_meals">
         <item quantity="one">%1$d masă</item>

@@ -12,7 +12,7 @@
     <string name="wrapped_save_failed">图片保存失败</string>
     <string name="wrapped_share_failed">图片分享失败</string>
     <string name="wrapped_progress">第 %1$d 张，共 %2$d 张</string>
-    <string name="wrapped_intro_kicker">Fud AI Wrapped</string>
+    <string name="wrapped_intro_kicker">Fud AI 年度回顾</string>
     <string name="wrapped_intro_title">你在 Fud AI 的 2026</string>
     <string name="wrapped_intro_body">一起回顾你的这一年吧</string>
     <string name="wrapped_intro_hint">轻点开始 →</string>
@@ -24,7 +24,7 @@
     <string name="wrapped_energy_pizza_note">1 个披萨 ≈ %1$s</string>
     <string name="wrapped_protein_total">%1$s g 蛋白质</string>
     <string name="wrapped_protein_average">平均每天 %1$s g</string>
-    <string name="wrapped_grams">%1$s g</string>
+    <string name="wrapped_grams">%1$s 克</string>
     <string name="wrapped_top_kicker">你的最爱食物</string>
     <string name="wrapped_top_title">单曲循环</string>
     <string name="wrapped_top_count">×%1$s</string>
@@ -46,7 +46,7 @@
     <string name="wrapped_lbs">%1$s lbs</string>
     <string name="wrapped_workouts_title">运动</string>
     <string name="wrapped_personality_kicker">你的饮食人格</string>
-    <string name="wrapped_personality_streak_master">连胜大师</string>
+    <string name="wrapped_personality_streak_master">连续打卡大师</string>
     <string name="wrapped_personality_streak_master_body">连续 30 天以上。坚持就是你的超能力。</string>
     <string name="wrapped_personality_protein_pro">蛋白质达人</string>
     <string name="wrapped_personality_protein_pro_body">你的日均蛋白质达标了。干得漂亮！</string>
@@ -58,7 +58,7 @@
     <string name="wrapped_personality_explorer_body">超过 100 种不同食物。你的餐盘就是一场环球之旅。</string>
     <string name="wrapped_personality_curious_foodie">好奇吃货</string>
     <string name="wrapped_personality_curious_foodie_body">每一次记录，都让你更了解自己吃的东西。</string>
-    <string name="wrapped_poster_kicker">你的 2026，尽在一图</string>
+    <string name="wrapped_poster_kicker">你的 2026，尽在于此</string>
     <string name="wrapped_summary_days">记录天数</string>
     <string name="wrapped_summary_meals">餐数</string>
     <string name="wrapped_summary_energy">能量</string>
@@ -67,7 +67,7 @@
     <string name="wrapped_poster_percent">占全年 %1$s</string>
     <string name="wrapped_poster_per_day">每天 %1$s</string>
     <string name="wrapped_poster_day_starts">一天开始于</string>
-    <string name="wrapped_poster_towards_goal">向目标迈进</string>
+    <string name="wrapped_poster_towards_goal">迈向目标</string>
     <string name="wrapped_not_now">以后再说</string>
     <string name="wrapped_follow_title">关注 Fud AI</string>
     <string name="wrapped_follow_body">新功能、小技巧和抢先看，开发者第一手分享。</string>
@@ -75,7 +75,7 @@
     <string name="wrapped_support_title">支持 Fud AI</string>
     <string name="wrapped_support_body">Fud AI 由一位独立开发者打造。你的打赏让它在 2027 年继续成长。</string>
     <string name="wrapped_plans_title">Plus 和 Pro</string>
-    <string name="wrapped_plans_body">让 Fud AI 替你搞定 AI。无需 API 密钥，无需设置。</string>
+    <string name="wrapped_plans_body">让 Fud AI 为你搞定 AI。无需 API 密钥，无需设置。</string>
     <string name="wrapped_rate_title">喜欢 Fud AI 吗？</string>
     <string name="wrapped_rate_body">在 Google Play 上评分，帮助更多人发现 Fud AI。</string>
     <string name="wrapped_rate_cta">给 Fud AI 评分</string>
@@ -99,7 +99,7 @@
         <item quantity="other">有 %1$s 天达成每日目标</item>
     </plurals>
     <plurals name="wrapped_weigh_ins">
-        <item quantity="other">记录了 %1$s 次体重</item>
+        <item quantity="other">记录了 %1$s 次称重</item>
     </plurals>
     <plurals name="wrapped_workouts_count">
         <item quantity="other">%1$s 次</item>
@@ -124,7 +124,7 @@
 
     <!-- "Your Wrapped is ready" notification -->
     <string name="wrapped_notification_title">你的 2026 年度回顾已就绪 🎉</string>
-    <string name="wrapped_notification_body">在 Fud AI 回顾你的一年：最爱的食物、连续记录和饮食性格。</string>
+    <string name="wrapped_notification_body">在 Fud AI 回顾你的一年：最常吃的食物、连续记录和你的饮食人格。</string>
 
     <!-- Hiding Wrapped -->
     <string name="wrapped_hide_action">隐藏年度回顾</string>

@@ -3,8 +3,8 @@
     <!-- Progress health insights: health age and diet quality score (#817, #820). Rules in shared/health-insights/README.md. -->
     <string name="health_insights_age_title">Età della salute</string>
     <string name="health_insights_your_age">La tua età: %1$d</string>
-    <string name="health_insights_younger">Più giovane della tua età</string>
-    <string name="health_insights_older">Più grande della tua età</string>
+    <string name="health_insights_younger">Sotto la tua età</string>
+    <string name="health_insights_older">Sopra la tua età</string>
     <string name="health_insights_matches">Uguale alla tua età</string>
     <string name="health_insights_factor_weight">Peso</string>
     <string name="health_insights_factor_activity">Attività</string>
@@ -21,8 +21,8 @@
     <string name="health_insights_reason_water_off">Il monitoraggio dell’acqua è disattivato</string>
     <string name="health_insights_reason_water_not_enough">Non ci sono ancora abbastanza registrazioni di acqua</string>
     <string name="health_insights_since_start">Da quando hai iniziato: %1$s</string>
-    <string name="health_insights_since_start_caption">dal tuo cambiamento di peso</string>
-    <string name="health_insights_age_footer">Una stima da ciò che registri, basata su studi di popolazione. Non è una valutazione medica.</string>
+    <string name="health_insights_since_start_caption">dalla variazione del tuo peso</string>
+    <string name="health_insights_age_footer">Una stima basata su ciò che registri e su studi di popolazione. Non è una valutazione medica.</string>
     <string name="health_insights_how_calculated">Come viene calcolato</string>
     <string name="health_insights_age_sheet_intro">La tua età della salute parte dalla tua età e aggiunge o toglie anni per quattro cose che registri: peso, attività, qualità della dieta e acqua. Usa gli ultimi 28 giorni. Insieme, le quattro possono spostarla al massimo di 8 anni in meno o 12 in più, e non scende mai sotto i 18.</string>
     <string name="health_insights_age_sheet_weight">Peso: dal tuo IMC, il peso diviso per l’altezza al quadrato. Un IMC da 20 a 25 non aggiunge nulla, mentre sotto o sopra si aggiungono anni. Se il tuo IMC è 25 o più e hai registrato il grasso corporeo, si usa il grasso corporeo quando dà meno anni, così una corporatura muscolosa non conta come peso in più.</string>
@@ -37,10 +37,10 @@
     <string name="health_insights_grade_fair">Discreta</string>
     <string name="health_insights_grade_needs_work">Da migliorare</string>
     <plurals name="health_insights_scored_days">
-        <item quantity="one">%1$d giorno con punteggio</item>
-        <item quantity="other">%1$d giorni con punteggio</item>
+        <item quantity="one">%1$d giorno valutato</item>
+        <item quantity="other">%1$d giorni valutati</item>
     </plurals>
-    <string name="health_insights_component_fiber">Fibra</string>
+    <string name="health_insights_component_fiber">Fibre</string>
     <string name="health_insights_component_fat_quality">Qualità dei grassi</string>
     <string name="health_insights_component_micronutrients">Vitamine e minerali</string>
     <string name="health_insights_component_protein">Proteine</string>
@@ -49,9 +49,9 @@
     <string name="health_insights_component_saturated_fat">Grassi saturi</string>
     <string name="health_insights_component_sodium">Sodio</string>
     <string name="health_insights_component_a11y">%1$s: %2$d su 100</string>
-    <string name="health_insights_furthest">Più lontano dalla sua indicazione: %1$s</string>
+    <string name="health_insights_furthest">Più lontano dalla sua linea guida: %1$s</string>
     <string name="health_insights_diet_not_enough">Registra almeno 3 giorni con i dettagli nutrizionali per vedere un punteggio.</string>
-    <string name="health_insights_diet_footer">Calcolato dai nutrienti dei cibi registrati rispetto alle indicazioni alimentari generali. I giorni sotto 500 kcal o senza dettagli sui nutrienti sono esclusi.</string>
+    <string name="health_insights_diet_footer">Calcolato dai nutrienti degli alimenti registrati secondo linee guida alimentari generali. I giorni sotto le 500 kcal o senza dettagli nutrizionali sono esclusi.</string>
     <string name="health_insights_diet_sheet_intro">Il punteggio confronta i nutrienti dei cibi che registri con le indicazioni alimentari generali. Usa quantità per 1.000 kcal e quote di energia, così un giorno registrato solo in parte non viene penalizzato per i cibi mancanti.</string>
     <string name="health_insights_diet_sheet_parts">Ha otto parti: fibra (15 punti), qualità dei grassi, cioè il rapporto tra grassi insaturi e saturi (15), vitamine e minerali rispetto ai valori giornalieri (20), proteine (10), omega-3 (5), zuccheri aggiunti (15), grassi saturi (10) e sodio (10). Una parte viene valutata solo quando la maggior parte dell’energia del giorno viene da cibi che indicano quel nutriente.</string>
     <string name="health_insights_diet_sheet_days">Un giorno riceve un punteggio quando ha almeno 500 kcal registrate e si può valutare almeno metà dei punti. Il punteggio di una settimana o di un mese è la media dei giorni con punteggio e ne richiede almeno 3. Ogni barra è la media di quella parte, e la parte più lontana dalla sua indicazione è quella che perde più punti.</string>

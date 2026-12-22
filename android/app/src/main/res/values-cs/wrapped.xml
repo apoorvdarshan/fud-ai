@@ -13,14 +13,14 @@
     <string name="wrapped_share_failed">Obrázek se nepodařilo sdílet</string>
     <string name="wrapped_progress">Karta %1$d z %2$d</string>
     <string name="wrapped_intro_kicker">Fud AI Wrapped</string>
-    <string name="wrapped_intro_title">Tvůj rok 2026 ve Fud AI</string>
+    <string name="wrapped_intro_title">Tvůj rok 2026 s Fud AI</string>
     <string name="wrapped_intro_body">Pojďme se ohlédnout za tvým rokem</string>
     <string name="wrapped_intro_hint">Klepni a začni →</string>
     <string name="wrapped_logs_kicker">Tvůj rok v záznamech</string>
     <string name="wrapped_days_percent">To je %1$s dosavadních dní letošního roku.</string>
     <string name="wrapped_streak_title">Nejdelší série</string>
     <string name="wrapped_date_range">%1$s – %2$s</string>
-    <string name="wrapped_food_kicker">Na tvém talíři</string>
+    <string name="wrapped_food_kicker">Tvůj jídelníček</string>
     <string name="wrapped_energy_pizza_note">1 pizza ≈ %1$s</string>
     <string name="wrapped_protein_total">%1$s g bílkovin</string>
     <string name="wrapped_protein_average">%1$s g za průměrný den</string>
@@ -163,7 +163,7 @@
 
     <!-- "Your Wrapped is ready" notification -->
     <string name="wrapped_notification_title">Tvůj Wrapped 2026 je připravený 🎉</string>
-    <string name="wrapped_notification_body">Podívej se na svůj rok ve Fud AI: oblíbená jídla, série a jídelní osobnost.</string>
+    <string name="wrapped_notification_body">Podívej se na svůj rok ve Fud AI: tvoje nejoblíbenější jídla, série a jídelní osobnost.</string>
 
     <!-- Hiding Wrapped -->
     <string name="wrapped_hide_action">Skrýt Wrapped</string>

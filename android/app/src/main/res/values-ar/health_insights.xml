@@ -19,11 +19,11 @@
     <string name="health_insights_reason_diet_not_enough">لا توجد أيام مسجلة كافية بعد</string>
     <string name="health_insights_reason_water_percent">%1$d%% من هدف الماء</string>
     <string name="health_insights_reason_water_off">تتبع الماء متوقف</string>
-    <string name="health_insights_reason_water_not_enough">لا توجد تسجيلات ماء كافية بعد</string>
+    <string name="health_insights_reason_water_not_enough">لا توجد سجلات ماء كافية بعد</string>
     <string name="health_insights_since_start">منذ أن بدأت: %1$s</string>
-    <string name="health_insights_since_start_caption">بسبب تغيّر وزنك</string>
-    <string name="health_insights_age_footer">تقدير مما تسجله، مبني على دراسات سكانية. وليس تقييمًا طبيًا.</string>
-    <string name="health_insights_how_calculated">طريقة الحساب</string>
+    <string name="health_insights_since_start_caption">من تغيّر وزنك</string>
+    <string name="health_insights_age_footer">تقدير مبني على ما تسجله ومستند إلى دراسات سكانية. وليس تقييمًا طبيًا.</string>
+    <string name="health_insights_how_calculated">كيف يُحسب هذا</string>
     <string name="health_insights_age_sheet_intro">يبدأ عمرك الصحي من عمرك ويضيف سنوات أو يطرحها لأربعة أشياء تسجلها: الوزن والنشاط وجودة النظام الغذائي والماء. ويستخدم آخر 28 يومًا. معًا يمكن لهذه الأربعة أن تحركه 8 سنوات للأسفل أو 12 سنة للأعلى على الأكثر، ولا ينزل أبدًا عن 18.</string>
     <string name="health_insights_age_sheet_weight">الوزن: من مؤشر كتلة الجسم، أي وزنك مقسومًا على مربع طولك. المؤشر من 20 إلى 25 لا يضيف شيئًا، وتُضاف سنوات تحت هذا النطاق وفوقه. إذا كان مؤشرك 25 أو أكثر وسجلت نسبة الدهون، تُستخدم نسبة الدهون بدلًا منه إن أعطت سنوات أقل، حتى لا تُحسب البنية العضلية وزنًا زائدًا.</string>
     <string name="health_insights_age_sheet_activity">النشاط: من التمارين التي تسجلها في Fud AI أو تستوردها من Health Connect، أو من خطواتك اليومية إذا كان الوصول إلى الخطوات في Health Connect مفعّلًا مسبقًا، أيهما يُحتسب أكثر. وبدونهما يُستخدم مستوى النشاط في ملفك الشخصي. لا يُحتسب النشاط المسجل أبدًا بأكثر من سنة واحدة ضد ما يعطيه مستوى نشاطك، لأن قلة من الناس يسجلون كل حركة.</string>
@@ -37,12 +37,12 @@
     <string name="health_insights_grade_fair">مقبول</string>
     <string name="health_insights_grade_needs_work">يحتاج إلى تحسين</string>
     <plurals name="health_insights_scored_days">
-        <item quantity="zero">%1$d يوم بدرجة</item>
-        <item quantity="one">يوم واحد بدرجة (%1$d)</item>
-        <item quantity="two">يومان بدرجة (%1$d)</item>
-        <item quantity="few">%1$d أيام بدرجة</item>
-        <item quantity="many">%1$d يومًا بدرجة</item>
-        <item quantity="other">%1$d يوم بدرجة</item>
+        <item quantity="zero">%1$d يوم مُقيَّم</item>
+        <item quantity="one">%1$d يوم مُقيَّم</item>
+        <item quantity="two">%1$d يوم مُقيَّم</item>
+        <item quantity="few">%1$d أيام مُقيَّمة</item>
+        <item quantity="many">%1$d يومًا مُقيَّمًا</item>
+        <item quantity="other">%1$d يوم مُقيَّم</item>
     </plurals>
     <string name="health_insights_component_fiber">الألياف</string>
     <string name="health_insights_component_fat_quality">جودة الدهون</string>
@@ -55,7 +55,7 @@
     <string name="health_insights_component_a11y">%1$s: %2$d من 100</string>
     <string name="health_insights_furthest">الأبعد عن توصيته: %1$s</string>
     <string name="health_insights_diet_not_enough">سجّل 3 أيام على الأقل بتفاصيل غذائية لرؤية الدرجة.</string>
-    <string name="health_insights_diet_footer">تُحسب من العناصر الغذائية في الطعام المسجل مقارنةً بالإرشادات الغذائية العامة. تُستبعد الأيام التي تقل عن 500 kcal أو التي تخلو من تفاصيل العناصر الغذائية.</string>
+    <string name="health_insights_diet_footer">تُحسب من العناصر الغذائية في طعامك المسجّل مقارنةً بالإرشادات الغذائية العامة. تُستبعد الأيام التي تقل عن 500 سعرة أو بلا تفاصيل غذائية.</string>
     <string name="health_insights_diet_sheet_intro">تقارن الدرجة العناصر الغذائية في الطعام الذي تسجله بالإرشادات الغذائية العامة. وتستخدم الكميات لكل 1000 kcal وحصص الطاقة، فلا يخسر اليوم المسجل جزئيًا نقاطًا بسبب الطعام الناقص.</string>
     <string name="health_insights_diet_sheet_parts">لها ثمانية أجزاء: الألياف (15 نقطة)، وجودة الدهون أي نسبة الدهون غير المشبعة إلى المشبعة (15)، والفيتامينات والمعادن مقارنةً بقيمها اليومية (20)، والبروتين (10)، وأوميغا 3 (5)، والسكر المضاف (15)، والدهون المشبعة (10)، والصوديوم (10). لا يُقيَّم الجزء إلا عندما يأتي معظم طاقة اليوم من أطعمة تذكر ذلك العنصر.</string>
     <string name="health_insights_diet_sheet_days">يحصل اليوم على درجة عندما يكون فيه 500 kcal مسجلة على الأقل ويمكن تقييم نصف النقاط على الأقل. درجة الأسبوع أو الشهر هي متوسط أيامه ذات الدرجة وتحتاج 3 منها على الأقل. كل شريط هو متوسط ذلك الجزء، والجزء الأبعد عن توصيته هو الذي يخسر أكثر النقاط.</string>

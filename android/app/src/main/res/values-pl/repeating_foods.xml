@@ -17,7 +17,7 @@
     <string name="repeating_paused">Wstrzymane</string>
     <string name="repeating_switch_label">Powtarzaj %1$s</string>
     <string name="repeating_more_actions">Więcej działań dla %1$s</string>
-    <string name="repeating_empty">Produkty, które jesz codziennie, jak witamina czy poranna kawa, mogą zapisywać się same. Otwórz zapisany produkt i wybierz Powtarzaj.</string>
+    <string name="repeating_empty">Produkty, które jesz codziennie, jak witamina czy poranna kawa, mogą zapisywać się same. Otwórz zapisane jedzenie i wybierz Powtarzaj.</string>
     <string name="repeating_caption">Powtarza się</string>
     <string name="repeating_saved">Ten produkt będzie zapisywał się sam według harmonogramu.</string>
 </resources>

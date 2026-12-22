@@ -14,18 +14,18 @@
     <string name="wrapped_progress">Kart %1$d / %2$d</string>
     <string name="wrapped_intro_kicker">Fud AI Wrapped</string>
     <string name="wrapped_intro_title">Fud AI\'da 2026\'n</string>
-    <string name="wrapped_intro_body">Hadi yılına bir göz atalım</string>
+    <string name="wrapped_intro_body">Hadi yılına birlikte göz atalım</string>
     <string name="wrapped_intro_hint">Başlamak için dokun →</string>
     <string name="wrapped_logs_kicker">Kayıtlarla yılın</string>
     <string name="wrapped_days_percent">Bu, yılın şimdiye kadarki günlerinin %1$s kadarı.</string>
     <string name="wrapped_streak_title">En uzun seri</string>
     <string name="wrapped_date_range">%1$s – %2$s</string>
-    <string name="wrapped_food_kicker">Neler yedin</string>
+    <string name="wrapped_food_kicker">Ne yedin</string>
     <string name="wrapped_energy_pizza_note">1 pizza ≈ %1$s</string>
     <string name="wrapped_protein_total">%1$s g protein</string>
     <string name="wrapped_protein_average">Ortalama bir günde %1$s g</string>
     <string name="wrapped_grams">%1$s g</string>
-    <string name="wrapped_top_kicker">En sevdiğin yemekler</string>
+    <string name="wrapped_top_kicker">En sevdiğin yiyecekler</string>
     <string name="wrapped_top_title">Tekrar tekrar</string>
     <string name="wrapped_top_count">×%1$s</string>
     <string name="wrapped_rhythm_kicker">Ritmin</string>
@@ -41,7 +41,7 @@
     <string name="wrapped_liters">%1$s L</string>
     <string name="wrapped_fluid_ounces">%1$s fl oz</string>
     <string name="wrapped_weight_title">Kilo</string>
-    <string name="wrapped_weight_towards">Hedefine doğru %1$s ilerledin</string>
+    <string name="wrapped_weight_towards">Hedefine %1$s yaklaştın</string>
     <string name="wrapped_kg">%1$s kg</string>
     <string name="wrapped_lbs">%1$s lbs</string>
     <string name="wrapped_workouts_title">Antrenmanlar</string>
@@ -58,9 +58,9 @@
     <string name="wrapped_personality_explorer_body">100\'den fazla farklı yemek. Tabağın adeta bir dünya turu.</string>
     <string name="wrapped_personality_curious_foodie">Meraklı Gurme</string>
     <string name="wrapped_personality_curious_foodie_body">Her kayıt, yediklerin hakkında sana yeni bir şey öğretti.</string>
-    <string name="wrapped_poster_kicker">2026\'n tek bakışta</string>
+    <string name="wrapped_poster_kicker">2026 yılın tek bakışta</string>
     <string name="wrapped_summary_days">Kayıtlı günler</string>
-    <string name="wrapped_summary_meals">Öğünler</string>
+    <string name="wrapped_summary_meals">Öğün</string>
     <string name="wrapped_summary_energy">Enerji</string>
     <string name="wrapped_summary_protein">Protein</string>
     <string name="wrapped_summary_top_foods">Favori yemekler</string>
@@ -76,7 +76,7 @@
     <string name="wrapped_support_body">Fud AI tek bir bağımsız geliştiricinin eseri. Bir bahşiş, 2027\'de de büyümesini sağlar.</string>
     <string name="wrapped_plans_title">Plus ve Pro</string>
     <string name="wrapped_plans_body">Yapay zekâyı Fud AI senin için çalıştırsın. API anahtarı yok, kurulum yok.</string>
-    <string name="wrapped_rate_title">Fud AI\'ı sevdin mi?</string>
+    <string name="wrapped_rate_title">Fud AI\'ı beğendiniz mi?</string>
     <string name="wrapped_rate_body">Google Play\'de vereceğin bir puan, Fud AI\'ı daha çok kişinin bulmasına yardım eder.</string>
     <string name="wrapped_rate_cta">Fud AI\'ı puanla</string>
     <!-- A label under the number, which is shown on its own. -->
@@ -89,12 +89,12 @@
         <item quantity="other">%1$s öğün kaydedildi</item>
     </plurals>
     <plurals name="wrapped_streak_days">
-        <item quantity="one">Art arda %1$s gün</item>
-        <item quantity="other">Art arda %1$s gün</item>
+        <item quantity="one">Üst üste %1$s gün</item>
+        <item quantity="other">Üst üste %1$s gün</item>
     </plurals>
     <plurals name="wrapped_energy_pizzas">
-        <item quantity="one">Yaklaşık %1$s pizza değerinde</item>
-        <item quantity="other">Yaklaşık %1$s pizza değerinde</item>
+        <item quantity="one">Yaklaşık %1$s pizza eder</item>
+        <item quantity="other">Yaklaşık %1$s pizza eder</item>
     </plurals>
     <plurals name="wrapped_entries">
         <item quantity="one">%1$s yemek kaydedildi</item>
@@ -137,7 +137,7 @@
 
     <!-- "Your Wrapped is ready" notification -->
     <string name="wrapped_notification_title">2026 Wrapped\'in hazır 🎉</string>
-    <string name="wrapped_notification_body">Fud AI\'daki yılını gör: en sevdiğin yemekler, serilerin ve yemek kişiliğin.</string>
+    <string name="wrapped_notification_body">Fud AI\'daki yılına göz at: en sevdiğin yiyecekler, serilerin ve yemek kişiliğin.</string>
 
     <!-- Hiding Wrapped -->
     <string name="wrapped_hide_action">Wrapped\'i gizle</string>

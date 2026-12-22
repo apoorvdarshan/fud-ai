@@ -5,7 +5,7 @@
     <string name="health_insights_your_age">Vârsta ta: %1$d</string>
     <string name="health_insights_younger">Sub vârsta ta</string>
     <string name="health_insights_older">Peste vârsta ta</string>
-    <string name="health_insights_matches">La fel ca vârsta ta</string>
+    <string name="health_insights_matches">Egală cu vârsta ta</string>
     <string name="health_insights_factor_weight">Greutate</string>
     <string name="health_insights_factor_activity">Activitate</string>
     <string name="health_insights_factor_diet">Calitatea alimentației</string>
@@ -13,7 +13,7 @@
     <string name="health_insights_reason_bmi">IMC %1$s</string>
     <string name="health_insights_reason_body_fat">Grăsime corporală %1$d%%</string>
     <string name="health_insights_reason_workouts">%1$s min de antrenament pe săptămână</string>
-    <string name="health_insights_reason_steps">%1$s pași pe zi</string>
+    <string name="health_insights_reason_steps">%1$s de pași pe zi</string>
     <string name="health_insights_reason_activity_level">După nivelul tău de activitate</string>
     <string name="health_insights_reason_diet_score">Calitatea alimentației %1$d</string>
     <string name="health_insights_reason_diet_not_enough">Încă nu sunt destule zile înregistrate</string>
@@ -22,7 +22,7 @@
     <string name="health_insights_reason_water_not_enough">Încă nu sunt destule înregistrări de apă</string>
     <string name="health_insights_since_start">De când ai început: %1$s</string>
     <string name="health_insights_since_start_caption">din schimbarea greutății tale</string>
-    <string name="health_insights_age_footer">O estimare din ce înregistrezi, bazată pe studii de populație. Nu este o evaluare medicală.</string>
+    <string name="health_insights_age_footer">O estimare din ce înregistrezi, bazată pe studii populaționale. Nu este o evaluare medicală.</string>
     <string name="health_insights_how_calculated">Cum se calculează</string>
     <string name="health_insights_age_sheet_intro">Vârsta sănătății pornește de la vârsta ta și adaugă sau scade ani pentru patru lucruri pe care le înregistrezi: greutatea, activitatea, calitatea alimentației și apa. Folosește ultimele 28 de zile. Împreună, cele patru o pot muta cel mult 8 ani în jos sau 12 ani în sus și nu coboară niciodată sub 18.</string>
     <string name="health_insights_age_sheet_weight">Greutate: din IMC-ul tău, greutatea împărțită la înălțimea la pătrat. Un IMC între 20 și 25 nu adaugă nimic, iar sub sau peste acest interval se adaugă ani. Când IMC-ul tău este 25 sau mai mult și ai înregistrat grăsimea corporală, se folosește grăsimea corporală dacă dă mai puțini ani, ca o constituție musculoasă să nu fie socotită greutate în plus.</string>
@@ -37,9 +37,9 @@
     <string name="health_insights_grade_fair">Acceptabilă</string>
     <string name="health_insights_grade_needs_work">De îmbunătățit</string>
     <plurals name="health_insights_scored_days">
-        <item quantity="one">%1$d zi cu scor</item>
-        <item quantity="few">%1$d zile cu scor</item>
-        <item quantity="other">%1$d de zile cu scor</item>
+        <item quantity="one">%1$d zi evaluată</item>
+        <item quantity="few">%1$d zile evaluate</item>
+        <item quantity="other">%1$d de zile evaluate</item>
     </plurals>
     <string name="health_insights_component_fiber">Fibre</string>
     <string name="health_insights_component_fat_quality">Calitatea grăsimilor</string>
@@ -52,7 +52,7 @@
     <string name="health_insights_component_a11y">%1$s: %2$d din 100</string>
     <string name="health_insights_furthest">Cel mai departe de recomandare: %1$s</string>
     <string name="health_insights_diet_not_enough">Înregistrează cel puțin 3 zile cu detalii nutriționale ca să vezi un scor.</string>
-    <string name="health_insights_diet_footer">Calculat din nutrienții alimentelor înregistrate, comparați cu recomandări alimentare generale. Zilele sub 500 kcal sau fără detalii despre nutrienți sunt lăsate deoparte.</string>
+    <string name="health_insights_diet_footer">Calculat din nutrienții alimentelor înregistrate, după recomandări alimentare generale. Zilele sub 500 kcal sau fără detalii nutriționale sunt excluse.</string>
     <string name="health_insights_diet_sheet_intro">Scorul compară nutrienții din alimentele pe care le înregistrezi cu recomandări alimentare generale. Folosește cantități la 1.000 kcal și ponderi din energie, așa că o zi înregistrată doar parțial nu pierde puncte pentru mâncarea care lipsește.</string>
     <string name="health_insights_diet_sheet_parts">Are opt părți: fibre (15 puncte), calitatea grăsimilor, adică raportul dintre grăsimile nesaturate și cele saturate (15), vitamine și minerale față de valorile zilnice (20), proteine (10), omega-3 (5), zahăr adăugat (15), grăsimi saturate (10) și sodiu (10). O parte este evaluată doar când cea mai mare parte din energia zilei vine din alimente care indică acel nutrient.</string>
     <string name="health_insights_diet_sheet_days">O zi primește scor când are cel puțin 500 kcal înregistrate și cel puțin jumătate din puncte pot fi evaluate. Scorul pentru o săptămână sau o lună este media zilelor cu scor și are nevoie de cel puțin 3. Fiecare bară este media acelei părți, iar partea cea mai departe de recomandare este cea care pierde cele mai multe puncte.</string>

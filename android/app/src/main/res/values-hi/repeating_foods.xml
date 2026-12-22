@@ -8,8 +8,8 @@
     <string name="repeating_chosen_days">चुने हुए दिन</string>
     <string name="repeating_pick_days">कम से कम एक दिन चुनें।</string>
     <string name="repeating_day_separator">", "</string>
-    <string name="repeating_schedule_format">%1$s, %2$s बजे</string>
-    <string name="repeating_skips_format">%1$s को छोड़ेगा</string>
+    <string name="repeating_schedule_format">%1$s को %2$s बजे</string>
+    <string name="repeating_skips_format">%1$s को छोड़ा जाएगा</string>
     <string name="repeating_skip_next">अगला छोड़ें</string>
     <string name="repeating_undo">पूर्ववत करें</string>
     <string name="repeating_edit">शेड्यूल बदलें</string>
@@ -18,6 +18,6 @@
     <string name="repeating_switch_label">%1$s दोहराएँ</string>
     <string name="repeating_more_actions">%1$s के लिए और कार्य</string>
     <string name="repeating_empty">जो चीज़ें आप हर दिन लेते हैं, जैसे विटामिन या सुबह की कॉफ़ी, वे अपने आप लॉग हो सकती हैं। कोई लॉग किया गया भोजन खोलें और दोहराएँ चुनें।</string>
-    <string name="repeating_caption">दोहराता है</string>
+    <string name="repeating_caption">दोहराया जाता है</string>
     <string name="repeating_saved">यह भोजन शेड्यूल के अनुसार अपने आप लॉग होगा।</string>
 </resources>

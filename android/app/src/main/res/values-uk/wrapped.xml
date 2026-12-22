@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Fud AI Wrapped 2026 (shared/wrapped/README.md): the year-in-review stories and the pop-ups after them. -->
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="wrapped_banner_title">Твої підсумки 2026</string>
+    <string name="wrapped_banner_title">Твій Wrapped 2026</string>
     <string name="wrapped_banner_body">Твій рік у Fud AI — історія за історією</string>
     <string name="wrapped_previous">Назад</string>
     <string name="wrapped_next">Далі</string>
@@ -17,21 +17,21 @@
     <string name="wrapped_intro_body">Озирнімося на твій рік</string>
     <string name="wrapped_intro_hint">Торкнися, щоб почати →</string>
     <string name="wrapped_logs_kicker">Твій рік у записах</string>
-    <string name="wrapped_days_percent">Це %1$s усіх днів цього року.</string>
+    <string name="wrapped_days_percent">Це %1$s днів від початку року.</string>
     <string name="wrapped_streak_title">Найдовша серія</string>
     <string name="wrapped_date_range">%1$s – %2$s</string>
-    <string name="wrapped_food_kicker">Що було на тарілці</string>
+    <string name="wrapped_food_kicker">Твоє меню</string>
     <string name="wrapped_energy_pizza_note">1 піца ≈ %1$s</string>
     <string name="wrapped_protein_total">%1$s г білка</string>
     <string name="wrapped_protein_average">%1$s г у середньому за день</string>
     <string name="wrapped_grams">%1$s г</string>
-    <string name="wrapped_top_kicker">Твої топ-продукти</string>
+    <string name="wrapped_top_kicker">Твої топ-страви</string>
     <string name="wrapped_top_title">На повторі</string>
     <string name="wrapped_top_count">×%1$s</string>
     <string name="wrapped_rhythm_kicker">Твій ритм</string>
     <string name="wrapped_rhythm_start">Твій день зазвичай починається о %1$s</string>
     <string name="wrapped_rhythm_favorite">Улюблений прийом їжі</string>
-    <string name="wrapped_badge_early_bird">Ранкова пташка</string>
+    <string name="wrapped_badge_early_bird">Рання пташка</string>
     <string name="wrapped_badge_on_time">Вчасно</string>
     <string name="wrapped_badge_late_starter">Пізній старт</string>
     <string name="wrapped_busiest_month">Найактивніший місяць</string>
@@ -48,17 +48,17 @@
     <string name="wrapped_personality_kicker">Твій харчовий типаж</string>
     <string name="wrapped_personality_streak_master">Майстер серій</string>
     <string name="wrapped_personality_streak_master_body">30 днів або більше поспіль. Регулярність — твоя суперсила.</string>
-    <string name="wrapped_personality_protein_pro">Протеїновий профі</string>
+    <string name="wrapped_personality_protein_pro">Білковий профі</string>
     <string name="wrapped_personality_protein_pro_body">Твій середній день закриває мету з білка. Потужно!</string>
-    <string name="wrapped_personality_hydration_hero">Водний герой</string>
+    <string name="wrapped_personality_hydration_hero">Герой водного балансу</string>
     <string name="wrapped_personality_hydration_hero_body">Мету з води виконано щонайменше в половину днів із записами води. Сяй далі!</string>
-    <string name="wrapped_personality_early_bird">Ранкова пташка</string>
+    <string name="wrapped_personality_early_bird">Рання пташка</string>
     <string name="wrapped_personality_early_bird_body">Твої дні починаються рано — і записи теж.</string>
-    <string name="wrapped_personality_explorer">Мандрівник смаків</string>
+    <string name="wrapped_personality_explorer">Дослідник</string>
     <string name="wrapped_personality_explorer_body">Понад 100 різних продуктів. Твоя тарілка — справжня навколосвітня подорож.</string>
     <string name="wrapped_personality_curious_foodie">Допитливий гурман</string>
     <string name="wrapped_personality_curious_foodie_body">Кожен запис розповідав тобі щось нове про твою їжу.</string>
-    <string name="wrapped_poster_kicker">Твій 2026 — усе в одному</string>
+    <string name="wrapped_poster_kicker">Твій 2026 — усе разом</string>
     <string name="wrapped_summary_days">Днів із записами</string>
     <string name="wrapped_summary_meals">Прийоми їжі</string>
     <string name="wrapped_summary_energy">Енергія</string>
@@ -71,11 +71,11 @@
     <string name="wrapped_not_now">Не зараз</string>
     <string name="wrapped_follow_title">Стеж за Fud AI</string>
     <string name="wrapped_follow_body">Нові функції, поради й анонси — напряму від розробника.</string>
-    <string name="wrapped_follow_discord">Приєднатися до спільноти</string>
+    <string name="wrapped_follow_discord">Приєднуйся до спільноти</string>
     <string name="wrapped_support_title">Підтримай Fud AI</string>
     <string name="wrapped_support_body">Fud AI створює один незалежний розробник. Твій внесок допоможе застосунку рости у 2027.</string>
     <string name="wrapped_plans_title">Plus і Pro</string>
-    <string name="wrapped_plans_body">Нехай Fud AI бере ШІ на себе. Без ключів API, без налаштувань.</string>
+    <string name="wrapped_plans_body">Нехай Fud AI бере ШІ на себе. Без API-ключів і налаштувань.</string>
     <string name="wrapped_rate_title">Подобається Fud AI?</string>
     <string name="wrapped_rate_body">Оцінка в Google Play допомагає більшій кількості людей знайти Fud AI.</string>
     <string name="wrapped_rate_cta">Оцінити Fud AI</string>
@@ -99,10 +99,10 @@
         <item quantity="other">%1$s дня поспіль</item>
     </plurals>
     <plurals name="wrapped_energy_pizzas">
-        <item quantity="one">Близько %1$s піци</item>
-        <item quantity="few">Близько %1$s піц</item>
-        <item quantity="many">Близько %1$s піц</item>
-        <item quantity="other">Близько %1$s піци</item>
+        <item quantity="one">Приблизно %1$s піца</item>
+        <item quantity="few">Приблизно %1$s піци</item>
+        <item quantity="many">Приблизно %1$s піц</item>
+        <item quantity="other">Приблизно %1$s піци</item>
     </plurals>
     <plurals name="wrapped_entries">
         <item quantity="one">%1$s записаний продукт</item>
@@ -117,10 +117,10 @@
         <item quantity="other">Денну мету досягнуто: %1$s дня</item>
     </plurals>
     <plurals name="wrapped_weigh_ins">
-        <item quantity="one">%1$s зважування</item>
-        <item quantity="few">%1$s зважування</item>
-        <item quantity="many">%1$s зважувань</item>
-        <item quantity="other">%1$s зважування</item>
+        <item quantity="one">%1$s зважування записано</item>
+        <item quantity="few">%1$s зважування записано</item>
+        <item quantity="many">%1$s зважувань записано</item>
+        <item quantity="other">%1$s зважування записано</item>
     </plurals>
     <plurals name="wrapped_workouts_count">
         <item quantity="one">%1$s тренування</item>
@@ -162,12 +162,12 @@
     </plurals>
 
     <!-- "Your Wrapped is ready" notification -->
-    <string name="wrapped_notification_title">Ваш Wrapped 2026 готовий 🎉</string>
-    <string name="wrapped_notification_body">Перегляньте свій рік у Fud AI: улюблені страви, серії та ваш харчовий характер.</string>
+    <string name="wrapped_notification_title">Твій Wrapped 2026 готовий 🎉</string>
+    <string name="wrapped_notification_body">Переглянь свій рік у Fud AI: улюблені страви, серії та твою гастрономічну особистість.</string>
 
     <!-- Hiding Wrapped -->
     <string name="wrapped_hide_action">Сховати Wrapped</string>
-    <string name="wrapped_hide_title">Сховати ваш Wrapped 2026?</string>
+    <string name="wrapped_hide_title">Сховати твій Wrapped 2026?</string>
     <string name="wrapped_hide_body">Банер, автоматичний показ і сповіщення більше не з’являтимуться. Увімкнути знову можна в Налаштуваннях.</string>
     <string name="wrapped_hide_confirm">Сховати</string>
     <string name="wrapped_hide_cancel">Скасувати</string>

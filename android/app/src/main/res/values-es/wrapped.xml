@@ -17,7 +17,7 @@
     <string name="wrapped_intro_body">Repasemos tu año</string>
     <string name="wrapped_intro_hint">Toca para empezar →</string>
     <string name="wrapped_logs_kicker">Tu año en registros</string>
-    <string name="wrapped_days_percent">Eso es el %1$s de los días de este año.</string>
+    <string name="wrapped_days_percent">Eso es el %1$s de los días de este año hasta ahora.</string>
     <string name="wrapped_streak_title">Racha más larga</string>
     <string name="wrapped_date_range">%1$s – %2$s</string>
     <string name="wrapped_food_kicker">Lo que comiste</string>
@@ -25,7 +25,7 @@
     <string name="wrapped_protein_total">%1$s g de proteína</string>
     <string name="wrapped_protein_average">%1$s g en un día promedio</string>
     <string name="wrapped_grams">%1$s g</string>
-    <string name="wrapped_top_kicker">Tus comidas top</string>
+    <string name="wrapped_top_kicker">Tus alimentos estrella</string>
     <string name="wrapped_top_title">En bucle</string>
     <string name="wrapped_top_count">×%1$s</string>
     <string name="wrapped_rhythm_kicker">Tu ritmo</string>
@@ -41,22 +41,22 @@
     <string name="wrapped_liters">%1$s L</string>
     <string name="wrapped_fluid_ounces">%1$s fl oz</string>
     <string name="wrapped_weight_title">Peso</string>
-    <string name="wrapped_weight_towards">Avanzaste %1$s hacia tu meta</string>
+    <string name="wrapped_weight_towards">Avanzaste %1$s hacia tu objetivo</string>
     <string name="wrapped_kg">%1$s kg</string>
     <string name="wrapped_lbs">%1$s lbs</string>
     <string name="wrapped_workouts_title">Entrenamientos</string>
     <string name="wrapped_personality_kicker">Tu personalidad gastronómica</string>
-    <string name="wrapped_personality_streak_master">Rey de las Rachas</string>
+    <string name="wrapped_personality_streak_master">Maestro de las rachas</string>
     <string name="wrapped_personality_streak_master_body">30 días o más seguidos. Tu superpoder es la constancia.</string>
-    <string name="wrapped_personality_protein_pro">Pro de la Proteína</string>
+    <string name="wrapped_personality_protein_pro">Experto en proteína</string>
     <string name="wrapped_personality_protein_pro_body">Tu día promedio alcanzó tu meta de proteína. ¡Bien fuerte!</string>
-    <string name="wrapped_personality_hydration_hero">Héroe de la Hidratación</string>
+    <string name="wrapped_personality_hydration_hero">Héroe de la hidratación</string>
     <string name="wrapped_personality_hydration_hero_body">Alcanzaste tu meta de agua en al menos la mitad de tus días con agua. ¡Sigue brillando!</string>
-    <string name="wrapped_personality_early_bird">El Madrugador</string>
+    <string name="wrapped_personality_early_bird">El madrugador</string>
     <string name="wrapped_personality_early_bird_body">Tus días empiezan temprano, y tus registros también.</string>
-    <string name="wrapped_personality_explorer">El Explorador</string>
+    <string name="wrapped_personality_explorer">El explorador</string>
     <string name="wrapped_personality_explorer_body">Más de 100 comidas distintas. Tu plato es una vuelta al mundo.</string>
-    <string name="wrapped_personality_curious_foodie">Foodie Curioso</string>
+    <string name="wrapped_personality_curious_foodie">Foodie curioso</string>
     <string name="wrapped_personality_curious_foodie_body">Cada registro te enseñó algo nuevo sobre lo que comes.</string>
     <string name="wrapped_poster_kicker">Tu 2026, todo en uno</string>
     <string name="wrapped_summary_days">Días registrados</string>
@@ -67,7 +67,7 @@
     <string name="wrapped_poster_percent">%1$s del año</string>
     <string name="wrapped_poster_per_day">%1$s al día</string>
     <string name="wrapped_poster_day_starts">Empiezas el día</string>
-    <string name="wrapped_poster_towards_goal">hacia tu meta</string>
+    <string name="wrapped_poster_towards_goal">hacia tu objetivo</string>
     <string name="wrapped_not_now">Ahora no</string>
     <string name="wrapped_follow_title">Sigue a Fud AI</string>
     <string name="wrapped_follow_body">Novedades, consejos y adelantos, directo del desarrollador.</string>
@@ -75,7 +75,7 @@
     <string name="wrapped_support_title">Apoya a Fud AI</string>
     <string name="wrapped_support_body">Fud AI lo hace un solo desarrollador independiente. Una propina lo ayuda a crecer en 2027.</string>
     <string name="wrapped_plans_title">Plus y Pro</string>
-    <string name="wrapped_plans_body">Deja que Fud AI se encargue de la IA. Sin claves de API ni configuración.</string>
+    <string name="wrapped_plans_body">Deja que Fud AI se encargue de la IA por ti. Sin claves de API ni configuración.</string>
     <string name="wrapped_rate_title">¿Te gusta Fud AI?</string>
     <string name="wrapped_rate_body">Una valoración en Google Play ayuda a que más gente descubra Fud AI.</string>
     <string name="wrapped_rate_cta">Valorar Fud AI</string>
@@ -96,9 +96,9 @@
         <item quantity="other">%1$s días seguidos</item>
     </plurals>
     <plurals name="wrapped_energy_pizzas">
-        <item quantity="one">Como %1$s pizza</item>
-        <item quantity="many">Como %1$s pizzas</item>
-        <item quantity="other">Como %1$s pizzas</item>
+        <item quantity="one">Lo que tiene unas %1$s pizza</item>
+        <item quantity="many">Lo que tienen unas %1$s pizzas</item>
+        <item quantity="other">Lo que tienen unas %1$s pizzas</item>
     </plurals>
     <plurals name="wrapped_entries">
         <item quantity="one">%1$s alimento registrado</item>
@@ -149,8 +149,8 @@
     </plurals>
 
     <!-- "Your Wrapped is ready" notification -->
-    <string name="wrapped_notification_title">Tu Wrapped 2026 está listo 🎉</string>
-    <string name="wrapped_notification_body">Mira tu año en Fud AI: tus comidas favoritas, rachas y personalidad gastronómica.</string>
+    <string name="wrapped_notification_title">Tu Wrapped 2026 ya está listo 🎉</string>
+    <string name="wrapped_notification_body">Descubre tu año en Fud AI: tus comidas favoritas, tus rachas y tu personalidad gastronómica.</string>
 
     <!-- Hiding Wrapped -->
     <string name="wrapped_hide_action">Ocultar Wrapped</string>

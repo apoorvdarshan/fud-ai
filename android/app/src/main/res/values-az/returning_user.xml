@@ -1,5 +1,5 @@
 <resources>
-    <string name="returning_entry">Fud AI-dan əvvəl istifadə etmisiniz?</string>
+    <string name="returning_entry">Əvvəllər Fud AI-dan istifadə etmisiniz?</string>
     <string name="returning_title">Yenidən xoş gəlmisiniz</string>
     <string name="returning_subtitle">Yeməklərinizi, çəkinizi və məşqlərinizi geri qaytarın və ya sıfırdan başlayın.</string>
     <string name="returning_pick_hint">Birini və ya hər ikisini seçin.</string>
@@ -24,7 +24,7 @@
     <string name="returning_drive_unreachable">Google Drive-a qoşulmaq mümkün olmadı. Bağlantınızı yoxlayın və yenidən cəhd edin.</string>
     <string name="returning_drive_not_a_backup">Bu fayl Fud AI ehtiyat nüsxəsi deyil.</string>
     <string name="returning_drive_needs_update">Bu ehtiyat nüsxə Fud AI-ın daha yeni versiyasındandır. Tətbiqi yeniləyin, sonra yenidən cəhd edin.</string>
-    <string name="returning_drive_setup_missing">Bu ehtiyat nüsxədə tamamlanmış quraşdırma yoxdur, ona görə də indi onu tamamlayaq.</string>
+    <string name="returning_drive_setup_missing">Bu ehtiyat nüsxədə tamamlanmış quraşdırma yoxdur, gəlin onu indi tamamlayaq.</string>
     <string name="returning_health_importing">Health Connect-dən idxal edilir…</string>
     <string name="returning_health_nothing">Health Connect-də hələ idxal ediləcək heç nə yoxdur.</string>
     <string name="returning_health_nothing_new">Ehtiyat nüsxənizdə Health Connect-dəki hər şey artıq var idi.</string>

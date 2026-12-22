@@ -59,7 +59,7 @@
     <string name="challenge_x_handle_error">1–15 hərf, rəqəm və ya alt xətt istifadə edin.</string>
     <string name="challenge_instagram_handle_error">1–30 hərf, rəqəm, nöqtə və ya alt xətt istifadə edin; ardıcıl və ya sonda nöqtə olmasın.</string>
     <string name="challenge_rules_consent">İcma Qaydalarını qəbul edirəm və heç kimi təqlid etməyən hörmətli profil istifadə edəcəyəm.</string>
-    <string name="challenge_read_community_rules">İcma Qaydalarını oxu</string>
+    <string name="challenge_read_community_rules">İcma qaydalarını oxu</string>
     <string name="challenge_age_consent">18 və ya daha böyük yaşda olduğumu təsdiq edirəm. Fud AI doğum tariximə daxil olmur və onu göndərmir.</string>
     <string name="challenge_leave_title">Çağırışdan ayrılmaq?</string>
     <string name="challenge_leave_message">Uzaq çağırış profiliniz və bütün həftəlik xallar silinəcək. Şəxsi qida, çəki, məşq və Health Connect məlumatlarınız cihazınızda qalır.</string>

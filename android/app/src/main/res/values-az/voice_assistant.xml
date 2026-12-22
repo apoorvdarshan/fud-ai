@@ -123,7 +123,7 @@
     <string name="voice_settings_automatic_footer">Avtomatik rejim Süni intellekt modelləri bölməsində seçilmiş təminatçını istifadə edir, əgər o Gemini, OpenAI, xAI və ya Qwen-dirsə və açarı saxlanıbsa; əks halda Plus və ya Pro planı ilə Fud AI istifadə olunur. Öz açarlarınız Süni intellekt modelləri bölməsində saxlanmış açarlardır.</string>
     <string name="voice_settings_auto_capture">Şəkilləri avtomatik çəkmə</string>
     <string name="voice_settings_auto_capture_footer">Kamera açıq olanda köməkçi qidanı görən kimi şəkli çəkir. Gemini, Qwen və Fud AI kameranı daim görür; OpenAI hər dəfə danışanda; xAI və GPT-Live isə onu görə bilmir.</string>
-    <string name="voice_settings_confirm_saves">Saxlamazdan əvvəl təsdiq</string>
+    <string name="voice_settings_confirm_saves">Saxlamazdan əvvəl təsdiqlə</string>
     <string name="voice_settings_confirm_saves_footer">Hər qeydi və ya dəyişikliyi təsdiqləmək üçün kart göstərir. Söndürüldükdə dəyişikliklər dərhal yadda saxlanılır və 8 saniyə ərzində geri qaytarıla bilər.</string>
     <string name="voice_settings_save_to_coach">Söhbətləri Məşqçiyə saxla</string>
     <string name="voice_settings_save_to_coach_footer">Səsli söhbətləri Məşqçidə saxlayır və lazım olduqda son Məşqçi mesajlarını səs xidməti provayderinizlə paylaşır.</string>

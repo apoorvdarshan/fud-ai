@@ -1,0 +1,28 @@
+# Translations that differ on purpose. One per line: `languages | English text`, `*` for every language.
+# Write placeholders as {1}, {2}. check_shared_translations.py reports lines that are no longer needed.
+
+# The muscle group on iOS, the navigation button on Android.
+* | Back
+
+# Czech names Apple's Photos app and each platform's store.
+cs | From Photos
+cs | From Photos + Note
+cs | Save to Photos
+cs | Also save meal photos to your gallery when logging
+cs | Your yearly plan renews after the trial. Review or cancel in store settings.
+zh-Hans | Rate the App
+
+# Android uses plural forms where iOS has one text that suits every number.
+cs, pl, ru, uk | {1} exercises
+ar, cs, pl, ro, ru, uk | {1} workouts
+ar, hi, ro, ru, uk | weigh-ins
+
+# iOS picks the plural form from the number; Android gets the number already formatted.
+pl, ru, uk | {1} steps a day
+
+# On Android this only follows "in" ("in 30 days"), which changes the word's form; iOS also uses it for streaks.
+ar, de, hi, pl, ru, uk | {1} days
+
+# Spacing and unit letters follow how each app writes grams elsewhere.
+ar, az, de, es, hi, it, nl, pl, pt-BR, ro, tr, zh-Hans | {1} {2}g
+cs | {1}{2}

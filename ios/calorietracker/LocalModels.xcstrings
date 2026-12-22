@@ -2248,19 +2248,19 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "يتطلب ذاكرة RAM سعتها 8 غيغابايت"
+            "value": "يتطلب جهازًا بذاكرة RAM سعتها 8 غيغابايت"
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "8 GB RAM tələb olunur"
+            "value": "8 GB RAM-a malik cihaz tələb olunur"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Erfordert 8 GB RAM"
+            "value": "Erfordert ein Gerät mit 8 GB RAM"
           }
         },
         "en": {
@@ -2272,67 +2272,67 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Requiere 8 GB de RAM"
+            "value": "Requiere un dispositivo con 8 GB de RAM"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nécessite 8 Go de RAM"
+            "value": "Nécessite un appareil doté de 8 Go de RAM"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "8 GB RAM आवश्यक है"
+            "value": "8 GB RAM वाले डिवाइस की आवश्यकता है"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Richiede 8 GB di RAM"
+            "value": "Richiede un dispositivo con 8 GB di RAM"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "8 GB の RAM が必要です"
+            "value": "8 GB の RAM を搭載したデバイスが必要です"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "RAM 8GB 필요"
+            "value": "RAM 8GB 기기가 필요합니다"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vereist 8 GB RAM"
+            "value": "Vereist een apparaat met 8 GB RAM"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wymaga 8 GB pamięci RAM"
+            "value": "Wymaga urządzenia z 8 GB RAM"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Requer 8 GB de RAM"
+            "value": "Requer um dispositivo com 8 GB de RAM"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Necesită 8 GB de RAM"
+            "value": "Necesită un dispozitiv cu 8 GB de RAM"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Требуется 8 ГБ оперативной памяти"
+            "value": "Требуется устройство с 8 ГБ оперативной памяти"
           }
         },
         "uk": {
@@ -2344,7 +2344,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "需要 8 GB 内存"
+            "value": "需要配备 8 GB 内存的设备"
           }
         },
         "tr": {

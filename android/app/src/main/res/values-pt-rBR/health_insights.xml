@@ -3,8 +3,8 @@
     <!-- Progress health insights: health age and diet quality score (#817, #820). Rules in shared/health-insights/README.md. -->
     <string name="health_insights_age_title">Idade de saúde</string>
     <string name="health_insights_your_age">Sua idade: %1$d</string>
-    <string name="health_insights_younger">Mais jovem que sua idade</string>
-    <string name="health_insights_older">Mais velho que sua idade</string>
+    <string name="health_insights_younger">Abaixo da sua idade</string>
+    <string name="health_insights_older">Acima da sua idade</string>
     <string name="health_insights_matches">Igual à sua idade</string>
     <string name="health_insights_factor_weight">Peso</string>
     <string name="health_insights_factor_activity">Atividade</string>
@@ -22,7 +22,7 @@
     <string name="health_insights_reason_water_not_enough">Ainda não há registros de água suficientes</string>
     <string name="health_insights_since_start">Desde que você começou: %1$s</string>
     <string name="health_insights_since_start_caption">pela sua mudança de peso</string>
-    <string name="health_insights_age_footer">Uma estimativa a partir do que você registra, com base em estudos populacionais. Não é uma avaliação médica.</string>
+    <string name="health_insights_age_footer">Uma estimativa a partir do que você registra, baseada em estudos populacionais. Não é uma avaliação médica.</string>
     <string name="health_insights_how_calculated">Como isso é calculado</string>
     <string name="health_insights_age_sheet_intro">Sua idade de saúde parte da sua idade e soma ou subtrai anos por quatro coisas que você registra: peso, atividade, qualidade da dieta e água. Ela usa os últimos 28 dias. Juntas, as quatro podem movê-la no máximo 8 anos para baixo ou 12 para cima, e ela nunca fica abaixo de 18.</string>
     <string name="health_insights_age_sheet_weight">Peso: pelo seu IMC, o peso dividido pela altura ao quadrado. Um IMC de 20 a 25 não soma nada, e anos são somados abaixo ou acima dessa faixa. Quando seu IMC é 25 ou mais e você registrou gordura corporal, a gordura corporal é usada se der menos anos, para que um corpo musculoso não conte como peso extra.</string>
@@ -34,11 +34,11 @@
     <string name="health_insights_out_of_100">de 100</string>
     <string name="health_insights_grade_excellent">Excelente</string>
     <string name="health_insights_grade_good">Boa</string>
-    <string name="health_insights_grade_fair">Regular</string>
+    <string name="health_insights_grade_fair">Razoável</string>
     <string name="health_insights_grade_needs_work">Pode melhorar</string>
     <plurals name="health_insights_scored_days">
-        <item quantity="one">%1$d dia pontuado</item>
-        <item quantity="other">%1$d dias pontuados</item>
+        <item quantity="one">%1$d dia avaliado</item>
+        <item quantity="other">%1$d dias avaliados</item>
     </plurals>
     <string name="health_insights_component_fiber">Fibras</string>
     <string name="health_insights_component_fat_quality">Qualidade das gorduras</string>
@@ -51,7 +51,7 @@
     <string name="health_insights_component_a11y">%1$s: %2$d de 100</string>
     <string name="health_insights_furthest">Mais longe da recomendação: %1$s</string>
     <string name="health_insights_diet_not_enough">Registre pelo menos 3 dias com detalhes nutricionais para ver uma pontuação.</string>
-    <string name="health_insights_diet_footer">Pontuada pelos nutrientes dos alimentos registrados em comparação com recomendações alimentares gerais. Dias com menos de 500 kcal ou sem detalhes de nutrientes ficam de fora.</string>
+    <string name="health_insights_diet_footer">Calculada a partir dos nutrientes dos alimentos registrados, segundo diretrizes alimentares gerais. Dias com menos de 500 kcal ou sem detalhes de nutrientes ficam de fora.</string>
     <string name="health_insights_diet_sheet_intro">A pontuação compara os nutrientes dos alimentos que você registra com recomendações alimentares gerais. Ela usa quantidades por 1.000 kcal e parcelas de energia, então um dia registrado só em parte não perde pontos pela comida que falta.</string>
     <string name="health_insights_diet_sheet_parts">Ela tem oito partes: fibras (15 pontos), qualidade das gorduras, ou seja, a proporção entre gordura insaturada e saturada (15), vitaminas e minerais em relação aos valores diários (20), proteína (10), ômega-3 (5), açúcar adicionado (15), gordura saturada (10) e sódio (10). Uma parte só é avaliada quando a maior parte da energia do dia vem de alimentos que informam esse nutriente.</string>
     <string name="health_insights_diet_sheet_days">Um dia recebe pontuação quando tem pelo menos 500 kcal registradas e pelo menos metade dos pontos pode ser avaliada. A pontuação de uma semana ou um mês é a média dos dias pontuados e precisa de pelo menos 3 deles. Cada barra é a média daquela parte, e a parte mais longe da recomendação é a que perde mais pontos.</string>

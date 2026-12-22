@@ -492,13 +492,13 @@
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu barkod tapıldı, lakin qida məlumatları natamamdır. Əvəzində qida dəyəri etiketini skan edin."
+            "value": "Bu barkod tapıldı, lakin qidalanma məlumatları natamamdır. Əvəzinə qida dəyəri etiketini skan edin."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dieser Barcode wurde gefunden, aber die Nährwertangaben sind unvollständig. Scanne stattdessen die Nährwerttabelle."
+            "value": "Der Barcode wurde gefunden, aber die Nährwertdaten sind unvollständig. Scanne stattdessen die Nährwertangaben."
           }
         },
         "en": {
@@ -564,7 +564,7 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Codul de bare a fost găsit, dar datele nutriționale sunt incomplete. Scanează eticheta nutrițională."
+            "value": "Codul de bare a fost găsit, dar datele nutriționale sunt incomplete. Scanează în schimb eticheta nutrițională."
           }
         },
         "ru": {
@@ -732,13 +732,13 @@
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Məhsul Open Food Facts-da tapılmadı. Əvəzində qida dəyəri etiketini skan edin."
+            "value": "Məhsul Open Food Facts bazasında tapılmadı. Əvəzinə qida dəyəri etiketini skan edin."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Produkt nicht in Open Food Facts gefunden. Scanne stattdessen die Nährwerttabelle."
+            "value": "Das Produkt wurde in Open Food Facts nicht gefunden. Scanne stattdessen die Nährwertangaben."
           }
         },
         "en": {
@@ -750,7 +750,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Producto no encontrado en Open Food Facts. Escanea la etiqueta nutricional."
+            "value": "El producto no se encontró en Open Food Facts. Escanea la etiqueta nutricional."
           }
         },
         "fr": {
@@ -774,7 +774,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Food Facts に製品が見つかりませんでした。代わりに栄養成分表示をスキャンしてください。"
+            "value": "Open Food Facts に商品が見つかりませんでした。代わりに栄養成分表示をスキャンしてください。"
           }
         },
         "ko": {
@@ -804,7 +804,7 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Produsul nu a fost găsit în Open Food Facts. Scanează eticheta nutrițională."
+            "value": "Produsul nu a fost găsit în Open Food Facts. Scanează în schimb eticheta nutrițională."
           }
         },
         "ru": {
@@ -990,7 +990,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Food Facts no está disponible temporalmente. Inténtalo de nuevo más tarde."
+            "value": "Open Food Facts no está disponible temporalmente. Inténtalo más tarde."
           }
         },
         "fr": {

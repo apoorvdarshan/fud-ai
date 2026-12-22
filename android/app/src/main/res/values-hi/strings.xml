@@ -19,7 +19,8 @@
     <string name="widget_water">पानी</string>
     <string name="widget_kcal_left_format">%1$d kcal शेष</string>
     <string name="widget_kj_left_format">%1$d kJ शेष</string>
-    <string name="widget_g_left_format">%1$dg शेष</string>
+    <string name="widget_g_left_format">%1$d ग्रा बाकी</string>
+    <string name="widget_left_format">%1$s बाकी</string>
     <string name="widget_kcal">kcal</string>
     <string name="widget_protein_g">प्रोटीन g</string>
     <string name="widget_value_unit_format">%1$d%2$s / %3$d%4$s</string>
@@ -129,6 +130,10 @@
     <string name="product_categories">श्रेणियाँ</string>
     <string name="product_ingredient_label">सामग्री लेबल</string>
     <string name="product_possible_allergen">संभावित एलर्जेन: %1$s</string>
+    <string name="allergen_assessment_declared">घोषित एलर्जेन से मेल</string>
+    <string name="allergen_assessment_may_contain">इसमें हो सकता है</string>
+    <string name="allergen_assessment_possible">संभावित एलर्जेन</string>
+    <string name="allergen_assessment_unable">आकलन नहीं किया जा सकता</string>
     <string name="product_info_settings_show">उत्पाद जानकारी दिखाएं</string>
     <string name="product_info_settings_fields">दिखाए जाने वाले विवरण</string>
     <string name="product_info_settings_footer">बारकोड से स्कैन किए गए खाद्य पदार्थों के लिए समीक्षा और संपादन स्क्रीन के अंत में दिखाई देती है। एलर्जेन जांच पर इसका कोई असर नहीं पड़ता और जब आपने एलर्जेन संवेदनशीलताएं सेट की हों, तो वह हमेशा दिखाई देती है।</string>
@@ -138,8 +143,8 @@
     <string name="usda_fdc_settings_footer">जब Open Food Facts और आपके सहेजे गए लेबल में स्कैन किए गए बारकोड का पोषण डेटा नहीं होता, तो Fud AI आपकी अपनी मुफ़्त कुंजी से उसे USDA FoodData Central (ज़्यादातर अमेरिकी उत्पाद) में खोजता है। सिर्फ़ बारकोड भेजा जाता है, और कुंजी के बिना कुछ भी नहीं भेजा जाता।</string>
     <string name="usda_reference_values_title">USDA संदर्भ मान</string>
     <string name="usda_reference_values_toggle">AI अनुमानों के लिए USDA मान इस्तेमाल करें</string>
-    <string name="usda_reference_values_footer">जब AI किसी मेल खाने वाले सामान्य खाद्य पदार्थ का नाम देता है, तो Fud AI उसके कैलोरी और मैक्रो अनुमान की जगह USDA FoodData Central के मान रखता है, जो अनुमानित वज़न से निकाले जाते हैं। डेटा ऐप में ही संग्रहीत है, इसलिए कुछ भी अतिरिक्त नहीं भेजा जाता और किसी कुंजी की ज़रूरत नहीं होती। सर्विंग के वज़न अब भी अनुमान हैं।</string>
-    <string name="usda_reference_mark_description">मान USDA FoodData Central से हैं</string>
+    <string name="usda_reference_values_footer">जब AI किसी मिलते-जुलते सामान्य खाद्य का नाम बताता है, तो Fud AI उसकी कैलोरी और मैक्रो के अनुमान की जगह USDA FoodData Central के मान रखता है, जो अनुमानित वज़न से निकाले जाते हैं। डेटा ऐप में ही संग्रहीत है, इसलिए कुछ भी अतिरिक्त नहीं भेजा जाता और किसी कुंजी की ज़रूरत नहीं है। पोर्शन का वज़न अब भी अनुमान ही है।</string>
+    <string name="usda_reference_mark_description">USDA FoodData Central के मान</string>
     <string name="usda_reference_ingredients_caption">USDA उन सामग्रियों को चिह्नित करता है जिनकी कैलोरी और मैक्रो अनुमानित वज़न के लिए USDA FoodData Central से लिए गए हैं।</string>
     <string name="usda_reference_single_food_caption">पोषण USDA FoodData Central से: %1$s</string>
 
@@ -314,7 +319,7 @@
     <string name="onboarding_body_fat_subtitle">आपके मेटाबॉलिज़्म की अधिक सटीक गणना में मदद करता है</string>
     <string name="onboarding_yes">हाँ</string>
     <string name="onboarding_no">नहीं</string>
-    <string name="onboarding_body_fat_ranges">सामान्य रेंज: पुरुष 10–25%, महिला 18–35%</string>
+    <string name="onboarding_body_fat_ranges">सामान्य रेंज: पुरुष 10–25%, महिलाएँ 18–35%</string>
     <string name="onboarding_body_fat_no_worries">कोई बात नहीं! हम आपकी ऊंचाई, वज़न और उम्र\nके आधार पर एक मानक फ़ॉर्मूला उपयोग करेंगे।</string>
 
     <string name="onboarding_pace_title_maintain">आपकी गति</string>
@@ -328,7 +333,7 @@
     <string name="onboarding_pace_slow">धीमा</string>
     <string name="onboarding_pace_recommended">अनुशंसित</string>
     <string name="onboarding_pace_fast">तेज़</string>
-    <string name="onboarding_pace_reach_prefix">आप अपने लक्ष्य तक पहुँचेंगे </string>
+    <string name="onboarding_pace_reach_prefix">आप अपने लक्ष्य तक पहुँचेंगे\u0020</string>
     <plurals name="onboarding_pace_days_format">
         <item quantity="one">%1$d दिन में</item>
         <item quantity="other">%1$d दिनों में</item>
@@ -387,7 +392,7 @@
     <string name="onboarding_building_health_score">स्वास्थ्य स्कोर</string>
     <string name="onboarding_building_percent_format">%1$d%%</string>
     <string name="onboarding_building_setting_up">हम आपके लिए सब कुछ\nसेट कर रहे हैं</string>
-    <string name="onboarding_building_finalizing">परिणाम अंतिम रूप दे रहे हैं…</string>
+    <string name="onboarding_building_finalizing">परिणाम अंतिम रूप दिए जा रहे हैं...</string>
     <string name="onboarding_building_recommendation">दैनिक अनुशंसा</string>
     <string name="onboarding_building_bullet">•</string>
 
@@ -424,6 +429,8 @@
     <string name="home_macro_over_format">%1$s अधिक</string>
     <string name="home_macro_no_goal">कोई लक्ष्य नहीं</string>
     <string name="home_macro_goal_reached">लक्ष्य पूरा हुआ</string>
+    <string name="home_delete_food_title">फ़ूड लॉग हटाएं?</string>
+    <string name="home_delete_food_message">इससे भोजन आपकी डायरी से हट जाता है। सहेजे गए पसंदीदा बने रहते हैं।</string>
     <string name="home_view_more">और देखें</string>
     <string name="home_maintenance">मेंटेनेंस</string>
     <string name="home_deficit">डेफ़िसिट</string>
@@ -438,7 +445,7 @@
     <string name="home_favorited">पसंदीदा में जोड़ा गया</string>
     <string name="home_macro_chip_format">%1$s %2$dg</string>
     <string name="home_analyzing_food">आपके भोजन का विश्लेषण हो रहा है…</string>
-    <string name="home_looking_up_nutrition">पोषण देखा जा रहा है…</string>
+    <string name="home_looking_up_nutrition">पोषण जानकारी खोजी जा रही है...</string>
     <string name="home_fiber_format">फ़ाइबर: %1$.1fg</string>
     <string name="home_sugar_format">चीनी: %1$.1fg</string>
     <string name="home_sat_fat_format">सैट. फैट: %1$.1fg</string>
@@ -516,6 +523,12 @@
     <string name="context_note_title">नोट जोड़ें</string>
     <string name="context_note_section">एक नोट जोड़ें (वैकल्पिक)</string>
     <string name="context_note_placeholder">जैसे तेल नहीं, अतिरिक्त चीज़, बड़ा हिस्सा</string>
+    <string name="context_note_photos_title">भोजन की फ़ोटो</string>
+    <string name="context_note_photo_count_format">%2$d में से %1$d फ़ोटो</string>
+    <string name="context_note_add_photo">फ़ोटो जोड़ें</string>
+    <string name="context_note_add_photos">फ़ोटो जोड़ें</string>
+    <string name="context_note_analysis_section">भोजन विश्लेषण के लिए नोट (वैकल्पिक)</string>
+    <string name="context_note_analysis_placeholder">जैसे चिकन 180 ग्राम है, चावल 220 ग्राम है, आधी सॉस इस्तेमाल करें</string>
 
     <!-- Voice input sheet -->
     <string name="voice_listening">सुन रहे हैं…</string>
@@ -592,9 +605,9 @@
     <string name="coach_input_voice_a11y">वॉइस इनपुट</string>
     <string name="coach_input_placeholder">कोच से पूछें…</string>
     <string name="coach_empty_title">अपने कोच से पूछें</string>
-    <string name="coach_empty_subtitle">आपका कोच आपके वज़न का इतिहास, कैलोरी लॉग और लक्ष्य देख सकता है। अपेक्षित वज़न, क्या खाएँ, या अपने लक्ष्य तक कैसे पहुँचें — पूछें।</string>
+    <string name="coach_empty_subtitle">आपका कोच आपका वज़न इतिहास, कैलोरी लॉग और लक्ष्य देख सकता है। अपेक्षित वज़न, क्या खाएँ, या लक्ष्य कैसे प्राप्त करें, के बारे में पूछें।</string>
     <string name="coach_reset_dialog_title">चैट रीसेट करें</string>
-    <string name="coach_reset_dialog_message">सभी संदेश साफ़ करके नई शुरुआत करें? इसे पूर्ववत नहीं किया जा सकता।</string>
+    <string name="coach_reset_dialog_message">सभी संदेश मिटाकर नई शुरुआत करें? इसे पूर्ववत नहीं किया जा सकता।</string>
     <string name="coach_reset_confirm">रीसेट</string>
     <string name="coach_no_profile_error">अभी कोई प्रोफ़ाइल नहीं है। पहले ऑनबोर्डिंग पूरी करें।</string>
     <string name="coach_chat_failed">चैट विफल</string>
@@ -914,8 +927,8 @@
     <string name="settings_clear_food_message">सभी भोजन प्रविष्टियाँ और तस्वीरें मिटा देता है। प्रोफ़ाइल, वज़न और सेटिंग्स बनी रहती हैं।</string>
     <string name="settings_delete_all_title">सभी लोकल डेटा हटाएं?</string>
     <string name="settings_delete_all_message">प्रोफ़ाइल, खाद्य लॉग, वज़न इतिहास, चैट और API कुंजियाँ मिटा देता है, फिर आपको ऑनबोर्डिंग पर वापस ले जाता है। Health Connect डेटा सुरक्षित रहता है।</string>
-    <string name="settings_max_pinned_title">अधिकतम 2 पिन</string>
-    <string name="settings_max_pinned_message">एक समय में अधिकतम 2 मैक्रो पिन किए जा सकते हैं। पहले किसी अन्य मैक्रो को खोलकर ऑटो-बैलेंस पर रीसेट करें पर टैप करके अनपिन करें।</string>
+    <string name="settings_max_pinned_title">अधिकतम 2 मैक्रोज़ लॉक</string>
+    <string name="settings_max_pinned_message">एक समय में अधिकतम 2 मैक्रोज़ लॉक हो सकते हैं, ताकि एक संतुलन के लिए खाली रहे। पहले किसी दूसरे मैक्रो को अनलॉक करें (उसके लॉक आइकन पर टैप करें)।</string>
     <string name="settings_macro_locked">लॉक है</string>
     <string name="settings_macro_unlocked">अनलॉक है</string>
     <string name="settings_rebalance_blocked_title">पुनर्संतुलन नहीं हो सकता</string>
@@ -934,7 +947,7 @@
 
     <!-- Notification copy -->
     <string name="notif_weight_log_title">वज़न मापने का समय</string>
-    <string name="notif_weight_log_text">अपनी प्रगति का चार्ट सटीक रखने के लिए आज का वज़न दर्ज करें।</string>
+    <string name="notif_weight_log_text">अपना प्रगति चार्ट सटीक रखने के लिए आज का वज़न लॉग करें।</string>
     <string name="settings_health_unavailable">इस डिवाइस पर Health Connect उपलब्ध नहीं है। इसे Play Store से इंस्टॉल करें, फिर टॉगल पर फिर से टैप करें।</string>
     <string name="settings_health_profile_unsupported">Health Connect, Fud AI को स्वीकृत दिखा सकता है, लेकिन Android वर्क प्रोफ़ाइल, प्राइवेट स्पेस या क्लोन किए गए ऐप प्रोफ़ाइल से Health Connect की अनुमति नहीं देता। Fud AI को अपने फ़ोन की मुख्य प्रोफ़ाइल में इंस्टॉल करके खोलें।</string>
     <string name="settings_health_system_unavailable">Health Connect की सिस्टम सेवा उपलब्ध नहीं है। इसके लिए Android 9 या नया संस्करण चाहिए; नए फ़ोन पर Android और Google Play सिस्टम अपडेट इंस्टॉल करें, रीस्टार्ट करें, फिर से कोशिश करें।</string>
@@ -1124,13 +1137,13 @@
     <string name="progress_log_first_body_fat">रुझान देखने के लिए अपना पहला बॉडी फैट % दर्ज करें</string>
     <string name="progress_log_body_fat_title">बॉडी फैट दर्ज करें</string>
     <string name="notif_body_fat_log_title">बॉडी फैट चेक-इन</string>
-    <string name="notif_body_fat_log_text">अपनी संरचना का रुझान देखने के लिए आज का बॉडी फैट % दर्ज करें।</string>
+    <string name="notif_body_fat_log_text">शरीर की बनावट का रुझान देखने के लिए आज का बॉडी फैट प्रतिशत लॉग करें।</string>
     <string name="settings_health_denied">Health Connect ने पहुँच नहीं दी। Health Connect खोलें और वे डेटा प्रकार अनुमति दें जिन्हें आप Fud AI से सिंक कराना चाहते हैं। ऊर्जा-आधारित लक्ष्यों के लिए एक्टिव और टोटल दोनों कैलोरी चाहिए।</string>
     <string name="saved_meals_search_placeholder">सहेजे गए खानों में खोजें</string>
     <string name="saved_meals_no_match">कोई मेल खाता खाना नहीं</string>
     <string name="settings_section_custom_instructions">कस्टम AI निर्देश</string>
     <string name="settings_custom_instructions_placeholder">उदा. मैं जर्मनी में रहता हूँ, यूरोपीय पोर्शन साइज़ मानें, ALDI/REWE ब्रांड्स को प्राथमिकता दें। मैं बॉडीबिल्डिंग कट पर हूँ।</string>
-    <string name="settings_custom_instructions_footer">हर AI अनुरोध के साथ भेजा जाने वाला वैकल्पिक संदर्भ — क्षेत्र, डाइट, एथलेटिक लक्ष्य, और जो कुछ भी आप हर बार दोहराते हैं। बंद करने के लिए खाली छोड़ें।</string>
+    <string name="settings_custom_instructions_footer">हर AI अनुरोध के साथ भेजा जाने वाला वैकल्पिक संदर्भ — क्षेत्र, आहार, एथलेटिक लक्ष्य, कुछ भी जिसे आप हर बार दोहराते। बंद करने के लिए खाली छोड़ें।</string>
     <string name="settings_save">सहेजें</string>
     <string name="settings_saved">सहेजा गया</string>
     <string name="settings_section_fallback">फ़ॉलबैक प्रदाता</string>
@@ -1181,6 +1194,8 @@
     <string name="cloud_backup_switch_account">Google खाता बदलें</string>
     <string name="cloud_backup_turn_on">चालू करें</string>
     <string name="cloud_backup_sign_in_failed">Google साइन-इन नहीं खुल सका।</string>
+    <string name="cloud_backup_error_not_backup">यह Fud AI बैकअप नहीं है।</string>
+    <string name="cloud_backup_error_needs_newer_app">इस बैकअप के लिए Fud AI का नया संस्करण चाहिए।</string>
     <string name="cloud_backup_restore_no_space">इस बैकअप को रीस्टोर करने के लिए पर्याप्त खाली स्टोरेज नहीं है। थोड़ी जगह खाली करें और फिर से कोशिश करें।</string>
     <string name="export_diary_title">फ़ूड डायरी एक्सपोर्ट करें</string>
     <string name="import_diary_title">फ़ूड डायरी इंपोर्ट करें</string>
@@ -1191,6 +1206,7 @@
     <string name="import_add_action">नई प्रविष्टियों के रूप में जोड़ें</string>
     <string name="import_success">%1$d भोजन प्रविष्टियाँ इंपोर्ट की गईं।</string>
     <string name="import_read_failed">चुनी गई फ़ाइल पढ़ी नहीं जा सकी।</string>
+    <string name="import_file_too_large">यह फ़ाइल इम्पोर्ट करने के लिए बहुत बड़ी है।</string>
     <string name="export_range">अवधि</string>
     <string name="export_format">फ़ॉर्मेट</string>
     <string name="export_action">एक्सपोर्ट करें</string>
@@ -1415,6 +1431,7 @@
     <string name="workout_rpe_help_borg">वैकल्पिक — यह सेट कितना कठिन लगा। Borg स्केल: 6 = कोई मेहनत नहीं; 20 = अधिकतम मेहनत। पूर्ण संख्याएँ इस्तेमाल करें। पक्का न हो तो खाली छोड़ें।</string>
     <string name="cd_remove_image">चित्र हटाएँ</string>
     <string name="cd_meal_photo">फ़ोटो %1$d</string>
+    <string name="cd_remove_photo">फ़ोटो हटाएँ</string>
     <string name="cd_view_full_photo">पूरी फ़ोटो देखें</string>
     <string name="cd_add_image">छवि जोड़ें</string>
     <string name="cd_open_camera">कैमरा खोलें</string>
@@ -1441,6 +1458,10 @@
     <string name="edit_reprocess_hint">इस प्रविष्टि को बेहतर बनाने के लिए नोट जोड़ें — जैसे बड़ा कटोरा, ज़्यादा जैतून का तेल — फिर फिर से प्रोसेस करें पर टैप करें</string>
     <string name="edit_reprocess">फिर से प्रोसेस करें</string>
     <string name="edit_reprocessing">फिर से प्रोसेस हो रहा है…</string>
+    <string name="edit_section_actions">कार्रवाइयाँ</string>
+    <string name="edit_save_to_favorites">पसंदीदा में सहेजें</string>
+    <string name="edit_remove_from_favorites">पसंदीदा से हटाएं</string>
+    <string name="edit_delete_food_log">फ़ूड लॉग हटाएं</string>
     <string name="edit_reprocessing_failed">फिर से प्रोसेस करना विफल रहा</string>
     <string name="section_date_time">तारीख और समय</string>
     <string name="section_share">साझा करें</string>
@@ -1483,6 +1504,10 @@
     <string name="macro_protein_format">प्रोटीन: %1$s</string>
     <string name="macro_carbs_format">कार्ब्स: %1$s</string>
     <string name="macro_fat_format">फैट: %1$s</string>
+    <string name="macro_abbrev_protein">प्रो</string>
+    <string name="macro_abbrev_carbs">का</string>
+    <string name="macro_abbrev_fat">फै</string>
+    <string name="home_meal_macro_summary_format">%1$dप्रो · %2$dका · %3$dफै</string>
     <string name="nutrient_fiber_format">फाइबर: %1$s ग्रा</string>
     <string name="nutrient_sugar_format">चीनी: %1$s ग्रा</string>
     <string name="nutrient_sat_fat_format">सैचुरेटेड फैट: %1$s ग्रा</string>

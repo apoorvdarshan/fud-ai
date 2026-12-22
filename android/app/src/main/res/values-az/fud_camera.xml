@@ -7,7 +7,7 @@
     <string name="fud_camera_barcode_hint">Kameranı barkoda tutun</string>
     <string name="fud_camera_tip_title">Kamerada yenilik</string>
     <string name="fud_camera_tip_switch">Məhsulu skan etmək üçün Barkod rejiminə keçin.</string>
-    <string name="fud_camera_tip_auto_detect">Keçid etmədən skan etmək üçün Ayarlarda Barkodları avtomatik tanı funksiyasını aktiv edin.</string>
+    <string name="fud_camera_tip_auto_detect">Keçid etmədən skan etmək üçün Parametrlərdə «Barkodları avtomatik tanı» seçimini aktiv edin.</string>
     <string name="fud_camera_tip_dismiss">Aydındır</string>
     <string name="fud_camera_flash">Flaş</string>
     <string name="fud_camera_flash_auto">Avto</string>

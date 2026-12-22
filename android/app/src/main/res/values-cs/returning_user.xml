@@ -1,6 +1,6 @@
 <resources>
     <string name="returning_entry">Vracíš se k Fud AI?</string>
-    <string name="returning_title">Vítej zpět</string>
+    <string name="returning_title">Vítej zpátky</string>
     <string name="returning_subtitle">Vrať si jídla, hmotnost a tréninky, nebo začni znovu.</string>
     <string name="returning_pick_hint">Vyber jedno nebo obojí.</string>
     <string name="returning_drive_title">Obnovit z Disku Google</string>

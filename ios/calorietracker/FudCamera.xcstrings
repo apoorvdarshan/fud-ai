@@ -1595,7 +1595,7 @@
         "az" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keçid etmədən skan etmək üçün Ayarlarda «Barkodları avtomatik tanı» seçimini aktiv edin."
+            "value" : "Keçid etmədən skan etmək üçün Parametrlərdə «Barkodları avtomatik tanı» seçimini aktiv edin."
           }
         },
         "cs" : {
@@ -1643,7 +1643,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "설정에서 ‘바코드 자동 감지’를 켜면 전환하지 않고 스캔할 수 있어요."
+            "value" : "설정에서 ‘바코드 자동 감지’를 켜면 전환하지 않고 스캔할 수 있습니다."
           }
         },
         "nl" : {

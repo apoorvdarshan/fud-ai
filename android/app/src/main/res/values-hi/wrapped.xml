@@ -14,7 +14,7 @@
     <string name="wrapped_progress">कार्ड %1$d / %2$d</string>
     <string name="wrapped_intro_kicker">Fud AI Wrapped</string>
     <string name="wrapped_intro_title">Fud AI पर आपका 2026</string>
-    <string name="wrapped_intro_body">चलिए, आपके साल पर एक नज़र डालें</string>
+    <string name="wrapped_intro_body">आइए, आपके साल पर एक नज़र डालें</string>
     <string name="wrapped_intro_hint">शुरू करने के लिए टैप करें →</string>
     <string name="wrapped_logs_kicker">लॉग में आपका साल</string>
     <string name="wrapped_days_percent">यानी इस साल अब तक के %1$s दिन।</string>
@@ -24,15 +24,15 @@
     <string name="wrapped_energy_pizza_note">1 पिज़्ज़ा ≈ %1$s</string>
     <string name="wrapped_protein_total">%1$s g प्रोटीन</string>
     <string name="wrapped_protein_average">औसतन रोज़ %1$s g</string>
-    <string name="wrapped_grams">%1$s g</string>
+    <string name="wrapped_grams">%1$s ग्रा</string>
     <string name="wrapped_top_kicker">आपके टॉप फ़ूड</string>
     <string name="wrapped_top_title">बार-बार की पसंद</string>
     <string name="wrapped_top_count">×%1$s</string>
     <string name="wrapped_rhythm_kicker">आपकी लय</string>
-    <string name="wrapped_rhythm_start">आपका दिन अक्सर %1$s पर शुरू होता है</string>
+    <string name="wrapped_rhythm_start">आपका दिन आमतौर पर %1$s पर शुरू होता है</string>
     <string name="wrapped_rhythm_favorite">पसंदीदा भोजन</string>
-    <string name="wrapped_badge_early_bird">जल्दी शुरुआत</string>
-    <string name="wrapped_badge_on_time">समय पर</string>
+    <string name="wrapped_badge_early_bird">जल्दी उठने वाले</string>
+    <string name="wrapped_badge_on_time">समय के पाबंद</string>
     <string name="wrapped_badge_late_starter">देर से शुरुआत</string>
     <string name="wrapped_busiest_month">सबसे व्यस्त महीना</string>
     <string name="wrapped_beyond_kicker">खाने से आगे</string>
@@ -41,7 +41,7 @@
     <string name="wrapped_liters">%1$s L</string>
     <string name="wrapped_fluid_ounces">%1$s fl oz</string>
     <string name="wrapped_weight_title">वज़न</string>
-    <string name="wrapped_weight_towards">आप अपने लक्ष्य की ओर %1$s बढ़े</string>
+    <string name="wrapped_weight_towards">आप अपने लक्ष्य की ओर %1$s आगे बढ़े</string>
     <string name="wrapped_kg">%1$s kg</string>
     <string name="wrapped_lbs">%1$s lbs</string>
     <string name="wrapped_workouts_title">वर्कआउट</string>
@@ -52,7 +52,7 @@
     <string name="wrapped_personality_protein_pro_body">आपके औसत दिन में प्रोटीन लक्ष्य पूरा हुआ। दमदार काम।</string>
     <string name="wrapped_personality_hydration_hero">हाइड्रेशन हीरो</string>
     <string name="wrapped_personality_hydration_hero_body">पानी ट्रैक किए गए कम से कम आधे दिनों में आपने पानी का लक्ष्य पूरा किया। यूँ ही चमकते रहिए।</string>
-    <string name="wrapped_personality_early_bird">अर्ली बर्ड</string>
+    <string name="wrapped_personality_early_bird">सुबह का पंछी</string>
     <string name="wrapped_personality_early_bird_body">आपके दिन जल्दी शुरू होते हैं, और आपकी लॉगिंग भी।</string>
     <string name="wrapped_personality_explorer">फ़ूड एक्सप्लोरर</string>
     <string name="wrapped_personality_explorer_body">100 से ज़्यादा अलग-अलग फ़ूड। आपकी थाली तो वर्ल्ड टूर है।</string>
@@ -75,7 +75,7 @@
     <string name="wrapped_support_title">Fud AI को सपोर्ट करें</string>
     <string name="wrapped_support_body">Fud AI को एक स्वतंत्र डेवलपर बनाता है। आपकी एक टिप इसे 2027 में भी आगे बढ़ाएगी।</string>
     <string name="wrapped_plans_title">Plus और Pro</string>
-    <string name="wrapped_plans_body">AI चलाने का काम Fud AI पर छोड़ दें। न API key, न सेटअप।</string>
+    <string name="wrapped_plans_body">AI का काम Fud AI पर छोड़ दें। न API कुंजी, न कोई सेटअप।</string>
     <string name="wrapped_rate_title">Fud AI पसंद आ रहा है?</string>
     <string name="wrapped_rate_body">Google Play पर आपकी रेटिंग से और लोग Fud AI तक पहुँच पाते हैं।</string>
     <string name="wrapped_rate_cta">Fud AI को रेट करें</string>
@@ -105,8 +105,8 @@
         <item quantity="other">%1$s दिन रोज़ का लक्ष्य पूरा हुआ</item>
     </plurals>
     <plurals name="wrapped_weigh_ins">
-        <item quantity="one">%1$s बार वज़न दर्ज किया</item>
-        <item quantity="other">%1$s बार वज़न दर्ज किया</item>
+        <item quantity="one">%1$s बार वज़न लॉग किया</item>
+        <item quantity="other">%1$s बार वज़न लॉग किया</item>
     </plurals>
     <plurals name="wrapped_workouts_count">
         <item quantity="one">%1$s सेशन</item>
@@ -137,7 +137,7 @@
 
     <!-- "Your Wrapped is ready" notification -->
     <string name="wrapped_notification_title">आपका 2026 Wrapped तैयार है 🎉</string>
-    <string name="wrapped_notification_body">Fud AI पर अपना साल देखें: आपके टॉप खाने, स्ट्रीक और फ़ूड पर्सनैलिटी।</string>
+    <string name="wrapped_notification_body">Fud AI पर अपना साल देखें: आपके टॉप फ़ूड, स्ट्रीक्स और फ़ूड पर्सनैलिटी।</string>
 
     <!-- Hiding Wrapped -->
     <string name="wrapped_hide_action">Wrapped छिपाएँ</string>

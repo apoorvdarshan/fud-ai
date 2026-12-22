@@ -311,7 +311,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld hodnocených dnů"
+                  "value" : "%lld hodnocených dní"
                 }
               }
             }
@@ -392,7 +392,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld आंके गए दिन"
+            "value" : "स्कोर वाले %lld दिन"
           }
         },
         "it" : {
@@ -416,13 +416,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "評価済み %lld日"
+            "value" : "スコアのある日 %lld日"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "평가된 날 %lld일"
+            "value" : "점수가 있는 날 %lld일"
           }
         },
         "nl" : {
@@ -548,7 +548,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld puanlanan gün"
+            "value" : "%lld puanlı gün"
           }
         },
         "uk" : {
@@ -2250,7 +2250,7 @@
         "az" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Əlavə Şəkər"
+            "value" : "Əlavə şəkər"
           }
         },
         "cs" : {
@@ -2340,7 +2340,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "İlave Şeker"
+            "value" : "İlave şeker"
           }
         },
         "uk" : {
@@ -2374,13 +2374,13 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Odhad z toho, co zaznamenáváte, založený na populačních studiích. Nejde o lékařské hodnocení."
+            "value" : "Odhad z toho, co zapisuješ, vycházející z populačních studií. Nejde o lékařské hodnocení."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eine Schätzung aus deinen Einträgen, gestützt auf Bevölkerungsstudien. Keine medizinische Beurteilung."
+            "value" : "Eine Schätzung aus deinen Einträgen, gestützt auf Bevölkerungsstudien. Sie ist keine medizinische Beurteilung."
           }
         },
         "en" : {
@@ -2398,13 +2398,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Une estimation à partir de ce que vous enregistrez, fondée sur des études de population. Ce n’est pas une évaluation médicale."
+            "value" : "Une estimation d’après ce que vous enregistrez, fondée sur des études de population. Ce n’est pas une évaluation médicale."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "आप जो दर्ज करते हैं उस पर आधारित एक अनुमान, जनसंख्या अध्ययनों के आधार पर। यह चिकित्सीय आकलन नहीं है।"
+            "value" : "आप जो लॉग करते हैं उससे बना अनुमान, जनसंख्या अध्ययनों पर आधारित। यह चिकित्सीय आकलन नहीं है।"
           }
         },
         "it" : {
@@ -2800,7 +2800,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Calitatea dietei"
+            "value" : "Calitatea alimentației"
           }
         },
         "ru" : {
@@ -2918,7 +2918,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Calitatea dietei %lld"
+            "value" : "Calitatea alimentației %lld"
           }
         },
         "ru" : {
@@ -3000,7 +3000,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Punteggio qualità della dieta"
+            "value" : "Punteggio di qualità della dieta"
           }
         },
         "ja" : {
@@ -3036,7 +3036,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scorul calității dietei"
+            "value" : "Scorul calității alimentației"
           }
         },
         "ru" : {
@@ -3466,7 +3466,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "उत्कृष्ट"
+            "value" : "बेहतरीन"
           }
         },
         "it" : {
@@ -3820,7 +3820,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "फाइबर"
+            "value" : "फ़ाइबर"
           }
         },
         "it" : {
@@ -3896,7 +3896,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "من مستوى نشاطك"
+            "value" : "حسب مستوى نشاطك"
           }
         },
         "az" : {
@@ -3908,7 +3908,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Podle vaší úrovně aktivity"
+            "value" : "Podle tvé úrovně aktivity"
           }
         },
         "de" : {
@@ -4068,19 +4068,19 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "目安から最も遠い項目: %@"
+            "value" : "指針から最も遠い項目：%@"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "기준에서 가장 먼 항목: %@"
+            "value" : "권장 기준에서 가장 먼 항목: %@"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verst van de richtlijn: %@"
+            "value" : "Het verst van de richtlijn: %@"
           }
         },
         "pl" : {
@@ -4706,7 +4706,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Як це рахується"
+            "value" : "Як це розраховується"
           }
         },
         "zh-Hans" : {
@@ -4722,7 +4722,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "سجّل 3 أيام على الأقل بتفاصيل غذائية لرؤية النتيجة."
+            "value" : "سجّل 3 أيام على الأقل بتفاصيل غذائية لرؤية الدرجة."
           }
         },
         "az" : {
@@ -4734,13 +4734,13 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pro zobrazení skóre zaznamenejte aspoň 3 dny s podrobnými živinami."
+            "value" : "Pro zobrazení skóre zapiš aspoň 3 dny s podrobnými živinami."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Erfasse mindestens 3 Tage mit Nährwertdetails, um eine Bewertung zu sehen."
+            "value" : "Erfasse mindestens 3 Tage mit Nährwertdetails, um einen Wert zu sehen."
           }
         },
         "en" : {
@@ -4764,7 +4764,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "स्कोर देखने के लिए कम से कम 3 दिन पोषण विवरण के साथ दर्ज करें।"
+            "value" : "स्कोर देखने के लिए कम से कम 3 दिन पोषण विवरण के साथ लॉग करें।"
           }
         },
         "it" : {
@@ -4812,7 +4812,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Запишите хотя бы 3 дня с подробными нутриентами, чтобы увидеть оценку."
+            "value" : "Запишите хотя бы 3 дня с данными о нутриентах, чтобы увидеть оценку."
           }
         },
         "tr" : {
@@ -4824,13 +4824,13 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Запишіть щонайменше 3 дні з детальними нутрієнтами, щоб побачити оцінку."
+            "value" : "Запишіть щонайменше 3 дні з даними про нутрієнти, щоб побачити оцінку."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "至少记录 3 天含营养详情的饮食才能看到评分。"
+            "value" : "至少记录 3 天带营养详情的饮食才能看到评分。"
           }
         }
       }
@@ -4852,7 +4852,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Odpovídá vašemu věku"
+            "value" : "Stejně jako tvůj věk"
           }
         },
         "de" : {
@@ -4882,7 +4882,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "आपकी आयु के बराबर"
+            "value" : "आपकी उम्र के बराबर"
           }
         },
         "it" : {
@@ -4964,7 +4964,7 @@
         "az" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "İnkişaf etdirilməlidir"
+            "value" : "Yaxşılaşdırmaq olar"
           }
         },
         "cs" : {
@@ -5082,13 +5082,13 @@
         "az" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hələ kifayət qədər qeydə alınmış gün yoxdur"
+            "value" : "Hələ kifayət qədər qeyd olunmuş gün yoxdur"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zatím málo zaznamenaných dnů"
+            "value" : "Zatím málo zapsaných dní"
           }
         },
         "de" : {
@@ -5118,7 +5118,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "अभी पर्याप्त दर्ज दिन नहीं हैं"
+            "value" : "अभी पर्याप्त लॉग किए गए दिन नहीं हैं"
           }
         },
         "it" : {
@@ -5136,7 +5136,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "아직 기록한 날이 부족해요"
+            "value" : "기록한 날이 아직 부족해요"
           }
         },
         "nl" : {
@@ -5254,13 +5254,13 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "아직 물 기록이 부족해요"
+            "value" : "물 기록이 아직 부족해요"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nog niet genoeg waterlogs"
+            "value" : "Nog niet genoeg water gelogd"
           }
         },
         "pl" : {
@@ -5284,7 +5284,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Пока мало записей воды"
+            "value" : "Пока мало записей о воде"
           }
         },
         "tr" : {
@@ -5324,7 +5324,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Starší než váš věk"
+            "value" : "Více než tvůj věk"
           }
         },
         "de" : {
@@ -5354,7 +5354,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "आपकी आयु से अधिक"
+            "value" : "आपकी उम्र से ज़्यादा"
           }
         },
         "it" : {
@@ -5672,7 +5672,7 @@
         "az" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Doymuş Yağ"
+            "value" : "Doymuş yağ"
           }
         },
         "cs" : {
@@ -5796,7 +5796,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Počítá se z živin v zaznamenaném jídle podle obecných výživových doporučení. Dny pod 500 kcal nebo bez podrobných živin se vynechávají."
+            "value" : "Počítá se z živin v zapsaném jídle podle obecných výživových doporučení. Dny pod 500 kcal nebo bez podrobných živin se vynechávají."
           }
         },
         "de" : {
@@ -5826,7 +5826,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "आपके दर्ज भोजन के पोषक तत्वों को सामान्य आहार दिशानिर्देशों से मिलाकर आंका जाता है। 500 kcal से कम या पोषक विवरण के बिना वाले दिन शामिल नहीं होते।"
+            "value" : "आपके लॉग किए भोजन के पोषक तत्वों की सामान्य आहार दिशानिर्देशों से तुलना करके स्कोर किया गया। 500 kcal से कम या पोषक विवरण के बिना वाले दिन छोड़ दिए जाते हैं।"
           }
         },
         "it" : {
@@ -5838,13 +5838,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "記録した食事の栄養素を一般的な食事指針と照らして評価します。500kcal未満の日や栄養の詳細がない日は除外されます。"
+            "value" : "記録した食品の栄養素を一般的な食事指針と比べてスコア化しています。500 kcal未満の日や栄養素の詳細がない日は除外されます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "기록한 음식의 영양소를 일반적인 식이 지침과 비교해 점수를 매깁니다. 500kcal 미만이거나 영양 정보가 없는 날은 제외됩니다."
+            "value" : "기록한 음식의 영양소를 일반적인 식이 지침과 비교해 점수를 매깁니다. 500 kcal 미만이거나 영양 정보가 없는 날은 제외됩니다."
           }
         },
         "nl" : {
@@ -5874,7 +5874,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Считается по нутриентам записанной еды с опорой на общие рекомендации по питанию. Дни меньше 500 ккал или без подробных нутриентов не учитываются."
+            "value" : "Оценка по нутриентам записанной еды в сравнении с общими рекомендациями по питанию. Дни меньше 500 ккал или без данных о нутриентах не учитываются."
           }
         },
         "tr" : {
@@ -5886,13 +5886,13 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Рахується за нутрієнтами записаної їжі з опорою на загальні рекомендації щодо харчування. Дні менше 500 ккал або без детальних нутрієнтів не враховуються."
+            "value" : "Оцінка за нутрієнтами записаної їжі порівняно із загальними рекомендаціями щодо харчування. Дні з менш ніж 500 ккал або без даних про нутрієнти не враховуються."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "根据你记录食物中的营养素，对照一般膳食指南评分。不足 500 千卡或没有营养详情的日子不计入。"
+            "value" : "根据你记录食物中的营养素，对照一般膳食指南评分。不足 500 kcal或没有营养详情的日子不计入。"
           }
         }
       }
@@ -5974,7 +5974,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pokazuje wynik jakości diety w Postępie."
+            "value" : "Pokazuje wynik jakości diety w zakładce Postęp."
           }
         },
         "pt-BR" : {
@@ -5986,7 +5986,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Arată scorul calității dietei în Progres."
+            "value" : "Arată un scor al calității alimentației în Progres."
           }
         },
         "ru" : {
@@ -6080,7 +6080,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "진행 상황에 예상 건강 나이를 표시합니다."
+            "value" : "진행 상황에 추정 건강 나이를 표시합니다."
           }
         },
         "nl" : {
@@ -6092,7 +6092,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pokazuje szacowany wiek zdrowotny w Postępie."
+            "value" : "Pokazuje szacowany wiek zdrowotny w zakładce Postęp."
           }
         },
         "pt-BR" : {
@@ -6256,7 +6256,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "منذ البداية: %@"
+            "value" : "منذ أن بدأت: %@"
           }
         },
         "az" : {
@@ -6310,7 +6310,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "開始時から: %@"
+            "value" : "記録開始から：%@"
           }
         },
         "ko" : {
@@ -6788,7 +6788,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "비타민과 미네랄"
+            "value" : "비타민과 무기질"
           }
         },
         "nl" : {
@@ -7130,7 +7130,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il monitoraggio acqua è disattivato"
+            "value" : "Il monitoraggio dell’acqua è disattivato"
           }
         },
         "ja" : {
@@ -7166,7 +7166,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Monitorizarea apei este oprită"
+            "value" : "Monitorizarea apei este dezactivată"
           }
         },
         "ru" : {
@@ -7448,7 +7448,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mladší než váš věk"
+            "value" : "Méně než tvůj věk"
           }
         },
         "de" : {
@@ -7478,7 +7478,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "आपकी आयु से कम"
+            "value" : "आपकी उम्र से कम"
           }
         },
         "it" : {
@@ -7566,7 +7566,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Váš věk: %lld"
+            "value" : "Tvůj věk: %lld"
           }
         },
         "de" : {
@@ -7596,7 +7596,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "आपकी आयु: %lld"
+            "value" : "आपकी उम्र: %lld"
           }
         },
         "it" : {
@@ -7608,7 +7608,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "実年齢: %lld"
+            "value" : "実年齢：%lld"
           }
         },
         "ko" : {
@@ -7684,7 +7684,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ze změny vaší váhy"
+            "value" : "ze změny tvé váhy"
           }
         },
         "de" : {
@@ -7726,7 +7726,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "体重の変化による"
+            "value" : "体重の変化による分"
           }
         },
         "ko" : {
@@ -7756,7 +7756,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "din schimbarea greutății"
+            "value" : "din schimbarea greutății tale"
           }
         },
         "ru" : {

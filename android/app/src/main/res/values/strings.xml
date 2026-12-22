@@ -348,7 +348,7 @@
     <string name="onboarding_pace_slow">Slow</string>
     <string name="onboarding_pace_recommended">Recommended</string>
     <string name="onboarding_pace_fast">Fast</string>
-    <string name="onboarding_pace_reach_prefix">You\'ll reach your goal in </string>
+    <string name="onboarding_pace_reach_prefix">You\'ll reach your goal in\u0020</string>
     <plurals name="onboarding_pace_days_format">
         <item quantity="one">%1$d day</item>
         <item quantity="other">%1$d days</item>

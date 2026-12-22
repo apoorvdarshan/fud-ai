@@ -3,9 +3,9 @@
 <resources>
     <!-- Errors -->
     <string name="hosted_error_subscription_required">Pulsuz skanlarınız bitdi. Plus-a abunə olun və ya Ayarlar → AI girişi bölməsində öz açarınıza keçin.</string>
-    <string name="hosted_error_quota_exceeded">Bu gün üçün host edilmiş AI əməliyyatlarınız bitdi. Kredit alın, planınızı yüksəldin və ya BYOK-a keçin.</string>
+    <string name="hosted_error_quota_exceeded">Bu gün üçün host edilmiş AI əməliyyatlarınız bitdi. Kredit alın, planı yüksəldin və ya BYOK-a keçin.</string>
     <string name="hosted_error_rate_limited">Host edilmiş AI hazırda məşğuldur. Bir az gözləyin və yenidən cəhd edin.</string>
-    <string name="hosted_error_unavailable">Host edilmiş AI müvəqqəti olaraq əlçatan deyil. Bir azdan yenidən cəhd edin.</string>
+    <string name="hosted_error_unavailable">Host edilmiş AI müvəqqəti olaraq əlçatan deyil. Bir az sonra yenidən cəhd edin.</string>
     <string name="hosted_error_unauthorized">Host edilmiş AI abunəliyinizi müəyyən edə bilmədi. Alışları Bərpa Et seçimini sınayın.</string>
     <string name="hosted_error_too_many_images">Host edilmiş AI hər sorğuda ən çox 3 foto qəbul edir.</string>
     <string name="hosted_error_too_large">Bu sorğu Host edilmiş AI üçün çox böyükdür. Daha kiçik foto və ya daha qısa mətn sınayın.</string>

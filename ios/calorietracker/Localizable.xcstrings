@@ -6031,7 +6031,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mocha Kahvesi"
+            "value": "Moka Kahve"
           }
         },
         "ar": {
@@ -6634,7 +6634,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Вторичные"
+            "value": "Вспомогательные"
           }
         },
         "uk": {
@@ -9914,7 +9914,7 @@
               "zero": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld إدخالات · اضغط للعرض أو الحذف"
+                  "value": "%lld إدخال · اضغط للعرض أو الحذف"
                 }
               }
             }
@@ -9998,13 +9998,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld entrée · touchez pour afficher ou supprimer"
+                  "value": "%lld entrée · touchez pour voir ou supprimer"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld entrées · touchez pour afficher ou supprimer"
+                  "value": "%lld entrées · touchez pour voir ou supprimer"
                 }
               }
             }
@@ -10064,7 +10064,7 @@
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld개 항목 · 탭하여 보기 또는 삭제"
+                  "value": "%lld개 항목 · 탭하여 보거나 삭제"
                 }
               }
             }
@@ -10076,13 +10076,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld vermelding · tik om te bekijken of te verwijderen"
+                  "value": "%lld item · tik om te bekijken of te verwijderen"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld vermeldingen · tik om te bekijken of te verwijderen"
+                  "value": "%lld items · tik om te bekijken of te verwijderen"
                 }
               }
             }
@@ -10124,13 +10124,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld registro · toque para ver ou excluir"
+                  "value": "%lld registro · toque para ver ou apagar"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld registros · toque para ver ou excluir"
+                  "value": "%lld registros · toque para ver ou apagar"
                 }
               }
             }
@@ -10226,7 +10226,7 @@
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld 条记录 · 轻点以查看或删除"
+                  "value": "%lld 条记录 · 点按以查看或删除"
                 }
               }
             }
@@ -11819,7 +11819,7 @@
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld qaldı"
+            "value": "%lld qalıb"
           }
         },
         "de": {
@@ -12867,7 +12867,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "870’tan fazla egzersizden oluşan kütüphane"
+            "value": "870'ten fazla egzersizden oluşan kütüphane"
           }
         }
       }
@@ -16284,7 +16284,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uyarlanabilir Hedefler ve Enerji Harcaması Deneysel aşamasından çıktı ve yeni kurulumlarda varsayılan olarak açık."
+            "value": "Uyarlanabilir Hedefler ve Enerji Yakımı Deneysel aşamasından çıktı ve yeni kurulumlarda varsayılan olarak açık."
           }
         }
       }
@@ -17002,7 +17002,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dostęp AI"
+            "value": "Dostęp do AI"
           }
         },
         "ru": {
@@ -17014,7 +17014,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Доступ к ШІ"
+            "value": "Доступ до ШІ"
           }
         },
         "cs": {
@@ -17186,7 +17186,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Поставщик ИИ"
+            "value": "ИИ-провайдер"
           }
         },
         "uk": {
@@ -19702,7 +19702,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vraag Coach…"
+            "value": "Vraag de coach…"
           }
         },
         "pl": {
@@ -21747,7 +21747,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vraag je Coach"
+            "value": "Vraag je coach"
           }
         },
         "pl": {
@@ -22354,7 +22354,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "평균: %lldkcal"
+            "value": "평균: %lld kcal"
           }
         },
         "nl": {
@@ -22378,7 +22378,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "平均：%lld 千卡"
+            "value": "平均：%lld kcal"
           }
         }
       }
@@ -24686,7 +24686,7 @@
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hesablama Üsulları"
+            "value": "Hesablama üsulları"
           }
         },
         "de": {
@@ -24871,7 +24871,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Целевая калорийность для цели"
+            "value": "Целевые калории"
           }
         },
         "uk": {
@@ -26315,7 +26315,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Güncellemeleri Denetle"
+            "value": "Güncellemeleri Kontrol Et"
           }
         },
         "ar": {
@@ -26644,7 +26644,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Проверка обновлений…"
+            "value": "Проверка обновлений"
           }
         },
         "uk": {
@@ -26662,7 +26662,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Güncellemeler Denetleniyor"
+            "value": "Güncellemeler Kontrol Ediliyor"
           }
         },
         "ar": {
@@ -27653,7 +27653,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yiyecek Kaydını Temizle"
+            "value": "Yiyecek Günlüğünü Temizle"
           }
         }
       }
@@ -27701,7 +27701,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Miktarı Temizle"
+            "value": "Miktarı temizle"
           }
         },
         "ar": {
@@ -27861,7 +27861,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "cm"
+            "value": "см"
           }
         },
         "uk": {
@@ -28279,7 +28279,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "सामान्य श्रेणी: पुरुष 10–25%, महिलाएं 18–35%"
+            "value": "सामान्य रेंज: पुरुष 10–25%, महिलाएँ 18–35%"
           }
         },
         "it": {
@@ -28968,7 +28968,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Копировать %@"
+            "value": "Копировать: %@"
           }
         },
         "uk": {
@@ -29409,7 +29409,7 @@
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hazırkı"
+            "value": "Cari"
           }
         },
         "de": {
@@ -29475,7 +29475,7 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Curent"
+            "value": "Actual"
           }
         },
         "ru": {
@@ -29547,7 +29547,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Поточна %1$@ -> Найновіша %2$@"
+            "value": "Поточна %1$@ -> Остання %2$@"
           }
         },
         "cs": {
@@ -29780,13 +29780,13 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aktuálně %lld%%"
+            "value": "Aktuálně %lld %%"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Şu anda %lld%%"
+            "value": "Şu anda %%%lld"
           }
         },
         "ar": {
@@ -29869,13 +29869,13 @@
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Xüsusi AI Təlimatları"
+            "value": "Fərdi AI Təlimatları"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Benutzerdefinierte KI-Anweisungen"
+            "value": "Eigene KI-Anweisungen"
           }
         },
         "en": {
@@ -29917,7 +29917,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "맞춤형 AI 지침"
+            "value": "사용자 지정 AI 지침"
           }
         },
         "nl": {
@@ -29947,7 +29947,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Пользовательские инструкции ИИ"
+            "value": "Свои инструкции для ИИ"
           }
         },
         "uk": {
@@ -30936,7 +30936,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Дата и Время"
+            "value": "Дата и время"
           }
         },
         "uk": {
@@ -31285,7 +31285,7 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Výchozí gramy"
+            "value": "Gramy jako výchozí"
           }
         },
         "tr": {
@@ -33937,7 +33937,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Расчётное"
+            "value": "Расчётные"
           }
         },
         "uk": {
@@ -35153,7 +35153,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "स्मार्ट खाएं,"
+            "value": "समझदारी से खाएँ,"
           }
         },
         "it": {
@@ -35295,7 +35295,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Voedsel bewerken"
+            "value": "Eten bewerken"
           }
         },
         "pl": {
@@ -35354,7 +35354,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تفعيل الاحتياط"
+            "value": "تفعيل الاحتياطي"
           }
         },
         "az": {
@@ -35390,7 +35390,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "फ़ॉलबैक सक्षम करें"
+            "value": "फ़ॉलबैक चालू करें"
           }
         },
         "it": {
@@ -35408,13 +35408,13 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "폴백 활성화"
+            "value": "폴백 사용"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fallback inschakelen"
+            "value": "Reserve inschakelen"
           }
         },
         "pl": {
@@ -37482,7 +37482,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Избранное"
+            "value": "В избранное"
           }
         },
         "uk": {
@@ -37500,7 +37500,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Favori"
+            "value": "Favorile"
           }
         },
         "ar": {
@@ -37624,7 +37624,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "잔치"
+            "value": "만찬"
           }
         },
         "nl": {
@@ -37660,7 +37660,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Пир"
+            "value": "Бенкет"
           }
         },
         "zh-Hans": {
@@ -37992,7 +37992,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "फाइबर"
+            "value": "फ़ाइबर"
           }
         },
         "ja": {
@@ -38771,7 +38771,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yiyecek Kaydı"
+            "value": "Yiyecek Günlüğü"
           }
         },
         "ar": {
@@ -39577,7 +39577,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Da Foto"
+            "value": "Dalle foto"
           }
         },
         "ja": {
@@ -39619,7 +39619,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Из Фото"
+            "value": "Из фото"
           }
         },
         "uk": {
@@ -39671,7 +39671,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Изображение + Заметка"
+            "value": "Из фото + заметка"
           }
         },
         "uk": {
@@ -40117,79 +40117,79 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fud AI أداة تقديرية وليس جهازًا طبيًا. تحمل المعادلات التنبؤية خطأً متأصلًا (عادةً ±10% لمعدل الأيض الأساسي). استشر اختصاصي تغذية مُسجَّلًا أو طبيبًا أو متخصصًا في طب الرياضة قبل إجراء تغييرات كبيرة في النظام الغذائي — خاصةً إذا كانت لديك حالة طبية، أو كنتِ حاملًا أو مرضعة، أو كان عمرك أقل من 18 عامًا، أو كنت تتعامل مع اضطراب في الأكل."
+            "value": "Fud AI أداة تقدير وليس أداة سريرية. تحمل المعادلات التنبؤية خطأً متأصلًا (عادةً ±10% لمعدل الأيض الأساسي). استشر أخصائي تغذية معتمدًا أو طبيبًا أو أخصائي طب رياضي قبل إجراء تغييرات كبيرة في نظامك الغذائي — خاصةً إذا كانت لديك حالة طبية، أو كنتِ حاملًا أو مرضعة، أو كان عمرك أقل من 18 عامًا، أو كنت تتعامل مع اضطراب في الأكل."
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fud AI bir qiymətləndirmə alətidir, klinik cihaz deyil. Proqnoz tənliklərində daxili xəta var (BMR üçün adətən ±10%). Pəhrizdə ciddi dəyişikliklər etməzdən əvvəl qeydiyyatdan keçmiş diyetoloq, həkim və ya idman təbabəti mütəxəssisi ilə məsləhətləşin — xüsusilə tibbi vəziyyətiniz varsa, hamiləsinizsə və ya əmizdirirsinizsə, 18 yaşdan kiçiksinizsə və ya yemək pozuntusu ilə mübarizə aparırsınızsa."
+            "value": "Fud AI tibbi alət deyil, təxmin alətidir. Proqnoz tənlikləri təbii xəta daşıyır (BMR üçün adətən ±10%). Əhəmiyyətli pəhriz dəyişikliklərindən əvvəl — xüsusən xəstəliyiniz varsa, hamiləsinizsə və ya əmizdirirsinizsə, 18 yaşdan kiçiksinizsə və ya yemə pozuntusu ilə mübarizə aparırsınızsa — sertifikatlı dietoloq, həkim və ya idman həkimi ilə məsləhətləşin."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fud AI ist ein Schätzwerkzeug, kein klinisches Instrument. Prädiktive Gleichungen haben einen inhärenten Fehler (typischerweise ±10 % beim Grundumsatz). Konsultiere vor wesentlichen Ernährungsumstellungen eine qualifizierte Ernährungsfachkraft, einen Arzt oder einen Sportmediziner — insbesondere wenn du eine medizinische Erkrankung hast, schwanger bist oder stillst, unter 18 Jahre alt bist oder mit einer Essstörung umgehst."
+            "value": "Fud AI ist ein Schätzwerkzeug, kein klinisches Instrument. Vorhersagegleichungen haben einen inhärenten Fehler (typischerweise ±10 % beim Grundumsatz). Wende dich vor größeren Ernährungsumstellungen an eine Ernährungsfachkraft, eine Ärztin oder einen Arzt oder Sportmediziner – besonders, wenn du eine Erkrankung hast, schwanger bist oder stillst, unter 18 bist oder mit einer Essstörung lebst."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fud AI es una herramienta de estimación, no un instrumento clínico. Las ecuaciones predictivas tienen un error inherente (normalmente ±10 % en el BMR). Consulta a un dietista titulado, a un médico o a un especialista en medicina deportiva antes de hacer cambios importantes en tu dieta, especialmente si tienes una condición médica, estás embarazada o en período de lactancia, eres menor de 18 años, o estás gestionando un trastorno alimentario."
+            "value": "Fud AI es una herramienta de estimación, no un instrumento clínico. Las ecuaciones predictivas tienen un error inherente (normalmente ±10 % en el BMR). Consulta a un dietista-nutricionista, médico o especialista en medicina deportiva antes de hacer cambios importantes en tu dieta, sobre todo si tienes una afección médica, estás embarazada o en periodo de lactancia, eres menor de 18 años o tienes un trastorno de la conducta alimentaria."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fud AI est un outil d'estimation, pas un instrument clinique. Les équations prédictives comportent une erreur inhérente (généralement ±10 % pour le BMR). Consultez un diététicien diplômé, un médecin ou un médecin du sport avant tout changement important de régime — surtout si vous avez une condition médicale, êtes enceinte ou allaitez, avez moins de 18 ans, ou gérez un trouble du comportement alimentaire."
+            "value": "Fud AI est un outil d’estimation, pas un instrument clinique. Les équations prédictives comportent une marge d’erreur inhérente (généralement ±10 % pour le métabolisme de base). Consultez un diététicien, un médecin ou un spécialiste de médecine du sport avant tout changement alimentaire important — surtout si vous avez un problème de santé, êtes enceinte ou allaitez, avez moins de 18 ans ou souffrez d’un trouble alimentaire."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fud AI एक अनुमान उपकरण है, नैदानिक उपकरण नहीं। पूर्वानुमान समीकरणों में अंतर्निहित त्रुटि होती है (BMR के लिए आमतौर पर ±10%)। आहार में महत्वपूर्ण परिवर्तन करने से पहले किसी पंजीकृत आहार विशेषज्ञ, चिकित्सक या खेल चिकित्सा पेशेवर से परामर्श करें — विशेष रूप से यदि आपको कोई चिकित्सा स्थिति है, गर्भवती हैं या स्तनपान करा रही हैं, 18 वर्ष से कम आयु के हैं, या किसी खाने के विकार का प्रबंधन कर रहे हैं।"
+            "value": "Fud AI एक अनुमान लगाने वाला टूल है, कोई चिकित्सीय उपकरण नहीं। पूर्वानुमान समीकरणों में स्वाभाविक त्रुटि होती है (BMR के लिए आमतौर पर ±10%)। आहार में बड़े बदलाव से पहले किसी पंजीकृत आहार विशेषज्ञ, डॉक्टर या स्पोर्ट्स मेडिसिन विशेषज्ञ से सलाह लें — खासकर अगर आपको कोई बीमारी है, आप गर्भवती हैं या स्तनपान करा रही हैं, आपकी उम्र 18 से कम है, या आप खाने से जुड़े किसी विकार से जूझ रहे हैं।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fud AI è uno strumento di stima, non uno strumento clinico. Le equazioni predittive hanno un errore intrinseco (tipicamente ±10% per il BMR). Consulta un dietista registrato, un medico o uno specialista in medicina dello sport prima di apportare modifiche significative alla dieta — soprattutto se hai una condizione medica, sei incinta o stai allattando, hai meno di 18 anni o stai gestendo un disturbo alimentare."
+            "value": "Fud AI è uno strumento di stima, non uno strumento clinico. Le equazioni predittive hanno un errore intrinseco (in genere ±10% per il metabolismo basale). Consulta un dietista, un medico o uno specialista in medicina dello sport prima di cambiare in modo significativo l’alimentazione, soprattutto se hai una condizione medica, sei in gravidanza o allatti, hai meno di 18 anni o stai affrontando un disturbo alimentare."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fud AIは推定ツールであり、臨床機器ではありません。予測式には固有の誤差があります(BMRで通常±10%)。食事を大きく変更する前に、登録栄養士、医師、またはスポーツ医学の専門家に相談してください。特に、持病がある、妊娠中または授乳中、18歳未満、もしくは摂食障害を抱えている場合は必ずご相談ください。"
+            "value": "Fud AIは推定のためのツールであり、医療機器ではありません。予測式には固有の誤差があります（BMRでは通常±10%）。大きな食事の変更をする前には、管理栄養士、医師、スポーツ医学の専門家に相談してください。特に持病がある、妊娠中または授乳中である、18歳未満である、摂食障害を抱えている場合は必ず相談してください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fud AI는 추정 도구이며 임상 기기가 아닙니다. 예측 방정식에는 고유한 오차가 있습니다(BMR의 경우 일반적으로 ±10%). 식단을 크게 바꾸기 전에 등록 영양사, 의사 또는 스포츠 의학 전문가와 상의하세요 — 특히 의학적 상태가 있거나, 임신 중이거나 모유 수유 중이거나, 18세 미만이거나, 섭식 장애를 관리 중인 경우 반드시 상담하시기 바랍니다."
+            "value": "Fud AI는 추정 도구이며 임상 기기가 아닙니다. 예측 공식에는 본질적인 오차가 있습니다(BMR의 경우 보통 ±10%). 식단을 크게 바꾸기 전에 공인 영양사, 의사 또는 스포츠 의학 전문가와 상담하세요. 특히 질환이 있거나, 임신 또는 수유 중이거나, 18세 미만이거나, 섭식 장애를 겪고 있다면 반드시 상담하세요."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fud AI is een schattingsinstrument, geen klinisch instrument. Voorspellende vergelijkingen bevatten een inherente foutmarge (meestal ±10% voor BMR). Raadpleeg een geregistreerde diëtist, arts of sportarts voordat je grote dieetwijzigingen doorvoert — zeker als je een medische aandoening hebt, zwanger bent of borstvoeding geeft, jonger bent dan 18 of een eetstoornis behandelt."
+            "value": "Fud AI is een schattingshulpmiddel, geen klinisch instrument. Voorspellende formules hebben een inherente foutmarge (meestal ±10% voor het BMR). Raadpleeg een geregistreerde diëtist, arts of sportarts voordat je je voeding sterk aanpast — zeker als je een medische aandoening hebt, zwanger bent of borstvoeding geeft, jonger bent dan 18 of met een eetstoornis te maken hebt."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fud AI jest narzędziem szacującym, a nie instrumentem klinicznym. Równania predykcyjne mają wrodzony błąd (zwykle ±10% dla BMR). Skonsultuj się z dietetykiem, lekarzem lub specjalistą medycyny sportowej przed dużymi zmianami diety — zwłaszcza jeśli masz chorobę, jesteś w ciąży lub karmisz piersią, masz mniej niż 18 lat albo leczysz zaburzenia odżywiania."
+            "value": "Fud AI to narzędzie do szacowania, a nie instrument kliniczny. Równania predykcyjne mają nieodłączny błąd (zwykle ±10% dla BMR). Przed istotnymi zmianami w diecie skonsultuj się z dietetykiem, lekarzem lub specjalistą medycyny sportowej — zwłaszcza jeśli masz chorobę, jesteś w ciąży lub karmisz piersią, masz mniej niż 18 lat albo zmagasz się z zaburzeniami odżywiania."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Fud AI é uma ferramenta de estimativa, não um instrumento clínico. Equações preditivas têm um erro inerente (tipicamente ±10% para o BMR). Consulte um nutricionista, médico ou profissional de medicina esportiva antes de fazer mudanças significativas na dieta — especialmente se você tem uma condição médica, está grávida ou amamentando, tem menos de 18 anos ou está lidando com um transtorno alimentar."
+            "value": "O Fud AI é uma ferramenta de estimativa, não um instrumento clínico. Equações preditivas têm erro inerente (normalmente ±10% para o BMR). Consulte um nutricionista, médico ou especialista em medicina esportiva antes de mudanças significativas na dieta — principalmente se você tem alguma condição médica, está grávida ou amamentando, tem menos de 18 anos ou lida com um transtorno alimentar."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fud AI este un instrument de estimare, nu un instrument clinic. Ecuațiile predictive au o eroare inerentă (de obicei ±10% pentru BMR). Consultă un dietetician înregistrat, un medic sau un specialist în medicină sportivă înainte de a face schimbări semnificative în dietă — mai ales dacă ai o afecțiune medicală, ești însărcinată sau alăptezi, ai sub 18 ani sau gestionezi o tulburare de alimentație."
+            "value": "Fud AI este un instrument de estimare, nu un instrument clinic. Ecuațiile predictive au o eroare inerentă (de obicei ±10% pentru BMR). Consultă un dietetician autorizat, un medic sau un specialist în medicină sportivă înainte de schimbări importante în alimentație — mai ales dacă ai o afecțiune medicală, ești însărcinată sau alăptezi, ai sub 18 ani sau te confrunți cu o tulburare de alimentație."
           }
         },
         "ru": {
@@ -40207,7 +40207,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fud AI 是一款估算工具,而非临床设备。预测公式存在固有误差(BMR 通常约为 ±10%)。在对饮食做出重大改变之前,请咨询注册营养师、医生或运动医学专业人士 — 尤其是当你患有疾病、正在怀孕或哺乳、未满 18 岁或正在应对饮食失调问题时。"
+            "value": "Fud AI 是一款估算工具，而非临床仪器。预测公式本身存在误差（基础代谢率通常为 ±10%）。在大幅调整饮食前，请咨询注册营养师、医生或运动医学专业人士——尤其是当你患有疾病、正在怀孕或哺乳、未满 18 岁，或正在应对进食障碍时。"
           }
         },
         "cs": {
@@ -40953,7 +40953,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nazik ve sürdürülebilir. Uzun vadeli alışkanlıklar için harika."
+            "value": "Yumuşak ve sürdürülebilir. Uzun vadeli alışkanlıklar için harika."
           }
         },
         "ar": {
@@ -41166,7 +41166,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Отримуйте м’які нагадування під час їжі,\nщоб ніколи не забувати робити записи."
+            "value": "Отримуйте ненав’язливі нагадування під час прийомів їжі,\nщоб не пропускати записи."
           }
         },
         "cs": {
@@ -41178,7 +41178,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Öğün saatlerinde nazik hatırlatmalar alın,\nböylece kayıt tutmayı hiç unutmayın."
+            "value": "Öğün saatlerinde nazik hatırlatmalar alın,\nböylece kaydetmeyi asla unutmazsınız."
           }
         },
         "ar": {
@@ -45542,13 +45542,13 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "मैं अपने भोजन को Fud AI से ट्रैक करता हूँ — फोटो लो, बोलो या टाइप करो, AI कैलोरी रिकॉर्ड कर लेगा। यह मुफ्त है, ओपन सोर्स है, और आपका डेटा आपके डिवाइस पर रहता है।\n\nडाउनलोड करें: https://fud-ai.app"
+            "value": "मैं Fud AI से अपने भोजन ट्रैक कर रहा हूँ — एक तस्वीर खींचें, बोलें, या टाइप करें, और AI कैलोरी लॉग कर देता है। यह मुफ़्त है, ओपन सोर्स है, और आपका डेटा आपके डिवाइस पर ही रहता है।\n\nडाउनलोड: https://fud-ai.app"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tengo traccia dei miei pasti con Fud AI — scatta una foto, parlalo o scrivilo, e l'IA registra le calorie. È gratis, open source, e i tuoi dati restano sul tuo dispositivo.\n\nScarica: https://fud-ai.app"
+            "value": "Sto monitorando i miei pasti con Fud AI — scatta una foto, parla o digita, e l'IA registra le calorie. È gratis, open source e i tuoi dati restano sul tuo dispositivo.\n\nScarica: https://fud-ai.app"
           }
         },
         "ja": {
@@ -45566,7 +45566,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ik volg mijn maaltijden met Fud AI — maak een foto, spreek het in of typ het, en de AI registreert de calorieën. Gratis, open source, en je gegevens blijven op je apparaat.\n\nDownloaden: https://fud-ai.app"
+            "value": "Ik houd mijn maaltijden bij met Fud AI — maak een foto, spreek het in of typ het, en de AI logt de calorieën. Het is gratis, open source, en je gegevens blijven op je apparaat.\n\nDownload: https://fud-ai.app"
           }
         },
         "pl": {
@@ -47390,13 +47390,13 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Фотографируй, записывай и будь здоров.\nПитание стало проще."
+            "value": "Снимайте, записывайте и будьте здоровы.\nПитание стало проще."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Просто фотографуй, записуй і процвітай.\nХарчування — простіше."
+            "value": "Просто сфотографуйте, відстежуйте й досягайте цілей.\nВідстежувати раціон — тепер простіше."
           }
         },
         "cs": {
@@ -47408,7 +47408,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fotoğrafını çek, takip et ve iyi yaşa.\nBeslenmeni kolayca yönet."
+            "value": "Fotoğraf çekin, takip edin ve iyi yaşayın.\nBeslenmenizi kolayca yönetin."
           }
         },
         "ar": {
@@ -47526,7 +47526,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Continua"
+            "value": "Continua così"
           }
         },
         "ja": {
@@ -47580,7 +47580,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "继续"
+            "value": "继续努力"
           }
         },
         "cs": {
@@ -48058,7 +48058,7 @@
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bəxşiş verin"
+            "value": "Bəxşiş burax"
           }
         },
         "de": {
@@ -48094,7 +48094,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "チップを贈る"
+            "value": "チップを送る"
           }
         },
         "ko": {
@@ -48142,7 +48142,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "留下小费"
+            "value": "留个小费"
           }
         },
         "cs": {
@@ -48895,13 +48895,13 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "बेहतर जीएं"
+            "value": "बेहतर जिएँ"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vivi meglio"
+            "value": "vivi meglio"
           }
         },
         "ja": {
@@ -48955,7 +48955,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "更好生活"
+            "value": "活得更好"
           }
         },
         "cs": {
@@ -49393,7 +49393,7 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jurnal"
+            "value": "Înregistrează"
           }
         },
         "ru": {
@@ -50041,7 +50041,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "वजन लॉग करें"
+            "value": "वज़न लॉग करें"
           }
         },
         "it": {
@@ -50446,7 +50446,7 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zapiš první hodnotu tělesného tuku a sleduj trendy"
+            "value": "Zapiš první hodnotu tělesného tuku a sleduj trend"
           }
         },
         "tr": {
@@ -52331,7 +52331,7 @@
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ qaldı"
+            "value": "%@ qalıb"
           }
         },
         "cs": {
@@ -52449,7 +52449,7 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "o %@ navíc"
+            "value": "%@ navíc"
           }
         },
         "de": {
@@ -52745,7 +52745,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Залишилось %@ г"
+            "value": "Залишилося %@ г"
           }
         },
         "zh-Hans": {
@@ -53475,7 +53475,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toutes"
+            "value": "Tout"
           }
         },
         "hi": {
@@ -53487,7 +53487,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tutte"
+            "value": "Tutto"
           }
         },
         "ja": {
@@ -53505,25 +53505,25 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alle"
+            "value": "Alles"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wszystkie"
+            "value": "Wszystko"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Todas"
+            "value": "Tudo"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toate"
+            "value": "Tot"
           }
         },
         "ru": {
@@ -53789,13 +53789,13 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "ج"
+            "value": "د"
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "C"
+            "value": "Y"
           }
         },
         "cs": {
@@ -53813,31 +53813,31 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "V"
+            "value": "L"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "शु"
+            "value": "फै"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "V"
+            "value": "G"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "金"
+            "value": "F"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "금"
+            "value": "지"
           }
         },
         "nl": {
@@ -53849,37 +53849,37 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "P"
+            "value": "T"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "S"
+            "value": "G"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "V"
+            "value": "G"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "П"
+            "value": "Ж"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Пт"
+            "value": "Ж"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "五"
+            "value": "脂"
           }
         }
       }
@@ -57507,7 +57507,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Прием пищи"
+            "value": "Приём пищи"
           }
         },
         "uk": {
@@ -59521,7 +59521,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Имя"
+            "value": "Название"
           }
         },
         "uk": {
@@ -60259,7 +60259,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Нет занесённой еды в этот день"
+            "value": "В этот день нет записей о еде"
           }
         },
         "uk": {
@@ -61817,7 +61817,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "/ %lldkcal"
+            "value": "/ %lld kcal"
           }
         },
         "nl": {
@@ -61841,7 +61841,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "/ %lld 千卡"
+            "value": "/ %lld kcal"
           }
         }
       }
@@ -62468,109 +62468,109 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "مفتوح المصدر"
+            "value": "فتح المصدر"
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Açıq mənbə"
+            "value": "Mənbəni aç"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Source"
+            "value": "Quelle öffnen"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Código abierto"
+            "value": "Abrir fuente"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open source"
+            "value": "Ouvrir la source"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "ओपन सोर्स"
+            "value": "स्रोत खोलें"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open source"
+            "value": "Apri la fonte"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "オープンソース"
+            "value": "出典を開く"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "오픈 소스"
+            "value": "출처 열기"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open source"
+            "value": "Bron openen"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open source"
+            "value": "Otwórz źródło"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Código aberto"
+            "value": "Abrir fonte"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sursă deschisă"
+            "value": "Deschide sursa"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Открытый исходный код"
+            "value": "Открыть источник"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Відкритий код"
+            "value": "Відкрити джерело"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "开源"
+            "value": "打开来源"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Açık kaynak"
+            "value": "Kaynağı aç"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open source"
+            "value": "Otevřít zdroj"
           }
         }
       }
@@ -62699,7 +62699,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "سياق اختياري يُرسل مع كل طلب للذكاء الاصطناعي — المنطقة، النظام الغذائي، الأهداف الرياضية، أي شيء تكرره في كل مرة. اتركه فارغًا لتعطيله."
+            "value": "سياق اختياري يُرسَل مع كل طلب للذكاء الاصطناعي — المنطقة، النظام الغذائي، الأهداف الرياضية، أي شيء كنت ستكرره في كل مرة. اتركه فارغًا للتعطيل."
           }
         },
         "az": {
@@ -62711,7 +62711,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Optionaler Kontext, der mit jeder KI-Anfrage gesendet wird — Region, Ernährung, sportliche Ziele, alles was du sonst jedes Mal wiederholen würdest. Leer lassen zum Deaktivieren."
+            "value": "Optionaler Kontext, der bei jeder KI-Anfrage mitgesendet wird — Region, Ernährung, sportliche Ziele, alles, was du sonst jedes Mal wiederholen müsstest. Zum Deaktivieren leer lassen."
           }
         },
         "en": {
@@ -62723,13 +62723,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Contexto opcional enviado con cada solicitud de IA — región, dieta, objetivos atléticos, cualquier cosa que de otro modo repetirías cada vez. Déjalo vacío para desactivar."
+            "value": "Contexto opcional que se envía con cada solicitud de IA: región, dieta, objetivos deportivos, cualquier cosa que de otro modo repetirías cada vez. Déjalo vacío para desactivarlo."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Contexte optionnel envoyé avec chaque requête IA — région, régime, objectifs sportifs, tout ce que vous répéteriez sinon à chaque fois. Laissez vide pour désactiver."
+            "value": "Contexte facultatif envoyé avec chaque requête IA — région, régime, objectifs sportifs, tout ce que vous répéteriez sinon à chaque fois. Laissez vide pour désactiver."
           }
         },
         "hi": {
@@ -62741,25 +62741,25 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Contesto opzionale inviato con ogni richiesta IA — regione, dieta, obiettivi sportivi, qualsiasi cosa che altrimenti ripeteresti ogni volta. Lascia vuoto per disabilitare."
+            "value": "Contesto opzionale inviato a ogni richiesta IA — regione, dieta, obiettivi sportivi, qualsiasi cosa che altrimenti ripeteresti ogni volta. Lascia vuoto per disattivare."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "各AIリクエストと一緒に送信される任意のコンテキスト — 地域、食事、運動目標など、毎回繰り返したいことを記入してください。無効にするには空白のままにしてください。"
+            "value": "すべてのAIリクエストと一緒に送信される任意のコンテキスト — 地域、食事制限、トレーニング目標など、毎回繰り返したくない情報。無効にするには空のままにしてください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "모든 AI 요청과 함께 전송되는 선택적 컨텍스트 — 지역, 식단, 운동 목표, 매번 반복할 만한 모든 것. 비워두면 비활성화됩니다."
+            "value": "모든 AI 요청과 함께 전송되는 선택적 컨텍스트 — 지역, 식단, 운동 목표 등 매번 반복해서 입력해야 하는 정보. 비활성화하려면 비워 두세요."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Optionele context die met elke AI-aanvraag wordt verzonden — regio, dieet, sportieve doelen, alles wat je anders elke keer zou herhalen. Laat leeg om uit te schakelen."
+            "value": "Optionele context die met elk AI-verzoek wordt meegestuurd — regio, dieet, sportieve doelen, alles wat je anders elke keer zou herhalen. Laat leeg om uit te schakelen."
           }
         },
         "pl": {
@@ -62777,13 +62777,13 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Context opțional trimis cu fiecare cerere AI — regiune, dietă, obiective atletice, orice ai repeta altfel de fiecare dată. Lasă gol pentru a dezactiva."
+            "value": "Context opțional trimis cu fiecare cerere AI — regiune, dietă, obiective sportive, orice ai repeta altfel de fiecare dată. Lasă gol pentru a dezactiva."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Необязательный контекст, отправляемый с каждым запросом ИИ — регион, диета, спортивные цели, всё что вы иначе повторяли бы каждый раз. Оставьте пустым, чтобы отключить."
+            "value": "Необязательный контекст, отправляемый с каждым запросом ИИ — регион, диета, спортивные цели, всё, что вы иначе повторяли бы каждый раз. Оставьте пустым, чтобы отключить."
           }
         },
         "uk": {
@@ -62795,7 +62795,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "随每个 AI 请求发送的可选上下文 — 地区、饮食、运动目标等，否则您每次都需要重复输入。留空以禁用。"
+            "value": "随每次 AI 请求一同发送的可选上下文——地区、饮食、运动目标，任何你本来需要每次都重复的信息。留空即可停用。"
           }
         },
         "cs": {
@@ -63546,7 +63546,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Info personali"
+            "value": "Informazioni personali"
           }
         },
         "ja": {
@@ -63564,7 +63564,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Persoonlijke info"
+            "value": "Persoonlijke gegevens"
           }
         },
         "pl": {
@@ -63772,7 +63772,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "कृपया डॉक्टर से परामर्श करें"
+            "value": "कृपया डॉक्टर से सलाह लें"
           }
         },
         "it": {
@@ -65004,7 +65004,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "مخفوق البروتين"
+            "value": "مخفوق بروتين"
           }
         },
         "az": {
@@ -65058,13 +65058,13 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Proteïneshake"
+            "value": "Eiwitshake"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Szejk proteinowy"
+            "value": "Koktajl proteinowy"
           }
         },
         "pt-BR": {
@@ -65584,7 +65584,7 @@
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tətbiqi Qiymətləndir"
+            "value": "Tətbiqi qiymətləndir"
           }
         },
         "de": {
@@ -65626,13 +65626,13 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Appを評価"
+            "value": "アプリを評価"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "앱 평가"
+            "value": "앱 평가하기"
           }
         },
         "nl": {
@@ -68173,7 +68173,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sohbeti sıfırla"
+            "value": "Sohbeti Sıfırla"
           }
         }
       }
@@ -68496,7 +68496,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yeniden dene"
+            "value": "Tekrar Dene"
           }
         },
         "ar": {
@@ -68632,7 +68632,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Voedsel controleren"
+            "value": "Eten controleren"
           }
         },
         "pl": {
@@ -68680,7 +68680,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yiyeceği gözden geçir"
+            "value": "Yiyeceği Gözden Geçir"
           }
         }
       }
@@ -68727,7 +68727,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Doymuş yağ"
+            "value": "Doymuş Yağ"
           }
         },
         "ar": {
@@ -68840,7 +68840,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Doymuş yağ"
+            "value": "Doymuş Yağ"
           }
         },
         "ar": {
@@ -69380,7 +69380,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kaydedilen öğünler"
+            "value": "Kayıtlı Öğünler"
           }
         }
       }
@@ -69837,7 +69837,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kaydedilen yiyeceklerde ara"
+            "value": "Kayıtlı yiyeceklerde ara"
           }
         }
       }
@@ -70761,7 +70761,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uygulamayı paylaş"
+            "value": "Uygulamayı Paylaş"
           }
         }
       }
@@ -71574,7 +71574,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ara öğün"
+            "value": "Atıştırmalık"
           }
         }
       }
@@ -72190,7 +72190,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toutes"
+            "value": "Tout"
           }
         },
         "hi": {
@@ -72202,7 +72202,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tutte"
+            "value": "Tutto"
           }
         },
         "ja": {
@@ -72220,25 +72220,25 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alle"
+            "value": "Alles"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wszystkie"
+            "value": "Wszystko"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Todas"
+            "value": "Tudo"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toate"
+            "value": "Tot"
           }
         },
         "ru": {
@@ -72605,7 +72605,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Konuşmayı metne dönüştürme"
+            "value": "Konuşmadan Metne"
           }
         }
       }
@@ -72657,7 +72657,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stella su GitHub"
+            "value": "Metti una stella su GitHub"
           }
         },
         "ja": {
@@ -75960,7 +75960,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Metin girişi"
+            "value": "Metin Girişi"
           }
         }
       }
@@ -75976,7 +75976,7 @@
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Təşəkkürlər!"
+            "value": "Təşəkkür edirik!"
           }
         },
         "de": {
@@ -76024,13 +76024,13 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dank je!"
+            "value": "Bedankt!"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dziękuję!"
+            "value": "Dziękujemy!"
           }
         },
         "pt-BR": {
@@ -76042,7 +76042,7 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mulțumesc!"
+            "value": "Mulțumim!"
           }
         },
         "ru": {
@@ -76348,7 +76348,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tema rengi"
+            "value": "Tema Rengi"
           }
         },
         "ar": {
@@ -76931,7 +76931,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zaman"
+            "value": "Saat"
           }
         },
         "ar": {
@@ -78447,7 +78447,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bugünün yiyecekleri"
+            "value": "Bugünün Yiyecekleri"
           }
         },
         "ar": {
@@ -78907,7 +78907,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Trans yağ"
+            "value": "Trans Yağ"
           }
         },
         "ar": {
@@ -79001,7 +79001,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Транскрипция через %@…"
+            "value": "Расшифровка через %@…"
           }
         },
         "uk": {
@@ -79654,7 +79654,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kilidi açıldı"
+            "value": "Kilidi açık"
           }
         }
       }
@@ -79816,7 +79816,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Güncelleme mevcut"
+            "value": "Güncelleme Mevcut"
           }
         },
         "ar": {
@@ -80541,7 +80541,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Çok hareketli"
+            "value": "Çok Aktif"
           }
         },
         "ar": {
@@ -81564,7 +81564,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "K Vitamini"
+            "value": "K vitamini"
           }
         },
         "ar": {
@@ -83737,7 +83737,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "वजन लक्ष्य"
+            "value": "वज़न लक्ष्य"
           }
         },
         "it": {
@@ -83855,7 +83855,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "वजन इतिहास"
+            "value": "वज़न इतिहास"
           }
         },
         "it": {
@@ -84182,7 +84182,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Что если?"
+            "value": "А что если?"
           }
         },
         "uk": {
@@ -86217,7 +86217,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "يمكنك تعيين هذا لاحقاً في الإعدادات."
+            "value": "يمكنك ضبط هذا لاحقاً في الإعدادات."
           }
         },
         "az": {
@@ -86947,13 +86947,13 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "आपका कोच आपका वज़न इतिहास, कैलोरी लॉग और लक्ष्य देख सकता है। अपेक्षित वज़न, क्या खाएं, या लक्ष्य कैसे प्राप्त करें, के बारे में पूछें।"
+            "value": "आपका कोच आपका वज़न इतिहास, कैलोरी लॉग और लक्ष्य देख सकता है। अपेक्षित वज़न, क्या खाएँ, या लक्ष्य कैसे प्राप्त करें, के बारे में पूछें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Il tuo coach vede cronologia del peso, registro delle calorie e obiettivi. Chiedi il peso previsto, cosa mangiare o come raggiungere il traguardo."
+            "value": "Il tuo coach può vedere la cronologia del peso, il registro delle calorie e gli obiettivi. Chiedi del peso previsto, di cosa mangiare o di come raggiungere il tuo obiettivo."
           }
         },
         "ja": {
@@ -86971,7 +86971,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Je coach ziet je gewichtsgeschiedenis, calorielog en doelen. Vraag naar verwacht gewicht, wat te eten of hoe je je doel bereikt."
+            "value": "Je coach ziet je gewichtsgeschiedenis, calorielogboek en doelen. Vraag naar verwacht gewicht, wat je moet eten of hoe je je doel haalt."
           }
         },
         "pl": {
@@ -87471,7 +87471,7 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "AI napasuje bílkoviny, sacharidy a tuky na tvůj kalorický cíl podle těchto referencí. Bílkoviny vychází z celkové tělesné váhy sazbou podle úrovně aktivity; tuky se určí z tělesné váhy; sacharidy doplní zbytek. Cokoli můžeš zamknout nebo upravit ručně v Nastavení."
+            "value": "AI napasuje bílkoviny, sacharidy a tuky na tvůj kalorický cíl podle těchto referencí. Bílkoviny se počítají z celé tělesné váhy sazbou podle úrovně aktivity; tuky se určí z tělesné váhy; sacharidy doplní zbytek. Cokoli můžeš zamknout nebo upravit ručně v Nastavení."
           }
         }
       }
@@ -88839,7 +88839,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Добавляется в журнал с точными нутриентами от отправителя. Фото не включается."
+            "value": "Добавит в журнал точные нутриенты от отправителя. Фото не передаётся."
           }
         },
         "uk": {
@@ -89469,7 +89469,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Votre soutien garde Fud AI gratuit pour tous."
+            "value": "Votre soutien permet à Fud AI de rester gratuit pour tous."
           }
         },
         "hi": {
@@ -89481,19 +89481,19 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Il tuo supporto mantiene Fud AI gratuita per tutti."
+            "value": "Il tuo supporto mantiene Fud AI gratuito per tutti."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "あなたのサポートがFud AIをみんなの無料アプリに保ちます。"
+            "value": "あなたのサポートが、Fud AIをみんなに無料で届け続ける力になります。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "여러분의 후원이 Fud AI를 모두에게 무료로 유지해 줍니다."
+            "value": "여러분의 후원 덕분에 Fud AI가 모두에게 무료로 유지됩니다."
           }
         },
         "nl": {
@@ -89505,7 +89505,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Twoje wsparcie utrzymuje Fud AI darmowym dla wszystkich."
+            "value": "Dzięki Twojemu wsparciu Fud AI pozostaje darmowe dla wszystkich."
           }
         },
         "pt-BR": {
@@ -89517,19 +89517,19 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sprijinul tău menține Fud AI gratuită pentru toți."
+            "value": "Sprijinul tău menține Fud AI gratuit pentru toți."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ваша поддержка сохраняет Fud AI бесплатным для всех."
+            "value": "Ваша поддержка помогает Fud AI оставаться бесплатным для всех."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ваша підтримка зберігає Fud AI безкоштовним для всіх."
+            "value": "Ваша підтримка допомагає Fud AI залишатися безкоштовним для всіх."
           }
         },
         "zh-Hans": {
@@ -89541,7 +89541,7 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tvoje podpora drží Fud AI zdarma pro všechny."
+            "value": "Tvoje podpora udržuje Fud AI zdarma pro všechny."
           }
         },
         "tr": {
@@ -90886,7 +90886,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ saatlik oruç"
+            "value": "%@ oruç"
           }
         },
         "cs": {
@@ -93091,7 +93091,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cel postu %@ został osiągnięty. Zakończ post, gdy będziesz gotowy."
+            "value": "Cel postu %@ został osiągnięty. Zakończ post, kiedy zechcesz."
           }
         },
         "pt-BR": {
@@ -96647,7 +96647,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Erkekler: 10×kilo(kg) + 6.25×boy(cm) − 5×yaş + 5\nKadınlar: 10×kilo(kg) + 6.25×boy(cm) − 5×yaş − 161"
+            "value": "Erkekler: 10×kilo(kg) + 6,25×boy(cm) − 5×yaş + 5\nKadınlar: 10×kilo(kg) + 6,25×boy(cm) − 5×yaş − 161"
           }
         },
         "cs": {
@@ -96871,7 +96871,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "BMR = 370 + 21.6 × YVK(kg)\nYVK = kilo × (1 − vücutYağı%)"
+            "value": "BMR = 370 + 21,6 × YVK(kg)\nYVK = kilo × (1 − vücutYağı%)"
           }
         },
         "cs": {
@@ -97543,7 +97543,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "1 lb vücut yağı ≈ 3,500 kcal · 1 kg ≈ 7,700 kcal\nGünlük kalori hedefini belirlemek için haftalık hızınız 7'ye bölünür ve koruma kalorisinden çıkarılır (Ver) ya da koruma kalorisine eklenir (Al)."
+            "value": "1 lb vücut yağı ≈ 3.500 kcal · 1 kg ≈ 7.700 kcal\nGünlük kalori hedefini belirlemek için haftalık hızınız 7'ye bölünür ve koruma kalorisinden çıkarılır (Ver) ya da koruma kalorisine eklenir (Al)."
           }
         },
         "cs": {
@@ -97767,7 +97767,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Protein: aktivite düzeyine göre kg başına ~0.8–2.2 g (kilo verirken biraz artırılır)\nYağ: vücut ağırlığının kg'ı başına ~0.6 g\nKarbonhidrat: kalan kalori ÷ 4 kcal/g"
+            "value": "Protein: aktivite düzeyine göre kg başına ~0,8–2,2 g (kilo verirken biraz artırılır)\nYağ: vücut ağırlığının kg'ı başına ~0,6 g\nKarbonhidrat: kalan kalori ÷ 4 kcal/g"
           }
         },
         "cs": {
@@ -97997,7 +97997,7 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kalorie, makra, vláknina, cukr, nasycené tuky, cholesterol, kofein, sodík, draslík a další podrobné výživové hodnoty u každého jídla jsou odhady generované AI z fotky jídla, hlasového přepisu nebo textového popisu, přes tebou vybraného AI poskytovatele."
+            "value": "Kalorie, makra, vláknina, cukr, nasycené tuky, cholesterol, kofein, sodík, draslík a další podrobné nutriční hodnoty u každého jídla jsou odhady generované AI z fotky jídla, hlasového přepisu nebo textového popisu, přes tebou vybraného AI poskytovatele."
           }
         }
       }
@@ -98439,7 +98439,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hall KD, ve ark. (2011). “Quantification of the effect of energy imbalance on bodyweight.” Lancet 378(9793):826–837. Pound başına 3,500 kcal şeklindeki klasik kural, Wishnofsky M'nin (1958) Am J Clin Nutr 6:542–546 makalesine dayanır."
+            "value": "Hall KD, ve ark. (2011). “Quantification of the effect of energy imbalance on bodyweight.” Lancet 378(9793):826–837. Pound başına 3.500 kcal şeklindeki klasik kural, Wishnofsky M'nin (1958) Am J Clin Nutr 6:542–546 makalesine dayanır."
           }
         },
         "cs": {
@@ -102544,7 +102544,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu kestirmeyi kullanmak için Ayarlar'dan Oruç Takibi'ni etkinleştirin."
+            "value": "Bu kısayolu kullanmak için Ayarlar'dan Oruç Takibini etkinleştirin."
           }
         },
         "cs": {
@@ -102662,7 +102662,7 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Udržuj výživu, kroky a tělesné\nmíry automaticky synchronizované."
+            "value": "Udržuj výživu, kroky a tělesné míry\nautomaticky synchronizované."
           }
         }
       }
@@ -104226,7 +104226,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fotoğrafı Kaydet"
+            "value": "Fotoğrafı kaydet"
           }
         },
         "cs": {
@@ -104580,7 +104580,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Öğün kaydederken fotoğrafları galerine de kaydet"
+            "value": "Kaydederken öğün fotoğraflarını galerinize de kaydedin"
           }
         },
         "cs": {
@@ -105738,7 +105738,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pläne anzeigen"
+            "value": "Pläne ansehen"
           }
         },
         "es": {
@@ -105750,7 +105750,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Voir les offres"
+            "value": "Voir les forfaits"
           }
         },
         "hi": {
@@ -105804,13 +105804,13 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Смотреть планы"
+            "value": "Посмотреть тарифы"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Переглянути плани"
+            "value": "Переглянути тарифи"
           }
         },
         "zh-Hans": {
@@ -105839,7 +105839,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "استخدم BYOK بدلاً من ذلك"
+            "value": "استخدام BYOK بدلًا من ذلك"
           }
         },
         "az": {
@@ -105869,7 +105869,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "इसके बजाय BYOK उपयोग करें"
+            "value": "इसके बजाय BYOK इस्तेमाल करें"
           }
         },
         "it": {
@@ -105893,7 +105893,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gebruik in plaats daarvan BYOK"
+            "value": "Liever BYOK gebruiken"
           }
         },
         "pl": {
@@ -105923,7 +105923,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Використати BYOK"
+            "value": "Використовувати BYOK"
           }
         },
         "zh-Hans": {
@@ -105935,7 +105935,7 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Použít místo toho BYOK"
+            "value": "Použít raději BYOK"
           }
         },
         "tr": {
@@ -105952,61 +105952,61 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تتم معالجة صور الطعام ونصوص الصوت والوجبات المكتوبة عبر خدمة Fud AI المستضافة."
+            "value": "تتم معالجة صور الطعام ونصوص التسجيلات الصوتية والوجبات المكتوبة عبر خدمة Fud AI المستضافة."
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yemək fotoşəkilləri, səs transkriptləri və yazılmış yeməklər Fud AI-nin host xidməti vasitəsilə emal olunur."
+            "value": "Yemək fotoları, səs transkriptləri və yazılmış yeməklər Fud AI-nin host edilmiş xidməti vasitəsilə emal olunur."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Essensfotos, Sprachtranskripte und eingegebene Mahlzeiten werden über Fud AIs gehosteten Dienst verarbeitet."
+            "value": "Essensfotos, Sprachtranskripte und eingetippte Mahlzeiten werden über den gehosteten Dienst von Fud AI verarbeitet."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Las fotos de comida, transcripciones de voz y comidas escritas se procesan a través del servicio alojado de Fud AI."
+            "value": "Las fotos de comida, las transcripciones de voz y las comidas escritas se procesan a través del servicio alojado de Fud AI."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les photos de repas, transcriptions vocales et repas saisis sont traités via le service hébergé de Fud AI."
+            "value": "Les photos de repas, les transcriptions vocales et les repas saisis sont traités par le service hébergé de Fud AI."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "भोजन की फ़ोटो, वॉइस ट्रांसक्रिप्ट और लिखे गए भोजन Fud AI की होस्टेड सेवा से प्रोसेस होते हैं।"
+            "value": "खाने की फ़ोटो, आवाज़ के ट्रांसक्रिप्ट और टाइप किए गए भोजन Fud AI की होस्टेड सेवा से प्रोसेस होते हैं।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Foto dei pasti, trascrizioni vocali e pasti digitati vengono elaborati tramite il servizio ospitato di Fud AI."
+            "value": "Le foto del cibo, le trascrizioni vocali e i pasti digitati vengono elaborati dal servizio ospitato di Fud AI."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "食事の写真、音声文字起こし、入力された食事はFud AIのホスト型サービス経由で処理されます。"
+            "value": "食事の写真、音声の文字起こし、入力した食事はFud AIのホスト型サービスで処理されます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "음식 사진, 음성 전사, 입력한 식사는 Fud AI 호스팅 서비스를 통해 처리됩니다."
+            "value": "음식 사진, 음성 전사 내용, 입력한 식사는 Fud AI의 호스팅 서비스를 통해 처리됩니다."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eetfoto's, spraaktranscripten en getypte maaltijden worden verwerkt via de gehoste service van Fud AI."
+            "value": "Voedselfoto’s, spraaktranscripties en getypte maaltijden worden verwerkt via de gehoste dienst van Fud AI."
           }
         },
         "pl": {
@@ -106042,7 +106042,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "食物照片、语音转录和输入的餐食通过 Fud AI 托管服务处理。"
+            "value": "食物照片、语音转录和输入的餐食会通过 Fud AI 的托管服务处理。"
           }
         },
         "cs": {
@@ -106333,19 +106333,19 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "有効なプラン: %@"
+            "value": "有効なプラン：%@"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "활성 플랜: %@"
+            "value": "활성 요금제: %@"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Actief plan: %@"
+            "value": "Actief abonnement: %@"
           }
         },
         "pl": {
@@ -106369,13 +106369,13 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Активный план: %@"
+            "value": "Активный тариф: %@"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Активний план: %@"
+            "value": "Активний тариф: %@"
           }
         },
         "zh-Hans": {
@@ -107548,6 +107548,345 @@
           "stringUnit": {
             "state": "translated",
             "value": "Groq 托管的 Whisper Large v3。推理速度极快，提供免费套餐。"
+          }
+        }
+      }
+    },
+    "Voxtral Mini Transcribe 3 for multilingual transcription after recording.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voxtral Mini Transcribe 3 لنسخ الكلام بعد التسجيل بعدة لغات."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voxtral Mini Transcribe 3 səs yazısını bir neçə dildə mətnə çevirir."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voxtral Mini Transcribe 3 pro přepis nahrávek ve více jazycích."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voxtral Mini Transcribe 3 für mehrsprachige Transkription nach der Aufnahme."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voxtral Mini Transcribe 3 para transcribir grabaciones en varios idiomas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voxtral Mini Transcribe 3 pour transcrire les enregistrements en plusieurs langues."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कई भाषाओं की रिकॉर्डिंग को टेक्स्ट में बदलने के लिए Voxtral Mini Transcribe 3।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voxtral Mini Transcribe 3 per trascrivere registrazioni in più lingue."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voxtral Mini Transcribe 3で録音後に多言語の文字起こしを行います。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voxtral Mini Transcribe 3로 녹음 후 여러 언어의 음성을 텍스트로 변환합니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voxtral Mini Transcribe 3 voor transcriptie van opnamen in meerdere talen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voxtral Mini Transcribe 3 do wielojęzycznej transkrypcji nagrań."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voxtral Mini Transcribe 3 para transcrever gravações em vários idiomas."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voxtral Mini Transcribe 3 pentru transcrierea înregistrărilor în mai multe limbi."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voxtral Mini Transcribe 3 для расшифровки записей на нескольких языках."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Birden çok dilde ses kayıtlarını yazıya dökmek için Voxtral Mini Transcribe 3."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voxtral Mini Transcribe 3 для транскрипції записів кількома мовами."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voxtral Mini Transcribe 3，可在录音后转写多种语言。"
+          }
+        }
+      }
+    },
+    "Deepgram Nova-3 for transcription after recording.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deepgram Nova-3 لنسخ الكلام بعد التسجيل."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deepgram Nova-3 səs yazısını mətnə çevirir."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deepgram Nova-3 pro přepis po nahrání."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deepgram Nova-3 für die Transkription nach der Aufnahme."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deepgram Nova-3 para transcribir después de grabar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deepgram Nova-3 pour la transcription après enregistrement."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रिकॉर्डिंग को टेक्स्ट में बदलने के लिए Deepgram Nova-3।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deepgram Nova-3 per la trascrizione dopo la registrazione."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deepgram Nova-3で録音後に文字起こしを行います。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deepgram Nova-3로 녹음 후 음성을 텍스트로 변환합니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deepgram Nova-3 voor transcriptie na de opname."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deepgram Nova-3 do transkrypcji po zakończeniu nagrywania."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deepgram Nova-3 para transcrição após a gravação."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deepgram Nova-3 pentru transcriere după înregistrare."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deepgram Nova-3 для расшифровки после записи."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt sonrasında sesi yazıya dökmek için Deepgram Nova-3."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deepgram Nova-3 для транскрипції після запису."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用 Deepgram Nova-3 在录音后转写。"
+          }
+        }
+      }
+    },
+    "AssemblyAI STT 3.7 with Universal-2 fallback for broader language support.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AssemblyAI STT 3.7 مع Universal-2 كخيار احتياطي لدعم لغات أكثر."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daha çox dil üçün Universal-2 ehtiyat modeli ilə AssemblyAI STT 3.7."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AssemblyAI STT 3.7 se záložním modelem Universal-2 pro více jazyků."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AssemblyAI STT 3.7 mit Universal-2 als Ausweichmodell für mehr Sprachen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AssemblyAI STT 3.7 con Universal-2 como alternativa para más idiomas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AssemblyAI STT 3.7 avec Universal-2 en secours pour couvrir plus de langues."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AssemblyAI STT 3.7; अधिक भाषाओं के लिए Universal-2 वैकल्पिक मॉडल है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AssemblyAI STT 3.7 con Universal-2 come riserva per più lingue."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AssemblyAI STT 3.7を使用し、より多くの言語に対応するためUniversal-2を予備にします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AssemblyAI STT 3.7을 사용하며 더 많은 언어를 위해 Universal-2를 예비 모델로 둡니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AssemblyAI STT 3.7 met Universal-2 als reserve voor meer talen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AssemblyAI STT 3.7 z modelem rezerwowym Universal-2 dla większej liczby języków."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AssemblyAI STT 3.7 com Universal-2 como alternativa para mais idiomas."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AssemblyAI STT 3.7 cu Universal-2 ca model de rezervă pentru mai multe limbi."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AssemblyAI STT 3.7 с резервной моделью Universal-2 для большего числа языков."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daha fazla dil için yedek Universal-2 modeliyle AssemblyAI STT 3.7."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AssemblyAI STT 3.7 із резервною моделлю Universal-2 для більшої кількості мов."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用 AssemblyAI STT 3.7，并以 Universal-2 作为备用模型以覆盖更多语言。"
           }
         }
       }
@@ -110901,7 +111240,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wczytywanie danych o odżywianiu…"
+            "value": "Ładowanie wartości odżywczych…"
           }
         },
         "pt-BR": {
@@ -111485,7 +111824,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Сеансы"
+            "value": "Занятия"
           }
         },
         "tr": {
@@ -111497,7 +111836,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Сеанси"
+            "value": "Заняття"
           }
         },
         "zh-Hans": {
@@ -112426,7 +112765,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ (%2$@)"
+            "value": "%1$@（%2$@）"
           }
         }
       }
@@ -116706,7 +117045,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ Hakkında"
+            "value": "%@ hakkında"
           }
         },
         "uk": {
@@ -119534,7 +119873,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uygulama Simgesi Kestirmeleri"
+            "value": "Uygulama Simgesi Kısayolları"
           }
         },
         "ar": {
@@ -120318,103 +120657,103 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "رجوع"
+            "value": "الظهر"
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Geri"
+            "value": "Kürək"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zpět"
+            "value": "Záda"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zurück"
+            "value": "Rücken"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Retour"
+            "value": "Dos"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "वापस"
+            "value": "पीठ"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Indietro"
+            "value": "Schiena"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "戻る"
+            "value": "背中"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "뒤로"
+            "value": "등"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Terug"
+            "value": "Rug"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wstecz"
+            "value": "Plecy"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Voltar"
+            "value": "Costas"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Înapoi"
+            "value": "Spate"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Назад"
+            "value": "Спина"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Geri"
+            "value": "Sırt"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Назад"
+            "value": "Спина"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "返回"
+            "value": "背部"
           }
         }
       }
@@ -125694,7 +126033,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ana Ekran'daki + düğmesinin yiyecek menüsünü özelleştirin. Etkin olduklarında su ve oruç ayrı kalır. Bu ayar, uygulama simgesindeki Hızlı İşlemleri değiştirmez."
+            "value": "Ana Sayfa'daki + düğmesinin yiyecek menüsünü özelleştirin. Etkin olduklarında su ve oruç ayrı kalır. Bu ayar, uygulama simgesindeki Hızlı İşlemleri değiştirmez."
           }
         },
         "ar": {
@@ -126596,7 +126935,7 @@
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Qida jurnalını sil"
+            "value": "Qida qeydini sil"
           }
         },
         "cs": {
@@ -126608,13 +126947,13 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ernährungsprotokoll löschen"
+            "value": "Lebensmitteleintrag löschen"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Supprimer le journal alimentaire"
+            "value": "Supprimer l’entrée alimentaire"
           }
         },
         "hi": {
@@ -126626,7 +126965,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Elimina diario alimentare"
+            "value": "Elimina voce del diario"
           }
         },
         "ja": {
@@ -126644,13 +126983,13 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Voedingslogboek verwijderen"
+            "value": "Item uit logboek verwijderen"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Usuń dziennik jedzenia"
+            "value": "Usuń wpis z dziennika"
           }
         },
         "pt-BR": {
@@ -126662,13 +127001,13 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Șterge jurnalul alimentar"
+            "value": "Șterge înregistrarea din jurnal"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Удалить дневник питания"
+            "value": "Удалить запись о еде"
           }
         },
         "tr": {
@@ -126680,7 +127019,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Видалити журнал харчування"
+            "value": "Видалити запис про їжу"
           }
         },
         "zh-Hans": {
@@ -126708,7 +127047,7 @@
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Qida jurnalı silinsin?"
+            "value": "Qida qeydi silinsin?"
           }
         },
         "cs": {
@@ -126720,13 +127059,13 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ernährungsprotokoll löschen?"
+            "value": "Lebensmitteleintrag löschen?"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Supprimer le journal alimentaire ?"
+            "value": "Supprimer l’entrée alimentaire ?"
           }
         },
         "hi": {
@@ -126738,7 +127077,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eliminare il diario alimentare?"
+            "value": "Eliminare la voce dal diario?"
           }
         },
         "ja": {
@@ -126756,13 +127095,13 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Voedingslogboek verwijderen?"
+            "value": "Item uit logboek verwijderen?"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Usunąć dziennik jedzenia?"
+            "value": "Usunąć wpis z dziennika?"
           }
         },
         "pt-BR": {
@@ -126774,13 +127113,13 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ștergi jurnalul alimentar?"
+            "value": "Ștergi înregistrarea din jurnal?"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Удалить дневник питания?"
+            "value": "Удалить запись о еде?"
           }
         },
         "tr": {
@@ -126792,7 +127131,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Видалити журнал харчування?"
+            "value": "Видалити запис про їжу?"
           }
         },
         "zh-Hans": {
@@ -134221,7 +134560,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alojado (Plus/Pro)"
+            "value": "Alojada (Plus/Pro)"
           }
         },
         "ar": {
@@ -135123,7 +135462,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ne kadar süre?"
+            "value": "Ne kadar sürdü?"
           }
         },
         "ar": {
@@ -136597,7 +136936,7 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Změny ingrediencí automaticky aktualizují souhrny kalorií a makroživin jídla."
+            "value": "Změny ingrediencí automaticky aktualizují celkové kalorie a makra jídla."
           }
         },
         "de": {
@@ -137021,7 +137360,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mantener BYOK (gratis)"
+            "value": "Seguir con BYOK (gratis)"
           }
         },
         "ar": {
@@ -139828,7 +140167,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Henüz içerik dökümü yok"
+            "value": "Henüz malzeme dökümü yok"
           }
         },
         "ar": {
@@ -143630,7 +143969,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sin acciones alojadas disponibles"
+            "value": "Sin acciones alojadas"
           }
         },
         "tr": {
@@ -145429,7 +145768,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ana Ekran özet satırı için bir ila dört besin öğesi seçin."
+            "value": "Ana Sayfa özet satırı için bir ila dört besin öğesi seçin."
           }
         },
         "ar": {
@@ -157202,7 +157541,7 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tím jídlo odebereš z deníku. Uložené oblíbené zůstanou."
+            "value": "Jídlo se odstraní z deníku. Uložené oblíbené zůstanou."
           }
         },
         "de": {
@@ -162136,7 +162475,7 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Právě jsme spustili. Hlas pomůže dalším lidem najít Fud AI."
+            "value": "Právě jsme spustili. Tvůj hlas pomůže dalším lidem najít Fud AI."
           }
         },
         "de": {
@@ -162572,7 +162911,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "ما المضمّن"
+            "value": "ما الذي يتضمنه"
           }
         },
         "az": {
@@ -162590,7 +162929,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Was enthalten ist"
+            "value": "Das ist enthalten"
           }
         },
         "fr": {
@@ -162614,7 +162953,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "含まれる内容"
+            "value": "プランの内容"
           }
         },
         "ko": {
@@ -162632,7 +162971,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Co obejmuje"
+            "value": "Co zawiera plan"
           }
         },
         "pt-BR": {
@@ -162644,7 +162983,7 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ce include"
+            "value": "Ce este inclus"
           }
         },
         "ru": {
@@ -163928,25 +164267,25 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Na dnešek ti došly akce hostované AI. Kup kredity, upgraduj nebo přepni na BYOK."
+            "value": "Na dnešek ti došly akce hostované AI. Kup si kredity, přejdi na vyšší plán nebo přepni na BYOK."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deine gehosteten KI-Aktionen für heute sind aufgebraucht. Kaufe Credits, upgrade oder wechsle zu BYOK."
+            "value": "Deine gehosteten KI-Aktionen für heute sind aufgebraucht. Kaufe Credits, mach ein Upgrade oder wechsle zu BYOK."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vous n’avez plus d’actions d’IA hébergée pour aujourd’hui. Achetez des crédits, passez à l’offre supérieure ou basculez sur BYOK."
+            "value": "Vous avez épuisé vos actions d’IA hébergée pour aujourd’hui. Achetez des crédits, passez à un forfait supérieur ou passez en BYOK."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "आज के लिए आपके होस्टेड AI एक्शन खत्म हो गए हैं। क्रेडिट खरीदें, अपग्रेड करें या BYOK पर जाएं।"
+            "value": "आज के लिए आपके होस्टेड AI एक्शन खत्म हो गए हैं। क्रेडिट खरीदें, अपग्रेड करें या BYOK पर स्विच करें।"
           }
         },
         "it": {
@@ -163964,7 +164303,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "오늘 사용할 수 있는 호스팅 AI 동작을 모두 사용했습니다. 크레딧을 구매하거나, 업그레이드하거나, BYOK로 전환하세요."
+            "value": "오늘 사용할 수 있는 호스팅 AI 작업을 모두 사용했습니다. 크레딧을 구매하거나, 업그레이드하거나, BYOK로 전환하세요."
           }
         },
         "nl": {
@@ -163976,7 +164315,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wykorzystano dzisiejsze akcje hostowanego AI. Kup kredyty, ulepsz plan lub przejdź na BYOK."
+            "value": "Dzisiejszy limit akcji hostowanego AI został wyczerpany. Kup kredyty, przejdź na wyższy plan lub przełącz się na BYOK."
           }
         },
         "pt-BR": {
@@ -163994,7 +164333,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "На сегодня действия хостинга ИИ закончились. Купите кредиты, повысьте план или перейдите на BYOK."
+            "value": "На сегодня действия хостинга ИИ закончились. Купите кредиты, повысьте тариф или перейдите на BYOK."
           }
         },
         "tr": {
@@ -164006,13 +164345,13 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "На сьогодні дії хостингу ШІ закінчилися. Купіть кредити, покращте план або перейдіть на BYOK."
+            "value": "На сьогодні дії хостингу ШІ закінчилися. Купіть кредити, покращте тариф або перейдіть на BYOK."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "你今天的托管 AI 操作次数已用完。请购买点数、升级方案，或切换到 BYOK。"
+            "value": "今天的托管 AI 次数已用完。可以购买点数、升级方案，或切换到 BYOK。"
           }
         }
       }
@@ -171747,7 +172086,7 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Náhled kamery"
+            "value": "Náhled fotoaparátu"
           }
         },
         "de": {
@@ -171789,7 +172128,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "카메라 미리 보기"
+            "value": "카메라 미리보기"
           }
         },
         "nl": {
@@ -171807,7 +172146,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pré-visualização da câmera"
+            "value": "Prévia da câmera"
           }
         },
         "ro": {
@@ -171819,7 +172158,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Изображение с камеры"
+            "value": "Предпросмотр камеры"
           }
         },
         "tr": {
@@ -171831,7 +172170,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Зображення з камери"
+            "value": "Попередній перегляд камери"
           }
         },
         "zh-Hans": {
@@ -175149,13 +175488,13 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "저장 전에 확인"
+            "value": "저장 전 확인"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bevestig vóór bewaren"
+            "value": "Bevestigen vóór bewaren"
           }
         },
         "pl": {
@@ -182436,7 +182775,7 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Používá se tvůj uložený výživový štítek pro tento čárový kód"
+            "value": "Pro tento čárový kód se používá tvá uložená nutriční etiketa"
           }
         },
         "de": {
@@ -182548,7 +182887,7 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Food Facts pro tento produkt nemá nutriční hodnoty. Pokud chceš tento štítek zapomenout, smaž záznamy jídla, které ho použily."
+            "value": "Open Food Facts pro tento produkt nemá nutriční hodnoty. Pokud chceš tuto etiketu zapomenout, smaž záznamy jídel, které ji použily."
           }
         },
         "de": {
@@ -183536,7 +183875,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Випийте води й запишіть її у Fud AI."
+            "value": "Випийте трохи води та запишіть це у Fud AI."
           }
         },
         "zh-Hans": {
@@ -184804,7 +185143,7 @@
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "İrəliləyiş qrafikinizin dəqiq qalması üçün bugünkü çəkinizi qeyd edin."
+            "value": "Tərəqqi qrafikinizin dəqiq qalması üçün bugünkü çəkinizi qeyd edin."
           }
         },
         "cs": {
@@ -184822,13 +185161,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Registra tu peso de hoy para que tu gráfico de progreso sea preciso."
+            "value": "Registra tu peso de hoy para que tu gráfico de progreso siga siendo preciso."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enregistre ton poids du jour pour que ton graphique de progression reste précis."
+            "value": "Enregistrez votre poids du jour pour que votre graphique de progression reste précis."
           }
         },
         "hi": {
@@ -185054,7 +185393,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enregistre ton taux de masse grasse du jour pour suivre l’évolution de ta composition corporelle."
+            "value": "Enregistrez votre taux de masse grasse du jour pour suivre l’évolution de votre composition corporelle."
           }
         },
         "hi": {
@@ -185262,7 +185601,7 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fud AI je teď na Product Hunt 🚀"
+            "value": "Fud AI je teď na Product Huntu 🚀"
           }
         },
         "de": {
@@ -187873,7 +188212,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "La IA alojada no pudo identificar tu suscripción. Prueba Restaurar compras."
+            "value": "La IA alojada no pudo identificar tu suscripción. Prueba con Restaurar compras."
           }
         },
         "fr": {
@@ -187885,7 +188224,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "होस्टेड AI आपकी सदस्यता की पहचान नहीं कर सका। खरीदारी पुनर्स्थापित करें आज़माएँ।"
+            "value": "होस्टेड AI आपकी सदस्यता की पहचान नहीं कर सका। खरीदारी रीस्टोर करें आज़माएँ।"
           }
         },
         "it": {
@@ -187897,13 +188236,13 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ホスト型AIがサブスクリプションを確認できませんでした。「購入を復元」をお試しください。"
+            "value": "ホスト型AIでサブスクリプションを確認できませんでした。「購入を復元」をお試しください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "호스팅 AI가 구독을 확인하지 못했습니다. 구입 내역 복원을 시도해 보세요."
+            "value": "호스팅 AI에서 구독을 확인할 수 없습니다. 구매 항목 복원을 시도해 보세요."
           }
         },
         "nl": {
@@ -187921,13 +188260,13 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A IA hospedada não conseguiu identificar sua assinatura. Tente Restaurar Compras."
+            "value": "A IA hospedada não conseguiu identificar sua assinatura. Tente Restaurar compras."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "AI găzduit nu ți-a putut identifica abonamentul. Încearcă Restaurează achizițiile."
+            "value": "AI găzduit nu ți-a putut identifica abonamentul. Încearcă Restabilește achizițiile."
           }
         },
         "ru": {
@@ -188111,7 +188450,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "होस्टेड AI अभी उपलब्ध नहीं है। कृपया थोड़ी देर बाद फिर से कोशिश करें।"
+            "value": "होस्टेड AI अस्थायी रूप से उपलब्ध नहीं है। कृपया कुछ देर में फिर से कोशिश करें।"
           }
         },
         "it": {
@@ -188129,7 +188468,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "호스팅 AI를 일시적으로 사용할 수 없습니다. 잠시 후 다시 시도해 주세요."
+            "value": "호스팅 AI를 일시적으로 사용할 수 없습니다. 잠시 후 다시 시도하세요."
           }
         },
         "nl": {
@@ -188177,7 +188516,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "托管 AI 暂时不可用。请稍后重试。"
+            "value": "托管 AI 暂时不可用，请稍后再试。"
           }
         }
       }
@@ -199250,7 +199589,7 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Na Discordu získáš pomoc, podělíš se o nápady a potkáš další uživatele Fud AI."
+            "value": "Na Discordu získáš pomoc, můžeš sdílet nápady a potkat další uživatele Fud AI."
           }
         },
         "de": {
@@ -199716,7 +200055,7 @@
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Əvvəllər Fud AI istifadə etmisiniz?"
+            "value": "Əvvəllər Fud AI-dan istifadə etmisiniz?"
           }
         },
         "cs": {
@@ -199852,7 +200191,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bon retour"
+            "value": "Bon retour parmi nous"
           }
         },
         "hi": {
@@ -199876,7 +200215,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "다시 오신 걸 환영해요"
+            "value": "다시 오신 것을 환영합니다"
           }
         },
         "nl": {
@@ -200164,7 +200503,7 @@
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yenidən başlayın"
+            "value": "Sıfırdan başla"
           }
         },
         "cs": {
@@ -200400,7 +200739,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wird wiederhergestellt …"
+            "value": "Wird wiederhergestellt…"
           }
         },
         "es": {
@@ -200618,7 +200957,7 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tahle záloha neobsahuje dokončené nastavení, tak ho teď dokončíme."
+            "value": "Tato záloha neobsahuje dokončené nastavení, tak ho teď dokončíme."
           }
         },
         "de": {
@@ -200630,13 +200969,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esta copia no incluye una configuración completa, así que vamos a terminarla ahora."
+            "value": "Esta copia no incluye una configuración terminada, así que vamos a terminarla ahora."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cette sauvegarde ne contient pas de configuration terminée, alors finissons-la maintenant."
+            "value": "Cette sauvegarde ne contient pas de configuration terminée : terminons-la maintenant."
           }
         },
         "hi": {
@@ -200660,7 +200999,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 백업에는 완료된 설정이 없어요. 지금 설정을 마칠게요."
+            "value": "이 백업에는 완료된 설정이 없으므로 지금 설정을 마치겠습니다."
           }
         },
         "nl": {
@@ -201409,13 +201748,13 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Importiert: %@."
+            "value": "%@ importiert."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se importó lo siguiente: %@."
+            "value": "Importación completada: %@."
           }
         },
         "fr": {
@@ -201445,13 +201784,13 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "가져온 항목: %@."
+            "value": "가져온 항목: %@"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Geïmporteerd: %@."
+            "value": "%@ geïmporteerd."
           }
         },
         "pl": {
@@ -201493,7 +201832,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "已导入：%@。"
+            "value": "已导入 %@。"
           }
         }
       }
@@ -201621,7 +201960,7 @@
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quraşdırmanı davam etdirin"
+            "value": "Quraşdırmaya davam et"
           }
         },
         "cs": {
@@ -201749,7 +202088,7 @@
               "zero": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld وجبات"
+                  "value": "%lld وجبة"
                 }
               },
               "one": {
@@ -201773,7 +202112,7 @@
               "many": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld وجبةً"
+                  "value": "%lld وجبة"
                 }
               },
               "other": {
@@ -201902,13 +202241,13 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld件の食事"
+            "value": "食事%lld件"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "식사 기록 %lld개"
+            "value": "식사 %lld건"
           }
         },
         "nl": {
@@ -202174,13 +202513,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld registro de peso"
+                  "value": "%lld pesaje"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld registros de peso"
+                  "value": "%lld pesajes"
                 }
               }
             }
@@ -202231,13 +202570,13 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld件の体重記録"
+            "value": "体重記録%lld件"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "체중 기록 %lld개"
+            "value": "체중 기록 %lld건"
           }
         },
         "nl": {
@@ -203777,7 +204116,7 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Záloha je obnovená."
+            "value": "Záloha obnovena."
           }
         },
         "de": {
@@ -203819,7 +204158,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "백업을 복원했어요."
+            "value": "백업을 복원했습니다."
           }
         },
         "nl": {
@@ -203867,7 +204206,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "已恢复备份。"
+            "value": "备份已恢复。"
           }
         }
       }
@@ -206015,7 +206354,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mahlzeit wird analysiert…"
+            "value": "Dein Essen wird analysiert…"
           }
         },
         "en": {
@@ -206028,20 +206367,224 @@
     },
     "No key needed": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا حاجة لمفتاح"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açar lazım deyil"
+          }
+        },
         "cs": {
           "stringUnit": {
             "state": "translated",
             "value": "Klíč není potřeba"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Schlüssel nötig"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se necesita clave"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune clé requise"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कुंजी की ज़रूरत नहीं"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessuna chiave necessaria"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キーは不要"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "키 필요 없음"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen sleutel nodig"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klucz niepotrzebny"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem chave necessária"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu e nevoie de cheie"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ключ не нужен"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anahtar gerekmez"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ключ не потрібен"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无需密钥"
           }
         }
       }
     },
     "API key (or anything if endpoint doesn't need one)": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مفتاح API (أو أي شيء إذا لم تكن نقطة النهاية بحاجة إلى مفتاح)"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API açarı (və ya endpoint tələb etmirsə hər şey)"
+          }
+        },
         "cs": {
           "stringUnit": {
             "state": "translated",
             "value": "API klíč (nebo cokoli, pokud ho endpoint nevyžaduje)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API-Schlüssel (oder beliebig, falls Endpunkt keinen braucht)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clave API (o cualquier cosa si el endpoint no la necesita)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clé API (ou n’importe quoi si l’endpoint n’en a pas besoin)"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API कुंजी (या कुछ भी, अगर एंडपॉइंट को ज़रूरत न हो)"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiave API (o qualsiasi cosa se l’endpoint non ne richiede una)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "APIキー（エンドポイントが不要なら任意の文字列）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API 키 (엔드포인트가 키를 요구하지 않으면 아무 값)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API-sleutel (of wat dan ook als endpoint er geen nodig heeft)"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klucz API (lub cokolwiek, jeśli endpoint go nie wymaga)"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chave de API (ou qualquer coisa se o endpoint não exigir)"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheie API (sau orice dacă endpoint-ul nu cere)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ключ API (или что угодно, если эндпоинт его не требует)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API anahtarı (uç nokta gerektirmiyorsa herhangi bir şey)"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ключ API (або будь-що, якщо кінцевій точці він не потрібен)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API 密钥（如端点不需要可填任意内容）"
           }
         }
       }
@@ -206058,60 +206601,672 @@
     },
     "Not needed": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "غير مطلوب"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lazım deyil"
+          }
+        },
         "cs": {
           "stringUnit": {
             "state": "translated",
             "value": "Není potřeba"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht erforderlich"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se necesita"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non requis"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ज़रूरत नहीं"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non necessaria"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不要"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "필요 없음"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niet nodig"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niepotrzebne"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não necessário"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu e necesar"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не требуется"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gerekmez"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не потрібен"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无需密钥"
           }
         }
       }
     },
     "Paste Gemini API key": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصق مفتاح Gemini API"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemini API açarını yapışdırın"
+          }
+        },
         "cs": {
           "stringUnit": {
             "state": "translated",
             "value": "Vlož API klíč Gemini"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemini-API-Schlüssel einfügen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pega la clave API de Gemini"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collez la clé API Gemini"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemini API कुंजी पेस्ट करें"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incolla la chiave API di Gemini"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemini APIキーを貼り付け"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemini API 키 붙여넣기"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plak de Gemini-API-sleutel"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wklej klucz API Gemini"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cole a chave de API do Gemini"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lipește cheia API Gemini"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вставьте ключ API Gemini"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemini API anahtarını yapıştırın"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вставте ключ API Gemini"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "粘贴 Gemini API 密钥"
           }
         }
       }
     },
     "Paste API key": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصق مفتاح API"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API açarını yapışdırın"
+          }
+        },
         "cs": {
           "stringUnit": {
             "state": "translated",
             "value": "Vlož API klíč"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API-Schlüssel einfügen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pega la clave API"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collez la clé API"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API कुंजी पेस्ट करें"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incolla la chiave API"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "APIキーを貼り付け"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API 키 붙여넣기"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plak de API-sleutel"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wklej klucz API"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cole a chave de API"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lipește cheia API"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вставьте ключ API"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API anahtarını yapıştırın"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вставте ключ API"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "粘贴 API 密钥"
           }
         }
       }
     },
     "Your Mistral API key": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مفتاح Mistral API الخاص بك"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mistral API açarınız"
+          }
+        },
         "cs": {
           "stringUnit": {
             "state": "translated",
             "value": "Tvůj API klíč Mistral"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Mistral-API-Schlüssel"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu clave API de Mistral"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre clé API Mistral"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपकी Mistral API कुंजी"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La tua chiave API di Mistral"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mistral APIキー"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mistral API 키"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je Mistral-API-sleutel"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twój klucz API Mistral"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sua chave de API do Mistral"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheia ta API Mistral"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ваш ключ API Mistral"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mistral API anahtarınız"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ваш ключ API Mistral"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的 Mistral API 密钥"
           }
         }
       }
     },
     "Token your-deepgram-key": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token your-deepgram-key"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token deepgram-açarınız"
+          }
+        },
         "cs": {
           "stringUnit": {
             "state": "translated",
             "value": "Tvůj API klíč Deepgram"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token dein-deepgram-key"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token tu-clave-deepgram"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token votre-cle-deepgram"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token your-deepgram-key"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token tua-chiave-deepgram"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token your-deepgram-key"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token your-deepgram-key"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token jouw-deepgram-sleutel"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token your-deepgram-key"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token sua-chave-deepgram"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token cheia-ta-deepgram"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token your-deepgram-key"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token your-deepgram-key"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Токен your-deepgram-key"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token your-deepgram-key"
           }
         }
       }
     },
     "Your AssemblyAI key": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مفتاح AssemblyAI الخاص بك"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AssemblyAI açarınız"
+          }
+        },
         "cs": {
           "stringUnit": {
             "state": "translated",
             "value": "Tvůj API klíč AssemblyAI"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein AssemblyAI-Schlüssel"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu clave de AssemblyAI"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre clé AssemblyAI"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपकी AssemblyAI कुंजी"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La tua chiave AssemblyAI"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AssemblyAIキー"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AssemblyAI 키"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jouw AssemblyAI-sleutel"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twój klucz AssemblyAI"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sua chave AssemblyAI"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheia ta AssemblyAI"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ваш ключ AssemblyAI"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AssemblyAI anahtarınız"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ваш ключ AssemblyAI"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的 AssemblyAI 密钥"
           }
         }
       }
@@ -206373,7 +207528,7 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Použít hodnoty USDA pro odhady AI"
+            "value": "Používat hodnoty USDA pro odhady AI"
           }
         },
         "de": {
@@ -206492,13 +207647,13 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Když AI pojmenuje odpovídající obecnou potravinu, Fud AI nahradí její odhad kalorií a makroživin hodnotami z USDA FoodData Central vypočítanými z odhadnuté hmotnosti. Data jsou uložena v aplikaci, takže se neodesílá nic navíc a není potřeba žádný klíč. Hmotnosti porcí zůstávají odhadem."
+            "value": "Když AI pojmenuje odpovídající obecnou potravinu, Fud AI nahradí její odhad kalorií a maker hodnotami z USDA FoodData Central vypočítanými z odhadnuté hmotnosti. Data jsou uložená v aplikaci, takže se neodesílá nic navíc a není potřeba žádný klíč. Hmotnosti porcí zůstávají odhadem."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wenn die KI ein passendes generisches Lebensmittel nennt, ersetzt Fud AI ihre Kalorien- und Makroschätzung durch Werte aus USDA FoodData Central, berechnet aus dem geschätzten Gewicht. Die Daten sind in der App gespeichert, es wird also nichts zusätzlich gesendet und kein Schlüssel benötigt. Portionsgewichte bleiben Schätzungen."
+            "value": "Wenn die KI ein passendes generisches Lebensmittel nennt, ersetzt Fud AI ihre Kalorien- und Makroschätzung durch Werte aus USDA FoodData Central, berechnet aus dem geschätzten Gewicht. Die Daten sind in der App gespeichert, es wird also nichts zusätzlich gesendet und kein Schlüssel benötigt. Die Portionsgewichte bleiben Schätzungen."
           }
         },
         "en": {
@@ -206516,7 +207671,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lorsque l’IA nomme un aliment générique correspondant, Fud AI remplace son estimation des calories et des macros par des valeurs de USDA FoodData Central, calculées à partir du poids estimé. Les données sont stockées dans l’app : rien de plus n’est envoyé et aucune clé n’est nécessaire. Le poids des portions reste une estimation."
+            "value": "Quand l’IA nomme un aliment générique correspondant, Fud AI remplace son estimation des calories et des macros par des valeurs d’USDA FoodData Central, calculées à partir du poids estimé. Les données sont stockées dans l’app : rien de plus n’est envoyé et aucune clé n’est nécessaire. Les poids des portions restent des estimations."
           }
         },
         "hi": {
@@ -206540,19 +207695,19 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "AI가 일치하는 일반 식품 이름을 제시하면 Fud AI는 칼로리와 매크로 추정값을 추정 중량으로 계산한 USDA FoodData Central 값으로 바꿉니다. 데이터는 앱에 저장되어 있어 추가로 전송되는 것이 없고 키도 필요하지 않습니다. 분량의 무게는 여전히 추정값입니다."
+            "value": "AI가 일치하는 일반 식품 이름을 제시하면 Fud AI가 칼로리와 매크로 추정치를 추정 무게로 계산한 USDA FoodData Central 값으로 바꿉니다. 데이터는 앱에 저장되어 있어 추가로 전송되는 것이 없고 키도 필요하지 않습니다. 분량의 무게는 여전히 추정치입니다."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Als de AI een passend generiek voedingsmiddel noemt, vervangt Fud AI de calorie- en macroschatting door waarden uit USDA FoodData Central, berekend op basis van het geschatte gewicht. De gegevens staan in de app, dus er wordt niets extra verstuurd en er is geen sleutel nodig. Portiegewichten blijven schattingen."
+            "value": "Als de AI een passend generiek voedingsmiddel noemt, vervangt Fud AI de geschatte calorieën en macro's door waarden uit USDA FoodData Central, berekend op basis van het geschatte gewicht. De gegevens staan in de app, dus er wordt niets extra verzonden en er is geen sleutel nodig. Portiegewichten blijven schattingen."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gdy AI poda pasujący ogólny produkt, Fud AI zastępuje jej szacunek kalorii i makroskładników wartościami z USDA FoodData Central, obliczonymi na podstawie szacowanej wagi. Dane są zapisane w aplikacji, więc nic dodatkowego nie jest wysyłane i nie jest potrzebny żaden klucz. Wagi porcji pozostają szacunkami."
+            "value": "Gdy AI poda nazwę pasującego produktu ogólnego, Fud AI zastępuje jej szacunek kalorii i makroskładników wartościami z USDA FoodData Central, obliczonymi z szacowanej wagi. Dane są zapisane w aplikacji, więc nic dodatkowego nie jest wysyłane i nie jest potrzebny żaden klucz. Wagi porcji nadal są szacunkami."
           }
         },
         "pt-BR": {
@@ -206599,7 +207754,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "التغذية من USDA FoodData Central: %@"
+            "value": "القيم الغذائية من USDA FoodData Central: %@"
           }
         },
         "az": {
@@ -206611,7 +207766,7 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Výživové hodnoty z USDA FoodData Central: %@"
+            "value": "Nutriční hodnoty z USDA FoodData Central: %@"
           }
         },
         "de": {
@@ -206629,13 +207784,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nutrición de USDA FoodData Central: %@"
+            "value": "Información nutricional de USDA FoodData Central: %@"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Valeurs nutritionnelles de USDA FoodData Central : %@"
+            "value": "Valeurs nutritionnelles d’USDA FoodData Central : %@"
           }
         },
         "hi": {
@@ -206677,7 +207832,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nutrição do USDA FoodData Central: %@"
+            "value": "Informação nutricional do USDA FoodData Central: %@"
           }
         },
         "ro": {
@@ -206730,7 +207885,7 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Značka USDA označuje ingredience, jejichž kalorie a makroživiny pocházejí z USDA FoodData Central pro odhadnutou hmotnost."
+            "value": "Značka USDA označuje ingredience, jejichž kalorie a makra pocházejí z USDA FoodData Central pro odhadnutou hmotnost."
           }
         },
         "de": {
@@ -206754,7 +207909,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "USDA signale les ingrédients dont les calories et les macros proviennent de USDA FoodData Central pour le poids estimé."
+            "value": "USDA signale les ingrédients dont les calories et les macros proviennent d’USDA FoodData Central pour le poids estimé."
           }
         },
         "hi": {
@@ -206766,7 +207921,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "USDA indica gli ingredienti le cui calorie e macro provengono da USDA FoodData Central per il peso stimato."
+            "value": "USDA contrassegna gli ingredienti le cui calorie e macro provengono da USDA FoodData Central per il peso stimato."
           }
         },
         "ja": {
@@ -206778,7 +207933,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "USDA 표시는 칼로리와 매크로가 추정 중량 기준 USDA FoodData Central 값인 재료를 나타냅니다."
+            "value": "USDA 표시는 칼로리와 매크로가 추정 무게 기준 USDA FoodData Central 값인 재료를 나타냅니다."
           }
         },
         "nl": {
@@ -206873,7 +208028,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Valeurs de USDA FoodData Central"
+            "value": "Valeurs issues d’USDA FoodData Central"
           }
         },
         "hi": {

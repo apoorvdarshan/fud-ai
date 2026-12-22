@@ -1,6 +1,6 @@
 <resources>
     <string name="returning_entry">Hai già usato Fud AI?</string>
-    <string name="returning_title">Eccoti di nuovo</string>
+    <string name="returning_title">Ti diamo il bentornato</string>
     <string name="returning_subtitle">Recupera pasti, peso e allenamenti, oppure ricomincia da zero.</string>
     <string name="returning_pick_hint">Scegline una o entrambe.</string>
     <string name="returning_drive_title">Ripristina da Google Drive</string>
@@ -9,7 +9,7 @@
     <string name="returning_health_title">Importa da Health Connect</string>
     <string name="returning_health_detail">Pasti, peso, grasso corporeo e calorie degli allenamenti che Fud AI ha salvato in Health Connect. Con un backup, viene aggiunto solo ciò che manca.</string>
     <string name="returning_health_update">Prima installa o aggiorna Health Connect dal Play Store.</string>
-    <string name="returning_start_fresh">Ricomincia da zero</string>
+    <string name="returning_start_fresh">Ricomincia da capo</string>
     <string name="returning_continue_setup">Continua la configurazione</string>
     <string name="returning_step_waiting">Prossimo passaggio</string>
     <string name="returning_step_drive_done">Backup ripristinato.</string>
@@ -24,7 +24,7 @@
     <string name="returning_drive_unreachable">Impossibile raggiungere Google Drive. Controlla la connessione e riprova.</string>
     <string name="returning_drive_not_a_backup">Questo file non è un backup di Fud AI.</string>
     <string name="returning_drive_needs_update">Questo backup proviene da una versione più recente di Fud AI. Aggiorna l’app, poi riprova.</string>
-    <string name="returning_drive_setup_missing">Questo backup non contiene una configurazione completata, quindi completiamola ora.</string>
+    <string name="returning_drive_setup_missing">Questo backup non include una configurazione completata, quindi completiamola ora.</string>
     <string name="returning_health_importing">Importazione da Health Connect…</string>
     <string name="returning_health_nothing">Ancora niente da importare da Health Connect.</string>
     <string name="returning_health_nothing_new">Il tuo backup conteneva già tutto ciò che c’era in Health Connect.</string>

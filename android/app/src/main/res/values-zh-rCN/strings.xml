@@ -11,7 +11,7 @@
     <string name="widget_water_disabled">请在 Fud AI 中开启饮水记录</string>
     <string name="widget_open_to_refresh">打开 App 以刷新</string>
     <string name="widget_refresh_needed_description">Fud AI 小组件需要刷新。请打开 Fud AI。</string>
-    <string name="widget_today">今日</string>
+    <string name="widget_today">今天</string>
     <string name="widget_protein">蛋白质</string>
     <string name="widget_calories">卡路里</string>
     <string name="widget_carbs">碳水</string>
@@ -19,7 +19,8 @@
     <string name="widget_water">饮水</string>
     <string name="widget_kcal_left_format">还剩 %1$d kcal</string>
     <string name="widget_kj_left_format">还剩 %1$d kJ</string>
-    <string name="widget_g_left_format">还剩 %1$dg</string>
+    <string name="widget_g_left_format">还剩 %1$d 克</string>
+    <string name="widget_left_format">剩余 %1$s</string>
     <string name="widget_kcal">kcal</string>
     <string name="widget_protein_g">蛋白质 g</string>
     <string name="widget_value_unit_format">%1$d%2$s / %3$d%4$s</string>
@@ -129,6 +130,10 @@
     <string name="product_categories">类别</string>
     <string name="product_ingredient_label">配料表</string>
     <string name="product_possible_allergen">可能的过敏原：%1$s</string>
+    <string name="allergen_assessment_declared">与标注的过敏原匹配</string>
+    <string name="allergen_assessment_may_contain">可能含有</string>
+    <string name="allergen_assessment_possible">可能含过敏原</string>
+    <string name="allergen_assessment_unable">无法评估</string>
     <string name="product_info_settings_show">显示产品信息</string>
     <string name="product_info_settings_fields">显示的详细信息</string>
     <string name="product_info_settings_footer">显示在条形码扫描食物的审核和编辑页面末尾。过敏原检查不受影响，只要设置了过敏原敏感项就会始终显示。</string>
@@ -138,9 +143,9 @@
     <string name="usda_fdc_settings_footer">当 Open Food Facts 和你保存的标签都没有所扫条形码的营养数据时，Fud AI 会用你自己的免费密钥在 USDA FoodData Central（主要是美国产品）中查找。只会发送条形码，没有密钥时不会发送任何内容。</string>
     <string name="usda_reference_values_title">USDA 参考值</string>
     <string name="usda_reference_values_toggle">AI 估算使用 USDA 数值</string>
-    <string name="usda_reference_values_footer">当 AI 给出匹配的通用食物名称时，Fud AI 会用 USDA FoodData Central 的数值替换其卡路里和宏量营养素估算，并按估算重量计算。数据存储在应用内，因此不会额外发送任何内容，也不需要密钥。份量重量仍为估算值。</string>
-    <string name="usda_reference_mark_description">数值来自 USDA FoodData Central</string>
-    <string name="usda_reference_ingredients_caption">USDA 标记表示该配料的卡路里和宏量营养素来自 USDA FoodData Central，并按估算重量计算。</string>
+    <string name="usda_reference_values_footer">当 AI 给出匹配的通用食物名称时，Fud AI 会用 USDA FoodData Central 的数值替换其热量和宏量营养素估算，并按估算重量计算。数据存储在应用内，因此不会额外发送任何内容，也不需要密钥。份量重量仍为估算值。</string>
+    <string name="usda_reference_mark_description">来自 USDA FoodData Central 的数值</string>
+    <string name="usda_reference_ingredients_caption">USDA 标记表示该配料的热量和宏量营养素按估算重量取自 USDA FoodData Central。</string>
     <string name="usda_reference_single_food_caption">营养数据来自 USDA FoodData Central：%1$s</string>
 
     <!-- Macros / Goal labels -->
@@ -328,7 +333,7 @@
     <string name="onboarding_pace_slow">缓慢</string>
     <string name="onboarding_pace_recommended">推荐</string>
     <string name="onboarding_pace_fast">快速</string>
-    <string name="onboarding_pace_reach_prefix">你将达成目标，所需时间为 </string>
+    <string name="onboarding_pace_reach_prefix">你将达成目标，所需时间为\u0020</string>
     <plurals name="onboarding_pace_days_format">
         <item quantity="other">%1$d 天</item>
     </plurals>
@@ -386,7 +391,7 @@
     <string name="onboarding_building_health_score">健康评分</string>
     <string name="onboarding_building_percent_format">%1$d%%</string>
     <string name="onboarding_building_setting_up">我们正在为你\n设置一切</string>
-    <string name="onboarding_building_finalizing">正在完成结果…</string>
+    <string name="onboarding_building_finalizing">正在整理结果…</string>
     <string name="onboarding_building_recommendation">每日推荐量</string>
     <string name="onboarding_building_bullet">•</string>
 
@@ -423,6 +428,8 @@
     <string name="home_macro_over_format">超出 %1$s</string>
     <string name="home_macro_no_goal">无目标</string>
     <string name="home_macro_goal_reached">已达成目标</string>
+    <string name="home_delete_food_title">删除饮食记录？</string>
+    <string name="home_delete_food_message">这会将该食物从日记中移除。已保存的收藏会保留。</string>
     <string name="home_view_more">查看更多</string>
     <string name="home_maintenance">维持热量</string>
     <string name="home_deficit">缺口</string>
@@ -503,7 +510,7 @@
 
     <string name="sheet_micro_sugar">糖</string>
     <string name="sheet_micro_added_sugar">添加糖</string>
-    <string name="sheet_micro_fiber">纤维</string>
+    <string name="sheet_micro_fiber">膳食纤维</string>
     <string name="sheet_micro_saturated_fat">饱和脂肪</string>
     <string name="sheet_micro_mono_fat">单不饱和脂肪</string>
     <string name="sheet_micro_poly_fat">多不饱和脂肪</string>
@@ -515,6 +522,12 @@
     <string name="context_note_title">添加备注</string>
     <string name="context_note_section">添加备注（可选）</string>
     <string name="context_note_placeholder">如：不放油、加双倍奶酪、大份</string>
+    <string name="context_note_photos_title">餐食照片</string>
+    <string name="context_note_photo_count_format">%1$d/%2$d 张照片</string>
+    <string name="context_note_add_photo">添加照片</string>
+    <string name="context_note_add_photos">添加照片</string>
+    <string name="context_note_analysis_section">食物分析备注（可选）</string>
+    <string name="context_note_analysis_placeholder">例如：鸡肉 180 克，米饭 220 克，酱汁用一半</string>
 
     <!-- Voice input sheet -->
     <string name="voice_listening">聆听中…</string>
@@ -551,7 +564,7 @@
     <string name="nutrition_label_fat">脂肪</string>
     <string name="nutrition_label_sugar">糖</string>
     <string name="nutrition_label_added_sugar">添加糖</string>
-    <string name="nutrition_label_fiber">纤维</string>
+    <string name="nutrition_label_fiber">膳食纤维</string>
     <string name="nutrition_label_saturated_fat">饱和脂肪</string>
     <string name="nutrition_label_mono_fat">单不饱和脂肪</string>
     <string name="nutrition_label_poly_fat">多不饱和脂肪</string>
@@ -908,8 +921,8 @@
     <string name="settings_clear_food_message">将清除所有食物记录和照片。个人资料、体重和设置会保留。</string>
     <string name="settings_delete_all_title">删除所有本地数据？</string>
     <string name="settings_delete_all_message">将清除个人资料、饮食记录、体重历史、聊天和 API 密钥，然后返回引导设置。Health Connect 数据保持不变。</string>
-    <string name="settings_max_pinned_title">最多固定 2 个</string>
-    <string name="settings_max_pinned_message">一次最多只能固定 2 个宏量营养素。请先打开另一个并点按“重置为自动平衡”以取消固定。</string>
+    <string name="settings_max_pinned_title">最多锁定 2 个宏量营养素</string>
+    <string name="settings_max_pinned_message">一次最多只能锁定 2 个宏量营养素，需保留一个用于平衡。请先解锁另一个宏量营养素（点按其锁形图标）。</string>
     <string name="settings_macro_locked">已锁定</string>
     <string name="settings_macro_unlocked">未锁定</string>
     <string name="settings_rebalance_blocked_title">无法重新平衡</string>
@@ -928,7 +941,7 @@
 
     <!-- Notification copy -->
     <string name="notif_weight_log_title">称重时间到了</string>
-    <string name="notif_weight_log_text">记录今天的体重，让进度图保持准确。</string>
+    <string name="notif_weight_log_text">记录今天的体重，让进度图表保持准确。</string>
     <string name="settings_health_unavailable">此设备不支持 Health Connect。请从 Play Store 安装后再次点按开关。</string>
     <string name="settings_health_profile_unsupported">Health Connect 可能显示 Fud AI 已获批准，但 Android 不允许从工作资料、私密空间或克隆 App 资料中使用 Health Connect。请在手机的主资料中安装并打开 Fud AI。</string>
     <string name="settings_health_system_unavailable">Health Connect 的系统服务不可用。它需要 Android 9 或更高版本；如果是较新的手机，请安装 Android 和 Google Play 系统更新，重启后再试。</string>
@@ -1117,7 +1130,7 @@
     <string name="progress_log_first_body_fat">记录你的第一个体脂百分比以查看趋势</string>
     <string name="progress_log_body_fat_title">记录体脂</string>
     <string name="notif_body_fat_log_title">体脂签到</string>
-    <string name="notif_body_fat_log_text">记录今天的体脂百分比以追踪你的体成分趋势。</string>
+    <string name="notif_body_fat_log_text">记录今天的体脂率，追踪身体成分趋势。</string>
     <string name="settings_health_denied">Health Connect 未授予访问权限。请打开 Health Connect，并允许你希望 Fud AI 同步的数据类型。基于能量的目标需要同时授予活动卡路里和总卡路里。</string>
     <string name="saved_meals_search_placeholder">搜索已保存的食物</string>
     <string name="saved_meals_no_match">没有匹配的食物</string>
@@ -1127,7 +1140,7 @@
     <string name="settings_save">保存</string>
     <string name="settings_saved">已保存</string>
     <string name="settings_section_fallback">备用提供商</string>
-    <string name="settings_enable_fallback">启用备用</string>
+    <string name="settings_enable_fallback">启用备用方案</string>
     <string name="settings_fallback_footer">如果主提供商失败（过载、速率限制、网络错误），应用会自动使用此备用提供商重试。允许与主提供商相同——只需选择不同的模型即可。</string>
     <string name="widget_all_metrics_label">Fud AI 今天</string>
     <string name="widget_all_metrics_description">在一个小部件中查看今天的卡路里、蛋白质、碳水和脂肪。</string>
@@ -1174,6 +1187,8 @@
     <string name="cloud_backup_switch_account">切换 Google 账户</string>
     <string name="cloud_backup_turn_on">开启</string>
     <string name="cloud_backup_sign_in_failed">无法打开 Google 登录。</string>
+    <string name="cloud_backup_error_not_backup">这不是 Fud AI 备份。</string>
+    <string name="cloud_backup_error_needs_newer_app">此备份需要更新版本的 Fud AI。</string>
     <string name="cloud_backup_restore_no_space">可用存储空间不足，无法恢复此备份。请释放一些空间后重试。</string>
     <string name="export_diary_title">导出饮食日记</string>
     <string name="import_diary_title">导入饮食日记</string>
@@ -1184,6 +1199,7 @@
     <string name="import_add_action">添加为新记录</string>
     <string name="import_success">已导入 %1$d 条食物记录。</string>
     <string name="import_read_failed">无法读取所选文件。</string>
+    <string name="import_file_too_large">此文件太大，无法导入。</string>
     <string name="export_range">范围</string>
     <string name="export_format">格式</string>
     <string name="export_action">导出</string>
@@ -1324,7 +1340,7 @@
     <string name="settings_not_medical_body" formatted="false">Fud AI 是一款估算工具，而非临床仪器。预测公式本身存在误差（基础代谢率通常为 ±10%）。在大幅调整饮食前，请咨询注册营养师、医生或运动医学专业人士——尤其是当你患有疾病、正在怀孕或哺乳、未满 18 岁，或正在应对进食障碍时。</string>
     <string name="settings_waist_cm_format">腰围 %1$.0f 厘米</string>
     <string name="settings_waist_in_format">腰围 %1$.0f 英寸</string>
-    <string name="export_range_today">今日</string>
+    <string name="export_range_today">今天</string>
     <string name="export_range_week">本周</string>
     <string name="export_range_month">本月</string>
     <string name="export_range_all">全部时间</string>
@@ -1407,6 +1423,7 @@
     <string name="workout_rpe_help_borg">可选——这组感觉有多吃力。Borg 量表：6 = 毫不费力；20 = 最大用力。请使用整数。不确定时请留空。</string>
     <string name="cd_remove_image">移除图片</string>
     <string name="cd_meal_photo">照片 %1$d</string>
+    <string name="cd_remove_photo">移除照片</string>
     <string name="cd_view_full_photo">查看完整照片</string>
     <string name="cd_add_image">添加图片</string>
     <string name="cd_open_camera">打开相机</string>
@@ -1432,6 +1449,10 @@
     <string name="edit_reprocess_hint">添加备注来完善这条记录——例如一大碗，多加橄榄油——然后轻点“重新处理”</string>
     <string name="edit_reprocess">重新处理</string>
     <string name="edit_reprocessing">正在重新处理…</string>
+    <string name="edit_section_actions">操作</string>
+    <string name="edit_save_to_favorites">保存到收藏</string>
+    <string name="edit_remove_from_favorites">从收藏中移除</string>
+    <string name="edit_delete_food_log">删除饮食记录</string>
     <string name="edit_reprocessing_failed">重新处理失败</string>
     <string name="section_date_time">日期与时间</string>
     <string name="section_share">分享</string>
@@ -1474,6 +1495,10 @@
     <string name="macro_protein_format">蛋白质：%1$s</string>
     <string name="macro_carbs_format">碳水：%1$s</string>
     <string name="macro_fat_format">脂肪：%1$s</string>
+    <string name="macro_abbrev_protein">蛋</string>
+    <string name="macro_abbrev_carbs">碳</string>
+    <string name="macro_abbrev_fat">脂</string>
+    <string name="home_meal_macro_summary_format">蛋%1$d · 碳%2$d · 脂%3$d</string>
     <string name="nutrient_fiber_format">膳食纤维：%1$s 克</string>
     <string name="nutrient_sugar_format">糖：%1$s 克</string>
     <string name="nutrient_sat_fat_format">饱和脂肪：%1$s 克</string>

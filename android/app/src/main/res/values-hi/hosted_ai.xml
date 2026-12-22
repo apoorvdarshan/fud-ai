@@ -48,7 +48,7 @@
     <string name="hosted_current_plan">मौजूदा प्लान</string>
     <string name="hosted_per_month">प्रति माह</string>
     <string name="hosted_per_year">प्रति वर्ष</string>
-    <string name="hosted_included_title">क्या-क्या शामिल है</string>
+    <string name="hosted_included_title">क्या शामिल है</string>
     <string name="hosted_feature_all_title">हर AI फ़ीचर</string>
     <string name="hosted_feature_all_body">फ़ोटो, आवाज़ और टेक्स्ट से लॉगिंग, कोच और वर्कआउट AI।</string>
     <string name="hosted_feature_daily_title">दैनिक कोटा</string>
@@ -113,6 +113,6 @@
     <string name="tip_feast">दावत</string>
     <string name="tip_supporter">समर्थक</string>
     <string name="tip_thanks_title">धन्यवाद!</string>
-    <string name="tip_thanks_body">आपका सहयोग Fud AI को सभी के लिए मुफ़्त रखता है।</string>
+    <string name="tip_thanks_body">आपका सहयोग Fud AI को सबके लिए मुफ़्त रखता है।</string>
     <string name="tip_unavailable">टिप अभी उपलब्ध नहीं हैं।</string>
 </resources>

@@ -19,7 +19,8 @@
     <string name="widget_water">Água</string>
     <string name="widget_kcal_left_format">%1$d kcal restantes</string>
     <string name="widget_kj_left_format">%1$d kJ restantes</string>
-    <string name="widget_g_left_format">%1$dg restantes</string>
+    <string name="widget_g_left_format">Faltam %1$d g</string>
+    <string name="widget_left_format">%1$s restantes</string>
     <string name="widget_kcal">kcal</string>
     <string name="widget_protein_g">proteína g</string>
     <string name="widget_value_unit_format">%1$d%2$s / %3$d%4$s</string>
@@ -129,6 +130,10 @@
     <string name="product_categories">Categorias</string>
     <string name="product_ingredient_label">Lista de ingredientes</string>
     <string name="product_possible_allergen">Possível alérgeno: %1$s</string>
+    <string name="allergen_assessment_declared">Corresponde a alérgeno declarado</string>
+    <string name="allergen_assessment_may_contain">Pode conter</string>
+    <string name="allergen_assessment_possible">Possível alérgeno</string>
+    <string name="allergen_assessment_unable">Não foi possível avaliar</string>
     <string name="product_info_settings_show">Mostrar informações do produto</string>
     <string name="product_info_settings_fields">Detalhes a mostrar</string>
     <string name="product_info_settings_footer">Aparece no fim das telas de revisão e edição de alimentos escaneados por código de barras. A verificação de alérgenos não é afetada e sempre aparece quando você tem sensibilidades a alérgenos definidas.</string>
@@ -136,9 +141,9 @@
     <string name="usda_fdc_api_key_placeholder">Chave de API (opcional)</string>
     <string name="usda_fdc_get_key">Obter uma chave de API gratuita</string>
     <string name="usda_fdc_settings_footer">Quando nem o Open Food Facts nem seus rótulos salvos têm informações nutricionais de um código de barras escaneado, o Fud AI o procura no USDA FoodData Central (principalmente produtos dos EUA) com sua própria chave gratuita. Só o código de barras é enviado, e nada é enviado sem uma chave.</string>
-    <string name="usda_reference_values_title">Valores de referência da USDA</string>
-    <string name="usda_reference_values_toggle">Usar valores da USDA nas estimativas da IA</string>
-    <string name="usda_reference_values_footer">Quando a IA indica um alimento genérico correspondente, o Fud AI substitui a estimativa de calorias e macros dela por valores do USDA FoodData Central, calculados a partir do peso estimado. Os dados ficam armazenados no app, então nada a mais é enviado e nenhuma chave é necessária. Os pesos das porções continuam sendo estimativas.</string>
+    <string name="usda_reference_values_title">Valores de referência do USDA</string>
+    <string name="usda_reference_values_toggle">Usar valores do USDA nas estimativas da IA</string>
+    <string name="usda_reference_values_footer">Quando a IA indica um alimento genérico correspondente, o Fud AI substitui a estimativa de calorias e macros por valores do USDA FoodData Central, calculados a partir do peso estimado. Os dados ficam armazenados no app, então nada a mais é enviado e nenhuma chave é necessária. Os pesos das porções continuam sendo estimativas.</string>
     <string name="usda_reference_mark_description">Valores do USDA FoodData Central</string>
     <string name="usda_reference_ingredients_caption">USDA marca os ingredientes cujas calorias e macros vêm do USDA FoodData Central para o peso estimado.</string>
     <string name="usda_reference_single_food_caption">Informação nutricional do USDA FoodData Central: %1$s</string>
@@ -328,7 +333,7 @@
     <string name="onboarding_pace_slow">Lento</string>
     <string name="onboarding_pace_recommended">Recomendado</string>
     <string name="onboarding_pace_fast">Rápido</string>
-    <string name="onboarding_pace_reach_prefix">Você atingirá sua meta em </string>
+    <string name="onboarding_pace_reach_prefix">Você atingirá sua meta em\u0020</string>
     <plurals name="onboarding_pace_days_format">
         <item quantity="one">%1$d dia</item>
         <item quantity="many">%1$d de dias</item>
@@ -425,6 +430,8 @@
     <string name="home_macro_over_format">%1$s acima</string>
     <string name="home_macro_no_goal">Sem meta</string>
     <string name="home_macro_goal_reached">Meta atingida</string>
+    <string name="home_delete_food_title">Apagar registro alimentar?</string>
+    <string name="home_delete_food_message">Isso remove o alimento do seu diário. Os favoritos salvos são mantidos.</string>
     <string name="home_view_more">Ver mais</string>
     <string name="home_maintenance">Manutenção</string>
     <string name="home_deficit">Déficit</string>
@@ -517,6 +524,12 @@
     <string name="context_note_title">Adicionar nota</string>
     <string name="context_note_section">Adicionar nota (opcional)</string>
     <string name="context_note_placeholder">ex.: sem óleo, queijo extra, porção grande</string>
+    <string name="context_note_photos_title">Fotos das refeições</string>
+    <string name="context_note_photo_count_format">%1$d de %2$d fotos</string>
+    <string name="context_note_add_photo">Adicionar foto</string>
+    <string name="context_note_add_photos">Adicionar fotos</string>
+    <string name="context_note_analysis_section">Nota para a análise do alimento (opcional)</string>
+    <string name="context_note_analysis_placeholder">ex.: frango 180 g, arroz 220 g, usar metade do molho</string>
 
     <!-- Voice input sheet -->
     <string name="voice_listening">Ouvindo…</string>
@@ -915,8 +928,8 @@
     <string name="settings_clear_food_message">Apaga todos os registros de comida e fotos. Perfil, pesos e ajustes são mantidos.</string>
     <string name="settings_delete_all_title">Apagar todos os dados locais?</string>
     <string name="settings_delete_all_message">Apaga perfil, diário alimentar, histórico de peso, chat e chaves de API, e leva você de volta à configuração inicial. Os dados do Health Connect permanecem intactos.</string>
-    <string name="settings_max_pinned_title">Máx. 2 fixados</string>
-    <string name="settings_max_pinned_message">No máximo 2 macros podem ser fixados por vez. Desafixe outro macro primeiro abrindo-o e tocando em Redefinir para balanceamento automático.</string>
+    <string name="settings_max_pinned_title">Máx. de 2 macros bloqueados</string>
+    <string name="settings_max_pinned_message">No máximo 2 macros podem ficar bloqueados ao mesmo tempo, para que um fique livre para equilibrar. Desbloqueie outro macro primeiro (toque no ícone de cadeado).</string>
     <string name="settings_macro_locked">Bloqueado</string>
     <string name="settings_macro_unlocked">Desbloqueado</string>
     <string name="settings_rebalance_blocked_title">Não é possível reequilibrar</string>
@@ -1074,7 +1087,7 @@
     <string name="progress_workout_stat_workouts">Treinos</string>
     <string name="progress_workout_stat_total">Gasto total</string>
     <string name="progress_workout_stat_average">Gasto médio</string>
-    <string name="progress_workout_stat_latest">Último</string>
+    <string name="progress_workout_stat_latest">Mais recente</string>
     <string name="progress_workout_stat_days">Dias</string>
     <string name="progress_workout_no_range">Nenhum gasto de treino calculado neste período</string>
     <string name="progress_workout_chart_description">Gráfico de gasto dos treinos de %1$s a %2$s. Total: %3$d quilocalorias; último: %4$d quilocalorias.</string>
@@ -1126,13 +1139,13 @@
     <string name="progress_log_first_body_fat">Registre seu primeiro % de gordura corporal para ver tendências</string>
     <string name="progress_log_body_fat_title">Registrar gordura corporal</string>
     <string name="notif_body_fat_log_title">Check-in de gordura corporal</string>
-    <string name="notif_body_fat_log_text">Registre sua gordura corporal de hoje para acompanhar a tendência de composição.</string>
+    <string name="notif_body_fat_log_text">Registre seu percentual de gordura corporal de hoje para acompanhar a evolução da sua composição corporal.</string>
     <string name="settings_health_denied">O Health Connect não concedeu acesso. Abra o Health Connect e permita os tipos de dados que você quer que o Fud AI sincronize. Metas baseadas em energia exigem calorias ativas e totais.</string>
     <string name="saved_meals_search_placeholder">Buscar refeições salvas</string>
     <string name="saved_meals_no_match">Nenhuma refeição correspondente</string>
-    <string name="settings_section_custom_instructions">Instruções de IA personalizadas</string>
+    <string name="settings_section_custom_instructions">Instruções personalizadas de IA</string>
     <string name="settings_custom_instructions_placeholder">Ex.: moro na Alemanha, considere porções europeias, prefiro as marcas ALDI/REWE. Estou em fase de cutting no fisiculturismo.</string>
-    <string name="settings_custom_instructions_footer">Contexto opcional enviado em cada solicitação de IA — região, dieta, objetivos atléticos, qualquer coisa que você repetiria toda vez. Deixe vazio para desativar.</string>
+    <string name="settings_custom_instructions_footer">Contexto opcional enviado com cada solicitação de IA — região, dieta, objetivos atléticos, qualquer coisa que você repetiria a cada vez. Deixe vazio para desativar.</string>
     <string name="settings_save">Salvar</string>
     <string name="settings_saved">Salvo</string>
     <string name="settings_section_fallback">Provedor de fallback</string>
@@ -1183,6 +1196,8 @@
     <string name="cloud_backup_switch_account">Trocar conta do Google</string>
     <string name="cloud_backup_turn_on">Ativar</string>
     <string name="cloud_backup_sign_in_failed">Não foi possível abrir o login do Google.</string>
+    <string name="cloud_backup_error_not_backup">Este não é um backup do Fud AI.</string>
+    <string name="cloud_backup_error_needs_newer_app">Este backup requer uma versão mais recente do Fud AI.</string>
     <string name="cloud_backup_restore_no_space">Não há espaço livre suficiente para restaurar este backup. Libere espaço e tente novamente.</string>
     <string name="export_diary_title">Exportar diário alimentar</string>
     <string name="import_diary_title">Importar diário alimentar</string>
@@ -1193,6 +1208,7 @@
     <string name="import_add_action">Adicionar como novos registros</string>
     <string name="import_success">%1$d registros de alimentos importados.</string>
     <string name="import_read_failed">Não foi possível ler o arquivo selecionado.</string>
+    <string name="import_file_too_large">Este arquivo é grande demais para importar.</string>
     <string name="export_range">Intervalo</string>
     <string name="export_format">Formato</string>
     <string name="export_action">Exportar</string>
@@ -1332,7 +1348,7 @@
     <string name="settings_calc_split_citation">Morton RW, et al. (2018). “Revisão sistemática, meta-análise e meta-regressão do efeito da suplementação proteica sobre os ganhos de massa muscular e força induzidos pelo treinamento resistido.” Br J Sports Med 52(6):376–384.</string>
     <string name="settings_calc_micro_citation">As estimativas se baseiam nos dados de treinamento do modelo de IA subjacente (USDA FoodData Central, rótulos de fabricantes e literatura científica). A precisão varia conforme o alimento, a visibilidade do tamanho da porção e o modelo do provedor. Sempre confira os rótulos dos alimentos que você registra com frequência.</string>
     <string name="settings_not_medical_title">Não é orientação médica</string>
-    <string name="settings_not_medical_body" formatted="false">O Fud AI é uma ferramenta de estimativa, não um instrumento clínico. Equações preditivas têm erro inerente (normalmente ±10% para a TMB). Consulte um nutricionista, médico ou especialista em medicina esportiva antes de mudanças significativas na dieta — principalmente se você tem alguma condição médica, está grávida ou amamentando, tem menos de 18 anos ou lida com um transtorno alimentar.</string>
+    <string name="settings_not_medical_body" formatted="false">O Fud AI é uma ferramenta de estimativa, não um instrumento clínico. Equações preditivas têm erro inerente (normalmente ±10% para o BMR). Consulte um nutricionista, médico ou especialista em medicina esportiva antes de mudanças significativas na dieta — principalmente se você tem alguma condição médica, está grávida ou amamentando, tem menos de 18 anos ou lida com um transtorno alimentar.</string>
     <string name="settings_waist_cm_format">Cintura %1$.0f cm</string>
     <string name="settings_waist_in_format">Cintura %1$.0f pol</string>
     <string name="export_range_today">Hoje</string>
@@ -1418,6 +1434,7 @@
     <string name="workout_rpe_help_borg">Opcional — o quão pesada esta série pareceu. Escala de Borg: 6 = nenhum esforço; 20 = esforço máximo. Use números inteiros. Deixe em branco se não tiver certeza.</string>
     <string name="cd_remove_image">Remover imagem</string>
     <string name="cd_meal_photo">Foto %1$d</string>
+    <string name="cd_remove_photo">Remover foto</string>
     <string name="cd_view_full_photo">Ver foto inteira</string>
     <string name="cd_add_image">Adicionar imagem</string>
     <string name="cd_open_camera">Abrir câmera</string>
@@ -1445,6 +1462,10 @@
     <string name="edit_reprocess_hint">Adicione uma nota para refinar este registro — ex.: tigela grande, azeite extra — e toque em Reprocessar</string>
     <string name="edit_reprocess">Reprocessar</string>
     <string name="edit_reprocessing">Reprocessando…</string>
+    <string name="edit_section_actions">Ações</string>
+    <string name="edit_save_to_favorites">Salvar nos favoritos</string>
+    <string name="edit_remove_from_favorites">Remover dos favoritos</string>
+    <string name="edit_delete_food_log">Apagar registro alimentar</string>
     <string name="edit_reprocessing_failed">Falha ao reprocessar</string>
     <string name="section_date_time">Data e hora</string>
     <string name="section_share">Compartilhar</string>
@@ -1487,6 +1508,10 @@
     <string name="macro_protein_format">Proteína: %1$s</string>
     <string name="macro_carbs_format">Carboidratos: %1$s</string>
     <string name="macro_fat_format">Gordura: %1$s</string>
+    <string name="macro_abbrev_protein">P</string>
+    <string name="macro_abbrev_carbs">C</string>
+    <string name="macro_abbrev_fat">G</string>
+    <string name="home_meal_macro_summary_format">%1$dP · %2$dC · %3$dG</string>
     <string name="nutrient_fiber_format">Fibras: %1$s g</string>
     <string name="nutrient_sugar_format">Açúcar: %1$s g</string>
     <string name="nutrient_sat_fat_format">Gord. sat.: %1$s g</string>

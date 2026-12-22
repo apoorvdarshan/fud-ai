@@ -24,7 +24,7 @@
     <string name="returning_drive_unreachable">无法连接 Google 云端硬盘。请检查网络连接后重试。</string>
     <string name="returning_drive_not_a_backup">此文件不是 Fud AI 备份。</string>
     <string name="returning_drive_needs_update">此备份来自更新版本的 Fud AI。请更新 App 后重试。</string>
-    <string name="returning_drive_setup_missing">此备份不包含已完成的设置，现在来完成设置吧。</string>
+    <string name="returning_drive_setup_missing">此备份不包含已完成的设置，我们现在来完成它。</string>
     <string name="returning_health_importing">正在从 Health Connect 导入…</string>
     <string name="returning_health_nothing">Health Connect 中暂时没有可导入的数据。</string>
     <string name="returning_health_nothing_new">你的备份已包含 Health Connect 中的所有数据。</string>

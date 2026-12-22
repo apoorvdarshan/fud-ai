@@ -4,10 +4,10 @@
     <string name="fud_camera_mode_photo">صورة</string>
     <string name="fud_camera_mode_barcode">باركود</string>
     <string name="settings_auto_detect_barcodes">اكتشاف الباركود تلقائيًا</string>
-    <string name="fud_camera_barcode_hint">وجّه الكاميرا نحو باركود</string>
+    <string name="fud_camera_barcode_hint">وجّه الكاميرا نحو الباركود</string>
     <string name="fud_camera_tip_title">جديد في الكاميرا</string>
     <string name="fud_camera_tip_switch">انتقل إلى الباركود لمسح منتج.</string>
-    <string name="fud_camera_tip_auto_detect">فعّل اكتشاف الباركود تلقائيًا في الإعدادات للمسح دون التبديل.</string>
+    <string name="fud_camera_tip_auto_detect">شغّل «اكتشاف الباركود تلقائيًا» في الإعدادات للمسح دون التبديل.</string>
     <string name="fud_camera_tip_dismiss">حسنًا</string>
     <string name="fud_camera_flash">فلاش</string>
     <string name="fud_camera_flash_auto">تلقائي</string>

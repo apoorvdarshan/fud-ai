@@ -20,6 +20,7 @@
     <string name="widget_kcal_left_format">%1$d kcal restantes</string>
     <string name="widget_kj_left_format">%1$d kJ restants</string>
     <string name="widget_g_left_format">%1$d g restants</string>
+    <string name="widget_left_format">Reste : %1$s</string>
     <string name="widget_kcal">kcal</string>
     <string name="widget_protein_g">protéines g</string>
     <string name="widget_value_unit_format">%1$d%2$s / %3$d%4$s</string>
@@ -129,6 +130,10 @@
     <string name="product_categories">Catégories</string>
     <string name="product_ingredient_label">Liste des ingrédients</string>
     <string name="product_possible_allergen">Allergène possible : %1$s</string>
+    <string name="allergen_assessment_declared">Correspondance avec un allergène déclaré</string>
+    <string name="allergen_assessment_may_contain">Peut contenir</string>
+    <string name="allergen_assessment_possible">Allergène possible</string>
+    <string name="allergen_assessment_unable">Évaluation impossible</string>
     <string name="product_info_settings_show">Afficher les informations sur le produit</string>
     <string name="product_info_settings_fields">Détails à afficher</string>
     <string name="product_info_settings_footer">Affichées à la fin des écrans de vérification et de modification des aliments scannés par code-barres. La vérification des allergènes n\'est pas concernée et apparaît toujours lorsque vous avez défini des sensibilités aux allergènes.</string>
@@ -328,7 +333,7 @@
     <string name="onboarding_pace_slow">Lent</string>
     <string name="onboarding_pace_recommended">Recommandé</string>
     <string name="onboarding_pace_fast">Rapide</string>
-    <string name="onboarding_pace_reach_prefix">Vous atteindrez votre objectif dans </string>
+    <string name="onboarding_pace_reach_prefix">Vous atteindrez votre objectif dans\u0020</string>
     <plurals name="onboarding_pace_days_format">
         <item quantity="one">%1$d jour</item>
         <item quantity="many">%1$d de jours</item>
@@ -425,6 +430,8 @@
     <string name="home_macro_over_format">Dépassement : %1$s</string>
     <string name="home_macro_no_goal">Aucun objectif</string>
     <string name="home_macro_goal_reached">Objectif atteint</string>
+    <string name="home_delete_food_title">Supprimer l’entrée alimentaire ?</string>
+    <string name="home_delete_food_message">Cela retire l’aliment de votre journal. Les favoris enregistrés sont conservés.</string>
     <string name="home_view_more">Voir plus</string>
     <string name="home_maintenance">Maintien</string>
     <string name="home_deficit">Déficit</string>
@@ -439,7 +446,7 @@
     <string name="home_favorited">Ajouté aux favoris</string>
     <string name="home_macro_chip_format">%1$s %2$d g</string>
     <string name="home_analyzing_food">Analyse de votre aliment…</string>
-    <string name="home_looking_up_nutrition">Recherche de la nutrition…</string>
+    <string name="home_looking_up_nutrition">Recherche des valeurs nutritionnelles...</string>
     <string name="home_fiber_format">Fibres : %1$.1f g</string>
     <string name="home_sugar_format">Sucre : %1$.1f g</string>
     <string name="home_sat_fat_format">Lipides sat. : %1$.1f g</string>
@@ -517,6 +524,12 @@
     <string name="context_note_title">Ajouter une note</string>
     <string name="context_note_section">Ajouter une note (facultatif)</string>
     <string name="context_note_placeholder">ex. sans huile, fromage en plus, grande portion</string>
+    <string name="context_note_photos_title">Photos des repas</string>
+    <string name="context_note_photo_count_format">%1$d photo(s) sur %2$d</string>
+    <string name="context_note_add_photo">Ajouter une photo</string>
+    <string name="context_note_add_photos">Ajouter des photos</string>
+    <string name="context_note_analysis_section">Note pour l’analyse de l’aliment (facultatif)</string>
+    <string name="context_note_analysis_placeholder">p. ex. poulet 180 g, riz 220 g, utiliser la moitié de la sauce</string>
 
     <!-- Voice input sheet -->
     <string name="voice_listening">Écoute…</string>
@@ -915,8 +928,8 @@
     <string name="settings_clear_food_message">Efface toutes les entrées et photos d\'aliments. Le profil, les pesées et les réglages sont conservés.</string>
     <string name="settings_delete_all_title">Supprimer toutes les données locales ?</string>
     <string name="settings_delete_all_message">Efface le profil, le journal alimentaire, l\'historique de poids, la conversation et les clés API, puis vous ramène à l\'intégration. Les données Health Connect restent intactes.</string>
-    <string name="settings_max_pinned_title">Max. 2 épinglés</string>
-    <string name="settings_max_pinned_message">Vous pouvez épingler au maximum 2 macros à la fois. Détachez d\'abord une autre macro en l\'ouvrant et en touchant Rétablir l\'équilibrage auto.</string>
+    <string name="settings_max_pinned_title">2 macros verrouillées max</string>
+    <string name="settings_max_pinned_message">Au maximum 2 macros peuvent être verrouillées à la fois, pour qu\'une reste libre pour l\'équilibre. Déverrouillez d\'abord une autre macro (touchez son icône de cadenas).</string>
     <string name="settings_macro_locked">Verrouillé</string>
     <string name="settings_macro_unlocked">Déverrouillé</string>
     <string name="settings_rebalance_blocked_title">Rééquilibrage impossible</string>
@@ -935,7 +948,7 @@
 
     <!-- Notification copy -->
     <string name="notif_weight_log_title">Il est temps de te peser</string>
-    <string name="notif_weight_log_text">Enregistre ton poids du jour pour garder ton graphique de progression précis.</string>
+    <string name="notif_weight_log_text">Enregistrez votre poids du jour pour que votre graphique de progression reste précis.</string>
     <string name="settings_health_unavailable">Health Connect n\'est pas disponible sur cet appareil. Installez-le depuis le Play Store, puis réappuyez sur la bascule.</string>
     <string name="settings_health_profile_unsupported">Health Connect peut afficher Fud AI comme autorisé, mais Android n’autorise pas Health Connect depuis un profil professionnel, un espace privé ou un profil d’app cloné. Installez et ouvrez Fud AI dans le profil principal de votre téléphone.</string>
     <string name="settings_health_system_unavailable">Le service système de Health Connect est indisponible. Il nécessite Android 9 ou version ultérieure ; sur un téléphone récent, installez les mises à jour d’Android et du système Google Play, redémarrez, puis réessayez.</string>
@@ -1003,7 +1016,7 @@
     <string name="about_whats_new_android_summary">Changements Android dans cette mise à jour :</string>
 
     <!-- About -->
-    <string name="about_rate">Évaluer l\'app</string>
+    <string name="about_rate">Noter l\'app</string>
     <string name="about_share">Partager l\'app</string>
     <string name="about_open_source">Open source (MIT)</string>
     <string name="about_udyam">Enregistré Udyam</string>
@@ -1074,7 +1087,7 @@
     <string name="progress_workout_stat_workouts">Entraînements</string>
     <string name="progress_workout_stat_total">Dépense totale</string>
     <string name="progress_workout_stat_average">Dépense moy.</string>
-    <string name="progress_workout_stat_latest">Dernier</string>
+    <string name="progress_workout_stat_latest">Dernier relevé</string>
     <string name="progress_workout_stat_days">Jours</string>
     <string name="progress_workout_no_range">Aucune dépense d’entraînement calculée sur cette période</string>
     <string name="progress_workout_chart_description">Graphique des calories d’entraînement du %1$s au %2$s. Total : %3$d kilocalories ; dernière valeur : %4$d kilocalories.</string>
@@ -1126,17 +1139,17 @@
     <string name="progress_log_first_body_fat">Enregistre ton premier % de masse grasse pour voir les tendances</string>
     <string name="progress_log_body_fat_title">Enregistrer la masse grasse</string>
     <string name="notif_body_fat_log_title">Bilan de masse grasse</string>
-    <string name="notif_body_fat_log_text">Enregistre ton % de masse grasse du jour pour suivre ton évolution.</string>
+    <string name="notif_body_fat_log_text">Enregistrez votre taux de masse grasse du jour pour suivre l’évolution de votre composition corporelle.</string>
     <string name="settings_health_denied">Health Connect n’a pas accordé l’accès. Ouvrez Health Connect et autorisez les types de données que Fud AI doit synchroniser. Les objectifs basés sur l’énergie nécessitent à la fois les calories actives et totales.</string>
     <string name="saved_meals_search_placeholder">Rechercher dans les aliments enregistrés</string>
     <string name="saved_meals_no_match">Aucun aliment correspondant</string>
     <string name="settings_section_custom_instructions">Instructions IA personnalisées</string>
     <string name="settings_custom_instructions_placeholder">Par ex. : je vis en Allemagne, prends des portions européennes, je préfère les marques ALDI/REWE. Je suis en sèche pour la musculation.</string>
-    <string name="settings_custom_instructions_footer">Contexte facultatif envoyé à chaque requête IA — région, régime, objectifs sportifs, tout ce que tu répéterais sinon à chaque fois. Laisse vide pour désactiver.</string>
+    <string name="settings_custom_instructions_footer">Contexte facultatif envoyé avec chaque requête IA — région, régime, objectifs sportifs, tout ce que vous répéteriez sinon à chaque fois. Laissez vide pour désactiver.</string>
     <string name="settings_save">Enregistrer</string>
     <string name="settings_saved">Enregistré</string>
     <string name="settings_section_fallback">Fournisseur de secours</string>
-    <string name="settings_enable_fallback">Activer le fournisseur de secours</string>
+    <string name="settings_enable_fallback">Activer le secours</string>
     <string name="settings_fallback_footer">Si ton fournisseur principal échoue (surcharge, limite de débit, erreur réseau), l\'app réessaie automatiquement avec ce fournisseur de secours. Le même fournisseur que le principal est autorisé — choisis simplement un modèle différent.</string>
     <string name="widget_all_metrics_label">Fud AI Aujourd\'hui</string>
     <string name="widget_all_metrics_description">Voyez les calories, protéines, glucides et lipides du jour dans un seul widget.</string>
@@ -1183,6 +1196,8 @@
     <string name="cloud_backup_switch_account">Changer de compte Google</string>
     <string name="cloud_backup_turn_on">Activer</string>
     <string name="cloud_backup_sign_in_failed">Impossible d’ouvrir la connexion Google.</string>
+    <string name="cloud_backup_error_not_backup">Ce n’est pas une sauvegarde Fud AI.</string>
+    <string name="cloud_backup_error_needs_newer_app">Cette sauvegarde nécessite une version plus récente de Fud AI.</string>
     <string name="cloud_backup_restore_no_space">Pas assez d’espace libre pour restaurer cette sauvegarde. Libérez de l’espace et réessayez.</string>
     <string name="export_diary_title">Exporter le journal alimentaire</string>
     <string name="import_diary_title">Importer le journal alimentaire</string>
@@ -1193,6 +1208,7 @@
     <string name="import_add_action">Ajouter comme nouvelles entrées</string>
     <string name="import_success">%1$d entrées alimentaires importées.</string>
     <string name="import_read_failed">Impossible de lire le fichier sélectionné.</string>
+    <string name="import_file_too_large">Ce fichier est trop volumineux pour être importé.</string>
     <string name="export_range">Période</string>
     <string name="export_format">Format</string>
     <string name="export_action">Exporter</string>
@@ -1321,7 +1337,7 @@
     <string name="settings_calc_target_used">La maintenance part de votre TDEE ou, quand Energy Burn est activé, de la fenêtre récente de données énergétiques mesurées de Health Connect au lieu de l’estimation de la formule : dépense énergétique totale mesurée lorsque suffisamment de jours sont disponibles ; sinon, moyenne de l’énergie active mesurée + BMR calculé par la formule. L’IA affine la maintenance en fonction de vos apports enregistrés et de l’évolution de votre poids, puis applique votre objectif : un rythme hebdomadaire de variation du poids devient un déficit calorique quotidien pour perdre du poids ou un surplus pour en prendre.</string>
     <string name="settings_calc_target_formula">1 lb de graisse corporelle ≈ 3 500 kcal · 1 kg ≈ 7 700 kcal\nVotre rythme hebdomadaire ÷ 7 est soustrait de la maintenance pour perdre du poids ou y est ajouté pour en prendre afin de définir l’objectif calorique quotidien.</string>
     <string name="settings_calc_split_name">Objectifs de protéines, glucides et lipides</string>
-    <string name="settings_calc_split_used">L’IA adapte les protéines, glucides et lipides à votre objectif calorique en s’appuyant sur ces références. Les protéines utilisent des taux liés à l’activité appliqués au poids corporel total ; les lipides sont définis à partir du poids ; les glucides complètent le reste. Vous pouvez verrouiller ou modifier chaque valeur dans les réglages.</string>
+    <string name="settings_calc_split_used">L’IA adapte les protéines, glucides et lipides à votre objectif calorique en s’appuyant sur ces références. Les protéines utilisent des taux liés à l’activité appliqués au poids corporel total ; les lipides sont définis à partir du poids ; les glucides complètent le reste. Vous pouvez verrouiller ou modifier chaque valeur dans Réglages.</string>
     <string name="settings_calc_split_formula">Protéines : env. 0,8–2,2 g par kg selon le niveau d’activité, légèrement plus en cas de perte de poids\nLipides : env. 0,6 g par kg de poids corporel\nGlucides : calories restantes ÷ 4 kcal/g</string>
     <string name="settings_calc_micro_name">Estimations par repas</string>
     <string name="settings_calc_micro_used">Les calories, macros, fibres, sucres, graisses saturées, cholestérol, caféine, sodium, potassium et autres valeurs nutritionnelles détaillées de chaque repas sont des estimations générées par l’IA à partir de la photo de l’aliment, de la transcription vocale ou de la description textuelle, au moyen du fournisseur d’IA sélectionné.</string>
@@ -1332,7 +1348,7 @@
     <string name="settings_calc_split_citation">Morton RW, et al. (2018). « Revue systématique, méta-analyse et méta-régression de l’effet de la supplémentation en protéines sur les gains de masse musculaire et de force induits par l’entraînement en résistance. » Br J Sports Med 52(6):376–384.</string>
     <string name="settings_calc_micro_citation">Les estimations reposent sur les données d’entraînement du modèle d’IA sous-jacent (USDA FoodData Central, étiquettes des fabricants, littérature scientifique). Leur précision varie selon l’aliment, la visibilité de la taille de la portion et le modèle du fournisseur. Vérifiez toujours les étiquettes des aliments que vous enregistrez souvent.</string>
     <string name="settings_not_medical_title">Pas un avis médical</string>
-    <string name="settings_not_medical_body" formatted="false">Fud AI est un outil d’estimation, pas un instrument clinique. Les équations prédictives comportent une marge d’erreur inhérente (généralement ±10% pour le métabolisme de base). Consultez un diététicien, un médecin ou un spécialiste de médecine du sport avant tout changement alimentaire important — surtout si vous avez un problème de santé, êtes enceinte ou allaitez, avez moins de 18 ans ou souffrez d’un trouble alimentaire.</string>
+    <string name="settings_not_medical_body" formatted="false">Fud AI est un outil d’estimation, pas un instrument clinique. Les équations prédictives comportent une marge d’erreur inhérente (généralement ±10\u00A0% pour le métabolisme de base). Consultez un diététicien, un médecin ou un spécialiste de médecine du sport avant tout changement alimentaire important — surtout si vous avez un problème de santé, êtes enceinte ou allaitez, avez moins de 18 ans ou souffrez d’un trouble alimentaire.</string>
     <string name="settings_waist_cm_format">Taille %1$.0f cm</string>
     <string name="settings_waist_in_format">Taille %1$.0f po</string>
     <string name="export_range_today">Aujourd\'hui</string>
@@ -1418,6 +1434,7 @@
     <string name="workout_rpe_help_borg">Facultatif — la difficulté ressentie pour cette série. Échelle de Borg : 6 = aucun effort ; 20 = effort maximal. Utilisez des nombres entiers. Laissez vide en cas de doute.</string>
     <string name="cd_remove_image">Retirer l’image</string>
     <string name="cd_meal_photo">Photo %1$d</string>
+    <string name="cd_remove_photo">Retirer la photo</string>
     <string name="cd_view_full_photo">Voir la photo en entier</string>
     <string name="cd_add_image">Ajouter une image</string>
     <string name="cd_open_camera">Ouvrir l’appareil photo</string>
@@ -1445,6 +1462,10 @@
     <string name="edit_reprocess_hint">Ajoutez une note pour affiner cette entrée — p. ex. grand bol, huile d’olive en plus — puis touchez Retraiter</string>
     <string name="edit_reprocess">Retraiter</string>
     <string name="edit_reprocessing">Retraitement…</string>
+    <string name="edit_section_actions">Actions</string>
+    <string name="edit_save_to_favorites">Enregistrer dans les favoris</string>
+    <string name="edit_remove_from_favorites">Retirer des favoris</string>
+    <string name="edit_delete_food_log">Supprimer l’entrée alimentaire</string>
     <string name="edit_reprocessing_failed">Échec du retraitement</string>
     <string name="section_date_time">Date et heure</string>
     <string name="section_share">Partager</string>
@@ -1487,6 +1508,10 @@
     <string name="macro_protein_format">Protéines : %1$s</string>
     <string name="macro_carbs_format">Glucides : %1$s</string>
     <string name="macro_fat_format">Lipides : %1$s</string>
+    <string name="macro_abbrev_protein">P</string>
+    <string name="macro_abbrev_carbs">G</string>
+    <string name="macro_abbrev_fat">L</string>
+    <string name="home_meal_macro_summary_format">%1$dP · %2$dG · %3$dL</string>
     <string name="nutrient_fiber_format">Fibres : %1$s g</string>
     <string name="nutrient_sugar_format">Sucre : %1$s g</string>
     <string name="nutrient_sat_fat_format">AG saturés : %1$s g</string>

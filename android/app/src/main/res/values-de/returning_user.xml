@@ -1,5 +1,5 @@
 <resources>
-    <string name="returning_entry">Schon mal Fud AI genutzt?</string>
+    <string name="returning_entry">Fud AI schon mal genutzt?</string>
     <string name="returning_title">Willkommen zurück</string>
     <string name="returning_subtitle">Hol deine Mahlzeiten, dein Gewicht und deine Trainings zurück oder fang neu an.</string>
     <string name="returning_pick_hint">Wähle eins oder beides.</string>
@@ -9,7 +9,7 @@
     <string name="returning_health_title">Aus Health Connect importieren</string>
     <string name="returning_health_detail">Mahlzeiten, Gewicht, Körperfett und Trainingskalorien, die Fud AI in Health Connect gespeichert hat. Mit einem Backup kommt nur hinzu, was darin fehlt.</string>
     <string name="returning_health_update">Installiere oder aktualisiere Health Connect zuerst über den Play Store.</string>
-    <string name="returning_start_fresh">Neu anfangen</string>
+    <string name="returning_start_fresh">Neu beginnen</string>
     <string name="returning_continue_setup">Einrichtung fortsetzen</string>
     <string name="returning_step_waiting">Als Nächstes</string>
     <string name="returning_step_drive_done">Backup wiederhergestellt.</string>

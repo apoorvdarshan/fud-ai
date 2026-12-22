@@ -20,6 +20,7 @@
     <string name="widget_kcal_left_format">%1$d kcal 남음</string>
     <string name="widget_kj_left_format">%1$d kJ 남음</string>
     <string name="widget_g_left_format">%1$dg 남음</string>
+    <string name="widget_left_format">%1$s 남음</string>
     <string name="widget_kcal">kcal</string>
     <string name="widget_protein_g">단백질 g</string>
     <string name="widget_value_unit_format">%1$d%2$s / %3$d%4$s</string>
@@ -129,6 +130,10 @@
     <string name="product_categories">카테고리</string>
     <string name="product_ingredient_label">원재료 표시</string>
     <string name="product_possible_allergen">알레르기 유발 가능 성분: %1$s</string>
+    <string name="allergen_assessment_declared">표시된 알레르기 유발 성분과 일치</string>
+    <string name="allergen_assessment_may_contain">함유 가능</string>
+    <string name="allergen_assessment_possible">알레르기 유발 성분 가능성</string>
+    <string name="allergen_assessment_unable">평가할 수 없음</string>
     <string name="product_info_settings_show">제품 정보 표시</string>
     <string name="product_info_settings_fields">표시할 항목</string>
     <string name="product_info_settings_footer">바코드로 스캔한 음식의 검토 및 편집 화면 맨 아래에 표시됩니다. 알레르기 성분 확인은 영향을 받지 않으며, 알레르기 민감 항목을 설정한 경우 항상 표시됩니다.</string>
@@ -139,9 +144,9 @@
     <string name="usda_reference_values_title">USDA 기준값</string>
     <string name="usda_reference_values_toggle">AI 추정에 USDA 값 사용</string>
     <string name="usda_reference_values_footer">AI가 일치하는 일반 식품 이름을 제시하면 Fud AI가 칼로리와 매크로 추정치를 추정 무게로 계산한 USDA FoodData Central 값으로 바꿉니다. 데이터는 앱에 저장되어 있어 추가로 전송되는 것이 없고 키도 필요하지 않습니다. 분량의 무게는 여전히 추정치입니다.</string>
-    <string name="usda_reference_mark_description">USDA FoodData Central의 값</string>
-    <string name="usda_reference_ingredients_caption">USDA는 칼로리와 매크로가 추정 무게에 대한 USDA FoodData Central 값인 재료를 표시합니다.</string>
-    <string name="usda_reference_single_food_caption">영양 정보 출처 USDA FoodData Central: %1$s</string>
+    <string name="usda_reference_mark_description">USDA FoodData Central 값</string>
+    <string name="usda_reference_ingredients_caption">USDA 표시는 칼로리와 매크로가 추정 무게 기준 USDA FoodData Central 값인 재료를 나타냅니다.</string>
+    <string name="usda_reference_single_food_caption">영양 정보 출처(USDA FoodData Central): %1$s</string>
 
     <!-- Macros / Goal labels -->
     <string name="macro_protein">단백질</string>
@@ -328,7 +333,7 @@
     <string name="onboarding_pace_slow">느림</string>
     <string name="onboarding_pace_recommended">추천</string>
     <string name="onboarding_pace_fast">빠름</string>
-    <string name="onboarding_pace_reach_prefix">목표 달성까지 </string>
+    <string name="onboarding_pace_reach_prefix">목표 달성까지\u0020</string>
     <plurals name="onboarding_pace_days_format">
         <item quantity="other">%1$d일</item>
     </plurals>
@@ -413,7 +418,7 @@
     <string name="home_menu_from_photos">사진에서</string>
     <string name="home_menu_text_input">텍스트 입력</string>
     <string name="home_menu_voice">음성</string>
-    <string name="home_menu_manual_entry">수동 입력</string>
+    <string name="home_menu_manual_entry">직접 입력</string>
     <string name="home_menu_saved_meals">저장된 식사</string>
     <string name="home_kcal_of_format">/ %1$s kcal</string>
     <string name="home_kcal_left_format">%1$s 남음</string>
@@ -423,6 +428,8 @@
     <string name="home_macro_over_format">%1$s 초과</string>
     <string name="home_macro_no_goal">목표 없음</string>
     <string name="home_macro_goal_reached">목표 달성</string>
+    <string name="home_delete_food_title">식사 기록을 삭제할까요?</string>
+    <string name="home_delete_food_message">일기에서 이 음식을 제거합니다. 저장한 즐겨찾기는 유지됩니다.</string>
     <string name="home_view_more">더 보기</string>
     <string name="home_maintenance">유지 칼로리</string>
     <string name="home_deficit">적자</string>
@@ -437,7 +444,7 @@
     <string name="home_favorited">즐겨찾기됨</string>
     <string name="home_macro_chip_format">%1$s %2$dg</string>
     <string name="home_analyzing_food">음식을 분석하는 중…</string>
-    <string name="home_looking_up_nutrition">영양 정보 검색 중…</string>
+    <string name="home_looking_up_nutrition">영양 정보 조회 중...</string>
     <string name="home_fiber_format">식이섬유: %1$.1fg</string>
     <string name="home_sugar_format">당류: %1$.1fg</string>
     <string name="home_sat_fat_format">포화지방: %1$.1fg</string>
@@ -454,7 +461,7 @@
     <string name="text_input_placeholder_3">도미노 페퍼로니 피자 2조각</string>
     <string name="text_input_placeholder_4">그래놀라와 블루베리를 곁들인 그릭 요거트</string>
 
-    <string name="manual_title">수동 입력</string>
+    <string name="manual_title">직접 입력</string>
     <string name="manual_name">이름</string>
     <string name="manual_name_placeholder">예: 홈메이드 샐러드</string>
     <string name="manual_calories">칼로리</string>
@@ -515,6 +522,12 @@
     <string name="context_note_title">메모 추가</string>
     <string name="context_note_section">메모 추가 (선택)</string>
     <string name="context_note_placeholder">예: 기름 없이, 치즈 추가, 큰 분량</string>
+    <string name="context_note_photos_title">식사 사진</string>
+    <string name="context_note_photo_count_format">사진 %1$d/%2$d장</string>
+    <string name="context_note_add_photo">사진 추가</string>
+    <string name="context_note_add_photos">사진 추가</string>
+    <string name="context_note_analysis_section">음식 분석용 메모(선택 사항)</string>
+    <string name="context_note_analysis_placeholder">예: 닭고기 180g, 밥 220g, 소스는 절반만</string>
 
     <!-- Voice input sheet -->
     <string name="voice_listening">듣고 있어요…</string>
@@ -531,7 +544,7 @@
     <!-- Saved Meals sheet -->
     <string name="saved_meals_title">저장된 식사</string>
     <string name="saved_meals_tab_recents">최근</string>
-    <string name="saved_meals_tab_frequent">자주</string>
+    <string name="saved_meals_tab_frequent">자주 먹는</string>
     <string name="saved_meals_tab_favorites">즐겨찾기</string>
     <string name="saved_meals_no_logs">아직 기록된 음식이 없어요</string>
     <string name="saved_meals_no_favorites">즐겨찾기가 아직 없어요\n음식을 왼쪽으로 스와이프하여 추가하세요</string>
@@ -908,8 +921,8 @@
     <string name="settings_clear_food_message">모든 음식 기록과 사진을 삭제합니다. 프로필, 체중, 설정은 유지됩니다.</string>
     <string name="settings_delete_all_title">모든 로컬 데이터를 삭제할까요?</string>
     <string name="settings_delete_all_message">프로필, 음식 기록, 체중 기록, 채팅, API 키를 모두 삭제하고 온보딩으로 돌아갑니다. Health Connect 데이터는 그대로 유지됩니다.</string>
-    <string name="settings_max_pinned_title">최대 2개 고정</string>
-    <string name="settings_max_pinned_message">한 번에 최대 2개의 매크로만 고정할 수 있습니다. 다른 매크로를 먼저 열어 자동 균형으로 재설정을 탭하여 고정을 해제하세요.</string>
+    <string name="settings_max_pinned_title">최대 2개 매크로 잠금</string>
+    <string name="settings_max_pinned_message">매크로는 한 번에 최대 2개까지만 잠글 수 있으며, 하나는 균형을 위해 남겨 둡니다. 먼저 다른 매크로의 잠금을 해제하세요(자물쇠 아이콘 탭).</string>
     <string name="settings_macro_locked">잠김</string>
     <string name="settings_macro_unlocked">잠금 해제됨</string>
     <string name="settings_rebalance_blocked_title">재조정할 수 없음</string>
@@ -928,7 +941,7 @@
 
     <!-- Notification copy -->
     <string name="notif_weight_log_title">체중 측정 시간</string>
-    <string name="notif_weight_log_text">진행 그래프를 정확하게 유지하려면 오늘 체중을 기록하세요.</string>
+    <string name="notif_weight_log_text">진행 차트를 정확하게 유지하려면 오늘의 체중을 기록하세요.</string>
     <string name="settings_health_unavailable">이 기기에서는 Health Connect를 사용할 수 없습니다. Play 스토어에서 설치한 후 토글을 다시 탭하세요.</string>
     <string name="settings_health_profile_unsupported">Health Connect에 Fud AI가 승인된 것으로 표시될 수 있지만, Android는 업무 프로필, 비공개 스페이스, 복제된 앱 프로필에서 Health Connect를 허용하지 않습니다. 휴대폰의 기본 프로필에 Fud AI를 설치하고 여세요.</string>
     <string name="settings_health_system_unavailable">Health Connect 시스템 서비스를 사용할 수 없습니다. Android 9 이상이 필요합니다. 최신 휴대폰이라면 Android 및 Google Play 시스템 업데이트를 설치하고 다시 시작한 후 다시 시도하세요.</string>
@@ -1117,7 +1130,7 @@
     <string name="progress_log_first_body_fat">추이를 보려면 첫 체지방률을 기록하세요</string>
     <string name="progress_log_body_fat_title">체지방 기록</string>
     <string name="notif_body_fat_log_title">체지방 체크인</string>
-    <string name="notif_body_fat_log_text">체성분 변화를 추적하려면 오늘의 체지방률을 기록하세요.</string>
+    <string name="notif_body_fat_log_text">체성분 추이를 확인하려면 오늘의 체지방률을 기록하세요.</string>
     <string name="settings_health_denied">Health Connect에서 접근 권한을 허용하지 않았습니다. Health Connect를 열고 Fud AI가 동기화할 데이터 유형을 허용하세요. 에너지 기반 목표에는 활동 칼로리와 총 칼로리가 모두 필요합니다.</string>
     <string name="saved_meals_search_placeholder">저장된 음식 검색</string>
     <string name="saved_meals_no_match">일치하는 음식이 없습니다</string>
@@ -1174,6 +1187,8 @@
     <string name="cloud_backup_switch_account">Google 계정 전환</string>
     <string name="cloud_backup_turn_on">켜기</string>
     <string name="cloud_backup_sign_in_failed">Google 로그인을 열 수 없습니다.</string>
+    <string name="cloud_backup_error_not_backup">Fud AI 백업이 아닙니다.</string>
+    <string name="cloud_backup_error_needs_newer_app">이 백업을 사용하려면 최신 버전의 Fud AI가 필요합니다.</string>
     <string name="cloud_backup_restore_no_space">이 백업을 복원할 저장 공간이 부족합니다. 공간을 확보한 후 다시 시도하세요.</string>
     <string name="export_diary_title">식사 일기 내보내기</string>
     <string name="import_diary_title">식사 일기 가져오기</string>
@@ -1184,6 +1199,7 @@
     <string name="import_add_action">새 항목으로 추가</string>
     <string name="import_success">음식 항목 %1$d개를 가져왔습니다.</string>
     <string name="import_read_failed">선택한 파일을 읽을 수 없습니다.</string>
+    <string name="import_file_too_large">이 파일은 너무 커서 가져올 수 없습니다.</string>
     <string name="export_range">범위</string>
     <string name="export_format">형식</string>
     <string name="export_action">내보내기</string>
@@ -1407,6 +1423,7 @@
     <string name="workout_rpe_help_borg">선택 사항 — 이 세트가 얼마나 힘들었는지. Borg 척도: 6 = 힘들지 않음, 20 = 최대로 힘듦. 정수로 입력하세요. 잘 모르겠으면 비워 두세요.</string>
     <string name="cd_remove_image">이미지 제거</string>
     <string name="cd_meal_photo">사진 %1$d</string>
+    <string name="cd_remove_photo">사진 제거</string>
     <string name="cd_view_full_photo">전체 사진 보기</string>
     <string name="cd_add_image">이미지 추가</string>
     <string name="cd_open_camera">카메라 열기</string>
@@ -1432,6 +1449,10 @@
     <string name="edit_reprocess_hint">메모를 추가해 이 항목을 다듬은 다음(예: 큰 그릇, 올리브유 추가) 다시 처리를 탭하세요</string>
     <string name="edit_reprocess">다시 처리</string>
     <string name="edit_reprocessing">다시 처리하는 중…</string>
+    <string name="edit_section_actions">동작</string>
+    <string name="edit_save_to_favorites">즐겨찾기에 저장</string>
+    <string name="edit_remove_from_favorites">즐겨찾기에서 제거</string>
+    <string name="edit_delete_food_log">식사 기록 삭제</string>
     <string name="edit_reprocessing_failed">다시 처리하지 못했습니다</string>
     <string name="section_date_time">날짜 및 시간</string>
     <string name="section_share">공유</string>
@@ -1474,6 +1495,10 @@
     <string name="macro_protein_format">단백질: %1$s</string>
     <string name="macro_carbs_format">탄수화물: %1$s</string>
     <string name="macro_fat_format">지방: %1$s</string>
+    <string name="macro_abbrev_protein">단</string>
+    <string name="macro_abbrev_carbs">탄</string>
+    <string name="macro_abbrev_fat">지</string>
+    <string name="home_meal_macro_summary_format">단%1$d · 탄%2$d · 지%3$d</string>
     <string name="nutrient_fiber_format">식이섬유: %1$sg</string>
     <string name="nutrient_sugar_format">당류: %1$sg</string>
     <string name="nutrient_sat_fat_format">포화지방: %1$sg</string>

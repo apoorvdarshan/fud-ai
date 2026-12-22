@@ -17,7 +17,7 @@
     <string name="repeating_paused">Pausado</string>
     <string name="repeating_switch_label">Repetir %1$s</string>
     <string name="repeating_more_actions">Mais ações para %1$s</string>
-    <string name="repeating_empty">Alimentos que você consome todo dia, como uma vitamina ou o café da manhã, podem se registrar sozinhos. Abra um alimento registrado e escolha Repetir.</string>
+    <string name="repeating_empty">Alimentos que você consome todos os dias, como uma vitamina ou seu café matinal, podem se registrar sozinhos. Abra um alimento registrado e escolha Repetir.</string>
     <string name="repeating_caption">Repete</string>
     <string name="repeating_saved">Este alimento será registrado sozinho conforme o horário.</string>
 </resources>

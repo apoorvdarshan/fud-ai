@@ -3,8 +3,8 @@
     <!-- Progress health insights: health age and diet quality score (#817, #820). Rules in shared/health-insights/README.md. -->
     <string name="health_insights_age_title">Âge santé</string>
     <string name="health_insights_your_age">Votre âge : %1$d</string>
-    <string name="health_insights_younger">Plus jeune que votre âge</string>
-    <string name="health_insights_older">Plus âgé que votre âge</string>
+    <string name="health_insights_younger">En dessous de votre âge</string>
+    <string name="health_insights_older">Au-dessus de votre âge</string>
     <string name="health_insights_matches">Égal à votre âge</string>
     <string name="health_insights_factor_weight">Poids</string>
     <string name="health_insights_factor_activity">Activité</string>
@@ -19,9 +19,9 @@
     <string name="health_insights_reason_diet_not_enough">Pas encore assez de jours enregistrés</string>
     <string name="health_insights_reason_water_percent">%1$d %% de votre objectif d’eau</string>
     <string name="health_insights_reason_water_off">Le suivi de l’eau est désactivé</string>
-    <string name="health_insights_reason_water_not_enough">Pas encore assez d’enregistrements d’eau</string>
+    <string name="health_insights_reason_water_not_enough">Pas encore assez d’entrées d’eau</string>
     <string name="health_insights_since_start">Depuis vos débuts : %1$s</string>
-    <string name="health_insights_since_start_caption">grâce à votre changement de poids</string>
+    <string name="health_insights_since_start_caption">dû à l’évolution de votre poids</string>
     <string name="health_insights_age_footer">Une estimation d’après ce que vous enregistrez, fondée sur des études de population. Ce n’est pas une évaluation médicale.</string>
     <string name="health_insights_how_calculated">Mode de calcul</string>
     <string name="health_insights_age_sheet_intro">Votre âge santé part de votre âge et ajoute ou retire des années pour quatre éléments que vous enregistrez : le poids, l’activité, la qualité de l’alimentation et l’eau. Il utilise les 28 derniers jours. Ensemble, les quatre peuvent le faire baisser de 8 ans au plus ou monter de 12 ans au plus, et il ne descend jamais sous 18.</string>
@@ -32,9 +32,9 @@
     <string name="health_insights_age_sheet_limits">Les ordres de grandeur sont des lectures arrondies de grandes études de population sur le poids, l’activité, les pas quotidiens et les habitudes alimentaires. Elles décrivent des groupes de personnes, pas vous. C’est une estimation d’après ce que vous enregistrez, et ce n’est pas une évaluation médicale.</string>
     <string name="health_insights_diet_title">Qualité de l’alimentation</string>
     <string name="health_insights_out_of_100">sur 100</string>
-    <string name="health_insights_grade_excellent">Excellent</string>
-    <string name="health_insights_grade_good">Bon</string>
-    <string name="health_insights_grade_fair">Moyen</string>
+    <string name="health_insights_grade_excellent">Excellente</string>
+    <string name="health_insights_grade_good">Bonne</string>
+    <string name="health_insights_grade_fair">Moyenne</string>
     <string name="health_insights_grade_needs_work">À améliorer</string>
     <plurals name="health_insights_scored_days">
         <item quantity="one">%1$d jour noté</item>
@@ -51,7 +51,7 @@
     <string name="health_insights_component_a11y">%1$s : %2$d sur 100</string>
     <string name="health_insights_furthest">Le plus éloigné de sa recommandation : %1$s</string>
     <string name="health_insights_diet_not_enough">Enregistrez au moins 3 jours avec le détail nutritionnel pour voir un score.</string>
-    <string name="health_insights_diet_footer">Noté d’après les nutriments des aliments enregistrés, comparés aux recommandations alimentaires générales. Les jours sous 500 kcal ou sans détail nutritionnel sont exclus.</string>
+    <string name="health_insights_diet_footer">Calculé à partir des nutriments de vos aliments enregistrés, selon des recommandations alimentaires générales. Les jours sous 500 kcal ou sans détail nutritionnel sont exclus.</string>
     <string name="health_insights_diet_sheet_intro">Le score compare les nutriments des aliments que vous enregistrez aux recommandations alimentaires générales. Il utilise des quantités pour 1 000 kcal et des parts d’énergie, pour qu’une journée enregistrée en partie ne soit pas pénalisée pour les aliments manquants.</string>
     <string name="health_insights_diet_sheet_parts">Il comporte huit parties : les fibres (15 points), la qualité des lipides, c’est-à-dire le rapport entre lipides insaturés et saturés (15), les vitamines et minéraux par rapport à leurs valeurs quotidiennes (20), les protéines (10), les oméga-3 (5), les sucres ajoutés (15), les lipides saturés (10) et le sodium (10). Une partie n’est évaluée que si la plus grande part de l’énergie du jour vient d’aliments qui indiquent ce nutriment.</string>
     <string name="health_insights_diet_sheet_days">Un jour reçoit un score s’il compte au moins 500 kcal enregistrées et si au moins la moitié des points peut être évaluée. Le score d’une semaine ou d’un mois est la moyenne de ses jours notés et en demande au moins 3. Chaque barre est la moyenne de cette partie, et la partie la plus éloignée de sa recommandation est celle qui perd le plus de points.</string>

@@ -19,7 +19,8 @@
     <string name="widget_water">Water</string>
     <string name="widget_kcal_left_format">%1$d kcal over</string>
     <string name="widget_kj_left_format">%1$d kJ over</string>
-    <string name="widget_g_left_format">%1$dg over</string>
+    <string name="widget_g_left_format">Nog %1$d g</string>
+    <string name="widget_left_format">%1$s over</string>
     <string name="widget_kcal">kcal</string>
     <string name="widget_protein_g">eiwit g</string>
     <string name="widget_value_unit_format">%1$d%2$s / %3$d%4$s</string>
@@ -73,7 +74,7 @@
     <string name="camera_error_capture">Foto kon niet worden gemaakt</string>
     <string name="barcode_hint">Richt de camera op de barcode</string>
     <string name="barcode_off_note">Verpakte voedingsmiddelen gebruiken Open Food Facts als dat beschikbaar is.</string>
-    <string name="cd_camera_preview">Cameravoorbeeld</string>
+    <string name="cd_camera_preview">Cameravoorvertoning</string>
     <string name="camera_focus_action">Scherpstellen</string>
     <string name="camera_focus_failed_hint">Scherpstellen lukt niet. Probeer de telefoon iets verder weg te houden.</string>
     <string name="measure_neck">Nek</string>
@@ -129,6 +130,10 @@
     <string name="product_categories">Categorieën</string>
     <string name="product_ingredient_label">Ingrediëntenlijst</string>
     <string name="product_possible_allergen">Mogelijk allergeen: %1$s</string>
+    <string name="allergen_assessment_declared">Overeenkomst met opgegeven allergeen</string>
+    <string name="allergen_assessment_may_contain">Kan bevatten</string>
+    <string name="allergen_assessment_possible">Mogelijk allergeen</string>
+    <string name="allergen_assessment_unable">Kan niet worden beoordeeld</string>
     <string name="product_info_settings_show">Productinformatie tonen</string>
     <string name="product_info_settings_fields">Te tonen details</string>
     <string name="product_info_settings_footer">Wordt onderaan de controle- en bewerkschermen getoond voor voedingsmiddelen die met een barcode zijn gescand. De allergenencontrole verandert niet en verschijnt altijd als je allergeengevoeligheden hebt ingesteld.</string>
@@ -328,7 +333,7 @@
     <string name="onboarding_pace_slow">Langzaam</string>
     <string name="onboarding_pace_recommended">Aanbevolen</string>
     <string name="onboarding_pace_fast">Snel</string>
-    <string name="onboarding_pace_reach_prefix">Je bereikt je doel in </string>
+    <string name="onboarding_pace_reach_prefix">Je bereikt je doel in\u0020</string>
     <plurals name="onboarding_pace_days_format">
         <item quantity="one">%1$d dag</item>
         <item quantity="other">%1$d dagen</item>
@@ -424,6 +429,8 @@
     <string name="home_macro_over_format">%1$s te veel</string>
     <string name="home_macro_no_goal">Geen doel</string>
     <string name="home_macro_goal_reached">Doel bereikt</string>
+    <string name="home_delete_food_title">Item uit logboek verwijderen?</string>
+    <string name="home_delete_food_message">Hiermee wordt het voedingsmiddel uit je dagboek verwijderd. Opgeslagen favorieten blijven bewaard.</string>
     <string name="home_view_more">Meer bekijken</string>
     <string name="home_maintenance">Onderhoud</string>
     <string name="home_deficit">Tekort</string>
@@ -438,7 +445,7 @@
     <string name="home_favorited">Favoriet gemaakt</string>
     <string name="home_macro_chip_format">%1$s %2$dg</string>
     <string name="home_analyzing_food">Je eten analyseren…</string>
-    <string name="home_looking_up_nutrition">Voeding opzoeken…</string>
+    <string name="home_looking_up_nutrition">Voedingswaarden opzoeken...</string>
     <string name="home_fiber_format">Vezels: %1$.1fg</string>
     <string name="home_sugar_format">Suiker: %1$.1fg</string>
     <string name="home_sat_fat_format">Verzadigd vet: %1$.1fg</string>
@@ -492,7 +499,7 @@
     <string name="sheet_name">Naam</string>
     <string name="sheet_quantity">Aantal</string>
     <string name="sheet_meal_type">Maaltijdtype</string>
-    <string name="sheet_review_food">Eten beoordelen</string>
+    <string name="sheet_review_food">Eten controleren</string>
     <string name="sheet_edit_food">Eten bewerken</string>
     <string name="what_if_title">Wat als?</string>
     <string name="what_if_subtitle">Bekijk vóór het loggen hoe deze maaltijd je dag verandert.</string>
@@ -516,6 +523,12 @@
     <string name="context_note_title">Notitie toevoegen</string>
     <string name="context_note_section">Voeg een notitie toe (optioneel)</string>
     <string name="context_note_placeholder">bijv. zonder olie, extra kaas, grote portie</string>
+    <string name="context_note_photos_title">Maaltijdfoto’s</string>
+    <string name="context_note_photo_count_format">%1$d van %2$d foto’s</string>
+    <string name="context_note_add_photo">Foto toevoegen</string>
+    <string name="context_note_add_photos">Foto’s toevoegen</string>
+    <string name="context_note_analysis_section">Notitie voor voedselanalyse (optioneel)</string>
+    <string name="context_note_analysis_placeholder">bijv. kip is 180 g, rijst is 220 g, gebruik de helft van de saus</string>
 
     <!-- Voice input sheet -->
     <string name="voice_listening">Luisteren…</string>
@@ -692,8 +705,8 @@
     <string name="progress_weight_history">Gewichtsgeschiedenis</string>
     <string name="progress_body_fat_history">Vetpercentagegeschiedenis</string>
     <plurals name="progress_history_count_format">
-        <item quantity="one">%1$d invoer · tik om te bekijken of verwijderen</item>
-        <item quantity="other">%1$d invoeren · tik om te bekijken of verwijderen</item>
+        <item quantity="one">%1$d item · tik om te bekijken of te verwijderen</item>
+        <item quantity="other">%1$d items · tik om te bekijken of te verwijderen</item>
     </plurals>
 
     <string name="progress_calories_section">Calorieën</string>
@@ -703,7 +716,7 @@
     <string name="progress_avg_format_kj">Gem.: %1$,d kJ</string>
     <string name="progress_no_food">Nog geen eten geregistreerd</string>
 
-    <string name="progress_macro_averages">Macro-gemiddelden</string>
+    <string name="progress_macro_averages">Gemiddelde macro\'s</string>
     <string name="progress_nutrient_averages">Gemiddelden voedingsstoffen</string>
     <string name="progress_loading_nutrition">Voeding laden…</string>
     <string name="progress_macro_progress_format">%1$dg / %2$dg</string>
@@ -914,8 +927,8 @@
     <string name="settings_clear_food_message">Wist alle voedingsinvoer en foto\'s. Profiel, gewichten en instellingen blijven behouden.</string>
     <string name="settings_delete_all_title">Alle lokale gegevens verwijderen?</string>
     <string name="settings_delete_all_message">Wist profiel, voedingsdagboek, gewichtsgeschiedenis, chat en API-sleutels en brengt je terug naar de onboarding. Health Connect-gegevens blijven intact.</string>
-    <string name="settings_max_pinned_title">Maximaal 2 vastgezet</string>
-    <string name="settings_max_pinned_message">Er kunnen maximaal 2 macro\'s tegelijk worden vastgezet. Maak eerst een andere macro los door deze te openen en op Terug naar auto-balans te tikken.</string>
+    <string name="settings_max_pinned_title">Max. 2 macro\'s vergrendeld</string>
+    <string name="settings_max_pinned_message">Er kunnen maximaal 2 macro\'s tegelijk vergrendeld zijn, zodat er één vrij blijft om te balanceren. Ontgrendel eerst een andere macro (tik op het slotje).</string>
     <string name="settings_macro_locked">Vergrendeld</string>
     <string name="settings_macro_unlocked">Ontgrendeld</string>
     <string name="settings_rebalance_blocked_title">Kan niet herbalanceren</string>
@@ -934,7 +947,7 @@
 
     <!-- Notification copy -->
     <string name="notif_weight_log_title">Tijd om te wegen</string>
-    <string name="notif_weight_log_text">Log je gewicht van vandaag om je voortgangsgrafiek nauwkeurig te houden.</string>
+    <string name="notif_weight_log_text">Log je gewicht van vandaag zodat je voortgangsgrafiek klopt.</string>
     <string name="settings_health_unavailable">Health Connect is niet beschikbaar op dit apparaat. Installeer het via de Play Store en tik vervolgens nogmaals op de schakelaar.</string>
     <string name="settings_health_profile_unsupported">Health Connect kan Fud AI als goedgekeurd tonen, maar Android staat Health Connect niet toe vanuit een werkprofiel, privéruimte of gekloond appprofiel. Installeer en open Fud AI in het hoofdprofiel van je telefoon.</string>
     <string name="settings_health_system_unavailable">De systeemservice van Health Connect is niet beschikbaar. Hiervoor is Android 9 of nieuwer nodig; installeer op een nieuwere telefoon de Android- en Google Play-systeemupdates, start opnieuw op en probeer het opnieuw.</string>
@@ -1035,7 +1048,7 @@
     <!-- Notifications -->
     <string name="notif_channel_streak">Streak-herinnering</string>
     <string name="notif_channel_streak_desc">Dagelijkse herinnering om een maaltijd te loggen en je streak te behouden.</string>
-    <string name="notif_channel_daily">Dagelijkse samenvatting</string>
+    <string name="notif_channel_daily">Dagoverzicht</string>
     <string name="notif_channel_daily_desc">Eindedag-samenvatting van je calorieën + macro\'s.</string>
     <string name="notif_channel_weight_goal">Gewichtsdoel</string>
     <string name="notif_channel_weight_goal_desc">Felicitatie wanneer je je streefgewicht bereikt.</string>
@@ -1062,7 +1075,7 @@
     <string name="progress_metric_body_fat">Vetpercentage</string>
     <string name="progress_metric_workouts">Work-outs</string>
     <string name="progress_metric_steps">Stappen</string>
-    <string name="progress_workout_history">Work-outgeschiedenis</string>
+    <string name="progress_workout_history">Trainingsgeschiedenis</string>
     <plurals name="progress_workout_history_count_format">
         <item quantity="one">%1$d berekende verbranding · tik om te bekijken of verwijderen</item>
         <item quantity="other">%1$d berekende verbrandingen · tik om te bekijken of verwijderen</item>
@@ -1124,7 +1137,7 @@
     <string name="progress_log_first_body_fat">Log je eerste vetpercentage om trends te zien</string>
     <string name="progress_log_body_fat_title">Vetpercentage loggen</string>
     <string name="notif_body_fat_log_title">Vetpercentage check-in</string>
-    <string name="notif_body_fat_log_text">Log je vetpercentage van vandaag om je samenstellings-trend te volgen.</string>
+    <string name="notif_body_fat_log_text">Log je vetpercentage van vandaag om het verloop van je lichaamssamenstelling te volgen.</string>
     <string name="settings_health_denied">Health Connect heeft geen toegang verleend. Open Health Connect en sta de gegevenstypen toe die Fud AI moet synchroniseren. Op energie gebaseerde doelen vereisen zowel actieve als totale calorieën.</string>
     <string name="saved_meals_search_placeholder">Zoek in opgeslagen maaltijden</string>
     <string name="saved_meals_no_match">Geen overeenkomende maaltijden</string>
@@ -1181,6 +1194,8 @@
     <string name="cloud_backup_switch_account">Ander Google-account</string>
     <string name="cloud_backup_turn_on">Inschakelen</string>
     <string name="cloud_backup_sign_in_failed">Kon inloggen bij Google niet openen.</string>
+    <string name="cloud_backup_error_not_backup">Dit is geen Fud AI-back-up.</string>
+    <string name="cloud_backup_error_needs_newer_app">Voor deze back-up is een nieuwere versie van Fud AI nodig.</string>
     <string name="cloud_backup_restore_no_space">Niet genoeg vrije opslagruimte om deze back-up terug te zetten. Maak wat ruimte vrij en probeer het opnieuw.</string>
     <string name="export_diary_title">Voedingsdagboek exporteren</string>
     <string name="import_diary_title">Voedingsdagboek importeren</string>
@@ -1191,6 +1206,7 @@
     <string name="import_add_action">Toevoegen als nieuwe items</string>
     <string name="import_success">%1$d voedingsitems geïmporteerd.</string>
     <string name="import_read_failed">Het geselecteerde bestand kon niet worden gelezen.</string>
+    <string name="import_file_too_large">Dit bestand is te groot om te importeren.</string>
     <string name="export_range">Bereik</string>
     <string name="export_format">Indeling</string>
     <string name="export_action">Exporteren</string>
@@ -1415,6 +1431,7 @@
     <string name="workout_rpe_help_borg">Optioneel — hoe zwaar deze set voelde. Borgschaal: 6 = geen inspanning; 20 = maximale inspanning. Gebruik hele getallen. Laat leeg als je het niet zeker weet.</string>
     <string name="cd_remove_image">Afbeelding verwijderen</string>
     <string name="cd_meal_photo">Foto %1$d</string>
+    <string name="cd_remove_photo">Foto verwijderen</string>
     <string name="cd_view_full_photo">Volledige foto bekijken</string>
     <string name="cd_add_image">Afbeelding toevoegen</string>
     <string name="cd_open_camera">Camera openen</string>
@@ -1441,9 +1458,13 @@
     <string name="edit_reprocess_hint">Voeg een notitie toe om dit item te verfijnen — bijv. grote kom, extra olijfolie — en tik dan op Opnieuw verwerken</string>
     <string name="edit_reprocess">Opnieuw verwerken</string>
     <string name="edit_reprocessing">Opnieuw verwerken…</string>
+    <string name="edit_section_actions">Acties</string>
+    <string name="edit_save_to_favorites">Bewaren in favorieten</string>
+    <string name="edit_remove_from_favorites">Verwijderen uit favorieten</string>
+    <string name="edit_delete_food_log">Item uit logboek verwijderen</string>
     <string name="edit_reprocessing_failed">Opnieuw verwerken mislukt</string>
     <string name="section_date_time">Datum en tijd</string>
-    <string name="section_share">Delen</string>
+    <string name="section_share">Deel</string>
     <string name="placeholder_hour">Uur</string>
     <string name="placeholder_minute">Minuut</string>
     <string name="nutrition_label_trans_fat">Transvet</string>
@@ -1483,6 +1504,10 @@
     <string name="macro_protein_format">Eiwit: %1$s</string>
     <string name="macro_carbs_format">Koolhydraten: %1$s</string>
     <string name="macro_fat_format">Vet: %1$s</string>
+    <string name="macro_abbrev_protein">E</string>
+    <string name="macro_abbrev_carbs">K</string>
+    <string name="macro_abbrev_fat">V</string>
+    <string name="home_meal_macro_summary_format">%1$dE · %2$dK · %3$dV</string>
     <string name="nutrient_fiber_format">Vezels: %1$s g</string>
     <string name="nutrient_sugar_format">Suiker: %1$s g</string>
     <string name="nutrient_sat_fat_format">Verz. vet: %1$s g</string>

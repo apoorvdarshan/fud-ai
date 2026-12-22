@@ -14,9 +14,9 @@
     <string name="wrapped_progress">Carte %1$d sur %2$d</string>
     <string name="wrapped_intro_kicker">Fud AI Wrapped</string>
     <string name="wrapped_intro_title">Votre 2026 sur Fud AI</string>
-    <string name="wrapped_intro_body">Retour sur votre année</string>
+    <string name="wrapped_intro_body">Revenons sur votre année</string>
     <string name="wrapped_intro_hint">Touchez pour commencer →</string>
-    <string name="wrapped_logs_kicker">Votre année en journal</string>
+    <string name="wrapped_logs_kicker">Votre année en suivi</string>
     <string name="wrapped_days_percent">Soit %1$s des jours écoulés cette année.</string>
     <string name="wrapped_streak_title">Plus longue série</string>
     <string name="wrapped_date_range">%1$s – %2$s</string>
@@ -41,12 +41,12 @@
     <string name="wrapped_liters">%1$s L</string>
     <string name="wrapped_fluid_ounces">%1$s fl oz</string>
     <string name="wrapped_weight_title">Poids</string>
-    <string name="wrapped_weight_towards">%1$s de progrès vers votre objectif</string>
+    <string name="wrapped_weight_towards">Vous avez progressé de %1$s vers votre objectif</string>
     <string name="wrapped_kg">%1$s kg</string>
     <string name="wrapped_lbs">%1$s lbs</string>
     <string name="wrapped_workouts_title">Entraînements</string>
-    <string name="wrapped_personality_kicker">Votre personnalité food</string>
-    <string name="wrapped_personality_streak_master">Le Roi de la série</string>
+    <string name="wrapped_personality_kicker">Votre personnalité culinaire</string>
+    <string name="wrapped_personality_streak_master">Le Maître des séries</string>
     <string name="wrapped_personality_streak_master_body">30 jours d’affilée ou plus. La régularité, c’est votre super-pouvoir.</string>
     <string name="wrapped_personality_protein_pro">Le Pro des protéines</string>
     <string name="wrapped_personality_protein_pro_body">En moyenne, vous avez atteint votre objectif de protéines. Costaud !</string>
@@ -149,12 +149,12 @@
     </plurals>
 
     <!-- "Your Wrapped is ready" notification -->
-    <string name="wrapped_notification_title">Ton Wrapped 2026 est prêt 🎉</string>
-    <string name="wrapped_notification_body">Découvre ton année sur Fud AI : tes aliments préférés, tes séries et ta personnalité culinaire.</string>
+    <string name="wrapped_notification_title">Votre Wrapped 2026 est prêt 🎉</string>
+    <string name="wrapped_notification_body">Découvrez votre année sur Fud AI : vos aliments phares, vos séries et votre personnalité culinaire.</string>
 
     <!-- Hiding Wrapped -->
     <string name="wrapped_hide_action">Masquer Wrapped</string>
-    <string name="wrapped_hide_title">Masquer ton Wrapped 2026 ?</string>
+    <string name="wrapped_hide_title">Masquer votre Wrapped 2026 ?</string>
     <string name="wrapped_hide_body">La bannière, l\'ouverture automatique et la notification s\'arrêtent. Tu peux le réactiver dans les Réglages.</string>
     <string name="wrapped_hide_confirm">Masquer</string>
     <string name="wrapped_hide_cancel">Annuler</string>

@@ -1370,7 +1370,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Blok"
+            "value": "Zablokuj"
           }
         },
         "pt-BR": {
@@ -2432,7 +2432,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wyświetlana nazwa"
+            "value": "Nazwa wyświetlana"
           }
         },
         "pt-BR": {
@@ -4674,7 +4674,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Podszywanie się pod kogoś"
+            "value": "Podszywanie się"
           }
         },
         "pt-BR": {
@@ -7778,7 +7778,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%2$@'de @%1$@'i aç"
+            "value": "@%1$@ hesabını %2$@ üzerinde aç"
           }
         },
         "cs": {
@@ -10928,7 +10928,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Najpierw liczy się kategoria, którą oglądasz. Przy remisie decydują pozostałe liczby dni. Potem są kalorie treningu. W Aktywności kalorie są przed innymi dniami. Jeśli tydzień nadal jest taki sam, wyżej zostaje osoba, która pierwsza osiągnęła te sumy. Ponowny zapis tych samych sum nie zmienia tego czasu."
+            "value": "Najpierw liczy się oglądana kategoria. Przy remisie decydują pozostałe liczniki dni. Następnie liczą się kalorie z treningów, z wyjątkiem kategorii Aktywność, gdzie kalorie liczą się przed pozostałymi dniami. Jeśli tydzień nadal jest identyczny, wyżej jest osoba, która pierwsza osiągnęła te wyniki. Ponowne zapisanie tych samych wyników nie zmienia tego czasu."
           }
         },
         "pt-BR": {
@@ -12108,7 +12108,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cotygodniowe wyzwanie"
+            "value": "Wyzwanie tygodniowe"
           }
         },
         "pt-BR": {

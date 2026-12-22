@@ -7,7 +7,7 @@
     <string name="fud_camera_barcode_hint">Kamerayı bir barkoda doğrultun</string>
     <string name="fud_camera_tip_title">Kamerada yeni</string>
     <string name="fud_camera_tip_switch">Bir ürünü taramak için Barkod\'a geçin.</string>
-    <string name="fud_camera_tip_auto_detect">Geçiş yapmadan taramak için Ayarlar\'da Barkodları otomatik algıla\'yı açın.</string>
+    <string name="fud_camera_tip_auto_detect">Geçiş yapmadan taramak için Ayarlar\'da “Barkodları otomatik algıla”yı açın.</string>
     <string name="fud_camera_tip_dismiss">Anladım</string>
     <string name="fud_camera_flash">Flaş</string>
     <string name="fud_camera_flash_auto">Otomatik</string>

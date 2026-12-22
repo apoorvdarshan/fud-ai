@@ -19,7 +19,8 @@
     <string name="widget_water">الماء</string>
     <string name="widget_kcal_left_format">%1$d kcal متبقية</string>
     <string name="widget_kj_left_format">%1$d kJ متبقية</string>
-    <string name="widget_g_left_format">%1$dg متبقية</string>
+    <string name="widget_g_left_format">متبقٍ %1$d غ</string>
+    <string name="widget_left_format">المتبقي: %1$s</string>
     <string name="widget_kcal">kcal</string>
     <string name="widget_protein_g">بروتين g</string>
     <string name="widget_value_unit_format">%1$d%2$s / %3$d%4$s</string>
@@ -129,6 +130,10 @@
     <string name="product_categories">الفئات</string>
     <string name="product_ingredient_label">ملصق المكونات</string>
     <string name="product_possible_allergen">مسبب حساسية محتمل: %1$s</string>
+    <string name="allergen_assessment_declared">تطابق مع مسبب حساسية مُعلن</string>
+    <string name="allergen_assessment_may_contain">قد يحتوي على</string>
+    <string name="allergen_assessment_possible">مسبب حساسية محتمل</string>
+    <string name="allergen_assessment_unable">يتعذر التقييم</string>
     <string name="product_info_settings_show">إظهار معلومات المنتج</string>
     <string name="product_info_settings_fields">التفاصيل المعروضة</string>
     <string name="product_info_settings_footer">تظهر في نهاية شاشتي المراجعة والتعديل للأطعمة الممسوحة بالباركود. لا يتأثر فحص مسببات الحساسية، ويظهر دائمًا عند تعيين حساسيات تجاه مسببات الحساسية.</string>
@@ -138,9 +143,9 @@
     <string name="usda_fdc_settings_footer">عندما لا تتوفر لدى Open Food Facts ولا في ملصقاتك المحفوظة قيم غذائية لباركود ممسوح، يبحث Fud AI عنه في USDA FoodData Central (منتجات أمريكية في الغالب) باستخدام مفتاحك المجاني الخاص. يُرسَل الباركود فقط، ولا يُرسَل أي شيء بدون مفتاح.</string>
     <string name="usda_reference_values_title">القيم المرجعية من USDA</string>
     <string name="usda_reference_values_toggle">استخدام قيم USDA لتقديرات الذكاء الاصطناعي</string>
-    <string name="usda_reference_values_footer">عندما يسمّي الذكاء الاصطناعي طعامًا عامًّا مطابقًا، يستبدل Fud AI تقديره للسعرات الحرارية والعناصر الكبرى بقيم من USDA FoodData Central محسوبة من الوزن المقدَّر. البيانات مخزَّنة داخل التطبيق، فلا يُرسَل أي شيء إضافي ولا حاجة إلى مفتاح. أوزان الحصص تبقى تقديرات.</string>
-    <string name="usda_reference_mark_description">القيم من USDA FoodData Central</string>
-    <string name="usda_reference_ingredients_caption">تشير علامة USDA إلى المكوّنات التي تأتي سعراتها الحرارية وعناصرها الكبرى من USDA FoodData Central للوزن المقدَّر.</string>
+    <string name="usda_reference_values_footer">عندما يسمّي الذكاء الاصطناعي طعامًا عامًا مطابقًا، يستبدل Fud AI تقديره للسعرات والمغذيات الكبرى بقيم من USDA FoodData Central محسوبة من الوزن المقدَّر. البيانات مخزّنة داخل التطبيق، لذلك لا يُرسل أي شيء إضافي ولا حاجة إلى مفتاح. أوزان الحصص تبقى تقديرية.</string>
+    <string name="usda_reference_mark_description">قيم من USDA FoodData Central</string>
+    <string name="usda_reference_ingredients_caption">علامة USDA تشير إلى المكوّنات التي تأتي سعراتها ومغذياتها الكبرى من USDA FoodData Central بحسب الوزن المقدَّر.</string>
     <string name="usda_reference_single_food_caption">القيم الغذائية من USDA FoodData Central: %1$s</string>
 
     <!-- Macros / Goal labels -->
@@ -328,7 +333,7 @@
     <string name="onboarding_pace_slow">بطيء</string>
     <string name="onboarding_pace_recommended">موصى به</string>
     <string name="onboarding_pace_fast">سريع</string>
-    <string name="onboarding_pace_reach_prefix">ستصل إلى هدفك خلال </string>
+    <string name="onboarding_pace_reach_prefix">ستصل إلى هدفك خلال\u0020</string>
     <plurals name="onboarding_pace_days_format">
         <item quantity="zero">%1$d يوم</item>
         <item quantity="one">يوم واحد</item>
@@ -424,7 +429,7 @@
     <string name="home_menu_voice">الصوت</string>
     <string name="home_menu_manual_entry">إدخال يدوي</string>
     <string name="home_menu_saved_meals">الوجبات المحفوظة</string>
-    <string name="home_kcal_of_format">من %1$s kcal</string>
+    <string name="home_kcal_of_format">من %1$s سعرة</string>
     <string name="home_kcal_left_format">%1$s متبقية</string>
     <string name="home_kj_left_format">%1$s متبقية</string>
     <string name="home_kilojoules">كيلوجول</string>
@@ -432,6 +437,8 @@
     <string name="home_macro_over_format">تجاوز: %1$s</string>
     <string name="home_macro_no_goal">بلا هدف</string>
     <string name="home_macro_goal_reached">تم بلوغ الهدف</string>
+    <string name="home_delete_food_title">حذف سجل الطعام؟</string>
+    <string name="home_delete_food_message">يؤدي هذا إلى إزالة الطعام من يومياتك. تبقى المفضلة المحفوظة.</string>
     <string name="home_view_more">عرض المزيد</string>
     <string name="home_maintenance">الحفاظ</string>
     <string name="home_deficit">العجز</string>
@@ -446,7 +453,7 @@
     <string name="home_favorited">مفضّلة</string>
     <string name="home_macro_chip_format">%1$s %2$dg</string>
     <string name="home_analyzing_food">جارٍ تحليل طعامك…</string>
-    <string name="home_looking_up_nutrition">جارٍ البحث عن التغذية…</string>
+    <string name="home_looking_up_nutrition">جارٍ البحث عن القيم الغذائية...</string>
     <string name="home_fiber_format">الألياف: %1$.1fg</string>
     <string name="home_sugar_format">السكر: %1$.1fg</string>
     <string name="home_sat_fat_format">الدهون المشبعة: %1$.1fg</string>
@@ -495,7 +502,7 @@
     <string name="settings_add_menu_food_section">قائمة إضافة الطعام</string>
     <string name="settings_add_menu_groups">المجموعات</string>
     <string name="sheet_nutrition">التغذية</string>
-    <string name="sheet_meal">الوجبة</string>
+    <string name="sheet_meal">وجبة</string>
     <string name="sheet_more_nutrition">مزيد من التغذية</string>
     <string name="sheet_name">الاسم</string>
     <string name="sheet_quantity">الكمية</string>
@@ -524,6 +531,12 @@
     <string name="context_note_title">إضافة ملاحظة</string>
     <string name="context_note_section">إضافة ملاحظة (اختياري)</string>
     <string name="context_note_placeholder">مثال: بدون زيت، جبنة إضافية، حصة كبيرة</string>
+    <string name="context_note_photos_title">صور الوجبات</string>
+    <string name="context_note_photo_count_format">%1$d من %2$d صور</string>
+    <string name="context_note_add_photo">إضافة صورة</string>
+    <string name="context_note_add_photos">إضافة صور</string>
+    <string name="context_note_analysis_section">ملاحظة لتحليل الطعام (اختياري)</string>
+    <string name="context_note_analysis_placeholder">مثلًا الدجاج 180 غ، والأرز 220 غ، استخدم نصف الصلصة</string>
 
     <!-- Voice input sheet -->
     <string name="voice_listening">جارٍ الاستماع…</string>
@@ -731,7 +744,7 @@
     <string name="progress_calories_section">السعرات الحرارية</string>
     <string name="progress_include_today">تضمين اليوم</string>
     <string name="progress_include_today_caption">مخطط السعرات ومتوسطات التغذية</string>
-    <string name="progress_avg_format">المتوسط: %1$,d kcal</string>
+    <string name="progress_avg_format">المتوسط: %1$,d سعرة</string>
     <string name="progress_avg_format_kj">المتوسط: %1$,d kJ</string>
     <string name="progress_no_food">لم يتم تسجيل أي طعام بعد</string>
 
@@ -946,8 +959,8 @@
     <string name="settings_clear_food_message">يمسح جميع إدخالات الطعام والصور. يبقى الملف الشخصي والأوزان والإعدادات.</string>
     <string name="settings_delete_all_title">حذف جميع البيانات المحلية؟</string>
     <string name="settings_delete_all_message">يمسح الملف الشخصي وسجل الطعام وسجل الوزن والمحادثة ومفاتيح API، ثم يعيدك إلى الإعداد. تبقى بيانات Health Connect سليمة.</string>
-    <string name="settings_max_pinned_title">الحد الأقصى 2 مثبتة</string>
-    <string name="settings_max_pinned_message">يمكن تثبيت 2 من العناصر الكبرى كحد أقصى في وقت واحد. قم بإلغاء تثبيت عنصر آخر أولًا بفتحه والضغط على إعادة التعيين إلى الموازنة التلقائية.</string>
+    <string name="settings_max_pinned_title">قفل عنصرين ماكرو كحد أقصى</string>
+    <string name="settings_max_pinned_message">يمكن قفل عنصرين من الماكرو كحد أقصى في آنٍ واحد، بحيث يبقى عنصر حر للموازنة. افتح قفل ماكرو آخر أولًا (اضغط على أيقونة القفل).</string>
     <string name="settings_macro_locked">مقفل</string>
     <string name="settings_macro_unlocked">غير مقفل</string>
     <string name="settings_rebalance_blocked_title">تعذّرت إعادة الموازنة</string>
@@ -966,7 +979,7 @@
 
     <!-- Notification copy -->
     <string name="notif_weight_log_title">حان وقت الوزن</string>
-    <string name="notif_weight_log_text">سجّل وزنك اليوم لإبقاء مخطط تقدمك دقيقاً.</string>
+    <string name="notif_weight_log_text">سجّل وزن اليوم ليبقى مخطط تقدمك دقيقًا.</string>
     <string name="settings_health_unavailable">Health Connect غير متاح على هذا الجهاز. ثبّته من Play Store، ثم أعد الضغط على المفتاح.</string>
     <string name="settings_health_profile_unsupported">قد يعرض Health Connect أن Fud AI معتمد، لكن Android لا يسمح باستخدام Health Connect من ملف العمل أو المساحة الخاصة أو ملف تطبيق مستنسخ. ثبّت Fud AI وافتحه في الملف الرئيسي لهاتفك.</string>
     <string name="settings_health_system_unavailable">خدمة نظام Health Connect غير متاحة. تتطلب Android 9 أو أحدث؛ على الهواتف الأحدث، ثبّت تحديثات Android ونظام Google Play، وأعد التشغيل، ثم حاول مرة أخرى.</string>
@@ -1145,9 +1158,9 @@
     <string name="show_details">عرض التفاصيل</string>
     <string name="sort">الترتيب</string>
     <plurals name="exercises_count">
-        <item quantity="zero">لا تمارين (%d)</item>
-        <item quantity="one">تمرين واحد (%d)</item>
-        <item quantity="two">تمرينان (%d)</item>
+        <item quantity="zero">%d تمرين</item>
+        <item quantity="one">%d تمرين</item>
+        <item quantity="two">%d تمرينان</item>
         <item quantity="few">%d تمارين</item>
         <item quantity="many">%d تمرينًا</item>
         <item quantity="other">%d تمرين</item>
@@ -1164,13 +1177,13 @@
     <string name="progress_log_first_body_fat">سجّل أول قياس لنسبة الدهون لرؤية الاتجاهات</string>
     <string name="progress_log_body_fat_title">تسجيل نسبة الدهون</string>
     <string name="notif_body_fat_log_title">فحص نسبة الدهون</string>
-    <string name="notif_body_fat_log_text">سجّل نسبة الدهون اليوم لتتبع تطور تكوين جسمك.</string>
+    <string name="notif_body_fat_log_text">سجّل نسبة دهون جسمك اليوم لتتبّع تغيّر تكوين جسمك.</string>
     <string name="settings_health_denied">لم يمنح Health Connect الإذن. افتح Health Connect واسمح بأنواع البيانات التي تريد أن يزامنها Fud AI. تتطلب الأهداف المعتمدة على الطاقة كلًا من السعرات النشطة والإجمالية.</string>
     <string name="saved_meals_search_placeholder">ابحث في الأطعمة المحفوظة</string>
     <string name="saved_meals_no_match">لا توجد أطعمة مطابقة</string>
-    <string name="settings_section_custom_instructions">تعليمات الذكاء الاصطناعي المخصصة</string>
+    <string name="settings_section_custom_instructions">تعليمات مخصصة للذكاء الاصطناعي</string>
     <string name="settings_custom_instructions_placeholder">مثلاً: أعيش في ألمانيا، افترض أحجام حصص أوروبية، أُفضّل ماركات ALDI/REWE. أنا في مرحلة تنشيف لكمال الأجسام.</string>
-    <string name="settings_custom_instructions_footer">سياق اختياري يُرسَل مع كل طلب للذكاء الاصطناعي — المنطقة، النظام الغذائي، الأهداف الرياضية، أي شيء كنت ستكرره في كل مرة. اتركه فارغاً للتعطيل.</string>
+    <string name="settings_custom_instructions_footer">سياق اختياري يُرسَل مع كل طلب للذكاء الاصطناعي — المنطقة، النظام الغذائي، الأهداف الرياضية، أي شيء كنت ستكرره في كل مرة. اتركه فارغًا للتعطيل.</string>
     <string name="settings_save">حفظ</string>
     <string name="settings_saved">تم الحفظ</string>
     <string name="settings_section_fallback">المزود الاحتياطي</string>
@@ -1221,6 +1234,8 @@
     <string name="cloud_backup_switch_account">تبديل حساب Google</string>
     <string name="cloud_backup_turn_on">تشغيل</string>
     <string name="cloud_backup_sign_in_failed">تعذّر فتح تسجيل الدخول إلى Google.</string>
+    <string name="cloud_backup_error_not_backup">هذه ليست نسخة احتياطية من Fud AI.</string>
+    <string name="cloud_backup_error_needs_newer_app">تحتاج هذه النسخة الاحتياطية إلى إصدار أحدث من Fud AI.</string>
     <string name="cloud_backup_restore_no_space">لا توجد مساحة تخزين كافية لاستعادة هذه النسخة الاحتياطية. أفرغ بعض المساحة وحاول مرة أخرى.</string>
     <string name="export_diary_title">تصدير يوميات الطعام</string>
     <string name="import_diary_title">استيراد يوميات الطعام</string>
@@ -1231,6 +1246,7 @@
     <string name="import_add_action">إضافة كإدخالات جديدة</string>
     <string name="import_success">تم استيراد %1$d من إدخالات الطعام.</string>
     <string name="import_read_failed">تعذّرت قراءة الملف المحدد.</string>
+    <string name="import_file_too_large">هذا الملف كبير جدًا ولا يمكن استيراده.</string>
     <string name="export_range">النطاق</string>
     <string name="export_format">التنسيق</string>
     <string name="export_action">تصدير</string>
@@ -1362,7 +1378,7 @@
     <string name="settings_calc_target_used">تبدأ سعرات الحفاظ من TDEE، أو عند تشغيل Energy Burn من نافذة بيانات الطاقة المقاسة الحديثة في Health Connect بدلًا من تقدير المعادلة: إجمالي الطاقة المقاس عند توفر أيام كافية، وإلا فمتوسط الطاقة النشطة المقاسة + BMR المحسوب بالمعادلة. يحسّن الذكاء الاصطناعي سعرات الحفاظ بمقارنتها بمدخولك المسجل واتجاه وزنك، ثم يطبّق هدفك: تتحول وتيرة تغيّر الوزن الأسبوعية إلى عجز يومي في السعرات للخسارة أو فائض يومي للزيادة.</string>
     <string name="settings_calc_target_formula">1 رطل من دهون الجسم ≈ 3,500 سعرة حرارية · 1 كغ ≈ 7,700 سعرة حرارية\nتُقسَّم وتيرتك الأسبوعية على 7، ثم تُطرح من سعرات الحفاظ للخسارة أو تُضاف إليها للزيادة لتحديد هدف السعرات اليومي.</string>
     <string name="settings_calc_split_name">أهداف البروتين والكربوهيدرات والدهون</string>
-    <string name="settings_calc_split_used">يضبط الذكاء الاصطناعي البروتين والكربوهيدرات والدهون بما يتوافق مع هدف السعرات، مسترشدًا بهذه المراجع. يستخدم البروتين معدلات تعتمد على النشاط ومطبّقة على وزن الجسم الكامل؛ وتُحدد الدهون من وزن الجسم؛ وتملأ الكربوهيدرات الباقي. يمكنك تثبيت أي قيمة أو تعديلها بنفسك في الإعدادات.</string>
+    <string name="settings_calc_split_used">يضبط الذكاء الاصطناعي البروتين والكربوهيدرات والدهون بما يتوافق مع هدف السعرات، مسترشدًا بهذه المراجع. يستخدم البروتين معدلات تعتمد على النشاط لكل كيلوغرام من وزن الجسم الكامل؛ وتُحدد الدهون من وزن الجسم؛ وتملأ الكربوهيدرات الباقي. يمكنك تثبيت أي قيمة أو تعديلها بنفسك في الإعدادات.</string>
     <string name="settings_calc_split_formula">البروتين: نحو 0.8–2.2 غ لكل كغ حسب مستوى النشاط، مع زيادة طفيفة عند خسارة الوزن\nالدهون: نحو 0.6 غ لكل كغ من وزن الجسم\nالكربوهيدرات: السعرات المتبقية ÷ 4 سعرات حرارية/غ</string>
     <string name="settings_calc_micro_name">تقديرات كل وجبة</string>
     <string name="settings_calc_micro_used">السعرات الحرارية والمغذيات الكبرى والألياف والسكر والدهون المشبعة والكوليسترول والكافيين والصوديوم والبوتاسيوم وغيرها من القيم الغذائية التفصيلية التي تظهر لكل وجبة هي تقديرات ينشئها الذكاء الاصطناعي من صورة الطعام أو النسخ الصوتي أو الوصف النصي، باستخدام مزوّد الذكاء الاصطناعي الذي اخترته.</string>
@@ -1459,6 +1475,7 @@
     <string name="workout_rpe_help_borg">اختياري — مدى صعوبة هذه المجموعة. مقياس Borg: 6 = بلا مجهود؛ 20 = أقصى مجهود. استخدم أعدادًا صحيحة. اتركه فارغًا إذا لم تكن متأكدًا.</string>
     <string name="cd_remove_image">إزالة الصورة</string>
     <string name="cd_meal_photo">الصورة %1$d</string>
+    <string name="cd_remove_photo">إزالة الصورة</string>
     <string name="cd_view_full_photo">عرض الصورة كاملة</string>
     <string name="cd_add_image">إضافة صورة</string>
     <string name="cd_open_camera">فتح الكاميرا</string>
@@ -1489,6 +1506,10 @@
     <string name="edit_reprocess_hint">أضف ملاحظة لتحسين هذا الإدخال — مثل وعاء كبير، زيت زيتون إضافي — ثم اضغط «إعادة المعالجة»</string>
     <string name="edit_reprocess">إعادة المعالجة</string>
     <string name="edit_reprocessing">جارٍ إعادة المعالجة…</string>
+    <string name="edit_section_actions">الإجراءات</string>
+    <string name="edit_save_to_favorites">حفظ في المفضلة</string>
+    <string name="edit_remove_from_favorites">إزالة من المفضلة</string>
+    <string name="edit_delete_food_log">حذف سجل الطعام</string>
     <string name="edit_reprocessing_failed">فشلت إعادة المعالجة</string>
     <string name="section_date_time">التاريخ والوقت</string>
     <string name="section_share">المشاركة</string>
@@ -1531,6 +1552,10 @@
     <string name="macro_protein_format">البروتين: %1$s</string>
     <string name="macro_carbs_format">الكربوهيدرات: %1$s</string>
     <string name="macro_fat_format">الدهون: %1$s</string>
+    <string name="macro_abbrev_protein">ب</string>
+    <string name="macro_abbrev_carbs">ك</string>
+    <string name="macro_abbrev_fat">د</string>
+    <string name="home_meal_macro_summary_format">%1$dب · %2$dك · %3$dد</string>
     <string name="nutrient_fiber_format">الألياف: %1$s غ</string>
     <string name="nutrient_sugar_format">السكر: %1$s غ</string>
     <string name="nutrient_sat_fat_format">الدهون المشبعة: %1$s غ</string>

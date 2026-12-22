@@ -8,8 +8,8 @@
     <string name="water_reminders_from">Başlanğıc</string>
     <string name="water_reminders_until">Son</string>
     <plurals name="water_reminders_summary">
-        <item quantity="one">Gündə %1$d xatırlatma, %2$s ilə %3$s arası</item>
-        <item quantity="other">Gündə %1$d xatırlatma, %2$s ilə %3$s arası</item>
+        <item quantity="one">Gündə %1$d xatırlatma, %2$s – %3$s</item>
+        <item quantity="other">Gündə %1$d xatırlatma, %2$s – %3$s</item>
     </plurals>
     <string name="water_reminders_summary_single">Gündə bir xatırlatma, saat %1$s</string>
 </resources>

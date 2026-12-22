@@ -19,7 +19,8 @@
     <string name="widget_water">Wasser</string>
     <string name="widget_kcal_left_format">%1$d kcal übrig</string>
     <string name="widget_kj_left_format">%1$d kJ übrig</string>
-    <string name="widget_g_left_format">%1$dg übrig</string>
+    <string name="widget_g_left_format">%1$d g übrig</string>
+    <string name="widget_left_format">%1$s übrig</string>
     <string name="widget_kcal">kcal</string>
     <string name="widget_protein_g">Protein g</string>
     <string name="widget_value_unit_format">%1$d%2$s / %3$d%4$s</string>
@@ -129,6 +130,10 @@
     <string name="product_categories">Kategorien</string>
     <string name="product_ingredient_label">Zutatenliste</string>
     <string name="product_possible_allergen">Mögliches Allergen: %1$s</string>
+    <string name="allergen_assessment_declared">Übereinstimmung mit deklariertem Allergen</string>
+    <string name="allergen_assessment_may_contain">Kann enthalten</string>
+    <string name="allergen_assessment_possible">Mögliches Allergen</string>
+    <string name="allergen_assessment_unable">Nicht bewertbar</string>
     <string name="product_info_settings_show">Produktinformationen anzeigen</string>
     <string name="product_info_settings_fields">Angezeigte Details</string>
     <string name="product_info_settings_footer">Wird bei per Barcode gescannten Lebensmitteln am Ende der Prüf- und Bearbeitungsansicht angezeigt. Der Allergen-Check ist davon nicht betroffen und erscheint immer, wenn du Allergen-Empfindlichkeiten festgelegt hast.</string>
@@ -328,7 +333,7 @@
     <string name="onboarding_pace_slow">Langsam</string>
     <string name="onboarding_pace_recommended">Empfohlen</string>
     <string name="onboarding_pace_fast">Schnell</string>
-    <string name="onboarding_pace_reach_prefix">Du erreichst dein Ziel in </string>
+    <string name="onboarding_pace_reach_prefix">Du erreichst dein Ziel in\u0020</string>
     <plurals name="onboarding_pace_days_format">
         <item quantity="one">%1$d Tag</item>
         <item quantity="other">%1$d Tagen</item>
@@ -424,6 +429,8 @@
     <string name="home_macro_over_format">%1$s zu viel</string>
     <string name="home_macro_no_goal">Kein Ziel</string>
     <string name="home_macro_goal_reached">Ziel erreicht</string>
+    <string name="home_delete_food_title">Lebensmitteleintrag löschen?</string>
+    <string name="home_delete_food_message">Dadurch wird das Lebensmittel aus deinem Tagebuch entfernt. Gespeicherte Favoriten bleiben erhalten.</string>
     <string name="home_view_more">Mehr anzeigen</string>
     <string name="home_maintenance">Erhaltung</string>
     <string name="home_deficit">Defizit</string>
@@ -527,6 +534,12 @@
     <string name="context_note_title">Notiz hinzufügen</string>
     <string name="context_note_section">Notiz hinzufügen (optional)</string>
     <string name="context_note_placeholder">z. B. ohne Öl, extra Käse, große Portion</string>
+    <string name="context_note_photos_title">Essensfotos</string>
+    <string name="context_note_photo_count_format">%1$d von %2$d Fotos</string>
+    <string name="context_note_add_photo">Foto hinzufügen</string>
+    <string name="context_note_add_photos">Fotos hinzufügen</string>
+    <string name="context_note_analysis_section">Notiz für die Essensanalyse (optional)</string>
+    <string name="context_note_analysis_placeholder">z. B. Hähnchen 180 g, Reis 220 g, nur die Hälfte der Soße</string>
 
     <!-- Voice input sheet -->
     <string name="voice_listening">Hört zu…</string>
@@ -703,8 +716,8 @@
     <string name="progress_weight_history">Gewichtsverlauf</string>
     <string name="progress_body_fat_history">Körperfettverlauf</string>
     <plurals name="progress_history_count_format">
-        <item quantity="one">%1$d Eintrag · tippen zum Anzeigen oder Löschen</item>
-        <item quantity="other">%1$d Einträge · tippen zum Anzeigen oder Löschen</item>
+        <item quantity="one">%1$d Eintrag · zum Anzeigen oder Löschen tippen</item>
+        <item quantity="other">%1$d Einträge · zum Anzeigen oder Löschen tippen</item>
     </plurals>
 
     <string name="progress_calories_section">Kalorien</string>
@@ -925,8 +938,8 @@
     <string name="settings_clear_food_message">Löscht alle Lebensmitteleinträge und Fotos. Profil, Gewichte und Einstellungen bleiben.</string>
     <string name="settings_delete_all_title">Alle lokalen Daten löschen?</string>
     <string name="settings_delete_all_message">Löscht Profil, Ernährungstagebuch, Gewichtsverlauf, Chat und API-Schlüssel und führt dich zurück zum Onboarding. Health-Connect-Daten bleiben unangetastet.</string>
-    <string name="settings_max_pinned_title">Max. 2 angeheftet</string>
-    <string name="settings_max_pinned_message">Es können maximal 2 Makros gleichzeitig angeheftet werden. Löse zuerst ein anderes Makro, indem du es öffnest und auf „Auf Auto-Balance zurücksetzen“ tippst.</string>
+    <string name="settings_max_pinned_title">Max. 2 Makros gesperrt</string>
+    <string name="settings_max_pinned_message">Es können höchstens 2 Makros gleichzeitig gesperrt sein, damit eines zum Ausgleichen frei bleibt. Entsperre zuerst ein anderes Makro (tippe auf sein Schloss-Symbol).</string>
     <string name="settings_macro_locked">Gesperrt</string>
     <string name="settings_macro_unlocked">Entsperrt</string>
     <string name="settings_rebalance_blocked_title">Ausgleich nicht möglich</string>
@@ -945,7 +958,7 @@
 
     <!-- Notification copy -->
     <string name="notif_weight_log_title">Zeit zum Wiegen</string>
-    <string name="notif_weight_log_text">Erfasse dein heutiges Gewicht, damit dein Verlaufsdiagramm genau bleibt.</string>
+    <string name="notif_weight_log_text">Trag dein heutiges Gewicht ein, damit dein Fortschrittsdiagramm genau bleibt.</string>
     <string name="settings_health_unavailable">Health Connect ist auf diesem Gerät nicht verfügbar. Installiere es aus dem Play Store und tippe dann erneut auf den Schalter.</string>
     <string name="settings_health_profile_unsupported">Health Connect kann Fud AI als genehmigt anzeigen, aber Android erlaubt Health Connect nicht aus einem Arbeitsprofil, einem privaten Bereich oder einem geklonten App-Profil. Installiere und öffne Fud AI im Hauptprofil deines Telefons.</string>
     <string name="settings_health_system_unavailable">Der Systemdienst von Health Connect ist nicht verfügbar. Er erfordert Android 9 oder neuer; installiere auf neueren Telefonen Android- und Google-Play-Systemupdates, starte neu und versuche es dann erneut.</string>
@@ -1084,7 +1097,7 @@
     <string name="progress_workout_stat_workouts">Trainings</string>
     <string name="progress_workout_stat_total">Gesamtverbrauch</string>
     <string name="progress_workout_stat_average">Ø Verbrauch</string>
-    <string name="progress_workout_stat_latest">Letzter</string>
+    <string name="progress_workout_stat_latest">Letzter Wert</string>
     <string name="progress_workout_stat_days">Tage</string>
     <string name="progress_workout_no_range">Keine berechneten Trainingsverbräuche in diesem Zeitraum</string>
     <string name="progress_workout_chart_description">Diagramm des Trainingsverbrauchs von %1$s bis %2$s. Gesamt %3$d Kilokalorien; zuletzt %4$d Kilokalorien.</string>
@@ -1135,13 +1148,13 @@
     <string name="progress_log_first_body_fat">Erfasse deinen ersten Körperfettwert, um Trends zu sehen</string>
     <string name="progress_log_body_fat_title">Körperfett protokollieren</string>
     <string name="notif_body_fat_log_title">Körperfett-Check</string>
-    <string name="notif_body_fat_log_text">Erfasse heute dein Körperfett, um deinen Verlauf zu verfolgen.</string>
+    <string name="notif_body_fat_log_text">Trag deinen heutigen Körperfettanteil ein, um den Verlauf deiner Körperzusammensetzung zu verfolgen.</string>
     <string name="settings_health_denied">Health Connect hat keinen Zugriff gewährt. Öffne Health Connect und erlaube die Datentypen, die Fud AI synchronisieren soll. Energiebasierte Ziele benötigen sowohl aktive als auch Gesamtkalorien.</string>
     <string name="saved_meals_search_placeholder">Gespeicherte Mahlzeiten durchsuchen</string>
     <string name="saved_meals_no_match">Keine passenden Mahlzeiten</string>
     <string name="settings_section_custom_instructions">Eigene KI-Anweisungen</string>
     <string name="settings_custom_instructions_placeholder">z. B. Ich lebe in Deutschland, gehe von europäischen Portionsgrößen aus, bevorzuge ALDI/REWE-Marken. Ich bin in einer Bodybuilding-Diätphase.</string>
-    <string name="settings_custom_instructions_footer">Optionaler Kontext, der bei jeder KI-Anfrage mitgesendet wird — Region, Ernährung, sportliche Ziele, alles, was du sonst jedes Mal wiederholen müsstest. Leer lassen, um zu deaktivieren.</string>
+    <string name="settings_custom_instructions_footer">Optionaler Kontext, der bei jeder KI-Anfrage mitgesendet wird — Region, Ernährung, sportliche Ziele, alles, was du sonst jedes Mal wiederholen müsstest. Zum Deaktivieren leer lassen.</string>
     <string name="settings_save">Speichern</string>
     <string name="settings_saved">Gespeichert</string>
     <string name="settings_section_fallback">Fallback-Anbieter</string>
@@ -1192,6 +1205,8 @@
     <string name="cloud_backup_switch_account">Google-Konto wechseln</string>
     <string name="cloud_backup_turn_on">Einschalten</string>
     <string name="cloud_backup_sign_in_failed">Google-Anmeldung konnte nicht geöffnet werden.</string>
+    <string name="cloud_backup_error_not_backup">Das ist kein Fud AI-Backup.</string>
+    <string name="cloud_backup_error_needs_newer_app">Für dieses Backup brauchst du eine neuere Version von Fud AI.</string>
     <string name="cloud_backup_restore_no_space">Nicht genug freier Speicher, um dieses Backup wiederherzustellen. Gib etwas Speicher frei und versuche es erneut.</string>
     <string name="export_diary_title">Ernährungstagebuch exportieren</string>
     <string name="import_diary_title">Ernährungstagebuch importieren</string>
@@ -1202,6 +1217,7 @@
     <string name="import_add_action">Als neue Einträge hinzufügen</string>
     <string name="import_success">%1$d Lebensmitteleinträge importiert.</string>
     <string name="import_read_failed">Die ausgewählte Datei konnte nicht gelesen werden.</string>
+    <string name="import_file_too_large">Diese Datei ist zu groß für den Import.</string>
     <string name="export_range">Zeitraum</string>
     <string name="export_format">Format</string>
     <string name="export_action">Exportieren</string>
@@ -1340,7 +1356,7 @@
     <string name="settings_calc_split_citation">Morton RW, et al. (2018). „Systematische Übersichtsarbeit, Metaanalyse und Metaregression zur Wirkung einer Proteinsupplementierung auf durch Krafttraining erzielte Zuwächse an Muskelmasse und Kraft.“ Br J Sports Med 52(6):376–384.</string>
     <string name="settings_calc_micro_citation">Die Schätzungen beruhen auf den Trainingsdaten des zugrunde liegenden KI-Modells (USDA FoodData Central, Herstellerangaben, wissenschaftliche Literatur). Die Genauigkeit hängt vom Lebensmittel, der Erkennbarkeit der Portionsgröße und dem Anbietermodell ab. Prüfe bei Lebensmitteln, die du häufig protokollierst, immer die Etikettangaben.</string>
     <string name="settings_not_medical_title">Keine medizinische Beratung</string>
-    <string name="settings_not_medical_body" formatted="false">Fud AI ist ein Schätzwerkzeug, kein klinisches Instrument. Vorhersagegleichungen haben einen inhärenten Fehler (typischerweise ±10% beim BMR). Wende dich vor größeren Ernährungsumstellungen an eine Ernährungsfachkraft, eine Ärztin oder einen Arzt oder Sportmediziner – besonders, wenn du eine Erkrankung hast, schwanger bist oder stillst, unter 18 bist oder mit einer Essstörung lebst.</string>
+    <string name="settings_not_medical_body" formatted="false">Fud AI ist ein Schätzwerkzeug, kein klinisches Instrument. Vorhersagegleichungen haben einen inhärenten Fehler (typischerweise ±10\u00A0% beim Grundumsatz). Wende dich vor größeren Ernährungsumstellungen an eine Ernährungsfachkraft, eine Ärztin oder einen Arzt oder Sportmediziner – besonders, wenn du eine Erkrankung hast, schwanger bist oder stillst, unter 18 bist oder mit einer Essstörung lebst.</string>
     <string name="settings_waist_cm_format">Taille %1$.0f cm</string>
     <string name="settings_waist_in_format">Taille %1$.0f in</string>
     <string name="export_range_today">Heute</string>
@@ -1426,6 +1442,7 @@
     <string name="workout_rpe_help_borg">Optional – wie schwer sich dieser Satz angefühlt hat. Borg-Skala: 6 = keine Anstrengung; 20 = maximale Anstrengung. Verwende ganze Zahlen. Leer lassen, wenn du unsicher bist.</string>
     <string name="cd_remove_image">Bild entfernen</string>
     <string name="cd_meal_photo">Foto %1$d</string>
+    <string name="cd_remove_photo">Foto entfernen</string>
     <string name="cd_view_full_photo">Ganzes Foto anzeigen</string>
     <string name="cd_add_image">Bild hinzufügen</string>
     <string name="cd_open_camera">Kamera öffnen</string>
@@ -1452,6 +1469,10 @@
     <string name="edit_reprocess_hint">Füge eine Notiz hinzu, um diesen Eintrag zu verfeinern – z. B. große Schüssel, extra Olivenöl – und tippe dann auf „Neu verarbeiten“</string>
     <string name="edit_reprocess">Neu verarbeiten</string>
     <string name="edit_reprocessing">Wird neu verarbeitet…</string>
+    <string name="edit_section_actions">Aktionen</string>
+    <string name="edit_save_to_favorites">Zu Favoriten hinzufügen</string>
+    <string name="edit_remove_from_favorites">Aus Favoriten entfernen</string>
+    <string name="edit_delete_food_log">Lebensmitteleintrag löschen</string>
     <string name="edit_reprocessing_failed">Neuverarbeitung fehlgeschlagen</string>
     <string name="section_date_time">Datum &amp; Uhrzeit</string>
     <string name="section_share">Teilen</string>
@@ -1494,6 +1515,10 @@
     <string name="macro_protein_format">Protein: %1$s</string>
     <string name="macro_carbs_format">Kohlenhydrate: %1$s</string>
     <string name="macro_fat_format">Fett: %1$s</string>
+    <string name="macro_abbrev_protein">P</string>
+    <string name="macro_abbrev_carbs">K</string>
+    <string name="macro_abbrev_fat">F</string>
+    <string name="home_meal_macro_summary_format">%1$dP · %2$dK · %3$dF</string>
     <string name="nutrient_fiber_format">Ballaststoffe: %1$s g</string>
     <string name="nutrient_sugar_format">Zucker: %1$s g</string>
     <string name="nutrient_sat_fat_format">Ges. Fett: %1$s g</string>

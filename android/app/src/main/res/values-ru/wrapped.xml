@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Fud AI Wrapped 2026 (shared/wrapped/README.md): the year-in-review stories and the pop-ups after them. -->
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="wrapped_banner_title">Ваши итоги 2026</string>
+    <string name="wrapped_banner_title">Твой Wrapped 2026</string>
     <string name="wrapped_banner_body">Ваш год в Fud AI — история за историей</string>
     <string name="wrapped_previous">Назад</string>
     <string name="wrapped_next">Далее</string>
@@ -13,23 +13,23 @@
     <string name="wrapped_share_failed">Не удалось поделиться изображением</string>
     <string name="wrapped_progress">Карточка %1$d из %2$d</string>
     <string name="wrapped_intro_kicker">Fud AI Wrapped</string>
-    <string name="wrapped_intro_title">Ваш 2026 в Fud AI</string>
-    <string name="wrapped_intro_body">Давайте вспомним ваш год</string>
+    <string name="wrapped_intro_title">Твой 2026-й в Fud AI</string>
+    <string name="wrapped_intro_body">Давай вспомним твой год</string>
     <string name="wrapped_intro_hint">Нажмите, чтобы начать →</string>
-    <string name="wrapped_logs_kicker">Ваш год в записях</string>
+    <string name="wrapped_logs_kicker">Твой год в записях</string>
     <string name="wrapped_days_percent">Это %1$s всех дней года на сегодня.</string>
     <string name="wrapped_streak_title">Самая длинная серия</string>
     <string name="wrapped_date_range">%1$s – %2$s</string>
-    <string name="wrapped_food_kicker">Что вы ели</string>
+    <string name="wrapped_food_kicker">Твой рацион</string>
     <string name="wrapped_energy_pizza_note">1 пицца ≈ %1$s</string>
     <string name="wrapped_protein_total">%1$s г белка</string>
     <string name="wrapped_protein_average">%1$s г в среднем за день</string>
     <string name="wrapped_grams">%1$s г</string>
-    <string name="wrapped_top_kicker">Ваши топ-блюда</string>
+    <string name="wrapped_top_kicker">Твои топ-блюда</string>
     <string name="wrapped_top_title">На повторе</string>
     <string name="wrapped_top_count">×%1$s</string>
-    <string name="wrapped_rhythm_kicker">Ваш ритм</string>
-    <string name="wrapped_rhythm_start">Ваш день обычно начинается в %1$s</string>
+    <string name="wrapped_rhythm_kicker">Твой ритм</string>
+    <string name="wrapped_rhythm_start">Твой день обычно начинается в %1$s</string>
     <string name="wrapped_rhythm_favorite">Любимый приём пищи</string>
     <string name="wrapped_badge_early_bird">Ранняя пташка</string>
     <string name="wrapped_badge_on_time">Вовремя</string>
@@ -41,16 +41,16 @@
     <string name="wrapped_liters">%1$s л</string>
     <string name="wrapped_fluid_ounces">%1$s fl oz</string>
     <string name="wrapped_weight_title">Вес</string>
-    <string name="wrapped_weight_towards">Вы приблизились к цели на %1$s</string>
+    <string name="wrapped_weight_towards">На %1$s ближе к цели</string>
     <string name="wrapped_kg">%1$s кг</string>
     <string name="wrapped_lbs">%1$s lbs</string>
     <string name="wrapped_workouts_title">Тренировки</string>
-    <string name="wrapped_personality_kicker">Ваш пищевой характер</string>
+    <string name="wrapped_personality_kicker">Твой пищевой характер</string>
     <string name="wrapped_personality_streak_master">Мастер серий</string>
     <string name="wrapped_personality_streak_master_body">30 дней подряд и больше. Постоянство — ваша суперсила.</string>
     <string name="wrapped_personality_protein_pro">Белковый профи</string>
     <string name="wrapped_personality_protein_pro_body">В средний день вы выполняли цель по белку. Мощно!</string>
-    <string name="wrapped_personality_hydration_hero">Водный герой</string>
+    <string name="wrapped_personality_hydration_hero">Герой водного баланса</string>
     <string name="wrapped_personality_hydration_hero_body">Вы достигали цели по воде минимум в половине дней с записями воды. Так держать!</string>
     <string name="wrapped_personality_early_bird">Ранняя пташка</string>
     <string name="wrapped_personality_early_bird_body">Ваш день начинается рано — как и ваши записи.</string>
@@ -58,7 +58,7 @@
     <string name="wrapped_personality_explorer_body">Больше 100 разных блюд. Ваша тарелка — кругосветка.</string>
     <string name="wrapped_personality_curious_foodie">Любознательный гурман</string>
     <string name="wrapped_personality_curious_foodie_body">Каждая запись рассказала вам что-то новое о вашей еде.</string>
-    <string name="wrapped_poster_kicker">Ваш 2026 в одном кадре</string>
+    <string name="wrapped_poster_kicker">Твой 2026 — всё в одном</string>
     <string name="wrapped_summary_days">Дней с записями</string>
     <string name="wrapped_summary_meals">Приёмы пищи</string>
     <string name="wrapped_summary_energy">Энергия</string>
@@ -67,15 +67,15 @@
     <string name="wrapped_poster_percent">%1$s года</string>
     <string name="wrapped_poster_per_day">%1$s в день</string>
     <string name="wrapped_poster_day_starts">Начало дня</string>
-    <string name="wrapped_poster_towards_goal">к цели</string>
+    <string name="wrapped_poster_towards_goal">к твоей цели</string>
     <string name="wrapped_not_now">Не сейчас</string>
-    <string name="wrapped_follow_title">Подпишитесь на Fud AI</string>
+    <string name="wrapped_follow_title">Подпишись на Fud AI</string>
     <string name="wrapped_follow_body">Новые функции, советы и анонсы — прямо от разработчика.</string>
-    <string name="wrapped_follow_discord">Присоединиться к сообществу</string>
+    <string name="wrapped_follow_discord">Присоединяйся к сообществу</string>
     <string name="wrapped_support_title">Поддержите Fud AI</string>
     <string name="wrapped_support_body">Fud AI делает один независимый разработчик. Ваши чаевые помогут приложению расти в 2027.</string>
     <string name="wrapped_plans_title">Plus и Pro</string>
-    <string name="wrapped_plans_body">Пусть Fud AI возьмёт ИИ на себя. Без API-ключей и настройки.</string>
+    <string name="wrapped_plans_body">Пусть Fud AI сам позаботится об ИИ. Без API-ключей и настроек.</string>
     <string name="wrapped_rate_title">Нравится Fud AI?</string>
     <string name="wrapped_rate_body">Оценка в Google Play поможет большему числу людей найти Fud AI.</string>
     <string name="wrapped_rate_cta">Оценить Fud AI</string>
@@ -117,10 +117,10 @@
         <item quantity="other">Дневная цель выполнена в %1$s дня</item>
     </plurals>
     <plurals name="wrapped_weigh_ins">
-        <item quantity="one">%1$s взвешивание в дневнике</item>
-        <item quantity="few">%1$s взвешивания в дневнике</item>
-        <item quantity="many">%1$s взвешиваний в дневнике</item>
-        <item quantity="other">%1$s взвешивания в дневнике</item>
+        <item quantity="one">Записано %1$s взвешивание</item>
+        <item quantity="few">Записано %1$s взвешивания</item>
+        <item quantity="many">Записано %1$s взвешиваний</item>
+        <item quantity="other">Записано %1$s взвешивания</item>
     </plurals>
     <plurals name="wrapped_workouts_count">
         <item quantity="one">%1$s тренировка</item>
@@ -162,12 +162,12 @@
     </plurals>
 
     <!-- "Your Wrapped is ready" notification -->
-    <string name="wrapped_notification_title">Ваш Wrapped 2026 готов 🎉</string>
-    <string name="wrapped_notification_body">Посмотрите свой год в Fud AI: любимые блюда, серии и ваш пищевой характер.</string>
+    <string name="wrapped_notification_title">Твой Wrapped 2026 готов 🎉</string>
+    <string name="wrapped_notification_body">Посмотри свой год в Fud AI: любимые продукты, серии и твою гастрономическую личность.</string>
 
     <!-- Hiding Wrapped -->
     <string name="wrapped_hide_action">Скрыть Wrapped</string>
-    <string name="wrapped_hide_title">Скрыть ваш Wrapped 2026?</string>
+    <string name="wrapped_hide_title">Скрыть твой Wrapped 2026?</string>
     <string name="wrapped_hide_body">Баннер, автоматический показ и уведомление больше не появятся. Включить снова можно в Настройках.</string>
     <string name="wrapped_hide_confirm">Скрыть</string>
     <string name="wrapped_hide_cancel">Отмена</string>

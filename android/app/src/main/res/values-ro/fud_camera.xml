@@ -7,7 +7,7 @@
     <string name="fud_camera_barcode_hint">Îndreaptă camera spre un cod de bare</string>
     <string name="fud_camera_tip_title">Nou în cameră</string>
     <string name="fud_camera_tip_switch">Treci la Cod de bare pentru a scana un produs.</string>
-    <string name="fud_camera_tip_auto_detect">Activează Detectează automat codurile de bare în Setări pentru a scana fără să comuți.</string>
+    <string name="fud_camera_tip_auto_detect">Activează „Detectează automat codurile de bare” în Setări pentru a scana fără să schimbi modul.</string>
     <string name="fud_camera_tip_dismiss">Am înțeles</string>
     <string name="fud_camera_flash">Bliț</string>
     <string name="fud_camera_flash_auto">Auto</string>

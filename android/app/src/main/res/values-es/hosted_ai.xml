@@ -3,14 +3,14 @@
 <resources>
     <!-- Errors -->
     <string name="hosted_error_subscription_required">Has usado tus escaneos gratis. Suscríbete a Plus o cambia a tu propia clave en Ajustes → Acceso a la IA.</string>
-    <string name="hosted_error_quota_exceeded">Ya no te quedan acciones de IA alojada por hoy. Compra créditos, mejora tu plan o cambia a BYOK.</string>
-    <string name="hosted_error_rate_limited">La IA alojada está ocupada. Espera un momento y vuelve a intentarlo.</string>
-    <string name="hosted_error_unavailable">La IA alojada no está disponible temporalmente. Vuelve a intentarlo en breve.</string>
+    <string name="hosted_error_quota_exceeded">Se te acabaron las acciones de IA alojada por hoy. Compra créditos, mejora tu plan o cambia a BYOK.</string>
+    <string name="hosted_error_rate_limited">La IA alojada está ocupada. Espera un momento e inténtalo de nuevo.</string>
+    <string name="hosted_error_unavailable">La IA alojada no está disponible temporalmente. Inténtalo de nuevo en breve.</string>
     <string name="hosted_error_unauthorized">La IA alojada no pudo identificar tu suscripción. Prueba con Restaurar compras.</string>
     <string name="hosted_error_too_many_images">La IA alojada acepta hasta 3 fotos por solicitud.</string>
     <string name="hosted_error_too_large">Esa solicitud es demasiado grande para la IA alojada. Prueba con una foto más pequeña o un texto más corto.</string>
     <string name="hosted_error_audio_too_long">Las grabaciones para la IA alojada pueden durar hasta 2 minutos. Prueba con una más corta.</string>
-    <string name="hosted_error_rejected">La IA alojada rechazó esta solicitud. Actualiza Fud AI y vuelve a intentarlo.</string>
+    <string name="hosted_error_rejected">La IA alojada rechazó esta solicitud. Actualiza Fud AI e inténtalo de nuevo.</string>
     <string name="hosted_error_failed">La solicitud a la IA alojada falló. Vuelve a intentarlo.</string>
 
     <!-- Settings → AI Access -->
@@ -39,7 +39,7 @@
 
     <!-- Paywall -->
     <string name="hosted_paywall_title">IA alojada</string>
-    <string name="hosted_paywall_subtitle">Fud AI ejecuta los modelos. Sin claves API, sin configuración.</string>
+    <string name="hosted_paywall_subtitle">Fud AI ejecuta los modelos. Sin claves API ni configuración.</string>
     <string name="hosted_free_scans_left_format">Escaneos gratis restantes: %1$d</string>
     <string name="hosted_period_monthly">Mensual</string>
     <string name="hosted_period_yearly">Anual</string>
@@ -52,7 +52,7 @@
     <string name="hosted_feature_all_title">Todas las funciones de IA</string>
     <string name="hosted_feature_all_body">Registro por foto, voz y texto, Coach e IA de entrenamientos.</string>
     <string name="hosted_feature_daily_title">Cupo diario</string>
-    <string name="hosted_feature_daily_body">Se reinicia a medianoche UTC. Los paquetes de créditos cubren los días más intensos.</string>
+    <string name="hosted_feature_daily_body">Se reinicia a medianoche UTC. Los paquetes de créditos cubren los días de más uso.</string>
     <string name="hosted_feature_private_title">Solo se envía tu solicitud</string>
     <string name="hosted_feature_private_body">Tu diario y tu historial se quedan en este dispositivo. Cancela cuando quieras en Google Play.</string>
     <string name="hosted_cta_subscribe">Suscribirse a %s</string>
@@ -69,7 +69,7 @@
     <string name="hosted_close">Cerrar</string>
     <string name="hosted_plans_loading">Cargando planes…</string>
     <string name="hosted_plans_unavailable_title">Los planes no están disponibles en este momento.</string>
-    <string name="hosted_plans_unavailable_body">Revisa tu conexión y vuelve a intentarlo.</string>
+    <string name="hosted_plans_unavailable_body">Revisa tu conexión e inténtalo de nuevo.</string>
     <string name="hosted_try_again">Reintentar</string>
     <string name="hosted_purchase_success_title">¡Todo listo!</string>
     <string name="hosted_purchase_success_body">La IA alojada está activada. Puedes volver a BYOK cuando quieras en Ajustes → Acceso a IA.</string>
@@ -93,7 +93,7 @@
 
     <!-- One-time post-update upsell (existing users) -->
     <string name="hosted_upsell_title">Opcional: deja que gestionemos las claves de IA</string>
-    <string name="hosted_upsell_body">Fud AI es gratis con tus propias claves API (BYOK) — y siempre lo será. Si gestionar claves te resulta confuso, los planes Plus y Pro ejecutan la IA por ti, sin claves que administrar. Totalmente opcional: nada cambia a menos que tú lo cambies.</string>
+    <string name="hosted_upsell_body">Fud AI es gratis con tus propias claves API (BYOK), y siempre lo será. Si manejar claves te resulta confuso, los planes Plus y Pro ejecutan la IA por ti sin claves que gestionar. Es totalmente opcional; nada cambia a menos que te cambies.</string>
     <string name="hosted_upsell_cta">Ver planes Plus y Pro</string>
     <string name="hosted_upsell_keep">Seguir con BYOK (gratis)</string>
 

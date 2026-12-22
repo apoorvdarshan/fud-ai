@@ -20,6 +20,7 @@
     <string name="widget_kcal_left_format">Залишилося %1$d ккал</string>
     <string name="widget_kj_left_format">Залишилося %1$d кДж</string>
     <string name="widget_g_left_format">Залишилося %1$d г</string>
+    <string name="widget_left_format">Залишилось %1$s</string>
     <string name="widget_kcal">ккал</string>
     <string name="widget_protein_g">білок, г</string>
     <string name="widget_value_unit_format">%1$d%2$s / %3$d%4$s</string>
@@ -75,8 +76,8 @@
     <string name="height_cm_format">%1$d см</string>
     <string name="feet_inches_format">%1$d\' %2$d\"</string>
     <string name="value_unit_format">%1$d %2$s</string>
-    <string name="ft_label_format">%1$d фут.</string>
-    <string name="in_label_format">%1$d дюйм.</string>
+    <string name="ft_label_format">%1$d фут</string>
+    <string name="in_label_format">%1$d дюйм</string>
     <string name="bullet">·</string>
 
     <!-- Open Food Facts product metadata -->
@@ -94,6 +95,10 @@
     <string name="product_categories">Категорії</string>
     <string name="product_ingredient_label">Етикетка інгредієнтів</string>
     <string name="product_possible_allergen">Можливий алерген: %1$s</string>
+    <string name="allergen_assessment_declared">Збіг із заявленим алергеном</string>
+    <string name="allergen_assessment_may_contain">Може містити</string>
+    <string name="allergen_assessment_possible">Можливий алерген</string>
+    <string name="allergen_assessment_unable">Неможливо оцінити</string>
     <string name="product_info_settings_show">Показувати інформацію про продукт</string>
     <string name="product_info_settings_fields">Відображувані відомості</string>
     <string name="product_info_settings_footer">Показується в кінці екранів перегляду та редагування продуктів, відсканованих за штрихкодом. Перевірка алергенів від цього не залежить і завжди з\'являється, якщо у вас задано чутливість до алергенів.</string>
@@ -103,9 +108,9 @@
     <string name="usda_fdc_settings_footer">Якщо ні в Open Food Facts, ні у ваших збережених етикетках немає харчової цінності для відсканованого штрихкоду, Fud AI шукає його в USDA FoodData Central (переважно товари зі США) з вашим власним безкоштовним ключем. Надсилається лише штрихкод, а без ключа нічого не надсилається.</string>
     <string name="usda_reference_values_title">Довідкові значення USDA</string>
     <string name="usda_reference_values_toggle">Використовувати значення USDA для оцінок ШІ</string>
-    <string name="usda_reference_values_footer">Коли ШІ називає відповідний звичайний продукт, Fud AI замінює його оцінку калорій і макросів значеннями з USDA FoodData Central, розрахованими за оціненою вагою. Дані зберігаються в застосунку, тому нічого додатково не надсилається і ключ не потрібен. Вага порцій, як і раніше, є оцінкою.</string>
+    <string name="usda_reference_values_footer">Коли ШІ називає відповідний звичайний продукт, Fud AI замінює його оцінку калорій і макронутрієнтів значеннями з USDA FoodData Central, розрахованими за оціненою вагою. Дані зберігаються в застосунку, тож нічого додатково не надсилається і ключ не потрібен. Вага порцій, як і раніше, є оцінкою.</string>
     <string name="usda_reference_mark_description">Значення з USDA FoodData Central</string>
-    <string name="usda_reference_ingredients_caption">Позначка USDA відмічає інгредієнти, калорії та макроси яких узято з USDA FoodData Central для оціненої ваги.</string>
+    <string name="usda_reference_ingredients_caption">Позначка USDA вказує інгредієнти, калорії та макронутрієнти яких узято з USDA FoodData Central для оціненої ваги.</string>
     <string name="usda_reference_single_food_caption">Харчова цінність з USDA FoodData Central: %1$s</string>
 
     <!-- Macros / Goal labels -->
@@ -281,7 +286,7 @@
     <string name="onboarding_yes">Так</string>
     <string name="onboarding_no">Ні</string>
     <string name="onboarding_body_fat_ranges">Типові діапазони: чоловіки 10–25%, жінки 18–35%</string>
-    <string name="onboarding_body_fat_no_worries">Нічого страшного! Ми використаємо стандартну формулу\nна основі вашого зросту, ваги та віку.</string>
+    <string name="onboarding_body_fat_no_worries">Не хвилюйтеся! Ми скористаємося стандартною формулою\nна основі вашого зросту, ваги та віку.</string>
     <string name="onboarding_goal_optional">Мета (необов\'язково)</string>
     <string name="onboarding_goal_set_later">Ви можете встановити це пізніше в налаштуваннях.</string>
     <string name="progress_metric_weight">Вага</string>
@@ -300,12 +305,12 @@
     <string name="onboarding_pace_subtitle_lose">Швидкість схуднення за тиждень</string>
     <string name="onboarding_pace_subtitle_gain">Швидкість набору ваги за тиждень</string>
     <string name="onboarding_pace_balanced_set">Збалансований темп установлено</string>
-    <string name="onboarding_pace_balanced_subtitle">Ми підтримуватимемо стабільну калорійність\nдля збереження поточної ваги.</string>
+    <string name="onboarding_pace_balanced_subtitle">Ми триматимемо калорії на стабільному рівні,\nщоб зберегти вашу поточну вагу.</string>
     <string name="onboarding_pace_per_week">на тиждень</string>
     <string name="onboarding_pace_slow">Повільно</string>
     <string name="onboarding_pace_recommended">Рекомендовано</string>
     <string name="onboarding_pace_fast">Швидко</string>
-    <string name="onboarding_pace_reach_prefix">Ви досягнете своєї мети за </string>
+    <string name="onboarding_pace_reach_prefix">Ви досягнете своєї мети за\u0020</string>
     <plurals name="onboarding_pace_days_format">
         <item quantity="one">%1$d дн.</item>
         <item quantity="few">%1$d дн.</item>
@@ -316,14 +321,14 @@
     <string name="onboarding_pace_caption_fast">Агресивно, але досяжно. Потребує суворої дисципліни.</string>
     <string name="onboarding_pace_caption_recommended">Найбільш збалансований темп: мотивує й легко підтримується.</string>
 
-    <string name="onboarding_notifications_title">Отримувати нагадування\nпро запис прийомів їжі</string>
+    <string name="onboarding_notifications_title">Отримуйте нагадування\nпро записи їжі</string>
     <string name="onboarding_notifications_subtitle">Отримуйте ненав’язливі нагадування під час прийомів їжі,\nщоб не пропускати записи.</string>
     <string name="onboarding_notifications_enabled">Нагадування ввімкнено</string>
     <string name="onboarding_notifications_allow">Дозволити сповіщення</string>
     <string name="onboarding_notifications_change_anytime">Ви можете будь-коли змінити це в налаштуваннях.</string>
 
     <string name="onboarding_health_title">Підключіться до\nHealth Connect</string>
-    <string name="onboarding_health_subtitle">Автоматично синхронізуйте\nдані про харчування та вимірювання тіла.</string>
+    <string name="onboarding_health_subtitle">Синхронізуйте харчування, кроки та вимірювання\nтіла автоматично.</string>
     <string name="onboarding_health_feature_nutrition">Дані про харчування</string>
     <string name="onboarding_health_feature_weight">Синхронізація ваги</string>
     <string name="onboarding_health_feature_body">Вимірювання тіла</string>
@@ -332,7 +337,7 @@
     <string name="onboarding_health_connected">Підключено</string>
     <string name="onboarding_health_connect">Підключитися</string>
 
-    <string name="onboarding_ai_choice_title">Налаштуй свій ШІ</string>
+    <string name="onboarding_ai_choice_title">Налаштуйте свій ШІ</string>
     <string name="onboarding_ai_choice_subtitle">Обери, як використовувати ШІ у Fud AI. Застосунок залишається безкоштовним у будь-якому разі.</string>
     <string name="onboarding_ai_byok_subtitle">Додай свій ключ провайдера ШІ — підтримуються Gemini, OpenAI, Groq та інші.</string>
     <string name="onboarding_ai_byok_card_title">Свій ключ</string>
@@ -341,7 +346,7 @@
     <string name="onboarding_ai_hosted_card_title">Почати безкоштовно</string>
     <string name="onboarding_ai_hosted_card_subtitle">3 безкоштовні ШІ-сканування без жодних налаштувань. Далі ШІ за вас запускає Plus.</string>
     <string name="onboarding_ai_hosted_badge">Рекомендовано</string>
-    <string name="onboarding_provider_title">Налаштуй свій ШІ</string>
+    <string name="onboarding_provider_title">Налаштуйте свій ШІ</string>
     <string name="onboarding_provider_subtitle">Додай свій ключ провайдера ШІ — застосунок залишається безкоштовним.</string>
     <string name="onboarding_provider_recommended_title">Рекомендовано: Google Gemini</string>
     <string name="onboarding_provider_recommended_subtitle">Доступний безкоштовний тариф, швидкий і точний</string>
@@ -365,7 +370,7 @@
     <string name="onboarding_building_fats">Жири</string>
     <string name="onboarding_building_health_score">Оцінка здоров\'я</string>
     <string name="onboarding_building_percent_format">%1$d%%</string>
-    <string name="onboarding_building_setting_up">Налаштовуємо все\nдля вас</string>
+    <string name="onboarding_building_setting_up">Ми все налаштовуємо\nдля вас</string>
     <string name="onboarding_building_finalizing">Завершення обробки…</string>
     <string name="onboarding_building_recommendation">Щоденна рекомендація для</string>
     <string name="onboarding_building_bullet">•</string>
@@ -406,6 +411,8 @@
     <string name="home_macro_over_format">Перевищення: %1$s</string>
     <string name="home_macro_no_goal">Без цілі</string>
     <string name="home_macro_goal_reached">Ціль досягнуто</string>
+    <string name="home_delete_food_title">Видалити запис про їжу?</string>
+    <string name="home_delete_food_message">Їжу буде видалено зі щоденника. Збережене вибране залишиться.</string>
     <string name="home_view_more">Переглянути більше</string>
     <string name="home_maintenance">Підтримка</string>
     <string name="home_deficit">Дефіцит</string>
@@ -420,7 +427,7 @@
     <string name="home_favorited">Обране</string>
     <string name="home_macro_chip_format">%1$s %2$d г</string>
     <string name="home_analyzing_food">Аналізуємо вашу їжу…</string>
-    <string name="home_looking_up_nutrition">Шукаємо дані про харчування…</string>
+    <string name="home_looking_up_nutrition">Пошук харчової цінності...</string>
     <string name="home_fiber_format">Клітковина: %1$.1f г</string>
     <string name="home_sugar_format">Цукор: %1$.1f г</string>
     <string name="home_sat_fat_format">Насичені жири: %1$.1f г</string>
@@ -483,13 +490,19 @@
     <string name="context_note_title">Додати примітку</string>
     <string name="context_note_section">Примітка (необов’язково)</string>
     <string name="context_note_placeholder">напр. без олії, додатковий сир, велика порція</string>
+    <string name="context_note_photos_title">Фото страв</string>
+    <string name="context_note_photo_count_format">%1$d з %2$d фото</string>
+    <string name="context_note_add_photo">Додати фото</string>
+    <string name="context_note_add_photos">Додати фото</string>
+    <string name="context_note_analysis_section">Нотатка для аналізу їжі (необов’язково)</string>
+    <string name="context_note_analysis_placeholder">наприклад, курка 180 г, рис 220 г, половина соусу</string>
 
     <!-- Voice input sheet -->
     <string name="voice_listening">Слухаю…</string>
     <string name="voice_tap_to_start">Торкніться мікрофона, щоб почати</string>
     <string name="voice_recording_saved">Запис збережено. Транскрибуйте його, щоб продовжити.</string>
     <string name="voice_transcribe">Транскрибувати</string>
-    <string name="voice_transcribing_format">Розпізнавання через %1$s…</string>
+    <string name="voice_transcribing_format">Розшифрування через %1$s…</string>
     <string name="voice_mic_permission_denied">Доступ до мікрофона заборонено.</string>
     <string name="voice_mic_start_failed">Не вдалося запустити мікрофон. Перевірте дозволи.</string>
     <string name="voice_transcription_failed">Помилка розпізнавання</string>
@@ -500,7 +513,7 @@
     <string name="saved_meals_title">Збережені страви</string>
     <string name="saved_meals_tab_recents">Останні</string>
     <string name="saved_meals_tab_frequent">Часті</string>
-    <string name="saved_meals_tab_favorites">Обране</string>
+    <string name="saved_meals_tab_favorites">Вибране</string>
     <string name="saved_meals_no_logs">Ще немає записів</string>
     <string name="saved_meals_no_favorites">Ще немає обраних страв\nПроведіть пальцем ліворуч на будь-якій страві, щоб додати її</string>
     <string name="saved_meals_count_format">%1$d× записів</string>
@@ -706,7 +719,7 @@
     <string name="progress_calories_section">Калорії</string>
     <string name="progress_include_today">Враховувати сьогодні</string>
     <string name="progress_include_today_caption">Графік калорій і середні показники харчування</string>
-    <string name="progress_avg_format">Середнє: %1$,d ккал</string>
+    <string name="progress_avg_format">Сер.: %1$,d ккал</string>
     <string name="progress_avg_format_kj">Середнє: %1$,d кДж</string>
     <string name="progress_no_food">Їжу ще не зареєстровано</string>
 
@@ -785,7 +798,7 @@
     <string name="settings_model_low_ram_unsupported">Не підтримується на пристроях з малим обсягом оперативної пам\'яті</string>
     <string name="settings_model_processor_unsupported">Процесор цього пристрою не підтримується</string>
     <string name="settings_section_text_ai">Текстовий ШІ</string>
-    <string name="settings_info_about_format" translatable="false">About %1$s</string>
+    <string name="settings_info_about_format" translatable="false">Про %1$s</string>
     <string name="settings_info_speech_to_text" translatable="false">Converts microphone audio into text only. Text &amp; Chat handles the transcript. Matching provider API keys are reused unless you save a separate STT key.</string>
     <string name="settings_info_speech_fallback">Повторює транскрипцію, якщо обраний провайдер STT для записаного аудіо не спрацював. Він лише створює транскрипт; далі транскрипт проходить звичайний маршрут текстового ШІ. Вбудоване розпізнавання мовлення Android уже має власне відновлення.</string>
     <string name="settings_use_separate_text_provider">Окремий текстовий провайдер</string>
@@ -797,8 +810,8 @@
     <string name="settings_speech_fallback_footer">Використовується лише коли обраний провайдер записаного аудіо не спрацював. Вбудоване розпізнавання мовлення вже повторює локальні та онлайн-режими.</string>
     <string name="settings_native_speech_fallback_footer">Вбудоване розпізнавання мовлення автоматично відновлюється між локальним, онлайн- і автоматичним режимами Android. Оберіть віддаленого провайдера мовлення вище, щоб налаштувати окремий резервний варіант.</string>
     <string name="settings_section_workout">Тренування</string>
-    <string name="settings_training_split" translatable="false">Training Split</string>
-    <string name="settings_rpe_scale" translatable="false">RPE Scale</string>
+    <string name="settings_training_split" translatable="false">Спліт тренувань</string>
+    <string name="settings_rpe_scale" translatable="false">Шкала RPE</string>
     <string name="settings_rpe_guide" translatable="false">Strength 1–10: 1 is very easy and 10 is maximum effort.\nCR10 0–10: perceived exertion with decimals allowed.\nBorg 6–20: classic whole-number exertion scale.</string>
     <string name="settings_workout_health_access" translatable="false">Workout Burn Sync</string>
     <string name="settings_grant_permission" translatable="false">Grant permission</string>
@@ -895,7 +908,7 @@
     <string name="settings_week_monday">Понеділок</string>
     <string name="settings_week_sunday">Неділя</string>
     <string name="settings_notifications">Сповіщення</string>
-    <string name="settings_water_tracking">Відстеження води</string>
+    <string name="settings_water_tracking">Облік води</string>
     <string name="settings_water_goal">Щоденна ціль води</string>
     <string name="settings_water_goal_summary">%1$d мл</string>
     <string name="settings_water_goal_wheel_help">Прокручуйте з кроком 50 мл, щоб вибрати щоденну ціль від 50 до 10 000 мл.</string>
@@ -925,8 +938,8 @@
     <string name="fasting_end">Завершити голодування</string>
     <string name="fasting_cancel">Скасувати голодування</string>
     <string name="fasting_in_progress">Голодування триває</string>
-    <string name="fasting_completed_format">%1$s голодування</string>
-    <string name="fasting_goal_format">Ціль: %1$s</string>
+    <string name="fasting_completed_format">Голодування %1$s</string>
+    <string name="fasting_goal_format">Ціль %1$s</string>
     <string name="fasting_started_format">Розпочато %1$s</string>
     <string name="fasting_choose_goal">Виберіть ціль голодування</string>
     <string name="fasting_hours">годин</string>
@@ -966,7 +979,7 @@
     <!-- Custom AI Instructions + Fallback Provider (v1.0.6) -->
     <string name="settings_section_custom_instructions">Власні інструкції для ШІ</string>
     <string name="settings_custom_instructions_placeholder">напр. Я живу в Німеччині, враховуй європейські розміри порцій, віддаю перевагу брендам ALDI/REWE. Я на сушці.</string>
-    <string name="settings_custom_instructions_footer">Додатковий контекст, який надсилається з кожним запитом до ШІ — регіон, дієта, спортивні цілі або будь-що, що б вам довелося повторювати щоразу. Залиште порожнім, щоб вимкнути.</string>
+    <string name="settings_custom_instructions_footer">Необов’язковий контекст, що надсилається з кожним запитом до ШІ, — регіон, дієта, спортивні цілі, усе, що ви інакше повторювали б щоразу. Залиште порожнім, щоб вимкнути.</string>
     <string name="settings_save">Зберегти</string>
     <string name="settings_saved">Збережено</string>
 
@@ -1033,7 +1046,7 @@
     <string name="notif_weight_log_title">Час зважитися</string>
     <string name="notif_weight_log_text">Запишіть сьогоднішню вагу, щоб графік прогресу залишався точним.</string>
     <string name="notif_body_fat_log_title">Перевірка відсотка жиру</string>
-    <string name="notif_body_fat_log_text">Запишіть сьогоднішній % жиру, щоб відстежувати динаміку складу тіла.</string>
+    <string name="notif_body_fat_log_text">Запишіть сьогоднішній відсоток жиру, щоб відстежувати динаміку складу тіла.</string>
     <string name="settings_health_denied">Health Connect не надав доступу. Відкрийте Health Connect і дозвольте типи даних, які Fud AI має синхронізувати. Цілі на основі енергії потребують як Активних, так і Загальних калорій.</string>
     <string name="settings_health_unavailable">Встановіть або оновіть Health Connect із Play Store, а потім знову натисніть перемикач.</string>
     <string name="settings_health_profile_unsupported">Health Connect може показувати Fud AI як схвалений, але Android не дозволяє використовувати Health Connect із Робочого профілю, Приватного простору або клонованого профілю застосунку. Встановіть і відкрийте Fud AI в основному профілі телефону.</string>
@@ -1134,13 +1147,13 @@
     <string name="about_category_legal">Правова інформація</string>
     <string name="about_made_by">Автор: Apoorv Darshan</string>
     <string name="about_with_care">з турботою, для кожного</string>
-    <string name="about_share_message">Я відстежую своє харчування з Fud AI — роблю фото, кажу голосом або пишу текст, а ШІ рахує калорії. Це безкоштовно, з відкритим кодом, а ваші дані залишаються на пристрої.\n\nЗавантажити: https://fud-ai.app</string>
+    <string name="about_share_message">Я відстежую харчування з Fud AI — сфотографуй страву, надиктуй її або введи текстом, і ШІ запише калорії. Це безкоштовно, з відкритим кодом, а твої дані залишаються на пристрої.\n\nЗавантажити: https://fud-ai.app</string>
     <string name="about_share_chooser">Поділитися Fud AI</string>
 
     <!-- Notifications -->
     <string name="notif_channel_streak">Нагадування про серію</string>
     <string name="notif_channel_streak_desc">Щоденне нагадування записати прийом їжі та зберегти серію.</string>
-    <string name="notif_channel_daily">Щоденний підсумок</string>
+    <string name="notif_channel_daily">Підсумки дня</string>
     <string name="notif_channel_daily_desc">Підсумок ваших калорій та макросів наприкінці дня.</string>
     <string name="notif_channel_weight_goal">Цільова вага</string>
     <string name="notif_channel_weight_goal_desc">Привітання з досягненням цільової ваги.</string>
@@ -1238,6 +1251,8 @@
     <string name="cloud_backup_switch_account">Змінити обліковий запис Google</string>
     <string name="cloud_backup_turn_on">Увімкнути</string>
     <string name="cloud_backup_sign_in_failed">Не вдалося відкрити вхід через Google.</string>
+    <string name="cloud_backup_error_not_backup">Це не резервна копія Fud AI.</string>
+    <string name="cloud_backup_error_needs_newer_app">Для цієї резервної копії потрібна новіша версія Fud AI.</string>
     <string name="cloud_backup_restore_no_space">Недостатньо вільного місця, щоб відновити цю резервну копію. Звільніть місце й спробуйте ще раз.</string>
     <string name="export_diary_title">Експортувати щоденник харчування</string>
     <string name="import_diary_title">Імпортувати щоденник харчування</string>
@@ -1248,6 +1263,7 @@
     <string name="import_add_action">Додати як нові записи</string>
     <string name="import_success">Імпортовано %1$d записів про їжу.</string>
     <string name="import_read_failed">Не вдалося прочитати вибраний файл.</string>
+    <string name="import_file_too_large">Цей файл завеликий для імпорту.</string>
     <string name="export_range">Діапазон</string>
     <string name="export_format">Формат</string>
     <string name="export_action">Експортувати</string>
@@ -1260,6 +1276,10 @@
     <string name="macro_protein_format">Білок: %1$s</string>
     <string name="macro_carbs_format">Вуглеводи: %1$s</string>
     <string name="macro_fat_format">Жири: %1$s</string>
+    <string name="macro_abbrev_protein">Б</string>
+    <string name="macro_abbrev_carbs">В</string>
+    <string name="macro_abbrev_fat">Ж</string>
+    <string name="home_meal_macro_summary_format">%1$dБ · %2$dВ · %3$dЖ</string>
     <string name="nutrient_fiber_format">Клітковина: %1$s г</string>
     <string name="nutrient_sugar_format">Цукор: %1$s г</string>
     <string name="nutrient_sat_fat_format">Насичені жири: %1$s г</string>
@@ -1291,6 +1311,7 @@
     <string name="cd_cancel_recording">Скасувати запис</string>
     <string name="cd_remove_image">Видалити зображення</string>
     <string name="cd_meal_photo">Фото %1$d</string>
+    <string name="cd_remove_photo">Видалити фото</string>
     <string name="cd_view_full_photo">Переглянути фото повністю</string>
     <string name="cd_add_image">Додати зображення</string>
     <string name="cd_open_camera">Відкрити камеру</string>
@@ -1321,6 +1342,10 @@
     <string name="edit_reprocess_hint">Додайте нотатку для уточнення запису (напр., велика миска, додаткова оливкова олія) і натисніть «Повторно обробити»</string>
     <string name="edit_reprocess">Повторно обробити</string>
     <string name="edit_reprocessing">Повторна обробка…</string>
+    <string name="edit_section_actions">Дії</string>
+    <string name="edit_save_to_favorites">Зберегти у вибране</string>
+    <string name="edit_remove_from_favorites">Видалити з вибраного</string>
+    <string name="edit_delete_food_log">Видалити запис про їжу</string>
     <string name="edit_reprocessing_failed">Помилка обробки</string>
     <string name="section_date_time">Дата і час</string>
     <string name="section_share">Поділитися</string>
@@ -1429,7 +1454,7 @@
     <string name="notif_channel_fasting">Голодування</string>
     <string name="notif_channel_fasting_desc">Сповіщає, коли активне голодування досягає своєї цілі.</string>
     <string name="notif_fasting_goal_title">Ціль голодування досягнута</string>
-    <string name="notif_fasting_goal_text">Ви досягли цілі голодування у %1$s. Завершіть голодування, коли будете готові.</string>
+    <string name="notif_fasting_goal_text">Ви досягли мети голодування %1$s. Завершіть голодування, коли будете готові.</string>
     <string name="water">Вода</string>
     <string name="water_log_title">Записати воду</string>
     <string name="water_how_much">Скільки води?</string>
@@ -1461,19 +1486,19 @@
     <string name="settings_calc_sec_tdee">Щоденні витрати енергії (TDEE)</string>
     <string name="settings_calc_mifflin_name">Рівняння Міффліна-Сан Жеора</string>
     <string name="settings_calc_mifflin_used">Стандартна формула для базового метаболізму. Використовується, якщо ви не вказали відсоток жиру в організмі.</string>
-    <string name="settings_calc_mifflin_formula">Чоловіки: 10×вага(кг) + 6.25×зріст(см) − 5×вік + 5\nЖінки: 10×вага(кг) + 6.25×зріст(см) − 5×вік − 161</string>
+    <string name="settings_calc_mifflin_formula">Чоловіки: 10×вага(кг) + 6,25×зріст(см) − 5×вік + 5\nЖінки: 10×вага(кг) + 6,25×зріст(см) − 5×вік − 161</string>
     <string name="settings_calc_katch_name">Рівняння Кетча-МакАрдла</string>
     <string name="settings_calc_katch_used">Використовується автоматично, якщо ви вказали відсоток жиру в організмі. Точніше для струнких користувачів та спортсменів, оскільки BMR розраховується на основі сухої м\'язової маси, а не загальної ваги.</string>
-    <string name="settings_calc_katch_formula">BMR = 370 + 21.6 × LBM(кг)\nLBM = вага × (1 − %жиру)</string>
+    <string name="settings_calc_katch_formula">BMR = 370 + 21,6 × БМТ(кг)\nБМТ = вага × (1 − %жиру)</string>
     <string name="settings_calc_tdee_name">Метод множника активності</string>
     <string name="settings_calc_tdee_used">TDEE = BMR × множник активності. Множник відповідає обраному рівню активності. Це базова лінія підтримки, від якої відштовхується ШІ (якщо «Спалювання енергії» не надає виміряне значення).</string>
     <string name="settings_calc_tdee_formula">Малорухливий: 1.2 · Легка акт.: 1.375 · Помірна: 1.465 · Висока: 1.55 · Дуже висока: 1.725 · Надзвичайно висока: 1.9</string>
     <string name="settings_calc_target_name">Підтримка та коригування цілі</string>
     <string name="settings_calc_target_used">Підтримка розраховується на основі вашого TDEE — або, якщо ввімкнено «Спалювання енергії», на основі виміряного спалювання в Health Connect (14-денне середнє активної та базової енергії) замість оцінки за формулою. ШІ уточнює підтримку на основі вашого журналу харчування та динаміки ваги, а потім застосовує вашу мету: тижнева зміна ваги перетворюється на щоденний дефіцит (Схуднення) або профіцит (Набір).</string>
-    <string name="settings_calc_target_formula">1 фунт жиру ≈ 3 500 ккал · 1 кг ≈ 7 700 ккал\nВаш тижневий показник ділиться на 7 і віднімається від норми підтримки (при схудненні) або додається до неї (при наборі) для розрахунку щоденної цільової калорійності.</string>
+    <string name="settings_calc_target_formula">1 фунт жиру ≈ 3 500 ккал · 1 кг ≈ 7 700 ккал\nВаш тижневий темп ÷ 7 віднімається від підтримання (схуднення) або додається до нього (набір), щоб визначити денну ціль калорій.</string>
     <string name="settings_calc_split_name">Цілі білків, вуглеводів та жирів</string>
     <string name="settings_calc_split_used">ШІ підлаштовує білки, вуглеводи та жири під вашу ціль калорій, використовуючи ці орієнтири. Білок залежить від рівня активності (і базується на сухій масі, якщо вказано % жиру); жир розраховується від маси тіла; вуглеводи заповнюють залишок. Ви можете заблокувати будь-яке значення або змінити його в Налаштуваннях.</string>
-    <string name="settings_calc_split_formula">Білок: ~0.8–2.2 г на кг залежно від активності (трохи більше під час схуднення)\nЖири: ~0.6 г на кг ваги\nВуглеводи: калорії, що залишилися ÷ 4 ккал/г</string>
+    <string name="settings_calc_split_formula">Білки: ~0,8–2,2 г на кг залежно від рівня активності (трохи більше під час схуднення)\nЖири: ~0,6 г на кг маси тіла\nВуглеводи: решта калорій ÷ 4 ккал/г</string>
     <string name="settings_calc_micro_name">Оцінка для кожного прийому їжі</string>
     <string name="settings_calc_micro_used">Калорії, макроси, клітковина, цукор, насичені жири, холестерин, кофеїн, натрій, калій та інші детальні харчові показники для кожного прийому їжі — це оцінки, згенеровані ШІ на основі фотографії, голосового розпізнавання або текстового опису, використовуючи обраного вами постачальника ШІ.</string>
     <string name="settings_calc_mifflin_citation">Mifflin MD, St Jeor ST, et al. (1990). “A new predictive equation for resting energy expenditure in healthy individuals.” Am J Clin Nutr 51(2):241–247.</string>
@@ -1510,7 +1535,7 @@
     <string name="ingredients_edit">Редагувати інгредієнт</string>
     <string name="ingredients_remove">Видалити</string>
     <string name="ingredients_weight">Вага</string>
-    <string name="ingredients_footer">Зміни в інгредієнтах автоматично оновлюють загальну кількість калорій та макросів у страві.</string>
+    <string name="ingredients_footer">Зміни інгредієнтів автоматично оновлюють підсумки калорій і макронутрієнтів страви.</string>
     <string name="recipe_servings_title">Порцій у рецепті</string>
     <string name="recipe_servings_footer">Укажіть це після додавання всіх інгредієнтів. Fud AI розділить рецепт, щоб ви записали 1 порцію, а збережені страви збережуть цей розмір порції.</string>
     <string name="cd_recipe_servings_fewer">Менше порцій</string>

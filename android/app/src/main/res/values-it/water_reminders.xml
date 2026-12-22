@@ -6,7 +6,7 @@
     <string name="water_reminders_every_3_hours">Ogni 3 ore</string>
     <string name="water_reminders_every_4_hours">Ogni 4 ore</string>
     <string name="water_reminders_from">Da</string>
-    <string name="water_reminders_until">Fino a</string>
+    <string name="water_reminders_until">Fino alle</string>
     <plurals name="water_reminders_summary">
         <item quantity="one">%1$d promemoria al giorno, dalle %2$s alle %3$s</item>
         <item quantity="many">%1$d di promemoria al giorno, dalle %2$s alle %3$s</item>

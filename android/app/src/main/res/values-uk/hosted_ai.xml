@@ -3,10 +3,10 @@
 <resources>
     <!-- Errors -->
     <string name="hosted_error_subscription_required">Безкоштовні сканування вичерпано. Оформіть Plus або перейдіть на власний ключ у Налаштування → Доступ до ШІ.</string>
-    <string name="hosted_error_quota_exceeded">На сьогодні дії Хостингу ШІ вичерпано. Купи кредити, покращ тариф або перейди на BYOK.</string>
+    <string name="hosted_error_quota_exceeded">На сьогодні дії хостингу ШІ закінчилися. Купіть кредити, покращте тариф або перейдіть на BYOK.</string>
     <string name="hosted_error_rate_limited">Хостинг ШІ зараз перевантажений. Зачекай трохи й спробуй ще раз.</string>
-    <string name="hosted_error_unavailable">Хостинг ШІ тимчасово недоступний. Спробуй ще раз трохи згодом.</string>
-    <string name="hosted_error_unauthorized">Хостингу ШІ не вдалося визначити твою підписку. Спробуй «Відновити покупки».</string>
+    <string name="hosted_error_unavailable">Хостинг ШІ тимчасово недоступний. Спробуйте ще раз трохи згодом.</string>
+    <string name="hosted_error_unauthorized">Хостинг ШІ не зміг визначити вашу підписку. Спробуйте «Відновити покупки».</string>
     <string name="hosted_error_too_many_images">Хостинг ШІ приймає до 3 фото за один запит.</string>
     <string name="hosted_error_too_large">Цей запит завеликий для Хостингу ШІ. Спробуй менше фото або коротший текст.</string>
     <string name="hosted_error_audio_too_long">Записи для Хостингу ШІ можуть тривати до 2 хвилин. Спробуй коротший запис.</string>
@@ -102,7 +102,7 @@
     <string name="onboarding_ai_hosted_active">Активний тариф: %s</string>
     <string name="onboarding_ai_hosted_inactive">Ви маєте 3 безкоштовні ШІ-сканування, щоб спробувати Fud AI. Потім оберіть Plus або перейдіть на власний ключ у Налаштуваннях. У застосунку нічого не заблоковано.</string>
     <string name="onboarding_ai_hosted_use_byok">Використовувати BYOK</string>
-    <string name="onboarding_ai_hosted_notice_analysis_body">Фото їжі, голосові розшифровки та введені страви обробляються через хостинг-сервіс Fud AI.</string>
+    <string name="onboarding_ai_hosted_notice_analysis_body">Фото їжі, голосові розшифровки та введені прийоми їжі обробляються через хостинг-сервіс Fud AI.</string>
     <string name="onboarding_ai_hosted_notice_local_body">Твій журнал харчування, історія ваги та історія відсотка жиру залишаються на цьому пристрої.</string>
 
     <!-- Tip jar (Google Play) -->
@@ -113,6 +113,6 @@
     <string name="tip_feast">Бенкет</string>
     <string name="tip_supporter">Прихильник</string>
     <string name="tip_thanks_title">Дякуємо!</string>
-    <string name="tip_thanks_body">Твоя підтримка допомагає Fud AI залишатися безкоштовним для всіх.</string>
+    <string name="tip_thanks_body">Ваша підтримка допомагає Fud AI залишатися безкоштовним для всіх.</string>
     <string name="tip_unavailable">Чайові зараз недоступні.</string>
 </resources>

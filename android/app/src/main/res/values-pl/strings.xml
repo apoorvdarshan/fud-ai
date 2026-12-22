@@ -11,7 +11,7 @@
     <string name="widget_water_disabled">Włącz śledzenie wody w Fud AI</string>
     <string name="widget_open_to_refresh">Otwórz aplikację, aby odświeżyć</string>
     <string name="widget_refresh_needed_description">Widżet Fud AI wymaga odświeżenia. Otwórz Fud AI.</string>
-    <string name="widget_today">Dziś</string>
+    <string name="widget_today">Dzisiaj</string>
     <string name="widget_protein">Białko</string>
     <string name="widget_calories">Kalorie</string>
     <string name="widget_carbs">Węglowodany</string>
@@ -19,7 +19,8 @@
     <string name="widget_water">Woda</string>
     <string name="widget_kcal_left_format">pozostało %1$d kcal</string>
     <string name="widget_kj_left_format">pozostało %1$d kJ</string>
-    <string name="widget_g_left_format">pozostało %1$dg</string>
+    <string name="widget_g_left_format">Zostało %1$d g</string>
+    <string name="widget_left_format">Pozostało %1$s</string>
     <string name="widget_kcal">kcal</string>
     <string name="widget_protein_g">białko g</string>
     <string name="widget_value_unit_format">%1$d%2$s / %3$d%4$s</string>
@@ -131,6 +132,10 @@
     <string name="product_categories">Kategorie</string>
     <string name="product_ingredient_label">Skład na etykiecie</string>
     <string name="product_possible_allergen">Możliwy alergen: %1$s</string>
+    <string name="allergen_assessment_declared">Zgodność z deklarowanym alergenem</string>
+    <string name="allergen_assessment_may_contain">Może zawierać</string>
+    <string name="allergen_assessment_possible">Możliwy alergen</string>
+    <string name="allergen_assessment_unable">Nie można ocenić</string>
     <string name="product_info_settings_show">Pokazuj informacje o produkcie</string>
     <string name="product_info_settings_fields">Wyświetlane szczegóły</string>
     <string name="product_info_settings_footer">Wyświetlane na końcu ekranów przeglądu i edycji produktów zeskanowanych kodem kreskowym. Nie wpływa na kontrolę alergenów, która zawsze się pojawia, gdy masz ustawione wrażliwości na alergeny.</string>
@@ -330,7 +335,7 @@
     <string name="onboarding_pace_slow">Wolno</string>
     <string name="onboarding_pace_recommended">Zalecane</string>
     <string name="onboarding_pace_fast">Szybko</string>
-    <string name="onboarding_pace_reach_prefix">Osiągniesz cel za</string>
+    <string name="onboarding_pace_reach_prefix">Osiągniesz cel za\u0020</string>
     <plurals name="onboarding_pace_days_format">
         <item quantity="one">%1$d dzień</item>
         <item quantity="few">%1$d dni</item>
@@ -430,6 +435,8 @@
     <string name="home_macro_over_format">%1$s za dużo</string>
     <string name="home_macro_no_goal">Brak celu</string>
     <string name="home_macro_goal_reached">Cel osiągnięty</string>
+    <string name="home_delete_food_title">Usunąć wpis z dziennika?</string>
+    <string name="home_delete_food_message">To usunie jedzenie z dziennika. Zapisane ulubione zostaną zachowane.</string>
     <string name="home_view_more">Zobacz więcej</string>
     <string name="home_maintenance">Utrzymanie</string>
     <string name="home_deficit">Deficyt</string>
@@ -522,6 +529,12 @@
     <string name="context_note_title">Dodaj notatkę</string>
     <string name="context_note_section">Dodaj notatkę (opcjonalnie)</string>
     <string name="context_note_placeholder">np. bez oleju, więcej sera, duża porcja</string>
+    <string name="context_note_photos_title">Zdjęcia posiłków</string>
+    <string name="context_note_photo_count_format">%1$d z %2$d zdjęć</string>
+    <string name="context_note_add_photo">Dodaj zdjęcie</string>
+    <string name="context_note_add_photos">Dodaj zdjęcia</string>
+    <string name="context_note_analysis_section">Notatka do analizy jedzenia (opcjonalnie)</string>
+    <string name="context_note_analysis_placeholder">np. kurczak 180 g, ryż 220 g, połowa sosu</string>
 
     <!-- Voice input sheet -->
     <string name="voice_listening">Słucham…</string>
@@ -708,10 +721,10 @@
     <string name="progress_weight_history">Historia wagi</string>
     <string name="progress_body_fat_history">Historia tkanki tłuszczowej</string>
     <plurals name="progress_history_count_format">
-        <item quantity="one">%1$d wpis · dotknij, aby wyświetlić lub usunąć</item>
-        <item quantity="few">%1$d wpisy · dotknij, aby wyświetlić lub usunąć</item>
-        <item quantity="many">%1$d wpisów · dotknij, aby wyświetlić lub usunąć</item>
-        <item quantity="other">%1$d wpisów · dotknij, aby wyświetlić lub usunąć</item>
+        <item quantity="one">%1$d wpis · stuknij, aby wyświetlić lub usunąć</item>
+        <item quantity="few">%1$d wpisy · stuknij, aby wyświetlić lub usunąć</item>
+        <item quantity="many">%1$d wpisów · stuknij, aby wyświetlić lub usunąć</item>
+        <item quantity="other">%1$d wpisu · stuknij, aby wyświetlić lub usunąć</item>
     </plurals>
 
     <string name="progress_calories_section">Kalorie</string>
@@ -723,7 +736,7 @@
 
     <string name="progress_macro_averages">Średnie makro</string>
     <string name="progress_nutrient_averages">Średnie składników odżywczych</string>
-    <string name="progress_loading_nutrition">Wczytywanie danych o odżywianiu…</string>
+    <string name="progress_loading_nutrition">Ładowanie wartości odżywczych…</string>
     <string name="progress_macro_progress_format">%1$dg / %2$dg</string>
 
     <string name="progress_log_weight_title">Dodaj wagę</string>
@@ -770,7 +783,7 @@
     <string name="model_keys">Klucze API</string>
     <string name="model_advanced">Ustawienia zaawansowane</string>
     <string name="model_missing">Brak klucza API</string>
-    <string name="model_ready">Gotowy</string>
+    <string name="model_ready">Gotowe</string>
     <string name="model_download">Wymaga pobrania</string>
     <string name="model_setup">Wymaga konfiguracji</string>
     <string name="model_duplicate">Wybierz inny model zapasowy</string>
@@ -952,7 +965,7 @@
 
     <!-- Notification copy -->
     <string name="notif_weight_log_title">Czas się zważyć</string>
-    <string name="notif_weight_log_text">Zapisz dzisiejszą wagę, aby wykres postępu był dokładny.</string>
+    <string name="notif_weight_log_text">Dodaj dzisiejszą wagę, aby wykres postępów był dokładny.</string>
     <string name="settings_health_unavailable">Zainstaluj lub zaktualizuj Health Connect ze Sklepu Play, potem ponownie włącz przełącznik.</string>
     <string name="settings_health_profile_unsupported">Health Connect może pokazywać Fud AI jako zatwierdzone, ale Android nie pozwala na Health Connect z profilu służbowego, przestrzeni prywatnej ani sklonowanego profilu aplikacji. Zainstaluj i otwórz Fud AI w głównym profilu telefonu.</string>
     <string name="settings_health_system_unavailable">Usługa systemowa Health Connect jest niedostępna. Wymaga Androida 9 lub nowszego; na nowszym telefonie zainstaluj aktualizacje Androida i systemu Google Play, uruchom ponownie i spróbuj jeszcze raz.</string>
@@ -1146,7 +1159,7 @@
     <string name="progress_log_first_body_fat">Dodaj pierwszy pomiar % tkanki tłuszczowej, aby zobaczyć trendy</string>
     <string name="progress_log_body_fat_title">Dodaj pomiar tkanki tłuszczowej</string>
     <string name="notif_body_fat_log_title">Kontrola tkanki tłuszczowej</string>
-    <string name="notif_body_fat_log_text">Zapisz dzisiejszy % tkanki tłuszczowej, aby śledzić trend sylwetki.</string>
+    <string name="notif_body_fat_log_text">Dodaj dzisiejszy procent tkanki tłuszczowej, aby śledzić zmiany składu ciała.</string>
     <string name="settings_health_denied">Health Connect nie przyznał dostępu. Otwórz Health Connect i zezwól na typy danych, które Fud AI ma synchronizować. Cele oparte na energii wymagają zarówno kalorii aktywnych, jak i całkowitych.</string>
     <string name="saved_meals_search_placeholder">Szukaj zapisanych produktów</string>
     <string name="saved_meals_no_match">Brak pasujących produktów</string>
@@ -1203,6 +1216,8 @@
     <string name="cloud_backup_switch_account">Zmień konto Google</string>
     <string name="cloud_backup_turn_on">Włącz</string>
     <string name="cloud_backup_sign_in_failed">Nie udało się otworzyć logowania Google.</string>
+    <string name="cloud_backup_error_not_backup">To nie jest kopia zapasowa Fud AI.</string>
+    <string name="cloud_backup_error_needs_newer_app">Ta kopia zapasowa wymaga nowszej wersji Fud AI.</string>
     <string name="cloud_backup_restore_no_space">Za mało wolnego miejsca, aby przywrócić tę kopię zapasową. Zwolnij trochę miejsca i spróbuj ponownie.</string>
     <string name="export_diary_title">Eksportuj dziennik jedzenia</string>
     <string name="import_diary_title">Importuj dziennik jedzenia</string>
@@ -1213,6 +1228,7 @@
     <string name="import_add_action">Dodaj jako nowe wpisy</string>
     <string name="import_success">Zaimportowane wpisy jedzenia: %1$d.</string>
     <string name="import_read_failed">Nie udało się odczytać wybranego pliku.</string>
+    <string name="import_file_too_large">Ten plik jest zbyt duży, aby go zaimportować.</string>
     <string name="export_range">Zakres</string>
     <string name="export_format">Format</string>
     <string name="export_action">Eksportuj</string>
@@ -1225,6 +1241,10 @@
     <string name="macro_protein_format">Białko: %1$s</string>
     <string name="macro_carbs_format">Węglowodany: %1$s</string>
     <string name="macro_fat_format">Tłuszcz: %1$s</string>
+    <string name="macro_abbrev_protein">B</string>
+    <string name="macro_abbrev_carbs">W</string>
+    <string name="macro_abbrev_fat">T</string>
+    <string name="home_meal_macro_summary_format">%1$dB · %2$dW · %3$dT</string>
     <string name="nutrient_fiber_format">Błonnik: %1$s g</string>
     <string name="nutrient_sugar_format">Cukier: %1$s g</string>
     <string name="nutrient_sat_fat_format">Tł. nasycone: %1$s g</string>
@@ -1275,7 +1295,7 @@
     <string name="notif_channel_fasting">Post</string>
     <string name="notif_channel_fasting_desc">Powiadomienia, gdy aktywny post osiągnie cel.</string>
     <string name="notif_fasting_goal_title">Cel postu osiągnięty</string>
-    <string name="notif_fasting_goal_text">Osiągnąłeś cel postu %1$s. Zakończ post, gdy będziesz gotowy.</string>
+    <string name="notif_fasting_goal_text">Cel postu %1$s został osiągnięty. Zakończ post, kiedy zechcesz.</string>
     <string name="water">Woda</string>
     <string name="water_log_title">Zapisz wodę</string>
     <string name="water_how_much">Ile wody?</string>
@@ -1346,7 +1366,7 @@
     <string name="settings_calc_mifflin_used">Domyślny wzór metabolizmu spoczynkowego. Używany, gdy poziom tkanki tłuszczowej jest niedostępny.</string>
     <string name="settings_calc_mifflin_formula">Mężczyźni: 10×masa ciała(kg) + 6,25×wzrost(cm) − 5×wiek + 5\nKobiety: 10×masa ciała(kg) + 6,25×wzrost(cm) − 5×wiek − 161</string>
     <string name="settings_calc_katch_name">Równanie Katcha–McArdle’a</string>
-    <string name="settings_calc_katch_used">Używane, gdy podałeś % tkanki tłuszczowej. Wylicza BMR z masy beztłuszczowej zamiast całkowitej wagi.</string>
+    <string name="settings_calc_katch_used">Używany zawsze, gdy podasz procent tkanki tłuszczowej. Oblicza BMR z beztłuszczowej masy ciała zamiast z masy całkowitej.</string>
     <string name="settings_calc_katch_formula">BMR = 370 + 21,6 × BMC(kg)\nBMC = masa ciała × (1 − procent tkanki tłuszczowej)</string>
     <string name="settings_calc_tdee_name">Metoda mnożnika aktywności</string>
     <string name="settings_calc_tdee_used">TDEE = BMR × mnożnik aktywności. Mnożnik odpowiada wybranemu poziomowi aktywności. To bazowe utrzymanie ze wzoru. Gdy Spalanie energii jest włączone, kalkulacja używa zamiast tego niedawnego okna zmierzonej energii z Health Connect: zmierzona całkowita energia, gdy jest wystarczająco dni; w przeciwnym razie średnia zmierzona energia aktywna + BMR ze wzoru.</string>
@@ -1369,7 +1389,7 @@
     <string name="settings_not_medical_body" formatted="false">Fud AI to narzędzie do szacowania, a nie instrument kliniczny. Równania predykcyjne mają nieodłączny błąd (zwykle ±10% dla BMR). Przed istotnymi zmianami w diecie skonsultuj się z dietetykiem, lekarzem lub specjalistą medycyny sportowej — zwłaszcza jeśli masz chorobę, jesteś w ciąży lub karmisz piersią, masz mniej niż 18 lat albo zmagasz się z zaburzeniami odżywiania.</string>
     <string name="settings_waist_cm_format">Talia %1$.0f cm</string>
     <string name="settings_waist_in_format">Talia %1$.0f in</string>
-    <string name="export_range_today">Dziś</string>
+    <string name="export_range_today">Dzisiaj</string>
     <string name="export_range_week">Ten tydzień</string>
     <string name="export_range_month">Ten miesiąc</string>
     <string name="export_range_all">Cały okres</string>
@@ -1410,7 +1430,7 @@
     <string name="settings_app_icon_shortcuts">Skróty ikony aplikacji</string>
     <string name="settings_quick_action_number">Szybka akcja %1$d</string>
     <string name="settings_quick_actions_footer">Przytrzymaj ikonę aplikacji Fud AI, aby użyć tych skrótów. Każde miejsce otwiera bezpośrednio wybraną akcję.</string>
-    <string name="about_litert_notices">Informacje zewnętrzne LiteRT-LM</string>
+    <string name="about_litert_notices">Informacje o komponentach innych firm w LiteRT-LM</string>
     <string name="about_litert_notices_load_error">Nie udało się wczytać informacji zewnętrznych LiteRT-LM.</string>
     <string name="settings_model_source">Źródło modelu</string>
     <string name="settings_model_license_format">Licencja %1$s</string>
@@ -1452,6 +1472,7 @@
     <string name="workout_rpe_help_borg">Opcjonalnie — jak ciężka była ta seria. Skala Borga: 6 = brak wysiłku; 20 = maksymalny wysiłek. Używaj liczb całkowitych. Jeśli nie masz pewności, zostaw puste.</string>
     <string name="cd_remove_image">Usuń obraz</string>
     <string name="cd_meal_photo">Zdjęcie %1$d</string>
+    <string name="cd_remove_photo">Usuń zdjęcie</string>
     <string name="cd_view_full_photo">Pokaż całe zdjęcie</string>
     <string name="cd_add_image">Dodaj obraz</string>
     <string name="cd_open_camera">Otwórz aparat</string>
@@ -1480,6 +1501,10 @@
     <string name="edit_reprocess_hint">Dodaj notatkę, aby doprecyzować ten wpis — np. duża miska, dodatkowa oliwa — a potem stuknij Przetwórz ponownie</string>
     <string name="edit_reprocess">Przetwórz ponownie</string>
     <string name="edit_reprocessing">Ponowne przetwarzanie…</string>
+    <string name="edit_section_actions">Akcje</string>
+    <string name="edit_save_to_favorites">Zapisz w ulubionych</string>
+    <string name="edit_remove_from_favorites">Usuń z ulubionych</string>
+    <string name="edit_delete_food_log">Usuń wpis z dziennika</string>
     <string name="edit_reprocessing_failed">Ponowne przetwarzanie nie powiodło się</string>
     <string name="section_date_time">Data i godzina</string>
     <string name="section_share">Udostępnij</string>

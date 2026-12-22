@@ -1,5 +1,5 @@
 <resources>
-    <string name="returning_entry">Fud AI al eerder gebruikt?</string>
+    <string name="returning_entry">Heb je Fud AI al eerder gebruikt?</string>
     <string name="returning_title">Welkom terug</string>
     <string name="returning_subtitle">Haal je maaltijden, gewicht en trainingen terug, of begin opnieuw.</string>
     <string name="returning_pick_hint">Kies er een of allebei.</string>
@@ -10,7 +10,7 @@
     <string name="returning_health_detail">Maaltijden, gewicht, vetpercentage en trainingscalorieën die Fud AI in Health Connect heeft opgeslagen. Met een back-up wordt alleen toegevoegd wat daarin ontbreekt.</string>
     <string name="returning_health_update">Installeer of update Health Connect eerst via de Play Store.</string>
     <string name="returning_start_fresh">Opnieuw beginnen</string>
-    <string name="returning_continue_setup">Installatie voortzetten</string>
+    <string name="returning_continue_setup">Verder met installatie</string>
     <string name="returning_step_waiting">Hierna</string>
     <string name="returning_step_drive_done">Back-up teruggezet.</string>
     <string name="returning_step_drive_cancelled">Terugzetten geannuleerd.</string>
@@ -24,7 +24,7 @@
     <string name="returning_drive_unreachable">Kan Google Drive niet bereiken. Controleer je verbinding en probeer het opnieuw.</string>
     <string name="returning_drive_not_a_backup">Dit bestand is geen Fud AI-back-up.</string>
     <string name="returning_drive_needs_update">Deze back-up komt van een nieuwere versie van Fud AI. Werk de app bij en probeer het opnieuw.</string>
-    <string name="returning_drive_setup_missing">Deze back-up bevat geen afgeronde installatie, dus die ronden we nu af.</string>
+    <string name="returning_drive_setup_missing">Deze back-up bevat geen voltooide installatie, dus die ronden we nu af.</string>
     <string name="returning_health_importing">Importeren uit Health Connect…</string>
     <string name="returning_health_nothing">Nog niets om te importeren uit Health Connect.</string>
     <string name="returning_health_nothing_new">Je back-up bevatte al alles uit Health Connect.</string>

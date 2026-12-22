@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Fud AI Wrapped 2026 (shared/wrapped/README.md): the year-in-review stories and the pop-ups after them. -->
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="wrapped_banner_title">Wrapped-ul tău 2026</string>
+    <string name="wrapped_banner_title">Wrapped-ul tău din 2026</string>
     <string name="wrapped_banner_body">Anul tău în Fud AI, poveste cu poveste</string>
     <string name="wrapped_previous">Înapoi</string>
     <string name="wrapped_next">Înainte</string>
@@ -16,8 +16,8 @@
     <string name="wrapped_intro_title">Anul tău 2026 în Fud AI</string>
     <string name="wrapped_intro_body">Hai să privim înapoi la anul tău</string>
     <string name="wrapped_intro_hint">Atinge ca să începi →</string>
-    <string name="wrapped_logs_kicker">Anul tău în înregistrări</string>
-    <string name="wrapped_days_percent">Adică %1$s din zilele de până acum ale anului.</string>
+    <string name="wrapped_logs_kicker">Anul tău în jurnal</string>
+    <string name="wrapped_days_percent">Adică %1$s din zilele de până acum ale acestui an.</string>
     <string name="wrapped_streak_title">Cea mai lungă serie</string>
     <string name="wrapped_date_range">%1$s – %2$s</string>
     <string name="wrapped_food_kicker">Ce ai mâncat</string>
@@ -32,8 +32,8 @@
     <string name="wrapped_rhythm_start">Ziua ta începe de obicei la %1$s</string>
     <string name="wrapped_rhythm_favorite">Masa preferată</string>
     <string name="wrapped_badge_early_bird">Matinal</string>
-    <string name="wrapped_badge_on_time">La fix</string>
-    <string name="wrapped_badge_late_starter">Pornire lentă</string>
+    <string name="wrapped_badge_on_time">La timp</string>
+    <string name="wrapped_badge_late_starter">Start târziu</string>
     <string name="wrapped_busiest_month">Cea mai activă lună</string>
     <string name="wrapped_beyond_kicker">Dincolo de mâncare</string>
     <string name="wrapped_beyond_title">Ai urmărit și mai mult</string>
@@ -41,22 +41,22 @@
     <string name="wrapped_liters">%1$s L</string>
     <string name="wrapped_fluid_ounces">%1$s fl oz</string>
     <string name="wrapped_weight_title">Greutate</string>
-    <string name="wrapped_weight_towards">Te-ai apropiat cu %1$s de obiectiv</string>
+    <string name="wrapped_weight_towards">Te-ai apropiat cu %1$s de obiectivul tău</string>
     <string name="wrapped_kg">%1$s kg</string>
     <string name="wrapped_lbs">%1$s lbs</string>
     <string name="wrapped_workouts_title">Antrenamente</string>
     <string name="wrapped_personality_kicker">Personalitatea ta culinară</string>
-    <string name="wrapped_personality_streak_master">Maestrul Seriilor</string>
+    <string name="wrapped_personality_streak_master">Maestrul seriilor</string>
     <string name="wrapped_personality_streak_master_body">30 de zile sau mai multe la rând. Consecvența e superputerea ta.</string>
-    <string name="wrapped_personality_protein_pro">Profesionistul Proteinelor</string>
+    <string name="wrapped_personality_protein_pro">Campionul proteinelor</string>
     <string name="wrapped_personality_protein_pro_body">În medie, ți-ai atins zilnic obiectivul de proteine. Bravo!</string>
-    <string name="wrapped_personality_hydration_hero">Eroul Hidratării</string>
+    <string name="wrapped_personality_hydration_hero">Eroul hidratării</string>
     <string name="wrapped_personality_hydration_hero_body">Ți-ai atins obiectivul de apă în cel puțin jumătate din zilele cu apă înregistrată. Strălucește în continuare!</string>
-    <string name="wrapped_personality_early_bird">Pasărea Matinală</string>
+    <string name="wrapped_personality_early_bird">Matinalul</string>
     <string name="wrapped_personality_early_bird_body">Zilele tale încep devreme, la fel și înregistrările.</string>
     <string name="wrapped_personality_explorer">Exploratorul</string>
     <string name="wrapped_personality_explorer_body">Peste 100 de alimente diferite. Farfuria ta e un tur al lumii.</string>
-    <string name="wrapped_personality_curious_foodie">Gurmandul Curios</string>
+    <string name="wrapped_personality_curious_foodie">Gurmandul curios</string>
     <string name="wrapped_personality_curious_foodie_body">Fiecare înregistrare te-a învățat ceva nou despre ce mănânci.</string>
     <string name="wrapped_poster_kicker">Anul tău 2026, pe scurt</string>
     <string name="wrapped_summary_days">Zile înregistrate</string>
@@ -67,11 +67,11 @@
     <string name="wrapped_poster_percent">%1$s din an</string>
     <string name="wrapped_poster_per_day">%1$s pe zi</string>
     <string name="wrapped_poster_day_starts">Ziua începe</string>
-    <string name="wrapped_poster_towards_goal">spre obiectiv</string>
+    <string name="wrapped_poster_towards_goal">spre obiectivul tău</string>
     <string name="wrapped_not_now">Nu acum</string>
     <string name="wrapped_follow_title">Urmărește Fud AI</string>
     <string name="wrapped_follow_body">Funcții noi, sfaturi și noutăți în avanpremieră, direct de la dezvoltator.</string>
-    <string name="wrapped_follow_discord">Intră în comunitate</string>
+    <string name="wrapped_follow_discord">Alătură-te comunității</string>
     <string name="wrapped_support_title">Susține Fud AI</string>
     <string name="wrapped_support_body">Fud AI e creat de un singur dezvoltator independent. Un bacșiș îl ajută să crească în 2027.</string>
     <string name="wrapped_plans_title">Plus și Pro</string>
@@ -149,12 +149,12 @@
     </plurals>
 
     <!-- "Your Wrapped is ready" notification -->
-    <string name="wrapped_notification_title">Wrapped 2026 este gata 🎉</string>
-    <string name="wrapped_notification_body">Vezi-ți anul în Fud AI: mâncărurile preferate, seriile și personalitatea ta culinară.</string>
+    <string name="wrapped_notification_title">Wrapped-ul tău din 2026 e gata 🎉</string>
+    <string name="wrapped_notification_body">Descoperă-ți anul în Fud AI: alimentele tale preferate, seriile și personalitatea ta culinară.</string>
 
     <!-- Hiding Wrapped -->
     <string name="wrapped_hide_action">Ascunde Wrapped</string>
-    <string name="wrapped_hide_title">Ascunzi Wrapped 2026?</string>
+    <string name="wrapped_hide_title">Ascunzi Wrapped-ul tău din 2026?</string>
     <string name="wrapped_hide_body">Bannerul, afișarea automată și notificarea se opresc. Îl poți reactiva din Setări.</string>
     <string name="wrapped_hide_confirm">Ascunde</string>
     <string name="wrapped_hide_cancel">Anulează</string>

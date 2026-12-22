@@ -124,7 +124,7 @@
     <string name="voice_settings_automatic_footer">Automat folosește furnizorul ales în Modele AI dacă este Gemini, OpenAI, xAI sau Qwen și are cheia salvată; altfel, Fud AI cu un plan Plus sau Pro. Cheile proprii sunt cele salvate în Modele AI.</string>
     <string name="voice_settings_auto_capture">Fotografiere automată</string>
     <string name="voice_settings_auto_capture_footer">Când camera este deschisă, asistentul face fotografia imediat ce vede mâncarea. Gemini, Qwen și Fud AI văd camera continuu, OpenAI de fiecare dată când vorbești, iar xAI și GPT-Live nu o pot vedea.</string>
-    <string name="voice_settings_confirm_saves">Confirmare înainte de salvare</string>
+    <string name="voice_settings_confirm_saves">Confirmă înainte de salvare</string>
     <string name="voice_settings_confirm_saves_footer">Afișează un card pentru aprobarea fiecărei înregistrări sau modificări. Dacă este dezactivat, modificările se salvează imediat și pot fi anulate timp de 8 secunde.</string>
     <string name="voice_settings_save_to_coach">Salvează conversațiile în Antrenor</string>
     <string name="voice_settings_save_to_coach_footer">Salvează conversațiile vocale în Antrenor și, la nevoie, partajează mesajele recente din Antrenor cu furnizorul tău de servicii vocale.</string>

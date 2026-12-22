@@ -1,5 +1,5 @@
 <resources>
-    <string name="returning_entry">क्या आपने पहले Fud AI इस्तेमाल किया है?</string>
+    <string name="returning_entry">पहले Fud AI इस्तेमाल किया है?</string>
     <string name="returning_title">फिर से स्वागत है</string>
     <string name="returning_subtitle">अपने भोजन, वज़न और वर्कआउट वापस लाएँ, या नए सिरे से शुरू करें।</string>
     <string name="returning_pick_hint">एक या दोनों चुनें।</string>
@@ -12,7 +12,7 @@
     <string name="returning_start_fresh">नए सिरे से शुरू करें</string>
     <string name="returning_continue_setup">सेटअप जारी रखें</string>
     <string name="returning_step_waiting">अगला</string>
-    <string name="returning_step_drive_done">बैकअप पुनर्स्थापित हो गया।</string>
+    <string name="returning_step_drive_done">बैकअप रीस्टोर हो गया।</string>
     <string name="returning_step_drive_cancelled">पुनर्स्थापना रद्द की गई।</string>
     <string name="returning_step_failed">पूरा नहीं हुआ</string>
     <string name="returning_drive_checking">Google Drive जाँचा जा रहा है…</string>
@@ -24,14 +24,14 @@
     <string name="returning_drive_unreachable">Google Drive तक नहीं पहुँच सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।</string>
     <string name="returning_drive_not_a_backup">यह फ़ाइल Fud AI बैकअप नहीं है।</string>
     <string name="returning_drive_needs_update">यह बैकअप Fud AI के नए वर्शन का है। ऐप अपडेट करें, फिर दोबारा कोशिश करें।</string>
-    <string name="returning_drive_setup_missing">इस बैकअप में पूरा किया गया सेटअप नहीं है, तो चलिए इसे अभी पूरा करते हैं।</string>
+    <string name="returning_drive_setup_missing">इस बैकअप में पूरा सेटअप नहीं है, इसलिए चलिए इसे अभी पूरा करते हैं।</string>
     <string name="returning_health_importing">Health Connect से इंपोर्ट किया जा रहा है…</string>
     <string name="returning_health_nothing">Health Connect में अभी इंपोर्ट करने के लिए कुछ नहीं है।</string>
     <string name="returning_health_nothing_new">आपके बैकअप में Health Connect की हर चीज़ पहले से थी।</string>
     <string name="returning_health_denied">Health Connect ने कोई डेटा साझा नहीं किया। आप इसे बाद में सेटिंग्स में कनेक्ट कर सकते हैं।</string>
     <string name="returning_health_read_failed">Health Connect से सारा डेटा नहीं पढ़ा जा सका। फिर से कोशिश करें।</string>
     <string name="returning_health_imported_both">इंपोर्ट किया गया: %1$s और %2$s।</string>
-    <string name="returning_health_imported_one">इंपोर्ट किया गया: %1$s।</string>
+    <string name="returning_health_imported_one">इंपोर्ट हो गया: %1$s।</string>
     <string name="returning_health_imported_other">आपका Health Connect डेटा इंपोर्ट हो गया।</string>
     <plurals name="returning_health_meals">
         <item quantity="one">%1$d भोजन</item>

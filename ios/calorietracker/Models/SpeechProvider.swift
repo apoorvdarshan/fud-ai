@@ -154,30 +154,15 @@ enum SpeechProvider: String, CaseIterable, Codable, Identifiable {
                 polish: "Gemini 3.5 Transcribe do dokładnej transkrypcji wsadowej z automatycznym wykrywaniem języka."
             )
         case .openai:
-            LocalizedDisplayText.text(
-                "OpenAI GPT-Transcribe, the current high-accuracy model for recorded audio.",
-                polish: "OpenAI GPT-Transcribe, aktualny model o wysokiej dokładności do nagranego dźwięku."
-            )
+            String(localized: "OpenAI GPT-Transcribe, the current high-accuracy model for recorded audio.")
         case .groq:
-            LocalizedDisplayText.text(
-                "Groq-hosted Whisper Large v3. Very fast inference, has a free tier.",
-                polish: "Whisper Large v3 hostowany przez Groq. Bardzo szybkie wnioskowanie, dostępny darmowy limit."
-            )
+            String(localized: "Groq-hosted Whisper Large v3. Very fast inference, has a free tier.")
         case .mistral:
-            LocalizedDisplayText.text(
-                "Voxtral Mini Transcribe 3 for multilingual transcription after recording.",
-                polish: "Voxtral Mini Transcribe 3 do wielojęzycznej transkrypcji po zakończeniu nagrania."
-            )
+            String(localized: "Voxtral Mini Transcribe 3 for multilingual transcription after recording.")
         case .deepgram:
-            LocalizedDisplayText.text(
-                "Deepgram Nova-3 for transcription after recording.",
-                polish: "Deepgram Nova-3 do transkrypcji po zakończeniu nagrania."
-            )
+            String(localized: "Deepgram Nova-3 for transcription after recording.")
         case .assemblyai:
-            LocalizedDisplayText.text(
-                "AssemblyAI STT 3.7 with Universal-2 fallback for broader language support.",
-                polish: "AssemblyAI STT 3.7 z modelem Universal-2 jako rezerwowym dla szerszej obsługi języków."
-            )
+            String(localized: "AssemblyAI STT 3.7 with Universal-2 fallback for broader language support.")
         }
     }
 }

@@ -1,5 +1,5 @@
 <resources>
-    <string name="returning_entry">전에 Fud AI를 사용하셨나요?</string>
+    <string name="returning_entry">Fud AI를 사용한 적이 있나요?</string>
     <string name="returning_title">다시 오신 것을 환영합니다</string>
     <string name="returning_subtitle">식사, 체중, 운동 기록을 다시 가져오거나 처음부터 시작하세요.</string>
     <string name="returning_pick_hint">하나 또는 둘 다 선택하세요.</string>
@@ -9,7 +9,7 @@
     <string name="returning_health_title">Health Connect에서 가져오기</string>
     <string name="returning_health_detail">Fud AI가 Health Connect에 저장한 식사, 체중, 체지방, 운동 칼로리입니다. 백업과 함께 선택하면 백업에 없는 항목만 추가됩니다.</string>
     <string name="returning_health_update">먼저 Play 스토어에서 Health Connect를 설치하거나 업데이트하세요.</string>
-    <string name="returning_start_fresh">처음부터 시작</string>
+    <string name="returning_start_fresh">새로 시작하기</string>
     <string name="returning_continue_setup">설정 계속하기</string>
     <string name="returning_step_waiting">다음 순서</string>
     <string name="returning_step_drive_done">백업을 복원했습니다.</string>

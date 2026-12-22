@@ -6,7 +6,7 @@
     <string name="hosted_error_quota_exceeded">Deine gehosteten KI-Aktionen für heute sind aufgebraucht. Kaufe Credits, mach ein Upgrade oder wechsle zu BYOK.</string>
     <string name="hosted_error_rate_limited">Die gehostete KI ist gerade ausgelastet. Bitte warte einen Moment und versuche es erneut.</string>
     <string name="hosted_error_unavailable">Die gehostete KI ist vorübergehend nicht verfügbar. Bitte versuche es gleich noch einmal.</string>
-    <string name="hosted_error_unauthorized">Die gehostete KI konnte dein Abo nicht erkennen. Versuche „Käufe wiederherstellen“.</string>
+    <string name="hosted_error_unauthorized">Die gehostete KI konnte dein Abo nicht zuordnen. Tippe auf „Käufe wiederherstellen“.</string>
     <string name="hosted_error_too_many_images">Die gehostete KI akzeptiert bis zu 3 Fotos pro Anfrage.</string>
     <string name="hosted_error_too_large">Diese Anfrage ist zu groß für die gehostete KI. Versuche es mit einem kleineren Foto oder kürzerem Text.</string>
     <string name="hosted_error_audio_too_long">Aufnahmen für die gehostete KI dürfen bis zu 2 Minuten lang sein. Versuche es mit einer kürzeren.</string>

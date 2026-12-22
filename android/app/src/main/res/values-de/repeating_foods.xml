@@ -17,7 +17,7 @@
     <string name="repeating_paused">Pausiert</string>
     <string name="repeating_switch_label">%1$s wiederholen</string>
     <string name="repeating_more_actions">Weitere Aktionen für %1$s</string>
-    <string name="repeating_empty">Lebensmittel, die du jeden Tag isst, wie ein Vitamin oder dein Morgenkaffee, können sich selbst eintragen. Öffne ein eingetragenes Lebensmittel und wähle Wiederholen.</string>
+    <string name="repeating_empty">Lebensmittel, die du jeden Tag hast, etwa ein Vitamin oder deinen Morgenkaffee, können sich selbst eintragen. Öffne ein eingetragenes Lebensmittel und wähle „Wiederholen“.</string>
     <string name="repeating_caption">Wiederholt sich</string>
     <string name="repeating_saved">Dieses Lebensmittel trägt sich nach Zeitplan selbst ein.</string>
 </resources>

@@ -43,7 +43,7 @@
     <string name="challenge_more_actions">%1$s için daha fazla işlem</string>
     <string name="challenge_report_action">Şikayet Et</string>
     <string name="challenge_block_action">Engelle</string>
-    <string name="challenge_open_social">%2$s\'te @%1$s\'i aç</string>
+    <string name="challenge_open_social">\@%1$s hesabını %2$s üzerinde aç</string>
     <string name="challenge_social_display">@%1$s · %2$s</string>
     <string name="challenge_join_title">Haftalık Yarışmaya Katıl</string>
     <string name="challenge_edit_title">Yarışma profilini düzenle</string>
@@ -80,7 +80,7 @@
     <string name="challenge_block_message">Bu katılımcı bu cihazdaki sıralamalardan gizlenecek. Bilgilendirilmezler.</string>
     <string name="challenge_blocked_title">Engellenen katılımcılar</string>
     <string name="challenge_blocked_empty">Kimseyi engellemediniz.</string>
-    <string name="challenge_unblock_action">Engeli kaldır</string>
+    <string name="challenge_unblock_action">Engeli Kaldır</string>
     <string name="challenge_error_network">Çevrimdışı görünüyorsunuz. Kaydedilen sıralamalar hâlâ mevcut.</string>
     <string name="challenge_error_auth">Yarışma oturumunuzun süresi doldu. Yeni bir oturum oluşturmak için tekrar katılın.</string>
     <string name="challenge_error_server">Haftalık Yarışma güncellenemedi. Kısa süre sonra tekrar deneyin.</string>

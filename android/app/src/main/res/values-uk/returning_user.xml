@@ -19,12 +19,12 @@
     <string name="returning_drive_confirm_title">Відновити резервну копію?</string>
     <string name="returning_drive_confirm_message_dated">Резервна копія від %1$s замінить усе, що є на цьому телефоні. Ключів API в копіях немає, тож, можливо, ваш ключ доведеться додати знову.</string>
     <string name="returning_drive_confirm_message">Резервна копія замінить усе, що є на цьому телефоні. Ключів API в копіях немає, тож, можливо, ваш ключ доведеться додати знову.</string>
-    <string name="returning_drive_restoring">Відновлюємо…</string>
+    <string name="returning_drive_restoring">Відновлення…</string>
     <string name="returning_drive_no_backup">Для цього облікового запису не знайдено резервної копії в Google Drive.</string>
     <string name="returning_drive_unreachable">Не вдалося під’єднатися до Google Drive. Перевірте з’єднання й спробуйте ще раз.</string>
     <string name="returning_drive_not_a_backup">Цей файл не є резервною копією Fud AI.</string>
     <string name="returning_drive_needs_update">Цю копію створено новішою версією Fud AI. Оновіть застосунок і спробуйте ще раз.</string>
-    <string name="returning_drive_setup_missing">У цій копії немає завершеного налаштування, тож завершімо його зараз.</string>
+    <string name="returning_drive_setup_missing">Ця резервна копія не містить завершеного налаштування, тож завершімо його зараз.</string>
     <string name="returning_health_importing">Імпортуємо з Health Connect…</string>
     <string name="returning_health_nothing">У Health Connect поки нічого імпортувати.</string>
     <string name="returning_health_nothing_new">У резервній копії вже було все з Health Connect.</string>

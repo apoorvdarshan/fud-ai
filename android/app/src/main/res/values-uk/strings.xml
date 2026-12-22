@@ -268,8 +268,6 @@
     <string name="onboarding_metric">Метрична</string>
     <string name="onboarding_height">Зріст</string>
     <string name="onboarding_weight">Вага</string>
-    <string name="onboarding_feet">Фути</string>
-    <string name="onboarding_inches">Дюйми</string>
 
     <string name="onboarding_activity_title">Наскільки ви активні?</string>
     <string name="onboarding_activity_subtitle">Оберіть на основі свого типового тижня, включно з роботою та вправами.</string>
@@ -297,13 +295,9 @@
     <string name="saved_meals_search_placeholder">Пошук збережених продуктів</string>
     <string name="saved_meals_no_match">Немає відповідних продуктів</string>
 
-    <string name="onboarding_pace_title_maintain">Ваш темп</string>
-    <string name="onboarding_pace_subtitle_maintain">Ми створимо збалансований план</string>
     <string name="onboarding_pace_title_change">Як швидко ви хочете\nдосягти своєї мети?</string>
     <string name="onboarding_pace_subtitle_lose">Швидкість схуднення за тиждень</string>
     <string name="onboarding_pace_subtitle_gain">Швидкість набору ваги за тиждень</string>
-    <string name="onboarding_pace_balanced_set">Збалансований темп установлено</string>
-    <string name="onboarding_pace_balanced_subtitle">Ми триматимемо калорії на стабільному рівні,\nщоб зберегти вашу поточну вагу.</string>
     <string name="onboarding_pace_per_week">на тиждень</string>
     <string name="onboarding_pace_slow">Повільно</string>
     <string name="onboarding_pace_recommended">Рекомендовано</string>
@@ -321,9 +315,6 @@
 
     <string name="onboarding_notifications_title">Отримуйте нагадування\nпро записи їжі</string>
     <string name="onboarding_notifications_subtitle">Отримуйте ненав’язливі нагадування під час прийомів їжі,\nщоб не пропускати записи.</string>
-    <string name="onboarding_notifications_enabled">Нагадування ввімкнено</string>
-    <string name="onboarding_notifications_allow">Дозволити сповіщення</string>
-    <string name="onboarding_notifications_change_anytime">Ви можете будь-коли змінити це в налаштуваннях.</string>
 
     <string name="onboarding_health_title">Підключіться до\nHealth Connect</string>
     <string name="onboarding_health_subtitle">Синхронізуйте харчування, кроки та вимірювання\nтіла автоматично.</string>
@@ -350,7 +341,6 @@
     <string name="onboarding_provider_recommended_subtitle">Доступний безкоштовний тариф, швидкий і точний</string>
     <string name="onboarding_provider_step_1">Отримайте безкоштовний ключ на aistudio.google.com/apikey</string>
     <string name="onboarding_provider_step_2">Обери провайдера та встав ключ нижче</string>
-    <string name="onboarding_provider_step_3">Вставте свій ключ — готово</string>
     <string name="onboarding_provider_footer">Підтримується 13 провайдерів. Ваш ключ залишається на \nцьому пристрої в зашифрованому вигляді.</string>
     <string name="onboarding_paste_api_key_helper">Вставте свій ключ API %1$s у поле вище. Текст підказки — не ключ.</string>
     <string name="onboarding_missing_api_key_title">Вставте свій ключ API %1$s</string>
@@ -362,16 +352,8 @@
     <string name="onboarding_ai_terms_checkbox">Я приймаю Умови використання та Політику конфіденційності, зокрема описану вище передачу даних провайдеру ШІ.</string>
     <string name="onboarding_ai_terms_and">і</string>
 
-    <string name="onboarding_building_calories">Калорії</string>
-    <string name="onboarding_building_carbs">Вуглеводи</string>
-    <string name="onboarding_building_protein">Білок</string>
-    <string name="onboarding_building_fats">Жири</string>
-    <string name="onboarding_building_health_score">Оцінка здоров\'я</string>
-    <string name="onboarding_building_percent_format">%1$d%%</string>
     <string name="onboarding_building_setting_up">Ми все налаштовуємо\nдля вас</string>
     <string name="onboarding_building_finalizing">Завершення обробки…</string>
-    <string name="onboarding_building_recommendation">Щоденна рекомендація для</string>
-    <string name="onboarding_building_bullet">•</string>
 
     <string name="onboarding_plan_title">Ваш план</string>
     <string name="onboarding_plan_subtitle">Торкніться будь-якого значення для редагування</string>
@@ -379,10 +361,6 @@
     <string name="onboarding_plan_doctor_title">Будь ласка, проконсультуйтеся з лікарем</string>
     <string name="onboarding_plan_doctor_message">Мінімальна рекомендація становить 1200 калорій на день.</string>
 
-    <string name="onboarding_plan_field_calories">Добова калорійність</string>
-    <string name="onboarding_plan_field_protein">Білок</string>
-    <string name="onboarding_plan_field_carbs">Вуглеводи</string>
-    <string name="onboarding_plan_field_fat">Жири</string>
 
     <!-- Home -->
     <plurals name="home_daily_steps">
@@ -1546,7 +1524,7 @@
     <string name="import_water_entries">Записи води</string>
     <string name="import_diary_success">Імпортовано %1$d записів щоденника.</string>
     <string name="import_replace_with_water_explanation">Заміна видаляє записи їжі в межах експортованого діапазону дат і відновлює їх із цього файлу. Записи води в цьому діапазоні також замінюються, якщо файл містить дані про воду. Старі файли лише з їжею не змінюють записи води. Відповідні записи їжі зберігають свої фото. Додавання залишає поточний щоденник і створює дублікати як нові записи.</string>
-    <string name="export_empty_diary">Немає записів їжі чи води у вибраному діапазоні.</string>
+    <string name="export_empty_diary">У вибраному діапазоні немає записів їжі, води чи ваги.</string>
     <string name="workout_rpe_label">Зусилля (RPE)</string>
     <string name="workout_rpe_help_strength">Необов\'язково — наскільки важким здалося це підходження. Силова шкала: 1 = дуже легко; 10 = максимальне зусилля. Допускаються десяткові значення. Залиште порожнім, якщо не впевнені.</string>
     <string name="workout_rpe_help_cr10">Необов\'язково — наскільки важким здалося це підходження. Шкала CR10: 0 = без зусилля; 10 = максимальне зусилля. Допускаються десяткові значення. Залиште порожнім, якщо не впевнені.</string>
@@ -1700,4 +1678,198 @@
         <item quantity="many">Скопіювати %1$d страв на сьогодні</item>
         <item quantity="other">Скопіювати %1$d страв на сьогодні</item>
     </plurals>
+    <string name="analysis_estimate_single">Зазвичай триває близько %1$d с</string>
+    <string name="analysis_estimate_range">Зазвичай триває близько %1$d–%2$d с</string>
+    <string name="analysis_stage_barcode">Пошук штрихкоду…</string>
+    <string name="analysis_stage_preparing_image">Підготовка фото…</string>
+    <string name="analysis_stage_preparing">Підготовка запиту…</string>
+    <string name="analysis_stage_requesting">Очікування відповіді постачальника ШІ…</string>
+    <string name="analysis_stage_responding">Читання відповіді…</string>
+    <string name="analysis_stage_validating">Перевірка даних про харчування…</string>
+    <string name="analysis_stage_fallback_attempt">Пробуємо резервну модель (спроба %1$d)…</string>
+    <string name="analysis_elapsed_seconds">Минуло %1$d с</string>
+    <string name="coach_analyze_image_default">Проаналізуй це зображення.</string>
+    <string name="delete_food_preview">Попередній перегляд</string>
+    <string name="delete_food_scope">Видаляються лише записи про їжу з попереднього перегляду. Вибране, вода та інші записи залишаться.</string>
+    <string name="delete_food_by_date">Видалити їжу за датами</string>
+    <string name="home_delete_water_title">Видалити запис води?</string>
+    <string name="home_delete_fasting_title">Видалити запис голодування?</string>
+    <string name="home_delete_water_message">Запис води буде видалено зі щоденника.</string>
+    <string name="home_delete_fasting_message">Завершене голодування буде видалено зі щоденника.</string>
+    <string name="failed_meal_draft_replace">Замінити збережену чернетку</string>
+    <string name="failed_meal_draft_discard">Видалити чернетку</string>
+    <string name="about_sherpa_notices">Примітки Sherpa-ONNX і моделей розпізнавання мовлення</string>
+    <string name="stt_api_error_local_model_unavailable">Ця модель розпізнавання мовлення не готова. Перевірте її завантаження в розділі «Налаштування → Розпізнавання мовлення».</string>
+    <string name="settings_model_requires_ram">Потрібен пристрій з %1$d ГБ оперативної пам’яті</string>
+    <string name="ai_photo_limit_note">Ваші налаштування ШІ дозволяють надсилати до %1$d фото за запит.</string>
+    <string name="adaptive_goals_updated_format">Оновлено до %1$s за вашими останніми даними.</string>
+    <string name="speech_description_local_parakeet">Розшифровує записи на цьому пристрої 25 європейськими мовами. Мова визначається автоматично.</string>
+    <string name="speech_description_local_qwen3_asr">Розшифровує записи на цьому пристрої 30 мовами, зокрема гінді. Мова визначається автоматично.</string>
+    <string name="voice_qwen_workspace_required">Налаштувати Qwen Live</string>
+    <string name="voice_qwen_workspace">ID робочого простору Qwen Live</string>
+    <string name="voice_qwen_workspace_key">Ключ API робочого простору</string>
+    <string name="voice_qwen_workspace_key_saved">Ключ робочого простору збережено.</string>
+    <string name="voice_qwen_workspace_save">Зберегти робочий простір</string>
+    <string name="voice_qwen_workspace_clear">Очистити робочий простір</string>
+    <string name="delete_food_count">Записи про їжу: %1$d</string>
+    <string name="delete_food_health_toggle">Також видалити відповідні дані про харчування з Health Connect</string>
+    <string name="delete_food_local_warning">Записи з попереднього перегляду буде видалено лише з Fud AI. Копії в Health Connect залишаться.</string>
+    <string name="delete_food_health_warning">Записи з попереднього перегляду буде видалено. Також буде надіслано запит на видалення відповідних даних про харчування, які Fud AI записав у Health Connect.</string>
+    <string name="delete_food_health_failed">Записи про їжу видалено з Fud AI, але деякі записи в Health Connect видалити не вдалося.</string>
+    <string name="delete_food_failed">Не вдалося завершити видалення записів про їжу. Перевірте щоденник, перш ніж спробувати ще раз.</string>
+    <string name="settings_health_water_sync">Записувати воду в Health Connect</string>
+    <string name="settings_health_water_sync_note">За замовчуванням вимкнено. Записує нові та змінені записи води з Fud AI, зокрема зміни з імпорту щоденника. Вимкнення не видаляє вже передані записи.</string>
+    <string name="failed_meal_draft_save">Зберегти як чернетку</string>
+    <string name="failed_meal_draft_retry">Повторити аналіз чернетки</string>
+    <string name="failed_meal_draft_error">Не вдалося відкрити збережену чернетку страви.</string>
+    <string name="widget_enable_in_app">Увімкніть у Fud AI</string>
+    <string name="ai_provider_local_gemma_e4b">Gemma 4 E4B (на пристрої)</string>
+    <string name="settings_speech_model">Модель розшифрування</string>
+    <string name="voice_qwen_workspace_help">Введіть ID робочого простору та його ключ із регіону Сінгапур в Alibaba Model Studio. Qwen Live не використовує ваш ключ API для чату.</string>
+    <string name="speech_provider_local_parakeet">Parakeet v3 (на пристрої)</string>
+    <string name="speech_provider_local_qwen3_asr">Qwen3-ASR 0.6B (на пристрої)</string>
+    <string name="analysis_stage_on_device">Обробка на вашому пристрої…</string>
+    <string name="stt_error_audio">Не вдалося записати звук</string>
+    <string name="stt_error_client">Помилка клієнта</string>
+    <string name="stt_error_permission">Немає доступу до мікрофона</string>
+    <string name="stt_error_network">Помилка мережі</string>
+    <string name="stt_error_network_timeout">Перевищено час очікування мережі</string>
+    <string name="stt_error_no_match">Мовлення не розпізнано</string>
+    <string name="stt_error_busy">Служба розпізнавання зайнята</string>
+    <string name="stt_error_server">Помилка сервера</string>
+    <string name="stt_error_speech_timeout">Мовлення не чути</string>
+    <string name="stt_error_server_disconnected">Служба розпізнавання мовлення від’єдналася</string>
+    <string name="stt_error_language_not_supported">Мова розпізнавання не підтримується на цьому пристрої</string>
+    <string name="stt_error_language_unavailable">Мова розпізнавання недоступна на цьому пристрої</string>
+    <string name="stt_error_generic_format">Помилка розпізнавання мовлення (%1$d)</string>
+    <string name="stt_api_error_no_key">Ключ API для розпізнавання мовлення не налаштовано. Додайте його в розділі «Налаштування → Розпізнавання мовлення».</string>
+    <string name="stt_api_error_network">Не вдалося під’єднатися до постачальника розпізнавання мовлення. Перевірте з’єднання й спробуйте ще раз.</string>
+    <string name="stt_api_error_api">Постачальник розпізнавання мовлення повернув помилку.</string>
+    <string name="stt_api_error_http">Постачальник розпізнавання мовлення повернув помилку (HTTP %1$d).</string>
+    <string name="stt_api_error_invalid_response">Не вдалося обробити відповідь із розшифровкою.</string>
+    <string name="stt_api_error_timeout">Перевищено час очікування розшифрування.</string>
+    <string name="stt_api_error_local_unavailable">Whisper Base не готовий на цьому пристрої. Перевірте завантаження в розділі «Налаштування → Розпізнавання мовлення».</string>
+    <string name="local_model_error_start">Не вдалося почати завантаження моделі.</string>
+    <string name="local_model_error_storage">Недостатньо вільного місця для %1$s.</string>
+    <string name="local_model_error_http">Не вдалося завантажити (HTTP %1$d).</string>
+    <string name="local_model_error_server">Сервер моделі повернув неочікувану відповідь.</string>
+    <string name="local_model_error_size">Розмір завантаженої моделі не збігається з розміром опублікованого файлу.</string>
+    <string name="local_model_error_incomplete">Модель завантажено не повністю.</string>
+    <string name="local_model_error_integrity">Завантажена модель не пройшла перевірку цілісності.</string>
+    <string name="local_model_error_install">Не вдалося встановити перевірену модель.</string>
+    <string name="local_model_error_write">Не вдалося зберегти модель у сховищі. Звільніть місце й спробуйте ще раз.</string>
+    <string name="local_model_error_network">Не вдалося під’єднатися до сервера моделі. Перевірте з’єднання й спробуйте ще раз.</string>
+    <string name="local_model_error_generic">Не вдалося завантажити модель.</string>
+    <string name="cloud_backup_error_no_backup">Резервну копію в Google Drive не знайдено.</string>
+    <string name="cloud_backup_error_sign_in_required">Спочатку увійдіть у Google Drive.</string>
+    <string name="cloud_backup_error_no_token">Google не повернув токен доступу.</string>
+    <string name="cloud_backup_error_list_failed">Не вдалося отримати список файлів у Google Drive (HTTP %1$d).</string>
+    <string name="cloud_backup_error_download_failed">Не вдалося завантажити з Google Drive (HTTP %1$d).</string>
+    <string name="cloud_backup_error_delete_failed">Не вдалося видалити з Google Drive (HTTP %1$d).</string>
+    <string name="cloud_backup_error_revoke_failed">Не вдалося вийти з облікового запису Google (HTTP %1$d).</string>
+    <string name="cloud_backup_error_upload_failed">Не вдалося завантажити в Google Drive (HTTP %1$d).</string>
+    <string name="cloud_backup_error_empty_response">Google Drive повернув порожню відповідь.</string>
+    <string name="cloud_backup_error_update_failed">Не вдалося оновити файл у Google Drive (HTTP %1$d).</string>
+    <string name="cloud_backup_error_network">Не вдалося під’єднатися до Google Drive. Перевірте з’єднання й спробуйте ще раз.</string>
+    <string name="cloud_backup_error_corrupt">Файл резервної копії пошкоджений або неповний. Спробуйте ще раз.</string>
+    <string name="cloud_backup_error_local_io">Не вдалося прочитати або записати файл на цьому телефоні.</string>
+    <string name="cloud_backup_sign_in_unregistered">Google не розпізнає цю збірку для резервного копіювання в Google Drive. Якщо ви встановили її з Google Play, зверніться до підтримки Fud AI.</string>
+    <string name="cd_flash_on">Спалах увімкнено</string>
+    <string name="cd_flash_auto">Автоспалах</string>
+    <string name="cd_flash_off">Спалах вимкнено</string>
+    <string name="vm_goals_updated_format">Оновлено до %1$s.</string>
+    <string name="about_sherpa_notices_load_error">Не вдалося завантажити примітки Sherpa-ONNX.</string>
+    <string name="workout_day_push">Жим</string>
+    <string name="workout_day_pull">Тяга</string>
+    <string name="workout_day_legs">Ноги</string>
+    <string name="workout_day_upper">Верх</string>
+    <string name="workout_day_lower">Низ</string>
+    <string name="workout_day_chest">Грудна клітка</string>
+    <string name="workout_day_shoulders">Плечі</string>
+    <string name="workout_day_chest_back">Груди + спина</string>
+    <string name="workout_day_shoulders_arms">Плечі + руки</string>
+    <string name="workout_day_accessory_core">Допоміжні/кор</string>
+    <string name="workout_day_biceps_triceps">Біцепс + трицепс</string>
+    <string name="workout_day_quads_hamstrings_glutes">Квадрицепси + біцепси стегон/сідниці</string>
+    <string name="workout_day_shoulders_lats_traps">Плечі + найширші/трапеції</string>
+    <string name="workout_day_core_accessory">Кор/допоміжні</string>
+    <string name="workout_day_strength_compound">Сила/базові</string>
+    <string name="workout_day_accessory_hypertrophy">Допоміжні/гіпертрофія</string>
+    <string name="exercise_level_beginner">Початковий</string>
+    <string name="exercise_level_intermediate">Середній</string>
+    <string name="exercise_level_expert">Просунутий</string>
+    <string name="workout_day_core">Кор</string>
+    <string name="workout_day_back">Спина</string>
+    <string name="workout_day_arms">Руки</string>
+    <string name="workout_filter_body_part">Частина тіла</string>
+    <string name="challenge_last_week">Минулий тиждень</string>
+    <plurals name="challenge_ends_in_days">
+        <item quantity="one">Завершиться через %1$d день</item>
+        <item quantity="few">Завершиться через %1$d дні</item>
+        <item quantity="many">Завершиться через %1$d днів</item>
+        <item quantity="other">Завершиться через %1$d дня</item>
+    </plurals>
+    <string name="challenge_ends_today">Завершується сьогодні</string>
+    <string name="challenge_final_results">Підсумкові результати</string>
+    <plurals name="challenge_people_ranked">
+        <item quantity="one">У рейтингу %1$d людина</item>
+        <item quantity="few">У рейтингу %1$d людини</item>
+        <item quantity="many">У рейтингу %1$d людей</item>
+        <item quantity="other">У рейтингу %1$d людини</item>
+    </plurals>
+    <plurals name="challenge_points">
+        <item quantity="one">%1$d бал</item>
+        <item quantity="few">%1$d бали</item>
+        <item quantity="many">%1$d балів</item>
+        <item quantity="other">%1$d бала</item>
+    </plurals>
+    <string name="challenge_rank_up">На %1$d вище, ніж учора</string>
+    <string name="challenge_rank_down">На %1$d нижче, ніж учора</string>
+    <string name="challenge_rank_same">Те саме місце, що й учора</string>
+    <plurals name="challenge_points_behind">
+        <item quantity="one">%2$s попереду на %1$d бал</item>
+        <item quantity="few">%2$s попереду на %1$d бали</item>
+        <item quantity="many">%2$s попереду на %1$d балів</item>
+        <item quantity="other">%2$s попереду на %1$d бала</item>
+    </plurals>
+    <plurals name="challenge_points_ahead">
+        <item quantity="one">Ви попереду всіх, %2$s відстає на %1$d бал</item>
+        <item quantity="few">Ви попереду всіх, %2$s відстає на %1$d бали</item>
+        <item quantity="many">Ви попереду всіх, %2$s відстає на %1$d балів</item>
+        <item quantity="other">Ви попереду всіх, %2$s відстає на %1$d бала</item>
+    </plurals>
+    <string name="challenge_in_the_lead">Ви попереду всіх</string>
+    <string name="challenge_log_first_food">Зробіть перший запис про їжу цього тижня, щоб потрапити до рейтингу.</string>
+    <string name="challenge_finished_rank">Ваше місце: %1$s</string>
+    <string name="challenge_not_ranked_last_week">Минулого тижня вас не було в рейтингу.</string>
+    <string name="challenge_your_week">Ваш тиждень</string>
+    <string name="challenge_habit_food">Запис їжі</string>
+    <string name="challenge_habit_nutrition">Калорії та білок</string>
+    <plurals name="challenge_foods">
+        <item quantity="one">%1$d запис</item>
+        <item quantity="few">%1$d записи</item>
+        <item quantity="many">%1$d записів</item>
+        <item quantity="other">%1$d запису</item>
+    </plurals>
+    <string name="challenge_nothing_logged">Поки немає записів</string>
+    <string name="challenge_water_now">%1$s з %2$s</string>
+    <string name="challenge_workout_not_yet">Поки немає</string>
+    <string name="challenge_water_off">Облік води вимкнено</string>
+    <string name="challenge_count_health_workouts_note">Враховується лише те, чи було того дня тренування.</string>
+    <string name="challenge_board_empty">У рейтингу поки нікого немає. Запишіть їжу, і ваше ім’я з’явиться першим.</string>
+    <string name="challenge_points_so_far">Ваші бали за цей тиждень</string>
+    <string name="challenge_rule_food">Будь-яка їжа, записана того дня.</string>
+    <string name="challenge_rule_nutrition" formatted="false">До 25 за калорії: максимум, якщо відхилення від цілі не перевищує 5%, а що воно більше, то менше балів. До 15 за білок: максимум, коли ціль виконано.</string>
+    <string name="challenge_rule_water">Максимум, коли ціль за водою виконано, а на шляху до неї — частина балів.</string>
+    <string name="challenge_rule_total">До 100 балів на день, 700 на тиждень. Сьогоднішні бали змінюються, коли ви додаєте записи. За рівності вище той, у кого більше днів із записами їжі, а потім той, хто набрав бали раніше.</string>
+    <string name="challenge_what_others_see">Що бачать інші</string>
+    <string name="challenge_what_others_see_body">Ваше ім’я та посилання, місце, бали й скільки днів ви записували їжу, виконували цілі та тренувалися. Вони ніколи не побачать, що ви їли, вашу вагу й дані про здоров’я.</string>
+    <string name="challenge_nutrition_now">%1$s з %2$s · %3$s з %4$s г білка</string>
+    <string name="challenge_workout_done">Виконано</string>
+    <string name="challenge_count_health_workouts">Враховувати тренування з Health Connect</string>
+    <string name="challenge_rule_workout">Тренування у Fud AI або з Health Connect, якщо ви це ввімкнете.</string>
+    <string name="home_planned">Заплановано</string>
+    <string name="home_planned_hint">Заплановану їжу буде враховано, коли настане цей день.</string>
+    <string name="onboarding_target_below_healthy_weight">Цільова вага нижча за здоровий діапазон для вашого зросту. Спершу порадьтеся з лікарем.</string>
+    <string name="export_diary_explanation">Експортує записані прийоми їжі, підсумки харчування, споживання води та вагу тіла у файл, який можна зберегти або надіслати в інший застосунок.</string>
 </resources>

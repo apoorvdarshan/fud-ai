@@ -18,4 +18,8 @@
     <string name="health_import_local_only">Son copias locales. Las ediciones y eliminaciones se quedan en Fud AI. Repetir una importación omite los registros ya importados; no los actualiza.</string>
     <string name="health_import_done">Se importaron %1$d registros a tu diario.</string>
     <string name="health_import_close">Cerrar</string>
+    <string name="health_import_range_summary">Fechas solicitadas: del %1$s al %2$s, ambas incluidas. Fecha del dispositivo: %3$s. Zona horaria: %4$s.</string>
+    <string name="health_import_history_unsupported">Health Connect no indica que el acceso al historial sea compatible con este dispositivo. El periodo solicitado va más allá de los últimos 30 días y esta app no puede confirmar que tenga acceso completo a él. No se ha importado ningún registro.</string>
+    <string name="health_import_rate_limited">Health Connect ha rechazado temporalmente las solicitudes porque se superó su cuota. No es un error de validación de fechas. Espera antes de volver a intentarlo; no se ha importado ningún registro.</string>
+    <string name="health_import_read_failed">No se pudo leer por completo la vista previa de nutrición. Esto no confirma que haya un problema de fechas o permisos. No se ha importado ningún registro.</string>
 </resources>

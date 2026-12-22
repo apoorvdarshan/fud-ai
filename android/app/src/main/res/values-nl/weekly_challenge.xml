@@ -3,18 +3,11 @@
     <string name="challenge_destination_progress">Voortgang</string>
     <string name="challenge_destination_weekly">Uitdaging</string>
     <string name="challenge_destination_health">Gezondheid</string>
-    <string name="challenge_title">Weekuitdaging</string>
-    <string name="challenge_week_range">%1$s – %2$s</string>
     <string name="challenge_last_updated">Laatst bijgewerkt: %1$s</string>
     <string name="challenge_offline_status">Offline · laatst opgeslagen klassement wordt getoond</string>
-    <string name="challenge_not_updated">Nog niet bijgewerkt</string>
     <string name="challenge_intro_title">Bouw samen aan gezonde gewoonten</string>
     <string name="challenge_intro_body">Doe vrijwillig mee en vergelijk wekelijkse mijlpalen voor activiteit, voeding, regelmaat en hydratatie. Je persoonlijke Voortgang blijft beschikbaar zonder deelname.</string>
-    <string name="challenge_privacy_disclosure">Fud AI berekent alles op je apparaat. Alleen het begin van de week, totaalscore, aantallen geldige activiteits-, voedings-, regelmaat- en hydratatiedagen en totale activiteitscalorieën worden geüpload. Namen van voeding, maaltijden, gewicht, trainingsdetails en Health Connect-gegevens worden nooit geüpload.</string>
-    <string name="challenge_public_profile_disclosure">Alleen je weergavenaam en eventueel één X- of Instagram-gebruikersnaam zijn zichtbaar voor deelnemers. Gewicht en gewichtsverlies krijgen nooit een rang.</string>
     <string name="challenge_points_title">Zo werken punten</string>
-    <string name="challenge_points_explanation" formatted="false">Activiteit: een dag met positief geregistreerd trainingsverbruik. Voeding: dagelijkse calorieën binnen 85–115% van je doel. Regelmaat: die dag is voeding geregistreerd. Hydratatie: waterdoel gehaald wanneer bijhouden is ingeschakeld. Totaal: de vier aantallen dagen opgeteld, maximaal 28.</string>
-    <string name="challenge_rank_order">De categorie die je bekijkt telt eerst. Bij een gelijke stand beslissen de andere dagaantallen. Daarna komen de trainingscalorieën. Bij Activiteit komen de calorieën vóór de andere dagen. Als de week daarna nog gelijk is, blijft degene voor die die totalen het eerst haalde. Dezelfde totalen opnieuw opslaan verandert dat moment niet.</string>
     <string name="challenge_page_previous">Vorige</string>
     <string name="challenge_page_next">Volgende</string>
     <string name="challenge_join_action">Meedoen aan uitdaging</string>
@@ -22,17 +15,8 @@
     <string name="challenge_pending_delete_message">Je uitdagingsprofiel is verborgen op dit apparaat. Fud AI probeert het externe profiel en de weekscores opnieuw te verwijderen wanneer je online bent.</string>
     <string name="challenge_retry_deletion">Verwijdering opnieuw proberen</string>
     <string name="challenge_category_overall">Totaal</string>
-    <string name="challenge_category_activity">Activiteit</string>
-    <string name="challenge_category_nutrition">Voeding</string>
-    <string name="challenge_category_consistency">Regelmaat</string>
-    <string name="challenge_category_hydration">Hydratatie</string>
-    <string name="challenge_my_position">Mijn positie</string>
     <string name="challenge_rank_format">Nr. %1$d</string>
     <string name="challenge_unranked">Niet gerangschikt</string>
-    <string name="challenge_points_format">%1$d/28 pnt.</string>
-    <string name="challenge_days_format">%1$d/7 dagen</string>
-    <string name="challenge_days_kcal_format">%1$d/7 dagen · %2$d kcal</string>
-    <string name="challenge_days_kj_format">%1$d/7 dagen · %2$d kJ</string>
     <string name="challenge_weekly_breakdown">Deze week</string>
     <string name="challenge_edit_profile">Profiel bewerken</string>
     <string name="challenge_leave_action">Verlaten</string>
@@ -44,7 +28,6 @@
     <string name="challenge_report_action">Rapporteren</string>
     <string name="challenge_block_action">Blokkeren</string>
     <string name="challenge_open_social">@%1$s openen op %2$s</string>
-    <string name="challenge_social_display">@%1$s · %2$s</string>
     <string name="challenge_join_title">Meedoen aan de Weekuitdaging</string>
     <string name="challenge_edit_title">Uitdagingsprofiel bewerken</string>
     <string name="challenge_display_name_label">Weergavenaam</string>

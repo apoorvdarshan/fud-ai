@@ -18,4 +18,5 @@
     <string name="ai_error_local_unavailable">Środowisko AI na urządzeniu jest niedostępne. Sprawdź pobrany model w Ustawienia → Modele AI.</string>
     <string name="ai_error_truncated">Odpowiedź AI została dwukrotnie ucięta. Spróbuj krótszego tekstu lub innego modelu.</string>
     <string name="ai_error_both_failed">Zarówno %1$s, jak i zapasowy %2$s zawiodły. %3$s</string>
+    <string name="ai_error_photo_limit">Limit zdjęć na żądanie u wybranego dostawcy AI: %1$d. Nie wybieraj ich więcej.</string>
 </resources>

@@ -18,4 +18,5 @@
     <string name="ai_error_local_unavailable">设备端 AI 运行环境不可用。请在“设置 → AI 模型”中检查已下载的模型。</string>
     <string name="ai_error_truncated">AI 响应两次被截断。请尝试更短的输入或换一个模型。</string>
     <string name="ai_error_both_failed">%1$s 和备用 %2$s 均失败。%3$s</string>
+    <string name="ai_error_photo_limit">所选 AI 提供商每次请求最多接受 %1$d 张照片。请勿选择超过此数量的照片。</string>
 </resources>

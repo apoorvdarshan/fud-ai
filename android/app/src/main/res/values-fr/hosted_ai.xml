@@ -101,7 +101,6 @@
     <string name="onboarding_ai_hosted_subtitle">Fud AI exécute l’IA pour vous, sans clé API à configurer. Vous pouvez passer à votre propre clé à tout moment dans les Réglages.</string>
     <string name="onboarding_ai_hosted_active">Forfait actif : %s</string>
     <string name="onboarding_ai_hosted_inactive">Vous disposez de 3 scans IA gratuits pour essayer Fud AI. Ensuite, choisissez Plus ou passez à votre propre clé dans les Réglages. Rien n’est verrouillé dans l’app.</string>
-    <string name="onboarding_ai_hosted_use_byok">Utiliser BYOK à la place</string>
     <string name="onboarding_ai_hosted_notice_analysis_body">Les photos de repas, les transcriptions vocales et les repas saisis sont traités par le service hébergé de Fud AI.</string>
     <string name="onboarding_ai_hosted_notice_local_body">Ton journal alimentaire, ton historique de poids et ton historique de masse grasse restent sur cet appareil.</string>
 
@@ -115,4 +114,12 @@
     <string name="tip_thanks_title">Merci !</string>
     <string name="tip_thanks_body">Votre soutien permet à Fud AI de rester gratuit pour tous.</string>
     <string name="tip_unavailable">Les pourboires sont indisponibles pour le moment.</string>
+    <plurals name="hosted_free_done_title">
+        <item quantity="one">Vous avez enregistré %d repas</item>
+        <item quantity="many">Vous avez enregistré %d repas</item>
+        <item quantity="other">Vous avez enregistré %d repas</item>
+    </plurals>
+    <string name="hosted_free_done_body">Vos 3 scans gratuits sont épuisés. Continuez avec Plus, ou utilisez gratuitement votre propre clé d’IA.</string>
+    <string name="hosted_free_done_title_short">Vos scans gratuits sont épuisés</string>
+    <string name="hosted_free_done_body_short">Continuez avec Plus, ou utilisez gratuitement votre propre clé d’IA.</string>
 </resources>

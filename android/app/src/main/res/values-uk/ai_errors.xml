@@ -18,4 +18,5 @@
     <string name="ai_error_local_unavailable">Локальне середовище ШІ недоступне. Перевірте завантажену модель у Налаштування → Моделі ШІ.</string>
     <string name="ai_error_truncated">Відповідь ШІ двічі обрізано. Спробуйте коротший ввід або іншу модель.</string>
     <string name="ai_error_both_failed">%1$s і резервний %2$s не спрацювали. %3$s</string>
+    <string name="ai_error_photo_limit">Вибраний постачальник ШІ приймає не більше %1$d фото за запит. Не вибирайте більше.</string>
 </resources>

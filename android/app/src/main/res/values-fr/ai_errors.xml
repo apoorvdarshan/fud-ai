@@ -18,4 +18,5 @@
     <string name="ai_error_local_unavailable">Le moteur d’IA sur l’appareil est indisponible. Vérifiez le modèle téléchargé dans Réglages → Modèles d’IA.</string>
     <string name="ai_error_truncated">La réponse de l’IA a été tronquée deux fois. Essayez une saisie plus courte ou un autre modèle.</string>
     <string name="ai_error_both_failed">%1$s et le secours %2$s ont tous deux échoué. %3$s</string>
+    <string name="ai_error_photo_limit">Le fournisseur d’IA sélectionné accepte au maximum %1$d photos par requête. Ne dépassez pas ce nombre dans votre sélection.</string>
 </resources>

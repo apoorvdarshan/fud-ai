@@ -18,4 +18,5 @@
     <string name="ai_error_local_unavailable">온디바이스 AI 런타임을 사용할 수 없습니다. 설정 → AI 모델에서 다운로드한 모델을 확인하세요.</string>
     <string name="ai_error_truncated">AI 응답이 두 번 잘렸습니다. 더 짧게 입력하거나 다른 모델을 사용해 보세요.</string>
     <string name="ai_error_both_failed">%1$s와 대체 %2$s 모두 실패했습니다. %3$s</string>
+    <string name="ai_error_photo_limit">선택한 AI 제공자는 요청당 사진을 최대 %1$d장까지 받습니다. 이 수를 넘지 않게 사진을 선택하세요.</string>
 </resources>

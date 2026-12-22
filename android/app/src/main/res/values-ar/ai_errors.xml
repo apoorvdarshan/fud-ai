@@ -18,4 +18,5 @@
     <string name="ai_error_local_unavailable">بيئة تشغيل الذكاء الاصطناعي على الجهاز غير متاحة. تحقق من النموذج الذي تم تنزيله في الإعدادات ← نماذج الذكاء الاصطناعي.</string>
     <string name="ai_error_truncated">تم اقتطاع رد الذكاء الاصطناعي مرتين. جرّب إدخالًا أقصر أو نموذجًا آخر.</string>
     <string name="ai_error_both_failed">فشل كل من %1$s والبديل %2$s. %3$s</string>
+    <string name="ai_error_photo_limit">الحد الأقصى للصور في كل طلب لدى مزود الذكاء الاصطناعي المحدد: %1$d. لا تتجاوز هذا العدد عند الاختيار.</string>
 </resources>

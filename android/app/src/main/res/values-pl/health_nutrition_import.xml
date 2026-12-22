@@ -18,4 +18,8 @@
     <string name="health_import_local_only">To lokalne kopie. Edycje i usunięcia pozostają w Fud AI. Ponowny import pomija wcześniej zaimportowane zapisy; nie aktualizuje ich.</string>
     <string name="health_import_done">Zaimportowano zapisy do dziennika: %1$d.</string>
     <string name="health_import_close">Zamknij</string>
+    <string name="health_import_range_summary">Wybrane daty: od %1$s do %2$s włącznie. Data na urządzeniu: %3$s. Strefa czasowa: %4$s.</string>
+    <string name="health_import_history_unsupported">Health Connect nie zgłasza obsługi dostępu do historii na tym urządzeniu. Wybrany zakres wykracza poza ostatnie 30 dni, a aplikacja nie może potwierdzić, że ma do niego pełny dostęp. Nie zaimportowano żadnych zapisów.</string>
+    <string name="health_import_rate_limited">Health Connect tymczasowo odrzuca żądania, ponieważ przekroczono ich limit. To nie jest błąd sprawdzania dat. Odczekaj chwilę, zanim spróbujesz ponownie; nie zaimportowano żadnych zapisów.</string>
+    <string name="health_import_read_failed">Nie udało się w całości odczytać podglądu danych o odżywianiu. Nie musi to oznaczać problemu z datami ani uprawnieniami. Nie zaimportowano żadnych zapisów.</string>
 </resources>

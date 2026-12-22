@@ -302,8 +302,6 @@
     <string name="onboarding_metric">Metrisch</string>
     <string name="onboarding_height">Lengte</string>
     <string name="onboarding_weight">Gewicht</string>
-    <string name="onboarding_feet">Voet</string>
-    <string name="onboarding_inches">Inches</string>
 
     <string name="onboarding_activity_title">Hoe actief ben je?</string>
     <string name="onboarding_activity_subtitle">Kies op basis van je gemiddelde week, inclusief werk en training.</string>
@@ -320,13 +318,9 @@
     <string name="onboarding_body_fat_ranges">Normale bereiken: mannen 10–25%, vrouwen 18–35%</string>
     <string name="onboarding_body_fat_no_worries">Geen zorgen! We gebruiken een standaardformule\ngebaseerd op je lengte, gewicht en leeftijd.</string>
 
-    <string name="onboarding_pace_title_maintain">Jouw tempo</string>
-    <string name="onboarding_pace_subtitle_maintain">We stellen een gebalanceerd plan in</string>
     <string name="onboarding_pace_title_change">Hoe snel wil je\nje doel bereiken?</string>
     <string name="onboarding_pace_subtitle_lose">Snelheid van gewichtsverlies per week</string>
     <string name="onboarding_pace_subtitle_gain">Snelheid van gewichtstoename per week</string>
-    <string name="onboarding_pace_balanced_set">Gebalanceerd tempo ingesteld</string>
-    <string name="onboarding_pace_balanced_subtitle">We houden je calorieën stabiel\nom je huidige gewicht te behouden.</string>
     <string name="onboarding_pace_per_week">per week</string>
     <string name="onboarding_pace_slow">Langzaam</string>
     <string name="onboarding_pace_recommended">Aanbevolen</string>
@@ -342,9 +336,6 @@
 
     <string name="onboarding_notifications_title">Word herinnerd om\nmaaltijden te loggen</string>
     <string name="onboarding_notifications_subtitle">Krijg vriendelijke herinneringen op maaltijden\nzodat je nooit vergeet bij te houden.</string>
-    <string name="onboarding_notifications_enabled">Herinneringen ingeschakeld</string>
-    <string name="onboarding_notifications_allow">Meldingen toestaan</string>
-    <string name="onboarding_notifications_change_anytime">Je kunt dit altijd wijzigen in Instellingen.</string>
 
     <string name="onboarding_health_title">Verbinden met\nHealth Connect</string>
     <string name="onboarding_health_subtitle">Houd je voeding, stappen en lichaams-\nmetingen automatisch gesynchroniseerd.</string>
@@ -371,7 +362,6 @@
     <string name="onboarding_provider_recommended_subtitle">Gratis abonnement beschikbaar, snel &amp; nauwkeurig</string>
     <string name="onboarding_provider_step_1">Haal een gratis sleutel op bij aistudio.google.com/apikey</string>
     <string name="onboarding_provider_step_2">Kies een provider en plak je sleutel hieronder</string>
-    <string name="onboarding_provider_step_3">Plak je sleutel — klaar</string>
     <string name="onboarding_provider_footer">13 providers ondersteund. Je sleutel blijft op\ndit apparaat, versleuteld.</string>
     <string name="onboarding_paste_api_key_helper">Plak je %1$s-API-sleutel in het veld hierboven. De hinttekst is geen sleutel.</string>
     <string name="onboarding_missing_api_key_title">Plak je %1$s-API-sleutel</string>
@@ -383,16 +373,8 @@
     <string name="onboarding_ai_terms_checkbox">Ik accepteer de Servicevoorwaarden en het Privacybeleid, inclusief het hierboven beschreven delen van gegevens met de AI-provider.</string>
     <string name="onboarding_ai_terms_and">en</string>
 
-    <string name="onboarding_building_calories">Calorieën</string>
-    <string name="onboarding_building_carbs">Koolhydraten</string>
-    <string name="onboarding_building_protein">Eiwit</string>
-    <string name="onboarding_building_fats">Vetten</string>
-    <string name="onboarding_building_health_score">Gezondheidsscore</string>
-    <string name="onboarding_building_percent_format">%1$d%%</string>
     <string name="onboarding_building_setting_up">We zetten alles\nvoor je klaar</string>
     <string name="onboarding_building_finalizing">Resultaten afronden…</string>
-    <string name="onboarding_building_recommendation">Dagelijkse aanbeveling voor</string>
-    <string name="onboarding_building_bullet">•</string>
 
     <string name="onboarding_plan_title">Jouw plan</string>
     <string name="onboarding_plan_subtitle">Tik op een waarde om te bewerken</string>
@@ -400,10 +382,6 @@
     <string name="onboarding_plan_doctor_title">Raadpleeg een arts</string>
     <string name="onboarding_plan_doctor_message">De minimale aanbeveling is 1.200 calorieën per dag.</string>
 
-    <string name="onboarding_plan_field_calories">Dagelijkse calorieën</string>
-    <string name="onboarding_plan_field_protein">Eiwit</string>
-    <string name="onboarding_plan_field_carbs">Koolhydraten</string>
-    <string name="onboarding_plan_field_fat">Vet</string>
 
     <!-- Home -->
     <plurals name="home_daily_steps">
@@ -1405,7 +1383,7 @@
     <string name="import_water_entries">Wateritems</string>
     <string name="import_diary_success">%1$d dagboekitems geïmporteerd.</string>
     <string name="import_replace_with_water_explanation">Vervangen verwijdert voedingslogs binnen het geëxporteerde datumbereik en zet ze terug vanuit dit bestand. Waterlogs in dat bereik worden ook vervangen als het bestand watergegevens bevat. Oudere bestanden met alleen voeding laten waterlogs ongewijzigd. Overeenkomende voedingsitems behouden hun foto’s. Toevoegen behoudt het huidige dagboek en maakt dubbele items aan als nieuwe items.</string>
-    <string name="export_empty_diary">Geen voedings- of wateritems in het geselecteerde bereik.</string>
+    <string name="export_empty_diary">Er zijn geen voedings-, water- of gewichtsitems in het geselecteerde bereik.</string>
     <string name="workout_rpe_label">Inspanning (RPE)</string>
     <string name="workout_rpe_help_strength">Optioneel — hoe zwaar deze set voelde. Krachtschaal: 1 = heel licht; 10 = maximale inspanning. Decimalen zijn toegestaan. Laat leeg als je het niet zeker weet.</string>
     <string name="workout_rpe_help_cr10">Optioneel — hoe zwaar deze set voelde. CR10-schaal: 0 = geen inspanning; 10 = maximale inspanning. Decimalen zijn toegestaan. Laat leeg als je het niet zeker weet.</string>
@@ -1659,4 +1637,186 @@
         <item quantity="one">%1$d voedingsmiddel kopiëren naar vandaag</item>
         <item quantity="other">%1$d voedingsmiddelen kopiëren naar vandaag</item>
     </plurals>
+    <string name="analysis_estimate_single">Duurt meestal ongeveer %1$d s</string>
+    <string name="analysis_estimate_range">Duurt meestal ongeveer %1$d–%2$d s</string>
+    <string name="analysis_stage_barcode">Barcode opzoeken…</string>
+    <string name="analysis_stage_preparing_image">Je foto voorbereiden…</string>
+    <string name="analysis_stage_preparing">Je verzoek voorbereiden…</string>
+    <string name="analysis_stage_requesting">Wachten op de AI-provider…</string>
+    <string name="analysis_stage_responding">Het antwoord lezen…</string>
+    <string name="analysis_stage_validating">De voedingsgegevens controleren…</string>
+    <string name="analysis_stage_fallback_attempt">Reservemodel proberen (poging %1$d)…</string>
+    <string name="analysis_elapsed_seconds">%1$d s verstreken</string>
+    <string name="coach_analyze_image_default">Analyseer deze afbeelding.</string>
+    <string name="delete_food_preview">Voorbeeld</string>
+    <string name="delete_food_scope">Alleen de voedingsitems in het voorbeeld worden verwijderd. Favorieten, water en andere logs blijven bewaard.</string>
+    <string name="delete_food_by_date">Voeding op datum verwijderen</string>
+    <string name="home_delete_water_title">Wateritem verwijderen?</string>
+    <string name="home_delete_fasting_title">Vastenperiode verwijderen?</string>
+    <string name="home_delete_water_message">Hiermee wordt het wateritem uit je dagboek verwijderd.</string>
+    <string name="home_delete_fasting_message">Hiermee wordt de voltooide vastenperiode uit je dagboek verwijderd.</string>
+    <string name="failed_meal_draft_replace">Opgeslagen maaltijdconcept vervangen</string>
+    <string name="failed_meal_draft_discard">Concept verwerpen</string>
+    <string name="about_sherpa_notices">Kennisgevingen voor Sherpa-ONNX en spraakmodellen</string>
+    <string name="stt_api_error_local_model_unavailable">Dit spraakmodel is niet klaar voor gebruik. Controleer de download in Instellingen → Spraak-naar-tekst.</string>
+    <string name="settings_model_requires_ram">Vereist een apparaat met %1$d GB RAM</string>
+    <string name="ai_photo_limit_note">Je AI-configuratie accepteert maximaal %1$d foto\'s per verzoek.</string>
+    <string name="adaptive_goals_updated_format">Bijgewerkt naar %1$s op basis van je nieuwste gegevens.</string>
+    <string name="speech_description_local_parakeet">Transcribeert opnamen op dit apparaat in 25 Europese talen. Herkent de taal automatisch.</string>
+    <string name="speech_description_local_qwen3_asr">Transcribeert opnamen op dit apparaat in 30 talen, waaronder Hindi. Herkent de taal automatisch.</string>
+    <string name="voice_qwen_workspace_required">Qwen Live instellen</string>
+    <string name="voice_qwen_workspace">Workspace-ID voor Qwen Live</string>
+    <string name="voice_qwen_workspace_key">API-sleutel van workspace</string>
+    <string name="voice_qwen_workspace_key_saved">Er is een workspacesleutel opgeslagen.</string>
+    <string name="voice_qwen_workspace_save">Workspace opslaan</string>
+    <string name="voice_qwen_workspace_clear">Workspace wissen</string>
+    <string name="delete_food_count">Voedingsitems: %1$d</string>
+    <string name="delete_food_health_toggle">Ook bijbehorende voedingsgegevens uit Health Connect verwijderen</string>
+    <string name="delete_food_local_warning">Hiermee worden de items uit het voorbeeld alleen uit Fud AI verwijderd. Kopieën in Health Connect blijven bewaard.</string>
+    <string name="delete_food_health_warning">Hiermee worden de items uit het voorbeeld verwijderd. Ook wordt gevraagd om de bijbehorende voedingsgegevens te verwijderen die Fud AI in Health Connect heeft gezet.</string>
+    <string name="delete_food_health_failed">De voedingsitems zijn uit Fud AI verwijderd, maar sommige gegevens in Health Connect konden niet worden verwijderd.</string>
+    <string name="delete_food_failed">Het verwijderen van voedingsitems kon niet worden voltooid. Controleer je dagboek voordat je het opnieuw probeert.</string>
+    <string name="settings_health_water_sync">Waterlogs naar Health Connect schrijven</string>
+    <string name="settings_health_water_sync_note">Standaard uit. Schrijft nieuwe of gewijzigde waterlogs van Fud AI weg, ook wijzigingen door dagboekimports. Als je dit uitzet, worden al gedeelde gegevens niet verwijderd.</string>
+    <string name="failed_meal_draft_save">Opslaan als concept</string>
+    <string name="failed_meal_draft_retry">Opgeslagen concept opnieuw proberen</string>
+    <string name="failed_meal_draft_error">Kan het opgeslagen maaltijdconcept niet openen.</string>
+    <string name="widget_enable_in_app">Inschakelen in Fud AI</string>
+    <string name="ai_provider_local_gemma_e4b">Gemma 4 E4B (op het apparaat)</string>
+    <string name="settings_speech_model">Transcriptiemodel</string>
+    <string name="voice_qwen_workspace_help">Voer de workspace-ID en een sleutel voor die workspace in uit de regio Singapore van Alibaba Model Studio. Qwen Live gebruikt niet de API-sleutel van je chat.</string>
+    <string name="speech_provider_local_parakeet">Parakeet v3 (op het apparaat)</string>
+    <string name="speech_provider_local_qwen3_asr">Qwen3-ASR 0.6B (op het apparaat)</string>
+    <string name="analysis_stage_on_device">Wordt uitgevoerd op je apparaat…</string>
+    <string name="stt_error_audio">Audio-opname mislukt</string>
+    <string name="stt_error_client">Clientfout</string>
+    <string name="stt_error_permission">Microfoontoestemming ontbreekt</string>
+    <string name="stt_error_network">Netwerkfout</string>
+    <string name="stt_error_network_timeout">Time-out van netwerk</string>
+    <string name="stt_error_no_match">Geen spraak herkend</string>
+    <string name="stt_error_busy">Spraakherkenning is bezet</string>
+    <string name="stt_error_server">Serverfout</string>
+    <string name="stt_error_speech_timeout">Geen spraakinvoer</string>
+    <string name="stt_error_server_disconnected">Verbinding met spraakdienst verbroken</string>
+    <string name="stt_error_language_not_supported">Spraaktaal wordt niet ondersteund op dit apparaat</string>
+    <string name="stt_error_language_unavailable">Spraaktaal is niet beschikbaar op dit apparaat</string>
+    <string name="stt_error_generic_format">Spraakfout (%1$d)</string>
+    <string name="stt_api_error_no_key">Geen API-sleutel ingesteld voor spraak-naar-tekst. Voeg er een toe via Instellingen → Spraak-naar-tekst.</string>
+    <string name="stt_api_error_network">Kan de spraakprovider niet bereiken. Controleer je verbinding en probeer het opnieuw.</string>
+    <string name="stt_api_error_api">De spraakprovider gaf een fout terug.</string>
+    <string name="stt_api_error_http">De spraakprovider gaf een fout terug (HTTP %1$d).</string>
+    <string name="stt_api_error_invalid_response">Het transcriptieantwoord kon niet worden gelezen.</string>
+    <string name="stt_api_error_timeout">De transcriptie duurde te lang.</string>
+    <string name="stt_api_error_local_unavailable">Whisper Base is niet klaar voor gebruik op dit apparaat. Controleer de download in Instellingen → Spraak-naar-tekst.</string>
+    <string name="local_model_error_start">De modeldownload kon niet worden gestart.</string>
+    <string name="local_model_error_storage">Niet genoeg vrije opslagruimte voor %1$s.</string>
+    <string name="local_model_error_http">Download mislukt (HTTP %1$d).</string>
+    <string name="local_model_error_server">De modelserver gaf een onverwacht antwoord.</string>
+    <string name="local_model_error_size">De grootte van de modeldownload komt niet overeen met het gepubliceerde bestand.</string>
+    <string name="local_model_error_incomplete">De modeldownload was onvolledig.</string>
+    <string name="local_model_error_integrity">De integriteitscontrole van de modeldownload is mislukt.</string>
+    <string name="local_model_error_install">Het geverifieerde model kon niet worden geïnstalleerd.</string>
+    <string name="local_model_error_write">Het model kon niet worden opgeslagen. Maak ruimte vrij en probeer het opnieuw.</string>
+    <string name="local_model_error_network">Kan de modelserver niet bereiken. Controleer je verbinding en probeer het opnieuw.</string>
+    <string name="local_model_error_generic">Modeldownload mislukt.</string>
+    <string name="cloud_backup_error_no_backup">Geen Google Drive-back-up gevonden.</string>
+    <string name="cloud_backup_error_sign_in_required">Log eerst in bij Google Drive.</string>
+    <string name="cloud_backup_error_no_token">Google gaf geen toegangstoken terug.</string>
+    <string name="cloud_backup_error_list_failed">Bestandslijst van Google Drive ophalen mislukt (HTTP %1$d).</string>
+    <string name="cloud_backup_error_download_failed">Downloaden van Google Drive mislukt (HTTP %1$d).</string>
+    <string name="cloud_backup_error_delete_failed">Verwijderen uit Google Drive mislukt (HTTP %1$d).</string>
+    <string name="cloud_backup_error_revoke_failed">Uitloggen bij Google mislukt (HTTP %1$d).</string>
+    <string name="cloud_backup_error_upload_failed">Uploaden naar Google Drive mislukt (HTTP %1$d).</string>
+    <string name="cloud_backup_error_empty_response">Google Drive gaf een leeg antwoord.</string>
+    <string name="cloud_backup_error_update_failed">Bijwerken in Google Drive mislukt (HTTP %1$d).</string>
+    <string name="cloud_backup_error_network">Kan Google Drive niet bereiken. Controleer je verbinding en probeer het opnieuw.</string>
+    <string name="cloud_backup_error_corrupt">Het back-upbestand is beschadigd of onvolledig. Probeer het opnieuw.</string>
+    <string name="cloud_backup_error_local_io">Een bestand op deze telefoon kon niet worden gelezen of geschreven.</string>
+    <string name="cloud_backup_sign_in_unregistered">Google herkent deze versie van de app niet voor back-ups via Drive. Heb je de app via Google Play geïnstalleerd, neem dan contact op met Fud AI-support.</string>
+    <string name="cd_flash_on">Flits aan</string>
+    <string name="cd_flash_auto">Flits automatisch</string>
+    <string name="cd_flash_off">Flits uit</string>
+    <string name="vm_goals_updated_format">Bijgewerkt naar %1$s.</string>
+    <string name="about_sherpa_notices_load_error">De kennisgevingen voor Sherpa-ONNX konden niet worden geladen.</string>
+    <string name="workout_day_push">Duwen</string>
+    <string name="workout_day_pull">Trekken</string>
+    <string name="workout_day_legs">Benen</string>
+    <string name="workout_day_upper">Bovenlichaam</string>
+    <string name="workout_day_lower">Onderlichaam</string>
+    <string name="workout_day_chest">Borst</string>
+    <string name="workout_day_shoulders">Schouders</string>
+    <string name="workout_day_chest_back">Borst + rug</string>
+    <string name="workout_day_shoulders_arms">Schouders + armen</string>
+    <string name="workout_day_accessory_core">Aanvullend/core</string>
+    <string name="workout_day_biceps_triceps">Biceps + triceps</string>
+    <string name="workout_day_quads_hamstrings_glutes">Quadriceps + hamstrings/bilspieren</string>
+    <string name="workout_day_shoulders_lats_traps">Schouders + lats/trapezius</string>
+    <string name="workout_day_core_accessory">Core/aanvullend</string>
+    <string name="workout_day_strength_compound">Kracht/samengesteld</string>
+    <string name="workout_day_accessory_hypertrophy">Aanvullend/hypertrofie</string>
+    <string name="exercise_level_beginner">Beginner</string>
+    <string name="exercise_level_intermediate">Gemiddeld</string>
+    <string name="exercise_level_expert">Expert</string>
+    <string name="workout_day_core">Core</string>
+    <string name="workout_day_back">Rug</string>
+    <string name="workout_day_arms">Armen</string>
+    <string name="workout_filter_body_part">Lichaamsdeel</string>
+    <string name="challenge_last_week">Vorige week</string>
+    <plurals name="challenge_ends_in_days">
+        <item quantity="one">Eindigt over %1$d dag</item>
+        <item quantity="other">Eindigt over %1$d dagen</item>
+    </plurals>
+    <string name="challenge_ends_today">Eindigt vandaag</string>
+    <string name="challenge_final_results">Eindstand</string>
+    <plurals name="challenge_people_ranked">
+        <item quantity="one">%1$d deelnemer in het klassement</item>
+        <item quantity="other">%1$d deelnemers in het klassement</item>
+    </plurals>
+    <plurals name="challenge_points">
+        <item quantity="one">%1$d punt</item>
+        <item quantity="other">%1$d punten</item>
+    </plurals>
+    <string name="challenge_rank_up">%1$d omhoog sinds gisteren</string>
+    <string name="challenge_rank_down">%1$d omlaag sinds gisteren</string>
+    <string name="challenge_rank_same">Zelfde plaats als gisteren</string>
+    <plurals name="challenge_points_behind">
+        <item quantity="one">%1$d punt achter %2$s</item>
+        <item quantity="other">%1$d punten achter %2$s</item>
+    </plurals>
+    <plurals name="challenge_points_ahead">
+        <item quantity="one">Je staat op kop, %1$d punt voor %2$s</item>
+        <item quantity="other">Je staat op kop, %1$d punten voor %2$s</item>
+    </plurals>
+    <string name="challenge_in_the_lead">Je staat op kop</string>
+    <string name="challenge_log_first_food">Log je eerste eten van deze week om in het klassement te komen.</string>
+    <string name="challenge_finished_rank">Je eindigde op %1$s</string>
+    <string name="challenge_not_ranked_last_week">Je stond vorige week niet in het klassement.</string>
+    <string name="challenge_your_week">Jouw week</string>
+    <string name="challenge_habit_food">Eten gelogd</string>
+    <string name="challenge_habit_nutrition">Calorieën en eiwit</string>
+    <plurals name="challenge_foods">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
+    <string name="challenge_nothing_logged">Nog niets gelogd</string>
+    <string name="challenge_water_now">%1$s van %2$s</string>
+    <string name="challenge_workout_not_yet">Nog niet</string>
+    <string name="challenge_water_off">Waterregistratie staat uit</string>
+    <string name="challenge_count_health_workouts_note">Er wordt alleen geteld of je die dag hebt getraind.</string>
+    <string name="challenge_board_empty">Er staat nog niemand in het klassement. Log wat je eet en wees de eerste.</string>
+    <string name="challenge_points_so_far">Je punten tot nu toe deze week</string>
+    <string name="challenge_rule_food">Het is genoeg als je die dag iets te eten logt.</string>
+    <string name="challenge_rule_nutrition" formatted="false">Maximaal 25 voor calorieën: alle punten binnen 5% van je doel, minder naarmate je er verder vanaf zit. Maximaal 15 voor eiwit, alle punten als je je doel haalt.</string>
+    <string name="challenge_rule_water">Alle punten als je je waterdoel haalt, een deel al op weg ernaartoe.</string>
+    <string name="challenge_rule_total">Maximaal 100 punten per dag, 700 per week. De punten van vandaag veranderen terwijl je logt. Bij een gelijke stand wint wie op meer dagen eten heeft gelogd, en daarna wie die score het eerst bereikte.</string>
+    <string name="challenge_what_others_see">Wat anderen zien</string>
+    <string name="challenge_what_others_see_body">Je naam en link, je plaats, je punten en op hoeveel dagen je eten logde, je doelen haalde en trainde. Nooit wat je at, je gewicht of je gezondheidsgegevens.</string>
+    <string name="challenge_nutrition_now">%1$s van %2$s · %3$s van %4$s g eiwit</string>
+    <string name="challenge_workout_done">Gedaan</string>
+    <string name="challenge_count_health_workouts">Trainingen uit Health Connect meetellen</string>
+    <string name="challenge_rule_workout">Een training in Fud AI, of een uit Health Connect als je dat aanzet.</string>
+    <string name="home_planned">Gepland</string>
+    <string name="home_planned_hint">Gepland eten telt pas mee als deze dag is aangebroken.</string>
+    <string name="onboarding_target_below_healthy_weight">Dit streefgewicht ligt onder het gezonde bereik voor je lengte. Overleg eerst met een arts.</string>
+    <string name="export_diary_explanation">Exporteert je gelogde maaltijden, voedingstotalen, waterinname en lichaamsgewicht als bestand dat je kunt bewaren of naar een andere app kunt sturen.</string>
 </resources>

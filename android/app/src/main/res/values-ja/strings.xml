@@ -302,8 +302,6 @@
     <string name="onboarding_metric">メートル法</string>
     <string name="onboarding_height">身長</string>
     <string name="onboarding_weight">体重</string>
-    <string name="onboarding_feet">フィート</string>
-    <string name="onboarding_inches">インチ</string>
 
     <string name="onboarding_activity_title">どのくらい活動的ですか？</string>
     <string name="onboarding_activity_subtitle">仕事と運動を含む平均的な1週間を基準に選んでください。</string>
@@ -320,13 +318,9 @@
     <string name="onboarding_body_fat_ranges">一般的な範囲：男性10–25%、女性18–35%</string>
     <string name="onboarding_body_fat_no_worries">大丈夫です！身長、体重、年齢から\n標準的な計算式を使用します。</string>
 
-    <string name="onboarding_pace_title_maintain">あなたのペース</string>
-    <string name="onboarding_pace_subtitle_maintain">バランスの取れたプランを設定します</string>
     <string name="onboarding_pace_title_change">どのくらいの速さで\n目標に到達したいですか？</string>
     <string name="onboarding_pace_subtitle_lose">1週間あたりの減量ペース</string>
     <string name="onboarding_pace_subtitle_gain">1週間あたりの増量ペース</string>
-    <string name="onboarding_pace_balanced_set">バランスの取れたペースを設定</string>
-    <string name="onboarding_pace_balanced_subtitle">現在の体重を維持するために\nカロリーを安定させます。</string>
     <string name="onboarding_pace_per_week">1週間あたり</string>
     <string name="onboarding_pace_slow">ゆっくり</string>
     <string name="onboarding_pace_recommended">おすすめ</string>
@@ -341,9 +335,6 @@
 
     <string name="onboarding_notifications_title">食事の記録を\nリマインド</string>
     <string name="onboarding_notifications_subtitle">食事の時間に優しくリマインドして\n記録を忘れないようサポートします。</string>
-    <string name="onboarding_notifications_enabled">リマインダーを有効化</string>
-    <string name="onboarding_notifications_allow">通知を許可</string>
-    <string name="onboarding_notifications_change_anytime">設定からいつでも変更できます。</string>
 
     <string name="onboarding_health_title">Health Connectに\n接続</string>
     <string name="onboarding_health_subtitle">栄養、歩数、身体測定を\n自動的に同期します。</string>
@@ -370,7 +361,6 @@
     <string name="onboarding_provider_recommended_subtitle">無料プランあり、高速で正確</string>
     <string name="onboarding_provider_step_1">aistudio.google.com/apikey で無料キーを取得</string>
     <string name="onboarding_provider_step_2">プロバイダーを選び、下にキーを貼り付け</string>
-    <string name="onboarding_provider_step_3">キーを貼り付けて完了</string>
     <string name="onboarding_provider_footer">13のプロバイダに対応。キーはこの端末に\n暗号化して保存されます。</string>
     <string name="onboarding_paste_api_key_helper">%1$sのAPIキーを上の欄に貼り付けてください。ヒントの文字はキーではありません。</string>
     <string name="onboarding_missing_api_key_title">%1$sのAPIキーを貼り付けてください</string>
@@ -382,16 +372,8 @@
     <string name="onboarding_ai_terms_checkbox">上記のAIプロバイダとのデータ共有を含め、利用規約とプライバシーポリシーに同意します。</string>
     <string name="onboarding_ai_terms_and">および</string>
 
-    <string name="onboarding_building_calories">カロリー</string>
-    <string name="onboarding_building_carbs">炭水化物</string>
-    <string name="onboarding_building_protein">タンパク質</string>
-    <string name="onboarding_building_fats">脂質</string>
-    <string name="onboarding_building_health_score">健康スコア</string>
-    <string name="onboarding_building_percent_format">%1$d%%</string>
     <string name="onboarding_building_setting_up">あなたのために\nすべて準備しています</string>
     <string name="onboarding_building_finalizing">結果を確定中…</string>
-    <string name="onboarding_building_recommendation">1日の推奨量</string>
-    <string name="onboarding_building_bullet">•</string>
 
     <string name="onboarding_plan_title">あなたのプラン</string>
     <string name="onboarding_plan_subtitle">値をタップして編集</string>
@@ -399,10 +381,6 @@
     <string name="onboarding_plan_doctor_title">医師にご相談ください</string>
     <string name="onboarding_plan_doctor_message">推奨される最低量は1日1,200カロリーです。</string>
 
-    <string name="onboarding_plan_field_calories">1日のカロリー</string>
-    <string name="onboarding_plan_field_protein">タンパク質</string>
-    <string name="onboarding_plan_field_carbs">炭水化物</string>
-    <string name="onboarding_plan_field_fat">脂質</string>
 
     <!-- Home -->
     <plurals name="home_daily_steps">
@@ -1397,7 +1375,7 @@
     <string name="import_water_entries">水分の記録</string>
     <string name="import_diary_success">%1$d件の日記の記録を読み込みました。</string>
     <string name="import_replace_with_water_explanation">置き換えは、書き出した期間内の食事記録を削除し、このファイルから復元します。ファイルに水分データが含まれている場合は、その期間の水分記録も置き換えられます。食事のみの古いファイルでは水分記録は変更されません。一致する食事の記録は写真を保持します。追加は現在の日記を残し、重複分を新しい記録として作成します。</string>
-    <string name="export_empty_diary">選択した期間に食事や水分の記録はありません。</string>
+    <string name="export_empty_diary">選択した期間に食事、水分、体重の記録はありません。</string>
     <string name="workout_rpe_label">強度（RPE）</string>
     <string name="workout_rpe_help_strength">任意 — このセットのきつさ。筋力スケール：1 = とても楽、10 = 最大努力。小数も入力できます。わからない場合は空欄のままにしてください。</string>
     <string name="workout_rpe_help_cr10">任意 — このセットのきつさ。CR10スケール：0 = 努力なし、10 = 最大努力。小数も入力できます。わからない場合は空欄のままにしてください。</string>
@@ -1646,4 +1624,180 @@
     <plurals name="copy_foods_today">
         <item quantity="other">%1$d件の食品を今日にコピー</item>
     </plurals>
+    <string name="analysis_estimate_single">通常は約%1$d秒かかります</string>
+    <string name="analysis_estimate_range">通常は約%1$d～%2$d秒かかります</string>
+    <string name="analysis_stage_barcode">バーコードを検索中…</string>
+    <string name="analysis_stage_preparing_image">写真を準備中…</string>
+    <string name="analysis_stage_preparing">リクエストを準備中…</string>
+    <string name="analysis_stage_requesting">AIプロバイダの応答を待っています…</string>
+    <string name="analysis_stage_responding">応答を読み取り中…</string>
+    <string name="analysis_stage_validating">栄養データを確認中…</string>
+    <string name="analysis_stage_fallback_attempt">予備のモデルで試しています（%1$d回目）…</string>
+    <string name="analysis_elapsed_seconds">%1$d秒経過</string>
+    <string name="coach_analyze_image_default">この画像を分析してください。</string>
+    <string name="delete_food_preview">プレビュー</string>
+    <string name="delete_food_scope">削除されるのはプレビューに表示された食事の記録だけです。お気に入り、水分、その他の記録は残ります。</string>
+    <string name="delete_food_by_date">日付を指定して食事を削除</string>
+    <string name="home_delete_water_title">水分の記録を削除しますか？</string>
+    <string name="home_delete_fasting_title">断食の記録を削除しますか？</string>
+    <string name="home_delete_water_message">この水分の記録を日記から削除します。</string>
+    <string name="home_delete_fasting_message">この完了した断食を日記から削除します。</string>
+    <string name="failed_meal_draft_replace">保存した食事の下書きを置き換える</string>
+    <string name="failed_meal_draft_discard">下書きを破棄</string>
+    <string name="about_sherpa_notices">Sherpa-ONNXと音声モデルに関する通知</string>
+    <string name="stt_api_error_local_model_unavailable">この音声モデルはまだ使用できません。設定 → 音声入力でダウンロードの状態を確認してください。</string>
+    <string name="settings_model_requires_ram">%1$d GBのRAMを搭載したデバイスが必要です</string>
+    <string name="ai_photo_limit_note">現在のAI設定では、1回のリクエストで最大%1$d枚の写真を送信できます。</string>
+    <string name="adaptive_goals_updated_format">最新のデータをもとに%1$sに更新しました。</string>
+    <string name="speech_description_local_parakeet">ヨーロッパの25言語の録音をこのデバイス上で文字起こしします。言語は自動で検出されます。</string>
+    <string name="speech_description_local_qwen3_asr">ヒンディー語を含む30言語の録音をこのデバイス上で文字起こしします。言語は自動で検出されます。</string>
+    <string name="voice_qwen_workspace_required">Qwen Liveを設定</string>
+    <string name="voice_qwen_workspace">Qwen LiveのワークスペースID</string>
+    <string name="voice_qwen_workspace_key">ワークスペースAPIキー</string>
+    <string name="voice_qwen_workspace_key_saved">ワークスペースのキーは保存済みです。</string>
+    <string name="voice_qwen_workspace_save">ワークスペースを保存</string>
+    <string name="voice_qwen_workspace_clear">ワークスペースを消去</string>
+    <string name="delete_food_count">食事の記録: %1$d件</string>
+    <string name="delete_food_health_toggle">Health Connectの該当する栄養データも削除</string>
+    <string name="delete_food_local_warning">プレビューした記録をFud AIからのみ削除します。Health Connectにあるコピーは残ります。</string>
+    <string name="delete_food_health_warning">プレビューした記録を削除し、Fud AIがHealth Connectに書き込んだ該当する栄養データの削除もリクエストします。</string>
+    <string name="delete_food_health_failed">Fud AIの食事の記録は削除しましたが、Health Connectの一部の記録を削除できませんでした。</string>
+    <string name="delete_food_failed">食事の記録の削除を完了できませんでした。日記を確認してから、もう一度お試しください。</string>
+    <string name="settings_health_water_sync">水分の記録をHealth Connectに書き込む</string>
+    <string name="settings_health_water_sync_note">デフォルトはオフです。Fud AIで新しく記録した水分や変更した水分（日記のインポートによる変更を含む）を書き込みます。オフにしても、すでに共有した記録は削除されません。</string>
+    <string name="failed_meal_draft_save">下書きとして保存</string>
+    <string name="failed_meal_draft_retry">保存した下書きを再試行</string>
+    <string name="failed_meal_draft_error">保存した食事の下書きを開けませんでした。</string>
+    <string name="widget_enable_in_app">Fud AIでオンにする</string>
+    <string name="ai_provider_local_gemma_e4b">Gemma 4 E4B（オンデバイス）</string>
+    <string name="settings_speech_model">文字起こしモデル</string>
+    <string name="voice_qwen_workspace_help">Alibaba Model StudioのシンガポールリージョンにあるワークスペースのIDと、そのワークスペースのキーを入力してください。Qwen LiveではチャットのAPIキーは使われません。</string>
+    <string name="speech_provider_local_parakeet">Parakeet v3（オンデバイス）</string>
+    <string name="speech_provider_local_qwen3_asr">Qwen3-ASR 0.6B（オンデバイス）</string>
+    <string name="analysis_stage_on_device">デバイス上で処理中…</string>
+    <string name="stt_error_audio">音声を録音できませんでした</string>
+    <string name="stt_error_client">クライアントエラー</string>
+    <string name="stt_error_permission">マイクの権限がありません</string>
+    <string name="stt_error_network">ネットワークエラー</string>
+    <string name="stt_error_network_timeout">ネットワークのタイムアウト</string>
+    <string name="stt_error_no_match">音声を認識できませんでした</string>
+    <string name="stt_error_busy">音声認識が使用中です</string>
+    <string name="stt_error_server">サーバーエラー</string>
+    <string name="stt_error_speech_timeout">音声が入力されませんでした</string>
+    <string name="stt_error_server_disconnected">音声サービスとの接続が切れました</string>
+    <string name="stt_error_language_not_supported">このデバイスはこの音声言語に対応していません</string>
+    <string name="stt_error_language_unavailable">この音声言語は現在このデバイスで使用できません</string>
+    <string name="stt_error_generic_format">音声エラー（%1$d）</string>
+    <string name="stt_api_error_no_key">音声入力のAPIキーが設定されていません。設定 → 音声入力で追加してください。</string>
+    <string name="stt_api_error_network">音声プロバイダに接続できませんでした。接続を確認して、もう一度お試しください。</string>
+    <string name="stt_api_error_api">音声プロバイダからエラーが返されました。</string>
+    <string name="stt_api_error_http">音声プロバイダからエラーが返されました（HTTP %1$d）。</string>
+    <string name="stt_api_error_invalid_response">文字起こしの応答を解析できませんでした。</string>
+    <string name="stt_api_error_timeout">文字起こしがタイムアウトしました。</string>
+    <string name="stt_api_error_local_unavailable">Whisper Baseはこのデバイスでまだ使用できません。設定 → 音声入力でダウンロードの状態を確認してください。</string>
+    <string name="local_model_error_start">モデルのダウンロードを開始できませんでした。</string>
+    <string name="local_model_error_storage">%1$sを保存するための空き容量が足りません。</string>
+    <string name="local_model_error_http">ダウンロードに失敗しました（HTTP %1$d）。</string>
+    <string name="local_model_error_server">モデルサーバーから予期しない応答が返されました。</string>
+    <string name="local_model_error_size">ダウンロードしたモデルのサイズが、公開されているファイルと一致しませんでした。</string>
+    <string name="local_model_error_incomplete">モデルのダウンロードが途中で終了しました。</string>
+    <string name="local_model_error_integrity">ダウンロードしたモデルの整合性を確認できませんでした。</string>
+    <string name="local_model_error_install">検証済みのモデルをインストールできませんでした。</string>
+    <string name="local_model_error_write">モデルをストレージに書き込めませんでした。空き容量を増やしてから、もう一度お試しください。</string>
+    <string name="local_model_error_network">モデルサーバーに接続できませんでした。接続を確認して、もう一度お試しください。</string>
+    <string name="local_model_error_generic">モデルのダウンロードに失敗しました。</string>
+    <string name="cloud_backup_error_no_backup">Googleドライブのバックアップが見つかりません。</string>
+    <string name="cloud_backup_error_sign_in_required">先にGoogleドライブにサインインしてください。</string>
+    <string name="cloud_backup_error_no_token">Googleからアクセストークンが返されませんでした。</string>
+    <string name="cloud_backup_error_list_failed">Googleドライブのファイル一覧を取得できませんでした（HTTP %1$d）。</string>
+    <string name="cloud_backup_error_download_failed">Googleドライブからのダウンロードに失敗しました（HTTP %1$d）。</string>
+    <string name="cloud_backup_error_delete_failed">Googleドライブからの削除に失敗しました（HTTP %1$d）。</string>
+    <string name="cloud_backup_error_revoke_failed">Googleからのサインアウトに失敗しました（HTTP %1$d）。</string>
+    <string name="cloud_backup_error_upload_failed">Googleドライブへのアップロードに失敗しました（HTTP %1$d）。</string>
+    <string name="cloud_backup_error_empty_response">Googleドライブから空の応答が返されました。</string>
+    <string name="cloud_backup_error_update_failed">Googleドライブの更新に失敗しました（HTTP %1$d）。</string>
+    <string name="cloud_backup_error_network">Googleドライブに接続できませんでした。接続を確認して、もう一度お試しください。</string>
+    <string name="cloud_backup_error_corrupt">バックアップファイルが破損しているか、不完全です。もう一度お試しください。</string>
+    <string name="cloud_backup_error_local_io">このスマートフォン上のファイルを読み書きできませんでした。</string>
+    <string name="cloud_backup_sign_in_unregistered">このビルドは、Googleドライブへのバックアップ用としてGoogleに認識されていません。Google Playからインストールした場合は、Fud AIのサポートにお問い合わせください。</string>
+    <string name="cd_flash_on">フラッシュ オン</string>
+    <string name="cd_flash_auto">フラッシュ 自動</string>
+    <string name="cd_flash_off">フラッシュ オフ</string>
+    <string name="vm_goals_updated_format">%1$sに更新しました。</string>
+    <string name="about_sherpa_notices_load_error">Sherpa-ONNXに関する通知を読み込めませんでした。</string>
+    <string name="workout_day_push">プッシュ</string>
+    <string name="workout_day_pull">プル</string>
+    <string name="workout_day_legs">脚</string>
+    <string name="workout_day_upper">上半身</string>
+    <string name="workout_day_lower">下半身</string>
+    <string name="workout_day_chest">胸囲</string>
+    <string name="workout_day_shoulders">肩</string>
+    <string name="workout_day_chest_back">胸 + 背中</string>
+    <string name="workout_day_shoulders_arms">肩 + 腕</string>
+    <string name="workout_day_accessory_core">補助種目/体幹</string>
+    <string name="workout_day_biceps_triceps">上腕二頭筋 + 上腕三頭筋</string>
+    <string name="workout_day_quads_hamstrings_glutes">大腿四頭筋 + ハムストリング/臀部</string>
+    <string name="workout_day_shoulders_lats_traps">肩 + 広背筋/僧帽筋</string>
+    <string name="workout_day_core_accessory">体幹/補助種目</string>
+    <string name="workout_day_strength_compound">筋力/多関節種目</string>
+    <string name="workout_day_accessory_hypertrophy">補助種目/筋肥大</string>
+    <string name="exercise_level_beginner">初級</string>
+    <string name="exercise_level_intermediate">中級</string>
+    <string name="exercise_level_expert">上級</string>
+    <string name="workout_day_core">体幹</string>
+    <string name="workout_day_back">背中</string>
+    <string name="workout_day_arms">腕</string>
+    <string name="workout_filter_body_part">部位</string>
+    <string name="challenge_last_week">先週</string>
+    <plurals name="challenge_ends_in_days">
+        <item quantity="other">あと%1$d日で終了</item>
+    </plurals>
+    <string name="challenge_ends_today">今日で終了</string>
+    <string name="challenge_final_results">最終結果</string>
+    <plurals name="challenge_people_ranked">
+        <item quantity="other">%1$d人がランク入り</item>
+    </plurals>
+    <plurals name="challenge_points">
+        <item quantity="other">%1$dポイント</item>
+    </plurals>
+    <string name="challenge_rank_up">昨日から%1$dランクアップ</string>
+    <string name="challenge_rank_down">昨日から%1$dランクダウン</string>
+    <string name="challenge_rank_same">昨日と同じ順位</string>
+    <plurals name="challenge_points_behind">
+        <item quantity="other">%2$sさんまであと%1$dポイント</item>
+    </plurals>
+    <plurals name="challenge_points_ahead">
+        <item quantity="other">%2$sさんに%1$dポイント差をつけて首位です</item>
+    </plurals>
+    <string name="challenge_in_the_lead">現在、首位です</string>
+    <string name="challenge_log_first_food">今週最初の食事を記録して、ランキングに入りましょう。</string>
+    <string name="challenge_finished_rank">最終順位 %1$s</string>
+    <string name="challenge_not_ranked_last_week">先週は順位がつきませんでした。</string>
+    <string name="challenge_your_week">あなたの1週間</string>
+    <string name="challenge_habit_food">食事の記録</string>
+    <string name="challenge_habit_nutrition">カロリーとたんぱく質</string>
+    <plurals name="challenge_foods">
+        <item quantity="other">%1$d品</item>
+    </plurals>
+    <string name="challenge_nothing_logged">まだ記録はありません</string>
+    <string name="challenge_water_now">%1$s / %2$s</string>
+    <string name="challenge_workout_not_yet">まだです</string>
+    <string name="challenge_water_off">水分記録はオフです</string>
+    <string name="challenge_count_health_workouts_note">反映されるのは、その日にワークアウトをしたかどうかだけです。</string>
+    <string name="challenge_board_empty">まだ誰もランキングに入っていません。食事を記録して、一番乗りしましょう。</string>
+    <string name="challenge_points_so_far">今週これまでのポイント</string>
+    <string name="challenge_rule_food">その日の食事を1つでも記録すれば獲得できます。</string>
+    <string name="challenge_rule_nutrition" formatted="false">カロリーは最大25ポイント：目標との差が5%以内なら満点で、離れるほど少なくなります。たんぱく質は最大15ポイントで、目標に届けば満点です。</string>
+    <string name="challenge_rule_water">水分目標を達成すると満点です。途中でも、進み具合に応じてポイントがつきます。</string>
+    <string name="challenge_rule_total">1日最大100ポイント、1週間で最大700ポイントです。今日のポイントは記録するたびに変わります。同点の場合は食事を記録した日数が多い人が上位になり、それも同じなら先に到達した人が上位になります。</string>
+    <string name="challenge_what_others_see">ほかの人に見える内容</string>
+    <string name="challenge_what_others_see_body">名前とリンク、順位、ポイント、そして食事を記録した日数、目標を達成した日数、ワークアウトをした日数です。食べたもの、体重、健康データが表示されることはありません。</string>
+    <string name="challenge_nutrition_now">%1$s / %2$s · たんぱく質 %3$s / %4$sg</string>
+    <string name="challenge_workout_done">達成</string>
+    <string name="challenge_count_health_workouts">Health Connectのワークアウトを含める</string>
+    <string name="challenge_rule_workout">Fud AIで記録したワークアウト。設定をオンにすると、Health Connectのワークアウトも対象になります。</string>
+    <string name="home_planned">予定</string>
+    <string name="home_planned_hint">予定の食事は、その日になってから反映されます。</string>
+    <string name="onboarding_target_below_healthy_weight">この目標は、あなたの身長での健康的な体重の範囲を下回っています。まず医師に相談してください。</string>
+    <string name="export_diary_explanation">記録した食事、栄養の合計、水分摂取量、体重を、保存したり別のアプリに送ったりできるファイルとして書き出します。</string>
 </resources>

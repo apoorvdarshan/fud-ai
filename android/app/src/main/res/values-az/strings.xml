@@ -302,8 +302,6 @@
     <string name="onboarding_metric">Metrik</string>
     <string name="onboarding_height">Boy</string>
     <string name="onboarding_weight">Çəki</string>
-    <string name="onboarding_feet">Fut</string>
-    <string name="onboarding_inches">Düym</string>
 
     <string name="onboarding_activity_title">Nə qədər aktivsiniz?</string>
     <string name="onboarding_activity_subtitle">İş və məşq daxil olmaqla orta həftənizə əsasən seçin.</string>
@@ -320,13 +318,9 @@
     <string name="onboarding_body_fat_ranges">Adi diapazonlar: Kişilər 10–25%, Qadınlar 18–35%</string>
     <string name="onboarding_body_fat_no_worries">Narahat olmayın! Boy, çəki və yaşınıza əsasən\nstandart düstur istifadə edəcəyik.</string>
 
-    <string name="onboarding_pace_title_maintain">Sürətiniz</string>
-    <string name="onboarding_pace_subtitle_maintain">Balanslaşdırılmış plan təyin edəcəyik</string>
     <string name="onboarding_pace_title_change">Hədəfinizə nə qədər sürətlə\nçatmaq istəyirsiniz?</string>
     <string name="onboarding_pace_subtitle_lose">Həftəlik çəki itkisi sürəti</string>
     <string name="onboarding_pace_subtitle_gain">Həftəlik çəki artımı sürəti</string>
-    <string name="onboarding_pace_balanced_set">Balanslı sürət təyin edildi</string>
-    <string name="onboarding_pace_balanced_subtitle">Hazırkı çəkinizi qorumaq üçün\nkalorilərinizi sabit saxlayacağıq.</string>
     <string name="onboarding_pace_per_week">həftədə</string>
     <string name="onboarding_pace_slow">Yavaş</string>
     <string name="onboarding_pace_recommended">Tövsiyə Olunur</string>
@@ -342,9 +336,6 @@
 
     <string name="onboarding_notifications_title">Yeməkləri qeyd etmək üçün\nxatırlatma alın</string>
     <string name="onboarding_notifications_subtitle">Yemək vaxtlarında yumşaq xatırlatmalar alın\nki, izləməyi unutmayasınız.</string>
-    <string name="onboarding_notifications_enabled">Xatırlatmalar aktivdir</string>
-    <string name="onboarding_notifications_allow">Bildirişlərə İcazə Ver</string>
-    <string name="onboarding_notifications_change_anytime">Bunu istənilən vaxt Parametrlərdə dəyişə bilərsiniz.</string>
 
     <string name="onboarding_health_title">Health Connect-ə\nqoşulun</string>
     <string name="onboarding_health_subtitle">Qidalanma, addımlar və bədən\nölçülərini avtomatik sinxron saxlayın.</string>
@@ -371,7 +362,6 @@
     <string name="onboarding_provider_recommended_subtitle">Pulsuz paket mövcuddur, sürətli və dəqiq</string>
     <string name="onboarding_provider_step_1">aistudio.google.com/apikey-də pulsuz açar əldə edin</string>
     <string name="onboarding_provider_step_2">Provayder seçin və açarınızı aşağıya yapışdırın</string>
-    <string name="onboarding_provider_step_3">Açarınızı yapışdırın — hazırdır</string>
     <string name="onboarding_provider_footer">13 təminatçı dəstəklənir. Açarınız bu cihazda\nşifrələnmiş şəkildə qalır.</string>
     <string name="onboarding_paste_api_key_helper">%1$s API açarınızı yuxarıdakı sahəyə yapışdırın. İpucu mətni açar deyil.</string>
     <string name="onboarding_missing_api_key_title">%1$s API açarınızı yapışdırın</string>
@@ -383,16 +373,8 @@
     <string name="onboarding_ai_terms_checkbox">Yuxarıda təsvir olunan AI təminatçısı ilə məlumat paylaşımı daxil olmaqla Xidmət Şərtlərini və Məxfilik Siyasətini qəbul edirəm.</string>
     <string name="onboarding_ai_terms_and">və</string>
 
-    <string name="onboarding_building_calories">Kalorilər</string>
-    <string name="onboarding_building_carbs">Karbohidratlar</string>
-    <string name="onboarding_building_protein">Protein</string>
-    <string name="onboarding_building_fats">Yağlar</string>
-    <string name="onboarding_building_health_score">Sağlamlıq Balı</string>
-    <string name="onboarding_building_percent_format">%1$d%%</string>
     <string name="onboarding_building_setting_up">Sizin üçün hər şeyi\nhazırlayırıq</string>
     <string name="onboarding_building_finalizing">Nəticələr tamamlanır…</string>
-    <string name="onboarding_building_recommendation">Gündəlik tövsiyə</string>
-    <string name="onboarding_building_bullet">•</string>
 
     <string name="onboarding_plan_title">Planınız</string>
     <string name="onboarding_plan_subtitle">Redaktə etmək üçün istənilən dəyərə toxunun</string>
@@ -400,10 +382,6 @@
     <string name="onboarding_plan_doctor_title">Zəhmət olmasa həkimlə məsləhətləşin</string>
     <string name="onboarding_plan_doctor_message">Tövsiyə olunan minimum gündə 1,200 kaloridir.</string>
 
-    <string name="onboarding_plan_field_calories">Gündəlik kalorilər</string>
-    <string name="onboarding_plan_field_protein">Protein</string>
-    <string name="onboarding_plan_field_carbs">Karbohidratlar</string>
-    <string name="onboarding_plan_field_fat">Yağ</string>
 
     <!-- Home -->
     <plurals name="home_daily_steps">
@@ -1405,7 +1383,7 @@
     <string name="import_water_entries">Su qeydləri</string>
     <string name="import_diary_success">%1$d gündəlik qeydi idxal edildi.</string>
     <string name="import_replace_with_water_explanation">Əvəzetmə ixrac edilmiş tarix aralığındakı qida qeydlərini silir və onları bu fayldan bərpa edir. Fayl su məlumatlarını ehtiva edirsə, həmin aralıqdakı su qeydləri də əvəz olunur. Yalnız qida ehtiva edən köhnə fayllar su qeydlərini dəyişmir. Uyğun qida qeydləri fotolarını saxlayır. Əlavə etmə cari gündəliyi saxlayır və təkrarları yeni qeydlər kimi yaradır.</string>
-    <string name="export_empty_diary">Seçilmiş aralıqda qida və ya su qeydi yoxdur.</string>
+    <string name="export_empty_diary">Seçilmiş aralıqda qida, su və ya çəki qeydi yoxdur.</string>
     <string name="workout_rpe_label">Səy (RPE)</string>
     <string name="workout_rpe_help_strength">İstəyə bağlı — bu set nə qədər çətin idi. Güc şkalası: 1 = çox asan; 10 = maksimum səy. Onluq kəsrlər olar. Əmin deyilsinizsə, boş saxlayın.</string>
     <string name="workout_rpe_help_cr10">İstəyə bağlı — bu set nə qədər çətin idi. CR10 şkalası: 0 = heç bir səy yoxdur; 10 = maksimum səy. Onluq kəsrlər olar. Əmin deyilsinizsə, boş saxlayın.</string>
@@ -1659,4 +1637,186 @@
         <item quantity="one">%1$d qidanı bu günə kopyala</item>
         <item quantity="other">%1$d qidanı bu günə kopyala</item>
     </plurals>
+    <string name="analysis_estimate_single">Adətən təxminən %1$d san çəkir</string>
+    <string name="analysis_estimate_range">Adətən təxminən %1$d–%2$d san çəkir</string>
+    <string name="analysis_stage_barcode">Barkod axtarılır…</string>
+    <string name="analysis_stage_preparing_image">Fotonuz hazırlanır…</string>
+    <string name="analysis_stage_preparing">Sorğunuz hazırlanır…</string>
+    <string name="analysis_stage_requesting">AI təminatçısı gözlənilir…</string>
+    <string name="analysis_stage_responding">Cavab oxunur…</string>
+    <string name="analysis_stage_validating">Qida dəyərləri yoxlanılır…</string>
+    <string name="analysis_stage_fallback_attempt">Ehtiyat model sınanır (cəhd: %1$d)…</string>
+    <string name="analysis_elapsed_seconds">%1$d san keçib</string>
+    <string name="coach_analyze_image_default">Bu şəkli təhlil et.</string>
+    <string name="delete_food_preview">Önbaxış</string>
+    <string name="delete_food_scope">Yalnız önbaxışdakı qida qeydləri silinir. Seçilmişlər, su və digər qeydlər saxlanılır.</string>
+    <string name="delete_food_by_date">Qidanı tarixə görə sil</string>
+    <string name="home_delete_water_title">Su qeydi silinsin?</string>
+    <string name="home_delete_fasting_title">Oruc qeydi silinsin?</string>
+    <string name="home_delete_water_message">Bu, su qeydini gündəliyinizdən silir.</string>
+    <string name="home_delete_fasting_message">Bu, tamamlanmış orucu gündəliyinizdən silir.</string>
+    <string name="failed_meal_draft_replace">Saxlanmış yemək qaralamasını əvəz et</string>
+    <string name="failed_meal_draft_discard">Qaralamanı sil</string>
+    <string name="about_sherpa_notices">Sherpa-ONNX və nitq modeli bildirişləri</string>
+    <string name="stt_api_error_local_model_unavailable">Bu nitq modeli hazır deyil. Endirilməsini Parametrlər → Nitqdən Mətnə bölməsində yoxlayın.</string>
+    <string name="settings_model_requires_ram">%1$d GB RAM-a malik cihaz tələb olunur</string>
+    <string name="ai_photo_limit_note">AI quraşdırmanız hər sorğuda ən çox %1$d foto qəbul edir.</string>
+    <string name="adaptive_goals_updated_format">Ən son məlumatlarınıza əsasən yeniləndi: %1$s.</string>
+    <string name="speech_description_local_parakeet">Səs yazılarını bu cihazda 25 Avropa dilində mətnə çevirir. Dili avtomatik müəyyən edir.</string>
+    <string name="speech_description_local_qwen3_asr">Səs yazılarını bu cihazda hind dili daxil olmaqla 30 dildə mətnə çevirir. Dili avtomatik müəyyən edir.</string>
+    <string name="voice_qwen_workspace_required">Qwen Live-ı qurun</string>
+    <string name="voice_qwen_workspace">Qwen Live iş sahəsinin ID-si</string>
+    <string name="voice_qwen_workspace_key">İş sahəsinin API açarı</string>
+    <string name="voice_qwen_workspace_key_saved">İş sahəsinin açarı saxlanılıb.</string>
+    <string name="voice_qwen_workspace_save">İş sahəsini saxla</string>
+    <string name="voice_qwen_workspace_clear">İş sahəsini təmizlə</string>
+    <string name="delete_food_count">Qida qeydləri: %1$d</string>
+    <string name="delete_food_health_toggle">Health Connect-dəki uyğun qidalanma məlumatlarını da sil</string>
+    <string name="delete_food_local_warning">Bu, önbaxışdakı qeydləri yalnız Fud AI-dan silir. Health Connect-dəki nüsxələr saxlanılır.</string>
+    <string name="delete_food_health_warning">Bu, önbaxışdakı qeydləri silir və Fud AI-ın Health Connect-ə yazdığı uyğun qidalanma məlumatlarının silinməsini də tələb edir.</string>
+    <string name="delete_food_health_failed">Qida qeydləri Fud AI-dan silindi, lakin bəzi Health Connect qeydlərini silmək mümkün olmadı.</string>
+    <string name="delete_food_failed">Qida qeydlərinin silinməsini tamamlamaq mümkün olmadı. Yenidən cəhd etməzdən əvvəl gündəliyinizi yoxlayın.</string>
+    <string name="settings_health_water_sync">Su qeydlərini Health Connect-ə yaz</string>
+    <string name="settings_health_water_sync_note">Defolt olaraq söndürülüb. Fud AI-dakı yeni və ya dəyişdirilmiş su qeydlərini, gündəlik idxalından gələn dəyişikliklər daxil olmaqla, yazır. Bunu söndürmək artıq paylaşılmış qeydləri silmir.</string>
+    <string name="failed_meal_draft_save">Qaralama kimi saxla</string>
+    <string name="failed_meal_draft_retry">Qaralamanı yenidən təhlil et</string>
+    <string name="failed_meal_draft_error">Saxlanmış yemək qaralamasını açmaq mümkün olmadı.</string>
+    <string name="widget_enable_in_app">Fud AI-da aktivləşdirin</string>
+    <string name="ai_provider_local_gemma_e4b">Gemma 4 E4B (cihazda)</string>
+    <string name="settings_speech_model">Transkripsiya modeli</string>
+    <string name="voice_qwen_workspace_help">Alibaba Model Studio-nun Sinqapur regionundakı iş sahəsinin ID-sini və həmin iş sahəsinin açarını daxil edin. Qwen Live söhbət API açarınızdan istifadə etmir.</string>
+    <string name="speech_provider_local_parakeet">Parakeet v3 (cihazda)</string>
+    <string name="speech_provider_local_qwen3_asr">Qwen3-ASR 0.6B (cihazda)</string>
+    <string name="analysis_stage_on_device">Cihazınızda işləyir…</string>
+    <string name="stt_error_audio">Səsi yazmaq mümkün olmadı</string>
+    <string name="stt_error_client">Klient xətası</string>
+    <string name="stt_error_permission">Mikrofon icazəsi yoxdur</string>
+    <string name="stt_error_network">Şəbəkə xətası</string>
+    <string name="stt_error_network_timeout">Şəbəkənin gözləmə vaxtı bitdi</string>
+    <string name="stt_error_no_match">Nitq tanınmadı</string>
+    <string name="stt_error_busy">Nitq tanıma məşğuldur</string>
+    <string name="stt_error_server">Server xətası</string>
+    <string name="stt_error_speech_timeout">Nitq eşidilmədi</string>
+    <string name="stt_error_server_disconnected">Nitq xidməti ilə əlaqə kəsildi</string>
+    <string name="stt_error_language_not_supported">Nitq dili bu cihazda dəstəklənmir</string>
+    <string name="stt_error_language_unavailable">Nitq dili bu cihazda əlçatan deyil</string>
+    <string name="stt_error_generic_format">Nitq xətası (%1$d)</string>
+    <string name="stt_api_error_no_key">Nitqdən mətnə üçün API açarı təyin edilməyib. Onu Parametrlər → Nitqdən Mətnə bölməsində əlavə edin.</string>
+    <string name="stt_api_error_network">Nitq təminatçısına qoşulmaq mümkün olmadı. Bağlantınızı yoxlayıb yenidən cəhd edin.</string>
+    <string name="stt_api_error_api">Nitq təminatçısı xəta qaytardı.</string>
+    <string name="stt_api_error_http">Nitq təminatçısı xəta qaytardı (HTTP %1$d).</string>
+    <string name="stt_api_error_invalid_response">Transkripsiya cavabını anlamaq mümkün olmadı.</string>
+    <string name="stt_api_error_timeout">Transkripsiyanın gözləmə vaxtı bitdi.</string>
+    <string name="stt_api_error_local_unavailable">Whisper Base bu cihazda hazır deyil. Endirilməsini Parametrlər → Nitqdən Mətnə bölməsində yoxlayın.</string>
+    <string name="local_model_error_start">Modelin endirilməsini başlatmaq mümkün olmadı.</string>
+    <string name="local_model_error_storage">%1$s üçün kifayət qədər boş yaddaş yoxdur.</string>
+    <string name="local_model_error_http">Endirmək alınmadı (HTTP %1$d).</string>
+    <string name="local_model_error_server">Model serverindən gözlənilməz cavab gəldi.</string>
+    <string name="local_model_error_size">Endirilmiş modelin ölçüsü dərc olunmuş faylın ölçüsünə uyğun gəlmədi.</string>
+    <string name="local_model_error_incomplete">Model tam endirilmədi.</string>
+    <string name="local_model_error_integrity">Endirilmiş model bütövlük yoxlamasından keçmədi.</string>
+    <string name="local_model_error_install">Yoxlanılmış modeli quraşdırmaq mümkün olmadı.</string>
+    <string name="local_model_error_write">Modeli yaddaşa yazmaq mümkün olmadı. Bir az yer boşaldın və yenidən cəhd edin.</string>
+    <string name="local_model_error_network">Model serverinə qoşulmaq mümkün olmadı. Bağlantınızı yoxlayıb yenidən cəhd edin.</string>
+    <string name="local_model_error_generic">Modeli endirmək alınmadı.</string>
+    <string name="cloud_backup_error_no_backup">Google Drive ehtiyat nüsxəsi tapılmadı.</string>
+    <string name="cloud_backup_error_sign_in_required">Əvvəlcə Google Drive-a daxil olun.</string>
+    <string name="cloud_backup_error_no_token">Google giriş tokenini qaytarmadı.</string>
+    <string name="cloud_backup_error_list_failed">Google Drive fayllarının siyahısını almaq mümkün olmadı (HTTP %1$d).</string>
+    <string name="cloud_backup_error_download_failed">Google Drive-dan endirmək mümkün olmadı (HTTP %1$d).</string>
+    <string name="cloud_backup_error_delete_failed">Google Drive-dan silmək mümkün olmadı (HTTP %1$d).</string>
+    <string name="cloud_backup_error_revoke_failed">Google hesabından çıxmaq mümkün olmadı (HTTP %1$d).</string>
+    <string name="cloud_backup_error_upload_failed">Google Drive-a yükləmək mümkün olmadı (HTTP %1$d).</string>
+    <string name="cloud_backup_error_empty_response">Google Drive boş cavab qaytardı.</string>
+    <string name="cloud_backup_error_update_failed">Google Drive-da yeniləmək mümkün olmadı (HTTP %1$d).</string>
+    <string name="cloud_backup_error_network">Google Drive-a qoşulmaq mümkün olmadı. Bağlantınızı yoxlayıb yenidən cəhd edin.</string>
+    <string name="cloud_backup_error_corrupt">Ehtiyat nüsxə faylı zədələnib və ya natamamdır. Yenidən cəhd edin.</string>
+    <string name="cloud_backup_error_local_io">Bu telefondakı faylı oxumaq və ya yazmaq mümkün olmadı.</string>
+    <string name="cloud_backup_sign_in_unregistered">Google, Drive ehtiyat nüsxəsi üçün tətbiqin bu versiyasını tanımır. Onu Google Play-dən quraşdırmısınızsa, Fud AI dəstək xidməti ilə əlaqə saxlayın.</string>
+    <string name="cd_flash_on">Flaş yandırılıb</string>
+    <string name="cd_flash_auto">Flaş avtomatik</string>
+    <string name="cd_flash_off">Flaş söndürülüb</string>
+    <string name="vm_goals_updated_format">Yeniləndi: %1$s.</string>
+    <string name="about_sherpa_notices_load_error">Sherpa-ONNX bildirişlərini yükləmək mümkün olmadı.</string>
+    <string name="workout_day_push">İtələmə</string>
+    <string name="workout_day_pull">Dartma</string>
+    <string name="workout_day_legs">Ayaqlar</string>
+    <string name="workout_day_upper">Üst</string>
+    <string name="workout_day_lower">Alt</string>
+    <string name="workout_day_chest">Sinə</string>
+    <string name="workout_day_shoulders">Çiyinlər</string>
+    <string name="workout_day_chest_back">Sinə + Kürək</string>
+    <string name="workout_day_shoulders_arms">Çiyinlər + Qollar</string>
+    <string name="workout_day_accessory_core">Köməkçi/Kor</string>
+    <string name="workout_day_biceps_triceps">Biseps + Triseps</string>
+    <string name="workout_day_quads_hamstrings_glutes">Ön bud + Arxa bud/Sağrı</string>
+    <string name="workout_day_shoulders_lats_traps">Çiyinlər + Enli kürək/Trapesiya</string>
+    <string name="workout_day_core_accessory">Kor/Köməkçi</string>
+    <string name="workout_day_strength_compound">Güc/Mürəkkəb</string>
+    <string name="workout_day_accessory_hypertrophy">Köməkçi/Hipertrofiya</string>
+    <string name="exercise_level_beginner">Başlanğıc</string>
+    <string name="exercise_level_intermediate">Orta</string>
+    <string name="exercise_level_expert">Peşəkar</string>
+    <string name="workout_day_core">Kor</string>
+    <string name="workout_day_back">Kürək</string>
+    <string name="workout_day_arms">Qollar</string>
+    <string name="workout_filter_body_part">Bədən hissəsi</string>
+    <string name="challenge_last_week">Keçən həftə</string>
+    <plurals name="challenge_ends_in_days">
+        <item quantity="one">%1$d gün sonra bitir</item>
+        <item quantity="other">%1$d gün sonra bitir</item>
+    </plurals>
+    <string name="challenge_ends_today">Bu gün bitir</string>
+    <string name="challenge_final_results">Yekun nəticələr</string>
+    <plurals name="challenge_people_ranked">
+        <item quantity="one">Reytinqdə %1$d nəfər var</item>
+        <item quantity="other">Reytinqdə %1$d nəfər var</item>
+    </plurals>
+    <plurals name="challenge_points">
+        <item quantity="one">%1$d xal</item>
+        <item quantity="other">%1$d xal</item>
+    </plurals>
+    <string name="challenge_rank_up">Dünənkindən %1$d pillə yuxarı</string>
+    <string name="challenge_rank_down">Dünənkindən %1$d pillə aşağı</string>
+    <string name="challenge_rank_same">Yeriniz dünənki kimidir</string>
+    <plurals name="challenge_points_behind">
+        <item quantity="one">%2$s sizdən %1$d xal öndədir</item>
+        <item quantity="other">%2$s sizdən %1$d xal öndədir</item>
+    </plurals>
+    <plurals name="challenge_points_ahead">
+        <item quantity="one">Siz öndəsiniz, %2$s sizdən %1$d xal geridədir</item>
+        <item quantity="other">Siz öndəsiniz, %2$s sizdən %1$d xal geridədir</item>
+    </plurals>
+    <string name="challenge_in_the_lead">Siz öndəsiniz</string>
+    <string name="challenge_log_first_food">Reytinqə düşmək üçün bu həftənin ilk yeməyini qeyd edin.</string>
+    <string name="challenge_finished_rank">Tutduğunuz yer: %1$s</string>
+    <string name="challenge_not_ranked_last_week">Keçən həftə reytinqdə yox idiniz.</string>
+    <string name="challenge_your_week">Həftəniz</string>
+    <string name="challenge_habit_food">Yemək qeydi</string>
+    <string name="challenge_habit_nutrition">Kalori və protein</string>
+    <plurals name="challenge_foods">
+        <item quantity="one">%1$d yemək</item>
+        <item quantity="other">%1$d yemək</item>
+    </plurals>
+    <string name="challenge_nothing_logged">Hələ qeyd yoxdur</string>
+    <string name="challenge_water_now">%1$s / %2$s</string>
+    <string name="challenge_workout_not_yet">Hələ yoxdur</string>
+    <string name="challenge_water_off">Su izləmə söndürülüb</string>
+    <string name="challenge_count_health_workouts_note">Yalnız həmin gün məşq edib-etmədiyiniz nəzərə alınır.</string>
+    <string name="challenge_board_empty">Reytinqdə hələ heç kim yoxdur. Birinci olmaq üçün yemək qeyd edin.</string>
+    <string name="challenge_points_so_far">Bu həftəki xallarınız</string>
+    <string name="challenge_rule_food">Həmin gün qeyd edilən istənilən yemək.</string>
+    <string name="challenge_rule_nutrition" formatted="false">Kaloriyə görə 25 xala qədər: hədəfdən fərq 5%-dən çox deyilsə, tam xal, uzaqlaşdıqca daha az. Proteinə görə 15 xala qədər: hədəfə çatanda tam xal.</string>
+    <string name="challenge_rule_water">Su hədəfinizə çatanda tam xal, ona yaxınlaşdıqca bir hissəsi.</string>
+    <string name="challenge_rule_total">Gündə ən çox 100, həftədə 700 xal. Bu günün xalları siz qeyd etdikcə dəyişir. Bərabərlikdə daha çox gün yemək qeyd edən, o da bərabərdirsə, bu xala daha tez çatan öndə olur.</string>
+    <string name="challenge_what_others_see">Başqaları nə görür</string>
+    <string name="challenge_what_others_see_body">Adınız və linkiniz, yeriniz, xallarınız, həmçinin neçə gün yemək qeyd etdiyiniz, hədəflərinizə çatdığınız və məşq etdiyiniz. Nə yediyiniz, çəkiniz və sağlamlıq qeydləriniz heç vaxt görünmür.</string>
+    <string name="challenge_nutrition_now">%1$s / %2$s · %3$s / %4$s q protein</string>
+    <string name="challenge_workout_done">Tamamlandı</string>
+    <string name="challenge_count_health_workouts">Health Connect məşqlərini nəzərə al</string>
+    <string name="challenge_rule_workout">Fud AI-da məşq və ya, bunu aktiv etsəniz, Health Connect-dən gələn məşq.</string>
+    <string name="home_planned">Planlaşdırılıb</string>
+    <string name="home_planned_hint">Planlaşdırılan yemək həmin gün gələndə nəzərə alınır.</string>
+    <string name="onboarding_target_below_healthy_weight">Bu hədəf boyunuz üçün sağlam çəki aralığından aşağıdır. Əvvəlcə həkimlə məsləhətləşin.</string>
+    <string name="export_diary_explanation">Qeyd etdiyiniz yeməkləri, qida cəmlərini, su qəbulunu və bədən çəkisini saxlaya və ya başqa tətbiqə göndərə biləcəyiniz fayl kimi ixrac edir.</string>
 </resources>

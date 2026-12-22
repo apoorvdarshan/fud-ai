@@ -3,18 +3,11 @@
     <string name="challenge_destination_progress">Progress</string>
     <string name="challenge_destination_weekly">Challenge</string>
     <string name="challenge_destination_health">Health</string>
-    <string name="challenge_title">Weekly Challenge</string>
-    <string name="challenge_week_range">%1$s – %2$s</string>
     <string name="challenge_last_updated">Last updated %1$s</string>
     <string name="challenge_offline_status">Offline · showing the last saved rankings</string>
-    <string name="challenge_not_updated">Not updated yet</string>
     <string name="challenge_intro_title">Build healthy streaks together</string>
     <string name="challenge_intro_body">Opt in to compare weekly activity, nutrition, consistency, and hydration milestones. Your private Progress screen stays available without joining.</string>
-    <string name="challenge_privacy_disclosure">Fud AI calculates everything on your device. It uploads only the week start, overall points, qualifying activity, nutrition, consistency and hydration day counts, and total activity calories. Food names, meals, weight, workout details, and Health Connect records are never uploaded.</string>
-    <string name="challenge_public_profile_disclosure">Only your display name and optional single X or Instagram handle are visible to participants. Weight and weight loss are never ranked.</string>
     <string name="challenge_points_title">How points work</string>
-    <string name="challenge_points_explanation" formatted="false">Activity: a day with a positive logged workout burn. Nutrition: daily calories within 85–115% of your goal. Consistency: any food logged that day. Hydration: water goal met when tracking is enabled. Overall: the four day counts added together, up to 28.</string>
-    <string name="challenge_rank_order">The category you are viewing comes first. If that matches, the other day counts decide it. Workout calories come next, except in Activity, where calories come before the other days. If the week is still identical, the person who reached those totals first stays ahead. Saving the same totals again does not move that time.</string>
     <string name="challenge_page_previous">Previous</string>
     <string name="challenge_page_next">Next</string>
     <string name="challenge_join_action">Join challenge</string>
@@ -22,17 +15,8 @@
     <string name="challenge_pending_delete_message">Your challenge profile is hidden on this device. Fud AI will retry deleting its remote profile and weekly scores when you are online.</string>
     <string name="challenge_retry_deletion">Retry deletion</string>
     <string name="challenge_category_overall">Overall</string>
-    <string name="challenge_category_activity">Activity</string>
-    <string name="challenge_category_nutrition">Nutrition</string>
-    <string name="challenge_category_consistency">Consistency</string>
-    <string name="challenge_category_hydration">Hydration</string>
-    <string name="challenge_my_position">My position</string>
     <string name="challenge_rank_format">#%1$d</string>
     <string name="challenge_unranked">Not ranked</string>
-    <string name="challenge_points_format">%1$d / 28 pts</string>
-    <string name="challenge_days_format">%1$d / 7 days</string>
-    <string name="challenge_days_kcal_format">%1$d / 7 days · %2$d kcal</string>
-    <string name="challenge_days_kj_format">%1$d / 7 days · %2$d kJ</string>
     <string name="challenge_weekly_breakdown">This week</string>
     <string name="challenge_edit_profile">Edit profile</string>
     <string name="challenge_leave_action">Leave</string>
@@ -44,7 +28,6 @@
     <string name="challenge_report_action">Report</string>
     <string name="challenge_block_action">Block</string>
     <string name="challenge_open_social">Open @%1$s on %2$s</string>
-    <string name="challenge_social_display">@%1$s · %2$s</string>
     <string name="challenge_join_title">Join the Weekly Challenge</string>
     <string name="challenge_edit_title">Edit challenge profile</string>
     <string name="challenge_display_name_label">Display name</string>

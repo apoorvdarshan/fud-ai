@@ -18,4 +18,8 @@
     <string name="health_import_local_only">이것은 로컬 사본입니다. 편집과 삭제는 Fud AI 안에만 적용됩니다. 가져오기를 반복하면 이전에 가져온 기록은 건너뛰며 업데이트하지 않습니다.</string>
     <string name="health_import_done">일기에 기록 %1$d개를 가져왔습니다.</string>
     <string name="health_import_close">닫기</string>
+    <string name="health_import_range_summary">요청한 날짜: %1$s~%2$s(양일 포함). 기기 날짜: %3$s. 시간대: %4$s.</string>
+    <string name="health_import_history_unsupported">이 기기의 Health Connect가 이전 기록 접근을 지원하는지 확인되지 않습니다. 요청한 범위에 30일보다 오래된 날짜가 포함되어 있으며, 이 앱에서는 전체 범위에 접근할 수 있는지 확인할 수 없습니다. 가져온 기록은 없습니다.</string>
+    <string name="health_import_rate_limited">할당량을 초과하여 Health Connect가 일시적으로 요청을 거부했습니다. 날짜 입력 오류가 아닙니다. 잠시 기다린 후 다시 시도하세요. 가져온 기록은 없습니다.</string>
+    <string name="health_import_read_failed">영양 미리보기를 끝까지 읽을 수 없습니다. 날짜나 권한에 문제가 있다는 뜻은 아닙니다. 가져온 기록은 없습니다.</string>
 </resources>

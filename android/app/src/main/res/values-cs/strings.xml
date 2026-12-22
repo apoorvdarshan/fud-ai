@@ -272,8 +272,6 @@
     <string name="onboarding_metric">Metrické</string>
     <string name="onboarding_height">Výška</string>
     <string name="onboarding_weight">Váha</string>
-    <string name="onboarding_feet">Stopy</string>
-    <string name="onboarding_inches">Palce</string>
 
     <string name="onboarding_activity_title">Jak jsi aktivní?</string>
     <string name="onboarding_activity_subtitle">Vyber podle svého běžného týdne včetně práce a cvičení.</string>
@@ -300,13 +298,9 @@
     <string name="saved_meals_search_placeholder">Hledat v uložených jídlech</string>
     <string name="saved_meals_no_match">Žádná odpovídající jídla</string>
 
-    <string name="onboarding_pace_title_maintain">Tvoje tempo</string>
-    <string name="onboarding_pace_subtitle_maintain">Nastavíme vyvážený plán</string>
     <string name="onboarding_pace_title_change">Jak rychle chceš\ndosáhnout cíle?</string>
     <string name="onboarding_pace_subtitle_lose">Rychlost hubnutí za týden</string>
     <string name="onboarding_pace_subtitle_gain">Rychlost přibírání za týden</string>
-    <string name="onboarding_pace_balanced_set">Vyvážené tempo nastaveno</string>
-    <string name="onboarding_pace_balanced_subtitle">Kalorie nastavíme tak,\naby tvoje váha zůstala stejná.</string>
     <string name="onboarding_pace_per_week">za týden</string>
     <string name="onboarding_pace_slow">Pomalu</string>
     <string name="onboarding_pace_recommended">Doporučeno</string>
@@ -324,9 +318,6 @@
 
     <string name="onboarding_notifications_title">Nech si připomenout\nzapisování jídel</string>
     <string name="onboarding_notifications_subtitle">Dostávej jemná připomenutí v časech jídla,\nať nikdy nezapomeneš zapisovat.</string>
-    <string name="onboarding_notifications_enabled">Připomenutí zapnuta</string>
-    <string name="onboarding_notifications_allow">Povolit oznámení</string>
-    <string name="onboarding_notifications_change_anytime">Můžeš to kdykoli změnit v Nastavení.</string>
 
     <string name="onboarding_health_title">Propoj se s\nHealth Connect</string>
     <string name="onboarding_health_subtitle">Udržuj výživu, kroky a tělesné míry\nautomaticky synchronizované.</string>
@@ -353,7 +344,6 @@
     <string name="onboarding_provider_recommended_subtitle">Bezplatná úroveň, rychlé a přesné</string>
     <string name="onboarding_provider_step_1">Získej klíč zdarma na aistudio.google.com/apikey</string>
     <string name="onboarding_provider_step_2">Vyber poskytovatele a vlož klíč níže</string>
-    <string name="onboarding_provider_step_3">Vlož klíč — hotovo</string>
     <string name="onboarding_provider_footer">Podporujeme 13 poskytovatelů. Tvůj klíč zůstává\nv tomto zařízení, zašifrovaný.</string>
     <string name="onboarding_paste_api_key_helper">Vlož svůj API klíč %1$s do pole výše. Text nápovědy není klíč.</string>
     <string name="onboarding_missing_api_key_title">Vlož svůj API klíč %1$s</string>
@@ -365,16 +355,8 @@
     <string name="onboarding_ai_terms_checkbox">Přijímám Podmínky služby a Zásady ochrany soukromí, včetně výše popsaného sdílení dat s AI poskytovatelem.</string>
     <string name="onboarding_ai_terms_and">a</string>
 
-    <string name="onboarding_building_calories">Kalorie</string>
-    <string name="onboarding_building_carbs">Sacharidy</string>
-    <string name="onboarding_building_protein">Bílkoviny</string>
-    <string name="onboarding_building_fats">Tuky</string>
-    <string name="onboarding_building_health_score">Skóre zdraví</string>
-    <string name="onboarding_building_percent_format">%1$d%%</string>
     <string name="onboarding_building_setting_up">Všechno pro tebe\npřipravujeme</string>
     <string name="onboarding_building_finalizing">Dokončuji výsledky…</string>
-    <string name="onboarding_building_recommendation">Denní doporučení pro</string>
-    <string name="onboarding_building_bullet">•</string>
 
     <string name="onboarding_plan_title">Tvůj plán</string>
     <string name="onboarding_plan_subtitle">Klepnutím na hodnotu ji upravíš</string>
@@ -382,10 +364,6 @@
     <string name="onboarding_plan_doctor_title">Poraď se prosím s lékařem</string>
     <string name="onboarding_plan_doctor_message">Minimální doporučení je 1 200 kalorií denně.</string>
 
-    <string name="onboarding_plan_field_calories">Denní kalorie</string>
-    <string name="onboarding_plan_field_protein">Bílkoviny</string>
-    <string name="onboarding_plan_field_carbs">Sacharidy</string>
-    <string name="onboarding_plan_field_fat">Tuky</string>
     <plurals name="home_daily_steps">
         <item quantity="one">%1$s krok</item>
         <item quantity="few">%1$s kroky</item>
@@ -1603,7 +1581,7 @@
     <string name="import_water_entries">Záznamy vody</string>
     <string name="import_diary_success">Importované záznamy deníku: %1$d.</string>
     <string name="import_replace_with_water_explanation">Nahrazení odstraní záznamy jídel v exportovaném období a obnoví je z tohoto souboru. Pokud soubor obsahuje data o vodě, nahradí se i záznamy vody v tomto období. Starší soubory jen s jídlem nechají záznamy vody beze změny. Odpovídající záznamy jídel si ponechají fotky. Přidání zachová aktuální deník a duplicity vytvoří jako nové záznamy.</string>
-    <string name="export_empty_diary">Ve zvoleném období nejsou žádné záznamy jídla ani vody.</string>
+    <string name="export_empty_diary">Ve zvoleném období nejsou žádné záznamy jídla, vody ani váhy.</string>
     <string name="workout_rpe_label">Námaha (RPE)</string>
     <string name="workout_rpe_help_strength">Volitelné — jak náročná ti série připadala. Silová škála: 1 = velmi snadné; 10 = maximální úsilí. Desetinná čísla jsou povolena. Pokud nevíš jistě, nech prázdné.</string>
     <string name="workout_rpe_help_cr10">Volitelné — jak náročná ti série připadala. Škála CR10: 0 = žádná námaha; 10 = maximální úsilí. Desetinná čísla jsou povolena. Pokud nevíš jistě, nech prázdné.</string>
@@ -1757,4 +1735,143 @@
         <item quantity="many">Zkopírovat %1$d jídla do dnešního dne</item>
         <item quantity="other">Zkopírovat %1$d jídel do dnešního dne</item>
     </plurals>
+    <string name="analysis_estimate_single">Obvykle trvá asi %1$d s</string>
+    <string name="analysis_estimate_range">Obvykle trvá asi %1$d–%2$d s</string>
+    <string name="analysis_stage_barcode">Vyhledávám čárový kód…</string>
+    <string name="analysis_stage_preparing_image">Připravuji fotku…</string>
+    <string name="analysis_stage_preparing">Připravuji požadavek…</string>
+    <string name="analysis_stage_requesting">Čekám na poskytovatele AI…</string>
+    <string name="analysis_stage_responding">Načítám odpověď…</string>
+    <string name="analysis_stage_validating">Kontroluji nutriční hodnoty…</string>
+    <string name="analysis_stage_fallback_attempt">Zkouším záložní model (pokus %1$d)…</string>
+    <string name="analysis_elapsed_seconds">Uplynulo %1$d s</string>
+    <string name="delete_food_preview">Náhled</string>
+    <string name="delete_food_scope">Smažou se jen záznamy jídla zobrazené v náhledu. Oblíbené, voda a ostatní záznamy zůstanou.</string>
+    <string name="delete_food_by_date">Smazat jídlo podle data</string>
+    <string name="failed_meal_draft_replace">Nahradit uložený návrh jídla</string>
+    <string name="failed_meal_draft_discard">Zahodit návrh</string>
+    <string name="about_sherpa_notices">Právní upozornění pro Sherpa-ONNX a modely řeči</string>
+    <string name="stt_api_error_local_model_unavailable">Tento model řeči není připravený. Zkontroluj jeho stažení v Nastavení → Převod řeči na text.</string>
+    <string name="settings_model_requires_ram">Vyžaduje zařízení s %1$d GB RAM</string>
+    <string name="ai_photo_limit_note">Limit fotek na požadavek ve tvém nastavení AI: %1$d.</string>
+    <string name="speech_description_local_parakeet">Přepisuje nahrávky v tomto zařízení ve 25 evropských jazycích. Jazyk rozpozná automaticky.</string>
+    <string name="speech_description_local_qwen3_asr">Přepisuje nahrávky v tomto zařízení ve 30 jazycích včetně hindštiny. Jazyk rozpozná automaticky.</string>
+    <string name="voice_qwen_workspace_required">Nastavit Qwen Live</string>
+    <string name="voice_qwen_workspace">ID pracovního prostoru Qwen Live</string>
+    <string name="voice_qwen_workspace_key">API klíč pracovního prostoru</string>
+    <string name="voice_qwen_workspace_key_saved">Klíč pracovního prostoru je uložený.</string>
+    <string name="voice_qwen_workspace_save">Uložit pracovní prostor</string>
+    <string name="voice_qwen_workspace_clear">Vymazat pracovní prostor</string>
+    <string name="delete_food_count">Záznamy jídla: %1$d</string>
+    <string name="delete_food_health_toggle">Odstranit i odpovídající data o výživě z Health Connect</string>
+    <string name="delete_food_local_warning">Záznamy z náhledu se smažou jen z Fud AI. Kopie v Health Connect zůstanou.</string>
+    <string name="delete_food_health_warning">Záznamy z náhledu se smažou a zároveň se odešle žádost o smazání odpovídajících dat o výživě zapsaných aplikací Fud AI do Health Connect.</string>
+    <string name="delete_food_health_failed">Záznamy jídla se z Fud AI smazaly, ale některé záznamy v Health Connect se nepodařilo odstranit.</string>
+    <string name="delete_food_failed">Mazání záznamů jídla se nepodařilo dokončit. Než to zkusíš znovu, zkontroluj deník.</string>
+    <string name="settings_health_water_sync">Zapisovat vodu do Health Connect</string>
+    <string name="settings_health_water_sync_note">Ve výchozím stavu vypnuto. Zapisuje nové a změněné záznamy vody z Fud AI, včetně změn z importu deníku. Vypnutím se už sdílené záznamy neodstraní.</string>
+    <string name="failed_meal_draft_save">Uložit jako návrh</string>
+    <string name="failed_meal_draft_retry">Znovu analyzovat uložený návrh</string>
+    <string name="failed_meal_draft_error">K uloženému návrhu jídla se nepodařilo získat přístup.</string>
+    <string name="ai_provider_local_gemma_e4b">Gemma 4 E4B (v zařízení)</string>
+    <string name="settings_speech_model">Model pro přepis</string>
+    <string name="voice_qwen_workspace_help">Zadej ID pracovního prostoru a jeho klíč z regionu Singapur v Alibaba Model Studio. Qwen Live nepoužívá tvůj API klíč pro chat.</string>
+    <string name="speech_provider_local_parakeet">Parakeet v3 (v zařízení)</string>
+    <string name="speech_provider_local_qwen3_asr">Qwen3-ASR 0.6B (v zařízení)</string>
+    <string name="analysis_stage_on_device">Zpracovávám ve tvém zařízení…</string>
+    <string name="cloud_backup_sign_in_unregistered">Google tuto verzi aplikace nerozpoznává a nepovolí jí zálohování na Disk. Pokud pochází z Google Play, kontaktuj prosím podporu Fud AI.</string>
+    <string name="about_sherpa_notices_load_error">Právní upozornění pro Sherpa-ONNX se nepodařilo načíst.</string>
+    <string name="workout_day_push">Tlaky</string>
+    <string name="workout_day_pull">Tahy</string>
+    <string name="workout_day_legs">Nohy</string>
+    <string name="workout_day_upper">Horní polovina</string>
+    <string name="workout_day_lower">Dolní polovina</string>
+    <string name="workout_day_chest">Hrudník</string>
+    <string name="workout_day_shoulders">Ramena</string>
+    <string name="workout_day_chest_back">Hrudník + záda</string>
+    <string name="workout_day_shoulders_arms">Ramena + paže</string>
+    <string name="workout_day_accessory_core">Doplňkové cviky / střed těla</string>
+    <string name="workout_day_biceps_triceps">Biceps + triceps</string>
+    <string name="workout_day_quads_hamstrings_glutes">Kvadricepsy + hamstringy / hýždě</string>
+    <string name="workout_day_shoulders_lats_traps">Ramena + široký sval zádový / trapézy</string>
+    <string name="workout_day_core_accessory">Střed těla / doplňkové cviky</string>
+    <string name="workout_day_strength_compound">Síla / komplexní cviky</string>
+    <string name="workout_day_accessory_hypertrophy">Doplňkové cviky / hypertrofie</string>
+    <string name="exercise_level_beginner">Začátečník</string>
+    <string name="exercise_level_intermediate">Středně pokročilý</string>
+    <string name="exercise_level_expert">Expert</string>
+    <string name="workout_day_core">Střed těla</string>
+    <string name="workout_day_back">Záda</string>
+    <string name="workout_day_arms">Paže</string>
+    <string name="workout_filter_body_part">Část těla</string>
+    <string name="challenge_last_week">Minulý týden</string>
+    <plurals name="challenge_ends_in_days">
+        <item quantity="one">Končí za %1$d den</item>
+        <item quantity="few">Končí za %1$d dny</item>
+        <item quantity="many">Končí za %1$d dne</item>
+        <item quantity="other">Končí za %1$d dní</item>
+    </plurals>
+    <string name="challenge_ends_today">Končí dnes</string>
+    <string name="challenge_final_results">Konečné výsledky</string>
+    <plurals name="challenge_people_ranked">
+        <item quantity="one">%1$d člověk v žebříčku</item>
+        <item quantity="few">%1$d lidé v žebříčku</item>
+        <item quantity="many">%1$d člověka v žebříčku</item>
+        <item quantity="other">%1$d lidí v žebříčku</item>
+    </plurals>
+    <plurals name="challenge_points">
+        <item quantity="one">%1$d bod</item>
+        <item quantity="few">%1$d body</item>
+        <item quantity="many">%1$d bodu</item>
+        <item quantity="other">%1$d bodů</item>
+    </plurals>
+    <string name="challenge_rank_up">Od včerejška o %1$d výš</string>
+    <string name="challenge_rank_down">Od včerejška o %1$d níž</string>
+    <string name="challenge_rank_same">Stejné místo jako včera</string>
+    <plurals name="challenge_points_behind">
+        <item quantity="one">%2$s je o %1$d bod před tebou</item>
+        <item quantity="few">%2$s je o %1$d body před tebou</item>
+        <item quantity="many">%2$s je o %1$d bodu před tebou</item>
+        <item quantity="other">%2$s je o %1$d bodů před tebou</item>
+    </plurals>
+    <plurals name="challenge_points_ahead">
+        <item quantity="one">Vedeš o %1$d bod, za tebou je %2$s</item>
+        <item quantity="few">Vedeš o %1$d body, za tebou je %2$s</item>
+        <item quantity="many">Vedeš o %1$d bodu, za tebou je %2$s</item>
+        <item quantity="other">Vedeš o %1$d bodů, za tebou je %2$s</item>
+    </plurals>
+    <string name="challenge_in_the_lead">Jsi ve vedení</string>
+    <string name="challenge_log_first_food">Zapiš první jídlo tohoto týdne a dostaneš se do žebříčku.</string>
+    <string name="challenge_finished_rank">Tvoje umístění: %1$s</string>
+    <string name="challenge_not_ranked_last_week">Za minulý týden nemáš v žebříčku umístění.</string>
+    <string name="challenge_your_week">Tvůj týden</string>
+    <string name="challenge_habit_food">Zapsané jídlo</string>
+    <string name="challenge_habit_nutrition">Kalorie a bílkoviny</string>
+    <plurals name="challenge_foods">
+        <item quantity="one">%1$d jídlo</item>
+        <item quantity="few">%1$d jídla</item>
+        <item quantity="many">%1$d jídla</item>
+        <item quantity="other">%1$d jídel</item>
+    </plurals>
+    <string name="challenge_nothing_logged">Zatím bez záznamu</string>
+    <string name="challenge_water_now">%1$s z %2$s</string>
+    <string name="challenge_workout_not_yet">Zatím ne</string>
+    <string name="challenge_water_off">Sledování vody je vypnuté</string>
+    <string name="challenge_count_health_workouts_note">Počítá se jen to, jestli ten den proběhl trénink.</string>
+    <string name="challenge_board_empty">V žebříčku zatím nikdo není. Zapiš jídlo a začni jako první.</string>
+    <string name="challenge_points_so_far">Tvoje dosavadní body za tento týden</string>
+    <string name="challenge_rule_food">Stačí ten den zapsat jakékoli jídlo.</string>
+    <string name="challenge_rule_nutrition" formatted="false">Až 25 za kalorie: plný počet do 5 % od cíle, čím dál od něj, tím méně. Až 15 za bílkoviny, plný počet při splnění cíle.</string>
+    <string name="challenge_rule_water">Plný počet bodů při splnění cíle vody, část už cestou k němu.</string>
+    <string name="challenge_rule_total">Až 100 bodů denně, 700 týdně. Dnešní body se mění s každým záznamem. Při shodě vyhrává ten, kdo má víc dní se zapsaným jídlem, a potom ten, kdo stejného počtu bodů dosáhl dřív.</string>
+    <string name="challenge_what_others_see">Co vidí ostatní</string>
+    <string name="challenge_what_others_see_body">Tvoje jméno a odkaz, umístění, body a to, kolik dní máš zapsané jídlo, splněné cíle a trénink. Nikdy to, co jíš, tvou váhu ani zdravotní data.</string>
+    <string name="challenge_nutrition_now">%1$s z %2$s · %3$s z %4$s g bílkovin</string>
+    <string name="challenge_workout_done">Hotovo</string>
+    <string name="challenge_count_health_workouts">Počítat tréninky z Health Connect</string>
+    <string name="challenge_rule_workout">Trénink ve Fud AI, nebo i z Health Connect, pokud to zapneš.</string>
+    <string name="home_planned">Naplánováno</string>
+    <string name="home_planned_hint">Naplánované jídlo se započítá, až tento den nastane.</string>
+    <string name="onboarding_target_below_healthy_weight">Tato cílová váha je pod zdravým rozmezím pro tvou výšku. Nejdřív se poraď s lékařem.</string>
+    <string name="export_diary_explanation">Exportuje zapsaná jídla, souhrny výživy, příjem vody a tělesnou váhu jako soubor, který můžeš uložit nebo poslat do jiné aplikace.</string>
 </resources>

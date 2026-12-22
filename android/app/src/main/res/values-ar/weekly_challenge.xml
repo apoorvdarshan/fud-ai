@@ -3,18 +3,11 @@
     <string name="challenge_destination_progress">التقدّم</string>
     <string name="challenge_destination_weekly">التحدي</string>
     <string name="challenge_destination_health">الصحة</string>
-    <string name="challenge_title">التحدي الأسبوعي</string>
-    <string name="challenge_week_range">%1$s – %2$s</string>
     <string name="challenge_last_updated">آخر تحديث: %1$s</string>
     <string name="challenge_offline_status">غير متصل · يتم عرض آخر ترتيب محفوظ</string>
-    <string name="challenge_not_updated">لم يتم التحديث بعد</string>
     <string name="challenge_intro_title">ابنوا عادات صحية معًا</string>
     <string name="challenge_intro_body">انضم اختياريًا لمقارنة إنجازات النشاط والتغذية والاستمرارية والترطيب الأسبوعية. تظل شاشة التقدم الخاصة متاحة دون الانضمام.</string>
-    <string name="challenge_privacy_disclosure">يجري Fud AI جميع الحسابات على جهازك. لا يرفع سوى تاريخ بدء الأسبوع وإجمالي النقاط وعدد أيام النشاط والتغذية والاستمرارية والترطيب المؤهلة وإجمالي سعرات النشاط. لا يتم أبدًا رفع أسماء الأطعمة أو الوجبات أو الوزن أو تفاصيل التمارين أو سجلات Health Connect.</string>
-    <string name="challenge_public_profile_disclosure">لا يظهر للمشاركين سوى اسم العرض، وحساب واحد اختياري على X أو Instagram. لا يتم ترتيب الوزن أو فقدان الوزن أبدًا.</string>
     <string name="challenge_points_title">طريقة احتساب النقاط</string>
-    <string name="challenge_points_explanation" formatted="false">النشاط: يوم تُسجّل فيه سعرات تمرين موجبة. التغذية: سعرات اليوم ضمن 85–115٪ من هدفك. الاستمرارية: تسجيل أي طعام في ذلك اليوم. الترطيب: بلوغ هدف الماء عند تفعيل التتبع. الإجمالي: مجموع أعداد الأيام الأربعة، بحد أقصى 28.</string>
-    <string name="challenge_rank_order">الفئة التي تعرضها تأتي أولاً. إذا تساوت، تحسم أعداد الأيام الأخرى الترتيب. ثم تأتي سعرات التمرين. في النشاط، تأتي السعرات قبل الأيام الأخرى. إذا بقي الأسبوع متطابقًا، يبقى في المقدمة من بلغ هذه المجاميع أولاً. حفظ المجاميع نفسها مرة أخرى لا يغيّر ذلك الوقت.</string>
     <string name="challenge_page_previous">السابق</string>
     <string name="challenge_page_next">التالي</string>
     <string name="challenge_join_action">الانضمام إلى التحدي</string>
@@ -22,17 +15,8 @@
     <string name="challenge_pending_delete_message">تم إخفاء ملف التحدي على هذا الجهاز. سيعيد Fud AI محاولة حذف الملف البعيد والنتائج الأسبوعية عند الاتصال بالإنترنت.</string>
     <string name="challenge_retry_deletion">إعادة محاولة الحذف</string>
     <string name="challenge_category_overall">الإجمالي</string>
-    <string name="challenge_category_activity">النشاط</string>
-    <string name="challenge_category_nutrition">التغذية</string>
-    <string name="challenge_category_consistency">الاستمرارية</string>
-    <string name="challenge_category_hydration">الترطيب</string>
-    <string name="challenge_my_position">مركزي</string>
     <string name="challenge_rank_format">#%1$d</string>
     <string name="challenge_unranked">غير مصنّف</string>
-    <string name="challenge_points_format">%1$d من 28 نقطة</string>
-    <string name="challenge_days_format">%1$d من 7 أيام</string>
-    <string name="challenge_days_kcal_format">%1$d من 7 أيام · %2$d سعرة</string>
-    <string name="challenge_days_kj_format">%1$d من 7 أيام · %2$d كيلوجول</string>
     <string name="challenge_weekly_breakdown">هذا الأسبوع</string>
     <string name="challenge_edit_profile">تعديل الملف</string>
     <string name="challenge_leave_action">مغادرة</string>
@@ -44,7 +28,6 @@
     <string name="challenge_report_action">إبلاغ</string>
     <string name="challenge_block_action">حظر</string>
     <string name="challenge_open_social">فتح ‎@%1$s على %2$s</string>
-    <string name="challenge_social_display">‎@%1$s · %2$s</string>
     <string name="challenge_join_title">الانضمام إلى التحدي الأسبوعي</string>
     <string name="challenge_edit_title">تعديل ملف التحدي</string>
     <string name="challenge_display_name_label">اسم العرض</string>

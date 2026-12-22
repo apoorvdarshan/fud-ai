@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="hosted_trial_cta">Попробовать бесплатно 3 дня</string>
-    <string name="hosted_trial_disclosure">3 дня бесплатно, затем %1$s/год. Автоматическое продление. Отмените до конца пробного периода, чтобы избежать списания.</string>
     <string name="hosted_trial_limits">Пробный период: 20 действий ИИ и %1$d минут голоса в день (UTC). Затем полные лимиты плана. Дополнительные кредиты платные.</string>
     <string name="hosted_trial_invite_body">Попробуйте годовой Plus или Pro без ключей API. Действуют пробные лимиты. Посмотрите цены и условия или оставьте BYOK бесплатно.</string>
     <string name="hosted_trial_ends">Конец пробного периода</string>

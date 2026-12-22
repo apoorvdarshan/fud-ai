@@ -18,4 +18,8 @@
     <string name="health_import_local_only">هذه نسخ محلية. تبقى التعديلات وعمليات الحذف في Fud AI. تكرار الاستيراد يتخطى السجلات المستوردة سابقًا ولا يحدّثها.</string>
     <string name="health_import_done">تم استيراد %1$d سجلات إلى يومياتك.</string>
     <string name="health_import_close">إغلاق</string>
+    <string name="health_import_range_summary">التواريخ المطلوبة: من %1$s إلى %2$s ضمنًا. تاريخ الجهاز: %3$s. المنطقة الزمنية: %4$s.</string>
+    <string name="health_import_history_unsupported">لا يُظهر Health Connect أن الوصول إلى السجل القديم مدعوم على هذا الجهاز. يمتد النطاق المطلوب إلى ما قبل آخر 30 يومًا، ولا يمكن للتطبيق تأكيد الوصول إليه كاملًا. لم تُستورد أي سجلات.</string>
+    <string name="health_import_rate_limited">رفض Health Connect الطلبات مؤقتًا بسبب تجاوز الحصة المسموح بها. هذا ليس خطأ في التواريخ. انتظر قليلًا قبل المحاولة مرة أخرى. لم تُستورد أي سجلات.</string>
+    <string name="health_import_read_failed">تعذّرت قراءة معاينة التغذية بالكامل. لا يعني هذا بالضرورة وجود مشكلة في التواريخ أو الأذونات. لم تُستورد أي سجلات.</string>
 </resources>

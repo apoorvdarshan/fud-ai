@@ -3,18 +3,11 @@
     <string name="challenge_destination_progress">Progressi</string>
     <string name="challenge_destination_weekly">Sfida</string>
     <string name="challenge_destination_health">Salute</string>
-    <string name="challenge_title">Sfida settimanale</string>
-    <string name="challenge_week_range">%1$s – %2$s</string>
     <string name="challenge_last_updated">Ultimo aggiornamento: %1$s</string>
     <string name="challenge_offline_status">Offline · ultima classifica salvata</string>
-    <string name="challenge_not_updated">Non ancora aggiornato</string>
     <string name="challenge_intro_title">Create insieme abitudini sane</string>
     <string name="challenge_intro_body">Partecipa facoltativamente per confrontare i traguardi settimanali di attività, alimentazione, costanza e idratazione. La schermata privata dei Progressi resta disponibile senza partecipare.</string>
-    <string name="challenge_privacy_disclosure">Fud AI calcola tutto sul tuo dispositivo. Carica solo l’inizio della settimana, i punti complessivi, il numero di giorni validi per attività, alimentazione, costanza e idratazione e le calorie totali dell’attività. Nomi degli alimenti, pasti, peso, dettagli degli allenamenti e dati di Health Connect non vengono mai caricati.</string>
-    <string name="challenge_public_profile_disclosure">Solo il nome visualizzato e, facoltativamente, un unico profilo X o Instagram sono visibili ai partecipanti. Il peso e la perdita di peso non entrano mai in classifica.</string>
     <string name="challenge_points_title">Come funzionano i punti</string>
-    <string name="challenge_points_explanation" formatted="false">Attività: un giorno con calorie di allenamento positive registrate. Alimentazione: calorie giornaliere tra l’85 e il 115% dell’obiettivo. Costanza: qualsiasi alimento registrato quel giorno. Idratazione: obiettivo d’acqua raggiunto con il monitoraggio attivo. Generale: somma dei quattro conteggi di giorni, fino a 28.</string>
-    <string name="challenge_rank_order">La categoria che stai guardando viene per prima. Se coincide, decidono gli altri conteggi di giorni. Poi arrivano le calorie di allenamento. In Attività, le calorie vengono prima degli altri giorni. Se la settimana è ancora identica, resta avanti chi ha raggiunto quei totali per primo. Salvare di nuovo gli stessi totali non cambia quel momento.</string>
     <string name="challenge_page_previous">Indietro</string>
     <string name="challenge_page_next">Avanti</string>
     <string name="challenge_join_action">Partecipa alla sfida</string>
@@ -22,17 +15,8 @@
     <string name="challenge_pending_delete_message">Il tuo profilo della sfida è nascosto su questo dispositivo. Fud AI riproverà a eliminare il profilo remoto e i punteggi settimanali quando sarai online.</string>
     <string name="challenge_retry_deletion">Riprova a eliminare</string>
     <string name="challenge_category_overall">Generale</string>
-    <string name="challenge_category_activity">Attività</string>
-    <string name="challenge_category_nutrition">Alimentazione</string>
-    <string name="challenge_category_consistency">Costanza</string>
-    <string name="challenge_category_hydration">Idratazione</string>
-    <string name="challenge_my_position">La mia posizione</string>
     <string name="challenge_rank_format">N. %1$d</string>
     <string name="challenge_unranked">Non in classifica</string>
-    <string name="challenge_points_format">%1$d/28 pt</string>
-    <string name="challenge_days_format">%1$d/7 giorni</string>
-    <string name="challenge_days_kcal_format">%1$d/7 giorni · %2$d kcal</string>
-    <string name="challenge_days_kj_format">%1$d/7 giorni · %2$d kJ</string>
     <string name="challenge_weekly_breakdown">Questa settimana</string>
     <string name="challenge_edit_profile">Modifica profilo</string>
     <string name="challenge_leave_action">Esci</string>
@@ -44,7 +28,6 @@
     <string name="challenge_report_action">Segnala</string>
     <string name="challenge_block_action">Blocca</string>
     <string name="challenge_open_social">Apri @%1$s su %2$s</string>
-    <string name="challenge_social_display">@%1$s · %2$s</string>
     <string name="challenge_join_title">Partecipa alla Sfida settimanale</string>
     <string name="challenge_edit_title">Modifica il profilo della sfida</string>
     <string name="challenge_display_name_label">Nome visualizzato</string>

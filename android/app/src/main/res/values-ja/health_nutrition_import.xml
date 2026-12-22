@@ -18,4 +18,8 @@
     <string name="health_import_local_only">これはローカルのコピーです。編集や削除はFud AI内にのみ反映されます。読み込みを繰り返すと以前に読み込んだ記録はスキップされ、更新はされません。</string>
     <string name="health_import_done">%1$d件の記録を日記に読み込みました。</string>
     <string name="health_import_close">閉じる</string>
+    <string name="health_import_range_summary">指定した期間: %1$s～%2$s（両日を含む）。デバイスの日付: %3$s。タイムゾーン: %4$s。</string>
+    <string name="health_import_history_unsupported">このデバイスのHealth Connectでは、履歴へのアクセスに対応していることを確認できません。指定した期間には30日より前の日付が含まれており、そのすべてにアクセスできるかどうかをこのアプリでは確認できません。記録は読み込まれていません。</string>
+    <string name="health_import_rate_limited">割り当てを超えたため、Health Connectが一時的にリクエストを拒否しています。日付の入力エラーではありません。しばらく待ってから、もう一度お試しください。記録は読み込まれていません。</string>
+    <string name="health_import_read_failed">栄養データのプレビューを最後まで読み取れませんでした。日付や権限に問題があるとは限りません。記録は読み込まれていません。</string>
 </resources>

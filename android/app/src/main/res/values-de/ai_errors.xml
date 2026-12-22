@@ -18,4 +18,5 @@
     <string name="ai_error_local_unavailable">Die KI-Laufzeit auf dem Gerät ist nicht verfügbar. Prüfe das heruntergeladene Modell unter Einstellungen → KI-Modelle.</string>
     <string name="ai_error_truncated">Die KI-Antwort wurde zweimal abgeschnitten. Versuche eine kürzere Eingabe oder ein anderes Modell.</string>
     <string name="ai_error_both_failed">%1$s und Fallback %2$s sind beide fehlgeschlagen. %3$s</string>
+    <string name="ai_error_photo_limit">Der ausgewählte KI-Anbieter akzeptiert höchstens %1$d Fotos pro Anfrage. Wähle nicht mehr Fotos aus.</string>
 </resources>

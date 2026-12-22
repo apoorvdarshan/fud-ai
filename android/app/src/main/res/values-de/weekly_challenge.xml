@@ -3,18 +3,11 @@
     <string name="challenge_destination_progress">Fortschritt</string>
     <string name="challenge_destination_weekly">Challenge</string>
     <string name="challenge_destination_health">Gesundheit</string>
-    <string name="challenge_title">Wochen-Challenge</string>
-    <string name="challenge_week_range">%1$s – %2$s</string>
     <string name="challenge_last_updated">Zuletzt aktualisiert: %1$s</string>
     <string name="challenge_offline_status">Offline · zuletzt gespeicherte Rangliste wird angezeigt</string>
-    <string name="challenge_not_updated">Noch nicht aktualisiert</string>
     <string name="challenge_intro_title">Gemeinsam gesunde Gewohnheiten aufbauen</string>
     <string name="challenge_intro_body">Nimm freiwillig teil und vergleiche wöchentliche Meilensteine für Aktivität, Ernährung, Regelmäßigkeit und Flüssigkeitszufuhr. Dein privater Fortschritt bleibt auch ohne Teilnahme verfügbar.</string>
-    <string name="challenge_privacy_disclosure">Fud AI berechnet alles auf deinem Gerät. Hochgeladen werden nur Wochenbeginn, Gesamtpunkte, die Anzahl qualifizierter Aktivitäts-, Ernährungs-, Regelmäßigkeits- und Flüssigkeitstage sowie die gesamten Aktivitätskalorien. Lebensmittelnamen, Mahlzeiten, Gewicht, Trainingsdetails und Health-Connect-Daten werden niemals hochgeladen.</string>
-    <string name="challenge_public_profile_disclosure">Nur dein Anzeigename und optional genau ein X- oder Instagram-Handle sind für Teilnehmende sichtbar. Gewicht und Gewichtsverlust werden nie bewertet.</string>
     <string name="challenge_points_title">So funktionieren Punkte</string>
-    <string name="challenge_points_explanation" formatted="false">Aktivität: ein Tag mit positivem protokolliertem Trainingsverbrauch. Ernährung: Tageskalorien zwischen 85–115 % deines Ziels. Regelmäßigkeit: an diesem Tag wurde ein Lebensmittel protokolliert. Flüssigkeit: Wasserziel bei aktivierter Aufzeichnung erreicht. Gesamt: Summe der vier Tageszahlen, maximal 28.</string>
-    <string name="challenge_rank_order">Die Kategorie, die du ansiehst, zählt zuerst. Bei Gleichstand entscheiden die anderen Tageszahlen. Danach kommen die Trainingskalorien. Bei Aktivität kommen die Kalorien vor den anderen Tagen. Ist die Woche danach noch gleich, bleibt die Person vorn, die diese Werte zuerst erreicht hat. Dieselben Werte noch einmal zu speichern ändert die Zeit nicht.</string>
     <string name="challenge_page_previous">Zurück</string>
     <string name="challenge_page_next">Weiter</string>
     <string name="challenge_join_action">Challenge beitreten</string>
@@ -22,17 +15,8 @@
     <string name="challenge_pending_delete_message">Dein Challenge-Profil ist auf diesem Gerät ausgeblendet. Fud AI versucht erneut, das Remote-Profil und die Wochenergebnisse zu löschen, sobald du online bist.</string>
     <string name="challenge_retry_deletion">Löschung erneut versuchen</string>
     <string name="challenge_category_overall">Gesamt</string>
-    <string name="challenge_category_activity">Aktivität</string>
-    <string name="challenge_category_nutrition">Ernährung</string>
-    <string name="challenge_category_consistency">Regelmäßigkeit</string>
-    <string name="challenge_category_hydration">Flüssigkeit</string>
-    <string name="challenge_my_position">Meine Position</string>
     <string name="challenge_rank_format">#%1$d</string>
     <string name="challenge_unranked">Nicht platziert</string>
-    <string name="challenge_points_format">%1$d/28 Pkt.</string>
-    <string name="challenge_days_format">%1$d/7 Tage</string>
-    <string name="challenge_days_kcal_format">%1$d/7 Tage · %2$d kcal</string>
-    <string name="challenge_days_kj_format">%1$d/7 Tage · %2$d kJ</string>
     <string name="challenge_weekly_breakdown">Diese Woche</string>
     <string name="challenge_edit_profile">Profil bearbeiten</string>
     <string name="challenge_leave_action">Verlassen</string>
@@ -44,7 +28,6 @@
     <string name="challenge_report_action">Melden</string>
     <string name="challenge_block_action">Blockieren</string>
     <string name="challenge_open_social">@%1$s auf %2$s öffnen</string>
-    <string name="challenge_social_display">@%1$s · %2$s</string>
     <string name="challenge_join_title">Der Wochen-Challenge beitreten</string>
     <string name="challenge_edit_title">Challenge-Profil bearbeiten</string>
     <string name="challenge_display_name_label">Anzeigename</string>

@@ -18,4 +18,5 @@
     <string name="ai_error_local_unavailable">オンデバイスAIのランタイムを利用できません。設定 → AIモデルでダウンロード済みのモデルを確認してください。</string>
     <string name="ai_error_truncated">AIの応答が2回途中で切れました。入力を短くするか、別のモデルを試してください。</string>
     <string name="ai_error_both_failed">%1$sとフォールバックの%2$sの両方が失敗しました。%3$s</string>
+    <string name="ai_error_photo_limit">選択中のAIプロバイダが1回のリクエストで受け付ける写真は最大%1$d枚です。選択する写真はこの枚数までにしてください。</string>
 </resources>

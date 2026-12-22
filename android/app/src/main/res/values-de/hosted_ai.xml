@@ -101,7 +101,6 @@
     <string name="onboarding_ai_hosted_subtitle">Fud AI führt die KI für dich aus, ohne dass du einen API-Schlüssel einrichten musst. In den Einstellungen kannst du jederzeit zu deinem eigenen Schlüssel wechseln.</string>
     <string name="onboarding_ai_hosted_active">Aktiver Plan: %s</string>
     <string name="onboarding_ai_hosted_inactive">Du erhältst 3 kostenlose KI-Scans, um Fud AI auszuprobieren. Danach wählst du Plus oder wechselst in den Einstellungen zu deinem eigenen Schlüssel. In der App ist nichts gesperrt.</string>
-    <string name="onboarding_ai_hosted_use_byok">Stattdessen BYOK nutzen</string>
     <string name="onboarding_ai_hosted_notice_analysis_body">Essensfotos, Sprachtranskripte und eingetippte Mahlzeiten werden über den gehosteten Dienst von Fud AI verarbeitet.</string>
     <string name="onboarding_ai_hosted_notice_local_body">Dein Ernährungstagebuch, dein Gewichtsverlauf und dein Körperfettverlauf bleiben auf diesem Gerät.</string>
 
@@ -115,4 +114,11 @@
     <string name="tip_thanks_title">Danke!</string>
     <string name="tip_thanks_body">Deine Unterstützung hält Fud AI für alle kostenlos.</string>
     <string name="tip_unavailable">Trinkgeld ist gerade nicht verfügbar.</string>
+    <plurals name="hosted_free_done_title">
+        <item quantity="one">Du hast schon %d Mahlzeit eingetragen</item>
+        <item quantity="other">Du hast schon %d Mahlzeiten eingetragen</item>
+    </plurals>
+    <string name="hosted_free_done_body">Deine 3 kostenlosen Scans sind aufgebraucht. Mach mit Plus weiter oder nutze kostenlos deinen eigenen KI-Schlüssel.</string>
+    <string name="hosted_free_done_title_short">Deine kostenlosen Scans sind aufgebraucht</string>
+    <string name="hosted_free_done_body_short">Mach mit Plus weiter oder nutze kostenlos deinen eigenen KI-Schlüssel.</string>
 </resources>

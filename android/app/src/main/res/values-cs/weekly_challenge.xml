@@ -3,18 +3,11 @@
     <string name="challenge_destination_progress">Pokrok</string>
     <string name="challenge_destination_weekly">Výzva</string>
     <string name="challenge_destination_health">Zdraví</string>
-    <string name="challenge_title">Týdenní výzva</string>
-    <string name="challenge_week_range">%1$s – %2$s</string>
     <string name="challenge_last_updated">Naposledy aktualizováno %1$s</string>
     <string name="challenge_offline_status">Offline · zobrazuje se poslední uložený žebříček</string>
-    <string name="challenge_not_updated">Zatím neaktualizováno</string>
     <string name="challenge_intro_title">Buduj zdravé návyky společně s ostatními</string>
     <string name="challenge_intro_body">Dobrovolně se zapoj a porovnávej týdenní milníky v aktivitě, výživě, pravidelnosti a hydrataci. Tvá soukromá obrazovka Pokrok zůstane dostupná, i když se do výzvy nezapojíš.</string>
-    <string name="challenge_privacy_disclosure">Fud AI počítá vše ve tvém zařízení. Nahrává jen začátek týdne, celkové body, počty splněných dní aktivity, výživy, pravidelnosti a hydratace a celkové kalorie z aktivity. Názvy jídel, jídla, váha, podrobnosti tréninků a záznamy Health Connect se nikdy nenahrávají.</string>
-    <string name="challenge_public_profile_disclosure">Účastníci vidí jen tvé zobrazované jméno a volitelně jedno uživatelské jméno na X nebo Instagramu. Váha ani hubnutí se nikdy nehodnotí.</string>
     <string name="challenge_points_title">Jak fungují body</string>
-    <string name="challenge_points_explanation" formatted="false">Aktivita: den s kladným zapsaným výdejem při tréninku. Výživa: denní kalorie v rozmezí 85–115 % tvého cíle. Pravidelnost: v ten den zapsané jakékoli jídlo. Hydratace: splněný cíl vody, pokud je sledování zapnuté. Celkem: součet všech čtyř počtů dní, maximálně 28.</string>
-    <string name="challenge_rank_order">Nejdřív rozhoduje kategorie, kterou si prohlížíš. Pokud je shodná, rozhodnou ostatní počty dní. Pak následují kalorie z tréninků, s výjimkou kategorie Aktivita, kde mají kalorie přednost před ostatními dny. Pokud je týden stále stejný, zůstává vpředu ten, kdo těchto hodnot dosáhl dřív. Opětovné uložení stejných hodnot tento čas nemění.</string>
     <string name="challenge_page_previous">Předchozí</string>
     <string name="challenge_page_next">Další</string>
     <string name="challenge_join_action">Připojit se k výzvě</string>
@@ -22,17 +15,8 @@
     <string name="challenge_pending_delete_message">Tvůj profil výzvy je v tomto zařízení skrytý. Fud AI zkusí znovu smazat vzdálený profil a týdenní skóre, až budeš online.</string>
     <string name="challenge_retry_deletion">Zkusit smazání znovu</string>
     <string name="challenge_category_overall">Celkem</string>
-    <string name="challenge_category_activity">Aktivita</string>
-    <string name="challenge_category_nutrition">Výživa</string>
-    <string name="challenge_category_consistency">Pravidelnost</string>
-    <string name="challenge_category_hydration">Hydratace</string>
-    <string name="challenge_my_position">Moje pozice</string>
     <string name="challenge_rank_format">#%1$d</string>
     <string name="challenge_unranked">Nezařazeno</string>
-    <string name="challenge_points_format">%1$d / 28 b.</string>
-    <string name="challenge_days_format">%1$d / 7 dní</string>
-    <string name="challenge_days_kcal_format">%1$d / 7 dní · %2$d kcal</string>
-    <string name="challenge_days_kj_format">%1$d / 7 dní · %2$d kJ</string>
     <string name="challenge_weekly_breakdown">Tento týden</string>
     <string name="challenge_edit_profile">Upravit profil</string>
     <string name="challenge_leave_action">Opustit</string>
@@ -44,7 +28,6 @@
     <string name="challenge_report_action">Nahlásit</string>
     <string name="challenge_block_action">Blokovat</string>
     <string name="challenge_open_social">Otevřít @%1$s na %2$s</string>
-    <string name="challenge_social_display">\@%1$s · %2$s</string>
     <string name="challenge_join_title">Připojit se k týdenní výzvě</string>
     <string name="challenge_edit_title">Upravit profil výzvy</string>
     <string name="challenge_display_name_label">Zobrazované jméno</string>

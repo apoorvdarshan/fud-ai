@@ -3,18 +3,11 @@
     <string name="challenge_destination_progress">진행</string>
     <string name="challenge_destination_weekly">챌린지</string>
     <string name="challenge_destination_health">건강</string>
-    <string name="challenge_title">주간 챌린지</string>
-    <string name="challenge_week_range">%1$s~%2$s</string>
     <string name="challenge_last_updated">마지막 업데이트: %1$s</string>
     <string name="challenge_offline_status">오프라인 · 마지막으로 저장된 순위 표시 중</string>
-    <string name="challenge_not_updated">아직 업데이트되지 않음</string>
     <string name="challenge_intro_title">함께 건강한 습관을 만들어 보세요</string>
     <string name="challenge_intro_body">선택적으로 참여하여 주간 활동, 영양, 꾸준함, 수분 섭취 목표를 비교하세요. 참여하지 않아도 비공개 진행 상황 화면은 계속 이용할 수 있습니다.</string>
-    <string name="challenge_privacy_disclosure">Fud AI는 모든 값을 기기에서 계산합니다. 주 시작일, 종합 점수, 조건을 충족한 활동·영양·꾸준함·수분 섭취 일수와 총 활동 칼로리만 업로드합니다. 음식 이름, 식사, 체중, 운동 세부 정보 및 Health Connect 기록은 절대 업로드하지 않습니다.</string>
-    <string name="challenge_public_profile_disclosure">표시 이름과 선택한 X 또는 Instagram 사용자 이름 하나만 참가자에게 공개됩니다. 체중과 체중 감량은 순위에 사용되지 않습니다.</string>
     <string name="challenge_points_title">점수 계산 방식</string>
-    <string name="challenge_points_explanation" formatted="false">활동: 양수의 운동 소모 칼로리를 기록한 날. 영양: 하루 칼로리가 목표의 85~115%인 날. 꾸준함: 그날 음식을 하나라도 기록한 날. 수분 섭취: 추적이 켜진 상태에서 물 목표를 달성한 날. 종합: 네 가지 일수의 합계로 최대 28점입니다.</string>
-    <string name="challenge_rank_order">보고 있는 항목이 먼저 적용됩니다. 같으면 다른 일수가 순서를 정합니다. 그다음이 운동 칼로리입니다. 활동에서는 칼로리가 다른 일수보다 먼저입니다. 그래도 한 주가 같으면, 그 합계에 먼저 도달한 사람이 앞에 있습니다. 같은 합계를 다시 저장해도 그 시각은 바뀌지 않습니다.</string>
     <string name="challenge_page_previous">이전</string>
     <string name="challenge_page_next">다음</string>
     <string name="challenge_join_action">챌린지 참여</string>
@@ -22,17 +15,8 @@
     <string name="challenge_pending_delete_message">이 기기에서 챌린지 프로필을 숨겼습니다. 온라인 상태가 되면 Fud AI가 원격 프로필과 주간 점수 삭제를 다시 시도합니다.</string>
     <string name="challenge_retry_deletion">삭제 다시 시도</string>
     <string name="challenge_category_overall">종합</string>
-    <string name="challenge_category_activity">활동</string>
-    <string name="challenge_category_nutrition">영양</string>
-    <string name="challenge_category_consistency">꾸준함</string>
-    <string name="challenge_category_hydration">수분 섭취</string>
-    <string name="challenge_my_position">내 순위</string>
     <string name="challenge_rank_format">%1$d위</string>
     <string name="challenge_unranked">순위 없음</string>
-    <string name="challenge_points_format">%1$d/28점</string>
-    <string name="challenge_days_format">%1$d/7일</string>
-    <string name="challenge_days_kcal_format">%1$d/7일 · %2$d kcal</string>
-    <string name="challenge_days_kj_format">%1$d/7일 · %2$d kJ</string>
     <string name="challenge_weekly_breakdown">이번 주</string>
     <string name="challenge_edit_profile">프로필 수정</string>
     <string name="challenge_leave_action">나가기</string>
@@ -44,7 +28,6 @@
     <string name="challenge_report_action">신고</string>
     <string name="challenge_block_action">차단</string>
     <string name="challenge_open_social">%2$s에서 @%1$s 열기</string>
-    <string name="challenge_social_display">@%1$s · %2$s</string>
     <string name="challenge_join_title">주간 챌린지 참여</string>
     <string name="challenge_edit_title">챌린지 프로필 수정</string>
     <string name="challenge_display_name_label">표시 이름</string>

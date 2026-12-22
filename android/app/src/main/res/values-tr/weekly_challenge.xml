@@ -3,18 +3,11 @@
     <string name="challenge_destination_progress">İlerleme</string>
     <string name="challenge_destination_weekly">Meydan okuma</string>
     <string name="challenge_destination_health">Sağlık</string>
-    <string name="challenge_title">Haftalık Yarışma</string>
-    <string name="challenge_week_range">%1$s – %2$s</string>
     <string name="challenge_last_updated">Son güncelleme %1$s</string>
     <string name="challenge_offline_status">Çevrimdışı · son kaydedilen sıralama gösteriliyor</string>
-    <string name="challenge_not_updated">Henüz güncellenmedi</string>
     <string name="challenge_intro_title">Sağlıklı serileri birlikte oluşturun</string>
     <string name="challenge_intro_body">Haftalık aktivite, beslenme, tutarlılık ve su kilometre taşlarını karşılaştırmak için katılın. Özel İlerleme ekranınız katılmadan da kullanılabilir kalır.</string>
-    <string name="challenge_privacy_disclosure">Fud AI her şeyi cihazınızda hesaplar. Yalnızca hafta başlangıcını, genel puanları, uygun aktiviteyi, beslenmeyi, tutarlılığı ve su günü sayılarını ve toplam aktivite kalorisini yükler. Yiyecek adları, öğünler, kilo, antrenman detayları ve Health Connect kayıtları asla yüklenmez.</string>
-    <string name="challenge_public_profile_disclosure">Katılımcılara yalnızca görünen adınız ve isteğe bağlı tek bir X veya Instagram kullanıcı adınız görünür. Kilo ve kilo kaybı asla sıralanmaz.</string>
     <string name="challenge_points_title">Puanlar nasıl işler</string>
-    <string name="challenge_points_explanation" formatted="false">Aktivite: pozitif kaydedilmiş bir antrenman yakımı olan bir gün. Beslenme: hedefinizin %85-115\'i arasında günlük kalori. Tutarlılık: o gün kaydedilen herhangi bir yiyecek. Su: takip etkinken karşılanan su hedefi. Genel: dört günlük sayının toplamı, en fazla 28.</string>
-    <string name="challenge_rank_order">Önce görüntülediğiniz kategori dikkate alınır. Eşitlik olursa diğer gün sayıları belirler. Ardından antrenman kalorileri gelir; ancak Aktivite\'de kaloriler diğer günlerden önce gelir. Hafta hâlâ aynıysa bu toplamlara önce ulaşan kişi önde kalır. Aynı toplamları yeniden kaydetmek bu zamanı değiştirmez.</string>
     <string name="challenge_page_previous">Önceki</string>
     <string name="challenge_page_next">Sonraki</string>
     <string name="challenge_join_action">Yarışmaya katıl</string>
@@ -22,17 +15,8 @@
     <string name="challenge_pending_delete_message">Yarışma profiliniz bu cihazda gizlendi. Çevrimiçi olduğunuzda Fud AI, uzak profilinizi ve haftalık puanlarınızı silmeyi yeniden deneyecek.</string>
     <string name="challenge_retry_deletion">Silmeyi tekrar dene</string>
     <string name="challenge_category_overall">Genel</string>
-    <string name="challenge_category_activity">Aktivite</string>
-    <string name="challenge_category_nutrition">Beslenme</string>
-    <string name="challenge_category_consistency">Tutarlılık</string>
-    <string name="challenge_category_hydration">Su</string>
-    <string name="challenge_my_position">Konumum</string>
     <string name="challenge_rank_format">#%1$d</string>
     <string name="challenge_unranked">Sıralanmadı</string>
-    <string name="challenge_points_format">%1$d / 28 puan</string>
-    <string name="challenge_days_format">%1$d / 7 gün</string>
-    <string name="challenge_days_kcal_format">%1$d / 7 gün · %2$d kcal</string>
-    <string name="challenge_days_kj_format">%1$d / 7 gün · %2$d kJ</string>
     <string name="challenge_weekly_breakdown">Bu hafta</string>
     <string name="challenge_edit_profile">Profili düzenle</string>
     <string name="challenge_leave_action">Ayrıl</string>
@@ -44,7 +28,6 @@
     <string name="challenge_report_action">Şikayet Et</string>
     <string name="challenge_block_action">Engelle</string>
     <string name="challenge_open_social">\@%1$s hesabını %2$s üzerinde aç</string>
-    <string name="challenge_social_display">@%1$s · %2$s</string>
     <string name="challenge_join_title">Haftalık Yarışmaya Katıl</string>
     <string name="challenge_edit_title">Yarışma profilini düzenle</string>
     <string name="challenge_display_name_label">Görünen ad</string>

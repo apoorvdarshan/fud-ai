@@ -159,7 +159,7 @@
 
     <!-- Activity Level -->
     <string name="activity_sedentary">좌식</string>
-    <string name="activity_light">라이트</string>
+    <string name="activity_light">가벼움</string>
     <string name="activity_moderate">보통</string>
     <string name="activity_active">활동적</string>
     <string name="activity_very_active">매우 활동적</string>
@@ -302,8 +302,6 @@
     <string name="onboarding_metric">미터법</string>
     <string name="onboarding_height">키</string>
     <string name="onboarding_weight">체중</string>
-    <string name="onboarding_feet">피트</string>
-    <string name="onboarding_inches">인치</string>
 
     <string name="onboarding_activity_title">얼마나 활동적이신가요?</string>
     <string name="onboarding_activity_subtitle">일과 운동을 포함한 평균적인 일주일을 기준으로 선택하세요.</string>
@@ -320,13 +318,9 @@
     <string name="onboarding_body_fat_ranges">일반 범위: 남성 10–25%, 여성 18–35%</string>
     <string name="onboarding_body_fat_no_worries">괜찮아요! 키, 체중, 나이를 기반으로\n표준 공식을 사용합니다.</string>
 
-    <string name="onboarding_pace_title_maintain">속도</string>
-    <string name="onboarding_pace_subtitle_maintain">균형 잡힌 계획을 설정합니다</string>
     <string name="onboarding_pace_title_change">목표를 얼마나 빨리\n달성하고 싶으신가요?</string>
     <string name="onboarding_pace_subtitle_lose">주당 체중 감량 속도</string>
     <string name="onboarding_pace_subtitle_gain">주당 체중 증가 속도</string>
-    <string name="onboarding_pace_balanced_set">균형 잡힌 속도 설정됨</string>
-    <string name="onboarding_pace_balanced_subtitle">현재 체중을 유지하도록\n칼로리를 안정적으로 유지합니다.</string>
     <string name="onboarding_pace_per_week">주당</string>
     <string name="onboarding_pace_slow">느림</string>
     <string name="onboarding_pace_recommended">추천</string>
@@ -341,9 +335,6 @@
 
     <string name="onboarding_notifications_title">식사 기록\n알림 받기</string>
     <string name="onboarding_notifications_subtitle">식사 시간에 부드러운 알림을 받아\n기록을 잊지 마세요.</string>
-    <string name="onboarding_notifications_enabled">알림이 활성화됨</string>
-    <string name="onboarding_notifications_allow">알림 허용</string>
-    <string name="onboarding_notifications_change_anytime">설정에서 언제든지 변경할 수 있어요.</string>
 
     <string name="onboarding_health_title">Health Connect\n연결</string>
     <string name="onboarding_health_subtitle">영양, 걸음 수, 신체 측정을\n자동으로 동기화하세요.</string>
@@ -370,7 +361,6 @@
     <string name="onboarding_provider_recommended_subtitle">무료 등급 제공, 빠르고 정확함</string>
     <string name="onboarding_provider_step_1">aistudio.google.com/apikey 에서 무료 키 받기</string>
     <string name="onboarding_provider_step_2">제공업체를 선택하고 아래에 키를 붙여넣기</string>
-    <string name="onboarding_provider_step_3">키 붙여넣기 — 완료</string>
     <string name="onboarding_provider_footer">13개 제공자 지원. 키는 이 기기에\n암호화되어 저장됩니다.</string>
     <string name="onboarding_paste_api_key_helper">위 필드에 %1$s API 키를 붙여넣으세요. 안내 문구는 키가 아닙니다.</string>
     <string name="onboarding_missing_api_key_title">%1$s API 키를 붙여넣으세요</string>
@@ -382,16 +372,8 @@
     <string name="onboarding_ai_terms_checkbox">위에 설명된 AI 제공자와의 데이터 공유를 포함하여 서비스 약관 및 개인정보 처리방침에 동의합니다.</string>
     <string name="onboarding_ai_terms_and">및</string>
 
-    <string name="onboarding_building_calories">칼로리</string>
-    <string name="onboarding_building_carbs">탄수화물</string>
-    <string name="onboarding_building_protein">단백질</string>
-    <string name="onboarding_building_fats">지방</string>
-    <string name="onboarding_building_health_score">건강 점수</string>
-    <string name="onboarding_building_percent_format">%1$d%%</string>
     <string name="onboarding_building_setting_up">모든 것을\n준비하고 있어요</string>
     <string name="onboarding_building_finalizing">결과를 마무리하는 중…</string>
-    <string name="onboarding_building_recommendation">일일 권장량</string>
-    <string name="onboarding_building_bullet">•</string>
 
     <string name="onboarding_plan_title">나의 계획</string>
     <string name="onboarding_plan_subtitle">값을 탭하여 편집</string>
@@ -399,10 +381,6 @@
     <string name="onboarding_plan_doctor_title">의사와 상담하세요</string>
     <string name="onboarding_plan_doctor_message">최소 권장량은 하루 1,200칼로리입니다.</string>
 
-    <string name="onboarding_plan_field_calories">하루 칼로리</string>
-    <string name="onboarding_plan_field_protein">단백질</string>
-    <string name="onboarding_plan_field_carbs">탄수화물</string>
-    <string name="onboarding_plan_field_fat">지방</string>
 
     <!-- Home -->
     <plurals name="home_daily_steps">
@@ -1397,7 +1375,7 @@
     <string name="import_water_entries">물 항목</string>
     <string name="import_diary_success">일기 항목 %1$d개를 가져왔습니다.</string>
     <string name="import_replace_with_water_explanation">바꾸기는 내보낸 날짜 범위 안의 식사 기록을 삭제하고 이 파일에서 복원합니다. 파일에 물 데이터가 있으면 그 범위의 물 기록도 바뀝니다. 음식만 있는 이전 파일은 물 기록을 바꾸지 않습니다. 일치하는 음식 항목은 사진을 유지합니다. 추가는 현재 일기를 유지하고 중복 항목을 새 항목으로 만듭니다.</string>
-    <string name="export_empty_diary">선택한 범위에 음식이나 물 항목이 없습니다.</string>
+    <string name="export_empty_diary">선택한 범위에 음식, 물, 체중 항목이 없습니다.</string>
     <string name="workout_rpe_label">운동 강도(RPE)</string>
     <string name="workout_rpe_help_strength">선택 사항 — 이 세트가 얼마나 힘들었는지. 근력 척도: 1 = 매우 쉬움, 10 = 최대 노력. 소수도 입력할 수 있습니다. 잘 모르겠으면 비워 두세요.</string>
     <string name="workout_rpe_help_cr10">선택 사항 — 이 세트가 얼마나 힘들었는지. CR10 척도: 0 = 노력 없음, 10 = 최대 노력. 소수도 입력할 수 있습니다. 잘 모르겠으면 비워 두세요.</string>
@@ -1646,4 +1624,180 @@
     <plurals name="copy_foods_today">
         <item quantity="other">음식 %1$d개를 오늘로 복사</item>
     </plurals>
+    <string name="analysis_estimate_single">보통 약 %1$d초 걸립니다</string>
+    <string name="analysis_estimate_range">보통 약 %1$d~%2$d초 걸립니다</string>
+    <string name="analysis_stage_barcode">바코드 조회 중…</string>
+    <string name="analysis_stage_preparing_image">사진 준비 중…</string>
+    <string name="analysis_stage_preparing">요청 준비 중…</string>
+    <string name="analysis_stage_requesting">AI 제공자의 응답을 기다리는 중…</string>
+    <string name="analysis_stage_responding">응답을 읽는 중…</string>
+    <string name="analysis_stage_validating">영양 데이터 확인 중…</string>
+    <string name="analysis_stage_fallback_attempt">예비 모델로 시도하는 중(%1$d번째)…</string>
+    <string name="analysis_elapsed_seconds">%1$d초 경과</string>
+    <string name="coach_analyze_image_default">이 이미지를 분석해 주세요.</string>
+    <string name="delete_food_preview">미리보기</string>
+    <string name="delete_food_scope">미리보기에 표시된 음식 항목만 삭제됩니다. 즐겨찾기, 물, 기타 기록은 유지됩니다.</string>
+    <string name="delete_food_by_date">날짜별 음식 삭제</string>
+    <string name="home_delete_water_title">물 기록을 삭제할까요?</string>
+    <string name="home_delete_fasting_title">단식 기록을 삭제할까요?</string>
+    <string name="home_delete_water_message">일기에서 이 물 항목을 삭제합니다.</string>
+    <string name="home_delete_fasting_message">일기에서 이 완료된 단식을 삭제합니다.</string>
+    <string name="failed_meal_draft_replace">저장된 식사 초안 바꾸기</string>
+    <string name="failed_meal_draft_discard">초안 버리기</string>
+    <string name="about_sherpa_notices">Sherpa-ONNX 및 음성 모델 고지사항</string>
+    <string name="stt_api_error_local_model_unavailable">이 음성 모델은 아직 사용할 수 없습니다. 설정 → 음성 텍스트 변환에서 다운로드 상태를 확인하세요.</string>
+    <string name="settings_model_requires_ram">RAM %1$dGB 기기가 필요합니다</string>
+    <string name="ai_photo_limit_note">현재 AI 설정에서는 요청당 사진을 최대 %1$d장까지 보낼 수 있습니다.</string>
+    <string name="adaptive_goals_updated_format">최신 데이터를 기준으로 업데이트했습니다: %1$s.</string>
+    <string name="speech_description_local_parakeet">유럽 25개 언어의 녹음을 이 기기에서 텍스트로 변환합니다. 언어는 자동으로 감지됩니다.</string>
+    <string name="speech_description_local_qwen3_asr">힌디어를 포함한 30개 언어의 녹음을 이 기기에서 텍스트로 변환합니다. 언어는 자동으로 감지됩니다.</string>
+    <string name="voice_qwen_workspace_required">Qwen Live 설정</string>
+    <string name="voice_qwen_workspace">Qwen Live 워크스페이스 ID</string>
+    <string name="voice_qwen_workspace_key">워크스페이스 API 키</string>
+    <string name="voice_qwen_workspace_key_saved">워크스페이스 키가 저장되어 있습니다.</string>
+    <string name="voice_qwen_workspace_save">워크스페이스 저장</string>
+    <string name="voice_qwen_workspace_clear">워크스페이스 지우기</string>
+    <string name="delete_food_count">음식 항목: %1$d개</string>
+    <string name="delete_food_health_toggle">Health Connect의 해당 영양 데이터도 삭제</string>
+    <string name="delete_food_local_warning">미리보기에 표시된 항목을 Fud AI에서만 삭제합니다. Health Connect에 있는 사본은 유지됩니다.</string>
+    <string name="delete_food_health_warning">미리보기에 표시된 항목을 삭제하고, Fud AI가 Health Connect에 기록한 해당 영양 데이터의 삭제도 요청합니다.</string>
+    <string name="delete_food_health_failed">Fud AI의 음식 항목은 삭제했지만 일부 Health Connect 기록은 삭제하지 못했습니다.</string>
+    <string name="delete_food_failed">음식 항목 삭제를 완료하지 못했습니다. 일기를 확인한 후 다시 시도하세요.</string>
+    <string name="settings_health_water_sync">Health Connect에 물 기록 쓰기</string>
+    <string name="settings_health_water_sync_note">기본적으로 꺼져 있습니다. Fud AI에서 새로 추가하거나 변경한 물 기록(일기 가져오기로 인한 변경 포함)을 Health Connect에 씁니다. 꺼도 이미 공유된 기록은 삭제되지 않습니다.</string>
+    <string name="failed_meal_draft_save">초안으로 저장</string>
+    <string name="failed_meal_draft_retry">저장된 초안 다시 시도</string>
+    <string name="failed_meal_draft_error">저장된 식사 초안을 열 수 없습니다.</string>
+    <string name="widget_enable_in_app">Fud AI에서 켜기</string>
+    <string name="ai_provider_local_gemma_e4b">Gemma 4 E4B(온디바이스)</string>
+    <string name="settings_speech_model">음성 변환 모델</string>
+    <string name="voice_qwen_workspace_help">Alibaba Model Studio 싱가포르 리전의 워크스페이스 ID와 해당 워크스페이스의 키를 입력하세요. Qwen Live는 채팅 API 키를 사용하지 않습니다.</string>
+    <string name="speech_provider_local_parakeet">Parakeet v3(온디바이스)</string>
+    <string name="speech_provider_local_qwen3_asr">Qwen3-ASR 0.6B(온디바이스)</string>
+    <string name="analysis_stage_on_device">기기에서 처리 중…</string>
+    <string name="stt_error_audio">오디오를 녹음하지 못했습니다</string>
+    <string name="stt_error_client">클라이언트 오류</string>
+    <string name="stt_error_permission">마이크 권한 없음</string>
+    <string name="stt_error_network">네트워크 오류</string>
+    <string name="stt_error_network_timeout">네트워크 시간 초과</string>
+    <string name="stt_error_no_match">음성을 인식하지 못했습니다</string>
+    <string name="stt_error_busy">음성 인식 사용 중</string>
+    <string name="stt_error_server">서버 오류</string>
+    <string name="stt_error_speech_timeout">음성 입력 없음</string>
+    <string name="stt_error_server_disconnected">음성 서비스 연결 끊김</string>
+    <string name="stt_error_language_not_supported">이 기기에서 지원되지 않는 음성 언어입니다</string>
+    <string name="stt_error_language_unavailable">이 기기에서 지금 사용할 수 없는 음성 언어입니다</string>
+    <string name="stt_error_generic_format">음성 오류(%1$d)</string>
+    <string name="stt_api_error_no_key">음성 텍스트 변환 API 키가 설정되지 않았습니다. 설정 → 음성 텍스트 변환에서 키를 추가하세요.</string>
+    <string name="stt_api_error_network">음성 제공자에 연결할 수 없습니다. 연결 상태를 확인하고 다시 시도하세요.</string>
+    <string name="stt_api_error_api">음성 제공자가 오류를 반환했습니다.</string>
+    <string name="stt_api_error_http">음성 제공자가 오류를 반환했습니다(HTTP %1$d).</string>
+    <string name="stt_api_error_invalid_response">음성 변환 응답을 이해할 수 없습니다.</string>
+    <string name="stt_api_error_timeout">음성 변환 시간이 초과되었습니다.</string>
+    <string name="stt_api_error_local_unavailable">이 기기에서 Whisper Base를 아직 사용할 수 없습니다. 설정 → 음성 텍스트 변환에서 다운로드 상태를 확인하세요.</string>
+    <string name="local_model_error_start">모델 다운로드를 시작할 수 없습니다.</string>
+    <string name="local_model_error_storage">저장 공간이 부족합니다: %1$s.</string>
+    <string name="local_model_error_http">다운로드하지 못했습니다(HTTP %1$d).</string>
+    <string name="local_model_error_server">모델 서버가 예상치 못한 응답을 반환했습니다.</string>
+    <string name="local_model_error_size">다운로드한 모델의 크기가 공개된 파일과 일치하지 않습니다.</string>
+    <string name="local_model_error_incomplete">모델이 끝까지 다운로드되지 않았습니다.</string>
+    <string name="local_model_error_integrity">다운로드한 모델이 무결성 검증을 통과하지 못했습니다.</string>
+    <string name="local_model_error_install">검증된 모델을 설치할 수 없습니다.</string>
+    <string name="local_model_error_write">모델을 저장 공간에 쓸 수 없습니다. 공간을 확보한 후 다시 시도하세요.</string>
+    <string name="local_model_error_network">모델 서버에 연결할 수 없습니다. 연결 상태를 확인하고 다시 시도하세요.</string>
+    <string name="local_model_error_generic">모델을 다운로드하지 못했습니다.</string>
+    <string name="cloud_backup_error_no_backup">Google 드라이브 백업을 찾을 수 없습니다.</string>
+    <string name="cloud_backup_error_sign_in_required">먼저 Google 드라이브에 로그인하세요.</string>
+    <string name="cloud_backup_error_no_token">Google에서 액세스 토큰을 반환하지 않았습니다.</string>
+    <string name="cloud_backup_error_list_failed">Google 드라이브 파일 목록을 불러오지 못했습니다(HTTP %1$d).</string>
+    <string name="cloud_backup_error_download_failed">Google 드라이브에서 다운로드하지 못했습니다(HTTP %1$d).</string>
+    <string name="cloud_backup_error_delete_failed">Google 드라이브에서 삭제하지 못했습니다(HTTP %1$d).</string>
+    <string name="cloud_backup_error_revoke_failed">Google에서 로그아웃하지 못했습니다(HTTP %1$d).</string>
+    <string name="cloud_backup_error_upload_failed">Google 드라이브에 업로드하지 못했습니다(HTTP %1$d).</string>
+    <string name="cloud_backup_error_empty_response">Google 드라이브가 빈 응답을 반환했습니다.</string>
+    <string name="cloud_backup_error_update_failed">Google 드라이브를 업데이트하지 못했습니다(HTTP %1$d).</string>
+    <string name="cloud_backup_error_network">Google 드라이브에 연결할 수 없습니다. 연결 상태를 확인하고 다시 시도하세요.</string>
+    <string name="cloud_backup_error_corrupt">백업 파일이 손상되었거나 완전하지 않습니다. 다시 시도하세요.</string>
+    <string name="cloud_backup_error_local_io">이 휴대폰의 파일을 읽거나 쓸 수 없습니다.</string>
+    <string name="cloud_backup_sign_in_unregistered">Google에서 이 빌드를 Google 드라이브 백업용으로 인식하지 못합니다. Google Play에서 설치했다면 Fud AI 지원팀에 문의하세요.</string>
+    <string name="cd_flash_on">플래시 켜짐</string>
+    <string name="cd_flash_auto">플래시 자동</string>
+    <string name="cd_flash_off">플래시 꺼짐</string>
+    <string name="vm_goals_updated_format">업데이트했습니다: %1$s.</string>
+    <string name="about_sherpa_notices_load_error">Sherpa-ONNX 고지사항을 불러올 수 없습니다.</string>
+    <string name="workout_day_push">밀기</string>
+    <string name="workout_day_pull">당기기</string>
+    <string name="workout_day_legs">하체</string>
+    <string name="workout_day_upper">상체</string>
+    <string name="workout_day_lower">하체</string>
+    <string name="workout_day_chest">가슴</string>
+    <string name="workout_day_shoulders">어깨</string>
+    <string name="workout_day_chest_back">가슴 + 등</string>
+    <string name="workout_day_shoulders_arms">어깨 + 팔</string>
+    <string name="workout_day_accessory_core">보조 운동/코어</string>
+    <string name="workout_day_biceps_triceps">이두근 + 삼두근</string>
+    <string name="workout_day_quads_hamstrings_glutes">대퇴사두근 + 햄스트링/둔근</string>
+    <string name="workout_day_shoulders_lats_traps">어깨 + 광배근/승모근</string>
+    <string name="workout_day_core_accessory">코어/보조 운동</string>
+    <string name="workout_day_strength_compound">근력/복합 운동</string>
+    <string name="workout_day_accessory_hypertrophy">보조 운동/근비대</string>
+    <string name="exercise_level_beginner">초급</string>
+    <string name="exercise_level_intermediate">중급</string>
+    <string name="exercise_level_expert">고급</string>
+    <string name="workout_day_core">코어</string>
+    <string name="workout_day_back">등</string>
+    <string name="workout_day_arms">팔</string>
+    <string name="workout_filter_body_part">신체 부위</string>
+    <string name="challenge_last_week">지난주</string>
+    <plurals name="challenge_ends_in_days">
+        <item quantity="other">%1$d일 후 종료</item>
+    </plurals>
+    <string name="challenge_ends_today">오늘 종료</string>
+    <string name="challenge_final_results">최종 결과</string>
+    <plurals name="challenge_people_ranked">
+        <item quantity="other">순위에 오른 참가자 %1$d명</item>
+    </plurals>
+    <plurals name="challenge_points">
+        <item quantity="other">%1$d점</item>
+    </plurals>
+    <string name="challenge_rank_up">어제보다 %1$d계단 상승</string>
+    <string name="challenge_rank_down">어제보다 %1$d계단 하락</string>
+    <string name="challenge_rank_same">어제와 같은 순위</string>
+    <plurals name="challenge_points_behind">
+        <item quantity="other">%2$s님까지 %1$d점 남았습니다</item>
+    </plurals>
+    <plurals name="challenge_points_ahead">
+        <item quantity="other">%2$s님보다 %1$d점 앞선 1위입니다</item>
+    </plurals>
+    <string name="challenge_in_the_lead">현재 1위입니다</string>
+    <string name="challenge_log_first_food">이번 주 첫 음식을 기록하고 순위표에 이름을 올리세요.</string>
+    <string name="challenge_finished_rank">최종 순위 %1$s</string>
+    <string name="challenge_not_ranked_last_week">지난주에는 순위에 오르지 않았습니다.</string>
+    <string name="challenge_your_week">나의 한 주</string>
+    <string name="challenge_habit_food">음식 기록</string>
+    <string name="challenge_habit_nutrition">칼로리와 단백질</string>
+    <plurals name="challenge_foods">
+        <item quantity="other">음식 %1$d개</item>
+    </plurals>
+    <string name="challenge_nothing_logged">아직 기록 없음</string>
+    <string name="challenge_water_now">%1$s / %2$s</string>
+    <string name="challenge_workout_not_yet">아직 없음</string>
+    <string name="challenge_water_off">수분 기록이 꺼져 있어요</string>
+    <string name="challenge_count_health_workouts_note">그날 운동을 했는지 여부만 반영됩니다.</string>
+    <string name="challenge_board_empty">아직 순위표에 아무도 없습니다. 음식을 기록하고 첫 번째 주인공이 되세요.</string>
+    <string name="challenge_points_so_far">이번 주 현재까지 내 점수</string>
+    <string name="challenge_rule_food">그날 음식을 하나라도 기록하면 됩니다.</string>
+    <string name="challenge_rule_nutrition" formatted="false">칼로리는 최대 25점: 목표와의 차이가 5% 이내면 만점이고, 멀어질수록 줄어듭니다. 단백질은 최대 15점이며 목표를 채우면 만점입니다.</string>
+    <string name="challenge_rule_water">물 목표를 채우면 만점이며, 그 전에도 채운 만큼 점수를 얻습니다.</string>
+    <string name="challenge_rule_total">하루 최대 100점, 일주일 최대 700점입니다. 오늘 점수는 기록할 때마다 바뀝니다. 동점이면 음식을 기록한 날이 더 많은 사람이 앞서고, 그것도 같으면 먼저 도달한 사람이 앞섭니다.</string>
+    <string name="challenge_what_others_see">다른 사람에게 보이는 정보</string>
+    <string name="challenge_what_others_see_body">이름과 링크, 순위, 점수, 그리고 음식을 기록한 날, 목표를 달성한 날, 운동한 날이 각각 며칠인지 보입니다. 먹은 음식, 체중, 건강 기록은 절대 공개되지 않습니다.</string>
+    <string name="challenge_nutrition_now">%1$s / %2$s · 단백질 %3$s / %4$sg</string>
+    <string name="challenge_workout_done">완료</string>
+    <string name="challenge_count_health_workouts">Health Connect 운동 포함</string>
+    <string name="challenge_rule_workout">Fud AI에 기록한 운동입니다. 설정을 켜면 Health Connect의 운동도 포함됩니다.</string>
+    <string name="home_planned">예정</string>
+    <string name="home_planned_hint">예정된 음식은 그날이 되면 반영됩니다.</string>
+    <string name="onboarding_target_below_healthy_weight">이 목표는 키에 맞는 건강 체중 범위보다 낮습니다. 먼저 의사와 상담하세요.</string>
+    <string name="export_diary_explanation">기록한 식사, 영양 합계, 물 섭취량, 체중을 저장하거나 다른 앱으로 보낼 수 있는 파일로 내보냅니다.</string>
 </resources>

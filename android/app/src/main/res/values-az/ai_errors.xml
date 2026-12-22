@@ -18,4 +18,5 @@
     <string name="ai_error_local_unavailable">Cihazdaxili AI mühiti əlçatan deyil. Parametrlər → Süni intellekt modelləri bölməsində endirilmiş modeli yoxlayın.</string>
     <string name="ai_error_truncated">AI cavabı iki dəfə kəsildi. Daha qısa məlumat və ya başqa model sınayın.</string>
     <string name="ai_error_both_failed">%1$s və ehtiyat %2$s uğursuz oldu. %3$s</string>
+    <string name="ai_error_photo_limit">Seçilmiş AI təminatçısı hər sorğuda ən çox %1$d foto qəbul edir. Bu saydan çox foto seçməyin.</string>
 </resources>

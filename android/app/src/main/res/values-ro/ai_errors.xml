@@ -18,4 +18,5 @@
     <string name="ai_error_local_unavailable">Mediul AI de pe dispozitiv nu este disponibil. Verifică modelul descărcat în Setări → Modele AI.</string>
     <string name="ai_error_truncated">Răspunsul AI a fost trunchiat de două ori. Încearcă un text mai scurt sau alt model.</string>
     <string name="ai_error_both_failed">Atât %1$s, cât și rezerva %2$s au eșuat. %3$s</string>
+    <string name="ai_error_photo_limit">Număr maxim de fotografii per cerere la furnizorul AI selectat: %1$d. Nu selecta mai multe.</string>
 </resources>

@@ -302,8 +302,6 @@
     <string name="onboarding_metric">公制</string>
     <string name="onboarding_height">身高</string>
     <string name="onboarding_weight">体重</string>
-    <string name="onboarding_feet">英尺</string>
-    <string name="onboarding_inches">英寸</string>
 
     <string name="onboarding_activity_title">你的活跃程度如何？</string>
     <string name="onboarding_activity_subtitle">请根据包含工作和锻炼在内的平均一周来选择。</string>
@@ -320,13 +318,9 @@
     <string name="onboarding_body_fat_ranges">常见范围：男性 10–25%，女性 18–35%</string>
     <string name="onboarding_body_fat_no_worries">没关系！我们会根据你的身高、体重和\n年龄使用标准公式计算。</string>
 
-    <string name="onboarding_pace_title_maintain">你的节奏</string>
-    <string name="onboarding_pace_subtitle_maintain">我们会为你设定一个平衡的计划</string>
     <string name="onboarding_pace_title_change">你希望多快\n达成目标？</string>
     <string name="onboarding_pace_subtitle_lose">每周减重速度</string>
     <string name="onboarding_pace_subtitle_gain">每周增重速度</string>
-    <string name="onboarding_pace_balanced_set">已设置平衡节奏</string>
-    <string name="onboarding_pace_balanced_subtitle">我们会让你的卡路里保持稳定，\n以维持当前体重。</string>
     <string name="onboarding_pace_per_week">每周</string>
     <string name="onboarding_pace_slow">缓慢</string>
     <string name="onboarding_pace_recommended">推荐</string>
@@ -341,9 +335,6 @@
 
     <string name="onboarding_notifications_title">提醒你\n记录餐食</string>
     <string name="onboarding_notifications_subtitle">在用餐时间获得温和提醒，\n让你不会忘记记录。</string>
-    <string name="onboarding_notifications_enabled">已启用提醒</string>
-    <string name="onboarding_notifications_allow">允许通知</string>
-    <string name="onboarding_notifications_change_anytime">你可以随时在设置中更改。</string>
 
     <string name="onboarding_health_title">连接到\nHealth Connect</string>
     <string name="onboarding_health_subtitle">自动同步营养、步数和身体\n测量数据。</string>
@@ -370,7 +361,6 @@
     <string name="onboarding_provider_recommended_subtitle">提供免费套餐，快速且准确</string>
     <string name="onboarding_provider_step_1">在 aistudio.google.com/apikey 获取免费密钥</string>
     <string name="onboarding_provider_step_2">选择提供商并在下方粘贴密钥</string>
-    <string name="onboarding_provider_step_3">粘贴你的密钥——完成</string>
     <string name="onboarding_provider_footer">支持 13 个提供商。你的密钥仅保留在\n本设备上，并经过加密。</string>
     <string name="onboarding_paste_api_key_helper">请将你的 %1$s API 密钥粘贴到上方栏中。提示文字不是密钥。</string>
     <string name="onboarding_missing_api_key_title">粘贴你的 %1$s API 密钥</string>
@@ -382,16 +372,8 @@
     <string name="onboarding_ai_terms_checkbox">我接受服务条款和隐私政策，包括上述与 AI 提供商共享数据的内容。</string>
     <string name="onboarding_ai_terms_and">和</string>
 
-    <string name="onboarding_building_calories">卡路里</string>
-    <string name="onboarding_building_carbs">碳水</string>
-    <string name="onboarding_building_protein">蛋白质</string>
-    <string name="onboarding_building_fats">脂肪</string>
-    <string name="onboarding_building_health_score">健康评分</string>
-    <string name="onboarding_building_percent_format">%1$d%%</string>
     <string name="onboarding_building_setting_up">我们正在为你\n设置一切</string>
     <string name="onboarding_building_finalizing">正在整理结果…</string>
-    <string name="onboarding_building_recommendation">每日推荐量</string>
-    <string name="onboarding_building_bullet">•</string>
 
     <string name="onboarding_plan_title">你的计划</string>
     <string name="onboarding_plan_subtitle">点按任意数值进行编辑</string>
@@ -399,10 +381,6 @@
     <string name="onboarding_plan_doctor_title">请咨询医生</string>
     <string name="onboarding_plan_doctor_message">最低建议为每天 1,200 卡路里。</string>
 
-    <string name="onboarding_plan_field_calories">每日卡路里</string>
-    <string name="onboarding_plan_field_protein">蛋白质</string>
-    <string name="onboarding_plan_field_carbs">碳水</string>
-    <string name="onboarding_plan_field_fat">脂肪</string>
 
     <!-- Home -->
     <plurals name="home_daily_steps">
@@ -1397,7 +1375,7 @@
     <string name="import_water_entries">饮水记录</string>
     <string name="import_diary_success">已导入 %1$d 条日记记录。</string>
     <string name="import_replace_with_water_explanation">“替换”会删除导出日期范围内的饮食记录，并根据此文件恢复它们。如果文件包含饮水数据，该范围内的饮水记录也会被替换。仅含食物的旧文件不会更改饮水记录。匹配的食物记录会保留照片。“添加”会保留当前日记，并将重复项创建为新记录。</string>
-    <string name="export_empty_diary">所选范围内没有食物或饮水记录。</string>
+    <string name="export_empty_diary">所选范围内没有食物、饮水或体重记录。</string>
     <string name="workout_rpe_label">用力程度（RPE）</string>
     <string name="workout_rpe_help_strength">可选——这组感觉有多吃力。力量量表：1 = 非常轻松；10 = 最大用力。可使用小数。不确定时请留空。</string>
     <string name="workout_rpe_help_cr10">可选——这组感觉有多吃力。CR10 量表：0 = 不费力；10 = 最大用力。可使用小数。不确定时请留空。</string>
@@ -1552,7 +1530,7 @@
     <string name="workout_exercise_delete_message">这会将该动作从你的动作库中移除。已记录的训练会保留历史。</string>
     <string name="workout_exercise_add_photo">添加照片（可选）</string>
     <string name="workout_split_push_pull_legs">推 / 拉 / 腿</string>
-    <string name="workout_split_upper_lower">上肢 / 下肢</string>
+    <string name="workout_split_upper_lower">上半身 / 下半身</string>
     <string name="workout_split_body_part">按部位分化</string>
     <string name="workout_split_arnold">阿诺德分化</string>
     <string name="workout_split_push_pull">推 / 拉</string>
@@ -1646,4 +1624,180 @@
     <plurals name="copy_foods_today">
         <item quantity="other">将 %1$d 种食物复制到今天</item>
     </plurals>
+    <string name="analysis_estimate_single">通常需要约 %1$d 秒</string>
+    <string name="analysis_estimate_range">通常需要约 %1$d–%2$d 秒</string>
+    <string name="analysis_stage_barcode">正在查询条形码…</string>
+    <string name="analysis_stage_preparing_image">正在准备照片…</string>
+    <string name="analysis_stage_preparing">正在准备请求…</string>
+    <string name="analysis_stage_requesting">正在等待 AI 提供商…</string>
+    <string name="analysis_stage_responding">正在读取响应…</string>
+    <string name="analysis_stage_validating">正在检查营养数据…</string>
+    <string name="analysis_stage_fallback_attempt">正在尝试备用模型（第 %1$d 次）…</string>
+    <string name="analysis_elapsed_seconds">已用时 %1$d 秒</string>
+    <string name="coach_analyze_image_default">分析这张图片。</string>
+    <string name="delete_food_preview">预览</string>
+    <string name="delete_food_scope">仅删除预览中的食物记录。收藏、饮水和其他记录会保留。</string>
+    <string name="delete_food_by_date">按日期删除食物</string>
+    <string name="home_delete_water_title">删除饮水记录？</string>
+    <string name="home_delete_fasting_title">删除禁食记录？</string>
+    <string name="home_delete_water_message">这会从你的日记中移除该饮水记录。</string>
+    <string name="home_delete_fasting_message">这会从你的日记中移除这次已完成的禁食。</string>
+    <string name="failed_meal_draft_replace">替换已保存的餐食草稿</string>
+    <string name="failed_meal_draft_discard">放弃草稿</string>
+    <string name="about_sherpa_notices">Sherpa-ONNX 和语音模型声明</string>
+    <string name="stt_api_error_local_model_unavailable">此语音模型尚未就绪。请在“设置 → 语音转文字”中检查其下载情况。</string>
+    <string name="settings_model_requires_ram">需要配备 %1$d GB 内存的设备</string>
+    <string name="ai_photo_limit_note">你当前的 AI 设置每次请求最多接受 %1$d 张照片。</string>
+    <string name="adaptive_goals_updated_format">已根据你的最新数据更新为 %1$s。</string>
+    <string name="speech_description_local_parakeet">在此设备上转写录音，支持 25 种欧洲语言，并自动检测语言。</string>
+    <string name="speech_description_local_qwen3_asr">在此设备上转写录音，支持包括印地语在内的 30 种语言，并自动检测语言。</string>
+    <string name="voice_qwen_workspace_required">设置 Qwen Live</string>
+    <string name="voice_qwen_workspace">Qwen Live 工作空间 ID</string>
+    <string name="voice_qwen_workspace_key">工作空间 API 密钥</string>
+    <string name="voice_qwen_workspace_key_saved">已保存工作空间密钥。</string>
+    <string name="voice_qwen_workspace_save">保存工作空间</string>
+    <string name="voice_qwen_workspace_clear">清除工作空间</string>
+    <string name="delete_food_count">食物记录：%1$d</string>
+    <string name="delete_food_health_toggle">同时移除 Health Connect 中对应的营养数据</string>
+    <string name="delete_food_local_warning">仅从 Fud AI 中删除预览中的记录。Health Connect 中的副本会保留。</string>
+    <string name="delete_food_health_warning">这会删除预览中的记录，并请求删除 Fud AI 写入 Health Connect 的对应营养数据。</string>
+    <string name="delete_food_health_failed">Fud AI 中的食物记录已删除，但部分 Health Connect 记录无法移除。</string>
+    <string name="delete_food_failed">未能完成食物记录的删除。请先检查你的日记，然后再重试。</string>
+    <string name="settings_health_water_sync">将饮水记录写入 Health Connect</string>
+    <string name="settings_health_water_sync_note">默认关闭。写入 Fud AI 中新增或更改的饮水记录，包括日记导入带来的更改。关闭此选项不会移除已共享的记录。</string>
+    <string name="failed_meal_draft_save">保存为草稿</string>
+    <string name="failed_meal_draft_retry">重试已保存的草稿</string>
+    <string name="failed_meal_draft_error">无法访问已保存的餐食草稿。</string>
+    <string name="widget_enable_in_app">在 Fud AI 中启用</string>
+    <string name="ai_provider_local_gemma_e4b">Gemma 4 E4B（设备端）</string>
+    <string name="settings_speech_model">转写模型</string>
+    <string name="voice_qwen_workspace_help">请输入 Alibaba Model Studio 新加坡地域的工作空间 ID 和该工作空间的密钥。Qwen Live 不会使用你的聊天 API 密钥。</string>
+    <string name="speech_provider_local_parakeet">Parakeet v3（设备端）</string>
+    <string name="speech_provider_local_qwen3_asr">Qwen3-ASR 0.6B（设备端）</string>
+    <string name="analysis_stage_on_device">正在你的设备上运行…</string>
+    <string name="stt_error_audio">音频采集失败</string>
+    <string name="stt_error_client">客户端错误</string>
+    <string name="stt_error_permission">缺少麦克风权限</string>
+    <string name="stt_error_network">网络错误</string>
+    <string name="stt_error_network_timeout">网络超时</string>
+    <string name="stt_error_no_match">未识别到语音</string>
+    <string name="stt_error_busy">语音识别正忙</string>
+    <string name="stt_error_server">服务器错误</string>
+    <string name="stt_error_speech_timeout">没有语音输入</string>
+    <string name="stt_error_server_disconnected">语音服务已断开连接</string>
+    <string name="stt_error_language_not_supported">此设备不支持该语音语言</string>
+    <string name="stt_error_language_unavailable">该语音语言在此设备上不可用</string>
+    <string name="stt_error_generic_format">语音错误（%1$d）</string>
+    <string name="stt_api_error_no_key">尚未配置语音转文字 API 密钥。请在“设置 → 语音转文字”中添加。</string>
+    <string name="stt_api_error_network">无法连接语音服务商。请检查网络连接后重试。</string>
+    <string name="stt_api_error_api">语音服务商返回了错误。</string>
+    <string name="stt_api_error_http">语音服务商返回了错误（HTTP %1$d）。</string>
+    <string name="stt_api_error_invalid_response">无法理解转写服务的响应。</string>
+    <string name="stt_api_error_timeout">转写超时。</string>
+    <string name="stt_api_error_local_unavailable">Whisper Base 在此设备上尚未就绪。请在“设置 → 语音转文字”中检查下载情况。</string>
+    <string name="local_model_error_start">无法开始下载模型。</string>
+    <string name="local_model_error_storage">可用存储空间不足，无法安装 %1$s。</string>
+    <string name="local_model_error_http">下载失败（HTTP %1$d）。</string>
+    <string name="local_model_error_server">模型服务器返回了意外响应。</string>
+    <string name="local_model_error_size">下载的模型大小与发布的文件不一致。</string>
+    <string name="local_model_error_incomplete">模型下载不完整。</string>
+    <string name="local_model_error_integrity">下载的模型未通过完整性验证。</string>
+    <string name="local_model_error_install">无法安装已验证的模型。</string>
+    <string name="local_model_error_write">无法将模型写入存储空间。请释放一些空间后重试。</string>
+    <string name="local_model_error_network">无法连接模型服务器。请检查网络连接后重试。</string>
+    <string name="local_model_error_generic">模型下载失败。</string>
+    <string name="cloud_backup_error_no_backup">未找到 Google 云端硬盘备份。</string>
+    <string name="cloud_backup_error_sign_in_required">请先登录 Google 云端硬盘。</string>
+    <string name="cloud_backup_error_no_token">Google 未返回访问令牌。</string>
+    <string name="cloud_backup_error_list_failed">无法列出 Google 云端硬盘文件（HTTP %1$d）。</string>
+    <string name="cloud_backup_error_download_failed">从 Google 云端硬盘下载失败（HTTP %1$d）。</string>
+    <string name="cloud_backup_error_delete_failed">从 Google 云端硬盘删除失败（HTTP %1$d）。</string>
+    <string name="cloud_backup_error_revoke_failed">退出 Google 账号失败（HTTP %1$d）。</string>
+    <string name="cloud_backup_error_upload_failed">上传到 Google 云端硬盘失败（HTTP %1$d）。</string>
+    <string name="cloud_backup_error_empty_response">Google 云端硬盘返回了空响应。</string>
+    <string name="cloud_backup_error_update_failed">更新 Google 云端硬盘失败（HTTP %1$d）。</string>
+    <string name="cloud_backup_error_network">无法连接 Google 云端硬盘。请检查网络连接后重试。</string>
+    <string name="cloud_backup_error_corrupt">备份文件已损坏或不完整。请重试。</string>
+    <string name="cloud_backup_error_local_io">无法读取或写入此手机上的某个文件。</string>
+    <string name="cloud_backup_sign_in_unregistered">Google 无法识别此版本的 App，因此不能使用云端硬盘备份。如果你是从 Google Play 安装的，请联系 Fud AI 支持团队。</string>
+    <string name="cd_flash_on">闪光灯开启</string>
+    <string name="cd_flash_auto">闪光灯自动</string>
+    <string name="cd_flash_off">闪光灯关闭</string>
+    <string name="vm_goals_updated_format">已更新为 %1$s。</string>
+    <string name="about_sherpa_notices_load_error">无法加载 Sherpa-ONNX 声明。</string>
+    <string name="workout_day_push">推</string>
+    <string name="workout_day_pull">拉</string>
+    <string name="workout_day_legs">腿部</string>
+    <string name="workout_day_upper">上半身</string>
+    <string name="workout_day_lower">下半身</string>
+    <string name="workout_day_chest">胸围</string>
+    <string name="workout_day_shoulders">肩部</string>
+    <string name="workout_day_chest_back">胸部与背部</string>
+    <string name="workout_day_shoulders_arms">肩部与手臂</string>
+    <string name="workout_day_accessory_core">辅助与核心</string>
+    <string name="workout_day_biceps_triceps">肱二头肌与肱三头肌</string>
+    <string name="workout_day_quads_hamstrings_glutes">股四头肌与腘绳肌／臀肌</string>
+    <string name="workout_day_shoulders_lats_traps">肩部与背阔肌／斜方肌</string>
+    <string name="workout_day_core_accessory">核心与辅助</string>
+    <string name="workout_day_strength_compound">力量与复合动作</string>
+    <string name="workout_day_accessory_hypertrophy">辅助与肌肥大</string>
+    <string name="exercise_level_beginner">初级</string>
+    <string name="exercise_level_intermediate">中级</string>
+    <string name="exercise_level_expert">高级</string>
+    <string name="workout_day_core">核心</string>
+    <string name="workout_day_back">背部</string>
+    <string name="workout_day_arms">手臂</string>
+    <string name="workout_filter_body_part">身体部位</string>
+    <string name="challenge_last_week">上周</string>
+    <plurals name="challenge_ends_in_days">
+        <item quantity="other">%1$d 天后结束</item>
+    </plurals>
+    <string name="challenge_ends_today">今天结束</string>
+    <string name="challenge_final_results">最终结果</string>
+    <plurals name="challenge_people_ranked">
+        <item quantity="other">%1$d 人上榜</item>
+    </plurals>
+    <plurals name="challenge_points">
+        <item quantity="other">%1$d 分</item>
+    </plurals>
+    <string name="challenge_rank_up">比昨天上升 %1$d 位</string>
+    <string name="challenge_rank_down">比昨天下降 %1$d 位</string>
+    <string name="challenge_rank_same">与昨天名次相同</string>
+    <plurals name="challenge_points_behind">
+        <item quantity="other">距离 %2$s 还差 %1$d 分</item>
+    </plurals>
+    <plurals name="challenge_points_ahead">
+        <item quantity="other">你目前排名第一，比 %2$s 多 %1$d 分</item>
+    </plurals>
+    <string name="challenge_in_the_lead">你目前排名第一</string>
+    <string name="challenge_log_first_food">记录本周的第一份食物，登上排行榜。</string>
+    <string name="challenge_finished_rank">最终排名 %1$s</string>
+    <string name="challenge_not_ranked_last_week">你上周没有上榜。</string>
+    <string name="challenge_your_week">你的一周</string>
+    <string name="challenge_habit_food">记录饮食</string>
+    <string name="challenge_habit_nutrition">热量和蛋白质</string>
+    <plurals name="challenge_foods">
+        <item quantity="other">%1$d 种食物</item>
+    </plurals>
+    <string name="challenge_nothing_logged">还没有记录</string>
+    <string name="challenge_water_now">%1$s / %2$s</string>
+    <string name="challenge_workout_not_yet">还没有</string>
+    <string name="challenge_water_off">饮水记录已关闭</string>
+    <string name="challenge_count_health_workouts_note">只计算你当天是否锻炼过。</string>
+    <string name="challenge_board_empty">还没有人上榜。记录一份食物，成为第一个吧。</string>
+    <string name="challenge_points_so_far">你本周目前的积分</string>
+    <string name="challenge_rule_food">当天记录任意食物即可。</string>
+    <string name="challenge_rule_nutrition" formatted="false">热量最多 25 分：与目标相差 5% 以内得满分，差得越多，得分越少。蛋白质最多 15 分，达到目标即得满分。</string>
+    <string name="challenge_rule_water">达到饮水目标得满分，未达到时按进度得一部分分数。</string>
+    <string name="challenge_rule_total">每天最多 100 分，每周最多 700 分。今天的积分会随你的记录而变化。如果两人积分相同，记录饮食天数更多的人排名靠前；如果仍相同，先达到的人排名靠前。</string>
+    <string name="challenge_what_others_see">其他人能看到的内容</string>
+    <string name="challenge_what_others_see_body">你的名称和链接、名次、积分，以及你记录饮食、达成目标和锻炼的天数。绝不会显示你吃了什么、你的体重或健康记录。</string>
+    <string name="challenge_nutrition_now">%1$s / %2$s · 蛋白质 %3$s / %4$s 克</string>
+    <string name="challenge_workout_done">已完成</string>
+    <string name="challenge_count_health_workouts">计入 Health Connect 中的锻炼</string>
+    <string name="challenge_rule_workout">在 Fud AI 中记录的锻炼；开启相应选项后，也包括 Health Connect 中的锻炼。</string>
+    <string name="home_planned">计划中</string>
+    <string name="home_planned_hint">计划的食物到当天才会计入。</string>
+    <string name="onboarding_target_below_healthy_weight">此目标低于你的身高对应的健康体重范围。请先咨询医生。</string>
+    <string name="export_diary_explanation">将已记录的餐食、营养总量、饮水量和体重导出为文件，可保存或发送到其他 App。</string>
 </resources>

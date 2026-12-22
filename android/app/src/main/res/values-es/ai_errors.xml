@@ -18,4 +18,5 @@
     <string name="ai_error_local_unavailable">El motor de IA en el dispositivo no está disponible. Revisa el modelo descargado en Ajustes → Modelos de IA.</string>
     <string name="ai_error_truncated">La respuesta de la IA se cortó dos veces. Prueba con un texto más corto o con otro modelo.</string>
     <string name="ai_error_both_failed">Fallaron %1$s y el respaldo %2$s. %3$s</string>
+    <string name="ai_error_photo_limit">Límite de fotos por solicitud del proveedor de IA seleccionado: %1$d. No selecciones más.</string>
 </resources>

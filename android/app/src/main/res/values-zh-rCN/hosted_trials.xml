@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="hosted_trial_cta">免费试用3天</string>
-    <string name="hosted_trial_disclosure">免费3天，之后每年%1$s。自动续订。请在试用结束前取消，以免扣费。</string>
     <string name="hosted_trial_limits">试用期间：每天20次AI操作和%1$d分钟语音（UTC）。试用后适用完整套餐额度。额外积分需付费。</string>
     <string name="hosted_trial_invite_body">无需API密钥即可试用Plus或Pro年付套餐。试用额度有限。查看价格和条款，或继续免费使用BYOK。</string>
     <string name="hosted_trial_ends">试用结束</string>

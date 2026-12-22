@@ -18,4 +18,5 @@
     <string name="ai_error_local_unavailable">ऑन-डिवाइस AI रनटाइम उपलब्ध नहीं है। सेटिंग्स → AI मॉडल में डाउनलोड किया गया मॉडल जाँचें।</string>
     <string name="ai_error_truncated">AI का जवाब दो बार अधूरा कट गया। छोटा इनपुट या कोई दूसरा मॉडल आज़माएं।</string>
     <string name="ai_error_both_failed">%1$s और फ़ॉलबैक %2$s दोनों विफल रहे। %3$s</string>
+    <string name="ai_error_photo_limit">चुना गया AI प्रदाता एक अनुरोध में अधिकतम %1$d फ़ोटो स्वीकार करता है। इससे ज़्यादा फ़ोटो न चुनें।</string>
 </resources>

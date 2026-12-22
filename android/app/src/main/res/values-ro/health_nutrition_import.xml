@@ -18,4 +18,8 @@
     <string name="health_import_local_only">Acestea sunt copii locale. Editările și ștergerile rămân în Fud AI. Repetarea unui import omite înregistrările importate anterior; nu le actualizează.</string>
     <string name="health_import_done">Au fost importate %1$d înregistrări în jurnal.</string>
     <string name="health_import_close">Închide</string>
+    <string name="health_import_range_summary">Date solicitate: de la %1$s până la %2$s, inclusiv. Data dispozitivului: %3$s. Fus orar: %4$s.</string>
+    <string name="health_import_history_unsupported">Health Connect nu indică faptul că accesul la istoric este acceptat pe acest dispozitiv. Intervalul solicitat depășește ultimele 30 de zile, iar aplicația nu poate confirma accesul complet la el. Nu s-a importat nicio înregistrare.</string>
+    <string name="health_import_rate_limited">Health Connect a respins temporar cererile, deoarece s-a depășit cota permisă. Nu este o eroare legată de date calendaristice. Așteaptă puțin înainte să încerci din nou. Nu s-a importat nicio înregistrare.</string>
+    <string name="health_import_read_failed">Previzualizarea datelor nutriționale nu a putut fi citită complet. Asta nu înseamnă neapărat că există o problemă cu datele calendaristice sau cu permisiunile. Nu s-a importat nicio înregistrare.</string>
 </resources>

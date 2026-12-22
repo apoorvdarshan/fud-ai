@@ -3,18 +3,11 @@
     <string name="challenge_destination_progress">Progresso</string>
     <string name="challenge_destination_weekly">Desafio</string>
     <string name="challenge_destination_health">Saúde</string>
-    <string name="challenge_title">Desafio semanal</string>
-    <string name="challenge_week_range">%1$s – %2$s</string>
     <string name="challenge_last_updated">Última atualização: %1$s</string>
     <string name="challenge_offline_status">Off-line · exibindo o último ranking salvo</string>
-    <string name="challenge_not_updated">Ainda não atualizado</string>
     <string name="challenge_intro_title">Criem hábitos saudáveis juntos</string>
     <string name="challenge_intro_body">Participe opcionalmente para comparar metas semanais de atividade, nutrição, consistência e hidratação. Sua tela privada de Progresso continua disponível sem participar.</string>
-    <string name="challenge_privacy_disclosure">O Fud AI calcula tudo no seu dispositivo. Ele envia somente o início da semana, os pontos gerais, as contagens de dias válidos de atividade, nutrição, consistência e hidratação, e o total de calorias da atividade. Nomes de alimentos, refeições, peso, detalhes de treinos e registros do Health Connect nunca são enviados.</string>
-    <string name="challenge_public_profile_disclosure">Somente seu nome de exibição e, opcionalmente, um único perfil do X ou Instagram ficam visíveis para os participantes. Peso e perda de peso nunca entram no ranking.</string>
     <string name="challenge_points_title">Como funcionam os pontos</string>
-    <string name="challenge_points_explanation" formatted="false">Atividade: um dia com calorias positivas de treino registradas. Nutrição: calorias diárias entre 85 e 115% da meta. Consistência: qualquer alimento registrado nesse dia. Hidratação: meta de água atingida com o acompanhamento ativado. Geral: soma das quatro contagens de dias, até 28.</string>
-    <string name="challenge_rank_order">A categoria que você está vendo vem primeiro. Se empatar, os outros números de dias decidem. Depois vêm as calorias de treino. Em Atividade, as calorias vêm antes dos outros dias. Se a semana continuar igual, fica na frente quem alcançou esses totais primeiro. Salvar os mesmos totais de novo não muda esse momento.</string>
     <string name="challenge_page_previous">Anterior</string>
     <string name="challenge_page_next">Próxima</string>
     <string name="challenge_join_action">Participar do desafio</string>
@@ -22,17 +15,8 @@
     <string name="challenge_pending_delete_message">Seu perfil do desafio está oculto neste dispositivo. O Fud AI tentará excluir novamente o perfil remoto e as pontuações semanais quando você estiver on-line.</string>
     <string name="challenge_retry_deletion">Tentar excluir novamente</string>
     <string name="challenge_category_overall">Geral</string>
-    <string name="challenge_category_activity">Atividade</string>
-    <string name="challenge_category_nutrition">Nutrição</string>
-    <string name="challenge_category_consistency">Consistência</string>
-    <string name="challenge_category_hydration">Hidratação</string>
-    <string name="challenge_my_position">Minha posição</string>
     <string name="challenge_rank_format">Nº %1$d</string>
     <string name="challenge_unranked">Sem classificação</string>
-    <string name="challenge_points_format">%1$d/28 pts.</string>
-    <string name="challenge_days_format">%1$d/7 dias</string>
-    <string name="challenge_days_kcal_format">%1$d/7 dias · %2$d kcal</string>
-    <string name="challenge_days_kj_format">%1$d/7 dias · %2$d kJ</string>
     <string name="challenge_weekly_breakdown">Esta semana</string>
     <string name="challenge_edit_profile">Editar perfil</string>
     <string name="challenge_leave_action">Sair</string>
@@ -44,7 +28,6 @@
     <string name="challenge_report_action">Denunciar</string>
     <string name="challenge_block_action">Bloquear</string>
     <string name="challenge_open_social">Abrir @%1$s no %2$s</string>
-    <string name="challenge_social_display">@%1$s · %2$s</string>
     <string name="challenge_join_title">Participar do Desafio semanal</string>
     <string name="challenge_edit_title">Editar perfil do desafio</string>
     <string name="challenge_display_name_label">Nome de exibição</string>

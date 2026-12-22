@@ -101,7 +101,6 @@
     <string name="onboarding_ai_hosted_subtitle">Fud AI가 AI를 대신 실행하므로 API 키를 설정할 필요가 없습니다. 설정에서 언제든지 내 키로 전환할 수 있습니다.</string>
     <string name="onboarding_ai_hosted_active">활성 요금제: %s</string>
     <string name="onboarding_ai_hosted_inactive">Fud AI를 체험할 수 있는 무료 AI 스캔 3회가 제공됩니다. 그 후에는 Plus를 선택하거나 설정에서 내 키로 전환하세요. 앱에서 잠긴 기능은 없습니다.</string>
-    <string name="onboarding_ai_hosted_use_byok">대신 BYOK 사용</string>
     <string name="onboarding_ai_hosted_notice_analysis_body">음식 사진, 음성 전사 내용, 입력한 식사는 Fud AI의 호스팅 서비스를 통해 처리됩니다.</string>
     <string name="onboarding_ai_hosted_notice_local_body">음식 기록, 체중 기록, 체지방 기록은 이 기기에 그대로 남습니다.</string>
 
@@ -115,4 +114,10 @@
     <string name="tip_thanks_title">감사합니다!</string>
     <string name="tip_thanks_body">여러분의 후원 덕분에 Fud AI가 모두에게 무료로 유지됩니다.</string>
     <string name="tip_unavailable">지금은 팁을 이용할 수 없습니다.</string>
+    <plurals name="hosted_free_done_title">
+        <item quantity="other">식사 %d회를 기록했습니다</item>
+    </plurals>
+    <string name="hosted_free_done_body">무료 스캔 3회를 모두 사용했습니다. Plus로 계속하거나 내 AI 키를 무료로 사용하세요.</string>
+    <string name="hosted_free_done_title_short">무료 스캔을 모두 사용했습니다</string>
+    <string name="hosted_free_done_body_short">Plus로 계속하거나 내 AI 키를 무료로 사용하세요.</string>
 </resources>

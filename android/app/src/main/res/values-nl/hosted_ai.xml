@@ -101,7 +101,6 @@
     <string name="onboarding_ai_hosted_subtitle">Fud AI voert de AI voor je uit, zonder dat je een API-sleutel hoeft in te stellen. Je kunt in Instellingen altijd overschakelen naar je eigen sleutel.</string>
     <string name="onboarding_ai_hosted_active">Actief abonnement: %s</string>
     <string name="onboarding_ai_hosted_inactive">Je krijgt 3 gratis AI-scans om Fud AI te proberen. Kies daarna Plus of schakel in Instellingen over naar je eigen sleutel. Niets in de app is vergrendeld.</string>
-    <string name="onboarding_ai_hosted_use_byok">Liever BYOK gebruiken</string>
     <string name="onboarding_ai_hosted_notice_analysis_body">Voedselfoto’s, spraaktranscripties en getypte maaltijden worden verwerkt via de gehoste dienst van Fud AI.</string>
     <string name="onboarding_ai_hosted_notice_local_body">Je voedingslogboek, gewichtsgeschiedenis en vetpercentagegeschiedenis blijven op dit apparaat.</string>
 
@@ -115,4 +114,11 @@
     <string name="tip_thanks_title">Bedankt!</string>
     <string name="tip_thanks_body">Jouw steun houdt Fud AI gratis voor iedereen.</string>
     <string name="tip_unavailable">Fooien zijn nu niet beschikbaar.</string>
+    <plurals name="hosted_free_done_title">
+        <item quantity="one">Je hebt al %d maaltijd gelogd</item>
+        <item quantity="other">Je hebt al %d maaltijden gelogd</item>
+    </plurals>
+    <string name="hosted_free_done_body">Je 3 gratis scans zijn op. Ga door met Plus of gebruik gratis je eigen AI-sleutel.</string>
+    <string name="hosted_free_done_title_short">Je gratis scans zijn op</string>
+    <string name="hosted_free_done_body_short">Ga door met Plus of gebruik gratis je eigen AI-sleutel.</string>
 </resources>

@@ -304,8 +304,6 @@
     <string name="onboarding_metric">Metryczne</string>
     <string name="onboarding_height">Wzrost</string>
     <string name="onboarding_weight">Waga</string>
-    <string name="onboarding_feet">Stopy</string>
-    <string name="onboarding_inches">Cale</string>
 
     <string name="onboarding_activity_title">Jak aktywny jesteś?</string>
     <string name="onboarding_activity_subtitle">Wybierz na podstawie przeciętnego tygodnia, w tym pracy i treningu.</string>
@@ -322,13 +320,9 @@
     <string name="onboarding_body_fat_ranges">Typowe zakresy: mężczyźni 10–25%, kobiety 18–35%</string>
     <string name="onboarding_body_fat_no_worries">Spokojnie! Użyjemy standardowego wzoru\nna podstawie wzrostu, wagi i wieku.</string>
 
-    <string name="onboarding_pace_title_maintain">Twoje tempo</string>
-    <string name="onboarding_pace_subtitle_maintain">Ustawimy zrównoważony plan</string>
     <string name="onboarding_pace_title_change">Jak szybko chcesz\nosiągnąć cel?</string>
     <string name="onboarding_pace_subtitle_lose">Tempo utraty wagi na tydzień</string>
     <string name="onboarding_pace_subtitle_gain">Tempo przyrostu wagi na tydzień</string>
-    <string name="onboarding_pace_balanced_set">Ustawiono zrównoważone tempo</string>
-    <string name="onboarding_pace_balanced_subtitle">Utrzymamy stałą liczbę kalorii,\naby zachować obecną wagę.</string>
     <string name="onboarding_pace_per_week">tygodniowo</string>
     <string name="onboarding_pace_slow">Wolno</string>
     <string name="onboarding_pace_recommended">Zalecane</string>
@@ -346,9 +340,6 @@
 
     <string name="onboarding_notifications_title">Otrzymuj przypomnienia,\naby logować posiłki</string>
     <string name="onboarding_notifications_subtitle">Otrzymuj delikatne przypomnienia w porach posiłków,\naby nie zapomnieć o śledzeniu.</string>
-    <string name="onboarding_notifications_enabled">Przypomnienia włączone</string>
-    <string name="onboarding_notifications_allow">Zezwól na powiadomienia</string>
-    <string name="onboarding_notifications_change_anytime">Możesz to zmienić w każdej chwili w Ustawieniach.</string>
 
     <string name="onboarding_health_title">Połącz z\nHealth Connect</string>
     <string name="onboarding_health_subtitle">Synchronizuj automatycznie odżywianie, kroki\ni pomiary ciała.</string>
@@ -375,7 +366,6 @@
     <string name="onboarding_provider_recommended_subtitle">Dostępny darmowy poziom, szybko i dokładnie</string>
     <string name="onboarding_provider_step_1">Pobierz darmowy klucz na aistudio.google.com/apikey</string>
     <string name="onboarding_provider_step_2">Wybierz dostawcę i wklej klucz poniżej</string>
-    <string name="onboarding_provider_step_3">Wklej klucz — gotowe</string>
     <string name="onboarding_provider_footer">Obsługiwanych 13 dostawców. Klucz zostaje\nna tym urządzeniu, zaszyfrowany.</string>
     <string name="onboarding_paste_api_key_helper">Wklej swój klucz API %1$s w polu powyżej. Tekst podpowiedzi nie jest kluczem.</string>
     <string name="onboarding_missing_api_key_title">Wklej swój klucz API %1$s</string>
@@ -387,16 +377,8 @@
     <string name="onboarding_ai_terms_checkbox">Akceptuję Warunki korzystania i Politykę prywatności, w tym opisane powyżej udostępnianie danych dostawcom AI.</string>
     <string name="onboarding_ai_terms_and">i</string>
 
-    <string name="onboarding_building_calories">Kalorie</string>
-    <string name="onboarding_building_carbs">Węglowodany</string>
-    <string name="onboarding_building_protein">Białko</string>
-    <string name="onboarding_building_fats">Tłuszcze</string>
-    <string name="onboarding_building_health_score">Wynik zdrowia</string>
-    <string name="onboarding_building_percent_format">%1$d%%</string>
     <string name="onboarding_building_setting_up">Konfigurujemy wszystko\ndla Ciebie</string>
     <string name="onboarding_building_finalizing">Finalizowanie wyników…</string>
-    <string name="onboarding_building_recommendation">Dzienne zalecenie dla</string>
-    <string name="onboarding_building_bullet">•</string>
 
     <string name="onboarding_plan_title">Twój plan</string>
     <string name="onboarding_plan_subtitle">Dotknij wartości, aby edytować</string>
@@ -404,10 +386,6 @@
     <string name="onboarding_plan_doctor_title">Skonsultuj się z lekarzem</string>
     <string name="onboarding_plan_doctor_message">Minimalne zalecenie to 1200 kalorii dziennie.</string>
 
-    <string name="onboarding_plan_field_calories">Dzienne kalorie</string>
-    <string name="onboarding_plan_field_protein">Białko</string>
-    <string name="onboarding_plan_field_carbs">Węglowodany</string>
-    <string name="onboarding_plan_field_fat">Tłuszcz</string>
 
     <!-- Home -->
     <plurals name="home_daily_steps">
@@ -1446,7 +1424,7 @@
     <string name="import_water_entries">Wpisy wody</string>
     <string name="import_diary_success">Zaimportowane wpisy dziennika: %1$d.</string>
     <string name="import_replace_with_water_explanation">Zastąp usuwa wpisy jedzenia z wyeksportowanego zakresu dat i przywraca je z tego pliku. Wpisy wody w tym zakresie też są zastępowane, jeśli plik zawiera dane o wodzie. Starsze pliki tylko z jedzeniem pozostawiają wpisy wody bez zmian. Pasujące wpisy jedzenia zachowują zdjęcia. Dodaj zachowuje obecny dziennik i tworzy duplikaty jako nowe wpisy.</string>
-    <string name="export_empty_diary">Brak wpisów jedzenia i wody w wybranym zakresie.</string>
+    <string name="export_empty_diary">W wybranym zakresie nie ma wpisów jedzenia, wody ani wagi.</string>
     <string name="workout_rpe_label">Wysiłek (RPE)</string>
     <string name="workout_rpe_help_strength">Opcjonalnie — jak ciężka była ta seria. Skala siłowa: 1 = bardzo łatwo; 10 = maksymalny wysiłek. Dozwolone są ułamki dziesiętne. Jeśli nie masz pewności, zostaw puste.</string>
     <string name="workout_rpe_help_cr10">Opcjonalnie — jak ciężka była ta seria. Skala CR10: 0 = brak wysiłku; 10 = maksymalny wysiłek. Dozwolone są ułamki dziesiętne. Jeśli nie masz pewności, zostaw puste.</string>
@@ -1693,4 +1671,198 @@
         <item quantity="many">Kopiuj %1$d produktów do dzisiejszego dnia</item>
         <item quantity="other">Kopiuj %1$d produktu do dzisiejszego dnia</item>
     </plurals>
+    <string name="analysis_estimate_single">Zwykle trwa około %1$d s</string>
+    <string name="analysis_estimate_range">Zwykle trwa około %1$d–%2$d s</string>
+    <string name="analysis_stage_barcode">Wyszukiwanie kodu kreskowego…</string>
+    <string name="analysis_stage_preparing_image">Przygotowywanie zdjęcia…</string>
+    <string name="analysis_stage_preparing">Przygotowywanie żądania…</string>
+    <string name="analysis_stage_requesting">Oczekiwanie na dostawcę AI…</string>
+    <string name="analysis_stage_responding">Odczytywanie odpowiedzi…</string>
+    <string name="analysis_stage_validating">Sprawdzanie wartości odżywczych…</string>
+    <string name="analysis_stage_fallback_attempt">Przełączanie na model zapasowy (próba %1$d)…</string>
+    <string name="analysis_elapsed_seconds">Minęło %1$d s</string>
+    <string name="coach_analyze_image_default">Przeanalizuj to zdjęcie.</string>
+    <string name="delete_food_preview">Podgląd</string>
+    <string name="delete_food_scope">Usunięte zostaną tylko wpisy jedzenia widoczne w podglądzie. Ulubione, woda i pozostałe wpisy zostaną zachowane.</string>
+    <string name="delete_food_by_date">Usuń jedzenie według daty</string>
+    <string name="home_delete_water_title">Usunąć wpis wody?</string>
+    <string name="home_delete_fasting_title">Usunąć wpis postu?</string>
+    <string name="home_delete_water_message">To usunie wpis wody z dziennika.</string>
+    <string name="home_delete_fasting_message">To usunie zakończony post z dziennika.</string>
+    <string name="failed_meal_draft_replace">Zastąp zapisaną wersję roboczą posiłku</string>
+    <string name="failed_meal_draft_discard">Odrzuć wersję roboczą</string>
+    <string name="about_sherpa_notices">Informacje prawne Sherpa-ONNX i modeli mowy</string>
+    <string name="stt_api_error_local_model_unavailable">Ten model mowy nie jest gotowy. Sprawdź, czy został pobrany, w Ustawienia → Mowa na tekst.</string>
+    <string name="settings_model_requires_ram">Wymaga urządzenia z %1$d GB RAM</string>
+    <string name="ai_photo_limit_note">Limit zdjęć na żądanie w Twojej konfiguracji AI: %1$d.</string>
+    <string name="adaptive_goals_updated_format">Zmieniono na %1$s na podstawie najnowszych danych.</string>
+    <string name="speech_description_local_parakeet">Transkrybuje nagrania na tym urządzeniu w 25 językach europejskich. Automatycznie wykrywa język.</string>
+    <string name="speech_description_local_qwen3_asr">Transkrybuje nagrania na tym urządzeniu w 30 językach, w tym w hindi. Automatycznie wykrywa język.</string>
+    <string name="voice_qwen_workspace_required">Skonfiguruj Qwen Live</string>
+    <string name="voice_qwen_workspace">ID obszaru roboczego Qwen Live</string>
+    <string name="voice_qwen_workspace_key">Klucz API obszaru roboczego</string>
+    <string name="voice_qwen_workspace_key_saved">Klucz obszaru roboczego jest zapisany.</string>
+    <string name="voice_qwen_workspace_save">Zapisz obszar roboczy</string>
+    <string name="voice_qwen_workspace_clear">Wyczyść obszar roboczy</string>
+    <string name="delete_food_count">Wpisy jedzenia: %1$d</string>
+    <string name="delete_food_health_toggle">Usuń też pasujące dane o odżywianiu z Health Connect</string>
+    <string name="delete_food_local_warning">Wpisy z podglądu zostaną usunięte tylko z Fud AI. Kopie w Health Connect zostaną zachowane.</string>
+    <string name="delete_food_health_warning">Wpisy z podglądu zostaną usunięte. Zostanie też wysłana prośba o usunięcie pasujących danych o odżywianiu zapisanych przez Fud AI w Health Connect.</string>
+    <string name="delete_food_health_failed">Wpisy jedzenia usunięto z Fud AI, ale części zapisów w Health Connect nie udało się usunąć.</string>
+    <string name="delete_food_failed">Nie udało się dokończyć usuwania wpisów jedzenia. Zanim spróbujesz ponownie, sprawdź dziennik.</string>
+    <string name="settings_health_water_sync">Zapisuj wodę w Health Connect</string>
+    <string name="settings_health_water_sync_note">Domyślnie wyłączone. Zapisuje nowe i zmienione wpisy wody z Fud AI, także zmiany z importu dziennika. Wyłączenie nie usuwa już udostępnionych zapisów.</string>
+    <string name="failed_meal_draft_save">Zapisz jako wersję roboczą</string>
+    <string name="failed_meal_draft_retry">Ponów analizę zapisanej wersji roboczej</string>
+    <string name="failed_meal_draft_error">Nie udało się uzyskać dostępu do zapisanej wersji roboczej posiłku.</string>
+    <string name="widget_enable_in_app">Włącz w Fud AI</string>
+    <string name="ai_provider_local_gemma_e4b">Gemma 4 E4B (na urządzeniu)</string>
+    <string name="settings_speech_model">Model transkrypcji</string>
+    <string name="voice_qwen_workspace_help">Wpisz ID obszaru roboczego i jego klucz z regionu Singapur w Alibaba Model Studio. Qwen Live nie używa Twojego klucza API do czatu.</string>
+    <string name="speech_provider_local_parakeet">Parakeet v3 (na urządzeniu)</string>
+    <string name="speech_provider_local_qwen3_asr">Qwen3-ASR 0.6B (na urządzeniu)</string>
+    <string name="analysis_stage_on_device">Przetwarzanie na Twoim urządzeniu…</string>
+    <string name="stt_error_audio">Nie udało się nagrać dźwięku</string>
+    <string name="stt_error_client">Błąd klienta</string>
+    <string name="stt_error_permission">Brak uprawnienia do mikrofonu</string>
+    <string name="stt_error_network">Błąd sieci</string>
+    <string name="stt_error_network_timeout">Przekroczono limit czasu połączenia</string>
+    <string name="stt_error_no_match">Nie rozpoznano mowy</string>
+    <string name="stt_error_busy">Rozpoznawanie mowy jest zajęte</string>
+    <string name="stt_error_server">Błąd serwera</string>
+    <string name="stt_error_speech_timeout">Nie wykryto mowy</string>
+    <string name="stt_error_server_disconnected">Rozłączono z usługą rozpoznawania mowy</string>
+    <string name="stt_error_language_not_supported">Ten język mowy nie jest obsługiwany na tym urządzeniu</string>
+    <string name="stt_error_language_unavailable">Ten język mowy jest niedostępny na tym urządzeniu</string>
+    <string name="stt_error_generic_format">Błąd rozpoznawania mowy (%1$d)</string>
+    <string name="stt_api_error_no_key">Nie skonfigurowano klucza API do zamiany mowy na tekst. Dodaj go w Ustawienia → Mowa na tekst.</string>
+    <string name="stt_api_error_network">Nie udało się połączyć z dostawcą mowy. Sprawdź połączenie i spróbuj ponownie.</string>
+    <string name="stt_api_error_api">Dostawca mowy zwrócił błąd.</string>
+    <string name="stt_api_error_http">Dostawca mowy zwrócił błąd (HTTP %1$d).</string>
+    <string name="stt_api_error_invalid_response">Nie udało się odczytać odpowiedzi z transkrypcją.</string>
+    <string name="stt_api_error_timeout">Przekroczono limit czasu transkrypcji.</string>
+    <string name="stt_api_error_local_unavailable">Whisper Base nie jest gotowy na tym urządzeniu. Sprawdź, czy został pobrany, w Ustawienia → Mowa na tekst.</string>
+    <string name="local_model_error_start">Nie udało się rozpocząć pobierania modelu.</string>
+    <string name="local_model_error_storage">Za mało wolnego miejsca na %1$s.</string>
+    <string name="local_model_error_http">Pobieranie nie powiodło się (HTTP %1$d).</string>
+    <string name="local_model_error_server">Serwer modelu zwrócił nieoczekiwaną odpowiedź.</string>
+    <string name="local_model_error_size">Rozmiar pobranego modelu nie zgadza się z opublikowanym plikiem.</string>
+    <string name="local_model_error_incomplete">Model nie został pobrany w całości.</string>
+    <string name="local_model_error_integrity">Pobrany model nie przeszedł weryfikacji integralności.</string>
+    <string name="local_model_error_install">Nie udało się zainstalować zweryfikowanego modelu.</string>
+    <string name="local_model_error_write">Nie udało się zapisać modelu w pamięci. Zwolnij miejsce i spróbuj ponownie.</string>
+    <string name="local_model_error_network">Nie udało się połączyć z serwerem modelu. Sprawdź połączenie i spróbuj ponownie.</string>
+    <string name="local_model_error_generic">Pobieranie modelu nie powiodło się.</string>
+    <string name="cloud_backup_error_no_backup">Nie znaleziono kopii zapasowej na Dysku Google.</string>
+    <string name="cloud_backup_error_sign_in_required">Najpierw zaloguj się na Dysk Google.</string>
+    <string name="cloud_backup_error_no_token">Google nie zwróciło tokena dostępu.</string>
+    <string name="cloud_backup_error_list_failed">Nie udało się pobrać listy plików z Dysku Google (HTTP %1$d).</string>
+    <string name="cloud_backup_error_download_failed">Pobieranie z Dysku Google nie powiodło się (HTTP %1$d).</string>
+    <string name="cloud_backup_error_delete_failed">Usuwanie z Dysku Google nie powiodło się (HTTP %1$d).</string>
+    <string name="cloud_backup_error_revoke_failed">Wylogowanie z Google nie powiodło się (HTTP %1$d).</string>
+    <string name="cloud_backup_error_upload_failed">Przesyłanie na Dysk Google nie powiodło się (HTTP %1$d).</string>
+    <string name="cloud_backup_error_empty_response">Dysk Google zwrócił pustą odpowiedź.</string>
+    <string name="cloud_backup_error_update_failed">Aktualizacja na Dysku Google nie powiodła się (HTTP %1$d).</string>
+    <string name="cloud_backup_error_network">Nie można połączyć się z Dyskiem Google. Sprawdź połączenie i spróbuj ponownie.</string>
+    <string name="cloud_backup_error_corrupt">Plik kopii zapasowej jest uszkodzony lub niekompletny. Spróbuj ponownie.</string>
+    <string name="cloud_backup_error_local_io">Nie udało się odczytać lub zapisać pliku na tym telefonie.</string>
+    <string name="cloud_backup_sign_in_unregistered">Google nie rozpoznaje tej wersji aplikacji i nie pozwala jej tworzyć kopii zapasowej na Dysku. Jeśli pochodzi z Google Play, skontaktuj się z pomocą Fud AI.</string>
+    <string name="cd_flash_on">Lampa błyskowa włączona</string>
+    <string name="cd_flash_auto">Lampa błyskowa automatyczna</string>
+    <string name="cd_flash_off">Lampa błyskowa wyłączona</string>
+    <string name="vm_goals_updated_format">Zmieniono na %1$s.</string>
+    <string name="about_sherpa_notices_load_error">Nie udało się wczytać informacji prawnych Sherpa-ONNX.</string>
+    <string name="workout_day_push">Push</string>
+    <string name="workout_day_pull">Pull</string>
+    <string name="workout_day_legs">Nogi</string>
+    <string name="workout_day_upper">Góra</string>
+    <string name="workout_day_lower">Dół</string>
+    <string name="workout_day_chest">Klatka piersiowa</string>
+    <string name="workout_day_shoulders">Barki</string>
+    <string name="workout_day_chest_back">Klatka + plecy</string>
+    <string name="workout_day_shoulders_arms">Barki + ramiona</string>
+    <string name="workout_day_accessory_core">Ćwiczenia dodatkowe / core</string>
+    <string name="workout_day_biceps_triceps">Biceps + triceps</string>
+    <string name="workout_day_quads_hamstrings_glutes">Czworogłowe + dwugłowe uda / pośladki</string>
+    <string name="workout_day_shoulders_lats_traps">Barki + najszersze grzbietu / czworoboczne</string>
+    <string name="workout_day_core_accessory">Core / ćwiczenia dodatkowe</string>
+    <string name="workout_day_strength_compound">Siła / ćwiczenia wielostawowe</string>
+    <string name="workout_day_accessory_hypertrophy">Ćwiczenia dodatkowe / hipertrofia</string>
+    <string name="exercise_level_beginner">Początkujący</string>
+    <string name="exercise_level_intermediate">Średniozaawansowany</string>
+    <string name="exercise_level_expert">Zaawansowany</string>
+    <string name="workout_day_core">Core</string>
+    <string name="workout_day_back">Plecy</string>
+    <string name="workout_day_arms">Ramiona</string>
+    <string name="workout_filter_body_part">Partia ciała</string>
+    <string name="challenge_last_week">Zeszły tydzień</string>
+    <plurals name="challenge_ends_in_days">
+        <item quantity="one">Kończy się za %1$d dzień</item>
+        <item quantity="few">Kończy się za %1$d dni</item>
+        <item quantity="many">Kończy się za %1$d dni</item>
+        <item quantity="other">Kończy się za %1$d dnia</item>
+    </plurals>
+    <string name="challenge_ends_today">Kończy się dzisiaj</string>
+    <string name="challenge_final_results">Wyniki końcowe</string>
+    <plurals name="challenge_people_ranked">
+        <item quantity="one">%1$d osoba w rankingu</item>
+        <item quantity="few">%1$d osoby w rankingu</item>
+        <item quantity="many">%1$d osób w rankingu</item>
+        <item quantity="other">%1$d osoby w rankingu</item>
+    </plurals>
+    <plurals name="challenge_points">
+        <item quantity="one">%1$d punkt</item>
+        <item quantity="few">%1$d punkty</item>
+        <item quantity="many">%1$d punktów</item>
+        <item quantity="other">%1$d punktu</item>
+    </plurals>
+    <string name="challenge_rank_up">Od wczoraj o %1$d w górę</string>
+    <string name="challenge_rank_down">Od wczoraj o %1$d w dół</string>
+    <string name="challenge_rank_same">To samo miejsce co wczoraj</string>
+    <plurals name="challenge_points_behind">
+        <item quantity="one">%2$s wyprzedza Cię o %1$d punkt</item>
+        <item quantity="few">%2$s wyprzedza Cię o %1$d punkty</item>
+        <item quantity="many">%2$s wyprzedza Cię o %1$d punktów</item>
+        <item quantity="other">%2$s wyprzedza Cię o %1$d punktu</item>
+    </plurals>
+    <plurals name="challenge_points_ahead">
+        <item quantity="one">Prowadzisz z przewagą %1$d punktu, za Tobą jest %2$s</item>
+        <item quantity="few">Prowadzisz z przewagą %1$d punktów, za Tobą jest %2$s</item>
+        <item quantity="many">Prowadzisz z przewagą %1$d punktów, za Tobą jest %2$s</item>
+        <item quantity="other">Prowadzisz z przewagą %1$d punktu, za Tobą jest %2$s</item>
+    </plurals>
+    <string name="challenge_in_the_lead">Jesteś na prowadzeniu</string>
+    <string name="challenge_log_first_food">Dodaj pierwszy posiłek w tym tygodniu, aby wejść do rankingu.</string>
+    <string name="challenge_finished_rank">Twoje miejsce: %1$s</string>
+    <string name="challenge_not_ranked_last_week">W zeszłym tygodniu nie było Cię w rankingu.</string>
+    <string name="challenge_your_week">Twój tydzień</string>
+    <string name="challenge_habit_food">Zapisane jedzenie</string>
+    <string name="challenge_habit_nutrition">Kalorie i białko</string>
+    <plurals name="challenge_foods">
+        <item quantity="one">%1$d produkt</item>
+        <item quantity="few">%1$d produkty</item>
+        <item quantity="many">%1$d produktów</item>
+        <item quantity="other">%1$d produktu</item>
+    </plurals>
+    <string name="challenge_nothing_logged">Jeszcze nic nie zapisano</string>
+    <string name="challenge_water_now">%1$s z %2$s</string>
+    <string name="challenge_workout_not_yet">Jeszcze nie</string>
+    <string name="challenge_water_off">Śledzenie wody jest wyłączone</string>
+    <string name="challenge_count_health_workouts_note">Liczy się tylko to, czy tego dnia był trening.</string>
+    <string name="challenge_board_empty">W rankingu nie ma jeszcze nikogo. Dodaj posiłek i zajmij pierwsze miejsce.</string>
+    <string name="challenge_points_so_far">Twoje dotychczasowe punkty w tym tygodniu</string>
+    <string name="challenge_rule_food">Wystarczy dodać tego dnia dowolny posiłek.</string>
+    <string name="challenge_rule_nutrition" formatted="false">Do 25 za kalorie: komplet przy odchyleniu do 5% od celu, im dalej, tym mniej. Do 15 za białko, komplet po osiągnięciu celu.</string>
+    <string name="challenge_rule_water">Komplet punktów po osiągnięciu celu wody, a część już po drodze.</string>
+    <string name="challenge_rule_total">Do 100 punktów dziennie i 700 tygodniowo. Dzisiejsze punkty zmieniają się z każdym wpisem. Przy remisie wygrywa osoba, która ma więcej dni z zapisanym jedzeniem, a potem ta, która pierwsza zdobyła tyle punktów.</string>
+    <string name="challenge_what_others_see">Co widzą inni</string>
+    <string name="challenge_what_others_see_body">Twoją nazwę i link, miejsce, punkty oraz liczbę dni z zapisanym jedzeniem, osiągniętymi celami i treningiem. Nigdy tego, co jesz, Twojej wagi ani danych zdrowotnych.</string>
+    <string name="challenge_nutrition_now">%1$s z %2$s · %3$s z %4$s g białka</string>
+    <string name="challenge_workout_done">Zrobione</string>
+    <string name="challenge_count_health_workouts">Uwzględniaj treningi z Health Connect</string>
+    <string name="challenge_rule_workout">Trening w Fud AI lub z Health Connect, jeśli to włączysz.</string>
+    <string name="home_planned">Zaplanowane</string>
+    <string name="home_planned_hint">Zaplanowane jedzenie zostanie wliczone, gdy nadejdzie ten dzień.</string>
+    <string name="onboarding_target_below_healthy_weight">Ta waga docelowa jest poniżej zdrowego zakresu dla Twojego wzrostu. Najpierw skonsultuj się z lekarzem.</string>
+    <string name="export_diary_explanation">Eksportuje zapisane posiłki, sumy wartości odżywczych, spożycie wody i wagę do pliku, który możesz zapisać lub wysłać do innej aplikacji.</string>
 </resources>

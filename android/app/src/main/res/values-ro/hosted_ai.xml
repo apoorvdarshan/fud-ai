@@ -101,7 +101,6 @@
     <string name="onboarding_ai_hosted_subtitle">Fud AI rulează AI-ul pentru tine, fără să configurezi o cheie API. Poți trece oricând la propria cheie din Setări.</string>
     <string name="onboarding_ai_hosted_active">Plan activ: %s</string>
     <string name="onboarding_ai_hosted_inactive">Primești 3 scanări AI gratuite ca să încerci Fud AI. Apoi alege Plus sau treci la propria cheie din Setări. Nimic din aplicație nu este blocat.</string>
-    <string name="onboarding_ai_hosted_use_byok">Folosește BYOK în schimb</string>
     <string name="onboarding_ai_hosted_notice_analysis_body">Fotografiile cu mâncare, transcrierile vocale și mesele tastate sunt procesate prin serviciul găzduit Fud AI.</string>
     <string name="onboarding_ai_hosted_notice_local_body">Jurnalul alimentar, istoricul greutății și istoricul grăsimii corporale rămân pe acest dispozitiv.</string>
 
@@ -115,4 +114,12 @@
     <string name="tip_thanks_title">Mulțumim!</string>
     <string name="tip_thanks_body">Sprijinul tău menține Fud AI gratuit pentru toți.</string>
     <string name="tip_unavailable">Bacșișurile nu sunt disponibile momentan.</string>
+    <plurals name="hosted_free_done_title">
+        <item quantity="one">Ai înregistrat %d masă</item>
+        <item quantity="few">Ai înregistrat %d mese</item>
+        <item quantity="other">Ai înregistrat %d de mese</item>
+    </plurals>
+    <string name="hosted_free_done_body">Cele 3 scanări gratuite s-au terminat. Continuă cu Plus sau folosește gratuit propria cheie AI.</string>
+    <string name="hosted_free_done_title_short">Scanările gratuite s-au terminat</string>
+    <string name="hosted_free_done_body_short">Continuă cu Plus sau folosește gratuit propria cheie AI.</string>
 </resources>

@@ -41,6 +41,14 @@
     <string name="hosted_paywall_title">Hosted AI</string>
     <string name="hosted_paywall_subtitle">Fud AI runs the models. No API keys, no setup.</string>
     <string name="hosted_free_scans_left_format">Free scans left: %1$d</string>
+    <!-- The paywall's title and text once the free scans are used up; "short" is for someone with fewer than 2 meals logged. -->
+    <plurals name="hosted_free_done_title">
+        <item quantity="one">You’ve logged %d meal</item>
+        <item quantity="other">You’ve logged %d meals</item>
+    </plurals>
+    <string name="hosted_free_done_body">Your 3 free scans are used up. Keep going with Plus, or use your own AI key for free.</string>
+    <string name="hosted_free_done_title_short">Your free scans are used up</string>
+    <string name="hosted_free_done_body_short">Keep going with Plus, or use your own AI key for free.</string>
     <string name="hosted_period_monthly">Monthly</string>
     <string name="hosted_period_yearly">Yearly</string>
     <string name="hosted_save_percent">Save %d%%</string>
@@ -101,7 +109,6 @@
     <string name="onboarding_ai_hosted_subtitle">Fud AI runs the AI for you, with no API key to set up. Switch to your own key anytime in Settings.</string>
     <string name="onboarding_ai_hosted_active">Active plan: %s</string>
     <string name="onboarding_ai_hosted_inactive">You get 3 free AI scans to try Fud AI. After that, pick Plus or switch to your own key in Settings. Nothing in the app is locked.</string>
-    <string name="onboarding_ai_hosted_use_byok">Use BYOK instead</string>
     <string name="onboarding_ai_hosted_notice_analysis_body">Food photos, voice transcripts, and typed meals are processed through Fud AI’s hosted service.</string>
     <string name="onboarding_ai_hosted_notice_local_body">Your food log, weight history, and body-fat history stay on this device.</string>
 

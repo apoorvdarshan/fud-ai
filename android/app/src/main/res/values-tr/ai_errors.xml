@@ -18,4 +18,5 @@
     <string name="ai_error_local_unavailable">Cihaz üzerindeki yapay zeka çalışma zamanı kullanılamıyor. Ayarlar → Yapay zekâ modelleri bölümünden indirilen modeli kontrol edin.</string>
     <string name="ai_error_truncated">Yapay zeka yanıtı iki kez kesildi. Daha kısa bir girdi veya başka bir model deneyin.</string>
     <string name="ai_error_both_failed">%1$s ve yedek %2$s ikisi de başarısız oldu. %3$s</string>
+    <string name="ai_error_photo_limit">Seçili yapay zekâ sağlayıcısı istek başına en fazla %1$d fotoğraf kabul eder. Bu sayıyı aşmayacak şekilde seçim yapın.</string>
 </resources>

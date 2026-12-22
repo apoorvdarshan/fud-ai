@@ -18,4 +18,8 @@
     <string name="health_import_local_only">Bunlar yerli nüsxələrdir. Dəyişikliklər və silmələr Fud AI-da qalır. İdxalı təkrarlamaq əvvəllər idxal edilmiş qeydləri ötürür, onları yeniləmir.</string>
     <string name="health_import_done">Gündəliyinizə %1$d qeyd idxal edildi.</string>
     <string name="health_import_close">Bağla</string>
+    <string name="health_import_range_summary">Tələb olunan tarixlər: %1$s – %2$s (ilk və son gün daxil). Cihazın tarixi: %3$s. Saat qurşağı: %4$s.</string>
+    <string name="health_import_history_unsupported">Health Connect bu cihazda tarixçəyə girişin dəstəkləndiyini bildirmir. Tələb olunan aralıq son 30 gündən əvvəlki dövrü də əhatə edir; tətbiq həmin dövrə tam girişi təsdiqləyə bilmir. Heç bir qeyd idxal edilməyib.</string>
+    <string name="health_import_rate_limited">Limit aşıldığı üçün Health Connect sorğuları müvəqqəti rədd edib. Bu, tarix yoxlaması xətası deyil. Yenidən cəhd etməzdən əvvəl gözləyin; heç bir qeyd idxal edilməyib.</string>
+    <string name="health_import_read_failed">Qidalanma önbaxışını tam oxumaq mümkün olmadı. Bu, tarix və ya icazə problemi olduğunu təsdiqləmir. Heç bir qeyd idxal edilməyib.</string>
 </resources>

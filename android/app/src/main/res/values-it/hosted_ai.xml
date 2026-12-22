@@ -101,7 +101,6 @@
     <string name="onboarding_ai_hosted_subtitle">Fud AI esegue l’IA per te, senza chiavi API da configurare. Puoi passare alla tua chiave in qualsiasi momento dalle Impostazioni.</string>
     <string name="onboarding_ai_hosted_active">Piano attivo: %s</string>
     <string name="onboarding_ai_hosted_inactive">Hai 3 scansioni IA gratuite per provare Fud AI. Poi scegli Plus o passa alla tua chiave nelle Impostazioni. Nulla nell’app è bloccato.</string>
-    <string name="onboarding_ai_hosted_use_byok">Usa invece BYOK</string>
     <string name="onboarding_ai_hosted_notice_analysis_body">Le foto del cibo, le trascrizioni vocali e i pasti digitati vengono elaborati dal servizio ospitato di Fud AI.</string>
     <string name="onboarding_ai_hosted_notice_local_body">Il tuo diario alimentare, lo storico del peso e quello della massa grassa restano su questo dispositivo.</string>
 
@@ -115,4 +114,12 @@
     <string name="tip_thanks_title">Grazie!</string>
     <string name="tip_thanks_body">Il tuo supporto mantiene Fud AI gratuito per tutti.</string>
     <string name="tip_unavailable">Le mance non sono disponibili al momento.</string>
+    <plurals name="hosted_free_done_title">
+        <item quantity="one">Hai registrato %d pasto</item>
+        <item quantity="many">Hai registrato %d pasti</item>
+        <item quantity="other">Hai registrato %d pasti</item>
+    </plurals>
+    <string name="hosted_free_done_body">Hai esaurito le 3 scansioni gratuite. Continua con Plus o usa gratis la tua chiave IA.</string>
+    <string name="hosted_free_done_title_short">Hai esaurito le scansioni gratuite</string>
+    <string name="hosted_free_done_body_short">Continua con Plus o usa gratis la tua chiave IA.</string>
 </resources>

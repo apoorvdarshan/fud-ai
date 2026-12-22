@@ -302,8 +302,6 @@
     <string name="onboarding_metric">मीट्रिक</string>
     <string name="onboarding_height">ऊंचाई</string>
     <string name="onboarding_weight">वज़न</string>
-    <string name="onboarding_feet">फीट</string>
-    <string name="onboarding_inches">इंच</string>
 
     <string name="onboarding_activity_title">आप कितने सक्रिय हैं?</string>
     <string name="onboarding_activity_subtitle">काम और व्यायाम सहित अपने औसत सप्ताह के आधार पर चुनें।</string>
@@ -320,13 +318,9 @@
     <string name="onboarding_body_fat_ranges">सामान्य रेंज: पुरुष 10–25%, महिलाएँ 18–35%</string>
     <string name="onboarding_body_fat_no_worries">कोई बात नहीं! हम आपकी ऊंचाई, वज़न और उम्र\nके आधार पर एक मानक फ़ॉर्मूला उपयोग करेंगे।</string>
 
-    <string name="onboarding_pace_title_maintain">आपकी गति</string>
-    <string name="onboarding_pace_subtitle_maintain">हम एक संतुलित प्लान सेट करेंगे</string>
     <string name="onboarding_pace_title_change">आप अपने लक्ष्य तक\nकितनी जल्दी पहुँचना चाहते हैं?</string>
     <string name="onboarding_pace_subtitle_lose">प्रति सप्ताह वज़न घटाने की गति</string>
     <string name="onboarding_pace_subtitle_gain">प्रति सप्ताह वज़न बढ़ाने की गति</string>
-    <string name="onboarding_pace_balanced_set">संतुलित गति सेट की गई</string>
-    <string name="onboarding_pace_balanced_subtitle">हम आपका वर्तमान वज़न बनाए रखने के लिए\nआपकी कैलोरी स्थिर रखेंगे।</string>
     <string name="onboarding_pace_per_week">प्रति सप्ताह</string>
     <string name="onboarding_pace_slow">धीमा</string>
     <string name="onboarding_pace_recommended">अनुशंसित</string>
@@ -342,9 +336,6 @@
 
     <string name="onboarding_notifications_title">भोजन लॉग करने के\nलिए याद दिलाया जाए</string>
     <string name="onboarding_notifications_subtitle">भोजन के समय हल्की याद दिलावटें पाएँ\nताकि आप ट्रैक करना न भूलें।</string>
-    <string name="onboarding_notifications_enabled">रिमाइंडर सक्षम</string>
-    <string name="onboarding_notifications_allow">सूचनाओं की अनुमति दें</string>
-    <string name="onboarding_notifications_change_anytime">आप इसे सेटिंग्स में कभी भी बदल सकते हैं।</string>
 
     <string name="onboarding_health_title">Health Connect से\nजुड़ें</string>
     <string name="onboarding_health_subtitle">अपने पोषण, कदम और शरीर के\nमाप को अपने आप सिंक रखें।</string>
@@ -371,7 +362,6 @@
     <string name="onboarding_provider_recommended_subtitle">मुफ़्त टियर उपलब्ध, तेज़ और सटीक</string>
     <string name="onboarding_provider_step_1">aistudio.google.com/apikey पर मुफ़्त कुंजी पाएँ</string>
     <string name="onboarding_provider_step_2">प्रोवाइडर चुनें और नीचे अपनी कुंजी पेस्ट करें</string>
-    <string name="onboarding_provider_step_3">अपनी कुंजी पेस्ट करें — हो गया</string>
     <string name="onboarding_provider_footer">13 प्रदाता समर्थित। आपकी कुंजी इसी डिवाइस पर,\nएन्क्रिप्टेड रहती है।</string>
     <string name="onboarding_paste_api_key_helper">अपनी %1$s API कुंजी ऊपर वाले फ़ील्ड में पेस्ट करें। संकेत वाला टेक्स्ट कुंजी नहीं है।</string>
     <string name="onboarding_missing_api_key_title">अपनी %1$s API कुंजी पेस्ट करें</string>
@@ -383,16 +373,8 @@
     <string name="onboarding_ai_terms_checkbox">मैं सेवा की शर्तें और गोपनीयता नीति स्वीकार करता/करती हूँ, जिसमें ऊपर बताए अनुसार AI प्रदाता के साथ डेटा साझा करना शामिल है।</string>
     <string name="onboarding_ai_terms_and">और</string>
 
-    <string name="onboarding_building_calories">कैलोरी</string>
-    <string name="onboarding_building_carbs">कार्ब्स</string>
-    <string name="onboarding_building_protein">प्रोटीन</string>
-    <string name="onboarding_building_fats">फैट</string>
-    <string name="onboarding_building_health_score">स्वास्थ्य स्कोर</string>
-    <string name="onboarding_building_percent_format">%1$d%%</string>
     <string name="onboarding_building_setting_up">हम आपके लिए सब कुछ\nसेट कर रहे हैं</string>
     <string name="onboarding_building_finalizing">परिणाम अंतिम रूप दिए जा रहे हैं...</string>
-    <string name="onboarding_building_recommendation">दैनिक अनुशंसा</string>
-    <string name="onboarding_building_bullet">•</string>
 
     <string name="onboarding_plan_title">आपका प्लान</string>
     <string name="onboarding_plan_subtitle">संपादित करने के लिए किसी भी मान पर टैप करें</string>
@@ -400,10 +382,6 @@
     <string name="onboarding_plan_doctor_title">कृपया डॉक्टर से सलाह लें</string>
     <string name="onboarding_plan_doctor_message">न्यूनतम अनुशंसा प्रतिदिन 1,200 कैलोरी है।</string>
 
-    <string name="onboarding_plan_field_calories">दैनिक कैलोरी</string>
-    <string name="onboarding_plan_field_protein">प्रोटीन</string>
-    <string name="onboarding_plan_field_carbs">कार्ब्स</string>
-    <string name="onboarding_plan_field_fat">फैट</string>
 
     <!-- Home -->
     <plurals name="home_daily_steps">
@@ -1405,7 +1383,7 @@
     <string name="import_water_entries">पानी की प्रविष्टियाँ</string>
     <string name="import_diary_success">%1$d डायरी प्रविष्टियाँ इंपोर्ट की गईं।</string>
     <string name="import_replace_with_water_explanation">बदलें, एक्सपोर्ट की गई तारीख सीमा के भीतर फ़ूड लॉग हटाता है और उन्हें इस फ़ाइल से फिर से बनाता है। अगर फ़ाइल में पानी का डेटा है, तो उस सीमा के पानी लॉग भी बदल दिए जाते हैं। सिर्फ़ भोजन वाली पुरानी फ़ाइलें पानी लॉग नहीं बदलतीं। मेल खाने वाली भोजन प्रविष्टियाँ अपनी फ़ोटो रखती हैं। जोड़ें मौजूदा डायरी रखता है और डुप्लिकेट को नई प्रविष्टियों के रूप में बनाता है।</string>
-    <string name="export_empty_diary">चुनी गई सीमा में कोई भोजन या पानी प्रविष्टि नहीं।</string>
+    <string name="export_empty_diary">चुनी गई सीमा में भोजन, पानी या वज़न की कोई प्रविष्टि नहीं है।</string>
     <string name="workout_rpe_label">प्रयास (RPE)</string>
     <string name="workout_rpe_help_strength">वैकल्पिक — यह सेट कितना कठिन लगा। स्ट्रेंथ स्केल: 1 = बहुत आसान; 10 = अधिकतम प्रयास। दशमलव की अनुमति है। पक्का न हो तो खाली छोड़ें।</string>
     <string name="workout_rpe_help_cr10">वैकल्पिक — यह सेट कितना कठिन लगा। CR10 स्केल: 0 = कोई प्रयास नहीं; 10 = अधिकतम प्रयास। दशमलव की अनुमति है। पक्का न हो तो खाली छोड़ें।</string>
@@ -1659,4 +1637,186 @@
         <item quantity="one">%1$d खाद्य पदार्थ आज में कॉपी करें</item>
         <item quantity="other">%1$d खाद्य पदार्थ आज में कॉपी करें</item>
     </plurals>
+    <string name="analysis_estimate_single">आमतौर पर लगभग %1$d सेकंड लगते हैं</string>
+    <string name="analysis_estimate_range">आमतौर पर लगभग %1$d–%2$d सेकंड लगते हैं</string>
+    <string name="analysis_stage_barcode">बारकोड खोजा जा रहा है…</string>
+    <string name="analysis_stage_preparing_image">आपकी फ़ोटो तैयार की जा रही है…</string>
+    <string name="analysis_stage_preparing">आपका अनुरोध तैयार किया जा रहा है…</string>
+    <string name="analysis_stage_requesting">AI प्रदाता के जवाब का इंतज़ार है…</string>
+    <string name="analysis_stage_responding">जवाब पढ़ा जा रहा है…</string>
+    <string name="analysis_stage_validating">पोषण डेटा जाँचा जा रहा है…</string>
+    <string name="analysis_stage_fallback_attempt">बैकअप मॉडल आज़माया जा रहा है (प्रयास %1$d)…</string>
+    <string name="analysis_elapsed_seconds">%1$d सेकंड बीते</string>
+    <string name="coach_analyze_image_default">इस इमेज का विश्लेषण करें।</string>
+    <string name="delete_food_preview">पूर्वावलोकन</string>
+    <string name="delete_food_scope">सिर्फ़ पूर्वावलोकन में दिख रही भोजन प्रविष्टियाँ हटाई जाती हैं। पसंदीदा, पानी और बाकी लॉग बने रहते हैं।</string>
+    <string name="delete_food_by_date">तारीख़ के हिसाब से भोजन हटाएँ</string>
+    <string name="home_delete_water_title">पानी का लॉग हटाएँ?</string>
+    <string name="home_delete_fasting_title">उपवास का लॉग हटाएँ?</string>
+    <string name="home_delete_water_message">इससे पानी की यह प्रविष्टि आपकी डायरी से हट जाती है।</string>
+    <string name="home_delete_fasting_message">इससे पूरा किया गया यह उपवास आपकी डायरी से हट जाता है।</string>
+    <string name="failed_meal_draft_replace">सहेजे गए भोजन का ड्राफ़्ट बदलें</string>
+    <string name="failed_meal_draft_discard">ड्राफ़्ट हटाएँ</string>
+    <string name="about_sherpa_notices">Sherpa-ONNX और स्पीच मॉडल के नोटिस</string>
+    <string name="stt_api_error_local_model_unavailable">यह स्पीच मॉडल तैयार नहीं है। सेटिंग्स → स्पीच-टू-टेक्स्ट में इसका डाउनलोड जाँचें।</string>
+    <string name="settings_model_requires_ram">%1$d GB RAM वाले डिवाइस की आवश्यकता है</string>
+    <string name="ai_photo_limit_note">आपका AI सेटअप एक अनुरोध में अधिकतम %1$d फ़ोटो स्वीकार करता है।</string>
+    <string name="adaptive_goals_updated_format">आपके नवीनतम डेटा के आधार पर %1$s पर अपडेट किया गया।</string>
+    <string name="speech_description_local_parakeet">रिकॉर्डिंग को इसी डिवाइस पर 25 यूरोपीय भाषाओं में ट्रांसक्राइब करता है। भाषा अपने-आप पहचानता है।</string>
+    <string name="speech_description_local_qwen3_asr">रिकॉर्डिंग को इसी डिवाइस पर हिंदी सहित 30 भाषाओं में ट्रांसक्राइब करता है। भाषा अपने-आप पहचानता है।</string>
+    <string name="voice_qwen_workspace_required">Qwen Live सेट अप करें</string>
+    <string name="voice_qwen_workspace">Qwen Live वर्कस्पेस ID</string>
+    <string name="voice_qwen_workspace_key">वर्कस्पेस API कुंजी</string>
+    <string name="voice_qwen_workspace_key_saved">वर्कस्पेस की कुंजी सहेजी हुई है।</string>
+    <string name="voice_qwen_workspace_save">वर्कस्पेस सहेजें</string>
+    <string name="voice_qwen_workspace_clear">वर्कस्पेस साफ़ करें</string>
+    <string name="delete_food_count">भोजन प्रविष्टियाँ: %1$d</string>
+    <string name="delete_food_health_toggle">Health Connect से मेल खाता पोषण डेटा भी हटाएँ</string>
+    <string name="delete_food_local_warning">इससे पूर्वावलोकन में दिख रही प्रविष्टियाँ सिर्फ़ Fud AI से हटती हैं। Health Connect में मौजूद कॉपी बनी रहती हैं।</string>
+    <string name="delete_food_health_warning">इससे पूर्वावलोकन में दिख रही प्रविष्टियाँ हट जाती हैं और Health Connect में Fud AI का लिखा मेल खाता पोषण डेटा हटाने का अनुरोध भी भेजा जाता है।</string>
+    <string name="delete_food_health_failed">Fud AI से भोजन प्रविष्टियाँ हटा दी गईं, लेकिन Health Connect के कुछ रिकॉर्ड हटाए नहीं जा सके।</string>
+    <string name="delete_food_failed">भोजन प्रविष्टियाँ हटाने का काम पूरा नहीं हो सका। फिर से कोशिश करने से पहले अपनी डायरी जाँचें।</string>
+    <string name="settings_health_water_sync">पानी के लॉग Health Connect में लिखें</string>
+    <string name="settings_health_water_sync_note">डिफ़ॉल्ट रूप से बंद। Fud AI के नए या बदले गए पानी के लॉग, डायरी इंपोर्ट से हुए बदलावों सहित, लिखता है। इसे बंद करने से पहले से साझा किए गए रिकॉर्ड नहीं हटते।</string>
+    <string name="failed_meal_draft_save">ड्राफ़्ट के रूप में सहेजें</string>
+    <string name="failed_meal_draft_retry">सहेजा गया ड्राफ़्ट फिर से आज़माएँ</string>
+    <string name="failed_meal_draft_error">सहेजे गए भोजन का ड्राफ़्ट नहीं खुल सका।</string>
+    <string name="widget_enable_in_app">Fud AI में चालू करें</string>
+    <string name="ai_provider_local_gemma_e4b">Gemma 4 E4B (डिवाइस पर)</string>
+    <string name="settings_speech_model">ट्रांसक्रिप्शन मॉडल</string>
+    <string name="voice_qwen_workspace_help">Alibaba Model Studio के सिंगापुर क्षेत्र की वर्कस्पेस ID और उसी वर्कस्पेस की कुंजी डालें। Qwen Live आपकी चैट वाली API कुंजी का उपयोग नहीं करता।</string>
+    <string name="speech_provider_local_parakeet">Parakeet v3 (डिवाइस पर)</string>
+    <string name="speech_provider_local_qwen3_asr">Qwen3-ASR 0.6B (डिवाइस पर)</string>
+    <string name="analysis_stage_on_device">आपके डिवाइस पर चल रहा है…</string>
+    <string name="stt_error_audio">ऑडियो रिकॉर्ड नहीं हो सका</string>
+    <string name="stt_error_client">क्लाइंट त्रुटि</string>
+    <string name="stt_error_permission">माइक्रोफ़ोन की अनुमति नहीं है</string>
+    <string name="stt_error_network">नेटवर्क त्रुटि</string>
+    <string name="stt_error_network_timeout">नेटवर्क टाइमआउट</string>
+    <string name="stt_error_no_match">कोई बोली नहीं पहचानी गई</string>
+    <string name="stt_error_busy">स्पीच पहचान अभी व्यस्त है</string>
+    <string name="stt_error_server">सर्वर त्रुटि</string>
+    <string name="stt_error_speech_timeout">कोई आवाज़ नहीं मिली</string>
+    <string name="stt_error_server_disconnected">स्पीच सेवा डिस्कनेक्ट हो गई</string>
+    <string name="stt_error_language_not_supported">यह बोली की भाषा इस डिवाइस पर समर्थित नहीं है</string>
+    <string name="stt_error_language_unavailable">यह बोली की भाषा इस डिवाइस पर उपलब्ध नहीं है</string>
+    <string name="stt_error_generic_format">स्पीच त्रुटि (%1$d)</string>
+    <string name="stt_api_error_no_key">स्पीच-टू-टेक्स्ट के लिए कोई API कुंजी सेट नहीं है। सेटिंग्स → स्पीच-टू-टेक्स्ट में एक कुंजी जोड़ें।</string>
+    <string name="stt_api_error_network">स्पीच प्रदाता से कनेक्ट नहीं हो सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।</string>
+    <string name="stt_api_error_api">स्पीच प्रदाता से त्रुटि मिली।</string>
+    <string name="stt_api_error_http">स्पीच प्रदाता से त्रुटि मिली (HTTP %1$d)।</string>
+    <string name="stt_api_error_invalid_response">ट्रांसक्रिप्शन का जवाब समझ नहीं आया।</string>
+    <string name="stt_api_error_timeout">ट्रांसक्रिप्शन का समय समाप्त हो गया।</string>
+    <string name="stt_api_error_local_unavailable">Whisper Base इस डिवाइस पर तैयार नहीं है। सेटिंग्स → स्पीच-टू-टेक्स्ट में डाउनलोड जाँचें।</string>
+    <string name="local_model_error_start">मॉडल का डाउनलोड शुरू नहीं हो सका।</string>
+    <string name="local_model_error_storage">%1$s के लिए पर्याप्त खाली स्टोरेज नहीं है।</string>
+    <string name="local_model_error_http">डाउनलोड विफल रहा (HTTP %1$d)।</string>
+    <string name="local_model_error_server">मॉडल सर्वर से अप्रत्याशित जवाब मिला।</string>
+    <string name="local_model_error_size">डाउनलोड किए गए मॉडल का आकार प्रकाशित फ़ाइल से मेल नहीं खाया।</string>
+    <string name="local_model_error_incomplete">मॉडल का डाउनलोड अधूरा रह गया।</string>
+    <string name="local_model_error_integrity">डाउनलोड किया गया मॉडल सही-सलामत होने की जाँच में विफल रहा।</string>
+    <string name="local_model_error_install">पुष्टि किया गया मॉडल इंस्टॉल नहीं हो सका।</string>
+    <string name="local_model_error_write">मॉडल को स्टोरेज में नहीं लिखा जा सका। थोड़ी जगह खाली करें और फिर से कोशिश करें।</string>
+    <string name="local_model_error_network">मॉडल सर्वर से कनेक्ट नहीं हो सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।</string>
+    <string name="local_model_error_generic">मॉडल डाउनलोड नहीं हो सका।</string>
+    <string name="cloud_backup_error_no_backup">कोई Google Drive बैकअप नहीं मिला।</string>
+    <string name="cloud_backup_error_sign_in_required">पहले Google Drive में साइन इन करें।</string>
+    <string name="cloud_backup_error_no_token">Google से एक्सेस टोकन नहीं मिला।</string>
+    <string name="cloud_backup_error_list_failed">Google Drive की फ़ाइलों की सूची नहीं मिल सकी (HTTP %1$d)।</string>
+    <string name="cloud_backup_error_download_failed">Google Drive से डाउनलोड विफल रहा (HTTP %1$d)।</string>
+    <string name="cloud_backup_error_delete_failed">Google Drive से हटाना विफल रहा (HTTP %1$d)।</string>
+    <string name="cloud_backup_error_revoke_failed">Google से साइन आउट विफल रहा (HTTP %1$d)।</string>
+    <string name="cloud_backup_error_upload_failed">Google Drive पर अपलोड विफल रहा (HTTP %1$d)।</string>
+    <string name="cloud_backup_error_empty_response">Google Drive से खाली जवाब मिला।</string>
+    <string name="cloud_backup_error_update_failed">Google Drive पर अपडेट विफल रहा (HTTP %1$d)।</string>
+    <string name="cloud_backup_error_network">Google Drive तक नहीं पहुँच सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।</string>
+    <string name="cloud_backup_error_corrupt">बैकअप फ़ाइल ख़राब या अधूरी है। फिर से कोशिश करें।</string>
+    <string name="cloud_backup_error_local_io">इस फ़ोन की एक फ़ाइल पढ़ी या लिखी नहीं जा सकी।</string>
+    <string name="cloud_backup_sign_in_unregistered">Google, Drive बैकअप के लिए ऐप के इस बिल्ड को नहीं पहचानता। अगर आपने इसे Google Play से इंस्टॉल किया है, तो कृपया Fud AI सपोर्ट से संपर्क करें।</string>
+    <string name="cd_flash_on">फ़्लैश चालू</string>
+    <string name="cd_flash_auto">फ़्लैश ऑटो</string>
+    <string name="cd_flash_off">फ़्लैश बंद</string>
+    <string name="vm_goals_updated_format">%1$s पर अपडेट किया गया।</string>
+    <string name="about_sherpa_notices_load_error">Sherpa-ONNX के नोटिस लोड नहीं किए जा सके।</string>
+    <string name="workout_day_push">पुश</string>
+    <string name="workout_day_pull">पुल</string>
+    <string name="workout_day_legs">लेग्स</string>
+    <string name="workout_day_upper">अपर</string>
+    <string name="workout_day_lower">लोअर</string>
+    <string name="workout_day_chest">छाती</string>
+    <string name="workout_day_shoulders">कंधे</string>
+    <string name="workout_day_chest_back">छाती + पीठ</string>
+    <string name="workout_day_shoulders_arms">कंधे + बाहें</string>
+    <string name="workout_day_accessory_core">एक्सेसरी/कोर</string>
+    <string name="workout_day_biceps_triceps">बाइसेप्स + ट्राइसेप्स</string>
+    <string name="workout_day_quads_hamstrings_glutes">क्वाड्स + हैमस्ट्रिंग/ग्लूट्स</string>
+    <string name="workout_day_shoulders_lats_traps">कंधे + लैट्स/ट्रैप्स</string>
+    <string name="workout_day_core_accessory">कोर/एक्सेसरी</string>
+    <string name="workout_day_strength_compound">स्ट्रेंथ/कंपाउंड</string>
+    <string name="workout_day_accessory_hypertrophy">एक्सेसरी/हाइपरट्रॉफ़ी</string>
+    <string name="exercise_level_beginner">शुरुआती</string>
+    <string name="exercise_level_intermediate">मध्यम</string>
+    <string name="exercise_level_expert">एक्सपर्ट</string>
+    <string name="workout_day_core">कोर</string>
+    <string name="workout_day_back">पीठ</string>
+    <string name="workout_day_arms">बाहें</string>
+    <string name="workout_filter_body_part">शरीर का भाग</string>
+    <string name="challenge_last_week">पिछला सप्ताह</string>
+    <plurals name="challenge_ends_in_days">
+        <item quantity="one">%1$d दिन में समाप्त</item>
+        <item quantity="other">%1$d दिनों में समाप्त</item>
+    </plurals>
+    <string name="challenge_ends_today">आज आख़िरी दिन</string>
+    <string name="challenge_final_results">अंतिम नतीजे</string>
+    <plurals name="challenge_people_ranked">
+        <item quantity="one">रैंकिंग में %1$d व्यक्ति</item>
+        <item quantity="other">रैंकिंग में %1$d लोग</item>
+    </plurals>
+    <plurals name="challenge_points">
+        <item quantity="one">%1$d अंक</item>
+        <item quantity="other">%1$d अंक</item>
+    </plurals>
+    <string name="challenge_rank_up">कल से %1$d स्थान ऊपर</string>
+    <string name="challenge_rank_down">कल से %1$d स्थान नीचे</string>
+    <string name="challenge_rank_same">कल जैसा ही स्थान</string>
+    <plurals name="challenge_points_behind">
+        <item quantity="one">%2$s से %1$d अंक पीछे</item>
+        <item quantity="other">%2$s से %1$d अंक पीछे</item>
+    </plurals>
+    <plurals name="challenge_points_ahead">
+        <item quantity="one">आप पहले स्थान पर हैं, %2$s से %1$d अंक आगे</item>
+        <item quantity="other">आप पहले स्थान पर हैं, %2$s से %1$d अंक आगे</item>
+    </plurals>
+    <string name="challenge_in_the_lead">आप पहले स्थान पर हैं</string>
+    <string name="challenge_log_first_food">लीडरबोर्ड पर आने के लिए इस सप्ताह का अपना पहला खाना लॉग करें।</string>
+    <string name="challenge_finished_rank">आपकी रैंक %1$s रही</string>
+    <string name="challenge_not_ranked_last_week">पिछले सप्ताह आपको रैंक नहीं मिली।</string>
+    <string name="challenge_your_week">आपका सप्ताह</string>
+    <string name="challenge_habit_food">खाना लॉग करना</string>
+    <string name="challenge_habit_nutrition">कैलोरी और प्रोटीन</string>
+    <plurals name="challenge_foods">
+        <item quantity="one">%1$d फ़ूड आइटम</item>
+        <item quantity="other">%1$d फ़ूड आइटम</item>
+    </plurals>
+    <string name="challenge_nothing_logged">अभी तक कुछ लॉग नहीं हुआ</string>
+    <string name="challenge_water_now">%2$s में से %1$s</string>
+    <string name="challenge_workout_not_yet">अभी तक नहीं</string>
+    <string name="challenge_water_off">पानी ट्रैकिंग बंद है</string>
+    <string name="challenge_count_health_workouts_note">सिर्फ़ यह गिना जाता है कि उस दिन वर्कआउट हुआ या नहीं।</string>
+    <string name="challenge_board_empty">अभी लीडरबोर्ड पर कोई नहीं है। खाना लॉग करें और सबसे पहले जगह बनाएँ।</string>
+    <string name="challenge_points_so_far">इस सप्ताह अब तक आपके अंक</string>
+    <string name="challenge_rule_food">उस दिन लॉग किया गया कोई भी खाना।</string>
+    <string name="challenge_rule_nutrition" formatted="false">कैलोरी के लिए 25 अंक तक: लक्ष्य के 5% के भीतर रहने पर पूरे अंक, लक्ष्य से जितना दूर उतने कम। प्रोटीन के लिए 15 अंक तक, लक्ष्य पूरा होने पर पूरे।</string>
+    <string name="challenge_rule_water">पानी का लक्ष्य पूरा होने पर पूरे अंक, उससे पहले प्रगति के हिसाब से कुछ अंक।</string>
+    <string name="challenge_rule_total">दिन में 100 अंक तक, सप्ताह में 700 तक। लॉग करने के साथ आज के अंक बदलते रहते हैं। दो लोगों के अंक बराबर हों, तो ज़्यादा दिन खाना लॉग करने वाला आगे रहता है, और फिर भी बराबरी हो तो जो वहाँ पहले पहुँचा।</string>
+    <string name="challenge_what_others_see">दूसरों को क्या दिखता है</string>
+    <string name="challenge_what_others_see_body">आपका नाम और लिंक, आपका स्थान, आपके अंक, और आपने कितने दिन खाना लॉग किया, अपने लक्ष्य पूरे किए और वर्कआउट किया। आपने क्या खाया, आपका वज़न या आपके Health रिकॉर्ड कभी नहीं दिखते।</string>
+    <string name="challenge_nutrition_now">%2$s में से %1$s · %4$s में से %3$s g प्रोटीन</string>
+    <string name="challenge_workout_done">हो गया</string>
+    <string name="challenge_count_health_workouts">Health Connect के वर्कआउट गिनें</string>
+    <string name="challenge_rule_workout">Fud AI में लॉग किया गया वर्कआउट, या चालू करने पर Health Connect का वर्कआउट।</string>
+    <string name="home_planned">नियोजित</string>
+    <string name="home_planned_hint">नियोजित खाना वह दिन आने पर ही गिना जाएगा।</string>
+    <string name="onboarding_target_below_healthy_weight">यह लक्ष्य आपकी ऊँचाई के हिसाब से स्वस्थ वज़न की सीमा से कम है। पहले डॉक्टर से सलाह लें।</string>
+    <string name="export_diary_explanation">आपके लॉग किए गए भोजन, पोषण का कुल योग, पानी का सेवन और शरीर का वज़न एक फ़ाइल के रूप में एक्सपोर्ट करता है, जिसे आप सहेज सकते हैं या किसी दूसरे ऐप में भेज सकते हैं।</string>
 </resources>

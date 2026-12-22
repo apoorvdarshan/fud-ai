@@ -18,4 +18,5 @@
     <string name="ai_error_local_unavailable">Il runtime IA sul dispositivo non è disponibile. Controlla il modello scaricato in Impostazioni → Modelli IA.</string>
     <string name="ai_error_truncated">La risposta dell’IA è stata troncata due volte. Prova un input più breve o un altro modello.</string>
     <string name="ai_error_both_failed">Sia %1$s sia il fallback %2$s non sono riusciti. %3$s</string>
+    <string name="ai_error_photo_limit">Il fornitore IA selezionato accetta al massimo %1$d foto per richiesta. Non superare questo numero nella selezione.</string>
 </resources>

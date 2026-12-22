@@ -3,18 +3,11 @@
     <string name="challenge_destination_progress">進捗</string>
     <string name="challenge_destination_weekly">チャレンジ</string>
     <string name="challenge_destination_health">健康</string>
-    <string name="challenge_title">週間チャレンジ</string>
-    <string name="challenge_week_range">%1$s～%2$s</string>
     <string name="challenge_last_updated">最終更新：%1$s</string>
     <string name="challenge_offline_status">オフライン · 最後に保存したランキングを表示中</string>
-    <string name="challenge_not_updated">まだ更新されていません</string>
     <string name="challenge_intro_title">一緒に健康的な習慣を作りましょう</string>
     <string name="challenge_intro_body">任意で参加し、運動、栄養、継続、水分補給の週間目標を比較できます。参加しなくても非公開の進捗画面は引き続き利用できます。</string>
-    <string name="challenge_privacy_disclosure">Fud AI はすべて端末上で計算します。アップロードするのは週の開始日、総合ポイント、条件を満たした運動・栄養・継続・水分補給の日数、運動カロリー合計だけです。食品名、食事、体重、ワークアウトの詳細、Health Connect の記録は一切アップロードしません。</string>
-    <string name="challenge_public_profile_disclosure">参加者に表示されるのは表示名と、任意で選択した X または Instagram のどちらか1つのユーザー名だけです。体重や減量を順位付けすることはありません。</string>
     <string name="challenge_points_title">ポイントの仕組み</string>
-    <string name="challenge_points_explanation" formatted="false">運動：消費カロリーが正のワークアウトを記録した日。栄養：1日のカロリーが目標の85～115%以内。継続：その日に食品を1つ以上記録。水分補給：記録が有効なときに水分目標を達成。総合：4つの日数の合計で、最大28です。</string>
-    <string name="challenge_rank_order">見ているカテゴリが最初に使われます。同じ場合は、ほかの日数が順位を決めます。その次がワークアウトの消費カロリーです。運動では、カロリーがほかの日数より先です。それでも同じ週なら、その合計に先に達した人が上になります。同じ合計を保存し直しても、その時刻は変わりません。</string>
     <string name="challenge_page_previous">前へ</string>
     <string name="challenge_page_next">次へ</string>
     <string name="challenge_join_action">チャレンジに参加</string>
@@ -22,17 +15,8 @@
     <string name="challenge_pending_delete_message">この端末ではチャレンジプロフィールを非表示にしました。オンラインになったとき、Fud AI がリモートプロフィールと週間スコアの削除を再試行します。</string>
     <string name="challenge_retry_deletion">削除を再試行</string>
     <string name="challenge_category_overall">総合</string>
-    <string name="challenge_category_activity">運動</string>
-    <string name="challenge_category_nutrition">栄養</string>
-    <string name="challenge_category_consistency">継続</string>
-    <string name="challenge_category_hydration">水分補給</string>
-    <string name="challenge_my_position">自分の順位</string>
     <string name="challenge_rank_format">%1$d位</string>
     <string name="challenge_unranked">順位なし</string>
-    <string name="challenge_points_format">%1$d / 28ポイント</string>
-    <string name="challenge_days_format">%1$d / 7日</string>
-    <string name="challenge_days_kcal_format">%1$d / 7日 · %2$d kcal</string>
-    <string name="challenge_days_kj_format">%1$d / 7日 · %2$d kJ</string>
     <string name="challenge_weekly_breakdown">今週</string>
     <string name="challenge_edit_profile">プロフィールを編集</string>
     <string name="challenge_leave_action">退出</string>
@@ -44,7 +28,6 @@
     <string name="challenge_report_action">報告</string>
     <string name="challenge_block_action">ブロック</string>
     <string name="challenge_open_social">%2$sで@%1$sを開く</string>
-    <string name="challenge_social_display">@%1$s · %2$s</string>
     <string name="challenge_join_title">週間チャレンジに参加</string>
     <string name="challenge_edit_title">チャレンジプロフィールを編集</string>
     <string name="challenge_display_name_label">表示名</string>

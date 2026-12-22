@@ -18,4 +18,5 @@
     <string name="ai_error_local_unavailable">De AI-runtime op het apparaat is niet beschikbaar. Controleer het gedownloade model in Instellingen → AI-modellen.</string>
     <string name="ai_error_truncated">Het AI-antwoord is twee keer afgekapt. Probeer een kortere invoer of een ander model.</string>
     <string name="ai_error_both_failed">Zowel %1$s als terugval %2$s zijn mislukt. %3$s</string>
+    <string name="ai_error_photo_limit">De geselecteerde AI-provider accepteert maximaal %1$d foto\'s per verzoek. Selecteer er niet meer dan dat.</string>
 </resources>

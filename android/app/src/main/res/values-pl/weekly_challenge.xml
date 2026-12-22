@@ -3,18 +3,11 @@
     <string name="challenge_destination_progress">Postępy</string>
     <string name="challenge_destination_weekly">Wyzwanie</string>
     <string name="challenge_destination_health">Zdrowie</string>
-    <string name="challenge_title">Wyzwanie tygodniowe</string>
-    <string name="challenge_week_range">%1$s – %2$s</string>
     <string name="challenge_last_updated">Ostatnia aktualizacja: %1$s</string>
     <string name="challenge_offline_status">Offline · wyświetlany jest ostatni zapisany ranking</string>
-    <string name="challenge_not_updated">Jeszcze nie zaktualizowano</string>
     <string name="challenge_intro_title">Budujcie razem zdrowe nawyki</string>
     <string name="challenge_intro_body">Dołącz dobrowolnie, aby porównywać tygodniowe osiągnięcia w aktywności, odżywianiu, regularności i nawodnieniu. Twój prywatny ekran Postępy pozostanie dostępny bez dołączania.</string>
-    <string name="challenge_privacy_disclosure">Fud AI oblicza wszystko na Twoim urządzeniu. Przesyła tylko początek tygodnia, łączną liczbę punktów, liczby zaliczonych dni aktywności, odżywiania, regularności i nawodnienia oraz łączne kalorie z aktywności. Nazwy produktów, posiłki, waga, szczegóły treningów i dane Health Connect nigdy nie są przesyłane.</string>
-    <string name="challenge_public_profile_disclosure">Uczestnicy widzą tylko Twoją nazwę wyświetlaną i opcjonalnie jedną nazwę użytkownika z X lub Instagrama. Waga i utrata wagi nigdy nie są oceniane.</string>
     <string name="challenge_points_title">Jak działają punkty</string>
-    <string name="challenge_points_explanation" formatted="false">Aktywność: dzień z zarejestrowanym dodatnim spalaniem treningowym. Odżywianie: dzienne kalorie w zakresie 85–115% celu. Regularność: dowolny posiłek zapisany tego dnia. Nawodnienie: cel nawodnienia osiągnięty przy włączonym śledzeniu. Ogółem: suma liczby dni w czterech kategoriach, maksymalnie 28.</string>
-    <string name="challenge_rank_order">Najpierw liczy się oglądana kategoria. Przy remisie decydują pozostałe liczniki dni. Następnie liczą się kalorie z treningów, z wyjątkiem kategorii Aktywność, gdzie kalorie liczą się przed pozostałymi dniami. Jeśli tydzień nadal jest identyczny, wyżej jest osoba, która pierwsza osiągnęła te wyniki. Ponowne zapisanie tych samych wyników nie zmienia tego czasu.</string>
     <string name="challenge_page_previous">Wstecz</string>
     <string name="challenge_page_next">Dalej</string>
     <string name="challenge_join_action">Dołącz do wyzwania</string>
@@ -22,17 +15,8 @@
     <string name="challenge_pending_delete_message">Twój profil wyzwania jest ukryty na tym urządzeniu. Fud AI ponowi usunięcie zdalnego profilu i wyników tygodniowych, gdy będziesz online.</string>
     <string name="challenge_retry_deletion">Ponów usuwanie</string>
     <string name="challenge_category_overall">Ogółem</string>
-    <string name="challenge_category_activity">Aktywność</string>
-    <string name="challenge_category_nutrition">Odżywianie</string>
-    <string name="challenge_category_consistency">Regularność</string>
-    <string name="challenge_category_hydration">Nawodnienie</string>
-    <string name="challenge_my_position">Moja pozycja</string>
     <string name="challenge_rank_format">Nr %1$d</string>
     <string name="challenge_unranked">Bez miejsca w rankingu</string>
-    <string name="challenge_points_format">%1$d/28 pkt</string>
-    <string name="challenge_days_format">%1$d/7 dni</string>
-    <string name="challenge_days_kcal_format">%1$d/7 dni · %2$d kcal</string>
-    <string name="challenge_days_kj_format">%1$d/7 dni · %2$d kJ</string>
     <string name="challenge_weekly_breakdown">Ten tydzień</string>
     <string name="challenge_edit_profile">Edytuj profil</string>
     <string name="challenge_leave_action">Opuść</string>
@@ -44,7 +28,6 @@
     <string name="challenge_report_action">Zgłoś</string>
     <string name="challenge_block_action">Zablokuj</string>
     <string name="challenge_open_social">Otwórz @%1$s na %2$s</string>
-    <string name="challenge_social_display">\@%1$s · %2$s</string>
     <string name="challenge_join_title">Dołącz do wyzwania tygodniowego</string>
     <string name="challenge_edit_title">Edytuj profil wyzwania</string>
     <string name="challenge_display_name_label">Nazwa wyświetlana</string>

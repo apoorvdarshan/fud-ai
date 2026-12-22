@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="hosted_trial_cta">Vyzkoušet 3 dny zdarma</string>
-    <string name="hosted_trial_disclosure">3 dny zdarma, pak %1$s/rok. Předplatné se obnovuje automaticky. Zruš ho před koncem zkušební doby a nic nezaplatíš.</string>
     <string name="hosted_trial_limits">Zkušební doba: 20 AI akcí a %1$d min hlasu denně (UTC). Potom platí plné limity plánu. Další kredity jsou placené.</string>
     <string name="hosted_trial_invite_body">Vyzkoušej roční Plus nebo Pro bez API klíčů. Platí limity zkušební doby. Podívej se na ceny a podmínky, nebo zůstaň u BYOK zdarma.</string>
     <string name="hosted_trial_ends">Konec zkušební doby</string>

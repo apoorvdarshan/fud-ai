@@ -101,7 +101,6 @@
     <string name="onboarding_ai_hosted_subtitle">Fud AI आपके लिए AI चलाता है, कोई API key सेट करने की ज़रूरत नहीं। सेटिंग्स में कभी भी अपनी key पर स्विच करें।</string>
     <string name="onboarding_ai_hosted_active">सक्रिय प्लान: %s</string>
     <string name="onboarding_ai_hosted_inactive">Fud AI आज़माने के लिए आपको 3 मुफ़्त AI स्कैन मिलते हैं। उसके बाद Plus चुनें या सेटिंग्स में अपनी key पर स्विच करें। ऐप में कुछ भी लॉक नहीं है।</string>
-    <string name="onboarding_ai_hosted_use_byok">इसके बजाय BYOK इस्तेमाल करें</string>
     <string name="onboarding_ai_hosted_notice_analysis_body">खाने की फ़ोटो, आवाज़ के ट्रांसक्रिप्ट और टाइप किए गए भोजन Fud AI की होस्टेड सेवा से प्रोसेस होते हैं।</string>
     <string name="onboarding_ai_hosted_notice_local_body">आपका फ़ूड लॉग, वज़न इतिहास और बॉडी-फ़ैट इतिहास इसी डिवाइस पर रहते हैं।</string>
 
@@ -115,4 +114,11 @@
     <string name="tip_thanks_title">धन्यवाद!</string>
     <string name="tip_thanks_body">आपका सहयोग Fud AI को सबके लिए मुफ़्त रखता है।</string>
     <string name="tip_unavailable">टिप अभी उपलब्ध नहीं हैं।</string>
+    <plurals name="hosted_free_done_title">
+        <item quantity="one">आपने %d भोजन लॉग किया है</item>
+        <item quantity="other">आपने %d भोजन लॉग किए हैं</item>
+    </plurals>
+    <string name="hosted_free_done_body">आपके 3 मुफ़्त स्कैन खत्म हो गए हैं। Plus के साथ जारी रखें, या अपनी AI key मुफ़्त में इस्तेमाल करें।</string>
+    <string name="hosted_free_done_title_short">आपके मुफ़्त स्कैन खत्म हो गए हैं</string>
+    <string name="hosted_free_done_body_short">Plus के साथ जारी रखें, या अपनी AI key मुफ़्त में इस्तेमाल करें।</string>
 </resources>

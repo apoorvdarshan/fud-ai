@@ -101,7 +101,6 @@
     <string name="onboarding_ai_hosted_subtitle">Fud AI süni intellekti sizin yerinizə işlədir, API açarı qurmağa ehtiyac yoxdur. İstənilən vaxt Parametrlərdə öz açarınıza keçə bilərsiniz.</string>
     <string name="onboarding_ai_hosted_active">Aktiv plan: %s</string>
     <string name="onboarding_ai_hosted_inactive">Fud AI-ni sınamaq üçün 3 pulsuz AI skanı alırsınız. Sonra Plus seçin və ya Parametrlərdə öz açarınıza keçin. Tətbiqdə heç nə kilidli deyil.</string>
-    <string name="onboarding_ai_hosted_use_byok">Əvəzinə BYOK istifadə et</string>
     <string name="onboarding_ai_hosted_notice_analysis_body">Yemək fotoları, səs transkriptləri və yazılmış yeməklər Fud AI-nin host edilmiş xidməti vasitəsilə emal olunur.</string>
     <string name="onboarding_ai_hosted_notice_local_body">Yemək jurnalınız, çəki tarixçəniz və bədən yağı tarixçəniz bu cihazda qalır.</string>
 
@@ -115,4 +114,11 @@
     <string name="tip_thanks_title">Təşəkkür edirik!</string>
     <string name="tip_thanks_body">Dəstəyiniz Fud AI-ni hamı üçün pulsuz saxlayır.</string>
     <string name="tip_unavailable">Bəxşişlər hazırda əlçatan deyil.</string>
+    <plurals name="hosted_free_done_title">
+        <item quantity="one">%d yemək qeyd etdiniz</item>
+        <item quantity="other">%d yemək qeyd etdiniz</item>
+    </plurals>
+    <string name="hosted_free_done_body">3 pulsuz skanınız bitdi. Plus ilə davam edin və ya öz AI açarınızdan pulsuz istifadə edin.</string>
+    <string name="hosted_free_done_title_short">Pulsuz skanlarınız bitdi</string>
+    <string name="hosted_free_done_body_short">Plus ilə davam edin və ya öz AI açarınızdan pulsuz istifadə edin.</string>
 </resources>

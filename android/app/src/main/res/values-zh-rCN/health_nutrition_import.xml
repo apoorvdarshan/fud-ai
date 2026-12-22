@@ -18,4 +18,8 @@
     <string name="health_import_local_only">这些是本地副本。编辑和删除只会保留在 Fud AI 中。重复导入会跳过之前已导入的记录，不会更新它们。</string>
     <string name="health_import_done">已将 %1$d 条记录导入日记。</string>
     <string name="health_import_close">关闭</string>
+    <string name="health_import_range_summary">请求的日期：%1$s 至 %2$s（含首尾两天）。设备日期：%3$s。时区：%4$s。</string>
+    <string name="health_import_history_unsupported">Health Connect 未表明此设备支持访问历史数据。请求的范围超出了最近 30 天，Fud AI 无法确认能否完整访问。未导入任何记录。</string>
+    <string name="health_import_rate_limited">由于超出配额，Health Connect 暂时拒绝了请求。这不是日期验证错误。请稍候再试；未导入任何记录。</string>
+    <string name="health_import_read_failed">无法完整读取营养数据预览。这并不表示日期或权限一定有问题。未导入任何记录。</string>
 </resources>

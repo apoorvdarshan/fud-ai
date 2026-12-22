@@ -101,7 +101,6 @@
     <string name="onboarding_ai_hosted_subtitle">Fud AIがAIを代わりに実行します。APIキーの設定は不要です。設定からいつでも自分のキーに切り替えられます。</string>
     <string name="onboarding_ai_hosted_active">有効なプラン：%s</string>
     <string name="onboarding_ai_hosted_inactive">Fud AIを試せる無料のAIスキャンが3回あります。その後はPlusを選ぶか、設定で自分のキーに切り替えてください。アプリの機能は何もロックされません。</string>
-    <string name="onboarding_ai_hosted_use_byok">代わりにBYOKを使う</string>
     <string name="onboarding_ai_hosted_notice_analysis_body">食事の写真、音声の文字起こし、入力した食事はFud AIのホスト型サービスで処理されます。</string>
     <string name="onboarding_ai_hosted_notice_local_body">食事記録、体重の履歴、体脂肪の履歴はこのデバイスに保存されたままです。</string>
 
@@ -115,4 +114,10 @@
     <string name="tip_thanks_title">ありがとうございます！</string>
     <string name="tip_thanks_body">あなたのサポートが、Fud AIをみんなに無料で届け続ける力になります。</string>
     <string name="tip_unavailable">現在チップは利用できません。</string>
+    <plurals name="hosted_free_done_title">
+        <item quantity="other">%d食を記録しました</item>
+    </plurals>
+    <string name="hosted_free_done_body">3回の無料スキャンを使い切りました。Plusで続けることも、自分のAIキーを無料で使うこともできます。</string>
+    <string name="hosted_free_done_title_short">無料スキャンを使い切りました</string>
+    <string name="hosted_free_done_body_short">Plusで続けることも、自分のAIキーを無料で使うこともできます。</string>
 </resources>

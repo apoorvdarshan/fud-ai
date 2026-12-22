@@ -18,4 +18,8 @@
     <string name="health_import_local_only">Jde o místní kopie. Úpravy a smazání zůstanou ve Fud AI. Opakovaný import přeskočí dříve importované záznamy; neaktualizuje je.</string>
     <string name="health_import_done">Do deníku importováno záznamů: %1$d.</string>
     <string name="health_import_close">Zavřít</string>
+    <string name="health_import_range_summary">Zvolené období: od %1$s do %2$s včetně. Datum v zařízení: %3$s. Časové pásmo: %4$s.</string>
+    <string name="health_import_history_unsupported">Health Connect v tomto zařízení nehlásí podporu přístupu k historii. Zvolené období sahá dál než posledních 30 dnů a aplikace nemůže potvrdit, že k němu má úplný přístup. Žádné záznamy nebyly importovány.</string>
+    <string name="health_import_rate_limited">Health Connect dočasně odmítá požadavky, protože byla překročena jejich kvóta. Nejde o chybu při ověřování data. Než to zkusíš znovu, chvíli počkej; žádné záznamy nebyly importovány.</string>
+    <string name="health_import_read_failed">Náhled dat o výživě se nepodařilo načíst celý. Nemusí to znamenat problém s datem ani s oprávněním. Žádné záznamy nebyly importovány.</string>
 </resources>

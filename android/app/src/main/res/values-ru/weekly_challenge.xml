@@ -3,18 +3,11 @@
     <string name="challenge_destination_progress">Прогресс</string>
     <string name="challenge_destination_weekly">Челлендж</string>
     <string name="challenge_destination_health">Здоровье</string>
-    <string name="challenge_title">Еженедельное соревнование</string>
-    <string name="challenge_week_range">%1$s – %2$s</string>
     <string name="challenge_last_updated">Последнее обновление: %1$s</string>
     <string name="challenge_offline_status">Нет подключения · показан последний сохранённый рейтинг</string>
-    <string name="challenge_not_updated">Ещё не обновлено</string>
     <string name="challenge_intro_title">Формируйте полезные привычки вместе</string>
     <string name="challenge_intro_body">По желанию присоединитесь, чтобы сравнивать еженедельные достижения в активности, питании, регулярности и питьевом режиме. Личный экран прогресса доступен и без участия.</string>
-    <string name="challenge_privacy_disclosure">Fud AI выполняет все расчёты на устройстве. Отправляются только дата начала недели, общие баллы, количество зачётных дней активности, питания, регулярности и питьевого режима, а также суммарные калории активности. Названия продуктов, приёмы пищи, вес, сведения о тренировках и записи Health Connect никогда не отправляются.</string>
-    <string name="challenge_public_profile_disclosure">Участникам видны только ваше отображаемое имя и, по желанию, одна ссылка на X или Instagram. Вес и снижение веса никогда не оцениваются.</string>
     <string name="challenge_points_title">Как начисляются баллы</string>
-    <string name="challenge_points_explanation" formatted="false">Активность: день с положительным записанным расходом калорий на тренировке. Питание: суточные калории в пределах 85–115% цели. Регулярность: в этот день записана любая еда. Питьевой режим: цель по воде достигнута при включённом учёте. Общий зачёт: сумма четырёх количеств дней, максимум 28.</string>
-    <string name="challenge_rank_order">Сначала учитывается категория, которую вы смотрите. Если она совпадает, решают остальные числа дней. Затем идут калории тренировок. В «Активности» калории идут раньше остальных дней. Если неделя всё ещё одинаковая, выше остаётся тот, кто первым набрал эти итоги. Повторное сохранение тех же итогов это время не меняет.</string>
     <string name="challenge_page_previous">Назад</string>
     <string name="challenge_page_next">Далее</string>
     <string name="challenge_join_action">Присоединиться</string>
@@ -22,17 +15,8 @@
     <string name="challenge_pending_delete_message">Профиль соревнования скрыт на этом устройстве. Fud AI повторит удаление удалённого профиля и еженедельных результатов, когда появится интернет.</string>
     <string name="challenge_retry_deletion">Повторить удаление</string>
     <string name="challenge_category_overall">Общий зачёт</string>
-    <string name="challenge_category_activity">Активность</string>
-    <string name="challenge_category_nutrition">Питание</string>
-    <string name="challenge_category_consistency">Регулярность</string>
-    <string name="challenge_category_hydration">Питьевой режим</string>
-    <string name="challenge_my_position">Моя позиция</string>
     <string name="challenge_rank_format">№ %1$d</string>
     <string name="challenge_unranked">Вне рейтинга</string>
-    <string name="challenge_points_format">%1$d из 28 баллов</string>
-    <string name="challenge_days_format">%1$d из 7 дней</string>
-    <string name="challenge_days_kcal_format">%1$d из 7 дней · %2$d ккал</string>
-    <string name="challenge_days_kj_format">%1$d из 7 дней · %2$d кДж</string>
     <string name="challenge_weekly_breakdown">Эта неделя</string>
     <string name="challenge_edit_profile">Изменить профиль</string>
     <string name="challenge_leave_action">Выйти</string>
@@ -44,7 +28,6 @@
     <string name="challenge_report_action">Пожаловаться</string>
     <string name="challenge_block_action">Заблокировать</string>
     <string name="challenge_open_social">Открыть @%1$s в %2$s</string>
-    <string name="challenge_social_display">@%1$s · %2$s</string>
     <string name="challenge_join_title">Присоединиться к соревнованию</string>
     <string name="challenge_edit_title">Изменить профиль соревнования</string>
     <string name="challenge_display_name_label">Отображаемое имя</string>

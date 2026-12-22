@@ -101,7 +101,6 @@
     <string name="onboarding_ai_hosted_subtitle">Fud AI spouští AI za vás, bez nastavování klíče API. Na vlastní klíč můžete kdykoli přepnout v Nastavení.</string>
     <string name="onboarding_ai_hosted_active">Aktivní plán: %s</string>
     <string name="onboarding_ai_hosted_inactive">Na vyzkoušení Fud AI máte 3 bezplatné AI skeny. Potom si vyberte Plus, nebo v Nastavení přepněte na vlastní klíč. Nic v aplikaci není zamčené.</string>
-    <string name="onboarding_ai_hosted_use_byok">Použít raději BYOK</string>
     <string name="onboarding_ai_hosted_notice_analysis_body">Fotky jídla, přepisy hlasu a zadaná jídla se zpracovávají přes hostovanou službu Fud AI.</string>
     <string name="onboarding_ai_hosted_notice_local_body">Tvůj deník jídel, historie váhy a historie tělesného tuku zůstávají v tomto zařízení.</string>
 
@@ -115,4 +114,13 @@
     <string name="tip_thanks_title">Děkujeme!</string>
     <string name="tip_thanks_body">Tvoje podpora udržuje Fud AI zdarma pro všechny.</string>
     <string name="tip_unavailable">Spropitné teď není dostupné.</string>
+    <plurals name="hosted_free_done_title">
+        <item quantity="one">Už máš zapsané %d jídlo</item>
+        <item quantity="few">Už máš zapsaná %d jídla</item>
+        <item quantity="many">Už máš zapsáno %d jídla</item>
+        <item quantity="other">Už máš zapsáno %d jídel</item>
+    </plurals>
+    <string name="hosted_free_done_body">Tvoje 3 bezplatné skeny jsou vyčerpané. Pokračuj s Plus, nebo zdarma používej vlastní klíč AI.</string>
+    <string name="hosted_free_done_title_short">Tvoje bezplatné skeny jsou vyčerpané</string>
+    <string name="hosted_free_done_body_short">Pokračuj s Plus, nebo zdarma používej vlastní klíč AI.</string>
 </resources>

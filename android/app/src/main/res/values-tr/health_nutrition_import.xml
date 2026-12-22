@@ -18,4 +18,8 @@
     <string name="health_import_local_only">Bunlar yerel kopyalardır. Düzenlemeler ve silmeler Fud AI\'da kalır. İçe aktarmayı tekrarlamak daha önce içe aktarılan kayıtları atlar; onları güncellemez.</string>
     <string name="health_import_done">Günlüğünüze %1$d kayıt içe aktarıldı.</string>
     <string name="health_import_close">Kapat</string>
+    <string name="health_import_range_summary">İstenen tarihler: %1$s – %2$s (ilk ve son gün dahil). Cihaz tarihi: %3$s. Saat dilimi: %4$s.</string>
+    <string name="health_import_history_unsupported">Health Connect, bu cihazda geçmiş erişiminin desteklendiğini bildirmiyor. İstenen aralık son 30 günden daha eskiye uzanıyor; uygulama bu aralığa tam erişimi doğrulayamıyor. Hiçbir kayıt içe aktarılmadı.</string>
+    <string name="health_import_rate_limited">Kota aşıldığı için Health Connect istekleri geçici olarak reddetti. Bu bir tarih doğrulama hatası değildir. Tekrar denemeden önce bekleyin; hiçbir kayıt içe aktarılmadı.</string>
+    <string name="health_import_read_failed">Beslenme önizlemesi tam olarak okunamadı. Bu, tarih veya izin sorunu olduğu anlamına gelmez. Hiçbir kayıt içe aktarılmadı.</string>
 </resources>

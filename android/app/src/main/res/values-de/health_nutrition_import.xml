@@ -18,4 +18,8 @@
     <string name="health_import_local_only">Dies sind lokale Kopien. Änderungen und Löschungen bleiben in Fud AI. Ein erneuter Import überspringt bereits importierte Einträge, er aktualisiert sie nicht.</string>
     <string name="health_import_done">%1$d Einträge in dein Tagebuch importiert.</string>
     <string name="health_import_close">Schließen</string>
+    <string name="health_import_range_summary">Angefragter Zeitraum: %1$s bis einschließlich %2$s. Gerätedatum: %3$s. Zeitzone: %4$s.</string>
+    <string name="health_import_history_unsupported">Health Connect meldet auf diesem Gerät keine Unterstützung für den Verlaufszugriff. Der angefragte Zeitraum reicht weiter als die letzten 30 Tage zurück; ob voller Zugriff darauf besteht, kann die App nicht bestätigen. Es wurden keine Einträge importiert.</string>
+    <string name="health_import_rate_limited">Health Connect lehnt Anfragen vorübergehend ab, weil das Kontingent überschritten wurde. Mit den gewählten Daten hat das nichts zu tun. Warte etwas, bevor du es erneut versuchst. Es wurden keine Einträge importiert.</string>
+    <string name="health_import_read_failed">Die Ernährungsvorschau konnte nicht vollständig gelesen werden. Das muss nicht an den gewählten Daten oder an Berechtigungen liegen. Es wurden keine Einträge importiert.</string>
 </resources>

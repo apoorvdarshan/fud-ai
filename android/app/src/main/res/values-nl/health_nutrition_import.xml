@@ -18,4 +18,8 @@
     <string name="health_import_local_only">Dit zijn lokale kopieën. Bewerkingen en verwijderingen blijven in Fud AI. Opnieuw importeren slaat eerder geïmporteerde gegevens over; ze worden niet bijgewerkt.</string>
     <string name="health_import_done">%1$d gegevens geïmporteerd in je dagboek.</string>
     <string name="health_import_close">Sluiten</string>
+    <string name="health_import_range_summary">Gevraagde datums: %1$s tot en met %2$s. Apparaatdatum: %3$s. Tijdzone: %4$s.</string>
+    <string name="health_import_history_unsupported">Health Connect meldt dat toegang tot de geschiedenis op dit apparaat niet wordt ondersteund. Het gevraagde bereik gaat verder terug dan de afgelopen 30 dagen; de app kan niet bevestigen dat er volledige toegang toe is. Er zijn geen gegevens geïmporteerd.</string>
+    <string name="health_import_rate_limited">Health Connect weigert tijdelijk verzoeken omdat het quotum is overschreden. Dit ligt niet aan de gekozen datums. Wacht even voordat je het opnieuw probeert. Er zijn geen gegevens geïmporteerd.</string>
+    <string name="health_import_read_failed">Het voedingsvoorbeeld kon niet volledig worden gelezen. Dat hoeft niet aan de datums of de toestemming te liggen. Er zijn geen gegevens geïmporteerd.</string>
 </resources>

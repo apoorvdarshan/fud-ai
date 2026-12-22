@@ -302,8 +302,6 @@
     <string name="onboarding_metric">Métrico</string>
     <string name="onboarding_height">Altura</string>
     <string name="onboarding_weight">Peso</string>
-    <string name="onboarding_feet">Pies</string>
-    <string name="onboarding_inches">Pulgadas</string>
 
     <string name="onboarding_activity_title">¿Cuál es tu nivel de actividad?</string>
     <string name="onboarding_activity_subtitle">Elige según tu semana promedio, incluyendo trabajo y ejercicio.</string>
@@ -320,13 +318,9 @@
     <string name="onboarding_body_fat_ranges">Rangos comunes: hombres 10–25 %, mujeres 18–35 %</string>
     <string name="onboarding_body_fat_no_worries">¡No te preocupes! Usaremos una fórmula estándar\nbasada en tu altura, peso y edad.</string>
 
-    <string name="onboarding_pace_title_maintain">Tu ritmo</string>
-    <string name="onboarding_pace_subtitle_maintain">Prepararemos un plan equilibrado</string>
     <string name="onboarding_pace_title_change">¿A qué ritmo quieres\nalcanzar tu objetivo?</string>
     <string name="onboarding_pace_subtitle_lose">Ritmo de pérdida de peso por semana</string>
     <string name="onboarding_pace_subtitle_gain">Ritmo de aumento de peso por semana</string>
-    <string name="onboarding_pace_balanced_set">Ritmo equilibrado establecido</string>
-    <string name="onboarding_pace_balanced_subtitle">Mantendremos tus calorías estables\npara conservar tu peso actual.</string>
     <string name="onboarding_pace_per_week">por semana</string>
     <string name="onboarding_pace_slow">Lento</string>
     <string name="onboarding_pace_recommended">Recomendado</string>
@@ -343,9 +337,6 @@
 
     <string name="onboarding_notifications_title">Recibe recordatorios\npara registrar tus comidas</string>
     <string name="onboarding_notifications_subtitle">Recibe recordatorios amables a la hora de comer\npara que nunca olvides registrar.</string>
-    <string name="onboarding_notifications_enabled">Recordatorios activados</string>
-    <string name="onboarding_notifications_allow">Permitir notificaciones</string>
-    <string name="onboarding_notifications_change_anytime">Puedes cambiarlo cuando quieras en Ajustes.</string>
 
     <string name="onboarding_health_title">Conectar a\nHealth Connect</string>
     <string name="onboarding_health_subtitle">Mantén tu nutrición, pasos y medidas\ncorporales sincronizados automáticamente.</string>
@@ -372,7 +363,6 @@
     <string name="onboarding_provider_recommended_subtitle">Versión gratuita disponible, rápida y precisa</string>
     <string name="onboarding_provider_step_1">Obtén una clave gratis en aistudio.google.com/apikey</string>
     <string name="onboarding_provider_step_2">Elige un proveedor y pega tu clave abajo</string>
-    <string name="onboarding_provider_step_3">Pega tu clave — listo</string>
     <string name="onboarding_provider_footer">13 proveedores compatibles. Tu clave se queda\nen este dispositivo, cifrada.</string>
     <string name="onboarding_paste_api_key_helper">Pega tu clave API de %1$s en el campo de arriba. El texto de ayuda no es una clave.</string>
     <string name="onboarding_missing_api_key_title">Pega tu clave API de %1$s</string>
@@ -384,16 +374,8 @@
     <string name="onboarding_ai_terms_checkbox">Acepto los Términos del servicio y la Política de privacidad, incluido el intercambio de datos con el proveedor de IA descrito arriba.</string>
     <string name="onboarding_ai_terms_and">y</string>
 
-    <string name="onboarding_building_calories">Calorías</string>
-    <string name="onboarding_building_carbs">Carbohidratos</string>
-    <string name="onboarding_building_protein">Proteína</string>
-    <string name="onboarding_building_fats">Grasas</string>
-    <string name="onboarding_building_health_score">Puntuación de salud</string>
-    <string name="onboarding_building_percent_format">%1$d%%</string>
     <string name="onboarding_building_setting_up">Estamos preparando todo\npara ti</string>
     <string name="onboarding_building_finalizing">Finalizando resultados…</string>
-    <string name="onboarding_building_recommendation">Recomendación diaria para</string>
-    <string name="onboarding_building_bullet">•</string>
 
     <string name="onboarding_plan_title">Tu plan</string>
     <string name="onboarding_plan_subtitle">Toca cualquier valor para editarlo</string>
@@ -401,10 +383,6 @@
     <string name="onboarding_plan_doctor_title">Consulta a un médico</string>
     <string name="onboarding_plan_doctor_message">La recomendación mínima es de 1.200 calorías al día.</string>
 
-    <string name="onboarding_plan_field_calories">Calorías diarias</string>
-    <string name="onboarding_plan_field_protein">Proteína</string>
-    <string name="onboarding_plan_field_carbs">Carbohidratos</string>
-    <string name="onboarding_plan_field_fat">Grasa</string>
 
     <!-- Home -->
     <plurals name="home_daily_steps">
@@ -1408,7 +1386,7 @@
     <string name="import_water_entries">Registros de agua</string>
     <string name="import_diary_success">Se importaron %1$d registros del diario.</string>
     <string name="import_replace_with_water_explanation">Reemplazar elimina los registros de comida del intervalo exportado y los restaura desde este archivo. Los registros de agua de ese intervalo también se reemplazan si el archivo incluye datos de agua. Los archivos antiguos solo con comida no cambian los registros de agua. Las entradas de comida coincidentes conservan sus fotos. Añadir mantiene el diario actual y crea los duplicados como entradas nuevas.</string>
-    <string name="export_empty_diary">No hay entradas de comida ni de agua en el intervalo seleccionado.</string>
+    <string name="export_empty_diary">No hay registros de comida, agua ni peso en el rango seleccionado.</string>
     <string name="workout_rpe_label">Esfuerzo (RPE)</string>
     <string name="workout_rpe_help_strength">Opcional: lo duro que se sintió esta serie. Escala de fuerza: 1 = muy fácil; 10 = esfuerzo máximo. Se permiten decimales. Déjalo en blanco si no estás seguro.</string>
     <string name="workout_rpe_help_cr10">Opcional: lo duro que se sintió esta serie. Escala CR10: 0 = sin esfuerzo; 10 = esfuerzo máximo. Se permiten decimales. Déjalo en blanco si no estás seguro.</string>
@@ -1667,4 +1645,192 @@
         <item quantity="many">Copiar %1$d alimentos a hoy</item>
         <item quantity="other">Copiar %1$d alimentos a hoy</item>
     </plurals>
+    <string name="analysis_estimate_single">Suele tardar unos %1$d s</string>
+    <string name="analysis_estimate_range">Suele tardar entre %1$d y %2$d s</string>
+    <string name="analysis_stage_barcode">Buscando el código de barras…</string>
+    <string name="analysis_stage_preparing_image">Preparando tu foto…</string>
+    <string name="analysis_stage_preparing">Preparando tu solicitud…</string>
+    <string name="analysis_stage_requesting">Esperando al proveedor de IA…</string>
+    <string name="analysis_stage_responding">Leyendo la respuesta…</string>
+    <string name="analysis_stage_validating">Comprobando los datos de nutrición…</string>
+    <string name="analysis_stage_fallback_attempt">Probando el modelo de respaldo (intento %1$d)…</string>
+    <string name="analysis_elapsed_seconds">%1$d s transcurridos</string>
+    <string name="coach_analyze_image_default">Analiza esta imagen.</string>
+    <string name="delete_food_preview">Vista previa</string>
+    <string name="delete_food_scope">Solo se eliminan los registros de comida de la vista previa. Los favoritos, el agua y los demás registros se conservan.</string>
+    <string name="delete_food_by_date">Eliminar comida por fecha</string>
+    <string name="home_delete_water_title">¿Eliminar registro de agua?</string>
+    <string name="home_delete_fasting_title">¿Eliminar registro de ayuno?</string>
+    <string name="home_delete_water_message">Se quitará el registro de agua de tu diario.</string>
+    <string name="home_delete_fasting_message">Se quitará el ayuno completado de tu diario.</string>
+    <string name="failed_meal_draft_replace">Reemplazar borrador de comida guardada</string>
+    <string name="failed_meal_draft_discard">Descartar borrador</string>
+    <string name="about_sherpa_notices">Avisos de Sherpa-ONNX y de los modelos de voz</string>
+    <string name="stt_api_error_local_model_unavailable">Este modelo de voz no está listo. Revisa su descarga en Ajustes → Voz a texto.</string>
+    <string name="settings_model_requires_ram">Requiere un dispositivo con %1$d GB de RAM</string>
+    <string name="ai_photo_limit_note">Límite de fotos por solicitud de tu configuración de IA: %1$d.</string>
+    <string name="adaptive_goals_updated_format">Actualizado a %1$s según tus datos más recientes.</string>
+    <string name="speech_description_local_parakeet">Transcribe grabaciones en este dispositivo en 25 idiomas europeos. Detecta el idioma automáticamente.</string>
+    <string name="speech_description_local_qwen3_asr">Transcribe grabaciones en este dispositivo en 30 idiomas, incluido el hindi. Detecta el idioma automáticamente.</string>
+    <string name="voice_qwen_workspace_required">Configurar Qwen Live</string>
+    <string name="voice_qwen_workspace">ID del espacio de trabajo de Qwen Live</string>
+    <string name="voice_qwen_workspace_key">Clave API del espacio de trabajo</string>
+    <string name="voice_qwen_workspace_key_saved">Hay una clave del espacio de trabajo guardada.</string>
+    <string name="voice_qwen_workspace_save">Guardar espacio de trabajo</string>
+    <string name="voice_qwen_workspace_clear">Borrar espacio de trabajo</string>
+    <string name="delete_food_count">Registros de comida: %1$d</string>
+    <string name="delete_food_health_toggle">Quitar también la nutrición correspondiente de Health Connect</string>
+    <string name="delete_food_local_warning">Los registros de la vista previa se eliminan solo de Fud AI. Las copias en Health Connect se conservan.</string>
+    <string name="delete_food_health_warning">Se eliminarán los registros de la vista previa y también se solicitará eliminar la nutrición correspondiente que Fud AI escribió en Health Connect.</string>
+    <string name="delete_food_health_failed">Los registros de comida se eliminaron de Fud AI, pero algunos registros de Health Connect no se pudieron quitar.</string>
+    <string name="delete_food_failed">No se pudo terminar de eliminar los registros de comida. Revisa tu diario antes de volver a intentarlo.</string>
+    <string name="settings_health_water_sync">Escribir registros de agua en Health Connect</string>
+    <string name="settings_health_water_sync_note">Desactivado por defecto. Escribe los registros de agua nuevos o modificados de Fud AI, incluidos los cambios por importaciones del diario. Al desactivarlo no se quitan los registros ya compartidos.</string>
+    <string name="failed_meal_draft_save">Guardar como borrador</string>
+    <string name="failed_meal_draft_retry">Reintentar con el borrador guardado</string>
+    <string name="failed_meal_draft_error">No se pudo acceder al borrador de la comida guardada.</string>
+    <string name="widget_enable_in_app">Activar en Fud AI</string>
+    <string name="ai_provider_local_gemma_e4b">Gemma 4 E4B (en el dispositivo)</string>
+    <string name="settings_speech_model">Modelo de transcripción</string>
+    <string name="voice_qwen_workspace_help">Introduce el ID del espacio de trabajo y una clave de ese espacio en la región de Singapur de Alibaba Model Studio. Qwen Live no usa tu clave API del chat.</string>
+    <string name="speech_provider_local_parakeet">Parakeet v3 (en el dispositivo)</string>
+    <string name="speech_provider_local_qwen3_asr">Qwen3-ASR 0.6B (en el dispositivo)</string>
+    <string name="analysis_stage_on_device">Ejecutándose en tu dispositivo…</string>
+    <string name="stt_error_audio">Error al capturar el audio</string>
+    <string name="stt_error_client">Error del cliente</string>
+    <string name="stt_error_permission">Falta el permiso del micrófono</string>
+    <string name="stt_error_network">Error de red</string>
+    <string name="stt_error_network_timeout">Tiempo de espera de red agotado</string>
+    <string name="stt_error_no_match">No se reconoció ninguna voz</string>
+    <string name="stt_error_busy">El reconocimiento de voz está ocupado</string>
+    <string name="stt_error_server">Error del servidor</string>
+    <string name="stt_error_speech_timeout">No se recibió voz</string>
+    <string name="stt_error_server_disconnected">Servicio de voz desconectado</string>
+    <string name="stt_error_language_not_supported">El idioma de voz no es compatible con este dispositivo</string>
+    <string name="stt_error_language_unavailable">El idioma de voz no está disponible en este dispositivo</string>
+    <string name="stt_error_generic_format">Error de voz (%1$d)</string>
+    <string name="stt_api_error_no_key">No hay ninguna clave API de voz a texto configurada. Añade una en Ajustes → Voz a texto.</string>
+    <string name="stt_api_error_network">No se pudo conectar con el proveedor de voz. Revisa tu conexión e inténtalo de nuevo.</string>
+    <string name="stt_api_error_api">El proveedor de voz devolvió un error.</string>
+    <string name="stt_api_error_http">El proveedor de voz devolvió un error (HTTP %1$d).</string>
+    <string name="stt_api_error_invalid_response">No se pudo interpretar la respuesta de la transcripción.</string>
+    <string name="stt_api_error_timeout">La transcripción tardó demasiado.</string>
+    <string name="stt_api_error_local_unavailable">Whisper Base no está listo en este dispositivo. Revisa la descarga en Ajustes → Voz a texto.</string>
+    <string name="local_model_error_start">No se pudo iniciar la descarga del modelo.</string>
+    <string name="local_model_error_storage">No hay suficiente almacenamiento libre para %1$s.</string>
+    <string name="local_model_error_http">La descarga falló (HTTP %1$d).</string>
+    <string name="local_model_error_server">El servidor del modelo devolvió una respuesta inesperada.</string>
+    <string name="local_model_error_size">El tamaño de la descarga del modelo no coincide con el del archivo publicado.</string>
+    <string name="local_model_error_incomplete">La descarga del modelo quedó incompleta.</string>
+    <string name="local_model_error_integrity">La descarga del modelo no superó la verificación de integridad.</string>
+    <string name="local_model_error_install">No se pudo instalar el modelo verificado.</string>
+    <string name="local_model_error_write">No se pudo guardar el modelo en el almacenamiento. Libera espacio e inténtalo de nuevo.</string>
+    <string name="local_model_error_network">No se pudo conectar con el servidor del modelo. Revisa tu conexión e inténtalo de nuevo.</string>
+    <string name="local_model_error_generic">La descarga del modelo falló.</string>
+    <string name="cloud_backup_error_no_backup">No se encontró ninguna copia de seguridad en Google Drive.</string>
+    <string name="cloud_backup_error_sign_in_required">Primero inicia sesión en Google Drive.</string>
+    <string name="cloud_backup_error_no_token">Google no devolvió un token de acceso.</string>
+    <string name="cloud_backup_error_list_failed">No se pudieron consultar los archivos de Google Drive (HTTP %1$d).</string>
+    <string name="cloud_backup_error_download_failed">No se pudo descargar de Google Drive (HTTP %1$d).</string>
+    <string name="cloud_backup_error_delete_failed">No se pudo eliminar de Google Drive (HTTP %1$d).</string>
+    <string name="cloud_backup_error_revoke_failed">No se pudo cerrar la sesión de Google (HTTP %1$d).</string>
+    <string name="cloud_backup_error_upload_failed">No se pudo subir a Google Drive (HTTP %1$d).</string>
+    <string name="cloud_backup_error_empty_response">Google Drive devolvió una respuesta vacía.</string>
+    <string name="cloud_backup_error_update_failed">No se pudo actualizar en Google Drive (HTTP %1$d).</string>
+    <string name="cloud_backup_error_network">No se pudo conectar con Google Drive. Revisa tu conexión e inténtalo de nuevo.</string>
+    <string name="cloud_backup_error_corrupt">El archivo de la copia de seguridad está dañado o incompleto. Inténtalo de nuevo.</string>
+    <string name="cloud_backup_error_local_io">No se pudo leer o escribir un archivo en este teléfono.</string>
+    <string name="cloud_backup_sign_in_unregistered">Google no reconoce esta versión de la app para las copias de seguridad en Drive. Si la instalaste desde Google Play, contacta con el soporte de Fud AI.</string>
+    <string name="cd_flash_on">Flash activado</string>
+    <string name="cd_flash_auto">Flash automático</string>
+    <string name="cd_flash_off">Flash desactivado</string>
+    <string name="vm_goals_updated_format">Actualizado a %1$s.</string>
+    <string name="about_sherpa_notices_load_error">No se pudieron cargar los avisos de Sherpa-ONNX.</string>
+    <string name="workout_day_push">Empuje</string>
+    <string name="workout_day_pull">Tirón</string>
+    <string name="workout_day_legs">Piernas</string>
+    <string name="workout_day_upper">Tren superior</string>
+    <string name="workout_day_lower">Tren inferior</string>
+    <string name="workout_day_chest">Pecho</string>
+    <string name="workout_day_shoulders">Hombros</string>
+    <string name="workout_day_chest_back">Pecho + Espalda</string>
+    <string name="workout_day_shoulders_arms">Hombros + Brazos</string>
+    <string name="workout_day_accessory_core">Accesorios/Core</string>
+    <string name="workout_day_biceps_triceps">Bíceps + Tríceps</string>
+    <string name="workout_day_quads_hamstrings_glutes">Cuádriceps + Isquiotibiales/Glúteos</string>
+    <string name="workout_day_shoulders_lats_traps">Hombros + Dorsales/Trapecios</string>
+    <string name="workout_day_core_accessory">Core/Accesorios</string>
+    <string name="workout_day_strength_compound">Fuerza/Compuestos</string>
+    <string name="workout_day_accessory_hypertrophy">Accesorios/Hipertrofia</string>
+    <string name="exercise_level_beginner">Principiante</string>
+    <string name="exercise_level_intermediate">Intermedio</string>
+    <string name="exercise_level_expert">Avanzado</string>
+    <string name="workout_day_core">Core</string>
+    <string name="workout_day_back">Espalda</string>
+    <string name="workout_day_arms">Brazos</string>
+    <string name="workout_filter_body_part">Parte del cuerpo</string>
+    <string name="challenge_last_week">Semana pasada</string>
+    <plurals name="challenge_ends_in_days">
+        <item quantity="one">Termina en %1$d día</item>
+        <item quantity="many">Termina en %1$d días</item>
+        <item quantity="other">Termina en %1$d días</item>
+    </plurals>
+    <string name="challenge_ends_today">Termina hoy</string>
+    <string name="challenge_final_results">Resultados finales</string>
+    <plurals name="challenge_people_ranked">
+        <item quantity="one">%1$d persona en la clasificación</item>
+        <item quantity="many">%1$d personas en la clasificación</item>
+        <item quantity="other">%1$d personas en la clasificación</item>
+    </plurals>
+    <plurals name="challenge_points">
+        <item quantity="one">%1$d punto</item>
+        <item quantity="many">%1$d puntos</item>
+        <item quantity="other">%1$d puntos</item>
+    </plurals>
+    <string name="challenge_rank_up">Subes %1$d desde ayer</string>
+    <string name="challenge_rank_down">Bajas %1$d desde ayer</string>
+    <string name="challenge_rank_same">Misma posición que ayer</string>
+    <plurals name="challenge_points_behind">
+        <item quantity="one">A %1$d punto de %2$s</item>
+        <item quantity="many">A %1$d puntos de %2$s</item>
+        <item quantity="other">A %1$d puntos de %2$s</item>
+    </plurals>
+    <plurals name="challenge_points_ahead">
+        <item quantity="one">Vas a la cabeza, con %1$d punto de ventaja sobre %2$s</item>
+        <item quantity="many">Vas a la cabeza, con %1$d puntos de ventaja sobre %2$s</item>
+        <item quantity="other">Vas a la cabeza, con %1$d puntos de ventaja sobre %2$s</item>
+    </plurals>
+    <string name="challenge_in_the_lead">Vas a la cabeza</string>
+    <string name="challenge_log_first_food">Registra tu primera comida de la semana para entrar en la clasificación.</string>
+    <string name="challenge_finished_rank">Posición final: %1$s</string>
+    <string name="challenge_not_ranked_last_week">La semana pasada no entraste en la clasificación.</string>
+    <string name="challenge_your_week">Tu semana</string>
+    <string name="challenge_habit_food">Comida registrada</string>
+    <string name="challenge_habit_nutrition">Calorías y proteína</string>
+    <plurals name="challenge_foods">
+        <item quantity="one">%1$d alimento</item>
+        <item quantity="many">%1$d alimentos</item>
+        <item quantity="other">%1$d alimentos</item>
+    </plurals>
+    <string name="challenge_nothing_logged">Nada registrado aún</string>
+    <string name="challenge_water_now">%1$s de %2$s</string>
+    <string name="challenge_workout_not_yet">Aún no</string>
+    <string name="challenge_water_off">El seguimiento de agua está desactivado</string>
+    <string name="challenge_count_health_workouts_note">Solo se tiene en cuenta si entrenaste o no ese día.</string>
+    <string name="challenge_board_empty">Aún no hay nadie en la clasificación. Registra una comida y ponte en primer lugar.</string>
+    <string name="challenge_points_so_far">Tus puntos de esta semana hasta ahora</string>
+    <string name="challenge_rule_food">Cualquier comida registrada ese día.</string>
+    <string name="challenge_rule_nutrition" formatted="false">Hasta 25 por las calorías: todos los puntos si estás a un 5 % o menos de tu objetivo, y menos cuanto más te alejas. Hasta 15 por la proteína: todos al llegar a tu objetivo.</string>
+    <string name="challenge_rule_water">Todos los puntos al llegar a tu objetivo de agua, y una parte por el camino.</string>
+    <string name="challenge_rule_total">Hasta 100 puntos al día, 700 a la semana. Los puntos de hoy cambian a medida que registras. Si dos personas empatan, gana la que tenga más días con comida registrada y, si siguen igualadas, la que llegó antes a esos puntos.</string>
+    <string name="challenge_what_others_see">Lo que ven los demás</string>
+    <string name="challenge_what_others_see_body">Tu nombre y tu enlace, tu posición, tus puntos y cuántos días registraste comida, cumpliste tus objetivos y entrenaste. Nunca lo que comiste, tu peso ni tus registros de salud.</string>
+    <string name="challenge_nutrition_now">%1$s de %2$s · %3$s de %4$s g de proteína</string>
+    <string name="challenge_workout_done">Hecho</string>
+    <string name="challenge_count_health_workouts">Contar entrenamientos de Health Connect</string>
+    <string name="challenge_rule_workout">Un entrenamiento en Fud AI, o uno de Health Connect si activas esa opción.</string>
+    <string name="home_planned">Planificado</string>
+    <string name="home_planned_hint">La comida planificada contará cuando llegue este día.</string>
+    <string name="onboarding_target_below_healthy_weight">Este objetivo está por debajo del rango de peso saludable para tu altura. Consulta antes a un médico.</string>
+    <string name="export_diary_explanation">Exporta tus comidas registradas, los totales nutricionales, el consumo de agua y el peso corporal como un archivo que puedes guardar o enviar a otra app.</string>
 </resources>

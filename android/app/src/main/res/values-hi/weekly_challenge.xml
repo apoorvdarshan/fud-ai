@@ -3,18 +3,11 @@
     <string name="challenge_destination_progress">प्रगति</string>
     <string name="challenge_destination_weekly">चुनौती</string>
     <string name="challenge_destination_health">स्वास्थ्य</string>
-    <string name="challenge_title">साप्ताहिक चुनौती</string>
-    <string name="challenge_week_range">%1$s – %2$s</string>
     <string name="challenge_last_updated">अंतिम अपडेट: %1$s</string>
     <string name="challenge_offline_status">ऑफ़लाइन · पिछली सहेजी गई रैंकिंग दिखाई जा रही है</string>
-    <string name="challenge_not_updated">अभी तक अपडेट नहीं हुआ</string>
     <string name="challenge_intro_title">मिलकर स्वस्थ आदतें बनाएँ</string>
     <string name="challenge_intro_body">साप्ताहिक गतिविधि, पोषण, निरंतरता और जल सेवन के लक्ष्य की तुलना करने के लिए स्वेच्छा से जुड़ें। बिना जुड़े भी आपकी निजी प्रगति स्क्रीन उपलब्ध रहती है।</string>
-    <string name="challenge_privacy_disclosure">Fud AI सभी गणना आपके डिवाइस पर करता है। केवल सप्ताह शुरू होने की तारीख, कुल अंक, योग्य गतिविधि, पोषण, निरंतरता और जल सेवन के दिनों की संख्या तथा गतिविधि की कुल कैलोरी अपलोड होती हैं। भोजन के नाम, मील, वज़न, वर्कआउट का विवरण और Health Connect रिकॉर्ड कभी अपलोड नहीं होते।</string>
-    <string name="challenge_public_profile_disclosure">प्रतिभागियों को केवल आपका डिस्प्ले नाम और वैकल्पिक रूप से X या Instagram का कोई एक यूज़रनेम दिखाई देता है। वज़न और वज़न घटाने की कभी रैंकिंग नहीं होती।</string>
     <string name="challenge_points_title">अंक कैसे मिलते हैं</string>
-    <string name="challenge_points_explanation" formatted="false">गतिविधि: ऐसा दिन जिसमें वर्कआउट की सकारात्मक कैलोरी दर्ज हो। पोषण: दैनिक कैलोरी आपके लक्ष्य के 85–115% के भीतर हो। निरंतरता: उस दिन कोई भी भोजन दर्ज हो। जल सेवन: ट्रैकिंग चालू होने पर पानी का लक्ष्य पूरा हो। कुल: चारों दिन की गिनती का योग, अधिकतम 28।</string>
-    <string name="challenge_rank_order">आप जो श्रेणी देख रहे हैं, वह पहले आती है। अगर वह समान हो, तो अन्य दिनों की गिनती तय करती है। उसके बाद कसरत की कैलोरी आती है। गतिविधि में कैलोरी अन्य दिनों से पहले आती है। अगर सप्ताह फिर भी समान हो, तो जो व्यक्ति उन योगों तक पहले पहुँचा, वह आगे रहता है। वही योग दोबारा सहेजने से वह समय नहीं बदलता।</string>
     <string name="challenge_page_previous">पिछला</string>
     <string name="challenge_page_next">अगला</string>
     <string name="challenge_join_action">चुनौती में शामिल हों</string>
@@ -22,17 +15,8 @@
     <string name="challenge_pending_delete_message">इस डिवाइस पर आपकी चुनौती प्रोफ़ाइल छिपा दी गई है। ऑनलाइन होने पर Fud AI रिमोट प्रोफ़ाइल और साप्ताहिक स्कोर डिलीट करने की फिर कोशिश करेगा।</string>
     <string name="challenge_retry_deletion">फिर से डिलीट करने की कोशिश करें</string>
     <string name="challenge_category_overall">कुल</string>
-    <string name="challenge_category_activity">गतिविधि</string>
-    <string name="challenge_category_nutrition">पोषण</string>
-    <string name="challenge_category_consistency">निरंतरता</string>
-    <string name="challenge_category_hydration">जल सेवन</string>
-    <string name="challenge_my_position">मेरी स्थिति</string>
     <string name="challenge_rank_format">#%1$d</string>
     <string name="challenge_unranked">रैंक नहीं मिली</string>
-    <string name="challenge_points_format">%1$d/28 अंक</string>
-    <string name="challenge_days_format">%1$d/7 दिन</string>
-    <string name="challenge_days_kcal_format">%1$d/7 दिन · %2$d किलो कैलोरी</string>
-    <string name="challenge_days_kj_format">%1$d/7 दिन · %2$d किलोजूल</string>
     <string name="challenge_weekly_breakdown">इस सप्ताह</string>
     <string name="challenge_edit_profile">प्रोफ़ाइल बदलें</string>
     <string name="challenge_leave_action">छोड़ें</string>
@@ -44,7 +28,6 @@
     <string name="challenge_report_action">रिपोर्ट करें</string>
     <string name="challenge_block_action">ब्लॉक करें</string>
     <string name="challenge_open_social">%2$s पर @%1$s खोलें</string>
-    <string name="challenge_social_display">@%1$s · %2$s</string>
     <string name="challenge_join_title">साप्ताहिक चुनौती में शामिल हों</string>
     <string name="challenge_edit_title">चुनौती प्रोफ़ाइल बदलें</string>
     <string name="challenge_display_name_label">डिस्प्ले नाम</string>

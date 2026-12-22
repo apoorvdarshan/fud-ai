@@ -302,8 +302,6 @@
     <string name="onboarding_metric">Metric</string>
     <string name="onboarding_height">Înălțime</string>
     <string name="onboarding_weight">Greutate</string>
-    <string name="onboarding_feet">Picioare</string>
-    <string name="onboarding_inches">Țoli</string>
 
     <string name="onboarding_activity_title">Cât de activ ești?</string>
     <string name="onboarding_activity_subtitle">Alege după săptămâna medie, incluzând munca și exercițiul.</string>
@@ -320,13 +318,9 @@
     <string name="onboarding_body_fat_ranges">Intervale obișnuite: Bărbați 10–25%, Femei 18–35%</string>
     <string name="onboarding_body_fat_no_worries">Nicio grijă! Vom folosi o formulă standard\npe baza înălțimii, greutății și vârstei tale.</string>
 
-    <string name="onboarding_pace_title_maintain">Ritmul tău</string>
-    <string name="onboarding_pace_subtitle_maintain">Vom seta un plan echilibrat</string>
     <string name="onboarding_pace_title_change">Cât de repede vrei\nsă îți atingi obiectivul?</string>
     <string name="onboarding_pace_subtitle_lose">Viteza de slăbire pe săptămână</string>
     <string name="onboarding_pace_subtitle_gain">Viteza de îngrășare pe săptămână</string>
-    <string name="onboarding_pace_balanced_set">Ritm echilibrat setat</string>
-    <string name="onboarding_pace_balanced_subtitle">Vom menține caloriile constante\npentru a-ți păstra greutatea actuală.</string>
     <string name="onboarding_pace_per_week">pe săptămână</string>
     <string name="onboarding_pace_slow">Lent</string>
     <string name="onboarding_pace_recommended">Recomandat</string>
@@ -343,9 +337,6 @@
 
     <string name="onboarding_notifications_title">Fii notificat să\nînregistrezi mesele</string>
     <string name="onboarding_notifications_subtitle">Primește mementouri blânde la orele meselor\nca să nu uiți să urmărești.</string>
-    <string name="onboarding_notifications_enabled">Mementouri activate</string>
-    <string name="onboarding_notifications_allow">Permite notificările</string>
-    <string name="onboarding_notifications_change_anytime">Poți schimba asta oricând în Setări.</string>
 
     <string name="onboarding_health_title">Conectează-te la\nHealth Connect</string>
     <string name="onboarding_health_subtitle">Păstrează sincronizate automat nutriția, pașii\nși măsurătorile corporale.</string>
@@ -372,7 +363,6 @@
     <string name="onboarding_provider_recommended_subtitle">Versiune gratuită disponibilă, rapidă &amp; precisă</string>
     <string name="onboarding_provider_step_1">Obține o cheie gratuită la aistudio.google.com/apikey</string>
     <string name="onboarding_provider_step_2">Alege un furnizor și lipește cheia mai jos</string>
-    <string name="onboarding_provider_step_3">Lipește cheia — gata</string>
     <string name="onboarding_provider_footer">13 furnizori suportați. Cheia ta rămâne pe\nacest dispozitiv, criptată.</string>
     <string name="onboarding_paste_api_key_helper">Lipește cheia API %1$s în câmpul de mai sus. Textul indicativ nu este o cheie.</string>
     <string name="onboarding_missing_api_key_title">Lipește cheia API %1$s</string>
@@ -384,16 +374,8 @@
     <string name="onboarding_ai_terms_checkbox">Accept Termenii serviciului și Politica de confidențialitate, inclusiv partajarea datelor cu furnizorul AI descrisă mai sus.</string>
     <string name="onboarding_ai_terms_and">și</string>
 
-    <string name="onboarding_building_calories">Calorii</string>
-    <string name="onboarding_building_carbs">Carbohidrați</string>
-    <string name="onboarding_building_protein">Proteine</string>
-    <string name="onboarding_building_fats">Grăsimi</string>
-    <string name="onboarding_building_health_score">Scor de sănătate</string>
-    <string name="onboarding_building_percent_format">%1$d%%</string>
     <string name="onboarding_building_setting_up">Pregătim totul\npentru tine</string>
     <string name="onboarding_building_finalizing">Se finalizează rezultatele…</string>
-    <string name="onboarding_building_recommendation">Recomandare zilnică pentru</string>
-    <string name="onboarding_building_bullet">•</string>
 
     <string name="onboarding_plan_title">Planul tău</string>
     <string name="onboarding_plan_subtitle">Atinge orice valoare pentru a o edita</string>
@@ -401,10 +383,6 @@
     <string name="onboarding_plan_doctor_title">Consultă un medic</string>
     <string name="onboarding_plan_doctor_message">Recomandarea minimă este de 1.200 de calorii pe zi.</string>
 
-    <string name="onboarding_plan_field_calories">Calorii zilnice</string>
-    <string name="onboarding_plan_field_protein">Proteine</string>
-    <string name="onboarding_plan_field_carbs">Carbohidrați</string>
-    <string name="onboarding_plan_field_fat">Grăsimi</string>
 
     <!-- Home -->
     <plurals name="home_daily_steps">
@@ -1416,7 +1394,7 @@
     <string name="import_water_entries">Intrări de apă</string>
     <string name="import_diary_success">Au fost importate %1$d intrări din jurnal.</string>
     <string name="import_replace_with_water_explanation">Înlocuirea elimină intrările alimentare din intervalul de date exportat și le restabilește din acest fișier. Intrările de apă din acel interval sunt înlocuite și ele dacă fișierul include date despre apă. Fișierele mai vechi doar cu alimente lasă intrările de apă neschimbate. Intrările alimentare care corespund își păstrează fotografiile. Adăugarea păstrează jurnalul actual și creează duplicatele ca intrări noi.</string>
-    <string name="export_empty_diary">Nicio intrare de mâncare sau apă în intervalul selectat.</string>
+    <string name="export_empty_diary">Nu există intrări de mâncare, apă sau greutate în intervalul selectat.</string>
     <string name="workout_rpe_label">Efort (RPE)</string>
     <string name="workout_rpe_help_strength">Opțional — cât de grea ți s-a părut această serie. Scala de forță: 1 = foarte ușor; 10 = efort maxim. Zecimalele sunt permise. Lasă necompletat dacă nu ești sigur.</string>
     <string name="workout_rpe_help_cr10">Opțional — cât de grea ți s-a părut această serie. Scala CR10: 0 = fără efort; 10 = efort maxim. Zecimalele sunt permise. Lasă necompletat dacă nu ești sigur.</string>
@@ -1675,4 +1653,192 @@
         <item quantity="few">Copiază %1$d alimente în ziua de azi</item>
         <item quantity="other">Copiază %1$d de alimente în ziua de azi</item>
     </plurals>
+    <string name="analysis_estimate_single">De obicei durează cam %1$d s</string>
+    <string name="analysis_estimate_range">De obicei durează cam %1$d–%2$d s</string>
+    <string name="analysis_stage_barcode">Se caută codul de bare…</string>
+    <string name="analysis_stage_preparing_image">Se pregătește fotografia…</string>
+    <string name="analysis_stage_preparing">Se pregătește cererea…</string>
+    <string name="analysis_stage_requesting">Se așteaptă furnizorul AI…</string>
+    <string name="analysis_stage_responding">Se citește răspunsul…</string>
+    <string name="analysis_stage_validating">Se verifică datele nutriționale…</string>
+    <string name="analysis_stage_fallback_attempt">Se încearcă modelul de rezervă (încercarea %1$d)…</string>
+    <string name="analysis_elapsed_seconds">Timp scurs: %1$d s</string>
+    <string name="coach_analyze_image_default">Analizează această imagine.</string>
+    <string name="delete_food_preview">Previzualizare</string>
+    <string name="delete_food_scope">Se șterg doar intrările alimentare din previzualizare. Favoritele, apa și celelalte înregistrări se păstrează.</string>
+    <string name="delete_food_by_date">Șterge mâncarea după dată</string>
+    <string name="home_delete_water_title">Ștergi înregistrarea de apă?</string>
+    <string name="home_delete_fasting_title">Ștergi înregistrarea postului?</string>
+    <string name="home_delete_water_message">Înregistrarea de apă va fi eliminată din jurnal.</string>
+    <string name="home_delete_fasting_message">Postul încheiat va fi eliminat din jurnal.</string>
+    <string name="failed_meal_draft_replace">Înlocuiește ciorna de masă salvată</string>
+    <string name="failed_meal_draft_discard">Renunță la ciornă</string>
+    <string name="about_sherpa_notices">Notificări Sherpa-ONNX și modele vocale</string>
+    <string name="stt_api_error_local_model_unavailable">Acest model vocal nu este gata. Verifică descărcarea în Setări → Voce în text.</string>
+    <string name="settings_model_requires_ram">Necesită un dispozitiv cu RAM de %1$d GB</string>
+    <string name="ai_photo_limit_note">Număr maxim de fotografii per cerere pentru configurația ta AI: %1$d.</string>
+    <string name="adaptive_goals_updated_format">Actualizat la %1$s pe baza celor mai recente date.</string>
+    <string name="speech_description_local_parakeet">Transcrie înregistrările pe acest dispozitiv în 25 de limbi europene. Detectează automat limba.</string>
+    <string name="speech_description_local_qwen3_asr">Transcrie înregistrările pe acest dispozitiv în 30 de limbi, inclusiv hindi. Detectează automat limba.</string>
+    <string name="voice_qwen_workspace_required">Configurează Qwen Live</string>
+    <string name="voice_qwen_workspace">ID-ul spațiului de lucru Qwen Live</string>
+    <string name="voice_qwen_workspace_key">Cheia API a spațiului de lucru</string>
+    <string name="voice_qwen_workspace_key_saved">Există o cheie salvată pentru spațiul de lucru.</string>
+    <string name="voice_qwen_workspace_save">Salvează spațiul de lucru</string>
+    <string name="voice_qwen_workspace_clear">Șterge spațiul de lucru</string>
+    <string name="delete_food_count">Intrări alimentare: %1$d</string>
+    <string name="delete_food_health_toggle">Elimină și datele nutriționale corespunzătoare din Health Connect</string>
+    <string name="delete_food_local_warning">Intrările din previzualizare se șterg doar din Fud AI. Copiile din Health Connect se păstrează.</string>
+    <string name="delete_food_health_warning">Intrările din previzualizare se șterg și se solicită și ștergerea datelor nutriționale corespunzătoare scrise de Fud AI în Health Connect.</string>
+    <string name="delete_food_health_failed">Intrările alimentare au fost șterse din Fud AI, dar unele înregistrări din Health Connect nu au putut fi eliminate.</string>
+    <string name="delete_food_failed">Ștergerea intrărilor alimentare nu a putut fi finalizată. Verifică jurnalul înainte să încerci din nou.</string>
+    <string name="settings_health_water_sync">Scrie înregistrările de apă în Health Connect</string>
+    <string name="settings_health_water_sync_note">Dezactivat implicit. Scrie înregistrările de apă noi sau modificate din Fud AI, inclusiv modificările din importurile jurnalului. Dezactivarea nu elimină înregistrările deja partajate.</string>
+    <string name="failed_meal_draft_save">Salvează ca ciornă</string>
+    <string name="failed_meal_draft_retry">Reîncearcă ciorna salvată</string>
+    <string name="failed_meal_draft_error">Ciorna de masă salvată nu a putut fi accesată.</string>
+    <string name="widget_enable_in_app">Activează în Fud AI</string>
+    <string name="ai_provider_local_gemma_e4b">Gemma 4 E4B (pe dispozitiv)</string>
+    <string name="settings_speech_model">Model de transcriere</string>
+    <string name="voice_qwen_workspace_help">Introdu ID-ul spațiului de lucru și o cheie pentru acel spațiu din regiunea Singapore a Alibaba Model Studio. Qwen Live nu folosește cheia ta API pentru chat.</string>
+    <string name="speech_provider_local_parakeet">Parakeet v3 (pe dispozitiv)</string>
+    <string name="speech_provider_local_qwen3_asr">Qwen3-ASR 0.6B (pe dispozitiv)</string>
+    <string name="analysis_stage_on_device">Rulează pe dispozitivul tău…</string>
+    <string name="stt_error_audio">Captarea sunetului a eșuat</string>
+    <string name="stt_error_client">Eroare în aplicație</string>
+    <string name="stt_error_permission">Lipsește permisiunea pentru microfon</string>
+    <string name="stt_error_network">Eroare de rețea</string>
+    <string name="stt_error_network_timeout">Rețeaua nu a răspuns la timp</string>
+    <string name="stt_error_no_match">Nu s-a recunoscut nicio voce</string>
+    <string name="stt_error_busy">Recunoașterea vocală este ocupată</string>
+    <string name="stt_error_server">Eroare de server</string>
+    <string name="stt_error_speech_timeout">Nu s-a auzit nicio voce</string>
+    <string name="stt_error_server_disconnected">Serviciul vocal s-a deconectat</string>
+    <string name="stt_error_language_not_supported">Limba vorbirii nu este acceptată pe acest dispozitiv</string>
+    <string name="stt_error_language_unavailable">Limba vorbirii nu este disponibilă pe acest dispozitiv</string>
+    <string name="stt_error_generic_format">Eroare de recunoaștere vocală (%1$d)</string>
+    <string name="stt_api_error_no_key">Nu este configurată nicio cheie API pentru Voce în text. Adaugă una în Setări → Voce în text.</string>
+    <string name="stt_api_error_network">Furnizorul de voce nu a putut fi contactat. Verifică conexiunea și încearcă din nou.</string>
+    <string name="stt_api_error_api">Furnizorul de voce a returnat o eroare.</string>
+    <string name="stt_api_error_http">Furnizorul de voce a returnat o eroare (HTTP %1$d).</string>
+    <string name="stt_api_error_invalid_response">Răspunsul transcrierii nu a putut fi înțeles.</string>
+    <string name="stt_api_error_timeout">Transcrierea a durat prea mult și a fost oprită.</string>
+    <string name="stt_api_error_local_unavailable">Whisper Base nu este gata pe acest dispozitiv. Verifică descărcarea în Setări → Voce în text.</string>
+    <string name="local_model_error_start">Descărcarea modelului nu a putut fi pornită.</string>
+    <string name="local_model_error_storage">Nu există suficient spațiu liber pentru %1$s.</string>
+    <string name="local_model_error_http">Descărcarea a eșuat (HTTP %1$d).</string>
+    <string name="local_model_error_server">Serverul modelului a returnat un răspuns neașteptat.</string>
+    <string name="local_model_error_size">Dimensiunea modelului descărcat nu corespunde cu cea a fișierului publicat.</string>
+    <string name="local_model_error_incomplete">Descărcarea modelului a fost incompletă.</string>
+    <string name="local_model_error_integrity">Modelul descărcat nu a trecut verificarea integrității.</string>
+    <string name="local_model_error_install">Modelul verificat nu a putut fi instalat.</string>
+    <string name="local_model_error_write">Modelul nu a putut fi salvat în spațiul de stocare. Eliberează spațiu și încearcă din nou.</string>
+    <string name="local_model_error_network">Serverul modelului nu a putut fi contactat. Verifică conexiunea și încearcă din nou.</string>
+    <string name="local_model_error_generic">Descărcarea modelului a eșuat.</string>
+    <string name="cloud_backup_error_no_backup">Nu s-a găsit niciun backup Google Drive.</string>
+    <string name="cloud_backup_error_sign_in_required">Conectează-te mai întâi la Google Drive.</string>
+    <string name="cloud_backup_error_no_token">Google nu a returnat un token de acces.</string>
+    <string name="cloud_backup_error_list_failed">Listarea fișierelor din Google Drive a eșuat (HTTP %1$d).</string>
+    <string name="cloud_backup_error_download_failed">Descărcarea din Google Drive a eșuat (HTTP %1$d).</string>
+    <string name="cloud_backup_error_delete_failed">Ștergerea din Google Drive a eșuat (HTTP %1$d).</string>
+    <string name="cloud_backup_error_revoke_failed">Deconectarea de la Google a eșuat (HTTP %1$d).</string>
+    <string name="cloud_backup_error_upload_failed">Încărcarea în Google Drive a eșuat (HTTP %1$d).</string>
+    <string name="cloud_backup_error_empty_response">Google Drive a returnat un răspuns gol.</string>
+    <string name="cloud_backup_error_update_failed">Actualizarea în Google Drive a eșuat (HTTP %1$d).</string>
+    <string name="cloud_backup_error_network">Nu se poate accesa Google Drive. Verifică-ți conexiunea și încearcă din nou.</string>
+    <string name="cloud_backup_error_corrupt">Fișierul de backup este deteriorat sau incomplet. Încearcă din nou.</string>
+    <string name="cloud_backup_error_local_io">Un fișier de pe acest telefon nu a putut fi citit sau scris.</string>
+    <string name="cloud_backup_sign_in_unregistered">Google nu recunoaște această versiune a aplicației pentru backupul în Drive. Dacă ai instalat-o din Google Play, contactează asistența Fud AI.</string>
+    <string name="cd_flash_on">Bliț pornit</string>
+    <string name="cd_flash_auto">Bliț automat</string>
+    <string name="cd_flash_off">Bliț oprit</string>
+    <string name="vm_goals_updated_format">Actualizat la %1$s.</string>
+    <string name="about_sherpa_notices_load_error">Notificările Sherpa-ONNX nu au putut fi încărcate.</string>
+    <string name="workout_day_push">Împingere</string>
+    <string name="workout_day_pull">Tragere</string>
+    <string name="workout_day_legs">Picioare</string>
+    <string name="workout_day_upper">Partea superioară</string>
+    <string name="workout_day_lower">Partea inferioară</string>
+    <string name="workout_day_chest">Piept</string>
+    <string name="workout_day_shoulders">Umeri</string>
+    <string name="workout_day_chest_back">Piept + spate</string>
+    <string name="workout_day_shoulders_arms">Umeri + brațe</string>
+    <string name="workout_day_accessory_core">Exerciții accesorii/trunchi</string>
+    <string name="workout_day_biceps_triceps">Biceps + triceps</string>
+    <string name="workout_day_quads_hamstrings_glutes">Cvadricepși + ischiogambieri/fesieri</string>
+    <string name="workout_day_shoulders_lats_traps">Umeri + dorsali/trapez</string>
+    <string name="workout_day_core_accessory">Trunchi/exerciții accesorii</string>
+    <string name="workout_day_strength_compound">Forță/exerciții compuse</string>
+    <string name="workout_day_accessory_hypertrophy">Exerciții accesorii/hipertrofie</string>
+    <string name="exercise_level_beginner">Începător</string>
+    <string name="exercise_level_intermediate">Intermediar</string>
+    <string name="exercise_level_expert">Avansat</string>
+    <string name="workout_day_core">Trunchi</string>
+    <string name="workout_day_back">Spate</string>
+    <string name="workout_day_arms">Brațe</string>
+    <string name="workout_filter_body_part">Parte a corpului</string>
+    <string name="challenge_last_week">Săptămâna trecută</string>
+    <plurals name="challenge_ends_in_days">
+        <item quantity="one">Se încheie peste %1$d zi</item>
+        <item quantity="few">Se încheie peste %1$d zile</item>
+        <item quantity="other">Se încheie peste %1$d de zile</item>
+    </plurals>
+    <string name="challenge_ends_today">Se încheie azi</string>
+    <string name="challenge_final_results">Rezultate finale</string>
+    <plurals name="challenge_people_ranked">
+        <item quantity="one">%1$d persoană în clasament</item>
+        <item quantity="few">%1$d persoane în clasament</item>
+        <item quantity="other">%1$d de persoane în clasament</item>
+    </plurals>
+    <plurals name="challenge_points">
+        <item quantity="one">%1$d punct</item>
+        <item quantity="few">%1$d puncte</item>
+        <item quantity="other">%1$d de puncte</item>
+    </plurals>
+    <string name="challenge_rank_up">Cu %1$d mai sus decât ieri</string>
+    <string name="challenge_rank_down">Cu %1$d mai jos decât ieri</string>
+    <string name="challenge_rank_same">Aceeași poziție ca ieri</string>
+    <plurals name="challenge_points_behind">
+        <item quantity="one">%1$d punct până la %2$s</item>
+        <item quantity="few">%1$d puncte până la %2$s</item>
+        <item quantity="other">%1$d de puncte până la %2$s</item>
+    </plurals>
+    <plurals name="challenge_points_ahead">
+        <item quantity="one">Ești în frunte, cu %1$d punct mai mult decât %2$s</item>
+        <item quantity="few">Ești în frunte, cu %1$d puncte mai mult decât %2$s</item>
+        <item quantity="other">Ești în frunte, cu %1$d de puncte mai mult decât %2$s</item>
+    </plurals>
+    <string name="challenge_in_the_lead">Ești în frunte</string>
+    <string name="challenge_log_first_food">Înregistrează primul aliment din această săptămână ca să intri în clasament.</string>
+    <string name="challenge_finished_rank">Poziția finală: %1$s</string>
+    <string name="challenge_not_ranked_last_week">Săptămâna trecută nu ai fost în clasament.</string>
+    <string name="challenge_your_week">Săptămâna ta</string>
+    <string name="challenge_habit_food">Mâncare înregistrată</string>
+    <string name="challenge_habit_nutrition">Calorii și proteine</string>
+    <plurals name="challenge_foods">
+        <item quantity="one">%1$d aliment</item>
+        <item quantity="few">%1$d alimente</item>
+        <item quantity="other">%1$d de alimente</item>
+    </plurals>
+    <string name="challenge_nothing_logged">Nimic înregistrat încă</string>
+    <string name="challenge_water_now">%1$s din %2$s</string>
+    <string name="challenge_workout_not_yet">Încă nu</string>
+    <string name="challenge_water_off">Monitorizarea apei este dezactivată</string>
+    <string name="challenge_count_health_workouts_note">Contează doar dacă te-ai antrenat sau nu în ziua respectivă.</string>
+    <string name="challenge_board_empty">Încă nu e nimeni în clasament. Înregistrează un aliment și ocupă primul loc.</string>
+    <string name="challenge_points_so_far">Punctele tale strânse până acum săptămâna aceasta</string>
+    <string name="challenge_rule_food">Orice aliment înregistrat în ziua respectivă.</string>
+    <string name="challenge_rule_nutrition" formatted="false">Până la 25 pentru calorii: punctaj maxim dacă ești la cel mult 5% de obiectiv și tot mai mic cu cât te îndepărtezi. Până la 15 pentru proteine: maxim când îți atingi obiectivul.</string>
+    <string name="challenge_rule_water">Punctaj maxim când îți atingi obiectivul de apă și o parte din el pe parcurs.</string>
+    <string name="challenge_rule_total">Până la 100 de puncte pe zi, 700 pe săptămână. Punctele de azi se schimbă pe măsură ce înregistrezi. La egalitate, câștigă cine are mai multe zile cu mâncare înregistrată, apoi cine a ajuns primul la acel punctaj.</string>
+    <string name="challenge_what_others_see">Ce văd ceilalți</string>
+    <string name="challenge_what_others_see_body">Numele și linkul tău, poziția, punctele și în câte zile ai înregistrat mâncare, ți-ai atins obiectivele și te-ai antrenat. Niciodată ce ai mâncat, greutatea sau datele tale de sănătate.</string>
+    <string name="challenge_nutrition_now">%1$s din %2$s · %3$s din %4$s g de proteine</string>
+    <string name="challenge_workout_done">Făcut</string>
+    <string name="challenge_count_health_workouts">Include antrenamentele din Health Connect</string>
+    <string name="challenge_rule_workout">Un antrenament în Fud AI sau unul din Health Connect, dacă activezi opțiunea.</string>
+    <string name="home_planned">Planificată</string>
+    <string name="home_planned_hint">Mâncarea planificată contează abia când vine această zi.</string>
+    <string name="onboarding_target_below_healthy_weight">Această țintă este sub intervalul de greutate sănătoasă pentru înălțimea ta. Discută mai întâi cu un medic.</string>
+    <string name="export_diary_explanation">Exportă mesele înregistrate, totalurile nutriționale, consumul de apă și greutatea corporală într-un fișier pe care îl poți salva sau trimite altei aplicații.</string>
 </resources>

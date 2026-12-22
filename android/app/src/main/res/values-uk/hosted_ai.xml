@@ -101,7 +101,6 @@
     <string name="onboarding_ai_hosted_subtitle">Fud AI запускає ШІ за вас, налаштовувати ключ API не потрібно. Будь-коли можна перейти на власний ключ у Налаштуваннях.</string>
     <string name="onboarding_ai_hosted_active">Активний тариф: %s</string>
     <string name="onboarding_ai_hosted_inactive">Ви маєте 3 безкоштовні ШІ-сканування, щоб спробувати Fud AI. Потім оберіть Plus або перейдіть на власний ключ у Налаштуваннях. У застосунку нічого не заблоковано.</string>
-    <string name="onboarding_ai_hosted_use_byok">Використовувати BYOK</string>
     <string name="onboarding_ai_hosted_notice_analysis_body">Фото їжі, голосові розшифровки та введені прийоми їжі обробляються через хостинг-сервіс Fud AI.</string>
     <string name="onboarding_ai_hosted_notice_local_body">Твій журнал харчування, історія ваги та історія відсотка жиру залишаються на цьому пристрої.</string>
 
@@ -115,4 +114,13 @@
     <string name="tip_thanks_title">Дякуємо!</string>
     <string name="tip_thanks_body">Ваша підтримка допомагає Fud AI залишатися безкоштовним для всіх.</string>
     <string name="tip_unavailable">Чайові зараз недоступні.</string>
+    <plurals name="hosted_free_done_title">
+        <item quantity="one">Ви записали %d прийом їжі</item>
+        <item quantity="few">Ви записали %d прийоми їжі</item>
+        <item quantity="many">Ви записали %d прийомів їжі</item>
+        <item quantity="other">Ви записали %d прийому їжі</item>
+    </plurals>
+    <string name="hosted_free_done_body">Ваші 3 безкоштовні сканування вичерпано. Продовжуйте з Plus або безкоштовно користуйтеся власним ключем ШІ.</string>
+    <string name="hosted_free_done_title_short">Безкоштовні сканування вичерпано</string>
+    <string name="hosted_free_done_body_short">Продовжуйте з Plus або безкоштовно користуйтеся власним ключем ШІ.</string>
 </resources>

@@ -40854,7 +40854,7 @@
         }
       }
     },
-    "Gender": {
+    "Sex": {
       "localizations": {
         "ar": {
           "stringUnit": {
@@ -56182,7 +56182,7 @@
         }
       }
     },
-    "What's your gender?": {
+    "What's your sex?": {
       "localizations": {
         "es": {
           "stringUnit": {
@@ -56235,7 +56235,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Qual è il tuo genere?"
+            "value": "Qual è il tuo sesso?"
           }
         },
         "ja": {

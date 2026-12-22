@@ -156,7 +156,6 @@
     <!-- Gender -->
     <string name="gender_male">Bărbat</string>
     <string name="gender_female">Femeie</string>
-    <string name="gender_other">Altul</string>
 
     <!-- Activity Level -->
     <string name="activity_sedentary">Sedentar</string>

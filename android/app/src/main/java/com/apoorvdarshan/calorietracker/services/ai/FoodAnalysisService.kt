@@ -143,7 +143,7 @@ class FoodAnalysisService(
             Use integers only for calories. Do not include any other keys.
 
             User profile:
-            - Gender: ${profile.gender.name.lowercase()}
+            - Sex: ${profile.gender.name.lowercase()}
             - Age: ${profile.age}
             - Height: $height
             - Weight: $weight
@@ -243,7 +243,7 @@ class FoodAnalysisService(
                 "goals.calculate",
                 "bmr_method" to bmrMethod,
                 "calorie_adjustment" to profile.calorieAdjustment,
-                "gender" to profile.gender.name.lowercase(),
+                "sex" to profile.gender.name.lowercase(),
                 "age" to profile.age,
                 "height" to "$canonicalHeight (preferred display: $height)",
                 "weight" to "$canonicalWeight (preferred display: $weight)",

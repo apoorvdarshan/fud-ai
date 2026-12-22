@@ -2,40 +2,36 @@ import SwiftUI
 
 // MARK: - Body Measurements
 
+private func lengthUnit(useMetric: Bool) -> String {
+    useMetric ? String(localized: "cm", table: "BodyMeasurements") : String(localized: "in", table: "BodyMeasurements")
+}
+
 /// cm → display string in the user's unit ("92.0 cm" / "36.2 in").
 private func displayLength(_ cm: Double, useMetric: Bool) -> String {
-    useMetric ? String(format: "%.1f cm", cm) : String(format: "%.1f in", cm / 2.54)
+    String(format: "%.1f", useMetric ? cm : cm / 2.54) + " " + lengthUnit(useMetric: useMetric)
 }
 
 /// The logged sites in display order, skipping any that weren't entered.
 private func measurementSites(_ m: BodyMeasurement) -> [(label: String, cm: Double)] {
-    var rows: [(String, Double)] = []
-    func add(_ label: String, _ value: Double?) { if let value { rows.append((label, value)) } }
-    add("Neck", m.neckCm)
-    add("Waist", m.waistCm)
-    add("Hips", m.hipsCm)
-    add("Chest", m.chestCm)
-    add("Upper arm", m.upperArmCm)
-    add("Thigh", m.thighCm)
-    add("Calf", m.calfCm)
-    add("Wrist", m.wristCm)
-    return rows
+    BodyMeasurement.Site.allCases.compactMap { site in
+        m.value(for: site).map { (site.label, $0) }
+    }
 }
 
 /// The four derived metrics that can be computed from `m` + the profile, skipping any that can't.
 private func derivedMetricChips(_ m: BodyMeasurement, gender: Gender, heightCm: Double) -> [(label: String, value: String)] {
     var chips: [(String, String)] = []
     if let whr = m.waistToHipRatio {
-        chips.append(("Waist-to-hip", String(format: "%.2f", whr)))
+        chips.append((String(localized: "Waist-to-hip", table: "BodyMeasurements"), String(format: "%.2f", whr)))
     }
     if let whtr = m.waistToHeightRatio(heightCm: heightCm) {
-        chips.append(("Waist-to-height", String(format: "%.2f", whtr)))
+        chips.append((String(localized: "Waist-to-height", table: "BodyMeasurements"), String(format: "%.2f", whtr)))
     }
     if let bf = m.usNavyBodyFatPercent(gender: gender, heightCm: heightCm) {
-        chips.append(("Body fat (Navy)", String(format: "%.0f%%", bf)))
+        chips.append((String(localized: "Body fat", table: "BodyMeasurements"), String(format: "%.0f%%", bf)))
     }
     if let frame = m.wristFrame(gender: gender, heightCm: heightCm) {
-        chips.append(("Frame", frame.label))
+        chips.append((String(localized: "Frame", table: "BodyMeasurements"), frame.label))
     }
     return chips
 }
@@ -214,13 +210,13 @@ private struct MeasurementEditSheet: View {
 
             NutritionPickerSheet(
                 label: site.label,
-                unit: useMetric ? "cm" : "in",
+                unit: lengthUnit(useMetric: useMetric),
                 currentValue: displayValue,
                 range: useMetric ? 10...250 : 4...100,
                 step: 1,
                 onSave: { value in onSave(useMetric ? Double(value) : Double(value) * 2.54) },
                 onResetToAuto: hasCurrent ? onClear : nil,
-                resetLabel: "Clear",
+                resetLabel: String(localized: "Clear", table: "BodyMeasurements"),
                 onValueChange: { displayValue = $0 }
             )
             // Re-key so a unit flip rebuilds the wheel seeded with the value
@@ -294,7 +290,8 @@ struct AllBodyMeasurementsHistoryView: View {
     private func summary(_ m: BodyMeasurement) -> String {
         let sites = measurementSites(m).map { "\($0.label) \(displayLength($0.cm, useMetric: useMetric))" }
         if let bf = m.usNavyBodyFatPercent(gender: gender, heightCm: heightCm) {
-            return (sites + [String(format: "BF %.0f%%", bf)]).joined(separator: " · ")
+            let percent = String(format: "%.0f%%", bf)
+            return (sites + [String(localized: "BF \(percent)", table: "BodyMeasurements")]).joined(separator: " · ")
         }
         return sites.joined(separator: " · ")
     }

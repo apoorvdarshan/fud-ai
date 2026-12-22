@@ -119,7 +119,6 @@
     <!-- Gender -->
     <string name="gender_male">Мужской</string>
     <string name="gender_female">Женский</string>
-    <string name="gender_other">Другое</string>
 
     <!-- Activity Level -->
     <string name="activity_sedentary">Малоподвижный</string>

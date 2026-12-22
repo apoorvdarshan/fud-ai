@@ -364,7 +364,7 @@ struct ChatService {
 
         var lines: [String] = []
         lines.append("## User profile")
-        lines.append("- Gender: \(profile.gender.rawValue)")
+        lines.append("- Sex: \(profile.gender.rawValue)")
         lines.append("- Age: \(profile.age)")
         lines.append("- Height: \(heightMetric ? String(format: "%.0f cm", profile.heightCm) : String(format: "%.1f in", profile.heightCm / 2.54))")
         lines.append("- Current weight: \(wUnit(profile.weightKg))")

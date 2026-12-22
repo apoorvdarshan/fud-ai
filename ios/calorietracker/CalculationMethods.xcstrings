@@ -4529,115 +4529,115 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The energy your body uses at rest. Used when your profile has no body fat %. For “Other”, the women’s formula is used."
+            "value" : "The energy your body uses at rest. Used when your profile has no body fat %."
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الطاقة التي يستهلكها جسمك أثناء الراحة. تُستخدم هذه المعادلة عندما لا تكون نسبة دهون الجسم مدخلة في ملفك الشخصي. ومع خيار «آخر» تُستخدم معادلة النساء."
+            "value" : "الطاقة التي يستهلكها جسمك أثناء الراحة. تُستخدم هذه المعادلة عندما لا تكون نسبة دهون الجسم مدخلة في ملفك الشخصي."
           }
         },
         "az" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bədəninizin istirahətdə sərf etdiyi enerji. Bu tənlik profilinizdə bədən yağı faizi olmadıqda istifadə olunur. «Digər» üçün qadınların düsturu tətbiq edilir."
+            "value" : "Bədəninizin istirahətdə sərf etdiyi enerji. Bu tənlik profilinizdə bədən yağı faizi olmadıqda istifadə olunur."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Energie, kterou tělo spotřebuje v klidu. Rovnice se použije, když v profilu nemáš procento tělesného tuku. Při volbě „Jiné“ se počítá podle vzorce pro ženy."
+            "value" : "Energie, kterou tělo spotřebuje v klidu. Rovnice se použije, když v profilu nemáš procento tělesného tuku."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schätzt die Energie, die dein Körper in Ruhe verbraucht. Wird genutzt, wenn in deinem Profil kein Körperfettanteil steht. Bei „Andere“ gilt die Formel für Frauen."
+            "value" : "Schätzt die Energie, die dein Körper in Ruhe verbraucht. Wird genutzt, wenn in deinem Profil kein Körperfettanteil steht."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Calcula la energía que tu cuerpo gasta en reposo. Se usa cuando tu perfil no tiene % de grasa corporal. Con «Otro» se usa la fórmula para mujeres."
+            "value" : "Calcula la energía que tu cuerpo gasta en reposo. Se usa cuando tu perfil no tiene % de grasa corporal."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Estime l’énergie que votre corps dépense au repos. Cette équation sert quand votre profil n’indique pas de % de masse grasse. Pour « Autre », la formule des femmes s’applique."
+            "value" : "Estime l’énergie que votre corps dépense au repos. Cette équation sert quand votre profil n’indique pas de % de masse grasse."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "यह बताता है कि आराम की हालत में आपका शरीर कितनी ऊर्जा खर्च करता है। इसका इस्तेमाल तब होता है जब आपकी प्रोफ़ाइल में बॉडी फैट % न हो। “अन्य” के लिए महिलाओं का फ़ॉर्मूला इस्तेमाल होता है।"
+            "value" : "यह बताता है कि आराम की हालत में आपका शरीर कितनी ऊर्जा खर्च करता है। इसका इस्तेमाल तब होता है जब आपकी प्रोफ़ाइल में बॉडी फैट % न हो।"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Calcola l’energia che il corpo usa a riposo. Si usa quando nel tuo profilo manca la % di grasso corporeo. Per «Altro» si usa la formula delle donne."
+            "value" : "Calcola l’energia che il corpo usa a riposo. Si usa quando nel tuo profilo manca la % di grasso corporeo."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "安静にしているときに体が使うエネルギーです。プロフィールに体脂肪率がない場合に使います。性別が「その他」の場合は、女性用の式を使います。"
+            "value" : "安静にしているときに体が使うエネルギーです。プロフィールに体脂肪率がない場合に使います。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "가만히 쉴 때 몸이 쓰는 에너지입니다. 프로필에 체지방률이 없을 때 사용합니다. 성별이 ‘기타’이면 여성 공식을 사용합니다."
+            "value" : "가만히 쉴 때 몸이 쓰는 에너지입니다. 프로필에 체지방률이 없을 때 사용합니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schat de energie die je lichaam in rust verbruikt. Wordt gebruikt als er geen vetpercentage in je profiel staat. Bij ‘Overig’ geldt de formule voor vrouwen."
+            "value" : "Schat de energie die je lichaam in rust verbruikt. Wordt gebruikt als er geen vetpercentage in je profiel staat."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Energia, którą organizm zużywa w spoczynku. Używane, gdy w profilu nie ma procentu tkanki tłuszczowej. Dla opcji „Inne” stosuje się wzór dla kobiet."
+            "value" : "Energia, którą organizm zużywa w spoczynku. Używane, gdy w profilu nie ma procentu tkanki tłuszczowej."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Calcula a energia que seu corpo gasta em repouso. É usada quando seu perfil não tem % de gordura corporal. Para “Outro”, é usada a fórmula das mulheres."
+            "value" : "Calcula a energia que seu corpo gasta em repouso. É usada quando seu perfil não tem % de gordura corporal."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Energia pe care corpul tău o folosește în repaus. Ecuația se aplică atunci când nu ai un procent de grăsime corporală în profil. Pentru „Altul” se folosește formula pentru femei."
+            "value" : "Energia pe care corpul tău o folosește în repaus. Ecuația se aplică atunci când nu ai un procent de grăsime corporală în profil."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Энергия, которую тело тратит в покое. Используется, если в профиле не указан процент жира. Для варианта «Другое» берётся формула для женщин."
+            "value" : "Энергия, которую тело тратит в покое. Используется, если в профиле не указан процент жира."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vücudunuzun dinlenirken kullandığı enerji. Bu denklem, profilinizde vücut yağ oranı yoksa kullanılır. “Diğer” için kadın formülü geçerlidir."
+            "value" : "Vücudunuzun dinlenirken kullandığı enerji. Bu denklem, profilinizde vücut yağ oranı yoksa kullanılır."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Енергія, яку тіло витрачає у спокої. Використовується, якщо в профілі не вказано відсоток жиру. Для варіанта «Інше» береться формула для жінок."
+            "value" : "Енергія, яку тіло витрачає у спокої. Використовується, якщо в профілі не вказано відсоток жиру."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "身体在静息状态下消耗的能量。个人资料中没有体脂率时使用。性别为“其他”时，使用女性公式。"
+            "value" : "身体在静息状态下消耗的能量。个人资料中没有体脂率时使用。"
           }
         }
       }
@@ -7266,115 +7266,115 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The US Navy method, from your neck, waist and height, plus hips for women. It is typically off by 3 to 4 percentage points. For “Other”, the men’s formula is used."
+            "value" : "The US Navy method, from your neck, waist and height, plus hips for women. It is typically off by 3 to 4 percentage points."
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "طريقة البحرية الأمريكية، من قياس الرقبة والخصر والطول، ومعها الوركان للنساء. يبلغ خطؤها المعتاد 3 إلى 4 نقاط مئوية. ومع خيار «آخر» تُستخدم معادلة الرجال."
+            "value" : "طريقة البحرية الأمريكية، من قياس الرقبة والخصر والطول، ومعها الوركان للنساء. يبلغ خطؤها المعتاد 3 إلى 4 نقاط مئوية."
           }
         },
         "az" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ABŞ Hərbi Dəniz Qüvvələrinin üsulu: boyun, bel və boy, qadınlarda həm də omba ölçüsü götürülür. Adətən 3–4 faiz bəndi yanılır. «Digər» üçün kişilərin düsturu tətbiq edilir."
+            "value" : "ABŞ Hərbi Dəniz Qüvvələrinin üsulu: boyun, bel və boy, qadınlarda həm də omba ölçüsü götürülür. Adətən 3–4 faiz bəndi yanılır."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Metoda amerického námořnictva: počítá z obvodu krku a pasu a z výšky, u žen i z obvodu boků. Obvykle se mýlí o 3 až 4 procentní body. Při volbě „Jiné“ se použije vzorec pro muže."
+            "value" : "Metoda amerického námořnictva: počítá z obvodu krku a pasu a z výšky, u žen i z obvodu boků. Obvykle se mýlí o 3 až 4 procentní body."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Methode der US Navy, berechnet aus Hals, Taille und Größe, bei Frauen zusätzlich aus der Hüfte. Sie liegt typischerweise um 3 bis 4 Prozentpunkte daneben. Bei „Andere“ gilt die Formel für Männer."
+            "value" : "Die Methode der US Navy, berechnet aus Hals, Taille und Größe, bei Frauen zusätzlich aus der Hüfte. Sie liegt typischerweise um 3 bis 4 Prozentpunkte daneben."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El método de la Marina de EE. UU., a partir del cuello, la cintura y la altura, más la cadera en las mujeres. Suele desviarse de 3 a 4 puntos porcentuales. Con «Otro» se usa la fórmula para hombres."
+            "value" : "El método de la Marina de EE. UU., a partir del cuello, la cintura y la altura, más la cadera en las mujeres. Suele desviarse de 3 a 4 puntos porcentuales."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La méthode de l’US Navy, à partir du tour de cou, du tour de taille et de la taille, plus le tour de hanches pour les femmes. Elle se trompe en général de 3 à 4 points de pourcentage. Pour « Autre », la formule des hommes s’applique."
+            "value" : "La méthode de l’US Navy, à partir du tour de cou, du tour de taille et de la taille, plus le tour de hanches pour les femmes. Elle se trompe en général de 3 à 4 points de pourcentage."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "यह अमेरिकी नौसेना का तरीका है, जिसमें गर्दन, कमर और ऊँचाई के माप लगते हैं, और महिलाओं के लिए कूल्हों का भी। इसमें आम तौर पर 3 से 4 प्रतिशत अंक की चूक होती है। “अन्य” के लिए पुरुषों का फ़ॉर्मूला इस्तेमाल होता है।"
+            "value" : "यह अमेरिकी नौसेना का तरीका है, जिसमें गर्दन, कमर और ऊँचाई के माप लगते हैं, और महिलाओं के लिए कूल्हों का भी। इसमें आम तौर पर 3 से 4 प्रतिशत अंक की चूक होती है।"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il metodo della Marina degli Stati Uniti, basato su collo, vita e altezza, più i fianchi per le donne. Di solito sbaglia di 3–4 punti percentuali. Per «Altro» si usa la formula degli uomini."
+            "value" : "Il metodo della Marina degli Stati Uniti, basato su collo, vita e altezza, più i fianchi per le donne. Di solito sbaglia di 3–4 punti percentuali."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "首、ウエスト、身長から計算する米海軍の方法で、女性はヒップも使います。通常、3～4ポイントほどの誤差があります。性別が「その他」の場合は、男性用の式を使います。"
+            "value" : "首、ウエスト、身長から計算する米海軍の方法で、女性はヒップも使います。通常、3～4ポイントほどの誤差があります。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "목, 허리, 키로 계산하는 미 해군 방식이며, 여성은 엉덩이둘레도 사용합니다. 보통 3~4%포인트 정도 오차가 있습니다. 성별이 ‘기타’이면 남성 공식을 사용합니다."
+            "value" : "목, 허리, 키로 계산하는 미 해군 방식이며, 여성은 엉덩이둘레도 사용합니다. 보통 3~4%포인트 정도 오차가 있습니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De methode van de US Navy, op basis van je nek, taille en lengte, en bij vrouwen ook de heupen. Die zit er meestal 3 tot 4 procentpunten naast. Bij ‘Overig’ geldt de formule voor mannen."
+            "value" : "De methode van de US Navy, op basis van je nek, taille en lengte, en bij vrouwen ook de heupen. Die zit er meestal 3 tot 4 procentpunten naast."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Metoda marynarki wojennej USA: z obwodu szyi i talii oraz wzrostu, a u kobiet także z obwodu bioder. Zwykle myli się o 3–4 punkty procentowe. Dla opcji „Inne” stosuje się wzór dla mężczyzn."
+            "value" : "Metoda marynarki wojennej USA: z obwodu szyi i talii oraz wzrostu, a u kobiet także z obwodu bioder. Zwykle myli się o 3–4 punkty procentowe."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O método da Marinha dos EUA, a partir do pescoço, da cintura e da altura, mais o quadril para mulheres. Costuma errar por 3 a 4 pontos percentuais. Para “Outro”, é usada a fórmula dos homens."
+            "value" : "O método da Marinha dos EUA, a partir do pescoço, da cintura e da altura, mais o quadril para mulheres. Costuma errar por 3 a 4 pontos percentuais."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Metoda Marinei SUA, pe baza gâtului, taliei și înălțimii, iar la femei și a șoldurilor. De obicei se abate cu 3 până la 4 puncte procentuale. Pentru „Altul” se folosește formula pentru bărbați."
+            "value" : "Metoda Marinei SUA, pe baza gâtului, taliei și înălțimii, iar la femei și a șoldurilor. De obicei se abate cu 3 până la 4 puncte procentuale."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Метод ВМС США: по обхвату шеи и талии и росту, а для женщин ещё и по обхвату бёдер. Обычно ошибается на 3–4 процентных пункта. Для варианта «Другое» берётся формула для мужчин."
+            "value" : "Метод ВМС США: по обхвату шеи и талии и росту, а для женщин ещё и по обхвату бёдер. Обычно ошибается на 3–4 процентных пункта."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ABD Donanması yöntemi: boyun, bel ve boy, kadınlarda ayrıca kalça ölçüsü kullanılır. Genellikle 3 ila 4 yüzde puan sapar. “Diğer” için erkek formülü kullanılır."
+            "value" : "ABD Donanması yöntemi: boyun, bel ve boy, kadınlarda ayrıca kalça ölçüsü kullanılır. Genellikle 3 ila 4 yüzde puan sapar."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Метод ВМС США: за обхватом шиї й талії та зростом, а для жінок ще й за обхватом стегон. Зазвичай помиляється на 3–4 відсоткові пункти. Для варіанта «Інше» береться формула для чоловіків."
+            "value" : "Метод ВМС США: за обхватом шиї й талії та зростом, а для жінок ще й за обхватом стегон. Зазвичай помиляється на 3–4 відсоткові пункти."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "美国海军的方法，根据颈围、腰围和身高计算，女性还需要臀围。通常会有 3 到 4 个百分点的误差。性别为“其他”时，使用男性公式。"
+            "value" : "美国海军的方法，根据颈围、腰围和身高计算，女性还需要臀围。通常会有 3 到 4 个百分点的误差。"
           }
         }
       }

@@ -146,7 +146,6 @@
     <!-- Gender -->
     <string name="gender_male">Male</string>
     <string name="gender_female">Female</string>
-    <string name="gender_other">Other</string>
 
     <!-- Activity Level -->
     <string name="activity_sedentary">Sedentary</string>
@@ -295,7 +294,7 @@
     <string name="onboarding_welcome_line2">Live Better</string>
     <string name="onboarding_welcome_subtitle">Just snap, track, and thrive.\nYour nutrition, simplified.</string>
 
-    <string name="onboarding_gender_title">What\'s your gender?</string>
+    <string name="onboarding_gender_title">What\'s your sex?</string>
     <string name="onboarding_gender_subtitle">This helps us calculate your metabolism</string>
 
     <string name="onboarding_birthday_title">When\'s your birthday?</string>
@@ -883,7 +882,7 @@
     <string name="settings_section_health">Health &amp; Data</string>
     <string name="settings_section_data_management">Data Management</string>
 
-    <string name="settings_gender">Gender</string>
+    <string name="settings_gender">Sex</string>
     <string name="settings_birthday">Birthday</string>
     <string name="settings_height">Height</string>
     <string name="settings_weight">Weight</string>
@@ -1128,7 +1127,7 @@
     <string name="sheet_api_key_format">API Key — %1$s</string>
     <string name="sheet_speech_api_key_format">Speech API Key — %1$s</string>
     <string name="sheet_speech_engine">Speech Engine</string>
-    <string name="sheet_gender">Gender</string>
+    <string name="sheet_gender">Sex</string>
     <string name="sheet_activity_level">Activity level</string>
     <string name="sheet_goal">Goal</string>
     <string name="sheet_target_weight">Target weight</string>

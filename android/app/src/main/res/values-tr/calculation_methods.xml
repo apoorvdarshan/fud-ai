@@ -8,7 +8,7 @@
     <string name="calc_sent_body" formatted="false">Hedefler için Fud AI; profilinizi, mevcut hedeflerinizi, formül sonuçlarını, günlük beslenme toplamlarını, tarihli kilo, vücut yağı ve mezura ölçümlerini, antrenman sayısını ve süresini, set ve tekrarları, Özel Yapay Zeka Talimatları’nı ve Enerji Yakımı açıksa Health Connect enerji verilerini gönderir. Yiyecek adları, notlar, fotoğraflar, malzemeler ve egzersiz adları bunun için gönderilmez.</string>
     <string name="calc_sec_bmr" formatted="false">Dinlenme metabolizma hızı (BMR)</string>
     <string name="calc_mifflin_name" formatted="false">Mifflin-St Jeor denklemi</string>
-    <string name="calc_mifflin_body" formatted="false">Vücudunuzun dinlenirken kullandığı enerji. Bu denklem, profilinizde vücut yağ oranı yoksa kullanılır. “Diğer” için kadın formülü geçerlidir.</string>
+    <string name="calc_mifflin_body" formatted="false">Vücudunuzun dinlenirken kullandığı enerji. Bu denklem, profilinizde vücut yağ oranı yoksa kullanılır.</string>
     <string name="calc_mifflin_formula" formatted="false">Erkekler: 10×kilo(kg) + 6,25×boy(cm) − 5×yaş + 5\nKadınlar: 10×kilo(kg) + 6,25×boy(cm) − 5×yaş − 161</string>
     <string name="calc_katch_name" formatted="false">Katch-McArdle denklemi</string>
     <string name="calc_katch_body" formatted="false">Profilinizde vücut yağ oranı varsa kullanılır. Toplam kilo yerine yağsız vücut kütlesinden (YVK) hesaplar. Mezurayla yapılan tahmin burada kullanılmaz.</string>
@@ -65,7 +65,7 @@
     <string name="calc_scale_body" formatted="false">Bazı tartılar vücudunuzun elektrik direncini gönderir. Fud AI bunu yayımlanmış denklemlerle vücut yağına çevirir ve yüksek aktivite seviyelerinde sporcu denklemini kullanır. Bu denklemler elden ayağa ölçüm yapan cihazlarla geliştirildi; bu yüzden sayıdan çok eğilime güvenin. Sonuç, tartınızın kendi uygulamasından farklı olabilir. “Diğer” için erkek ve kadın sonuçlarının ortalaması alınır.</string>
     <string name="calc_scale_formula" formatted="false">Yağsız kütle; H = boy(cm), R = ohm, W = kilo(kg)\nErkekler: −10,68 + 0,65×H²÷R + 0,26×W + 0,02×R\nKadınlar: −9,53 + 0,69×H²÷R + 0,17×W + 0,02×R\nSporcular: −2,261 + 0,327×H²÷R + 0,525×W (erkekler + 5,462)\nVücut yağı = 1 − yağsız kütle ÷ kilo</string>
     <string name="calc_tape_name" formatted="false">Mezurayla vücut yağı</string>
-    <string name="calc_tape_body" formatted="false">ABD Donanması yöntemi: boyun, bel ve boy, kadınlarda ayrıca kalça ölçüsü kullanılır. Genellikle 3 ila 4 yüzde puan sapar. “Diğer” için erkek formülü kullanılır.</string>
+    <string name="calc_tape_body" formatted="false">ABD Donanması yöntemi: boyun, bel ve boy, kadınlarda ayrıca kalça ölçüsü kullanılır. Genellikle 3 ila 4 yüzde puan sapar.</string>
     <string name="calc_tape_formula" formatted="false">Erkekler: 495 ÷ (1,0324 − 0,19077×log(bel − boyun) + 0,15456×log(boy)) − 450\nKadınlar: 495 ÷ (1,29579 − 0,35004×log(bel + kalça − boyun) + 0,221×log(boy)) − 450</string>
     <string name="calc_ratios_name" formatted="false">Bel oranları ve iskelet yapısı</string>
     <string name="calc_ratios_body" formatted="false">Bel ÷ kalça ve bel ÷ boy, yağın vücudunuzda nerede toplandığını gösterir. Dünya Sağlık Örgütü, bel ÷ kalça değerinin erkeklerde 0,90 ve üzeri, kadınlarda 0,85 ve üzeri olmasını daha yüksek sağlık riskleriyle ilişkilendirir. Birleşik Krallık’taki öneri, belinizin boyunuzun yarısından az olmasıdır. İskelet yapısı, boy ÷ bilek değeridir. Sağlığınızı değil, vücut yapınızı anlatır.</string>

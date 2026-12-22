@@ -220,7 +220,7 @@
       "Use grams for fiber, sugars, fats, omega_3 and supplements; micrograms for vitamin_a, vitamin_d, vitamin_b12, vitamin_k and folate; milligrams for the rest.",
       "",
       "USER PROFILE",
-      "- Gender: {{gender}}",
+      "- Sex: {{sex}}",
       "- Age: {{age}}",
       "- Height: {{height}}",
       "- Weight: {{weight}}",

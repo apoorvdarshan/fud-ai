@@ -8,7 +8,7 @@
 
   "sec_bmr": "Metabolismul bazal (BMR)",
   "mifflin_name": "Ecuația Mifflin-St Jeor",
-  "mifflin_body": "Energia pe care corpul tău o folosește în repaus. Ecuația se aplică atunci când nu ai un procent de grăsime corporală în profil. Pentru „Altul” se folosește formula pentru femei.",
+  "mifflin_body": "Energia pe care corpul tău o folosește în repaus. Ecuația se aplică atunci când nu ai un procent de grăsime corporală în profil.",
   "mifflin_formula": "Bărbați: 10×greutate(kg) + 6,25×înălțime(cm) − 5×vârstă + 5\nFemei: 10×greutate(kg) + 6,25×înălțime(cm) − 5×vârstă − 161",
   "katch_name": "Ecuația Katch-McArdle",
   "katch_body": "Se folosește când ai un procent de grăsime corporală în profil. Pornește de la masa corporală slabă (MCS), nu de la greutatea totală. Estimarea cu banda de măsurat nu se folosește aici.",
@@ -73,7 +73,7 @@
   "scale_body": "Unele cântare trimit rezistența electrică a corpului tău. Fud AI o transformă în grăsime corporală cu ecuații publicate și folosește ecuația pentru sportivi la niveluri ridicate de activitate. Ecuațiile au fost create cu aparate care măsoară de la mână la picior, așa că ai mai multă încredere în tendință decât în cifră. Rezultatul poate diferi de aplicația cântarului. Pentru „Altul” se face media rezultatelor pentru bărbați și femei.",
   "scale_formula": "Masa slabă, cu H = înălțime(cm), R = ohmi, W = greutate(kg)\nBărbați: −10,68 + 0,65×H²÷R + 0,26×W + 0,02×R\nFemei: −9,53 + 0,69×H²÷R + 0,17×W + 0,02×R\nSportivi: −2,261 + 0,327×H²÷R + 0,525×W (bărbați + 5,462)\nGrăsime corporală = 1 − masa slabă ÷ greutate",
   "tape_name": "Grăsime corporală cu banda de măsurat",
-  "tape_body": "Metoda Marinei SUA, pe baza gâtului, taliei și înălțimii, iar la femei și a șoldurilor. De obicei se abate cu 3 până la 4 puncte procentuale. Pentru „Altul” se folosește formula pentru bărbați.",
+  "tape_body": "Metoda Marinei SUA, pe baza gâtului, taliei și înălțimii, iar la femei și a șoldurilor. De obicei se abate cu 3 până la 4 puncte procentuale.",
   "tape_formula": "Bărbați: 495 ÷ (1,0324 − 0,19077×log(talie − gât) + 0,15456×log(înălțime)) − 450\nFemei: 495 ÷ (1,29579 − 0,35004×log(talie + șolduri − gât) + 0,221×log(înălțime)) − 450",
   "ratios_name": "Rapoartele taliei și constituția",
   "ratios_body": "Talie ÷ șolduri și talie ÷ înălțime arată unde se depune grăsimea. Organizația Mondială a Sănătății asociază un raport talie ÷ șolduri de cel puțin 0,90 la bărbați și de cel puțin 0,85 la femei cu riscuri mai mari pentru sănătate. Recomandarea din Regatul Unit este să îți ții talia sub jumătate din înălțime. Constituția este înălțime ÷ încheietura mâinii. Îți descrie structura corpului, nu sănătatea.",

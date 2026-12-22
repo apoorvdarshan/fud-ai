@@ -4146,7 +4146,7 @@
         }
       }
     },
-    "Your body fat percentage. When it’s set, Fud AI estimates your resting calories from your lean mass, not just your height, weight, age and gender." : {
+    "Your body fat percentage. When it’s set, Fud AI estimates your resting calories from your lean mass, not just your height, weight, age and sex." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -4175,7 +4175,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tu porcentaje de grasa corporal. Si lo indicas, Fud AI estima tus calorías en reposo a partir de tu masa magra, no solo de tu altura, peso, edad y género."
+            "value" : "Tu porcentaje de grasa corporal. Si lo indicas, Fud AI estima tus calorías en reposo a partir de tu masa magra, no solo de tu altura, peso, edad y sexo."
           }
         },
         "fr" : {
@@ -4193,7 +4193,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La tua percentuale di grasso corporeo. Se la inserisci, Fud AI stima le calorie a riposo dalla massa magra e non solo da altezza, peso, età e genere."
+            "value" : "La tua percentuale di grasso corporeo. Se la inserisci, Fud AI stima le calorie a riposo dalla massa magra e non solo da altezza, peso, età e sesso."
           }
         },
         "ja" : {
@@ -4223,13 +4223,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seu percentual de gordura corporal. Quando informado, o Fud AI estima suas calorias em repouso pela massa magra, e não só por altura, peso, idade e gênero."
+            "value" : "Seu percentual de gordura corporal. Quando informado, o Fud AI estima suas calorias em repouso pela massa magra, e não só por altura, peso, idade e sexo."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Procentul tău de grăsime corporală. Când îl completezi, Fud AI estimează caloriile în repaus din masa ta slabă, nu doar din înălțime, greutate, vârstă și gen."
+            "value" : "Procentul tău de grăsime corporală. Când îl completezi, Fud AI estimează caloriile în repaus din masa ta slabă, nu doar din înălțime, greutate, vârstă și sex."
           }
         },
         "ru" : {

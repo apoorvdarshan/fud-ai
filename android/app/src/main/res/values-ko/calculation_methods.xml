@@ -8,7 +8,7 @@
     <string name="calc_sent_body" formatted="false">목표를 계산할 때 Fud AI는 프로필, 현재 목표, 공식 계산 결과, 일별 영양 합계, 날짜가 포함된 체중·체지방·줄자 측정값, 운동 횟수·시간·세트·반복 횟수, ‘사용자 지정 AI 지침’을 보냅니다. ‘에너지 소모’가 켜져 있으면 Health Connect의 에너지 데이터도 보냅니다. 음식 이름, 메모, 사진, 재료, 운동 이름은 이 계산에 보내지 않습니다.</string>
     <string name="calc_sec_bmr" formatted="false">기초대사량 (BMR)</string>
     <string name="calc_mifflin_name" formatted="false">Mifflin-St Jeor 방정식</string>
-    <string name="calc_mifflin_body" formatted="false">가만히 쉴 때 몸이 쓰는 에너지입니다. 프로필에 체지방률이 없을 때 사용합니다. 성별이 ‘기타’이면 여성 공식을 사용합니다.</string>
+    <string name="calc_mifflin_body" formatted="false">가만히 쉴 때 몸이 쓰는 에너지입니다. 프로필에 체지방률이 없을 때 사용합니다.</string>
     <string name="calc_mifflin_formula" formatted="false">남성: 10×체중(kg) + 6.25×키(cm) − 5×나이 + 5\n여성: 10×체중(kg) + 6.25×키(cm) − 5×나이 − 161</string>
     <string name="calc_katch_name" formatted="false">Katch-McArdle 방정식</string>
     <string name="calc_katch_body" formatted="false">프로필에 체지방률이 있을 때 사용합니다. 총 체중 대신 제지방량(LBM)으로 계산합니다. 줄자로 추정한 값은 여기에 사용하지 않습니다.</string>
@@ -65,7 +65,7 @@
     <string name="calc_scale_body" formatted="false">일부 체중계는 몸의 전기 저항값을 보냅니다. Fud AI는 발표된 공식으로 이를 체지방률로 바꾸고, 활동 수준이 높으면 운동선수용 공식을 사용합니다. 이 공식들은 손과 발 사이를 측정하는 기기로 만들어졌으므로, 숫자 자체보다 추세를 참고하세요. 체중계 전용 앱의 값과 다를 수 있습니다. 성별이 ‘기타’이면 남성과 여성 결과의 평균을 사용합니다.</string>
     <string name="calc_scale_formula" formatted="false">제지방량: H = 키(cm), R = 저항(Ω), W = 체중(kg)\n남성: −10.68 + 0.65×H²÷R + 0.26×W + 0.02×R\n여성: −9.53 + 0.69×H²÷R + 0.17×W + 0.02×R\n운동선수: −2.261 + 0.327×H²÷R + 0.525×W (남성은 + 5.462)\n체지방률 = 1 − 제지방량 ÷ 체중</string>
     <string name="calc_tape_name" formatted="false">줄자로 잰 체지방</string>
-    <string name="calc_tape_body" formatted="false">목, 허리, 키로 계산하는 미 해군 방식이며, 여성은 엉덩이둘레도 사용합니다. 보통 3~4%포인트 정도 오차가 있습니다. 성별이 ‘기타’이면 남성 공식을 사용합니다.</string>
+    <string name="calc_tape_body" formatted="false">목, 허리, 키로 계산하는 미 해군 방식이며, 여성은 엉덩이둘레도 사용합니다. 보통 3~4%포인트 정도 오차가 있습니다.</string>
     <string name="calc_tape_formula" formatted="false">남성: 495 ÷ (1.0324 − 0.19077×log(허리 − 목) + 0.15456×log(키)) − 450\n여성: 495 ÷ (1.29579 − 0.35004×log(허리 + 엉덩이 − 목) + 0.221×log(키)) − 450</string>
     <string name="calc_ratios_name" formatted="false">허리 비율과 체격</string>
     <string name="calc_ratios_body" formatted="false">허리 ÷ 엉덩이와 허리 ÷ 키는 지방이 어디에 쌓여 있는지 보여 줍니다. 세계보건기구(WHO)는 허리 ÷ 엉덩이가 남성 0.90 이상, 여성 0.85 이상이면 더 높은 건강 위험과 관련이 있다고 봅니다. 영국 지침은 허리둘레를 키의 절반 미만으로 유지하라고 권합니다. 체격은 키 ÷ 손목으로 구하며, 건강이 아니라 골격의 크기를 나타냅니다.</string>

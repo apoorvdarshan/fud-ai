@@ -156,7 +156,6 @@
     <!-- Gender -->
     <string name="gender_male">Uomo</string>
     <string name="gender_female">Donna</string>
-    <string name="gender_other">Altro</string>
 
     <!-- Activity Level -->
     <string name="activity_sedentary">Sedentario</string>
@@ -291,7 +290,7 @@
     <string name="onboarding_welcome_line2">vivi meglio</string>
     <string name="onboarding_welcome_subtitle">Scatta, registra e raggiungi i tuoi obiettivi.\nLa tua nutrizione, semplificata.</string>
 
-    <string name="onboarding_gender_title">Qual è il tuo genere?</string>
+    <string name="onboarding_gender_title">Qual è il tuo sesso?</string>
     <string name="onboarding_gender_subtitle">Ci aiuta a calcolare il tuo metabolismo</string>
 
     <string name="onboarding_birthday_title">Quand\'è il tuo compleanno?</string>

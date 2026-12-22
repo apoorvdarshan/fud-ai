@@ -603,7 +603,7 @@ struct GeminiService {
             AIPrompts.text("goals.calculate", [
                 "bmr_method": bmrMethod,
                 "calorie_adjustment": "\(profile.calorieAdjustment)",
-                "gender": profile.gender.displayName,
+                "sex": profile.gender.rawValue,
                 "age": "\(profile.age)",
                 "height": "\(canonicalHeight) (preferred display: \(height))",
                 "weight": "\(canonicalWeight) (preferred display: \(weight))",
@@ -677,7 +677,7 @@ struct GeminiService {
 
         var lines: [String] = []
         lines.append("User profile:")
-        lines.append("- Gender: \(profile.gender.rawValue)")
+        lines.append("- Sex: \(profile.gender.rawValue)")
         lines.append("- Age: \(profile.age)")
         lines.append("- Height: \(heightMetric ? String(format: "%.0f cm", profile.heightCm) : String(format: "%.1f in", profile.heightCm / 2.54))")
         lines.append("- Current weight: \(wUnit(forecast.currentWeightKg))")

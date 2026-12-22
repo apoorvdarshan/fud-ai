@@ -156,7 +156,6 @@
     <!-- Gender -->
     <string name="gender_male">ذكر</string>
     <string name="gender_female">أنثى</string>
-    <string name="gender_other">آخر</string>
 
     <!-- Activity Level -->
     <string name="activity_sedentary">خامل</string>

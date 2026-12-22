@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.models
 
+import com.apoorvdarshan.calorietracker.services.ai.AiError
 import com.apoorvdarshan.calorietracker.services.ai.FoodJsonParser
 import com.apoorvdarshan.calorietracker.ui.home.toFoodEntry
 import kotlinx.serialization.json.Json
@@ -8,6 +9,27 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class AllergenAnalysisTest {
+    /** Filled in as 0, a reply without calories or macros was logged as a 0 kcal meal. */
+    @Test
+    fun aReplyWithoutCaloriesOrMacrosIsRejected() {
+        val fields = listOf("calories", "protein", "carbs", "fat")
+        fun reply(without: String?) = fields.filter { it != without }
+            .joinToString(",", """{"name":"Water",""", "}") { "\"$it\":0" }
+        assertEquals(0, FoodJsonParser.parseFood(reply(null)).calories)
+        for (field in fields) {
+            val error = runCatching { FoodJsonParser.parseFood(reply(field)) }.exceptionOrNull()
+            assertEquals(field, AiError.InvalidResponse, error)
+        }
+    }
+
+    /** "Other" is no longer offered, but a profile saved with it must still open unchanged. */
+    @Test
+    fun aProfileSavedWithOtherStillOpens() {
+        val profile = UserProfile(gender = Gender.OTHER)
+        assertEquals(Gender.OTHER, Json.decodeFromString<UserProfile>(Json.encodeToString(profile)).gender)
+        assertEquals(listOf(Gender.MALE, Gender.FEMALE), Gender.choices)
+    }
+
     @Test
     fun canonicalAiAllergensSurviveLoggingAndBackupWithoutBecomingDeclarations() {
         val analysis = FoodJsonParser.parseFood(

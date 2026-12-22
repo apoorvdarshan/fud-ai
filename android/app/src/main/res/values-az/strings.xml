@@ -84,7 +84,7 @@
     <string name="measure_thigh">Bud</string>
     <string name="measure_calf">Baldır</string>
     <string name="measure_wrist">Bilək</string>
-    <string name="derived_waist_to_hip">Bel/bud nisbəti</string>
+    <string name="derived_waist_to_hip">Bel/omba nisbəti</string>
     <string name="derived_waist_to_height">Bel/boy nisbəti</string>
     <string name="derived_body_fat">Bədən yağı</string>
     <string name="derived_frame">Bədən quruluşu</string>
@@ -156,7 +156,6 @@
     <!-- Gender -->
     <string name="gender_male">Kişi</string>
     <string name="gender_female">Qadın</string>
-    <string name="gender_other">Digər</string>
 
     <!-- Activity Level -->
     <string name="activity_sedentary">Hərəkətsiz</string>

@@ -34,14 +34,22 @@ struct MaintenanceBreakdown: Equatable {
 
 // MARK: - Enums
 
+/// Shown to people as "Sex". The type and its saved key keep the old name so existing profiles
+/// and backups still open.
 enum Gender: String, Codable, CaseIterable {
-    case male, female, other
+    case male, female
+    /// No longer offered. Profiles saved with the old "Other" option keep it, and their numbers,
+    /// until they choose; Settings shows them "Not set".
+    case other
+
+    /// What people can choose.
+    static let choices: [Gender] = [.male, .female]
 
     var displayName: String {
         switch self {
         case .male: LocalizedDisplayText.text("Male", polish: "Mężczyzna")
         case .female: LocalizedDisplayText.text("Female", polish: "Kobieta")
-        case .other: LocalizedDisplayText.text("Other", polish: "Inne")
+        case .other: String(localized: "Not set")
         }
     }
 

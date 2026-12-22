@@ -26,7 +26,7 @@ private struct SettingsIndex {
     private var entries: [Entry] = []
 
     init() {
-        add(.personalInfo, ["Gender", "Birthday", "Height", "Weight", "Body Fat", "Goal Body Fat"], "profile age units kg lb")
+        add(.personalInfo, ["Sex", "Birthday", "Height", "Weight", "Body Fat", "Goal Body Fat"], "profile gender age units kg lb")
         add(.personalInfo, ["Allergen sensitivities"], "allergies intolerances", .allergens)
         add(.personalInfo, ["Body Measurements"], "waist hips chest neck tape", .measurements)
         add(.goalsNutrition, ["Weight Goal", "Goal Weight", "Weekly Change", "Activity Level", "Adaptive Goals", "Energy Burn"], "target lose gain maintain")

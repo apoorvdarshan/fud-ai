@@ -604,48 +604,6 @@ struct WeightGoalSelectionView: View {
     }
 }
 
-// MARK: - Gender Selection View
-
-struct GenderSelectionView: View {
-    @Binding var selected: Gender
-    let onSave: () -> Void
-
-    var body: some View {
-        List {
-            ForEach(Gender.allCases, id: \.self) { gender in
-                Button {
-                    selected = gender
-                    onSave()
-                } label: {
-                    HStack(spacing: 14) {
-                        Image(systemName: gender.icon)
-                            .font(.title2)
-                            .foregroundStyle(AppColors.calorie)
-                            .frame(width: 32)
-
-                        Text(gender.displayName)
-                            .font(.system(.body, design: .rounded, weight: .medium))
-                            .foregroundStyle(.primary)
-
-                        Spacer()
-
-                        if gender == selected {
-                            Image(systemName: "checkmark")
-                                .foregroundStyle(AppColors.calorie)
-                                .fontWeight(.semibold)
-                        }
-                    }
-                }
-                .listRowBackground(AppColors.appCard)
-            }
-        }
-        .scrollContentBackground(.hidden)
-        .background(AppColors.appBackground)
-        .navigationTitle("Gender")
-        .navigationBarTitleDisplayMode(.inline)
-    }
-}
-
 // MARK: - Goal Speed Selection View
 
 struct GoalSpeedSelectionView: View {
@@ -938,7 +896,7 @@ struct NutritionPickerSheet: View {
     /// When provided, a button labeled `resetLabel` appears in the sheet.
     var onResetToAuto: (() -> Void)? = nil
     /// Label for the reset button (defaults to the macro "Reset to Auto-balance" wording).
-    var resetLabel: String = "Reset to Auto-balance"
+    var resetLabel: String = String(localized: "Reset to Auto-balance")
     /// Optional live wheel-selection reporter, for hosts that need the current
     /// value before Save (e.g. to convert it when a unit switcher flips).
     var onValueChange: ((Int) -> Void)? = nil
@@ -959,7 +917,7 @@ struct NutritionPickerSheet: View {
         customValueDetail: ((Int) -> String?)? = nil,
         onSave: @escaping (Int) -> Void,
         onResetToAuto: (() -> Void)? = nil,
-        resetLabel: String = "Reset to Auto-balance",
+        resetLabel: String = String(localized: "Reset to Auto-balance"),
         onValueChange: ((Int) -> Void)? = nil
     ) {
         self.label = label

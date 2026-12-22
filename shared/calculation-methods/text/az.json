@@ -8,7 +8,7 @@
 
   "sec_bmr": "İstirahət metabolizması (BMR)",
   "mifflin_name": "Mifflin–St Jeor tənliyi",
-  "mifflin_body": "Bədəninizin istirahətdə sərf etdiyi enerji. Bu tənlik profilinizdə bədən yağı faizi olmadıqda istifadə olunur. «Digər» üçün qadınların düsturu tətbiq edilir.",
+  "mifflin_body": "Bədəninizin istirahətdə sərf etdiyi enerji. Bu tənlik profilinizdə bədən yağı faizi olmadıqda istifadə olunur.",
   "mifflin_formula": "Kişilər: 10×çəki(kq) + 6,25×boy(sm) − 5×yaş + 5\nQadınlar: 10×çəki(kq) + 6,25×boy(sm) − 5×yaş − 161",
   "katch_name": "Katch–McArdle tənliyi",
   "katch_body": "Profilinizdə bədən yağı faizi olduqda istifadə olunur. Ümumi çəkidən deyil, yağsız bədən kütləsindən (YBK) hesablayır. Ölçü lenti ilə alınan təxmin burada istifadə olunmur.",
@@ -73,7 +73,7 @@
   "scale_body": "Bəzi tərəzilər bədəninizin elektrik müqavimətini göndərir. Fud AI onu dərc olunmuş tənliklərlə bədən yağına çevirir və yüksək aktivlik səviyyələrində idmançılar üçün olan tənlikdən istifadə edir. Bu tənliklər əldən ayağa ölçən cihazlarla hazırlanıb, ona görə rəqəmin özündən çox, onun necə dəyişdiyinə baxın. Nəticə tərəzinizin öz tətbiqindən fərqlənə bilər. «Digər» üçün kişi və qadın nəticələrinin ortası götürülür.",
   "scale_formula": "Yağsız kütlə: H = boy(sm), R = om, W = çəki(kq)\nKişilər: −10,68 + 0,65×H²÷R + 0,26×W + 0,02×R\nQadınlar: −9,53 + 0,69×H²÷R + 0,17×W + 0,02×R\nİdmançılar: −2,261 + 0,327×H²÷R + 0,525×W (kişilər + 5,462)\nBədən yağı = 1 − yağsız kütlə ÷ çəki",
   "tape_name": "Ölçü lenti ilə bədən yağı",
-  "tape_body": "ABŞ Hərbi Dəniz Qüvvələrinin üsulu: boyun, bel və boy, qadınlarda həm də omba ölçüsü götürülür. Adətən 3–4 faiz bəndi yanılır. «Digər» üçün kişilərin düsturu tətbiq edilir.",
+  "tape_body": "ABŞ Hərbi Dəniz Qüvvələrinin üsulu: boyun, bel və boy, qadınlarda həm də omba ölçüsü götürülür. Adətən 3–4 faiz bəndi yanılır.",
   "tape_formula": "Kişilər: 495 ÷ (1,0324 − 0,19077×log(bel − boyun) + 0,15456×log(boy)) − 450\nQadınlar: 495 ÷ (1,29579 − 0,35004×log(bel + omba − boyun) + 0,221×log(boy)) − 450",
   "ratios_name": "Bel nisbətləri və bədən quruluşu",
   "ratios_body": "Bel ÷ omba və bel ÷ boy yağın bədəninizdə harada toplandığını göstərir. Ümumdünya Səhiyyə Təşkilatı bel ÷ omba nisbətinin kişilərdə 0,90 və daha çox, qadınlarda 0,85 və daha çox olmasını daha yüksək sağlamlıq riskləri ilə əlaqələndirir. Böyük Britaniyada belinizin boyunuzun yarısından az olması tövsiyə edilir. Bədən quruluşu boy ÷ bilək nisbətidir. O, sağlamlığınızı yox, cüssənizi təsvir edir.",

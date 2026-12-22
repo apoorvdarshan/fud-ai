@@ -156,7 +156,6 @@
     <!-- Gender -->
     <string name="gender_male">男性</string>
     <string name="gender_female">女性</string>
-    <string name="gender_other">其他</string>
 
     <!-- Activity Level -->
     <string name="activity_sedentary">久坐</string>

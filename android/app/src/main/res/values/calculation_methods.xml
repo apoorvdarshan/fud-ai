@@ -8,7 +8,7 @@
     <string name="calc_sent_body" formatted="false">For goals, Fud AI sends your profile, current goals, the formula results, daily nutrition totals, dated weight, body fat and tape measurements, workout counts, duration, sets and reps, your Custom AI Instructions and, with Energy Burn on, energy from Health Connect. Food names, notes, photos, ingredients and exercise names are not sent for this.</string>
     <string name="calc_sec_bmr" formatted="false">Resting metabolism (BMR)</string>
     <string name="calc_mifflin_name" formatted="false">Mifflin-St Jeor equation</string>
-    <string name="calc_mifflin_body" formatted="false">The energy your body uses at rest. Used when your profile has no body fat %. For “Other”, the women’s formula is used.</string>
+    <string name="calc_mifflin_body" formatted="false">The energy your body uses at rest. Used when your profile has no body fat %.</string>
     <string name="calc_mifflin_formula" formatted="false">Men: 10×weight(kg) + 6.25×height(cm) − 5×age + 5\nWomen: 10×weight(kg) + 6.25×height(cm) − 5×age − 161</string>
     <string name="calc_katch_name" formatted="false">Katch-McArdle equation</string>
     <string name="calc_katch_body" formatted="false">Used when your profile has a body fat %. It works from lean mass (LBM) instead of total weight. The tape measure estimate isn’t used here.</string>
@@ -65,7 +65,7 @@
     <string name="calc_scale_body" formatted="false">Some scales send your body’s electrical resistance. Fud AI turns it into body fat with published equations, and uses the athletes’ equation at high activity levels. Those were made with hand-to-foot devices, so trust the trend more than the number. It can differ from your scale’s own app. For “Other”, the men’s and women’s results are averaged.</string>
     <string name="calc_scale_formula" formatted="false">Lean mass, with H = height(cm), R = ohms, W = weight(kg)\nMen: −10.68 + 0.65×H²÷R + 0.26×W + 0.02×R\nWomen: −9.53 + 0.69×H²÷R + 0.17×W + 0.02×R\nAthletes: −2.261 + 0.327×H²÷R + 0.525×W (men + 5.462)\nBody fat = 1 − lean mass ÷ weight</string>
     <string name="calc_tape_name" formatted="false">Body fat from a tape measure</string>
-    <string name="calc_tape_body" formatted="false">The US Navy method, from your neck, waist and height, plus hips for women. It is typically off by 3 to 4 percentage points. For “Other”, the men’s formula is used.</string>
+    <string name="calc_tape_body" formatted="false">The US Navy method, from your neck, waist and height, plus hips for women. It is typically off by 3 to 4 percentage points.</string>
     <string name="calc_tape_formula" formatted="false">Men: 495 ÷ (1.0324 − 0.19077×log(waist − neck) + 0.15456×log(height)) − 450\nWomen: 495 ÷ (1.29579 − 0.35004×log(waist + hips − neck) + 0.221×log(height)) − 450</string>
     <string name="calc_ratios_name" formatted="false">Waist ratios and frame size</string>
     <string name="calc_ratios_body" formatted="false">Waist ÷ hips and waist ÷ height show where you carry fat. The World Health Organization links waist ÷ hips of 0.90 or more in men and 0.85 or more in women with higher health risks. UK guidance is to keep your waist under half your height. Frame size is height ÷ wrist. It describes your build, not your health.</string>

@@ -121,7 +121,6 @@
     <!-- Gender -->
     <string name="gender_male">Чоловік</string>
     <string name="gender_female">Жінка</string>
-    <string name="gender_other">Інше</string>
 
     <!-- Activity Level -->
     <string name="activity_sedentary">Малорухливий спосіб життя</string>

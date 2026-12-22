@@ -1,7 +1,7 @@
 <resources>
     <!-- What the "i" buttons in Settings say. Shares its words with the iOS app's SettingsHelp.xcstrings. -->
     <string name="settings_help_about">About %1$s</string>
-    <string name="settings_help_body_fat">Your body fat percentage. When it’s set, Fud AI estimates your resting calories from your lean mass, not just your height, weight, age and gender.</string>
+    <string name="settings_help_body_fat">Your body fat percentage. When it’s set, Fud AI estimates your resting calories from your lean mass, not just your height, weight, age and sex.</string>
     <string name="settings_help_goal_body_fat">The body fat percentage you’re working toward. Progress and Coach use it. It doesn’t change your calories.</string>
     <string name="settings_help_activity_level">How active you are in a normal week, workouts included. It sets the first estimate of what you burn. Once you’ve logged enough food and weight, your own logs take over.</string>
     <string name="settings_help_trains_outside_app">For gym, swimming, boxing or any training you don’t log in Fud AI. AI goals and Coach then know that you train, and Workouts shows only the exercise list. It doesn’t add calories, so pick an Activity Level that includes your training. Your saved workouts are kept.</string>

@@ -121,7 +121,6 @@
     <!-- Gender -->
     <string name="gender_male">Erkek</string>
     <string name="gender_female">Kadın</string>
-    <string name="gender_other">Diğer</string>
 
     <!-- Activity Level -->
     <string name="activity_sedentary">Hareketsiz</string>

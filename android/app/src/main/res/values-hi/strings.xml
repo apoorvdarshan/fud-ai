@@ -156,7 +156,6 @@
     <!-- Gender -->
     <string name="gender_male">पुरुष</string>
     <string name="gender_female">महिला</string>
-    <string name="gender_other">अन्य</string>
 
     <!-- Activity Level -->
     <string name="activity_sedentary">गतिहीन</string>

@@ -3,6 +3,15 @@ import Testing
 @testable import calorietracker
 
 struct GoalEvidenceTests {
+    /// "Other" is no longer offered, but a profile saved with it must still open unchanged.
+    @Test func aProfileSavedWithOtherStillOpens() throws {
+        var profile = UserProfile.default
+        profile.gender = .other
+        let restored = try JSONDecoder().decode(UserProfile.self, from: JSONEncoder().encode(profile))
+        #expect(restored.gender == .other)
+        #expect(Gender.choices == [.male, .female])
+    }
+
     @Test func combinedPlanValidatesMaintenanceAndAllNutrients() throws {
         var profile = UserProfile.default
         profile.goal = .lose

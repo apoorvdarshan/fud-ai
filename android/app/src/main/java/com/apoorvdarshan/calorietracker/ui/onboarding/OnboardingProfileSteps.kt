@@ -48,7 +48,7 @@ internal fun GenderStep(selected: Gender, onSelect: (Gender) -> Unit) {
             subtitle = stringResource(R.string.onboarding_gender_subtitle)
         )
         Spacer(Modifier.weight(1f))
-        for (g in Gender.values()) {
+        for (g in Gender.choices) {
             SelectionCard(
                 icon = when (g) {
                     Gender.MALE -> Icons.Outlined.Man

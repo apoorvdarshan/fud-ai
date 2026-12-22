@@ -79,6 +79,34 @@ import Testing
         #expect(store.workouts.first?.id == kept.id)
     }
 
+    /// A watch app and the app that copies from it both save the workout to Health.
+    @Test func aWorkoutTwoAppsRecordedCountsOnce() {
+        let store = ImportedHealthWorkoutStore(defaults: makeDefaults("two-apps"))
+        let queryStart = StrengthWorkoutDate.date(for: "2026-09-01")!
+        let watch = sampleWorkout(id: UUID(), title: "Run", calories: 300)
+        var copy = sampleWorkoutWithoutCalories(id: UUID(), title: "Workout")
+        copy.startedAt = watch.startedAt.addingTimeInterval(-60)
+        copy.endedAt = watch.endedAt.addingTimeInterval(-60)
+        var later = sampleWorkout(id: UUID(), title: "Ride", calories: 200)
+        later.startedAt = watch.endedAt
+        later.endedAt = watch.endedAt.addingTimeInterval(1_800)
+
+        // Both copies were saved by an earlier version: loading keeps the one with calories.
+        store.importWorkouts([copy, watch, later])
+        store.reloadFromDefaults()
+        #expect(store.workouts.map(\.id) == [watch.id, later.id])
+
+        store.synchronize(with: [copy, watch, later], queryStart: queryStart)
+        #expect(store.workouts.map(\.id) == [watch.id, later.id])
+
+        // The row in the app stays when a copy that looks better arrives.
+        var better = watch
+        better.id = UUID()
+        better.startedAt = watch.startedAt.addingTimeInterval(-30)
+        store.synchronize(with: [better, watch, later], queryStart: queryStart)
+        #expect(store.workouts.map(\.id) == [watch.id, later.id])
+    }
+
     @Test func synchronizeUpdatesExistingWorkoutFields() {
         let defaults = makeDefaults("reconcile-update")
         let store = ImportedHealthWorkoutStore(defaults: defaults)

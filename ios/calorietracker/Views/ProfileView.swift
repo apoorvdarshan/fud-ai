@@ -166,9 +166,12 @@ struct ProfileView: View {
     private var bodyMeasurementsRowValue: String {
         guard let latest = bodyMeasurementStore.latestEntry else { return String(localized: "Not set") }
         if let waist = latest.waistCm {
-            return heightMetric ? String(format: "Waist %.0f cm", waist) : String(format: "Waist %.0f in", waist / 2.54)
+            let value = String(format: "%.0f", heightMetric ? waist : waist / 2.54)
+            return heightMetric
+                ? String(localized: "Waist \(value) cm", table: "BodyMeasurements")
+                : String(localized: "Waist \(value) in", table: "BodyMeasurements")
         }
-        return "Logged"
+        return String(localized: "Logged")
     }
 
     // Weekly change display
@@ -267,10 +270,10 @@ struct ProfileView: View {
                     Picker(selection: profileBinding.gender) {
                         Text("Male").tag(Gender.male)
                         Text("Female").tag(Gender.female)
-                        Text("Other").tag(Gender.other)
+                        if profile.gender == .other { Text("Not set").tag(Gender.other) }
                     } label: {
                         Label {
-                            Text("Gender")
+                            Text("Sex")
                         } icon: {
                             Image(systemName: profile.gender.icon)
                                 .foregroundStyle(AppColors.calorie)

@@ -8,7 +8,7 @@
 
   "sec_bmr": "Resting metabolism (BMR)",
   "mifflin_name": "Mifflin-St Jeor equation",
-  "mifflin_body": "The energy your body uses at rest. Used when your profile has no body fat %. For “Other”, the women’s formula is used.",
+  "mifflin_body": "The energy your body uses at rest. Used when your profile has no body fat %.",
   "mifflin_formula": "Men: 10×weight(kg) + 6.25×height(cm) − 5×age + 5\nWomen: 10×weight(kg) + 6.25×height(cm) − 5×age − 161",
   "katch_name": "Katch-McArdle equation",
   "katch_body": "Used when your profile has a body fat %. It works from lean mass (LBM) instead of total weight. The tape measure estimate isn’t used here.",
@@ -73,7 +73,7 @@
   "scale_body": "Some scales send your body’s electrical resistance. Fud AI turns it into body fat with published equations, and uses the athletes’ equation at high activity levels. Those were made with hand-to-foot devices, so trust the trend more than the number. It can differ from your scale’s own app. For “Other”, the men’s and women’s results are averaged.",
   "scale_formula": "Lean mass, with H = height(cm), R = ohms, W = weight(kg)\nMen: −10.68 + 0.65×H²÷R + 0.26×W + 0.02×R\nWomen: −9.53 + 0.69×H²÷R + 0.17×W + 0.02×R\nAthletes: −2.261 + 0.327×H²÷R + 0.525×W (men + 5.462)\nBody fat = 1 − lean mass ÷ weight",
   "tape_name": "Body fat from a tape measure",
-  "tape_body": "The US Navy method, from your neck, waist and height, plus hips for women. It is typically off by 3 to 4 percentage points. For “Other”, the men’s formula is used.",
+  "tape_body": "The US Navy method, from your neck, waist and height, plus hips for women. It is typically off by 3 to 4 percentage points.",
   "tape_formula": "Men: 495 ÷ (1.0324 − 0.19077×log(waist − neck) + 0.15456×log(height)) − 450\nWomen: 495 ÷ (1.29579 − 0.35004×log(waist + hips − neck) + 0.221×log(height)) − 450",
   "ratios_name": "Waist ratios and frame size",
   "ratios_body": "Waist ÷ hips and waist ÷ height show where you carry fat. The World Health Organization links waist ÷ hips of 0.90 or more in men and 0.85 or more in women with higher health risks. UK guidance is to keep your waist under half your height. Frame size is height ÷ wrist. It describes your build, not your health.",

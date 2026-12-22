@@ -16,7 +16,7 @@ enum SettingsHelp: CaseIterable {
     var message: String {
         switch self {
         case .bodyFat:
-            String(localized: "Your body fat percentage. When it’s set, Fud AI estimates your resting calories from your lean mass, not just your height, weight, age and gender.", table: Self.table)
+            String(localized: "Your body fat percentage. When it’s set, Fud AI estimates your resting calories from your lean mass, not just your height, weight, age and sex.", table: Self.table)
         case .goalBodyFat:
             String(localized: "The body fat percentage you’re working toward. Progress and Coach use it. It doesn’t change your calories.", table: Self.table)
         case .activityLevel:

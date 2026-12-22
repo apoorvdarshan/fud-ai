@@ -34,7 +34,7 @@ internal fun PersonalInfoSettings(
 ) {
     ui.profile?.let { p ->
         SectionCard {
-            SettingChoiceRow(stringResource(R.string.settings_gender), p.gender, Gender.entries, Icons.Outlined.Person,
+            SettingChoiceRow(stringResource(R.string.settings_gender), p.gender, Gender.choices, Icons.Outlined.Person,
                 optionLabel = { stringResource(it.displayNameRes) }, optionIcon = ::genderIcon) { gender ->
                 vm.updateProfile { it.copy(gender = gender) }
             }

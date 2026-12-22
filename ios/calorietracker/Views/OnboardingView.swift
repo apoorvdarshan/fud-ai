@@ -325,14 +325,14 @@ struct OnboardingView: View {
         }
     }
 
-    // MARK: - 1: Gender
+    // MARK: - 1: Sex
 
     private var genderStep: some View {
         VStack(alignment: .leading, spacing: 0) {
-            stepHeader(title: String(localized: "What's your gender?"), subtitle: String(localized: "This helps us calculate your metabolism"))
+            stepHeader(title: String(localized: "What's your sex?"), subtitle: String(localized: "This helps us calculate your metabolism"))
             Spacer()
             VStack(spacing: 12) {
-                ForEach(Gender.allCases, id: \.self) { g in
+                ForEach(Gender.choices, id: \.self) { g in
                     selectionCard(icon: g.icon, title: g.displayName, isSelected: gender == g) {
                         withAnimation(.spring(response: 0.3)) { gender = g }
                     }

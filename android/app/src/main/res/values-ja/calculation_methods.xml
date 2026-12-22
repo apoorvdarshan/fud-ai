@@ -8,7 +8,7 @@
     <string name="calc_sent_body" formatted="false">目標の計算では、Fud AIはプロフィール、現在の目標、計算式の結果、日ごとの栄養の合計、日付付きの体重・体脂肪率・メジャーでの測定値、ワークアウトの回数・時間・セット数・レップ数、「カスタムAI指示」を送信します。「消費エネルギー」がオンの場合は、Health Connectのエネルギーデータも送信します。食品名、メモ、写真、材料、種目名は、この計算では送信しません。</string>
     <string name="calc_sec_bmr" formatted="false">基礎代謝量 (BMR)</string>
     <string name="calc_mifflin_name" formatted="false">Mifflin-St Jeor式</string>
-    <string name="calc_mifflin_body" formatted="false">安静にしているときに体が使うエネルギーです。プロフィールに体脂肪率がない場合に使います。性別が「その他」の場合は、女性用の式を使います。</string>
+    <string name="calc_mifflin_body" formatted="false">安静にしているときに体が使うエネルギーです。プロフィールに体脂肪率がない場合に使います。</string>
     <string name="calc_mifflin_formula" formatted="false">男性: 10×体重(kg) + 6.25×身長(cm) − 5×年齢 + 5\n女性: 10×体重(kg) + 6.25×身長(cm) − 5×年齢 − 161</string>
     <string name="calc_katch_name" formatted="false">Katch-McArdle式</string>
     <string name="calc_katch_body" formatted="false">プロフィールに体脂肪率がある場合に使います。総体重ではなく除脂肪体重（LBM）から計算します。メジャーによる推定値は、ここでは使いません。</string>
@@ -65,7 +65,7 @@
     <string name="calc_scale_body" formatted="false">体重計の中には、体の電気抵抗を送信するものがあります。Fud AIは、公表されている計算式でそれを体脂肪率に換算し、活動レベルが高い場合はアスリート用の式を使います。これらの式は手と足の間で測る機器をもとに作られているため、数値そのものより変化の傾向を参考にしてください。体重計の専用アプリとは値が異なることがあります。性別が「その他」の場合は、男性用と女性用の結果を平均します。</string>
     <string name="calc_scale_formula" formatted="false">除脂肪体重: H = 身長(cm)、R = 電気抵抗(Ω)、W = 体重(kg)\n男性: −10.68 + 0.65×H²÷R + 0.26×W + 0.02×R\n女性: −9.53 + 0.69×H²÷R + 0.17×W + 0.02×R\nアスリート: −2.261 + 0.327×H²÷R + 0.525×W (男性は + 5.462)\n体脂肪率 = 1 − 除脂肪体重 ÷ 体重</string>
     <string name="calc_tape_name" formatted="false">メジャーで測る体脂肪率</string>
-    <string name="calc_tape_body" formatted="false">首、ウエスト、身長から計算する米海軍の方法で、女性はヒップも使います。通常、3～4ポイントほどの誤差があります。性別が「その他」の場合は、男性用の式を使います。</string>
+    <string name="calc_tape_body" formatted="false">首、ウエスト、身長から計算する米海軍の方法で、女性はヒップも使います。通常、3～4ポイントほどの誤差があります。</string>
     <string name="calc_tape_formula" formatted="false">男性: 495 ÷ (1.0324 − 0.19077×log(ウエスト − 首) + 0.15456×log(身長)) − 450\n女性: 495 ÷ (1.29579 − 0.35004×log(ウエスト + ヒップ − 首) + 0.221×log(身長)) − 450</string>
     <string name="calc_ratios_name" formatted="false">ウエストの比率と体格</string>
     <string name="calc_ratios_body" formatted="false">ウエスト ÷ ヒップとウエスト ÷ 身長は、脂肪がどこについているかを示します。世界保健機関（WHO）は、ウエスト ÷ ヒップが男性で0.90以上、女性で0.85以上だと、健康リスクが高いことと関連するとしています。英国の指針では、ウエストを身長の半分未満に保つことを勧めています。体格は身長 ÷ 手首で求めます。体のつくりを表すもので、健康状態を表すものではありません。</string>

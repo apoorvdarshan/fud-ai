@@ -8,7 +8,7 @@
 
   "sec_bmr": "Klidový metabolismus (BMR)",
   "mifflin_name": "Rovnice Mifflin-St Jeor",
-  "mifflin_body": "Energie, kterou tělo spotřebuje v klidu. Rovnice se použije, když v profilu nemáš procento tělesného tuku. Při volbě „Jiné“ se počítá podle vzorce pro ženy.",
+  "mifflin_body": "Energie, kterou tělo spotřebuje v klidu. Rovnice se použije, když v profilu nemáš procento tělesného tuku.",
   "mifflin_formula": "Muži: 10×váha(kg) + 6,25×výška(cm) − 5×věk + 5\nŽeny: 10×váha(kg) + 6,25×výška(cm) − 5×věk − 161",
   "katch_name": "Rovnice Katch-McArdle",
   "katch_body": "Použije se, když máš v profilu procento tělesného tuku. Počítá z beztukové hmoty (LBM) místo z celkové váhy. Odhad z krejčovského metru se tu nepoužívá.",
@@ -73,7 +73,7 @@
   "scale_body": "Některé váhy posílají elektrický odpor tvého těla. Fud AI ho převede na tělesný tuk pomocí publikovaných rovnic a při vysoké úrovni aktivity použije rovnici pro sportovce. Rovnice vznikly s přístroji, které měří od ruky k noze, proto věř víc trendu než samotnému číslu. Výsledek se může lišit od aplikace tvé váhy. Při volbě „Jiné“ se výsledky pro muže a ženy zprůměrují.",
   "scale_formula": "Beztuková hmota, kde H = výška(cm), R = ohmy, W = váha(kg)\nMuži: −10,68 + 0,65×H²÷R + 0,26×W + 0,02×R\nŽeny: −9,53 + 0,69×H²÷R + 0,17×W + 0,02×R\nSportovci: −2,261 + 0,327×H²÷R + 0,525×W (muži + 5,462)\nTělesný tuk = 1 − beztuková hmota ÷ váha",
   "tape_name": "Tělesný tuk z krejčovského metru",
-  "tape_body": "Metoda amerického námořnictva: počítá z obvodu krku a pasu a z výšky, u žen i z obvodu boků. Obvykle se mýlí o 3 až 4 procentní body. Při volbě „Jiné“ se použije vzorec pro muže.",
+  "tape_body": "Metoda amerického námořnictva: počítá z obvodu krku a pasu a z výšky, u žen i z obvodu boků. Obvykle se mýlí o 3 až 4 procentní body.",
   "tape_formula": "Muži: 495 ÷ (1,0324 − 0,19077×log(pas − krk) + 0,15456×log(výška)) − 450\nŽeny: 495 ÷ (1,29579 − 0,35004×log(pas + boky − krk) + 0,221×log(výška)) − 450",
   "ratios_name": "Poměry pasu a konstituce",
   "ratios_body": "Pas ÷ boky a pas ÷ výška ukazují, kde se ti ukládá tuk. Světová zdravotnická organizace spojuje poměr pas ÷ boky 0,90 a víc u mužů a 0,85 a víc u žen s vyššími zdravotními riziky. Britské doporučení je udržet pas pod polovinou výšky. Konstituce je výška ÷ zápěstí. Popisuje stavbu tvého těla, ne zdraví.",

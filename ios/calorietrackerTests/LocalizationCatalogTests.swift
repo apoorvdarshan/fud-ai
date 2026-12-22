@@ -464,6 +464,23 @@ struct LocalizationCatalogTests {
         }
     }
 
+    /// These names were plain text, so they showed in English in every language.
+    @Test func bodyMeasurementNamesAreTranslatedInEveryLanguage() throws {
+        let missing = "\u{0}missing"
+        let keys = [
+            "Neck", "Waist", "Hips", "Chest", "Upper Arm", "Thigh", "Calf", "Wrist", "Small", "Medium", "Large",
+            "Waist-to-hip", "Waist-to-height", "Body fat", "Frame", "BF %@", "Waist %@ cm", "Waist %@ in", "Clear", "cm", "in",
+        ]
+        for language in ["en"] + Self.appLanguages {
+            let bundle = try Self.languageBundle(language, in: .main)
+            for key in keys {
+                let text = bundle.localizedString(forKey: key, value: missing, table: "BodyMeasurements")
+                #expect(text != missing, "\(language) is missing \(key)")
+                #expect(text.contains("%@") == key.contains("%@"), "\(language) \(key): \(text)")
+            }
+        }
+    }
+
     // MARK: - Source catalogs
 
     @Test(.enabled(if: LocalizationCatalogTests.sourceCatalogsAvailable))
@@ -536,6 +553,7 @@ struct LocalizationCatalogTests {
             "calorietracker/AppShortcuts.xcstrings",
             "calorietracker/BluetoothScale.xcstrings",
             "calorietracker/SettingsHelp.xcstrings",
+            "calorietracker/BodyMeasurements.xcstrings",
             "FudAIWidgets/Localizable.xcstrings",
             "FudAIWatchApp/Localizable.xcstrings",
             "FudAIWatchWidgets/Localizable.xcstrings",

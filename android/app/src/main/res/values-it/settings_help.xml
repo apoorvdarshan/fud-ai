@@ -1,6 +1,6 @@
 <resources>
     <string name="settings_help_about">Informazioni: %1$s</string>
-    <string name="settings_help_body_fat">La tua percentuale di grasso corporeo. Se la inserisci, Fud AI stima le calorie a riposo dalla massa magra e non solo da altezza, peso, età e genere.</string>
+    <string name="settings_help_body_fat">La tua percentuale di grasso corporeo. Se la inserisci, Fud AI stima le calorie a riposo dalla massa magra e non solo da altezza, peso, età e sesso.</string>
     <string name="settings_help_goal_body_fat">La percentuale di grasso corporeo a cui punti. La usano Progressi e Coach. Non cambia le tue calorie.</string>
     <string name="settings_help_activity_level">Quanto sei attivo in una settimana normale, allenamenti compresi. Definisce la prima stima di quanto bruci. Quando hai registrato abbastanza pasti e peso, la sostituiscono i tuoi dati.</string>
     <string name="settings_help_trains_outside_app">Per palestra, nuoto, boxe o qualsiasi allenamento che non registri in Fud AI. Così gli obiettivi AI e Coach sanno che ti alleni, e Allenamenti mostra solo l’elenco degli esercizi. Non aggiunge calorie, quindi scegli un livello di attività che includa i tuoi allenamenti. Gli allenamenti salvati restano.</string>

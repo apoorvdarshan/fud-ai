@@ -125,7 +125,6 @@
     <!-- Gender -->
     <string name="gender_male">Muž</string>
     <string name="gender_female">Žena</string>
-    <string name="gender_other">Jiné</string>
 
     <!-- Activity Level -->
     <string name="activity_sedentary">Sedavý</string>

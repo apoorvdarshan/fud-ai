@@ -269,6 +269,11 @@ internal object FoodJsonParser {
         val json = runCatching { JSONObject(extractedJson) }.getOrNull()
             ?: throw AiError.InvalidResponse
         val name = json.optString("name").takeIf { it.isNotEmpty() } ?: throw AiError.InvalidResponse
+        // Rejected when missing, as on iOS: filled in as 0, the meal would be logged as 0 kcal.
+        val calories = optDouble(json, "calories")?.toInt() ?: throw AiError.InvalidResponse
+        val protein = optDouble(json, "protein") ?: throw AiError.InvalidResponse
+        val carbs = optDouble(json, "carbs") ?: throw AiError.InvalidResponse
+        val fat = optDouble(json, "fat") ?: throw AiError.InvalidResponse
         val responseServingSizeGrams = optDouble(json, "serving_size_grams")
         val servingSizeGrams = responseServingSizeGrams ?: 1.0
         val unitOptionsResult = parseServingUnitOptionsResult(extractedJson, responseServingSizeGrams)
@@ -279,7 +284,7 @@ internal object FoodJsonParser {
         // The breakdown is validated on the model's own numbers; USDA values replace them after.
         val estimates = parseIngredientEstimates(
             extractedJson,
-            mealCalories = json.optInt("calories"),
+            mealCalories = calories,
             mealGrams = responseServingSizeGrams
         )
         var ingredients = estimates.map { it.ingredient }
@@ -310,7 +315,7 @@ internal object FoodJsonParser {
                 singleFood = referenceFoods.food(
                     json.opt("usda") as? String,
                     responseServingSizeGrams,
-                    optDouble("calories") ?: json.optInt("calories").toDouble()
+                    optDouble("calories") ?: calories.toDouble()
                 )?.let { ReferencePortion(it, servingSizeGrams) }
                 singleFood?.let(portions::add)
             }
@@ -322,10 +327,10 @@ internal object FoodJsonParser {
         fun nutrient(key: String): Double? = referenceNutrients[key] ?: optDouble(key)
         val analysis = FoodAnalysis(
             name = name,
-            calories = singleFood?.calories ?: json.optInt("calories"),
-            protein = singleFood?.protein ?: optDouble("protein") ?: 0.0,
-            carbs = singleFood?.carbs ?: optDouble("carbs") ?: 0.0,
-            fat = singleFood?.fat ?: optDouble("fat") ?: 0.0,
+            calories = singleFood?.calories ?: calories,
+            protein = singleFood?.protein ?: protein,
+            carbs = singleFood?.carbs ?: carbs,
+            fat = singleFood?.fat ?: fat,
             servingSizeGrams = servingSizeGrams,
             emoji = json.optString("emoji").takeIf { it.isNotEmpty() },
             sugar = nutrient("sugar"),

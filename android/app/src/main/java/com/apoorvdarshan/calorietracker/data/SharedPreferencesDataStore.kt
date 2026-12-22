@@ -2,6 +2,7 @@ package com.apoorvdarshan.calorietracker.data
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -9,6 +10,7 @@ import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -29,11 +31,20 @@ import java.util.concurrent.atomic.AtomicLong
  * as with DataStore itself. The order of writes is taken from inside DataStore's serialized
  * transform, so a slow caller can never publish an older snapshot over a newer one.
  *
+ * A StateFlow drops a value equal to the last one, and asks that of every collector. DataStore
+ * reads the file again for each write, so all its strings are new objects and "equal" means
+ * comparing the whole diary: once per collector, mostly on the main thread, which froze the app.
+ * [Snapshot] is therefore only equal to itself, and a write that changed nothing is recognized
+ * once, where it is made.
+ *
  * All in-process writers must use this instance (it is the only one [fudaiDataStore] hands out);
  * nothing else writes the file (single process).
  */
 internal class SharedPreferencesDataStore(private val delegate: DataStore<Preferences>) : DataStore<Preferences> {
-    private val state = MutableStateFlow<Preferences?>(null)
+    /** Deliberately without `equals`: see the class comment. */
+    private class Snapshot(val preferences: Preferences)
+
+    private val state = MutableStateFlow<Snapshot?>(null)
     private val loadLock = Mutex()
     /** Order of writes, assigned inside DataStore's serialized transform. */
     private val writeOrder = AtomicLong(0)
@@ -43,38 +54,46 @@ internal class SharedPreferencesDataStore(private val delegate: DataStore<Prefer
 
     override val data: Flow<Preferences> = flow {
         current()
-        emitAll(state.filterNotNull())
+        emitAll(state.filterNotNull().map { it.preferences })
     }
 
     override suspend fun updateData(transform: suspend (t: Preferences) -> Preferences): Preferences {
         current()
         // Saving and publishing finish together even if the caller is cancelled meanwhile (a
-        // screen closing): otherwise a saved write could stay invisible to readers.
-        return withContext(NonCancellable) {
+        // screen closing): otherwise a saved write could stay invisible to readers. DataStore runs
+        // the transform where the caller is, often a screen, and it can rewrite the whole diary.
+        return withContext(NonCancellable + Dispatchers.Default) {
             var order = 0L
+            var changed = true
             val updated = delegate.updateData { previous ->
-                transform(previous).also { order = writeOrder.incrementAndGet() }
+                transform(previous).also { next ->
+                    order = writeOrder.incrementAndGet()
+                    // Cheap: what the transform left alone is still the same object in both.
+                    changed = next != previous
+                }
             }
-            publish(updated, order)
+            publish(updated, order, changed)
             updated
         }
     }
 
-    /** The current snapshot, reading the file the first time (a short read: nothing kept). */
-    private suspend fun current(): Preferences {
-        state.value?.let { return it }
-        return loadLock.withLock {
-            state.value ?: delegate.data.first().also { loaded ->
-                synchronized(publishLock) { if (state.value == null) state.value = loaded }
-            }
-        }.let { state.value ?: it }
+    /** Makes sure [state] has a snapshot, reading the file the first time (a short read: nothing kept). */
+    private suspend fun current() {
+        if (state.value != null) return
+        loadLock.withLock {
+            if (state.value != null) return
+            val loaded = delegate.data.first()
+            synchronized(publishLock) { if (state.value == null) state.value = Snapshot(loaded) }
+        }
     }
 
-    private fun publish(snapshot: Preferences, order: Long) {
+    private fun publish(preferences: Preferences, order: Long, changed: Boolean) {
         synchronized(publishLock) {
             if (order <= publishedOrder) return
+            // Nothing new to show, as long as the write before this one has been published.
+            val alreadyShown = !changed && order == publishedOrder + 1
             publishedOrder = order
-            state.value = snapshot
+            if (!alreadyShown) state.value = Snapshot(preferences)
         }
     }
 }

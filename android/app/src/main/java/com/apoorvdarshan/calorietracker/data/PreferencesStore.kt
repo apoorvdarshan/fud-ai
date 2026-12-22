@@ -1079,11 +1079,11 @@ class PreferencesStore(
     }
 
     // -- Workout diary ---------------------------------------------------
-    override val workoutState: Flow<WorkoutPersistedState> = ds.data.map { prefs ->
-        prefs[Keys.WORKOUT_STATE]?.let {
+    override val workoutState: Flow<WorkoutPersistedState> = ds.data.map { it[Keys.WORKOUT_STATE] }.distinctUntilChanged().map { raw ->
+        raw?.let {
             runCatching { json.decodeFromString<WorkoutPersistedState>(it) }.getOrNull()
         }?.sanitized() ?: WorkoutPersistedState()
-    }
+    }.flowOn(Dispatchers.Default)
 
     override suspend fun setWorkoutState(state: WorkoutPersistedState) {
         ds.edit {
@@ -1822,15 +1822,11 @@ class PreferencesStore(
     /** Check the fast in the same transaction that logs the meal, before reading the diary. */
     private suspend fun editUnlessFasting(edit: (MutablePreferences, PersistedListDecode<FoodEntry>) -> Unit) {
         ds.edit { prefs ->
-            // DataStore runs the transform in the caller's context, often the review screen.
-            // Keep a cold decode and the copy of a large array off the UI thread.
-            kotlinx.coroutines.withContext(Dispatchers.Default) {
-                // An unreadable fasting list reads as no fast, as the fastingSessions flow does.
-                val fasts = cachedList(Keys.FASTING_SESSIONS, FastingSession.serializer(), prefs[Keys.FASTING_SESSIONS])
-                if (fasts.itemsOrEmpty.any { it.isActive }) return@withContext
-                val decoded = cachedList(Keys.FOOD_ENTRIES, FoodEntry.serializer(), prefs[Keys.FOOD_ENTRIES])
-                edit(prefs, decoded)
-            }
+            // An unreadable fasting list reads as no fast, as the fastingSessions flow does.
+            val fasts = cachedList(Keys.FASTING_SESSIONS, FastingSession.serializer(), prefs[Keys.FASTING_SESSIONS])
+            if (fasts.itemsOrEmpty.any { it.isActive }) return@edit
+            val decoded = cachedList(Keys.FOOD_ENTRIES, FoodEntry.serializer(), prefs[Keys.FOOD_ENTRIES])
+            edit(prefs, decoded)
         }
     }
 

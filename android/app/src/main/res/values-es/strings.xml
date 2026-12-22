@@ -1297,6 +1297,7 @@
     <string name="post_update_meet_dev_title">Conoce al desarrollador</string>
     <string name="post_update_meet_dev_greeting">Hola, soy Apoorv 👋</string>
     <string name="post_update_meet_dev_body">Desarrollo Fud AI por mi cuenta y de forma abierta. Pasa a saludar, comparte tus comentarios o simplemente sigue el proyecto; de verdad ayuda.</string>
+    <string name="post_update_outside_workouts_title">¿Entrenas fuera de Fud AI?</string>
     <string name="home_menu_barcode">Código de barras</string>
     <string name="settings_calc_methods">Métodos de cálculo</string>
     <string name="settings_max_tokens">Tokens máximos de respuesta</string>

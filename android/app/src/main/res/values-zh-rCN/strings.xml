@@ -1288,6 +1288,7 @@
     <string name="post_update_meet_dev_title">认识开发者</string>
     <string name="post_update_meet_dev_greeting">你好，我是 Apoorv 👋</string>
     <string name="post_update_meet_dev_body">我独自公开开发 Fud AI。欢迎来打个招呼、分享反馈，或者只是关注一下——这真的很有帮助。</string>
+    <string name="post_update_outside_workouts_title">你在 Fud AI 之外锻炼吗？</string>
     <string name="home_menu_barcode">条形码</string>
     <string name="settings_calc_methods">计算方法</string>
     <string name="settings_max_tokens">最大响应令牌数</string>

@@ -1334,6 +1334,7 @@
     <string name="post_update_meet_dev_title">Poznaj twórcę</string>
     <string name="post_update_meet_dev_greeting">Cześć, jestem Apoorv 👋</string>
     <string name="post_update_meet_dev_body">Tworzę Fud AI sam i otwarcie. Wpadnij się przywitać, podziel się opinią albo po prostu obserwuj — to naprawdę pomaga.</string>
+    <string name="post_update_outside_workouts_title">Trenujesz poza Fud AI?</string>
     <string name="home_menu_barcode">Kod kreskowy</string>
     <string name="settings_calc_methods">Metody obliczeń</string>
     <string name="settings_max_tokens">Maks. liczba tokenów odpowiedzi</string>

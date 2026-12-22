@@ -1465,6 +1465,7 @@
     <string name="post_update_meet_dev_title">Geliştiriciyle tanışın</string>
     <string name="post_update_meet_dev_greeting">Merhaba, ben Apoorv 👋</string>
     <string name="post_update_meet_dev_body">Fud AI\'yı kendi başıma, açık bir şekilde geliştiriyorum. Gelin merhaba deyin, geri bildirim paylaşın veya takip edin — gerçekten yardımcı oluyor.</string>
+    <string name="post_update_outside_workouts_title">Fud AI dışında antrenman yapıyor musun?</string>
     <string name="settings_calc_intro">Günlük kalori ve makro hedefleriniz yapay zeka tarafından belirlenir. Hedefleri Yeniden Hesapla\'ya dokunduğunuzda — veya Uyarlanabilir Hedefler açıksa haftada bir kez otomatik olarak — Fud AI profilinizi, aşağıdaki referans denklemleri, gizlilik dostu günlük beslenme toplamlarını, tarihli kilo, vücut yağı ve mezura ölçümlerini, toplam antrenman sayısı, süre, set ve tekrarları ve isteğe bağlı Health Connect enerjisini yapay zeka sağlayıcınıza gönderir. Yiyecek adları, notlar, fotoğraflar, malzemeler ve egzersiz adları bu hesaplama için gönderilmez. Bu hakemli formüllerden başlar, ardından gerçek bakım ve hedeflerinizi tahmin etmek için gerçek verilerinize göre ayarlar.</string>
     <string name="settings_calc_sec_bmr">Dinlenme metabolizma hızı (BMR)</string>
     <string name="settings_calc_sec_tdee">Günlük enerji harcaması (TDEE)</string>

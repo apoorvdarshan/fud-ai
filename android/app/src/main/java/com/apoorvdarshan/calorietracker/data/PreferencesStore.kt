@@ -413,6 +413,7 @@ class PreferencesStore(
                 prefs[Keys.HAS_SEEN_WHATS_NEW_LIVE_VOICE] = true
                 prefs[Keys.HAS_SEEN_BLUETOOTH_SCALE_INTRO] = true
                 prefs[Keys.HAS_SEEN_PLUS_INTRO] = true
+                prefs[Keys.HAS_SEEN_OUTSIDE_WORKOUTS_INTRO] = true
             }
             prefs[Keys.ONBOARDING_COMPLETED] = value
         }
@@ -2113,6 +2114,11 @@ class PreferencesStore(
     val hasSeenPlusIntro: Flow<Boolean> = ds.data.map { it[Keys.HAS_SEEN_PLUS_INTRO] ?: false }
     suspend fun setHasSeenPlusIntro(v: Boolean) { ds.edit { it[Keys.HAS_SEEN_PLUS_INTRO] = v } }
 
+    /// The one-time offer of "I work out outside Fud AI". Set by its own buttons, or without
+    /// showing it when its turn comes and the person doesn't need it.
+    val hasSeenOutsideWorkoutsIntro: Flow<Boolean> = ds.data.map { it[Keys.HAS_SEEN_OUTSIDE_WORKOUTS_INTRO] ?: false }
+    suspend fun setHasSeenOutsideWorkoutsIntro(v: Boolean) { ds.edit { it[Keys.HAS_SEEN_OUTSIDE_WORKOUTS_INTRO] = v } }
+
     /// The expiry (epoch milliseconds) of the monthly plan the "switch to yearly" note was
     /// last shown for; null when it never was.
     val renewalOfferShownForExpiry: Flow<Long?> =
@@ -2317,6 +2323,7 @@ class PreferencesStore(
         val BLUETOOTH_SCALE_PAIRED = stringPreferencesKey(BLUETOOTH_SCALE_PAIRED_KEY)
         val HAS_SEEN_BLUETOOTH_SCALE_INTRO = booleanPreferencesKey("updateIntro.bluetoothScale.seen")
         val HAS_SEEN_PLUS_INTRO = booleanPreferencesKey("updateIntro.plus.seen")
+        val HAS_SEEN_OUTSIDE_WORKOUTS_INTRO = booleanPreferencesKey("updateIntro.outsideWorkouts.seen")
         // Epoch milliseconds as a string: a Drive backup carries no long values.
         val RENEWAL_OFFER_SHOWN_FOR_EXPIRY = stringPreferencesKey("renewalOffer.shownForExpiry")
         val DELETED_BODY_FAT_ENTRY_IDS = stringPreferencesKey("deletedBodyFatEntryIds")

@@ -15,12 +15,15 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AlternateEmail
 import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.Forum
 import androidx.compose.material.icons.filled.ThumbUp
+import androidx.compose.material.icons.outlined.FitnessCenter
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -44,6 +47,8 @@ import com.apoorvdarshan.calorietracker.AppContainer
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.FudAILinks
 import com.apoorvdarshan.calorietracker.models.UpdateAsk
+import com.apoorvdarshan.calorietracker.models.WorkoutDate
+import com.apoorvdarshan.calorietracker.models.WorkoutPersistedState
 import com.apoorvdarshan.calorietracker.services.ProductHuntLaunchReminder
 import com.apoorvdarshan.calorietracker.services.hosted.AiAccessMode
 import com.apoorvdarshan.calorietracker.services.hosted.HostedPrompt
@@ -68,6 +73,7 @@ import androidx.compose.runtime.mutableLongStateOf
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import java.time.LocalDate
 import kotlin.math.abs
 
 /** When the one-time prompts are due. Pure, so the order can be tested (iOS `PostUpdatePrompts`). */
@@ -77,6 +83,45 @@ object PostUpdatePromptRules {
      * starts in onboarding counts as having seen it.
      */
     fun mascotCafeSeen(saved: Boolean, startsOnboarding: Boolean): Boolean = saved || startsOnboarding
+
+    /** What happens when the turn of the "I work out outside Fud AI" offer comes. */
+    enum class OutsideWorkouts {
+        SHOW,
+
+        /** Not for this person: marked seen, so it never comes up later, and the next one follows. */
+        DONE,
+
+        /** Already seen. */
+        SEEN
+    }
+
+    /** Offered to someone with the setting off and no workout in the Fud AI diary lately. */
+    fun outsideWorkouts(
+        seen: Boolean,
+        trainsOutsideApp: Boolean,
+        workouts: WorkoutPersistedState,
+        today: LocalDate
+    ): OutsideWorkouts = when {
+        seen -> OutsideWorkouts.SEEN
+        trainsOutsideApp || loggedWorkoutLately(workouts, today) -> OutsideWorkouts.DONE
+        else -> OutsideWorkouts.SHOW
+    }
+
+    /**
+     * Whether the Fud AI diary has a workout in the last 30 days, today included. Like the weekly
+     * recap, a day counts with a calculated workout or with work the person logged in its plan.
+     * Workouts other apps wrote to Health Connect are stored elsewhere and don't count.
+     */
+    private fun loggedWorkoutLately(workouts: WorkoutPersistedState, today: LocalDate): Boolean {
+        val days = today.minusDays(29)..today
+        fun lately(dateKey: String) = WorkoutDate.parse(dateKey)?.let { it in days } == true
+        return workouts.completedSessions.any { lately(it.diaryDateKey) } ||
+            workouts.dayPlans.any { (day, plan) -> lately(day) && plan.exercises.any { it.hasCalculableWork } }
+    }
+
+    /** The Home shortcuts introduction comes after the offer above: one pop-up per launch. */
+    fun shouldIntroduceShortcuts(outsideWorkouts: OutsideWorkouts?, step: Int): Boolean =
+        outsideWorkouts != OutsideWorkouts.SHOW && step in 0..1
 
     /**
      * The Home shortcuts introduction's step (see [ShortcutUpdateDialog]). Step 1, which asks to
@@ -118,6 +163,9 @@ object PostUpdatePromptRules {
  *
  * During its season, Fud AI Wrapped 2026 comes before all of these (shared/wrapped/README.md):
  * the stories, then after Close the four pop-ups that follow them, as the launch's only chain.
+ * Right after it, and before the Home shortcuts introduction and the rest, comes the one-time
+ * offer to turn on "I work out outside Fud AI", also alone on its launch; whoever doesn't need it
+ * goes straight on to the next one.
  *
  * To follow and to tip are each asked once across all of these ([UpdateAsk]): a pop-up leaves
  * out what was already asked when it opened.
@@ -126,6 +174,7 @@ object PostUpdatePromptRules {
 fun PostUpdatePromptsHost(
     container: AppContainer,
     enabled: Boolean,
+    onTurnOnOutsideWorkouts: () -> Unit,
     onOpenBluetoothScale: () -> Unit = {},
     wrappedLaunchAllowed: Boolean = enabled,
     launchId: Long = 0L
@@ -134,6 +183,8 @@ fun PostUpdatePromptsHost(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var shortcutStep by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(2) }
+    // Saved, so a rotation keeps it on screen.
+    var showOutsideWorkouts by rememberSaveable { mutableStateOf(false) }
     var showMeetDeveloper by remember { mutableStateOf(false) }
     var showHostedUpsell by remember { mutableStateOf(false) }
     var waitingForPaywall by remember { mutableStateOf(false) }
@@ -347,12 +398,31 @@ fun PostUpdatePromptsHost(
         // above opens it and nothing else here shows.
         if (WrappedLoader.launchStep(container) != WrappedLaunchStep.None) return@LaunchedEffect
         // Still open after a rotation: the asks it has just made must not count as done here.
-        if (shortcutStep in 0..1) return@LaunchedEffect
+        if (showOutsideWorkouts || shortcutStep in 0..1) return@LaunchedEffect
+        // Both reads wait for what is saved. Without a readable profile there is no setting to
+        // offer, so this waits for a later launch.
+        val outsideWorkouts = container.profileRepository.current()?.let { profile ->
+            PostUpdatePromptRules.outsideWorkouts(
+                seen = prefs.hasSeenOutsideWorkoutsIntro.first(),
+                trainsOutsideApp = profile.trainsOutsideApp,
+                workouts = container.workoutRepository.state.first(),
+                today = LocalDate.now()
+            )
+        }
+        when (outsideWorkouts) {
+            PostUpdatePromptRules.OutsideWorkouts.SHOW -> {
+                // Alone on its launch; when it cannot be shown now it waits for the next one.
+                if (canInterrupt()) showOutsideWorkouts = true
+                return@LaunchedEffect
+            }
+            PostUpdatePromptRules.OutsideWorkouts.DONE -> prefs.setHasSeenOutsideWorkoutsIntro(true)
+            PostUpdatePromptRules.OutsideWorkouts.SEEN, null -> Unit
+        }
         val askedBefore = prefs.updateAsksMade()
         val savedStep = prefs.shortcutIntroStep.first()
         val pendingStep = PostUpdatePromptRules.settledShortcutStep(savedStep, askedBefore)
         if (pendingStep != savedStep) prefs.setShortcutIntroStep(pendingStep)
-        if (pendingStep in 0..1) {
+        if (PostUpdatePromptRules.shouldIntroduceShortcuts(outsideWorkouts, pendingStep)) {
             if (!container.voiceAssistant.isActive) {
                 shortcutAskedBefore = askedBefore
                 shortcutStep = pendingStep
@@ -459,6 +529,21 @@ fun PostUpdatePromptsHost(
 
     wrappedFollowUpStep?.let { step ->
         WrappedFollowUps(container, startStep = step, persist = true, onFinished = { wrappedFollowUpStep = null })
+    }
+
+    if (enabled && showOutsideWorkouts) {
+        // Only its own buttons count as having seen it, so a killed app shows it again.
+        OutsideWorkoutsDialog(
+            onTurnOn = {
+                showOutsideWorkouts = false
+                onTurnOnOutsideWorkouts()
+                scope.launch { prefs.setHasSeenOutsideWorkoutsIntro(true) }
+            },
+            onNotNow = {
+                showOutsideWorkouts = false
+                scope.launch { prefs.setHasSeenOutsideWorkoutsIntro(true) }
+            }
+        )
     }
 
     if (enabled && shortcutStep in 0..1) {
@@ -586,6 +671,41 @@ fun PostUpdatePromptsHost(
                     finishFlow()
                 }
             }
+        )
+    }
+}
+
+/** Offers "I work out outside Fud AI" from Settings, in the words that explain it there. */
+@Composable
+private fun OutsideWorkoutsDialog(onTurnOn: () -> Unit, onNotNow: () -> Unit) {
+    FudGlassDialog(onDismissRequest = {}) {
+        // Long translations and large text scroll; the buttons below stay in view.
+        Column(
+            Modifier
+                .weight(1f, fill = false)
+                .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                FudIconBubble(icon = Icons.Outlined.FitnessCenter)
+                Spacer(Modifier.width(12.dp))
+                Text(
+                    text = stringResource(R.string.post_update_outside_workouts_title),
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+            Text(
+                text = stringResource(R.string.settings_help_trains_outside_app),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f)
+            )
+        }
+        FudGlassDialogActions(
+            primaryText = stringResource(R.string.cloud_backup_turn_on),
+            onPrimary = onTurnOn,
+            dismissText = stringResource(R.string.post_update_product_hunt_not_now),
+            onDismiss = onNotNow
         )
     }
 }

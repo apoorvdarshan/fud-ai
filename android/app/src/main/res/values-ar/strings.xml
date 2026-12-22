@@ -1335,6 +1335,7 @@
     <string name="post_update_meet_dev_title">تعرّف على المطوّر</string>
     <string name="post_update_meet_dev_greeting">مرحبًا، أنا Apoorv 👋</string>
     <string name="post_update_meet_dev_body">أبني Fud AI بمفردي وبشكل مفتوح. تعال وقل مرحبًا، أو شارك ملاحظاتك، أو تابع فقط — فهذا يساعد حقًا.</string>
+    <string name="post_update_outside_workouts_title">هل تتمرّن خارج Fud AI؟</string>
     <string name="home_menu_barcode">الرمز الشريطي</string>
     <string name="settings_calc_methods">طرق الحساب</string>
     <string name="settings_max_tokens">الحد الأقصى لرموز الرد</string>

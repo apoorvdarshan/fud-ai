@@ -1450,6 +1450,7 @@
     <string name="post_update_meet_dev_title">Seznam se s vývojářem</string>
     <string name="post_update_meet_dev_greeting">Ahoj, já jsem Apoorv 👋</string>
     <string name="post_update_meet_dev_body">Fud AI stavím sám a otevřeně. Přijď pozdravit, podělit se o zpětnou vazbu nebo jen sledovat dění — opravdu to pomáhá.</string>
+    <string name="post_update_outside_workouts_title">Cvičíš mimo Fud AI?</string>
     <string name="settings_calc_intro">Tvoje denní kalorické a makro cíle nastavuje AI. Když klepneš na Přepočítat cíle — nebo automaticky zhruba jednou týdně, pokud jsou zapnuté Adaptivní cíle — pošle Fud AI tvému AI poskytovateli tvůj profil, referenční rovnice níže, denní nutriční součty bez citlivých údajů, přesné datované hodnoty váhy, tělesného tuku a tělesných měr, souhrnné počty tréninků, jejich délku, série a opakování a volitelně energii z Health Connect. Názvy jídel, poznámky, fotky, ingredience ani názvy cviků se pro tento výpočet neposílají. Vyjde z těchto recenzovaných vzorců a přizpůsobí je tvým skutečným datům pro odhad tvého skutečného udržovacího příjmu a cílů.</string>
     <string name="settings_calc_sec_bmr">Klidový metabolismus (BMR)</string>
     <string name="settings_calc_sec_tdee">Denní energetický výdej (TDEE)</string>

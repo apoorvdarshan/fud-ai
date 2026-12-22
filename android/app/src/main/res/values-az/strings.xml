@@ -1295,6 +1295,7 @@
     <string name="post_update_meet_dev_title">Tərtibatçı ilə tanış olun</string>
     <string name="post_update_meet_dev_greeting">Salam, mən Apoorv-am 👋</string>
     <string name="post_update_meet_dev_body">Fud AI-ı tək və açıq şəkildə hazırlayıram. Gəlin salam deyin, rəyinizi bölüşün və ya sadəcə izləyin — bu, həqiqətən kömək edir.</string>
+    <string name="post_update_outside_workouts_title">Fud AI-dən kənarda məşq edirsən?</string>
     <string name="home_menu_barcode">Barkod</string>
     <string name="settings_calc_methods">Hesablama üsulları</string>
     <string name="settings_max_tokens">Cavab tokenlərinin maksimumu</string>

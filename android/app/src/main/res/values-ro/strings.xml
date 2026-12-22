@@ -1305,6 +1305,7 @@
     <string name="post_update_meet_dev_title">Cunoaște dezvoltatorul</string>
     <string name="post_update_meet_dev_greeting">Salut, sunt Apoorv 👋</string>
     <string name="post_update_meet_dev_body">Construiesc Fud AI singur, transparent. Vino să saluți, să-ți spui părerea sau doar să urmărești — chiar ajută.</string>
+    <string name="post_update_outside_workouts_title">Te antrenezi în afara Fud AI?</string>
     <string name="home_menu_barcode">Cod de bare</string>
     <string name="settings_calc_methods">Metode de calcul</string>
     <string name="settings_max_tokens">Număr maxim de tokenuri de răspuns</string>

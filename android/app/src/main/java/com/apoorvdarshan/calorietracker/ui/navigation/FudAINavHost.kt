@@ -458,6 +458,8 @@ internal fun FudAINavHost(
                 // screen still gets it.
                 wrappedLaunchAllowed = allowUpdatePrompts && container.backgroundServicesEnabled,
                 launchId = launchId,
+                // The same change as the switch in Settings.
+                onTurnOnOutsideWorkouts = { settingsViewModel.updateProfile { it.copy(trainsOutsideApp = true) } },
                 onOpenBluetoothScale = {
                     // Under Settings, so that going back from the scale's screen lands there.
                     if (nav.current() != FudAIRoutes.SETTINGS) {

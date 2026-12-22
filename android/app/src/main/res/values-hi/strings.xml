@@ -1295,6 +1295,7 @@
     <string name="post_update_meet_dev_title">डेवलपर से मिलें</string>
     <string name="post_update_meet_dev_greeting">नमस्ते, मैं Apoorv हूँ 👋</string>
     <string name="post_update_meet_dev_body">मैं Fud AI को अकेले और खुले तौर पर बनाता हूँ। आइए नमस्ते कहें, फ़ीडबैक साझा करें या बस साथ जुड़े रहें — इससे सच में मदद मिलती है।</string>
+    <string name="post_update_outside_workouts_title">क्या आपका वर्कआउट Fud AI के बाहर होता है?</string>
     <string name="home_menu_barcode">बारकोड</string>
     <string name="settings_calc_methods">गणना विधियाँ</string>
     <string name="settings_max_tokens">अधिकतम रिस्पॉन्स टोकन</string>

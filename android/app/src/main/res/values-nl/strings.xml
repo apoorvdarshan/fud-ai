@@ -1295,6 +1295,7 @@
     <string name="post_update_meet_dev_title">Maak kennis met de ontwikkelaar</string>
     <string name="post_update_meet_dev_greeting">Hoi, ik ben Apoorv 👋</string>
     <string name="post_update_meet_dev_body">Ik bouw Fud AI in mijn eentje, in de openbaarheid. Kom gedag zeggen, deel feedback of volg gewoon mee — het helpt echt.</string>
+    <string name="post_update_outside_workouts_title">Train je buiten Fud AI?</string>
     <string name="home_menu_barcode">Streepjescode</string>
     <string name="settings_calc_methods">Berekeningsmethoden</string>
     <string name="settings_max_tokens">Max. antwoordtokens</string>

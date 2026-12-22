@@ -1288,6 +1288,7 @@
     <string name="post_update_meet_dev_title">개발자 소개</string>
     <string name="post_update_meet_dev_greeting">안녕하세요, Apoorv입니다 👋</string>
     <string name="post_update_meet_dev_body">저는 Fud AI를 혼자서 공개적으로 만들고 있습니다. 인사하거나 의견을 나누거나 그냥 지켜봐 주셔도 정말 큰 도움이 됩니다.</string>
+    <string name="post_update_outside_workouts_title">Fud AI 밖에서 운동하시나요?</string>
     <string name="home_menu_barcode">바코드</string>
     <string name="settings_calc_methods">계산 방법</string>
     <string name="settings_max_tokens">최대 응답 토큰</string>

@@ -133,7 +133,6 @@ internal fun CopyFromDaySheet(
     val groups = remember(sourceEntries) {
         foodLogMealGroups(sourceEntries, FoodLogSortOrder.STANDARD)
     }
-    val targetText = if (targetDate == LocalDate.now()) "today" else targetDate.format(dateFmt)
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -166,7 +165,8 @@ internal fun CopyFromDaySheet(
                     }
                     Spacer(Modifier.height(8.dp))
                     Text(
-                        "Foods will be copied to $targetText. Original entries stay unchanged.",
+                        if (targetDate == LocalDate.now()) stringResource(R.string.copy_foods_note_today)
+                        else stringResource(R.string.copy_foods_note_date, targetDate.format(dateFmt)),
                         fontSize = 13.sp,
                         color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
                         modifier = Modifier.padding(horizontal = 18.dp)
@@ -199,7 +199,13 @@ internal fun CopyFromDaySheet(
             } else {
                 item {
                     FudGlassPrimaryButton(
-                        text = pluralStringResource(R.plurals.copy_foods_to, sourceEntries.size, sourceEntries.size, targetText),
+                        text = if (targetDate == LocalDate.now()) {
+                            pluralStringResource(R.plurals.copy_foods_today, sourceEntries.size, sourceEntries.size)
+                        } else {
+                            pluralStringResource(
+                                R.plurals.copy_foods_to, sourceEntries.size, sourceEntries.size, targetDate.format(dateFmt)
+                            )
+                        },
                         onClick = { onCopy(sourceEntries) },
                         modifier = Modifier
                             .fillMaxWidth()

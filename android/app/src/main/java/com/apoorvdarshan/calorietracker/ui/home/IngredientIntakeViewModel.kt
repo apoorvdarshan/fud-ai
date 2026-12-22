@@ -36,7 +36,7 @@ internal class IngredientIntakeViewModel : ViewModel() {
     fun analyze(
         imageBytes: ByteArray?,
         imageStore: FoodImageStore,
-        failureMessage: String,
+        failureMessage: (Exception) -> String,
         block: suspend () -> FoodAnalysis
     ) = start(imageStore, failureMessage, loadImage = { imageBytes }, analyze = { block() })
 
@@ -45,7 +45,7 @@ internal class IngredientIntakeViewModel : ViewModel() {
         resolver: ContentResolver,
         uri: Uri,
         imageStore: FoodImageStore,
-        failureMessage: String,
+        failureMessage: (Exception) -> String,
         block: suspend (ByteArray) -> FoodAnalysis
     ) = start(
         imageStore,
@@ -53,14 +53,14 @@ internal class IngredientIntakeViewModel : ViewModel() {
         loadImage = {
             withContext(Dispatchers.IO) {
                 ContentUriBytes.readBounded(resolver, uri)
-            } ?: throw IllegalStateException(failureMessage)
+            } ?: throw IllegalStateException()
         },
-        analyze = { bytes -> block(bytes ?: throw IllegalStateException(failureMessage)) }
+        analyze = { bytes -> block(bytes ?: throw IllegalStateException()) }
     )
 
     private fun start(
         imageStore: FoodImageStore,
-        failureMessage: String,
+        failureMessage: (Exception) -> String,
         loadImage: suspend () -> ByteArray?,
         analyze: suspend (ByteArray?) -> FoodAnalysis
     ) {
@@ -83,7 +83,7 @@ internal class IngredientIntakeViewModel : ViewModel() {
             } catch (error: Exception) {
                 deleteOwnedImage(imageStore, storedFilename)
                 mutableState.value = IngredientIntakeState(
-                    error = error.message?.takeIf { it.isNotBlank() } ?: failureMessage
+                    error = failureMessage(error)
                 )
             }
         }

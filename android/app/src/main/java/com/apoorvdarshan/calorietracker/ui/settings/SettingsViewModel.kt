@@ -1419,15 +1419,16 @@ class SettingsViewModel(val container: AppContainer) : ViewModel() {
                     val routed = container.hostedUi.handle(e)
                     _ui.value = _ui.value.copy(
                         recalculatingGoals = false,
-                        adaptiveGoalAlertTitle = if (routed) null else "Couldn't Recalculate",
+                        adaptiveGoalAlertTitle = if (routed) null else container.appContext.getString(R.string.settings_recalculate_failed_title),
                         adaptiveGoalAlertMessage = if (routed) null else e.userMessage(container.appContext)
                     )
                     return@launch
                 }
                 _ui.value = _ui.value.copy(
                     recalculatingGoals = false,
-                    adaptiveGoalAlertTitle = "Couldn't Recalculate",
-                    adaptiveGoalAlertMessage = "Fud AI couldn't reach your AI provider, so your goals are unchanged. Check your AI provider and API key in Settings, then try again. (${e.localizedMessage ?: "no response"})"
+                    adaptiveGoalAlertTitle = container.appContext.getString(R.string.settings_recalculate_failed_title),
+                    adaptiveGoalAlertMessage = container.appContext.getString(R.string.settings_recalculate_failed_message) +
+                        ((e as? AiError)?.userMessage(container.appContext) ?: e.localizedMessage)?.let { " ($it)" }.orEmpty()
                 )
                 return@launch
             }

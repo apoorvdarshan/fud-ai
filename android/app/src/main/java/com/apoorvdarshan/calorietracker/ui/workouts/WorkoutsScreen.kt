@@ -260,7 +260,7 @@ internal fun WorkoutModeToggleButton(
     ) {
         Icon(
             imageVector = if (mode == WorkoutTabMode.LOG) Icons.Filled.FitnessCenter else Icons.Filled.SportsGymnastics,
-            contentDescription = if (mode == WorkoutTabMode.LOG) "Show exercise library" else "Show workout log",
+            contentDescription = stringResource(if (mode == WorkoutTabMode.LOG) R.string.workout_show_library else R.string.workout_show_log),
             tint = AppColors.Calorie,
             modifier = Modifier.size(24.dp)
         )

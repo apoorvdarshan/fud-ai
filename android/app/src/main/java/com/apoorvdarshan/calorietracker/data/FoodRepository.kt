@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.data
 
+import com.apoorvdarshan.calorietracker.models.CombinedMeal
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -148,7 +149,10 @@ class FoodRepository(
      * Merge selected diary foods into one combined meal entry and remove the
      * originals so macros are not double-counted.
      */
-    suspend fun combineIntoMeal(entryIds: Collection<UUID>): FoodEntry? {
+    suspend fun combineIntoMeal(
+        entryIds: Collection<UUID>,
+        name: (List<FoodEntry>) -> String = { CombinedMeal.combinedName(it) }
+    ): FoodEntry? {
         ensureFavoritesMigrated()
         val idSet = entryIds.toSet()
         if (idSet.size < 2) return null
@@ -157,7 +161,7 @@ class FoodRepository(
         prefs.mergeFoodEntriesUnlessFasting { current ->
             selected = current.filter { it.id in idSet }
             if (selected.size < 2) return@mergeFoodEntriesUnlessFasting null
-            val merged = combineFoodEntries(selected)
+            val merged = combineFoodEntries(selected, name(selected))
             combined = merged
             current.filter { it.id !in idSet } + merged
         }

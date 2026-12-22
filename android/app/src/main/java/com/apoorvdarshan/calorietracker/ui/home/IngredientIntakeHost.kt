@@ -50,6 +50,7 @@ import com.apoorvdarshan.calorietracker.AppContainer
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.MealIngredient
 import com.apoorvdarshan.calorietracker.models.toMealIngredient
+import com.apoorvdarshan.calorietracker.services.ai.AiError
 import com.apoorvdarshan.calorietracker.services.ai.FoodAnalysis
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialog
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassPrimaryButton
@@ -103,9 +104,15 @@ internal fun IngredientIntakeSection(
     }
 
     val analysisFailedMessage = stringResource(R.string.error_analysis_failed)
+    val appContext = ctx.applicationContext
+    val failureMessage = { error: Exception ->
+        (error as? AiError)?.userMessage(appContext)
+            ?: error.message?.takeIf { it.isNotBlank() }
+            ?: analysisFailedMessage
+    }
 
     fun runAnalysis(imageBytes: ByteArray? = null, block: suspend () -> FoodAnalysis) {
-        intake.analyze(imageBytes, container.imageStore, analysisFailedMessage, block)
+        intake.analyze(imageBytes, container.imageStore, failureMessage, block)
     }
 
     val photoPicker = rememberLauncherForActivityResult(
@@ -116,7 +123,7 @@ internal fun IngredientIntakeSection(
             ctx.applicationContext.contentResolver,
             uri,
             container.imageStore,
-            analysisFailedMessage
+            failureMessage
         ) { bytes -> analyzeImage(bytes) }
     }
 

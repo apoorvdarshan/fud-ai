@@ -1,5 +1,7 @@
 package com.apoorvdarshan.calorietracker.models
 
+import androidx.annotation.StringRes
+import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.data.ExerciseItem
 import com.apoorvdarshan.calorietracker.services.ai.AiPrompts
 import kotlinx.serialization.Serializable
@@ -12,31 +14,31 @@ import java.util.UUID
 data class WorkoutTextDraft(val date: String, val exercises: List<WorkoutTextExercise>) {
     fun planned(library: List<ExerciseItem>, today: LocalDate = LocalDate.now()): List<PlannedExercise> {
         val day = LocalDate.parse(date)
-        require(!day.isAfter(today)) { "Choose today or an earlier date." }
-        require(exercises.size in 1..30) { "Add between 1 and 30 exercises." }
+        requireWorkout(!day.isAfter(today), R.string.workout_text_error_date, "Choose today or an earlier date.")
+        requireWorkout(exercises.size in 1..30, R.string.workout_text_error_exercise_count, "Add between 1 and 30 exercises.")
         return exercises.map { entry ->
             val item = entry.exerciseId?.let { id ->
-                library.find { it.id == id } ?: error("Exercise not found. Describe the exercise again.")
+                library.find { it.id == id } ?: throw WorkoutTextException(R.string.workout_text_error_exercise_missing, "Exercise not found. Describe the exercise again.")
             }
-            require(entry.name.isNotBlank() && entry.name.length <= 120) { "Enter an activity name." }
+            requireWorkout(entry.name.isNotBlank() && entry.name.length <= 120, R.string.workout_text_error_name, "Enter an activity name.")
             val minutes = entry.minutes.takeIf { it.isNotBlank() }?.let {
                 it.replace(',', '.').toDoubleOrNull()?.takeIf { n -> n.isFinite() && n > 0 && n <= 1440 }
-                    ?: error("Duration must be between 0 and 1,440 minutes.")
+                    ?: throw WorkoutTextException(R.string.workout_text_error_duration, "Duration must be between 0 and 1,440 minutes.")
             }
-            require(entry.sets.size <= 12) { "Use at most 12 sets per exercise." }
-            require(entry.unit in listOf("kg", "lbs")) { "Choose kg or lbs." }
+            requireWorkout(entry.sets.size <= 12, R.string.workout_text_error_set_count, "Use at most 12 sets per exercise.")
+            requireWorkout(entry.unit in listOf("kg", "lbs"), R.string.workout_text_error_unit, "Choose kg or lbs.")
             val intensity = WorkoutIntensity.entries.find { it.name.lowercase() == entry.intensity }
-                ?: error("Choose light, moderate, or vigorous effort.")
+                ?: throw WorkoutTextException(R.string.workout_text_error_effort, "Choose light, moderate, or vigorous effort.")
             val sets = entry.sets.map { set ->
                 val reps = set.reps.toIntOrNull()
                 if (reps == null) throw missingDetails(entry, item)
-                require(reps in 1..999) { "Enter 1–999 reps for each set." }
+                requireWorkout(reps in 1..999, R.string.workout_text_error_reps, "Enter 1–999 reps for each set.")
                 val weight = set.weight.takeIf { it.isNotBlank() }?.let {
                     it.replace(',', '.').toDoubleOrNull()?.takeIf { n -> n.isFinite() && n in 0.0..1500.0 }
-                        ?: error("Enter a valid weight between 0 and 1,500.")
+                        ?: throw WorkoutTextException(R.string.workout_text_error_weight, "Enter a valid weight between 0 and 1,500.")
                 }
                 val rpe = set.rpe.takeIf { it.isNotBlank() }?.replace(',', '.')?.toDoubleOrNull()
-                require(set.rpe.isBlank() || (rpe != null && rpe.isFinite() && rpe in 1.0..10.0)) { "Enter an RPE from 1 to 10." }
+                requireWorkout(set.rpe.isBlank() || (rpe != null && rpe.isFinite() && rpe in 1.0..10.0), R.string.workout_text_error_rpe, "Enter an RPE from 1 to 10.")
                 PlannedSet(weight = weight?.toString().orEmpty(), reps = reps.toString(),
                     rpe = rpe?.toString().orEmpty(), rpeScale = rpe?.let { WorkoutRpeScale.STRENGTH },
                     weightUnit = WorkoutWeightUnit.fromStorage(entry.unit))
@@ -45,7 +47,8 @@ data class WorkoutTextDraft(val date: String, val exercises: List<WorkoutTextExe
             if (item == null && (minutes == null || sets.isNotEmpty())) {
                 throw WorkoutClarification(
                     "Which variation of ${entry.name} did you do?",
-                    listOf("Barbell", "Dumbbells", "Machine")
+                    listOf("Barbell", "Dumbbells", "Machine"),
+                    R.string.workout_text_question_variation, entry.exerciseId, entry.name
                 )
             }
             val base = item?.let(PlannedExercise::from) ?: PlannedExercise(
@@ -62,15 +65,17 @@ data class WorkoutTextDraft(val date: String, val exercises: List<WorkoutTextExe
     private fun missingDetails(entry: WorkoutTextExercise, item: ExerciseItem?): Nothing {
         val name = entry.name.trim().ifBlank { "that exercise" }
         if (item?.category.equals("cardio", ignoreCase = true)) {
-            throw WorkoutClarification("How many minutes of $name did you do?", listOf("10", "20", "30", "45"))
+            throw WorkoutClarification("How many minutes of $name did you do?", listOf("10", "20", "30", "45"),
+                R.string.workout_text_question_minutes, entry.exerciseId, name)
         }
-        throw WorkoutClarification("How many sets and reps of $name did you do?", listOf("3x10", "3x8", "3x12"))
+        throw WorkoutClarification("How many sets and reps of $name did you do?", listOf("3x10", "3x8", "3x12"),
+            R.string.workout_text_question_sets, entry.exerciseId, name)
     }
 
     companion object {
         fun parse(response: String, library: List<ExerciseItem>, today: LocalDate = LocalDate.now()): WorkoutTextDraft {
             val start = response.indexOf('{'); val end = response.lastIndexOf('}')
-            require(start >= 0 && end >= start) { "Could not read the workout. Please try again." }
+            requireWorkout(start >= 0 && end >= start, R.string.workout_text_error_unreadable, "Could not read the workout. Please try again.")
             val root = Json.parseToJsonElement(response.substring(start, end + 1)).jsonObject
             val question = root["question"]?.jsonPrimitive?.contentOrNull
             if (!question.isNullOrBlank()) throw WorkoutClarification(question,
@@ -149,8 +154,24 @@ data class WorkoutTextExercise(
 @Serializable
 data class WorkoutTextSet(val id: String = UUID.randomUUID().toString(), val weight: String = "", val reps: String = "", val rpe: String = "")
 
-/** Clarification is a conversation turn, not a failed request. */
-class WorkoutClarification(question: String, options: List<String> = emptyList()) : IllegalArgumentException(question.take(500)) {
+/** A problem with the workout. The English message goes to the voice assistant; screens show [messageRes]. */
+class WorkoutTextException(@param:StringRes val messageRes: Int, message: String) : IllegalArgumentException(message)
+
+private fun requireWorkout(valid: Boolean, @StringRes messageRes: Int, message: String) {
+    if (!valid) throw WorkoutTextException(messageRes, message)
+}
+
+/**
+ * Clarification is a conversation turn, not a failed request. A question the app asks itself has
+ * a [questionRes] for screens to show with the exercise's name; the AI's own questions have none.
+ */
+class WorkoutClarification(
+    question: String,
+    options: List<String> = emptyList(),
+    @param:StringRes val questionRes: Int? = null,
+    val exerciseId: String? = null,
+    val exerciseName: String = ""
+) : IllegalArgumentException(question.take(500)) {
     val options: List<String> = options.map { it.trim().take(80) }.filter { it.isNotBlank() }.distinct().take(4)
         .ifEmpty { listOf("Barbell", "Dumbbells", "Machine", "Seated", "Standing")
             .filter { question.contains(it, ignoreCase = true) }.take(4) }
@@ -162,8 +183,8 @@ data class WorkoutFollowUp(val question: String, val answer: String)
 @Serializable
 data class WorkoutConversation(val original: String, val turns: List<WorkoutFollowUp> = emptyList()) {
     fun answering(question: String, answer: String): WorkoutConversation {
-        require(answer.isNotBlank() && answer.length <= 500) { "Reply in up to 500 characters." }
-        require(turns.size < 6) { "Please start over with the details gathered so far." }
+        requireWorkout(answer.isNotBlank() && answer.length <= 500, R.string.workout_text_error_answer_length, "Reply in up to 500 characters.")
+        requireWorkout(turns.size < 6, R.string.workout_text_error_too_many_replies, "Please start over with the details gathered so far.")
         return copy(turns = turns + WorkoutFollowUp(question.take(500), answer.trim()))
     }
     fun requestDescription(): String = if (turns.isEmpty()) original else buildJsonObject {

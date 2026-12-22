@@ -485,7 +485,11 @@ internal fun UpdateRow(
         is AndroidUpdateState.Available -> AboutRow(
             icon = Icons.Filled.SystemUpdate,
             label = stringResource(R.string.about_update_available),
-            subtitle = stringResource(R.string.about_update_details_format, state.current, state.latest),
+            subtitle = stringResource(
+                R.string.about_update_details_format,
+                state.current,
+                state.latestBuild?.let { stringResource(R.string.about_update_build, it) } ?: state.latest
+            ),
             showDot = true,
             trailing = {
                 Text(

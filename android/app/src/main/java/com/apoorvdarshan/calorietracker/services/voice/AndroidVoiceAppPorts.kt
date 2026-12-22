@@ -1,6 +1,7 @@
 package com.apoorvdarshan.calorietracker.services.voice
 
 import com.apoorvdarshan.calorietracker.AppContainer
+import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.data.ExerciseItem
 import com.apoorvdarshan.calorietracker.data.ExerciseRepository
 import com.apoorvdarshan.calorietracker.models.AutoBalanceMacro
@@ -241,7 +242,8 @@ class AndroidVoiceAppPorts(
         BarcodeProductLookup.lookup(
             barcode = barcode,
             usdaApiKey = container.keyStore.usdaFoodDataCentralApiKey(),
-            savedLabelEntries = { container.foodRepository.entries.first() }
+            savedLabelEntries = { container.foodRepository.entries.first() },
+            fallbackName = { container.appContext.getString(R.string.barcode_fallback_name, it) }
         )
     )
 

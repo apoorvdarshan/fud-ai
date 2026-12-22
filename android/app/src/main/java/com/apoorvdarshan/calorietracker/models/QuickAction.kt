@@ -1,16 +1,19 @@
 package com.apoorvdarshan.calorietracker.models
 
-enum class QuickAction(val title: String) {
-    CAMERA("Camera"),
-    PHOTOS("Photos"),
-    VOICE("Voice"),
-    TEXT("Text"),
-    BARCODE("Barcode"),
-    FAVORITES("Favorites"),
-    FREQUENT("Frequent"),
-    RECENT("Recent"),
-    MANUAL("Manual"),
-    FASTING("Fasting");
+import androidx.annotation.StringRes
+import com.apoorvdarshan.calorietracker.R
+
+enum class QuickAction(@param:StringRes val titleRes: Int) {
+    CAMERA(R.string.home_menu_camera),
+    PHOTOS(R.string.quick_action_photos),
+    VOICE(R.string.home_menu_voice),
+    TEXT(R.string.workout_text_menu),
+    BARCODE(R.string.home_menu_barcode),
+    FAVORITES(R.string.saved_meals_tab_favorites),
+    FREQUENT(R.string.saved_meals_tab_frequent),
+    RECENT(R.string.quick_action_recent),
+    MANUAL(R.string.quick_action_manual),
+    FASTING(R.string.fasting);
 
     companion object {
         val Defaults = listOf(CAMERA, VOICE, BARCODE)

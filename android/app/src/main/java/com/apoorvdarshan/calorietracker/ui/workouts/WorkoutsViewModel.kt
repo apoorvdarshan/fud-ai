@@ -2,15 +2,18 @@ package com.apoorvdarshan.calorietracker.ui.workouts
 
 import android.app.Application
 import android.content.Context
+import androidx.annotation.StringRes
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.data.ExerciseItem
 import com.apoorvdarshan.calorietracker.data.ExerciseRepository
 import com.apoorvdarshan.calorietracker.data.ExerciseSort
 import com.apoorvdarshan.calorietracker.data.WorkoutRepository
+import com.apoorvdarshan.calorietracker.models.ExerciseLiftSet
 import com.apoorvdarshan.calorietracker.models.Gender
 import com.apoorvdarshan.calorietracker.models.ExerciseTimerAction
 import com.apoorvdarshan.calorietracker.models.WorkoutIntensity
@@ -71,7 +74,7 @@ data class WorkoutDiaryUiState(
     val weightUnit: WorkoutWeightUnit = WorkoutWeightUnit.LBS,
     val visualGender: Gender = Gender.MALE,
     val isCalculatingBurn: Boolean = false,
-    val notice: String? = null
+    @param:StringRes val noticeRes: Int? = null
 ) {
     val performedSetCount: Int
         get() = exercises.sumOf { exercise -> exercise.sets.count { it.reps.isNotBlank() } }
@@ -98,7 +101,7 @@ class WorkoutsViewModel(app: Application) : AndroidViewModel(app) {
     private var restTimer: WorkoutRestTimerController? = null
     private var repositoryJob: Job? = null
     private var latestPersistedState = WorkoutPersistedState()
-    private var exerciseLiftSummaries: Map<String, String?> = emptyMap()
+    private var lastExerciseLiftSets: Map<String, List<ExerciseLiftSet>> = emptyMap()
     private var exerciseLiftSummaryInputs: ExerciseLiftSummaryInputs? = null
     private var bodyWeightKg = 70.0
     private var workoutWeightUnit = WorkoutWeightUnit.LBS
@@ -483,7 +486,7 @@ class WorkoutsViewModel(app: Application) : AndroidViewModel(app) {
         if (diaryUiState.isCalculatingBurn) return
         if (diaryUiState.exercises.none { it.hasCalculableWork }) {
             diaryUiState = diaryUiState.copy(
-                notice = "Stop and save an exercise timer, or enter reps for at least one set, before calculating workout calories."
+                noticeRes = R.string.workout_log_first_message
             )
             return
         }
@@ -500,19 +503,19 @@ class WorkoutsViewModel(app: Application) : AndroidViewModel(app) {
             )
             diaryUiState = diaryUiState.copy(
                 isCalculatingBurn = false,
-                notice = if (saved == null) {
-                    "Stop and save an exercise timer, or enter reps for at least one set, before calculating workout calories."
-                } else null
+                noticeRes = if (saved == null) R.string.workout_log_first_message else null
             )
         }
     }
 
     fun dismissNotice() {
-        diaryUiState = diaryUiState.copy(notice = null)
+        diaryUiState = diaryUiState.copy(noticeRes = null)
     }
 
-    fun lastExerciseLiftSummary(itemId: String, name: String): String? =
-        exerciseLiftSummaries[liftSummaryKey(itemId, name)]
+    fun lastExerciseLiftSummary(itemId: String, name: String, repsText: (String) -> String): String? =
+        lastExerciseLiftSets[liftSummaryKey(itemId, name)]
+            ?.let { ExerciseLiftHistory.formatSummary(it, workoutWeightUnit, repsText) }
+            ?.takeIf { it.isNotEmpty() }
 
     fun exerciseLiftHistory(itemId: String, name: String): List<ExerciseLiftDay> =
         ExerciseLiftHistory.history(
@@ -600,7 +603,6 @@ class WorkoutsViewModel(app: Application) : AndroidViewModel(app) {
 
     private data class ExerciseLiftSummaryInputs(
         val beforeKey: String,
-        val weightUnit: WorkoutWeightUnit,
         val historyToken: Int,
         val exerciseKeys: Set<String>
     )
@@ -626,23 +628,22 @@ class WorkoutsViewModel(app: Application) : AndroidViewModel(app) {
             .toSet()
         val inputs = ExerciseLiftSummaryInputs(
             beforeKey = beforeKey,
-            weightUnit = workoutWeightUnit,
             historyToken = completedSessionsHistoryToken(latestPersistedState),
             exerciseKeys = exerciseKeys
         )
         if (inputs == exerciseLiftSummaryInputs) return
         exerciseLiftSummaryInputs = inputs
-        exerciseLiftSummaries = diaryUiState.exercises
+        lastExerciseLiftSets = diaryUiState.exercises
             .asSequence()
             .filterNot { it.isCardio }
             .associate { exercise ->
-                liftSummaryKey(exercise.itemId, exercise.name) to ExerciseLiftHistory.lastSummary(
+                liftSummaryKey(exercise.itemId, exercise.name) to ExerciseLiftHistory.history(
                     latestPersistedState,
                     exercise.itemId,
                     exercise.name,
                     beforeKey,
-                    workoutWeightUnit
-                )
+                    limit = 1
+                ).firstOrNull()?.sets.orEmpty()
             }
     }
 

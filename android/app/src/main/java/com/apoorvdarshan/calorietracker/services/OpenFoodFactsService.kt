@@ -311,7 +311,7 @@ object OpenFoodFactsService {
         if (primary != null && brand != null && !primary.lowercase(Locale.US).contains(brand.lowercase(Locale.US))) {
             return "$brand $primary"
         }
-        return primary ?: brand ?: "Barcode $barcode"
+        return primary ?: brand ?: BarcodeProductLookup.placeholderName(barcode)
     }
 
     private fun firstNonEmpty(vararg values: String?): String? =

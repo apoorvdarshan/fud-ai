@@ -28,10 +28,11 @@ internal fun WorkoutSettings(
 ) {
     SectionCard {
         SettingChoiceRow(stringResource(R.string.settings_training_split), ui.workoutSplit, WorkoutSplit.SelectableValues,
-            Icons.Outlined.FitnessCenter, optionLabel = { it.title }, onSelect = vm::selectWorkoutSplit)
+            Icons.Outlined.FitnessCenter, optionLabel = { stringResource(it.titleRes) }, onSelect = vm::selectWorkoutSplit)
         HorizontalDivider()
         SettingChoiceRow(stringResource(R.string.settings_rpe_scale), ui.workoutRpeScale, WorkoutRpeScale.entries,
-            Icons.Outlined.Speed, optionLabel = { it.title }, subtitle = { it.inputPlaceholder }, onSelect = vm::selectWorkoutRpeScale)
+            Icons.Outlined.Speed, optionLabel = { if (it == WorkoutRpeScale.STRENGTH) stringResource(R.string.workout_rpe_scale_strength) else it.title },
+            subtitle = { it.inputPlaceholder }, onSelect = vm::selectWorkoutRpeScale)
         Text(
             stringResource(R.string.settings_rpe_guide),
             fontSize = 12.sp,

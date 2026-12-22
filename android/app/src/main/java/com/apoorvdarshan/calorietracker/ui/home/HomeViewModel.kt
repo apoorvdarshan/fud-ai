@@ -10,6 +10,7 @@ import com.apoorvdarshan.calorietracker.AppContainer
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.data.AnalysisDurationEstimate
 import com.apoorvdarshan.calorietracker.models.BarcodeLabelMemory
+import com.apoorvdarshan.calorietracker.models.CombinedMeal
 import com.apoorvdarshan.calorietracker.models.FoodEntry
 import com.apoorvdarshan.calorietracker.models.WeightEntry
 import com.apoorvdarshan.calorietracker.models.FastingSession
@@ -740,7 +741,8 @@ viewModelScope.launch {
                         } else {
                             OpenFoodFactsService.lookupWithImage(code)
                         }
-                    }
+                    },
+                    fallbackName = { container.appContext.getString(R.string.barcode_fallback_name, it) }
                 )
                 ensureActive()
                 when (outcome) {
@@ -1195,7 +1197,8 @@ viewModelScope.launch {
             BarcodeProductLookup.lookup(
                 barcode = barcode,
                 usdaApiKey = container.keyStore.usdaFoodDataCentralApiKey(),
-                savedLabelEntries = { container.foodRepository.entries.first() }
+                savedLabelEntries = { container.foodRepository.entries.first() },
+                fallbackName = { container.appContext.getString(R.string.barcode_fallback_name, it) }
             )
         }
 
@@ -1205,7 +1208,12 @@ viewModelScope.launch {
             return
         }
         viewModelScope.launch {
-            val combined = container.foodRepository.combineIntoMeal(ids)
+            val combined = container.foodRepository.combineIntoMeal(ids) { entries ->
+                val context = container.appContext
+                CombinedMeal.combinedName(entries, context.getString(R.string.combined_meal_name)) { names, more ->
+                    context.getString(R.string.combined_meal_more, names, more)
+                }
+            }
             if (combined == null) {
                 reportFoodBlockedByFast()
             }

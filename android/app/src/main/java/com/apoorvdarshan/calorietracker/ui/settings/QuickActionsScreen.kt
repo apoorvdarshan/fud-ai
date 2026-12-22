@@ -98,7 +98,7 @@ fun QuickActionsScreen(
                             val selected = ui.quickActions.getOrElse(slot) { QuickAction.Defaults[slot] }
                             SettingRow(
                                 stringResource(R.string.settings_quick_action_number, slot + 1),
-                                selected.title,
+                                stringResource(selected.titleRes),
                                 inlineMenu = true
                             ) { expandedSlot = slot }
                             Box(Modifier.align(Alignment.BottomEnd)) {
@@ -108,7 +108,7 @@ fun QuickActionsScreen(
                                 ) {
                                     QuickAction.entries.forEach { action ->
                                         DropdownMenuItem(
-                                            text = { Text(action.title) },
+                                            text = { Text(stringResource(action.titleRes)) },
                                             trailingIcon = if (action == selected) {
                                                 { Icon(Icons.Filled.Check, contentDescription = null, tint = AppColors.Calorie) }
                                             } else null,

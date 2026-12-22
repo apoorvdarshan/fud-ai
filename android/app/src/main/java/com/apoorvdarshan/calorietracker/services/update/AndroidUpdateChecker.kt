@@ -5,8 +5,8 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import com.apoorvdarshan.calorietracker.MainActivity
+import com.apoorvdarshan.calorietracker.R
 import com.google.android.gms.tasks.Task
-import com.google.android.play.core.appupdate.AppUpdateInfo
 import com.google.android.play.core.appupdate.AppUpdateManagerFactory
 import com.google.android.play.core.install.model.UpdateAvailability
 import kotlinx.coroutines.CancellationException
@@ -18,7 +18,8 @@ sealed class AndroidUpdateState {
     object Idle : AndroidUpdateState()
     object Checking : AndroidUpdateState()
     data class UpToDate(val current: String, val latest: String?) : AndroidUpdateState()
-    data class Available(val current: String, val latest: String) : AndroidUpdateState()
+    /** [latest] is stored to avoid repeat notices, so it stays English; screens show [latestBuild] when Play gives one. */
+    data class Available(val current: String, val latest: String, val latestBuild: Int? = null) : AndroidUpdateState()
     data class Failed(val current: String) : AndroidUpdateState()
 
     val isUpdateAvailable: Boolean get() = this is Available
@@ -72,7 +73,7 @@ object AndroidUpdateChecker {
             .versionName
             ?.substringBefore("-")
             ?.ifBlank { null }
-            ?: "Unknown"
+            ?: context.getString(R.string.about_version_unknown)
 
     suspend fun check(context: Context, current: String): AndroidUpdateState {
         if (context.packageName != RELEASE_PACKAGE_NAME) {
@@ -84,7 +85,14 @@ object AndroidUpdateChecker {
                 UpdateAvailability.UPDATE_AVAILABLE,
                 UpdateAvailability.DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS ->
                     // We open the listing, not an in-app flexible/immediate update flow.
-                    AndroidUpdateState.Available(current = current, latest = info.playVersionLabel())
+                    {
+                    val build = info.availableVersionCode().takeIf { it > 0 }
+                    AndroidUpdateState.Available(
+                        current = current,
+                        latest = build?.let { "build $it" } ?: "Google Play",
+                        latestBuild = build
+                    )
+                }
                 UpdateAvailability.UPDATE_NOT_AVAILABLE ->
                     AndroidUpdateState.UpToDate(current = current, latest = current)
                 else -> AndroidUpdateState.Failed(current)
@@ -94,11 +102,6 @@ object AndroidUpdateChecker {
         } catch (_: Exception) {
             AndroidUpdateState.Failed(current)
         }
-    }
-
-    private fun AppUpdateInfo.playVersionLabel(): String {
-        val versionCode = availableVersionCode()
-        return if (versionCode > 0) "build $versionCode" else "Google Play"
     }
 
     private suspend fun <T> Task<T>.awaitTask(): T =

@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.ui.workouts
 
+import android.content.Context
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -8,8 +9,11 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.apoorvdarshan.calorietracker.R
+import com.apoorvdarshan.calorietracker.models.WorkoutTextException
+import com.apoorvdarshan.calorietracker.services.ai.AiError
 import com.apoorvdarshan.calorietracker.ui.components.LocalEnergyUnit
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -56,6 +60,8 @@ internal fun WorkoutTextSheet(
     var saving by remember { mutableStateOf(false) }
     var error by rememberSaveable { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
+    val labels = LocalExerciseLabels.current
     val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
     var started by rememberSaveable { mutableStateOf(false) }
     val dismiss = { if (!saving) onDismiss() }
@@ -64,21 +70,24 @@ internal fun WorkoutTextSheet(
 
     fun update(value: WorkoutTextDraft) { draftJson = Json.encodeToString(value); error = null; question = null }
 
-    fun analyze(context: String = WorkoutConversation(description.trim(), followUps).requestDescription()) {
+    fun analyze(request: String = WorkoutConversation(description.trim(), followUps).requestDescription()) {
         keyboard?.hide()
         busy = true; error = null
         requestGeneration++
         val generation = requestGeneration
         requestJob = scope.launch {
             try {
-                val result = analyzeWorkout(context)
+                val result = analyzeWorkout(request)
                 if (generation == requestGeneration) update(result)
             } catch (e: CancellationException) { throw e }
             catch (e: WorkoutClarification) {
-                if (generation == requestGeneration) { question = e.message; options = e.options; reply = "" }
+                if (generation == requestGeneration) {
+                    question = e.questionRes?.let { context.getString(it, labels.name(e.exerciseId.orEmpty(), e.exerciseName)) } ?: e.message
+                    options = e.options; reply = ""
+                }
             }
             catch (e: Exception) {
-                if (generation == requestGeneration) error = e.localizedMessage ?: "Could not prepare the workout. Try again."
+                if (generation == requestGeneration) error = e.userText(context) ?: context.getString(R.string.workout_text_prepare_failed)
             }
             finally { if (generation == requestGeneration) busy = false }
         }
@@ -90,7 +99,7 @@ internal fun WorkoutTextSheet(
             followUpsJson = Json.encodeToString(conversation.turns)
             question = null; options = emptyList(); reply = ""
             analyze(conversation.requestDescription())
-        } catch (e: Exception) { error = e.localizedMessage }
+        } catch (e: Exception) { error = e.userText(context) }
     }
     fun startOver() {
         requestGeneration++
@@ -109,21 +118,21 @@ internal fun WorkoutTextSheet(
             Text(stringResource(R.string.workout_text_title), style = MaterialTheme.typography.headlineSmall)
             if (draft == null && (question != null || followUps.isNotEmpty())) {
                 Text(description, style = MaterialTheme.typography.bodyMedium)
-                followUps.forEach { Text(it.answer, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                followUps.forEach { Text(labels.term(it.answer), color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 if (question != null) {
                     Text(question.orEmpty(), style = MaterialTheme.typography.titleMedium)
                     options.chunked(2).forEach { row ->
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             row.forEach { option ->
-                                OutlinedButton(onClick = { answer(option) }, enabled = !busy, modifier = Modifier.weight(1f)) { Text(option) }
+                                OutlinedButton(onClick = { answer(option) }, enabled = !busy, modifier = Modifier.weight(1f)) { Text(labels.term(option)) }
                             }
                         }
                     }
                     OutlinedTextField(value = reply, onValueChange = { reply = it.take(500) },
-                        label = { Text("Your answer") }, enabled = !busy, modifier = Modifier.fillMaxWidth())
+                        label = { Text(stringResource(R.string.workout_text_answer)) }, enabled = !busy, modifier = Modifier.fillMaxWidth())
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedButton(onClick = { voiceReply = true }, enabled = !busy) { Text("Voice reply") }
-                        Button(onClick = { answer(reply) }, enabled = !busy && reply.isNotBlank()) { Text("Continue") }
+                        OutlinedButton(onClick = { voiceReply = true }, enabled = !busy) { Text(stringResource(R.string.workout_text_voice_reply)) }
+                        Button(onClick = { answer(reply) }, enabled = !busy && reply.isNotBlank()) { Text(stringResource(R.string.action_continue)) }
                     }
                 } else {
                     Button(modifier = Modifier.fillMaxWidth(), onClick = { analyze() }, enabled = !busy) {
@@ -154,7 +163,7 @@ internal fun WorkoutTextSheet(
                         }))
                         Card(Modifier.fillMaxWidth()) {
                             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Text(exercise.name, style = MaterialTheme.typography.titleMedium)
+                                Text(labels.name(exercise.exerciseId.orEmpty(), exercise.name), style = MaterialTheme.typography.titleMedium)
                                 if (exercise.exerciseId == null) Text(stringResource(R.string.workout_text_custom),
                                     style = MaterialTheme.typography.bodySmall)
                                 if (exercise.minutes.isNotBlank() || exercise.sets.isEmpty()) {
@@ -231,13 +240,13 @@ internal fun WorkoutTextSheet(
                                 saveWorkout(draft)
                                 onAdded(LocalDate.parse(draft.date))
                             } catch (e: CancellationException) { throw e }
-                            catch (e: Exception) { error = e.localizedMessage ?: "Could not save the workout. Try again." }
+                            catch (e: Exception) { error = e.userText(context) ?: context.getString(R.string.workout_text_save_failed) }
                             finally { saving = false }
                         }
                     }, enabled = !saving && draft.exercises.isNotEmpty()) { Text(stringResource(if (saving) R.string.workout_text_adding else R.string.workout_text_add)) }
                 }
             }
-            TextButton(onClick = { startOver() }, enabled = !saving) { Text("Start over") }
+            TextButton(onClick = { startOver() }, enabled = !saving) { Text(stringResource(R.string.workout_text_start_over)) }
             error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
         }
     }
@@ -245,4 +254,11 @@ internal fun WorkoutTextSheet(
         container = container, onDismiss = { voiceReply = false },
         onSubmit = { voiceReply = false; answer(it) }
     )
+}
+
+/** Translated text for errors the app words itself; anything else keeps its own message. */
+private fun Exception.userText(context: Context): String? = when (this) {
+    is WorkoutTextException -> context.getString(messageRes)
+    is AiError -> userMessage(context)
+    else -> localizedMessage
 }

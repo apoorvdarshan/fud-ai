@@ -1,5 +1,8 @@
 package com.apoorvdarshan.calorietracker.export
 
+import android.content.Context
+import androidx.annotation.StringRes
+import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.WaterEntry
 import com.apoorvdarshan.calorietracker.models.FoodEntry
 import com.apoorvdarshan.calorietracker.models.FoodSource
@@ -31,7 +34,13 @@ data class DiaryImportPreview(
     val includesWater: Boolean = false,
 )
 
-class DiaryImportException(message: String) : IllegalArgumentException(message)
+class DiaryImportException(
+    @param:StringRes private val messageRes: Int,
+    private val detail: String? = null
+) : IllegalArgumentException() {
+    fun userMessage(context: Context): String =
+        if (detail == null) context.getString(messageRes) else context.getString(messageRes, detail)
+}
 
 object DiaryImporter {
     const val MAXIMUM_FILE_SIZE = 20 * 1_024 * 1_024
@@ -128,13 +137,13 @@ object DiaryImporter {
             // Some editors save a byte order mark, which is not JSON.
             json.decodeFromString(Document.serializer(), content.removePrefix("\uFEFF"))
         } catch (_: SerializationException) {
-            throw DiaryImportException("This is not a valid Fud AI food diary JSON file.")
+            throw DiaryImportException(R.string.import_error_invalid_file)
         }
         if (!document.metadata.app.equals("Fud AI", ignoreCase = true)) {
-            throw DiaryImportException("This is not a valid Fud AI food diary JSON file.")
+            throw DiaryImportException(R.string.import_error_invalid_file)
         }
         if (document.metadata.format_version.substringBefore('.').toIntOrNull() != 1) {
-            throw DiaryImportException("This food diary format is not supported.")
+            throw DiaryImportException(R.string.import_error_unsupported_format)
         }
 
         val start = parseDate(document.metadata.date_range.start)
@@ -146,31 +155,31 @@ object DiaryImporter {
             document.days.forEach { day ->
                 val date = parseDate(day.date)
                 if (date.isBefore(lower) || date.isAfter(upper)) {
-                    throw DiaryImportException("The diary contains a date outside its exported range: ${day.date}.")
+                    throw DiaryImportException(R.string.import_error_invalid_date, day.date)
                 }
                 day.water_entries.orEmpty().forEach { water ->
-                    if (water.milliliters <= 0) throw DiaryImportException("The diary contains an invalid water amount.")
+                    if (water.milliliters <= 0) throw DiaryImportException(R.string.import_error_invalid_water)
                     val entry = runCatching {
                         require(water.time.matches(Regex("[0-9]{2}:[0-9]{2}")))
                         WaterEntry(id = UUID.fromString(water.entry_id),
                             date = LocalDateTime.of(date, LocalTime.parse(water.time)).atZone(zone).toInstant(),
                             milliliters = water.milliliters)
-                    }.getOrElse { throw DiaryImportException("The diary contains an invalid water entry.") }
+                    }.getOrElse { throw DiaryImportException(R.string.import_error_invalid_water) }
                     waterEntries += entry
                 }
                 day.meals.forEach { meal ->
                     val mealType = MealType.values().firstOrNull { it.name.equals(meal.type, ignoreCase = true) }
-                        ?: throw DiaryImportException("The diary contains an unknown meal type: ${meal.type}.")
+                        ?: throw DiaryImportException(R.string.import_error_invalid_meal, meal.type)
                     meal.items.forEach { item ->
                         validate(item)
                         val timestamp = try {
                             LocalDateTime.of(date, LocalTime.parse(item.time)).atZone(zone).toInstant()
                         } catch (_: DateTimeParseException) {
-                            throw DiaryImportException("The diary contains an invalid time: ${item.time}.")
+                            throw DiaryImportException(R.string.import_error_invalid_date, item.time)
                         }
                         val id = item.entry_id?.let { raw ->
                             runCatching { UUID.fromString(raw) }
-                                .getOrElse { throw DiaryImportException("The diary contains an invalid entry ID.") }
+                                .getOrElse { throw DiaryImportException(R.string.import_error_invalid_entry, item.name) }
                         } ?: UUID.randomUUID()
                         add(FoodEntry(
                             id = id,
@@ -224,7 +233,7 @@ object DiaryImporter {
                 }
             }
         }
-        if (entries.isEmpty() && waterEntries.isEmpty()) throw DiaryImportException("The selected diary does not contain any food or water entries.")
+        if (entries.isEmpty() && waterEntries.isEmpty()) throw DiaryImportException(R.string.import_error_no_entries)
         return DiaryImportPreview(entries, lower, upper, waterEntries, document.days.any { it.water_entries != null })
     }
 
@@ -328,21 +337,21 @@ object DiaryImporter {
             item.vitamin_k_mcg, item.folate_mcg, item.omega3_g,
         ) + item.supplemental_nutrients_g.orEmpty().values
         if (item.name.isBlank() || item.calories < 0 || values.any { !it.isFinite() || it < 0 }) {
-            throw DiaryImportException("The diary contains an invalid food entry: ${item.name.ifBlank { "Unnamed food" }}.")
+            throw DiaryImportException(R.string.import_error_invalid_entry, item.name.ifBlank { "—" })
         }
     }
 
     private fun validate(ingredient: Ingredient, foodName: String) {
         val values = listOf(ingredient.quantity_g, ingredient.protein_g, ingredient.carbs_g, ingredient.fat_g)
         if (ingredient.name.isBlank() || ingredient.calories < 0 || values.any { !it.isFinite() || it < 0 }) {
-            throw DiaryImportException("The diary contains an invalid ingredient in $foodName.")
+            throw DiaryImportException(R.string.import_error_invalid_entry, foodName)
         }
     }
 
     private fun parseDate(value: String): LocalDate = try {
         LocalDate.parse(value)
     } catch (_: DateTimeParseException) {
-        throw DiaryImportException("The diary contains an invalid date: $value.")
+        throw DiaryImportException(R.string.import_error_invalid_date, value)
     }
 
     private fun matchKey(entry: FoodEntry): String {

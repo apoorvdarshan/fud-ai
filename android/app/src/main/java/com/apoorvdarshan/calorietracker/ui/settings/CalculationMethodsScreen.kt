@@ -27,6 +27,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
@@ -247,7 +248,7 @@ private fun CalcFormulaCard(
             }
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(
-                    "SOURCE",
+                    stringResource(R.string.section_source).uppercase(LocalConfiguration.current.locales[0]),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f)
                 )
@@ -258,7 +259,7 @@ private fun CalcFormulaCard(
                 )
                 if (url != null) {
                     Text(
-                        "Open source ↗",
+                        "${stringResource(R.string.calculation_open_source_link)} ↗",
                         style = MaterialTheme.typography.bodySmall,
                         fontWeight = FontWeight.Medium,
                         color = AppColors.Calorie,

@@ -52,14 +52,19 @@ fun FoodEntry.withIngredients(ingredients: List<MealIngredient>): FoodEntry {
 }
 
 object CombinedMeal {
-    fun combinedName(entries: List<FoodEntry>): String {
+    /** The defaults are English; the app passes the translated words. */
+    fun combinedName(
+        entries: List<FoodEntry>,
+        unnamed: String = "Combined meal",
+        withMore: (names: String, more: Int) -> String = { names, more -> "$names + $more more" }
+    ): String {
         val names = entries.map { it.name.trim() }.filter { it.isNotEmpty() }
-        if (names.isEmpty()) return "Combined meal"
+        if (names.isEmpty()) return unnamed
         if (names.size <= 3) return names.joinToString(" + ")
-        return names.take(2).joinToString(" + ") + " + ${names.size - 2} more"
+        return withMore(names.take(2).joinToString(" + "), names.size - 2)
     }
 
-    fun combineFoodEntries(entries: List<FoodEntry>): FoodEntry {
+    fun combineFoodEntries(entries: List<FoodEntry>, name: String = combinedName(entries)): FoodEntry {
         require(entries.size >= 2) { "Combine requires at least two food entries" }
         val ingredients = entries.map { it.toMealIngredient() }
         val totals = ingredients.totals()
@@ -67,7 +72,7 @@ object CombinedMeal {
         val filenames = entries.flatMap { it.allImageFilenames }.distinct()
         return FoodEntry(
             id = UUID.randomUUID(),
-            name = combinedName(entries),
+            name = name,
             calories = totals.calories,
             protein = totals.protein,
             carbs = totals.carbs,
@@ -85,4 +90,7 @@ object CombinedMeal {
     }
 }
 
-fun combineFoodEntries(entries: List<FoodEntry>): FoodEntry = CombinedMeal.combineFoodEntries(entries)
+fun combineFoodEntries(
+    entries: List<FoodEntry>,
+    name: String = CombinedMeal.combinedName(entries)
+): FoodEntry = CombinedMeal.combineFoodEntries(entries, name)

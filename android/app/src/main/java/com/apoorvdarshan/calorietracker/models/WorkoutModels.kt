@@ -1,5 +1,7 @@
 package com.apoorvdarshan.calorietracker.models
 
+import androidx.annotation.StringRes
+import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.data.ExerciseItem
 import kotlinx.serialization.Serializable
 import java.time.Instant
@@ -133,6 +135,7 @@ enum class WorkoutSplit {
     FULL_BODY,
     CUSTOM;
 
+    /** English name, for the AI tools; screens show [titleRes]. */
     val title: String
         get() = when (this) {
             PUSH_PULL_LEGS -> "Push / Pull / Legs"
@@ -144,6 +147,20 @@ enum class WorkoutSplit {
             HYBRID -> "Hybrid split"
             FULL_BODY -> "Full body"
             CUSTOM -> "Custom"
+        }
+
+    @get:StringRes
+    val titleRes: Int
+        get() = when (this) {
+            PUSH_PULL_LEGS -> R.string.workout_split_push_pull_legs
+            UPPER_LOWER -> R.string.workout_split_upper_lower
+            BODY_PART -> R.string.workout_split_body_part
+            ARNOLD -> R.string.workout_split_arnold
+            PUSH_PULL -> R.string.workout_split_push_pull
+            ANTAGONIST -> R.string.workout_split_antagonist
+            HYBRID -> R.string.workout_split_hybrid
+            FULL_BODY -> R.string.workout_split_full_body
+            CUSTOM -> R.string.export_range_custom
         }
 
     companion object {
@@ -712,16 +729,25 @@ object ExerciseLiftHistory {
             )
         }
 
-    fun formatSetLine(set: ExerciseLiftSet, displayUnit: WorkoutWeightUnit): String {
+    fun formatSetLine(
+        set: ExerciseLiftSet,
+        displayUnit: WorkoutWeightUnit,
+        repsText: (String) -> String = { "$it reps" }
+    ): String {
         if (set.reps.isEmpty()) return ""
-        if (set.weight.isEmpty()) return "${set.reps} reps"
+        if (set.weight.isEmpty()) return repsText(set.reps)
         val planned = PlannedSet(weight = set.weight, weightUnit = set.weightUnit, reps = set.reps)
         return "${planned.displayWeight(displayUnit)} ${displayUnit.storageValue} × ${set.reps}"
     }
 
-    fun formatSummary(sets: List<ExerciseLiftSet>, displayUnit: WorkoutWeightUnit): String =
+    /** [repsText] words a set logged without a weight; screens pass the translated text. */
+    fun formatSummary(
+        sets: List<ExerciseLiftSet>,
+        displayUnit: WorkoutWeightUnit,
+        repsText: (String) -> String = { "$it reps" }
+    ): String =
         sets.mapNotNull { line ->
-            formatSetLine(line, displayUnit).takeIf { it.isNotEmpty() }
+            formatSetLine(line, displayUnit, repsText).takeIf { it.isNotEmpty() }
         }.joinToString(", ")
 
     fun history(

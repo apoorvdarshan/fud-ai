@@ -42,7 +42,13 @@ internal class ExerciseLabels(
                 val values = json.optJSONObject(key) ?: return emptyMap()
                 return values.keys().asSequence().associateWith(values::getString)
             }
-            return ExerciseLabels(entries("names"), entries("terms"))
+            // The app's own words for missing data; the rest of the terms come from the exercise dataset.
+            val missing = mapOf(
+                "Unspecified" to resources.getString(R.string.exercise_unspecified),
+                "None" to resources.getString(R.string.exercise_no_muscles),
+                "Database metadata" to resources.getString(R.string.exercise_database_metadata)
+            )
+            return ExerciseLabels(entries("names"), missing + entries("terms"))
         }
     }
 }

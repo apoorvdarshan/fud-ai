@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.ui.workouts
 
+import android.content.res.Resources
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -14,9 +15,12 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.ExerciseLiftDay
 import com.apoorvdarshan.calorietracker.models.ExerciseLiftHistory
 import com.apoorvdarshan.calorietracker.models.WorkoutDate
@@ -39,6 +43,7 @@ fun WorkoutExerciseHistorySheet(
     onDismiss: () -> Unit
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val resources = LocalResources.current
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
@@ -52,7 +57,7 @@ fun WorkoutExerciseHistorySheet(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Text(
-                request.name,
+                LocalExerciseLabels.current.name(request.itemId, request.name),
                 fontSize = 17.sp,
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.fillMaxWidth(),
@@ -60,7 +65,7 @@ fun WorkoutExerciseHistorySheet(
             )
             if (history.isEmpty()) {
                 Text(
-                    "No lift history yet",
+                    stringResource(R.string.workout_history_empty),
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.58f),
                     fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold,
@@ -71,13 +76,13 @@ fun WorkoutExerciseHistorySheet(
                     items(history, key = { it.dateKey }) { day ->
                         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text(
-                                dayTitle(day.dateKey, selectedDate),
+                                dayTitle(resources, day.dateKey, selectedDate),
                                 color = MaterialTheme.colorScheme.onSurface,
                                 fontSize = 15.sp,
                                 fontWeight = FontWeight.Bold
                             )
                             Text(
-                                ExerciseLiftHistory.formatSummary(day.sets, weightUnit),
+                                ExerciseLiftHistory.formatSummary(day.sets, weightUnit, resources::repsText),
                                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.58f),
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.SemiBold
@@ -90,13 +95,17 @@ fun WorkoutExerciseHistorySheet(
     }
 }
 
-private fun dayTitle(dateKey: String, selectedDate: LocalDate): String {
+private fun dayTitle(resources: Resources, dateKey: String, selectedDate: LocalDate): String {
     val date = WorkoutDate.parse(dateKey) ?: return dateKey
     val today = LocalDate.now()
     return when {
-        date == today -> "Today"
-        date == today.minusDays(1) -> "Yesterday"
-        date == selectedDate -> "Selected day"
+        date == today -> resources.getString(R.string.widget_today)
+        date == today.minusDays(1) -> resources.getString(R.string.workout_day_yesterday)
+        date == selectedDate -> resources.getString(R.string.workout_day_selected)
         else -> date.format(shortWeekdayMediumDateFormatter())
     }
 }
+
+/** "12 reps" for a set logged without a weight. */
+internal fun Resources.repsText(reps: String): String =
+    reps.toIntOrNull()?.let { getQuantityString(R.plurals.workout_reps_count, it, it) } ?: reps

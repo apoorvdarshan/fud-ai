@@ -12,6 +12,16 @@ import com.apoorvdarshan.calorietracker.services.ai.FoodAnalysis
  * Mirrors iOS BarcodeProductLookup.
  */
 object BarcodeProductLookup {
+    private const val PLACEHOLDER_PREFIX = "Barcode "
+
+    /** Name for a product whose record has none, until [lookup] words it in the app's language. */
+    internal fun placeholderName(barcode: String): String = PLACEHOLDER_PREFIX + barcode
+
+    private fun FoodAnalysis.naming(fallbackName: (String) -> String): FoodAnalysis {
+        val code = name.removePrefix(PLACEHOLDER_PREFIX)
+        return if (code == name || !code.all(Char::isDigit)) this else copy(name = fallbackName(code))
+    }
+
     sealed interface Outcome {
         val analysis: FoodAnalysis
 
@@ -39,10 +49,12 @@ object BarcodeProductLookup {
         },
         foodDataCentral: suspend (barcode: String, apiKey: String) -> FoodAnalysis? = { code, key ->
             FoodDataCentralService.lookup(code, key)
-        }
+        },
+        fallbackName: (barcode: String) -> String = ::placeholderName
     ): Outcome {
         val openFoodFactsError = try {
-            return Outcome.Product(openFoodFacts(barcode))
+            val product = openFoodFacts(barcode)
+            return Outcome.Product(product.copy(analysis = product.analysis.naming(fallbackName)))
         } catch (error: OpenFoodFactsService.LookupException) {
             if (!BarcodeLabelMemory.allowsFallback(error.failure)) throw error
             error
@@ -57,7 +69,7 @@ object BarcodeProductLookup {
             if (error.failure == FoodDataCentralService.LookupFailure.INVALID_API_KEY) throw error
             null
         } ?: throw openFoodFactsError
-        return Outcome.Product(OpenFoodFactsService.LookupResult(analysis = usdaAnalysis, productImageBytes = null))
+        return Outcome.Product(OpenFoodFactsService.LookupResult(analysis = usdaAnalysis.naming(fallbackName), productImageBytes = null))
     }
 
     /**

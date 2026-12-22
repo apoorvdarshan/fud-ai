@@ -81,6 +81,7 @@ import com.apoorvdarshan.calorietracker.backup.DriveAuthorizationFailure
 import com.apoorvdarshan.calorietracker.backup.DriveCloudBackupClient
 import com.apoorvdarshan.calorietracker.backup.cloudBackupUserMessage
 import com.apoorvdarshan.calorietracker.backup.driveConsentCompletion
+import com.apoorvdarshan.calorietracker.export.DiaryImportException
 import com.apoorvdarshan.calorietracker.export.DiaryImportMode
 import com.apoorvdarshan.calorietracker.export.DiaryImportPreview
 import com.apoorvdarshan.calorietracker.export.DiaryImporter
@@ -330,7 +331,9 @@ fun SettingsScreen(
                 }
             }
             importPreview = result.getOrNull()
-            importError = result.exceptionOrNull()?.localizedMessage ?: if (result.isFailure) importReadFailedMessage else null
+            importError = result.exceptionOrNull()?.let {
+                (it as? DiaryImportException)?.userMessage(activityContext) ?: it.localizedMessage ?: importReadFailedMessage
+            }
             showImportSheet = true
         }
     }

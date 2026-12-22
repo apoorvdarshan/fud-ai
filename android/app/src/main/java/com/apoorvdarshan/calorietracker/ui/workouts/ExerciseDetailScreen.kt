@@ -123,7 +123,7 @@ fun ExerciseDetailScreen(
             )
             if (onEdit != null) {
                 Text(
-                    "Edit",
+                    stringResource(R.string.workout_exercise_edit_action),
                     color = colors.accent,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Bold,

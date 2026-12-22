@@ -188,7 +188,7 @@ private class SettingsIndex(res: Resources) {
             add(S.settings_week_starts, S.settings_energy_unit, S.share_links_title,
                 target = SettingsTarget.UNITS, aliases = "monday sunday kcal kilojoules")
             add(S.settings_quick_actions, S.settings_app_icon_shortcuts, target = SettingsTarget.QUICK_ACTIONS,
-                choices = QuickAction.entries.map { it.title })
+                choices = QuickAction.entries.map { res.getString(it.titleRes) })
             add(S.settings_add_menu_title, S.settings_home_food_shortcuts, S.settings_add_menu_hidden, S.settings_add_menu_group_name,
                 target = SettingsTarget.ADD_MENU, aliases = "add menu", choices = FoodLogMethod.AddMenuCases.map { res.getString(it.titleRes) })
             add(S.product_information, S.usda_reference_values_title, S.usda_reference_values_toggle, S.usda_fooddata_central,

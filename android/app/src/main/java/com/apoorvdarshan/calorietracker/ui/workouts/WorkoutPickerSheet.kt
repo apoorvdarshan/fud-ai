@@ -2,6 +2,8 @@
 
 package com.apoorvdarshan.calorietracker.ui.workouts
 
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.pluralStringResource
 import com.apoorvdarshan.calorietracker.ui.components.GlassSegmentedControl
 import android.content.Context
 import android.view.inputmethod.InputMethodManager
@@ -143,11 +145,22 @@ internal data class WorkoutPickerRequest(
         }
 
     val isSavedContext: Boolean
-        get() = initialSource == WorkoutPickerSource.SAVED && title == "Saved exercises"
+        get() = initialSource == WorkoutPickerSource.SAVED && title == SAVED_TITLE
+
+    /** [title] is stored in the filter key, so only the shown text is translated. */
+    @Composable
+    fun displayTitle(): String = when (title) {
+        ALL_TITLE -> stringResource(R.string.workout_all_exercises)
+        SAVED_TITLE -> stringResource(R.string.workout_saved_exercises)
+        else -> LocalExerciseLabels.current.term(title)
+    }
 
     companion object {
-        fun all() = WorkoutPickerRequest("All exercises", emptySet(), WorkoutPickerSource.DATASET)
-        fun saved() = WorkoutPickerRequest("Saved exercises", emptySet(), WorkoutPickerSource.SAVED)
+        private const val ALL_TITLE = "All exercises"
+        private const val SAVED_TITLE = "Saved exercises"
+
+        fun all() = WorkoutPickerRequest(ALL_TITLE, emptySet(), WorkoutPickerSource.DATASET)
+        fun saved() = WorkoutPickerRequest(SAVED_TITLE, emptySet(), WorkoutPickerSource.SAVED)
         fun forSplit(title: String, groups: List<WorkoutSplitGroup>) = WorkoutPickerRequest(
             title = title,
             muscles = groups.flatMapTo(mutableSetOf()) { it.muscles },
@@ -339,7 +352,7 @@ internal fun WorkoutPickerSheet(
                     .focusable()
             ) {
             PickerHeader(
-                title = labels.term(request.title),
+                title = request.displayTitle(),
                 count = items.size,
                 showCreate = source != WorkoutPickerSource.SAVED,
                 onCreate = onCreateExercise,
@@ -492,7 +505,7 @@ internal fun WorkoutPickerSheet(
                                             IconButton(onClick = { onToggleSaved(item.id) }, modifier = Modifier.size(36.dp)) {
                                                 Icon(
                                                     if (isSaved) Icons.Filled.Bookmark else Icons.Filled.BookmarkBorder,
-                                                    contentDescription = if (isSaved) "Unsave exercise" else "Save exercise",
+                                                    contentDescription = stringResource(if (isSaved) R.string.workout_unsave_exercise else R.string.workout_save_exercise),
                                                     tint = if (isSaved) AppColors.Calorie else workoutsColors().mutedText,
                                                     modifier = Modifier.size(20.dp)
                                                 )
@@ -510,7 +523,7 @@ internal fun WorkoutPickerSheet(
                                             ) {
                                                 Icon(
                                                     if (item.id in selectedExerciseIds) Icons.Filled.Check else Icons.Filled.AddCircle,
-                                                    contentDescription = if (item.id in selectedExerciseIds) "Remove from day" else "Add to day",
+                                                    contentDescription = stringResource(if (item.id in selectedExerciseIds) R.string.workout_remove_from_day else R.string.workout_add_to_day),
                                                     tint = if (item.id in selectedExerciseIds) Color.White else workoutsColors().mutedText,
                                                     modifier = Modifier.size(if (item.id in selectedExerciseIds) 18.dp else 23.dp)
                                                 )
@@ -521,7 +534,7 @@ internal fun WorkoutPickerSheet(
                                             ) {
                                                 Icon(
                                                     Icons.Filled.Info,
-                                                    contentDescription = "Preview ${labels.name(item.id, item.name)}",
+                                                    contentDescription = stringResource(R.string.workout_preview_exercise, labels.name(item.id, item.name)),
                                                     tint = workoutsColors().accent,
                                                     modifier = Modifier.size(20.dp)
                                                 )
@@ -594,7 +607,7 @@ private fun ExercisePickerPreview(
                 )
                 Spacer(Modifier.size(8.dp))
                 Text(
-                    if (isSelected) "Remove from day" else "Add exercise",
+                    stringResource(if (isSelected) R.string.workout_remove_from_day else R.string.workout_add_exercise),
                     color = if (isSelected) colors.charcoal else androidx.compose.ui.graphics.Color.White,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.ExtraBold
@@ -618,7 +631,7 @@ private fun PickerHeader(
     ) {
         if (showCreate && onCreate != null) {
             IconButton(onClick = onCreate) {
-                Icon(Icons.Filled.AddCircle, contentDescription = "Create exercise", tint = workoutsColors().accent)
+                Icon(Icons.Filled.AddCircle, contentDescription = stringResource(R.string.workout_create_exercise), tint = workoutsColors().accent)
             }
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -631,13 +644,13 @@ private fun PickerHeader(
                 overflow = TextOverflow.Ellipsis
             )
             Text(
-                "$count ${if (count == 1) "exercise" else "exercises"}",
+                pluralStringResource(R.plurals.exercises_count, count, count),
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.52f),
                 fontSize = 12.sp,
                 fontWeight = FontWeight.SemiBold
             )
         }
-        FudGlassTextButton(text = "Done", onClick = onDismiss)
+        FudGlassTextButton(text = stringResource(R.string.action_done), onClick = onDismiss)
     }
 }
 
@@ -768,7 +781,7 @@ private fun BoxScope.PickerSwipeBackground(offsetPx: Float, isSaved: Boolean) {
                 if (revealWidth >= 76.dp) {
                     Spacer(Modifier.size(4.dp))
                     Text(
-                        if (isSaved) "Unsave" else "Save",
+                        stringResource(if (isSaved) R.string.workout_unsave else R.string.action_save),
                         color = Color.White,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold
@@ -802,26 +815,30 @@ private fun PickerEmptyState(
             modifier = Modifier.size(38.dp)
         )
         Text(
-            when {
-                source == WorkoutPickerSource.SAVED -> "No saved exercises"
-                noCustomExercises -> stringResource(R.string.workout_mine_empty_title)
-                else -> "No matching exercises"
-            },
+            stringResource(
+                when {
+                    source == WorkoutPickerSource.SAVED -> R.string.workout_saved_empty_title
+                    noCustomExercises -> R.string.workout_mine_empty_title
+                    else -> R.string.workout_no_matches_title
+                }
+            ),
             color = MaterialTheme.colorScheme.onSurface,
             fontSize = 16.sp,
             fontWeight = FontWeight.Bold
         )
         Text(
-            when {
-                source == WorkoutPickerSource.SAVED -> "Bookmark exercises from the dataset to keep them here."
-                noCustomExercises -> stringResource(R.string.workout_mine_empty_subtitle)
-                else -> "Try clearing filters — or create your own exercise."
-            },
+            stringResource(
+                when {
+                    source == WorkoutPickerSource.SAVED -> R.string.workout_saved_empty_subtitle
+                    noCustomExercises -> R.string.workout_mine_empty_subtitle
+                    else -> R.string.workout_no_matches_subtitle
+                }
+            ),
             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.52f),
             fontSize = 13.sp
         )
         if (source != WorkoutPickerSource.SAVED && onCreateExercise != null) {
-            FudGlassTextButton(text = "Create exercise", onClick = onCreateExercise)
+            FudGlassTextButton(text = stringResource(R.string.workout_create_exercise), onClick = onCreateExercise)
         }
     }
 }
@@ -847,37 +864,38 @@ internal fun WorkoutCopySheet(
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text("Copy from day", fontSize = 21.sp, fontWeight = FontWeight.ExtraBold)
+                    Text(stringResource(R.string.workout_copy_from_day), fontSize = 21.sp, fontWeight = FontWeight.ExtraBold)
                     Text(
-                        "Add a previous plan to ${selectedDateTitle(targetDate)}",
+                        stringResource(R.string.workout_copy_target, selectedDateTitle(LocalResources.current, targetDate)),
                         color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.54f),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold
                     )
                 }
                 IconButton(onClick = onDismiss) {
-                    Icon(Icons.Filled.Close, contentDescription = "Close copy picker")
+                    Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.workout_copy_close))
                 }
             }
-            Text("What to copy", fontSize = 14.sp, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.workout_copy_what), fontSize = 14.sp, fontWeight = FontWeight.Bold)
+            val withDetailsLabel = stringResource(R.string.workout_copy_with_details)
+            val withoutDetailsLabel = stringResource(R.string.workout_copy_without_details)
             GlassSegmentedControl(
                 options = listOf(false, true),
                 selected = includeSetDetails,
-                label = { details -> if (details) "With set details" else "Without details" },
+                label = { details -> if (details) withDetailsLabel else withoutDetailsLabel },
                 onSelect = { includeSetDetails = it }
             )
             Text(
-                if (includeSetDetails) {
-                    "Copies sets, weights, reps, RPE, units, and timers."
-                } else {
-                    "Adds exercise names only, with blank sets."
-                },
+                stringResource(
+                    if (includeSetDetails) R.string.workout_copy_with_details_hint
+                    else R.string.workout_copy_without_details_hint
+                ),
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.54f),
                 fontSize = 12.sp
             )
             if (days.isEmpty()) {
                 Text(
-                    "No earlier workout days to copy.",
+                    stringResource(R.string.workout_copy_empty),
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.58f),
                     modifier = Modifier.fillMaxWidth().padding(vertical = 38.dp),
                     fontSize = 14.sp

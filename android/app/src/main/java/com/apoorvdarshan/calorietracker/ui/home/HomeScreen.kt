@@ -11,7 +11,6 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
-import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -23,7 +22,6 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.apoorvdarshan.calorietracker.models.AIProvider
 import com.apoorvdarshan.calorietracker.services.FoodImageDecoder
 import com.apoorvdarshan.calorietracker.services.hosted.AiAccessMode
-import com.apoorvdarshan.calorietracker.ui.navigation.LocalLaunchFillEpoch
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -228,6 +226,7 @@ import com.apoorvdarshan.calorietracker.ui.components.rememberFoodThumbnailCandi
 import com.apoorvdarshan.calorietracker.ui.components.foodPhotoViewerInitialIndex
 import com.apoorvdarshan.calorietracker.ui.components.MacroBarStyle
 import com.apoorvdarshan.calorietracker.ui.components.MacroLoadingBar
+import com.apoorvdarshan.calorietracker.ui.components.rememberLaunchFill
 import com.apoorvdarshan.calorietracker.ui.components.DateWheelPicker
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialog
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialogActions
@@ -751,8 +750,10 @@ DisposableEffect(lifecycleOwner, vm) {
                     CalorieHero(
                         current = ui.caloriesToday,
                         goal = ui.profile?.effectiveCalories ?: 2000,
-                        maintenance = ui.maintenance?.takeIf { it.date == ui.date }?.calories,
-                        healthEnergy = ui.healthEnergy?.takeIf { it.first == ui.date }?.second ?: demo?.energy,
+                        // Like the steps, these keep the last day's values for the moment the new
+                        // day's take to load; hiding them would make the whole summary jump.
+                        maintenance = ui.maintenance?.calories,
+                        healthEnergy = ui.healthEnergy?.second ?: demo?.energy,
                         steps = ui.dailySteps ?: demo?.steps,
                         forecast = ui.weightForecastNext?.takeIf { ui.date == LocalDate.now() }?.let { next ->
                             val format = WeightForecastFormat(usesPounds = !ui.weightMetric)
@@ -1899,6 +1900,10 @@ private fun CalorieHero(
     }
     val hasActivity = burn != null || stepLabel != null
     val forecastText = forecast?.let { "${it.first} · ${it.second}" }
+    // Kept here, above the two layouts below, so switching between them never refills the dial.
+    val ratio = if (goal > 0) (current.toFloat() / goal).coerceIn(0f, 1f) else 0f
+    val fill = rememberLaunchFill(ratio)
+    val dialFill = { fill.value }
     BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 12.dp), contentAlignment = Alignment.Center) {
         val density = LocalDensity.current
         val measurer = rememberTextMeasurer()
@@ -1914,7 +1919,7 @@ private fun CalorieHero(
         ProvideTextStyle(style) {
             if (sideBySide) {
                 Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
-                    CalorieDial(current, goal)
+                    CalorieDial(current, goal, dialFill)
                     val gap = if (density.fontScale > 1.15f) 4.dp else 8.dp
                     Column(Modifier.width(IntrinsicSize.Max), verticalArrangement = Arrangement.spacedBy(gap)) {
                         estimates.forEach { EnergyValue(it, wrap = !fits(it.text)) }
@@ -1932,7 +1937,7 @@ private fun CalorieHero(
                 }
             } else {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    CalorieDial(current, goal)
+                    CalorieDial(current, goal, dialFill)
                     if (estimates.isNotEmpty()) SummaryRow { estimates.forEach { EnergyValue(it) } }
                     if (hasActivity) SummaryRow { HomeActivitySummary(burn, stepLabel) }
                     if (forecast != null && forecastText != null) ForecastValue(forecastText, forecast, onForecastTap)
@@ -1943,28 +1948,11 @@ private fun CalorieHero(
 }
 
 @Composable
-private fun CalorieDial(current: Int, goal: Int) {
-    val ratio = if (goal > 0) (current.toFloat() / goal).coerceIn(0f, 1f) else 0f
+private fun CalorieDial(current: Int, goal: Int, fill: () -> Float) {
     val energyUnit = LocalEnergyUnit.current
     val shownCurrent = energyUnit.displayValue(current)
     val shownGoal = energyUnit.displayValue(goal)
     val formattedCurrent = shownCurrent.formattedWholeNumber()
-    // Fill-from-zero on app open. lastEpoch is saveable so it survives tab switches
-    // (where Home leaves/re-enters composition) — only a real app-open (new epoch)
-    // replays the sweep; tab returns snap to the current value.
-    val epoch = LocalLaunchFillEpoch.current
-    var lastEpoch by rememberSaveable { mutableIntStateOf(0) }
-    val animatedRatio = remember { Animatable(if (lastEpoch == epoch) ratio else 0f) }
-    LaunchedEffect(epoch, ratio) {
-        val spec = spring<Float>(dampingRatio = 0.85f, stiffness = 55f)
-        if (lastEpoch != epoch) {
-            animatedRatio.snapTo(0f)
-            animatedRatio.animateTo(ratio, spec)
-            lastEpoch = epoch
-        } else {
-            animatedRatio.animateTo(ratio, spec)
-        }
-    }
     val statusText = when {
         goal <= 0 -> stringResource(R.string.home_macro_no_goal)
         current < goal -> stringResource(
@@ -2003,7 +1991,7 @@ private fun CalorieDial(current: Int, goal: Int) {
             drawArc(
                 brush = Brush.horizontalGradient(gradientColors),
                 startAngle = 180f,
-                sweepAngle = 180f * animatedRatio.value,
+                sweepAngle = 180f * fill(),
                 useCenter = false,
                 topLeft = topLeft,
                 size = arcSize,

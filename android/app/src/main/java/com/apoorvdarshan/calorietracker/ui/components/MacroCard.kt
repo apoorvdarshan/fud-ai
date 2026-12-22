@@ -1,6 +1,7 @@
 package com.apoorvdarshan.calorietracker.ui.components
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -183,23 +184,23 @@ fun MacroCard(
     }
 }
 
-/** The fill-from-zero reveal on app open shared by the Home bars (see [MacroCard]). */
+/** A fill that sweeps up from zero when the app is opened and otherwise moves straight from the
+ *  old value to the new one (another day, a new meal, back from another tab). */
 @Composable
-private fun animatedProgress(progress: Float): Float {
+internal fun rememberLaunchFill(progress: Float): Animatable<Float, AnimationVector1D> {
     val epoch = LocalLaunchFillEpoch.current
+    // Saveable, so it survives tab switches: only a real app open replays the sweep.
     var lastEpoch by rememberSaveable { mutableIntStateOf(0) }
-    val animatable = remember { Animatable(if (lastEpoch == epoch) progress else 0f) }
+    val fill = remember { Animatable(if (lastEpoch == epoch) progress else 0f) }
     LaunchedEffect(epoch, progress) {
-        val spec = spring<Float>(dampingRatio = 0.85f, stiffness = 55f)
         if (lastEpoch != epoch) {
-            animatable.snapTo(0f)
-            animatable.animateTo(progress, spec)
+            fill.snapTo(0f)
+            // Before the sweep: changing the day during it must not start over from zero.
             lastEpoch = epoch
-        } else {
-            animatable.animateTo(progress, spec)
         }
+        fill.animateTo(progress, spring(dampingRatio = 0.85f, stiffness = 55f))
     }
-    return animatable.value.coerceIn(0f, 1f)
+    return fill
 }
 
 /** Slanted segments in a row, like a loading bar, filled to [progress] (0–1). With
@@ -256,7 +257,7 @@ fun MacroLoadingBar(
     gradientColors: List<Color> = listOf(AppColors.CalorieStart, AppColors.CalorieEnd),
 ) {
     val progress = if (goal > 0) (current / goal).toFloat().coerceIn(0f, 1f) else 0f
-    val animated = animatedProgress(progress)
+    val animated = rememberLaunchFill(progress).value.coerceIn(0f, 1f)
     val over = goal > 0 && current > goal
     val statusText = when {
         goal <= 0 -> stringResource(R.string.home_macro_no_goal)
@@ -273,25 +274,28 @@ fun MacroLoadingBar(
         modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
         verticalArrangement = Arrangement.spacedBy(5.dp)
     ) {
-        Row(verticalAlignment = Alignment.Bottom) {
-            Text(
-                label, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f, fill = false)
-            )
-            Spacer(Modifier.width(5.dp))
-            Text(
-                value, maxLines = 1,
-                style = TextStyle(brush = Brush.horizontalGradient(gradientColors), fontSize = 15.sp, fontWeight = FontWeight.Bold)
-            )
-            Spacer(Modifier.weight(1f).width(4.dp))
+        Row {
+            Row(Modifier.weight(1f).alignByBaseline()) {
+                Text(
+                    label, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false).alignByBaseline()
+                )
+                Spacer(Modifier.width(5.dp))
+                Text(
+                    value, maxLines = 1, modifier = Modifier.alignByBaseline(),
+                    style = TextStyle(brush = Brush.horizontalGradient(gradientColors), fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                )
+            }
+            Spacer(Modifier.width(4.dp))
             Text(
                 statusText,
                 autoSize = TextAutoSize.StepBased(8.sp, 11.sp, 0.5.sp),
                 fontSize = 11.sp,
                 fontWeight = if (over) FontWeight.Bold else FontWeight.Medium,
                 color = if (over) AppColors.Calorie else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
-                maxLines = 1
+                maxLines = 1,
+                modifier = Modifier.alignByBaseline()
             )
         }
         SlantedSegmentBar(animated, gradientColors, Modifier.clearAndSetSemantics { contentDescription = "" })

@@ -794,6 +794,10 @@
     <string name="settings_calories">칼로리</string>
     <string name="settings_recalculate_goals">목표 다시 계산</string>
     <string name="settings_estimated_maintenance">예상 유지 칼로리</string>
+    <string name="settings_maintenance_from_logs">내 기록 기준</string>
+    <string name="settings_maintenance_starting">초기 추정값</string>
+    <string name="settings_activity_count_all">걸음 수뿐 아니라 모든 운동을 포함하세요.</string>
+    <string name="settings_trains_outside_app">Fud AI 밖에서 운동해요</string>
     <string name="settings_maintenance_deficit_format">칼로리 적자: %1$,d kcal/일</string>
     <string name="settings_maintenance_deficit_format_kj">칼로리 적자: %1$,d kJ/일</string>
     <string name="settings_maintenance_surplus_format">칼로리 잉여: %1$,d kcal/일</string>
@@ -1328,6 +1332,7 @@
     <string name="settings_calc_tdee_formula">좌식: 1.2 · 가벼움: 1.375 · 보통: 1.465 · 활동적: 1.55 · 매우 활동적: 1.725 · 극도로 활동적: 1.9</string>
     <string name="settings_calc_target_name">유지 칼로리 및 목표 조정</string>
     <string name="settings_calc_target_used">유지 칼로리는 TDEE에서 시작합니다. 단, Energy Burn이 켜져 있으면 공식 추정값 대신 Health Connect의 최근 측정 에너지 구간을 사용합니다. 충분한 날짜가 있으면 측정된 총에너지를, 그렇지 않으면 측정된 활동 에너지 평균 + 공식 BMR을 사용합니다. AI는 기록된 섭취량과 체중 추세에 맞춰 유지 칼로리를 보정한 뒤 목표를 적용합니다. 주간 체중 변화율은 감량 시 일일 칼로리 부족분, 증량 시 잉여분으로 변환됩니다.</string>
+    <string name="settings_calc_target_logs">식사와 체중을 충분히 기록하면, 보통 약 3주 뒤부터 에너지 소모가 켜져 있어도 내 기록으로 유지 칼로리를 정해요.</string>
     <string name="settings_calc_target_formula">체지방 1 lb ≈ 3,500 kcal · 1 kg ≈ 7,700 kcal\n일일 칼로리 목표를 설정하기 위해 주간 변화율 ÷ 7을 감량 시 유지 칼로리에서 빼고, 증량 시 더합니다.</string>
     <string name="settings_calc_split_name">단백질·탄수화물·지방 목표</string>
     <string name="settings_calc_split_used">AI는 이 기준을 참고해 단백질, 탄수화물, 지방을 칼로리 목표에 맞춥니다. 단백질은 활동량에 따른 총 체중 기준 비율을 사용하고, 지방은 체중으로 설정하며, 나머지는 탄수화물로 채웁니다. 설정에서 각 값을 잠그거나 직접 편집할 수 있습니다.</string>

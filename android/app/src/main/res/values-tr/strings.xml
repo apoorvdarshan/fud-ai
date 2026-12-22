@@ -817,6 +817,10 @@
     <string name="settings_calories">Kalori</string>
     <string name="settings_recalculate_goals">Hedefleri Yeniden Hesapla</string>
     <string name="settings_estimated_maintenance">Tahmini Koruma Kalorisi</string>
+    <string name="settings_maintenance_from_logs">Kayıtlarına göre</string>
+    <string name="settings_maintenance_starting">Başlangıç tahmini</string>
+    <string name="settings_activity_count_all">Yalnızca adımları değil, tüm egzersizini say.</string>
+    <string name="settings_trains_outside_app">Fud AI dışında antrenman yapıyorum</string>
     <string name="settings_maintenance_deficit_format">Kalori açığı: %1$,d kcal/gün</string>
     <string name="settings_maintenance_deficit_format_kj">Kalori açığı: %1$,d kJ/gün</string>
     <string name="settings_maintenance_surplus_format">Kalori fazlası: %1$,d kcal/gün</string>
@@ -1471,6 +1475,7 @@
     <string name="settings_calc_tdee_formula">Hareketsiz: 1,2 · Hafif: 1,375 · Orta: 1,465 · Aktif: 1,55 · Çok Aktif: 1,725 · Aşırı Aktif: 1,9</string>
     <string name="settings_calc_target_name">Koruma kalorisi ve hedef ayarı</string>
     <string name="settings_calc_target_used">Bakım, TDEE\'nizden başlar — veya Enerji Yakımı açıkken, formül tahmini yerine Health Connect\'in son ölçülen enerji penceresinden: yeterli gün varsa ölçülen toplam enerji; aksi halde ortalama ölçülen aktif enerji + formül BMR. Yapay zeka bakımı kaydedilen alımınıza ve kilo trendinize göre iyileştirir, ardından hedefinizi uygular: haftalık kilo değişim oranı günlük bir kalori açığına (Kayıp) veya fazlasına (Kazanç) dönüşür.</string>
+    <string name="settings_calc_target_logs">Yeterince yiyecek ve kilo kaydettiğinde, genelde yaklaşık 3 hafta sonra, Enerji Yakımı açık olsa bile koruma kalorini kendi kayıtların belirler.</string>
     <string name="settings_calc_target_formula">1 lb vücut yağı ≈ 3.500 kcal · 1 kg ≈ 7.700 kcal\nGünlük kalori hedefini belirlemek için haftalık hızınız 7\'ye bölünür ve koruma kalorisinden çıkarılır (Ver) ya da koruma kalorisine eklenir (Al).</string>
     <string name="settings_calc_split_name">Protein, karbonhidrat ve yağ hedefleri</string>
     <string name="settings_calc_split_used">Yapay zekâ, bu referansları temel alarak protein, karbonhidrat ve yağı kalori hedefinize göre ayarlar. Protein, aktivite düzeyine göre toplam vücut ağırlığı esas alınarak belirlenir; yağ vücut ağırlığına göre ayarlanır; kalan kaloriler karbonhidrata ayrılır. Herhangi bir değeri kilitleyebilir veya Ayarlar’dan kendiniz düzenleyebilirsiniz.</string>

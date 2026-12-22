@@ -539,7 +539,7 @@
         "- BMR (Katch-McArdle, used automatically when body fat is known): 370 + 21.6 * (1 - bodyFatFraction) * weightKg.",
         "- TDEE = BMR * activity multiplier. Multipliers: sedentary 1.2, light 1.375, moderate 1.465, active 1.55, very active 1.725, extra active 1.9.",
         "- Calorie target = TDEE + adjustment. adjustment = 0 for maintain; lose: -(weeklyChangeKg*7700/7); gain: +(weeklyChangeKg*7700/7).",
-        "- Guarded empirical maintenance: for a matching 14/28/90-day window, maintenance ≈ average likely-complete intake − (weightChangeKg × 7700 ÷ weightSpanDays). Use only when evidence confidence is medium/high, at least half the window is likely-complete, there are at least 2 weigh-ins spanning 14+ days, and the implied trend is physiologically plausible. Never use partial/missing intake, never divide by the nominal window when the reported weight span differs, and ignore this estimate when those guards fail. Priority: measured Energy Burn anchor when available; otherwise a well-supported empirical estimate; otherwise formula TDEE.",
+        "- Guarded empirical maintenance: for a matching 14/28/90-day window, maintenance ≈ average likely-complete intake − (weightChangeKg × 7700 ÷ weightSpanDays). Use only when evidence confidence is medium/high, at least half the window is likely-complete, there are at least 2 weigh-ins spanning 14+ days, and the implied trend is physiologically plausible. Never use partial/missing intake, never divide by the nominal window when the reported weight span differs, and ignore this estimate when those guards fail. Priority: the DATA-DERIVED MAINTENANCE below when present; otherwise the Energy Burn anchor when present; otherwise a well-supported empirical estimate; otherwise formula TDEE.",
         "- Protein: grams = activity rate * weightKg, using full bodyweight even when body fat is known. Rates in g/kg: sedentary 0.8, light 1.2, moderate 1.6, active 1.8, very active 2.0, extra active 2.2; +0.2 if losing. Aim NEAR the formula protein value shown below; you may choose a value within about ±15% of it based on the weight goal and the observed history (lean toward the higher end during a calorie deficit to preserve muscle). Do NOT reinterpret these as lean-mass rates or scale protein down merely to fit a lower calorie target.",
         "- Fat: 0.6 g/kg of full bodyweight.",
         "- Carbs: the calories remaining after protein (4 kcal/g) and fat (9 kcal/g), divided by 4. Keep 4*protein + 4*carbs + 9*fat approximately equal to calories.",
@@ -596,7 +596,14 @@
         "data_only_calories": "2390"
       },
       "expected": [
-        "DATA-DERIVED MAINTENANCE — 2450 kcal/day (about ±120), from the user's own logs over the last 28 days: average intake on 22 likely-complete diary days, less the energy in the fitted weight trend (-0.42 kg/week across 9 weigh-in days, 7,700 kcal per kg), weighed against the formula TDEE by the uncertainty of each. The data alone gives 2390 kcal/day. Treat this as the user's real maintenance and set the calorie target from it for their goal and pace, unless an Energy Burn anchor above is present, in which case reconcile the two and prefer the one better supported. Systematic under-logging would make it read low."
+        "DATA-DERIVED MAINTENANCE — 2450 kcal/day (about ±120), from the user's own logs over the last 28 days: average intake on 22 likely-complete diary days, less the energy in the fitted weight trend (-0.42 kg/week across 9 weigh-in days, 7,700 kcal per kg), weighed against the formula TDEE by the uncertainty of each. The data alone gives 2390 kcal/day. Treat this as the user's real maintenance, stay within its margin, and set the calorie target from it for their goal and pace. It outranks measured energy, the activity level and formula TDEE, and already includes all of the user's exercise, logged or not, so add nothing for workouts. Systematic under-logging would make it read low."
+      ]
+    },
+    {
+      "template": "goals.trains_elsewhere",
+      "values": {},
+      "expected": [
+        "TRAINS OUTSIDE THIS APP — the user exercises (gym, swimming, boxing or another sport) without logging it here. Missing workouts, few steps or low measured active energy do not mean they are inactive. Read their activity level as including this training, and do not set maintenance below formula TDEE because of low measured energy. Add no calories for it. A DATA-DERIVED MAINTENANCE still comes first."
       ]
     },
     {
@@ -893,6 +900,13 @@
         "## Data available",
         "- 12 weight entries, 3 body-fat readings, 240 food entries logged total. Use get_data_summary to see exact date ranges.",
         "- 5 explicitly tracked fasting sessions are available. Never treat a missing food log as a fast."
+      ]
+    },
+    {
+      "template": "coach.trains_elsewhere",
+      "values": {},
+      "expected": [
+        "- Trains outside this app (gym, swimming, boxing or another sport) without logging it here. No logged workouts never means they don't exercise. Their activity level already includes it, so don't tell them to start exercising or to add exercise calories because workouts are missing."
       ]
     },
     {

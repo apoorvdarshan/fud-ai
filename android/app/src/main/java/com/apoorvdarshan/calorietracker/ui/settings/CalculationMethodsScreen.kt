@@ -132,7 +132,8 @@ fun CalculationMethodsScreen(
                 CalcMethodSection(stringResource(R.string.settings_calc_calorie_target)) {
                     CalcFormulaCard(
                         name = stringResource(R.string.settings_calc_target_name),
-                        usedWhen = stringResource(R.string.settings_calc_target_used),
+                        usedWhen = stringResource(R.string.settings_calc_target_used) + "\n\n" +
+                            stringResource(R.string.settings_calc_target_logs),
                         formula = stringResource(R.string.settings_calc_target_formula),
                         citation = stringResource(R.string.settings_calc_target_citation),
                         url = "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(11)60812-X/fulltext"

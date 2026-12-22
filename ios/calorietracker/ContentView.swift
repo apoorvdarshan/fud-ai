@@ -44,9 +44,10 @@ struct ContentView: View {
     @State private var progressOverviewMode: ProgressOverviewMode = .myProgress
     @State private var quickActionRequest: QuickActionRequest?
     @State private var foodLogMethodRequest: FoodLogMethodRequest?
-    private var workoutsTabIcon: String {
-        WorkoutTabMode.mode(for: workoutTabModeRaw).tabIcon
+    private var workoutTabMode: WorkoutTabMode {
+        WorkoutTabMode.mode(for: workoutTabModeRaw, trainsOutsideApp: profileStore.profile.trainsOutsideApp)
     }
+    private var workoutsTabIcon: String { workoutTabMode.tabIcon }
 
     private var hiddenTabs: Set<HideableTab> {
         TabBarSettings.decode(hiddenTabsRaw)
@@ -167,8 +168,9 @@ struct ContentView: View {
         switch screen {
         case .weeklyChallenge: progressOverviewMode = .weeklyChallenge
         case .progress: progressOverviewMode = .myProgress
-        case .exerciseLibrary: UserDefaults.standard.set(WorkoutTabMode.library.rawValue, forKey: WorkoutTabMode.storageKey)
-        case .workouts: UserDefaults.standard.set(WorkoutTabMode.log.rawValue, forKey: WorkoutTabMode.storageKey)
+        // With "I work out outside Fud AI" on, both open the exercise list and the saved choice stays.
+        case .exerciseLibrary where !profileStore.profile.trainsOutsideApp: UserDefaults.standard.set(WorkoutTabMode.library.rawValue, forKey: WorkoutTabMode.storageKey)
+        case .workouts where !profileStore.profile.trainsOutsideApp: UserDefaults.standard.set(WorkoutTabMode.log.rawValue, forKey: WorkoutTabMode.storageKey)
         default: break
         }
         selectedTab = switch screen {
@@ -186,7 +188,7 @@ struct ContentView: View {
         case .progress: progressOverviewMode == .weeklyChallenge ? .weeklyChallenge : .progress
         case .coach: .coach
         case .settings: .settings
-        case .workouts: WorkoutTabMode.mode(for: workoutTabModeRaw) == .library ? .exerciseLibrary : .workouts
+        case .workouts: workoutTabMode == .library ? .exerciseLibrary : .workouts
         }
     }
 

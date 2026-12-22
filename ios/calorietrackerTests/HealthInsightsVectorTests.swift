@@ -193,6 +193,21 @@ struct HealthInsightsVectorTests {
         #expect(HealthAgeCalculator.estimate(input).estimate != nil)
     }
 
+    @Test func fewLoggedWorkoutsDoNotCountAgainstSomeoneWhoTrainsElsewhere() throws {
+        var input = HealthAgeInput(ageYears: 40, sex: .male, heightCm: 180, weightKg: 80, activityLevel: .active)
+        let stated = try #require(HealthAgeCalculator.estimate(input).estimate).activityYears
+        input.workoutMinutesPerWeek = 4
+        input.stepsPerDay = 2_000
+        #expect(try #require(HealthAgeCalculator.estimate(input).estimate).activityYears > stated)
+        input.trainsOutsideApp = true
+        #expect(try #require(HealthAgeCalculator.estimate(input).estimate).activityYears == stated)
+        // Plenty logged still counts in their favour.
+        input.workoutMinutesPerWeek = 600
+        let logged = try #require(HealthAgeCalculator.estimate(input).estimate)
+        #expect(logged.activitySource == .workouts)
+        #expect(logged.activityYears < stated)
+    }
+
     @Test func invalidSignalsCountAsUnknown() throws {
         var input = HealthAgeInput(ageYears: 40, sex: .male, heightCm: 180, weightKg: 80, activityLevel: .moderate)
         input.workoutMinutesPerWeek = -30

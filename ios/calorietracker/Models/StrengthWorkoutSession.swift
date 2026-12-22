@@ -8,8 +8,10 @@ enum WorkoutTabMode: String {
     static let storageKey = "fudai.workouts.tab.mode.v2"
     static let defaultMode: WorkoutTabMode = .log
 
-    static func mode(for rawValue: String) -> WorkoutTabMode {
-        return WorkoutTabMode(rawValue: rawValue) ?? defaultMode
+    /// - Parameter trainsOutsideApp: "I work out outside Fud AI" is on, so only the exercise list is
+    ///   shown. The saved choice is kept for when it's turned off.
+    static func mode(for rawValue: String, trainsOutsideApp: Bool = false) -> WorkoutTabMode {
+        trainsOutsideApp ? .library : WorkoutTabMode(rawValue: rawValue) ?? defaultMode
     }
 
     var tabIcon: String {

@@ -227,11 +227,6 @@ nonisolated struct VoiceAssistantSettings {
         get { defaults.object(forKey: Self.saveToCoachKey) as? Bool ?? true }
         nonmutating set { defaults.set(newValue, forKey: Self.saveToCoachKey) }
     }
-
-    /// iOS has no switch that turns the workout diary off (Coach always gets the
-    /// workout tools), so workout tools are always offered. The executor and the
-    /// catalog still take this flag, as the contract gates on it.
-    var workoutDiaryEnabled: Bool { true }
 }
 
 extension LiveProvider {

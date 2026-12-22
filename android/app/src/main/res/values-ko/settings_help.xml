@@ -2,11 +2,13 @@
     <string name="settings_help_about">정보: %1$s</string>
     <string name="settings_help_body_fat">내 체지방률이에요. 입력하면 Fud AI가 키, 몸무게, 나이, 성별뿐 아니라 제지방량을 바탕으로 휴식 시 소모 칼로리를 추정해요.</string>
     <string name="settings_help_goal_body_fat">목표로 하는 체지방률이에요. 진행 상황과 코치에서 사용해요. 칼로리는 바뀌지 않아요.</string>
-    <string name="settings_help_activity_level">운동을 포함해 평소 한 주 동안 얼마나 활동적인지예요. 소모 칼로리의 첫 추정값을 정해요. 식사와 체중을 충분히 기록하면 내 기록도 함께 반영돼요.</string>
+    <string name="settings_help_activity_level">운동을 포함해 평소 한 주 동안 얼마나 활동적인지예요. 소모 칼로리의 첫 추정값을 정해요. 식사와 체중을 충분히 기록하면 내 기록이 그 자리를 대신해요.</string>
+    <string name="settings_help_trains_outside_app">헬스, 수영, 복싱 등 Fud AI에 기록하지 않는 운동을 할 때 켜세요. AI 목표와 코치가 운동한다는 걸 알게 되고, 운동 탭에는 운동 목록만 보여요. 칼로리를 더하지는 않으니 운동까지 포함한 활동 수준을 고르세요. 저장된 운동은 그대로 남아요.</string>
     <string name="settings_help_weekly_change">체중을 얼마나 빨리 줄이거나 늘리고 싶은지예요. 속도가 빠를수록 매일 더 큰 칼로리 부족이나 초과가 필요해서 유지하기 어려워요. 바꾼 뒤에는 목표 다시 계산을 탭하세요.</string>
     <string name="settings_help_goal_weight">도달하고 싶은 체중이에요. Fud AI가 이 값으로 도달 시점을 예측하고, 식사나 체중을 기록하면 날짜를 업데이트해요.</string>
     <string name="settings_help_adaptive_goals">일주일에 한 번쯤 앱을 열 때 AI가 최근 식사와 체중 기록으로 유지 칼로리, 칼로리, 매크로와 다른 영양소를 업데이트해요. AI를 쓸 수 없으면 공식으로 계산해요. 직접 설정한 영양소 목표는 그대로 유지돼요. 끄면 이전 계획으로 돌아가요. 의학적 조언이 아니에요.</string>
-    <string name="settings_help_energy_burn">하루 소모 칼로리를 공식 대신 지난 14일 동안 기기가 측정한 칼로리로 계산해요. Health Connect 연결과 최근 3일 이상의 데이터가 필요해요. 켜거나 끄면 목표를 다시 계산해요.</string>
+    <string name="settings_help_energy_burn">하루 소모 칼로리를 공식 대신 지난 14일 동안 기기가 측정한 칼로리로 계산해요. 식사와 체중을 충분히 기록하면 대신 내 기록을 사용해요. Health Connect 연결과 최근 3일 이상의 데이터가 필요해요. 켜거나 끄면 목표를 다시 계산해요.</string>
+    <string name="settings_help_maintenance_starting">내 정보, 활동 수준, 켜져 있다면 측정된 에너지로 계산한 초기 추정값이에요. 거의 매일 식사를 기록하고 몇 번 체중을 재면 약 3주 뒤부터 내 기록으로 계산해요.</string>
     <string name="settings_help_maintenance_timing">이 숫자는 천천히 바뀌기 때문에 한 번 많이 먹거나 한 번 체중을 재는 것으로는 거의 움직이지 않아요. 적응형 목표를 켜면 일주일에 한 번쯤 업데이트돼요.</string>
     <string name="settings_help_daily_targets">매일 목표로 삼을 값이에요. 목표를 탭하면 원하는 숫자로 정할 수 있어요. 초기화할 때까지 고정되고 다른 목표가 이에 맞춰 조정돼요. 적응형 목표가 켜져 있으면 Fud AI가 대신 정해요.</string>
     <string name="settings_help_hide_voice">홈과 운동 화면의 음성 어시스턴트 버튼을 숨겨요. 어시스턴트 설정에 나온 단축 방법으로는 계속 열 수 있어요.</string>

@@ -794,6 +794,10 @@
     <string name="settings_calories">カロリー</string>
     <string name="settings_recalculate_goals">目標を再計算</string>
     <string name="settings_estimated_maintenance">推定維持カロリー</string>
+    <string name="settings_maintenance_from_logs">あなたの記録から算出</string>
+    <string name="settings_maintenance_starting">最初の推定値</string>
+    <string name="settings_activity_count_all">歩数だけでなく、すべての運動を含めて選んでください。</string>
+    <string name="settings_trains_outside_app">Fud AI以外で運動している</string>
     <string name="settings_maintenance_deficit_format">カロリー不足: %1$,d kcal/日</string>
     <string name="settings_maintenance_deficit_format_kj">カロリー不足: %1$,d kJ/日</string>
     <string name="settings_maintenance_surplus_format">カロリー余剰: %1$,d kcal/日</string>
@@ -1328,6 +1332,7 @@
     <string name="settings_calc_tdee_formula">座りがち: 1.2 · 軽度: 1.375 · 中程度: 1.465 · 活発: 1.55 · 非常に活発: 1.725 · 極めて活発: 1.9</string>
     <string name="settings_calc_target_name">維持カロリーと目標の調整</string>
     <string name="settings_calc_target_used">維持カロリーはTDEEを出発点にします。ただしEnergy Burnがオンの場合は、式による推定値の代わりにHealth Connectの最近の実測エネルギーデータ期間を使います。十分な日数がある場合は実測の総エネルギー、そうでない場合は実測アクティブエネルギーの平均＋式で求めたBMRを使います。AIは記録した摂取量と体重の推移に照らして維持カロリーを調整し、目標を適用します。週ごとの体重変化率を、減量では1日のカロリー不足分、増量では余剰分に換算します。</string>
+    <string name="settings_calc_target_logs">食事と体重の記録が十分にたまると（通常は約3週間後）、消費エネルギーがオンでも、維持カロリーはあなた自身の記録から決まります。</string>
     <string name="settings_calc_target_formula">体脂肪1 lb ≈ 3,500 kcal · 1 kg ≈ 7,700 kcal\n1日のカロリー目標を設定するため、週ごとの変化率 ÷ 7を、減量では維持カロリーから引き、増量では加えます。</string>
     <string name="settings_calc_split_name">たんぱく質・炭水化物・脂質の目標</string>
     <string name="settings_calc_split_used">AIはこれらの基準を参考に、たんぱく質・炭水化物・脂質をカロリー目標に合わせます。たんぱく質は活動量に応じた総体重ベースの比率、脂質は体重を基準に設定し、残りを炭水化物で補います。各値は設定でロックまたは編集できます。</string>

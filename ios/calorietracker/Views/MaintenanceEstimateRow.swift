@@ -39,6 +39,11 @@ struct MaintenanceEstimateRow: View {
                             .font(.caption)
                             .foregroundStyle(.secondary)
                             .accessibilityIdentifier("maintenance.learned")
+                    } else if let isFromLogs {
+                        Text(isFromLogs ? "Based on your logs" : "Starting estimate")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .accessibilityIdentifier(isFromLogs ? "maintenance.fromLogs" : "maintenance.starting")
                     }
                 }
                 Spacer()
@@ -51,7 +56,9 @@ struct MaintenanceEstimateRow: View {
         .alert("Estimated Maintenance", isPresented: $showInfo) {
             Button("OK", role: .cancel) { }
         } message: {
-            if profile.planMaintenance != nil {
+            if profile.planMaintenance != nil, isFromLogs == false {
+                withTiming(String(localized: "This is a starting estimate from your details, Activity Level and measured energy if it’s on. Log most days and weigh in a few times, and after about 3 weeks it comes from your own logs."))
+            } else if profile.planMaintenance != nil {
                 withTiming(String(localized: "Maintenance estimates what you burn in a full day. Your plan uses your profile, food and weight trends, and measured energy when enabled."))
             } else if let learned {
                 withTiming(String(localized: "This is what your own logs say you burn on a typical day: your average intake over the last \(learned.windowDays) days, less what your weight change over the same days accounts for, weighed against the formula from your profile (\(energyUnit.format(kcal: Int(profile.tdee)))). It sharpens as you keep logging food and weight."))
@@ -63,6 +70,11 @@ struct MaintenanceEstimateRow: View {
             guard profile.planMaintenance == nil, let foodStore, let weightStore else { learned = nil; return }
             learned = EmpiricalMaintenance.estimate(foods: foodStore.entries, weights: weightStore.entries, profile: profile)
         }
+    }
+
+    /// Whether the figure comes from the user's logs yet. `nil` for a plan saved before that was recorded.
+    private var isFromLogs: Bool? {
+        profile.planMaintenance == nil ? learned != nil : profile.planMaintenanceFromLogs
     }
 
     /// Changes when anything the estimate is worked out from does.

@@ -719,7 +719,8 @@ struct ChatView: View {
                     workoutPreferences: strengthWorkoutStore.preferences,
                     workoutAccessEnabled: true,
                     exerciseLibrary: strengthWorkoutStore.exerciseLibrary.exercises,
-                    proposals: proposals
+                    // No cards that add exercises to a diary they have hidden.
+                    proposals: userProfile.trainsOutsideApp ? nil : proposals
                 )
                 guard resetRevision == chatStore.resetRevision else { return }
                 chatStore.append(ChatMessage(

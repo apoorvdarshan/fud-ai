@@ -4,10 +4,13 @@ import UIKit
 struct WorkoutsView: View {
     @ObservedSetting(WorkoutTabMode.storageKey) private var selectedModeRaw = WorkoutTabMode.defaultMode.rawValue
     @AppStorage(AppThemeColor.storageKey) private var appThemeColorRaw = AppThemeColor.defaultColor.rawValue
+    @Environment(ProfileStore.self) private var profileStore
     @State private var workoutLogSession = WorkoutLogSessionState()
 
+    private var trainsOutsideApp: Bool { profileStore.profile.trainsOutsideApp }
+
     private var selectedMode: WorkoutTabMode {
-        WorkoutTabMode.mode(for: selectedModeRaw)
+        WorkoutTabMode.mode(for: selectedModeRaw, trainsOutsideApp: trainsOutsideApp)
     }
 
     var body: some View {
@@ -22,7 +25,7 @@ struct WorkoutsView: View {
                     .transition(.opacity)
                 } else {
                     ExerciseLibraryBrowserView(
-                        onShowWorkoutLog: { showMode(.log) }
+                        onShowWorkoutLog: trainsOutsideApp ? nil : { showMode(.log) }
                     )
                     .background(WorkoutsScreenBackground())
                     .navigationTitle("Workouts")

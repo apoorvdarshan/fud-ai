@@ -2,11 +2,13 @@
     <string name="settings_help_about">%1$sについて</string>
     <string name="settings_help_body_fat">あなたの体脂肪率です。設定すると、Fud AIは身長、体重、年齢、性別だけでなく、除脂肪量をもとに安静時の消費カロリーを推定します。</string>
     <string name="settings_help_goal_body_fat">目指している体脂肪率です。「進捗」と「コーチ」で使われます。カロリー目標は変わりません。</string>
-    <string name="settings_help_activity_level">運動も含めた、ふだんの1週間の活動量です。消費カロリーの最初の推定に使われます。食事と体重の記録が十分にたまると、あなた自身の記録も反映されます。</string>
+    <string name="settings_help_activity_level">運動も含めた、ふだんの1週間の活動量です。消費カロリーの最初の推定に使われます。食事と体重の記録が十分にたまると、あなた自身の記録に切り替わります。</string>
+    <string name="settings_help_trains_outside_app">ジム、水泳、ボクシングなど、Fud AIに記録しない運動をしている人向けです。AIの目標とコーチが運動していることを把握し、ワークアウトには種目リストだけが表示されます。カロリーは加算されないため、運動を含めた活動レベルを選んでください。保存済みのワークアウトは残ります。</string>
     <string name="settings_help_weekly_change">体重を減らす、または増やす速さです。ペースを上げるほど毎日のカロリーの不足や余剰を大きくする必要があり、続けるのが難しくなります。変更したら「目標を再計算」をタップしてください。</string>
     <string name="settings_help_goal_weight">到達したい体重です。Fud AIはこれをもとに到達時期を予測し、食事や体重を記録すると日付を更新します。</string>
     <string name="settings_help_adaptive_goals">週に1回ほど、アプリを開いたときに、AIが最近の食事と体重の記録から維持カロリー、カロリー、マクロ、その他の栄養素を更新します。AIが使えない場合は計算式を使います。自分で設定した栄養素の目標はそのまま残ります。オフにすると以前のプランに戻ります。医学的な助言ではありません。</string>
-    <string name="settings_help_energy_burn">1日の消費カロリーを、計算式ではなく、過去14日間にデバイスが計測したカロリーから求めます。Health Connectと、最近3日分以上のデータが必要です。オンまたはオフにすると目標が再計算されます。</string>
+    <string name="settings_help_energy_burn">1日の消費カロリーを、計算式ではなく、過去14日間にデバイスが計測したカロリーから求めます。食事と体重の記録が十分にたまると、代わりにあなた自身の記録が使われます。Health Connectと、最近3日分以上のデータが必要です。オンまたはオフにすると目標が再計算されます。</string>
+    <string name="settings_help_maintenance_starting">これは、プロフィール、活動レベル、オンの場合は実測の消費エネルギーから出した最初の推定値です。ほぼ毎日食事を記録し、何度か体重を量ると、約3週間後にはあなた自身の記録から算出されます。</string>
     <string name="settings_help_maintenance_timing">この数値はゆっくり変わるため、一度の食べすぎや1回の体重測定ではほとんど動きません。適応型目標がオンのときは、週に1回ほど更新されます。</string>
     <string name="settings_help_daily_targets">毎日の目安です。目標をタップすると自分の数値を設定できます。リセットするまで固定され、ほかの目標がそれに合わせて調整されます。適応型目標がオンの間は、Fud AIが設定します。</string>
     <string name="settings_help_hide_voice">「ホーム」と「ワークアウト」の音声アシスタントのボタンを隠します。アシスタントの設定に載っているショートカットからは引き続き開けます。</string>

@@ -409,12 +409,26 @@ struct ProfileView: View {
                             .tint(.secondary)
                         }
 
-                        Text(profile.activityLevel.subtitle)
-                            .font(.system(.caption, design: .rounded))
-                            .foregroundStyle(.secondary)
-                            .padding(.leading, 34)
+                        Group {
+                            Text(profile.activityLevel.subtitle)
+                            Text("Count all your exercise, not just steps.")
+                        }
+                        .font(.system(.caption, design: .rounded))
+                        .foregroundStyle(.secondary)
+                        .padding(.leading, 34)
                     }
                     .onChange(of: profile.activityLevel) { _, _ in saveProfile() }
+
+                    SettingsHelpRow(
+                        String(localized: "I work out outside Fud AI"), systemImage: "figure.pool.swim", help: .trainsOutsideApp
+                    ) { title in
+                        Toggle(title, isOn: Binding(
+                            get: { profile.trainsOutsideApp },
+                            set: { profile.worksOutElsewhere = $0; saveProfile() }
+                        ))
+                        .tint(AppColors.calorie)
+                        .accessibilityIdentifier("settings.trainsOutsideApp")
+                    }
 
                     if profile.goal != .maintain {
                         SettingsHelpRow(

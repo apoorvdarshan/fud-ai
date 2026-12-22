@@ -153,20 +153,24 @@ private fun WorkoutsContent(container: AppContainer, modifier: Modifier) {
         )
     }
 
+    // "I work out outside Fud AI" shows only the exercise list. The saved choice is kept for later.
+    val trainsOutsideApp by container.trainsOutsideApp.collectAsState()
+    val mode = if (trainsOutsideApp) WorkoutTabMode.LIBRARY else vm.diaryUiState.mode
+
     val requestedScreen by container.navigator.requestedNestedScreen.collectAsState()
     LaunchedEffect(requestedScreen) {
-        val mode = when (requestedScreen) {
+        val requestedMode = when (requestedScreen) {
             FudAIRoutes.EXERCISE_LIBRARY -> WorkoutTabMode.LIBRARY
             FudAIRoutes.WORKOUTS -> WorkoutTabMode.LOG
             else -> return@LaunchedEffect
         }
         if (container.navigator.requestedNestedScreen.compareAndSet(requestedScreen, null)) {
             vm.closeExerciseDetail()
-            vm.setMode(mode)
+            if (!container.trainsOutsideApp.value) vm.setMode(requestedMode)
         }
     }
-    LaunchedEffect(vm.diaryUiState.mode) {
-        container.navigator.workoutScreen.value = if (vm.diaryUiState.mode == WorkoutTabMode.LOG) {
+    LaunchedEffect(mode) {
+        container.navigator.workoutScreen.value = if (mode == WorkoutTabMode.LOG) {
             FudAIRoutes.WORKOUTS
         } else FudAIRoutes.EXERCISE_LIBRARY
     }
@@ -215,12 +219,10 @@ private fun WorkoutsContent(container: AppContainer, modifier: Modifier) {
     }
 
     val toggleMode = {
-        vm.setMode(
-            if (vm.diaryUiState.mode == WorkoutTabMode.LOG) WorkoutTabMode.LIBRARY else WorkoutTabMode.LOG
-        )
+        vm.setMode(if (mode == WorkoutTabMode.LOG) WorkoutTabMode.LIBRARY else WorkoutTabMode.LOG)
     }
 
-    if (vm.diaryUiState.mode == WorkoutTabMode.LOG) {
+    if (mode == WorkoutTabMode.LOG) {
         WorkoutDiaryScreen(
             container = container,
             bodyWeightKg = bodyWeightKg,
@@ -237,7 +239,7 @@ private fun WorkoutsContent(container: AppContainer, modifier: Modifier) {
         WorkoutLibraryScreen(
             repo = repo,
             vm = vm,
-            onShowLog = toggleMode,
+            onShowLog = toggleMode.takeUnless { trainsOutsideApp },
             onCreateExercise = { showCreateUserExercise = true },
             modifier = modifier
         )
@@ -271,7 +273,7 @@ internal fun WorkoutModeToggleButton(
 private fun WorkoutLibrarySearchRow(
     value: String,
     onValueChange: (String) -> Unit,
-    onShowLog: () -> Unit
+    onShowLog: (() -> Unit)?
 ) {
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -279,7 +281,7 @@ private fun WorkoutLibrarySearchRow(
         horizontalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         SearchPill(value = value, onValueChange = onValueChange, modifier = Modifier.weight(1f))
-        WorkoutModeToggleButton(mode = WorkoutTabMode.LIBRARY, onToggle = onShowLog)
+        if (onShowLog != null) WorkoutModeToggleButton(mode = WorkoutTabMode.LIBRARY, onToggle = onShowLog)
     }
 }
 
@@ -299,7 +301,8 @@ private fun filterByWorkoutSplit(items: List<ExerciseItem>, vm: WorkoutsViewMode
 private fun WorkoutLibraryScreen(
     repo: ExerciseRepository,
     vm: WorkoutsViewModel,
-    onShowLog: () -> Unit,
+    /** Null hides the button that switches to the diary. */
+    onShowLog: (() -> Unit)?,
     onCreateExercise: () -> Unit,
     modifier: Modifier = Modifier
 ) {

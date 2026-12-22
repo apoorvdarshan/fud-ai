@@ -119,6 +119,10 @@ struct GoalEvidence: Equatable {
 
         let recentFoods = foods.filter { $0.timestamp >= firstDay && $0.timestamp < endExclusive }
         let foodsByDay = Dictionary(grouping: recentFoods) { calendar.startOfDay(for: $0.timestamp) }
+        let fullDayCalories = fullDayCalories(
+            loggedDays: foodsByDay.values.map { ($0.count, $0.reduce(0) { $0 + $1.calories }) },
+            calorieGoal: profile.effectiveCalories, bmr: Int(profile.bmr)
+        )
 
         let dailyNutrition: [DailyNutrition] = (0..<safeLookback).compactMap { offset in
             guard let date = calendar.date(byAdding: .day, value: offset, to: firstDay) else { return nil }
@@ -131,7 +135,7 @@ struct GoalEvidence: Equatable {
             } else if isLikelyComplete(
                 logCount: entries.count,
                 calories: calories,
-                calorieGoal: profile.effectiveCalories
+                calorieGoal: fullDayCalories
             ) {
                 coverage = .likelyComplete
             } else {
@@ -504,6 +508,17 @@ struct GoalEvidence: Equatable {
             "\(healthEnergy.count) measured Apple Health energy days"
         ]
         return Confidence(level: level, score: score, reasons: reasons)
+    }
+
+    /// What a full day of eating is measured against: the calorie target, unless the target itself is
+    /// what's off. With an Activity Level far too high, most full days would look half-logged and the
+    /// logs could never correct it. So when the usual day (the middle one of at least 14 with 2 or
+    /// more logs) falls short of the target's 65% but not of the resting burn, it is used instead.
+    static func fullDayCalories(loggedDays: [(logs: Int, calories: Int)], calorieGoal: Int, bmr: Int) -> Int {
+        let usualDays = loggedDays.filter { $0.logs >= 2 }.map(\.calories).sorted()
+        guard usualDays.count >= 14 else { return calorieGoal }
+        let usual = usualDays[usualDays.count / 2]
+        return usual >= bmr && Double(usual) < Double(calorieGoal) * 0.65 ? usual : calorieGoal
     }
 
     private static func isLikelyComplete(logCount: Int, calories: Int, calorieGoal: Int) -> Bool {

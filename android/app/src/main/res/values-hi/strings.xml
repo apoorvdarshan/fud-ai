@@ -800,6 +800,10 @@
     <string name="settings_calories">कैलोरी</string>
     <string name="settings_recalculate_goals">लक्ष्य पुनः गणना करें</string>
     <string name="settings_estimated_maintenance">अनुमानित मेंटेनेंस कैलोरी</string>
+    <string name="settings_maintenance_from_logs">आपके रिकॉर्ड के आधार पर</string>
+    <string name="settings_maintenance_starting">शुरुआती अनुमान</string>
+    <string name="settings_activity_count_all">सिर्फ़ कदम नहीं, अपनी पूरी एक्सरसाइज़ गिनें।</string>
+    <string name="settings_trains_outside_app">मेरा वर्कआउट Fud AI के बाहर होता है</string>
     <string name="settings_maintenance_deficit_format">घाटा: %1$,d kcal/दिन</string>
     <string name="settings_maintenance_deficit_format_kj">घाटा: %1$,d kJ/दिन</string>
     <string name="settings_maintenance_surplus_format">अधिशेष: %1$,d kcal/दिन</string>
@@ -1336,6 +1340,7 @@
     <string name="settings_calc_tdee_formula">गतिहीन: 1.2 · हल्का: 1.375 · मध्यम: 1.465 · सक्रिय: 1.55 · बहुत सक्रिय: 1.725 · अत्यधिक सक्रिय: 1.9</string>
     <string name="settings_calc_target_name">मेंटेनेंस और लक्ष्य समायोजन</string>
     <string name="settings_calc_target_used">मेंटेनेंस आपके TDEE से शुरू होती है — या Energy Burn चालू होने पर फ़ॉर्मूला अनुमान की जगह Health Connect के हाल में मापे गए ऊर्जा डेटा की अवधि से: पर्याप्त दिनों का डेटा होने पर मापी गई कुल ऊर्जा; अन्यथा, मापी गई सक्रिय ऊर्जा का औसत + फ़ॉर्मूला BMR। AI दर्ज किए गए सेवन और वज़न के रुझान से मेंटेनेंस को बेहतर बनाता है, फिर आपका लक्ष्य लागू करता है: साप्ताहिक वज़न-बदलाव दर घटाने के लिए दैनिक कैलोरी घाटा या बढ़ाने के लिए दैनिक अधिशेष बनती है।</string>
+    <string name="settings_calc_target_logs">पर्याप्त खाना और वज़न लॉग करने के बाद, आम तौर पर लगभग 3 हफ़्ते में, आपके अपने रिकॉर्ड मेंटेनेंस तय करते हैं, चाहे एनर्जी बर्न चालू हो।</string>
     <string name="settings_calc_target_formula">शरीर की 1 lb वसा ≈ 3,500 kcal · 1 kg ≈ 7,700 kcal\nदैनिक कैलोरी लक्ष्य तय करने के लिए आपकी साप्ताहिक दर ÷ 7 को मेंटेनेंस से घटाया जाता है (वज़न घटाना) या उसमें जोड़ा जाता है (वज़न बढ़ाना)।</string>
     <string name="settings_calc_split_name">प्रोटीन, कार्ब्स और फैट के लक्ष्य</string>
     <string name="settings_calc_split_used">AI इन संदर्भों को मार्गदर्शक बनाकर प्रोटीन, कार्ब्स और फैट को आपके कैलोरी लक्ष्य में फिट करता है। प्रोटीन के लिए गतिविधि-आधारित दरें पूरे शरीर के वज़न पर लागू होती हैं; फैट शरीर के वज़न से तय होता है; बाकी कैलोरी कार्ब्स से पूरी होती हैं। आप किसी भी मान को लॉक कर सकते हैं या सेटिंग्स में स्वयं बदल सकते हैं।</string>

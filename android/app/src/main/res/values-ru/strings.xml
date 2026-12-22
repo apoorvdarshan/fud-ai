@@ -763,6 +763,10 @@
     <string name="settings_calories">Калории</string>
     <string name="settings_recalculate_goals">Пересчитать цели</string>
     <string name="settings_estimated_maintenance">Оценочная норма поддержания</string>
+    <string name="settings_maintenance_from_logs">По вашим записям</string>
+    <string name="settings_maintenance_starting">Начальная оценка</string>
+    <string name="settings_activity_count_all">Учитывайте все тренировки, а не только шаги.</string>
+    <string name="settings_trains_outside_app">Я тренируюсь вне Fud AI</string>
     <string name="settings_maintenance_deficit_format">Дефицит: %1$,d ккал/день</string>
     <string name="settings_maintenance_deficit_format_kj">Дефицит: %1$,d кДж/день</string>
     <string name="settings_maintenance_surplus_format">Профицит: %1$,d ккал/день</string>
@@ -1412,6 +1416,7 @@
     <string name="settings_calc_tdee_formula">Сидячий: 1,2 · Лёгкий: 1,375 · Умеренный: 1,465 · Активный: 1,55 · Очень активный: 1,725 · Максимально активный: 1,9</string>
     <string name="settings_calc_target_name">Поддержание и корректировка цели</string>
     <string name="settings_calc_target_used">Поддержание рассчитывается от TDEE — или, если включён Energy Burn, по данным об энергии из Health Connect за недавний период вместо оценки по формуле: измеренный общий расход энергии, если доступно достаточно дней; иначе среднее измеренной активной энергии + BMR по формуле. ИИ уточняет поддержание по фактическому рациону и динамике веса, затем применяет цель: недельная скорость изменения веса превращается в дневной дефицит (снижение) или профицит (набор) калорий.</string>
+    <string name="settings_calc_target_logs">Когда накопится достаточно записей еды и веса, обычно примерно через 3 недели, калории для поддержания веса определяются по вашим записям, даже если «Сжигание энергии» включено.</string>
     <string name="settings_calc_target_formula">1 фунт жира ≈ 3 500 ккал · 1 кг ≈ 7 700 ккал\nНедельная скорость ÷ 7 вычитается из поддержания (снижение) или прибавляется к нему (набор), задавая дневную цель по калориям.</string>
     <string name="settings_calc_split_name">Цели по белкам, углеводам и жирам</string>
     <string name="settings_calc_split_used">ИИ подбирает белки, углеводы и жиры под цель по калориям, ориентируясь на эти источники. Белок рассчитывается по нормам для уровня активности на килограмм полной массы тела; жиры — от массы тела; углеводы заполняют остаток. Любое значение можно закрепить или изменить в настройках.</string>

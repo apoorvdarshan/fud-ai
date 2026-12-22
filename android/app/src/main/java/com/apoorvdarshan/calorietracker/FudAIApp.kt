@@ -356,6 +356,11 @@ class AppContainer(app: FudAIApp) {
     )
     private val interactionScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     val hapticsEnabled = prefs.hapticsEnabled.stateIn(interactionScope, SharingStarted.Eagerly, true)
+
+    /** "I work out outside Fud AI" in Settings: Workouts shows only the exercise list. */
+    val trainsOutsideApp = prefs.userProfile.map { it?.trainsOutsideApp == true }
+        .stateIn(interactionScope, SharingStarted.Eagerly, false)
+
     // Keystore initialization can perform disk I/O and wait for the system
     // service. Home doesn't need it; existing background warmup still primes it.
     val keyStore by lazy { KeyStore(app) }

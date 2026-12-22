@@ -800,6 +800,10 @@
     <string name="settings_calories">Calorieën</string>
     <string name="settings_recalculate_goals">Doelen opnieuw berekenen</string>
     <string name="settings_estimated_maintenance">Geschatte onderhoudsbehoefte</string>
+    <string name="settings_maintenance_from_logs">Op basis van je logs</string>
+    <string name="settings_maintenance_starting">Eerste schatting</string>
+    <string name="settings_activity_count_all">Tel al je beweging mee, niet alleen stappen.</string>
+    <string name="settings_trains_outside_app">Ik train buiten Fud AI</string>
     <string name="settings_maintenance_deficit_format">Tekort: %1$,d kcal/dag</string>
     <string name="settings_maintenance_deficit_format_kj">Tekort: %1$,d kJ/dag</string>
     <string name="settings_maintenance_surplus_format">Overschot: %1$,d kcal/dag</string>
@@ -1336,6 +1340,7 @@
     <string name="settings_calc_tdee_formula">Zittend: 1,2 · Licht: 1,375 · Gemiddeld: 1,465 · Actief: 1,55 · Zeer actief: 1,725 · Extreem actief: 1,9</string>
     <string name="settings_calc_target_name">Onderhoud en doelaanpassing</string>
     <string name="settings_calc_target_used">Onderhoud begint bij je TDEE — of, wanneer Energy Burn aanstaat, bij het recente meetvenster voor energie uit Health Connect in plaats van de formuleschatting: gemeten totale energie wanneer er genoeg dagen beschikbaar zijn; anders de gemiddelde gemeten actieve energie + de formule-BMR. De AI verfijnt het onderhoud aan de hand van je gelogde inname en gewichtstrend en past daarna je doel toe: een wekelijkse snelheid van gewichtsverandering wordt een dagelijks calorietekort voor afvallen of een calorieoverschot voor aankomen.</string>
+    <string name="settings_calc_target_logs">Zodra je genoeg eten en gewicht hebt gelogd, meestal na ongeveer 3 weken, bepalen je eigen gegevens je onderhoud, ook met Energieverbruik aan.</string>
     <string name="settings_calc_target_formula">1 lb lichaamsvet ≈ 3.500 kcal · 1 kg ≈ 7.700 kcal\nJe wekelijkse snelheid ÷ 7 wordt van het onderhoud afgetrokken voor afvallen of erbij opgeteld voor aankomen om het dagelijkse caloriedoel vast te stellen.</string>
     <string name="settings_calc_split_name">Doelen voor eiwitten, koolhydraten en vet</string>
     <string name="settings_calc_split_used">De AI stemt eiwitten, koolhydraten en vet af op je caloriedoel en gebruikt deze referenties als richtlijn. Eiwit gebruikt activiteitsafhankelijke waarden op basis van het totale lichaamsgewicht; vet wordt bepaald uit lichaamsgewicht; koolhydraten vullen de rest. Je kunt elke waarde vergrendelen of zelf wijzigen in Instellingen.</string>

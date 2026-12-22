@@ -818,6 +818,10 @@
     <string name="settings_calories">Kalorie</string>
     <string name="settings_recalculate_goals">Przelicz cele</string>
     <string name="settings_estimated_maintenance">Szacowane kalorie na utrzymanie</string>
+    <string name="settings_maintenance_from_logs">Na podstawie Twoich wpisów</string>
+    <string name="settings_maintenance_starting">Wstępne oszacowanie</string>
+    <string name="settings_activity_count_all">Uwzględnij cały swój ruch, nie tylko kroki.</string>
+    <string name="settings_trains_outside_app">Trenuję poza Fud AI</string>
     <string name="settings_maintenance_deficit_format">Deficyt: %1$,d kcal/dzień</string>
     <string name="settings_maintenance_deficit_format_kj">Deficyt: %1$,d kJ/dzień</string>
     <string name="settings_maintenance_surplus_format">Nadwyżka: %1$,d kcal/dzień</string>
@@ -1377,6 +1381,7 @@
     <string name="settings_calc_tdee_formula">Siedzący: 1,2 · Lekki: 1,375 · Umiarkowany: 1,465 · Aktywny: 1,55 · Bardzo aktywny: 1,725 · Extra aktywny: 1,9</string>
     <string name="settings_calc_target_name">Utrzymanie i korekta celu</string>
     <string name="settings_calc_target_used">Utrzymanie zaczyna od TDEE — albo, gdy Spalanie energii jest włączone, od niedawnego okna zmierzonej energii z Health Connect zamiast szacunku ze wzoru: zmierzona całkowita energia, gdy jest wystarczająco dni; w przeciwnym razie średnia zmierzona energia aktywna + BMR ze wzoru. AI doprecyzowuje utrzymanie względem zapisanego spożycia i trendu wagi, potem stosuje Twój cel: tygodniowa zmiana wagi staje się dziennym deficytem (Schudnąć) lub nadwyżką (Przybrać).</string>
+    <string name="settings_calc_target_logs">Gdy zapiszesz wystarczająco dużo jedzenia i pomiarów wagi, zwykle po około 3 tygodniach, zapotrzebowanie na utrzymanie wagi wynika z Twoich własnych danych, nawet przy włączonym Spalaniu energii.</string>
     <string name="settings_calc_target_formula">1 lb tkanki tłuszczowej ≈ 3500 kcal · 1 kg ≈ 7700 kcal\nTygodniowe tempo ÷ 7 jest odejmowane od zapotrzebowania (utrata) lub do niego dodawane (przyrost), aby ustalić dzienny cel kalorii.</string>
     <string name="settings_calc_split_name">Cele dla białka, węglowodanów i tłuszczu</string>
     <string name="settings_calc_split_used">AI dopasowuje białko, węglowodany i tłuszcz do celu kalorii, kierując się tymi wartościami referencyjnymi. Białko korzysta ze stawek zależnych od aktywności, liczonych od całkowitej masy ciała; tłuszcz jest ustalany z masy ciała; węglowodany uzupełniają resztę. Każdą wartość możesz zablokować lub edytować w Ustawieniach.</string>

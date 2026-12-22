@@ -632,7 +632,9 @@ class OnboardingViewModel(private val container: AppContainer) : ViewModel() {
         viewModelScope.launch {
             _ui.value = _ui.value.copy(submitting = true)
             val state = _ui.value
-            val profile = state.buildProfile().copy(planMaintenance = initialPlan?.maintenance)
+            val profile = state.buildProfile().copy(
+                planMaintenance = initialPlan?.maintenance, planMaintenanceFromLogs = initialPlan?.fromLogs
+            )
             initialPlan?.nutrients?.let {
                 container.prefs.setOptionalNutrientGoals(container.prefs.optionalNutrientGoals.first().applying(it))
             }

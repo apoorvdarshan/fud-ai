@@ -49,8 +49,13 @@ data class EmpiricalMaintenance(
     data class WeighIn(val date: LocalDate, val kg: Double)
 
     companion object {
-        /** The windows tried, in days. The one that pins the figure down best is used. */
+        /** The windows tried, in days. The one that pins today's figure down best is used. */
         val WINDOWS = listOf(28, 42, 56, 90)
+
+        /** Older weeks say less about today: someone may have started or stopped training. A
+         *  window pays this many kcal for each of its days when they are compared. */
+        const val DRIFT_PER_DAY = 1.0
+
         const val MINIMUM_COMPLETE_DAYS = 14
 
         /** At least this share of a window's days has to have a complete diary. */
@@ -76,6 +81,7 @@ data class EmpiricalMaintenance(
             if (formulaCalories <= 0) return null
             class Fit(val tdee: Double, val error: Double, val window: Int, val complete: Int, val weighed: Int, val slope: Double)
             var best: Fit? = null
+            var bestScore = Double.POSITIVE_INFINITY
 
             for (window in WINDOWS) {
                 val start = today.minusDays(window.toLong())
@@ -120,7 +126,12 @@ data class EmpiricalMaintenance(
                 val tdee = intake - slope * GoalEnergyMath.KILOCALORIES_PER_KILOGRAM
                 val slopeKcal = slopeError * GoalEnergyMath.KILOCALORIES_PER_KILOGRAM
                 val error = sqrt(intakeError * intakeError + slopeKcal * slopeKcal)
-                if (best == null || error < best.error) best = Fit(tdee, error, window, complete.size, points.size, slope)
+                val drift = window * DRIFT_PER_DAY
+                val score = sqrt(error * error + drift * drift)
+                if (score < bestScore) {
+                    bestScore = score
+                    best = Fit(tdee, error, window, complete.size, points.size, slope)
+                }
             }
 
             val fit = best ?: return null

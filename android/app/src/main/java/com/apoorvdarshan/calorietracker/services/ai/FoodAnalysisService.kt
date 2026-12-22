@@ -203,12 +203,6 @@ class FoodAnalysisService(
         val weekly = profile.weeklyChangeKg?.let { String.format(Locale.US, "%.2f kg/week", it) } ?: "not set (maintain)"
         val bmrMethod = if (profile.usesBodyFatForBMR) "Katch-McArdle (automatic because body fat is known)" else "Mifflin-St Jeor"
 
-        // Energy Burn toggle: when on (and Health Connect has enough data) this measured
-        // maintenance replaces the formula TDEE as the calorie anchor.
-        val measuredSection = measuredTdee?.let {
-            AiPrompts.text("goals.energy_burn", "calories" to it, "health_source" to "Health Connect")
-        }
-
         // Maintenance worked out from the user's own diary and scale. It is arithmetic on the
         // evidence pack, done here so the model starts from the figure instead of redoing it.
         val learned = evidence?.let { EmpiricalMaintenance.estimate(it, profile.tdee) }
@@ -224,6 +218,14 @@ class FoodAnalysisService(
                 "data_only_calories" to it.caloriesFromDataAlone
             )
         }
+
+        // Energy Burn toggle: until there are enough logs, the maintenance their phone or watch
+        // measured replaces the formula TDEE as the calorie anchor.
+        val measuredSection = profile.startingEnergyBurn(measuredTdee)?.takeIf { learned == null }?.let {
+            AiPrompts.text("goals.energy_burn", "calories" to it, "health_source" to "Health Connect")
+        }
+
+        val trainsElsewhereSection = if (profile.trainsOutsideApp) AiPrompts.text("goals.trains_elsewhere") else null
 
         // Optional tape-measure circumferences + derived metrics. Extra signal only — never overrides
         // the formulas. A shrinking waist alongside flat/declining weight implies recomposition.
@@ -263,14 +265,15 @@ class FoodAnalysisService(
             ),
             measuredSection,
             learnedSection,
+            trainsElsewhereSection,
             measurementsSection,
             evidenceSection
         )
         return try {
             val text = callAi(prompt, emptyList(), automatic = automatic, validatePrimary = {
-                FoodJsonParser.parseGoalCalculation(it, profile, combined = true)
+                FoodJsonParser.parseGoalCalculation(it, profile, combined = true, learned = learned)
             })
-            FoodJsonParser.parseGoalCalculation(text, profile, combined = true)
+            FoodJsonParser.parseGoalCalculation(text, profile, combined = true, learned = learned)
         } catch (cancelled: kotlinx.coroutines.CancellationException) {
             throw cancelled
         } catch (_: Exception) {

@@ -9,6 +9,7 @@ struct StrengthWorkoutStoreTests {
         #expect(WorkoutTabMode.mode(for: WorkoutTabMode.library.rawValue) == .library)
         #expect(WorkoutTabMode.mode(for: WorkoutTabMode.log.rawValue) == .log)
         #expect(WorkoutTabMode.mode(for: "unknown") == .log)
+        #expect(WorkoutTabMode.mode(for: WorkoutTabMode.log.rawValue, trainsOutsideApp: true) == .library)
         #expect(WorkoutTabMode.defaultMode == .log)
         #expect(WorkoutTabMode.storageKey == "fudai.workouts.tab.mode.v2")
         #expect(WorkoutTabMode.library.tabIcon == "dumbbell.fill")

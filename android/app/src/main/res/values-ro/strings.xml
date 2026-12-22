@@ -808,6 +808,10 @@
     <string name="settings_calories">Calorii</string>
     <string name="settings_recalculate_goals">Recalculează obiectivele</string>
     <string name="settings_estimated_maintenance">Menținere estimată</string>
+    <string name="settings_maintenance_from_logs">Pe baza înregistrărilor tale</string>
+    <string name="settings_maintenance_starting">Estimare inițială</string>
+    <string name="settings_activity_count_all">Ia în calcul toată mișcarea ta, nu doar pașii.</string>
+    <string name="settings_trains_outside_app">Mă antrenez în afara Fud AI</string>
     <string name="settings_maintenance_deficit_format">Deficit: %1$,d kcal/zi</string>
     <string name="settings_maintenance_deficit_format_kj">Deficit: %1$,d kJ/zi</string>
     <string name="settings_maintenance_surplus_format">Surplus: %1$,d kcal/zi</string>
@@ -1347,6 +1351,7 @@
     <string name="settings_calc_tdee_formula">Sedentar: 1,2 · Ușor: 1,375 · Moderat: 1,465 · Activ: 1,55 · Foarte activ: 1,725 · Extrem de activ: 1,9</string>
     <string name="settings_calc_target_name">Menținere și ajustarea obiectivului</string>
     <string name="settings_calc_target_used">Menținerea pornește de la TDEE sau, când Energy Burn este activat, de la intervalul recent de energie măsurată din Health Connect în locul estimării formulei: energia totală măsurată când sunt disponibile suficiente zile; altfel, media energiei active măsurate + BMR calculat prin formulă. AI ajustează menținerea pe baza aportului înregistrat și a tendinței greutății, apoi aplică obiectivul: o rată săptămânală de schimbare a greutății devine un deficit caloric zilnic pentru slăbire sau un surplus pentru creștere.</string>
+    <string name="settings_calc_target_logs">După ce ai înregistrat destule mese și cântăriri, de obicei după aproximativ 3 săptămâni, menținerea vine din propriile tale date, chiar și cu Ardere de energie activată.</string>
     <string name="settings_calc_target_formula">1 lb de grăsime corporală ≈ 3.500 kcal · 1 kg ≈ 7.700 kcal\nRata săptămânală ÷ 7 se scade din menținere pentru slăbire sau se adaugă pentru creștere, stabilind obiectivul caloric zilnic.</string>
     <string name="settings_calc_split_name">Obiective pentru proteine, carbohidrați și grăsimi</string>
     <string name="settings_calc_split_used">AI potrivește proteinele, carbohidrații și grăsimile cu obiectivul caloric, folosind aceste referințe drept ghid. Proteinele folosesc rate în funcție de activitate, aplicate greutății corporale totale; grăsimile se stabilesc din greutate; carbohidrații completează restul. Poți bloca sau edita orice valoare în Configurări.</string>

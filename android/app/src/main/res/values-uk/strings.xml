@@ -833,6 +833,10 @@
     <string name="settings_calories">Калорії</string>
     <string name="settings_recalculate_goals">Перерахувати цілі</string>
     <string name="settings_estimated_maintenance">Орієнтовна норма підтримки</string>
+    <string name="settings_maintenance_from_logs">За вашими записами</string>
+    <string name="settings_maintenance_starting">Початкова оцінка</string>
+    <string name="settings_activity_count_all">Враховуйте всі тренування, а не лише кроки.</string>
+    <string name="settings_trains_outside_app">Я тренуюся поза Fud AI</string>
     <string name="settings_maintenance_deficit_format">Дефіцит: %1$,d ккал/день</string>
     <string name="settings_maintenance_deficit_format_kj">Дефіцит: %1$,d кДж/день</string>
     <string name="settings_maintenance_surplus_format">Профіцит: %1$,d ккал/день</string>
@@ -1491,6 +1495,7 @@
     <string name="settings_calc_tdee_formula">Малорухливий: 1.2 · Легка акт.: 1.375 · Помірна: 1.465 · Висока: 1.55 · Дуже висока: 1.725 · Надзвичайно висока: 1.9</string>
     <string name="settings_calc_target_name">Підтримка та коригування цілі</string>
     <string name="settings_calc_target_used">Підтримка розраховується на основі вашого TDEE — або, якщо ввімкнено «Спалювання енергії», на основі виміряного спалювання в Health Connect (14-денне середнє активної та базової енергії) замість оцінки за формулою. ШІ уточнює підтримку на основі вашого журналу харчування та динаміки ваги, а потім застосовує вашу мету: тижнева зміна ваги перетворюється на щоденний дефіцит (Схуднення) або профіцит (Набір).</string>
+    <string name="settings_calc_target_logs">Коли набереться досить записів їжі та ваги, зазвичай приблизно за 3 тижні, калорії для підтримки ваги визначаються за вашими записами, навіть якщо «Витрати енергії» ввімкнено.</string>
     <string name="settings_calc_target_formula">1 фунт жиру ≈ 3 500 ккал · 1 кг ≈ 7 700 ккал\nВаш тижневий темп ÷ 7 віднімається від підтримання (схуднення) або додається до нього (набір), щоб визначити денну ціль калорій.</string>
     <string name="settings_calc_split_name">Цілі білків, вуглеводів та жирів</string>
     <string name="settings_calc_split_used">ШІ підлаштовує білки, вуглеводи та жири під вашу ціль калорій, використовуючи ці орієнтири. Білок залежить від рівня активності (і базується на сухій масі, якщо вказано % жиру); жир розраховується від маси тіла; вуглеводи заповнюють залишок. Ви можете заблокувати будь-яке значення або змінити його в Налаштуваннях.</string>

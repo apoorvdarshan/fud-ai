@@ -145,7 +145,8 @@ struct EmpiricalMaintenanceTests {
             formulaCalories: 2_400, now: now, calendar: calendar
         ))
         #expect(abs(estimate.calories - 2_400) <= 20)
-        #expect(estimate.weighInDays == 43)
+        // With a scale this steady the last four weeks are enough: 28 days and today.
+        #expect(estimate.weighInDays == 29)
     }
 
     @Test func severalWeighInsOnADayAreOnePoint() throws {

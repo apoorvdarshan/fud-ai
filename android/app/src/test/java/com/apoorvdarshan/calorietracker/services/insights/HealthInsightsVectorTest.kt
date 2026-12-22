@@ -160,6 +160,20 @@ class HealthInsightsVectorTest {
     }
 
     @Test
+    fun fewLoggedWorkoutsDoNotCountAgainstSomeoneWhoTrainsElsewhere() {
+        fun estimate(input: HealthAgeInput) = HealthAge.estimate(input) as HealthAgeResult.Estimate
+        val base = HealthAgeInput(40, Gender.MALE, 180.0, 80.0, ActivityLevel.ACTIVE)
+        val stated = estimate(base).activityYears
+        val few = base.copy(workoutMinutesPerWeek = 4.0, stepsPerDay = 2_000.0)
+        assertTrue(estimate(few).activityYears > stated)
+        assertEquals(stated, estimate(few.copy(trainsOutsideApp = true)).activityYears, 0.0)
+        // Plenty logged still counts in their favour.
+        val logged = estimate(few.copy(trainsOutsideApp = true, workoutMinutesPerWeek = 600.0))
+        assertEquals(HealthAgeActivitySource.WORKOUTS, logged.activitySource)
+        assertTrue(logged.activityYears < stated)
+    }
+
+    @Test
     fun invalidInputIsUnknownNotACrash() {
         val base = HealthAgeInput(30, Gender.FEMALE, 165.0, 60.0, ActivityLevel.LIGHT)
         assertEquals(HealthAgeUnavailableReason.MISSING_BODY, (HealthAge.estimate(base.copy(weightKg = Double.NaN)) as HealthAgeResult.Unavailable).reason)

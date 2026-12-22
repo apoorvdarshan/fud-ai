@@ -460,6 +460,9 @@ nonisolated struct HealthAgeInput: Equatable, Sendable {
     /// Average water intake divided by the daily goal.
     var waterGoalRatio: Double? = nil
     var startWeightKg: Double? = nil
+    /// They train without logging it here, so few workouts or steps say nothing against the
+    /// stated activity level.
+    var trainsOutsideApp = false
 }
 
 /// A health age with its four terms. Every number is rounded as it is shown: one decimal,
@@ -589,11 +592,12 @@ nonisolated enum HealthAgeCalculator {
         }
         // The better signal; workouts win a tie.
         if let best = logged.min(by: { $0.years < $1.years }) {
-            if best.years <= stated + activityLevelCredit {
+            let credit = input.trainsOutsideApp ? 0 : activityLevelCredit
+            if best.years <= stated + credit {
                 activityYears = best.years
                 activitySource = best.source
             } else {
-                activityYears = stated + activityLevelCredit
+                activityYears = stated + credit
             }
         }
 

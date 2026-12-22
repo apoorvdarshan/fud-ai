@@ -2,7 +2,7 @@ import SwiftUI
 
 /// What the "i" buttons in Settings say. Shares its words with the Android app's settings_help.xml.
 enum SettingsHelp: CaseIterable {
-    case bodyFat, goalBodyFat, activityLevel, weeklyChange, goalWeight
+    case bodyFat, goalBodyFat, activityLevel, trainsOutsideApp, weeklyChange, goalWeight
     case adaptiveGoals, energyBurn, maintenanceTiming, dailyTargets, hideVoice
     case hideBarcodePhoto, haptics, autoBarcodes, defaultGrams, energyUnit
     case weekStart, waterTracking, fastingTracking, notifications, waterReminder
@@ -20,7 +20,9 @@ enum SettingsHelp: CaseIterable {
         case .goalBodyFat:
             String(localized: "The body fat percentage you’re working toward. Progress and Coach use it. It doesn’t change your calories.", table: Self.table)
         case .activityLevel:
-            String(localized: "How active you are in a normal week, workouts included. It sets the first estimate of what you burn. Once you’ve logged enough food and weight, your own logs count too.", table: Self.table)
+            String(localized: "How active you are in a normal week, workouts included. It sets the first estimate of what you burn. Once you’ve logged enough food and weight, your own logs take over.", table: Self.table)
+        case .trainsOutsideApp:
+            String(localized: "For gym, swimming, boxing or any training you don’t log in Fud AI. AI goals and Coach then know that you train, and Workouts shows only the exercise list. It doesn’t add calories, so pick an Activity Level that includes your training. Your saved workouts are kept.", table: Self.table)
         case .weeklyChange:
             String(localized: "How fast you want to lose or gain weight. A faster pace needs a bigger calorie deficit or surplus every day, so it’s harder to keep up. After changing it, tap Recalculate Goals.", table: Self.table)
         case .goalWeight:
@@ -28,7 +30,7 @@ enum SettingsHelp: CaseIterable {
         case .adaptiveGoals:
             String(localized: "About once a week, when you open the app, AI updates your maintenance, calories, macros and other nutrients from your recent food and weight logs. If AI isn’t available, formulas do it instead. Nutrient goals you set yourself are kept. Turning this off brings back your previous plan. This is not medical advice.", table: Self.table)
         case .energyBurn:
-            String(localized: "Uses the calories your devices measured over the last 14 days, instead of a formula, to work out what you burn in a day. Needs Apple Health and at least 3 recent days of data. Turning it on or off recalculates your goals.", table: Self.table)
+            String(localized: "Uses the calories your devices measured over the last 14 days, instead of a formula, to work out what you burn in a day. Once you’ve logged enough food and weight, your own logs are used instead. Needs Apple Health and at least 3 recent days of data. Turning it on or off recalculates your goals.", table: Self.table)
         case .maintenanceTiming:
             String(localized: "This number moves slowly, so one big meal or one weigh-in barely changes it. With Adaptive Goals on, it updates about once a week.", table: Self.table)
         case .dailyTargets:

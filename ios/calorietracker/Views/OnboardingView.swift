@@ -1614,6 +1614,7 @@ struct OnboardingView: View {
     private func finishOnboarding() {
         var editedProfile = profile
         editedProfile.planMaintenance = aiGoal?.maintenance
+        editedProfile.planMaintenanceFromLogs = aiGoal?.fromLogs
         if let nutrients = aiGoal?.nutrients {
             OptionalNutrientGoals.save(OptionalNutrientGoals.current.applying(nutrients))
         }

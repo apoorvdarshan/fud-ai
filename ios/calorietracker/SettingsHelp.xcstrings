@@ -674,114 +674,226 @@
         }
       }
     },
-    "How active you are in a normal week, workouts included. It sets the first estimate of what you burn. Once you’ve logged enough food and weight, your own logs count too." : {
+    "For gym, swimming, boxing or any training you don’t log in Fud AI. AI goals and Coach then know that you train, and Workouts shows only the exercise list. It doesn’t add calories, so pick an Activity Level that includes your training. Your saved workouts are kept." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "مدى نشاطك في أسبوع عادي، بما في ذلك التمارين. يحدد التقدير الأول لما تحرقه. وبعد تسجيل ما يكفي من الطعام والوزن، تُحتسب سجلاتك أيضًا."
+            "value" : "للنادي أو السباحة أو الملاكمة أو أي تمرين لا تسجله في Fud AI. عندها تعرف أهداف الذكاء الاصطناعي والمدرب أنك تتمرّن، ويعرض قسم التمارين قائمة التمارين فقط. لا يضيف سعرات، لذا اختر مستوى نشاط يشمل تمرينك. تبقى تمارينك المحفوظة كما هي."
           }
         },
         "az" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Məşqlər daxil olmaqla adi həftədə nə qədər aktiv olduğun. Yandırdığın kalorinin ilk təxminini müəyyən edir. Kifayət qədər qida və çəki qeyd etdikdən sonra öz qeydlərin də nəzərə alınır."
+            "value" : "Fud AI-də qeyd etmədiyin idman zalı, üzgüçülük, boks və ya istənilən məşq üçün. Onda AI hədəfləri və Məşqçi məşq etdiyini bilir, Məşqlər bölməsi isə yalnız hərəkətlər siyahısını göstərir. Kalori əlavə etmir, ona görə məşqlərini də əhatə edən fəaliyyət səviyyəsi seç. Saxlanmış məşqlərin silinmir."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jak aktivní je tvůj běžný týden včetně tréninků. Určuje první odhad toho, kolik spálíš. Jakmile zapíšeš dost jídla a vážení, počítají se i tvé vlastní záznamy."
+            "value" : "Pro posilovnu, plavání, box nebo jakýkoli trénink, který si do Fud AI nezapisuješ. Cíle od AI i Kouč pak vědí, že trénuješ, a Tréninky ukazují jen seznam cviků. Kalorie to nepřidává, proto zvol úroveň aktivity, která tvůj trénink zahrnuje. Uložené tréninky zůstanou."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wie aktiv du in einer normalen Woche bist, Training eingeschlossen. Daraus entsteht die erste Schätzung deines Verbrauchs. Sobald du genug Mahlzeiten und Gewicht eingetragen hast, zählen auch deine eigenen Daten."
+            "value" : "Für Fitnessstudio, Schwimmen, Boxen oder jedes Training, das du nicht in Fud AI einträgst. KI-Ziele und Coach wissen dann, dass du trainierst, und Training zeigt nur die Übungsliste. Es kommen keine Kalorien dazu, also wähle ein Aktivitätslevel, das dein Training enthält. Deine gespeicherten Trainings bleiben erhalten."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lo activo que eres en una semana normal, entrenos incluidos. Define la primera estimación de lo que quemas. Cuando hayas registrado suficiente comida y peso, tus propios datos también cuentan."
+            "value" : "Para gimnasio, natación, boxeo o cualquier entreno que no registres en Fud AI. Así los objetivos con IA y Coach saben que entrenas, y Entrenamientos muestra solo la lista de ejercicios. No suma calorías, así que elige un nivel de actividad que incluya tus entrenos. Tus entrenos guardados se conservan."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ton niveau d’activité pendant une semaine normale, entraînements compris. Il donne la première estimation de ce que tu brûles. Une fois que tu as noté assez de repas et de pesées, tes propres données comptent aussi."
+            "value" : "Pour la salle, la natation, la boxe ou tout entraînement que tu ne notes pas dans Fud AI. Les objectifs de l’IA et Coach savent alors que tu t’entraînes, et Entraînements n’affiche que la liste d’exercices. Aucune calorie n’est ajoutée, alors choisis un niveau d’activité qui inclut ton sport. Tes entraînements enregistrés sont conservés."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "वर्कआउट मिलाकर आप आम हफ़्ते में कितने सक्रिय रहते हैं। इससे आपकी खर्च होने वाली कैलोरी का पहला अनुमान बनता है। पर्याप्त खाना और वज़न लॉग करने के बाद आपके अपने रिकॉर्ड भी गिने जाते हैं।"
+            "value" : "जिम, तैराकी, बॉक्सिंग या ऐसी किसी भी ट्रेनिंग के लिए जो आप Fud AI में लॉग नहीं करते। तब AI लक्ष्य और कोच जानते हैं कि आप ट्रेनिंग करते हैं, और वर्कआउट में सिर्फ़ एक्सरसाइज़ की सूची दिखती है। इससे कैलोरी नहीं जुड़ती, इसलिए ऐसा गतिविधि स्तर चुनें जिसमें आपकी ट्रेनिंग शामिल हो। आपके सेव किए वर्कआउट बने रहते हैं।"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quanto sei attivo in una settimana normale, allenamenti compresi. Definisce la prima stima di quanto bruci. Quando hai registrato abbastanza pasti e peso, contano anche i tuoi dati."
+            "value" : "Per palestra, nuoto, boxe o qualsiasi allenamento che non registri in Fud AI. Così gli obiettivi AI e Coach sanno che ti alleni, e Allenamenti mostra solo l’elenco degli esercizi. Non aggiunge calorie, quindi scegli un livello di attività che includa i tuoi allenamenti. Gli allenamenti salvati restano."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "運動も含めた、ふだんの1週間の活動量です。消費カロリーの最初の推定に使われます。食事と体重の記録が十分にたまると、あなた自身の記録も反映されます。"
+            "value" : "ジム、水泳、ボクシングなど、Fud AIに記録しない運動をしている人向けです。AIの目標とコーチが運動していることを把握し、ワークアウトには種目リストだけが表示されます。カロリーは加算されないため、運動を含めた活動レベルを選んでください。保存済みのワークアウトは残ります。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "운동을 포함해 평소 한 주 동안 얼마나 활동적인지예요. 소모 칼로리의 첫 추정값을 정해요. 식사와 체중을 충분히 기록하면 내 기록도 함께 반영돼요."
+            "value" : "헬스, 수영, 복싱 등 Fud AI에 기록하지 않는 운동을 할 때 켜세요. AI 목표와 코치가 운동한다는 걸 알게 되고, 운동 탭에는 운동 목록만 보여요. 칼로리를 더하지는 않으니 운동까지 포함한 활동 수준을 고르세요. 저장된 운동은 그대로 남아요."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hoe actief je bent in een normale week, inclusief trainingen. Dit bepaalt de eerste schatting van wat je verbrandt. Zodra je genoeg eten en gewicht hebt gelogd, tellen ook je eigen gegevens mee."
+            "value" : "Voor sportschool, zwemmen, boksen of elke training die je niet in Fud AI logt. AI-doelen en Coach weten dan dat je traint, en Trainingen toont alleen de oefeningenlijst. Er komen geen calorieën bij, dus kies een activiteitsniveau waar je training in zit. Je opgeslagen trainingen blijven bewaard."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jak aktywny jest Twój zwykły tydzień, razem z treningami. Na tej podstawie powstaje pierwsze oszacowanie tego, ile spalasz. Gdy zapiszesz wystarczająco dużo jedzenia i pomiarów wagi, liczą się też Twoje własne dane."
+            "value" : "Dla siłowni, pływania, boksu lub każdego treningu, którego nie zapisujesz w Fud AI. Cele AI i Trener wiedzą wtedy, że trenujesz, a Treningi pokazują tylko listę ćwiczeń. Nie dodaje to kalorii, więc wybierz poziom aktywności, który obejmuje Twoje treningi. Zapisane treningi zostają."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O quanto você é ativo em uma semana normal, incluindo treinos. Define a primeira estimativa do que você queima. Depois que você registrar comida e peso suficientes, seus próprios registros também contam."
+            "value" : "Para academia, natação, boxe ou qualquer treino que você não registra no Fud AI. Assim, as metas de IA e Coach sabem que você treina, e Treinos mostra só a lista de exercícios. Isso não soma calorias, então escolha um nível de atividade que inclua seus treinos. Seus treinos salvos são mantidos."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cât de activă este o săptămână obișnuită, cu tot cu antrenamente. Stabilește prima estimare a ceea ce arzi. După ce ai înregistrat destule mese și cântăriri, contează și propriile tale date."
+            "value" : "Pentru sală, înot, box sau orice antrenament pe care nu îl înregistrezi în Fud AI. Obiectivele AI și Antrenorul știu atunci că te antrenezi, iar Antrenamente arată doar lista de exerciții. Nu adaugă calorii, așa că alege un nivel de activitate care include antrenamentele. Antrenamentele salvate se păstrează."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Насколько активна ваша обычная неделя вместе с тренировками. По нему строится первая оценка вашего расхода. Когда накопится достаточно записей еды и веса, учитываются и они."
+            "value" : "Для зала, плавания, бокса и любых тренировок, которые вы не записываете в Fud AI. Тогда цели от ИИ и «Тренер» знают, что вы тренируетесь, а в «Тренировках» виден только список упражнений. Калории не добавляются, поэтому выберите уровень активности с учётом тренировок. Сохранённые тренировки остаются."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Antrenmanlar dahil normal bir haftada ne kadar aktif olduğun. Yaktığın kalorinin ilk tahminini belirler. Yeterince yiyecek ve kilo kaydettiğinde kendi kayıtların da hesaba katılır."
+            "value" : "Spor salonu, yüzme, boks veya Fud AI’a kaydetmediğin her antrenman için. Böylece yapay zekâ hedefleri ve Koç antrenman yaptığını bilir, Antrenmanlar da yalnızca egzersiz listesini gösterir. Kalori eklemez, bu yüzden antrenmanlarını da içeren bir aktivite düzeyi seç. Kayıtlı antrenmanların silinmez."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Наскільки активний ваш звичайний тиждень разом із тренуваннями. За ним будується перша оцінка ваших витрат. Коли набереться досить записів їжі та ваги, враховуються й вони."
+            "value" : "Для залу, плавання, боксу й будь-яких тренувань, які ви не записуєте у Fud AI. Тоді цілі від ШІ та «Тренер» знають, що ви тренуєтеся, а в «Тренуваннях» видно лише список вправ. Калорії не додаються, тож оберіть рівень активності з урахуванням тренувань. Збережені тренування залишаються."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "包括锻炼在内，你平常一周的活动量。它决定消耗热量的初始估算。记录足够的饮食和体重后，也会参考你自己的数据。"
+            "value" : "适合健身房、游泳、拳击等不在 Fud AI 中记录的训练。开启后，AI 目标和教练会知道你在锻炼，“锻炼”页只显示动作列表。它不会增加热量，所以请选择已包含锻炼的活动水平。已保存的锻炼会保留。"
+          }
+        }
+      }
+    },
+    "How active you are in a normal week, workouts included. It sets the first estimate of what you burn. Once you’ve logged enough food and weight, your own logs take over." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مدى نشاطك في أسبوع عادي، بما في ذلك التمارين. يحدد التقدير الأول لما تحرقه. وبعد تسجيل ما يكفي من الطعام والوزن، تحل سجلاتك محله."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Məşqlər daxil olmaqla adi həftədə nə qədər aktiv olduğun. Yandırdığın kalorinin ilk təxminini müəyyən edir. Kifayət qədər qida və çəki qeyd etdikdən sonra onu öz qeydlərin əvəz edir."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jak aktivní je tvůj běžný týden včetně tréninků. Určuje první odhad toho, kolik spálíš. Jakmile zapíšeš dost jídla a vážení, nahradí ho tvé vlastní záznamy."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie aktiv du in einer normalen Woche bist, Training eingeschlossen. Daraus entsteht die erste Schätzung deines Verbrauchs. Sobald du genug Mahlzeiten und Gewicht eingetragen hast, zählen stattdessen deine eigenen Daten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lo activo que eres en una semana normal, entrenos incluidos. Define la primera estimación de lo que quemas. Cuando hayas registrado suficiente comida y peso, la sustituyen tus propios datos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ton niveau d’activité pendant une semaine normale, entraînements compris. Il donne la première estimation de ce que tu brûles. Une fois que tu as noté assez de repas et de pesées, tes propres données prennent le relais."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वर्कआउट मिलाकर आप आम हफ़्ते में कितने सक्रिय रहते हैं। इससे आपकी खर्च होने वाली कैलोरी का पहला अनुमान बनता है। पर्याप्त खाना और वज़न लॉग करने के बाद उसकी जगह आपके अपने रिकॉर्ड ले लेते हैं।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quanto sei attivo in una settimana normale, allenamenti compresi. Definisce la prima stima di quanto bruci. Quando hai registrato abbastanza pasti e peso, la sostituiscono i tuoi dati."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "運動も含めた、ふだんの1週間の活動量です。消費カロリーの最初の推定に使われます。食事と体重の記録が十分にたまると、あなた自身の記録に切り替わります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동을 포함해 평소 한 주 동안 얼마나 활동적인지예요. 소모 칼로리의 첫 추정값을 정해요. 식사와 체중을 충분히 기록하면 내 기록이 그 자리를 대신해요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoe actief je bent in een normale week, inclusief trainingen. Dit bepaalt de eerste schatting van wat je verbrandt. Zodra je genoeg eten en gewicht hebt gelogd, nemen je eigen gegevens het over."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jak aktywny jest Twój zwykły tydzień, razem z treningami. Na tej podstawie powstaje pierwsze oszacowanie tego, ile spalasz. Gdy zapiszesz wystarczająco dużo jedzenia i pomiarów wagi, zastąpią je Twoje własne dane."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O quanto você é ativo em uma semana normal, incluindo treinos. Define a primeira estimativa do que você queima. Depois que você registrar comida e peso suficientes, seus próprios registros assumem."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cât de activă este o săptămână obișnuită, cu tot cu antrenamente. Stabilește prima estimare a ceea ce arzi. După ce ai înregistrat destule mese și cântăriri, propriile tale date îi iau locul."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Насколько активна ваша обычная неделя вместе с тренировками. По нему строится первая оценка вашего расхода. Когда накопится достаточно записей еды и веса, её заменят ваши собственные данные."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antrenmanlar dahil normal bir haftada ne kadar aktif olduğun. Yaktığın kalorinin ilk tahminini belirler. Yeterince yiyecek ve kilo kaydettiğinde yerini kendi kayıtların alır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Наскільки активний ваш звичайний тиждень разом із тренуваннями. За ним будується перша оцінка ваших витрат. Коли набереться досить записів їжі та ваги, її замінять ваші власні дані."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "包括锻炼在内，你平常一周的活动量。它决定消耗热量的初始估算。记录足够的饮食和体重后，就会改用你自己的数据。"
           }
         }
       }
@@ -3810,114 +3922,114 @@
         }
       }
     },
-    "Uses the calories your devices measured over the last 14 days, instead of a formula, to work out what you burn in a day. Needs Apple Health and at least 3 recent days of data. Turning it on or off recalculates your goals." : {
+    "Uses the calories your devices measured over the last 14 days, instead of a formula, to work out what you burn in a day. Once you’ve logged enough food and weight, your own logs are used instead. Needs Apple Health and at least 3 recent days of data. Turning it on or off recalculates your goals." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يحسب ما تحرقه يوميًا من السعرات التي قاستها أجهزتك خلال آخر 14 يومًا بدلًا من معادلة. يتطلب Apple Health وبيانات 3 أيام حديثة على الأقل. تشغيله أو إيقافه يعيد حساب أهدافك."
+            "value" : "يحسب ما تحرقه يوميًا من السعرات التي قاستها أجهزتك خلال آخر 14 يومًا بدلًا من معادلة. وبعد تسجيل ما يكفي من الطعام والوزن، تُستخدم سجلاتك أنت بدلًا منها. يتطلب Apple Health وبيانات 3 أيام حديثة على الأقل. تشغيله أو إيقافه يعيد حساب أهدافك."
           }
         },
         "az" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gündə nə qədər yandırdığını düstur əvəzinə cihazlarının son 14 gündə ölçdüyü kalorilərdən hesablayır. Apple Health və ən azı 3 son günün məlumatı lazımdır. Yandırıb-söndürmək hədəflərini yenidən hesablayır."
+            "value" : "Gündə nə qədər yandırdığını düstur əvəzinə cihazlarının son 14 gündə ölçdüyü kalorilərdən hesablayır. Kifayət qədər qida və çəki qeyd etdikdən sonra əvəzinə öz qeydlərin istifadə olunur. Apple Health və ən azı 3 son günün məlumatı lazımdır. Yandırıb-söndürmək hədəflərini yenidən hesablayır."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Počítá tvůj denní výdej z kalorií, které tvá zařízení naměřila za posledních 14 dní, místo ze vzorce. Vyžaduje Apple Health a data alespoň ze 3 posledních dnů. Zapnutím nebo vypnutím se cíle přepočítají."
+            "value" : "Počítá tvůj denní výdej z kalorií, které tvá zařízení naměřila za posledních 14 dní, místo ze vzorce. Jakmile zapíšeš dost jídla a vážení, použijí se místo toho tvé vlastní záznamy. Vyžaduje Apple Health a data alespoň ze 3 posledních dnů. Zapnutím nebo vypnutím se cíle přepočítají."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Berechnet deinen Tagesverbrauch aus den Kalorien, die deine Geräte in den letzten 14 Tagen gemessen haben, statt aus einer Formel. Benötigt Apple Health und Daten von mindestens 3 der letzten Tage. Beim Ein- oder Ausschalten werden deine Ziele neu berechnet."
+            "value" : "Berechnet deinen Tagesverbrauch aus den Kalorien, die deine Geräte in den letzten 14 Tagen gemessen haben, statt aus einer Formel. Sobald du genug Mahlzeiten und Gewicht eingetragen hast, zählen stattdessen deine eigenen Daten. Benötigt Apple Health und Daten von mindestens 3 der letzten Tage. Beim Ein- oder Ausschalten werden deine Ziele neu berechnet."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Calcula lo que quemas al día con las calorías que midieron tus dispositivos en los últimos 14 días, en lugar de una fórmula. Necesita Apple Health y al menos 3 días recientes con datos. Al activarlo o desactivarlo se recalculan tus objetivos."
+            "value" : "Calcula lo que quemas al día con las calorías que midieron tus dispositivos en los últimos 14 días, en lugar de una fórmula. Cuando hayas registrado suficiente comida y peso, se usan tus propios datos en su lugar. Necesita Apple Health y al menos 3 días recientes con datos. Al activarlo o desactivarlo se recalculan tus objetivos."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Calcule ce que tu brûles par jour à partir des calories mesurées par tes appareils ces 14 derniers jours, au lieu d’une formule. Nécessite Apple Health et au moins 3 jours récents de données. L’activer ou le désactiver recalcule tes objectifs."
+            "value" : "Calcule ce que tu brûles par jour à partir des calories mesurées par tes appareils ces 14 derniers jours, au lieu d’une formule. Une fois que tu as noté assez de repas et de pesées, tes propres données sont utilisées à la place. Nécessite Apple Health et au moins 3 jours récents de données. L’activer ou le désactiver recalcule tes objectifs."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "आप दिन में कितनी कैलोरी खर्च करते हैं, यह फ़ॉर्मूले के बजाय पिछले 14 दिनों में आपके डिवाइस से मापी गई कैलोरी से निकालता है। इसके लिए Apple Health और कम से कम 3 हालिया दिनों का डेटा चाहिए। इसे चालू या बंद करने पर आपके लक्ष्य फिर से गिने जाते हैं।"
+            "value" : "आप दिन में कितनी कैलोरी खर्च करते हैं, यह फ़ॉर्मूले के बजाय पिछले 14 दिनों में आपके डिवाइस से मापी गई कैलोरी से निकालता है। पर्याप्त खाना और वज़न लॉग करने के बाद इसकी जगह आपके अपने रिकॉर्ड इस्तेमाल होते हैं। इसके लिए Apple Health और कम से कम 3 हालिया दिनों का डेटा चाहिए। इसे चालू या बंद करने पर आपके लक्ष्य फिर से गिने जाते हैं।"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Calcola quanto bruci al giorno dalle calorie misurate dai tuoi dispositivi negli ultimi 14 giorni, invece che da una formula. Richiede Apple Health e almeno 3 giorni recenti di dati. Attivandolo o disattivandolo i tuoi obiettivi vengono ricalcolati."
+            "value" : "Calcola quanto bruci al giorno dalle calorie misurate dai tuoi dispositivi negli ultimi 14 giorni, invece che da una formula. Quando hai registrato abbastanza pasti e peso, si usano invece i tuoi dati. Richiede Apple Health e almeno 3 giorni recenti di dati. Attivandolo o disattivandolo i tuoi obiettivi vengono ricalcolati."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1日の消費カロリーを、計算式ではなく、過去14日間にデバイスが計測したカロリーから求めます。Apple Healthと、最近3日分以上のデータが必要です。オンまたはオフにすると目標が再計算されます。"
+            "value" : "1日の消費カロリーを、計算式ではなく、過去14日間にデバイスが計測したカロリーから求めます。食事と体重の記録が十分にたまると、代わりにあなた自身の記録が使われます。Apple Healthと、最近3日分以上のデータが必要です。オンまたはオフにすると目標が再計算されます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "하루 소모 칼로리를 공식 대신 지난 14일 동안 기기가 측정한 칼로리로 계산해요. Apple Health 연결과 최근 3일 이상의 데이터가 필요해요. 켜거나 끄면 목표를 다시 계산해요."
+            "value" : "하루 소모 칼로리를 공식 대신 지난 14일 동안 기기가 측정한 칼로리로 계산해요. 식사와 체중을 충분히 기록하면 대신 내 기록을 사용해요. Apple Health 연결과 최근 3일 이상의 데이터가 필요해요. 켜거나 끄면 목표를 다시 계산해요."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Berekent wat je per dag verbrandt met de calorieën die je apparaten de afgelopen 14 dagen hebben gemeten, in plaats van met een formule. Vereist Apple Health en minstens 3 recente dagen met gegevens. Bij in- of uitschakelen worden je doelen opnieuw berekend."
+            "value" : "Berekent wat je per dag verbrandt met de calorieën die je apparaten de afgelopen 14 dagen hebben gemeten, in plaats van met een formule. Zodra je genoeg eten en gewicht hebt gelogd, worden in plaats daarvan je eigen gegevens gebruikt. Vereist Apple Health en minstens 3 recente dagen met gegevens. Bij in- of uitschakelen worden je doelen opnieuw berekend."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Oblicza, ile spalasz dziennie, z kalorii zmierzonych przez Twoje urządzenia w ostatnich 14 dniach, zamiast ze wzoru. Wymaga Apple Health i danych z co najmniej 3 ostatnich dni. Włączenie lub wyłączenie przelicza Twoje cele."
+            "value" : "Oblicza, ile spalasz dziennie, z kalorii zmierzonych przez Twoje urządzenia w ostatnich 14 dniach, zamiast ze wzoru. Gdy zapiszesz wystarczająco dużo jedzenia i pomiarów wagi, zamiast tego używane są Twoje własne dane. Wymaga Apple Health i danych z co najmniej 3 ostatnich dni. Włączenie lub wyłączenie przelicza Twoje cele."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Calcula o que você queima por dia com as calorias que seus dispositivos mediram nos últimos 14 dias, em vez de uma fórmula. Precisa do Apple Health e de pelo menos 3 dias recentes de dados. Ao ativar ou desativar, suas metas são recalculadas."
+            "value" : "Calcula o que você queima por dia com as calorias que seus dispositivos mediram nos últimos 14 dias, em vez de uma fórmula. Depois que você registrar comida e peso suficientes, seus próprios registros são usados no lugar. Precisa do Apple Health e de pelo menos 3 dias recentes de dados. Ao ativar ou desativar, suas metas são recalculadas."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Calculează cât arzi pe zi din caloriile măsurate de dispozitivele tale în ultimele 14 zile, nu dintr-o formulă. Necesită Apple Health și cel puțin 3 zile recente de date. Activarea sau dezactivarea îți recalculează obiectivele."
+            "value" : "Calculează cât arzi pe zi din caloriile măsurate de dispozitivele tale în ultimele 14 zile, nu dintr-o formulă. După ce ai înregistrat destule mese și cântăriri, se folosesc în schimb propriile tale date. Necesită Apple Health și cel puțin 3 zile recente de date. Activarea sau dezactivarea îți recalculează obiectivele."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Считает дневной расход по калориям, которые ваши устройства измерили за последние 14 дней, а не по формуле. Нужны Apple Health и данные хотя бы за 3 последних дня. При включении или отключении цели пересчитываются."
+            "value" : "Считает дневной расход по калориям, которые ваши устройства измерили за последние 14 дней, а не по формуле. Когда накопится достаточно записей еды и веса, вместо этого используются они. Нужны Apple Health и данные хотя бы за 3 последних дня. При включении или отключении цели пересчитываются."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Günlük yaktığın kaloriyi formül yerine cihazlarının son 14 günde ölçtüğü kalorilerden hesaplar. Apple Sağlık ve en az 3 yakın günün verisi gerekir. Açıp kapatmak hedeflerini yeniden hesaplar."
+            "value" : "Günlük yaktığın kaloriyi formül yerine cihazlarının son 14 günde ölçtüğü kalorilerden hesaplar. Yeterince yiyecek ve kilo kaydettiğinde bunun yerine kendi kayıtların kullanılır. Apple Sağlık ve en az 3 yakın günün verisi gerekir. Açıp kapatmak hedeflerini yeniden hesaplar."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Рахує денні витрати за калоріями, які ваші пристрої виміряли за останні 14 днів, а не за формулою. Потрібні Apple Health і дані щонайменше за 3 останні дні. Після ввімкнення чи вимкнення цілі перераховуються."
+            "value" : "Рахує денні витрати за калоріями, які ваші пристрої виміряли за останні 14 днів, а не за формулою. Коли набереться досить записів їжі та ваги, замість цього використовуються вони. Потрібні Apple Health і дані щонайменше за 3 останні дні. Після ввімкнення чи вимкнення цілі перераховуються."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "用你的设备过去 14 天测得的热量来计算每日消耗，而不是用公式。需要 Apple Health 和至少 3 天的近期数据。开启或关闭都会重新计算你的目标。"
+            "value" : "用你的设备过去 14 天测得的热量来计算每日消耗，而不是用公式。记录足够的饮食和体重后，会改用你自己的数据。需要 Apple Health 和至少 3 天的近期数据。开启或关闭都会重新计算你的目标。"
           }
         }
       }

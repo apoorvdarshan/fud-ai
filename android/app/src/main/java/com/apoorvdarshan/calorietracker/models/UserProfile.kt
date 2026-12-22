@@ -70,8 +70,18 @@ data class UserProfile(
      *  back-compat. Cleared by Recalculate and the Adaptive auto-run. */
     val lockedMacros: Set<AutoBalanceMacro> = emptySet(),
     /** Full-day estimate held constant until the next goal calculation. */
-    val planMaintenance: Int? = null
+    val planMaintenance: Int? = null,
+    /** Whether [planMaintenance] came from food and weight logs (true) or is still a starting
+     *  estimate (false). Null for a plan saved before this was recorded. */
+    val planMaintenanceFromLogs: Boolean? = null,
+    /** "I work out outside Fud AI" in Settings: they train but don't log it here. */
+    val trainsOutsideApp: Boolean = false
 ) {
+    /** The Energy Burn figure to start from, before there are enough food and weight logs. Below the
+     *  Activity Level estimate for someone who trains without logging it, it is missing that training. */
+    fun startingEnergyBurn(measured: Int?): Int? =
+        measured?.takeUnless { trainsOutsideApp && it < tdee.toInt() }
+
     val displayName: String get() = name?.takeIf { it.isNotEmpty() } ?: "User"
 
     val initials: String get() {
@@ -185,7 +195,8 @@ data class UserProfile(
     val goalInputSignature: String get() = listOf(
         gender, birthday.epochSecond, heightCm, weightKg, activityLevel, goal,
         weeklyChangeKg, goalWeightKg, bodyFatPercentage, useBodyFatInBMR
-    ).joinToString("|")
+        // Only added while it's on, so nobody is told to recalculate just because it exists.
+    ).plus(if (trainsOutsideApp) listOf("trainsOutsideApp") else emptyList()).joinToString("|")
 
     // -- User locks (a control layer on top of the stored custom* snapshot) -----------------
 
@@ -322,6 +333,7 @@ data class UserProfile(
      */
     fun recalculatedFromFormulas(): UserProfile = copy(
         planMaintenance = null,
+        planMaintenanceFromLogs = null,
         customCalories = dailyCalories,
         customProtein = null,
         customFat = null,

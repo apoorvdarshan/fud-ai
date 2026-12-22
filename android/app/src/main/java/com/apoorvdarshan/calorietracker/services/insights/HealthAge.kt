@@ -24,7 +24,10 @@ data class HealthAgeInput(
     /** The unrounded diet quality period score, 0 to 100. */
     val dietQualityScore: Double? = null,
     /** Average intake on logged days divided by the daily goal. */
-    val waterGoalRatio: Double? = null
+    val waterGoalRatio: Double? = null,
+    /** They train without logging it here, so few workouts or steps say nothing against the
+     *  stated activity level. */
+    val trainsOutsideApp: Boolean = false
 )
 
 enum class HealthAgeUnavailableReason(val key: String) {
@@ -175,11 +178,12 @@ object HealthAge {
             else -> null
         }
         if (best != null) {
-            if (best.first <= stated + ACTIVITY_LEVEL_CREDIT) {
+            val credit = if (input.trainsOutsideApp) 0.0 else ACTIVITY_LEVEL_CREDIT
+            if (best.first <= stated + credit) {
                 activityYears = best.first
                 activitySource = best.second
             } else {
-                activityYears = stated + ACTIVITY_LEVEL_CREDIT
+                activityYears = stated + credit
             }
         }
 

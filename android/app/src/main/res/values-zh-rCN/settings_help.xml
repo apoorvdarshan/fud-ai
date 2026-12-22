@@ -2,11 +2,13 @@
     <string name="settings_help_about">关于“%1$s”</string>
     <string name="settings_help_body_fat">你的体脂率。填写后，Fud AI 会根据瘦体重估算静息热量，而不只是身高、体重、年龄和性别。</string>
     <string name="settings_help_goal_body_fat">你想达到的体脂率。“进度”和“教练”会用到它。它不会改变你的热量目标。</string>
-    <string name="settings_help_activity_level">包括锻炼在内，你平常一周的活动量。它决定消耗热量的初始估算。记录足够的饮食和体重后，也会参考你自己的数据。</string>
+    <string name="settings_help_activity_level">包括锻炼在内，你平常一周的活动量。它决定消耗热量的初始估算。记录足够的饮食和体重后，就会改用你自己的数据。</string>
+    <string name="settings_help_trains_outside_app">适合健身房、游泳、拳击等不在 Fud AI 中记录的训练。开启后，AI 目标和教练会知道你在锻炼，“锻炼”页只显示动作列表。它不会增加热量，所以请选择已包含锻炼的活动水平。已保存的锻炼会保留。</string>
     <string name="settings_help_weekly_change">你希望减重或增重的速度。速度越快，每天需要的热量缺口或盈余越大，也越难坚持。更改后，请点按“重新计算目标”。</string>
     <string name="settings_help_goal_weight">你想达到的体重。Fud AI 用它预测你何时能达到，并在你记录饮食或体重时更新日期。</string>
     <string name="settings_help_adaptive_goals">大约每周一次，当你打开 App 时，AI 会根据近期的饮食和体重记录更新维持热量、热量、宏量营养素和其他营养素。如果 AI 不可用，则使用公式计算。你自己设置的营养素目标会保留。关闭后会恢复之前的计划。这不是医疗建议。</string>
-    <string name="settings_help_energy_burn">用你的设备过去 14 天测得的热量来计算每日消耗，而不是用公式。需要 Health Connect 和至少 3 天的近期数据。开启或关闭都会重新计算你的目标。</string>
+    <string name="settings_help_energy_burn">用你的设备过去 14 天测得的热量来计算每日消耗，而不是用公式。记录足够的饮食和体重后，会改用你自己的数据。需要 Health Connect 和至少 3 天的近期数据。开启或关闭都会重新计算你的目标。</string>
+    <string name="settings_help_maintenance_starting">这是根据你的个人资料、活动水平以及（如已开启）实测能量得出的初始估算。大多数日子记录饮食，并称几次体重，大约 3 周后就会改用你自己的记录来计算。</string>
     <string name="settings_help_maintenance_timing">这个数字变化很慢，一顿大餐或一次称重几乎不会影响它。开启自适应目标后，大约每周更新一次。</string>
     <string name="settings_help_daily_targets">每天的参考目标。点按某个目标即可设置自己的数值。它会一直锁定，直到你重置，其他目标会随之调整。开启自适应目标时，由 Fud AI 为你设置。</string>
     <string name="settings_help_hide_voice">隐藏“主页”和“锻炼”中的语音助手按钮。你仍可通过语音助手设置中列出的快捷方式打开它。</string>

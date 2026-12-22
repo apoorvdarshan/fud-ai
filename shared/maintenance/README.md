@@ -25,9 +25,11 @@ Energy is in kcal, weight in kg, and 1 kg of body weight is 7,700 kcal.
    - intake: `√(sample variance ÷ days)`
    - slope × 7,700: `√(scatter ÷ Σ(x − mean x)²)`, where scatter is the squared
      distance from the line ÷ (points − 2), and at least 0.15².
-7. The window with the smallest error is used, the shorter one on a tie. There is
-   no estimate when that error is over 300 kcal, or when the result is outside 0.6
-   to 1.7 times the profile formula (BMR × activity).
+7. Older weeks say less about today: someone may have started or stopped training.
+   So a window pays 1 kcal for each of its days, and the one with the smallest
+   `√(error² + days²)` is used, the shorter one on a tie. There is no estimate when
+   its error is over 300 kcal, or when the result is outside 0.6 to 1.7 times the
+   profile formula (BMR × activity).
 8. The result is averaged with the profile formula, each weighted by 1 ÷ error²,
    with 12% of the formula as its error. The margin is `√(1 ÷ sum of the weights)`.
 9. Calories and the margin are rounded to tens, the margin to at least 10, and the

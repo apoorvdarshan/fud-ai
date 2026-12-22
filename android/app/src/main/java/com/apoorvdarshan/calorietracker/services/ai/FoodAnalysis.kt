@@ -10,6 +10,7 @@ import com.apoorvdarshan.calorietracker.models.FoodProductMetadata
 import com.apoorvdarshan.calorietracker.models.totals
 import com.apoorvdarshan.calorietracker.models.SupplementalNutrient
 import com.apoorvdarshan.calorietracker.models.UserProfile
+import com.apoorvdarshan.calorietracker.services.EmpiricalMaintenance
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -177,16 +178,20 @@ data class GoalCalculation(
     val fat: Int,
     val reason: String? = null,
     val maintenance: Int? = null,
-    val nutrients: OptionalNutrientGoals? = null
+    val nutrients: OptionalNutrientGoals? = null,
+    /** Whether the maintenance came from the user's own food and weight logs. */
+    val fromLogs: Boolean = false
 ) {
     fun appliedTo(profile: UserProfile) = profile.recalculatedFromFormulas().copy(
         customCalories = calories, customProtein = protein, customCarbs = carbs,
-        customFat = fat, planMaintenance = maintenance
+        customFat = fat, planMaintenance = maintenance,
+        planMaintenanceFromLogs = fromLogs.takeIf { maintenance != null }
     )
 
     companion object {
+        /** Enough logs beat everything else. Until then, Energy Burn, then the profile formula. */
         fun local(profile: UserProfile, measured: Int?, learned: Int?): GoalCalculation {
-            val maintenance = listOfNotNull(measured, learned, profile.tdee.toInt())
+            val maintenance = listOfNotNull(learned, profile.startingEnergyBurn(measured), profile.tdee.toInt())
                 .firstOrNull { it in 800..6000 } ?: profile.tdee.toInt().coerceIn(800, 6000)
             val calories = (maintenance + profile.calorieAdjustment).coerceIn(800, 6000)
             // Match the 4/4/9 sum exactly, including when a low target leaves little room.
@@ -194,7 +199,8 @@ data class GoalCalculation(
             val protein = profile.proteinGoal.coerceIn(10, minOf(500, (calories - minimumFat * 9) / 4))
             val capacity = minOf(400, (calories - protein * 4) / 9)
             val fat = (minimumFat..capacity step 4).minBy { abs(it - profile.fatGoal) }
-            return GoalCalculation(calories, protein, (calories - protein * 4 - fat * 9) / 4, fat, maintenance = maintenance)
+            return GoalCalculation(calories, protein, (calories - protein * 4 - fat * 9) / 4, fat,
+                maintenance = maintenance, fromLogs = learned == maintenance)
         }
     }
 }
@@ -616,7 +622,16 @@ internal object FoodJsonParser {
         }
     }
 
-    fun parseGoalCalculation(text: String, profile: UserProfile? = null, combined: Boolean = false): GoalCalculation {
+    /**
+     * @param learned maintenance from the user's own logs, when there is enough of them. The AI may
+     *   place it within the margin, but not override it.
+     */
+    fun parseGoalCalculation(
+        text: String,
+        profile: UserProfile? = null,
+        combined: Boolean = false,
+        learned: EmpiricalMaintenance? = null
+    ): GoalCalculation {
         val json = runCatching { Json.parseToJsonElement(extractJson(text)) as? JsonObject }
             .getOrNull() ?: throw AiError.InvalidResponse
         fun numberOf(key: String): Double? = (json[key] as? JsonPrimitive)
@@ -636,9 +651,11 @@ internal object FoodJsonParser {
             if (profile == null || value !in 800.0..6000.0 || value / profile.tdee !in 0.5..2.0) {
                 throw AiError.InvalidResponse
             }
-            maintenance = value.roundToInt()
+            val stated = value.roundToInt()
+            val statedCalories = (stated + profile.calorieAdjustment).coerceIn(800, 6000)
+            if (abs(statedCalories - rawCalories) > 10) throw AiError.InvalidResponse
+            maintenance = learned?.let { stated.coerceIn(it.calories - it.margin, it.calories + it.margin) } ?: stated
             calories = (maintenance + profile.calorieAdjustment).coerceIn(800, 6000)
-            if (abs(calories - rawCalories) > 10) throw AiError.InvalidResponse
             val targets = json["nutrients"] as? JsonObject ?: throw AiError.InvalidResponse
             nutrients = OptionalNutrient.values().fold(OptionalNutrientGoals.Default) { goals, nutrient ->
                 val key = if (nutrient == OptionalNutrient.OMEGA3) "omega_3" else nutrient.name.lowercase()
@@ -698,7 +715,7 @@ internal object FoodJsonParser {
             calories = calories,
             protein = protein,
             carbs = carbs.coerceIn(0, 1500),
-            maintenance = maintenance, nutrients = nutrients,
+            maintenance = maintenance, nutrients = nutrients, fromLogs = learned != null,
             fat = fat,
             reason = (json["reason"] as? JsonPrimitive)
                 ?.takeIf { it.isString }

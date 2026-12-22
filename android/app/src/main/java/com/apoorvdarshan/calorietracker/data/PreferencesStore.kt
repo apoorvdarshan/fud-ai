@@ -79,6 +79,7 @@ import java.io.File
 @Serializable
 private data class HealthEnergyGoalTargetSnapshot(
     val planMaintenance: Int? = null,
+    val planMaintenanceFromLogs: Boolean? = null,
     val nutrients: OptionalNutrientGoals? = null,
     val customCalories: Int? = null,
     val customProtein: Int? = null,
@@ -877,7 +878,8 @@ class PreferencesStore(
             val current = readNutrients(prefs)
             if (adaptive && prefs[Keys.ADAPTIVE_GOALS_PREVIOUS_TARGETS] == null) {
                 val snapshot = HealthEnergyGoalTargetSnapshot(
-                    planMaintenance = profile.planMaintenance, nutrients = current,
+                    planMaintenance = profile.planMaintenance,
+                    planMaintenanceFromLogs = profile.planMaintenanceFromLogs, nutrients = current,
                     customCalories = profile.customCalories, customProtein = profile.customProtein,
                     customFat = profile.customFat, customCarbs = profile.customCarbs,
                     autoBalanceMacro = profile.autoBalanceMacro
@@ -904,6 +906,7 @@ class PreferencesStore(
         }
         return profile.copy(
             planMaintenance = snapshot.planMaintenance,
+            planMaintenanceFromLogs = snapshot.planMaintenanceFromLogs,
             customCalories = snapshot.customCalories,
             customProtein = snapshot.customProtein,
             customFat = snapshot.customFat,

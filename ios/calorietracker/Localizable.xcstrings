@@ -74672,6 +74672,678 @@
         }
       }
     },
+    "I work out outside Fud AI": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أتمرّن خارج Fud AI"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI-dən kənarda məşq edirəm"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cvičím mimo Fud AI"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ich trainiere außerhalb von Fud AI"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entreno fuera de Fud AI"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je m’entraîne en dehors de Fud AI"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मेरा वर्कआउट Fud AI के बाहर होता है"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mi alleno fuori da Fud AI"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI以外で運動している"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI 밖에서 운동해요"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ik train buiten Fud AI"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trenuję poza Fud AI"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eu treino fora do Fud AI"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mă antrenez în afara Fud AI"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Я тренируюсь вне Fud AI"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI dışında antrenman yapıyorum"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Я тренуюся поза Fud AI"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我在 Fud AI 之外锻炼"
+          }
+        }
+      }
+    },
+    "Count all your exercise, not just steps.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "احسب كل تمارينك، لا الخطوات فقط."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Təkcə addımları yox, bütün məşqlərini hesaba al."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Počítej veškerý pohyb, nejen kroky."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zähle dein ganzes Training mit, nicht nur Schritte."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuenta todo tu ejercicio, no solo los pasos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compte tout ton sport, pas seulement les pas."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सिर्फ़ कदम नहीं, अपनी पूरी एक्सरसाइज़ गिनें।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conta tutto l’esercizio che fai, non solo i passi."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "歩数だけでなく、すべての運動を含めて選んでください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "걸음 수뿐 아니라 모든 운동을 포함하세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tel al je beweging mee, niet alleen stappen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uwzględnij cały swój ruch, nie tylko kroki."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conte todo o seu exercício, não só os passos."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ia în calcul toată mișcarea ta, nu doar pașii."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Учитывайте все тренировки, а не только шаги."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca adımları değil, tüm egzersizini say."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Враховуйте всі тренування, а не лише кроки."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请算上你的所有运动，而不只是步数。"
+          }
+        }
+      }
+    },
+    "Based on your logs": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بناءً على سجلاتك"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qeydlərinə əsasən"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podle tvých záznamů"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus deinen Einträgen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Según tus registros"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D’après tes données"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके रिकॉर्ड के आधार पर"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In base ai tuoi dati"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "あなたの記録から算出"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내 기록 기준"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Op basis van je logs"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na podstawie Twoich wpisów"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Com base nos seus registros"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pe baza înregistrărilor tale"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "По вашим записям"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlarına göre"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "За вашими записами"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "根据你的记录"
+          }
+        }
+      }
+    },
+    "Starting estimate": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تقدير أولي"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İlkin təxmin"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Počáteční odhad"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erste Schätzung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estimación inicial"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Première estimation"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शुरुआती अनुमान"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stima iniziale"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最初の推定値"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "초기 추정값"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eerste schatting"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wstępne oszacowanie"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estimativa inicial"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estimare inițială"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Начальная оценка"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlangıç tahmini"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Початкова оцінка"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "初始估算"
+          }
+        }
+      }
+    },
+    "This is a starting estimate from your details, Activity Level and measured energy if it’s on. Log most days and weigh in a few times, and after about 3 weeks it comes from your own logs.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذا تقدير أولي من بياناتك ومستوى النشاط والطاقة المقاسة إن كانت مفعّلة. سجّل طعامك في معظم الأيام وزِن نفسك عدة مرات، وبعد نحو 3 أسابيع سيُحسب من سجلاتك أنت."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu, məlumatlarına, fəaliyyət səviyyənə və aktivdirsə, ölçülmüş enerjiyə əsaslanan ilkin təxmindir. Əksər günlər yeməyini qeyd et və bir neçə dəfə çəkil, təxminən 3 həftədən sonra bu rəqəm öz qeydlərindən hesablanacaq."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tohle je počáteční odhad z tvých údajů, úrovně aktivity a naměřeného výdeje, pokud je zapnutý. Zapisuj jídlo většinu dní a párkrát se zvaž, a asi po 3 týdnech se bude počítat z tvých vlastních záznamů."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das ist eine erste Schätzung aus deinen Angaben, deinem Aktivitätslevel und der gemessenen Energie, falls aktiviert. Trag an den meisten Tagen dein Essen ein und wiege dich ein paar Mal, dann kommt der Wert nach etwa 3 Wochen aus deinen eigenen Einträgen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es una estimación inicial según tus datos, tu nivel de actividad y la energía medida, si está activada. Registra la comida casi todos los días y pésate algunas veces: en unas 3 semanas saldrá de tus propios registros."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C’est une première estimation à partir de tes informations, de ton niveau d’activité et de l’énergie mesurée si elle est activée. Note tes repas presque tous les jours et pèse-toi quelques fois : au bout de 3 semaines environ, elle viendra de tes propres données."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह आपकी जानकारी, गतिविधि स्तर और चालू होने पर मापी गई ऊर्जा से बना शुरुआती अनुमान है। ज़्यादातर दिन खाना लॉग करें और कुछ बार वज़न लें, तो लगभग 3 हफ़्ते बाद यह आपके अपने रिकॉर्ड से आएगा।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "È una stima iniziale basata sui tuoi dati personali, sul livello di attività e sull’energia misurata, se attiva. Registra i pasti quasi tutti i giorni e pesati qualche volta: dopo circa 3 settimane verrà dai tuoi dati."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "これは、プロフィール、活動レベル、オンの場合は実測の消費エネルギーから出した最初の推定値です。ほぼ毎日食事を記録し、何度か体重を量ると、約3週間後にはあなた自身の記録から算出されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내 정보, 활동 수준, 켜져 있다면 측정된 에너지로 계산한 초기 추정값이에요. 거의 매일 식사를 기록하고 몇 번 체중을 재면 약 3주 뒤부터 내 기록으로 계산해요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit is een eerste schatting op basis van je gegevens, activiteitsniveau en gemeten energie als die aanstaat. Log de meeste dagen je eten en weeg je een paar keer, dan komt dit na ongeveer 3 weken uit je eigen logs."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To wstępne oszacowanie na podstawie Twoich danych, poziomu aktywności i zmierzonej energii, jeśli jest włączona. Zapisuj jedzenie przez większość dni i zważ się kilka razy, a po około 3 tygodniach wynik będzie pochodził z Twoich własnych wpisów."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta é uma estimativa inicial com base nos seus dados, no nível de atividade e na energia medida, se ativada. Registre a comida na maioria dos dias e se pese algumas vezes: em cerca de 3 semanas ela virá dos seus próprios registros."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aceasta este o estimare inițială din datele tale, nivelul de activitate și energia măsurată, dacă este activată. Notează mesele în majoritatea zilelor și cântărește-te de câteva ori, iar după aproximativ 3 săptămâni va veni din propriile tale înregistrări."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Это начальная оценка по вашим данным, уровню активности и измеренной энергии, если она включена. Записывайте еду почти каждый день и несколько раз взвесьтесь, и примерно через 3 недели она будет считаться по вашим записям."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu, bilgilerinden, aktivite düzeyinden ve açıksa ölçülen enerjiden çıkarılan bir başlangıç tahmini. Çoğu gün yediklerini kaydedip birkaç kez tartılırsan yaklaşık 3 hafta sonra kendi kayıtlarından hesaplanır."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Це початкова оцінка за вашими даними, рівнем активності та виміряною енергією, якщо її ввімкнено. Записуйте їжу майже щодня й кілька разів зважтеся, і приблизно за 3 тижні вона рахуватиметься за вашими записами."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这是根据你的个人资料、活动水平以及（如已开启）实测能量得出的初始估算。大多数日子记录饮食，并称几次体重，大约 3 周后就会改用你自己的记录来计算。"
+          }
+        }
+      }
+    },
+    "Once you’ve logged enough food and weight, usually after about 3 weeks, your own logs set your maintenance, even with Energy Burn on.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بعد تسجيل ما يكفي من الطعام والوزن، عادةً بعد نحو 3 أسابيع، تحدد سجلاتك سعرات الثبات، حتى مع تفعيل حرق الطاقة."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kifayət qədər qida və çəki qeyd etdikdən sonra, adətən təxminən 3 həftəyə, saxlama kalorini öz qeydlərin müəyyən edir, hətta Enerji sərfi aktiv olsa belə."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jakmile zapíšeš dost jídla a vážení, obvykle asi po 3 týdnech, určují udržovací příjem tvé vlastní záznamy, i když je zapnutá Spálená energie."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sobald du genug Mahlzeiten und Gewicht eingetragen hast, meist nach etwa 3 Wochen, bestimmen deine eigenen Daten den Erhaltungsbedarf, auch wenn Energieverbrauch aktiviert ist."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuando hayas registrado suficiente comida y peso, normalmente tras unas 3 semanas, tus propios datos fijan tu mantenimiento, incluso con Quema de energía activada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une fois que tu as noté assez de repas et de pesées, en général au bout de 3 semaines environ, tes propres données fixent ton maintien, même si Calories brûlées est activé."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पर्याप्त खाना और वज़न लॉग करने के बाद, आम तौर पर लगभग 3 हफ़्ते में, आपके अपने रिकॉर्ड मेंटेनेंस तय करते हैं, चाहे एनर्जी बर्न चालू हो।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando hai registrato abbastanza pasti e peso, di solito dopo circa 3 settimane, il mantenimento viene dai tuoi dati, anche con Consumo energetico attivo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "食事と体重の記録が十分にたまると（通常は約3週間後）、消費エネルギーがオンでも、維持カロリーはあなた自身の記録から決まります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "식사와 체중을 충분히 기록하면, 보통 약 3주 뒤부터 에너지 소모가 켜져 있어도 내 기록으로 유지 칼로리를 정해요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zodra je genoeg eten en gewicht hebt gelogd, meestal na ongeveer 3 weken, bepalen je eigen gegevens je onderhoud, ook met Energieverbruik aan."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gdy zapiszesz wystarczająco dużo jedzenia i pomiarów wagi, zwykle po około 3 tygodniach, zapotrzebowanie na utrzymanie wagi wynika z Twoich własnych danych, nawet przy włączonym Spalaniu energii."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Depois que você registrar comida e peso suficientes, normalmente após cerca de 3 semanas, seus próprios registros definem sua manutenção, mesmo com Queima de energia ativada."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "După ce ai înregistrat destule mese și cântăriri, de obicei după aproximativ 3 săptămâni, menținerea vine din propriile tale date, chiar și cu Ardere de energie activată."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Когда накопится достаточно записей еды и веса, обычно примерно через 3 недели, калории для поддержания веса определяются по вашим записям, даже если «Сжигание энергии» включено."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeterince yiyecek ve kilo kaydettiğinde, genelde yaklaşık 3 hafta sonra, Enerji Yakımı açık olsa bile koruma kalorini kendi kayıtların belirler."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Коли набереться досить записів їжі та ваги, зазвичай приблизно за 3 тижні, калорії для підтримки ваги визначаються за вашими записами, навіть якщо «Витрати енергії» ввімкнено."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "记录足够的饮食和体重后（通常约 3 周），即使开启了能量消耗，维持热量也由你自己的记录决定。"
+          }
+        }
+      }
+    },
     "Estimated Maintenance": {
       "localizations": {
         "ar": {

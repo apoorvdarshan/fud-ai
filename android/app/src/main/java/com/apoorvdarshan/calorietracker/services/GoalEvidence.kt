@@ -219,13 +219,18 @@ object GoalEvidenceBuilder {
             .filter { (date, _) -> date in startDate..endDate }
             .groupBy({ it.first }, { it.second })
 
+        val fullDayCalories = fullDayCalories(
+            loggedDays = foodsByDate.values.map { day -> day.size to day.sumOf { it.calories } },
+            calorieGoal = profile.effectiveCalories,
+            bmr = profile.bmr.toInt()
+        )
         val nutritionDays = (0 until MAX_LOOKBACK_DAYS).map { offset ->
             val date = startDate.plusDays(offset.toLong())
             val entries = foodsByDate[date].orEmpty()
             val calories = entries.sumOf { it.calories }
             val completeness = when {
                 entries.isEmpty() -> NutritionDayCompleteness.MISSING
-                isLikelyComplete(entries.size, calories, profile.effectiveCalories) -> NutritionDayCompleteness.LIKELY_COMPLETE
+                isLikelyComplete(entries.size, calories, fullDayCalories) -> NutritionDayCompleteness.LIKELY_COMPLETE
                 else -> NutritionDayCompleteness.LIKELY_PARTIAL
             }
             val knownFiber = entries.mapNotNull { it.fiber }
@@ -357,6 +362,18 @@ object GoalEvidenceBuilder {
             confidenceLabel = confidence.second,
             confidenceReasons = confidence.third
         )
+    }
+
+    /** What a full day of eating is measured against: the calorie target, unless the target itself is
+     *  what's off. With an Activity Level far too high, most full days would look half-logged and the
+     *  logs could never correct it. So when the usual day (the middle one of at least 14 with 2 or
+     *  more logs) falls short of the target's 65% but not of the resting burn, it is used instead.
+     *  [loggedDays] are pairs of logs and calories. */
+    internal fun fullDayCalories(loggedDays: List<Pair<Int, Int>>, calorieGoal: Int, bmr: Int): Int {
+        val usualDays = loggedDays.filter { it.first >= 2 }.map { it.second }.sorted()
+        if (usualDays.size < 14) return calorieGoal
+        val usual = usualDays[usualDays.size / 2]
+        return if (usual >= bmr && usual < calorieGoal * 0.65) usual else calorieGoal
     }
 
     private fun isLikelyComplete(logCount: Int, calories: Int, calorieGoal: Int): Boolean {

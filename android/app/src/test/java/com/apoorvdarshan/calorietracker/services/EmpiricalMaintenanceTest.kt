@@ -132,7 +132,8 @@ class EmpiricalMaintenanceTest {
         val result = estimate(days, scale(42, end = 70.0, weeklyChange = 0.0, noise = 0.2))
         assertNotNull(result)
         assertTrue(abs(result!!.calories - 2_400) <= 20)
-        assertEquals(43, result.weighInDays)
+        // With a scale this steady the last four weeks are enough: 28 days and today.
+        assertEquals(29, result.weighInDays)
     }
 
     @Test

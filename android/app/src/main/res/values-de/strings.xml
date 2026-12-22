@@ -811,6 +811,10 @@
     <string name="settings_calories">Kalorien</string>
     <string name="settings_recalculate_goals">Ziele neu berechnen</string>
     <string name="settings_estimated_maintenance">Geschätzter Erhaltungsbedarf</string>
+    <string name="settings_maintenance_from_logs">Aus deinen Einträgen</string>
+    <string name="settings_maintenance_starting">Erste Schätzung</string>
+    <string name="settings_activity_count_all">Zähle dein ganzes Training mit, nicht nur Schritte.</string>
+    <string name="settings_trains_outside_app">Ich trainiere außerhalb von Fud AI</string>
     <string name="settings_maintenance_deficit_format">Defizit: %1$,d kcal/Tag</string>
     <string name="settings_maintenance_deficit_format_kj">Defizit: %1$,d kJ/Tag</string>
     <string name="settings_maintenance_surplus_format">Überschuss: %1$,d kcal/Tag</string>
@@ -1347,6 +1351,7 @@
     <string name="settings_calc_tdee_formula">Sitzend: 1,2 · Leicht: 1,375 · Mittel: 1,465 · Aktiv: 1,55 · Sehr aktiv: 1,725 · Extrem aktiv: 1,9</string>
     <string name="settings_calc_target_name">Erhaltung &amp; Zielanpassung</string>
     <string name="settings_calc_target_used">Der Erhaltungsbedarf basiert zunächst auf deinem TDEE — oder, wenn Energy Burn aktiviert ist, auf dem jüngsten Messfenster für Energiedaten aus Health Connect anstelle der Formelschätzung: dem gemessenen Gesamtenergieverbrauch, wenn genügend Tage verfügbar sind, andernfalls dem durchschnittlichen gemessenen aktiven Energieverbrauch + dem Formel-BMR. Die KI gleicht den Erhaltungsbedarf mit deiner protokollierten Aufnahme und deinem Gewichtsverlauf ab und wendet dann dein Ziel an: Eine wöchentliche Gewichtsänderungsrate wird zu einem täglichen Kaloriendefizit beim Abnehmen oder Kalorienüberschuss beim Zunehmen.</string>
+    <string name="settings_calc_target_logs">Sobald du genug Mahlzeiten und Gewicht eingetragen hast, meist nach etwa 3 Wochen, bestimmen deine eigenen Daten den Erhaltungsbedarf, auch wenn Energieverbrauch aktiviert ist.</string>
     <string name="settings_calc_target_formula">1 lb Körperfett ≈ 3.500 kcal · 1 kg ≈ 7.700 kcal\nDeine wöchentliche Rate ÷ 7 wird zum Festlegen des täglichen Kalorienziels vom Erhaltungsbedarf abgezogen (Abnehmen) oder dazugezählt (Zunehmen).</string>
     <string name="settings_calc_split_name">Protein-, Kohlenhydrat- und Fettziele</string>
     <string name="settings_calc_split_used">Die KI passt Protein, Kohlenhydrate und Fett an dein Kalorienziel an und nutzt diese Referenzen als Orientierung. Protein basiert auf aktivitätsabhängigen Raten pro Gesamtkörpergewicht; Fett wird aus dem Körpergewicht bestimmt; Kohlenhydrate füllen den Rest. Du kannst jeden Wert sperren oder in den Einstellungen selbst bearbeiten.</string>

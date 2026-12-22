@@ -72,7 +72,7 @@ object VoiceInstructions {
         } else {
             "off. Saves happen right away and the user can tap Undo for 8 seconds. Deleting always needs the user's OK."
         }
-        lines += "- Workout diary: " + if (input.context.workoutDiaryEnabled) "on." else "off; workout tools are not available."
+        lines += "- Workout diary: " + if (input.context.workoutDiaryEnabled) "on." else "off because the user trains outside Fud AI (Settings > Goals & Nutrition); workout tools are not available."
         lines += "- Units: " + if (input.metric) "metric (kg, cm, ml)." else "imperial (lb, ft/in); water can still be any unit."
         lines += ""
         lines += "## Now"

@@ -77,7 +77,7 @@ enum VoiceAssistantInstructions {
             : "- Confirm before saving is off: logging and changes happen right away; deletes still need the user's yes.")
         lines.append(session.workoutDiaryEnabled
             ? "- The workout diary is on: describe_workout, log_workout, log_cardio and the workout data tools are available."
-            : "- The workout diary is off: there are no workout tools.")
+            : "- The workout diary is off because the user trains outside Fud AI (Settings > Goals & Nutrition): there are no workout tools.")
         lines.append("- Units: weight in \(session.weightMetric ? "kg" : "lb"), height in \(session.heightMetric ? "cm" : "feet and inches"), water in \(session.waterInOunces ? "fluid ounces" : "ml"). Tools take the units their parameters name.")
         lines.append("- Dates are the user's local calendar (yyyy-MM-dd). The time now is \(VoiceAssistantParsing.clockTime(now)).")
         lines.append("")

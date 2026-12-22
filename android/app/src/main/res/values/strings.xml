@@ -902,6 +902,10 @@
     <string name="settings_calories">Calories</string>
     <string name="settings_recalculate_goals">Recalculate Goals</string>
     <string name="settings_estimated_maintenance">Estimated Maintenance</string>
+    <string name="settings_maintenance_from_logs">Based on your logs</string>
+    <string name="settings_maintenance_starting">Starting estimate</string>
+    <string name="settings_activity_count_all">Count all your exercise, not just steps.</string>
+    <string name="settings_trains_outside_app">I work out outside Fud AI</string>
     <string name="settings_maintenance_deficit_format">Deficit: %1$,d kcal/day</string>
     <string name="settings_maintenance_deficit_format_kj">Deficit: %1$,d kJ/day</string>
     <string name="settings_maintenance_surplus_format">Surplus: %1$,d kcal/day</string>
@@ -1573,6 +1577,7 @@
     <string name="settings_calc_tdee_formula">Sedentary: 1.2 · Light: 1.375 · Moderate: 1.465 · Active: 1.55 · Very Active: 1.725 · Extra Active: 1.9</string>
     <string name="settings_calc_target_name">Maintenance &amp; goal adjustment</string>
     <string name="settings_calc_target_used">Maintenance starts from your TDEE — or, when Energy Burn is on, from Health Connect\'s recent measured-energy window instead of the formula estimate: measured total energy when enough days are available; otherwise, average measured active energy + formula BMR. The AI refines maintenance against your logged intake and weight trend, then applies your goal: a weekly weight-change rate becomes a daily calorie deficit (Lose) or surplus (Gain).</string>
+    <string name="settings_calc_target_logs">Once you’ve logged enough food and weight, usually after about 3 weeks, your own logs set your maintenance, even with Energy Burn on.</string>
     <string name="settings_calc_target_formula">1 lb of body fat ≈ 3,500 kcal · 1 kg ≈ 7,700 kcal\nYour weekly rate ÷ 7 is subtracted from (Lose) or added to (Gain) maintenance to set the daily calorie target.</string>
     <string name="settings_calc_split_name">Protein, carbs, fat targets</string>
     <string name="settings_calc_split_used">The AI fits protein, carbs, and fat to your calorie target, using these references as a guide. Protein uses activity-based full-bodyweight rates; fat is set from bodyweight; carbs fill the rest. You can lock any value or edit it yourself in Settings.</string>

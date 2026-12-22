@@ -800,6 +800,10 @@
     <string name="settings_calories">Kalorilər</string>
     <string name="settings_recalculate_goals">Hədəfləri Yenidən Hesabla</string>
     <string name="settings_estimated_maintenance">Təxmini saxlama kalorisi</string>
+    <string name="settings_maintenance_from_logs">Qeydlərinə əsasən</string>
+    <string name="settings_maintenance_starting">İlkin təxmin</string>
+    <string name="settings_activity_count_all">Təkcə addımları yox, bütün məşqlərini hesaba al.</string>
+    <string name="settings_trains_outside_app">Fud AI-dən kənarda məşq edirəm</string>
     <string name="settings_maintenance_deficit_format">Kəsir: %1$,d kcal/gün</string>
     <string name="settings_maintenance_deficit_format_kj">Kəsir: %1$,d kJ/gün</string>
     <string name="settings_maintenance_surplus_format">Artıq kalori: %1$,d kcal/gün</string>
@@ -1336,6 +1340,7 @@
     <string name="settings_calc_tdee_formula">Oturaq: 1,2 · Yüngül: 1,375 · Orta: 1,465 · Aktiv: 1,55 · Çox aktiv: 1,725 · Son dərəcə aktiv: 1,9</string>
     <string name="settings_calc_target_name">Çəkini qoruma və hədəf düzəlişi</string>
     <string name="settings_calc_target_used">Saxlama səviyyəsi TDEE-dən başlayır; Energy Burn aktiv olduqda isə düstur təxmini əvəzinə Health Connect-də son ölçülmüş enerji məlumatları dövründən istifadə olunur: kifayət qədər gün olduqda ölçülmüş ümumi enerji, əks halda ölçülmüş aktiv enerjinin ortalaması + düsturla hesablanan BMR. AI saxlama səviyyəsini qeyd etdiyiniz qəbul və çəki tendensiyası ilə dəqiqləşdirir, sonra hədəfinizi tətbiq edir: həftəlik çəki dəyişmə tempi arıqlama üçün gündəlik kalori kəsirinə, kökəlmə üçün isə artığına çevrilir.</string>
+    <string name="settings_calc_target_logs">Kifayət qədər qida və çəki qeyd etdikdən sonra, adətən təxminən 3 həftəyə, saxlama kalorini öz qeydlərin müəyyən edir, hətta Enerji sərfi aktiv olsa belə.</string>
     <string name="settings_calc_target_formula">1 funt bədən yağı ≈ 3 500 kkal · 1 kq ≈ 7 700 kkal\nGündəlik kalori hədəfini təyin etmək üçün həftəlik tempiniz ÷ 7 saxlama səviyyəsindən çıxılır (arıqlama) və ya ona əlavə olunur (kökəlmə).</string>
     <string name="settings_calc_split_name">Zülal, karbohidrat və yağ hədəfləri</string>
     <string name="settings_calc_split_used">AI bu istinadları rəhbər tutaraq zülal, karbohidrat və yağı kalori hədəfinizə uyğunlaşdırır. Zülal üçün aktivliyə əsaslanan tam bədən çəkisi normaları, yağ üçün bədən çəkisi istifadə olunur; qalan kalorini karbohidratlar tamamlayır. İstənilən dəyəri kilidləyə və ya Parametrlərdə özünüz dəyişə bilərsiniz.</string>

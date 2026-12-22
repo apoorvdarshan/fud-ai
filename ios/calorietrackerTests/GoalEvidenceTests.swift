@@ -11,7 +11,12 @@ struct GoalEvidenceTests {
         #expect(local.calories == 2000)
         #expect(local.protein * 4 + local.carbs * 4 + local.fat * 9 == local.calories)
         #expect(local.nutrients == nil)
-        #expect(GeminiService.GoalCalculation.local(profile: profile, measured: 2600, learned: 2550).maintenance == 2600)
+        let fromLogs = GeminiService.GoalCalculation.local(profile: profile, measured: 2600, learned: 2550)
+        #expect(fromLogs.maintenance == 2550)
+        #expect(fromLogs.fromLogs)
+        let fromMeasured = GeminiService.GoalCalculation.local(profile: profile, measured: 2600, learned: nil)
+        #expect(fromMeasured.maintenance == 2600)
+        #expect(!fromMeasured.fromLogs)
         #expect(GeminiService.GoalCalculation.local(profile: profile, measured: nil, learned: nil).maintenance == Int(profile.tdee))
         var nutrients = Dictionary(uniqueKeysWithValues: OptionalNutrient.allCases.map { ($0.jsonKey, $0.defaultGoal) })
         nutrients["fiber"] = 35
@@ -32,6 +37,103 @@ struct GoalEvidenceTests {
         #expect(throws: Error.self) { try parse(2000) }
         nutrients["iron"] = nil
         #expect(throws: Error.self) { try parse(2550) }
+    }
+
+    @Test func trainingOutsideTheAppOnlyLiftsALowEnergyBurnUntilThereAreLogs() {
+        var profile = UserProfile.default
+        let signature = profile.goalInputSignature
+        let formula = Int(profile.tdee)
+        #expect(profile.startingEnergyBurn(formula - 400) == formula - 400)
+
+        profile.worksOutElsewhere = true
+        #expect(profile.goalInputSignature != signature)
+        #expect(profile.startingEnergyBurn(formula - 400) == nil)
+        #expect(profile.startingEnergyBurn(formula + 200) == formula + 200)
+        func maintenance(_ measured: Int?, _ learned: Int?) -> Int? {
+            GeminiService.GoalCalculation.local(profile: profile, measured: measured, learned: learned).maintenance
+        }
+        #expect(maintenance(formula - 400, nil) == formula)
+        #expect(maintenance(formula + 200, nil) == formula + 200)
+        #expect(maintenance(formula + 200, formula - 300) == formula - 300)
+
+        profile.worksOutElsewhere = false
+        #expect(profile.goalInputSignature == signature)
+    }
+
+    @Test func theAIStaysWithinTheMarginOfTheLogs() throws {
+        let profile = UserProfile.default
+        let learned = EmpiricalMaintenance(
+            calories: 2400, caloriesFromDataAlone: 2390, margin: 100, windowDays: 42,
+            completeDays: 40, weighInDays: 12, weeklyChangeKg: 0
+        )
+        var nutrients = Dictionary(uniqueKeysWithValues: OptionalNutrient.allCases.map { ($0.jsonKey, $0.defaultGoal) })
+        nutrients["fiber"] = 30
+        func settled(_ stated: Int) throws -> GeminiService.GoalCalculation {
+            let local = GeminiService.GoalCalculation.local(profile: profile, measured: nil, learned: stated)
+            let payload: [String: Any] = ["maintenance": stated, "calories": local.calories,
+                "protein": local.protein, "carbs": local.carbs, "fat": local.fat, "nutrients": nutrients]
+            let text = String(decoding: try JSONSerialization.data(withJSONObject: payload), as: UTF8.self)
+            return try GeminiService.parseGoalCalculation(from: text, profile: profile, combined: true, learned: learned)
+        }
+        #expect(try settled(2450).maintenance == 2450)
+        let high = try settled(2600)
+        #expect(high.maintenance == 2500)
+        #expect(high.calories == 2500 + profile.calorieAdjustment)
+        #expect(high.protein * 4 + high.carbs * 4 + high.fat * 9 == high.calories)
+        var planned = profile
+        high.apply(to: &planned)
+        #expect(planned.planMaintenanceFromLogs == true)
+    }
+
+    @Test func logsCorrectAnActivityLevelThatIsFarTooHigh() throws {
+        let calendar = utcCalendar
+        let now = try #require(calendar.date(from: DateComponents(year: 2026, month: 8, day: 31, hour: 12)))
+        var profile = UserProfile.default
+        profile.activityLevel = .extraActive
+        profile.goal = .gain
+        profile.weeklyChangeKg = 0.5
+        let eaten = Int(profile.bmr * 1.25)
+        #expect(Double(eaten) < Double(profile.effectiveCalories) * 0.65)
+        // Two missed days and one half-logged day a fortnight, and a steady weight.
+        let foods = (1...56).filter { $0 % 14 > 1 }.flatMap { offset -> [FoodEntry] in
+            let day = calendar.date(byAdding: .day, value: -offset, to: now)!
+            let halves = [eaten / 2, eaten - eaten / 2]
+            return (offset % 14 == 2 ? Array(halves.prefix(1)) : halves).map {
+                food(name: "Meal", note: nil, calories: $0, fiber: nil, at: day)
+            }
+        }
+        let weights = stride(from: 0, through: 56, by: 4).map {
+            WeightEntry(date: calendar.date(byAdding: .day, value: -$0, to: now)!, weightKg: profile.weightKg)
+        }
+        let learned = try #require(EmpiricalMaintenance.estimate(
+            foods: foods, weights: weights, profile: profile, now: now, calendar: calendar
+        ))
+        #expect(abs(learned.caloriesFromDataAlone - eaten) < 25)
+        #expect(Double(learned.calories) < profile.tdee * 0.75)
+    }
+
+    @Test func aFullDayFollowsTheUsualDayOnlyWhenTheTargetIsFarOff() {
+        func full(_ calories: Int, days: Int = 20, logs: Int = 3, goal: Int = 3600) -> Int {
+            GoalEvidence.fullDayCalories(
+                loggedDays: Array(repeating: (logs, calories), count: days), calorieGoal: goal, bmr: 1600
+            )
+        }
+        #expect(full(2100) == 2100)
+        #expect(full(2500) == 3600)
+        #expect(full(2100, days: 13) == 3600)
+        #expect(full(2100, logs: 1) == 3600)
+        // Under the resting burn is under-logging, not a full day.
+        #expect(full(1200) == 3600)
+        #expect(full(2100, goal: 2200) == 2200)
+    }
+
+    @Test func profilesSavedBeforeTheSettingStillDecode() throws {
+        var json = try #require(JSONSerialization.jsonObject(with: JSONEncoder().encode(UserProfile.default)) as? [String: Any])
+        json["worksOutElsewhere"] = nil
+        json["planMaintenanceFromLogs"] = nil
+        let decoded = try JSONDecoder().decode(UserProfile.self, from: JSONSerialization.data(withJSONObject: json))
+        #expect(!decoded.trainsOutsideApp)
+        #expect(decoded.planMaintenanceFromLogs == nil)
     }
 
     @Test func evidenceUsesNinetyCompletedCalendarDaysAndExcludesToday() throws {

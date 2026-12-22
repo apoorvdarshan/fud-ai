@@ -39,8 +39,11 @@ struct EmpiricalMaintenance: Equatable {
         let kg: Double
     }
 
-    /// The windows tried, in days. The one that pins the figure down best is used.
+    /// The windows tried, in days. The one that pins today's figure down best is used.
     static let windows = [28, 42, 56, 90]
+    /// Older weeks say less about today: someone may have started or stopped training. A window
+    /// pays this many kcal for each of its days when they are compared.
+    static let driftPerDay = 1.0
     static let minimumCompleteDays = 14
     /// At least this share of a window's days has to have a complete diary.
     static let minimumCoverage = 0.6
@@ -68,6 +71,7 @@ struct EmpiricalMaintenance: Equatable {
         let today = calendar.startOfDay(for: now)
         let tomorrow = calendar.date(byAdding: .day, value: 1, to: today) ?? now
         var best: (tdee: Double, error: Double, window: Int, complete: Int, weighed: Int, slope: Double)?
+        var bestScore = Double.infinity
         // Rounded to whole days: the clocks changing makes a day 23 or 25 hours long.
         func dayNumber(_ day: Date, since start: Date) -> Double { (day.timeIntervalSince(start) / 86_400).rounded() }
 
@@ -117,7 +121,10 @@ struct EmpiricalMaintenance: Equatable {
             let tdee = intake - slope * GoalEnergyMath.kilocaloriesPerKilogram
             let slopeKcal = slopeError * GoalEnergyMath.kilocaloriesPerKilogram
             let error = (intakeError * intakeError + slopeKcal * slopeKcal).squareRoot()
-            if best == nil || error < best!.error {
+            let drift = Double(window) * driftPerDay
+            let score = (error * error + drift * drift).squareRoot()
+            if score < bestScore {
+                bestScore = score
                 best = (tdee, error, window, complete.count, points.count, slope)
             }
         }

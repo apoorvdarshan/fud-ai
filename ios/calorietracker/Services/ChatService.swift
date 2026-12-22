@@ -369,6 +369,7 @@ struct ChatService {
         lines.append("- Height: \(heightMetric ? String(format: "%.0f cm", profile.heightCm) : String(format: "%.1f in", profile.heightCm / 2.54))")
         lines.append("- Current weight: \(wUnit(profile.weightKg))")
         lines.append("- Activity: \(profile.activityLevel.displayName)")
+        if profile.trainsOutsideApp { lines.append(AIPrompts.text("coach.trains_elsewhere")) }
         lines.append("- Goal: \(profile.goal.displayName)")
         if let goal = profile.goalWeightKg {
             lines.append("- Goal weight: \(wUnit(goal))")

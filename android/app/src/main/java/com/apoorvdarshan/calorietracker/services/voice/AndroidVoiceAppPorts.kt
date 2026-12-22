@@ -165,6 +165,7 @@ class AndroidVoiceAppPorts(
                 weightMetric = prefs.weightUnit.first() == "kg",
                 workoutSessions = workouts.completedSessions,
                 workoutPlans = workouts.dayPlans.values.toList(),
+                workoutAccess = workoutDiaryEnabled(),
                 energyUnit = container.prefs.energyUnit.first()
             )
         }
@@ -304,8 +305,8 @@ class AndroidVoiceAppPorts(
 
     // MARK: - Workouts
 
-    /** Android has no switch for the workout diary: it is always on. */
-    override fun workoutDiaryEnabled(): Boolean = true
+    /** Hidden by "I work out outside Fud AI" in Settings. */
+    override fun workoutDiaryEnabled(): Boolean = !container.trainsOutsideApp.value
 
     private suspend fun library(): List<ExerciseItem> = withContext(Dispatchers.IO) {
         ExerciseRepository.get(container.appContext).exercises

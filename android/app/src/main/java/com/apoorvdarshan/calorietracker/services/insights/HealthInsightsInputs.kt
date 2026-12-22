@@ -161,7 +161,8 @@ object HealthInsightsInputs {
             workoutMinutesPerWeek = workoutMinutesPerWeek(sessions, imported, window),
             stepsPerDay = stepsPerDay(stepDays, window),
             dietQualityScore = dietQualityScore(foods, window, zone),
-            waterGoalRatio = waterGoalRatio(water, waterGoalMl, waterTrackingEnabled, window, zone)
+            waterGoalRatio = waterGoalRatio(water, waterGoalMl, waterTrackingEnabled, window, zone),
+            trainsOutsideApp = profile.trainsOutsideApp
         )
     }
 

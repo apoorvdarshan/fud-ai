@@ -149,9 +149,12 @@ struct GeminiService {
         var reason: String?
         var maintenance: Int?
         var nutrients: OptionalNutrientGoals?
+        /// Whether the maintenance came from the user's own food and weight logs.
+        var fromLogs = false
 
+        /// Enough logs beat everything else. Until then, Energy Burn, then the profile formula.
         static func local(profile: UserProfile, measured: Int?, learned: Int?) -> Self {
-            let maintenance = [measured, learned, Int(profile.tdee)].compactMap { $0 }
+            let maintenance = [learned, profile.startingEnergyBurn(measured), Int(profile.tdee)].compactMap { $0 }
                 .first { (800...6000).contains($0) } ?? min(6000, max(800, Int(profile.tdee)))
             let calories = min(6000, max(800, maintenance + profile.calorieAdjustment))
             // Match the 4/4/9 sum exactly, including when a low target leaves little room.
@@ -162,11 +165,12 @@ struct GeminiService {
                 to: min(capacity, max(10, profile.fatGoal)), maximum: capacity, requiredRemainder: calories % 4
             ))
             return Self(calories: calories, protein: protein, carbs: (calories - protein * 4 - fat * 9) / 4,
-                        fat: fat, maintenance: maintenance)
+                        fat: fat, maintenance: maintenance, fromLogs: learned == maintenance)
         }
 
         func apply(to profile: inout UserProfile) {
             profile.planMaintenance = maintenance
+            profile.planMaintenanceFromLogs = maintenance == nil ? nil : fromLogs
             profile.customCalories = calories
             profile.customProtein = protein
             profile.customCarbs = carbs
@@ -559,27 +563,28 @@ struct GeminiService {
         let weekly = profile.weeklyChangeKg.map { String(format: "%.2f kg/week", $0) } ?? "not set (maintain)"
         let bmrMethod = profile.usesBodyFatForBMR ? "Katch-McArdle (automatic because body fat is known)" : "Mifflin-St Jeor"
 
-        // Energy Burn toggle: when the user has it on (and Apple Health has enough data), this is
-        // their REAL measured maintenance and replaces the formula TDEE as the calorie anchor.
-        let measuredSection = measuredTdee.map {
-            AIPrompts.text("goals.energy_burn", ["calories": "\($0)", "health_source": "Apple Health"])
-        }
-
         // Maintenance worked out from the user's own diary and scale. It is arithmetic on the
         // evidence pack, done here so the model starts from the figure instead of redoing it.
-        let learnedSection = evidence
-            .flatMap { EmpiricalMaintenance.estimate(evidence: $0, formulaCalories: profile.tdee) }
-            .map { learned in
-                AIPrompts.text("goals.learned_maintenance", [
-                    "calories": "\(learned.calories)",
-                    "margin": "\(learned.margin)",
-                    "window_days": "\(learned.windowDays)",
-                    "complete_days": "\(learned.completeDays)",
-                    "weekly_change": String(format: "%+.2f", learned.weeklyChangeKg),
-                    "weigh_in_days": "\(learned.weighInDays)",
-                    "data_only_calories": "\(learned.caloriesFromDataAlone)",
-                ])
-            }
+        let learned = evidence.flatMap { EmpiricalMaintenance.estimate(evidence: $0, formulaCalories: profile.tdee) }
+        let learnedSection = learned.map { learned in
+            AIPrompts.text("goals.learned_maintenance", [
+                "calories": "\(learned.calories)",
+                "margin": "\(learned.margin)",
+                "window_days": "\(learned.windowDays)",
+                "complete_days": "\(learned.completeDays)",
+                "weekly_change": String(format: "%+.2f", learned.weeklyChangeKg),
+                "weigh_in_days": "\(learned.weighInDays)",
+                "data_only_calories": "\(learned.caloriesFromDataAlone)",
+            ])
+        }
+
+        // Energy Burn toggle: until there are enough logs, the maintenance their phone or watch
+        // measured replaces the formula TDEE as the calorie anchor.
+        let measuredSection = learned == nil ? profile.startingEnergyBurn(measuredTdee).map {
+            AIPrompts.text("goals.energy_burn", ["calories": "\($0)", "health_source": "Apple Health"])
+        } : nil
+
+        let trainsElsewhereSection = profile.trainsOutsideApp ? AIPrompts.text("goals.trains_elsewhere") : nil
 
         // Optional tape-measure circumferences + derived metrics. Extra signal only — never overrides
         // the formulas. A shrinking waist alongside flat/declining weight implies recomposition.
@@ -621,14 +626,15 @@ struct GeminiService {
             ]),
             measuredSection,
             learnedSection,
+            trainsElsewhereSection,
             measurementsSection,
             evidenceSection
         )
 
         let text = try await callAI(prompt: prompt, images: [], validatePrimary: {
-            _ = try parseGoalCalculation(from: $0, profile: profile, combined: true)
+            _ = try parseGoalCalculation(from: $0, profile: profile, combined: true, learned: learned)
         })
-        return try parseGoalCalculation(from: text, profile: profile, combined: true)
+        return try parseGoalCalculation(from: text, profile: profile, combined: true, learned: learned)
         }
 
         do {
@@ -1883,7 +1889,11 @@ struct GeminiService {
         )
     }
 
-    static func parseGoalCalculation(from text: String, profile: UserProfile? = nil, combined: Bool = false) throws -> GoalCalculation {
+    /// - Parameter learned: maintenance from the user's own logs, when there is enough of them. The
+    ///   AI may place it within the margin, but not override it.
+    static func parseGoalCalculation(
+        from text: String, profile: UserProfile? = nil, combined: Bool = false, learned: EmpiricalMaintenance? = nil
+    ) throws -> GoalCalculation {
         let jsonString = extractJSON(from: text)
         guard let data = jsonString.data(using: .utf8),
               let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
@@ -1901,9 +1911,12 @@ struct GeminiService {
                   (800...6000).contains(value), (0.5...2).contains(value / profile.tdee),
                   let targets = json["nutrients"] as? [String: Any]
             else { throw AnalysisError.invalidResponse }
-            maintenance = Int(value.rounded())
-            calories = min(6000, max(800, Int(value.rounded()) + profile.calorieAdjustment))
-            guard abs(Double(calories) - rawCalories) <= 10 else { throw AnalysisError.invalidResponse }
+            let stated = Int(value.rounded())
+            let statedCalories = min(6000, max(800, stated + profile.calorieAdjustment))
+            guard abs(Double(statedCalories) - rawCalories) <= 10 else { throw AnalysisError.invalidResponse }
+            let settled = learned.map { min($0.calories + $0.margin, max($0.calories - $0.margin, stated)) } ?? stated
+            maintenance = settled
+            calories = min(6000, max(800, settled + profile.calorieAdjustment))
             var goals = OptionalNutrientGoals.defaults
             for nutrient in OptionalNutrient.allCases {
                 let lower: Double = switch nutrient {
@@ -1971,7 +1984,7 @@ struct GeminiService {
             carbs: carbs,
             fat: fat,
             reason: json["reason"] as? String,
-            maintenance: maintenance, nutrients: nutrients
+            maintenance: maintenance, nutrients: nutrients, fromLogs: learned != nil
         )
     }
 

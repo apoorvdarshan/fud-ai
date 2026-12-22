@@ -124,7 +124,12 @@ internal fun FudAINavHost(
     }
     // Match iOS's versioned AppStorage key: reset the former library-first
     // default once, then keep every user switch persistent after that.
-    val workoutMode = if (workoutModeV2Initialized) persistedWorkoutMode else WorkoutTabMode.LOG
+    val trainsOutsideApp by container.trainsOutsideApp.collectAsState()
+    val workoutMode = when {
+        trainsOutsideApp -> WorkoutTabMode.LIBRARY
+        workoutModeV2Initialized -> persistedWorkoutMode
+        else -> WorkoutTabMode.LOG
+    }
     // Nested settings/* screens keep the tab bar visible and highlight Settings,
     // so re-tapping the Settings icon can return to the hub (iOS parity).
     val selectedTabRoute = FudAIRoutes.selectedBottomTab(currentRoute)
@@ -383,7 +388,9 @@ internal fun FudAINavHost(
                     }
                 }
                 composable(FudAIRoutes.EXERCISE_LIBRARY) {
-                    LaunchedEffect(Unit) { container.workoutRepository.setMode(WorkoutTabMode.LIBRARY) }
+                    LaunchedEffect(Unit) {
+                        if (!container.trainsOutsideApp.value) container.workoutRepository.setMode(WorkoutTabMode.LIBRARY)
+                    }
                     TabInset { WorkoutsScreen(container = container) }
                 }
                 composable(FudAIRoutes.COACH) { TabInset { CoachScreen(container = container) } }

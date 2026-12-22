@@ -289,7 +289,8 @@ class VoiceAssistantController(private val container: AppContainer) : VoiceUiBri
         val mascot = container.prefs.voiceMascotPreferences.first().profile
         val catalog = withContext(Dispatchers.IO) { VoiceToolCatalog.bundled(container.appContext) }
         val historyRevision = container.chatRepository.resetRevision.value
-        val context = VoiceSessionContext(provider, prefs.confirmSaves, prefs.autoCapture, coachHistoryEnabled = prefs.saveToCoach)
+        val context = VoiceSessionContext(provider, prefs.confirmSaves, prefs.autoCapture,
+            workoutDiaryEnabled = ports.workoutDiaryEnabled(), coachHistoryEnabled = prefs.saveToCoach)
         val instructions = withContext(Dispatchers.Default) { buildInstructions(context, prefs, mascot) }
         if (number != sessionNumber) return
 

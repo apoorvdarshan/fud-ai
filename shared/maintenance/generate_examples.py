@@ -8,6 +8,7 @@ from pathlib import Path
 
 KCAL_PER_KG = 7700.0
 WINDOWS = [28, 42, 56, 90]
+DRIFT_PER_DAY = 1.0
 OUTPUT = Path("shared/maintenance/examples.json")
 
 
@@ -54,7 +55,8 @@ def estimate(intake, weigh_ins, formula):
     fits = [(window, found) for window in WINDOWS if (found := fit(window, intake, weigh_ins))]
     if not fits:
         return None
-    window, (data, error, complete, weighed, slope) = min(fits, key=lambda item: item[1][1])
+    # Older weeks say less about today, so a window also pays for its length.
+    window, (data, error, complete, weighed, slope) = min(fits, key=lambda item: math.hypot(item[1][1], item[0] * DRIFT_PER_DAY))
     if error > 300 or not 0.6 <= data / formula <= 1.7:
         return None
     data_weight, formula_weight = 1 / error**2, 1 / (formula * 0.12) ** 2
@@ -83,12 +85,17 @@ def scale(agos, start, per_day, wobble=(0,)):
 EATEN = [1900, 2050, 1850, 2100, 1950, 2000, 2200]
 WOBBLE = (0.1, -0.2, 0.15, -0.05, 0.2, -0.1)
 WEEKLY = [28, 24, 20, 16, 12, 8, 4, 0]
+# Steady for eight weeks, then the same food with 400 kcal a day more burned.
+STARTED_TRAINING = scale(list(range(90, 35, -3)), 80, 0, WOBBLE) + scale(list(range(33, -1, -3)), 79.9, -0.052, WOBBLE)
 
 ESTIMATES = [
     ("losing over four weeks", days(28, 1, EATEN), scale(WEEKLY, 82, -0.06, WOBBLE), 2350),
     ("gaining over four weeks", days(28, 1, [2900, 3100, 3000]), scale(WEEKLY, 70, 0.04, WOBBLE), 2500),
     ("weight holding steady", days(28, 1, EATEN), scale(WEEKLY, 75, 0, WOBBLE), 2100),
-    ("the longest window wins with three months of data", days(90, 1, EATEN), scale(list(range(90, -1, -3)), 88, -0.05, WOBBLE), 2400),
+    ("six weeks are enough when the scale is steady", days(90, 1, EATEN), scale(list(range(90, -1, -3)), 88, -0.05, WOBBLE), 2400),
+    ("a jumpier scale needs a longer window", days(90, 1, EATEN), scale(list(range(90, -1, -3)), 88, -0.05, (0.6, -0.8, 0.7, -0.4, 0.5, -0.6)), 2400),
+    ("training started five weeks ago and shows", days(90, 1, EATEN), STARTED_TRAINING, 2100),
+    ("a day or two missed each week still counts", days(28, 1, EATEN, skip=(26, 20, 19, 13, 6, 5)), scale(WEEKLY, 82, -0.06, WOBBLE), 2350),
     ("a data figure far below the formula is pulled toward it", days(28, 1, [1500, 1700, 1600]), scale(WEEKLY, 82, 0, (0.6, -0.6, 0.5, -0.4)), 2500),
     ("weigh-ins 63 days apart are just enough for the 90 day window", days(70, 7, EATEN), scale([70, 60, 50, 40, 7], 84, -0.05, WOBBLE), 2350),
     ("weigh-ins 62 days apart are not", days(69, 7, EATEN), scale([69, 60, 50, 40, 7], 84, -0.05, WOBBLE), 2350),

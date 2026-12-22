@@ -46,6 +46,7 @@ struct CalculationMethodsView: View {
                         formulaCard(
                             name: "Maintenance & goal adjustment",
                             usedWhen: "Maintenance starts from your TDEE — or, when Energy Burn is on, from Apple Health’s recent measured-energy window instead of the formula estimate: measured total energy when enough days are available; otherwise, average measured active energy + formula BMR. The AI refines maintenance against your logged intake and weight trend, then applies your goal: a weekly weight-change rate becomes a daily calorie deficit (Lose) or surplus (Gain).",
+                            note: "Once you’ve logged enough food and weight, usually after about 3 weeks, your own logs set your maintenance, even with Energy Burn on.",
                             formula: "1 lb of body fat ≈ 3,500 kcal · 1 kg ≈ 7,700 kcal\nYour weekly rate ÷ 7 is subtracted from (Lose) or added to (Gain) maintenance to set the daily calorie target.",
                             citation: "Hall KD, et al. (2011). “Quantification of the effect of energy imbalance on bodyweight.” Lancet 378(9793):826–837. The classic 3,500-kcal-per-pound rule originates from Wishnofsky M (1958), Am J Clin Nutr 6:542–546.",
                             url: URL(string: "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(11)60812-X/fulltext")
@@ -130,6 +131,7 @@ struct CalculationMethodsView: View {
     private func formulaCard(
         name: LocalizedStringKey,
         usedWhen: LocalizedStringKey,
+        note: LocalizedStringKey? = nil,
         formula: LocalizedStringKey?,
         citation: LocalizedStringKey,
         url: URL?
@@ -142,6 +144,13 @@ struct CalculationMethodsView: View {
                 .font(.system(.footnote, design: .rounded))
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
+
+            if let note {
+                Text(note)
+                    .font(.system(.footnote, design: .rounded))
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
 
             if let formula {
                 Text(formula)

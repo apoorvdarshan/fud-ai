@@ -801,6 +801,10 @@
     <string name="settings_calories">Calorias</string>
     <string name="settings_recalculate_goals">Recalcular metas</string>
     <string name="settings_estimated_maintenance">Manutenção estimada</string>
+    <string name="settings_maintenance_from_logs">Com base nos seus registros</string>
+    <string name="settings_maintenance_starting">Estimativa inicial</string>
+    <string name="settings_activity_count_all">Conte todo o seu exercício, não só os passos.</string>
+    <string name="settings_trains_outside_app">Eu treino fora do Fud AI</string>
     <string name="settings_maintenance_deficit_format">Déficit: %1$,d kcal/dia</string>
     <string name="settings_maintenance_deficit_format_kj">Déficit: %1$,d kJ/dia</string>
     <string name="settings_maintenance_surplus_format">Superávit: %1$,d kcal/dia</string>
@@ -1339,6 +1343,7 @@
     <string name="settings_calc_tdee_formula">Sedentário: 1,2 · Leve: 1,375 · Moderado: 1,465 · Ativo: 1,55 · Muito ativo: 1,725 · Extremamente ativo: 1,9</string>
     <string name="settings_calc_target_name">Manutenção e ajuste da meta</string>
     <string name="settings_calc_target_used">A manutenção parte do seu TDEE ou, quando o Energy Burn está ativado, da janela recente de energia medida do Health Connect em vez da estimativa da fórmula: energia total medida quando houver dias suficientes; caso contrário, média da energia ativa medida + BMR da fórmula. A IA refina a manutenção usando a ingestão registrada e a tendência do peso e depois aplica sua meta: uma taxa semanal de mudança de peso vira um déficit calórico diário para perder peso ou um superávit para ganhar.</string>
+    <string name="settings_calc_target_logs">Depois que você registrar comida e peso suficientes, normalmente após cerca de 3 semanas, seus próprios registros definem sua manutenção, mesmo com Queima de energia ativada.</string>
     <string name="settings_calc_target_formula">1 lb de gordura corporal ≈ 3.500 kcal · 1 kg ≈ 7.700 kcal\nSua taxa semanal ÷ 7 é subtraída da manutenção para perder peso ou adicionada para ganhar, definindo a meta diária de calorias.</string>
     <string name="settings_calc_split_name">Metas de proteínas, carboidratos e gorduras</string>
     <string name="settings_calc_split_used">A IA ajusta proteínas, carboidratos e gorduras à sua meta de calorias usando estas referências como guia. A proteína usa taxas por nível de atividade aplicadas ao peso corporal total; a gordura é definida a partir do peso corporal; os carboidratos completam o restante. Você pode bloquear qualquer valor ou editá-lo nos Ajustes.</string>

@@ -41,6 +41,8 @@ nonisolated struct HealthInsightsSnapshot: Equatable, Sendable {
     var workoutMinutes: [HealthInsightsDatedValue] = []
     /// False when the user has never logged or imported a workout.
     var hasLoggedWorkouts = false
+    /// "I work out outside Fud AI" is on in Settings.
+    var trainsOutsideApp = false
     var foods: [HealthInsightsFood] = []
     /// Daily steps; nil when Apple Health access is off.
     var stepDays: [HealthInsightsDatedValue]? = nil
@@ -224,7 +226,8 @@ nonisolated enum HealthInsightsInputs {
             stepsPerDay: stepsPerDay(snapshot.stepDays, window: window, calendar: calendar),
             dietQualityScore: diet.summary?.score,
             waterGoalRatio: waterGoalRatio(snapshot.water, goalMl: snapshot.waterGoalMl, window: window, calendar: calendar),
-            startWeightKg: startingWeight(snapshot.weights, calendar: calendar)
+            startWeightKg: startingWeight(snapshot.weights, calendar: calendar),
+            trainsOutsideApp: snapshot.trainsOutsideApp
         )
         return HealthInsightsGathered(input: input, dietQuality: diet, waterTrackingOn: snapshot.water != nil)
     }
@@ -424,6 +427,7 @@ extension HealthInsightsSnapshot {
             bodyFat: bodyFat.map { HealthInsightsDatedValue(date: $0.date, value: $0.bodyFatFraction) },
             workoutMinutes: workoutMinutes(sessions: sessions, importedWorkouts: importedWorkouts),
             hasLoggedWorkouts: !sessions.isEmpty || !importedWorkouts.isEmpty,
+            trainsOutsideApp: profile.trainsOutsideApp,
             foods: Self.foods(foods, in: window, calendar: calendar),
             stepDays: stepDays?.map { HealthInsightsDatedValue(date: $0.date, value: Double($0.steps)) },
             water: water?.map { HealthInsightsDatedValue(date: $0.date, value: Double($0.milliliters)) },

@@ -20,6 +20,7 @@ import androidx.compose.material.icons.outlined.Equalizer
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.LocalFireDepartment
 import androidx.compose.material.icons.outlined.LockOpen
+import androidx.compose.material.icons.outlined.Pool
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.Speed
 import androidx.compose.material.icons.outlined.TrackChanges
@@ -90,6 +91,14 @@ internal fun GoalSettings(
                 help = R.string.settings_help_activity_level) { level ->
                 vm.updateProfile { it.copy(activityLevel = level) }
             }
+            Text(
+                stringResource(R.string.settings_activity_count_all),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
+                modifier = Modifier.padding(start = 52.dp, end = 16.dp, bottom = 10.dp)
+            )
+            HorizontalDivider()
+            TrainsOutsideAppRow(p.trainsOutsideApp) { on -> vm.updateProfile { it.copy(trainsOutsideApp = on) } }
             if (p.goal != WeightGoal.MAINTAIN) {
                 HorizontalDivider()
                 WeeklyChangeRow(p.weeklyChangeKg ?: 0.5, p.goal, ui.weightMetric) { kg ->
@@ -147,6 +156,7 @@ internal fun GoalSettings(
             MaintenanceEstimateRow(
                 MaintenanceBreakdown(p.planMaintenance ?: learnedMaintenance?.calories ?: p.maintenanceBreakdown.maintenanceCalories, p.effectiveCalories),
                 learnedMargin = learnedMaintenance?.margin?.takeIf { p.planMaintenance == null },
+                fromLogs = if (p.planMaintenance == null) learnedMaintenance != null else p.planMaintenanceFromLogs,
                 help = maintenanceHelp(p, learnedMaintenance)
             )
             HorizontalDivider()
@@ -307,6 +317,8 @@ private fun MaintenanceEstimateRow(
     breakdown: MaintenanceBreakdown,
     /** How far off the figure may be when it was worked out from the user's own logs; null for the formula. */
     learnedMargin: Int? = null,
+    /** Whether the figure comes from the user's logs yet; null for a plan saved before that was recorded. */
+    fromLogs: Boolean?,
     help: String
 ) {
     val title = stringResource(R.string.settings_estimated_maintenance)
@@ -357,6 +369,13 @@ private fun MaintenanceEstimateRow(
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.58f),
                     modifier = Modifier.testTag("settings.maintenance.learned")
                 )
+            } else if (fromLogs != null) {
+                Text(
+                    stringResource(if (fromLogs) R.string.settings_maintenance_from_logs else R.string.settings_maintenance_starting),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.58f),
+                    modifier = Modifier.testTag(if (fromLogs) "settings.maintenance.fromLogs" else "settings.maintenance.starting")
+                )
             }
         }
         Text(
@@ -372,6 +391,8 @@ private fun MaintenanceEstimateRow(
 @Composable
 private fun maintenanceHelp(profile: UserProfile, learned: EmpiricalMaintenance?): String {
     val source = when {
+        profile.planMaintenance != null && profile.planMaintenanceFromLogs == false ->
+            stringResource(R.string.settings_help_maintenance_starting)
         profile.planMaintenance != null -> stringResource(R.string.plan_maintenance_info)
         learned != null -> stringResource(
             R.string.settings_estimated_maintenance_learned_info, learned.windowDays, energyText(profile.tdee.toInt())
@@ -379,6 +400,23 @@ private fun maintenanceHelp(profile: UserProfile, learned: EmpiricalMaintenance?
         else -> return stringResource(R.string.settings_estimated_maintenance_info)
     }
     return source + "\n\n" + stringResource(R.string.settings_help_maintenance_timing)
+}
+
+@Composable
+private fun TrainsOutsideAppRow(checked: Boolean, onChange: (Boolean) -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        FudIconBubble(icon = Icons.Outlined.Pool, size = 22.dp, iconSize = 14.dp)
+        Spacer(Modifier.width(14.dp))
+        SettingLabel(
+            stringResource(R.string.settings_trains_outside_app),
+            R.string.settings_help_trains_outside_app,
+            Modifier.weight(1f)
+        )
+        GlassSwitch(checked = checked, onCheckedChange = onChange, modifier = Modifier.testTag("settings.trainsOutsideApp"))
+    }
 }
 
 @Composable

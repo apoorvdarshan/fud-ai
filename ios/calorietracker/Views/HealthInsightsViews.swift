@@ -152,7 +152,7 @@ private struct HealthAgeReportRefresher: ViewModifier {
             "\(strengthWorkoutStore.completedSessions.count)|\(importedHealthWorkoutStore.workouts.count)",
             "\(waterStore?.entries.count ?? -1)|\(waterTrackingEnabled)|\(waterDailyGoal)",
             "\(profile.heightCm)|\(profile.weightKg)|\(profile.birthday.timeIntervalSince1970)|\(profile.gender.rawValue)",
-            "\(profile.activityLevel.rawValue)|\(profile.bodyFatPercentage ?? -1)",
+            "\(profile.activityLevel.rawValue)|\(profile.bodyFatPercentage ?? -1)|\(profile.trainsOutsideApp)",
             "\(healthKitEnabled)|\(Calendar.current.startOfDay(for: .now).timeIntervalSince1970)|\(foregroundEpoch)",
         ].joined(separator: "#")
         let workouts = HealthInsightsSnapshot.workoutMinutes(

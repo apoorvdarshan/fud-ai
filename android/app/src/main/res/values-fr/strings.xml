@@ -801,6 +801,10 @@
     <string name="settings_calories">Calories</string>
     <string name="settings_recalculate_goals">Recalculer les objectifs</string>
     <string name="settings_estimated_maintenance">Maintien estimé</string>
+    <string name="settings_maintenance_from_logs">D’après tes données</string>
+    <string name="settings_maintenance_starting">Première estimation</string>
+    <string name="settings_activity_count_all">Compte tout ton sport, pas seulement les pas.</string>
+    <string name="settings_trains_outside_app">Je m’entraîne en dehors de Fud AI</string>
     <string name="settings_maintenance_deficit_format">Déficit : %1$,d kcal/jour</string>
     <string name="settings_maintenance_deficit_format_kj">Déficit : %1$,d kJ/jour</string>
     <string name="settings_maintenance_surplus_format">Surplus : %1$,d kcal/jour</string>
@@ -1339,6 +1343,7 @@
     <string name="settings_calc_tdee_formula">Sédentaire : 1,2 · Léger : 1,375 · Modéré : 1,465 · Actif : 1,55 · Très actif : 1,725 · Extrêmement actif : 1,9</string>
     <string name="settings_calc_target_name">Maintien et ajustement de l’objectif</string>
     <string name="settings_calc_target_used">La maintenance part de votre TDEE ou, quand Energy Burn est activé, de la fenêtre récente de données énergétiques mesurées de Health Connect au lieu de l’estimation de la formule : dépense énergétique totale mesurée lorsque suffisamment de jours sont disponibles ; sinon, moyenne de l’énergie active mesurée + BMR calculé par la formule. L’IA affine la maintenance en fonction de vos apports enregistrés et de l’évolution de votre poids, puis applique votre objectif : un rythme hebdomadaire de variation du poids devient un déficit calorique quotidien pour perdre du poids ou un surplus pour en prendre.</string>
+    <string name="settings_calc_target_logs">Une fois que tu as noté assez de repas et de pesées, en général au bout de 3 semaines environ, tes propres données fixent ton maintien, même si Calories brûlées est activé.</string>
     <string name="settings_calc_target_formula">1 lb de graisse corporelle ≈ 3 500 kcal · 1 kg ≈ 7 700 kcal\nVotre rythme hebdomadaire ÷ 7 est soustrait de la maintenance pour perdre du poids ou y est ajouté pour en prendre afin de définir l’objectif calorique quotidien.</string>
     <string name="settings_calc_split_name">Objectifs de protéines, glucides et lipides</string>
     <string name="settings_calc_split_used">L’IA adapte les protéines, glucides et lipides à votre objectif calorique en s’appuyant sur ces références. Les protéines utilisent des taux liés à l’activité appliqués au poids corporel total ; les lipides sont définis à partir du poids ; les glucides complètent le reste. Vous pouvez verrouiller ou modifier chaque valeur dans Réglages.</string>

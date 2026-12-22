@@ -32,6 +32,8 @@ object CoachContext {
         weightMetric: Boolean,
         workoutSessions: List<WorkoutSession> = emptyList(),
         workoutPlans: List<WorkoutDayPlan> = emptyList(),
+        /** False when there are no workout tools to call. */
+        workoutAccess: Boolean = true,
         energyUnit: EnergyUnit = EnergyUnit.Default
     ): List<String> {
         val forecast: WeightForecast = WeightAnalysisService.compute(weights, foods, profile)
@@ -59,6 +61,7 @@ object CoachContext {
         lines.add("- Height: $heightStr")
         lines.add("- Current weight: ${wUnit(profile.weightKg)}")
         lines.add("- Activity: ${activityEnglish(profile.activityLevel)}")
+        if (profile.trainsOutsideApp) lines.add(AiPrompts.text("coach.trains_elsewhere"))
         lines.add("- Goal: ${goalEnglish(profile.goal)}")
         profile.goalWeightKg?.let { lines.add("- Goal weight: ${wUnit(it)}") }
         profile.bodyFatPercentage?.let { lines.add("- Body fat: ${(it * 100).toInt()}%") }
@@ -101,7 +104,7 @@ object CoachContext {
                 "fasting_count" to fastingSessions.size
             )
         )
-        lines.add(
+        if (workoutAccess) lines.add(
             AiPrompts.text("coach.workouts_available", "workout_count" to workoutSessions.size, "plan_count" to workoutPlans.size)
         )
         measurements.maxByOrNull { it.date }?.promptSummary(profile.gender, profile.heightCm)?.let { summary ->

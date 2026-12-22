@@ -225,6 +225,21 @@ struct UserProfile: Codable, Equatable {
     var lockedMacros: Set<AutoBalanceMacro>? = nil
     /// Full-day estimate held constant until the next goal calculation.
     var planMaintenance: Int? = nil
+    /// Whether `planMaintenance` came from food and weight logs (true) or is still a starting
+    /// estimate (false). `nil` for a plan saved before this was recorded.
+    var planMaintenanceFromLogs: Bool? = nil
+    /// "I work out outside Fud AI" in Settings: they train but don't log it here. Read through
+    /// `trainsOutsideApp`. Optional so profiles saved before it decode cleanly.
+    var worksOutElsewhere: Bool? = nil
+
+    var trainsOutsideApp: Bool { worksOutElsewhere ?? false }
+
+    /// The Energy Burn figure to start from, before there are enough food and weight logs. Below the
+    /// Activity Level estimate for someone who trains without logging it, it is missing that training.
+    func startingEnergyBurn(_ measured: Int?) -> Int? {
+        guard let measured, !(trainsOutsideApp && measured < Int(tdee)) else { return nil }
+        return measured
+    }
 
     var displayName: String {
         if let name, !name.isEmpty { return name }
@@ -388,7 +403,8 @@ struct UserProfile: Codable, Equatable {
             bodyFatPercentage.map { "\($0)" } ?? "nil",
             useBodyFatInBMR.map { "\($0)" } ?? "nil"
         ]
-        return parts.joined(separator: "|")
+        // Only added while it's on, so nobody is told to recalculate just because it exists.
+        return (parts + (trainsOutsideApp ? ["trainsOutsideApp"] : [])).joined(separator: "|")
     }
 
     // MARK: - User locks (a control layer on top of the stored custom* snapshot)
@@ -598,8 +614,9 @@ struct UserProfile: Codable, Equatable {
 
 /// Energy Burn toggle. Purely an input source: when on (and Apple Health has enough data), the
 /// goal calculation anchors maintenance to the user's measured Active + Basal burn instead of the
-/// formula TDEE. It owns no targets and no cadence of its own — it just flips this flag, which the
-/// manual Recalculate and the Adaptive auto-run both consult. Fresh key so it starts OFF.
+/// formula TDEE, until there are enough food and weight logs to work it out from. It owns no targets
+/// and no cadence of its own — it just flips this flag, which the manual Recalculate and the
+/// Adaptive auto-run both consult. Fresh key so it starts OFF.
 enum EnergyBurnSettings {
     static let enabledKey = "energyBurnEnabledV2"
 }
@@ -618,6 +635,7 @@ struct AdaptiveGoalSettings {
 
     private struct TargetSnapshot: Codable {
         var planMaintenance: Int?
+        var planMaintenanceFromLogs: Bool?
         var nutrients: OptionalNutrientGoals?
         var customCalories: Int?
         var customProtein: Int?
@@ -634,6 +652,7 @@ struct AdaptiveGoalSettings {
         guard !hasPreviousTargets else { return }
         let snapshot = TargetSnapshot(
             planMaintenance: profile.planMaintenance,
+            planMaintenanceFromLogs: profile.planMaintenanceFromLogs,
             nutrients: .current,
             customCalories: profile.customCalories,
             customProtein: profile.customProtein,
@@ -654,6 +673,7 @@ struct AdaptiveGoalSettings {
         }
         profile.customCalories = snapshot.customCalories
         profile.planMaintenance = snapshot.planMaintenance
+        profile.planMaintenanceFromLogs = snapshot.planMaintenanceFromLogs
         if let nutrients = snapshot.nutrients {
             OptionalNutrientGoals.save(OptionalNutrientGoals.current.applying(nutrients))
         }

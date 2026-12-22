@@ -801,6 +801,10 @@
     <string name="settings_calories">Calorías</string>
     <string name="settings_recalculate_goals">Recalcular objetivos</string>
     <string name="settings_estimated_maintenance">Mantenimiento estimado</string>
+    <string name="settings_maintenance_from_logs">Según tus registros</string>
+    <string name="settings_maintenance_starting">Estimación inicial</string>
+    <string name="settings_activity_count_all">Cuenta todo tu ejercicio, no solo los pasos.</string>
+    <string name="settings_trains_outside_app">Entreno fuera de Fud AI</string>
     <string name="settings_maintenance_deficit_format">Déficit: %1$,d kcal/día</string>
     <string name="settings_maintenance_deficit_format_kj">Déficit: %1$,d kJ/día</string>
     <string name="settings_maintenance_surplus_format">Superávit: %1$,d kcal/día</string>
@@ -1339,6 +1343,7 @@
     <string name="settings_calc_tdee_formula">Sedentario: 1,2 · Ligero: 1,375 · Moderado: 1,465 · Activo: 1,55 · Muy activo: 1,725 · Extremadamente activo: 1,9</string>
     <string name="settings_calc_target_name">Mantenimiento y ajuste del objetivo</string>
     <string name="settings_calc_target_used">El mantenimiento parte de tu TDEE o, cuando Energy Burn está activado, de la ventana reciente de energía medida de Health Connect en vez de la estimación de la fórmula: energía total medida cuando hay suficientes días; de lo contrario, energía activa medida promedio + BMR de la fórmula. La IA ajusta el mantenimiento contrastándolo con tu ingesta registrada y la tendencia de tu peso, y después aplica tu objetivo: una tasa semanal de cambio de peso se convierte en un déficit calórico diario para perder peso o en un superávit para ganarlo.</string>
+    <string name="settings_calc_target_logs">Cuando hayas registrado suficiente comida y peso, normalmente tras unas 3 semanas, tus propios datos fijan tu mantenimiento, incluso con Quema de energía activada.</string>
     <string name="settings_calc_target_formula">1 lb de grasa corporal ≈ 3500 kcal · 1 kg ≈ 7700 kcal\nTu tasa semanal ÷ 7 se resta del mantenimiento para perder peso o se suma para ganarlo y así establecer el objetivo diario de calorías.</string>
     <string name="settings_calc_split_name">Objetivos de proteínas, carbohidratos y grasas</string>
     <string name="settings_calc_split_used">La IA ajusta proteínas, carbohidratos y grasas a tu objetivo calórico usando estas referencias como guía. La proteína usa tasas según la actividad aplicadas al peso corporal total; la grasa se establece a partir del peso corporal; los carbohidratos completan el resto. Puedes bloquear cualquier valor o editarlo en Ajustes.</string>

@@ -294,7 +294,8 @@ final class VoiceAssistantController {
         }
         guard number == sessionNumber, presentation == .session else { return }
 
-        let workoutDiary = settings.workoutDiaryEnabled
+        // Hidden by "I work out outside Fud AI" in Settings.
+        let workoutDiary = !data.stores.profile().trainsOutsideApp
         let instructions = VoiceAssistantInstructions.build(
             session: .init(
                 cameraFrames: provider.cameraFrames,

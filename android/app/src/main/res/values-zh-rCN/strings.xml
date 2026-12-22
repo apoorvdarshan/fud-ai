@@ -794,6 +794,10 @@
     <string name="settings_calories">卡路里</string>
     <string name="settings_recalculate_goals">重新计算目标</string>
     <string name="settings_estimated_maintenance">估算维持热量</string>
+    <string name="settings_maintenance_from_logs">根据你的记录</string>
+    <string name="settings_maintenance_starting">初始估算</string>
+    <string name="settings_activity_count_all">请算上你的所有运动，而不只是步数。</string>
+    <string name="settings_trains_outside_app">我在 Fud AI 之外锻炼</string>
     <string name="settings_maintenance_deficit_format">热量缺口：%1$,d kcal/天</string>
     <string name="settings_maintenance_deficit_format_kj">热量缺口：%1$,d kJ/天</string>
     <string name="settings_maintenance_surplus_format">热量盈余：%1$,d kcal/天</string>
@@ -1328,6 +1332,7 @@
     <string name="settings_calc_tdee_formula">久坐：1.2 · 轻度：1.375 · 中度：1.465 · 活跃：1.55 · 非常活跃：1.725 · 极度活跃：1.9</string>
     <string name="settings_calc_target_name">维持热量和目标调整</string>
     <string name="settings_calc_target_used">维持热量从你的 TDEE 开始；若开启 Energy Burn，则使用 Health Connect 的近期实测能量窗口，而不是公式估算：有足够天数时使用实测总能量，否则使用实测活动能量平均值 + 公式 BMR。AI 会结合你记录的摄入量和体重趋势校准维持热量，然后应用目标：每周体重变化率会转换为减重时的每日热量缺口或增重时的每日热量盈余。</string>
+    <string name="settings_calc_target_logs">记录足够的饮食和体重后（通常约 3 周），即使开启了能量消耗，维持热量也由你自己的记录决定。</string>
     <string name="settings_calc_target_formula">1 lb 体脂 ≈ 3,500 kcal · 1 kg ≈ 7,700 kcal\n为设定每日卡路里目标，每周变化率 ÷ 7 后，减重时从维持热量中减去，增重时则加上。</string>
     <string name="settings_calc_split_name">蛋白质、碳水化合物和脂肪目标</string>
     <string name="settings_calc_split_used">AI 以这些参考值为指导，使蛋白质、碳水化合物和脂肪符合你的热量目标。蛋白质采用按活动水平制定的总体重比率；脂肪根据体重设定；其余热量由碳水化合物补足。你可以在“设置”中锁定或自行编辑任何数值。</string>

@@ -832,6 +832,10 @@
     <string name="settings_calories">السعرات الحرارية</string>
     <string name="settings_recalculate_goals">إعادة حساب الأهداف</string>
     <string name="settings_estimated_maintenance">سعرات الحفاظ المقدّرة</string>
+    <string name="settings_maintenance_from_logs">بناءً على سجلاتك</string>
+    <string name="settings_maintenance_starting">تقدير أولي</string>
+    <string name="settings_activity_count_all">احسب كل تمارينك، لا الخطوات فقط.</string>
+    <string name="settings_trains_outside_app">أتمرّن خارج Fud AI</string>
     <string name="settings_maintenance_deficit_format">العجز: %1$,d kcal/يوم</string>
     <string name="settings_maintenance_deficit_format_kj">العجز: %1$,d kJ/يوم</string>
     <string name="settings_maintenance_surplus_format">الفائض: %1$,d kcal/يوم</string>
@@ -1380,6 +1384,7 @@
     <string name="settings_calc_tdee_formula">خامل: 1.2 · خفيف: 1.375 · متوسط: 1.465 · نشط: 1.55 · نشط جدًا: 1.725 · نشط للغاية: 1.9</string>
     <string name="settings_calc_target_name">الحفاظ على الوزن وتعديل الهدف</string>
     <string name="settings_calc_target_used">تبدأ سعرات الحفاظ من TDEE، أو عند تشغيل Energy Burn من نافذة بيانات الطاقة المقاسة الحديثة في Health Connect بدلًا من تقدير المعادلة: إجمالي الطاقة المقاس عند توفر أيام كافية، وإلا فمتوسط الطاقة النشطة المقاسة + BMR المحسوب بالمعادلة. يحسّن الذكاء الاصطناعي سعرات الحفاظ بمقارنتها بمدخولك المسجل واتجاه وزنك، ثم يطبّق هدفك: تتحول وتيرة تغيّر الوزن الأسبوعية إلى عجز يومي في السعرات للخسارة أو فائض يومي للزيادة.</string>
+    <string name="settings_calc_target_logs">بعد تسجيل ما يكفي من الطعام والوزن، عادةً بعد نحو 3 أسابيع، تحدد سجلاتك سعرات الثبات، حتى مع تفعيل حرق الطاقة.</string>
     <string name="settings_calc_target_formula">1 رطل من دهون الجسم ≈ 3,500 سعرة حرارية · 1 كغ ≈ 7,700 سعرة حرارية\nتُقسَّم وتيرتك الأسبوعية على 7، ثم تُطرح من سعرات الحفاظ للخسارة أو تُضاف إليها للزيادة لتحديد هدف السعرات اليومي.</string>
     <string name="settings_calc_split_name">أهداف البروتين والكربوهيدرات والدهون</string>
     <string name="settings_calc_split_used">يضبط الذكاء الاصطناعي البروتين والكربوهيدرات والدهون بما يتوافق مع هدف السعرات، مسترشدًا بهذه المراجع. يستخدم البروتين معدلات تعتمد على النشاط لكل كيلوغرام من وزن الجسم الكامل؛ وتُحدد الدهون من وزن الجسم؛ وتملأ الكربوهيدرات الباقي. يمكنك تثبيت أي قيمة أو تعديلها بنفسك في الإعدادات.</string>

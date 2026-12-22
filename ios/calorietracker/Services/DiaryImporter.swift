@@ -147,6 +147,10 @@ enum DiaryImporter {
 
     static func parse(_ data: Data, calendar: Calendar = .current) throws -> DiaryImportPreview {
         guard data.count <= maximumFileSize else { throw DiaryImportError.fileTooLarge }
+        // The file's years are Gregorian whatever calendar the phone uses: 2026 in the Buddhist one is 1483.
+        var gregorian = Calendar(identifier: .gregorian)
+        gregorian.timeZone = calendar.timeZone
+        let calendar = gregorian
 
         let document: Document
         do {
@@ -180,13 +184,10 @@ enum DiaryImporter {
                       let id = UUID(uuidString: water.entry_id) else {
                     throw DiaryImportError.invalidWaterEntry
                 }
-                let timestamp = try parseTimestamp(day: day.date, time: water.time, calendar: calendar)
-                let components = calendar.dateComponents([.year, .month, .day, .hour, .minute], from: timestamp)
-                let parsedDay = String(format: "%04d-%02d-%02d", components.year ?? 0, components.month ?? 0, components.day ?? 0)
-                let parsedTime = String(format: "%02d:%02d", components.hour ?? 0, components.minute ?? 0)
-                guard parsedDay == day.date, parsedTime == water.time else {
+                guard water.time.range(of: "^[0-9]{2}:[0-9]{2}$", options: .regularExpression) != nil else {
                     throw DiaryImportError.invalidDate("\(day.date) \(water.time)")
                 }
+                let timestamp = try parseTimestamp(day: day.date, time: water.time, calendar: calendar)
                 waterEntries.append(WaterEntry(id: id, date: timestamp, milliliters: water.milliliters))
             }
             for meal in day.meals {
@@ -379,6 +380,8 @@ enum DiaryImporter {
             customNote: imported.customNote,
             progressiveMeal: old?.progressiveMeal ?? false,
             ingredients: imported.ingredients,
+            productMetadata: old?.productMetadata,
+            aiAllergens: old?.aiAllergens ?? [],
             // Only a row that keeps its old entry's id keeps that entry's repeating food.
             repeatingFoodID: old?.id == id ? old?.repeatingFoodID : nil
         )
@@ -410,7 +413,9 @@ enum DiaryImporter {
     private static func parseDay(_ value: String, calendar: Calendar) throws -> Date {
         let parts = value.split(separator: "-").compactMap { Int($0) }
         guard parts.count == 3,
-              let date = calendar.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2])) else {
+              let date = calendar.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2])),
+              // Calendar turns 31 February into 3 March instead of refusing it.
+              calendar.component(.month, from: date) == parts[1], calendar.component(.day, from: date) == parts[2] else {
             throw DiaryImportError.invalidDate(value)
         }
         return calendar.startOfDay(for: date)
@@ -420,6 +425,7 @@ enum DiaryImporter {
         let dayParts = day.split(separator: "-").compactMap { Int($0) }
         let timeParts = time.split(separator: ":").compactMap { Int($0) }
         guard dayParts.count == 3, timeParts.count == 2,
+              (0..<24).contains(timeParts[0]), (0..<60).contains(timeParts[1]),
               let date = calendar.date(from: DateComponents(
                 year: dayParts[0], month: dayParts[1], day: dayParts[2],
                 hour: timeParts[0], minute: timeParts[1]

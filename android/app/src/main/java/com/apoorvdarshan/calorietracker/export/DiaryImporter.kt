@@ -5,9 +5,14 @@ import com.apoorvdarshan.calorietracker.models.FoodEntry
 import com.apoorvdarshan.calorietracker.models.FoodSource
 import com.apoorvdarshan.calorietracker.models.MealIngredient
 import com.apoorvdarshan.calorietracker.models.MealType
+import kotlinx.serialization.KSerializer
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
+import kotlinx.serialization.descriptors.PrimitiveKind
+import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
+import kotlinx.serialization.encoding.Decoder
+import kotlinx.serialization.encoding.Encoder
 import kotlinx.serialization.json.Json
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -51,7 +56,7 @@ object DiaryImporter {
     private data class Day(val date: String, val meals: List<Meal>, val water_entries: List<WaterItem>? = null)
 
     @Serializable
-    private data class WaterItem(val entry_id: String, val time: String, val milliliters: Int)
+    private data class WaterItem(val entry_id: String, val time: String, @Serializable(with = WholeNumber::class) val milliliters: Int)
 
     @Serializable
     private data class Meal(val type: String, val items: List<Item>)
@@ -61,7 +66,7 @@ object DiaryImporter {
         val entry_id: String? = null,
         val name: String,
         val quantity_g: Double? = null,
-        val calories: Int,
+        @Serializable(with = WholeNumber::class) val calories: Int,
         val protein_g: Double,
         val carbs_g: Double,
         val fat_g: Double,
@@ -75,7 +80,7 @@ object DiaryImporter {
         val caffeine_mg: Double? = null,
         val sodium_mg: Double? = null,
         val potassium_mg: Double? = null,
-        val supplemental_nutrients_g: Map<String, Double> = emptyMap(),
+        val supplemental_nutrients_g: Map<String, Double>? = null,
         val trans_fat_g: Double? = null,
         val calcium_mg: Double? = null,
         val iron_mg: Double? = null,
@@ -92,25 +97,36 @@ object DiaryImporter {
         val time: String,
         val source: String,
         val note: String? = null,
-        val ingredients: List<Ingredient> = emptyList(),
+        val ingredients: List<Ingredient>? = null,
     )
 
     @Serializable
     private data class Ingredient(
         val name: String,
         val quantity_g: Double,
-        val calories: Int,
+        @Serializable(with = WholeNumber::class) val calories: Int,
         val protein_g: Double,
         val carbs_g: Double,
         val fat_g: Double,
     )
+
+    /** JSON has one kind of number, so an edited file may say 500.0 for 500. */
+    private object WholeNumber : KSerializer<Int> {
+        override val descriptor = PrimitiveSerialDescriptor("WholeNumber", PrimitiveKind.INT)
+        override fun serialize(encoder: Encoder, value: Int) = encoder.encodeInt(value)
+        override fun deserialize(decoder: Decoder): Int {
+            val value = decoder.decodeDouble()
+            return value.toInt().takeIf { it.toDouble() == value } ?: throw SerializationException("Not a whole number: $value")
+        }
+    }
 
     private val json = Json { ignoreUnknownKeys = true }
     private val zone: ZoneId get() = ZoneId.systemDefault()
 
     fun parse(content: String): DiaryImportPreview {
         val document = try {
-            json.decodeFromString(Document.serializer(), content)
+            // Some editors save a byte order mark, which is not JSON.
+            json.decodeFromString(Document.serializer(), content.removePrefix("\uFEFF"))
         } catch (_: SerializationException) {
             throw DiaryImportException("This is not a valid Fud AI food diary JSON file.")
         }
@@ -174,7 +190,7 @@ object DiaryImporter {
                             polyunsaturatedFat = item.polyunsaturated_fat_g,
                             cholesterol = item.cholesterol_mg,
                             caffeine = item.caffeine_mg,
-                            supplementalNutrients = item.supplemental_nutrients_g,
+                            supplementalNutrients = item.supplemental_nutrients_g.orEmpty(),
                             sodium = item.sodium_mg,
                             potassium = item.potassium_mg,
                             transFat = item.trans_fat_g,
@@ -192,7 +208,7 @@ object DiaryImporter {
                             omega3 = item.omega3_g,
                             servingSizeGrams = item.quantity_g,
                             customNote = item.note,
-                            ingredients = item.ingredients.map { ingredient ->
+                            ingredients = item.ingredients.orEmpty().map { ingredient ->
                                 validate(ingredient, item.name)
                                 MealIngredient(
                                     name = ingredient.name,
@@ -310,7 +326,7 @@ object DiaryImporter {
             item.calcium_mg, item.iron_mg, item.magnesium_mg, item.zinc_mg, item.vitamin_a_mcg,
             item.vitamin_c_mg, item.vitamin_d_mcg, item.vitamin_b12_mcg, item.vitamin_e_mg,
             item.vitamin_k_mcg, item.folate_mcg, item.omega3_g,
-        ) + item.supplemental_nutrients_g.values
+        ) + item.supplemental_nutrients_g.orEmpty().values
         if (item.name.isBlank() || item.calories < 0 || values.any { !it.isFinite() || it < 0 }) {
             throw DiaryImportException("The diary contains an invalid food entry: ${item.name.ifBlank { "Unnamed food" }}.")
         }

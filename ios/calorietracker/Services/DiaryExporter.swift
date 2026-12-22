@@ -376,7 +376,8 @@ enum DiaryExporter {
     }
 
     private nonisolated static func csvEscape(_ field: String) -> String {
-        if field.contains(",") || field.contains("\"") || field.contains("\n") {
+        // Bytes, because Swift reads "\r\n" as one character that is not "\n".
+        if field.contains(",") || field.contains("\"") || field.utf8.contains(UInt8(ascii: "\n")) {
             return "\"" + field.replacingOccurrences(of: "\"", with: "\"\"") + "\""
         }
         return field

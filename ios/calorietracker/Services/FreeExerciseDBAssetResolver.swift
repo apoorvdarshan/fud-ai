@@ -43,7 +43,7 @@ struct ExerciseVisualAsset: Equatable {
     }
 }
 
-struct ExerciseVisualManifest: Equatable {
+nonisolated struct ExerciseVisualManifest: Equatable {
     struct Entry: Equatable {
         let exerciseID: String
         let frameCount: Int
@@ -177,12 +177,12 @@ struct ExerciseVisualManifest: Equatable {
 struct FreeExerciseDBAssetResolver {
     /// The manifest is compiled as an asset-catalog data set; it is the only workout-frame
     /// artifact in release builds. Frames themselves are delivered by `WorkoutFrameStore`.
-    private static let bundledVisualManifest: ExerciseVisualManifest? = {
+    private nonisolated static let bundledVisualManifest: ExerciseVisualManifest? = {
         guard let data = NSDataAsset(name: "ExerciseVisualManifest")?.data else { return nil }
         return try? ExerciseVisualManifest(data: data)
     }()
 
-    static func exercisesJSONURL() -> URL? {
+    nonisolated static func exercisesJSONURL() -> URL? {
         firstExistingURL(candidates: [
             Bundle.main.url(forResource: "exercises", withExtension: "json"),
             Bundle.main.url(forResource: "exercises", withExtension: "json", subdirectory: "FreeExerciseDB/dist"),
@@ -282,21 +282,21 @@ struct FreeExerciseDBAssetResolver {
         return imageURLs(for: bestMatch?.images ?? [])
     }
 
-    private static let imagePathsByName: [String: [String]] = {
+    private nonisolated static let imagePathsByName: [String: [String]] = {
         imageRecords.reduce(into: [:]) { partialResult, record in
             partialResult[record.name.normalizedExerciseName] = record.images
         }
     }()
 
-    private static let imageRecords: [FreeExerciseDBRecord] = {
+    private nonisolated static let imageRecords: [FreeExerciseDBRecord] = {
         FreeExerciseDBRecordsCache.records()
     }()
 
-    static func warmImageLookup() {
+    nonisolated static func warmImageLookup() {
         _ = imagePathsByName
     }
 
-    static func warmVisualManifest() {
+    nonisolated static func warmVisualManifest() {
         _ = bundledVisualManifest
     }
 
@@ -336,7 +336,7 @@ struct FreeExerciseDBAssetResolver {
         return nil
     }
 
-    private static func firstExistingURL(candidates: [URL?]) -> URL? {
+    private nonisolated static func firstExistingURL(candidates: [URL?]) -> URL? {
         candidates.compactMap { $0 }.first { FileManager.default.fileExists(atPath: $0.path) }
     }
 
@@ -392,7 +392,7 @@ struct FreeExerciseDBAssetResolver {
 }
 
 private extension String {
-    var normalizedExerciseName: String {
+    nonisolated var normalizedExerciseName: String {
         lowercased()
             .components(separatedBy: CharacterSet.alphanumerics.inverted)
             .filter { !$0.isEmpty }

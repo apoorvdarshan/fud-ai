@@ -8,7 +8,7 @@ struct ExerciseCategoryCount: Identifiable, Hashable {
 }
 
 struct ExerciseLibraryService {
-    static let shared = ExerciseLibraryService()
+    nonisolated static let shared = ExerciseLibraryService()
 
     let exercises: [ExerciseLibraryItem]
 
@@ -47,7 +47,7 @@ struct ExerciseLibraryService {
         Self.sortedUnique(exercises.flatMap(\.secondaryMuscles))
     }
 
-    init(exercises: [ExerciseLibraryItem]? = nil) {
+    nonisolated init(exercises: [ExerciseLibraryItem]? = nil) {
         if let exercises {
             self.exercises = exercises
             return

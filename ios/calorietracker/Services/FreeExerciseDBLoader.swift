@@ -1,8 +1,8 @@
 import Foundation
 
-enum FreeExerciseDBRecordsCache {
+nonisolated enum FreeExerciseDBRecordsCache {
     private static let lock = NSLock()
-    private static var cachedRecords: [FreeExerciseDBRecord]?
+    nonisolated(unsafe) private static var cachedRecords: [FreeExerciseDBRecord]?
 
     static func records() -> [FreeExerciseDBRecord] {
         lock.lock()
@@ -25,7 +25,7 @@ enum FreeExerciseDBRecordsCache {
     }
 }
 
-struct FreeExerciseDBLoader {
+nonisolated struct FreeExerciseDBLoader {
     static func load() -> [ExerciseLibraryItem] {
         let records = FreeExerciseDBRecordsCache.records()
         guard !records.isEmpty else {
@@ -62,7 +62,7 @@ struct FreeExerciseDBLoader {
     }
 }
 
-struct FreeExerciseDBRecord: Decodable {
+nonisolated struct FreeExerciseDBRecord: Decodable {
     let id: String
     let name: String
     let force: String?

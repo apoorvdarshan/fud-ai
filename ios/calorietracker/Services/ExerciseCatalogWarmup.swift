@@ -2,9 +2,9 @@ import Foundation
 
 /// Preloads the bundled workout catalog off the main thread so the first Workouts
 /// tab open does not hitch on JSON decode + image lookup table construction.
-enum ExerciseCatalogWarmup {
+nonisolated enum ExerciseCatalogWarmup {
     private static let lock = NSLock()
-    private static var didStart = false
+    nonisolated(unsafe) private static var didStart = false
 
     static func startIfNeeded() {
         lock.lock()

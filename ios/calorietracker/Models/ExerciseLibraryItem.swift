@@ -32,7 +32,7 @@ struct ExerciseLibraryItem: Identifiable, Hashable {
     /// Precomputed once so library filtering does not re-tokenize items every keystroke.
     let searchIndex: ExerciseSearchIndex
 
-    init(
+    nonisolated init(
         id: String,
         name: String,
         rawLevel: String? = nil,
@@ -124,11 +124,11 @@ enum ExerciseLibrarySort: String, CaseIterable, Identifiable, Codable, Hashable 
 }
 
 private extension String {
-    var trimmed: String {
+    nonisolated var trimmed: String {
         trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
-    var nilIfEmpty: String? {
+    nonisolated var nilIfEmpty: String? {
         isEmpty ? nil : self
     }
 }

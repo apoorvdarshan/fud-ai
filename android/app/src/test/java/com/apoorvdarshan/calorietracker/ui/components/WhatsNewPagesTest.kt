@@ -1,10 +1,14 @@
 package com.apoorvdarshan.calorietracker.ui.components
 
+import com.apoorvdarshan.calorietracker.models.UpdateAsk
+import com.apoorvdarshan.calorietracker.ui.components.WhatsNewPages.PlusLaunch
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class WhatsNewPagesTest {
     private val everyone = listOf(WhatsNewPage.LIVE_VOICE, WhatsNewPage.SUPPORT, WhatsNewPage.DEVELOPER)
+    private val follow = setOf(UpdateAsk.FOLLOW)
+    private val support = setOf(UpdateAsk.SUPPORT)
     private val withAccess = listOf(WhatsNewPage.LIVE_VOICE, WhatsNewPage.ACCESS, WhatsNewPage.SUPPORT, WhatsNewPage.DEVELOPER)
 
     @Test
@@ -36,6 +40,37 @@ class WhatsNewPagesTest {
         val canBuy = WhatsNewAccess(canBuyPlans = true, needsLiveVoiceSetup = true)
         assertEquals(withAccess, WhatsNewPages.pages(canBuy, WhatsNewEdition.LIVE_VOICE))
         assertEquals(WhatsNewPages.pages(canBuy), WhatsNewPages.pages(canBuy, WhatsNewEdition.LIVE_VOICE))
+    }
+
+    @Test
+    fun `each edition leaves out what other pop-ups already asked`() {
+        val canBuy = WhatsNewAccess(canBuyPlans = true, needsLiveVoiceSetup = false)
+        val left = mapOf(
+            emptySet<UpdateAsk>() to listOf(WhatsNewPage.SUPPORT, WhatsNewPage.DEVELOPER),
+            follow to listOf(WhatsNewPage.SUPPORT),
+            support to listOf(WhatsNewPage.DEVELOPER),
+            follow + support to emptyList()
+        )
+        for ((asked, pages) in left) {
+            assertEquals(
+                listOf(WhatsNewPage.LIVE_VOICE, WhatsNewPage.ACCESS) + pages,
+                WhatsNewPages.pages(canBuy, WhatsNewEdition.LIVE_VOICE, asked)
+            )
+            assertEquals(listOf(WhatsNewPage.PLUS_OFFER) + pages, WhatsNewPages.pages(canBuy, WhatsNewEdition.PLUS, asked))
+        }
+    }
+
+    @Test
+    fun `the Plus introduction never opens without a page`() {
+        val canBuy = WhatsNewAccess(canBuyPlans = true, needsLiveVoiceSetup = false)
+        val subscribed = WhatsNewAccess(canBuyPlans = false, needsLiveVoiceSetup = false)
+        for (asked in listOf(emptySet(), follow, support)) {
+            for (access in listOf(canBuy, subscribed, null)) assertEquals(PlusLaunch.SHOW, WhatsNewPages.plusLaunch(access, asked))
+        }
+        assertEquals(PlusLaunch.SHOW, WhatsNewPages.plusLaunch(canBuy, follow + support))
+        assertEquals(PlusLaunch.DONE, WhatsNewPages.plusLaunch(subscribed, follow + support))
+        // Offline: Plus may still be offered on a later launch.
+        assertEquals(PlusLaunch.LATER, WhatsNewPages.plusLaunch(null, follow + support))
     }
 
     @Test

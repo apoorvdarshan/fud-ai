@@ -109,6 +109,11 @@ the banner), each in the same visual style as Wrapped but simpler, each with its
 
 Each of these is marked done for 2026 when the person moves past it, so it is not repeated.
 
+Following and supporting are each asked once across all update pop-ups (Mascot Café, Wrapped, Home shortcuts,
+What's new, Plus, Meet the developer), by whichever shows them first (`updateIntro.followAsked`,
+`updateIntro.supportAsked`). So 1 and 2 are left out when another pop-up had already asked before Wrapped
+opened; Plus and Pro and the rating are not affected. The links in Settings and About don't count.
+
 ## Notification: "Your Wrapped is ready"
 
 A local notification (no server), only if the person already allows notifications from Fud AI: the

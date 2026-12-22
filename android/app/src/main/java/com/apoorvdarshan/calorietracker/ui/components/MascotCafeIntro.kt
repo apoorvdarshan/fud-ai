@@ -1,7 +1,8 @@
 package com.apoorvdarshan.calorietracker.ui.components
 
+import com.apoorvdarshan.calorietracker.AppContainer
 import com.apoorvdarshan.calorietracker.models.FudAILinks
-import com.apoorvdarshan.calorietracker.services.hosted.BillingManager
+import com.apoorvdarshan.calorietracker.models.UpdateAsk
 import com.apoorvdarshan.calorietracker.services.update.AndroidUpdateChecker
 import com.apoorvdarshan.calorietracker.ui.about.TipJarRows
 import androidx.compose.ui.platform.LocalUriHandler
@@ -41,29 +42,51 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.apoorvdarshan.calorietracker.R
 
-private enum class CafePage { Preview, Video, Community, Tips, Rating }
+internal enum class CafePage(val ask: UpdateAsk? = null) {
+    Preview, Video, Community(UpdateAsk.FOLLOW), Tips(UpdateAsk.SUPPORT), Rating;
 
+    companion object {
+        /** The pages after the video, without what other pop-ups already asked. Rating always ends them. */
+        fun afterVideo(askedBefore: Set<UpdateAsk>): List<CafePage> =
+            listOf(Community, Tips, Rating).filter { it.ask !in askedBefore }
+    }
+}
+
+/**
+ * Step 0 explains the Home shortcuts, step 1 asks to follow and tip, 2 is done. Step 1 shows only
+ * what no other pop-up had asked before this one opened, and step 0 is the last when that is nothing.
+ */
 @Composable
-internal fun ShortcutUpdateDialog(billing: BillingManager, step: Int, advance: (Int) -> Unit) {
+internal fun ShortcutUpdateDialog(container: AppContainer, step: Int, askedBefore: Set<UpdateAsk>, advance: (Int) -> Unit) {
+    val asks = UpdateAsk.entries.toSet() - askedBefore
+    val continues = step == 0 && PostUpdatePromptRules.settledShortcutStep(1, askedBefore) == 1
+    if (step == 1) MarkAsked(container.prefs, asks)
     var tips by rememberSaveable { mutableStateOf(false) }
     val links = LocalUriHandler.current
     Dialog(onDismissRequest = { advance(2) }) {
         Surface(shape = RoundedCornerShape(24.dp)) {
             Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(stringResource(if (step == 0) R.string.settings_home_food_shortcuts else R.string.about_category_community),
-                    style = MaterialTheme.typography.titleLarge)
+                Text(stringResource(when {
+                    step == 0 -> R.string.settings_home_food_shortcuts
+                    UpdateAsk.FOLLOW in asks -> R.string.about_category_community
+                    else -> R.string.about_category_support
+                }), style = MaterialTheme.typography.titleLarge)
                 if (step == 0) {
                     Text(stringResource(R.string.shortcut_update_body))
-                    TextButton(onClick = { advance(1) }) { Text(stringResource(R.string.action_continue)) }
+                    if (continues) TextButton(onClick = { advance(1) }) { Text(stringResource(R.string.action_continue)) }
                 } else {
-                    TextButton(onClick = { links.openUri(FudAILinks.X) }) { Text(stringResource(R.string.about_follow_x)) }
-                    TextButton(onClick = { links.openUri(FudAILinks.INSTAGRAM) }) { Text(stringResource(R.string.about_follow_instagram)) }
-                    TextButton(onClick = { links.openUri(FudAILinks.DISCORD) }) { Text(stringResource(R.string.about_join_discord)) }
-                    if (tips) TipJarRows(billing) else TextButton(onClick = { tips = true }) { Text(stringResource(R.string.tip_jar_title)) }
+                    if (UpdateAsk.FOLLOW in asks) {
+                        TextButton(onClick = { links.openUri(FudAILinks.X) }) { Text(stringResource(R.string.about_follow_x)) }
+                        TextButton(onClick = { links.openUri(FudAILinks.INSTAGRAM) }) { Text(stringResource(R.string.about_follow_instagram)) }
+                        TextButton(onClick = { links.openUri(FudAILinks.DISCORD) }) { Text(stringResource(R.string.about_join_discord)) }
+                    }
+                    if (UpdateAsk.SUPPORT in asks) {
+                        if (tips) TipJarRows(container.billing) else TextButton(onClick = { tips = true }) { Text(stringResource(R.string.tip_jar_title)) }
+                    }
                 }
                 Button(onClick = { advance(2) }) {
-                    Text(stringResource(if (step == 0) R.string.post_update_product_hunt_not_now else R.string.action_done))
+                    Text(stringResource(if (continues) R.string.post_update_product_hunt_not_now else R.string.action_done))
                 }
             }
         }
@@ -71,18 +94,23 @@ internal fun ShortcutUpdateDialog(billing: BillingManager, step: Int, advance: (
 }
 
 @Composable
-internal fun MascotCafeIntro(billing: BillingManager, onWatched: () -> Unit, onFinish: () -> Unit) {
+internal fun MascotCafeIntro(container: AppContainer, onWatched: () -> Unit, onFinish: () -> Unit) {
     var page by rememberSaveable { mutableStateOf(CafePage.Preview) }
+    val askedBefore = rememberAskedBefore(container.prefs)
     val links = LocalUriHandler.current
     val context = LocalContext.current
-    if (page == CafePage.Video) {
+    // The preview stays until what was asked before is known (a moment).
+    val pages = if (page == CafePage.Preview) null else askedBefore?.let(CafePage::afterVideo)
+    if (pages != null && page == CafePage.Video) {
         Dialog(onDismissRequest = onFinish) {
             MascotCafePlayer {
                 onWatched()
-                page = CafePage.Community
+                page = pages.first()
             }
         }
-    } else if (page != CafePage.Preview) {
+    } else if (pages != null) {
+        val next = pages.getOrNull(pages.indexOf(page) + 1)
+        MarkAsked(container.prefs, setOfNotNull(page.ask))
         Dialog(onDismissRequest = onFinish) {
             Surface(shape = RoundedCornerShape(24.dp)) {
                 Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp),
@@ -94,14 +122,14 @@ internal fun MascotCafeIntro(billing: BillingManager, onWatched: () -> Unit, onF
                             TextButton(onClick = { links.openUri(FudAILinks.INSTAGRAM) }) { Text(stringResource(R.string.about_follow_instagram)) }
                             TextButton(onClick = { links.openUri(FudAILinks.DISCORD) }) { Text(stringResource(R.string.about_join_discord)) }
                         }
-                        CafePage.Tips -> TipJarRows(billing)
+                        CafePage.Tips -> TipJarRows(container.billing)
                         CafePage.Rating -> Button(onClick = { AndroidUpdateChecker.openPlayStore(context) }) {
                             Text(stringResource(R.string.about_rate))
                         }
                         else -> Unit
                     }
-                    if (page != CafePage.Rating) {
-                        Button(onClick = { page = if (page == CafePage.Community) CafePage.Tips else CafePage.Rating }) {
+                    if (next != null) {
+                        Button(onClick = { page = next }) {
                             Text(stringResource(R.string.action_continue))
                         }
                     }

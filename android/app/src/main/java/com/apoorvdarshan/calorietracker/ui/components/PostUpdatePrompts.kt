@@ -43,6 +43,7 @@ import androidx.compose.ui.unit.dp
 import com.apoorvdarshan.calorietracker.AppContainer
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.FudAILinks
+import com.apoorvdarshan.calorietracker.models.UpdateAsk
 import com.apoorvdarshan.calorietracker.services.ProductHuntLaunchReminder
 import com.apoorvdarshan.calorietracker.services.hosted.AiAccessMode
 import com.apoorvdarshan.calorietracker.services.hosted.HostedPrompt
@@ -71,6 +72,23 @@ import kotlin.math.abs
 
 /** When the one-time prompts are due. Pure, so the order can be tested (iOS `PostUpdatePrompts`). */
 object PostUpdatePromptRules {
+    /**
+     * The Mascot Café invite is for people who had set up the app before it came: someone who
+     * starts in onboarding counts as having seen it.
+     */
+    fun mascotCafeSeen(saved: Boolean, startsOnboarding: Boolean): Boolean = saved || startsOnboarding
+
+    /**
+     * The Home shortcuts introduction's step (see [ShortcutUpdateDialog]). Step 1, which asks to
+     * follow and tip, counts as done (2) when other pop-ups already asked both.
+     */
+    fun settledShortcutStep(step: Int, askedBefore: Set<UpdateAsk>): Int =
+        if (step == 1 && askedBefore.containsAll(UpdateAsk.entries)) 2 else step
+
+    /** Meet the developer is there for its follow links: not shown once another pop-up had them. */
+    fun shouldMeetDeveloper(seen: Boolean, askedBefore: Set<UpdateAsk>): Boolean =
+        !seen && UpdateAsk.FOLLOW !in askedBefore
+
     /** The Plus introduction comes after the Bluetooth scale one: one pop-up per launch. */
     fun shouldIntroducePlus(seen: Boolean, bluetoothScaleIntroSeen: Boolean, shortcutIntroStep: Int): Boolean =
         !seen && bluetoothScaleIntroSeen && shortcutIntroStep >= 2
@@ -100,6 +118,9 @@ object PostUpdatePromptRules {
  *
  * During its season, Fud AI Wrapped 2026 comes before all of these (shared/wrapped/README.md):
  * the stories, then after Close the four pop-ups that follow them, as the launch's only chain.
+ *
+ * To follow and to tip are each asked once across all of these ([UpdateAsk]): a pop-up leaves
+ * out what was already asked when it opened.
  */
 @Composable
 fun PostUpdatePromptsHost(
@@ -132,6 +153,12 @@ fun PostUpdatePromptsHost(
     var wrappedData by remember { mutableStateOf<WrappedData?>(null) }
     var wrappedFollowUpStep by rememberSaveable { mutableStateOf<Int?>(null) }
     var wrappedCheckedLaunch by rememberSaveable { mutableLongStateOf(Long.MIN_VALUE) }
+    // What had been asked when each of these opened. Saved, so the one that comes back after a
+    // rotation still has the pages it was showing.
+    var shortcutAskedBefore by rememberSaveable { mutableStateOf<Set<UpdateAsk>?>(null) }
+    var whatsNewAskedBefore by rememberSaveable { mutableStateOf<Set<UpdateAsk>?>(null) }
+    var plusIntroAskedBefore by rememberSaveable { mutableStateOf<Set<UpdateAsk>?>(null) }
+    var meetDeveloperAskedBefore by rememberSaveable { mutableStateOf<Set<UpdateAsk>?>(null) }
     val openWrappedRequest by WrappedNotifications.openRequest.collectAsState()
 
     fun openWrapped(showing: WrappedShowing, data: WrappedData?) {
@@ -266,16 +293,23 @@ fun PostUpdatePromptsHost(
     }
 
     suspend fun continueToMeetDeveloper(delayMillis: Long) {
-        if (prefs.hasSeenMeetDeveloperPrompt.first()) {
+        val seen = prefs.hasSeenMeetDeveloperPrompt.first()
+        val askedBefore = meetDeveloperAskedBefore ?: prefs.updateAsksMade()
+        if (!PostUpdatePromptRules.shouldMeetDeveloper(seen, askedBefore)) {
+            if (!seen) prefs.setHasSeenMeetDeveloperPrompt(true)
             continueToProductHuntLaunch()
             return
         }
         delay(delayMillis)
+        meetDeveloperAskedBefore = askedBefore
         // Mark seen only on Done so opening Instagram/X and returning keeps the dialog.
         showMeetDeveloper = true
     }
 
-    /** Its last page covers Meet the developer and its access page the one-time upsell. */
+    /**
+     * Its last page covers Meet the developer (left out only when its links were already shown)
+     * and its access page the one-time upsell.
+     */
     suspend fun finishWhatsNew(reachedEnd: Boolean) {
         prefs.setHasSeenWhatsNewLiveVoice(true)
         if (reachedEnd) prefs.setHasSeenMeetDeveloperPrompt(true)
@@ -312,9 +346,17 @@ fun PostUpdatePromptsHost(
         // Wrapped first, alone on its launch: when it (or its pop-ups) is due, the check
         // above opens it and nothing else here shows.
         if (WrappedLoader.launchStep(container) != WrappedLaunchStep.None) return@LaunchedEffect
-        val pendingStep = prefs.shortcutIntroStep.first()
+        // Still open after a rotation: the asks it has just made must not count as done here.
+        if (shortcutStep in 0..1) return@LaunchedEffect
+        val askedBefore = prefs.updateAsksMade()
+        val savedStep = prefs.shortcutIntroStep.first()
+        val pendingStep = PostUpdatePromptRules.settledShortcutStep(savedStep, askedBefore)
+        if (pendingStep != savedStep) prefs.setShortcutIntroStep(pendingStep)
         if (pendingStep in 0..1) {
-            if (!container.voiceAssistant.isActive) shortcutStep = pendingStep
+            if (!container.voiceAssistant.isActive) {
+                shortcutAskedBefore = askedBefore
+                shortcutStep = pendingStep
+            }
             return@LaunchedEffect
         }
         if (!prefs.hasSeenWhatsNewLiveVoice.first()) {
@@ -325,6 +367,7 @@ fun PostUpdatePromptsHost(
                 return@LaunchedEffect
             }
             container.notifications.cancelWhatsNew()
+            whatsNewAskedBefore = whatsNewAskedBefore ?: prefs.updateAsksMade()
             showWhatsNew = true
             return@LaunchedEffect
         }
@@ -345,10 +388,21 @@ fun PostUpdatePromptsHost(
                 shortcutIntroStep = pendingStep
             )
         ) {
-            plusIntroAccess = loadWhatsNewAccess(container)
-            // Alone on its launch too; when it cannot be shown now it waits for the next one.
-            if (canInterrupt()) showPlusIntro = true
-            return@LaunchedEffect
+            val access = loadWhatsNewAccess(container)
+            val plusAskedBefore = plusIntroAskedBefore ?: prefs.updateAsksMade()
+            when (WhatsNewPages.plusLaunch(access, plusAskedBefore)) {
+                WhatsNewPages.PlusLaunch.SHOW -> {
+                    // Alone on its launch too; when it cannot be shown now it waits for the next one.
+                    if (canInterrupt()) {
+                        plusIntroAccess = access
+                        plusIntroAskedBefore = plusAskedBefore
+                        showPlusIntro = true
+                    }
+                    return@LaunchedEffect
+                }
+                WhatsNewPages.PlusLaunch.LATER -> return@LaunchedEffect
+                WhatsNewPages.PlusLaunch.DONE -> prefs.setHasSeenPlusIntro(true)
+            }
         }
         val endingPlanExpiry = endingPlanToMention()
         if (endingPlanExpiry != null) {
@@ -381,8 +435,8 @@ fun PostUpdatePromptsHost(
                     // Done only now, so a killed app shows the stories again next launch.
                     prefs.setWrapped2026Completed(true)
                     WrappedNotifications.onCompleted(context)
-                    val step = prefs.wrapped2026FollowUpStep.first()
-                    if (step < WrappedFollowUp.entries.size) {
+                    val step = WrappedFollowUp.nextStep(prefs.wrapped2026FollowUpStep.first(), prefs.updateAsksMade())
+                    if (step != null) {
                         delay(350)
                         wrappedFollowUpStep = step
                     }
@@ -408,7 +462,7 @@ fun PostUpdatePromptsHost(
     }
 
     if (enabled && shortcutStep in 0..1) {
-        ShortcutUpdateDialog(container.billing, shortcutStep) { next ->
+        ShortcutUpdateDialog(container, shortcutStep, shortcutAskedBefore.orEmpty()) { next ->
             scope.launch {
                 prefs.setShortcutIntroStep(next)
                 shortcutStep = next
@@ -420,6 +474,7 @@ fun PostUpdatePromptsHost(
         WhatsNewDialog(
             container = container,
             access = whatsNewAccess,
+            askedBefore = whatsNewAskedBefore.orEmpty(),
             onClose = {
                 showWhatsNew = false
                 scope.launch {
@@ -461,6 +516,7 @@ fun PostUpdatePromptsHost(
             container = container,
             access = plusIntroAccess,
             edition = WhatsNewEdition.PLUS,
+            askedBefore = plusIntroAskedBefore.orEmpty(),
             onClose = {
                 showPlusIntro = false
                 scope.launch { finishPlusIntro(reachedEnd = true) }
@@ -502,6 +558,7 @@ fun PostUpdatePromptsHost(
     }
 
     if (showMeetDeveloper) {
+        MarkAsked(prefs, setOf(UpdateAsk.FOLLOW))
         MeetDeveloperDialog(
             onDone = {
                 showMeetDeveloper = false

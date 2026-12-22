@@ -38,6 +38,7 @@ import com.apoorvdarshan.calorietracker.services.update.AndroidUpdateChecker
 import com.apoorvdarshan.calorietracker.services.voice.VoiceEntryPoints
 import com.apoorvdarshan.calorietracker.ui.components.LocalEnergyUnit
 import com.apoorvdarshan.calorietracker.ui.components.MascotCafeIntro
+import com.apoorvdarshan.calorietracker.ui.components.PostUpdatePromptRules
 import com.apoorvdarshan.calorietracker.ui.home.ImportSharedMealSheet
 import com.apoorvdarshan.calorietracker.ui.navigation.FudAINavHost
 import com.apoorvdarshan.calorietracker.ui.theme.AppThemeColor
@@ -283,6 +284,11 @@ open class MainActivity : AppCompatActivity() {
     }
 
     private fun showContent(container: AppContainer, startup: StartupPreferences, onFirstContentReady: () -> Unit) {
+        val welcome = getSharedPreferences("welcome", MODE_PRIVATE)
+        val savedSeenIntro = welcome.getBoolean("seenMascotCafeWelcome", false)
+        val startSeenIntro = PostUpdatePromptRules.mascotCafeSeen(savedSeenIntro, startup.startOnboarding)
+        // Saved for a new user too, so no later launch shows it to them either.
+        if (startSeenIntro != savedSeenIntro) welcome.edit().putBoolean("seenMascotCafeWelcome", startSeenIntro).apply()
         setContent {
             val platformHaptics = LocalHapticFeedback.current
             val hapticsEnabled by container.hapticsEnabled.collectAsState()
@@ -313,12 +319,11 @@ open class MainActivity : AppCompatActivity() {
                 }
             }
             FudAITheme(darkTheme = darkTheme, themeColor = themeColor, grayDarkTheme = appearance == "darkGray") {
-                val welcome = remember { getSharedPreferences("welcome", MODE_PRIVATE) }
-                var seenIntro by remember { mutableStateOf(welcome.getBoolean("seenMascotCafeWelcome", false)) }
+                var seenIntro by remember { mutableStateOf(startSeenIntro) }
                 if (!seenIntro && intent.action == Intent.ACTION_MAIN && pendingVoiceLaunch == null &&
                     pendingQuickAction == null && pendingSharedMeals.isEmpty()
                 ) {
-                    MascotCafeIntro(container.billing, onWatched = {
+                    MascotCafeIntro(container, onWatched = {
                         welcome.edit().putBoolean("seenMascotCafeWelcome", true).apply()
                     }) {
                         welcome.edit().putBoolean("seenMascotCafeWelcome", true).apply()

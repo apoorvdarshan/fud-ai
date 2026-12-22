@@ -5,6 +5,7 @@ import com.apoorvdarshan.calorietracker.models.EnergyUnit
 import com.apoorvdarshan.calorietracker.models.FoodEntry
 import com.apoorvdarshan.calorietracker.models.FoodSource
 import com.apoorvdarshan.calorietracker.models.MealType
+import com.apoorvdarshan.calorietracker.models.UpdateAsk
 import com.apoorvdarshan.calorietracker.models.WaterEntry
 import com.apoorvdarshan.calorietracker.models.WaterUnit
 import com.apoorvdarshan.calorietracker.models.WeightEntry
@@ -107,8 +108,7 @@ object WrappedLoader {
             onboarded = saved.onboarded,
             hidden = saved.hidden,
             completed = saved.completed,
-            followUpStep = saved.followUpStep,
-            followUpCount = WrappedFollowUp.entries.size,
+            nextFollowUpStep = WrappedFollowUp.nextStep(saved.followUpStep, saved.asked),
             knownEligible = saved.eligible
         )
         return when (plan) {
@@ -136,8 +136,22 @@ object WrappedLoader {
 /** Which Wrapped is on screen: the first showing (pop-ups after Close) or a replay without them. */
 enum class WrappedShowing { NONE, FIRST, REPLAY }
 
-/** The four pop-ups after the summary card, in order. */
-enum class WrappedFollowUp { FOLLOW, SUPPORT, PLANS, RATE }
+/**
+ * The four pop-ups after the summary card, in order. One whose [ask] another update pop-up
+ * already made is left out.
+ */
+enum class WrappedFollowUp(val ask: UpdateAsk? = null) {
+    FOLLOW(UpdateAsk.FOLLOW),
+    SUPPORT(UpdateAsk.SUPPORT),
+    PLANS,
+    RATE;
+
+    companion object {
+        /** The first pop-up from [step] (how many were moved past) on that is left to show, or null. */
+        fun nextStep(step: Int, askedBefore: Set<UpdateAsk>): Int? =
+            entries.drop(step).firstOrNull { it.ask !in askedBefore }?.ordinal
+    }
+}
 
 /**
  * Debug builds only: "adb shell am start ... --ez debug_wrapped true" opens Wrapped with sample

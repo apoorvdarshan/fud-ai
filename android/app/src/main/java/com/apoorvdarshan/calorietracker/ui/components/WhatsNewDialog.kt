@@ -86,6 +86,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.apoorvdarshan.calorietracker.AppContainer
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.FudAILinks
+import com.apoorvdarshan.calorietracker.models.UpdateAsk
 import com.apoorvdarshan.calorietracker.services.hosted.HostedPrompt
 import com.apoorvdarshan.calorietracker.services.hosted.PurchaseOutcome
 import com.apoorvdarshan.calorietracker.services.update.AndroidUpdateChecker
@@ -106,9 +107,12 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
-/** One page of a "What's new" pop-up (iOS WhatsNewSheet parity). */
-enum class WhatsNewPage {
-    LIVE_VOICE, ACCESS, SUPPORT, DEVELOPER,
+/**
+ * One page of a "What's new" pop-up (iOS WhatsNewSheet parity). One whose [ask] another update
+ * pop-up already made is left out.
+ */
+enum class WhatsNewPage(val ask: UpdateAsk? = null) {
+    LIVE_VOICE, ACCESS, SUPPORT(UpdateAsk.SUPPORT), DEVELOPER(UpdateAsk.FOLLOW),
 
     /** The free scans and Plus, for someone who has been using their own key. */
     PLUS_OFFER
@@ -134,8 +138,13 @@ object WhatsNewPages {
     /**
      * @param access null when the subscription couldn't be checked. The access page is then
      *   left out, so a subscriber is never asked to subscribe.
+     * @param askedBefore what the update pop-ups had already asked when this one opened.
      */
-    fun pages(access: WhatsNewAccess?, edition: WhatsNewEdition = WhatsNewEdition.LIVE_VOICE): List<WhatsNewPage> = buildList {
+    fun pages(
+        access: WhatsNewAccess?,
+        edition: WhatsNewEdition = WhatsNewEdition.LIVE_VOICE,
+        askedBefore: Set<UpdateAsk> = emptySet()
+    ): List<WhatsNewPage> = buildList {
         when (edition) {
             WhatsNewEdition.LIVE_VOICE -> {
                 add(WhatsNewPage.LIVE_VOICE)
@@ -144,8 +153,24 @@ object WhatsNewPages {
             // A subscriber, or someone whose plans could not be loaded, is not offered them.
             WhatsNewEdition.PLUS -> if (access?.canBuyPlans == true) add(WhatsNewPage.PLUS_OFFER)
         }
-        add(WhatsNewPage.SUPPORT)
-        add(WhatsNewPage.DEVELOPER)
+        addAll(listOf(WhatsNewPage.SUPPORT, WhatsNewPage.DEVELOPER).filter { it.ask !in askedBefore })
+    }
+
+    enum class PlusLaunch {
+        SHOW,
+
+        /** No page left for this person: it counts as seen. */
+        DONE,
+
+        /** No page left, but the plans couldn't be checked: a later launch may still offer Plus. */
+        LATER
+    }
+
+    /** What a launch does with the Plus introduction when it is its turn. */
+    fun plusLaunch(access: WhatsNewAccess?, askedBefore: Set<UpdateAsk>): PlusLaunch = when {
+        pages(access, WhatsNewEdition.PLUS, askedBefore).isNotEmpty() -> PlusLaunch.SHOW
+        access == null -> PlusLaunch.LATER
+        else -> PlusLaunch.DONE
     }
 }
 
@@ -196,9 +221,10 @@ fun WhatsNewDialog(
     onClose: () -> Unit,
     onAddKey: () -> Unit,
     edition: WhatsNewEdition = WhatsNewEdition.LIVE_VOICE,
+    askedBefore: Set<UpdateAsk> = emptySet(),
     onTryFree: () -> Unit = {}
 ) {
-    val pages = remember(access, edition) { WhatsNewPages.pages(access, edition) }
+    val pages = remember(access, edition, askedBefore) { WhatsNewPages.pages(access, edition, askedBefore) }
     val pagerState = rememberPagerState { pages.size }
     val scope = rememberCoroutineScope()
     // The demo starts with sound unless the phone is on silent or vibrate.
@@ -212,6 +238,8 @@ fun WhatsNewDialog(
     LaunchedEffect(current) {
         if (current != 0) muted = true
     }
+    // From the page on screen: the pager composes the next one before it is seen.
+    MarkAsked(container.prefs, setOfNotNull(pages.getOrNull(current)?.ask))
 
     Dialog(
         onDismissRequest = {},

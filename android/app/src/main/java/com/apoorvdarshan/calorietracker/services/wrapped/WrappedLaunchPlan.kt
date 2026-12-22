@@ -29,14 +29,14 @@ object WrappedLaunchPlan {
         onboarded: Boolean,
         hidden: Boolean,
         completed: Boolean,
-        followUpStep: Int,
-        followUpCount: Int,
+        /** The next pop-up after Wrapped, or null when none is left. */
+        nextFollowUpStep: Int?,
         knownEligible: Boolean?
     ): Plan = when {
         !Wrapped2026.isInSeason(today) || !onboarded -> Plan.Nothing
         // Hidden: nothing opens by itself, including the pop-ups still owed after it.
         hidden -> Plan.Nothing
-        completed -> if (followUpStep < followUpCount) Plan.FollowUps(followUpStep) else Plan.Nothing
+        completed -> if (nextFollowUpStep != null) Plan.FollowUps(nextFollowUpStep) else Plan.Nothing
         knownEligible == true -> Plan.OpenWhileLoading
         else -> Plan.LoadThenDecide
     }

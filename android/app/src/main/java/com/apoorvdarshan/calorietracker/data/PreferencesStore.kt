@@ -47,6 +47,7 @@ import com.apoorvdarshan.calorietracker.models.SpeechLanguage
 import com.apoorvdarshan.calorietracker.models.EnergyUnit
 import com.apoorvdarshan.calorietracker.models.MealShareLinkStyle
 import com.apoorvdarshan.calorietracker.models.SpeechProvider
+import com.apoorvdarshan.calorietracker.models.UpdateAsk
 import com.apoorvdarshan.calorietracker.models.UserProfile
 import com.apoorvdarshan.calorietracker.models.WeightEntry
 import com.apoorvdarshan.calorietracker.models.WidgetSnapshot
@@ -454,6 +455,7 @@ class PreferencesStore(
         val hidden: Boolean,
         val completed: Boolean,
         val followUpStep: Int,
+        val asked: Set<UpdateAsk>,
         val eligible: Boolean?
     )
 
@@ -463,6 +465,7 @@ class PreferencesStore(
             hidden = it[Keys.WRAPPED_2026_HIDDEN] ?: false,
             completed = it[Keys.WRAPPED_2026_COMPLETED] ?: false,
             followUpStep = it[Keys.WRAPPED_2026_FOLLOW_UP_STEP] ?: 0,
+            asked = it.updateAsksMade(),
             eligible = it[Keys.WRAPPED_2026_ELIGIBLE]
         )
     }
@@ -498,6 +501,21 @@ class PreferencesStore(
     suspend fun setWrapped2026ScheduledAt(atMillis: Long?) {
         if (ds.data.first()[Keys.WRAPPED_2026_SCHEDULED_AT] == atMillis) return
         ds.edit { if (atMillis == null) it.remove(Keys.WRAPPED_2026_SCHEDULED_AT) else it[Keys.WRAPPED_2026_SCHEDULED_AT] = atMillis }
+    }
+
+    /**
+     * The asks some update pop-up has already put on screen ([UpdateAsk]). Read once as a pop-up
+     * opens. Not set by onboarding: Wrapped may still make them once to a new user.
+     */
+    suspend fun updateAsksMade(): Set<UpdateAsk> = ds.data.first().updateAsksMade()
+
+    private fun Preferences.updateAsksMade(): Set<UpdateAsk> =
+        UpdateAsk.entries.filterTo(mutableSetOf()) { this[Keys.updateAskMade(it)] == true }
+
+    /** Written only when it changes: every write rewrites the whole store, diary included. */
+    suspend fun markUpdateAsksMade(asks: Set<UpdateAsk>) {
+        if (updateAsksMade().containsAll(asks)) return
+        ds.edit { prefs -> asks.forEach { prefs[Keys.updateAskMade(it)] = true } }
     }
 
     val hasSeenMeetDeveloperPrompt: Flow<Boolean> = ds.data.map { it[Keys.HAS_SEEN_MEET_DEVELOPER_PROMPT] ?: false }
@@ -2326,6 +2344,12 @@ class PreferencesStore(
         val WRAPPED_2026_SCHEDULED_AT = longPreferencesKey("wrapped.2026.scheduledAt")
         val WRAPPED_2026_NOTIFICATIONS_DELIVERED = intPreferencesKey("wrapped.2026.notificationsDelivered")
         val WRAPPED_2026_LAST_NOTIFICATION_AT = longPreferencesKey("wrapped.2026.lastNotificationAt")
+        val UPDATE_FOLLOW_ASKED = booleanPreferencesKey("updateIntro.followAsked")
+        val UPDATE_SUPPORT_ASKED = booleanPreferencesKey("updateIntro.supportAsked")
+        fun updateAskMade(ask: UpdateAsk) = when (ask) {
+            UpdateAsk.FOLLOW -> UPDATE_FOLLOW_ASKED
+            UpdateAsk.SUPPORT -> UPDATE_SUPPORT_ASKED
+        }
         val HAS_SEEN_PRODUCT_HUNT_LAUNCH_PROMPT = booleanPreferencesKey("hasSeenProductHuntLaunchPrompt.2026-09-29")
         val PRODUCT_HUNT_LAUNCH_NOTIFICATION_SCHEDULED = booleanPreferencesKey("productHuntLaunchNotificationScheduled.2026-09-29")
         val SHORTCUT_INTRO_STEP = intPreferencesKey("updateIntro.homeShortcuts.step")

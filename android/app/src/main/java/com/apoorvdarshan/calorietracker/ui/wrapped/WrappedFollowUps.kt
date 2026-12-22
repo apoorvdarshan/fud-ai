@@ -66,7 +66,9 @@ import com.apoorvdarshan.calorietracker.models.FudAILinks
 import com.apoorvdarshan.calorietracker.services.hosted.HostedPrompt
 import com.apoorvdarshan.calorietracker.services.hosted.PurchaseOutcome
 import com.apoorvdarshan.calorietracker.services.update.AndroidUpdateChecker
+import com.apoorvdarshan.calorietracker.ui.components.MarkAsked
 import com.apoorvdarshan.calorietracker.ui.components.TIP_TIERS
+import com.apoorvdarshan.calorietracker.ui.components.rememberAskedBefore
 import com.apoorvdarshan.calorietracker.ui.hosted.findActivity
 import com.google.android.play.core.ktx.launchReview
 import com.google.android.play.core.ktx.requestReview
@@ -81,7 +83,8 @@ import com.apoorvdarshan.calorietracker.services.wrapped.WrappedPlansRule
 /**
  * The four short pop-ups after Wrapped's Close (README "After Wrapped"): follow, support, the
  * paid plans and a rating, one after another. Each is marked done when moved past ([persist]),
- * so it is never repeated; Plus and Pro is skipped for someone who has a plan or can't buy one.
+ * so it is never repeated; Plus and Pro is skipped for someone who has a plan or can't buy one,
+ * and follow and support when another update pop-up asked before these opened.
  */
 @Composable
 fun WrappedFollowUps(
@@ -91,6 +94,8 @@ fun WrappedFollowUps(
     onFinished: () -> Unit,
     forcePlans: Boolean = false
 ) {
+    // A debug showing saves nothing, so it neither reads nor sets what was asked.
+    val askedBefore = (if (persist) rememberAskedBefore(container.prefs) else emptySet()) ?: return
     val scope = rememberCoroutineScope()
     var step by rememberSaveable { mutableIntStateOf(startStep) }
     var plansAvailable by remember { mutableStateOf<Boolean?>(null) }
@@ -98,7 +103,7 @@ fun WrappedFollowUps(
     val prompt by container.hostedUi.prompt.collectAsState()
 
     fun moveOn() {
-        val next = step + 1
+        val next = WrappedFollowUp.nextStep(step + 1, askedBefore) ?: WrappedFollowUp.entries.size
         val last = next >= WrappedFollowUp.entries.size
         step = next
         if (!persist) {
@@ -131,7 +136,9 @@ fun WrappedFollowUps(
     }
     if (waitingForPaywall) return
 
-    when (WrappedFollowUp.entries.getOrNull(step)) {
+    val followUp = WrappedFollowUp.entries.getOrNull(step)
+    if (persist) MarkAsked(container.prefs, setOfNotNull(followUp?.ask))
+    when (followUp) {
         WrappedFollowUp.FOLLOW -> FollowPopup(onContinue = ::moveOn)
         WrappedFollowUp.SUPPORT -> SupportPopup(container, onDone = ::moveOn)
         WrappedFollowUp.PLANS -> if (plansAvailable == true) {

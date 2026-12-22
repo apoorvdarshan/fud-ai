@@ -14,6 +14,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
@@ -29,6 +30,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
+import com.apoorvdarshan.calorietracker.ui.components.MovingCanvas
 import kotlinx.coroutines.delay
 import com.apoorvdarshan.calorietracker.services.voice.OrbMode
 import com.apoorvdarshan.calorietracker.services.voice.VoiceLog
@@ -57,7 +59,11 @@ fun LiveOrb(
     modifier: Modifier = Modifier,
     level: () -> Float = { 0f },
     clearBackground: Boolean = false,
-    motionEnabled: Boolean = true
+    motionEnabled: Boolean = true,
+    /** How much larger than its place it is drawn. */
+    zoom: Float = 1f,
+    /** Whether it moves in a view of its own; see [MovingCanvas]. Android 13 and later only. */
+    apart: Boolean = false
 ) {
     val currentMode by rememberUpdatedState(mode)
     val currentLevel by rememberUpdatedState(level)
@@ -84,13 +90,13 @@ fun LiveOrb(
     val shader = remember { if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) OrbShader.create() else null }
     if (shader != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
         val brush = remember(shader) { ShaderBrush(shader) }
-        Canvas(modifier) {
+        MovingCanvas(modifier, apart, zoom) {
             val current = frame
             OrbShader.bind(shader, size.width, size.height, current, tint, clearBackground)
             drawRect(brush)
         }
     } else {
-        FallbackLiveOrb(frame, tint, modifier, clearBackground)
+        FallbackLiveOrb(frame, tint, modifier.scale(zoom), clearBackground)
     }
 }
 

@@ -2,7 +2,6 @@ package com.apoorvdarshan.calorietracker.ui.voice
 
 import android.animation.ValueAnimator
 import androidx.compose.animation.core.withInfiniteAnimationFrameNanos
-import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -11,7 +10,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -28,6 +26,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
 import com.apoorvdarshan.calorietracker.services.voice.OrbMode
 import com.apoorvdarshan.calorietracker.services.voice.VoiceMascot as Mascot
+import com.apoorvdarshan.calorietracker.ui.components.MovingCanvas
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import com.apoorvdarshan.calorietracker.services.voice.VoiceMascotProfile
 import kotlinx.coroutines.delay
@@ -87,6 +86,8 @@ internal fun VoiceMascot(
     profile: VoiceMascotProfile = VoiceMascotProfile(),
     motionEnabled: Boolean = true,
     compact: Boolean = false,
+    /** Whether it moves in a view of its own; see [MovingCanvas]. */
+    apart: Boolean = false,
     level: () -> Float = { 0f }
 ) {
     val mascot = profile.mascot
@@ -94,7 +95,9 @@ internal fun VoiceMascot(
         LiveOrb(
             mode = mode,
             tint = profile.options.color.rgb?.let { Color(0xFF000000L or it.toLong()) } ?: AppColors.Calorie,
-            modifier = modifier.scale(1f / 0.56f),
+            modifier = modifier,
+            zoom = 1f / 0.56f,
+            apart = apart,
             level = level,
             clearBackground = true,
             motionEnabled = motionEnabled
@@ -137,10 +140,10 @@ internal fun VoiceMascot(
             } while (!drawn)
         }
     }
-    Canvas(modifier) {
+    MovingCanvas(modifier, apart) {
         val frame = if (animated) pose else VoiceMascotPose.Still
         val side = size.minDimension.toInt()
-        if (side <= 0) return@Canvas
+        if (side <= 0) return@MovingCanvas
         val spriteSize = IntSize(side, side)
         val bob = frame.bob * (if (compact) 1.3f else 1f)
         val tilt = frame.tilt * (if (compact) 1.45f else 1f)

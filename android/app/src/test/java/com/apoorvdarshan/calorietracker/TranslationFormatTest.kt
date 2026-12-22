@@ -52,7 +52,7 @@ class TranslationFormatTest {
     fun disclaimerShowsASinglePercentSign() {
         for (directory in listOf(File(res, "values")) + localeDirectories()) {
             val disclaimer = load(directory).single { it.name == "settings_not_medical_body" }.text
-            assertTrue("${directory.name}: $disclaimer", "%%" !in disclaimer && ("10%" in disclaimer || "%10" in disclaimer))
+            assertTrue("${directory.name}: $disclaimer", "%%" !in disclaimer && TEN_PERCENT.containsMatchIn(disclaimer))
         }
     }
 
@@ -93,6 +93,9 @@ class TranslationFormatTest {
 
         /** Anything String.format would read as an argument, including "% d" and "%-n". */
         val ANY = Regex("""%(?:(\d+)\$)?[-#+ 0,(]*\d*(?:\.\d+)?([a-zA-Z%])""")
+
+        /** 10% as each language writes it: "10%", "10 %" (raw XML, so the space may be \\u00A0) or "%10". */
+        val TEN_PERCENT = Regex("""10(?: |\\u00A0)?%|%10""")
 
         fun strictArguments(text: String) = arguments(STRICT, text.replace("%%", ""))
 

@@ -9,6 +9,7 @@ import com.apoorvdarshan.calorietracker.models.FoodEntry
 import com.apoorvdarshan.calorietracker.models.FoodSource
 import com.apoorvdarshan.calorietracker.models.MealType
 import com.apoorvdarshan.calorietracker.models.UserProfile
+import com.apoorvdarshan.calorietracker.models.WeightEntry
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import java.time.DayOfWeek
@@ -17,6 +18,7 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import kotlin.math.max
 import kotlin.math.roundToInt
+import kotlin.math.roundToLong
 
 enum class DiaryFormat(val label: String, val ext: String, val mime: String) {
     JSON("JSON", "json", "application/json"),
@@ -52,6 +54,7 @@ object DiaryExporter {
         customEnd: LocalDate,
         entries: List<FoodEntry>,
         waterEntries: List<WaterEntry> = emptyList(),
+        weightEntries: List<WeightEntry> = emptyList(),
     ): Pair<LocalDate, LocalDate> {
         val today = LocalDate.now()
         return when (range) {
@@ -59,8 +62,10 @@ object DiaryExporter {
             DiaryRange.THIS_WEEK -> today.with(DayOfWeek.MONDAY) to today
             DiaryRange.THIS_MONTH -> today.withDayOfMonth(1) to today
             DiaryRange.ALL_TIME -> {
-                val earliest = (entries.map { it.timestamp.atZone(zone).toLocalDate() } + waterEntries.map { it.date.atZone(zone).toLocalDate() }).minOrNull() ?: today
-                earliest to today
+                val logged = entries.map { it.timestamp } + waterEntries.map { it.date } + weightEntries.map { it.date }
+                val earliest = logged.minOrNull()?.atZone(zone)?.toLocalDate() ?: today
+                // Only planned food so far (#840): nothing has been eaten yet.
+                minOf(earliest, today) to today
             }
             DiaryRange.CUSTOM -> customStart to customEnd
         }
@@ -76,6 +81,7 @@ object DiaryExporter {
         mealDisplay: (MealType) -> String,
         waterEntries: List<WaterEntry> = emptyList(),
         energyUnit: EnergyUnit = EnergyUnit.KCAL,
+        weightEntries: List<WeightEntry> = emptyList(),
     ): Pair<String, String>? {
         val lo = if (start.isAfter(end)) end else start
         val hi = if (start.isAfter(end)) start else end
@@ -89,7 +95,9 @@ object DiaryExporter {
             .toSortedMap()
         val water = waterEntries.filter { it.date.atZone(zone).toLocalDate() in lo..hi }
             .sortedBy { it.date }.groupBy { it.date.atZone(zone).toLocalDate() }
-        val days = (byDay.keys + water.keys).associateWith { byDay[it].orEmpty() }.toSortedMap()
+        val weight = weightEntries.filter { it.date.atZone(zone).toLocalDate() in lo..hi }
+            .sortedBy { it.date }.groupBy { it.date.atZone(zone).toLocalDate() }
+        val days = (byDay.keys + water.keys + weight.keys).associateWith { byDay[it].orEmpty() }.toSortedMap()
         if (days.isEmpty()) return null
 
         val targets = Targets(
@@ -100,9 +108,9 @@ object DiaryExporter {
         )
 
         val content = when (format) {
-            DiaryFormat.JSON -> json(days, lo, hi, targets, water)
-            DiaryFormat.MARKDOWN -> markdown(days, lo, hi, targets, mealDisplay, water, energyUnit)
-            DiaryFormat.CSV -> csv(days, water, energyUnit)
+            DiaryFormat.JSON -> json(days, lo, hi, targets, water, weight)
+            DiaryFormat.MARKDOWN -> markdown(days, lo, hi, targets, mealDisplay, water, weight, energyUnit)
+            DiaryFormat.CSV -> csv(days, water, weight, energyUnit)
         }
         val name = "Fud-Food-Diary-${dayFmt.format(lo)}_to_${dayFmt.format(hi)}.${format.ext}"
         return name to content
@@ -129,6 +137,8 @@ object DiaryExporter {
         if (source == FoodSource.MANUAL) "manually_edited" else "ai_estimated"
 
     private fun r1(x: Double): Double = (x * 10).roundToInt() / 10.0
+    /** Body weight keeps two decimals, so a reading logged in pounds converts back to the same 0.1 lb. */
+    private fun r2(x: Double): Double = (x * 100).roundToLong() / 100.0
     private fun optionalNumber(x: Double?, missing: String = ""): String = x?.let { r1(it).toString() } ?: missing
     private fun time(entry: FoodEntry): String = timeFmt.format(entry.timestamp.atZone(zone))
 
@@ -157,14 +167,15 @@ object DiaryExporter {
     )
     @Serializable private data class MealDto(val type: String, val items: List<ItemDto>)
     @Serializable private data class WaterDto(val entry_id: String, val time: String, val milliliters: Int)
-    @Serializable private data class DayDto(val date: String, val totals: Macro, val targets: Macro, val remaining: Macro, val meals: List<MealDto>, val water_entries: List<WaterDto>, val water_total_ml: Long)
+    @Serializable private data class WeightDto(val entry_id: String, val time: String, val weight_kg: Double)
+    @Serializable private data class DayDto(val date: String, val totals: Macro, val targets: Macro, val remaining: Macro, val meals: List<MealDto>, val water_entries: List<WaterDto>, val water_total_ml: Long, val weight_entries: List<WeightDto>)
     @Serializable private data class RangeDto(val start: String, val end: String)
     @Serializable private data class MetaDto(val app: String, val format_version: String, val date_range: RangeDto)
     @Serializable private data class Doc(val export: MetaDto, val days: List<DayDto>)
 
     private val jsonPretty = Json { prettyPrint = true; encodeDefaults = true }
 
-    private fun json(byDay: Map<LocalDate, List<FoodEntry>>, lo: LocalDate, hi: LocalDate, t: Targets, water: Map<LocalDate, List<WaterEntry>>): String {
+    private fun json(byDay: Map<LocalDate, List<FoodEntry>>, lo: LocalDate, hi: LocalDate, t: Targets, water: Map<LocalDate, List<WaterEntry>>, weight: Map<LocalDate, List<WeightEntry>>): String {
         val days = byDay.map { (date, dayEntries) ->
             val tot = totals(dayEntries)
             val mealDtos = meals(dayEntries).map { (mt, items) ->
@@ -219,10 +230,11 @@ object DiaryExporter {
                 meals = mealDtos,
                 water_entries = water[date].orEmpty().map { WaterDto(it.id.toString(), timeFmt.format(it.date.atZone(zone)), it.milliliters) },
                 water_total_ml = water[date].orEmpty().sumOf { it.milliliters.toLong() },
+                weight_entries = weight[date].orEmpty().map { WeightDto(it.id.toString(), timeFmt.format(it.date.atZone(zone)), r2(it.weightKg)) },
             )
         }
         val doc = Doc(
-            export = MetaDto("Fud AI", "1.5", RangeDto(dayFmt.format(lo), dayFmt.format(hi))),
+            export = MetaDto("Fud AI", "1.6", RangeDto(dayFmt.format(lo), dayFmt.format(hi))),
             days = days,
         )
         return jsonPretty.encodeToString(Doc.serializer(), doc)
@@ -235,6 +247,7 @@ object DiaryExporter {
         lo: LocalDate, hi: LocalDate, t: Targets,
         mealDisplay: (MealType) -> String,
         water: Map<LocalDate, List<WaterEntry>>,
+        weight: Map<LocalDate, List<WeightEntry>>,
         energyUnit: EnergyUnit,
     ): String {
         val sb = StringBuilder()
@@ -256,6 +269,10 @@ object DiaryExporter {
             if (!water[date].isNullOrEmpty()) {
                 sb.append("### Water\n| Time | Amount (ml) |\n|---|---:|\n")
                 water[date].orEmpty().forEach { sb.append("| ${timeFmt.format(it.date.atZone(zone))} | ${it.milliliters} |\n") }
+            }
+            if (!weight[date].isNullOrEmpty()) {
+                sb.append("### Body weight\n| Time | Weight (kg) |\n|---|---:|\n")
+                weight[date].orEmpty().forEach { sb.append("| ${timeFmt.format(it.date.atZone(zone))} | ${r2(it.weightKg)} |\n") }
             }
             for ((mt, items) in meals(dayEntries)) {
                 sb.append("### ${mealDisplay(mt)}\n")
@@ -289,13 +306,15 @@ object DiaryExporter {
     private fun csv(
         byDay: Map<LocalDate, List<FoodEntry>>,
         water: Map<LocalDate, List<WaterEntry>>,
+        weight: Map<LocalDate, List<WeightEntry>>,
         energyUnit: EnergyUnit,
     ): String {
         // Values stay the stored kcal. A kJ user gets the unit in the column name,
         // like the other unit-suffixed columns; kcal exports keep the original header.
         val caloriesColumn = if (energyUnit == EnergyUnit.KJ) "calories_kcal" else "calories"
+        // Body weight is always the stored kg, so the header stays the same when the weight unit changes.
         val sb = StringBuilder()
-        sb.append("date,meal,time,food,weight_g,$caloriesColumn,protein_g,carbs_g,fat_g,sugar_g,added_sugar_g,fiber_g,saturated_fat_g,monounsaturated_fat_g,polyunsaturated_fat_g,cholesterol_mg,caffeine_mg,sodium_mg,potassium_mg,trans_fat_g,calcium_mg,iron_mg,magnesium_mg,zinc_mg,vitamin_a_mcg,vitamin_c_mg,vitamin_d_mcg,vitamin_b12_mcg,vitamin_e_mg,vitamin_k_mcg,folate_mcg,omega3_g,source,note,ingredients,entry_type,water_ml,water_total_ml\n")
+        sb.append("date,meal,time,food,weight_g,$caloriesColumn,protein_g,carbs_g,fat_g,sugar_g,added_sugar_g,fiber_g,saturated_fat_g,monounsaturated_fat_g,polyunsaturated_fat_g,cholesterol_mg,caffeine_mg,sodium_mg,potassium_mg,trans_fat_g,calcium_mg,iron_mg,magnesium_mg,zinc_mg,vitamin_a_mcg,vitamin_c_mg,vitamin_d_mcg,vitamin_b12_mcg,vitamin_e_mg,vitamin_k_mcg,folate_mcg,omega3_g,source,note,ingredients,entry_type,water_ml,water_total_ml,body_weight_kg\n")
         for ((date, dayEntries) in byDay) {
             val d = dayFmt.format(date)
             for ((mt, items) in meals(dayEntries)) {
@@ -312,18 +331,24 @@ object DiaryExporter {
                         optionalNumber(e.vitaminA), optionalNumber(e.vitaminC), optionalNumber(e.vitaminD),
                         optionalNumber(e.vitaminB12), optionalNumber(e.vitaminE), optionalNumber(e.vitaminK),
                         optionalNumber(e.folate), optionalNumber(e.omega3),
-                        sourceLabel(e.source), e.customNote ?: "", ingredientsText(e), "food", "", "",
+                        sourceLabel(e.source), e.customNote ?: "", ingredientsText(e), "food", "", "", "",
                     )
                     sb.append(cols.joinToString(",") { csvEscape(it) }).append("\n")
                 }
             }
+            weight[date].orEmpty().forEach { entry ->
+                val cols = MutableList(39) { "" }
+                cols[0] = d; cols[2] = timeFmt.format(entry.date.atZone(zone)); cols[3] = "Body weight"
+                cols[35] = "weight"; cols[38] = r2(entry.weightKg).toString()
+                sb.append(cols.joinToString(",", transform = ::csvEscape)).append("\n")
+            }
             water[date].orEmpty().forEach { entry ->
-                val cols = MutableList(38) { "" }
+                val cols = MutableList(39) { "" }
                 cols[0] = d; cols[2] = timeFmt.format(entry.date.atZone(zone)); cols[3] = "Water"
                 cols[35] = "water"; cols[36] = entry.milliliters.toString()
                 sb.append(cols.joinToString(",", transform = ::csvEscape)).append("\n")
             }
-            val summary = MutableList(38) { "" }
+            val summary = MutableList(39) { "" }
             summary[0] = d; summary[35] = "water_total"
             summary[37] = water[date].orEmpty().sumOf { it.milliliters.toLong() }.toString()
             sb.append(summary.joinToString(",")).append("\n")

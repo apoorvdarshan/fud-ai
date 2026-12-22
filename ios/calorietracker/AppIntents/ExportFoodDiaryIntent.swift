@@ -57,7 +57,7 @@ struct ExportFoodDiaryIntent: AppIntent {
         var errorDescription: String? {
             switch self {
             case .noData:
-                return String(localized: "There are no food or water entries in the selected range.")
+                return String(localized: "There are no food, water, or weight entries in the selected range.")
             case .unreadableData:
                 return String(localized: "Some diary data could not be read. Open Fud AI to recover it before exporting.")
             }

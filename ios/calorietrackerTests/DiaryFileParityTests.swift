@@ -13,9 +13,8 @@ struct DiaryFileParityTests {
         let foods = shared.foods.list.map(food)
         let water = shared.water.list.map(water)
         #expect(try exported(shared, foods, water, .json) == NSDictionary(dictionary: shared.exports.ios.value as! [String: Any]))
-        // The body weight column comes after the ones both apps have.
         let csv = try text(shared, foods, water, .csv)
-        for row in shared.csvRows.strings { #expect(csv.contains("\n\(row),\n")) }
+        for row in shared.csvRows.strings { #expect(csv.contains("\n\(row)\n")) }
         let markdown = try text(shared, foods, water, .markdown)
         for row in shared.markdownRows.strings { #expect(markdown.contains("\n\(row)\n")) }
     }

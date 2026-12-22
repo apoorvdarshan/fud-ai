@@ -10,11 +10,10 @@ these rules, and their tests read `examples.json`.
 2. Amounts are rounded to 0.1, halves up, amino acids to 0.001. Unrounded amounts are
    added up first. What remains of a goal is never below 0.
 3. `exports.ios` and `exports.android` are the files each app writes for this diary.
-   They differ in three ways: iOS also writes body weight (format 1.6), leaves out what
-   isn't known where Android writes `null`, and writes ids in capitals.
-4. `csvRows` and `markdownRows` are the rows of the first three foods. iOS has one more
-   CSV column at the end, for body weight. A CSV field with a comma, a quote or a line
-   break is quoted. In Markdown, `|` becomes `/`.
+   They differ in two ways: iOS leaves out what isn't known where Android writes
+   `null`, and writes ids in capitals. Body weight is always in kg, rounded to 0.01.
+4. `csvRows` and `markdownRows` are the rows of the first three foods. A CSV field with
+   a comma, a quote or a line break is quoted. In Markdown, `|` becomes `/`.
 5. Importing either file and exporting it again gives the same entries. The totals are
    then those of the rounded amounts, so they can differ by a little. Body weight is
    not imported.

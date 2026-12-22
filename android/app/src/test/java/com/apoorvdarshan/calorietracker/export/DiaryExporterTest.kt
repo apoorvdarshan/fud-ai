@@ -6,6 +6,7 @@ import com.apoorvdarshan.calorietracker.models.FoodSource
 import com.apoorvdarshan.calorietracker.models.MealType
 import com.apoorvdarshan.calorietracker.models.MealIngredient
 import com.apoorvdarshan.calorietracker.models.UserProfile
+import com.apoorvdarshan.calorietracker.models.WeightEntry
 import com.google.gson.JsonParser
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -86,6 +87,26 @@ class DiaryExporterTest {
         org.junit.Assert.assertThrows(DiaryImportException::class.java) { DiaryImporter.parse(json.replace("10:15", "25:15")) }
     }
 
+    @Test fun bodyWeightIsInEveryFormat() {
+        val day = LocalDate.of(2026, 9, 3)
+        val weight = WeightEntry(date = day.atTime(7, 5).atZone(ZoneId.systemDefault()).toInstant(), weightKg = 160 / 2.20462)
+        val outside = weight.copy(id = java.util.UUID.randomUUID(), date = weight.date.minusSeconds(86400))
+        fun export(format: DiaryFormat) = requireNotNull(DiaryExporter.build(
+            entries = emptyList(), start = day, end = day, format = format,
+            profile = null, mealDisplay = { it.name }, weightEntries = listOf(weight, outside))).second
+        val days = JsonParser.parseString(export(DiaryFormat.JSON)).asJsonObject["days"].asJsonArray
+        val weighIn = days.single().asJsonObject["weight_entries"].asJsonArray.single().asJsonObject
+        assertEquals("07:05", weighIn["time"].asString)
+        assertEquals(72.57, weighIn["weight_kg"].asDouble, 0.0)
+        assertTrue(export(DiaryFormat.MARKDOWN).contains("### Body weight\n| Time | Weight (kg) |\n|---|---:|\n| 07:05 | 72.57 |\n"))
+        val csv = export(DiaryFormat.CSV).trimEnd().lines().map { it.split(',') }
+        assertTrue(csv.all { it.size == csv[0].size })
+        assertEquals("body_weight_kg", csv[0].last())
+        assertEquals(listOf("2026-09-03", "07:05", "Body weight", "weight", "72.57"), listOf(0, 2, 3, 35, 38).map { csv[1][it] })
+        assertEquals("water_total", csv[2][35])
+        assertEquals(day.minusDays(1), DiaryExporter.resolveRange(DiaryRange.ALL_TIME, day, day, emptyList(), weightEntries = listOf(weight, outside)).first)
+    }
+
     @Test fun mixedDiaryFiltersWaterAndPreservesNutrition() {
         val food = nutrientEntry()
         val date = food.timestamp.atZone(ZoneId.systemDefault()).toLocalDate()
@@ -115,7 +136,7 @@ class DiaryExporterTest {
         val date = entry.timestamp.atZone(ZoneId.systemDefault()).toLocalDate()
         val (_, json) = requireNotNull(build(entry, date, DiaryFormat.JSON))
         val root = JsonParser.parseString(json).asJsonObject
-        assertEquals("1.5", root["export"].asJsonObject["format_version"].asString)
+        assertEquals("1.6", root["export"].asJsonObject["format_version"].asString)
         val item = root["days"].asJsonArray[0].asJsonObject["meals"].asJsonArray[0]
             .asJsonObject["items"].asJsonArray[0].asJsonObject
 

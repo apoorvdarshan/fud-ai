@@ -55,7 +55,7 @@ struct ExportDiaryView: View {
                     .listRowInsets(EdgeInsets())
                     .listRowBackground(Color.clear)
                 } footer: {
-                    Text("Exports your logged meals, nutrition totals, and water intake as a file you can save or send to another app.")
+                    Text("Exports your logged meals, nutrition totals, water intake, and body weight as a file you can save or send to another app.")
                 }
             }
             .navigationTitle("Export Food Diary")
@@ -68,7 +68,7 @@ struct ExportDiaryView: View {
             .alert("Nothing to export", isPresented: $emptyNotice) {
                 Button("OK", role: .cancel) {}
             } message: {
-                Text("There are no food or water entries in the selected range.")
+                Text("There are no food, water, or weight entries in the selected range.")
             }
         }
     }

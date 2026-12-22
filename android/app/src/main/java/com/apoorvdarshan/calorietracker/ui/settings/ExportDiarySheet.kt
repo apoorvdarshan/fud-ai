@@ -145,10 +145,11 @@ fun ExportDiarySheet(
                         scope.launch {
                             val entries = container.foodRepository.entries.first()
                             val water = container.waterRepository.entries.first()
-                            val (lo, hi) = DiaryExporter.resolveRange(range, customStart, customEnd, entries, water)
+                            val weight = container.weightRepository.entries.first()
+                            val (lo, hi) = DiaryExporter.resolveRange(range, customStart, customEnd, entries, water, weight)
                             val result = DiaryExporter.build(
                                 entries = entries, start = lo, end = hi, format = format,
-                                waterEntries = water, profile = profile, mealDisplay = { mealNames[it] ?: it.name },
+                                waterEntries = water, weightEntries = weight, profile = profile, mealDisplay = { mealNames[it] ?: it.name },
                                 energyUnit = container.prefs.energyUnit.first(),
                             )
                             if (result == null) {
@@ -178,6 +179,12 @@ fun ExportDiarySheet(
             ) {
                 Text(stringResource(R.string.export_action), color = Color.White, fontWeight = FontWeight.Bold, fontSize = 16.sp)
             }
+
+            Text(
+                stringResource(R.string.export_diary_explanation),
+                fontSize = 13.sp,
+                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
+            )
         }
     }
 

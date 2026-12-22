@@ -26,11 +26,11 @@ enum DiaryExportRange: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var label: String {
         switch self {
-        case .today: return "Today"
-        case .thisWeek: return "This week"
-        case .thisMonth: return "This month"
-        case .allTime: return "All time"
-        case .custom: return "Custom"
+        case .today: return String(localized: "Today")
+        case .thisWeek: return String(localized: "This week")
+        case .thisMonth: return String(localized: "This month")
+        case .allTime: return String(localized: "All time")
+        case .custom: return String(localized: "Custom")
         }
     }
 }

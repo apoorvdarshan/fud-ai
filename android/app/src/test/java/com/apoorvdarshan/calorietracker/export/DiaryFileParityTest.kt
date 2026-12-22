@@ -8,6 +8,7 @@ import com.apoorvdarshan.calorietracker.models.MealIngredient
 import com.apoorvdarshan.calorietracker.models.MealType
 import com.apoorvdarshan.calorietracker.models.UserProfile
 import com.apoorvdarshan.calorietracker.models.WaterEntry
+import com.apoorvdarshan.calorietracker.models.WeightEntry
 import com.apoorvdarshan.calorietracker.rows
 import com.apoorvdarshan.calorietracker.sharedName
 import com.google.gson.JsonElement
@@ -127,7 +128,8 @@ class DiaryFileParityTest {
         val profile = UserProfile(
             customCalories = goals["calories"].int, customProtein = goals["protein_g"].int, customCarbs = goals["carbs_g"].int, customFat = goals["fat_g"].int,
         )
-        val file = DiaryExporter.build(foods, shared["range"][0].date, shared["range"][1].date, format, profile, { it.name }, water)
+        val weights = shared.rows("weights").map { WeightEntry(UUID.fromString(it[0].string), at(it[1]), it[2].double) }
+        val file = DiaryExporter.build(foods, shared["range"][0].date, shared["range"][1].date, format, profile, { it.name }, water, weightEntries = weights)
         return checkNotNull(file).second
     }
 

@@ -15,6 +15,7 @@ struct ChatService {
         case networkError(Error)
         case apiError(String)
         case invalidResponse
+        case requestFailed(AIErrorKind)
 
         var errorDescription: String? {
             switch self {
@@ -38,6 +39,8 @@ struct ChatService {
                     localized: "Could not understand the AI response. Please try again.",
                     comment: "Coach chat error when the AI provider's reply can't be read."
                 )
+            case .requestFailed(let kind):
+                return kind.message
             }
         }
     }
@@ -243,7 +246,7 @@ struct ChatService {
             if let imageData {
                 if #available(iOS 27.0, *) {
                     guard let image = UIImage(data: imageData) else {
-                        throw ChatError.apiError("Could not read the attached photo.")
+                        throw ChatError.requestFailed(.imageConversion)
                     }
                     let session = LanguageModelSession(instructions: onDeviceInstructions)
                     let response = try await session.respond {
@@ -258,7 +261,7 @@ struct ChatService {
                     }
                     return response.content.trimmingCharacters(in: .whitespacesAndNewlines)
                 }
-                throw ChatError.apiError("Apple Intelligence photo messages require iOS 27 or later.")
+                throw ChatError.requestFailed(.textOnly)
             }
             return try await OnDeviceAIService.respond(
                 to: prompt,
@@ -267,7 +270,7 @@ struct ChatService {
         }
         #endif
 
-        throw ChatError.apiError("Apple Intelligence requires iOS 26 or later on a supported iPhone.")
+        throw ChatError.requestFailed(.unsupportedDevice)
     }
 
     // MARK: - System prompt builder
@@ -464,7 +467,7 @@ struct ChatService {
             )
         }
         guard let url = URL(string: "\(baseURL)/chat/completions") else {
-            throw ChatError.apiError("Invalid API URL.")
+            throw ChatError.requestFailed(.invalidURL)
         }
 
         var messages: [[String: Any]] = [["role": "system", "content": systemPrompt]]
@@ -513,7 +516,7 @@ struct ChatService {
                     throw ChatError.invalidResponse
                 }
                 if (choice["finish_reason"] as? String) == "error" {
-                    throw ChatError.apiError(errorMessage ?? "The AI provider returned an error.")
+                    throw errorMessage.map(ChatError.apiError) ?? ChatError.requestFailed(.generic)
                 }
                 guard let message = choice["message"] as? [String: Any]
                 else { throw ChatError.invalidResponse }
@@ -529,7 +532,7 @@ struct ChatService {
             if (choice["finish_reason"] as? String) == "length" || (!hasToolCalls && !hasContent && hasReasoning) {
                 (choice, message) = try await request(compactRetry: true)
                 if (choice["finish_reason"] as? String) == "length" {
-                    throw ChatError.apiError("The AI response was truncated twice. Try a shorter question or another model.")
+                    throw ChatError.requestFailed(.truncated)
                 }
             }
 
@@ -559,7 +562,7 @@ struct ChatService {
             }
             throw ChatError.invalidResponse
         }
-        throw ChatError.apiError("Coach exceeded the tool-call round limit. Try rephrasing your question.")
+        throw ChatError.apiError(String(localized: "Coach exceeded the tool-call round limit. Try rephrasing your question."))
     }
 
     /// Responses uses flattened tool declarations and stateless replay of the
@@ -619,7 +622,7 @@ struct ChatService {
                 ))
             }
         }
-        throw ChatError.apiError("Coach exceeded the tool-call round limit. Try rephrasing your question.")
+        throw ChatError.apiError(String(localized: "Coach exceeded the tool-call round limit. Try rephrasing your question."))
     }
 
     private static func openAIUserContent(text: String, imageData: Data) -> [[String: Any]] {
@@ -650,7 +653,7 @@ struct ChatService {
     private static func callAnthropic(baseURL: String, model: String, apiKey: String?, systemPrompt: String, history: [ChatMessage], newUserMessage: String, imageData: Data?, tools: CoachTools) async throws -> String {
         guard let apiKey else { throw ChatError.noAPIKey }
         guard let url = URL(string: "\(baseURL)/messages") else {
-            throw ChatError.apiError("Invalid API URL.")
+            throw ChatError.requestFailed(.invalidURL)
         }
         var messages: [[String: Any]] = []
         for msg in history {
@@ -714,7 +717,7 @@ struct ChatService {
             }
             throw ChatError.invalidResponse
         }
-        throw ChatError.apiError("Coach exceeded the tool-call round limit. Try rephrasing your question.")
+        throw ChatError.apiError(String(localized: "Coach exceeded the tool-call round limit. Try rephrasing your question."))
     }
 
     private static func anthropicUserContent(text: String, imageData: Data) -> [[String: Any]] {
@@ -767,7 +770,7 @@ struct ChatService {
     private static func callGemini(baseURL: String, model: String, apiKey: String?, systemPrompt: String, history: [ChatMessage], newUserMessage: String, imageData: Data?, tools: CoachTools) async throws -> String {
         guard let apiKey else { throw ChatError.noAPIKey }
         guard let url = URL(string: "\(baseURL)/models/\(model):generateContent") else {
-            throw ChatError.apiError("Invalid API URL.")
+            throw ChatError.requestFailed(.invalidURL)
         }
 
         var contents: [[String: Any]] = []
@@ -830,7 +833,7 @@ struct ChatService {
             }
             throw ChatError.invalidResponse
         }
-        throw ChatError.apiError("Coach exceeded the tool-call round limit. Try rephrasing your question.")
+        throw ChatError.apiError(String(localized: "Coach exceeded the tool-call round limit. Try rephrasing your question."))
     }
 
     @MainActor
@@ -987,7 +990,7 @@ struct ChatService {
             }
             throw ChatError.invalidResponse
         }
-        throw ChatError.apiError("Coach exceeded the tool-call round limit. Try rephrasing your question.")
+        throw ChatError.apiError(String(localized: "Coach exceeded the tool-call round limit. Try rephrasing your question."))
     }
 
     private static func geminiUserParts(text: String, imageData: Data?) -> [[String: Any]] {
@@ -1026,7 +1029,7 @@ struct ChatService {
 
         // Retry transient overload responses (503/429/529) with exponential backoff: 1s, 2s, 4s.
         let retryDelaysNs: [UInt64] = [1_000_000_000, 2_000_000_000, 4_000_000_000]
-        var lastError: ChatError = .apiError("Request failed")
+        var lastError: ChatError = .requestFailed(.generic)
 
         for attempt in 0...retryDelaysNs.count {
             let (data, response): (Data, URLResponse)
@@ -1042,7 +1045,7 @@ struct ChatService {
 
             let parsedRaw = parseErrorMessage(from: data) ?? ""
             let parsed = parsedRaw.isEmpty ? "HTTP \(http.statusCode)" : parsedRaw
-            lastError = .apiError(friendlyMessage(for: http.statusCode, raw: parsed))
+            lastError = friendlyError(for: http.statusCode, raw: parsed)
 
             let isRetryable = http.statusCode == 503
                            || http.statusCode == 529
@@ -1067,8 +1070,7 @@ struct ChatService {
         return nil
     }
 
-    private static func friendlyMessage(for status: Int, raw: String) -> String {
-        let keyRejected = "Your API key was rejected. Open Settings → AI Models and re-paste a valid key."
+    private static func friendlyError(for status: Int, raw: String) -> ChatError {
         // A bad/expired Gemini key comes back as HTTP 400 (INVALID_ARGUMENT), not 401/403, so
         // match the key-invalid markers in the provider message (mirrors Android #99/#113).
         let hasKeyInvalidMarker = raw.range(of: "api key not valid", options: .caseInsensitive) != nil
@@ -1077,15 +1079,15 @@ struct ChatService {
             || raw.range(of: "api_key_expired", options: .caseInsensitive) != nil
         switch status {
         case 503, 529:
-            return "The AI provider is overloaded right now. We retried a few times — please try again in a minute, or switch to a different provider/model in Settings → AI Models."
+            return .requestFailed(.overloaded)
         case 429:
-            return "Rate limit hit on your API key. Wait a minute, or switch to another provider in Settings → AI Models."
+            return .requestFailed(.rateLimited)
         case 400 where hasKeyInvalidMarker:
-            return keyRejected
+            return .requestFailed(.keyRejected)
         case 401, 403:
-            return keyRejected
+            return .requestFailed(.keyRejected)
         default:
-            return raw
+            return .apiError(raw)
         }
     }
 }

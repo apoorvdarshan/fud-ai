@@ -34,11 +34,11 @@ struct OnDeviceAIService {
         case .available:
             "Available on this iPhone"
         case .unavailable(.deviceNotEligible):
-            "This iPhone does not support Apple Intelligence"
+            String(localized: "This iPhone does not support Apple Intelligence")
         case .unavailable(.appleIntelligenceNotEnabled):
-            "Enable Apple Intelligence in iPhone Settings"
+            String(localized: "Enable Apple Intelligence in iPhone Settings")
         case .unavailable(.modelNotReady):
-            "The on-device model is still downloading"
+            String(localized: "The on-device model is still downloading")
         }
     }
 

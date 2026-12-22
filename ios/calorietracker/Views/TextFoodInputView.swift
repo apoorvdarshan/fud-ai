@@ -12,10 +12,10 @@ struct TextFoodInputView: View {
     var onSubmit: (String) -> Void
 
     var placeholders = [
-        "2 eggs, toast with butter and a coffee",
-        "Chipotle burrito bowl with chicken and rice",
-        "Domino's pepperoni pizza, 2 slices",
-        "Greek yogurt with granola and blueberries",
+        String(localized: "2 eggs, toast with butter and a coffee"),
+        String(localized: "Chipotle burrito bowl with chicken and rice"),
+        String(localized: "Domino's pepperoni pizza, 2 slices"),
+        String(localized: "Greek yogurt with granola and blueberries"),
     ]
 
     private let timer = Timer.publish(every: 2, on: .main, in: .common).autoconnect()

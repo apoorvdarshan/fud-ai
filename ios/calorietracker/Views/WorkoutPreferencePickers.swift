@@ -459,7 +459,7 @@ struct WorkoutRPEScalePickerRow: View {
             systemImage: systemImage,
             selection: $selection,
             options: StrengthWorkoutRPEScale.allCases,
-            label: \.title
+            label: \.localizedTitle
         )
     }
 }
@@ -657,7 +657,7 @@ struct WorkoutSplitPickerRow: View {
             systemImage: systemImage,
             selection: $selection,
             options: StrengthWorkoutSplit.selectableCases,
-            label: \.title,
+            label: \.localizedTitle,
             help: .trainingSplit
         )
     }

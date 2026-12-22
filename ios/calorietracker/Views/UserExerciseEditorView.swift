@@ -58,32 +58,32 @@ struct UserExerciseEditorView: View {
                         .disabled(isFillingWithAI)
 
                     Picker("Level", selection: $draft.rawLevel) {
-                        ForEach(levelOptions, id: \.self) { Text($0).tag($0) }
+                        ForEach(levelOptions, id: \.self) { Text(ExerciseLabels.term($0)).tag($0) }
                     }
 
                     Picker("Category", selection: $draft.category) {
-                        ForEach(categoryOptions, id: \.self) { Text($0).tag($0) }
+                        ForEach(categoryOptions, id: \.self) { Text(ExerciseLabels.term($0)).tag($0) }
                     }
                     .disabled(isFillingWithAI)
                 }
 
                 Section("Muscles & equipment") {
-                    musclePicker(title: "Primary muscles", selection: $draft.primaryMuscles, options: catalog.availablePrimaryMuscles)
+                    musclePicker(title: String(localized: "Primary muscles"), selection: $draft.primaryMuscles, options: catalog.availablePrimaryMuscles)
                         .disabled(isFillingWithAI)
-                    musclePicker(title: "Secondary muscles", selection: $draft.secondaryMuscles, options: catalog.availableSecondaryMuscles)
+                    musclePicker(title: String(localized: "Secondary muscles"), selection: $draft.secondaryMuscles, options: catalog.availableSecondaryMuscles)
                         .disabled(isFillingWithAI)
 
                     Picker("Equipment", selection: $draft.rawEquipment) {
-                        ForEach(equipmentOptions, id: \.self) { Text($0).tag($0) }
+                        ForEach(equipmentOptions, id: \.self) { Text(ExerciseLabels.term($0)).tag($0) }
                     }
                     .disabled(isFillingWithAI)
 
                     Picker("Force", selection: $draft.force) {
-                        ForEach(forceOptions, id: \.self) { Text($0).tag($0) }
+                        ForEach(forceOptions, id: \.self) { Text(ExerciseLabels.term($0)).tag($0) }
                     }
 
                     Picker("Mechanic", selection: $draft.mechanic) {
-                        ForEach(mechanicOptions, id: \.self) { Text($0).tag($0) }
+                        ForEach(mechanicOptions, id: \.self) { Text(ExerciseLabels.term($0)).tag($0) }
                     }
                 }
 
@@ -242,7 +242,7 @@ struct UserExerciseEditorView: View {
                     toggleMuscle(muscle, in: selection)
                 } label: {
                     HStack {
-                        Text(muscle)
+                        Text(ExerciseLabels.term(muscle))
                         Spacer()
                         if selection.wrappedValue.contains(muscle) {
                             Image(systemName: "checkmark")

@@ -105,7 +105,11 @@ enum WaterUnit: String, CaseIterable, Identifiable {
     static let millilitersPerFluidOunce = 29.5735295625
 
     var id: String { rawValue }
-    var title: String { self == .milliliters ? "Milliliters" : "Fluid Ounces" }
+    var title: String {
+        self == .milliliters
+            ? String(localized: "Milliliters", table: "DiaryShortcuts")
+            : String(localized: "Fluid Ounces", table: "DiaryShortcuts")
+    }
     var symbol: String { self == .milliliters ? "ml" : "fl oz" }
     var accessibilityName: String { self == .milliliters ? "milliliters" : "fluid ounces" }
 

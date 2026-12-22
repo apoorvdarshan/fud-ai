@@ -63,11 +63,14 @@ enum SpeechProvider: String, CaseIterable, Codable, Identifiable {
     var displayName: String {
         switch self {
         case .nativeIOS: String(localized: "System Speech Recognition")
+        case .appleSpeechAnalyzer: String(localized: "Apple SpeechAnalyzer (On-Device)")
         case .whisperBase:
             LocalModelStrings.text(
                 "whisper.providerName",
                 defaultValue: "Whisper Base (On-Device)"
             )
+        case .parakeetV3: String(localized: "Parakeet v3 (On-Device)")
+        case .qwen3ASR: String(localized: "Qwen3-ASR 0.6B (On-Device)")
         case .openai: "OpenAI GPT-Transcribe"
         default: rawValue
         }
@@ -138,7 +141,7 @@ enum SpeechProvider: String, CaseIterable, Codable, Identifiable {
                 polish: "Rozpoznawanie mowy Apple z częściowymi wynikami na żywo. W zależności od urządzenia i języka może wymagać połączenia z siecią."
             )
         case .appleSpeechAnalyzer:
-            String(localized: "Apple SpeechAnalyzer transcribes on this iPhone after recording. Download the asset for the selected language first.")
+            String(localized: "Apple SpeechAnalyzer transcribes on this iPhone after recording. Download the speech files for the selected language first.")
         case .whisperBase:
             LocalModelStrings.text(
                 "whisper.providerDescription",

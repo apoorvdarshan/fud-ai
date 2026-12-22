@@ -31,7 +31,7 @@ struct QuickActionsSettingsView: View {
                     .tag(action.rawValue)
             }
         } label: {
-            Label(title, systemImage: numberIcon(for: title))
+            Label(LocalizedDisplayText.text(title), systemImage: numberIcon(for: title))
         }
         .pickerStyle(.menu)
         .tint(.secondary)

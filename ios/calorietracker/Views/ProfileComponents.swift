@@ -674,25 +674,25 @@ struct MealTimeSettingsView: View {
         List {
             Section {
                 mealTimePicker(
-                    title: "Breakfast starts",
+                    title: String(localized: "Breakfast starts"),
                     icon: "sunrise.fill",
                     minutes: $breakfastStartMinutes,
                     allowedMinutes: validRange(0, lunchStartMinutes - 15)
                 )
                 mealTimePicker(
-                    title: "Lunch starts",
+                    title: String(localized: "Lunch starts"),
                     icon: "sun.max.fill",
                     minutes: $lunchStartMinutes,
                     allowedMinutes: validRange(breakfastStartMinutes + 15, dinnerStartMinutes - 15)
                 )
                 mealTimePicker(
-                    title: "Dinner starts",
+                    title: String(localized: "Dinner starts"),
                     icon: "moon.fill",
                     minutes: $dinnerStartMinutes,
                     allowedMinutes: validRange(lunchStartMinutes + 15, snackStartMinutes - 15)
                 )
                 mealTimePicker(
-                    title: "Late snack starts",
+                    title: String(localized: "Late snack starts"),
                     icon: "cup.and.saucer.fill",
                     minutes: $snackStartMinutes,
                     allowedMinutes: validRange(dinnerStartMinutes + 15, 1439)
@@ -973,7 +973,7 @@ struct NutritionPickerSheet: View {
                                 onEditingChanged: { _ in },
                                 keyboardType: .numberPad,
                                 placeholder: "0",
-                                accessibilityLabel: "Custom \(label) goal"
+                                accessibilityLabel: String(localized: "Custom \(LocalizedDisplayText.text(label)) goal", comment: "Field for typing your own daily goal. The value is a nutrient, such as Fiber.")
                             )
                             .frame(height: 28)
 

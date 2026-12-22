@@ -914,9 +914,10 @@ extension FoodEntry {
 enum CombinedMeal {
     nonisolated static func combinedName(for entries: [FoodEntry]) -> String {
         let names = entries.map { $0.name.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
-        if names.isEmpty { return "Combined meal" }
+        if names.isEmpty { return String(localized: "Combined meal", comment: "Name given to a meal made from several foods that have no names.") }
         if names.count <= 3 { return names.joined(separator: " + ") }
-        return names.prefix(2).joined(separator: " + ") + " + \(names.count - 2) more"
+        let firstNames = names.prefix(2).joined(separator: " + ")
+        return String(localized: "\(firstNames) + \(names.count - 2) more", comment: "Name of a meal made from many foods: the first two food names, then how many more foods it has.")
     }
 
     nonisolated static func combine(_ entries: [FoodEntry]) -> FoodEntry {

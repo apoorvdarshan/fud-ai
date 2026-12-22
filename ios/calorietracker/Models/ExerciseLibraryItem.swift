@@ -5,13 +5,21 @@ nonisolated struct ExerciseLabels: Decodable {
     let terms: [String: String]
 
     static let current: Self = {
+        // The app's own words; all other terms come from the exercise dataset.
+        let appTerms = [
+            "Beginner": String(localized: "exercise.level.beginner", defaultValue: "Beginner", comment: "Difficulty level of an exercise"),
+            "Intermediate": String(localized: "exercise.level.intermediate", defaultValue: "Intermediate", comment: "Difficulty level of an exercise"),
+            "Expert": String(localized: "exercise.level.expert", defaultValue: "Expert", comment: "Difficulty level of an exercise"),
+            "Unspecified": String(localized: "exercise.unspecified", defaultValue: "Unspecified", comment: "An exercise detail, such as its equipment, is not known"),
+            "None": String(localized: "exercise.muscles.none", defaultValue: "None", comment: "An exercise has no secondary muscles"),
+        ]
         guard Bundle.main.preferredLocalizations.first?.hasPrefix("zh-Hans") == true,
               let url = Bundle.main.url(forResource: "exercise_labels", withExtension: "json"),
               let data = try? Data(contentsOf: url),
               let labels = try? JSONDecoder().decode(Self.self, from: data) else {
-            return Self(names: [:], terms: [:])
+            return Self(names: [:], terms: appTerms)
         }
-        return labels
+        return Self(names: labels.names, terms: appTerms.merging(labels.terms) { _, dataset in dataset })
     }()
 
     static func term(_ value: String) -> String { current.terms[value] ?? value }
@@ -65,11 +73,11 @@ struct ExerciseLibraryItem: Identifiable, Hashable {
     nonisolated var displayName: String { ExerciseLabels.current.names[id] ?? name }
 
     var primaryMusclesTitle: String {
-        primaryMuscles.isEmpty ? "Unspecified" : primaryMuscles.map(ExerciseLabels.term).joined(separator: ", ")
+        primaryMuscles.isEmpty ? ExerciseLabels.term("Unspecified") : primaryMuscles.map(ExerciseLabels.term).joined(separator: ", ")
     }
 
     var secondaryMusclesTitle: String {
-        secondaryMuscles.isEmpty ? "None" : secondaryMuscles.map(ExerciseLabels.term).joined(separator: ", ")
+        secondaryMuscles.isEmpty ? ExerciseLabels.term("None") : secondaryMuscles.map(ExerciseLabels.term).joined(separator: ", ")
     }
 
     var databaseMetadataSummary: String {

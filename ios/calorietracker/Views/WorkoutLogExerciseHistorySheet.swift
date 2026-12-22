@@ -55,9 +55,9 @@ struct WorkoutLogExerciseHistorySheet: View {
 
     private func dayTitle(for dateKey: String) -> String {
         guard let date = StrengthWorkoutStore.date(for: dateKey) else { return dateKey }
-        if Calendar.current.isDateInToday(date) { return "Today" }
-        if Calendar.current.isDateInYesterday(date) { return "Yesterday" }
-        if Calendar.current.isDate(date, inSameDayAs: selectedDate) { return "Selected day" }
+        if Calendar.current.isDateInToday(date) { return String(localized: "Today") }
+        if Calendar.current.isDateInYesterday(date) { return String(localized: "Yesterday") }
+        if Calendar.current.isDate(date, inSameDayAs: selectedDate) { return String(localized: "Selected day") }
         return date.formatted(.dateTime.weekday(.wide).month(.abbreviated).day().year())
     }
 }

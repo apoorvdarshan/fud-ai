@@ -924,8 +924,9 @@ final class StrengthWorkoutStore {
         apply(PersistedState())
     }
 
-    static let persistenceBlockedMessage =
-        "Your saved workout history is being protected and can't be changed right now. Update Fud AI to the latest version or restart the app and try again."
+    static let persistenceBlockedMessage = String(
+        localized: "Your saved workout history is being protected and can't be changed right now. Update Fud AI to the latest version or restart the app and try again."
+    )
 
     /// Applies `mutate` to memory and persists the result as one unit.
     ///

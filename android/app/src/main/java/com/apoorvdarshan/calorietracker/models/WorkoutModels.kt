@@ -631,8 +631,11 @@ object WorkoutBurnEstimator {
 }
 
 data class WorkoutSplitGroup(
+    /** Stays English: saved filters, picker keys and icons are looked up by it. */
     val title: String,
-    val muscles: Set<String>
+    val muscles: Set<String>,
+    /** True when the group is one library muscle rather than a training day. */
+    val isMuscle: Boolean = false
 ) {
     companion object {
         fun groups(split: WorkoutSplit, availableMuscles: List<String>): List<WorkoutSplitGroup> {
@@ -693,7 +696,7 @@ data class WorkoutSplitGroup(
         ): List<WorkoutSplitGroup> {
             val available = (availablePrimaryMuscles + availableSecondaryMuscles).toSet().sorted()
             val configured = groups(split, available).filter { it.muscles.isNotEmpty() }
-            return configured.ifEmpty { available.map { WorkoutSplitGroup(it, setOf(it)) } }
+            return configured.ifEmpty { available.map { WorkoutSplitGroup(it, setOf(it), isMuscle = true) } }
         }
     }
 }

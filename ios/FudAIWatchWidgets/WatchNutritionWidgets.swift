@@ -127,17 +127,17 @@ private struct WatchProteinWidgetView: View {
         case .accessoryCircular:
             NutrientCircularView(
                 value: WatchWidgetFormat.macro(snapshot.protein),
-                label: "prot",
+                label: String(localized: "prot", comment: "Short for protein, under the number in a small round watch widget."),
                 progress: snapshot.proteinProgress,
                 color: WatchWidgetPalette.protein,
                 icon: "bolt.fill"
             )
         case .accessoryRectangular:
             NutrientRectangularView(
-                title: "Protein",
+                title: String(localized: "Protein"),
                 value: "\(WatchWidgetFormat.macro(snapshot.protein))g",
-                subtitle: "of \(snapshot.proteinGoal)g",
-                footer: "\(WatchWidgetFormat.macro(snapshot.proteinRemaining))g left",
+                subtitle: String(localized: "of \(snapshot.proteinGoal)g", comment: "The daily protein goal, under the grams eaten."),
+                footer: String(localized: "\(WatchWidgetFormat.macro(snapshot.proteinRemaining))g left"),
                 progress: snapshot.proteinProgress,
                 color: WatchWidgetPalette.protein,
                 icon: "bolt.fill"
@@ -154,7 +154,7 @@ private struct WatchProteinWidgetView: View {
         default:
             NutrientCircularView(
                 value: WatchWidgetFormat.macro(snapshot.protein),
-                label: "prot",
+                label: String(localized: "prot", comment: "Short for protein, under the number in a small round watch widget."),
                 progress: snapshot.proteinProgress,
                 color: WatchWidgetPalette.protein,
                 icon: "bolt.fill"
@@ -186,9 +186,9 @@ private struct CaloriesRectangularView: View {
 
     var body: some View {
         NutrientRectangularView(
-            title: "Calories",
+            title: String(localized: "Calories"),
             value: "\(snapshot.displayCalories)",
-            subtitle: "of \(snapshot.displayCalorieGoal) \(snapshot.energyUnitSymbol)",
+            subtitle: String(localized: "of \(snapshot.displayCalorieGoal) \(snapshot.energyUnitSymbol)", comment: "The daily calorie goal and its unit, kcal or kJ, under the calories eaten."),
             footer: "P\(WatchWidgetFormat.macro(snapshot.protein)) C\(WatchWidgetFormat.macro(snapshot.carbs)) F\(WatchWidgetFormat.macro(snapshot.fat))",
             progress: snapshot.calorieProgress,
             color: WatchWidgetPalette.calories,

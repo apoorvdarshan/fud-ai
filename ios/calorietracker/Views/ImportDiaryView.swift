@@ -87,7 +87,7 @@ struct ImportDiaryView: View {
             )) {
                 Button("OK", role: .cancel) { errorMessage = nil }
             } message: {
-                Text(errorMessage ?? "The selected file could not be imported.")
+                Text(errorMessage ?? String(localized: "The selected file could not be imported."))
             }
             .alert("Import Complete", isPresented: Binding(
                 get: { importedCount != nil },

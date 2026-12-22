@@ -50,6 +50,11 @@ enum StrengthWorkoutRPEScale: String, Codable, CaseIterable, Identifiable {
         }
     }
 
+    /// Display name; `title` stays English for Coach. CR10 and Borg are names.
+    var localizedTitle: String {
+        self == .strength ? String(localized: "Strength 1–10", comment: "Name of an effort (RPE) scale for lifting") : title
+    }
+
     var subtitle: String {
         switch self {
         case .strength: return "1–10 effort, with 10 as maximum"
@@ -156,6 +161,9 @@ enum StrengthWorkoutSplit: String, Codable, CaseIterable, Identifiable {
         case .custom: return "Custom"
         }
     }
+
+    /// Display name; `title` stays English for Coach.
+    var localizedTitle: String { LocalizedDisplayText.text(title) }
 }
 
 enum StrengthWorkoutDuration: Int, Codable, CaseIterable, Identifiable {
@@ -669,9 +677,16 @@ enum StrengthWorkoutBurnEstimator {
 }
 
 struct StrengthWorkoutSplitGroup: Identifiable, Hashable {
+    /// Stays English: saved filters and icons are looked up by it.
     let title: String
     let muscles: Set<String>
+    /// True when the group is one library muscle rather than a training day.
+    var isMuscle = false
     var id: String { title }
+
+    var localizedTitle: String {
+        isMuscle ? ExerciseLabels.term(title) : LocalizedDisplayText.text(title)
+    }
 
     static func groups(for split: StrengthWorkoutSplit, availableMuscles: [String]) -> [StrengthWorkoutSplitGroup] {
         func matching(_ candidates: [String]) -> Set<String> {
@@ -744,7 +759,7 @@ struct StrengthWorkoutSplitGroup: Identifiable, Hashable {
         if !configured.isEmpty { return configured }
 
         return availableMuscles.map { muscle in
-            StrengthWorkoutSplitGroup(title: muscle, muscles: [muscle])
+            StrengthWorkoutSplitGroup(title: muscle, muscles: [muscle], isMuscle: true)
         }
     }
 }
@@ -784,7 +799,10 @@ enum StrengthExerciseLiftHistory {
 
     static func formatSetLine(_ set: StrengthExerciseLiftSet, displayUnit: WeightUnit) -> String {
         guard !set.reps.isEmpty else { return "" }
-        guard !set.weight.isEmpty else { return "\(set.reps) reps" }
+        guard !set.weight.isEmpty else {
+            guard let reps = Int(set.reps) else { return set.reps }
+            return String(localized: "\(reps) reps", comment: "Repetitions in one set done without added weight")
+        }
         let planned = StrengthPlannedSet(weight: set.weight, weightUnit: set.weightUnit, reps: set.reps)
         return "\(planned.displayWeight(in: displayUnit)) \(displayUnit.rawValue) × \(set.reps)"
     }

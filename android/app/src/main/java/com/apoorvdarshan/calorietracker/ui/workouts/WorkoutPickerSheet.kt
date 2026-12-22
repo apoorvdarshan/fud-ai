@@ -136,7 +136,8 @@ internal enum class WorkoutPickerSource {
 internal data class WorkoutPickerRequest(
     val title: String,
     val muscles: Set<String>,
-    val initialSource: WorkoutPickerSource
+    val initialSource: WorkoutPickerSource,
+    val isMuscle: Boolean = false
 ) {
     val contextId: String
         get() = buildString {
@@ -152,7 +153,7 @@ internal data class WorkoutPickerRequest(
     fun displayTitle(): String = when (title) {
         ALL_TITLE -> stringResource(R.string.workout_all_exercises)
         SAVED_TITLE -> stringResource(R.string.workout_saved_exercises)
-        else -> LocalExerciseLabels.current.term(title)
+        else -> LocalExerciseLabels.current.splitGroup(title, isMuscle)
     }
 
     companion object {
@@ -169,7 +170,8 @@ internal data class WorkoutPickerRequest(
         fun group(group: WorkoutSplitGroup) = WorkoutPickerRequest(
             title = group.title,
             muscles = group.muscles,
-            initialSource = WorkoutPickerSource.DATASET
+            initialSource = WorkoutPickerSource.DATASET,
+            isMuscle = group.isMuscle
         )
     }
 }

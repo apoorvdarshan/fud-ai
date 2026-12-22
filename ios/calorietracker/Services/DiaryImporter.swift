@@ -402,7 +402,7 @@ enum DiaryImporter {
         let supplements = item.supplemental_nutrients_g?.values ?? Dictionary<String, Double>().values
         guard !name.isEmpty, item.calories >= 0, required.allSatisfy(isNonNegative),
               optional.allSatisfy(isNonNegative), supplements.allSatisfy(isNonNegative) else {
-            throw DiaryImportError.invalidEntry(name.isEmpty ? "Unnamed food" : name)
+            throw DiaryImportError.invalidEntry(name.isEmpty ? String(localized: "Unnamed food") : name)
         }
     }
 

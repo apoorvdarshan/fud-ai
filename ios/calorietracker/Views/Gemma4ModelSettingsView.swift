@@ -163,11 +163,11 @@ struct Gemma4ModelSettingsView: View {
         switch modelManager.state {
         case .notDownloaded:
             if modelManager.variant == .e4b {
-                return String(localized: "3.66 GB download. Fud AI checks for an additional 1 GB of free installation headroom.")
+                return String(localized: "3.66 GB download. Installing it needs another 1 GB of free space.")
             }
             return localized(
                 "gemma.downloadDescription",
-                "2.59 GB download. Fud AI checks for an additional 1 GB of free installation headroom."
+                "2.59 GB download. Installing it needs another 1 GB of free space."
             )
         case .downloaded:
             if let size = modelManager.installedSizeDescription {

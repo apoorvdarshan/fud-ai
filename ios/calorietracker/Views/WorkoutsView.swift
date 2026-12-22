@@ -165,7 +165,6 @@ private struct ExerciseLibraryBrowserView: View {
 
             ResultsHeader(
                 count: displayItems.count,
-                noun: String(localized: "exercise"),
                 subtitle: selectedSort.title,
                 selectedSort: $selectedSort,
                 canReset: hasActiveFilters,
@@ -354,7 +353,7 @@ private struct ExerciseLibraryBrowserView: View {
 
                     filterMenuPill(
                         title: bodyPartFilterTitle,
-                        value: selectionTitle(selectedSplitGroupTitles),
+                        value: selectedSplitGroups.first?.localizedTitle ?? selectionTitle(selectedSplitGroupTitles),
                         systemImage: "square.grid.2x2",
                         isActive: !selectedSplitGroupTitles.isEmpty
                     ) {
@@ -367,6 +366,7 @@ private struct ExerciseLibraryBrowserView: View {
                         ForEach(splitGroups) { group in
                             muscleMenuChoice(
                                 group.title,
+                                label: group.localizedTitle,
                                 muscles: group.muscles,
                                 isSelected: selectedSplitGroupTitles.contains(group.title)
                             ) {
@@ -657,15 +657,16 @@ private struct ExerciseLibraryBrowserView: View {
 
     private func muscleMenuChoice(
         _ title: String,
+        label: String? = nil,
         muscles: Set<String>,
         isSelected: Bool,
         action: @escaping () -> Void
     ) -> some View {
         Button(action: action) {
             if isSelected {
-                Label(ExerciseLabels.term(title), systemImage: "checkmark")
+                Label(label ?? ExerciseLabels.term(title), systemImage: "checkmark")
             } else {
-                Label(ExerciseLabels.term(title), image: MuscleGlyphAsset.name(title: title, muscles: muscles))
+                Label(label ?? ExerciseLabels.term(title), image: MuscleGlyphAsset.name(title: title, muscles: muscles))
             }
         }
     }
@@ -764,7 +765,6 @@ private struct FilterMenuPill: View {
 
 private struct ResultsHeader: View {
     let count: Int
-    let noun: String
     let subtitle: String
     @Binding var selectedSort: ExerciseLibrarySort
     let canReset: Bool
@@ -773,7 +773,7 @@ private struct ResultsHeader: View {
     var body: some View {
         HStack(alignment: .firstTextBaseline) {
             VStack(alignment: .leading, spacing: 2) {
-                Text("\(count) \(count == 1 ? noun : String(localized: "\(noun)s"))")
+                Text("\(count) exercises")
                     .font(.headline.weight(.semibold))
                     .foregroundStyle(Color.workoutCharcoal)
                     .textCase(nil)

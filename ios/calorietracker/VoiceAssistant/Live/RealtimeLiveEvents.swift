@@ -58,7 +58,7 @@ nonisolated final class RealtimeLiveEvents: @unchecked Sendable {
                 if status == "failed" {
                     let details = response["status_details"] as? [String: Any]
                     let error = details?["error"] as? [String: Any]
-                    events.append(.error(error?["message"] as? String ?? "The voice response failed.", code: error?["code"] as? String))
+                    events.append(.error(error?["message"] as? String ?? String(localized: "The voice response failed."), code: error?["code"] as? String))
                 }
                 events.append(.responseDone(hasToolCalls: !ready.isEmpty, successful: successful))
                 return events

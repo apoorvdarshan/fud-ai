@@ -97,7 +97,7 @@ struct RecentsView: View {
                     } else {
                         Section {
                             ForEach(frequentItems) { group in
-                                SavedMealRow(entry: group.template, isFavorite: foodStore.isFavorite(group.template), subtitle: "\(group.count)× logged")
+                                SavedMealRow(entry: group.template, isFavorite: foodStore.isFavorite(group.template), subtitle: String(localized: "\(group.count)× logged", comment: "How many times this food was logged."))
                                     .listRowBackground(AppColors.appCard)
                                     .contentShape(Rectangle())
                                     .onTapGesture { logEntry(group.template) }

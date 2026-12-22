@@ -44,7 +44,7 @@ struct ManualEntryView: View {
                         .font(.headline)
                         .frame(maxWidth: .infinity, alignment: .leading)
 
-                    field(label: "Name", text: $name, placeholder: "e.g. Homemade salad", keyboard: .default, focus: .name)
+                    field(label: "Name", text: $name, placeholder: String(localized: "e.g. Homemade salad"), keyboard: .default, focus: .name)
 
                     HStack(spacing: 10) {
                         numberField(label: energyUnit == .kj ? "Kilojoules" : "Calories", text: $calories, focus: .calories)

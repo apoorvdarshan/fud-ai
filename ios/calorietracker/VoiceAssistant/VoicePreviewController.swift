@@ -1,6 +1,5 @@
 import Foundation
 import Observation
-import RevenueCat
 import UIKit
 
 /// The preview only needs text in and audio out; it has no tool, camera or mic API.
@@ -265,8 +264,8 @@ final class VoicePreviewController {
 
     private static func savedCredential(for provider: LiveProvider) async -> LiveSessionConfig.Credential? {
         if provider == .hosted {
-            guard Purchases.isConfigured, RevenueCatManager.shared.hasHostedEntitlement else { return nil }
-            return .hostedUser(await RevenueCatManager.shared.appUserID())
+            guard RevenueCatManager.shared.hasHostedEntitlement else { return nil }
+            return await RevenueCatManager.shared.appUserID().map { .hostedUser($0) }
         }
         return provider.savedKey.map { .apiKey($0) }
     }

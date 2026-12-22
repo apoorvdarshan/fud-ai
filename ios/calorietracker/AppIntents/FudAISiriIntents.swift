@@ -103,7 +103,7 @@ struct LogWeightIntent: AppIntent {
         do {
             let logged = try SiriLoggingService.logWeight(description: weightDescription)
             let formatted = String(format: "%.1f", logged.displayValue)
-            return .result(dialog: "Logged \(formatted) \(logged.unitName).")
+            return .result(dialog: "Logged \(formatted) \(LocalizedDisplayText.text(logged.unitName)).")
         } catch {
             let message = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
             return .result(dialog: IntentDialog(stringLiteral: message))

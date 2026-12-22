@@ -9,8 +9,8 @@ struct OutdoorActivityDurationSheet: View {
 
         var title: String {
             switch self {
-            case .walking: return "Walking"
-            case .running: return "Running"
+            case .walking: return String(localized: "Walking")
+            case .running: return String(localized: "Running")
             }
         }
 

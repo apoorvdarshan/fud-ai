@@ -285,7 +285,7 @@ struct SpeechService {
               let uploadURLString = startHTTP.value(forHTTPHeaderField: "X-Goog-Upload-URL"),
               let uploadURL = URL(string: uploadURLString)
         else {
-            throw SpeechError.apiError(decodeErrorMessage(startData) ?? "Gemini upload could not be started.")
+            throw SpeechError.apiError(decodeErrorMessage(startData) ?? String(localized: "Gemini upload could not be started."))
         }
 
         var uploadRequest = URLRequest(url: uploadURL)
@@ -304,7 +304,7 @@ struct SpeechService {
               let uri = file["uri"] as? String,
               let name = file["name"] as? String
         else {
-            throw SpeechError.apiError(decodeErrorMessage(uploadData) ?? "Gemini audio upload failed.")
+            throw SpeechError.apiError(decodeErrorMessage(uploadData) ?? String(localized: "Gemini audio upload failed."))
         }
         return GeminiUploadedFile(uri: uri, name: name)
     }
@@ -446,7 +446,7 @@ struct SpeechService {
               let uploadJson = try? JSONSerialization.jsonObject(with: uploadData) as? [String: Any],
               let audioRef = uploadJson["upload_url"] as? String
         else {
-            throw SpeechError.apiError(decodeErrorMessage(uploadData) ?? "Upload failed.")
+            throw SpeechError.apiError(decodeErrorMessage(uploadData) ?? String(localized: "Upload failed.", comment: "Voice input error when the recording can't be uploaded to the speech provider."))
         }
 
         // 2. Submit a transcript job.
@@ -468,7 +468,7 @@ struct SpeechService {
               let submitJson = try? JSONSerialization.jsonObject(with: submitData) as? [String: Any],
               let jobID = submitJson["id"] as? String
         else {
-            throw SpeechError.apiError(decodeErrorMessage(submitData) ?? "Submit failed.")
+            throw SpeechError.apiError(decodeErrorMessage(submitData) ?? String(localized: "Submit failed.", comment: "Voice input error when the speech provider doesn't accept the uploaded recording for transcription."))
         }
 
         // 3. Poll every 1s up to 60s until the job finishes.
@@ -487,12 +487,12 @@ struct SpeechService {
                 if let text = pollJson["text"] as? String { return text }
                 throw SpeechError.invalidResponse
             case "error":
-                throw SpeechError.apiError(pollJson["error"] as? String ?? "Transcription failed.")
+                throw SpeechError.apiError(pollJson["error"] as? String ?? String(localized: "Transcription failed."))
             default:
                 try? await Task.sleep(nanoseconds: 1_000_000_000)
             }
         }
-        throw SpeechError.apiError("Transcription timed out after 60 seconds.")
+        throw SpeechError.apiError(String(localized: "Transcription timed out after 60 seconds."))
     }
 
     // MARK: - Helpers

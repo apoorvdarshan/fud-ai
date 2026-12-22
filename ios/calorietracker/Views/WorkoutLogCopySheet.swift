@@ -120,8 +120,8 @@ private struct WorkoutLogCopyDayRow: View {
     }
 
     private var dayTitle: String {
-        if Calendar.current.isDateInToday(day.date) { return "Today" }
-        if Calendar.current.isDateInYesterday(day.date) { return "Yesterday" }
+        if Calendar.current.isDateInToday(day.date) { return String(localized: "Today") }
+        if Calendar.current.isDateInYesterday(day.date) { return String(localized: "Yesterday") }
         return day.date.formatted(.dateTime.weekday(.wide).month(.abbreviated).day())
     }
 }

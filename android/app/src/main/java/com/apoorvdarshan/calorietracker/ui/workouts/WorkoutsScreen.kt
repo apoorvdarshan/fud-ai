@@ -465,12 +465,15 @@ private fun FilterRow(repo: ExerciseRepository, vm: WorkoutsViewModel) {
             options = listOf(mineLabel),
             onSelect = { vm.onlyUserExercises = it.isNotEmpty() }
         )
+        val labels = LocalExerciseLabels.current
+        val splitGroups = vm.diaryUiState.splitGroups
         FilterPill(
-            title = LocalExerciseLabels.current.term("Body Part"),
+            title = labels.term("Body Part"),
             icon = Icons.Filled.GridView,
             selected = vm.splitGroupTitles,
             emptyDisplay = allLabel,
-            options = vm.diaryUiState.splitGroups.map { it.title },
+            options = splitGroups.map { it.title },
+            labelFor = { title -> labels.splitGroup(title, splitGroups.any { it.title == title && it.isMuscle }) },
             onSelect = { vm.splitGroupTitles = it }
         )
         val hidePrimary = vm.diaryUiState.preferences.split == com.apoorvdarshan.calorietracker.models.WorkoutSplit.FULL_BODY &&
@@ -531,13 +534,13 @@ internal fun FilterPill(
     emptyDisplay: String,
     options: List<String>,
     glyphFor: ((String) -> String)? = null,
+    labelFor: (String) -> String = LocalExerciseLabels.current::term,
     onSelect: (Set<String>) -> Unit
 ) {
     val colors = workoutsColors()
     var expanded by remember { mutableStateOf(false) }
     val active = selected.isNotEmpty()
-    val labels = LocalExerciseLabels.current
-    val value = if (active) labels.term(selected.first()) else emptyDisplay
+    val value = if (active) labelFor(selected.first()) else emptyDisplay
     val clearLabel = "${stringResource(R.string.filter_all)} $title"
 
     Box {
@@ -579,7 +582,7 @@ internal fun FilterPill(
             options.forEach { option ->
                 val isSel = selected.contains(option)
                 DropdownMenuItem(
-                    text = { Text(labels.term(option), color = if (isSel) colors.accent else colors.charcoal, fontWeight = if (isSel) FontWeight.Bold else FontWeight.Normal) },
+                    text = { Text(labelFor(option), color = if (isSel) colors.accent else colors.charcoal, fontWeight = if (isSel) FontWeight.Bold else FontWeight.Normal) },
                     onClick = { onSelect(setOf(option)); expanded = false },
                     leadingIcon = glyphFor?.let { fn ->
                         {

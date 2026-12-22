@@ -329,7 +329,7 @@ struct GeminiService {
     static func analyzeWorkout(description: String, date: Date, unit: WeightUnit,
                                library: [ExerciseLibraryItem]) async throws -> WorkoutTextDraft {
         guard !description.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, description.count <= 16000 else {
-            throw WorkoutTextError.invalid("The workout conversation is too long. Please start over.")
+            throw WorkoutTextError.invalid(String(localized: "The workout conversation is too long. Please start over."))
         }
         return try await runWithHostedQuota(.workoutAI) {
             let searchResponse = try await callAI(prompt: WorkoutTextDraft.searchPrompt(description: description), image: nil)

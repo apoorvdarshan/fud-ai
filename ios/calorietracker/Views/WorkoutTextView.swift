@@ -34,9 +34,9 @@ struct WorkoutTextView: View {
                     VoiceInputView(onCancel: { dismiss() }, onSubmit: submit)
                 } else {
                     TextFoodInputView(onCancel: { dismiss() }, onSubmit: submit, placeholders: [
-                        "20 minutes of rope skipping",
-                        "3 sets of 10 bench presses at 40 kg",
-                        "Standing calf raise machine, 3 sets of 20, RPE 6"
+                        String(localized: "20 minutes of rope skipping"),
+                        String(localized: "3 sets of 10 bench presses at 40 kg"),
+                        String(localized: "Standing calf raise machine, 3 sets of 20, RPE 6")
                     ])
                 }
             } else {
@@ -114,13 +114,13 @@ struct WorkoutTextView: View {
     private func followUpContent(_ question: WorkoutClarification?) -> some View {
         Text(description).font(.subheadline).foregroundStyle(.secondary)
         ForEach(followUps.indices, id: \.self) { index in
-            Text(followUps[index].answer).font(.subheadline).foregroundStyle(.secondary)
+            Text(ExerciseLabels.term(followUps[index].answer)).font(.subheadline).foregroundStyle(.secondary)
         }
         if let question {
             Text(question.question).font(.headline)
             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 8) {
                 ForEach(question.options, id: \.self) { option in
-                    Button(option) { answer(option) }.buttonStyle(.bordered)
+                    Button(ExerciseLabels.term(option)) { answer(option) }.buttonStyle(.bordered)
                 }
             }
             TextField("Your answer", text: $reply, axis: .vertical)

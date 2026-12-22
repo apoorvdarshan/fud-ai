@@ -454,7 +454,7 @@ nonisolated struct GeminiLiveWire: LiveWire {
             events.append(.goAway)
         }
         if let error = json["error"] as? [String: Any] {
-            events.append(.error(error["message"] as? String ?? "Gemini reported an error.", code: (error["status"] ?? error["code"]).map { "\($0)" }))
+            events.append(.error(error["message"] as? String ?? String(localized: "Gemini reported an error."), code: (error["status"] ?? error["code"]).map { "\($0)" }))
         }
         return events
     }
@@ -650,7 +650,7 @@ nonisolated struct OpenAIRealtimeWire: LiveWire {
             return [.responseStarted]
         case "error":
             let error = json["error"] as? [String: Any]
-            return [.error(error?["message"] as? String ?? "The provider reported an error.", code: error?["code"] as? String)]
+            return [.error(error?["message"] as? String ?? String(localized: "The provider reported an error."), code: error?["code"] as? String)]
         default:
             return []
         }
@@ -936,7 +936,7 @@ nonisolated struct GPTLiveWire: LiveWire {
             return backendEvents(nested)
         case "error":
             let error = json["error"] as? [String: Any]
-            return [.error(error?["message"] as? String ?? "The provider reported an error.", code: error?["code"] as? String)]
+            return [.error(error?["message"] as? String ?? String(localized: "The provider reported an error."), code: error?["code"] as? String)]
         default:
             return []
         }

@@ -29,10 +29,12 @@ enum WorkoutLogPickerSource: String, CaseIterable, Identifiable {
 }
 
 struct WorkoutLogPickerContext: Hashable {
-    static let all = WorkoutLogPickerContext(title: "All Workouts", muscles: [])
-    static let saved = WorkoutLogPickerContext(title: "Saved", muscles: [])
+    static let all = WorkoutLogPickerContext(title: "All Workouts", displayTitle: String(localized: "All Exercises"), muscles: [])
+    static let saved = WorkoutLogPickerContext(title: "Saved", displayTitle: String(localized: "Saved"), muscles: [])
 
+    /// Stays English: saved filters and icons are looked up by it.
     let title: String
+    let displayTitle: String
     let muscles: Set<String>
 
     var id: String { title }
@@ -49,10 +51,10 @@ struct WorkoutLogPickerContextMenuLabel: View {
 
     var body: some View {
         if context.id == WorkoutLogPickerContext.saved.id {
-            Label(context.title, systemImage: "bookmark.fill")
+            Label(context.displayTitle, systemImage: "bookmark.fill")
         } else {
             Label(
-                context.title,
+                context.displayTitle,
                 image: MuscleGlyphAsset.name(title: context.title, muscles: context.muscles)
             )
         }
@@ -269,7 +271,7 @@ struct WorkoutLogExercisePickerSheet: View {
             }
             .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search workouts")
             .listSectionSpacing(0)
-            .navigationTitle("Add \(request.context.title)")
+            .navigationTitle("Add \(request.context.displayTitle)")
             .navigationBarTitleDisplayMode(.inline)
             .navigationDestination(item: $previewItem) { item in
                 ExerciseLibraryDetailView(
@@ -446,7 +448,7 @@ struct WorkoutLogExercisePickerSheet: View {
     private var resultsHeader: some View {
         HStack(alignment: .firstTextBaseline) {
             VStack(alignment: .leading, spacing: 2) {
-                Text("\(displayExercises.count) \(displayExercises.count == 1 ? "exercise" : "exercises")")
+                Text("\(displayExercises.count) exercises")
                     .font(.headline.weight(.semibold))
                     .foregroundStyle(Color.workoutCharcoal)
                     .textCase(nil)
@@ -519,7 +521,7 @@ struct WorkoutLogExercisePickerSheet: View {
                         systemImage: "scope",
                         isActive: !selectedPrimaryMuscles.isEmpty
                     ) {
-                        menuChoice("All Primary (\(contextPrimaryMuscles.count))", isSelected: selectedPrimaryMuscles.isEmpty) {
+                        menuChoice(String(localized: "All Primary (\(contextPrimaryMuscles.count))"), isSelected: selectedPrimaryMuscles.isEmpty) {
                             selectedPrimaryMuscles.removeAll()
                         }
                         ForEach(contextPrimaryMuscles, id: \.self) { value in
@@ -536,7 +538,7 @@ struct WorkoutLogExercisePickerSheet: View {
                     systemImage: "scope",
                     isActive: !selectedSecondaryMuscles.isEmpty
                 ) {
-                    menuChoice("All Secondary", isSelected: selectedSecondaryMuscles.isEmpty) { selectedSecondaryMuscles.removeAll() }
+                    menuChoice(String(localized: "All Secondary"), isSelected: selectedSecondaryMuscles.isEmpty) { selectedSecondaryMuscles.removeAll() }
                     ForEach(library.availableSecondaryMuscles, id: \.self) { value in
                         muscleMenuChoice(value, muscles: [value], isSelected: selectedSecondaryMuscles.contains(value)) {
                             selectedSecondaryMuscles = [value]
@@ -550,7 +552,7 @@ struct WorkoutLogExercisePickerSheet: View {
                     systemImage: "dumbbell.fill",
                     isActive: !selectedEquipment.isEmpty
                 ) {
-                    menuChoice("All Equipment (\(availableEquipment.count))", isSelected: selectedEquipment.isEmpty) {
+                    menuChoice(String(localized: "All Equipment (\(availableEquipment.count))"), isSelected: selectedEquipment.isEmpty) {
                         selectedEquipment.removeAll()
                     }
                     ForEach(availableEquipment, id: \.self) { value in
@@ -564,7 +566,7 @@ struct WorkoutLogExercisePickerSheet: View {
                     systemImage: "chart.bar.fill",
                     isActive: !selectedLevels.isEmpty
                 ) {
-                    menuChoice("All Levels", isSelected: selectedLevels.isEmpty) { selectedLevels.removeAll() }
+                    menuChoice(String(localized: "All Levels"), isSelected: selectedLevels.isEmpty) { selectedLevels.removeAll() }
                     ForEach(library.availableLevels, id: \.self) { value in
                         menuChoice(value, isSelected: selectedLevels.contains(value)) { selectedLevels = [value] }
                     }
@@ -576,7 +578,7 @@ struct WorkoutLogExercisePickerSheet: View {
                     systemImage: "arrow.left.arrow.right",
                     isActive: !selectedForces.isEmpty
                 ) {
-                    menuChoice("All Forces", isSelected: selectedForces.isEmpty) { selectedForces.removeAll() }
+                    menuChoice(String(localized: "All Forces"), isSelected: selectedForces.isEmpty) { selectedForces.removeAll() }
                     ForEach(library.availableForces, id: \.self) { value in
                         menuChoice(value, isSelected: selectedForces.contains(value)) { selectedForces = [value] }
                     }
@@ -588,7 +590,7 @@ struct WorkoutLogExercisePickerSheet: View {
                     systemImage: "gearshape",
                     isActive: !selectedMechanics.isEmpty
                 ) {
-                    menuChoice("All Mechanics", isSelected: selectedMechanics.isEmpty) { selectedMechanics.removeAll() }
+                    menuChoice(String(localized: "All Mechanics"), isSelected: selectedMechanics.isEmpty) { selectedMechanics.removeAll() }
                     ForEach(library.availableMechanics, id: \.self) { value in
                         menuChoice(value, isSelected: selectedMechanics.contains(value)) { selectedMechanics = [value] }
                     }
@@ -600,7 +602,7 @@ struct WorkoutLogExercisePickerSheet: View {
                     systemImage: "tag",
                     isActive: !selectedCategories.isEmpty
                 ) {
-                    menuChoice("All Categories", isSelected: selectedCategories.isEmpty) { selectedCategories.removeAll() }
+                    menuChoice(String(localized: "All Categories"), isSelected: selectedCategories.isEmpty) { selectedCategories.removeAll() }
                     ForEach(library.availableCategoryCounts) { value in
                         menuChoice(value.category, isSelected: selectedCategories.contains(value.category)) {
                             selectedCategories = [value.category]
@@ -633,8 +635,8 @@ struct WorkoutLogExercisePickerSheet: View {
 
     private func selectionTitle(_ selection: Set<String>) -> String {
         if selection.isEmpty { return String(localized: "All") }
-        if selection.count == 1 { return selection.first ?? "All" }
-        return "\(selection.count) selected"
+        if selection.count == 1 { return selection.first ?? String(localized: "All") }
+        return String(localized: "\(selection.count) selected")
     }
 
     private func filterMenu<Content: View>(

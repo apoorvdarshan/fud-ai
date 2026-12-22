@@ -528,7 +528,7 @@ internal fun WorkoutDiaryScreen(
                     } else {
                         state.splitGroups.forEach { group ->
                             SheetGlassDropdownMenuItem(
-                                label = LocalExerciseLabels.current.term(group.title),
+                                label = LocalExerciseLabels.current.splitGroup(group.title, group.isMuscle),
                                 leadingContent = {
                                     WorkoutMenuGlyph(workoutMenuGlyphAsset(group.title, group.muscles))
                                 },

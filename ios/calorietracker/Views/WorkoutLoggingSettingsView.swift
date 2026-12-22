@@ -93,9 +93,7 @@ struct WorkoutLoggingSettingsSection: View {
         .padding(.vertical, 4)
         .accessibilityElement(children: .combine)
         .accessibilityLabel(
-            "RPE scale guide. Strength 1 to 10 measures lifting effort by reps left. "
-                + "CR10 0 to 10 measures general effort from rest to maximum. "
-                + "Borg 6 to 20 measures endurance effort using breathing and heart rate."
+            "RPE scale guide. Strength 1 to 10 measures lifting effort by reps left. CR10 0 to 10 measures general effort from rest to maximum. Borg 6 to 20 measures endurance effort using breathing and heart rate."
         )
     }
 }

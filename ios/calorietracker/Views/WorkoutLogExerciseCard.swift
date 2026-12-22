@@ -38,6 +38,7 @@ struct WorkoutLogExerciseCard: View {
     @Environment(\.colorScheme) private var colorScheme
 
     private var isCardio: Bool { exercise.isCardio }
+    private var muscleNames: String { exercise.primaryMuscles.map(ExerciseLabels.term).joined(separator: ", ") }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -67,7 +68,7 @@ struct WorkoutLogExerciseCard: View {
                             .foregroundStyle(Color.workoutCharcoal)
                             .lineLimit(2)
 
-                        Text("\(exercise.primaryMuscles.joined(separator: ", ")) - \(exercise.rawEquipment)")
+                        Text("\(muscleNames) - \(ExerciseLabels.term(exercise.rawEquipment))")
                             .font(.system(.caption, design: .rounded, weight: .semibold))
                             .foregroundStyle(Color.workoutMutedText)
                             .lineLimit(1)
@@ -83,7 +84,7 @@ struct WorkoutLogExerciseCard: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("\(exercise.name), \(exercise.primaryMuscles.joined(separator: ", ")), \(exercise.rawEquipment)")
+            .accessibilityLabel("\(exercise.name), \(muscleNames), \(ExerciseLabels.term(exercise.rawEquipment))")
             .accessibilityHint("Opens exercise instructions")
             .accessibilityActions {
                 if let moveUp { Button("Move up", action: moveUp) }
@@ -331,6 +332,14 @@ private struct WorkoutExerciseTimerControls: View {
     private var isSaved: Bool { timer?.isSaved == true }
     /// Choosing an effort first stores an empty timer; it still reads as "Start timer".
     private var hasStarted: Bool { timer?.hasStarted == true }
+    private var stateText: String {
+        if isRunning {
+            return String(localized: "workout.timer.running", defaultValue: "running", comment: "VoiceOver, after the elapsed time: exercise timer state")
+        }
+        return isSaved
+            ? String(localized: "workout.timer.saved", defaultValue: "saved", comment: "VoiceOver, after the elapsed time: exercise timer state")
+            : String(localized: "workout.timer.paused", defaultValue: "paused", comment: "VoiceOver, after the elapsed time: exercise timer state")
+    }
 
     var body: some View {
         Button {
@@ -354,8 +363,8 @@ private struct WorkoutExerciseTimerControls: View {
         }
         .buttonStyle(.plain)
         .foregroundStyle(!hasStarted ? Color.workoutMutedText.opacity(0.72) : Color.workoutAccent)
-        .accessibilityLabel("\(!hasStarted ? "Start timer" : "Timer options") for \(exerciseName)")
-        .accessibilityValue(!hasStarted ? "" : "\(durationText(at: .now)), \(isRunning ? "running" : (isSaved ? "saved" : "paused"))")
+        .accessibilityLabel(hasStarted ? "Timer options for \(exerciseName)" : "Start timer for \(exerciseName)")
+        .accessibilityValue(!hasStarted ? "" : "\(durationText(at: .now)), \(stateText)")
         .accessibilityIdentifier("workout.timer.\(exerciseID).primary")
         .confirmationDialog("Timer for \(exerciseName)", isPresented: $showingActions, titleVisibility: .visible) {
             Button(isRunning ? "Pause" : "Resume") { action(isRunning ? .pause : .resume) }
@@ -410,7 +419,7 @@ private struct WorkoutLogSetRow: View {
             .frame(maxWidth: .infinity)
 
             WorkoutLogSetValueField(
-                placeholder: "Reps",
+                placeholder: String(localized: "workout.set.reps", defaultValue: "Reps", comment: "Placeholder in a very narrow number field; use a short form"),
                 text: Binding(get: { set.reps }, set: updateReps),
                 keyboardType: .numberPad,
                 focus: WorkoutLogSetFocus(exerciseID: exerciseID, setID: set.id, field: .reps),

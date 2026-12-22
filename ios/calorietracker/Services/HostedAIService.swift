@@ -139,7 +139,9 @@ enum HostedAIService {
             throw HostedAIServiceError.invalidURL
         }
 
-        let userID = await RevenueCatManager.shared.appUserID()
+        guard let userID = await RevenueCatManager.shared.appUserID() else {
+            throw HostedAIServiceError.upstreamUnavailable
+        }
 
         var request = URLRequest(url: url)
         request.httpMethod = method

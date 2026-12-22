@@ -17,16 +17,16 @@ enum QuickAction: String, CaseIterable, Identifiable, Sendable {
 
     var title: String {
         switch self {
-        case .camera: "Camera"
-        case .photos: "Photos"
-        case .voice: "Voice"
-        case .text: "Text"
-        case .barcode: "Barcode"
-        case .favorites: "Favorites"
-        case .frequent: "Frequent"
-        case .recent: "Recent"
-        case .manual: "Manual"
-        case .fasting: "Fasting"
+        case .camera: String(localized: "Camera")
+        case .photos: String(localized: "Photos")
+        case .voice: String(localized: "Voice")
+        case .text: String(localized: "Text")
+        case .barcode: String(localized: "Barcode")
+        case .favorites: String(localized: "Favorites")
+        case .frequent: String(localized: "Frequent")
+        case .recent: String(localized: "Recent")
+        case .manual: String(localized: "Manual")
+        case .fasting: String(localized: "Fasting")
         }
     }
 
@@ -78,7 +78,7 @@ enum QuickActionSettings {
             return UIApplicationShortcutItem(
                 type: QuickActionCoordinator.shortcutType(for: slot),
                 localizedTitle: action.title,
-                localizedSubtitle: "Quick Action \(slot + 1)",
+                localizedSubtitle: LocalizedDisplayText.text("Quick Action \(slot + 1)"),
                 icon: UIApplicationShortcutIcon(systemImageName: action.systemImageName),
                 userInfo: nil
             )

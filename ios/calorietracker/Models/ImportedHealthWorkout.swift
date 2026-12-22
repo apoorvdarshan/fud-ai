@@ -159,8 +159,13 @@ enum ImportedHealthWorkoutFormatting {
         }
     }
 
+    /// `activityTitle` is saved with each workout in English; this is the name to show.
+    static func localizedTitle(_ activityTitle: String) -> String {
+        String(localized: String.LocalizationValue(activityTitle), table: "HealthWorkoutNames")
+    }
+
     static func durationText(seconds: Int) -> String {
         let minutes = max(1, Int(ceil(Double(seconds) / 60)))
-        return "\(minutes) min"
+        return String(localized: "\(minutes) min")
     }
 }

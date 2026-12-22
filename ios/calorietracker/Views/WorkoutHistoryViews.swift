@@ -177,7 +177,7 @@ struct ImportedHealthWorkoutRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(alignment: .firstTextBaseline) {
-                Text(workout.activityTitle)
+                Text(ImportedHealthWorkoutFormatting.localizedTitle(workout.activityTitle))
                     .font(.system(.body, design: .rounded, weight: .medium))
                 Spacer()
                 if let calories = workout.totalEnergyBurned, calories > 0 {

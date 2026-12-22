@@ -627,12 +627,12 @@ struct WorkoutLogView: View {
                     ForEach(splitGroups) { group in
                         Button {
                             pickerRequest = WorkoutLogPickerRequest(
-                                context: WorkoutLogPickerContext(title: group.title, muscles: group.muscles),
+                                context: WorkoutLogPickerContext(title: group.title, displayTitle: group.localizedTitle, muscles: group.muscles),
                                 initialSource: .dataset
                             )
                         } label: {
                             WorkoutLogPickerContextMenuLabel(
-                                context: WorkoutLogPickerContext(title: group.title, muscles: group.muscles)
+                                context: WorkoutLogPickerContext(title: group.title, displayTitle: group.localizedTitle, muscles: group.muscles)
                             )
                         }
                     }

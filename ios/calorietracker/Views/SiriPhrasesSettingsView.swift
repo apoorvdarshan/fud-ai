@@ -3,40 +3,39 @@ import SwiftUI
 // MARK: - Siri Phrases
 struct SiriPhrasesSettingsView: View {
     private let groups: [SiriPhraseGroup] = [
-        // Localized like the phrase Siri listens for (AppShortcuts.xcstrings).
         SiriPhraseGroup(
             title: String(localized: "Voice Assistant"),
             icon: "waveform.circle.fill",
-            phrases: [
-                String(localized: "Talk to Fud AI"),
-                String(localized: "Start a voice chat in Fud AI"),
-            ]
+            phrases: SiriPhraseGroup.localized([
+                "Talk to Fud AI",
+                "Start a voice chat in Fud AI",
+            ])
         ),
         SiriPhraseGroup(
-            title: "Log Food",
+            title: String(localized: "Log Food"),
             icon: "fork.knife",
-            phrases: [
+            phrases: SiriPhraseGroup.localized([
                 "Log food in Fud AI",
                 "Add food in Fud AI",
                 "Track food in Fud AI",
-            ]
+            ])
         ),
         SiriPhraseGroup(
-            title: "Today's Calories",
+            title: String(localized: "Today's Calories"),
             icon: "chart.bar.fill",
-            phrases: [
+            phrases: SiriPhraseGroup.localized([
                 "Calories today in Fud AI",
                 "How many calories in Fud AI",
                 "Today's nutrition in Fud AI",
-            ]
+            ])
         ),
         SiriPhraseGroup(
-            title: "Log Weight",
+            title: String(localized: "Log Weight"),
             icon: "scalemass.fill",
-            phrases: [
+            phrases: SiriPhraseGroup.localized([
                 "Log my weight in Fud AI",
                 "Record weight in Fud AI",
-            ]
+            ])
         ),
         SiriPhraseGroup(
             title: DiaryShortcutPhrases.logWaterTitle,
@@ -81,4 +80,14 @@ private struct SiriPhraseGroup: Identifiable {
     let phrases: [String]
 
     var id: String { title }
+
+    /// The phrases Siri listens for in the app's language. Xcode compiles each phrase set in
+    /// AppShortcuts.xcstrings to one entry per phrase, keyed by the set's first phrase.
+    static func localized(_ phrases: [String]) -> [String] {
+        let set = (phrases.first ?? "").replacingOccurrences(of: "Fud AI", with: "${applicationName}")
+        return phrases.enumerated().map { index, phrase in
+            Bundle.main.localizedString(forKey: "#!SET#!_\(set)[\(index)]", value: phrase, table: "AppShortcuts")
+                .replacingOccurrences(of: "${applicationName}", with: "Fud AI")
+        }
+    }
 }

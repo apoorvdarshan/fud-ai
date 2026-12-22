@@ -40,13 +40,18 @@ enum AIProvider: String, CaseIterable, Codable, Identifiable {
     }
 
     var displayName: String {
-        if self == .gemma4Local {
-            return LocalModelStrings.text(
+        switch self {
+        case .appleIntelligence: String(localized: "Apple Intelligence (On-Device)")
+        case .gemma4Local:
+            LocalModelStrings.text(
                 "gemma.providerName",
                 defaultValue: "Gemma 4 E2B (On-Device)"
             )
+        case .gemma4E4BLocal: String(localized: "Gemma 4 E4B (On-Device)")
+        case .ollama: String(localized: "Ollama (Local)")
+        case .customOpenAI: String(localized: "Custom (OpenAI-compatible)")
+        default: rawValue
         }
-        return rawValue
     }
 
     var logoAssetName: String? {

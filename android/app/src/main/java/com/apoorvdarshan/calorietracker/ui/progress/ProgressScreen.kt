@@ -257,22 +257,28 @@ private fun MyProgressContent(container: AppContainer, healthOnly: Boolean = fal
     val zone = ZoneId.systemDefault()
     val rangeStart = rangeStartDate.atStartOfDay(zone).toInstant()
     val rangeEndExclusive = rangeEndDate.plusDays(1).atStartOfDay(zone).toInstant()
-    val filteredWeights = ui.entries
-        .filter { it.date >= rangeStart && it.date < rangeEndExclusive }
-        .sortedBy { it.date }
-    val filteredBodyFats = ui.bodyFatEntries
-        .filter { it.date >= rangeStart && it.date < rangeEndExclusive }
-        .sortedBy { it.date }
+    val filteredWeights = remember(ui.entries, rangeStart, rangeEndExclusive) {
+        ui.entries
+            .filter { it.date >= rangeStart && it.date < rangeEndExclusive }
+            .sortedBy { it.date }
+    }
+    val filteredBodyFats = remember(ui.bodyFatEntries, rangeStart, rangeEndExclusive) {
+        ui.bodyFatEntries
+            .filter { it.date >= rangeStart && it.date < rangeEndExclusive }
+            .sortedBy { it.date }
+    }
     val reliableWorkoutBurnSessions = remember(ui.workoutBurnSessions) {
         ui.workoutBurnSessions.filter { session ->
             session.caloriesBurned?.let { it in 1..5_000 } == true &&
                 runCatching { LocalDate.parse(session.diaryDateKey) }.isSuccess
         }
     }
-    val filteredWorkouts = reliableWorkoutBurnSessions.filter { session ->
-        runCatching { LocalDate.parse(session.diaryDateKey) }.getOrNull()?.let { date ->
-            date in rangeStartDate..rangeEndDate
-        } == true
+    val filteredWorkouts = remember(reliableWorkoutBurnSessions, rangeStartDate, rangeEndDate) {
+        reliableWorkoutBurnSessions.filter { session ->
+            runCatching { LocalDate.parse(session.diaryDateKey) }.getOrNull()?.let { date ->
+                date in rangeStartDate..rangeEndDate
+            } == true
+        }
     }
     // How far back Custom may start: the first day anything Progress charts was recorded,
     // or the All window's first day while there is nothing yet.
@@ -366,6 +372,8 @@ private fun MyProgressContent(container: AppContainer, healthOnly: Boolean = fal
         val today = LocalDate.now(zone)
         value = withContext(Dispatchers.Default) {
             days.filter { it.second > 0 }.associate { (date, _) ->
+                // Each day can go through the whole diary: stop when another range is picked.
+                ensureActive()
                 val planned = profile.planMaintenance?.takeIf { date == today }
                 date to (planned ?: MaintenanceRecord.effective(history, date)?.calories
                     ?: EmpiricalMaintenance.reconstructedCalories(date, profile, foods, allWeights, ui.bodyFatEntries, zone))

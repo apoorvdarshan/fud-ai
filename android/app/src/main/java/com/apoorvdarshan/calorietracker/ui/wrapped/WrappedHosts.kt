@@ -36,6 +36,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -91,8 +92,10 @@ fun WrappedProgressBanner(data: WrappedData, container: AppContainer) {
     // Read only while drawing, so the moving gradient never recomposes the banner (and its tap
     // handling) on every frame.
     val shift: State<Float> = if (animate) {
-        rememberInfiniteTransition(label = "wrappedBanner")
+        val smooth = rememberInfiniteTransition(label = "wrappedBanner")
             .animateFloat(0f, 1f, infiniteRepeatable(tween(6_000, easing = LinearEasing)), label = "shift")
+        // 30 steps a second: each one redraws all of Progress and the glass over it.
+        remember(smooth) { derivedStateOf { (smooth.value * 180).toInt() / 180f } }
     } else {
         remember { mutableFloatStateOf(0.3f) }
     }

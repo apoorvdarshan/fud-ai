@@ -216,10 +216,24 @@ fun SlantedSegmentBar(
     gap: Dp = 2.5.dp,
     wholeSegments: Boolean = false,
     track: Color? = null,
+) = SlantedSegmentBar({ progress }, colors, modifier, height, count, gap, wholeSegments, track)
+
+/** For a [progress] that is animating: it is read only while drawing, so a frame of the fill
+ *  doesn't rebuild the texts around the bar. */
+@Composable
+fun SlantedSegmentBar(
+    progress: () -> Float,
+    colors: List<Color>,
+    modifier: Modifier = Modifier,
+    height: Dp = 9.dp,
+    count: Int = 10,
+    gap: Dp = 2.5.dp,
+    wholeSegments: Boolean = false,
+    track: Color? = null,
 ) {
     val tint = colors.firstOrNull() ?: AppColors.Calorie
-    val fraction = progress.coerceIn(0f, 1f)
     Canvas(modifier.fillMaxWidth().height(height)) {
+        val fraction = progress().coerceIn(0f, 1f)
         val gapPx = gap.toPx()
         val skew = size.height * 0.45f
         val width = (size.width - skew - gapPx * (count - 1)) / count
@@ -257,7 +271,7 @@ fun MacroLoadingBar(
     gradientColors: List<Color> = listOf(AppColors.CalorieStart, AppColors.CalorieEnd),
 ) {
     val progress = if (goal > 0) (current / goal).toFloat().coerceIn(0f, 1f) else 0f
-    val animated = rememberLaunchFill(progress).value.coerceIn(0f, 1f)
+    val fill = rememberLaunchFill(progress)
     val over = goal > 0 && current > goal
     val statusText = when {
         goal <= 0 -> stringResource(R.string.home_macro_no_goal)
@@ -298,6 +312,6 @@ fun MacroLoadingBar(
                 modifier = Modifier.alignByBaseline()
             )
         }
-        SlantedSegmentBar(animated, gradientColors, Modifier.clearAndSetSemantics { contentDescription = "" })
+        SlantedSegmentBar({ fill.value }, gradientColors, Modifier.clearAndSetSemantics { contentDescription = "" })
     }
 }

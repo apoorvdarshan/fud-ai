@@ -21,6 +21,8 @@ import com.apoorvdarshan.calorietracker.models.WorkoutSession
 import com.apoorvdarshan.calorietracker.models.WorkoutTabMode
 import com.apoorvdarshan.calorietracker.models.WorkoutWeightUnit
 import com.apoorvdarshan.calorietracker.models.WorkoutIntensity
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
@@ -67,6 +69,8 @@ class WorkoutRepository(
     val completedSessions: Flow<List<WorkoutSession>> = state
         .map { it.completedSessions.sortedWith(sessionDescendingComparator) }
         .distinctUntilChanged()
+        // Comparing the whole history is too slow for the screen's own thread.
+        .flowOn(Dispatchers.Default)
     val burnSessions: Flow<List<WorkoutSession>> = completedSessions
         .map { sessions -> sessions.filter { it.caloriesBurned != null } }
         .distinctUntilChanged()

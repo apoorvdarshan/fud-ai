@@ -1080,14 +1080,18 @@ class PreferencesStore(
 
     // -- Workout diary ---------------------------------------------------
     override val workoutState: Flow<WorkoutPersistedState> = ds.data.map { it[Keys.WORKOUT_STATE] }.distinctUntilChanged().map { raw ->
-        raw?.let {
-            runCatching { json.decodeFromString<WorkoutPersistedState>(it) }.getOrNull()
-        }?.sanitized() ?: WorkoutPersistedState()
+        raw?.let(::decodedWorkoutState)?.sanitized() ?: WorkoutPersistedState()
     }.flowOn(Dispatchers.Default)
+
+    /** The stored workout history, or null when it can't be read; see [DecodedWorkoutState]. */
+    private fun decodedWorkoutState(raw: String): WorkoutPersistedState? = DecodedWorkoutState.getOrDecode(raw) {
+        runCatching { json.decodeFromString<WorkoutPersistedState>(raw) }.getOrNull()
+    }
 
     override suspend fun setWorkoutState(state: WorkoutPersistedState) {
         ds.edit {
-            preserveIfUndecodable(it, Keys.WORKOUT_STATE, WorkoutPersistedState.serializer())
+            val stored = it[Keys.WORKOUT_STATE]
+            if (stored != null && decodedWorkoutState(stored) == null) preserveRaw(it, Keys.WORKOUT_STATE, stored)
             it[Keys.WORKOUT_STATE] = json.encodeToString(
                 WorkoutPersistedState.serializer(),
                 state.sanitized()
@@ -2491,6 +2495,20 @@ class PreferencesStore(
         private const val CUSTOM_BASE_URL_PREFIX = "customBaseURL_"
         private const val FALLBACK_BASE_URL_PREFIX = "fallbackCustomBaseURL_"
         private const val MATCHING_SPEECH_PROVIDER_MIGRATION_VERSION = 1
+    }
+}
+
+/**
+ * The last decode of the workout history, for the stored text it came from. The tab bar, Settings,
+ * Progress, Coach and the workout screens each used to decode all of it, on every typed rep.
+ */
+private object DecodedWorkoutState {
+    private var last: Pair<String, WorkoutPersistedState>? = null
+
+    @Synchronized
+    fun getOrDecode(raw: String, decode: () -> WorkoutPersistedState?): WorkoutPersistedState? {
+        last?.let { (text, state) -> if (text == raw) return state }
+        return decode()?.also { last = raw to it }
     }
 }
 

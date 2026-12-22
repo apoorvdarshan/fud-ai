@@ -18,13 +18,22 @@ import androidx.compose.ui.unit.dp
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.services.voice.OrbMode
 import com.apoorvdarshan.calorietracker.services.voice.VoiceMascotProfile
+import com.apoorvdarshan.calorietracker.ui.components.overGlass
 
 /** The shared floating entry point on Home and the workout diary. */
 @Composable
-fun VoiceAssistantButton(onClick: () -> Unit, modifier: Modifier = Modifier, size: Dp = 60.dp, profile: VoiceMascotProfile = VoiceMascotProfile()) {
+fun VoiceAssistantButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    size: Dp = 60.dp,
+    profile: VoiceMascotProfile = VoiceMascotProfile(),
+    /** Whether a screen in the same window is drawn over this one. */
+    covered: Boolean = false
+) {
     val label = stringResource(R.string.voice_talk_to_fud_ai)
     Box(
         modifier
+            .overGlass(covered)
             .size(size)
             .clickable(onClick = onClick)
             .semantics {

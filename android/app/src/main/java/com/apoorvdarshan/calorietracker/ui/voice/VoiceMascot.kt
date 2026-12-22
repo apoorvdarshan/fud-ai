@@ -30,6 +30,7 @@ import com.apoorvdarshan.calorietracker.services.voice.OrbMode
 import com.apoorvdarshan.calorietracker.services.voice.VoiceMascot as Mascot
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import com.apoorvdarshan.calorietracker.services.voice.VoiceMascotProfile
+import kotlinx.coroutines.delay
 import kotlin.math.PI
 import kotlin.math.sin
 
@@ -119,15 +120,21 @@ internal fun VoiceMascot(
         var last = Long.MIN_VALUE
         var start = Long.MIN_VALUE
         while (true) {
-            withInfiniteAnimationFrameNanos { now ->
-                val interval = if (compact && currentMode == OrbMode.IDLE) 56_000_000L else 30_000_000L
-                if (last == Long.MIN_VALUE || now - last >= interval) {
-                    if (start == Long.MIN_VALUE) start = now
-                    pose = VoiceMascotPose.sample(currentMode, (now - start) / 1e9, currentLevel(),
-                        animated = true, phase = phase)
-                    last = now
+            val interval = if (compact && currentMode == OrbMode.IDLE) 56_000_000L else 30_000_000L
+            // Sleep through most of the frames in between, then watch for the one that is due.
+            if (last != Long.MIN_VALUE) delay(interval / 1_000_000 - 12)
+            do {
+                val drawn = withInfiniteAnimationFrameNanos { now ->
+                    val due = last == Long.MIN_VALUE || now - last >= interval
+                    if (due) {
+                        if (start == Long.MIN_VALUE) start = now
+                        pose = VoiceMascotPose.sample(currentMode, (now - start) / 1e9, currentLevel(),
+                            animated = true, phase = phase)
+                        last = now
+                    }
+                    due
                 }
-            }
+            } while (!drawn)
         }
     }
     Canvas(modifier) {

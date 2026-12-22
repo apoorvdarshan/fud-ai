@@ -1,6 +1,9 @@
 package com.apoorvdarshan.calorietracker.ui.navigation
 
 import com.apoorvdarshan.calorietracker.ui.components.LocalGlassBackdrop
+import com.apoorvdarshan.calorietracker.ui.components.LocalOverGlass
+import com.apoorvdarshan.calorietracker.ui.components.OverGlass
+import com.apoorvdarshan.calorietracker.ui.components.overGlassHost
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.tween
@@ -331,7 +334,12 @@ internal fun FudAINavHost(
     val glassBackdrop = rememberGlassBackdrop()
     // Menus and alerts blur the whole window, tab bar included.
     val windowBackdrop = rememberGlassBackdrop()
-    CompositionLocalProvider(LocalLaunchFillEpoch provides launchFillEpoch, LocalGlassBackdrop provides windowBackdrop) {
+    val overGlass = remember { OverGlass() }
+    CompositionLocalProvider(
+        LocalLaunchFillEpoch provides launchFillEpoch,
+        LocalGlassBackdrop provides windowBackdrop,
+        LocalOverGlass provides overGlass
+    ) {
     Scaffold(
         modifier = Modifier.glassBackdrop(windowBackdrop, MaterialTheme.colorScheme.background),
         bottomBar = {
@@ -347,7 +355,10 @@ internal fun FudAINavHost(
             }
         }
     ) { _ ->
-        Box(Modifier.fillMaxSize().glassBackdrop(glassBackdrop, MaterialTheme.colorScheme.background)) {
+        Box(
+            Modifier.fillMaxSize().overGlassHost(overGlass)
+                .glassBackdrop(glassBackdrop, MaterialTheme.colorScheme.background)
+        ) {
             // Tabs switch at once, as on iPhone. Cross-fading them would draw two whole screens
             // on every frame while the tab bar's pill is still moving.
             fun betweenTabs(from: NavBackStackEntry, to: NavBackStackEntry) =

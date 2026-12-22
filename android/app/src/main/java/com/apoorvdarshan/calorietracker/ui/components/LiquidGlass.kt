@@ -25,6 +25,7 @@ import androidx.compose.ui.graphics.asComposeRenderEffect
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.layer.CompositingStrategy
 import androidx.compose.ui.graphics.layer.setOutline
 import androidx.compose.ui.graphics.lerp
@@ -45,6 +46,7 @@ import androidx.annotation.RequiresApi
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -58,6 +60,9 @@ import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.currentStateAsState
 
 /** The screen behind the glass, kept as a layer that glass drawn over it can blur and bend. */
 @Stable
@@ -106,6 +111,50 @@ fun Modifier.glassBackdrop(backdrop: GlassBackdrop, background: Color): Modifier
             }
             drawLayer(backdrop.layer)
         }
+
+/** Things drawn over a backdrop instead of in it, because they move on their own: a change inside
+ *  a backdrop redraws the whole window and every glass that shows it. */
+@Stable
+class OverGlass internal constructor() {
+    internal val items = mutableStateListOf<OverGlassItem>()
+    internal var origin by mutableStateOf(Offset.Zero)
+}
+
+internal class OverGlassItem(val layer: GraphicsLayer) {
+    var origin by mutableStateOf(Offset.Zero)
+}
+
+val LocalOverGlass = staticCompositionLocalOf<OverGlass?> { null }
+
+/** Draws what [overGlass] took out of the content. Goes before [glassBackdrop]. */
+fun Modifier.overGlassHost(host: OverGlass): Modifier =
+    onGloballyPositioned { host.origin = it.positionInRoot() }
+        .drawWithContent {
+            drawContent()
+            host.items.forEach { item ->
+                val at = item.origin - host.origin
+                translate(at.x, at.y) { drawLayer(item.layer) }
+            }
+        }
+
+/** For something that keeps moving and never sits under glass: it stays where it is, but redrawing
+ *  it redraws only itself. Pass [covered] while anything else in the window is drawn over it. While its
+ *  screen is still coming or going it is drawn in place, to fade and move with that screen. */
+@Composable
+fun Modifier.overGlass(covered: Boolean = false): Modifier {
+    val screen by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    val settled = screen.isAtLeast(Lifecycle.State.RESUMED)
+    val host = LocalOverGlass.current?.takeIf { settled && !covered } ?: return this
+    val layer = rememberGraphicsLayer()
+    val item = remember(layer) { OverGlassItem(layer) }
+    DisposableEffect(host, item) {
+        host.items += item
+        onDispose { host.items -= item }
+    }
+    return onGloballyPositioned { item.origin = it.positionInRoot() }
+        .drawWithContent { layer.record { this@drawWithContent.drawContent() } }
+        .graphicsLayer { }
+}
 
 object LiquidGlass {
     /** Android 12 and later blur what is behind the glass; earlier versions get a plain tint. */

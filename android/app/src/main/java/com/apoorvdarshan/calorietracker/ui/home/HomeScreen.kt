@@ -785,7 +785,7 @@ DisposableEffect(lifecycleOwner, vm) {
         ) {
             if (showAssistant) {
                 val mascots by container.prefs.voiceMascotPreferences.collectAsState(initial = com.apoorvdarshan.calorietracker.services.voice.VoiceMascotPreferences())
-                VoiceAssistantButton(onClick = container.voiceAssistant::requestStart, profile = mascots.profile)
+                VoiceAssistantButton(onClick = container.voiceAssistant::requestStart, profile = mascots.profile, covered = ui.analyzing)
             }
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                 if (ui.activeFast == null) {

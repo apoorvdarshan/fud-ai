@@ -2,7 +2,8 @@
 <!--
   Android 12+ SplashScreen renders this inside a 192dp circle within a 288dp
   canvas, so the source must include ~25% padding on each side or the corners
-  get clipped. ic_logo is a full-bleed 2048x2048 mark — inset it to fit.
+  get clipped. ic_logo is a full-bleed mark — inset it to fit. It is shown at 144dp here, its
+  largest, so 640px covers the densest screens; larger only slows opening the app.
 -->
 <inset xmlns:android="http://schemas.android.com/apk/res/android"
     android:drawable="@drawable/ic_logo"

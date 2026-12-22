@@ -116,7 +116,7 @@
         "Return [] when there is no reliable non-gram unit. An empty array is a complete, valid answer.",
         "When such a unit is supported, use slice/piece for discrete foods (pizza, cake, bread, cookies, fruit pieces), ml/cup/fl oz for liquids, tbsp/tsp for spooned foods, and can/packet/bar for packaged foods.",
         "ingredients is required. For a meal with multiple meaningful foods, return each food once using this exact object shape: {\"name\":\"...\",\"grams\":0.0,\"calories\":0,\"protein\":0.0,\"carbs\":0.0,\"fat\":0.0}. Ingredient grams and macros must describe the analyzed amount and add up approximately to the meal totals. Return [] for a nutrition label, a single simple food, or when a reliable breakdown is not possible. Every ingredient must have a positive grams estimate even when no weight is shown. For screenshots or photos of menus, recipes, meal plans, or food-logging apps that list several dishes, return each listed dish as its own ingredient using its listed calories/macros. Return at most 20 ingredients; when there are more foods or dishes, combine similar or minor ones so the list still covers the whole meal. Never add a total or subtotal row as an ingredient.",
-        "For food photos, give your best estimate for the full amount shown. For whole/mostly-whole cakes, pizzas, pies, loaves, or similar foods, estimate the total visible item/remaining item weight rather than defaulting to one slice, count only clearly visible pieces or slices, and derive grams_per_unit from serving_size_grams / quantity."
+        "Read visible scale weights and nutrition labels when available; prefer those measurements over visual portion estimates. For food photos, give your best estimate for the full amount shown. For whole/mostly-whole cakes, pizzas, pies, loaves, or similar foods, estimate the total visible item/remaining item weight rather than defaulting to one slice, count only clearly visible pieces or slices, and derive grams_per_unit from serving_size_grams / quantity."
       ]
     },
     {
@@ -140,7 +140,7 @@
         "Return [] when there is no reliable non-gram unit. An empty array is a complete, valid answer.",
         "When such a unit is supported, use slice/piece for discrete foods (pizza, cake, bread, cookies, fruit pieces), ml/cup/fl oz for liquids, tbsp/tsp for spooned foods, and can/packet/bar for packaged foods.",
         "ingredients is required. For a meal with multiple meaningful foods, return each food once using this exact object shape: {\"name\":\"...\",\"grams\":0.0,\"calories\":0,\"protein\":0.0,\"carbs\":0.0,\"fat\":0.0}. Ingredient grams and macros must describe the analyzed amount and add up approximately to the meal totals. Return [] for a nutrition label, a single simple food, or when a reliable breakdown is not possible. Every ingredient must have a positive grams estimate even when no weight is shown. For screenshots or photos of menus, recipes, meal plans, or food-logging apps that list several dishes, return each listed dish as its own ingredient using its listed calories/macros. Return at most 20 ingredients; when there are more foods or dishes, combine similar or minor ones so the list still covers the whole meal. Never add a total or subtotal row as an ingredient.",
-        "For food photos, give your best estimate for the full amount shown. For whole/mostly-whole cakes, pizzas, pies, loaves, or similar foods, estimate the total visible item/remaining item weight rather than defaulting to one slice, count only clearly visible pieces or slices, and derive grams_per_unit from serving_size_grams / quantity."
+        "Read visible scale weights and nutrition labels when available; prefer those measurements over visual portion estimates. For food photos, give your best estimate for the full amount shown. For whole/mostly-whole cakes, pizzas, pies, loaves, or similar foods, estimate the total visible item/remaining item weight rather than defaulting to one slice, count only clearly visible pieces or slices, and derive grams_per_unit from serving_size_grams / quantity."
       ]
     },
     {
@@ -149,7 +149,7 @@
       "expected": [
         "Analyze these food-related images together as one meal logging request. They may show different angles of the same food, separate ingredients, kitchen-scale readings, packaging, or nutrition labels.",
         "",
-        "Use every image once. Do not double-count the same food shown from multiple angles. When separate ingredients are shown, combine their nutrition into one meal total. Read visible scale weights and nutrition labels when available; prefer those measurements over visual portion estimates.",
+        "Use every image once. Do not double-count the same food shown from multiple angles. When separate ingredients are shown, combine their nutrition into one meal total.",
         "Treat the photos as multiple views of the same item unless there are clearly separate foods.",
         "",
         "Respond ONLY with a JSON object in this exact format, no other text:",
@@ -164,7 +164,7 @@
         "Return [] when there is no reliable non-gram unit. An empty array is a complete, valid answer.",
         "When such a unit is supported, use slice/piece for discrete foods (pizza, cake, bread, cookies, fruit pieces), ml/cup/fl oz for liquids, tbsp/tsp for spooned foods, and can/packet/bar for packaged foods.",
         "ingredients is required. For a meal with multiple meaningful foods, return each food once using this exact object shape: {\"name\":\"...\",\"grams\":0.0,\"calories\":0,\"protein\":0.0,\"carbs\":0.0,\"fat\":0.0}. Ingredient grams and macros must describe the analyzed amount and add up approximately to the meal totals. Return [] for a nutrition label, a single simple food, or when a reliable breakdown is not possible. Every ingredient must have a positive grams estimate even when no weight is shown. For screenshots or photos of menus, recipes, meal plans, or food-logging apps that list several dishes, return each listed dish as its own ingredient using its listed calories/macros. Return at most 20 ingredients; when there are more foods or dishes, combine similar or minor ones so the list still covers the whole meal. Never add a total or subtotal row as an ingredient.",
-        "For food photos, give your best estimate for the full amount shown. For whole/mostly-whole cakes, pizzas, pies, loaves, or similar foods, estimate the total visible item/remaining item weight rather than defaulting to one slice, count only clearly visible pieces or slices, and derive grams_per_unit from serving_size_grams / quantity."
+        "Read visible scale weights and nutrition labels when available; prefer those measurements over visual portion estimates. For food photos, give your best estimate for the full amount shown. For whole/mostly-whole cakes, pizzas, pies, loaves, or similar foods, estimate the total visible item/remaining item weight rather than defaulting to one slice, count only clearly visible pieces or slices, and derive grams_per_unit from serving_size_grams / quantity."
       ]
     },
     {
@@ -193,7 +193,7 @@
         "Return [] when there is no reliable non-gram unit. An empty array is a complete, valid answer.",
         "When such a unit is supported, use slice/piece for discrete foods (pizza, cake, bread, cookies, fruit pieces), ml/cup/fl oz for liquids, tbsp/tsp for spooned foods, and can/packet/bar for packaged foods.",
         "ingredients is required. For a meal with multiple meaningful foods, return each food once using this exact object shape: {\"name\":\"...\",\"grams\":0.0,\"calories\":0,\"protein\":0.0,\"carbs\":0.0,\"fat\":0.0}. Ingredient grams and macros must describe the analyzed amount and add up approximately to the meal totals. Return [] for a nutrition label, a single simple food, or when a reliable breakdown is not possible. Every ingredient must have a positive grams estimate even when no weight is shown. For screenshots or photos of menus, recipes, meal plans, or food-logging apps that list several dishes, return each listed dish as its own ingredient using its listed calories/macros. Return at most 20 ingredients; when there are more foods or dishes, combine similar or minor ones so the list still covers the whole meal. Never add a total or subtotal row as an ingredient.",
-        "For food photos, give your best estimate for the full amount shown. For whole/mostly-whole cakes, pizzas, pies, loaves, or similar foods, estimate the total visible item/remaining item weight rather than defaulting to one slice, count only clearly visible pieces or slices, and derive grams_per_unit from serving_size_grams / quantity."
+        "Read visible scale weights and nutrition labels when available; prefer those measurements over visual portion estimates. For food photos, give your best estimate for the full amount shown. For whole/mostly-whole cakes, pizzas, pies, loaves, or similar foods, estimate the total visible item/remaining item weight rather than defaulting to one slice, count only clearly visible pieces or slices, and derive grams_per_unit from serving_size_grams / quantity."
       ]
     },
     {
@@ -219,7 +219,7 @@
         "Return [] when there is no reliable non-gram unit. An empty array is a complete, valid answer.",
         "When such a unit is supported, use slice/piece for discrete foods (pizza, cake, bread, cookies, fruit pieces), ml/cup/fl oz for liquids, tbsp/tsp for spooned foods, and can/packet/bar for packaged foods.",
         "ingredients is required. For a meal with multiple meaningful foods, return each food once using this exact object shape: {\"name\":\"...\",\"grams\":0.0,\"calories\":0,\"protein\":0.0,\"carbs\":0.0,\"fat\":0.0}. Ingredient grams and macros must describe the analyzed amount and add up approximately to the meal totals. Return [] for a nutrition label, a single simple food, or when a reliable breakdown is not possible. Every ingredient must have a positive grams estimate even when no weight is shown. For screenshots or photos of menus, recipes, meal plans, or food-logging apps that list several dishes, return each listed dish as its own ingredient using its listed calories/macros. Return at most 20 ingredients; when there are more foods or dishes, combine similar or minor ones so the list still covers the whole meal. Never add a total or subtotal row as an ingredient.",
-        "For food photos, give your best estimate for the full amount shown. For whole/mostly-whole cakes, pizzas, pies, loaves, or similar foods, estimate the total visible item/remaining item weight rather than defaulting to one slice, count only clearly visible pieces or slices, and derive grams_per_unit from serving_size_grams / quantity."
+        "Read visible scale weights and nutrition labels when available; prefer those measurements over visual portion estimates. For food photos, give your best estimate for the full amount shown. For whole/mostly-whole cakes, pizzas, pies, loaves, or similar foods, estimate the total visible item/remaining item weight rather than defaulting to one slice, count only clearly visible pieces or slices, and derive grams_per_unit from serving_size_grams / quantity."
       ]
     },
     {
@@ -294,7 +294,7 @@
       "template": "food.photo_amount",
       "values": {},
       "expected": [
-        "For food photos, give your best estimate for the full amount shown. For whole/mostly-whole cakes, pizzas, pies, loaves, or similar foods, estimate the total visible item/remaining item weight rather than defaulting to one slice, count only clearly visible pieces or slices, and derive grams_per_unit from serving_size_grams / quantity."
+        "Read visible scale weights and nutrition labels when available; prefer those measurements over visual portion estimates. For food photos, give your best estimate for the full amount shown. For whole/mostly-whole cakes, pizzas, pies, loaves, or similar foods, estimate the total visible item/remaining item weight rather than defaulting to one slice, count only clearly visible pieces or slices, and derive grams_per_unit from serving_size_grams / quantity."
       ]
     },
     {

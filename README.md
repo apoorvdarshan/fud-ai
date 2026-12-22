@@ -325,7 +325,9 @@ ios/
     │   ├── RecentsView.swift         # Saved Meals (Recents / Frequent / Favorites)
     │   ├── VoiceInputView.swift      # Native + remote STT routing
     │   ├── HomeComponents.swift      # Week strip, macro cards
-    │   ├── ProgressComponents.swift  # Charts, weight history
+    │   ├── ProgressComponents.swift  # Shared progress cards, nutrition averages, stats
+    │   ├── WeightAndBodyFatCharts.swift # Weight and body fat trend charts
+    │   ├── WeightAndBodyFatLogs.swift # Weight and body fat log sheets, history
     │   └── BluetoothScaleSettingsView.swift # Bluetooth scale settings and the "Logged / Undo" card
     ├── Services/
     │   ├── GeminiService.swift       # Food/label analysis, routes 13 providers

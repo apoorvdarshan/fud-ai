@@ -77,7 +77,7 @@ import java.time.ZoneId
 
 /**
  * Verbatim port of ios/calorietracker/ContentView.swift > struct ProgressTabView,
- * including the per-section components in ProgressComponents.swift.
+ * including the per-section components in ProgressComponents.swift and the chart files split from it.
  *
  * Layout (top -> bottom):
  *   1. Time range menu — 1W / 1M / 3M / 6M / 1Y / All / Custom (the user's own dates)

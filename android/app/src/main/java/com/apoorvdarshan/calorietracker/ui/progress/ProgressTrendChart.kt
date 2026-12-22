@@ -111,7 +111,7 @@ internal fun TrendXAxisLabels(
 
 /** One plotted point on a trend chart — either a raw entry or the average of
  *  a date bucket when the range is too dense to draw every reading. Mirrors
- *  the iOS TrendPoint/downsampled helpers in ProgressComponents.swift. */
+ *  the iOS TrendPoint/downsampled helpers in WeightAndBodyFatCharts.swift. */
 internal data class TrendPoint(val timeMs: Long, val value: Double)
 
 /** Averages a date-sorted series into equal date buckets once it outgrows

@@ -139,7 +139,6 @@ enum OptionalNutrient: String, CaseIterable, Identifiable, Codable {
     var shortDisplayName: String {
         switch self {
         case .saturatedFat: LocalizedDisplayText.text("Sat Fat", polish: "Nasyc.")
-        case .addedSugar: LocalizedDisplayText.text("Added", polish: "Dodany")
         case .transFat: LocalizedDisplayText.text("Trans", polish: "Trans")
         case .caffeine: LocalizedDisplayText.text("Caffeine", polish: "Kofeina")
         case .vitaminA: LocalizedDisplayText.text("Vit A", polish: "Wit. A")

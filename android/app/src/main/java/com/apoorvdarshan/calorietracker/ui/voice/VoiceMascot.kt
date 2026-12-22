@@ -123,7 +123,8 @@ internal fun VoiceMascot(
         var last = Long.MIN_VALUE
         var start = Long.MIN_VALUE
         while (true) {
-            val interval = if (compact && currentMode == OrbMode.IDLE) 56_000_000L else 30_000_000L
+            // At rest it moves so little that 18 to 20 frames a second are enough, for less battery.
+            val interval = if (currentMode == OrbMode.IDLE) 49_000_000L else 30_000_000L
             // Sleep through most of the frames in between, then watch for the one that is due.
             if (last != Long.MIN_VALUE) delay(interval / 1_000_000 - 12)
             do {

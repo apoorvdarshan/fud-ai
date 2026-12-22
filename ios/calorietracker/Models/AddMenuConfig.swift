@@ -186,7 +186,7 @@ enum AddMenuSettings {
         decode(store.data(forKey: AddMenuConfig.storageKey))
     }
 
-    /// Decodes the stored menu, e.g. from an `@AppStorage` value so Home refreshes after edits.
+    /// Decodes the stored menu, e.g. from an `@ObservedSetting` value so Home refreshes after edits.
     static func decode(_ data: Data?) -> AddMenuConfig {
         guard let data,
               let decoded = try? JSONDecoder().decode(AddMenuConfig.self, from: data)

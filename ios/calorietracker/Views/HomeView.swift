@@ -242,8 +242,8 @@ struct HomeView: View {
     @AppStorage(FastingSettings.defaultGoalMinutesKey) private var fastingDefaultGoalMinutes = FastingSettings.defaultGoalMinutes
     @AppStorage(FastingSettings.notificationEnabledKey) private var fastingGoalNotificationEnabled = true
     /// Observed so + menu edits in Settings refresh Home right away.
-    @AppStorage(AddMenuConfig.storageKey) private var addMenuConfigData: Data?
-    @AppStorage(HomeFoodShortcuts.storageKey) private var shortcutRaw = ""
+    @ObservedSetting(AddMenuConfig.storageKey) private var addMenuConfigData: Data? = nil
+    @ObservedSetting(HomeFoodShortcuts.storageKey) private var shortcutRaw = ""
     @AppStorage("hideVoiceShortcut") private var hideVoiceShortcut = false
     @AppStorage("hideBarcodePhoto") private var hideBarcodePhoto = false
     @AppStorage("notificationsEnabled") private var notificationsEnabled = false

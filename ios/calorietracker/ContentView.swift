@@ -17,7 +17,7 @@ struct ContentView: View {
     @State private var voiceAssistant = VoiceAssistantController.shared
     @State private var assistantNavigator = VoiceAssistantNavigator.shared
     @AppStorage(AppThemeColor.storageKey) private var appThemeColorRaw = AppThemeColor.defaultColor.rawValue
-    @AppStorage(WorkoutTabMode.storageKey) private var workoutTabModeRaw = WorkoutTabMode.defaultMode.rawValue
+    @ObservedSetting(WorkoutTabMode.storageKey) private var workoutTabModeRaw = WorkoutTabMode.defaultMode.rawValue
     @AppStorage(TabBarSettings.hiddenTabsKey) private var hiddenTabsRaw = ""
     @AppStorage("confirmedStoreUpdateVersion") private var confirmedStoreUpdateVersion = ""
     @AppStorage("readStoreUpdateVersion") private var readStoreUpdateVersion = ""
@@ -167,8 +167,8 @@ struct ContentView: View {
         switch screen {
         case .weeklyChallenge: progressOverviewMode = .weeklyChallenge
         case .progress: progressOverviewMode = .myProgress
-        case .exerciseLibrary: workoutTabModeRaw = WorkoutTabMode.library.rawValue
-        case .workouts: workoutTabModeRaw = WorkoutTabMode.log.rawValue
+        case .exerciseLibrary: UserDefaults.standard.set(WorkoutTabMode.library.rawValue, forKey: WorkoutTabMode.storageKey)
+        case .workouts: UserDefaults.standard.set(WorkoutTabMode.log.rawValue, forKey: WorkoutTabMode.storageKey)
         default: break
         }
         selectedTab = switch screen {

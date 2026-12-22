@@ -2,7 +2,7 @@ import SwiftUI
 import UIKit
 
 struct WorkoutsView: View {
-    @AppStorage(WorkoutTabMode.storageKey) private var selectedModeRaw = WorkoutTabMode.defaultMode.rawValue
+    @ObservedSetting(WorkoutTabMode.storageKey) private var selectedModeRaw = WorkoutTabMode.defaultMode.rawValue
     @AppStorage(AppThemeColor.storageKey) private var appThemeColorRaw = AppThemeColor.defaultColor.rawValue
     @State private var workoutLogSession = WorkoutLogSessionState()
 
@@ -44,7 +44,7 @@ struct WorkoutsView: View {
 
     private func showMode(_ mode: WorkoutTabMode) {
         withAnimation(.easeInOut(duration: 0.2)) {
-            selectedModeRaw = mode.rawValue
+            UserDefaults.standard.set(mode.rawValue, forKey: WorkoutTabMode.storageKey)
         }
     }
 }

@@ -16,12 +16,13 @@
     "food.photo": [
       "Analyze this food image. Identify the food and estimate its nutritional content.",
       "",
-      "{{> food.photo_answer}}"
+      "{{> food.photo_answer}}",
+      "Give your best estimate for the visible food amount shown in the image. For whole/mostly-whole cakes, pizzas, pies, loaves, or similar foods, estimate the total visible item/remaining item weight rather than defaulting to one slice."
     ],
     "food.photo_or_label": [
       "Analyze this image. It could be either a photo of food OR a nutrition facts label.",
       "",
-      "If it's a food photo: identify the food and estimate nutritional content for the amount shown.",
+      "If it's a food photo: identify the food and estimate nutritional content for the serving shown.",
       "If it's a nutrition label: read the values and calculate for one serving size as listed on the label.",
       "",
       "{{> food.photo_answer}}"
@@ -32,7 +33,8 @@
       "Use every image once. Do not double-count the same food shown from multiple angles. When separate ingredients are shown, combine their nutrition into one meal total.",
       "Treat the photos as multiple views of the same item unless there are clearly separate foods.",
       "",
-      "{{> food.photo_answer}}"
+      "{{> food.photo_answer}}",
+      "{{> food.photos_amount}}"
     ],
     "food.photos_progressive": [
       "{{> food.photos_intro}}",
@@ -45,7 +47,8 @@
       "- Never subtract unreadable, incompatible, or decreasing readings. In that case estimate only the newly added food from the visual change and user context.",
       "- The final meal weight should match the latest reliable cumulative reading, and ingredient weights and macros should add up approximately to the meal totals.",
       "",
-      "{{> food.photo_answer}}"
+      "{{> food.photo_answer}}",
+      "{{> food.photos_amount}}"
     ],
     "food.photos_intro": [
       "Analyze these food-related images together as one meal logging request. They may show different angles of the same food, separate ingredients, kitchen-scale readings, packaging, or nutrition labels."
@@ -55,7 +58,7 @@
       "{\"name\":\"...\",{{> food.fields}}",
       "",
       "{{> food.rules}}",
-      "{{> food.photo_amount}}"
+      "{{> food.photo_measurements}}"
     ],
     "food.fields": [
       "\"calories\":0,\"protein\":0.0,\"carbs\":0.0,\"fat\":0.0,\"serving_size_grams\":0.0,\"sugar\":0.0,\"added_sugar\":0.0,\"fiber\":0.0,\"saturated_fat\":0.0,\"monounsaturated_fat\":0.0,\"polyunsaturated_fat\":0.0,\"trans_fat\":0.0,\"cholesterol\":0.0,\"caffeine\":0.0,\"creatine\":0.0,\"beta_alanine\":0.0,\"l_citrulline\":0.0,\"l_carnitine\":0.0,\"l_arginine\":0.0,\"taurine\":0.0,\"betaine\":0.0,\"hmb\":0.0,\"sodium\":0.0,\"potassium\":0.0,\"calcium\":0.0,\"iron\":0.0,\"magnesium\":0.0,\"zinc\":0.0,\"vitamin_a\":0.0,\"vitamin_c\":0.0,\"vitamin_d\":0.0,\"vitamin_b12\":0.0,\"vitamin_e\":0.0,\"vitamin_k\":0.0,\"folate\":0.0,\"omega_3\":0.0,\"ingredients\":[],\"unit_options\":[]}"
@@ -89,8 +92,11 @@
     "food.ingredients": [
       "ingredients is required. For a meal with multiple meaningful foods, return each food once using this exact object shape: {\"name\":\"...\",\"grams\":0.0,\"calories\":0,\"protein\":0.0,\"carbs\":0.0,\"fat\":0.0}. Ingredient grams and macros must describe the analyzed amount and add up approximately to the meal totals. Return [] for a nutrition label, a single simple food, or when a reliable breakdown is not possible. Every ingredient must have a positive grams estimate even when no weight is shown. For screenshots or photos of menus, recipes, meal plans, or food-logging apps that list several dishes, return each listed dish as its own ingredient using its listed calories/macros. Return at most 20 ingredients; when there are more foods or dishes, combine similar or minor ones so the list still covers the whole meal. Never add a total or subtotal row as an ingredient."
     ],
-    "food.photo_amount": [
-      "Read visible scale weights and nutrition labels when available; prefer those measurements over visual portion estimates. For food photos, give your best estimate for the full amount shown. For whole/mostly-whole cakes, pizzas, pies, loaves, or similar foods, estimate the total visible item/remaining item weight rather than defaulting to one slice, count only clearly visible pieces or slices, and derive grams_per_unit from serving_size_grams / quantity."
+    "food.photo_measurements": [
+      "Read visible scale weights and nutrition labels when available; prefer those measurements over visual portion estimates."
+    ],
+    "food.photos_amount": [
+      "Give your best estimate for the actual amount shown or implied across the images."
     ],
     "food.emoji": [
       "For \"emoji\" pick the single most specific food emoji that depicts this dish — e.g. 🥚 for eggs, 🍕 for pizza, 🥗 for a salad, 🍜 for ramen, ☕ for coffee. Only fall back to 🍽️ when the food truly cannot be represented by any specific emoji."

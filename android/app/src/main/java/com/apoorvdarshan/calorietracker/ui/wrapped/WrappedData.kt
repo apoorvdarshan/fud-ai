@@ -71,7 +71,7 @@ object WrappedLoader {
             val prefs = container.prefs
             val profile = container.profileRepository.profile.first()
             val input = WrappedInput(
-                foods = container.foodRepository.entries.first(),
+                foods = container.foodRepository.loggedEntries.first(),
                 water = container.waterRepository.entries.first(),
                 waterTrackingEnabled = prefs.waterTrackingEnabled.first(),
                 waterGoalMl = prefs.waterDailyGoalMl.first(),

@@ -39,7 +39,7 @@ struct ContentView: View {
     private var maintenanceRefreshKey: String {
         let profile = profileStore.profile
         if let planned = profile.planMaintenance { return "\(maintenanceDay)-plan-\(planned)" }
-        return "\(maintenanceDay)-\(foodStore.entriesRevision)-\(EmpiricalMaintenance.signature(of: weightStore.entries))-\(profile.tdee)-\(profile.effectiveCalories)"
+        return "\(maintenanceDay)-\(foodStore.loggedRevision)-\(EmpiricalMaintenance.signature(of: weightStore.entries))-\(profile.tdee)-\(profile.effectiveCalories)"
     }
     @State private var progressOverviewMode: ProgressOverviewMode = .myProgress
     @State private var quickActionRequest: QuickActionRequest?
@@ -85,7 +85,7 @@ struct ContentView: View {
                 let profile = profileStore.profile
                 let now = Date.now
                 let calories = profile.planMaintenance ?? EmpiricalMaintenance.estimate(
-                    foods: foodStore.entries, weights: weightStore.entries, profile: profile, now: now
+                    foods: foodStore.loggedEntries, weights: weightStore.entries, profile: profile, now: now
                 )?.calories ?? profile.maintenanceBreakdown.maintenanceCalories
                 maintenanceHistory = MaintenanceRecord.record(calories: calories, now: now)
             }

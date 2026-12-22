@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.FoodEntry
+import com.apoorvdarshan.calorietracker.models.FoodPlanning
 import com.apoorvdarshan.calorietracker.models.MealType
 import com.apoorvdarshan.calorietracker.ui.components.DateWheelPicker
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialog
@@ -267,7 +268,7 @@ internal fun CopyFromDaySheet(
                 selected = pickedDate,
                 onSelect = { pickedDate = it },
                 minYear = LocalDate.now().year - 10,
-                maxYear = LocalDate.now().year,
+                maxDate = FoodPlanning.lastDay(LocalDate.now()),
                 modifier = Modifier.fillMaxWidth()
             )
             FudGlassDialogActions(

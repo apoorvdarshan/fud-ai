@@ -34,7 +34,7 @@ struct CopyFromDaySheet: View {
         NavigationStack {
             List {
                 Section {
-                    DatePicker("Copy From", selection: $sourceDate, displayedComponents: .date)
+                    DatePicker("Copy From", selection: $sourceDate, in: MealPlanning.selectableDates(), displayedComponents: .date)
                         .tint(AppColors.calorie)
                 } footer: {
                     Text("Foods will be copied to \(targetDateText). The original entries stay unchanged.")
@@ -113,29 +113,13 @@ struct CopyFromDaySheet: View {
 
     private func copy(_ entries: [FoodEntry]) {
         guard !entries.isEmpty else { return }
-        let copiedTimestamp = timestamp(on: targetDate, usingTimeFrom: .now)
+        let now = Date.now
         for entry in entries {
-            let copiedEntry = entry.duplicatedForLogging(at: copiedTimestamp)
-            if !foodStore.addEntry(copiedEntry) {
+            if !foodStore.addEntry(entry.copied(to: targetDate, now: now)) {
                 showFoodLoggingBlocked = true
                 return
             }
         }
         dismiss()
-    }
-
-    private func timestamp(on day: Date, usingTimeFrom timeSource: Date) -> Date {
-        let calendar = Calendar.current
-        let dayComponents = calendar.dateComponents([.year, .month, .day], from: day)
-        let timeComponents = calendar.dateComponents([.hour, .minute, .second, .nanosecond], from: timeSource)
-        var components = DateComponents()
-        components.year = dayComponents.year
-        components.month = dayComponents.month
-        components.day = dayComponents.day
-        components.hour = timeComponents.hour
-        components.minute = timeComponents.minute
-        components.second = timeComponents.second
-        components.nanosecond = timeComponents.nanosecond
-        return calendar.date(from: components) ?? day
     }
 }

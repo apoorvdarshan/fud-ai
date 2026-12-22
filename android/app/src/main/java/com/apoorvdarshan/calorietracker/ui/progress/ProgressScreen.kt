@@ -186,7 +186,7 @@ private suspend fun LazyListState.animateScrollToKey(key: Any) {
 private fun MyProgressContent(container: AppContainer, healthOnly: Boolean = false, topInset: Dp = 0.dp) {
     val vm: ProgressViewModel = viewModel(factory = ProgressViewModel.Factory(container))
     val ui by vm.ui.collectAsState()
-    val foods by container.foodRepository.entries.collectAsState(initial = emptyList())
+    val foods by container.foodRepository.loggedEntries.collectAsState(initial = emptyList())
     val weightUnit by container.prefs.weightUnit.collectAsState(initial = "kg")
     val calorieDisplayRange by container.prefs.calorieDisplayRange.collectAsState(initial = 0 to 0)
     val optionalNutrientGoals by container.prefs.optionalNutrientGoals.collectAsState(

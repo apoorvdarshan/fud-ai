@@ -103,6 +103,7 @@ struct HomeView: View {
         var isLoading: Bool { self != .result }
     }
     @State private var activeSheet: ActiveSheet?
+    @State private var lastFreeScan = LastFreeScan()
     @State private var foodLogPhase: FoodLogPhase = .result
     /// Bumped to drop a delayed log handoff if another destination starts in the 0.4s gap.
     @State private var loggingHandoffGeneration = 0
@@ -187,7 +188,7 @@ struct HomeView: View {
                 activeSheet = .editFood
             } else {
                 selectedFoodIDs.removeAll()
-                errorMessage = "Can't combine foods while fasting is active."
+                errorMessage = String(localized: "Can't combine foods while fasting is active.")
                 showError = true
             }
         } label: {
@@ -278,7 +279,7 @@ struct HomeView: View {
                 unit: nutrient.unit, gradient: nutrient.gradientColors
             )
         }
-        if waterTrackingEnabled {
+        if waterTrackingEnabled, !isPlannedDay {
             bars.append(HomeNutrientBar(
                 id: "water", label: "Water",
                 current: waterUnit.displayAmount(forMilliliters: waterStore.total(on: selectedDate)),
@@ -295,6 +296,11 @@ struct HomeView: View {
     private var fatGoal: Int { userProfile.effectiveFat }
     private var selectedCalories: Int { foodStore.calories(for: selectedDate) }
     private var isToday: Bool { Calendar.current.isDateInToday(selectedDate) }
+    /// A day after today, which only holds planned food (#840): no water, fasting, steps, burned
+    /// energy, maintenance or forecast.
+    private var isPlannedDay: Bool { MealPlanning.isPlanned(selectedDate) }
+    /// A fast stops food eaten now, not a meal planned for a later day.
+    private var isFoodLoggingPaused: Bool { fastingStore.activeSession != nil && !isPlannedDay }
     private var foodLogSortOrder: FoodLogSortOrder { FoodLogSortOrder.order(for: foodLogSortOrderRaw) }
     private var homeTopNutrients: [HomeTopNutrient] { HomeTopNutrient.selection(from: homeTopNutrientsRaw) }
     private var displayedHomeNutrients: [HomeTopNutrient] { homeTopNutrients }
@@ -304,7 +310,7 @@ struct HomeView: View {
     private var logDateForSelectedDay: Date { logDate(on: selectedDate) }
 
     private var navigationTitle: String {
-        if isToday { return "Today" }
+        if isToday { return String(localized: "Today") }
         return selectedDate.formatted(.dateTime.weekday(.wide).month(.abbreviated).day())
     }
 
@@ -322,12 +328,12 @@ struct HomeView: View {
     }
 
     /// Step the selected day by `delta` (−1 previous, +1 next), from the swipe gesture. Won't move
-    /// past today, and gives a light haptic on a successful change. Animates with the existing
+    /// past the last day that can be planned, and gives a light haptic on a successful change. Animates with the existing
     /// `.animation(.snappy, value: selectedDate)` on the List.
     private func changeDay(by delta: Int) {
         let calendar = Calendar.current
         guard let newDate = calendar.date(byAdding: .day, value: delta, to: selectedDate) else { return }
-        if delta > 0 && calendar.startOfDay(for: newDate) > calendar.startOfDay(for: .now) { return }
+        if delta > 0 && !MealPlanning.canOpen(newDate) { return }
         AppHaptics.impact(.light)
         selectedDate = newDate
     }
@@ -337,7 +343,7 @@ struct HomeView: View {
     }
 
     private func refreshDailySteps() async {
-        guard healthKitEnabled else {
+        guard healthKitEnabled, !isPlannedDay else {
             dailySteps = nil
             return
         }
@@ -354,14 +360,16 @@ struct HomeView: View {
 
     /// The forecast line is worked out again when the diary, the scale, the profile, the unit or the day changes.
     private var weightForecastTaskKey: String {
-        "\(foodStore.entriesRevision)-\(EmpiricalMaintenance.signature(of: weightStore.entries))-\(userProfile.goal)-\(userProfile.goalWeightKg ?? 0)-\(userProfile.tdee)-\(userProfile.planMaintenance ?? 0)-\(userProfile.effectiveCalories)-\(weightUnitRaw)-\(Calendar.current.startOfDay(for: .now))"
+        "\(foodStore.loggedRevision)-\(EmpiricalMaintenance.signature(of: weightStore.entries))-\(userProfile.goal)-\(userProfile.goalWeightKg ?? 0)-\(userProfile.tdee)-\(userProfile.planMaintenance ?? 0)-\(userProfile.effectiveCalories)-\(weightUnitRaw)-\(Calendar.current.startOfDay(for: .now))"
     }
 
     private var maintenanceRecord: MaintenanceRecord? {
         MaintenanceRecord.effective(in: maintenanceHistory, on: selectedDate)
     }
 
+    /// Zero, which the dial leaves out, where no estimate applies: a planned day has none yet.
     private var selectedMaintenance: Int {
+        if isPlannedDay { return 0 }
         if isToday, let planned = userProfile.planMaintenance { return planned }
         if let maintenanceRecord { return maintenanceRecord.calories }
         if isToday { return userProfile.maintenanceBreakdown.maintenanceCalories }
@@ -370,18 +378,18 @@ struct HomeView: View {
     }
 
     private var reconstructionKey: String? {
-        guard !isToday, maintenanceRecord == nil else { return nil }
-        return "\(selectedDate)-\(foodStore.entriesRevision)-\(EmpiricalMaintenance.signature(of: weightStore.entries))-\(bodyFatStore.entriesRevision)-\(userProfile.tdee)-\(calorieGoal)"
+        guard !isToday, !isPlannedDay, maintenanceRecord == nil else { return nil }
+        return "\(selectedDate)-\(foodStore.loggedRevision)-\(EmpiricalMaintenance.signature(of: weightStore.entries))-\(bodyFatStore.entriesRevision)-\(userProfile.tdee)-\(calorieGoal)"
     }
 
     private var selectedEnergy: HealthDailyEnergy? {
-        guard healthKitEnabled, let homeEnergy,
+        guard healthKitEnabled, !isPlannedDay, let homeEnergy,
               Calendar.current.isDate(homeEnergy.date, inSameDayAs: selectedDate) else { return nil }
         return homeEnergy.energy
     }
 
     private func refreshHomeEnergy() async {
-        guard healthKitEnabled else {
+        guard healthKitEnabled, !isPlannedDay else {
             homeEnergy = nil
             return
         }
@@ -445,7 +453,7 @@ struct HomeView: View {
 
     @discardableResult
     private func canBeginFoodLogging() -> Bool {
-        guard fastingStore.activeSession == nil else {
+        guard !isFoodLoggingPaused else {
             showFoodLoggingBlocked = true
             return false
         }
@@ -517,7 +525,7 @@ struct HomeView: View {
                 VoiceAssistantHomeButton(controller: voiceAssistant)
             }
             HStack(spacing: 6) {
-                if fastingStore.activeSession == nil {
+                if !isFoodLoggingPaused {
                     ForEach(HomeFoodShortcuts(stored: shortcutRaw).methods.compactMap { $0 }) { method in
                         Button {
                             presentFoodDestination { performFoodLogMethod(method) }
@@ -551,7 +559,7 @@ struct HomeView: View {
             }
             .accessibilityIdentifier("home.calendar")
             .popover(isPresented: $showDiaryCalendar) {
-                DatePicker("Date", selection: $navigator.homeDiaryDate, in: ...Date.now, displayedComponents: .date)
+                DatePicker("Date", selection: $navigator.homeDiaryDate, in: MealPlanning.selectableDates(), displayedComponents: .date)
                     .datePickerStyle(.graphical)
                     .frame(width: 320)
                     .fixedSize(horizontal: false, vertical: true)
@@ -559,6 +567,16 @@ struct HomeView: View {
                     .onChange(of: selectedDate) { showDiaryCalendar = false }
                     .presentationCompactAdaptation(.popover)
                     .accessibilityIdentifier("home.calendarPopup")
+            }
+            if isPlannedDay {
+                Text("Planned", comment: "Home: a small label next to the date of a day after today, whose food is planned and not eaten yet.")
+                    .font(.system(.caption, design: .rounded, weight: .medium))
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 3)
+                    .background(Color.primary.opacity(0.07), in: Capsule())
+                    .padding(.leading, 4)
+                    .accessibilityIdentifier("home.planned")
             }
             Spacer(minLength: 0)
         }
@@ -568,7 +586,8 @@ struct HomeView: View {
 
     private var homeAddMenu: some View {
         Menu {
-            if fastingTrackingEnabled {
+            // A later day only takes food.
+            if fastingTrackingEnabled, !isPlannedDay {
                 Section {
                     if fastingStore.activeSession != nil {
                         Menu {
@@ -597,7 +616,7 @@ struct HomeView: View {
                     }
                 }
             }
-            if waterTrackingEnabled {
+            if waterTrackingEnabled, !isPlannedDay {
                 Section {
                     Menu {
                         waterQuickMenuItems
@@ -606,7 +625,7 @@ struct HomeView: View {
                     }
                 }
             }
-            if fastingStore.activeSession == nil {
+            if !isFoodLoggingPaused {
                 configuredFoodAddMenuContent
             }
         } label: {
@@ -678,7 +697,7 @@ struct HomeView: View {
                 } label: { Text("discardDraft", tableName: "LabelDraft") }
                 Button("Cancel", role: .cancel) { pendingLabelBarcode = nil }
             }
-            .alert(pendingDiaryDeletion?.title ?? "Delete Entry?", isPresented: isDiaryDeletionPresented, presenting: pendingDiaryDeletion) { target in
+            .alert(pendingDiaryDeletion?.title ?? String(localized: "Delete Entry?"), isPresented: isDiaryDeletionPresented, presenting: pendingDiaryDeletion) { target in
                 Button("Cancel", role: .cancel) { pendingDiaryDeletion = nil }
                 Button("Delete", role: .destructive) {
                     confirmDiaryDeletion(target)
@@ -770,7 +789,7 @@ struct HomeView: View {
                             goal: calorieGoal,
                             maintenance: selectedMaintenance,
                             healthEnergy: selectedEnergy,
-                            steps: dailySteps,
+                            steps: isPlannedDay ? nil : dailySteps,
                             launchFillEpoch: launchFillEpoch,
                             forecast: isToday ? weightForecast : nil,
                             onForecastTap: { assistantNavigator.showWeightForecast() }
@@ -778,16 +797,16 @@ struct HomeView: View {
                             .frame(maxWidth: .infinity)
                             .contentShape(Rectangle())
                             .task(id: reconstructionKey) {
-                                guard !Task.isCancelled, !isToday, maintenanceRecord == nil else { return }
+                                guard !Task.isCancelled, !isToday, !isPlannedDay, maintenanceRecord == nil else { return }
                                 reconstructedMaintenance = (selectedDate, MaintenanceRecord.reconstructedCalories(
-                                    on: selectedDate, foods: foodStore.entries, weights: weightStore.entries,
+                                    on: selectedDate, foods: foodStore.loggedEntries, weights: weightStore.entries,
                                     bodyFat: bodyFatStore.entries, profile: userProfile
                                 ))
                             }
                             .task(id: weightForecastTaskKey) {
                                 await Task.yield()
                                 let result = WeightPrediction.make(
-                                    foods: foodStore.entries, weights: weightStore.entries,
+                                    foods: foodStore.loggedEntries, weights: weightStore.entries,
                                     profile: userProfile, usesPounds: weightUnitRaw != "kg"
                                 )
                                 guard !Task.isCancelled else { return }
@@ -797,6 +816,15 @@ struct HomeView: View {
                             .task(id: "\(dailyStepsTaskKey)-\(homeBurnRefreshGeneration)") {
                                 await refreshHomeEnergy()
                             }
+
+                        if isPlannedDay {
+                            Text("Planned food counts once this day comes.", comment: "Home, below the calorie dial on a day after today. The food added there is a plan until that day.")
+                                .font(.system(.footnote, design: .rounded))
+                                .foregroundStyle(.secondary)
+                                .multilineTextAlignment(.center)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .accessibilityIdentifier("home.plannedHint")
+                        }
 
                         // Two nutrients a row, each a slanted-segment loading bar.
                         let bars = homeNutrientBars
@@ -1073,7 +1101,7 @@ struct HomeView: View {
                 diaryPreviewInFlight = false
             })
             .fullScreenCover(isPresented: $showCamera) {
-                let title: String? = captureImages.isEmpty ? nil : "Photo \(captureImages.count + 1)"
+                let title: String? = captureImages.isEmpty ? nil : String(localized: "Photo \(captureImages.count + 1)")
                 let onCancel = {
                     if !captureImages.isEmpty {
                         DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) {
@@ -1223,7 +1251,7 @@ struct HomeView: View {
                     }
                 )
             }
-            .sheet(item: $activeSheet) { sheet in
+            .sheet(item: $activeSheet, onDismiss: openPlansAfterLastFreeScan) { sheet in
                 switch sheet {
                 case .analyzing, .analyzingText, .lookingUpBarcode, .foodResult:
                     // Drive content from foodLogPhase, not the captured `sheet`
@@ -1289,7 +1317,11 @@ struct HomeView: View {
                             entriesForDate: { foodStore.entries(for: $0) },
                             weightMetric: weightUnitRaw == "kg",
                             onLog: { entry in
-                                if !foodStore.addEntry(entry) { showFoodLoggingBlocked = true }
+                                if foodStore.addEntry(entry) {
+                                    lastFreeScan.foodLogged()
+                                } else {
+                                    showFoodLoggingBlocked = true
+                                }
                             }
                         )
                     }
@@ -1828,6 +1860,7 @@ struct HomeView: View {
         currentFoodResult = nil
         currentFoodResultUsesSavedLabel = false
         currentFoodResultIsLoggedPortion = false
+        lastFreeScan.scanStarted(usesAI: phase != .lookingUpBarcode)
         foodLogPhase = phase
         switch phase {
         case .analyzing:
@@ -1942,6 +1975,7 @@ struct HomeView: View {
         // The UI test drives the real Log Food presentation without a provider.
         #if DEBUG && targetEnvironment(simulator)
         if SimulatorTestEnvironment.holdsFoodAnalysis { return }
+        if let food = HostedPaywallSample.scanWithLastFreeScan() { return presentFoodResult(food) }
         #endif
 
         analysisTask = Task {
@@ -1962,6 +1996,18 @@ struct HomeView: View {
                 finishAnalysisProgress(.failed, runID: progress.runID)
                 presentAnalysisError(error)
             }
+        }
+    }
+
+    /// Opens the plans by themselves, once, after the food of the last free scan is logged. Not
+    /// on top of something else, and not from another tab.
+    private func openPlansAfterLastFreeScan() {
+        guard lastFreeScan.screensClosed() else { return }
+        // A shortcut waiting for the add-food screens to close goes first.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+            guard !LastFreeScan.isScreenTaken, assistantNavigator.currentScreen == .home,
+                  voiceAssistant.presentation == .hidden else { return }
+            showHostedPaywall = true
         }
     }
 

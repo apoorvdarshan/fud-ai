@@ -15,6 +15,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.apoorvdarshan.calorietracker.models.AIProvider
 import com.apoorvdarshan.calorietracker.services.hosted.AiAccessMode
+import com.apoorvdarshan.calorietracker.services.hosted.HostedPrompt
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.activity.compose.BackHandler
@@ -84,8 +85,10 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -95,6 +98,7 @@ import com.apoorvdarshan.calorietracker.AppContainer
 import com.apoorvdarshan.calorietracker.BuildConfig
 import com.apoorvdarshan.calorietracker.debug.SampleDataSeeder
 import com.apoorvdarshan.calorietracker.models.FoodEntry
+import com.apoorvdarshan.calorietracker.models.FoodPlanning
 import com.apoorvdarshan.calorietracker.models.FastingSession
 import com.apoorvdarshan.calorietracker.ui.components.rememberMealSharer
 import com.apoorvdarshan.calorietracker.models.FoodSource
@@ -116,6 +120,7 @@ import com.apoorvdarshan.calorietracker.ui.progress.WeightForecastFormat
 import java.time.LocalDate
 import java.time.ZoneId
 import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
@@ -432,16 +437,33 @@ DisposableEffect(lifecycleOwner, vm) {
         container.navigator.pendingFoodEntry.value = null
     }
 
-    val today = LocalDate.now()
+    // The plans, once, after the food of the last free scan: over Home alone, so nothing else
+    // may have taken the screen (every dialog, sheet and system prompt takes the focus).
+    val windowInfo = LocalWindowInfo.current
+    LaunchedEffect(vm) {
+        vm.lastFreeScanLogged.collect {
+            delay(800)
+            val homeIsAlone = windowInfo.isWindowFocused && !container.voiceAssistant.isActive &&
+                container.hostedUi.prompt.value == null
+            if (homeIsAlone) container.hostedUi.show(HostedPrompt.Paywall)
+        }
+    }
+
+    // Moves on at midnight, so a planned day left open becomes today by itself.
+    val today by container.navigator.currentDay.collectAsState()
     val selectedDate = ui.date
     val haptics = LocalHapticFeedback.current
     val pickDay: (LocalDate) -> Unit = { day ->
-        if (day != selectedDate && !day.isAfter(today)) {
+        if (day != selectedDate && FoodPlanning.isOpen(day, today)) {
             vm.setSelectedDate(day)
             haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
         }
     }
     val isToday = selectedDate == today
+    // Only food can be planned, so a later day has no water, fasting, activity or forecast.
+    val isPlanned = FoodPlanning.isPlanned(selectedDate, today)
+    // A running fast is about now; it doesn't stop a later day's meals from being planned.
+    val canAddFood = ui.activeFast == null || isPlanned
     val completedFasts = remember(ui.fastingSessions, selectedDate) {
         ui.fastingSessions.filter { session ->
             session.endedAt?.atZone(ZoneId.systemDefault())?.toLocalDate() == selectedDate
@@ -559,14 +581,15 @@ DisposableEffect(lifecycleOwner, vm) {
             )
         ) {
             // Week strip — verbatim port of WeekEnergyStrip in HomeComponents.swift,
-            // with horizontal pagination across 53 weeks of history.
+            // with horizontal pagination across 53 weeks of history and the days that can be planned.
             item {
-                DiaryDateHeader(selectedDate, onPick = pickDay)
+                DiaryDateHeader(selectedDate, today, onPick = pickDay)
                 Box(Modifier.padding(horizontal = 16.dp, vertical = if (barStyle == MacroBarStyle.HORIZONTAL) 0.dp else 4.dp)) {
                     WeekEnergyStrip(
                         selectedDate = selectedDate,
                         onSelect = vm::setSelectedDate,
-                        weekStartsOnMonday = weekStartsOnMonday
+                        weekStartsOnMonday = weekStartsOnMonday,
+                        today = today
                     )
                 }
             }
@@ -597,7 +620,7 @@ DisposableEffect(lifecycleOwner, vm) {
                     }
                 ) {
                     Spacer(Modifier.height(summaryGap))
-                    val demo = if (BuildConfig.DEBUG) {
+                    val demo = if (BuildConfig.DEBUG && !isPlanned) {
                         remember(ui.date, ui.todayEntries) { SampleDataSeeder.homeActivity(ui.date, ui.todayEntries) }
                     } else null
                     CalorieHero(
@@ -605,13 +628,23 @@ DisposableEffect(lifecycleOwner, vm) {
                         goal = ui.profile?.effectiveCalories ?: 2000,
                         // Like the steps, these keep the last day's values for the moment the new
                         // day's take to load; hiding them would make the whole summary jump.
-                        maintenance = ui.maintenance?.calories,
-                        healthEnergy = ui.healthEnergy?.second ?: demo?.energy,
-                        steps = ui.dailySteps ?: demo?.steps,
+                        maintenance = ui.maintenance?.calories?.takeUnless { isPlanned },
+                        healthEnergy = (ui.healthEnergy?.second ?: demo?.energy)?.takeUnless { isPlanned },
+                        steps = (ui.dailySteps ?: demo?.steps)?.takeUnless { isPlanned },
                         forecast = ui.weightForecast?.takeIf { ui.date == LocalDate.now() }
                             ?.let { homeForecast(it, WeightForecastFormat(usesPounds = !ui.weightMetric)) },
                         onForecastTap = { container.navigator.showWeightForecast() }
                     )
+                    if (isPlanned) {
+                        Text(
+                            stringResource(R.string.home_planned_hint),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            style = MaterialTheme.typography.bodySmall,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 12.dp)
+                                .testTag("home.plannedHint")
+                        )
+                    }
                     Spacer(Modifier.height(summaryGap.coerceAtMost(18.dp)))
                     // Two nutrients a row, each a slanted-segment loading bar.
                     val homeBars = ui.homeTopNutrients.take(4).map { nutrient ->
@@ -622,7 +655,7 @@ DisposableEffect(lifecycleOwner, vm) {
                             unit = nutrient.unit,
                         )
                     } + listOfNotNull(
-                        if (ui.waterTrackingEnabled) HomeNutrientBar(
+                        if (ui.waterTrackingEnabled && !isPlanned) HomeNutrientBar(
                             label = stringResource(R.string.water),
                             current = ui.waterUnit.displayAmount(ui.waterTodayMl),
                             goal = ui.waterUnit.displayAmount(ui.waterDailyGoalMl),
@@ -657,7 +690,7 @@ DisposableEffect(lifecycleOwner, vm) {
                 }
             }
 
-            if (ui.hasFailedMealDraft && !selectionMode && ui.activeFast == null) {
+            if (ui.hasFailedMealDraft && !selectionMode && canAddFood) {
                 item(key = "failed-meal-draft") {
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                         TextButton(
@@ -788,7 +821,7 @@ DisposableEffect(lifecycleOwner, vm) {
                 VoiceAssistantButton(onClick = container.voiceAssistant::requestStart, profile = mascots.profile, covered = ui.analyzing)
             }
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                if (ui.activeFast == null) {
+                if (canAddFood) {
                     shortcuts.methods.filterNotNull().forEach { method ->
                         Box(
                             Modifier.testTag("home.foodShortcut.${method.storageKey}")
@@ -839,7 +872,7 @@ DisposableEffect(lifecycleOwner, vm) {
                                 insertedFoodBlock = false
                             }
                         }
-                        if (ui.activeFast == null) {
+                        if (canAddFood) {
                             val addMenuConfig = ui.addMenuConfig
                             val groups = addMenuConfig.resolvedGroups()
                             groups.forEachIndexed { index, group ->
@@ -861,7 +894,7 @@ DisposableEffect(lifecycleOwner, vm) {
                             }
                             insertedFoodBlock = groups.isNotEmpty() || standalone.isNotEmpty()
                         }
-                        if (ui.waterTrackingEnabled) {
+                        if (ui.waterTrackingEnabled && !isPlanned) {
                             maybeFoodBoundaryHairline()
                             SheetGlassDropdownMenuItem(
                                 label = stringResource(R.string.water),
@@ -869,7 +902,7 @@ DisposableEffect(lifecycleOwner, vm) {
                                 trailingIcon = Icons.Filled.ChevronRight
                             ) { addMenuDestination = AddMenuDestination.Water }
                         }
-                        if (ui.fastingTrackingEnabled) {
+                        if (ui.fastingTrackingEnabled && !isPlanned) {
                             maybeFoodBoundaryHairline()
                             if (ui.activeFast == null) {
                                 SheetGlassDropdownMenuItem(label = stringResource(R.string.fasting_start), leadingIcon = Icons.Filled.Timer) {
@@ -1196,7 +1229,7 @@ DisposableEffect(lifecycleOwner, vm) {
             homeTopNutrients = ui.homeTopNutrients,
             optionalGoals = ui.optionalNutrientGoals,
             waterTrackingEnabled = ui.waterTrackingEnabled,
-            waterCurrentMl = ui.waterTodayMl,
+            waterCurrentMl = ui.waterTodayMl.takeUnless { isPlanned },
             waterGoalMl = ui.waterDailyGoalMl,
             waterUnit = ui.waterUnit,
             aminoAcidsEnabled = ui.aminoAcidEstimatesEnabled,

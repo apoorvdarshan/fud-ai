@@ -7,6 +7,7 @@
 
 import SwiftUI
 import AVKit
+import Combine
 import HealthKit
 import WidgetKit
 import RevenueCat
@@ -53,10 +54,11 @@ struct calorietrackerApp: App {
     @State private var chatStore = ChatStore()
     @State private var waterStore: WaterStore
     @State private var waterHealthSync: WaterHealthSync
+    @State private var foodHealthSync: FoodHealthSync
     @State private var fastingStore = FastingStore()
     @State private var strengthWorkoutStore = StrengthWorkoutStore()
     @State private var importedHealthWorkoutStore = ImportedHealthWorkoutStore()
-    @State private var weeklyChallengeStore = WeeklyChallengeStore()
+    @State private var weeklyChallengeStore = WeeklyChallengeStore.app()
     @State private var cloudBackupService = CloudBackupService()
     @State private var bluetoothScaleManager = BluetoothScaleManager()
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
@@ -83,6 +85,7 @@ struct calorietrackerApp: App {
         _waterStore = State(initialValue: waterStore)
         let waterHealthSync = WaterHealthSync(writer: healthKitManager, entries: { waterStore.entries })
         _waterHealthSync = State(initialValue: waterHealthSync)
+        _foodHealthSync = State(initialValue: FoodHealthSync(store: foodStore, writer: healthKitManager))
         // The diary shortcuts log into these stores, or bring them up to date at once, so the
         // screens never hold an older copy.
         DiaryShortcutService.attach(waterStore: waterStore, waterHealthSync: waterHealthSync, foodStore: foodStore)
@@ -156,7 +159,7 @@ struct calorietrackerApp: App {
         // first frame), so this decides on every logged day, however long the history.
         let inSeason = WrappedSeason.isInSeason(now, calendar: calendar)
         let loggedDays = inSeason
-            ? WrappedStats.loggedDays(foods: foodStore.entries.map(\.timestamp), now: now, calendar: calendar) : 0
+            ? WrappedStats.loggedDays(foods: foodStore.loggedEntries.map(\.timestamp), now: now, calendar: calendar) : 0
         let completed = UserDefaults.standard.bool(forKey: WrappedSeason.completedKey)
         let hasPending = completed && !WrappedSeason.pendingFollowUps(
             done: WrappedSource.followUpsDone(),
@@ -210,7 +213,7 @@ struct calorietrackerApp: App {
         #endif
         guard !SimulatorTestEnvironment.isRunningTests else { return }
         let now = Date.now
-        let loggedDays = WrappedStats.loggedDays(foods: foodStore.entries.map(\.timestamp), now: now, calendar: .current)
+        let loggedDays = WrappedStats.loggedDays(foods: foodStore.loggedEntries.map(\.timestamp), now: now, calendar: .current)
         let eligible = WrappedSeason.isEligible(onboarded: hasCompletedOnboarding, loggedDays: loggedDays)
         let completed = UserDefaults.standard.bool(forKey: WrappedSeason.completedKey)
         let hidden = WrappedSeason.isHidden
@@ -221,7 +224,7 @@ struct calorietrackerApp: App {
         mode: WrappedPresentation.Mode, now: Date = .now, calendar: Calendar = .current
     ) -> WrappedPresentation? {
         let input = WrappedSource.input(
-            foods: foodStore.entries,
+            foods: foodStore.loggedEntries,
             water: waterStore.entries,
             weights: weightStore.entries,
             strengthSessions: strengthWorkoutStore.completedSessions,
@@ -289,9 +292,11 @@ struct calorietrackerApp: App {
                         let navigation = VoiceAssistantNavigator.shared
                         let settingsRoot = navigation.currentScreen == .settings && navigation.settingsSection == nil
                         HorizontalTabHost(content: mainContent)
+                            // The host fills the screen and hands the safe area on to the tabs. Stopping at the
+                            // status bar left a white strip behind it.
                             // Search hides the tabs. Let its native list handle the keyboard once,
                             // without also shrinking the host mid-transition. Other screens lift the tabs.
-                            .ignoresSafeArea(settingsRoot ? .all : .container, edges: .bottom)
+                            .ignoresSafeArea(settingsRoot ? .all : .container)
                     } else {
                         mainContent
                     }
@@ -451,6 +456,16 @@ struct calorietrackerApp: App {
                 bluetoothScaleManager.reloadFromDefaults()
                 refreshWidgetSnapshot()
             }
+            .onReceive(
+                NotificationCenter.default.publisher(for: .NSCalendarDayChanged)
+                    .merge(with: NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification))
+                    .receive(on: DispatchQueue.main)
+            ) { _ in
+                // Midnight, or a new time zone, with the app open: today's planned food counts now.
+                foodStore.refreshDay()
+                guard hasCompletedOnboarding, !SimulatorTestEnvironment.isRunningTests else { return }
+                Task { [foodHealthSync] in await foodHealthSync.writeDueFood() }
+            }
             .task {
                 guard !SimulatorTestEnvironment.isRunningTests else { return }
                 await cloudBackupService.runSmokeTestIfRequested()
@@ -462,10 +477,13 @@ struct calorietrackerApp: App {
             // The Talk to Fud AI control shows the picked mascot. Copy it on every
             // activation too, so a restored backup or an update reaches the control.
             if phase == .active { VoiceMascotControl.sync() }
+            // Food planned for today counts from here on, whatever day the app was left on.
+            if phase == .active { foodStore.refreshDay() }
             // Run for the phase the app starts in too, so a launch that is already in
             // front is listening without waiting for the next change of phase.
             listenToScale(inFront: phase != .background, onboarded: hasCompletedOnboarding)
             if previousPhase == phase || phase == .background { refreshWrappedNotification() }
+            if phase != .inactive { syncWeeklyChallenge() }
             // Only the initial callback has matching phases. Later activations run below.
             if previousPhase == phase, phase == .active {
                 if hasCompletedOnboarding {
@@ -568,28 +586,59 @@ struct calorietrackerApp: App {
         bluetoothScaleManager.setSceneActive(inFront && onboarded)
     }
 
+    /// Sends a joined person's points when the app comes to the front or leaves it, so their place in
+    /// the Weekly Challenge is right without opening its page.
+    private func syncWeeklyChallenge() {
+        guard hasCompletedOnboarding, !SimulatorTestEnvironment.isRunningTests, weeklyChallengeStore.isJoined else { return }
+        var background = UIBackgroundTaskIdentifier.invalid
+        let sync = Task {
+            let diary = WeeklyChallengeDiary(
+                food: foodStore, water: waterStore, workouts: strengthWorkoutStore,
+                healthWorkouts: importedHealthWorkoutStore,
+                countsHealthWorkouts: weeklyChallengeStore.countsHealthWorkouts,
+                goals: WeeklyChallengeGoals(profile: profileStore.profile), now: .now
+            )
+            await weeklyChallengeStore.syncQuietly(thisWeek: diary.thisWeek.score, lastWeek: diary.lastWeek.score)
+            UIApplication.shared.endBackgroundTask(background)
+        }
+        // A few seconds to finish after the app leaves the screen.
+        background = UIApplication.shared.beginBackgroundTask(withName: "Weekly Challenge") {
+            sync.cancel()
+            UIApplication.shared.endBackgroundTask(background)
+        }
+    }
+
     private func wireUpHealthKit() {
         guard !SimulatorTestEnvironment.isRunningTests else { return }
-        guard UserDefaults.standard.bool(forKey: "healthKitEnabled") else { return }
+        // Before anything is copied: food planned earlier is written on its own below.
+        foodHealthSync.diaryChanged()
+        guard UserDefaults.standard.bool(forKey: "healthKitEnabled") else {
+            // With Health off, planned food whose day has come is not written, now or later.
+            Task { [foodHealthSync] in await foodHealthSync.writeDueFood() }
+            return
+        }
 
         // Re-request authorization if new HealthKit types were added since last auth.
         // Backfill is idempotent (per-entry HealthKit existence check), so it's safe to call
         // in both branches without duplicating already-synced history.
         if healthKitManager.needsReauthorization {
-            Task { [healthKitManager, foodStore] in
+            Task { [healthKitManager, foodStore, foodHealthSync] in
                 _ = await healthKitManager.requestAuthorization()
                 healthKitManager.backfillNutritionIfNeeded(
-                    entries: foodStore.entries,
-                    currentEntryIDs: { Set(foodStore.entries.map(\.id)) }
+                    entries: foodHealthSync.entriesToCopy,
+                    currentEntryIDs: { Set(foodStore.loggedEntries.map(\.id)) }
                 )
                 runBodyMeasurementBackfills()
+                await foodHealthSync.writeDueFood()
             }
         } else {
             healthKitManager.backfillNutritionIfNeeded(
-                entries: foodStore.entries,
-                currentEntryIDs: { Set(foodStore.entries.map(\.id)) }
+                entries: foodHealthSync.entriesToCopy,
+                currentEntryIDs: { Set(foodStore.loggedEntries.map(\.id)) }
             )
             runBodyMeasurementBackfills()
+            // Food planned for a day that has come (#840).
+            Task { [foodHealthSync] in await foodHealthSync.writeDueFood() }
         }
 
         // Water logs a failed or interrupted write left queued.
@@ -732,17 +781,10 @@ struct calorietrackerApp: App {
             healthKitManager.deleteBodyFat(entryID: entryID)
         }
 
-        foodStore.onEntryAdded = { [healthKitManager] entry in
-            healthKitManager.writeNutrition(for: entry)
-        }
-
-        foodStore.onEntryDeleted = { [healthKitManager] entryID in
-            healthKitManager.deleteNutrition(entryID: entryID)
-        }
-
-        foodStore.onEntryUpdated = { [healthKitManager] entry in
-            healthKitManager.updateNutrition(for: entry)
-        }
+        // Through FoodHealthSync, which holds planned food back until its day comes.
+        foodStore.onEntryAdded = { [foodHealthSync] entry in foodHealthSync.entryAdded(entry) }
+        foodStore.onEntryDeleted = { [foodHealthSync] entryID in foodHealthSync.entryDeleted(entryID) }
+        foodStore.onEntryUpdated = { [foodHealthSync] entry in foodHealthSync.entryUpdated(entry) }
     }
 
     /// Pulls historical weight + body-fat samples out of HealthKit on first
@@ -781,7 +823,8 @@ struct calorietrackerApp: App {
     }
 
     private func wireUpFoodStoreCallback() {
-        foodStore.onEntriesChanged = { [notificationManager, foodStore, weightStore, bodyFatStore] in
+        foodStore.onEntriesChanged = { [notificationManager, foodStore, weightStore, bodyFatStore, foodHealthSync] in
+            foodHealthSync.diaryChanged()
             if UserDefaults.standard.bool(forKey: "notificationsEnabled"),
                let profile = UserProfile.load() {
                 notificationManager.rescheduleDataDependentNotifications(
@@ -870,7 +913,7 @@ struct calorietrackerApp: App {
         let heightMetric = HeightUnit.current == .cm
         let weightMetric = WeightUnit.current == .kg
         let weights = weightStore.entries
-        let foods = foodStore.entries
+        let foods = foodStore.loggedEntries
         let bodyFatEntries = bodyFatStore.entries
         let workoutSessions = strengthWorkoutStore.completedSessions
         let bodyMeasurements = bodyMeasurementStore.entries

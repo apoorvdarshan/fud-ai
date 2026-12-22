@@ -643,10 +643,11 @@ struct DiaryShortcutsTests {
         let todayLate = food("Today late", at: date(15, 19))
         let older = food("Older", at: date(10, 12))
         let tomorrow = food("Planned", at: date(16, 9))
-        let entries = [older, todayEarly, yesterdayLate, tomorrow, todayLate]
+        let later = food("Planned later", at: date(18, 9))
+        let entries = [older, later, todayEarly, yesterdayLate, tomorrow, todayLate]
 
         let names = Logic.suggestedEntries(from: entries, now: now, calendar: calendar).map(\.name)
-        #expect(names == ["Today late", "Today early", "Planned", "Yesterday late", "Older"])
+        #expect(names == ["Today late", "Today early", "Yesterday late", "Older", "Planned", "Planned later"])
         #expect(Logic.suggestedEntries(from: entries, now: now, calendar: calendar, limit: 2).map(\.name) == ["Today late", "Today early"])
         #expect(Logic.suggestedEntries(from: entries, now: now, calendar: calendar, limit: -1).isEmpty)
 

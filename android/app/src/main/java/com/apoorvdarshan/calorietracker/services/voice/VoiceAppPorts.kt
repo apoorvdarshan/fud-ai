@@ -4,6 +4,7 @@ import com.apoorvdarshan.calorietracker.models.BodyFatEntry
 import com.apoorvdarshan.calorietracker.models.ChatMessage
 import com.apoorvdarshan.calorietracker.models.FastingSession
 import com.apoorvdarshan.calorietracker.models.FoodEntry
+import com.apoorvdarshan.calorietracker.models.FoodPlanning
 import com.apoorvdarshan.calorietracker.models.FoodSource
 import com.apoorvdarshan.calorietracker.models.MealType
 import com.apoorvdarshan.calorietracker.models.UserProfile
@@ -195,7 +196,10 @@ interface VoiceAppPorts {
     // Food
     suspend fun coachSummary(profile: UserProfile, foods: List<FoodEntry>): List<String> = emptyList()
     suspend fun profile(): UserProfile?
+    /** Everything in the diary, with food planned for later days: for ids, edits and undo. */
     suspend fun foodEntries(): List<FoodEntry>
+    /** What was eaten, today or earlier. Planned food is not in it. */
+    suspend fun loggedFoodEntries(): List<FoodEntry> = FoodPlanning.loggedEntries(foodEntries(), today(), zone())
     /** False when food logging is paused by a running fast. */
     suspend fun addFoodEntry(entry: FoodEntry): Boolean
     suspend fun updateFoodEntry(entry: FoodEntry)

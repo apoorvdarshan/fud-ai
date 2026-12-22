@@ -11,8 +11,11 @@ struct WeekEnergyStrip: View {
     /// day moves to another week, and updated by the user's own paging.
     @State private var scrolledWeek: Int?
 
-    private static let totalWeeks = 53 // ~1 year of history
-    private static let currentWeekIndex = totalWeeks - 1
+    private static let currentWeekIndex = 52 // ~1 year of history
+    /// The weeks after the current one hold the days food can be planned on.
+    private static let totalWeeks = currentWeekIndex + 1 + MealPlanning.weeksAhead
+    /// Lines the current week's page up with the strip.
+    private static let currentWeekAnchor = UnitPoint(x: CGFloat(currentWeekIndex) / CGFloat(totalWeeks - 1), y: 0.5)
 
     private var calendar: Calendar {
         var cal = Calendar.current
@@ -64,9 +67,9 @@ struct WeekEnergyStrip: View {
             .scrollTargetLayout()
         }
         .scrollTargetBehavior(.paging)
-        // Start anchored at the most recent week so the strip shows the current week before the
-        // first layout pass; `scrolledWeek` then takes over for programmatic + user paging.
-        .defaultScrollAnchor(.trailing)
+        // Start anchored at the current week so the strip shows it before the first layout pass;
+        // `scrolledWeek` then takes over for programmatic + user paging.
+        .defaultScrollAnchor(Self.currentWeekAnchor)
         .scrollPosition(id: $scrolledWeek)
         .onAppear {
             if scrolledWeek == nil {
@@ -99,6 +102,8 @@ struct WeekEnergyStrip: View {
         let cal = Calendar.current
         let isSelected = cal.isDate(date, inSameDayAs: selectedDate)
         let isToday = cal.isDateInToday(date)
+        // Food can only be planned so far ahead; the days after that stay closed.
+        let isOpen = MealPlanning.canOpen(date)
 
         return Button {
             AppHaptics.impact(.light)
@@ -126,7 +131,9 @@ struct WeekEnergyStrip: View {
                         }
                     }
             }
+            .opacity(isOpen ? 1 : 0.35)
         }
+        .disabled(!isOpen)
         .accessibilityLabel(Text(date.formatted(date: .complete, time: .omitted)))
         .accessibilityAddTraits(isSelected ? .isSelected : [])
         .accessibilityIdentifier(isToday ? "home.week.today" : "home.week.day")

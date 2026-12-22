@@ -11,6 +11,7 @@ import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import com.apoorvdarshan.calorietracker.data.PreferencesStore
 import kotlinx.coroutines.flow.first
+import java.time.Instant
 import java.util.UUID
 import java.util.concurrent.TimeUnit
 
@@ -32,7 +33,9 @@ class HealthWriteRetryWorker(context: Context, params: WorkerParameters) : Corou
             "nutrition" -> retryLatestHealthEntry(
                 enabled, deletionRequested,
                 permitted = { health.hasNutritionWrite() },
-                latest = { prefs.foodEntries.first().firstOrNull { it.id == id } },
+                // Food moved to a later time counts as gone: its old record is removed, and
+                // NutritionHealthRetry writes it again once that time has come (#840).
+                latest = { prefs.foodEntries.first().firstOrNull { it.id == id && !it.timestamp.isAfter(Instant.now()) } },
                 upsert = { health.writeNutrition(it) },
                 delete = { health.deleteNutrition(id) }
             )

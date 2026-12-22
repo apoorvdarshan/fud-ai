@@ -77,14 +77,14 @@ struct ProgressTabView: View {
 
     /// The forecast is worked out again when the diary, the scale, the profile, the unit or the day changes.
     private var weightForecastTaskKey: String {
-        "\(progressOverviewMode)-\(foodStore.entriesRevision)-\(EmpiricalMaintenance.signature(of: weightStore.entries))-\(userProfile.goal)-\(userProfile.goalWeightKg ?? 0)-\(userProfile.tdee)-\(userProfile.planMaintenance ?? 0)-\(userProfile.effectiveCalories)-\(weightUnitRaw)-\(Calendar.current.startOfDay(for: .now))"
+        "\(progressOverviewMode)-\(foodStore.loggedRevision)-\(EmpiricalMaintenance.signature(of: weightStore.entries))-\(userProfile.goal)-\(userProfile.goalWeightKg ?? 0)-\(userProfile.tdee)-\(userProfile.planMaintenance ?? 0)-\(userProfile.effectiveCalories)-\(weightUnitRaw)-\(Calendar.current.startOfDay(for: .now))"
     }
 
     @AppStorage(OptionalNutrientGoals.storageKey) private var nutrientGoalsData = Data()
 
     private var foodRangeStatsTaskKey: String {
         let targets = "\(userProfile.effectiveCalories)-\(userProfile.effectiveProtein)-\(userProfile.effectiveCarbs)-\(userProfile.effectiveFat)"
-        return "\(progressOverviewMode.rawValue)|\(rangeTaskKey)|\(foodStore.entriesRevision)|\(targets)|\(nutrientGoalsData.hashValue)"
+        return "\(progressOverviewMode.rawValue)|\(rangeTaskKey)|\(foodStore.loggedRevision)|\(targets)|\(nutrientGoalsData.hashValue)"
     }
 
     /// Switching ranges always lands on the current window, in the same
@@ -133,7 +133,7 @@ struct ProgressTabView: View {
         let recorded = [
             weightStore.entries.lazy.map(\.date).min(),
             bodyFatStore.entries.lazy.map(\.date).min(),
-            foodStore.entries.lazy.map(\.timestamp).min(),
+            foodStore.loggedEntries.lazy.map(\.timestamp).min(),
             strengthWorkoutStore.completedSessions.lazy.map(\.calendarDiaryDate).min(),
             importedHealthWorkoutStore.workouts.lazy.map(\.calendarDiaryDate).min(),
         ].compactMap { $0 }.min()
@@ -196,7 +196,7 @@ struct ProgressTabView: View {
         #endif
         let now = Date.now
         guard WrappedSeason.isInSeason(now, calendar: .current) else { return false }
-        let days = WrappedStats.loggedDays(foods: foodStore.entries.map(\.timestamp), now: now, calendar: .current)
+        let days = WrappedStats.loggedDays(foods: foodStore.loggedEntries.map(\.timestamp), now: now, calendar: .current)
         return WrappedSeason.showsBanner(now: now, calendar: .current, onboarded: true, loggedDays: days, hidden: wrappedHidden)
     }
 
@@ -221,7 +221,7 @@ struct ProgressTabView: View {
         }
         #endif
         let input = WrappedSource.input(
-            foods: foodStore.entries,
+            foods: foodStore.loggedEntries,
             water: waterStore.entries,
             weights: weightStore.entries,
             strengthSessions: strengthWorkoutStore.completedSessions,
@@ -496,7 +496,7 @@ struct ProgressTabView: View {
                 // Let the picker / loading card paint before the (now single-pass) work.
                 await Task.yield()
                 let stats = ProgressFoodRangeStats.compute(
-                    entries: foodStore.entries,
+                    entries: foodStore.loggedEntries,
                     dayCount: activeCustomDays?.dayCount() ?? timeRange.days,
                     endDay: dateRange.upperBound,
                     profile: userProfile,
@@ -510,7 +510,7 @@ struct ProgressTabView: View {
                 guard progressOverviewMode == .myProgress else { return }
                 await Task.yield()
                 let summary = WeightPrediction.summary(
-                    foods: foodStore.entries, weights: weightStore.entries,
+                    foods: foodStore.loggedEntries, weights: weightStore.entries,
                     profile: userProfile, usesPounds: weightUnitRaw != "kg"
                 )
                 guard !Task.isCancelled else { return }

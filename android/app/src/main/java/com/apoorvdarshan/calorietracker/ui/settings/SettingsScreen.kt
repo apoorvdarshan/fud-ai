@@ -148,7 +148,7 @@ fun SettingsScreen(
     var permissionDialog by remember { mutableStateOf<PermissionDialogState?>(null) }
     var showHealthPermissionHelp by remember { mutableStateOf(false) }
     // Older profiles use local estimates until their first complete plan.
-    val maintenanceFoods by container.foodRepository.entries.collectAsState(initial = emptyList())
+    val maintenanceFoods by container.foodRepository.loggedEntries.collectAsState(initial = emptyList())
     val maintenanceWeights by container.weightRepository.entries.collectAsState(initial = emptyList())
     val learnedMaintenance by produceState<EmpiricalMaintenance?>(null, ui.profile, maintenanceFoods, maintenanceWeights) {
         val profile = ui.profile

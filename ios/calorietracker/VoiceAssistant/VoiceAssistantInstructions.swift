@@ -90,7 +90,7 @@ enum VoiceAssistantInstructions {
             weights: stores.weight.entries,
             bodyFats: stores.bodyFat.entries,
             measurements: bodyMeasurements,
-            foods: stores.food.entries,
+            foods: stores.food.loggedEntries,
             fastingSessions: stores.fasting.sessions,
             heightMetric: session.heightMetric,
             weightMetric: session.weightMetric,

@@ -7,6 +7,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.CoroutineScope
 import com.apoorvdarshan.calorietracker.models.FoodEntry
+import com.apoorvdarshan.calorietracker.models.FoodPlanning
 import com.apoorvdarshan.calorietracker.models.FoodSource
 import com.apoorvdarshan.calorietracker.models.combineFoodEntries
 import com.apoorvdarshan.calorietracker.services.ReviewPrompter
@@ -16,6 +17,7 @@ import com.apoorvdarshan.calorietracker.services.health.HealthConnectManager
 import com.apoorvdarshan.calorietracker.services.health.NutritionWriteGate
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import java.time.Instant
 import java.time.LocalDate
@@ -31,9 +33,18 @@ import kotlin.math.roundToInt
 class FoodRepository(
     private val prefs: PreferencesStore,
     private val health: HealthConnectManager? = null,
-    private val imageStore: FoodImageStore? = null
+    private val imageStore: FoodImageStore? = null,
+    /** Sends something when the local day changes, so planned food starts counting then. */
+    dayChanges: Flow<Any?> = flowOf(Unit)
 ) {
+    /** Everything stored, with the food planned for later days (#840): the diary, photos, backup, editing. */
     val entries: Flow<List<FoodEntry>> = prefs.foodEntries
+
+    /**
+     * The food of today and earlier days. Everything that adds up, averages or reports what was
+     * eaten reads this instead of [entries]; planned food joins it when its day comes.
+     */
+    val loggedEntries: Flow<List<FoodEntry>> = loggedFoodEntries(entries, dayChanges)
 
     /**
      * Favorites are now stored as an ordered list of [FoodEntry] copies (not
@@ -77,7 +88,8 @@ class FoodRepository(
         }
 
     suspend fun addEntry(entry: FoodEntry): Boolean {
-        if (!prefs.appendFoodEntry(entry)) return false
+        // A running fast only stops food eaten now, not a meal planned for a later day.
+        if (!prefs.appendFoodEntry(entry, duringFast = FoodPlanning.isPlanned(entry))) return false
         // Don't hold Log on Health Connect: a stalled binder call froze the Review Food sheet.
         healthRetry.syncInBackground(entry, isUpdate = false)
         // One-time organic review moment: the first successful food log (iOS parity).
@@ -158,7 +170,8 @@ class FoodRepository(
         if (idSet.size < 2) return null
         var selected: List<FoodEntry> = emptyList()
         var combined: FoodEntry? = null
-        prefs.mergeFoodEntriesUnlessFasting { current ->
+        val planned = prefs.foodEntries.first().filter { it.id in idSet }.all { FoodPlanning.isPlanned(it) }
+        prefs.mergeFoodEntriesUnlessFasting(duringFast = planned) { current ->
             selected = current.filter { it.id in idSet }
             if (selected.size < 2) return@mergeFoodEntriesUnlessFasting null
             val merged = combineFoodEntries(selected, name(selected))
@@ -349,7 +362,10 @@ class FoodRepository(
         }
     )
 
-    /** Re-attempt writes that were never confirmed. Called from the app-foreground sync. */
+    /**
+     * Re-attempt writes that were never confirmed, and write planned food whose time has come.
+     * Called from the app-foreground sync, on a day change and from the widget's background refresh.
+     */
     suspend fun retryPendingHealthWrites() = healthRetry.retryPending()
 
     /**
@@ -450,34 +466,33 @@ class FoodRepository(
 
     // -- Recents / Frequent ---------------------------------------------
 
-    suspend fun recent(days: Int = 30, now: Instant = Instant.now()): List<FoodEntry> {
-        val cutoff = now.minus(days.toLong(), ChronoUnit.DAYS)
-        return prefs.foodEntries.first()
-            .filter { !it.timestamp.isBefore(cutoff) }
-            .sortedByDescending { it.timestamp }
-    }
+    /** What was eaten lately; planned food is not in it. */
+    suspend fun recent(days: Int = 30, now: Instant = Instant.now()): List<FoodEntry> =
+        recentFoods(prefs.foodEntries.first(), days, now, ZoneId.systemDefault())
 
-    suspend fun frequent(days: Int = 90, now: Instant = Instant.now()): List<FrequentFoodGroup> {
-        val cutoff = now.minus(days.toLong(), ChronoUnit.DAYS)
-        val all = prefs.foodEntries.first().filter { !it.timestamp.isBefore(cutoff) }
-        val aggregates = mutableMapOf<String, Pair<Int, FoodEntry>>()
-        for (entry in all) {
-            val key = entry.favoriteKey
-            val existing = aggregates[key]
-            if (existing != null) {
-                val (count, template) = existing
-                val newTemplate = if (entry.timestamp > template.timestamp) entry else template
-                aggregates[key] = (count + 1) to newTemplate
-            } else {
-                aggregates[key] = 1 to entry
-            }
-        }
-        return aggregates.map { (_, pair) ->
-            FrequentFoodGroup(template = pair.second, count = pair.first)
-        }.sortedWith(
-            compareByDescending<FrequentFoodGroup> { it.count }.thenBy { it.name.lowercase() }
-        )
+    suspend fun frequent(days: Int = 90, now: Instant = Instant.now()): List<FrequentFoodGroup> =
+        frequentFoods(prefs.foodEntries.first(), days, now, ZoneId.systemDefault())
+}
+
+internal fun recentFoods(entries: List<FoodEntry>, days: Int, now: Instant, zone: ZoneId): List<FoodEntry> {
+    val cutoff = now.minus(days.toLong(), ChronoUnit.DAYS)
+    return FoodPlanning.loggedEntries(entries, now.atZone(zone).toLocalDate(), zone)
+        .filter { !it.timestamp.isBefore(cutoff) }
+        .sortedByDescending { it.timestamp }
+}
+
+internal fun frequentFoods(entries: List<FoodEntry>, days: Int, now: Instant, zone: ZoneId): List<FrequentFoodGroup> {
+    val aggregates = mutableMapOf<String, Pair<Int, FoodEntry>>()
+    for (entry in recentFoods(entries, days, now, zone)) {
+        // Newest first, so the first of each food is its template.
+        val (count, template) = aggregates[entry.favoriteKey] ?: (0 to entry)
+        aggregates[entry.favoriteKey] = (count + 1) to template
     }
+    return aggregates.map { (_, pair) ->
+        FrequentFoodGroup(template = pair.second, count = pair.first)
+    }.sortedWith(
+        compareByDescending<FrequentFoodGroup> { it.count }.thenBy { it.name.lowercase() }
+    )
 }
 
 data class FrequentFoodGroup(

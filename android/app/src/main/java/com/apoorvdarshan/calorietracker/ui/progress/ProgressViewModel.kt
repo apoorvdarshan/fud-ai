@@ -59,7 +59,7 @@ class ProgressViewModel(private val container: AppContainer) : ViewModel() {
         // Worked out again when the diary, the scale, the profile, the unit or the day changes.
         combine(
             container.profileRepository.profile,
-            container.foodRepository.entries,
+            container.foodRepository.loggedEntries,
             container.weightRepository.entries,
             container.prefs.weightUnit,
             container.navigator.currentDay

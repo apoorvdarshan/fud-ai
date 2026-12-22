@@ -53,7 +53,8 @@ struct NutritionDetailView: View {
                 }
                 .listRowBackground(AppColors.appCard)
 
-                if waterTrackingEnabled {
+                // Only food can be planned, so a later day has no water to show.
+                if waterTrackingEnabled, !MealPlanning.isPlanned(date) {
                     Section {
                         NutritionDetailRow(
                             icon: "drop.fill",

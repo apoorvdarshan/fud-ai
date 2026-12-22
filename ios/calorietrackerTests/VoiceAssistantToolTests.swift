@@ -376,6 +376,33 @@ struct VoiceAssistantToolTests {
         #expect(navigator.takeWorkoutDateRequest() == past)
     }
 
+    @Test func onlyFoodCanBePlannedAndOnlyWithinTheLimit() async throws {
+        let harness = VoiceAssistantHarness(confirmSaves: false)
+        let eggs: [String: Any] = ["name": "Eggs", "calories": 150]
+        let lastDay = try Self.day(MealPlanning.daysAhead, after: harness.now)
+        let tooFar = try Self.day(MealPlanning.daysAhead + 1, after: harness.now)
+
+        let logged = await harness.executor.execute(name: "log_food", arguments: ["item": eggs, "date": lastDay])
+        #expect(logged["ok"] as? Bool == true)
+        #expect(harness.food.plannedEntries.map(\.name) == ["Eggs"] && harness.food.loggedEntries.isEmpty)
+        #expect(await harness.executor.execute(name: "log_food", arguments: ["item": eggs, "date": tooFar])["error"] as? String == "invalid_arguments")
+
+        let id = try #require(harness.food.entries.first?.id.uuidString)
+        #expect(await harness.executor.execute(name: "update_food_entry", arguments: ["entry_id": id, "date": tooFar])["error"] as? String == "invalid_arguments")
+        #expect(await harness.executor.execute(name: "update_food_entry", arguments: ["entry_id": id, "date": "today"])["ok"] as? Bool == true)
+        #expect(harness.food.loggedEntries.map(\.name) == ["Eggs"])
+
+        // Water has no later days: without a date it goes on today, whatever day Home shows.
+        #expect(await harness.executor.execute(name: "log_water", arguments: ["amount": 250, "unit": "ml", "date": lastDay])["error"] as? String == "invalid_arguments")
+        harness.host.homeDiaryDate = try #require(Calendar.current.date(byAdding: .day, value: 2, to: harness.now))
+        #expect(await harness.executor.execute(name: "log_water", arguments: ["amount": 250, "unit": "ml"])["ok"] as? Bool == true)
+        #expect(harness.water.total(on: harness.now) == 250)
+    }
+
+    private static func day(_ days: Int, after now: Date) throws -> String {
+        VoiceAssistantParsing.isoDay(try #require(Calendar.current.date(byAdding: .day, value: days, to: now)))
+    }
+
     @Test func foodCannotBeLoggedWhileFasting() async {
         let harness = VoiceAssistantHarness(confirmSaves: false)
         _ = harness.fasting.start(goalMinutes: 16 * 60, at: harness.now.addingTimeInterval(-3600))
@@ -863,8 +890,16 @@ struct VoiceAssistantToolTests {
         #expect(yesterday["ok"] as? Bool == true)
         let shown = try #require(harness.host.shownDays.last)
         #expect(Calendar.current.isDate(shown, inSameDayAs: harness.now.addingTimeInterval(-86_400)))
-        let tomorrow = VoiceAssistantParsing.isoDay(harness.now.addingTimeInterval(86_400))
-        #expect(await harness.executor.execute(name: "set_diary_date", arguments: ["date": tomorrow])["error"] as? String == "invalid_arguments")
+        // Home opens the days food can be planned on, and no later ones; the Workout Log stays in the past.
+        let lastDay = try Self.day(MealPlanning.daysAhead, after: harness.now)
+        let planned = await harness.executor.execute(name: "set_diary_date", arguments: ["date": lastDay])
+        #expect(planned["ok"] as? Bool == true)
+        #expect((planned["totals"] as? [String: Any])?["planned"] as? Bool == true)
+        let tooFar = try Self.day(MealPlanning.daysAhead + 1, after: harness.now)
+        #expect(await harness.executor.execute(name: "set_diary_date", arguments: ["date": tooFar])["error"] as? String == "invalid_arguments")
+        let tomorrow = try Self.day(1, after: harness.now)
+        #expect(await harness.executor.execute(name: "set_diary_date", arguments: ["date": tomorrow, "diary": "workouts"])["error"] as? String == "invalid_arguments")
+        harness.host.homeDiaryDate = harness.now
 
         let entry = harness.addFood("Salad", calories: 220)
         #expect(await harness.executor.execute(name: "open_food_entry", arguments: ["entry_id": entry.id.uuidString])["ok"] as? Bool == true)

@@ -40,7 +40,7 @@ class WidgetSnapshotWriter(
 ) {
     fun observe() = combine(
         combine(
-            foodRepository.entries,
+            foodRepository.loggedEntries,
             profileRepository.profile,
             prefs.homeTopNutrients,
             prefs.appThemeColor,
@@ -63,6 +63,20 @@ class WidgetSnapshotWriter(
         .distinctUntilChanged()
         .onEach { inputs -> publish(inputs.core.entries, inputs.core.profile, inputs.water, inputs.energyUnit) }
         .map { Unit }
+
+    /** For the periodic widget refresh: a new day's planned food has to show without opening the app (#840). */
+    suspend fun publishIfFromAnotherDay() {
+        if (prefs.widgetSnapshot.first()?.isStale != true) return
+        publish(
+            foodRepository.loggedEntries.first(),
+            profileRepository.current(),
+            WaterWidgetState(
+                prefs.waterTrackingEnabled.first(), prefs.waterDailyGoalMl.first(),
+                prefs.waterUnit.first(), prefs.waterEntries.first()
+            ),
+            prefs.energyUnit.first()
+        )
+    }
 
     private suspend fun publish(
         entries: List<FoodEntry>,

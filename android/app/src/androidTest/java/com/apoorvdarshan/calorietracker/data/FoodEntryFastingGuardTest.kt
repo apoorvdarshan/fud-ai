@@ -69,6 +69,18 @@ class FoodEntryFastingGuardTest {
         assertFalse(ReviewPrompter.requestReview.value)
     }
 
+    /** A fast stops food eaten now, not a meal planned for a later day (#840). */
+    @Test
+    fun aMealForALaterDayCanBePlannedDuringAFast() = withIsolatedState { prefs, foods ->
+        prefs.setFastingSessions(listOf(FastingSession(startedAt = Instant.now().minusSeconds(60))))
+        val planned = entry("Planned").copy(timestamp = Instant.now().plusSeconds(2 * 86_400))
+
+        assertTrue(foods.addEntry(planned))
+        assertFalse(foods.addEntry(entry("Eaten now")))
+        assertEquals(listOf(planned.id), prefs.foodEntries.first().map { it.id })
+        assertTrue(foods.loggedEntries.first().isEmpty())
+    }
+
     @Test
     fun activeFastLeavesBothFoodsInPlaceWhenCombining() = withIsolatedState { prefs, foods ->
         val entries = listOf(entry("Oats"), entry("Milk"))

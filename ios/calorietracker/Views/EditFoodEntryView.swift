@@ -564,7 +564,7 @@ struct EditFoodEntryView: View {
                     }
 
                     Section("Date & Time") {
-                        DatePicker("Date", selection: $loggedAt, displayedComponents: .date)
+                        DatePicker("Date", selection: $loggedAt, in: MealPlanning.selectableDates(including: entry.timestamp), displayedComponents: .date)
                             .tint(AppColors.calorie)
                         DatePicker("Time", selection: $loggedAt, displayedComponents: .hourAndMinute)
                             .tint(AppColors.calorie)

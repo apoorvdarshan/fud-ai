@@ -130,7 +130,7 @@ struct CumulativeBalanceSection: View {
             .task(id: maintenanceKey) {
                 guard let foodStore, let weightStore else { return }
                 let history = (try? JSONDecoder().decode([MaintenanceRecord].self, from: historyData)) ?? []
-                let foods = foodStore.entries, weights = weightStore.entries, bodyFat = bodyFatStore?.entries ?? []
+                let foods = foodStore.loggedEntries, weights = weightStore.entries, bodyFat = bodyFatStore?.entries ?? []
                 var values: [Date: Int] = [:]
                 for day in dailyCalories where day.calories > 0 {
                     if Task.isCancelled { return }
@@ -150,7 +150,7 @@ struct CumulativeBalanceSection: View {
     }
 
     private var maintenanceKey: String {
-        let inputs = "\(foodStore?.entriesRevision ?? 0)-\(EmpiricalMaintenance.signature(of: weightStore?.entries ?? []))-\(bodyFatStore?.entriesRevision ?? 0)"
+        let inputs = "\(foodStore?.loggedRevision ?? "")-\(EmpiricalMaintenance.signature(of: weightStore?.entries ?? []))-\(bodyFatStore?.entriesRevision ?? 0)"
         return "\(inputs)-\(profile.tdee)-\(profile.planMaintenance ?? 0)-\(historyData.hashValue)-\(dailyCalories.map(\.date).hashValue)"
     }
 

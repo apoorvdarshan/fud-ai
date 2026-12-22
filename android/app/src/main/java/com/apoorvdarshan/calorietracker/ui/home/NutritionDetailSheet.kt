@@ -92,7 +92,8 @@ fun NutritionDetailSheet(
     homeTopNutrients: List<HomeTopNutrient>,
     optionalGoals: OptionalNutrientGoals,
     waterTrackingEnabled: Boolean,
-    waterCurrentMl: Int,
+    /** Null on a planned day: only food can be planned. */
+    waterCurrentMl: Int?,
     waterGoalMl: Int,
     waterUnit: WaterUnit,
     aminoAcidsEnabled: Boolean = false,
@@ -166,7 +167,7 @@ fun NutritionDetailSheet(
                 }
             }
 
-            if (waterTrackingEnabled) {
+            if (waterTrackingEnabled && waterCurrentMl != null) {
                 item { SectionHeader(stringResource(R.string.nutrition_section_water)) }
                 item {
                     Card {

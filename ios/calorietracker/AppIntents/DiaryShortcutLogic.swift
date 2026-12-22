@@ -186,7 +186,8 @@ enum DiaryShortcutLogic {
     /// How many entries a picker offers at once.
     static let suggestionLimit = 25
 
-    /// The entries a picker opens with: today's first, then the other days, newest first.
+    /// The entries a picker opens with: today's first, then the days before, newest first.
+    /// Food planned for later days (#840) comes last, the nearest day first.
     static func suggestedEntries(
         from entries: [FoodEntry],
         now: Date = .now,
@@ -244,11 +245,18 @@ enum DiaryShortcutLogic {
             guard let today else { return false }
             return entry.timestamp >= today.start && entry.timestamp < today.end
         }
+        func isPlanned(_ entry: FoodEntry) -> Bool {
+            guard let today else { return false }
+            return entry.timestamp >= today.end
+        }
         var seen = Set<UUID>()
         return entries
             .sorted { lhs, rhs in
                 let lhsToday = isToday(lhs)
                 if lhsToday != isToday(rhs) { return lhsToday }
+                let lhsPlanned = isPlanned(lhs)
+                if lhsPlanned != isPlanned(rhs) { return !lhsPlanned }
+                if lhsPlanned { return (lhs.timestamp, lhs.id.uuidString) < (rhs.timestamp, rhs.id.uuidString) }
                 return (lhs.timestamp, lhs.id.uuidString) > (rhs.timestamp, rhs.id.uuidString)
             }
             .filter { seen.insert($0.id).inserted }

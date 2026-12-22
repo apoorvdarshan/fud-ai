@@ -89,7 +89,14 @@ enum DiaryShortcutService {
         static var live: FoodEffects {
             FoodEffects(
                 // Replaces the entry's Apple Health samples, as FoodStore.onEntryUpdated does.
-                entryUpdated: { await HealthKitManager().replaceNutrition(for: $0) },
+                // Planned food has none until its day comes (FoodHealthSync writes it then).
+                entryUpdated: { entry in
+                    let health = HealthKitManager()
+                    if MealPlanning.isPlanned(entry.timestamp) {
+                        return await health.removeNutrition(entryID: entry.id)
+                    }
+                    return await health.replaceNutrition(for: entry)
+                },
                 // Removes them, as FoodStore.onEntryDeleted does.
                 entryDeleted: { await HealthKitManager().removeNutrition(entryID: $0) },
                 diaryChanged: { store in

@@ -512,8 +512,12 @@ final class VoiceAssistantToolExecutor {
         } catch {
             return Self.failure(.invalidArguments, "date must be yyyy-MM-dd, today or yesterday.")
         }
-        guard day <= calendar.startOfDay(for: now()) else {
-            return Self.failure(.invalidArguments, "The diary can't show a future day.")
+        if diary == "home" {
+            guard canPlanFood(on: day) else { return Self.beyondPlanningLimit }
+        } else {
+            guard !isPlanned(day) else {
+                return Self.failure(.invalidArguments, "The Workout Log can't show a future day.")
+            }
         }
         if diary == "workouts" {
             guard workoutDiaryEnabled,
@@ -689,11 +693,12 @@ final class VoiceAssistantToolExecutor {
         let serving = (item["serving"] as? String).flatMap { $0.isEmpty ? nil : $0 }
         let calories = item["calories"] as? Int ?? 0
         let energy = energyUnit.format(kcal: calories)
-        return [name, serving, energy].compactMap { $0 }.joined(separator: " · ")
+        let shownServing = serving == "1 serving" ? String(localized: "1 serving") : serving
+        return [name, shownServing, energy].compactMap { $0 }.joined(separator: " · ")
     }
 
     private static func macroLine(protein: Double, carbs: Double, fat: Double) -> String {
-        "\(Int(protein.rounded()))P · \(Int(carbs.rounded()))C · \(Int(fat.rounded()))F"
+        String(localized: "\(Int(protein.rounded()))P · \(Int(carbs.rounded()))C · \(Int(fat.rounded()))F")
     }
 
     private func analysisFailure(_ error: Error) -> [String: Any] {
@@ -805,6 +810,7 @@ final class VoiceAssistantToolExecutor {
         } catch {
             return Self.failure(.invalidArguments, "date must be yyyy-MM-dd and time HH:mm (24-hour).")
         }
+        guard canPlanFood(on: timestamp) else { return Self.beyondPlanningLimit }
         if arguments["meal"] != nil, VoiceAssistantParsing.mealType(arguments["meal"]) == nil {
             return Self.failure(.invalidArguments, "meal must be breakfast, lunch, dinner or snack.")
         }
@@ -854,7 +860,9 @@ final class VoiceAssistantToolExecutor {
             )
         }
 
-        if FastingStore.persistedActiveSession(defaults: appDefaults) != nil || stores.fasting.activeSession != nil {
+        // A meal planned for a later day isn't eaten during the fast.
+        if !isPlanned(timestamp),
+           FastingStore.persistedActiveSession(defaults: appDefaults) != nil || stores.fasting.activeSession != nil {
             return Self.failure(.unsupported, "A fast is running. End or cancel the fast before logging food.")
         }
 
@@ -917,6 +925,10 @@ final class VoiceAssistantToolExecutor {
                 let hour = time?.hour ?? clock.hour ?? 12
                 let minute = time?.minute ?? clock.minute ?? 0
                 timestamp = calendar.date(bySettingHour: hour, minute: minute, second: 0, of: base)
+                // An imported food can already lie further ahead: only a move to another day is limited.
+                guard calendar.isDate(base, inSameDayAs: original.timestamp) || canPlanFood(on: base) else {
+                    return Self.beyondPlanningLimit
+                }
             }
         } catch {
             return Self.failure(.invalidArguments, "date must be yyyy-MM-dd and time HH:mm (24-hour).")
@@ -1009,9 +1021,14 @@ final class VoiceAssistantToolExecutor {
         let date: Date
         do {
             let day = try VoiceAssistantParsing.day(arguments["date"], now: now(), calendar: calendar)
-            date = VoiceAssistantParsing.logDate(day: day, time: nil, defaultDay: host?.homeDiaryDate ?? now(), now: now(), calendar: calendar)
+            // Only food can be planned: with a later day open on Home, water goes on today.
+            let shownDay = host?.homeDiaryDate ?? now()
+            date = VoiceAssistantParsing.logDate(day: day, time: nil, defaultDay: isPlanned(shownDay) ? now() : shownDay, now: now(), calendar: calendar)
         } catch {
             return Self.failure(.invalidArguments, "date must be yyyy-MM-dd, today or yesterday.")
+        }
+        guard !isPlanned(date) else {
+            return Self.failure(.invalidArguments, "Water can't be logged on a future day; only food can be planned.")
         }
         let amountText = waterUnit.formatted(milliliters: milliliters)
         let change = Change(
@@ -1682,7 +1699,7 @@ final class VoiceAssistantToolExecutor {
         let tools = CoachTools(
             weights: stores.weight.entries,
             bodyFats: stores.bodyFat.entries,
-            foods: stores.food.entries,
+            foods: stores.food.loggedEntries,
             fastingSessions: stores.fasting.sessions,
             workoutSessions: stores.workouts.completedSessions,
             workoutPlans: Array(stores.workouts.dayPlans.values),
@@ -1702,6 +1719,19 @@ final class VoiceAssistantToolExecutor {
 
     // MARK: - Shared values
 
+    /// Whether food can go on `date`'s day: the same limit as Home's (#840).
+    private func canPlanFood(on date: Date) -> Bool {
+        MealPlanning.canOpen(date, now: now(), calendar: calendar)
+    }
+
+    private func isPlanned(_ date: Date) -> Bool {
+        MealPlanning.isPlanned(date, now: now(), calendar: calendar)
+    }
+
+    private static var beyondPlanningLimit: [String: Any] {
+        failure(.invalidArguments, "Food can be planned up to \(MealPlanning.daysAhead) days after today.")
+    }
+
     private func totals(on day: Date) -> [String: Any] {
         var totals: [String: Any] = [
             "date": iso(day),
@@ -1711,6 +1741,11 @@ final class VoiceAssistantToolExecutor {
             "fat_g": VoiceAssistantFoodBuilder.rounded(stores.food.fat(for: day)),
             "foods_logged": stores.food.entries(for: day).count,
         ]
+        if isPlanned(day) {
+            // Not eaten yet, and food is all a later day can hold.
+            totals["planned"] = true
+            return totals
+        }
         if appDefaults.bool(forKey: WaterSettings.enabledKey) {
             totals["water_ml"] = stores.water.total(on: day)
         }

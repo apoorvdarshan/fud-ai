@@ -175,9 +175,11 @@ struct ProfileView: View {
     }
 
     // Weekly change display
-    private var weeklyChangeDisplay: String {
-        let rate = profile.weeklyChangeKg ?? 0.5
-        return WeightDisplayFormatter.weeklyChange(kilograms: rate, useMetric: weightMetric)
+    private func weeklyChangeDisplay(_ kilograms: Double) -> String {
+        let value = WeightDisplayFormatter.weeklyChangeValue(kilograms: kilograms, useMetric: weightMetric)
+        return weightMetric
+            ? String(localized: "\(value) kg/wk", comment: "Weight change per week, short.")
+            : String(localized: "\(value) lbs/wk", comment: "Weight change per week, short.")
     }
 
     var body: some View {
@@ -441,9 +443,9 @@ struct ProfileView: View {
                                 get: { profile.weeklyChangeKg ?? 0.5 },
                                 set: { profile.weeklyChangeKg = $0; saveProfile() }
                             )) {
-                                Text("Slow (\(WeightDisplayFormatter.weeklyChange(kilograms: 0.25, useMetric: weightMetric, period: "wk")))").tag(0.25)
-                                Text("Moderate (\(WeightDisplayFormatter.weeklyChange(kilograms: 0.5, useMetric: weightMetric, period: "wk")))").tag(0.5)
-                                Text("Fast (\(WeightDisplayFormatter.weeklyChange(kilograms: 1.0, useMetric: weightMetric, period: "wk")))").tag(1.0)
+                                Text("Slow (\(weeklyChangeDisplay(0.25)))").tag(0.25)
+                                Text("Moderate (\(weeklyChangeDisplay(0.5)))").tag(0.5)
+                                Text("Fast (\(weeklyChangeDisplay(1.0)))").tag(1.0)
                             }
                             .pickerStyle(.menu)
                             .tint(.secondary)
@@ -1205,8 +1207,8 @@ struct ProfileView: View {
                                    || (profile.goal == .gain && newGoalWeight <= profile.weightKg)
                         if invalid {
                             invalidGoalWeightMessage = profile.goal == .lose
-                                ? "A Lose goal needs a target below your current weight."
-                                : "A Gain goal needs a target above your current weight."
+                                ? String(localized: "A Lose goal needs a target below your current weight.")
+                                : String(localized: "A Gain goal needs a target above your current weight.")
                             showInvalidGoalWeightAlert = true
                             return
                         }
@@ -1409,8 +1411,8 @@ struct ProfileView: View {
     /// Explain why the goals section is read-only while Adaptive Goals owns the targets.
     private func showAdaptiveGoalsLockHint() {
         showAdaptiveGoalAlert(
-            title: "Adaptive Goals Is On",
-            message: "Turn off Adaptive Goals to lock or set your own calories and macros. While it's on, Fud AI recalculates them for you each week."
+            title: String(localized: "Adaptive Goals Is On"),
+            message: String(localized: "Turn off Adaptive Goals to lock or set your own calories and macros. While it's on, Fud AI recalculates them for you each week.")
         )
     }
 
@@ -1527,8 +1529,8 @@ struct ProfileView: View {
                     saveProfile()
                     healthKitManager.startBodyMeasurementObserver()
                     healthKitManager.backfillNutritionIfNeeded(
-                        entries: foodStore.entries,
-                        currentEntryIDs: { Set(foodStore.entries.map(\.id)) }
+                        entries: foodStore.loggedEntries,
+                        currentEntryIDs: { Set(foodStore.loggedEntries.map(\.id)) }
                     )
                     healthKitManager.synchronizeWorkoutBurnsWithHealthKit(
                         existing: { strengthWorkoutStore.workoutBurnSessions },
@@ -1636,7 +1638,7 @@ struct ProfileView: View {
 
     private func makeGoalEvidence(profile: UserProfile, healthEnergy: [HealthEnergyDay]) -> GoalEvidence {
         GoalEvidence.build(
-            foods: foodStore.entries,
+            foods: foodStore.loggedEntries,
             weights: weightStore.entries,
             bodyFatEntries: bodyFatStore.entries,
             workoutSessions: strengthWorkoutStore.completedSessions,

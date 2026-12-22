@@ -68,7 +68,7 @@ struct MaintenanceEstimateRow: View {
         }
         .task(id: refreshKey) {
             guard profile.planMaintenance == nil, let foodStore, let weightStore else { learned = nil; return }
-            learned = EmpiricalMaintenance.estimate(foods: foodStore.entries, weights: weightStore.entries, profile: profile)
+            learned = EmpiricalMaintenance.estimate(foods: foodStore.loggedEntries, weights: weightStore.entries, profile: profile)
         }
     }
 
@@ -80,7 +80,7 @@ struct MaintenanceEstimateRow: View {
     /// Changes when anything the estimate is worked out from does.
     private var refreshKey: String {
         if let planned = profile.planMaintenance { return "plan-\(planned)" }
-        return "\(foodStore?.entriesRevision ?? 0)-\(EmpiricalMaintenance.signature(of: weightStore?.entries ?? []))-\(Int(profile.tdee))-\(profile.effectiveCalories)"
+        return "\(foodStore?.loggedRevision ?? "")-\(EmpiricalMaintenance.signature(of: weightStore?.entries ?? []))-\(Int(profile.tdee))-\(profile.effectiveCalories)"
     }
 
     /// Where the figure comes from, then how often it moves.

@@ -1834,3 +1834,4 @@ class HealthKitManager {
 }
 
 extension HealthKitManager: WaterHealthWriter {}
+extension HealthKitManager: FoodHealthWriter {}

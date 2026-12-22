@@ -1330,7 +1330,8 @@ class SettingsViewModel(val container: AppContainer) : ViewModel() {
     private suspend fun backfillHealthConnect() {
         val caps = container.health.capabilities()
         if (caps.nutritionWrite) {
-            container.foodRepository.entries.first().forEach { entry ->
+            // Planned food waits for its day: the sync that follows this queues it (#840).
+            container.foodRepository.loggedEntries.first().forEach { entry ->
                 container.health.updateNutrition(entry)
             }
         }

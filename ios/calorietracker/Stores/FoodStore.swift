@@ -46,6 +46,11 @@ class FoodStore {
         }
     }
     private(set) var entriesRevision = 0
+    /// The day the app is on, for the screens that show `loggedEntries`: it moves on with
+    /// `refreshDay`, so an app left open overnight counts what was planned for the new day.
+    private(set) var currentDay: Date
+    @ObservationIgnored private let now: () -> Date
+    @ObservationIgnored private var splitCache: (revision: Int, plannedStart: Date, logged: [FoodEntry], planned: [FoodEntry])?
     @ObservationIgnored private var dayLookupCalendar: Calendar?
     @ObservationIgnored private var daysByStart: [Date: [FoodEntry]] = [:]
     var onEntriesChanged: (() -> Void)?
@@ -81,10 +86,13 @@ class FoodStore {
     init(
         observesExternalChanges: Bool = true,
         defaults: UserDefaults = .standard,
-        corruptBackupDirectory: URL? = nil
+        corruptBackupDirectory: URL? = nil,
+        now: @escaping () -> Date = Date.init
     ) {
         self.observesExternalChanges = observesExternalChanges
         self.defaults = defaults
+        self.now = now
+        self.currentDay = Calendar.current.startOfDay(for: now())
         self.entriesBlob = PersistedBlobGuard(defaults: defaults, key: Self.storageKey, backupDirectory: corruptBackupDirectory)
         self.favoritesBlob = PersistedBlobGuard(defaults: defaults, key: Self.favoritesKey, backupDirectory: corruptBackupDirectory)
         loadEntries(isInitialLoad: true)
@@ -102,6 +110,48 @@ class FoodStore {
             CFNotificationName(Self.externalChangeNotification as CFString),
             nil
         )
+    }
+
+    // MARK: - Logged and planned food
+
+    /// The food that was eaten: every entry dated today or earlier (#840). Whatever adds up,
+    /// averages, compares or reports food reads this. `entries` holds the food planned for
+    /// later days as well, for what works on the diary as stored: ids, photos, backup, import,
+    /// export, editing and deleting.
+    var loggedEntries: [FoodEntry] { splitEntries().logged }
+
+    /// Food on days after today, which counts once its day comes.
+    var plannedEntries: [FoodEntry] { splitEntries().planned }
+
+    /// Changes with `loggedEntries`: when the diary changes and when a new day begins.
+    /// For the ids of tasks and caches built on it.
+    var loggedRevision: String {
+        "\(entriesRevision)@\(Int(currentDay.timeIntervalSince1970))"
+    }
+
+    /// Moves to the day it is now, so planned food whose day has come starts to count. Called
+    /// when the app comes to the front and when the day, the clock or the time zone changes.
+    func refreshDay() {
+        let day = Calendar.current.startOfDay(for: now())
+        guard day != currentDay else { return }
+        currentDay = day
+        onEntriesChanged?()
+    }
+
+    /// Splits the diary once per change and day: it can hold tens of thousands of entries, and
+    /// screens ask on every redraw.
+    private func splitEntries() -> (logged: [FoodEntry], planned: [FoodEntry]) {
+        // Track both even when the answer comes from the cache.
+        let entries = self.entries
+        _ = currentDay
+        let plannedStart = MealPlanning.plannedStart(now: now())
+        if let splitCache, splitCache.revision == entriesRevision, splitCache.plannedStart == plannedStart {
+            return (splitCache.logged, splitCache.planned)
+        }
+        let planned = entries.filter { $0.timestamp >= plannedStart }
+        let logged = planned.isEmpty ? entries : entries.filter { $0.timestamp < plannedStart }
+        splitCache = (entriesRevision, plannedStart, logged, planned)
+        return (logged, planned)
     }
 
     var todayEntries: [FoodEntry] {
@@ -318,18 +368,21 @@ class FoodStore {
     }
 
     // MARK: - Recents / Frequent
+    // Food that was eaten: what is only planned is neither recent nor frequent yet.
 
     func recentEntries(days: Int = 30, now: Date = .now) -> [FoodEntry] {
         let cutoff = Calendar.current.date(byAdding: .day, value: -days, to: now) ?? now
+        let plannedStart = MealPlanning.plannedStart(now: now)
         return entries
-            .filter { $0.timestamp >= cutoff }
+            .filter { $0.timestamp >= cutoff && $0.timestamp < plannedStart }
             .sorted { $0.timestamp > $1.timestamp }
     }
 
     func frequentGroups(days: Int = 90, now: Date = .now) -> [FrequentFoodGroup] {
         let cutoff = Calendar.current.date(byAdding: .day, value: -days, to: now) ?? now
+        let plannedStart = MealPlanning.plannedStart(now: now)
         var aggregates: [String: (count: Int, template: FoodEntry)] = [:]
-        for entry in entries where entry.timestamp >= cutoff {
+        for entry in entries where entry.timestamp >= cutoff && entry.timestamp < plannedStart {
             let key = "\(entry.name.lowercased())|\(entry.calories)"
             if let current = aggregates[key] {
                 let newCount = current.count + 1
@@ -406,7 +459,9 @@ class FoodStore {
     @discardableResult
     func addEntry(_ entry: FoodEntry) -> Bool {
         guard !isPersistenceBlocked else { return false }
-        guard FastingStore.persistedActiveSession(defaults: defaults) == nil else { return false }
+        // A fast stops food eaten now, not a meal planned for a later day (#840).
+        guard MealPlanning.isPlanned(entry.timestamp, now: now())
+                || FastingStore.persistedActiveSession(defaults: defaults) == nil else { return false }
         var entry = entry
         let previousFilenames = Set(entry.allImageFilenames)
         let photosToExport = (entry.imageData.map { [$0] } ?? []) + entry.additionalImageData
@@ -543,10 +598,11 @@ class FoodStore {
     @discardableResult
     func combineIntoMeal(ids: Set<UUID>) -> FoodEntry? {
         guard !isPersistenceBlocked else { return nil }
-        guard FastingStore.persistedActiveSession(defaults: defaults) == nil else { return nil }
         guard ids.count >= 2 else { return nil }
         let selected = entries.filter { ids.contains($0.id) }
         guard selected.count >= 2 else { return nil }
+        guard selected.allSatisfy({ MealPlanning.isPlanned($0.timestamp, now: now()) })
+                || FastingStore.persistedActiveSession(defaults: defaults) == nil else { return nil }
         var combined = CombinedMeal.combine(selected)
         offloadImageToDiskIfNeeded(&combined)
         let favoriteFilenames = Set(favorites.flatMap(\.allImageFilenames))

@@ -445,7 +445,7 @@ class NotificationManager {
 
         let hasLoggedToday = !foodStore.todayEntries.isEmpty
         let currentStreak = Self.currentStreak(
-            loggedAt: foodStore.entries.map(\.timestamp), now: .now, calendar: .current
+            loggedAt: foodStore.loggedEntries.map(\.timestamp), now: .now, calendar: .current
         )
 
         let calendar = Calendar.current

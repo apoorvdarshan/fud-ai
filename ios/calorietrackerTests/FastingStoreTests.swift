@@ -78,8 +78,9 @@ struct FastingStoreTests {
         let defaults = try #require(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let fastingStore = FastingStore(defaults: defaults)
-        let foodStore = FoodStore(observesExternalChanges: false, defaults: defaults)
         let start = Date(timeIntervalSince1970: 1_800_000_000)
+        // On the day of the fast, so the meal isn't one planned for a later day.
+        let foodStore = FoodStore(observesExternalChanges: false, defaults: defaults, now: { start })
         let entry = FoodEntry(
             name: "Blocked meal",
             calories: 420,

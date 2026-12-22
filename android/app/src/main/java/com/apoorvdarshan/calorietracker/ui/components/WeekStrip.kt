@@ -28,6 +28,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
@@ -35,6 +36,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.apoorvdarshan.calorietracker.models.FoodPlanning
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import java.time.DayOfWeek
 import java.time.LocalDate
@@ -79,20 +81,22 @@ import java.time.format.TextStyle
  *               }
  *   }.frame(maxWidth: .infinity)
  */
-private const val TOTAL_WEEKS = 53
-private val CURRENT_WEEK_INDEX = TOTAL_WEEKS - 1
+private const val CURRENT_WEEK_INDEX = 52
+
+/** The current week, the 52 before it, and those needed to reach the last day that can be planned. */
+private const val TOTAL_WEEKS = CURRENT_WEEK_INDEX + 1 + FoodPlanning.WEEKS_AHEAD
 
 @Composable
 fun WeekEnergyStrip(
     selectedDate: LocalDate,
     onSelect: (LocalDate) -> Unit,
     modifier: Modifier = Modifier,
-    weekStartsOnMonday: Boolean = true
+    weekStartsOnMonday: Boolean = true,
+    today: LocalDate = LocalDate.now()
 ) {
     val firstDow = remember(weekStartsOnMonday) {
         if (weekStartsOnMonday) DayOfWeek.MONDAY else DayOfWeek.SUNDAY
     }
-    val today = remember { LocalDate.now() }
     val startOfCurrentWeek = remember(today, firstDow) {
         val daysBack = ((today.dayOfWeek.value - firstDow.value) + 7) % 7
         today.minusDays(daysBack.toLong())
@@ -154,6 +158,7 @@ private fun WeekRow(
                 date = date,
                 isSelected = date == selectedDate,
                 isToday = date == today,
+                isOpen = FoodPlanning.isOpen(date, today),
                 onTap = { onSelect(date) },
                 modifier = Modifier.weight(1f)
             )
@@ -166,6 +171,8 @@ private fun DayTile(
     date: LocalDate,
     isSelected: Boolean,
     isToday: Boolean,
+    /** False past the last day that can be planned: the tile is dimmed and does nothing. */
+    isOpen: Boolean,
     onTap: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -176,8 +183,10 @@ private fun DayTile(
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
+                enabled = isOpen,
                 onClick = onTap
-            ),
+            )
+            .alpha(if (isOpen) 1f else 0.35f),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {

@@ -13,6 +13,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import java.time.Instant
 import java.util.UUID
 
 /**
@@ -53,6 +54,10 @@ interface NutritionSyncStore {
  * and no retry: the food log kept it, Health Connect never heard about it, and nothing in
  * the app knew the two had diverged. [WorkoutRepository] already defers and retries its
  * burn writes this way; nutrition simply never got the same treatment.
+ *
+ * Food planned ahead (#840) waits in the same queue. Health Connect refuses records dated in the
+ * future, so an entry whose time has not come is never written; the first [retryPending] after
+ * it has writes it, once. Until then only the entry's id is here, so deleting it leaves nothing.
  */
 class NutritionHealthRetry(
     private val store: NutritionSyncStore,
@@ -62,7 +67,8 @@ class NutritionHealthRetry(
         SupervisorJob() + Dispatchers.IO + CoroutineExceptionHandler { _, error ->
             Log.w("FudAIHealth", "Background nutrition sync failed", error)
         }
-    )
+    ),
+    private val now: () -> Instant = Instant::now
 ) {
     private val mutex = Mutex()
 
@@ -145,8 +151,19 @@ class NutritionHealthRetry(
         alreadyQueued: Boolean = false
     ) {
         val keys = entries.map { it.id.toString() }
-        if (!store.healthConnectEnabled.first() || adapter.writeGate() == NutritionWriteGate.DENIED) {
+        if (!store.healthConnectEnabled.first()) {
             if (alreadyQueued) updateQueueLocked { it - keys }
+            return
+        }
+        val waiting = entries.filter(::isAhead).map { it.id.toString() }.toSet()
+        // Nothing to write yet and nothing written before: no reason to ask Health Connect.
+        if (!isUpdate && waiting.size == keys.size) {
+            if (!alreadyQueued) updateQueueLocked { it + keys }
+            return
+        }
+        if (adapter.writeGate() == NutritionWriteGate.DENIED) {
+            // Planned food keeps waiting; the permission only matters once its time has come.
+            updateQueueLocked { queue -> if (alreadyQueued) queue - (keys - waiting) else queue + waiting }
             return
         }
 
@@ -159,6 +176,11 @@ class NutritionHealthRetry(
             val key = entry.id.toString()
             if (!isStillPending(key)) continue
             val currentEntry = store.foodEntries.first().find { it.id == entry.id } ?: continue
+            if (isAhead(currentEntry)) {
+                // Moved to a later time: the record written for the old one goes, the id stays queued.
+                if (isUpdate) adapter.delete(entry.id)
+                continue
+            }
 
             val ok = if (isUpdate) adapter.update(currentEntry) else adapter.write(currentEntry)
             when {
@@ -172,9 +194,16 @@ class NutritionHealthRetry(
     }
 
     private suspend fun retryPendingLocked(adapter: NutritionHealthSync) {
-        val pending = store.pendingNutritionHealthWrites.first()
-        if (pending.isEmpty()) return
         if (!store.healthConnectEnabled.first()) return
+        // Taken from the diary, not only from the queue, so planned food that came in with a
+        // backup, or while sync was off, is waiting here too.
+        val waiting = store.foodEntries.first()
+            .filter { isAhead(it) && it.healthConnectOrigin == null }
+            .mapTo(mutableSetOf()) { it.id.toString() }
+        val queued = store.pendingNutritionHealthWrites.first()
+        if (!queued.containsAll(waiting)) updateQueueLocked { it + waiting }
+        val pending = queued - waiting
+        if (pending.isEmpty()) return
         when (adapter.writeGate()) {
             // Still cannot reach the service. Keep the queue and try again on the next
             // foreground — discarding it here is the exact bug this retry exists to fix.
@@ -182,7 +211,7 @@ class NutritionHealthRetry(
             // Nutrition write was revoked. Nothing is retryable any more, and an
             // unbounded queue would otherwise outlive the permission forever.
             NutritionWriteGate.DENIED -> {
-                store.updatePendingNutritionHealthWrites { emptySet() }
+                updateQueueLocked { queue -> queue.filterTo(mutableSetOf()) { it in waiting } }
                 return
             }
             NutritionWriteGate.ALLOWED -> Unit
@@ -204,6 +233,9 @@ class NutritionHealthRetry(
         val settled = pending - remaining
         if (settled.isNotEmpty()) updateQueueLocked { it - settled }
     }
+
+    /** Health Connect refuses a record dated in the future, so the entry has to wait. */
+    private fun isAhead(entry: FoodEntry): Boolean = entry.timestamp.isAfter(now())
 
     private suspend fun isStillPending(key: String): Boolean =
         key in store.pendingNutritionHealthWrites.first()

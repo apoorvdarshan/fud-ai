@@ -363,7 +363,8 @@ class VoiceToolExecutorTest {
             put("serving", "1 bottle (330 g)")
         }
         assertEquals("invalid_arguments", executor.call("log_food", args("item" to item, "date" to "tomorrow")).error())
-        assertEquals("invalid_arguments", executor.call("log_food", args("item" to item, "date" to "2026-10-17")).error())
+        // Day 14 can be planned, day 15 not (#840).
+        assertEquals("invalid_arguments", executor.call("log_food", args("item" to item, "date" to "2026-10-31")).error())
         val logged = executor.call("log_food", args("item" to item, "date" to "yesterday", "meal" to "snack"))
         assertTrue(logged.ok())
         val entry = ports.foods.single()
@@ -372,6 +373,24 @@ class VoiceToolExecutorTest {
         assertEquals(30.0, entry.protein, 0.001)
         assertEquals(FoodSource.MANUAL, entry.source)
         assertEquals(MealType.SNACK, entry.mealType)
+    }
+
+    @Test
+    fun foodCanBePlannedButNothingElse() {
+        val executor = executor(confirmSaves = false)
+        val item = buildJsonObject { put("name", "Lasagne"); put("calories", 650) }
+        assertTrue(executor.call("log_food", args("item" to item, "date" to "2026-10-30")).ok())
+        assertEquals(LocalDate.parse("2026-10-30"), ports.foods.single().timestamp.atZone(ZoneOffset.UTC).toLocalDate())
+        assertEquals("invalid_arguments", executor.call("log_water", args("amount" to 250, "unit" to "ml", "date" to "2026-10-17")).error())
+
+        assertTrue(executor.call("set_diary_date", args("date" to "2026-10-30")).ok())
+        assertEquals("invalid_arguments", executor.call("set_diary_date", args("date" to "2026-10-31")).error())
+        // With that day open on Home, food lands on it and water on today.
+        assertTrue(executor.call("log_food", args("item" to item)).ok())
+        assertTrue(executor.call("log_water", args("amount" to 250, "unit" to "ml")).ok())
+        assertEquals(LocalDate.parse("2026-10-30"), ports.foods.last().timestamp.atZone(ZoneOffset.UTC).toLocalDate())
+        assertEquals(LocalDate.parse("2026-10-16"), ports.water.single().date.atZone(ZoneOffset.UTC).toLocalDate())
+        assertTrue(runBlocking { ports.loggedFoodEntries() }.isEmpty())
     }
 
     @Test

@@ -272,13 +272,111 @@ class NutritionHealthRetryTest {
         assertEquals(480, health.lastWrittenCalories)
     }
 
-    private fun foodEntry(name: String) = FoodEntry(
+    // Food planned ahead (#840)
+
+    private var clock = Instant.parse("2026-12-23T10:00:00Z")
+    private val planned = Instant.parse("2026-12-25T13:00:00Z")
+
+    @Test
+    fun plannedFoodIsWrittenOnceWhenItsTimeHasComeAndNotBefore() = runBlocking {
+        val entry = foodEntry("Christmas lunch", planned)
+        val store = FakeNutritionSyncStore(entries = listOf(entry))
+        val health = FakeNutritionHealthSync()
+        val retry = NutritionHealthRetry(store, health, scope = this, now = { clock })
+
+        retry.syncInBackground(entry, isUpdate = false)!!.join()
+        retry.retryPending()
+        assertEquals(0, health.gateProbes)
+        assertTrue(health.writes.isEmpty() && health.updated.isEmpty())
+        assertEquals(setOf(entry.id.toString()), store.pending.value)
+
+        clock = planned.plusSeconds(60)
+        retry.retryPending()
+        retry.retryPending()
+        assertEquals(listOf(entry.id), health.updated)
+        assertTrue(store.pending.value.isEmpty())
+    }
+
+    @Test
+    fun plannedFoodDeletedBeforeItsDayIsNeverWritten() = runBlocking {
+        val entry = foodEntry("Pizza", planned)
+        val store = FakeNutritionSyncStore(entries = listOf(entry))
+        val health = FakeNutritionHealthSync()
+        val retry = NutritionHealthRetry(store, health, now = { clock })
+        retry.sync(entry, isUpdate = false)
+
+        store.entries.value = emptyList()
+        retry.forget(entry.id)
+        clock = planned.plusSeconds(60)
+        retry.retryPending()
+
+        assertTrue(health.writes.isEmpty() && health.updated.isEmpty())
+        assertTrue(store.pending.value.isEmpty())
+    }
+
+    @Test
+    fun foodMovedToALaterDayLeavesHealthAndComesBackOnThatDay() = runBlocking {
+        val eaten = foodEntry("Soup", clock.minusSeconds(3_600))
+        val moved = eaten.copy(timestamp = planned)
+        val store = FakeNutritionSyncStore(entries = listOf(moved))
+        val health = FakeNutritionHealthSync()
+        val retry = NutritionHealthRetry(store, health, scope = this, now = { clock })
+
+        retry.syncInBackground(moved, isUpdate = true)!!.join()
+        assertEquals(listOf(eaten.id), health.deleted)
+        assertTrue(health.updated.isEmpty())
+        assertEquals(setOf(eaten.id.toString()), store.pending.value)
+
+        clock = planned.plusSeconds(60)
+        retry.retryPending()
+        assertEquals(listOf(eaten.id), health.updated)
+        assertTrue(store.pending.value.isEmpty())
+    }
+
+    @Test
+    fun plannedFoodFromABackupIsWrittenOnItsDay() = runBlocking {
+        // A restore puts entries in the diary without going through the queue.
+        val entry = foodEntry("Restored plan", planned)
+        val eatenBefore = foodEntry("Restored history", clock.minusSeconds(86_400))
+        val store = FakeNutritionSyncStore(entries = listOf(entry, eatenBefore))
+        val health = FakeNutritionHealthSync()
+        val retry = NutritionHealthRetry(store, health, now = { clock })
+
+        retry.retryPending()
+        assertTrue(health.updated.isEmpty())
+        clock = planned.plusSeconds(60)
+        retry.retryPending()
+
+        assertEquals(listOf(entry.id), health.updated)
+    }
+
+    @Test
+    fun plannedFoodOutlivesARevokedPermissionButNotSyncBeingOff() = runBlocking {
+        val entry = foodEntry("Brunch", planned)
+        val denied = FakeNutritionSyncStore(entries = listOf(entry))
+        NutritionHealthRetry(denied, FakeNutritionHealthSync(gate = NutritionWriteGate.DENIED), now = { clock }).run {
+            sync(entry, isUpdate = true)
+            retryPending()
+        }
+        assertEquals(setOf(entry.id.toString()), denied.pending.value)
+
+        val off = FakeNutritionSyncStore(entries = listOf(entry), enabled = false)
+        val health = FakeNutritionHealthSync()
+        val retry = NutritionHealthRetry(off, health, now = { clock })
+        retry.sync(entry, isUpdate = false)
+        clock = planned.plusSeconds(60)
+        retry.retryPending()
+        assertTrue(off.pending.value.isEmpty())
+        assertTrue(health.writes.isEmpty() && health.updated.isEmpty())
+    }
+
+    private fun foodEntry(name: String, timestamp: Instant = Instant.parse("2026-08-27T17:54:00Z")) = FoodEntry(
         name = name,
         calories = 315,
         protein = 18.0,
         carbs = 40.0,
         fat = 9.0,
-        timestamp = Instant.parse("2026-08-27T17:54:00Z"),
+        timestamp = timestamp,
         source = FoodSource.SNAP_FOOD
     )
 }

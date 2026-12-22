@@ -126,7 +126,7 @@ class CoachViewModel(private val container: AppContainer) : ViewModel() {
                 val weights = container.weightRepository.entries.first()
                 val bodyFats = container.bodyFatRepository.entries.first()
                 val measurements = container.bodyMeasurementRepository.entries.first()
-                val foods = container.foodRepository.entries.first()
+                val foods = container.foodRepository.loggedEntries.first()
                 val fastingSessions = container.fastingRepository.sessions.first()
                 val heightMetric = container.prefs.heightUnit.first() == "cm"
                 val weightMetric = container.prefs.weightUnit.first() == "kg"

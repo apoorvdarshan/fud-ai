@@ -12,6 +12,7 @@ import com.apoorvdarshan.calorietracker.data.AnalysisDurationEstimate
 import com.apoorvdarshan.calorietracker.models.BarcodeLabelMemory
 import com.apoorvdarshan.calorietracker.models.CombinedMeal
 import com.apoorvdarshan.calorietracker.models.FoodEntry
+import com.apoorvdarshan.calorietracker.models.FoodPlanning
 import com.apoorvdarshan.calorietracker.models.WeightEntry
 import com.apoorvdarshan.calorietracker.models.FastingSession
 import com.apoorvdarshan.calorietracker.models.LabelScanBarcodeHandoff
@@ -45,11 +46,17 @@ import com.apoorvdarshan.calorietracker.services.ai.AnalysisProgressTracker
 import com.apoorvdarshan.calorietracker.services.ai.AnalysisStage
 import com.apoorvdarshan.calorietracker.services.ai.AnalysisProgressUpdate
 import com.apoorvdarshan.calorietracker.services.ai.FoodAnalysis
+import com.apoorvdarshan.calorietracker.services.hosted.AiAccessMode
+import com.apoorvdarshan.calorietracker.services.hosted.opensPaywallAfterLastFreeScan
+import com.apoorvdarshan.calorietracker.services.hosted.usedLastFreeScan
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.combine
@@ -220,6 +227,11 @@ class HomeViewModel(
      * cached, and the message re-appears with Save as draft once the prompt closes.
      */
     private var routedFailureMessage: String? = null
+    /** The free hosted scans that were left when the running (or last) scan started. */
+    private var freeScansBefore: Int? = null
+    private val _lastFreeScanLogged = MutableSharedFlow<Unit>()
+    /** The food of the last free scan was just logged: Home shows the plans, once, or lets it pass. */
+    val lastFreeScanLogged: SharedFlow<Unit> = _lastFreeScanLogged.asSharedFlow()
     private var lastPrefetchedFilenames: Set<String>? = null
 
     /** Re-read Health Connect energy after resume or other external invalidation. */
@@ -364,8 +376,9 @@ viewModelScope.launch {
             combine(
                 container.prefs.healthConnectEnabled,
                 _selectedDate,
-                _stepsRefreshEpoch
-            ) { enabled, date, epoch -> Triple(enabled, date, epoch) }
+                _stepsRefreshEpoch,
+                container.navigator.currentDay
+            ) { enabled, date, epoch, today -> Triple(enabled && !FoodPlanning.isPlanned(date, today), date, epoch) }
                 .distinctUntilChanged()
                 .collect { (enabled, date, _) ->
                     if (!enabled || !container.health.hasStepsRead()) {
@@ -381,7 +394,7 @@ viewModelScope.launch {
 
         val timeline = combine(
             container.profileRepository.profile,
-            container.foodRepository.entries,
+            container.foodRepository.loggedEntries,
             container.weightRepository.entries,
             _burnRefreshTick,
             container.navigator.currentDay
@@ -402,7 +415,8 @@ viewModelScope.launch {
         }
         // Changing the selected day only reads history; it cannot timestamp an old day.
         combine(timeline, _selectedDate, container.bodyFatRepository.entries) { live, date, bodyFat ->
-            if (live == null) return@combine null
+            // A planned day has no maintenance of its own yet.
+            if (live == null || FoodPlanning.isPlanned(date, live.today)) return@combine null
             val record = MaintenanceRecord.effective(live.history, date)
             val value = if (date == live.today) live.calories else record?.calories ?: run {
                 EmpiricalMaintenance.reconstructedCalories(date, live.profile, live.foods, live.weights, bodyFat)
@@ -415,7 +429,7 @@ viewModelScope.launch {
 
         combine(
             container.profileRepository.profile,
-            container.foodRepository.entries,
+            container.foodRepository.loggedEntries,
             container.weightRepository.entries,
             container.prefs.weightUnit,
             container.navigator.currentDay
@@ -429,8 +443,10 @@ viewModelScope.launch {
             .onEach { _ui.value = _ui.value.copy(weightForecast = it) }
             .launchIn(viewModelScope)
 
-        combine(container.prefs.healthConnectEnabled, _selectedDate, _burnRefreshTick) { enabled, day, _ ->
-            day.takeIf { enabled }
+        combine(
+            container.prefs.healthConnectEnabled, _selectedDate, _burnRefreshTick, container.navigator.currentDay
+        ) { enabled, day, _, today ->
+            day.takeIf { enabled && !FoodPlanning.isPlanned(day, today) }
         }
             .mapLatest { day ->
                 day?.let { container.health.readEnergyForDay(day)?.let { energy -> day to energy } }
@@ -863,6 +879,7 @@ viewModelScope.launch {
                     selectedServingUnit = selectedServingUnit,
                     selectedServingQuantity = selectedServingQuantity
                 )
+                val asksForRating = !container.prefs.reviewPromptedAfterFirstLog.first()
                 if (!container.foodRepository.addEntry(entry)) {
                     reportFoodBlockedByFast()
                     return@launch
@@ -884,6 +901,7 @@ viewModelScope.launch {
                     pendingDraftAdditionalImageFilenames = emptyList(),
                     pendingReviewSource = null
                 )
+                if (reviewSource == null) noteFreeScanLogged(asksForRating)
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Throwable) {
@@ -895,6 +913,29 @@ viewModelScope.launch {
                 foodSubmissionGate.finish()
                 _ui.value = _ui.value.copy(foodSaveInProgress = false)
             }
+        }
+    }
+
+    private suspend fun needsHostedPlan(): Boolean =
+        container.hostedAccess.needsPlan(isHosted = container.prefs.aiAccessMode.first() == AiAccessMode.HOSTED)
+
+    /** The moment after the last free scan comes once, whether or not the plans can show then. */
+    private fun noteFreeScanLogged(asksForRating: Boolean) {
+        val before = freeScansBefore
+        val now = container.hostedQuota.freeActionsRemaining
+        freeScansBefore = null
+        if (!container.backgroundServicesEnabled || !usedLastFreeScan(before, now)) return
+        viewModelScope.launch {
+            val opens = opensPaywallAfterLastFreeScan(
+                before = before,
+                now = now,
+                needsPlan = needsHostedPlan(),
+                hasPrices = container.billing.hasPurchasablePlans,
+                ratingAsked = asksForRating,
+                alreadyDone = container.prefs.lastFreeScanHandled.first()
+            )
+            container.prefs.setLastFreeScanHandled(true)
+            if (opens) _lastFreeScanLogged.emit(Unit)
         }
     }
 
@@ -1090,6 +1131,9 @@ viewModelScope.launch {
         // still write a draft after the newer analysis won.
         analysisJob?.cancel()
         val generation = analysisGeneration
+        freeScansBefore = container.hostedQuota.freeActionsRemaining
+        // The plans may show once this food is logged, and never without prices: load them now.
+        if (freeScansBefore == 1) viewModelScope.launch { if (needsHostedPlan()) container.billing.loadOfferings() }
         return viewModelScope.launch {
             try {
                 block(generation)
@@ -1245,10 +1289,12 @@ viewModelScope.launch {
     fun copyEntriesToSelectedDay(entries: List<FoodEntry>) {
         if (entries.isEmpty()) return
         val copiedTimestamp = timestampForSelectedDay()
+        val day = container.navigator.currentHomeDiaryDate()
+        val today = LocalDate.now()
         viewModelScope.launch {
             entries.forEach { entry ->
                 if (!container.foodRepository.addEntry(
-                    entry.duplicatedForLogging(logDate = copiedTimestamp)
+                    FoodPlanning.copyToDay(entry, day, today, copiedTimestamp)
                 )) {
                     reportFoodBlockedByFast()
                     return@launch

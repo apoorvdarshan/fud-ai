@@ -146,7 +146,7 @@ private struct HealthAgeReportRefresher: ViewModifier {
         let latestWeight = weightStore.latestEntry
         let latestBodyFat = bodyFatStore.latestEntry
         let stores = [
-            "\(foodStore.entriesRevision)",
+            foodStore.loggedRevision,
             "\(weightStore.entries.count)|\(latestWeight?.date.timeIntervalSince1970 ?? 0)|\(latestWeight?.weightKg ?? 0)",
             "\(bodyFatStore.entries.count)|\(latestBodyFat?.bodyFatFraction ?? -1)",
             "\(strengthWorkoutStore.completedSessions.count)|\(importedHealthWorkoutStore.workouts.count)",
@@ -206,7 +206,7 @@ private struct HealthAgeReportRefresher: ViewModifier {
             bodyFat: bodyFatStore.entries,
             sessions: strengthWorkoutStore.completedSessions,
             importedWorkouts: importedHealthWorkoutStore.workouts,
-            foods: foodStore.entries,
+            foods: foodStore.loggedEntries,
             stepDays: stepDays,
             water: waterTrackingEnabled ? (waterStore?.entries ?? []) : nil,
             waterGoalMl: waterDailyGoal,
@@ -400,7 +400,7 @@ struct DietQualitySection: View {
     @State private var showsExplanation = false
 
     private var taskKey: String {
-        "\(dateRange.lowerBound.timeIntervalSince1970)|\(dateRange.upperBound.timeIntervalSince1970)|\(foodStore.entriesRevision)"
+        "\(dateRange.lowerBound.timeIntervalSince1970)|\(dateRange.upperBound.timeIntervalSince1970)|\(foodStore.loggedRevision)"
     }
 
     var body: some View {
@@ -412,7 +412,7 @@ struct DietQualitySection: View {
                     let range = dateRange
                     let calendar = Calendar.current
                     await Task.yield()
-                    let foods = HealthInsightsSnapshot.foods(foodStore.entries, in: range, calendar: calendar)
+                    let foods = HealthInsightsSnapshot.foods(foodStore.loggedEntries, in: range, calendar: calendar)
                     let scored = await Task.detached(priority: .userInitiated) {
                         DietQualityScorer.scorePeriod(HealthInsightsInputs.dietDays(foods, in: range, calendar: calendar))
                     }.value

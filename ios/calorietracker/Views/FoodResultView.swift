@@ -736,7 +736,7 @@ struct FoodResultView: View {
                     }
 
                     Section("Date & Time") {
-                        DatePicker("Date", selection: $loggedAt, displayedComponents: .date)
+                        DatePicker("Date", selection: $loggedAt, in: MealPlanning.selectableDates(), displayedComponents: .date)
                             .tint(AppColors.calorie)
                         DatePicker("Time", selection: $loggedAt, displayedComponents: .hourAndMinute)
                             .tint(AppColors.calorie)
@@ -1324,7 +1324,9 @@ private struct WhatIfMealImpactSheet: View {
                 profile: profile,
                 weightMetric: weightMetric
             )
-            suggestion = text.isEmpty ? "No suggestion returned. You can still review the numbers above before logging." : text
+            suggestion = text.isEmpty
+                ? String(localized: "No suggestion returned. You can still review the numbers above before logging.")
+                : text
         } catch {
             suggestionError = GeminiService.analysisErrorMessage(error)
         }
@@ -1582,13 +1584,13 @@ struct EndEditingDecimalTextField: UIViewRepresentable {
             glassSurface.translatesAutoresizingMaskIntoConstraints = false
             accessory.addSubview(glassSurface)
 
-            let clear = button("C", action: #selector(clearTapped), accessibilityLabel: "Clear")
-            let add = button("+", action: #selector(addTapped), accessibilityLabel: "Add")
-            let subtract = button("−", action: #selector(subtractTapped), accessibilityLabel: "Subtract")
-            let multiply = button("×", action: #selector(multiplyTapped), accessibilityLabel: "Multiply")
-            let divide = button("÷", action: #selector(divideTapped), accessibilityLabel: "Divide")
-            let equals = button("=", action: #selector(equalsTapped), accessibilityLabel: "Equals")
-            let done = button("Done", action: #selector(doneTapped), accessibilityLabel: "Done", emphasized: true)
+            let clear = button("C", action: #selector(clearTapped), accessibilityLabel: String(localized: "Clear", comment: "Calculator key read by VoiceOver."))
+            let add = button("+", action: #selector(addTapped), accessibilityLabel: String(localized: "calculator.add", defaultValue: "Add", comment: "Calculator key read by VoiceOver."))
+            let subtract = button("−", action: #selector(subtractTapped), accessibilityLabel: String(localized: "Subtract", comment: "Calculator key read by VoiceOver."))
+            let multiply = button("×", action: #selector(multiplyTapped), accessibilityLabel: String(localized: "Multiply", comment: "Calculator key read by VoiceOver."))
+            let divide = button("÷", action: #selector(divideTapped), accessibilityLabel: String(localized: "Divide", comment: "Calculator key read by VoiceOver."))
+            let equals = button("=", action: #selector(equalsTapped), accessibilityLabel: String(localized: "Equals", comment: "Calculator key read by VoiceOver."))
+            let done = button(String(localized: "Done"), action: #selector(doneTapped), accessibilityLabel: String(localized: "Done"), emphasized: true)
             equalsButton = equals
 
             let stack = UIStackView(arrangedSubviews: [clear, add, subtract, multiply, divide, equals, done])

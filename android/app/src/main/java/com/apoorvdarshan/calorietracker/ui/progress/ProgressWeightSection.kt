@@ -562,7 +562,9 @@ internal fun AddWeightDialog(
                 day = minOf(picked, LocalDate.now())
                 showDatePicker = false
             },
-            onDismiss = { showDatePicker = false }
+            onDismiss = { showDatePicker = false },
+            // Only food can be planned on a later day.
+            lastDate = LocalDate.now()
         )
     }
 }

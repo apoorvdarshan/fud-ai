@@ -174,6 +174,8 @@ class AndroidVoiceAppPorts(
 
     override suspend fun foodEntries(): List<FoodEntry> = container.foodRepository.entries.first()
 
+    override suspend fun loggedFoodEntries(): List<FoodEntry> = container.foodRepository.loggedEntries.first()
+
     /** The capture limit covers hosted AI too: 3 on the free scans, 10 with a plan (#801). */
     override suspend fun maxFoodPhotos(): Int =
         minOf(4, prefs.mealPhotoCaptureLimit(container.keyStore, container.billing.entitlement.value.isEntitled))
@@ -510,7 +512,7 @@ class AndroidVoiceAppPorts(
         return CoachTools(
             weights = container.weightRepository.entries.first(),
             bodyFats = container.bodyFatRepository.entries.first(),
-            foods = foodEntries(),
+            foods = loggedFoodEntries(),
             fastingSessions = container.fastingRepository.sessions.first(),
             workoutSessions = workouts.completedSessions,
             workoutPlans = workouts.dayPlans.values.toList(),

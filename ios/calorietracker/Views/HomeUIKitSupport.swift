@@ -58,20 +58,20 @@ enum BarcodeLookupAlertPresenter {
         }
 
         let alert = UIAlertController(
-            title: "Couldn't use this barcode",
+            title: String(localized: "Couldn't use this barcode"),
             message: message,
             preferredStyle: .alert
         )
         if offersScanLabel {
-            alert.addAction(UIAlertAction(title: "Scan Label", style: .default) { _ in
+            alert.addAction(UIAlertAction(title: String(localized: "Scan Label"), style: .default) { _ in
                 NotificationCenter.default.post(name: .fudBarcodeAlertScanLabel, object: barcode)
             })
         } else {
-            alert.addAction(UIAlertAction(title: "Retry", style: .default) { _ in
+            alert.addAction(UIAlertAction(title: String(localized: "Retry"), style: .default) { _ in
                 NotificationCenter.default.post(name: .fudBarcodeAlertRetry, object: nil)
             })
         }
-        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel) { _ in
+        alert.addAction(UIAlertAction(title: String(localized: "Cancel"), style: .cancel) { _ in
             NotificationCenter.default.post(name: .fudBarcodeAlertCancel, object: nil)
         })
         root.present(alert, animated: true)

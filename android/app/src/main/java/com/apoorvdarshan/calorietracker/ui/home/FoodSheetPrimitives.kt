@@ -70,6 +70,7 @@ import androidx.compose.material.icons.filled.UnfoldMore
 import androidx.compose.material.icons.filled.WbSunny
 import androidx.compose.material.icons.filled.WbTwilight
 import com.apoorvdarshan.calorietracker.R
+import com.apoorvdarshan.calorietracker.models.FoodPlanning
 import com.apoorvdarshan.calorietracker.models.MealType
 import com.apoorvdarshan.calorietracker.models.ServingAmountExpression
 import com.apoorvdarshan.calorietracker.models.ServingUnitOption
@@ -748,7 +749,9 @@ internal fun SheetDateTimeCard(
 internal fun SheetDatePickerDialog(
     initialDate: LocalDate,
     onConfirm: (LocalDate) -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    /** Food can go on any day Home can open. */
+    lastDate: LocalDate = FoodPlanning.lastDay(LocalDate.now())
 ) {
     var pickedDate by remember(initialDate) { mutableStateOf(initialDate) }
     FudGlassDialog(onDismissRequest = onDismiss) {
@@ -757,7 +760,8 @@ internal fun SheetDatePickerDialog(
             selected = pickedDate,
             onSelect = { pickedDate = it },
             minYear = minOf(LocalDate.now().year - 10, initialDate.year),
-            maxYear = maxOf(LocalDate.now().year, initialDate.year),
+            // An entry that is already later than that keeps its own date.
+            maxDate = maxOf(lastDate, initialDate),
             modifier = Modifier.fillMaxWidth()
         )
         FudGlassDialogActions(

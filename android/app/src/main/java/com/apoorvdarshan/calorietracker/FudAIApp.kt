@@ -24,6 +24,9 @@ import com.apoorvdarshan.calorietracker.data.WorkoutHealthSync
 import com.apoorvdarshan.calorietracker.data.WorkoutRepository
 import com.apoorvdarshan.calorietracker.backup.CloudBackupCoordinator
 import com.apoorvdarshan.calorietracker.data.WeeklyChallengeRepository
+import com.apoorvdarshan.calorietracker.data.endOfLocalDay
+import com.apoorvdarshan.calorietracker.services.challenge.sendWeeklyChallengeScoreIfChanged
+import com.apoorvdarshan.calorietracker.data.localDayEnds
 import com.apoorvdarshan.calorietracker.services.FoodImageStore
 import com.apoorvdarshan.calorietracker.services.NotificationService
 import com.apoorvdarshan.calorietracker.services.WaterReminderAlarms
@@ -91,6 +94,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
@@ -185,6 +189,11 @@ open class FudAIApp : Application() {
         }
         container.prefs.mealSchedule
             .onEach { CurrentMealSchedule.value = it }
+            .launchIn(appScope)
+        // Food planned for the day that just began goes to Health Connect while the app stays open (#840).
+        container.localDayEnd
+            .drop(1)
+            .onEach { runCatching { container.foodRepository.retryPendingHealthWrites() } }
             .launchIn(appScope)
         val launchedAt = System.currentTimeMillis()
         appScope.launch { runAfterFirstScreen(launchedAt) }
@@ -408,7 +417,11 @@ class AppContainer(app: FudAIApp) {
     }
 
     val profileRepository = ProfileRepository(prefs)
-    val foodRepository = FoodRepository(prefs, health, imageStore)
+    /** The end of the phone's local day; moves at midnight and when the clock or time zone is set. */
+    val localDayEnd: StateFlow<Instant> = localDayEnds(app).stateIn(
+        CoroutineScope(SupervisorJob() + Dispatchers.Default), SharingStarted.WhileSubscribed(), endOfLocalDay()
+    )
+    val foodRepository = FoodRepository(prefs, health, imageStore, dayChanges = localDayEnd)
     /** Foods that log themselves on a schedule (#805). */
     val repeatingFoods = RepeatingFoodRepository.create(app, prefs, foodRepository)
     val weightRepository = WeightRepository(prefs, profileRepository, health)
@@ -504,6 +517,16 @@ class AppContainer(app: FudAIApp) {
         canPlayForegroundHaptic = { hapticsEnabled.value }
     )
     val weeklyChallengeRepository by lazy { WeeklyChallengeRepository(app, keyStore) }
+    private val challengeScope = CoroutineScope(
+        SupervisorJob() + Dispatchers.Default + CoroutineExceptionHandler { _, throwable ->
+            Log.w("AppContainer", "Weekly Challenge totals not sent", throwable)
+        }
+    )
+
+    /** Outlives the activity, which may be gone before the totals are out. */
+    fun sendChallengeScoreInBackground() {
+        challengeScope.launch { sendWeeklyChallengeScoreIfChanged() }
+    }
     val cloudBackup by lazy {
         CloudBackupCoordinator(
             app, prefs, imageStore, keyStore,
@@ -888,7 +911,7 @@ class AppContainer(app: FudAIApp) {
      *  Connect is queried once: its daily values both form the measured maintenance anchor and go
      *  into the evidence pack. App-estimated workout calories are excluded by HealthConnectManager. */
     suspend fun goalCalculationEvidence(profile: UserProfile): GoalCalculationEvidenceContext {
-        val foods = foodRepository.entries.first()
+        val foods = foodRepository.loggedEntries.first()
         val weights = weightRepository.entries.first()
         val energy = measuredGoalEnergyIfEnabled(profile)
         return GoalCalculationEvidenceContext(

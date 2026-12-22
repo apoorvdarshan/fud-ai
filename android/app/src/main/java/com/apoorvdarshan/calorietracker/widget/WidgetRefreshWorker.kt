@@ -14,6 +14,7 @@ import androidx.work.WorkerParameters
 import com.apoorvdarshan.calorietracker.FudAIApp
 import com.apoorvdarshan.calorietracker.ui.wrapped.WrappedNotifications
 import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.CancellationException
 
 /** Retries Glance rendering after launcher/OEM background scheduling interruptions. */
 class WidgetRefreshWorker(
@@ -24,7 +25,19 @@ class WidgetRefreshWorker(
         Log.i(TAG, "Widget refresh started (attempt ${runAttemptCount + 1})")
         // This periodic job also re-arms "Your Wrapped is ready" for people who have not opened
         // the app since the update (shared/wrapped/README.md); it never changes the schedule.
-        (applicationContext as? FudAIApp)?.container?.let { WrappedNotifications.refresh(applicationContext, it) }
+        val container = (applicationContext as? FudAIApp)?.container
+        container?.let { WrappedNotifications.refresh(applicationContext, it) }
+        // Food planned for today counts from midnight, also while the app stays closed (#840).
+        container?.let {
+            try {
+                it.foodRepository.retryPendingHealthWrites()
+                it.widgetSnapshotWriter.publishIfFromAnotherDay()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                Log.w(TAG, "Could not bring in today's planned food", error)
+            }
+        }
         if (!WidgetRefreshScheduler.hasInstalledWidgets(applicationContext)) {
             Log.i(TAG, "Widget refresh skipped because no widgets are installed")
             return Result.success()

@@ -122,7 +122,7 @@ struct ChatView: View {
                     do {
                         guard let data = try await item.loadTransferable(type: Data.self),
                               let image = UIImage(data: data) else {
-                            await MainActor.run { errorMessage = "Could not load that photo." }
+                            await MainActor.run { errorMessage = String(localized: "Could not load that photo.") }
                             return
                         }
                         await MainActor.run {
@@ -131,7 +131,7 @@ struct ChatView: View {
                         }
                     } catch {
                         await MainActor.run {
-                            errorMessage = "Could not load that photo."
+                            errorMessage = String(localized: "Could not load that photo.")
                         }
                     }
                 }
@@ -315,7 +315,7 @@ struct ChatView: View {
         LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
             ForEach(Array(suggestedPrompts.prefix(4)), id: \.self) { prompt in
                 Button {
-                    draft = prompt
+                    draft = LocalizedDisplayText.text(prompt)
                     send()
                 } label: {
                     HStack(alignment: .top, spacing: 9) {
@@ -661,9 +661,11 @@ struct ChatView: View {
 
     private var voiceHint: String {
         if voice.phase == .holding {
-            return voice.cancelArmed ? "Release to cancel" : "‹ slide to cancel"
+            return voice.cancelArmed
+                ? String(localized: "Release to cancel", comment: "Shown while holding the microphone button with the finger far enough to cancel the voice message.")
+                : String(localized: "‹ slide to cancel", comment: "Shown while holding the microphone button. ‹ points to where the finger slides to cancel the voice message.")
         }
-        return voice.liveText.isEmpty ? "Listening…" : voice.liveText
+        return voice.liveText.isEmpty ? String(localized: "Listening…") : voice.liveText
     }
 
     private var canSend: Bool {
@@ -685,7 +687,7 @@ struct ChatView: View {
             resizedJPEGData(from: $0, maxDimension: 700, compressionQuality: 0.68)
         }
         if image != nil, imageDataForAI == nil {
-            errorMessage = "Failed to process the image."
+            errorMessage = String(localized: "Failed to process the image.")
             return
         }
 
@@ -710,7 +712,7 @@ struct ChatView: View {
                     weights: weightStore.entries,
                     bodyFats: bodyFatStore.entries,
                     measurements: bodyMeasurementStore.entries,
-                    foods: foodStore.entries,
+                    foods: foodStore.loggedEntries,
                     fastingSessions: fastingStore.sessions,
                     heightMetric: heightUnitRaw == "cm",
                     weightMetric: weightUnitRaw == "kg",
@@ -761,7 +763,7 @@ struct ChatView: View {
 
     private func openCamera() {
         guard UIImagePickerController.isSourceTypeAvailable(.camera) else {
-            errorMessage = "Camera is not available on this device."
+            errorMessage = String(localized: "Camera is not available on this device.")
             return
         }
         showCamera = true

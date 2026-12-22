@@ -34,11 +34,8 @@ jobs:
             /scripts/ci/ensure_metal_toolchain.sh
             /scripts/ci/check_ios_test_counts.py
             /scripts/ci/test_check_ios_test_counts.py
-            /shared/nutrition-goals/
-            /shared/reference-foods/examples.json
-            /shared/ai-prompts/examples.json
-            /shared/workout-vectors/sample-pack.txt
-            /shared/workout-vectors/exercise-visual-manifest.json
+            /shared/
+            !/shared/workout-vectors/*.png
       - name: Check out only the workout sample frames
         # Keep the 1.2 GB full image corpus out of the runner checkout.
         env:

@@ -48,15 +48,10 @@ jobs:
             /local-models/legal/
             /scripts/ci/
             /scripts/check_voice_assistant_tools.py
-            /shared/voice-assistant/
             /ios/calorietracker/VoiceAssistant/VoiceAssistantTools.json
             /scripts/health_insights_reference.py
-            /shared/health-insights/
-            /shared/nutrition-goals/
-            /shared/reference-foods/examples.json
-            /shared/ai-prompts/examples.json
             /ios/calorietrackerTests/HealthInsightsVectors.json
-            /shared/workout-vectors/
+            /shared/
             !/shared/workout-vectors/*_v2_*.png
           persist-credentials: false
       # Both apps bundle a copy of the voice assistant's tool catalog.

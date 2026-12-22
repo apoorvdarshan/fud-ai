@@ -378,6 +378,7 @@ struct HealthAgeExplanationSheet: View {
             Text("Health age starts from your age and adds or takes away years for four factors: weight, activity, diet quality and water. Together they move it at most 8 years down or 12 years up, and it never goes below 18.", tableName: HealthInsightsText.table)
             Text("Weight uses your BMI from your latest weigh-in and your height. When your BMI is 25 or more and you have logged body fat, body fat is used instead if it gives fewer years.", tableName: HealthInsightsText.table)
             Text("Activity uses your workout minutes or your daily steps over the last 28 days, whichever counts for more. Without either, the activity level in your profile is used. Logs that show less movement than your activity level add at most 1 year to it, because few people log every bit of movement.", tableName: HealthInsightsText.table)
+            Text(verbatim: CalculationMethodsText.string("health_age_outside_workouts"))
             Text("Diet quality uses your diet quality score over the last 28 days once at least 5 days are scored. A score of 50 changes nothing, 100 takes off 3 years and 0 adds 3.", tableName: HealthInsightsText.table)
             Text("Water compares your average intake on days you logged water with your daily goal, once at least 7 days have water. It moves the estimate by half a year at most.", tableName: HealthInsightsText.table)
             Text("Since you started shows how much of the estimate your weight change since your first weigh-in explains.", tableName: HealthInsightsText.table)

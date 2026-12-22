@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by scripts/build_calculation_methods.py from shared/calculation-methods/text. -->
+<resources>
+    <string name="calc_intro_title" formatted="false">Cum îți stabilește Fud AI valorile</string>
+    <string name="calc_intro_body" formatted="false">Formulele de pe telefon calculează o primă estimare. Pentru obiective, AI o ajustează apoi după înregistrările tale, iar telefonul verifică răspunsul. Dacă AI nu este disponibilă, obiectivele sunt stabilite doar de formule.</string>
+    <string name="calc_intro_when" formatted="false">Obiectivele se stabilesc la configurarea inițială, când atingi Recalculează obiectivele, când activezi Obiective adaptive, când activezi sau dezactivezi Ardere de energie și cam o dată pe săptămână cât timp opțiunea Obiective adaptive este activată. Configurarea și actualizarea săptămânală nu consumă niciodată o scanare gratuită Fud AI; fără abonament, folosesc în schimb formulele.</string>
+    <string name="calc_sent_title" formatted="false">Ce primește furnizorul tău de AI</string>
+    <string name="calc_sent_body" formatted="false">Pentru obiective, Fud AI trimite profilul, obiectivele actuale, rezultatele formulelor, totalurile nutriționale zilnice, valorile datate ale greutății, grăsimii corporale și măsurătorilor cu banda, numărul și durata antrenamentelor, seturile și repetările, textul din Instrucțiuni AI personalizate și, cu Ardere de energie activată, energia din Health Connect. Numele alimentelor, notele, fotografiile, ingredientele și numele exercițiilor nu se trimit pentru asta.</string>
+    <string name="calc_sec_bmr" formatted="false">Metabolismul bazal (BMR)</string>
+    <string name="calc_mifflin_name" formatted="false">Ecuația Mifflin-St Jeor</string>
+    <string name="calc_mifflin_body" formatted="false">Energia pe care corpul tău o folosește în repaus. Ecuația se aplică atunci când nu ai un procent de grăsime corporală în profil. Pentru „Altul” se folosește formula pentru femei.</string>
+    <string name="calc_mifflin_formula" formatted="false">Bărbați: 10×greutate(kg) + 6,25×înălțime(cm) − 5×vârstă + 5\nFemei: 10×greutate(kg) + 6,25×înălțime(cm) − 5×vârstă − 161</string>
+    <string name="calc_katch_name" formatted="false">Ecuația Katch-McArdle</string>
+    <string name="calc_katch_body" formatted="false">Se folosește când ai un procent de grăsime corporală în profil. Pornește de la masa corporală slabă (MCS), nu de la greutatea totală. Estimarea cu banda de măsurat nu se folosește aici.</string>
+    <string name="calc_katch_formula" formatted="false">BMR = 370 + 21,6 × MCS(kg)\nMCS = greutate × (1 − procentul de grăsime corporală)</string>
+    <string name="calc_sec_maintenance" formatted="false">Calorii de menținere (TDEE)</string>
+    <string name="calc_sec_maintenance_body" formatted="false">Caloriile care îți țin greutatea constantă. Fud AI folosește cea mai bună estimare pe care o are: întâi înregistrările tale, apoi Ardere de energie, apoi nivelul de activitate.</string>
+    <string name="calc_logs_name" formatted="false">Din înregistrările de mâncare și greutate</string>
+    <string name="calc_logs_body" formatted="false">Compară ce ai mâncat cu felul în care ți s-a schimbat greutatea în ultimele 4 până la 13 săptămâni. Are nevoie de cel puțin 14 zile înregistrate complet și de cântăriri în 5 zile, așa că începe de obicei după aproximativ 3 săptămâni. Rezultatul se combină cu estimarea formulei, iar ± arată eroarea lui obișnuită.</string>
+    <string name="calc_logs_formula" formatted="false">Menținere = media caloriilor mâncate − schimbarea zilnică a greutății(kg) × 7.700</string>
+    <string name="calc_burn_name" formatted="false">Din Ardere de energie</string>
+    <string name="calc_burn_body" formatted="false">Cu Ardere de energie activată, Fud AI face media energiei înregistrate de Health Connect în ultimele 14 zile complete, după ce cel puțin 3 zile au date. Estimările Fud AI pentru antrenamente nu intră în calcul. Ceasurile și telefoanele pot greși la energia arsă, așa că înregistrările tale le iau locul când sunt destule.</string>
+    <string name="calc_burn_formula" formatted="false">Media energiei totale\nsau BMR + media energiei active</string>
+    <string name="calc_activity_name" formatted="false">Din nivelul de activitate</string>
+    <string name="calc_activity_body" formatted="false">Estimarea de pornire. Alege un nivel care include antrenamentele, pentru că nu se mai adaugă separat calorii pentru ele. Cu opțiunea „Mă antrenez în afara Fud AI” activată, o valoare din Ardere de energie mai mică decât aceasta este ignorată. Factorii sunt repere orientative uzuale; recomandările din sursă folosesc valori de la 1,40 la 2,40.</string>
+    <string name="calc_activity_formula" formatted="false">Menținere = BMR × factor de activitate</string>
+    <string name="calc_activity_factors" formatted="false">Sedentar: 1,2 · Ușor: 1,375 · Moderat: 1,465 · Activ: 1,55 · Foarte activ: 1,725 · Extrem de activ: 1,9</string>
+    <string name="calc_sec_target" formatted="false">Țintă calorică pentru obiectiv</string>
+    <string name="calc_target_name" formatted="false">Obiectiv și ritm</string>
+    <string name="calc_target_body" formatted="false">Ritmul săptămânal devine o diferență zilnică: sub menținere ca să slăbești, peste ea ca să iei în greutate. Obiectivele calculate rămân între 800 și 6.000 kcal, deci progresul poate fi mai lent decât ritmul ales. AI poate ajusta cifrele, dar telefonul respinge un răspuns în care calculele nu ies sau care se îndepărtează prea mult de formule.</string>
+    <string name="calc_target_formula" formatted="false">Diferență zilnică = ritm săptămânal(kg) × 7.700 ÷ 7\n1 kg ≈ 7.700 kcal · 1 lb ≈ 3.500 kcal</string>
+    <string name="calc_forecast_name" formatted="false">Prognoza greutății</string>
+    <string name="calc_forecast_body" formatted="false">Arată când ai putea ajunge la greutatea obiectiv dacă de mâine îți respecți obiectivul caloric și unde duce ritmul tău recent. Are nevoie de 7 zile înregistrate complet în ultimele 3 săptămâni și de 2 cântăriri. Un corp mai ușor are nevoie de mai puțină energie, iar unul mai greu de mai multă, așa că progresul încetinește în timp. Intervalul dintre date arată cât de nesigură este prognoza.</string>
+    <string name="calc_forecast_formula" formatted="false">Schimbarea zilnică a greutății(kg) = (calorii mâncate − menținere) ÷ 7.700\nMenținerea se schimbă cu 10 × factorul de activitate pentru fiecare kg</string>
+    <string name="calc_balance_name" formatted="false">Deficit sau surplus total</string>
+    <string name="calc_balance_body" formatted="false">Secțiunea Progres adună diferența dintre menținere și caloriile mâncate pentru fiecare zi în care ai înregistrat mâncare, folosind menținerea din ziua respectivă. Zilele fără mâncare înregistrată nu intră în calcul.</string>
+    <string name="calc_balance_formula" formatted="false">Total = menținere − calorii mâncate, adunat pe toate zilele\nMai rămâne = kg rămase × 7.700</string>
+    <string name="calc_sec_macros" formatted="false">Împărțirea macronutrienților</string>
+    <string name="calc_macros_name" formatted="false">Obiective pentru proteine, carbohidrați și grăsimi</string>
+    <string name="calc_macros_body" formatted="false">Valori de pornire bazate pe greutatea și nivelul tău de activitate. AI poate ajusta proteinele și grăsimile în anumite limite, iar carbohidrații primesc caloriile rămase. Cu opțiunea Obiective adaptive dezactivată, le poți edita sau bloca manual. Studiile de mai jos sunt despre proteine; cantitatea de grăsimi este punctul de pornire ales de Fud AI.</string>
+    <string name="calc_macros_formula" formatted="false">Proteine: 0,8–2,2 g per kg în funcție de nivelul de activitate, plus 0,2 la slăbire\nGrăsimi: 0,6 g per kg\nCarbohidrați: caloriile rămase ÷ 4</string>
+    <string name="calc_nutrients_name" formatted="false">Obiective pentru alți nutrienți</string>
+    <string name="calc_nutrients_body" formatted="false">Obiectivele pentru fibre, zahăr, sodiu, vitamine, minerale și altele pornesc de la aceleași cantități fixe pentru orice adult, apropiate de recomandările generale. AI le poate adapta la tine, iar cele setate de tine se păstrează. Apa pornește de la 2.000 ml, iar postul de la 16 ore. Niciuna dintre aceste două valori nu se calculează după corpul tău.</string>
+    <string name="calc_nutrients_formula" formatted="false">Fibre 30 g · Zahăr 50 g · Zahăr adăugat 25 g\nGrăsimi saturate 20 g · Sodiu 2.300 mg\nPotasiu 3.500 mg · Cafeină 400 mg</string>
+    <string name="calc_sec_food" formatted="false">Valori nutriționale</string>
+    <string name="calc_food_name" formatted="false">De unde vin valorile nutriționale</string>
+    <string name="calc_food_photo" formatted="false">Fotografii, voce și text: AI estimează caloriile, macronutrienții și ceilalți nutrienți.</string>
+    <string name="calc_food_label" formatted="false">Etichete nutriționale: AI citește eticheta, iar telefonul calculează valorile pentru porția ta.</string>
+    <string name="calc_food_barcode" formatted="false">Coduri de bare: valorile vin din Open Food Facts sau din USDA FoodData Central, dacă ți-ai adăugat propria cheie.</string>
+    <string name="calc_food_usda" formatted="false">Cu opțiunea Valori de referință USDA activată, caloriile și macronutrienții alimentelor care se potrivesc vin din datele USDA, nu de la AI.</string>
+    <string name="calc_food_check" formatted="false">AI poate greși alimentele și porțiile, așa că verifică eticheta la alimentele pe care le mănânci des.</string>
+    <string name="calc_sec_workouts" formatted="false">Antrenamente</string>
+    <string name="calc_workouts_name" formatted="false">Caloriile din antrenamente</string>
+    <string name="calc_workouts_body" formatted="false">Se estimează după exercițiu, efort, timp și greutatea ta, numărând doar energia peste cea din repaus. Pentru seturile de forță fără cronometru, Fud AI estimează timpul din seturi și repetări. Aceste calorii sunt doar informative și nu îți schimbă niciodată obiectivul caloric.</string>
+    <string name="calc_workouts_formula" formatted="false">kcal = (MET − 1) × 3,5 × greutate(kg) ÷ 200 × minute\nEfort moderat: mers 3,8 MET, alergare 8,5 MET, forță cronometrată 5 MET</string>
+    <string name="calc_sec_scores" formatted="false">Scoruri de sănătate</string>
+    <string name="calc_diet_name" formatted="false">Calitatea alimentației</string>
+    <string name="calc_diet_body" formatted="false">Dă un scor de la 0 la 100 nutrienților din mâncarea înregistrată. Mai multe fibre, grăsimi nesaturate, proteine, omega-3, vitamine și minerale îl cresc. Mai mult zahăr adăugat, mai multe grăsimi saturate și mai mult sodiu îl scad. Are nevoie de 3 zile cu destule detalii. Urmează recomandări alimentare generale, dar nu este indicele oficial Healthy Eating Index, care numără grupe de alimente.</string>
+    <string name="calc_diet_formula" formatted="false">Scor = puncte obținute ÷ puncte posibile × 100</string>
+    <string name="calc_age_name" formatted="false">Vârsta sănătății</string>
+    <string name="calc_age_body" formatted="false">Pornește de la vârsta ta și adaugă sau scade ani pentru greutate, activitate, calitatea alimentației și apă, cel mult 8 ani în jos sau 12 ani în sus. Anii sunt valori rotunjite, deduse de Fud AI din studii mari. Studiile descriu grupuri de oameni, nu pe tine, așa că e un reper aproximativ, nu o evaluare medicală. Dovezile pentru apă sunt slabe, așa că ea contează cel mult o jumătate de an.</string>
+    <string name="calc_age_formula" formatted="false">Vârsta sănătății = vârsta ta + greutate + activitate + calitatea alimentației + apă</string>
+    <string name="calc_sec_body" formatted="false">Măsurători corporale</string>
+    <string name="calc_scale_name" formatted="false">Grăsime corporală de la un cântar Bluetooth</string>
+    <string name="calc_scale_body" formatted="false">Unele cântare trimit rezistența electrică a corpului tău. Fud AI o transformă în grăsime corporală cu ecuații publicate și folosește ecuația pentru sportivi la niveluri ridicate de activitate. Ecuațiile au fost create cu aparate care măsoară de la mână la picior, așa că ai mai multă încredere în tendință decât în cifră. Rezultatul poate diferi de aplicația cântarului. Pentru „Altul” se face media rezultatelor pentru bărbați și femei.</string>
+    <string name="calc_scale_formula" formatted="false">Masa slabă, cu H = înălțime(cm), R = ohmi, W = greutate(kg)\nBărbați: −10,68 + 0,65×H²÷R + 0,26×W + 0,02×R\nFemei: −9,53 + 0,69×H²÷R + 0,17×W + 0,02×R\nSportivi: −2,261 + 0,327×H²÷R + 0,525×W (bărbați + 5,462)\nGrăsime corporală = 1 − masa slabă ÷ greutate</string>
+    <string name="calc_tape_name" formatted="false">Grăsime corporală cu banda de măsurat</string>
+    <string name="calc_tape_body" formatted="false">Metoda Marinei SUA, pe baza gâtului, taliei și înălțimii, iar la femei și a șoldurilor. De obicei se abate cu 3 până la 4 puncte procentuale. Pentru „Altul” se folosește formula pentru bărbați.</string>
+    <string name="calc_tape_formula" formatted="false">Bărbați: 495 ÷ (1,0324 − 0,19077×log(talie − gât) + 0,15456×log(înălțime)) − 450\nFemei: 495 ÷ (1,29579 − 0,35004×log(talie + șolduri − gât) + 0,221×log(înălțime)) − 450</string>
+    <string name="calc_ratios_name" formatted="false">Rapoartele taliei și constituția</string>
+    <string name="calc_ratios_body" formatted="false">Talie ÷ șolduri și talie ÷ înălțime arată unde se depune grăsimea. Organizația Mondială a Sănătății asociază un raport talie ÷ șolduri de cel puțin 0,90 la bărbați și de cel puțin 0,85 la femei cu riscuri mai mari pentru sănătate. Recomandarea din Regatul Unit este să îți ții talia sub jumătate din înălțime. Constituția este înălțime ÷ încheietura mâinii. Îți descrie structura corpului, nu sănătatea.</string>
+    <string name="calc_ratios_formula" formatted="false">Constituție mică: peste 10,4 (bărbați) sau 11,0 (femei)\nConstituție mare: sub 9,6 (bărbați) sau 10,1 (femei)</string>
+    <string name="calc_health_age_outside_workouts" formatted="false">Cu opțiunea „Mă antrenez în afara Fud AI” activată, înregistrările care arată mai puțină mișcare nu adaugă niciun an.</string>
+</resources>

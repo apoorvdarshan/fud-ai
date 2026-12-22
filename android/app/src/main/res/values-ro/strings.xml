@@ -1319,10 +1319,6 @@
     <string name="settings_notif_goal_alerts">Alerte la atingerea obiectivului</string>
     <string name="settings_notif_app_updates">Actualizări ale aplicației</string>
     <string name="settings_notif_none_selected">Niciun tip de notificare nu este selectat. Poți lăsa notificările permise și toate mementourile aplicației dezactivate.</string>
-    <string name="settings_calc_calorie_target">Țintă calorică pentru obiectiv</string>
-    <string name="settings_calc_maintenance">Menținere și ajustarea obiectivului</string>
-    <string name="settings_calc_macro_split">Împărțirea macronutrienților</string>
-    <string name="settings_calc_micro_values">Valorile micronutrienților</string>
     <string name="settings_not_medical_advice">Nu este sfat medical</string>
     <string name="settings_reset_autobalance">Resetează la echilibrare automată</string>
     <string name="settings_pace_loss_format">Scădere de %1$s/săptămână</string>
@@ -1342,33 +1338,6 @@
     <string name="import_note">Se adaugă în jurnalul tău cu nutrienții exacți de la expeditor. Nicio fotografie nu este inclusă.</string>
     <string name="import_add_to_log">Adaugă în jurnal</string>
     <string name="import_add_to_log_many_format">Adaugă %1$d în jurnal · %2$d kcal</string>
-    <string name="settings_calc_intro">Obiectivele tale zilnice de calorii și macronutrienți sunt stabilite de AI. Când atingi „Recalculează obiectivele” — sau automat cam o dată pe săptămână dacă Obiectivele adaptive sunt activate — Fud AI trimite furnizorului tău de AI profilul, ecuațiile de referință de mai jos, totalurile nutriționale zilnice agregate care protejează confidențialitatea, măsurători exacte și datate ale greutății, grăsimii corporale și circumferințelor măsurate cu banda, date agregate despre antrenamente — număr, durată, seturi și repetări — și date energetice opționale din Health Connect. Numele alimentelor, notele, fotografiile, ingredientele și numele exercițiilor nu sunt trimise pentru acest calcul. AI pornește de la aceste formule validate științific, apoi le ajustează la datele tale reale pentru a estima menținerea și obiectivele tale reale.</string>
-    <string name="settings_calc_sec_bmr">Metabolismul bazal (BMR)</string>
-    <string name="settings_calc_sec_tdee">Consumul energetic zilnic (TDEE)</string>
-    <string name="settings_calc_mifflin_name">Ecuația Mifflin-St Jeor</string>
-    <string name="settings_calc_mifflin_used">Formula implicită pentru metabolismul în repaus. Se folosește când grăsimea corporală nu este disponibilă.</string>
-    <string name="settings_calc_mifflin_formula">Bărbați: 10×greutate(kg) + 6,25×înălțime(cm) − 5×vârstă + 5\nFemei: 10×greutate(kg) + 6,25×înălțime(cm) − 5×vârstă − 161</string>
-    <string name="settings_calc_katch_name">Ecuația Katch-McArdle</string>
-    <string name="settings_calc_katch_used">Se folosește ori de câte ori ai introdus procentul de grăsime corporală. Calculează BMR din masa corporală slabă, nu din greutatea totală.</string>
-    <string name="settings_calc_katch_formula">BMR = 370 + 21,6 × MCS(kg)\nMCS = greutate × (1 − procentul de grăsime corporală)</string>
-    <string name="settings_calc_tdee_name">Metoda multiplicatorului de activitate</string>
-    <string name="settings_calc_tdee_used">TDEE = BMR × multiplicatorul de activitate. Multiplicatorul corespunde nivelului de activitate selectat. Aceasta este baza de menținere calculată prin formulă. Când Energy Burn este activat, calculul folosește în schimb intervalul recent de energie măsurată din Health Connect: energia totală măsurată când sunt disponibile suficiente zile; altfel, media energiei active măsurate + BMR calculat prin formulă.</string>
-    <string name="settings_calc_tdee_formula">Sedentar: 1,2 · Ușor: 1,375 · Moderat: 1,465 · Activ: 1,55 · Foarte activ: 1,725 · Extrem de activ: 1,9</string>
-    <string name="settings_calc_target_name">Menținere și ajustarea obiectivului</string>
-    <string name="settings_calc_target_used">Menținerea pornește de la TDEE sau, când Energy Burn este activat, de la intervalul recent de energie măsurată din Health Connect în locul estimării formulei: energia totală măsurată când sunt disponibile suficiente zile; altfel, media energiei active măsurate + BMR calculat prin formulă. AI ajustează menținerea pe baza aportului înregistrat și a tendinței greutății, apoi aplică obiectivul: o rată săptămânală de schimbare a greutății devine un deficit caloric zilnic pentru slăbire sau un surplus pentru creștere.</string>
-    <string name="settings_calc_target_logs">După ce ai înregistrat destule mese și cântăriri, de obicei după aproximativ 3 săptămâni, menținerea vine din propriile tale date, chiar și cu Ardere de energie activată.</string>
-    <string name="settings_calc_target_formula">1 lb de grăsime corporală ≈ 3.500 kcal · 1 kg ≈ 7.700 kcal\nRata săptămânală ÷ 7 se scade din menținere pentru slăbire sau se adaugă pentru creștere, stabilind obiectivul caloric zilnic.</string>
-    <string name="settings_calc_split_name">Obiective pentru proteine, carbohidrați și grăsimi</string>
-    <string name="settings_calc_split_used">AI potrivește proteinele, carbohidrații și grăsimile cu obiectivul caloric, folosind aceste referințe drept ghid. Proteinele folosesc rate în funcție de activitate, aplicate greutății corporale totale; grăsimile se stabilesc din greutate; carbohidrații completează restul. Poți bloca sau edita orice valoare în Configurări.</string>
-    <string name="settings_calc_split_formula">Proteine: aprox. 0,8–2,2 g per kg în funcție de nivelul de activitate, puțin mai mult la slăbire\nGrăsimi: aprox. 0,6 g per kg de greutate corporală\nCarbohidrați: caloriile rămase ÷ 4 kcal/g</string>
-    <string name="settings_calc_micro_name">Estimări pentru fiecare masă</string>
-    <string name="settings_calc_micro_used">Caloriile, macronutrienții, fibrele, zahărul, grăsimile saturate, colesterolul, cofeina, sodiul, potasiul și alte valori nutriționale detaliate pentru fiecare masă sunt estimări generate de AI din fotografia alimentului, transcrierea vocală sau descrierea text, folosind furnizorul de AI selectat.</string>
-    <string name="settings_calc_mifflin_citation">Mifflin MD, St Jeor ST, et al. (1990). „O nouă ecuație predictivă pentru consumul energetic în repaus la persoanele sănătoase.” Am J Clin Nutr 51(2):241–247.</string>
-    <string name="settings_calc_katch_citation">McArdle WD, Katch FI, Katch VL. Fiziologia exercițiului: nutriție, energie și performanță umană, ed. a 7-a. Lippincott Williams &amp; Wilkins, 2010.</string>
-    <string name="settings_calc_tdee_citation">Coeficienți PAL (nivel de activitate fizică) standard din consultarea comună a experților FAO/WHO/UNU privind necesarul energetic uman (2001). Sunt folosiți pe scară largă și de ACSM și în Ghidurile alimentare USDA.</string>
-    <string name="settings_calc_target_citation">Hall KD, et al. (2011). „Cuantificarea efectului dezechilibrului energetic asupra greutății corporale.” Lancet 378(9793):826–837. Regula clasică de 3.500 kcal per livră provine de la Wishnofsky M (1958), Am J Clin Nutr 6:542–546.</string>
-    <string name="settings_calc_split_citation">Morton RW, et al. (2018). „O analiză sistematică, meta-analiză și meta-regresie a efectului suplimentării cu proteine asupra creșterii masei musculare și forței induse de antrenamentul de rezistență.” Br J Sports Med 52(6):376–384.</string>
-    <string name="settings_calc_micro_citation">Estimările se bazează pe datele de antrenare ale modelului AI subiacent (USDA FoodData Central, etichetele producătorilor și literatura științifică). Precizia variază în funcție de aliment, vizibilitatea dimensiunii porției și modelul furnizorului. Verifică întotdeauna etichetele alimentelor pe care le înregistrezi frecvent.</string>
     <string name="settings_not_medical_title">Nu este sfat medical</string>
     <string name="settings_not_medical_body" formatted="false">Fud AI este un instrument de estimare, nu un instrument clinic. Ecuațiile predictive au o eroare inerentă (de obicei ±10% pentru BMR). Consultă un dietetician autorizat, un medic sau un specialist în medicină sportivă înainte de schimbări importante în alimentație — mai ales dacă ai o afecțiune medicală, ești însărcinată sau alăptezi, ai sub 18 ani sau te confrunți cu o tulburare de alimentație.</string>
     <string name="settings_waist_cm_format">Talie %1$.0f cm</string>

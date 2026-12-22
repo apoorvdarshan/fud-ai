@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by scripts/build_calculation_methods.py from shared/calculation-methods/text. -->
+<resources>
+    <string name="calc_intro_title" formatted="false">Fud AI 如何确定你的各项数值</string>
+    <string name="calc_intro_body" formatted="false">手机先用公式算出初步估算值。对于你的目标，AI 会再根据你的记录进行调整，然后由手机检查结果。如果 AI 不可用，就只用公式来设定目标。</string>
+    <string name="calc_intro_when" formatted="false">以下情况会设定目标：初次设置时、点按“重新计算目标”时、开启“自适应目标”时，以及开启或关闭“能量消耗”时。“自适应目标”开启期间，还会大约每周更新一次。初次设置和每周更新绝不会消耗 Fud AI 的免费扫描次数；如果没有订阅方案，则改用公式计算。</string>
+    <string name="calc_sent_title" formatted="false">你的 AI 提供商会收到什么</string>
+    <string name="calc_sent_body" formatted="false">计算目标时，Fud AI 会发送你的个人资料、当前目标、公式计算结果、每日营养总量、带日期的体重、体脂和围度测量值、锻炼次数、时长、组数和重复次数，以及你的“自定义 AI 指令”；开启“能量消耗”后，还会发送 Health Connect 中的能量数据。此计算不会发送食物名称、备注、照片、配料和动作名称。</string>
+    <string name="calc_sec_bmr" formatted="false">基础代谢率 (BMR)</string>
+    <string name="calc_mifflin_name" formatted="false">Mifflin-St Jeor 方程</string>
+    <string name="calc_mifflin_body" formatted="false">身体在静息状态下消耗的能量。个人资料中没有体脂率时使用。性别为“其他”时，使用女性公式。</string>
+    <string name="calc_mifflin_formula" formatted="false">男性：10×体重(kg) + 6.25×身高(cm) − 5×年龄 + 5\n女性：10×体重(kg) + 6.25×身高(cm) − 5×年龄 − 161</string>
+    <string name="calc_katch_name" formatted="false">Katch-McArdle 方程</string>
+    <string name="calc_katch_body" formatted="false">个人资料中有体脂率时使用。它根据去脂体重（LBM）而不是总体重计算。这里不使用卷尺测量得出的估算值。</string>
+    <string name="calc_katch_formula" formatted="false">BMR = 370 + 21.6 × LBM(kg)\nLBM = 体重 × (1 − 体脂率)</string>
+    <string name="calc_sec_maintenance" formatted="false">维持热量 (TDEE)</string>
+    <string name="calc_sec_maintenance_body" formatted="false">让体重保持稳定的热量。Fud AI 会采用现有的最佳估算：优先用你的记录，其次是“能量消耗”，最后是你的活动水平。</string>
+    <string name="calc_logs_name" formatted="false">根据你的饮食和体重记录</string>
+    <string name="calc_logs_body" formatted="false">将你最近 4 到 13 周吃了多少与体重的变化进行对比。至少需要 14 天完整的饮食记录，并在 5 天里称过体重，因此通常约 3 周后才开始使用。结果会与公式估算值结合，± 表示通常的误差。</string>
+    <string name="calc_logs_formula" formatted="false">维持热量 = 平均摄入热量 − 每日体重变化(kg) × 7,700</string>
+    <string name="calc_burn_name" formatted="false">根据能量消耗</string>
+    <string name="calc_burn_body" formatted="false">开启“能量消耗”后，只要至少有 3 天的数据，Fud AI 就会计算 Health Connect 在最近 14 个完整日中所记录能量的平均值。Fud AI 自己估算的锻炼热量不计入。手表和手机可能误判你消耗的能量，所以等你的记录足够多后，就会改用你的记录。</string>
+    <string name="calc_burn_formula" formatted="false">平均总能量\n或 BMR + 平均活动能量</string>
+    <string name="calc_activity_name" formatted="false">根据你的活动水平</string>
+    <string name="calc_activity_body" formatted="false">最初使用的估算值。选择活动水平时请把锻炼也算进去，因为锻炼热量不会另外加上。开启“我在 Fud AI 之外锻炼”后，低于此估算值的“能量消耗”数值会被忽略。这些系数是常用的经验值；来源中的指南使用 1.40 到 2.40。</string>
+    <string name="calc_activity_formula" formatted="false">维持热量 = BMR × 活动系数</string>
+    <string name="calc_activity_factors" formatted="false">久坐：1.2 · 轻度：1.375 · 中度：1.465 · 活跃：1.55 · 非常活跃：1.725 · 极度活跃：1.9</string>
+    <string name="calc_sec_target" formatted="false">目标卡路里值</string>
+    <string name="calc_target_name" formatted="false">目标与速度</string>
+    <string name="calc_target_body" formatted="false">你的每周速度会换算成每天的热量差：减重时低于维持热量，增重时高于维持热量。计算出的目标保持在 800 到 6,000 kcal 之间，因此实际进展可能比你选择的速度慢。AI 可能会微调这些数值，但如果结果前后对不上，或偏离公式太远，手机会拒绝采用。</string>
+    <string name="calc_target_formula" formatted="false">每日热量差 = 每周速度(kg) × 7,700 ÷ 7\n1 kg ≈ 7,700 kcal · 1 lb ≈ 3,500 kcal</string>
+    <string name="calc_forecast_name" formatted="false">体重预测</string>
+    <string name="calc_forecast_body" formatted="false">显示如果从明天起按热量目标吃，你可能在什么时候达到目标体重，以及照最近的速度发展下去会怎样。需要最近 3 周内有 7 天完整的饮食记录和 2 次称重。体重越轻，所需能量越少；体重越重，所需能量越多，因此进展会逐渐变慢。日期范围反映预测的不确定程度。</string>
+    <string name="calc_forecast_formula" formatted="false">每日体重变化(kg) = (摄入热量 − 维持热量) ÷ 7,700\n体重每变化一公斤，维持热量变化 10 × 活动系数</string>
+    <string name="calc_balance_name" formatted="false">累计缺口或盈余</string>
+    <string name="calc_balance_body" formatted="false">在“进度”中，每个有饮食记录的日子都会用当天的维持热量与摄入热量算出差额，再全部相加。没有饮食记录的日子不计入。</string>
+    <string name="calc_balance_formula" formatted="false">累计 = (维持热量 − 摄入热量) 之和\n还差 = 距目标体重的 kg 数 × 7,700</string>
+    <string name="calc_sec_macros" formatted="false">宏量营养素比例</string>
+    <string name="calc_macros_name" formatted="false">蛋白质、碳水化合物和脂肪目标</string>
+    <string name="calc_macros_body" formatted="false">根据你的体重和活动水平得出的起始值。AI 可能在一定范围内调整蛋白质和脂肪，剩余的热量分给碳水化合物。关闭“自适应目标”后，你可以自行编辑或锁定这些数值。下方的研究针对的是蛋白质；脂肪量是 Fud AI 自行设定的起始值。</string>
+    <string name="calc_macros_formula" formatted="false">蛋白质：根据活动水平，每 kg 体重 0.8–2.2 g，减重时再加 0.2\n脂肪：每 kg 体重 0.6 g\n碳水化合物：剩余热量 ÷ 4</string>
+    <string name="calc_nutrients_name" formatted="false">其他营养素目标</string>
+    <string name="calc_nutrients_body" formatted="false">膳食纤维、糖、钠、维生素、矿物质等目标，对所有成年人都从相同的固定值开始，接近一般推荐量。AI 可能会根据你的情况调整，你自己设定的目标会保留。饮水从 2,000 ml 开始，禁食从 16 小时开始，两者都不是根据你的身体情况计算的。</string>
+    <string name="calc_nutrients_formula" formatted="false">膳食纤维 30 g · 糖 50 g · 添加糖 25 g\n饱和脂肪 20 g · 钠 2,300 mg\n钾 3,500 mg · 咖啡因 400 mg</string>
+    <string name="calc_sec_food" formatted="false">食物营养值</string>
+    <string name="calc_food_name" formatted="false">食物营养值的来源</string>
+    <string name="calc_food_photo" formatted="false">照片、语音和文字：由 AI 估算热量、宏量营养素和其他营养素。</string>
+    <string name="calc_food_label" formatted="false">营养成分表：AI 读取标签，手机再按你的食用份量换算。</string>
+    <string name="calc_food_barcode" formatted="false">条形码：数值来自 Open Food Facts；如果你添加了自己的密钥，也可能来自 USDA FoodData Central。</string>
+    <string name="calc_food_usda" formatted="false">开启“USDA 参考值”后，匹配到的食物的热量和宏量营养素来自 USDA 数据，而不是 AI。</string>
+    <string name="calc_food_check" formatted="false">AI 可能认错食物或估错份量，所以常吃的食物请核对营养成分表。</string>
+    <string name="calc_sec_workouts" formatted="false">锻炼</string>
+    <string name="calc_workouts_name" formatted="false">锻炼热量</string>
+    <string name="calc_workouts_body" formatted="false">根据运动项目、强度、时长和你的体重估算，只计算超出静息状态的能量。对于没有计时的力量训练，Fud AI 会根据组数和次数估算时长。这些热量仅供参考，绝不会改变你的热量目标。</string>
+    <string name="calc_workouts_formula" formatted="false">kcal = (MET − 1) × 3.5 × 体重(kg) ÷ 200 × 分钟数\n中等强度：步行 3.8 MET，跑步 8.5 MET，计时力量训练 5 MET</string>
+    <string name="calc_sec_scores" formatted="false">健康评分</string>
+    <string name="calc_diet_name" formatted="false">饮食质量</string>
+    <string name="calc_diet_body" formatted="false">根据你所记录食物中的营养素打分，范围为 0 到 100。膳食纤维、不饱和脂肪、蛋白质、Omega-3、维生素和矿物质越多，评分越高；添加糖、饱和脂肪和钠越多，评分越低。需要有 3 天的记录包含足够详细的营养数据。它参照一般膳食指南，但不是官方的 Healthy Eating Index，后者按食物类别评分。</string>
+    <string name="calc_diet_formula" formatted="false">评分 = 所得分数 ÷ 可得分数 × 100</string>
+    <string name="calc_age_name" formatted="false">健康年龄</string>
+    <string name="calc_age_body" formatted="false">从你的实际年龄出发，根据体重、活动、饮食质量和饮水增减年数，最多降低 8 年或升高 12 年。这些年数是 Fud AI 自行解读大型研究并取整后得出的。这些研究描述的是人群，而不是你个人，所以这只是粗略的参考，并非医学评估。关于饮水的证据较弱，因此最多只计半年。</string>
+    <string name="calc_age_formula" formatted="false">健康年龄 = 实际年龄 + 体重 + 活动 + 饮食质量 + 饮水</string>
+    <string name="calc_sec_body" formatted="false">身体测量</string>
+    <string name="calc_scale_name" formatted="false">蓝牙体重秤测得的体脂</string>
+    <string name="calc_scale_body" formatted="false">有些体重秤会发送你身体的电阻值。Fud AI 用已发表的公式将其换算为体脂率，活动水平较高时使用运动员公式。这些公式是用从手到脚测量的设备得出的，所以请多看趋势，少看具体数字。结果可能与体重秤自带的 App 不同。性别为“其他”时，取男性和女性结果的平均值。</string>
+    <string name="calc_scale_formula" formatted="false">去脂体重，其中 H = 身高(cm)，R = 电阻(Ω)，W = 体重(kg)\n男性：−10.68 + 0.65×H²÷R + 0.26×W + 0.02×R\n女性：−9.53 + 0.69×H²÷R + 0.17×W + 0.02×R\n运动员：−2.261 + 0.327×H²÷R + 0.525×W (男性 + 5.462)\n体脂率 = 1 − 去脂体重 ÷ 体重</string>
+    <string name="calc_tape_name" formatted="false">卷尺测量得出的体脂</string>
+    <string name="calc_tape_body" formatted="false">美国海军的方法，根据颈围、腰围和身高计算，女性还需要臀围。通常会有 3 到 4 个百分点的误差。性别为“其他”时，使用男性公式。</string>
+    <string name="calc_tape_formula" formatted="false">男性：495 ÷ (1.0324 − 0.19077×log(腰围 − 颈围) + 0.15456×log(身高)) − 450\n女性：495 ÷ (1.29579 − 0.35004×log(腰围 + 臀围 − 颈围) + 0.221×log(身高)) − 450</string>
+    <string name="calc_ratios_name" formatted="false">腰围比例与骨架大小</string>
+    <string name="calc_ratios_body" formatted="false">腰围 ÷ 臀围和腰围 ÷ 身高可以反映脂肪堆积在哪里。世界卫生组织指出，腰围 ÷ 臀围男性达到 0.90 或以上、女性达到 0.85 或以上，与较高的健康风险相关。英国的指南建议腰围保持在身高的一半以下。骨架大小 = 身高 ÷ 腕围，反映的是你的体格，而不是健康状况。</string>
+    <string name="calc_ratios_formula" formatted="false">小骨架：大于 10.4（男性）或 11.0（女性）\n大骨架：小于 9.6（男性）或 10.1（女性）</string>
+    <string name="calc_health_age_outside_workouts" formatted="false">开启“我在 Fud AI 之外锻炼”后，即使记录显示活动较少，也完全不会增加年数。</string>
+</resources>

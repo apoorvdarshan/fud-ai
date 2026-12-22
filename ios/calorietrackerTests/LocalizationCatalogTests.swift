@@ -440,6 +440,30 @@ struct LocalizationCatalogTests {
         #expect(LiveSocketError.refused(statusCode: 402).errorDescription?.contains("402") == true)
     }
 
+    /// The Calculation Methods keys are put together from each card's id, so a wrong one would show as is.
+    @Test func calculationMethodsAreTranslatedInEveryLanguage() throws {
+        let missing = "\u{0}missing"
+        var keys = ["intro_title", "intro_body", "intro_when", "sent_title", "sent_body", "health_age_outside_workouts"]
+        for section in CalculationMethodSection.all {
+            keys.append("sec_\(section.id)")
+            if section.hasNote { keys.append("sec_\(section.id)_body") }
+            for method in section.methods {
+                keys.append("\(method.id)_name")
+                keys += method.bodyKeys ?? ["\(method.id)_body"]
+                keys += method.formulaKeys ?? ["\(method.id)_formula"]
+                #expect(!method.sources.isEmpty, "\(method.id) names no source")
+                for url in method.sources.compactMap(\.url) { #expect(URL(string: url)?.scheme == "https", "\(url)") }
+            }
+        }
+        for language in ["en"] + Self.appLanguages {
+            let bundle = try Self.languageBundle(language, in: .main)
+            for key in keys {
+                let text = bundle.localizedString(forKey: key, value: missing, table: CalculationMethodsText.table)
+                #expect(text != missing && text != key, "\(language) is missing \(key)")
+            }
+        }
+    }
+
     // MARK: - Source catalogs
 
     @Test(.enabled(if: LocalizationCatalogTests.sourceCatalogsAvailable))

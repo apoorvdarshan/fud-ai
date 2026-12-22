@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by scripts/build_calculation_methods.py from shared/calculation-methods/text. -->
+<resources>
+    <string name="calc_intro_title" formatted="false">Fud AI rəqəmlərinizi necə müəyyən edir</string>
+    <string name="calc_intro_body" formatted="false">Telefonunuzdakı düsturlar ilk təxmini hesablayır. Hədəfləriniz üçün AI bu təxmini qeydlərinizə uyğunlaşdırır, telefonunuz isə cavabı yoxlayır. AI əlçatan deyilsə, hədəflərinizi yalnız düsturlar təyin edir.</string>
+    <string name="calc_intro_when" formatted="false">Hədəflər ilkin quraşdırmada, Hədəfləri Yenidən Hesabla düyməsinə toxunanda, Adaptiv hədəflər funksiyasını açanda, Enerji sərfi funksiyasını açıb-söndürəndə və Adaptiv hədəflər açıq olduğu müddətdə təxminən həftədə bir dəfə təyin olunur. Quraşdırma və həftəlik yeniləmə heç vaxt pulsuz Fud AI skanı sərf etmir; planınız yoxdursa, əvəzinə düsturlardan istifadə olunur.</string>
+    <string name="calc_sent_title" formatted="false">AI provayderinizə nə göndərilir</string>
+    <string name="calc_sent_body" formatted="false">Hədəflər üçün Fud AI profilinizi, cari hədəflərinizi, düsturların nəticələrini, gündəlik qidalanma yekunlarını, tarixi göstərilən çəki, bədən yağı və lentlə bədən ölçülərini, məşqlərin sayını, müddətini, set və təkrarlarını, Fərdi AI Təlimatlarınızı və Enerji sərfi açıqdırsa, Health Connect enerji məlumatlarını göndərir. Qida adları, qeydlər, fotolar, inqrediyentlər və məşq adları bunun üçün göndərilmir.</string>
+    <string name="calc_sec_bmr" formatted="false">İstirahət metabolizması (BMR)</string>
+    <string name="calc_mifflin_name" formatted="false">Mifflin–St Jeor tənliyi</string>
+    <string name="calc_mifflin_body" formatted="false">Bədəninizin istirahətdə sərf etdiyi enerji. Bu tənlik profilinizdə bədən yağı faizi olmadıqda istifadə olunur. «Digər» üçün qadınların düsturu tətbiq edilir.</string>
+    <string name="calc_mifflin_formula" formatted="false">Kişilər: 10×çəki(kq) + 6,25×boy(sm) − 5×yaş + 5\nQadınlar: 10×çəki(kq) + 6,25×boy(sm) − 5×yaş − 161</string>
+    <string name="calc_katch_name" formatted="false">Katch–McArdle tənliyi</string>
+    <string name="calc_katch_body" formatted="false">Profilinizdə bədən yağı faizi olduqda istifadə olunur. Ümumi çəkidən deyil, yağsız bədən kütləsindən (YBK) hesablayır. Ölçü lenti ilə alınan təxmin burada istifadə olunmur.</string>
+    <string name="calc_katch_formula" formatted="false">BMR = 370 + 21,6 × YBK(kq)\nYBK = çəki × (1 − bədən yağı faizi)</string>
+    <string name="calc_sec_maintenance" formatted="false">Saxlama kalorisi (TDEE)</string>
+    <string name="calc_sec_maintenance_body" formatted="false">Çəkinizi sabit saxlayan kalori miqdarı. Fud AI əlində olan ən yaxşı təxmindən istifadə edir: əvvəlcə qeydləriniz, sonra Enerji sərfi, sonra aktivlik səviyyəniz.</string>
+    <string name="calc_logs_name" formatted="false">Qida və çəki qeydlərinizdən</string>
+    <string name="calc_logs_body" formatted="false">Yediklərinizi son 4–13 həftədə çəkinizin necə dəyişməsi ilə müqayisə edir. Ən azı 14 günün tam qeyd olunması və 5 ayrı gündə çəkilməyiniz lazımdır, ona görə adətən təxminən 3 həftədən sonra işə düşür. Nəticə düsturun təxmini ilə birləşdirilir, ± isə onun adi xətasını göstərir.</string>
+    <string name="calc_logs_formula" formatted="false">Saxlama kalorisi = yeyilən orta kalori − gündəlik çəki dəyişməsi(kq) × 7 700</string>
+    <string name="calc_burn_name" formatted="false">Enerji sərfindən</string>
+    <string name="calc_burn_body" formatted="false">Enerji sərfi açıq olduqda Fud AI son 14 tam gündə Health Connect tətbiqinin qeyd etdiyi enerjinin orta qiymətini hesablayır; bunun üçün ən azı 3 günün məlumatı olmalıdır. Fud AI-ın öz məşq təxminləri nəzərə alınmır. Saatlar və telefonlar yandırdığınız enerjini səhv ölçə bilər, ona görə kifayət qədər qeyd toplananda onların yerini qeydləriniz tutur.</string>
+    <string name="calc_burn_formula" formatted="false">Orta ümumi enerji\nvə ya BMR + orta aktiv enerji</string>
+    <string name="calc_activity_name" formatted="false">Aktivlik səviyyənizdən</string>
+    <string name="calc_activity_body" formatted="false">Başlanğıc təxmin. Məşqlərinizi də əhatə edən səviyyə seçin, çünki məşq kaloriləri ayrıca əlavə olunmur. «Fud AI-dən kənarda məşq edirəm» açıq olduqda, bu təxmindən aşağı olan Enerji sərfi göstəricisi nəzərə alınmır. Əmsallar geniş istifadə olunan təxmini qiymətlərdir; mənbədəki tövsiyələrdə 1,40–2,40 aralığı götürülür.</string>
+    <string name="calc_activity_formula" formatted="false">Saxlama kalorisi = BMR × aktivlik əmsalı</string>
+    <string name="calc_activity_factors" formatted="false">Oturaq: 1,2 · Yüngül: 1,375 · Orta: 1,465 · Aktiv: 1,55 · Çox aktiv: 1,725 · Son dərəcə aktiv: 1,9</string>
+    <string name="calc_sec_target" formatted="false">Məqsəd üçün kalori hədəfi</string>
+    <string name="calc_target_name" formatted="false">Məqsəd və temp</string>
+    <string name="calc_target_body" formatted="false">Həftəlik tempiniz gündəlik fərqə çevrilir: arıqlamaq üçün saxlama kalorisindən aşağı, çəki artırmaq üçün yuxarı. Hesablanan hədəflər 800 ilə 6 000 kkal arasında qalır, ona görə irəliləyiş seçdiyiniz tempdən yavaş ola bilər. AI rəqəmləri dəqiqləşdirə bilər, amma telefonunuz hesabı düz gəlməyən və ya düsturlardan çox uzaqlaşan cavabı rədd edir.</string>
+    <string name="calc_target_formula" formatted="false">Gündəlik fərq = həftəlik temp(kq) × 7 700 ÷ 7\n1 kq ≈ 7 700 kkal · 1 funt ≈ 3 500 kkal</string>
+    <string name="calc_forecast_name" formatted="false">Çəki proqnozu</string>
+    <string name="calc_forecast_body" formatted="false">Sabahdan kalori hədəfinizə əməl etsəniz, hədəf çəkinizə nə vaxt çata biləcəyinizi və son vaxtlardakı tempinizin sizi hara apardığını göstərir. Son 3 həftədə tam qeyd olunmuş 7 gün və əlavə olaraq 2 çəkilmə lazımdır. Daha yüngül bədənə daha az, daha ağır bədənə daha çox enerji lazımdır, ona görə irəliləyiş getdikcə yavaşlayır. Tarix aralığı proqnozun nə qədər qeyri-müəyyən olduğunu göstərir.</string>
+    <string name="calc_forecast_formula" formatted="false">Gündəlik çəki dəyişməsi(kq) = (yeyilən kalori − saxlama kalorisi) ÷ 7 700\nSaxlama kalorisi hər kq üçün 10 × aktivlik əmsalı qədər dəyişir</string>
+    <string name="calc_balance_name" formatted="false">Ümumi kəsir və ya artıq</string>
+    <string name="calc_balance_body" formatted="false">Tərəqqi bölməsi qida qeyd etdiyiniz hər gün üçün saxlama kalorisi ilə yeyilən kalori arasındakı fərqi toplayır və həmin günün öz saxlama kalorisindən istifadə edir. Qida qeydi olmayan günlər nəzərə alınmır.</string>
+    <string name="calc_balance_formula" formatted="false">Cəmi = saxlama kalorisi − yeyilən kalori (bütün günlər üzrə)\nQalır = qalan kq × 7 700</string>
+    <string name="calc_sec_macros" formatted="false">Makronutrient bölgüsü</string>
+    <string name="calc_macros_name" formatted="false">Zülal, karbohidrat və yağ hədəfləri</string>
+    <string name="calc_macros_body" formatted="false">Çəkinizə və aktivlik səviyyənizə əsaslanan başlanğıc dəyərlər. AI zülal və yağı müəyyən hədlər daxilində dəyişə bilər, qalan kalorilər isə karbohidratlara düşür. Adaptiv hədəflər söndürülübsə, onları özünüz dəyişə və ya kilidləyə bilərsiniz. Aşağıdakı tədqiqatlar zülal haqqındadır; yağ miqdarı Fud AI-ın öz başlanğıc dəyəridir.</string>
+    <string name="calc_macros_formula" formatted="false">Zülal: aktivlik səviyyəsinə görə hər kq üçün 0,8–2,2 q, arıqlayarkən əlavə 0,2\nYağ: hər kq üçün 0,6 q\nKarbohidratlar: qalan kalorilər ÷ 4</string>
+    <string name="calc_nutrients_name" formatted="false">Digər qida maddələri üzrə hədəflər</string>
+    <string name="calc_nutrients_body" formatted="false">Lif, şəkər, natrium, vitamin, mineral və digər hədəflər hər yetkin şəxs üçün ümumi tövsiyələrə yaxın olan eyni sabit miqdarlardan başlayır. AI onları sizə uyğunlaşdıra bilər, özünüz təyin etdiyiniz hədəflər isə saxlanılır. Su 2 000 ml-dən, oruc 16 saatdan başlayır. Bunların heç biri bədəninizə görə hesablanmır.</string>
+    <string name="calc_nutrients_formula" formatted="false">Lif 30 q · Şəkər 50 q · Əlavə şəkər 25 q\nDoymuş yağ 20 q · Natrium 2 300 mq\nKalium 3 500 mq · Kofein 400 mq</string>
+    <string name="calc_sec_food" formatted="false">Qida dəyərləri</string>
+    <string name="calc_food_name" formatted="false">Qida dəyərləri haradan gəlir</string>
+    <string name="calc_food_photo" formatted="false">Foto, səs və mətn: kaloriləri, makroları və qida maddələrini AI təxmin edir.</string>
+    <string name="calc_food_label" formatted="false">Qida etiketləri: AI etiketi oxuyur, telefonunuz isə dəyərləri porsiyanıza görə hesablayır.</string>
+    <string name="calc_food_barcode" formatted="false">Barkodlar: dəyərlər Open Food Facts-dan və ya öz açarınızı əlavə etmisinizsə, USDA FoodData Central-dan gəlir.</string>
+    <string name="calc_food_usda" formatted="false">USDA istinad dəyərləri açıq olduqda, uyğun gələn qidaların kaloriləri və makroları AI-dan deyil, USDA məlumatlarından götürülür.</string>
+    <string name="calc_food_check" formatted="false">AI qidalarda və porsiyalarda səhv edə bilər, ona görə tez-tez yediyiniz qidaların etiketini yoxlayın.</string>
+    <string name="calc_sec_workouts" formatted="false">Məşqlər</string>
+    <string name="calc_workouts_name" formatted="false">Məşq kaloriləri</string>
+    <string name="calc_workouts_body" formatted="false">Hərəkətə, səyinizə, vaxta və çəkinizə görə təxmin edilir; yalnız istirahətdə sərf olunandan artıq enerji sayılır. Taymersiz güc setlərində Fud AI vaxtı set və təkrarlarınıza görə təxmin edir. Bu kalorilər məlumat üçündür və kalori hədəfinizi heç vaxt dəyişmir.</string>
+    <string name="calc_workouts_formula" formatted="false">kkal = (MET − 1) × 3,5 × çəki(kq) ÷ 200 × dəqiqə\nOrta səy: yeriş 3,8 MET, qaçış 8,5 MET, taymerli güc məşqi 5 MET</string>
+    <string name="calc_sec_scores" formatted="false">Sağlamlıq balları</string>
+    <string name="calc_diet_name" formatted="false">Qidalanma keyfiyyəti</string>
+    <string name="calc_diet_body" formatted="false">Qeyd etdiyiniz yeməklərdəki qida maddələrinə 0-dan 100-ə qədər bal verir. Lif, doymamış yağ, zülal, omeqa-3, vitamin və minerallar çox olduqca bal artır. Əlavə şəkər, doymuş yağ və natrium çox olduqca bal azalır. Kifayət qədər təfərrüatı olan 3 gün lazımdır. Ümumi qidalanma tövsiyələrinə əsaslanır, amma qida qruplarını sayan rəsmi Healthy Eating Index deyil.</string>
+    <string name="calc_diet_formula" formatted="false">Bal = toplanan bal ÷ mümkün olan bal × 100</string>
+    <string name="calc_age_name" formatted="false">Sağlamlıq yaşı</string>
+    <string name="calc_age_body" formatted="false">Yaşınızdan başlayır, çəki, aktivlik, qidalanma keyfiyyəti və suya görə ən çox 8 il azaldır və ya 12 il artırır. Bu illər Fud AI-ın böyük tədqiqatlardan çıxardığı yuvarlaqlaşdırılmış qiymətlərdir. Həmin tədqiqatlar sizi yox, insan qruplarını təsvir edir, ona görə nəticə yalnız təxmini fikir verir və tibbi qiymətləndirmə deyil. Su ilə bağlı sübutlar zəifdir, ona görə su ən çox yarım il sayılır.</string>
+    <string name="calc_age_formula" formatted="false">Sağlamlıq yaşı = yaşınız + çəki + aktivlik + qidalanma keyfiyyəti + su</string>
+    <string name="calc_sec_body" formatted="false">Bədən ölçüləri</string>
+    <string name="calc_scale_name" formatted="false">Bluetooth tərəzi ilə bədən yağı</string>
+    <string name="calc_scale_body" formatted="false">Bəzi tərəzilər bədəninizin elektrik müqavimətini göndərir. Fud AI onu dərc olunmuş tənliklərlə bədən yağına çevirir və yüksək aktivlik səviyyələrində idmançılar üçün olan tənlikdən istifadə edir. Bu tənliklər əldən ayağa ölçən cihazlarla hazırlanıb, ona görə rəqəmin özündən çox, onun necə dəyişdiyinə baxın. Nəticə tərəzinizin öz tətbiqindən fərqlənə bilər. «Digər» üçün kişi və qadın nəticələrinin ortası götürülür.</string>
+    <string name="calc_scale_formula" formatted="false">Yağsız kütlə: H = boy(sm), R = om, W = çəki(kq)\nKişilər: −10,68 + 0,65×H²÷R + 0,26×W + 0,02×R\nQadınlar: −9,53 + 0,69×H²÷R + 0,17×W + 0,02×R\nİdmançılar: −2,261 + 0,327×H²÷R + 0,525×W (kişilər + 5,462)\nBədən yağı = 1 − yağsız kütlə ÷ çəki</string>
+    <string name="calc_tape_name" formatted="false">Ölçü lenti ilə bədən yağı</string>
+    <string name="calc_tape_body" formatted="false">ABŞ Hərbi Dəniz Qüvvələrinin üsulu: boyun, bel və boy, qadınlarda həm də omba ölçüsü götürülür. Adətən 3–4 faiz bəndi yanılır. «Digər» üçün kişilərin düsturu tətbiq edilir.</string>
+    <string name="calc_tape_formula" formatted="false">Kişilər: 495 ÷ (1,0324 − 0,19077×log(bel − boyun) + 0,15456×log(boy)) − 450\nQadınlar: 495 ÷ (1,29579 − 0,35004×log(bel + omba − boyun) + 0,221×log(boy)) − 450</string>
+    <string name="calc_ratios_name" formatted="false">Bel nisbətləri və bədən quruluşu</string>
+    <string name="calc_ratios_body" formatted="false">Bel ÷ omba və bel ÷ boy yağın bədəninizdə harada toplandığını göstərir. Ümumdünya Səhiyyə Təşkilatı bel ÷ omba nisbətinin kişilərdə 0,90 və daha çox, qadınlarda 0,85 və daha çox olmasını daha yüksək sağlamlıq riskləri ilə əlaqələndirir. Böyük Britaniyada belinizin boyunuzun yarısından az olması tövsiyə edilir. Bədən quruluşu boy ÷ bilək nisbətidir. O, sağlamlığınızı yox, cüssənizi təsvir edir.</string>
+    <string name="calc_ratios_formula" formatted="false">Kiçik quruluş: 10,4-dən (kişi) və ya 11,0-dan (qadın) yuxarı\nBöyük quruluş: 9,6-dan (kişi) və ya 10,1-dən (qadın) aşağı</string>
+    <string name="calc_health_age_outside_workouts" formatted="false">«Fud AI-dən kənarda məşq edirəm» açıq olduqda, daha az hərəkət göstərən qeydlər heç bir il əlavə etmir.</string>
+</resources>

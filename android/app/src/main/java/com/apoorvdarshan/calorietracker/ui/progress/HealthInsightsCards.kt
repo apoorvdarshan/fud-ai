@@ -270,6 +270,7 @@ internal fun HealthAgeCard(snapshot: HealthAgeSnapshot) {
                 stringResource(R.string.health_insights_age_sheet_intro),
                 stringResource(R.string.health_insights_age_sheet_weight),
                 stringResource(R.string.health_insights_age_sheet_activity),
+                stringResource(R.string.calc_health_age_outside_workouts),
                 stringResource(R.string.health_insights_age_sheet_diet),
                 stringResource(R.string.health_insights_age_sheet_water),
                 stringResource(R.string.health_insights_age_sheet_limits)

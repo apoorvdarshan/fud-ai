@@ -78,7 +78,7 @@
     <string name="camera_focus_failed_hint">Fokuslamaq alınmadı. Telefonu bir az uzaqda tutmağa çalışın.</string>
     <string name="measure_neck">Boyun</string>
     <string name="measure_waist">Bel</string>
-    <string name="measure_hips">Bud</string>
+    <string name="measure_hips">Omba</string>
     <string name="measure_chest">Sinə</string>
     <string name="measure_upper_arm">Bazu</string>
     <string name="measure_thigh">Bud</string>
@@ -1309,10 +1309,6 @@
     <string name="settings_notif_goal_alerts">Hədəfə çatma bildirişləri</string>
     <string name="settings_notif_app_updates">Tətbiq yeniləmələri</string>
     <string name="settings_notif_none_selected">Heç bir bildiriş növü seçilməyib. Bildirişlərə icazəni saxlayıb bütün tətbiq xatırlatmalarını söndürə bilərsiniz.</string>
-    <string name="settings_calc_calorie_target">Məqsəd üçün kalori hədəfi</string>
-    <string name="settings_calc_maintenance">Çəkini qoruma və hədəf düzəlişi</string>
-    <string name="settings_calc_macro_split">Makronutrient bölgüsü</string>
-    <string name="settings_calc_micro_values">Mikronutrient dəyərləri</string>
     <string name="settings_not_medical_advice">Tibbi məsləhət deyil</string>
     <string name="settings_reset_autobalance">Avtomatik balansa sıfırla</string>
     <string name="settings_pace_loss_format">Həftədə %1$s itki</string>
@@ -1331,33 +1327,6 @@
     <string name="import_note">Göndərənin dəqiq qida dəyərləri ilə jurnalınıza əlavə olunur. Şəkil daxil edilmir.</string>
     <string name="import_add_to_log">Jurnala Əlavə Et</string>
     <string name="import_add_to_log_many_format">Jurnala %1$d əlavə et · %2$d kkal</string>
-    <string name="settings_calc_intro">Gündəlik kalori və makro hədəflərinizi AI təyin edir. «Hədəfləri yenidən hesabla» düyməsinə toxunduqda — və ya Adaptiv Hədəflər aktivdirsə, təxminən həftədə bir dəfə avtomatik — Fud AI profilinizi, aşağıdakı istinad tənliklərini, məxfiliyi qoruyan ümumiləşdirilmiş gündəlik qidalanma yekunlarını, tarixlə göstərilən dəqiq çəki, bədən yağı və lentlə bədən ölçülərini, məşqlərin ümumiləşdirilmiş sayını, müddətini, set və təkrarlarını, həmçinin Health Connect-dən ixtiyari enerji məlumatlarını AI provayderinizə göndərir. Qida adları, qeydlər, fotolar, inqrediyentlər və məşq adları bu hesablama üçün göndərilmir. AI bu elmi cəhətdən təsdiqlənmiş düsturlardan başlayır, sonra həqiqi saxlama səviyyənizi və hədəflərinizi qiymətləndirmək üçün onları real məlumatlarınıza uyğunlaşdırır.</string>
-    <string name="settings_calc_sec_bmr">İstirahət metabolizması (BMR)</string>
-    <string name="settings_calc_sec_tdee">Gündəlik enerji sərfi (TDEE)</string>
-    <string name="settings_calc_mifflin_name">Mifflin–St Jeor tənliyi</string>
-    <string name="settings_calc_mifflin_used">İstirahət metabolizmi üçün standart düstur. Bədən yağı məlumatı olmadıqda istifadə olunur.</string>
-    <string name="settings_calc_mifflin_formula">Kişilər: 10×çəki(kq) + 6,25×boy(sm) − 5×yaş + 5\nQadınlar: 10×çəki(kq) + 6,25×boy(sm) − 5×yaş − 161</string>
-    <string name="settings_calc_katch_name">Katch–McArdle tənliyi</string>
-    <string name="settings_calc_katch_used">Bədən yağı faizini daxil etdiyiniz hər zaman istifadə olunur. BMR-ni ümumi çəki əvəzinə yağsız bədən kütləsindən hesablayır.</string>
-    <string name="settings_calc_katch_formula">BMR = 370 + 21,6 × YBK(kq)\nYBK = çəki × (1 − bədən yağı faizi)</string>
-    <string name="settings_calc_tdee_name">Aktivlik əmsalı üsulu</string>
-    <string name="settings_calc_tdee_used">TDEE = BMR × aktivlik əmsalı. Əmsal seçdiyiniz aktivlik səviyyəsinə uyğundur. Bu, düsturla hesablanan saxlama səviyyəsidir. Energy Burn aktiv olduqda hesablama onun əvəzinə Health Connect-də son ölçülmüş enerji məlumatları dövründən istifadə edir: kifayət qədər gün olduqda ölçülmüş ümumi enerji, əks halda ölçülmüş aktiv enerjinin ortalaması + düsturla hesablanan BMR.</string>
-    <string name="settings_calc_tdee_formula">Oturaq: 1,2 · Yüngül: 1,375 · Orta: 1,465 · Aktiv: 1,55 · Çox aktiv: 1,725 · Son dərəcə aktiv: 1,9</string>
-    <string name="settings_calc_target_name">Çəkini qoruma və hədəf düzəlişi</string>
-    <string name="settings_calc_target_used">Saxlama səviyyəsi TDEE-dən başlayır; Energy Burn aktiv olduqda isə düstur təxmini əvəzinə Health Connect-də son ölçülmüş enerji məlumatları dövründən istifadə olunur: kifayət qədər gün olduqda ölçülmüş ümumi enerji, əks halda ölçülmüş aktiv enerjinin ortalaması + düsturla hesablanan BMR. AI saxlama səviyyəsini qeyd etdiyiniz qəbul və çəki tendensiyası ilə dəqiqləşdirir, sonra hədəfinizi tətbiq edir: həftəlik çəki dəyişmə tempi arıqlama üçün gündəlik kalori kəsirinə, kökəlmə üçün isə artığına çevrilir.</string>
-    <string name="settings_calc_target_logs">Kifayət qədər qida və çəki qeyd etdikdən sonra, adətən təxminən 3 həftəyə, saxlama kalorini öz qeydlərin müəyyən edir, hətta Enerji sərfi aktiv olsa belə.</string>
-    <string name="settings_calc_target_formula">1 funt bədən yağı ≈ 3 500 kkal · 1 kq ≈ 7 700 kkal\nGündəlik kalori hədəfini təyin etmək üçün həftəlik tempiniz ÷ 7 saxlama səviyyəsindən çıxılır (arıqlama) və ya ona əlavə olunur (kökəlmə).</string>
-    <string name="settings_calc_split_name">Zülal, karbohidrat və yağ hədəfləri</string>
-    <string name="settings_calc_split_used">AI bu istinadları rəhbər tutaraq zülal, karbohidrat və yağı kalori hədəfinizə uyğunlaşdırır. Zülal üçün aktivliyə əsaslanan tam bədən çəkisi normaları, yağ üçün bədən çəkisi istifadə olunur; qalan kalorini karbohidratlar tamamlayır. İstənilən dəyəri kilidləyə və ya Parametrlərdə özünüz dəyişə bilərsiniz.</string>
-    <string name="settings_calc_split_formula">Zülal: aktivlik səviyyəsinə görə hər kq üçün təxminən 0,8–2,2 q, arıqlayarkən bir qədər artırılır\nYağ: hər kq bədən çəkisi üçün təxminən 0,6 q\nKarbohidratlar: qalan kalorilər ÷ 4 kkal/q</string>
-    <string name="settings_calc_micro_name">Hər yemək üzrə təxminlər</string>
-    <string name="settings_calc_micro_used">Hər yemək üçün qaytarılan kalori, makro, lif, şəkər, doymuş yağ, xolesterin, kofein, natrium, kalium və digər ətraflı qidalanma dəyərləri seçdiyiniz AI provayderindən istifadə edilərək qida şəkli, səs transkripti və ya mətn təsviri əsasında AI tərəfindən yaradılan təxminlərdir.</string>
-    <string name="settings_calc_mifflin_citation">Mifflin MD, St Jeor ST, et al. (1990). «Sağlam şəxslərdə istirahət zamanı enerji sərfi üçün yeni proqnozlaşdırıcı tənlik». Am J Clin Nutr 51(2):241–247.</string>
-    <string name="settings_calc_katch_citation">McArdle WD, Katch FI, Katch VL. Məşq fiziologiyası: Qidalanma, enerji və insan performansı, 7-ci nəşr. Lippincott Williams &amp; Wilkins, 2010.</string>
-    <string name="settings_calc_tdee_citation">İnsanların enerji tələbatına dair FAO/WHO/UNU birgə ekspert məsləhətləşməsindən standart PAL (Fiziki Aktivlik Səviyyəsi) əmsalları (2001). ACSM və USDA-nın Qidalanma Təlimatlarında da geniş istifadə olunur.</string>
-    <string name="settings_calc_target_citation">Hall KD, et al. (2011). «Enerji balanssızlığının bədən çəkisinə təsirinin kəmiyyətcə qiymətləndirilməsi». Lancet 378(9793):826–837. Hər funt üçün klassik 3 500 kkal qaydası Wishnofsky M (1958), Am J Clin Nutr 6:542–546 məqaləsindən qaynaqlanır.</string>
-    <string name="settings_calc_split_citation">Morton RW, et al. (2018). «Müqavimət məşqlərinin yaratdığı əzələ kütləsi və güc artımına zülal əlavələrinin təsirinin sistematik icmalı, meta-analizi və meta-reqressiyası». Br J Sports Med 52(6):376–384.</string>
-    <string name="settings_calc_micro_citation">Təxminlər əsas AI modelinin təlim məlumatlarına (USDA FoodData Central, istehsalçıların qida etiketləri və elmi ədəbiyyat) əsaslanır. Dəqiqlik qidaya, porsiya ölçüsünün görünməsinə və provayder modelinə görə dəyişir. Tez-tez qeyd etdiyiniz qidaların etiketlərini həmişə yoxlayın.</string>
     <string name="settings_not_medical_title">Tibbi məsləhət deyil</string>
     <string name="settings_not_medical_body" formatted="false">Fud AI tibbi alət deyil, təxmin alətidir. Proqnoz tənlikləri təbii xəta daşıyır (BMR üçün adətən ±10%). Əhəmiyyətli pəhriz dəyişikliklərindən əvvəl — xüsusən xəstəliyiniz varsa, hamiləsinizsə və ya əmizdirirsinizsə, 18 yaşdan kiçiksinizsə və ya yemə pozuntusu ilə mübarizə aparırsınızsa — sertifikatlı dietoloq, həkim və ya idman həkimi ilə məsləhətləşin.</string>
     <string name="settings_waist_cm_format">Bel %1$.0f sm</string>

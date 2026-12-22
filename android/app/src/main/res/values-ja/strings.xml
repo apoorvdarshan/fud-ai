@@ -445,7 +445,7 @@
     <string name="home_analyzing_food">食事を分析中…</string>
     <string name="home_looking_up_nutrition">栄養情報を検索中…</string>
     <string name="home_fiber_format">食物繊維: %1$.1fg</string>
-    <string name="home_sugar_format">糖質: %1$.1fg</string>
+    <string name="home_sugar_format">糖類: %1$.1fg</string>
     <string name="home_sat_fat_format">飽和脂肪酸: %1$.1fg</string>
     <string name="home_sodium_format">ナトリウム: %1$.1fmg</string>
     <string name="home_potassium_format">カリウム: %1$.1fmg</string>
@@ -507,7 +507,7 @@
     <string name="nutrition_unlock_editing">栄養の編集のロックを解除</string>
     <string name="nutrition_lock_editing">栄養の編集をロック</string>
 
-    <string name="sheet_micro_sugar">糖質</string>
+    <string name="sheet_micro_sugar">糖類</string>
     <string name="sheet_micro_added_sugar">添加糖</string>
     <string name="sheet_micro_fiber">食物繊維</string>
     <string name="sheet_micro_saturated_fat">飽和脂肪酸</string>
@@ -561,7 +561,7 @@
     <string name="nutrition_label_protein">タンパク質</string>
     <string name="nutrition_label_carbs">炭水化物</string>
     <string name="nutrition_label_fat">脂質</string>
-    <string name="nutrition_label_sugar">糖質</string>
+    <string name="nutrition_label_sugar">糖類</string>
     <string name="nutrition_label_added_sugar">添加糖</string>
     <string name="nutrition_label_fiber">食物繊維</string>
     <string name="nutrition_label_saturated_fat">飽和脂肪酸</string>
@@ -1302,10 +1302,6 @@
     <string name="settings_notif_goal_alerts">目標達成の通知</string>
     <string name="settings_notif_app_updates">アプリのアップデート</string>
     <string name="settings_notif_none_selected">通知の種類が選択されていません。通知を許可したまま、アプリのリマインダーをすべてオフにしておくこともできます。</string>
-    <string name="settings_calc_calorie_target">目標達成のためのカロリー目標</string>
-    <string name="settings_calc_maintenance">維持カロリーと目標の調整</string>
-    <string name="settings_calc_macro_split">マクロ栄養素の配分</string>
-    <string name="settings_calc_micro_values">微量栄養素の値</string>
     <string name="settings_not_medical_advice">医学的助言ではありません</string>
     <string name="settings_reset_autobalance">自動バランスにリセット</string>
     <string name="settings_pace_loss_format">週%1$s減</string>
@@ -1323,33 +1319,6 @@
     <string name="import_note">送信者の正確な栄養価とともにログに追加されます。写真は含まれません。</string>
     <string name="import_add_to_log">ログに追加</string>
     <string name="import_add_to_log_many_format">%1$d件を記録に追加 · %2$d kcal</string>
-    <string name="settings_calc_intro">1日のカロリーとマクロの目標はAIが設定します。「目標を再計算」をタップすると（アダプティブ目標がオンの場合は週1回程度自動で）、Fud AIはプロフィール、下記の参照式、プライバシーに配慮した日ごとの栄養合計、日付付きの正確な体重・体脂肪率・メジャー採寸値、ワークアウトの集計値（回数、時間、セット数、レップ数）、および任意のHealth ConnectエネルギーデータをAIプロバイダーに送信します。この計算では、食品名、メモ、写真、材料、運動名は送信されません。査読済みの計算式をもとに、実際のデータに合わせて調整し、真の維持カロリーと目標を推定します。</string>
-    <string name="settings_calc_sec_bmr">基礎代謝量 (BMR)</string>
-    <string name="settings_calc_sec_tdee">1日の総消費エネルギー (TDEE)</string>
-    <string name="settings_calc_mifflin_name">Mifflin-St Jeor式</string>
-    <string name="settings_calc_mifflin_used">安静時代謝の標準式です。体脂肪率を利用できない場合に使われます。</string>
-    <string name="settings_calc_mifflin_formula">男性: 10×体重(kg) + 6.25×身長(cm) − 5×年齢 + 5\n女性: 10×体重(kg) + 6.25×身長(cm) − 5×年齢 − 161</string>
-    <string name="settings_calc_katch_name">Katch-McArdle式</string>
-    <string name="settings_calc_katch_used">体脂肪率を入力している場合は常に使われます。総体重ではなく除脂肪体重からBMRを算出します。</string>
-    <string name="settings_calc_katch_formula">BMR = 370 + 21.6 × LBM(kg)\nLBM = 体重 × (1 − 体脂肪率)</string>
-    <string name="settings_calc_tdee_name">活動係数法</string>
-    <string name="settings_calc_tdee_used">TDEE = BMR × 活動係数。係数は選択した活動レベルに対応します。これは式で求める維持カロリーの基準です。Energy Burnがオンの場合、計算では代わりにHealth Connectの最近の実測エネルギーデータ期間を使います。十分な日数がある場合は実測の総エネルギー、そうでない場合は実測アクティブエネルギーの平均＋式で求めたBMRを使います。</string>
-    <string name="settings_calc_tdee_formula">座りがち: 1.2 · 軽度: 1.375 · 中程度: 1.465 · 活発: 1.55 · 非常に活発: 1.725 · 極めて活発: 1.9</string>
-    <string name="settings_calc_target_name">維持カロリーと目標の調整</string>
-    <string name="settings_calc_target_used">維持カロリーはTDEEを出発点にします。ただしEnergy Burnがオンの場合は、式による推定値の代わりにHealth Connectの最近の実測エネルギーデータ期間を使います。十分な日数がある場合は実測の総エネルギー、そうでない場合は実測アクティブエネルギーの平均＋式で求めたBMRを使います。AIは記録した摂取量と体重の推移に照らして維持カロリーを調整し、目標を適用します。週ごとの体重変化率を、減量では1日のカロリー不足分、増量では余剰分に換算します。</string>
-    <string name="settings_calc_target_logs">食事と体重の記録が十分にたまると（通常は約3週間後）、消費エネルギーがオンでも、維持カロリーはあなた自身の記録から決まります。</string>
-    <string name="settings_calc_target_formula">体脂肪1 lb ≈ 3,500 kcal · 1 kg ≈ 7,700 kcal\n1日のカロリー目標を設定するため、週ごとの変化率 ÷ 7を、減量では維持カロリーから引き、増量では加えます。</string>
-    <string name="settings_calc_split_name">たんぱく質・炭水化物・脂質の目標</string>
-    <string name="settings_calc_split_used">AIはこれらの基準を参考に、たんぱく質・炭水化物・脂質をカロリー目標に合わせます。たんぱく質は活動量に応じた総体重ベースの比率、脂質は体重を基準に設定し、残りを炭水化物で補います。各値は設定でロックまたは編集できます。</string>
-    <string name="settings_calc_split_formula">たんぱく質: 活動レベルに応じて1 kgあたり約0.8～2.2 g（減量時は少し増加）\n脂質: 体重1 kgあたり約0.6 g\n炭水化物: 残りのカロリー ÷ 4 kcal/g</string>
-    <string name="settings_calc_micro_name">食事ごとの推定値</string>
-    <string name="settings_calc_micro_used">食事ごとに返されるカロリー、マクロ、食物繊維、糖類、飽和脂肪、コレステロール、カフェイン、ナトリウム、カリウムなどの詳細な栄養値は、選択したAIプロバイダーが食品写真、音声の文字起こし、またはテキスト説明から生成した推定値です。</string>
-    <string name="settings_calc_mifflin_citation">Mifflin MD, St Jeor ST, et al. (1990).「健康な人の安静時エネルギー消費量を予測する新しい式。」Am J Clin Nutr 51(2):241–247.</string>
-    <string name="settings_calc_katch_citation">McArdle WD, Katch FI, Katch VL.『運動生理学：栄養、エネルギー、ヒューマンパフォーマンス』第7版。Lippincott Williams &amp; Wilkins, 2010.</string>
-    <string name="settings_calc_tdee_citation">人のエネルギー必要量に関するFAO/WHO/UNU合同専門家会議 (2001) の標準PAL（身体活動レベル）係数。ACSMおよびUSDA食事ガイドラインでも広く使用されています。</string>
-    <string name="settings_calc_target_citation">Hall KD, et al. (2011).「エネルギー不均衡が体重に及ぼす影響の定量化。」Lancet 378(9793):826–837. 1ポンド当たり3,500 kcalという古典的な法則は、Wishnofsky M (1958), Am J Clin Nutr 6:542–546に由来します。</string>
-    <string name="settings_calc_split_citation">Morton RW, et al. (2018).「レジスタンストレーニングによる筋量と筋力の増加に対するたんぱく質補給の効果についての系統的レビュー、メタ解析、メタ回帰。」Br J Sports Med 52(6):376–384.</string>
-    <string name="settings_calc_micro_citation">推定値は、基盤となるAIモデルの学習データ（USDA FoodData Central、メーカーの栄養表示、科学文献）に基づきます。精度は食品、分量の見えやすさ、プロバイダーのモデルによって異なります。頻繁に記録する食品は必ずラベルと照合してください。</string>
     <string name="settings_not_medical_title">医学的助言ではありません</string>
     <string name="settings_not_medical_body" formatted="false">Fud AIは推定のためのツールであり、医療機器ではありません。予測式には固有の誤差があります（BMRでは通常±10%）。大きな食事の変更をする前には、管理栄養士、医師、スポーツ医学の専門家に相談してください。特に持病がある、妊娠中または授乳中である、18歳未満である、摂食障害を抱えている場合は必ず相談してください。</string>
     <string name="settings_waist_cm_format">ウエスト %1$.0f cm</string>
@@ -1513,7 +1482,7 @@
     <string name="macro_abbrev_fat">F</string>
     <string name="home_meal_macro_summary_format">%1$dP · %2$dC · %3$dF</string>
     <string name="nutrient_fiber_format">食物繊維：%1$sg</string>
-    <string name="nutrient_sugar_format">糖質：%1$sg</string>
+    <string name="nutrient_sugar_format">糖類：%1$sg</string>
     <string name="nutrient_sat_fat_format">飽和脂肪：%1$sg</string>
     <string name="nutrient_sodium_format">ナトリウム：%1$smg</string>
     <string name="nutrient_potassium_format">カリウム：%1$smg</string>

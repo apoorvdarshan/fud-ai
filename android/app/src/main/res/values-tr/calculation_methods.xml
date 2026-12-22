@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by scripts/build_calculation_methods.py from shared/calculation-methods/text. -->
+<resources>
+    <string name="calc_intro_title" formatted="false">Fud AI sayılarınızı nasıl belirler</string>
+    <string name="calc_intro_body" formatted="false">Telefonunuzdaki formüller ilk tahmini hesaplar. Hedefleriniz için yapay zekâ bu tahmini kayıtlarınıza göre ayarlar, telefonunuz da yanıtı denetler. Yapay zekâ kullanılamıyorsa hedeflerinizi yalnızca formüller belirler.</string>
+    <string name="calc_intro_when" formatted="false">Hedefler ilk kurulumda, Hedefleri Yeniden Hesapla’ya dokunduğunuzda, Uyarlanabilir Hedefler’i açtığınızda, Enerji Yakımı’nı açıp kapattığınızda ve Uyarlanabilir Hedefler açık olduğu sürece yaklaşık haftada bir belirlenir. Kurulum ve haftalık güncelleme hiçbir zaman ücretsiz Fud AI taramalarınızdan harcamaz; planınız yoksa bunun yerine formüller kullanılır.</string>
+    <string name="calc_sent_title" formatted="false">Yapay zekâ sağlayıcınıza neler gönderilir</string>
+    <string name="calc_sent_body" formatted="false">Hedefler için Fud AI; profilinizi, mevcut hedeflerinizi, formül sonuçlarını, günlük beslenme toplamlarını, tarihli kilo, vücut yağı ve mezura ölçümlerini, antrenman sayısını ve süresini, set ve tekrarları, Özel Yapay Zeka Talimatları’nı ve Enerji Yakımı açıksa Health Connect enerji verilerini gönderir. Yiyecek adları, notlar, fotoğraflar, malzemeler ve egzersiz adları bunun için gönderilmez.</string>
+    <string name="calc_sec_bmr" formatted="false">Dinlenme metabolizma hızı (BMR)</string>
+    <string name="calc_mifflin_name" formatted="false">Mifflin-St Jeor denklemi</string>
+    <string name="calc_mifflin_body" formatted="false">Vücudunuzun dinlenirken kullandığı enerji. Bu denklem, profilinizde vücut yağ oranı yoksa kullanılır. “Diğer” için kadın formülü geçerlidir.</string>
+    <string name="calc_mifflin_formula" formatted="false">Erkekler: 10×kilo(kg) + 6,25×boy(cm) − 5×yaş + 5\nKadınlar: 10×kilo(kg) + 6,25×boy(cm) − 5×yaş − 161</string>
+    <string name="calc_katch_name" formatted="false">Katch-McArdle denklemi</string>
+    <string name="calc_katch_body" formatted="false">Profilinizde vücut yağ oranı varsa kullanılır. Toplam kilo yerine yağsız vücut kütlesinden (YVK) hesaplar. Mezurayla yapılan tahmin burada kullanılmaz.</string>
+    <string name="calc_katch_formula" formatted="false">BMR = 370 + 21,6 × YVK(kg)\nYVK = kilo × (1 − vücutYağı%)</string>
+    <string name="calc_sec_maintenance" formatted="false">Koruma kalorisi (TDEE)</string>
+    <string name="calc_sec_maintenance_body" formatted="false">Kilonuzu sabit tutan kalori miktarı. Fud AI elindeki en iyi tahmini kullanır: önce kayıtlarınız, sonra Enerji Yakımı, sonra aktivite seviyeniz.</string>
+    <string name="calc_logs_name" formatted="false">Yiyecek ve kilo kayıtlarınızdan</string>
+    <string name="calc_logs_body" formatted="false">Yediklerinizi, son 4 ila 13 haftada kilonuzun nasıl değiştiğiyle karşılaştırır. En az 14 günün eksiksiz kaydedilmesi ve 5 ayrı günde tartılmanız gerekir; bu yüzden genellikle yaklaşık 3 hafta sonra devreye girer. Sonuç formül tahminiyle harmanlanır, ± ise olağan hata payını gösterir.</string>
+    <string name="calc_logs_formula" formatted="false">Koruma kalorisi = yenen ortalama kalori − günlük kilo değişimi(kg) × 7.700</string>
+    <string name="calc_burn_name" formatted="false">Enerji Yakımı’ndan</string>
+    <string name="calc_burn_body" formatted="false">Enerji Yakımı açıkken Fud AI, Health Connect uygulamasının son 14 tam günde kaydettiği enerjinin ortalamasını alır; bunun için en az 3 günün verisi olmalıdır. Fud AI’ın kendi antrenman tahminleri hesaba katılmaz. Saatler ve telefonlar yaktığınız enerjiyi yanlış ölçebilir; bu yüzden yeterince kaydınız olduğunda onların yerini kayıtlarınız alır.</string>
+    <string name="calc_burn_formula" formatted="false">Ortalama toplam enerji\nveya BMR + ortalama aktif enerji</string>
+    <string name="calc_activity_name" formatted="false">Aktivite seviyenizden</string>
+    <string name="calc_activity_body" formatted="false">Başlangıç tahmini. Antrenmanlarınızı da kapsayan bir seviye seçin, çünkü antrenman kalorileri ayrıca eklenmez. “Fud AI dışında antrenman yapıyorum” açıkken, bu tahminden düşük bir Enerji Yakımı değeri dikkate alınmaz. Katsayılar yaygın kullanılan yaklaşık değerlerdir; kaynaktaki kılavuz 1,40 ile 2,40 arasını kullanır.</string>
+    <string name="calc_activity_formula" formatted="false">Koruma kalorisi = BMR × aktivite katsayısı</string>
+    <string name="calc_activity_factors" formatted="false">Hareketsiz: 1,2 · Hafif: 1,375 · Orta: 1,465 · Aktif: 1,55 · Çok Aktif: 1,725 · Aşırı Aktif: 1,9</string>
+    <string name="calc_sec_target" formatted="false">Hedefe yönelik kalori hedefi</string>
+    <string name="calc_target_name" formatted="false">Hedef ve tempo</string>
+    <string name="calc_target_body" formatted="false">Haftalık temponuz günlük bir farka dönüşür: kilo vermek için koruma kalorisinin altında, kilo almak için üstünde. Hesaplanan hedefler 800 ile 6.000 kcal arasında kalır; bu yüzden ilerleme seçtiğiniz tempodan yavaş olabilir. Yapay zekâ sayılara ince ayar yapabilir, ama telefonunuz hesabı tutmayan veya formüllerden çok uzaklaşan bir yanıtı reddeder.</string>
+    <string name="calc_target_formula" formatted="false">Günlük fark = haftalık tempo(kg) × 7.700 ÷ 7\n1 kg ≈ 7.700 kcal · 1 lb ≈ 3.500 kcal</string>
+    <string name="calc_forecast_name" formatted="false">Kilo tahmini</string>
+    <string name="calc_forecast_body" formatted="false">Yarından itibaren kalori hedefinize uyarsanız hedef kilonuza ne zaman ulaşabileceğinizi ve son dönemdeki temponuzun sizi nereye götürdüğünü gösterir. Son 3 haftada eksiksiz kaydedilmiş 7 gün ve ayrıca 2 tartılma gerekir. Daha hafif bir vücut daha az, daha ağır bir vücut daha çok enerji ister; bu yüzden ilerleme zamanla yavaşlar. Tarih aralığı, tahminin ne kadar belirsiz olduğunu gösterir.</string>
+    <string name="calc_forecast_formula" formatted="false">Günlük kilo değişimi(kg) = (yenen kalori − koruma kalorisi) ÷ 7.700\nKoruma kalorisi her kg için 10 × aktivite katsayısı kadar değişir</string>
+    <string name="calc_balance_name" formatted="false">Toplam açık veya fazla</string>
+    <string name="calc_balance_body" formatted="false">İlerleme, yiyecek kaydettiğiniz her gün için koruma kalorisi ile yenen kalori arasındaki farkı toplar ve o günün kendi koruma kalorisini kullanır. Yiyecek kaydı olmayan günler hesaba katılmaz.</string>
+    <string name="calc_balance_formula" formatted="false">Toplam = koruma kalorisi − yenen kalori (günlerin toplamı)\nKalan = kalan kg × 7.700</string>
+    <string name="calc_sec_macros" formatted="false">Makro besin dağılımı</string>
+    <string name="calc_macros_name" formatted="false">Protein, karbonhidrat ve yağ hedefleri</string>
+    <string name="calc_macros_body" formatted="false">Kilonuza ve aktivite seviyenize dayanan başlangıç değerleri. Yapay zekâ protein ve yağı belirli sınırlar içinde ayarlayabilir; kalan kaloriler karbonhidrata gider. Uyarlanabilir Hedefler kapalıyken bunları kendiniz düzenleyebilir veya kilitleyebilirsiniz. Aşağıdaki çalışmalar proteinle ilgilidir; yağ miktarı Fud AI’ın kendi başlangıç değeridir.</string>
+    <string name="calc_macros_formula" formatted="false">Protein: aktivite seviyesine göre kg başına 0,8–2,2 g, kilo verirken 0,2 fazlası\nYağ: kg başına 0,6 g\nKarbonhidrat: kalan kalori ÷ 4</string>
+    <string name="calc_nutrients_name" formatted="false">Diğer besin öğesi hedefleri</string>
+    <string name="calc_nutrients_body" formatted="false">Lif, şeker, sodyum, vitamin, mineral ve diğer hedefler her yetişkin için genel önerilere yakın, aynı sabit miktarlarla başlar. Yapay zekâ bunları size göre ayarlayabilir; kendi belirlediğiniz hedefler korunur. Su 2.000 ml, oruç 16 saat ile başlar. İkisi de vücudunuza göre hesaplanmaz.</string>
+    <string name="calc_nutrients_formula" formatted="false">Lif 30 g · Şeker 50 g · İlave şeker 25 g\nDoymuş yağ 20 g · Sodyum 2.300 mg\nPotasyum 3.500 mg · Kafein 400 mg</string>
+    <string name="calc_sec_food" formatted="false">Besin değerleri</string>
+    <string name="calc_food_name" formatted="false">Besin değerleri nereden gelir</string>
+    <string name="calc_food_photo" formatted="false">Fotoğraf, ses ve metin: kalorileri, makroları ve besin öğelerini yapay zekâ tahmin eder.</string>
+    <string name="calc_food_label" formatted="false">Besin etiketleri: yapay zekâ etiketi okur, telefonunuz değerleri porsiyonunuza göre hesaplar.</string>
+    <string name="calc_food_barcode" formatted="false">Barkodlar: değerler Open Food Facts’ten veya kendi anahtarınızı eklediyseniz USDA FoodData Central’dan gelir.</string>
+    <string name="calc_food_usda" formatted="false">USDA Referans Değerleri açıkken, eşleşen yiyeceklerin kalorileri ve makroları yapay zekâdan değil, USDA verilerinden gelir.</string>
+    <string name="calc_food_check" formatted="false">Yapay zekâ yiyeceklerde ve porsiyonlarda yanılabilir; sık yediğiniz yiyeceklerin etiketini kontrol edin.</string>
+    <string name="calc_sec_workouts" formatted="false">Antrenmanlar</string>
+    <string name="calc_workouts_name" formatted="false">Antrenman kalorileri</string>
+    <string name="calc_workouts_body" formatted="false">Egzersize, eforunuza, süreye ve kilonuza göre tahmin edilir; yalnızca dinlenirken harcanandan fazlası sayılır. Zamanlayıcısız kuvvet setlerinde Fud AI süreyi set ve tekrarlarınızdan tahmin eder. Bu kaloriler bilgi amaçlıdır ve kalori hedefinizi hiçbir zaman değiştirmez.</string>
+    <string name="calc_workouts_formula" formatted="false">kcal = (MET − 1) × 3,5 × kilo(kg) ÷ 200 × dakika\nOrta efor: yürüyüş 3,8 MET, koşu 8,5 MET, süreli kuvvet egzersizi 5 MET</string>
+    <string name="calc_sec_scores" formatted="false">Sağlık puanları</string>
+    <string name="calc_diet_name" formatted="false">Beslenme kalitesi</string>
+    <string name="calc_diet_body" formatted="false">Kaydettiğiniz yiyeceklerdeki besin öğelerine 0 ile 100 arasında puan verir. Daha fazla lif, doymamış yağ, protein, omega-3, vitamin ve mineral puanı yükseltir. Daha fazla ilave şeker, doymuş yağ ve sodyum düşürür. Yeterli ayrıntı içeren 3 gün gerekir. Genel beslenme önerilerini izler, ancak besin gruplarını sayan resmî Healthy Eating Index değildir.</string>
+    <string name="calc_diet_formula" formatted="false">Puan = alınan puan ÷ alınabilecek puan × 100</string>
+    <string name="calc_age_name" formatted="false">Sağlık yaşı</string>
+    <string name="calc_age_body" formatted="false">Yaşınızdan başlar; kilo, aktivite, beslenme kalitesi ve su için en fazla 8 yıl düşer ya da 12 yıl ekler. Yıllar, Fud AI’ın büyük çalışmalardan çıkardığı yuvarlanmış değerlerdir. Bu çalışmalar sizi değil insan gruplarını anlatır; yani sonuç kabaca bir fikir verir, tıbbi bir değerlendirme değildir. Suyla ilgili kanıtlar zayıftır, bu yüzden su en fazla yarım yıl sayılır.</string>
+    <string name="calc_age_formula" formatted="false">Sağlık yaşı = yaşınız + kilo + aktivite + beslenme kalitesi + su</string>
+    <string name="calc_sec_body" formatted="false">Vücut ölçümleri</string>
+    <string name="calc_scale_name" formatted="false">Bluetooth tartıyla vücut yağı</string>
+    <string name="calc_scale_body" formatted="false">Bazı tartılar vücudunuzun elektrik direncini gönderir. Fud AI bunu yayımlanmış denklemlerle vücut yağına çevirir ve yüksek aktivite seviyelerinde sporcu denklemini kullanır. Bu denklemler elden ayağa ölçüm yapan cihazlarla geliştirildi; bu yüzden sayıdan çok eğilime güvenin. Sonuç, tartınızın kendi uygulamasından farklı olabilir. “Diğer” için erkek ve kadın sonuçlarının ortalaması alınır.</string>
+    <string name="calc_scale_formula" formatted="false">Yağsız kütle; H = boy(cm), R = ohm, W = kilo(kg)\nErkekler: −10,68 + 0,65×H²÷R + 0,26×W + 0,02×R\nKadınlar: −9,53 + 0,69×H²÷R + 0,17×W + 0,02×R\nSporcular: −2,261 + 0,327×H²÷R + 0,525×W (erkekler + 5,462)\nVücut yağı = 1 − yağsız kütle ÷ kilo</string>
+    <string name="calc_tape_name" formatted="false">Mezurayla vücut yağı</string>
+    <string name="calc_tape_body" formatted="false">ABD Donanması yöntemi: boyun, bel ve boy, kadınlarda ayrıca kalça ölçüsü kullanılır. Genellikle 3 ila 4 yüzde puan sapar. “Diğer” için erkek formülü kullanılır.</string>
+    <string name="calc_tape_formula" formatted="false">Erkekler: 495 ÷ (1,0324 − 0,19077×log(bel − boyun) + 0,15456×log(boy)) − 450\nKadınlar: 495 ÷ (1,29579 − 0,35004×log(bel + kalça − boyun) + 0,221×log(boy)) − 450</string>
+    <string name="calc_ratios_name" formatted="false">Bel oranları ve iskelet yapısı</string>
+    <string name="calc_ratios_body" formatted="false">Bel ÷ kalça ve bel ÷ boy, yağın vücudunuzda nerede toplandığını gösterir. Dünya Sağlık Örgütü, bel ÷ kalça değerinin erkeklerde 0,90 ve üzeri, kadınlarda 0,85 ve üzeri olmasını daha yüksek sağlık riskleriyle ilişkilendirir. Birleşik Krallık’taki öneri, belinizin boyunuzun yarısından az olmasıdır. İskelet yapısı, boy ÷ bilek değeridir. Sağlığınızı değil, vücut yapınızı anlatır.</string>
+    <string name="calc_ratios_formula" formatted="false">Küçük iskelet yapısı: 10,4 (erkek) veya 11,0 (kadın) üzeri\nBüyük iskelet yapısı: 9,6 (erkek) veya 10,1 (kadın) altı</string>
+    <string name="calc_health_age_outside_workouts" formatted="false">“Fud AI dışında antrenman yapıyorum” açıkken, daha az hareket gösteren kayıtlar hiç yıl eklemez.</string>
+</resources>

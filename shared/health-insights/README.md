@@ -84,7 +84,8 @@ Every curve is piecewise linear through its anchor points and flat beyond its en
   level: sedentary +1.5, light 0, moderate -1.0, active -2.0, very active -2.5, extra active -2.5.
   With no logged signal the activity level is used. Otherwise the better (lower) of the logged signals is used
   (workouts win a tie), but never more than 1.0 year worse than the activity level, because few people log every
-  bit of movement.
+  bit of movement. With the profile's "I work out outside Fud AI" on, that 1.0 is 0: logs that show less than the
+  activity level add nothing. The reference script and vectors cover only the setting being off; each app tests it on.
 - **Diet.** `(50 - diet quality score) * 0.06` years (score 100 → -3.0, 0 → +3.0); 0 when there is no score.
 - **Water.** Average intake on logged days divided by the daily goal: 0.25 → +0.5, 0.5 → 0, 1.0 → -0.5; 0 when unknown.
 

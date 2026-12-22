@@ -1320,10 +1320,6 @@
     <string name="settings_notif_goal_alerts">Hinweise bei erreichtem Ziel</string>
     <string name="settings_notif_app_updates">App-Updates</string>
     <string name="settings_notif_none_selected">Keine Mitteilungsart ausgewählt. Du kannst Mitteilungen erlaubt lassen und trotzdem alle App-Erinnerungen ausschalten.</string>
-    <string name="settings_calc_calorie_target">Kalorienziel für dein Ziel</string>
-    <string name="settings_calc_maintenance">Erhaltung und Zielanpassung</string>
-    <string name="settings_calc_macro_split">Makronährstoff-Verteilung</string>
-    <string name="settings_calc_micro_values">Mikronährstoff-Werte</string>
     <string name="settings_not_medical_advice">Keine medizinische Beratung</string>
     <string name="settings_reset_autobalance">Auf Auto-Balance zurücksetzen</string>
     <string name="settings_pace_loss_format">%1$s/Woche abnehmen</string>
@@ -1342,33 +1338,6 @@
     <string name="import_note">Wird mit den exakten Nährwerten des Absenders zu deinem Protokoll hinzugefügt. Kein Foto enthalten.</string>
     <string name="import_add_to_log">Zum Protokoll hinzufügen</string>
     <string name="import_add_to_log_many_format">%1$d zum Protokoll hinzufügen · %2$d kcal</string>
-    <string name="settings_calc_intro">Deine täglichen Kalorien- und Makroziele werden von KI festgelegt. Wenn du auf „Ziele neu berechnen“ tippst — oder etwa einmal pro Woche automatisch, wenn Adaptive Ziele aktiviert ist — sendet Fud AI dein Profil, die unten stehenden Referenzformeln, datenschutzschonende aggregierte tägliche Nährwertsummen, genaue datierte Gewichts-, Körperfett- und Umfangsmessungen, zusammengefasste Trainingszahlen, -dauer, Sätze und Wiederholungen sowie optionale Energiedaten aus Health Connect an deinen KI-Anbieter. Lebensmittelnamen, Notizen, Fotos, Zutaten und Übungsnamen werden für diese Berechnung nicht gesendet. Die KI geht von diesen wissenschaftlich geprüften Formeln aus und passt sie an deine echten Daten an, um deinen tatsächlichen Erhaltungsbedarf und deine Ziele zu schätzen.</string>
-    <string name="settings_calc_sec_bmr">Grundumsatz (BMR)</string>
-    <string name="settings_calc_sec_tdee">Täglicher Energieumsatz (TDEE)</string>
-    <string name="settings_calc_mifflin_name">Mifflin-St-Jeor-Gleichung</string>
-    <string name="settings_calc_mifflin_used">Standardformel für den Ruheumsatz. Wird verwendet, wenn kein Körperfettwert verfügbar ist.</string>
-    <string name="settings_calc_mifflin_formula">Männer: 10×Gewicht(kg) + 6,25×Größe(cm) − 5×Alter + 5\nFrauen: 10×Gewicht(kg) + 6,25×Größe(cm) − 5×Alter − 161</string>
-    <string name="settings_calc_katch_name">Katch-McArdle-Gleichung</string>
-    <string name="settings_calc_katch_used">Wird immer verwendet, wenn du einen Körperfettanteil eingegeben hast. Der BMR wird aus der fettfreien Masse statt aus dem Gesamtgewicht abgeleitet.</string>
-    <string name="settings_calc_katch_formula">BMR = 370 + 21,6 × FFM(kg)\nFFM = Gewicht × (1 − Körperfettanteil)</string>
-    <string name="settings_calc_tdee_name">Aktivitätsfaktor-Methode</string>
-    <string name="settings_calc_tdee_used">TDEE = BMR × Aktivitätsfaktor. Der Faktor entspricht deiner gewählten Aktivitätsstufe. Dies ist die per Formel berechnete Erhaltungsbasis. Wenn Energy Burn aktiviert ist, nutzt die Berechnung stattdessen das jüngste Messfenster für Energiedaten aus Health Connect: den gemessenen Gesamtenergieverbrauch, wenn genügend Tage verfügbar sind, andernfalls den durchschnittlichen gemessenen aktiven Energieverbrauch + den Formel-BMR.</string>
-    <string name="settings_calc_tdee_formula">Sitzend: 1,2 · Leicht: 1,375 · Mittel: 1,465 · Aktiv: 1,55 · Sehr aktiv: 1,725 · Extrem aktiv: 1,9</string>
-    <string name="settings_calc_target_name">Erhaltung &amp; Zielanpassung</string>
-    <string name="settings_calc_target_used">Der Erhaltungsbedarf basiert zunächst auf deinem TDEE — oder, wenn Energy Burn aktiviert ist, auf dem jüngsten Messfenster für Energiedaten aus Health Connect anstelle der Formelschätzung: dem gemessenen Gesamtenergieverbrauch, wenn genügend Tage verfügbar sind, andernfalls dem durchschnittlichen gemessenen aktiven Energieverbrauch + dem Formel-BMR. Die KI gleicht den Erhaltungsbedarf mit deiner protokollierten Aufnahme und deinem Gewichtsverlauf ab und wendet dann dein Ziel an: Eine wöchentliche Gewichtsänderungsrate wird zu einem täglichen Kaloriendefizit beim Abnehmen oder Kalorienüberschuss beim Zunehmen.</string>
-    <string name="settings_calc_target_logs">Sobald du genug Mahlzeiten und Gewicht eingetragen hast, meist nach etwa 3 Wochen, bestimmen deine eigenen Daten den Erhaltungsbedarf, auch wenn Energieverbrauch aktiviert ist.</string>
-    <string name="settings_calc_target_formula">1 lb Körperfett ≈ 3.500 kcal · 1 kg ≈ 7.700 kcal\nDeine wöchentliche Rate ÷ 7 wird zum Festlegen des täglichen Kalorienziels vom Erhaltungsbedarf abgezogen (Abnehmen) oder dazugezählt (Zunehmen).</string>
-    <string name="settings_calc_split_name">Protein-, Kohlenhydrat- und Fettziele</string>
-    <string name="settings_calc_split_used">Die KI passt Protein, Kohlenhydrate und Fett an dein Kalorienziel an und nutzt diese Referenzen als Orientierung. Protein basiert auf aktivitätsabhängigen Raten pro Gesamtkörpergewicht; Fett wird aus dem Körpergewicht bestimmt; Kohlenhydrate füllen den Rest. Du kannst jeden Wert sperren oder in den Einstellungen selbst bearbeiten.</string>
-    <string name="settings_calc_split_formula">Protein: ca. 0,8–2,2 g pro kg je nach Aktivitätsstufe, beim Abnehmen leicht erhöht\nFett: ca. 0,6 g pro kg Körpergewicht\nKohlenhydrate: verbleibende Kalorien ÷ 4 kcal/g</string>
-    <string name="settings_calc_micro_name">Schätzungen pro Mahlzeit</string>
-    <string name="settings_calc_micro_used">Kalorien, Makros, Ballaststoffe, Zucker, gesättigte Fettsäuren, Cholesterin, Koffein, Natrium, Kalium und andere detaillierte Nährwerte pro Mahlzeit sind KI-generierte Schätzungen aus dem Lebensmittelfoto, der Sprachtranskription oder der Textbeschreibung. Dafür wird der von dir ausgewählte KI-Anbieter verwendet.</string>
-    <string name="settings_calc_mifflin_citation">Mifflin MD, St Jeor ST, et al. (1990). „Eine neue Vorhersagegleichung für den Ruheenergieverbrauch bei gesunden Personen.“ Am J Clin Nutr 51(2):241–247.</string>
-    <string name="settings_calc_katch_citation">McArdle WD, Katch FI, Katch VL. Trainingsphysiologie: Ernährung, Energie und menschliche Leistungsfähigkeit, 7. Aufl. Lippincott Williams &amp; Wilkins, 2010.</string>
-    <string name="settings_calc_tdee_citation">Standard-PAL-Koeffizienten (Physical Activity Level, körperliches Aktivitätsniveau) aus der gemeinsamen Expertenkonsultation von FAO/WHO/UNU zum menschlichen Energiebedarf (2001). Auch von ACSM und in den USDA-Ernährungsrichtlinien weit verbreitet.</string>
-    <string name="settings_calc_target_citation">Hall KD, et al. (2011). „Quantifizierung der Wirkung eines Energieungleichgewichts auf das Körpergewicht.“ Lancet 378(9793):826–837. Die klassische Regel von 3.500 kcal pro Pfund geht auf Wishnofsky M (1958), Am J Clin Nutr 6:542–546, zurück.</string>
-    <string name="settings_calc_split_citation">Morton RW, et al. (2018). „Systematische Übersichtsarbeit, Metaanalyse und Metaregression zur Wirkung einer Proteinsupplementierung auf durch Krafttraining erzielte Zuwächse an Muskelmasse und Kraft.“ Br J Sports Med 52(6):376–384.</string>
-    <string name="settings_calc_micro_citation">Die Schätzungen beruhen auf den Trainingsdaten des zugrunde liegenden KI-Modells (USDA FoodData Central, Herstellerangaben, wissenschaftliche Literatur). Die Genauigkeit hängt vom Lebensmittel, der Erkennbarkeit der Portionsgröße und dem Anbietermodell ab. Prüfe bei Lebensmitteln, die du häufig protokollierst, immer die Etikettangaben.</string>
     <string name="settings_not_medical_title">Keine medizinische Beratung</string>
     <string name="settings_not_medical_body" formatted="false">Fud AI ist ein Schätzwerkzeug, kein klinisches Instrument. Vorhersagegleichungen haben einen inhärenten Fehler (typischerweise ±10\u00A0% beim Grundumsatz). Wende dich vor größeren Ernährungsumstellungen an eine Ernährungsfachkraft, eine Ärztin oder einen Arzt oder Sportmediziner – besonders, wenn du eine Erkrankung hast, schwanger bist oder stillst, unter 18 bist oder mit einer Essstörung lebst.</string>
     <string name="settings_waist_cm_format">Taille %1$.0f cm</string>

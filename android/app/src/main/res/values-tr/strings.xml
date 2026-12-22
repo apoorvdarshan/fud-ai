@@ -1375,10 +1375,6 @@
     <string name="settings_notif_goal_alerts">Hedefe ulaşma uyarıları</string>
     <string name="settings_notif_app_updates">Uygulama güncellemeleri</string>
     <string name="settings_notif_none_selected">Hiçbir bildirim türü seçilmedi. Bildirimlere izin verip her uygulama hatırlatmasını kapalı bırakabilirsiniz.</string>
-    <string name="settings_calc_calorie_target">Hedefe yönelik kalori hedefi</string>
-    <string name="settings_calc_maintenance">Koruma kalorisi ve hedef ayarı</string>
-    <string name="settings_calc_macro_split">Makro besin dağılımı</string>
-    <string name="settings_calc_micro_values">Mikro besin değerleri</string>
     <string name="settings_not_medical_advice">Tıbbi tavsiye değildir</string>
     <string name="settings_reset_autobalance">Otomatik Dengeye Sıfırla</string>
     <string name="settings_pace_loss_format">%1$s/hafta kayıp</string>
@@ -1466,33 +1462,6 @@
     <string name="post_update_meet_dev_greeting">Merhaba, ben Apoorv 👋</string>
     <string name="post_update_meet_dev_body">Fud AI\'yı kendi başıma, açık bir şekilde geliştiriyorum. Gelin merhaba deyin, geri bildirim paylaşın veya takip edin — gerçekten yardımcı oluyor.</string>
     <string name="post_update_outside_workouts_title">Fud AI dışında antrenman yapıyor musun?</string>
-    <string name="settings_calc_intro">Günlük kalori ve makro hedefleriniz yapay zeka tarafından belirlenir. Hedefleri Yeniden Hesapla\'ya dokunduğunuzda — veya Uyarlanabilir Hedefler açıksa haftada bir kez otomatik olarak — Fud AI profilinizi, aşağıdaki referans denklemleri, gizlilik dostu günlük beslenme toplamlarını, tarihli kilo, vücut yağı ve mezura ölçümlerini, toplam antrenman sayısı, süre, set ve tekrarları ve isteğe bağlı Health Connect enerjisini yapay zeka sağlayıcınıza gönderir. Yiyecek adları, notlar, fotoğraflar, malzemeler ve egzersiz adları bu hesaplama için gönderilmez. Bu hakemli formüllerden başlar, ardından gerçek bakım ve hedeflerinizi tahmin etmek için gerçek verilerinize göre ayarlar.</string>
-    <string name="settings_calc_sec_bmr">Dinlenme metabolizma hızı (BMR)</string>
-    <string name="settings_calc_sec_tdee">Günlük enerji harcaması (TDEE)</string>
-    <string name="settings_calc_mifflin_name">Mifflin-St Jeor denklemi</string>
-    <string name="settings_calc_mifflin_used">Dinlenme metabolizması için varsayılan formül. Vücut yağ oranı bilinmediğinde kullanılır.</string>
-    <string name="settings_calc_mifflin_formula">Erkekler: 10×kilo(kg) + 6,25×boy(cm) − 5×yaş + 5\nKadınlar: 10×kilo(kg) + 6,25×boy(cm) − 5×yaş − 161</string>
-    <string name="settings_calc_katch_name">Katch-McArdle denklemi</string>
-    <string name="settings_calc_katch_used">Vücut yağ oranı (%) girdiğinizde kullanılır. BMR’yi toplam kilo yerine yağsız vücut kütlesinden hesaplar.</string>
-    <string name="settings_calc_katch_formula">BMR = 370 + 21,6 × YVK(kg)\nYVK = kilo × (1 − vücutYağı%)</string>
-    <string name="settings_calc_tdee_name">Aktivite katsayısı yöntemi</string>
-    <string name="settings_calc_tdee_used">TDEE = BMR × aktivite çarpanı. Çarpan, seçtiğiniz aktivite seviyesine karşılık gelir. Bu, formül bakım referansıdır. Enerji Yakımı açıkken, hesaplama bunun yerine Health Connect\'in son ölçülen enerji penceresini kullanır: yeterli gün varsa ölçülen toplam enerji; aksi halde ortalama ölçülen aktif enerji + formül BMR.</string>
-    <string name="settings_calc_tdee_formula">Hareketsiz: 1,2 · Hafif: 1,375 · Orta: 1,465 · Aktif: 1,55 · Çok Aktif: 1,725 · Aşırı Aktif: 1,9</string>
-    <string name="settings_calc_target_name">Koruma kalorisi ve hedef ayarı</string>
-    <string name="settings_calc_target_used">Bakım, TDEE\'nizden başlar — veya Enerji Yakımı açıkken, formül tahmini yerine Health Connect\'in son ölçülen enerji penceresinden: yeterli gün varsa ölçülen toplam enerji; aksi halde ortalama ölçülen aktif enerji + formül BMR. Yapay zeka bakımı kaydedilen alımınıza ve kilo trendinize göre iyileştirir, ardından hedefinizi uygular: haftalık kilo değişim oranı günlük bir kalori açığına (Kayıp) veya fazlasına (Kazanç) dönüşür.</string>
-    <string name="settings_calc_target_logs">Yeterince yiyecek ve kilo kaydettiğinde, genelde yaklaşık 3 hafta sonra, Enerji Yakımı açık olsa bile koruma kalorini kendi kayıtların belirler.</string>
-    <string name="settings_calc_target_formula">1 lb vücut yağı ≈ 3.500 kcal · 1 kg ≈ 7.700 kcal\nGünlük kalori hedefini belirlemek için haftalık hızınız 7\'ye bölünür ve koruma kalorisinden çıkarılır (Ver) ya da koruma kalorisine eklenir (Al).</string>
-    <string name="settings_calc_split_name">Protein, karbonhidrat ve yağ hedefleri</string>
-    <string name="settings_calc_split_used">Yapay zekâ, bu referansları temel alarak protein, karbonhidrat ve yağı kalori hedefinize göre ayarlar. Protein, aktivite düzeyine göre toplam vücut ağırlığı esas alınarak belirlenir; yağ vücut ağırlığına göre ayarlanır; kalan kaloriler karbonhidrata ayrılır. Herhangi bir değeri kilitleyebilir veya Ayarlar’dan kendiniz düzenleyebilirsiniz.</string>
-    <string name="settings_calc_split_formula">Protein: aktivite düzeyine göre kg başına ~0,8–2,2 g (kilo verirken biraz artırılır)\nYağ: vücut ağırlığının kg\'ı başına ~0,6 g\nKarbonhidrat: kalan kalori ÷ 4 kcal/g</string>
-    <string name="settings_calc_micro_name">Öğün başına tahminler</string>
-    <string name="settings_calc_micro_used">Her öğün için sunulan kalori, makro besin, lif, şeker, doymuş yağ, kolesterol, kafein, sodyum, potasyum ve diğer ayrıntılı besin değerleri; seçtiğiniz yapay zekâ sağlayıcısı kullanılarak yemek fotoğrafından, ses dökümünden veya metin açıklamasından üretilen tahminlerdir.</string>
-    <string name="settings_calc_mifflin_citation">Mifflin MD, St Jeor ST, ve ark. (1990). “A new predictive equation for resting energy expenditure in healthy individuals.” Am J Clin Nutr 51(2):241–247.</string>
-    <string name="settings_calc_katch_citation">McArdle WD, Katch FI, Katch VL. Exercise Physiology: Nutrition, Energy, and Human Performance, 7. baskı. Lippincott Williams &amp; Wilkins, 2010.</string>
-    <string name="settings_calc_tdee_citation">FAO/WHO/UNU\'nun insan enerji gereksinimleri konulu ortak uzman danışma toplantısında (2001) belirlenen standart PAL (Fiziksel Aktivite Düzeyi) katsayıları. Ayrıca ACSM ve USDA Beslenme Rehberi tarafından da yaygın olarak kullanılır.</string>
-    <string name="settings_calc_target_citation">Hall KD, ve ark. (2011). “Quantification of the effect of energy imbalance on bodyweight.” Lancet 378(9793):826–837. Pound başına 3.500 kcal şeklindeki klasik kural, Wishnofsky M\'nin (1958) Am J Clin Nutr 6:542–546 makalesine dayanır.</string>
-    <string name="settings_calc_split_citation">Morton RW, ve ark. (2018). “A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength.” Br J Sports Med 52(6):376–384.</string>
-    <string name="settings_calc_micro_citation">Tahminler, kullanılan yapay zekâ modelinin eğitim verilerine (USDA FoodData Central, üretici etiketleri ve bilimsel yayınlar) dayanır. Doğruluk; yiyeceğe, porsiyonun ne kadar görünür olduğuna ve sağlayıcı modeline göre değişir. Sık kaydettiğiniz yiyeceklerin değerlerini daima ürün etiketleriyle karşılaştırın.</string>
     <string name="settings_not_medical_title">Tıbbi tavsiye değildir</string>
     <string name="settings_not_medical_body" formatted="false">Fud AI bir tahmin aracıdır, klinik bir cihaz değildir. Tahmin denklemleri doğası gereği hata payı taşır (BMR için genellikle ±%10). Beslenmenizde önemli değişiklikler yapmadan önce — özellikle bir sağlık sorununuz varsa, hamileyseniz veya emziriyorsanız, 18 yaşından küçükseniz ya da yeme bozukluğunuz varsa — kayıtlı bir diyetisyene, doktora veya spor hekimliği uzmanına danışın.</string>
     <string name="settings_waist_cm_format">Bel %1$.0f cm</string>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by scripts/build_calculation_methods.py from shared/calculation-methods/text. -->
+<resources>
+    <string name="calc_intro_title" formatted="false">Fud AIが数値を決める仕組み</string>
+    <string name="calc_intro_body" formatted="false">まずスマートフォン内の計算式で、最初の推定値を出します。目標については、そのあとAIがあなたの記録に合わせて調整し、その答えをスマートフォンが確認します。AIが使えないときは、計算式だけで目標を決めます。</string>
+    <string name="calc_intro_when" formatted="false">目標が決まるのは、初期設定のとき、「目標を再計算」をタップしたとき、「適応型目標」をオンにしたとき、「消費エネルギー」のオンとオフを切り替えたときです。「適応型目標」がオンの間は、週に1回ほど更新されます。初期設定と毎週の更新で、Fud AIの無料スキャンが減ることはありません。有料プランがない場合は、代わりに計算式を使います。</string>
+    <string name="calc_sent_title" formatted="false">AIプロバイダーに送られる情報</string>
+    <string name="calc_sent_body" formatted="false">目標の計算では、Fud AIはプロフィール、現在の目標、計算式の結果、日ごとの栄養の合計、日付付きの体重・体脂肪率・メジャーでの測定値、ワークアウトの回数・時間・セット数・レップ数、「カスタムAI指示」を送信します。「消費エネルギー」がオンの場合は、Health Connectのエネルギーデータも送信します。食品名、メモ、写真、材料、種目名は、この計算では送信しません。</string>
+    <string name="calc_sec_bmr" formatted="false">基礎代謝量 (BMR)</string>
+    <string name="calc_mifflin_name" formatted="false">Mifflin-St Jeor式</string>
+    <string name="calc_mifflin_body" formatted="false">安静にしているときに体が使うエネルギーです。プロフィールに体脂肪率がない場合に使います。性別が「その他」の場合は、女性用の式を使います。</string>
+    <string name="calc_mifflin_formula" formatted="false">男性: 10×体重(kg) + 6.25×身長(cm) − 5×年齢 + 5\n女性: 10×体重(kg) + 6.25×身長(cm) − 5×年齢 − 161</string>
+    <string name="calc_katch_name" formatted="false">Katch-McArdle式</string>
+    <string name="calc_katch_body" formatted="false">プロフィールに体脂肪率がある場合に使います。総体重ではなく除脂肪体重（LBM）から計算します。メジャーによる推定値は、ここでは使いません。</string>
+    <string name="calc_katch_formula" formatted="false">BMR = 370 + 21.6 × LBM(kg)\nLBM = 体重 × (1 − 体脂肪率)</string>
+    <string name="calc_sec_maintenance" formatted="false">維持カロリー (TDEE)</string>
+    <string name="calc_sec_maintenance_body" formatted="false">体重が変わらずに保たれるカロリーです。Fud AIは、手元にある中でいちばん良い推定値を使います。優先するのは、あなたの記録、「消費エネルギー」、活動レベルの順です。</string>
+    <string name="calc_logs_name" formatted="false">食事と体重の記録から算出</string>
+    <string name="calc_logs_body" formatted="false">直近4～13週間に食べた量と、体重の変化を比べます。食事をすべて記録した日が14日以上、体重を測った日が5日以上必要なので、使われ始めるのは通常、約3週間後です。結果は計算式の推定値と組み合わせます。±は誤差の目安です。</string>
+    <string name="calc_logs_formula" formatted="false">維持カロリー = 平均摂取カロリー − 日ごとの体重変化(kg) × 7,700</string>
+    <string name="calc_burn_name" formatted="false">消費エネルギーから算出</string>
+    <string name="calc_burn_body" formatted="false">「消費エネルギー」がオンで、データが3日分以上ある場合、Health Connectが直近の丸14日間に記録したエネルギーを平均します。Fud AI自身が推定したワークアウトの消費カロリーは含めません。スマートウォッチやスマートフォンは消費エネルギーを正しく測れないことがあるため、記録が十分にたまると、あなたの記録のほうを使います。</string>
+    <string name="calc_burn_formula" formatted="false">総エネルギーの平均\nまたは BMR + アクティブエネルギーの平均</string>
+    <string name="calc_activity_name" formatted="false">活動レベルから算出</string>
+    <string name="calc_activity_body" formatted="false">最初に使う推定値です。ワークアウトのカロリーは別に加算されないので、ワークアウトも含めた活動レベルを選んでください。「Fud AI以外で運動している」がオンの場合、「消費エネルギー」の値がこの推定値より低ければ使いません。係数は一般的な目安で、出典のガイドラインでは1.40～2.40を使っています。</string>
+    <string name="calc_activity_formula" formatted="false">維持カロリー = BMR × 活動係数</string>
+    <string name="calc_activity_factors" formatted="false">座りがち: 1.2 · 軽度: 1.375 · 中程度: 1.465 · 活発: 1.55 · 非常に活発: 1.725 · 極めて活発: 1.9</string>
+    <string name="calc_sec_target" formatted="false">目標達成のためのカロリー目標</string>
+    <string name="calc_target_name" formatted="false">目標とペース</string>
+    <string name="calc_target_body" formatted="false">週あたりのペースを毎日のカロリー差に換算し、減量では維持カロリーより少なく、増量では多くします。計算される目標は800～6,000 kcalの範囲に収まるため、選んだペースより進みが遅くなることがあります。AIが数値を微調整することもありますが、つじつまが合わない答えや計算式から離れすぎた答えは、スマートフォンが受け付けません。</string>
+    <string name="calc_target_formula" formatted="false">毎日のカロリー差 = 週あたりのペース(kg) × 7,700 ÷ 7\n1 kg ≈ 7,700 kcal · 1 lb ≈ 3,500 kcal</string>
+    <string name="calc_forecast_name" formatted="false">体重予測</string>
+    <string name="calc_forecast_body" formatted="false">明日からカロリー目標どおりに食べた場合に目標体重に届く時期と、最近のペースが続いた場合の見通しを示します。直近3週間に、食事をすべて記録した日が7日、体重の記録が2回必要です。体が軽くなると必要なエネルギーは減り、重くなると増えるため、変化はだんだんゆるやかになります。日付の幅は、予測の不確かさを表します。</string>
+    <string name="calc_forecast_formula" formatted="false">日ごとの体重変化(kg) = (摂取カロリー − 維持カロリー) ÷ 7,700\n維持カロリーは体重の増減kgごとに 10 × 活動係数 ずつ変化</string>
+    <string name="calc_balance_name" formatted="false">累計の不足分・超過分</string>
+    <string name="calc_balance_body" formatted="false">「進捗」では、食事を記録した日ごとに、その日の維持カロリーと摂取カロリーの差を出し、すべて合計します。食事の記録がない日は含めません。</string>
+    <string name="calc_balance_formula" formatted="false">累計 = (維持カロリー − 摂取カロリー) の合計\n残り = 目標体重までのkg × 7,700</string>
+    <string name="calc_sec_macros" formatted="false">マクロ栄養素の配分</string>
+    <string name="calc_macros_name" formatted="false">たんぱく質・炭水化物・脂質の目標</string>
+    <string name="calc_macros_body" formatted="false">体重と活動レベルをもとにした出発点の値です。AIがたんぱく質と脂質を一定の範囲内で調整することがあり、残りのカロリーは炭水化物に割り当てます。「適応型目標」がオフのときは、自分で編集やロックができます。下の研究はたんぱく質に関するものです。脂質の量は、Fud AIが独自に決めた出発点です。</string>
+    <string name="calc_macros_formula" formatted="false">たんぱく質: 活動レベルに応じて体重kgあたり0.8～2.2 g、減量時は0.2を追加\n脂質: 体重kgあたり0.6 g\n炭水化物: 残りのカロリー ÷ 4</string>
+    <string name="calc_nutrients_name" formatted="false">その他の栄養素の目標</string>
+    <string name="calc_nutrients_body" formatted="false">食物繊維、糖類、ナトリウム、ビタミン、ミネラルなどの目標は、成人なら誰でも同じ固定の量から始まります。一般的な推奨量に近い値です。AIがあなたに合わせて調整することがありますが、自分で設定した目標はそのまま残ります。水分は2,000 ml、断食は16時間から始まります。どちらも、あなたの体から計算した値ではありません。</string>
+    <string name="calc_nutrients_formula" formatted="false">食物繊維 30 g · 糖類 50 g · 添加糖 25 g\n飽和脂肪酸 20 g · ナトリウム 2,300 mg\nカリウム 3,500 mg · カフェイン 400 mg</string>
+    <string name="calc_sec_food" formatted="false">食品の栄養値</string>
+    <string name="calc_food_name" formatted="false">栄養値の情報源</string>
+    <string name="calc_food_photo" formatted="false">写真、音声、テキスト：AIがカロリー、マクロ栄養素、その他の栄養素を推定します。</string>
+    <string name="calc_food_label" formatted="false">栄養成分表示：AIが表示を読み取り、スマートフォンがあなたの分量に合わせて換算します。</string>
+    <string name="calc_food_barcode" formatted="false">バーコード：Open Food Factsの値、または自分のキーを追加している場合はUSDA FoodData Centralの値を使います。</string>
+    <string name="calc_food_usda" formatted="false">「USDA参照値」がオンの場合、一致した食品のカロリーとマクロ栄養素には、AIではなくUSDAのデータを使います。</string>
+    <string name="calc_food_check" formatted="false">AIは食品や分量を間違えることがあります。よく食べるものは、栄養成分表示で確認してください。</string>
+    <string name="calc_sec_workouts" formatted="false">ワークアウト</string>
+    <string name="calc_workouts_name" formatted="false">ワークアウトの消費カロリー</string>
+    <string name="calc_workouts_body" formatted="false">種目、強度、時間、体重から推定し、安静時を上回る分のエネルギーだけを数えます。タイマーを使わない筋トレのセットは、セット数とレップ数から時間を推定します。このカロリーは参考情報で、カロリー目標が変わることはありません。</string>
+    <string name="calc_workouts_formula" formatted="false">kcal = (MET − 1) × 3.5 × 体重(kg) ÷ 200 × 時間(分)\n中程度の強度: ウォーキング 3.8 MET、ランニング 8.5 MET、時間を計った筋トレ 5 MET</string>
+    <string name="calc_sec_scores" formatted="false">健康スコア</string>
+    <string name="calc_diet_name" formatted="false">食事の質</string>
+    <string name="calc_diet_body" formatted="false">記録した食品の栄養素を0～100で採点します。食物繊維、不飽和脂肪酸、たんぱく質、オメガ3、ビタミン、ミネラルが多いほど上がり、添加糖、飽和脂肪酸、ナトリウムが多いほど下がります。栄養素の情報が十分にある日が3日必要です。一般的な食事指針に沿っていますが、食品群で評価する公式のHealthy Eating Indexとは別のものです。</string>
+    <string name="calc_diet_formula" formatted="false">スコア = 獲得した点数 ÷ 獲得できる最高点 × 100</string>
+    <string name="calc_age_name" formatted="false">健康年齢</string>
+    <string name="calc_age_body" formatted="false">実年齢から始めて、体重、運動、食事の質、水分に応じて年数を足したり引いたりします。下げ幅は最大8年、上げ幅は最大12年です。この年数は、Fud AIが大規模な研究を独自に読み取り、丸めたものです。研究が示すのは集団の傾向で、あなた個人のことではありません。そのため、これは大まかな目安で、医学的な評価ではありません。水分は根拠が弱いため、最大でも半年分しか反映しません。</string>
+    <string name="calc_age_formula" formatted="false">健康年齢 = 実年齢 + 体重 + 運動 + 食事の質 + 水分</string>
+    <string name="calc_sec_body" formatted="false">身体測定値</string>
+    <string name="calc_scale_name" formatted="false">Bluetooth体重計による体脂肪率</string>
+    <string name="calc_scale_body" formatted="false">体重計の中には、体の電気抵抗を送信するものがあります。Fud AIは、公表されている計算式でそれを体脂肪率に換算し、活動レベルが高い場合はアスリート用の式を使います。これらの式は手と足の間で測る機器をもとに作られているため、数値そのものより変化の傾向を参考にしてください。体重計の専用アプリとは値が異なることがあります。性別が「その他」の場合は、男性用と女性用の結果を平均します。</string>
+    <string name="calc_scale_formula" formatted="false">除脂肪体重: H = 身長(cm)、R = 電気抵抗(Ω)、W = 体重(kg)\n男性: −10.68 + 0.65×H²÷R + 0.26×W + 0.02×R\n女性: −9.53 + 0.69×H²÷R + 0.17×W + 0.02×R\nアスリート: −2.261 + 0.327×H²÷R + 0.525×W (男性は + 5.462)\n体脂肪率 = 1 − 除脂肪体重 ÷ 体重</string>
+    <string name="calc_tape_name" formatted="false">メジャーで測る体脂肪率</string>
+    <string name="calc_tape_body" formatted="false">首、ウエスト、身長から計算する米海軍の方法で、女性はヒップも使います。通常、3～4ポイントほどの誤差があります。性別が「その他」の場合は、男性用の式を使います。</string>
+    <string name="calc_tape_formula" formatted="false">男性: 495 ÷ (1.0324 − 0.19077×log(ウエスト − 首) + 0.15456×log(身長)) − 450\n女性: 495 ÷ (1.29579 − 0.35004×log(ウエスト + ヒップ − 首) + 0.221×log(身長)) − 450</string>
+    <string name="calc_ratios_name" formatted="false">ウエストの比率と体格</string>
+    <string name="calc_ratios_body" formatted="false">ウエスト ÷ ヒップとウエスト ÷ 身長は、脂肪がどこについているかを示します。世界保健機関（WHO）は、ウエスト ÷ ヒップが男性で0.90以上、女性で0.85以上だと、健康リスクが高いことと関連するとしています。英国の指針では、ウエストを身長の半分未満に保つことを勧めています。体格は身長 ÷ 手首で求めます。体のつくりを表すもので、健康状態を表すものではありません。</string>
+    <string name="calc_ratios_formula" formatted="false">体格が小さめ: 10.4超 (男性)、11.0超 (女性)\n体格が大きめ: 9.6未満 (男性)、10.1未満 (女性)</string>
+    <string name="calc_health_age_outside_workouts" formatted="false">「Fud AI以外で運動している」がオンの場合、記録上の動きが少なめでも、年数が足されることは一切ありません。</string>
+</resources>

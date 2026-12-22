@@ -1349,10 +1349,6 @@
     <string name="settings_notif_goal_alerts">تنبيهات بلوغ الهدف</string>
     <string name="settings_notif_app_updates">تحديثات التطبيق</string>
     <string name="settings_notif_none_selected">لم يتم تحديد أي نوع من الإشعارات. يمكنك إبقاء الإشعارات مسموحة مع إيقاف جميع تذكيرات التطبيق.</string>
-    <string name="settings_calc_calorie_target">هدف السعرات الحرارية للهدف</string>
-    <string name="settings_calc_maintenance">الحفاظ على الوزن وتعديل الهدف</string>
-    <string name="settings_calc_macro_split">تقسيم المغذيات الكبرى</string>
-    <string name="settings_calc_micro_values">قيم المغذيات الدقيقة</string>
     <string name="settings_not_medical_advice">ليست نصيحة طبية</string>
     <string name="settings_reset_autobalance">إعادة التعيين إلى الموازنة التلقائية</string>
     <string name="settings_pace_loss_format">خسارة %1$s/أسبوع</string>
@@ -1375,33 +1371,6 @@
     <string name="import_note">يُضاف إلى سجلك بنفس القيم الغذائية الدقيقة من المُرسِل. لا تُدرَج أي صورة.</string>
     <string name="import_add_to_log">إضافة إلى السجل</string>
     <string name="import_add_to_log_many_format">إضافة %1$d إلى السجل · %2$d سعرة</string>
-    <string name="settings_calc_intro">يحدد الذكاء الاصطناعي أهدافك اليومية للسعرات الحرارية والمغذيات الكبرى. عند الضغط على «إعادة حساب الأهداف» — أو تلقائيًا مرة كل أسبوع تقريبًا إذا كانت الأهداف التكيفية مفعّلة — يرسل Fud AI إلى مزوّد الذكاء الاصطناعي ملفك الشخصي، والمعادلات المرجعية أدناه، وإجماليات التغذية اليومية المجمّعة بطريقة تحمي الخصوصية، وقياسات الوزن ونسبة دهون الجسم ومحيطات الجسم الدقيقة والمؤرخة، وإجماليات التمارين من حيث العدد والمدة والمجموعات والتكرارات، وبيانات الطاقة الاختيارية من Health Connect. لا تُرسل أسماء الأطعمة أو الملاحظات أو الصور أو المكوّنات أو أسماء التمارين لهذا الحساب. يبدأ الذكاء الاصطناعي بهذه المعادلات التي راجعها الأقران، ثم يعدّلها وفق بياناتك الفعلية لتقدير سعرات الحفاظ الفعلية وأهدافك.</string>
-    <string name="settings_calc_sec_bmr">معدل الأيض الأساسي (BMR)</string>
-    <string name="settings_calc_sec_tdee">إجمالي الإنفاق اليومي للطاقة (TDEE)</string>
-    <string name="settings_calc_mifflin_name">معادلة ميفلين–سانت جيور</string>
-    <string name="settings_calc_mifflin_used">المعادلة الافتراضية للأيض أثناء الراحة. تُستخدم عندما لا تتوفر نسبة دهون الجسم.</string>
-    <string name="settings_calc_mifflin_formula">الرجال: 10×الوزن(كغ) + 6.25×الطول(سم) − 5×العمر + 5\nالنساء: 10×الوزن(كغ) + 6.25×الطول(سم) − 5×العمر − 161</string>
-    <string name="settings_calc_katch_name">معادلة كاتش–مكاردل</string>
-    <string name="settings_calc_katch_used">تُستخدم كلما أدخلت نسبة دهون الجسم. وهي تستخرج BMR من كتلة الجسم الخالية من الدهون بدلًا من الوزن الكلي.</string>
-    <string name="settings_calc_katch_formula">BMR = 370 + 21.6 × LBM(كغ)\nLBM = الوزن × (1 − نسبة دهون الجسم)</string>
-    <string name="settings_calc_tdee_name">طريقة معامل النشاط</string>
-    <string name="settings_calc_tdee_used">TDEE = BMR × معامل النشاط. يتوافق المعامل مع مستوى النشاط الذي اخترته. هذا هو خط أساس سعرات الحفاظ المحسوب بالمعادلة. عند تشغيل Energy Burn، يستخدم الحساب بدلًا منه نافذة بيانات الطاقة المقاسة الحديثة من Health Connect: إجمالي الطاقة المقاس عند توفر أيام كافية، وإلا فمتوسط الطاقة النشطة المقاسة + BMR المحسوب بالمعادلة.</string>
-    <string name="settings_calc_tdee_formula">خامل: 1.2 · خفيف: 1.375 · متوسط: 1.465 · نشط: 1.55 · نشط جدًا: 1.725 · نشط للغاية: 1.9</string>
-    <string name="settings_calc_target_name">الحفاظ على الوزن وتعديل الهدف</string>
-    <string name="settings_calc_target_used">تبدأ سعرات الحفاظ من TDEE، أو عند تشغيل Energy Burn من نافذة بيانات الطاقة المقاسة الحديثة في Health Connect بدلًا من تقدير المعادلة: إجمالي الطاقة المقاس عند توفر أيام كافية، وإلا فمتوسط الطاقة النشطة المقاسة + BMR المحسوب بالمعادلة. يحسّن الذكاء الاصطناعي سعرات الحفاظ بمقارنتها بمدخولك المسجل واتجاه وزنك، ثم يطبّق هدفك: تتحول وتيرة تغيّر الوزن الأسبوعية إلى عجز يومي في السعرات للخسارة أو فائض يومي للزيادة.</string>
-    <string name="settings_calc_target_logs">بعد تسجيل ما يكفي من الطعام والوزن، عادةً بعد نحو 3 أسابيع، تحدد سجلاتك سعرات الثبات، حتى مع تفعيل حرق الطاقة.</string>
-    <string name="settings_calc_target_formula">1 رطل من دهون الجسم ≈ 3,500 سعرة حرارية · 1 كغ ≈ 7,700 سعرة حرارية\nتُقسَّم وتيرتك الأسبوعية على 7، ثم تُطرح من سعرات الحفاظ للخسارة أو تُضاف إليها للزيادة لتحديد هدف السعرات اليومي.</string>
-    <string name="settings_calc_split_name">أهداف البروتين والكربوهيدرات والدهون</string>
-    <string name="settings_calc_split_used">يضبط الذكاء الاصطناعي البروتين والكربوهيدرات والدهون بما يتوافق مع هدف السعرات، مسترشدًا بهذه المراجع. يستخدم البروتين معدلات تعتمد على النشاط لكل كيلوغرام من وزن الجسم الكامل؛ وتُحدد الدهون من وزن الجسم؛ وتملأ الكربوهيدرات الباقي. يمكنك تثبيت أي قيمة أو تعديلها بنفسك في الإعدادات.</string>
-    <string name="settings_calc_split_formula">البروتين: نحو 0.8–2.2 غ لكل كغ حسب مستوى النشاط، مع زيادة طفيفة عند خسارة الوزن\nالدهون: نحو 0.6 غ لكل كغ من وزن الجسم\nالكربوهيدرات: السعرات المتبقية ÷ 4 سعرات حرارية/غ</string>
-    <string name="settings_calc_micro_name">تقديرات كل وجبة</string>
-    <string name="settings_calc_micro_used">السعرات الحرارية والمغذيات الكبرى والألياف والسكر والدهون المشبعة والكوليسترول والكافيين والصوديوم والبوتاسيوم وغيرها من القيم الغذائية التفصيلية التي تظهر لكل وجبة هي تقديرات ينشئها الذكاء الاصطناعي من صورة الطعام أو النسخ الصوتي أو الوصف النصي، باستخدام مزوّد الذكاء الاصطناعي الذي اخترته.</string>
-    <string name="settings_calc_mifflin_citation">Mifflin MD, St Jeor ST, et al. (1990). «معادلة تنبؤية جديدة لاستهلاك الطاقة أثناء الراحة لدى الأفراد الأصحاء». Am J Clin Nutr 51(2):241–247.</string>
-    <string name="settings_calc_katch_citation">McArdle WD, Katch FI, Katch VL. فسيولوجيا التمرين: التغذية والطاقة والأداء البشري، الطبعة السابعة. Lippincott Williams &amp; Wilkins، 2010.</string>
-    <string name="settings_calc_tdee_citation">معاملات PAL (مستوى النشاط البدني) القياسية من المشاورة المشتركة لخبراء FAO/WHO/UNU بشأن احتياجات الإنسان من الطاقة (2001). وتُستخدم أيضًا على نطاق واسع من قِبل ACSM وفي الإرشادات الغذائية لـ USDA.</string>
-    <string name="settings_calc_target_citation">Hall KD, et al. (2011). «التحديد الكمي لتأثير اختلال توازن الطاقة في وزن الجسم». Lancet 378(9793):826–837. تعود قاعدة 3,500 سعرة حرارية لكل رطل الكلاسيكية إلى Wishnofsky M (1958)، Am J Clin Nutr 6:542–546.</string>
-    <string name="settings_calc_split_citation">Morton RW, et al. (2018). «مراجعة منهجية وتحليل تلوي وانحدار تلوي لتأثير مكملات البروتين في الزيادات الناتجة عن تمارين المقاومة في كتلة العضلات وقوتها». Br J Sports Med 52(6):376–384.</string>
-    <string name="settings_calc_micro_citation">تعتمد التقديرات على بيانات تدريب نموذج الذكاء الاصطناعي الأساسي (USDA FoodData Central وملصقات القيم الغذائية من الشركات المصنّعة والمراجع العلمية). تختلف الدقة حسب الطعام ومدى وضوح حجم الحصة ونموذج المزوّد. تحقّق دائمًا من الملصقات للأطعمة التي تسجّلها كثيرًا.</string>
     <string name="settings_not_medical_title">ليست نصيحة طبية</string>
     <string name="settings_not_medical_body" formatted="false">Fud AI أداة تقدير وليس أداة سريرية. تحمل المعادلات التنبؤية خطأً متأصلًا (عادةً ±10% لمعدل الأيض الأساسي). استشر أخصائي تغذية معتمدًا أو طبيبًا أو أخصائي طب رياضي قبل إجراء تغييرات كبيرة في نظامك الغذائي — خاصةً إذا كانت لديك حالة طبية، أو كنتِ حاملًا أو مرضعة، أو كان عمرك أقل من 18 عامًا، أو كنت تتعامل مع اضطراب في الأكل.</string>
     <string name="settings_waist_cm_format">الخصر %1$.0f سم</string>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by scripts/build_calculation_methods.py from shared/calculation-methods/text. -->
+<resources>
+    <string name="calc_intro_title" formatted="false">Jak Fud AI určuje tvá čísla</string>
+    <string name="calc_intro_body" formatted="false">První odhad spočítají vzorce přímo v telefonu. U cílů ho pak AI upraví podle tvých záznamů a telefon její odpověď zkontroluje. Když AI není dostupná, nastaví cíle samotné vzorce.</string>
+    <string name="calc_intro_when" formatted="false">Cíle se určují při úvodním nastavení, když klepneš na Přepočítat cíle, když zapneš Adaptivní cíle, když zapneš nebo vypneš funkci Spálená energie, a zhruba jednou týdně, dokud jsou Adaptivní cíle zapnuté. Úvodní nastavení ani týdenní aktualizace nikdy nespotřebují bezplatný sken Fud AI; bez předplatného se místo toho použijí vzorce.</string>
+    <string name="calc_sent_title" formatted="false">Co dostane tvůj poskytovatel AI</string>
+    <string name="calc_sent_body" formatted="false">Pro výpočet cílů posílá Fud AI tvůj profil, aktuální cíle, výsledky vzorců, denní součty živin, datované hodnoty váhy, tělesného tuku a tělesných měr, počty tréninků, jejich délku, série a opakování, tvé Vlastní instrukce pro AI, a když je zapnutá Spálená energie, také energii z Health Connect. Názvy jídel, poznámky, fotky, ingredience ani názvy cviků se k tomu neposílají.</string>
+    <string name="calc_sec_bmr" formatted="false">Klidový metabolismus (BMR)</string>
+    <string name="calc_mifflin_name" formatted="false">Rovnice Mifflin-St Jeor</string>
+    <string name="calc_mifflin_body" formatted="false">Energie, kterou tělo spotřebuje v klidu. Rovnice se použije, když v profilu nemáš procento tělesného tuku. Při volbě „Jiné“ se počítá podle vzorce pro ženy.</string>
+    <string name="calc_mifflin_formula" formatted="false">Muži: 10×váha(kg) + 6,25×výška(cm) − 5×věk + 5\nŽeny: 10×váha(kg) + 6,25×výška(cm) − 5×věk − 161</string>
+    <string name="calc_katch_name" formatted="false">Rovnice Katch-McArdle</string>
+    <string name="calc_katch_body" formatted="false">Použije se, když máš v profilu procento tělesného tuku. Počítá z beztukové hmoty (LBM) místo z celkové váhy. Odhad z krejčovského metru se tu nepoužívá.</string>
+    <string name="calc_katch_formula" formatted="false">BMR = 370 + 21,6 × LBM(kg)\nLBM = váha × (1 − podíl tuku)</string>
+    <string name="calc_sec_maintenance" formatted="false">Udržovací příjem (TDEE)</string>
+    <string name="calc_sec_maintenance_body" formatted="false">Kalorie, při kterých se tvá váha nemění. Fud AI použije nejlepší odhad, jaký má: nejdřív z tvých záznamů, pak z funkce Spálená energie a nakonec z úrovně aktivity.</string>
+    <string name="calc_logs_name" formatted="false">Podle záznamů jídla a váhy</string>
+    <string name="calc_logs_body" formatted="false">Porovnává snědené kalorie s tím, jak se tvá váha měnila za posledních 4 až 13 týdnů. Potřebuje aspoň 14 kompletně zapsaných dní a vážení v 5 dnech, takže obvykle začne fungovat asi po 3 týdnech. Výsledek se zkombinuje s odhadem podle vzorce a ± ukazuje jeho obvyklou chybu.</string>
+    <string name="calc_logs_formula" formatted="false">Udržovací příjem = průměr snědených kalorií − denní změna váhy(kg) × 7 700</string>
+    <string name="calc_burn_name" formatted="false">Podle funkce Spálená energie</string>
+    <string name="calc_burn_body" formatted="false">Když je zapnutá Spálená energie, Fud AI počítá průměr energie zaznamenané v Health Connect za posledních 14 celých dní, jakmile jsou data aspoň ze 3 dní. Vlastní odhady tréninků z Fud AI se do něj nepočítají. Hodinky a telefony se můžou ve spálené energii splést, proto dostanou přednost tvé záznamy, jakmile jich bude dost.</string>
+    <string name="calc_burn_formula" formatted="false">Průměrná celková energie\nnebo BMR + průměrná aktivní energie</string>
+    <string name="calc_activity_name" formatted="false">Podle úrovně aktivity</string>
+    <string name="calc_activity_body" formatted="false">Počáteční odhad. Zvol úroveň, která zahrnuje i tvé tréninky, protože kalorie z tréninků se už nepřičítají. Když je zapnuté „Cvičím mimo Fud AI“, údaj z funkce Spálená energie nižší než tento odhad se nepoužije. Koeficienty jsou běžně používaná orientační čísla; doporučení uvedená ve zdroji pracují s hodnotami 1,40 až 2,40.</string>
+    <string name="calc_activity_formula" formatted="false">Udržovací příjem = BMR × koeficient aktivity</string>
+    <string name="calc_activity_factors" formatted="false">Sedavý: 1,2 · Lehce aktivní: 1,375 · Středně: 1,465 · Aktivní: 1,55 · Velmi aktivní: 1,725 · Extrémně aktivní: 1,9</string>
+    <string name="calc_sec_target" formatted="false">Kalorický cíl podle cíle</string>
+    <string name="calc_target_name" formatted="false">Cíl a tempo</string>
+    <string name="calc_target_body" formatted="false">Z týdenního tempa se stane denní rozdíl: při hubnutí pod udržovacím příjmem, při přibírání nad ním. Vypočítané cíle zůstávají mezi 800 a 6 000 kcal, takže postup může být pomalejší než zvolené tempo. AI může čísla doladit, ale telefon odmítne odpověď, ve které počty nesedí nebo která se příliš vzdálí od vzorců.</string>
+    <string name="calc_target_formula" formatted="false">Denní rozdíl = týdenní tempo(kg) × 7 700 ÷ 7\n1 kg ≈ 7 700 kcal · 1 lb ≈ 3 500 kcal</string>
+    <string name="calc_forecast_name" formatted="false">Předpověď váhy</string>
+    <string name="calc_forecast_body" formatted="false">Ukazuje, kdy můžeš dosáhnout cílové váhy, když budeš od zítřka plnit svůj kalorický cíl, a kam vede tvé nedávné tempo. Potřebuje 7 kompletně zapsaných dní za poslední 3 týdny a k tomu 2 vážení. Lehčí tělo potřebuje méně energie a těžší víc, takže se změna časem zpomaluje. Rozmezí dat ukazuje, jak je odhad nejistý.</string>
+    <string name="calc_forecast_formula" formatted="false">Denní změna váhy(kg) = (snědené kalorie − udržovací příjem) ÷ 7 700\nUdržovací příjem se s každým kg změní o 10 × koeficient aktivity</string>
+    <string name="calc_balance_name" formatted="false">Celkový deficit nebo přebytek</string>
+    <string name="calc_balance_body" formatted="false">Pokrok sčítá rozdíl mezi udržovacím příjmem a snědenými kaloriemi za každý den se zapsaným jídlem, vždy podle udržovacího příjmu platného v ten den. Dny bez zapsaného jídla se vynechávají.</string>
+    <string name="calc_balance_formula" formatted="false">Celkem = udržovací příjem − snědené kalorie, sečteno za všechny dny\nZbývá = zbývající kg × 7 700</string>
+    <string name="calc_sec_macros" formatted="false">Rozložení makroživin</string>
+    <string name="calc_macros_name" formatted="false">Cíle bílkovin, sacharidů a tuků</string>
+    <string name="calc_macros_body" formatted="false">Výchozí hodnoty podle tvé váhy a úrovně aktivity. AI může bílkoviny a tuky v daných mezích upravit a na sacharidy připadnou zbylé kalorie. Když jsou Adaptivní cíle vypnuté, můžeš hodnoty upravit nebo zamknout ručně. Studie níže se týkají bílkovin; množství tuků je vlastní výchozí hodnota Fud AI.</string>
+    <string name="calc_macros_formula" formatted="false">Bílkoviny: 0,8–2,2 g na kg podle úrovně aktivity, při hubnutí o 0,2 víc\nTuky: 0,6 g na kg\nSacharidy: zbylé kalorie ÷ 4</string>
+    <string name="calc_nutrients_name" formatted="false">Cíle dalších živin</string>
+    <string name="calc_nutrients_body" formatted="false">Vláknina, cukr, sodík, vitaminy, minerály a další cíle začínají u všech dospělých na stejných pevných hodnotách, které se blíží obecným doporučením. AI je může upravit podle tebe a cíle, které si nastavíš, zůstanou. Voda začíná na 2 000 ml a půst na 16 hodinách. Ani jedno se nepočítá podle tvého těla.</string>
+    <string name="calc_nutrients_formula" formatted="false">Vláknina 30 g · Cukr 50 g · Přidaný cukr 25 g\nNasycené tuky 20 g · Sodík 2 300 mg\nDraslík 3 500 mg · Kofein 400 mg</string>
+    <string name="calc_sec_food" formatted="false">Nutriční hodnoty</string>
+    <string name="calc_food_name" formatted="false">Odkud se berou nutriční hodnoty</string>
+    <string name="calc_food_photo" formatted="false">Fotky, hlas a text: kalorie, makra a živiny odhaduje AI.</string>
+    <string name="calc_food_label" formatted="false">Nutriční etikety: AI přečte etiketu a telefon hodnoty přepočítá na tvou porci.</string>
+    <string name="calc_food_barcode" formatted="false">Čárové kódy: hodnoty pocházejí z Open Food Facts, nebo z USDA FoodData Central, pokud máš přidaný vlastní klíč.</string>
+    <string name="calc_food_usda" formatted="false">Když jsou zapnuté Referenční hodnoty USDA, kalorie a makra odpovídajících potravin pocházejí z dat USDA, ne od AI.</string>
+    <string name="calc_food_check" formatted="false">AI se může splést v jídle i v porci, proto u potravin, které jíš často, zkontroluj etiketu.</string>
+    <string name="calc_sec_workouts" formatted="false">Tréninky</string>
+    <string name="calc_workouts_name" formatted="false">Kalorie z tréninku</string>
+    <string name="calc_workouts_body" formatted="false">Odhadují se podle cviku, tvé námahy, času a váhy a počítá se jen energie nad klidový výdej. U silových sérií bez časovače odhadne Fud AI čas podle sérií a opakování. Tyto kalorie jsou jen pro informaci a tvůj kalorický cíl nikdy nemění.</string>
+    <string name="calc_workouts_formula" formatted="false">kcal = (MET − 1) × 3,5 × váha(kg) ÷ 200 × minuty\nStřední námaha: chůze 3,8 MET, běh 8,5 MET, silový cvik s časovačem 5 MET</string>
+    <string name="calc_sec_scores" formatted="false">Zdravotní skóre</string>
+    <string name="calc_diet_name" formatted="false">Kvalita stravy</string>
+    <string name="calc_diet_body" formatted="false">Hodnotí živiny v zapsaném jídle na stupnici od 0 do 100. Víc vlákniny, nenasycených tuků, bílkovin, omega-3, vitaminů a minerálů skóre zvyšuje. Víc přidaného cukru, nasycených tuků a sodíku ho snižuje. Potřebuje 3 dny s dostatkem podrobností. Řídí se obecnými výživovými doporučeními, ale není to oficiální Healthy Eating Index, který počítá skupiny potravin.</string>
+    <string name="calc_diet_formula" formatted="false">Skóre = získané body ÷ možné body × 100</string>
+    <string name="calc_age_name" formatted="false">Zdravotní věk</string>
+    <string name="calc_age_body" formatted="false">Vychází z tvého věku a přičítá nebo odečítá roky za váhu, aktivitu, kvalitu stravy a vodu, nejvýš 8 let dolů nebo 12 let nahoru. Počty let jsou zaokrouhlené hodnoty, které Fud AI odvozuje z velkých studií. Studie popisují skupiny lidí, ne tebe, takže je to jen hrubé vodítko, ne lékařské hodnocení. Důkazy pro vodu jsou slabé, proto se počítá nejvýš za půl roku.</string>
+    <string name="calc_age_formula" formatted="false">Zdravotní věk = tvůj věk + váha + aktivita + kvalita stravy + voda</string>
+    <string name="calc_sec_body" formatted="false">Tělesné míry</string>
+    <string name="calc_scale_name" formatted="false">Tělesný tuk z Bluetooth váhy</string>
+    <string name="calc_scale_body" formatted="false">Některé váhy posílají elektrický odpor tvého těla. Fud AI ho převede na tělesný tuk pomocí publikovaných rovnic a při vysoké úrovni aktivity použije rovnici pro sportovce. Rovnice vznikly s přístroji, které měří od ruky k noze, proto věř víc trendu než samotnému číslu. Výsledek se může lišit od aplikace tvé váhy. Při volbě „Jiné“ se výsledky pro muže a ženy zprůměrují.</string>
+    <string name="calc_scale_formula" formatted="false">Beztuková hmota, kde H = výška(cm), R = ohmy, W = váha(kg)\nMuži: −10,68 + 0,65×H²÷R + 0,26×W + 0,02×R\nŽeny: −9,53 + 0,69×H²÷R + 0,17×W + 0,02×R\nSportovci: −2,261 + 0,327×H²÷R + 0,525×W (muži + 5,462)\nTělesný tuk = 1 − beztuková hmota ÷ váha</string>
+    <string name="calc_tape_name" formatted="false">Tělesný tuk z krejčovského metru</string>
+    <string name="calc_tape_body" formatted="false">Metoda amerického námořnictva: počítá z obvodu krku a pasu a z výšky, u žen i z obvodu boků. Obvykle se mýlí o 3 až 4 procentní body. Při volbě „Jiné“ se použije vzorec pro muže.</string>
+    <string name="calc_tape_formula" formatted="false">Muži: 495 ÷ (1,0324 − 0,19077×log(pas − krk) + 0,15456×log(výška)) − 450\nŽeny: 495 ÷ (1,29579 − 0,35004×log(pas + boky − krk) + 0,221×log(výška)) − 450</string>
+    <string name="calc_ratios_name" formatted="false">Poměry pasu a konstituce</string>
+    <string name="calc_ratios_body" formatted="false">Pas ÷ boky a pas ÷ výška ukazují, kde se ti ukládá tuk. Světová zdravotnická organizace spojuje poměr pas ÷ boky 0,90 a víc u mužů a 0,85 a víc u žen s vyššími zdravotními riziky. Britské doporučení je udržet pas pod polovinou výšky. Konstituce je výška ÷ zápěstí. Popisuje stavbu tvého těla, ne zdraví.</string>
+    <string name="calc_ratios_formula" formatted="false">Drobná konstituce: nad 10,4 (muži) nebo 11,0 (ženy)\nRobustní konstituce: pod 9,6 (muži) nebo 10,1 (ženy)</string>
+    <string name="calc_health_age_outside_workouts" formatted="false">Když je zapnuté „Cvičím mimo Fud AI“, záznamy, které ukazují méně pohybu, nepřidají vůbec žádné roky.</string>
+</resources>

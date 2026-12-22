@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by scripts/build_calculation_methods.py from shared/calculation-methods/text. -->
+<resources>
+    <string name="calc_intro_title" formatted="false">Zo bepaalt Fud AI je waarden</string>
+    <string name="calc_intro_body" formatted="false">Formules op je telefoon maken een eerste schatting. Voor je doelen past AI die daarna aan op je logs, en je telefoon controleert het antwoord. Is AI niet beschikbaar, dan bepalen alleen de formules je doelen.</string>
+    <string name="calc_intro_when" formatted="false">Je doelen worden op deze momenten bepaald: bij het instellen van de app, als je op ‘Doelen opnieuw berekenen’ tikt, als je ‘Adaptieve doelen’ aanzet of ‘Energieverbruik’ aan- of uitzet, en ongeveer één keer per week zolang ‘Adaptieve doelen’ aanstaat. Het instellen en de wekelijkse update kosten je nooit een gratis Fud AI-scan; zonder abonnement gebruiken ze de formules.</string>
+    <string name="calc_sent_title" formatted="false">Wat je AI-provider ontvangt</string>
+    <string name="calc_sent_body" formatted="false">Voor je doelen stuurt Fud AI je profiel, je huidige doelen, de uitkomsten van de formules, dagtotalen van je voeding, metingen van gewicht, lichaamsvet en lichaamsomtrek met datum, het aantal en de duur van je trainingen, sets en herhalingen, je ‘Aangepaste AI-instructies’ en, als ‘Energieverbruik’ aanstaat, energie uit Health Connect. Namen van voedingsmiddelen, notities, foto’s, ingrediënten en namen van oefeningen worden hiervoor niet verstuurd.</string>
+    <string name="calc_sec_bmr" formatted="false">Ruststofwisseling (BMR)</string>
+    <string name="calc_mifflin_name" formatted="false">Mifflin-St Jeor-vergelijking</string>
+    <string name="calc_mifflin_body" formatted="false">Schat de energie die je lichaam in rust verbruikt. Wordt gebruikt als er geen vetpercentage in je profiel staat. Bij ‘Overig’ geldt de formule voor vrouwen.</string>
+    <string name="calc_mifflin_formula" formatted="false">Mannen: 10×gewicht(kg) + 6,25×lengte(cm) − 5×leeftijd + 5\nVrouwen: 10×gewicht(kg) + 6,25×lengte(cm) − 5×leeftijd − 161</string>
+    <string name="calc_katch_name" formatted="false">Katch-McArdle-vergelijking</string>
+    <string name="calc_katch_body" formatted="false">Wordt gebruikt als er een vetpercentage in je profiel staat. Rekent met vetvrije massa (VVM) in plaats van totaalgewicht. De schatting met het meetlint wordt hier niet gebruikt.</string>
+    <string name="calc_katch_formula" formatted="false">BMR = 370 + 21,6 × VVM(kg)\nVVM = gewicht × (1 − lichaamsvetpercentage)</string>
+    <string name="calc_sec_maintenance" formatted="false">Onderhoudscalorieën (TDEE)</string>
+    <string name="calc_sec_maintenance_body" formatted="false">De calorieën waarmee je gewicht gelijk blijft. Fud AI gebruikt de beste schatting die er is: eerst je logs, dan ‘Energieverbruik’, dan je activiteitsniveau.</string>
+    <string name="calc_logs_name" formatted="false">Uit je voedings- en gewichtslogs</string>
+    <string name="calc_logs_body" formatted="false">Vergelijkt wat je at met hoe je gewicht veranderde in de laatste 4 tot 13 weken. Daarvoor zijn minstens 14 volledig gelogde dagen en wegingen op 5 dagen nodig, dus meestal begint dit na ongeveer 3 weken. De uitkomst wordt gecombineerd met de schatting van de formule, en de ± geeft de gebruikelijke afwijking aan.</string>
+    <string name="calc_logs_formula" formatted="false">Onderhoud = gemiddeld gegeten calorieën − dagelijkse gewichtsverandering(kg) × 7.700</string>
+    <string name="calc_burn_name" formatted="false">Uit ‘Energieverbruik’</string>
+    <string name="calc_burn_body" formatted="false">Staat ‘Energieverbruik’ aan, dan neemt Fud AI het gemiddelde van de energie die Health Connect op je laatste 14 volle dagen heeft geregistreerd, zodra er van minstens 3 dagen gegevens zijn. De eigen trainingsschattingen van Fud AI tellen niet mee. Horloges en telefoons kunnen je verbruik verkeerd inschatten, dus je logs nemen het over zodra het er genoeg zijn.</string>
+    <string name="calc_burn_formula" formatted="false">Gemiddelde totale energie\nof BMR + gemiddelde actieve energie</string>
+    <string name="calc_activity_name" formatted="false">Uit je activiteitsniveau</string>
+    <string name="calc_activity_body" formatted="false">De eerste schatting. Kies een niveau waarin je trainingen al meetellen, want trainingscalorieën komen er niet bovenop. Staat ‘Ik train buiten Fud AI’ aan, dan wordt een lagere waarde uit ‘Energieverbruik’ genegeerd. De factoren zijn gangbare vuistregels; de richtlijnen in de bron gebruiken 1,40 tot 2,40.</string>
+    <string name="calc_activity_formula" formatted="false">Onderhoud = BMR × activiteitsfactor</string>
+    <string name="calc_activity_factors" formatted="false">Zittend: 1,2 · Licht: 1,375 · Gemiddeld: 1,465 · Actief: 1,55 · Zeer actief: 1,725 · Extreem actief: 1,9</string>
+    <string name="calc_sec_target" formatted="false">Caloriedoel voor je doel</string>
+    <string name="calc_target_name" formatted="false">Doel en tempo</string>
+    <string name="calc_target_body" formatted="false">Je weektempo wordt een dagelijks verschil met je onderhoud: eronder om af te vallen, erboven om aan te komen. Berekende doelen blijven tussen 800 en 6.000 kcal, dus het kan langzamer gaan dan het tempo dat je koos. AI kan de cijfers verfijnen, maar je telefoon weigert een antwoord dat niet klopt of te ver van de formules afwijkt.</string>
+    <string name="calc_target_formula" formatted="false">Dagelijks verschil = weektempo(kg) × 7.700 ÷ 7\n1 kg ≈ 7.700 kcal · 1 lb ≈ 3.500 kcal</string>
+    <string name="calc_forecast_name" formatted="false">Gewichtsvoorspelling</string>
+    <string name="calc_forecast_body" formatted="false">Laat zien wanneer je je streefgewicht zou kunnen bereiken als je je vanaf morgen aan je caloriedoel houdt, en waar je recente tempo naartoe leidt. Daarvoor zijn 7 volledig gelogde dagen in de laatste 3 weken en 2 wegingen nodig. Een lichter lichaam heeft minder energie nodig en een zwaarder lichaam meer, dus het gaat na verloop van tijd langzamer. Het datumbereik laat zien hoe onzeker de voorspelling is.</string>
+    <string name="calc_forecast_formula" formatted="false">Dagelijkse gewichtsverandering(kg) = (gegeten calorieën − onderhoud) ÷ 7.700\nOnderhoud verandert met 10 × activiteitsfactor per kg</string>
+    <string name="calc_balance_name" formatted="false">Totaal tekort of overschot</string>
+    <string name="calc_balance_body" formatted="false">‘Voortgang’ telt het verschil tussen onderhoud en gegeten calorieën op voor elke dag waarop je eten hebt gelogd, met het onderhoud van die dag zelf. Dagen zonder gelogd eten tellen niet mee.</string>
+    <string name="calc_balance_formula" formatted="false">Totaal = onderhoud − gegeten calorieën, opgeteld\nNog te gaan = resterende kg × 7.700</string>
+    <string name="calc_sec_macros" formatted="false">Macronutriëntenverdeling</string>
+    <string name="calc_macros_name" formatted="false">Doelen voor eiwitten, koolhydraten en vet</string>
+    <string name="calc_macros_body" formatted="false">Startwaarden op basis van je gewicht en activiteitsniveau. AI kan eiwit en vet binnen grenzen aanpassen, en koolhydraten krijgen de calorieën die overblijven. Staat ‘Adaptieve doelen’ uit, dan kun je ze zelf wijzigen of vergrendelen. De onderzoeken hieronder gaan over eiwit; de hoeveelheid vet is een eigen startwaarde van Fud AI.</string>
+    <string name="calc_macros_formula" formatted="false">Eiwit: 0,8–2,2 g per kg afhankelijk van activiteitsniveau, plus 0,2 bij afvallen\nVet: 0,6 g per kg\nKoolhydraten: resterende calorieën ÷ 4</string>
+    <string name="calc_nutrients_name" formatted="false">Doelen voor overige voedingsstoffen</string>
+    <string name="calc_nutrients_body" formatted="false">Vezels, suiker, natrium, vitamines, mineralen en andere doelen beginnen voor elke volwassene met dezelfde vaste hoeveelheden, dicht bij algemene aanbevelingen. AI kan ze op jou afstemmen, en doelen die je zelf instelt blijven staan. Water begint op 2.000 ml en vasten op 16 uur. Die twee worden niet op basis van je lichaam berekend.</string>
+    <string name="calc_nutrients_formula" formatted="false">Vezels 30 g · Suiker 50 g · Toegevoegde suiker 25 g\nVerzadigd vet 20 g · Natrium 2.300 mg\nKalium 3.500 mg · Cafeïne 400 mg</string>
+    <string name="calc_sec_food" formatted="false">Voedingswaarden</string>
+    <string name="calc_food_name" formatted="false">Waar de voedingswaarden vandaan komen</string>
+    <string name="calc_food_photo" formatted="false">Foto’s, spraak en tekst: AI schat calorieën, macro’s en voedingsstoffen.</string>
+    <string name="calc_food_label" formatted="false">Voedingsetiketten: AI leest het etiket en je telefoon rekent het om naar jouw portie.</string>
+    <string name="calc_food_barcode" formatted="false">Barcodes: de waarden komen van Open Food Facts, of van USDA FoodData Central als je je eigen sleutel hebt toegevoegd.</string>
+    <string name="calc_food_usda" formatted="false">Staat ‘USDA-referentiewaarden’ aan, dan komen calorieën en macro’s van overeenkomende voedingsmiddelen uit USDA-gegevens en niet van AI.</string>
+    <string name="calc_food_check" formatted="false">AI kan zich vergissen in voedingsmiddelen en porties, dus controleer het etiket van wat je vaak eet.</string>
+    <string name="calc_sec_workouts" formatted="false">Trainingen</string>
+    <string name="calc_workouts_name" formatted="false">Trainingscalorieën</string>
+    <string name="calc_workouts_body" formatted="false">Geschat op basis van de oefening, je inspanning, de tijd en je gewicht. Alleen de energie boven je rustverbruik telt. Bij krachtsets zonder timer schat Fud AI de tijd uit je sets en herhalingen. Deze calorieën zijn ter informatie en veranderen nooit je caloriedoel.</string>
+    <string name="calc_workouts_formula" formatted="false">kcal = (MET − 1) × 3,5 × gewicht(kg) ÷ 200 × minuten\nGemiddelde inspanning: wandelen 3,8 MET, hardlopen 8,5 MET, kracht met timer 5 MET</string>
+    <string name="calc_sec_scores" formatted="false">Gezondheidsscores</string>
+    <string name="calc_diet_name" formatted="false">Voedingskwaliteit</string>
+    <string name="calc_diet_body" formatted="false">Geeft de voedingsstoffen in je gelogde eten een score van 0 tot 100. Meer vezels, onverzadigd vet, eiwit, omega-3, vitamines en mineralen verhogen de score. Meer toegevoegde suiker, verzadigd vet en natrium verlagen hem. Er zijn 3 dagen met genoeg details nodig. De score volgt algemene voedingsrichtlijnen, maar is niet de officiële Healthy Eating Index, die voedselgroepen telt.</string>
+    <string name="calc_diet_formula" formatted="false">Score = behaalde punten ÷ mogelijke punten × 100</string>
+    <string name="calc_age_name" formatted="false">Gezondheidsleeftijd</string>
+    <string name="calc_age_body" formatted="false">Begint bij je leeftijd en telt jaren op of af voor gewicht, activiteit, voedingskwaliteit en water, hooguit 8 jaar omlaag of 12 jaar omhoog. Fud AI heeft die jaren zelf uit grote onderzoeken afgeleid en afgerond. Die onderzoeken beschrijven groepen mensen, niet jou, dus dit is een ruwe indicatie en geen medische beoordeling. Het bewijs voor water is zwak, dus dat telt voor hooguit een half jaar.</string>
+    <string name="calc_age_formula" formatted="false">Gezondheidsleeftijd = je leeftijd + gewicht + activiteit + voedingskwaliteit + water</string>
+    <string name="calc_sec_body" formatted="false">Lichaamsmetingen</string>
+    <string name="calc_scale_name" formatted="false">Vetpercentage van een Bluetooth-weegschaal</string>
+    <string name="calc_scale_body" formatted="false">Sommige weegschalen sturen de elektrische weerstand van je lichaam door. Fud AI rekent die met gepubliceerde vergelijkingen om naar een vetpercentage en gebruikt bij een hoog activiteitsniveau de vergelijking voor sporters. De vergelijkingen zijn gemaakt met apparaten die van hand tot voet meten, dus vertrouw meer op de trend dan op het getal. De uitkomst kan afwijken van de app van je weegschaal. Bij ‘Overig’ wordt het gemiddelde van de uitkomsten voor mannen en vrouwen genomen.</string>
+    <string name="calc_scale_formula" formatted="false">Vetvrije massa, met H = lengte(cm), R = ohm, W = gewicht(kg)\nMannen: −10,68 + 0,65×H²÷R + 0,26×W + 0,02×R\nVrouwen: −9,53 + 0,69×H²÷R + 0,17×W + 0,02×R\nSporters: −2,261 + 0,327×H²÷R + 0,525×W (mannen + 5,462)\nLichaamsvet = 1 − vetvrije massa ÷ gewicht</string>
+    <string name="calc_tape_name" formatted="false">Vetpercentage met een meetlint</string>
+    <string name="calc_tape_body" formatted="false">De methode van de US Navy, op basis van je nek, taille en lengte, en bij vrouwen ook de heupen. Die zit er meestal 3 tot 4 procentpunten naast. Bij ‘Overig’ geldt de formule voor mannen.</string>
+    <string name="calc_tape_formula" formatted="false">Mannen: 495 ÷ (1,0324 − 0,19077×log(taille − nek) + 0,15456×log(lengte)) − 450\nVrouwen: 495 ÷ (1,29579 − 0,35004×log(taille + heupen − nek) + 0,221×log(lengte)) − 450</string>
+    <string name="calc_ratios_name" formatted="false">Tailleverhoudingen en lichaamsbouw</string>
+    <string name="calc_ratios_body" formatted="false">Taille ÷ heupen en taille ÷ lengte laten zien waar je lichaamsvet zit. De Wereldgezondheidsorganisatie brengt taille ÷ heupen van 0,90 of meer bij mannen en 0,85 of meer bij vrouwen in verband met hogere gezondheidsrisico’s. In het Verenigd Koninkrijk is het advies om je taille onder de helft van je lengte te houden. Lichaamsbouw is lengte ÷ pols. Dat zegt iets over je bouw, niet over je gezondheid.</string>
+    <string name="calc_ratios_formula" formatted="false">Kleine lichaamsbouw: boven 10,4 (mannen) of 11,0 (vrouwen)\nGrote lichaamsbouw: onder 9,6 (mannen) of 10,1 (vrouwen)</string>
+    <string name="calc_health_age_outside_workouts" formatted="false">Staat ‘Ik train buiten Fud AI’ aan, dan komen er door logs met minder beweging helemaal geen jaren bij.</string>
+</resources>

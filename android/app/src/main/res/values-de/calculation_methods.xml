@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by scripts/build_calculation_methods.py from shared/calculation-methods/text. -->
+<resources>
+    <string name="calc_intro_title" formatted="false">So legt Fud AI deine Werte fest</string>
+    <string name="calc_intro_body" formatted="false">Formeln auf deinem Telefon berechnen eine erste Schätzung. Für deine Ziele passt die KI sie dann an deine Einträge an, und dein Telefon prüft das Ergebnis. Ist keine KI verfügbar, legen die Formeln deine Ziele allein fest.</string>
+    <string name="calc_intro_when" formatted="false">Deine Ziele werden in diesen Fällen festgelegt: bei der Einrichtung, wenn du auf „Ziele neu berechnen“ tippst, wenn du „Adaptive Ziele“ einschaltest oder „Energieverbrauch“ ein- oder ausschaltest, und etwa einmal pro Woche, solange „Adaptive Ziele“ an ist. Die Einrichtung und die wöchentliche Anpassung verbrauchen nie einen kostenlosen Scan von Fud AI; ohne Abo nutzen sie stattdessen die Formeln.</string>
+    <string name="calc_sent_title" formatted="false">Was dein KI-Anbieter erhält</string>
+    <string name="calc_sent_body" formatted="false">Für deine Ziele sendet Fud AI dein Profil, deine aktuellen Ziele, die Ergebnisse der Formeln, tägliche Nährwertsummen, Gewichts-, Körperfett- und Umfangsmessungen mit Datum, Anzahl und Dauer deiner Trainings, Sätze und Wiederholungen, deinen Text unter „Eigene KI-Anweisungen“ und, wenn „Energieverbrauch“ an ist, Energiedaten aus Health Connect. Namen von Lebensmitteln, Notizen, Fotos, Zutaten und Übungsnamen werden dafür nicht gesendet.</string>
+    <string name="calc_sec_bmr" formatted="false">Grundumsatz (BMR)</string>
+    <string name="calc_mifflin_name" formatted="false">Mifflin-St-Jeor-Gleichung</string>
+    <string name="calc_mifflin_body" formatted="false">Schätzt die Energie, die dein Körper in Ruhe verbraucht. Wird genutzt, wenn in deinem Profil kein Körperfettanteil steht. Bei „Andere“ gilt die Formel für Frauen.</string>
+    <string name="calc_mifflin_formula" formatted="false">Männer: 10×Gewicht(kg) + 6,25×Größe(cm) − 5×Alter + 5\nFrauen: 10×Gewicht(kg) + 6,25×Größe(cm) − 5×Alter − 161</string>
+    <string name="calc_katch_name" formatted="false">Katch-McArdle-Gleichung</string>
+    <string name="calc_katch_body" formatted="false">Wird genutzt, wenn in deinem Profil ein Körperfettanteil steht. Sie rechnet mit der fettfreien Masse (FFM) statt mit dem Gesamtgewicht. Die Schätzung per Maßband wird hier nicht verwendet.</string>
+    <string name="calc_katch_formula" formatted="false">BMR = 370 + 21,6 × FFM(kg)\nFFM = Gewicht × (1 − Körperfettanteil)</string>
+    <string name="calc_sec_maintenance" formatted="false">Erhaltungsbedarf (TDEE)</string>
+    <string name="calc_sec_maintenance_body" formatted="false">Die Kalorien, mit denen dein Gewicht gleich bleibt. Fud AI nutzt die beste verfügbare Schätzung: zuerst deine Einträge, dann „Energieverbrauch“, dann dein Aktivitätslevel.</string>
+    <string name="calc_logs_name" formatted="false">Aus deinen Essens- und Gewichtseinträgen</string>
+    <string name="calc_logs_body" formatted="false">Vergleicht, was du gegessen hast, mit der Entwicklung deines Gewichts in den letzten 4 bis 13 Wochen. Nötig sind mindestens 14 vollständig erfasste Tage und Gewichtseinträge an 5 Tagen, daher geht es meist nach etwa 3 Wochen los. Das Ergebnis wird mit der Formelschätzung kombiniert, und das ± zeigt die typische Abweichung.</string>
+    <string name="calc_logs_formula" formatted="false">Erhaltungsbedarf = durchschnittlich gegessene Kalorien − tägliche Gewichtsänderung(kg) × 7.700</string>
+    <string name="calc_burn_name" formatted="false">Aus „Energieverbrauch“</string>
+    <string name="calc_burn_body" formatted="false">Ist „Energieverbrauch“ an, bildet Fud AI den Durchschnitt der Energie, die Health Connect an deinen letzten 14 vollen Tagen aufgezeichnet hat, sobald für mindestens 3 Tage Daten vorliegen. Trainingsschätzungen von Fud AI selbst bleiben außen vor. Uhren und Telefone können deinen Verbrauch falsch einschätzen. Deshalb haben deine Einträge Vorrang, sobald es genug davon gibt.</string>
+    <string name="calc_burn_formula" formatted="false">Durchschnittliche Gesamtenergie\noder BMR + durchschnittliche aktive Energie</string>
+    <string name="calc_activity_name" formatted="false">Aus deinem Aktivitätslevel</string>
+    <string name="calc_activity_body" formatted="false">Die erste Schätzung. Wähle ein Level, das deine Trainings einschließt, denn Trainingskalorien kommen nicht extra dazu. Ist „Ich trainiere außerhalb von Fud AI“ an, wird ein niedrigerer Wert aus „Energieverbrauch“ ignoriert. Die Faktoren sind gängige Faustregeln; die Leitlinien in der Quelle nutzen 1,40 bis 2,40.</string>
+    <string name="calc_activity_formula" formatted="false">Erhaltungsbedarf = BMR × Aktivitätsfaktor</string>
+    <string name="calc_activity_factors" formatted="false">Sitzend: 1,2 · Leicht: 1,375 · Mittel: 1,465 · Aktiv: 1,55 · Sehr aktiv: 1,725 · Extrem aktiv: 1,9</string>
+    <string name="calc_sec_target" formatted="false">Kalorienziel für dein Ziel</string>
+    <string name="calc_target_name" formatted="false">Ziel und Tempo</string>
+    <string name="calc_target_body" formatted="false">Aus deinem Wochentempo wird ein täglicher Abstand zum Erhaltungsbedarf: darunter zum Abnehmen, darüber zum Zunehmen. Berechnete Ziele bleiben zwischen 800 und 6.000 kcal, daher kann es langsamer vorangehen als im gewählten Tempo. Die KI kann die Werte verfeinern, aber dein Telefon lehnt Antworten ab, die nicht aufgehen oder zu weit von den Formeln abweichen.</string>
+    <string name="calc_target_formula" formatted="false">Täglicher Abstand = Wochentempo(kg) × 7.700 ÷ 7\n1 kg ≈ 7.700 kcal · 1 lb ≈ 3.500 kcal</string>
+    <string name="calc_forecast_name" formatted="false">Gewichtsprognose</string>
+    <string name="calc_forecast_body" formatted="false">Zeigt, wann du dein Zielgewicht erreichen könntest, wenn du ab morgen dein Kalorienziel einhältst, und wohin dein Tempo der letzten Zeit führt. Nötig sind 7 vollständig erfasste Tage in den letzten 3 Wochen und 2 Gewichtseinträge. Ein leichterer Körper braucht weniger Energie, ein schwererer mehr. Deshalb wird der Fortschritt mit der Zeit langsamer. Der Datumsbereich zeigt, wie unsicher die Prognose ist.</string>
+    <string name="calc_forecast_formula" formatted="false">Tägliche Gewichtsänderung(kg) = (gegessene Kalorien − Erhaltungsbedarf) ÷ 7.700\nErhaltungsbedarf ändert sich um 10 × Aktivitätsfaktor pro kg</string>
+    <string name="calc_balance_name" formatted="false">Gesamtdefizit oder -überschuss</string>
+    <string name="calc_balance_body" formatted="false">„Fortschritt“ summiert den Abstand zwischen Erhaltungsbedarf und gegessenen Kalorien für jeden Tag, an dem du Essen erfasst hast, und nutzt dabei den Erhaltungsbedarf des jeweiligen Tages. Tage ohne Essenseinträge zählen nicht mit.</string>
+    <string name="calc_balance_formula" formatted="false">Gesamt = Erhaltungsbedarf − gegessene Kalorien, aufsummiert\nNoch offen = verbleibende kg × 7.700</string>
+    <string name="calc_sec_macros" formatted="false">Makronährstoff-Verteilung</string>
+    <string name="calc_macros_name" formatted="false">Protein-, Kohlenhydrat- und Fettziele</string>
+    <string name="calc_macros_body" formatted="false">Startwerte anhand deines Gewichts und Aktivitätslevels. Die KI kann Protein und Fett in Grenzen anpassen, Kohlenhydrate bekommen die restlichen Kalorien. Ist „Adaptive Ziele“ aus, kannst du die Werte selbst ändern oder sperren. In den Studien unten geht es um Protein; die Fettmenge ist ein eigener Startwert von Fud AI.</string>
+    <string name="calc_macros_formula" formatted="false">Protein: 0,8–2,2 g pro kg je nach Aktivitätslevel, beim Abnehmen plus 0,2\nFett: 0,6 g pro kg\nKohlenhydrate: restliche Kalorien ÷ 4</string>
+    <string name="calc_nutrients_name" formatted="false">Weitere Nährstoffziele</string>
+    <string name="calc_nutrients_body" formatted="false">Ballaststoffe, Zucker, Natrium, Vitamine, Mineralstoffe und weitere Ziele starten bei allen Erwachsenen mit denselben festen Mengen, nah an allgemeinen Empfehlungen. Die KI kann sie an dich anpassen, und selbst gesetzte Ziele bleiben erhalten. Wasser startet bei 2.000 ml und Fasten bei 16 Stunden. Beides wird nicht aus deinen Körperdaten berechnet.</string>
+    <string name="calc_nutrients_formula" formatted="false">Ballaststoffe 30 g · Zucker 50 g · Zugesetzter Zucker 25 g\nGesättigtes Fett 20 g · Natrium 2.300 mg\nKalium 3.500 mg · Koffein 400 mg</string>
+    <string name="calc_sec_food" formatted="false">Nährwerte</string>
+    <string name="calc_food_name" formatted="false">Woher die Nährwerte kommen</string>
+    <string name="calc_food_photo" formatted="false">Fotos, Sprache und Text: Die KI schätzt Kalorien, Makros und Nährstoffe.</string>
+    <string name="calc_food_label" formatted="false">Nährwerttabellen: Die KI liest die Tabelle, und dein Telefon rechnet sie auf deine Portion um.</string>
+    <string name="calc_food_barcode" formatted="false">Barcodes: Die Werte kommen von Open Food Facts oder von USDA FoodData Central, wenn du deinen eigenen Schlüssel hinzugefügt hast.</string>
+    <string name="calc_food_usda" formatted="false">Ist „USDA-Referenzwerte“ an, kommen Kalorien und Makros passender Lebensmittel aus USDA-Daten statt von der KI.</string>
+    <string name="calc_food_check" formatted="false">Die KI kann sich bei Lebensmitteln und Portionen irren. Prüfe also das Etikett bei allem, was du oft isst.</string>
+    <string name="calc_sec_workouts" formatted="false">Training</string>
+    <string name="calc_workouts_name" formatted="false">Trainingskalorien</string>
+    <string name="calc_workouts_body" formatted="false">Geschätzt aus der Übung, deiner Anstrengung, der Zeit und deinem Gewicht. Dabei zählt nur die Energie über dem Ruheverbrauch. Bei Kraftsätzen ohne Timer schätzt Fud AI die Zeit aus deinen Sätzen und Wiederholungen. Diese Kalorien dienen nur zur Information und ändern nie dein Kalorienziel.</string>
+    <string name="calc_workouts_formula" formatted="false">kcal = (MET − 1) × 3,5 × Gewicht(kg) ÷ 200 × Minuten\nMittlere Anstrengung: Gehen 3,8 MET, Laufen 8,5 MET, Krafttraining mit Timer 5 MET</string>
+    <string name="calc_sec_scores" formatted="false">Gesundheitswerte</string>
+    <string name="calc_diet_name" formatted="false">Ernährungsqualität</string>
+    <string name="calc_diet_body" formatted="false">Bewertet die Nährstoffe in deinen erfassten Lebensmitteln von 0 bis 100. Mehr Ballaststoffe, ungesättigtes Fett, Protein, Omega-3, Vitamine und Mineralstoffe erhöhen den Wert. Mehr zugesetzter Zucker, gesättigtes Fett und Natrium senken ihn. Nötig sind 3 Tage mit genügend Angaben. Der Wert folgt allgemeinen Ernährungsempfehlungen, ist aber nicht der offizielle Healthy Eating Index, der Lebensmittelgruppen zählt.</string>
+    <string name="calc_diet_formula" formatted="false">Wert = erreichte Punkte ÷ mögliche Punkte × 100</string>
+    <string name="calc_age_name" formatted="false">Gesundheitsalter</string>
+    <string name="calc_age_body" formatted="false">Geht von deinem Alter aus und zählt für Gewicht, Aktivität, Ernährungsqualität und Wasser Jahre hinzu oder ab, höchstens 8 Jahre nach unten oder 12 Jahre nach oben. Die Jahre hat Fud AI selbst aus großen Studien abgeleitet und gerundet. Diese beschreiben Gruppen von Menschen, nicht dich. Der Wert ist also ein grober Anhaltspunkt und keine medizinische Beurteilung. Die Studienlage zu Wasser ist schwach, daher zählt es höchstens ein halbes Jahr.</string>
+    <string name="calc_age_formula" formatted="false">Gesundheitsalter = dein Alter + Gewicht + Aktivität + Ernährungsqualität + Wasser</string>
+    <string name="calc_sec_body" formatted="false">Körpermessungen</string>
+    <string name="calc_scale_name" formatted="false">Körperfett von einer Bluetooth-Waage</string>
+    <string name="calc_scale_body" formatted="false">Manche Waagen senden den elektrischen Widerstand deines Körpers. Fud AI berechnet daraus mit veröffentlichten Gleichungen das Körperfett und nutzt bei hohem Aktivitätslevel die Gleichung für Sportler. Die Gleichungen wurden mit Geräten entwickelt, die von der Hand zum Fuß messen. Achte deshalb mehr auf den Trend als auf die Zahl. Der Wert kann von dem in der App deiner Waage abweichen. Bei „Andere“ wird der Durchschnitt der Ergebnisse für Männer und Frauen genommen.</string>
+    <string name="calc_scale_formula" formatted="false">Fettfreie Masse, mit H = Größe(cm), R = Ohm, W = Gewicht(kg)\nMänner: −10,68 + 0,65×H²÷R + 0,26×W + 0,02×R\nFrauen: −9,53 + 0,69×H²÷R + 0,17×W + 0,02×R\nSportler: −2,261 + 0,327×H²÷R + 0,525×W (Männer + 5,462)\nKörperfett = 1 − fettfreie Masse ÷ Gewicht</string>
+    <string name="calc_tape_name" formatted="false">Körperfett per Maßband</string>
+    <string name="calc_tape_body" formatted="false">Die Methode der US Navy, berechnet aus Hals, Taille und Größe, bei Frauen zusätzlich aus der Hüfte. Sie liegt typischerweise um 3 bis 4 Prozentpunkte daneben. Bei „Andere“ gilt die Formel für Männer.</string>
+    <string name="calc_tape_formula" formatted="false">Männer: 495 ÷ (1,0324 − 0,19077×log(Taille − Hals) + 0,15456×log(Größe)) − 450\nFrauen: 495 ÷ (1,29579 − 0,35004×log(Taille + Hüfte − Hals) + 0,221×log(Größe)) − 450</string>
+    <string name="calc_ratios_name" formatted="false">Taillenverhältnisse und Körperbau</string>
+    <string name="calc_ratios_body" formatted="false">Taille ÷ Hüfte und Taille ÷ Größe zeigen, wo dein Körperfett sitzt. Die Weltgesundheitsorganisation bringt Taille ÷ Hüfte ab 0,90 bei Männern und ab 0,85 bei Frauen mit höheren Gesundheitsrisiken in Verbindung. In Großbritannien lautet die Empfehlung, dass die Taille weniger als die halbe Körpergröße messen soll. Der Körperbau ergibt sich aus Größe ÷ Handgelenk. Er beschreibt deine Statur, nicht deine Gesundheit.</string>
+    <string name="calc_ratios_formula" formatted="false">Zierlicher Körperbau: über 10,4 (Männer) oder 11,0 (Frauen)\nKräftiger Körperbau: unter 9,6 (Männer) oder 10,1 (Frauen)</string>
+    <string name="calc_health_age_outside_workouts" formatted="false">Ist „Ich trainiere außerhalb von Fud AI“ an, kommen durch Einträge, die weniger Bewegung zeigen, gar keine Jahre hinzu.</string>
+</resources>

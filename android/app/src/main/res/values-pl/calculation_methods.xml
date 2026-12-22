@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by scripts/build_calculation_methods.py from shared/calculation-methods/text. -->
+<resources>
+    <string name="calc_intro_title" formatted="false">Skąd się biorą Twoje liczby w Fud AI</string>
+    <string name="calc_intro_body" formatted="false">Najpierw telefon oblicza ze wzorów wstępne oszacowanie. Jeśli chodzi o cele, AI dopasowuje je potem do Twoich wpisów, a telefon sprawdza odpowiedź. Gdy AI jest niedostępna, cele wynikają z samych wzorów.</string>
+    <string name="calc_intro_when" formatted="false">Cele są ustalane podczas pierwszej konfiguracji, a później zawsze, gdy stukniesz „Przelicz cele”, włączysz „Cele adaptacyjne”, włączysz lub wyłączysz „Spalanie energii”, oraz mniej więcej raz w tygodniu, gdy „Cele adaptacyjne” są włączone. Pierwsza konfiguracja i cotygodniowa aktualizacja nigdy nie zużywają darmowych skanów Fud AI: bez subskrypcji zamiast AI używane są wzory.</string>
+    <string name="calc_sent_title" formatted="false">Co otrzymuje Twój dostawca AI</string>
+    <string name="calc_sent_body" formatted="false">Do ustalenia celów Fud AI wysyła Twój profil, obecne cele, wyniki wzorów, dzienne sumy wartości odżywczych, wagę, tkankę tłuszczową i obwody ciała z datami, liczbę i czas treningów, serie i powtórzenia, „Własne instrukcje AI”, a przy włączonej opcji „Spalanie energii” także energię z Health Connect. Nazwy posiłków, notatki, zdjęcia, składniki i nazwy ćwiczeń nie są do tego wysyłane.</string>
+    <string name="calc_sec_bmr" formatted="false">Metabolizm spoczynkowy (BMR)</string>
+    <string name="calc_mifflin_name" formatted="false">Równanie Mifflina–St Jeora</string>
+    <string name="calc_mifflin_body" formatted="false">Energia, którą organizm zużywa w spoczynku. Używane, gdy w profilu nie ma procentu tkanki tłuszczowej. Dla opcji „Inne” stosuje się wzór dla kobiet.</string>
+    <string name="calc_mifflin_formula" formatted="false">Mężczyźni: 10×masa ciała(kg) + 6,25×wzrost(cm) − 5×wiek + 5\nKobiety: 10×masa ciała(kg) + 6,25×wzrost(cm) − 5×wiek − 161</string>
+    <string name="calc_katch_name" formatted="false">Równanie Katcha–McArdle’a</string>
+    <string name="calc_katch_body" formatted="false">Używane, gdy w profilu jest procent tkanki tłuszczowej. Liczy z beztłuszczowej masy ciała (BMC), a nie z całkowitej wagi. Szacunek z pomiaru centymetrem nie jest tu używany.</string>
+    <string name="calc_katch_formula" formatted="false">BMR = 370 + 21,6 × BMC(kg)\nBMC = masa ciała × (1 − procent tkanki tłuszczowej)</string>
+    <string name="calc_sec_maintenance" formatted="false">Kalorie na utrzymanie wagi (TDEE)</string>
+    <string name="calc_sec_maintenance_body" formatted="false">Kalorie, przy których Twoja waga się nie zmienia. Fud AI korzysta z najlepszego dostępnego oszacowania: najpierw z Twoich wpisów, potem z opcji „Spalanie energii”, a na końcu z poziomu aktywności.</string>
+    <string name="calc_logs_name" formatted="false">Na podstawie Twoich wpisów jedzenia i wagi</string>
+    <string name="calc_logs_body" formatted="false">Porównuje to, ile jesz, ze zmianami wagi z ostatnich 4–13 tygodni. Potrzeba co najmniej 14 dni z pełnymi wpisami jedzenia i ważeń w 5 różnych dniach, więc zwykle zaczyna działać po około 3 tygodniach. Wynik jest łączony z oszacowaniem ze wzoru, a znak ± pokazuje typowy błąd.</string>
+    <string name="calc_logs_formula" formatted="false">Utrzymanie = średnia liczba zjedzonych kalorii − dzienna zmiana wagi(kg) × 7 700</string>
+    <string name="calc_burn_name" formatted="false">Na podstawie opcji „Spalanie energii”</string>
+    <string name="calc_burn_body" formatted="false">Gdy opcja „Spalanie energii” jest włączona, Fud AI uśrednia energię zapisaną w Health Connect z ostatnich 14 pełnych dni, o ile są dane z co najmniej 3 dni. Własne szacunki treningów z Fud AI są pomijane. Zegarki i telefony mogą się mylić co do spalonej energii, dlatego gdy uzbiera się wystarczająco dużo Twoich wpisów, to one stają się podstawą.</string>
+    <string name="calc_burn_formula" formatted="false">Średnia energia całkowita\nlub BMR + średnia energia aktywna</string>
+    <string name="calc_activity_name" formatted="false">Na podstawie poziomu aktywności</string>
+    <string name="calc_activity_body" formatted="false">Wstępne oszacowanie. Wybierz poziom, który obejmuje Twoje treningi, bo spalone na nich kalorie nie są doliczane osobno. Gdy opcja „Trenuję poza Fud AI” jest włączona, niższy wynik z opcji „Spalanie energii” jest pomijany. Mnożniki to powszechnie stosowane przybliżenia; zalecenia w podanym źródle używają wartości od 1,40 do 2,40.</string>
+    <string name="calc_activity_formula" formatted="false">Utrzymanie = BMR × mnożnik aktywności</string>
+    <string name="calc_activity_factors" formatted="false">Siedzący: 1,2 · Lekki: 1,375 · Umiarkowany: 1,465 · Aktywny: 1,55 · Bardzo aktywny: 1,725 · Extra aktywny: 1,9</string>
+    <string name="calc_sec_target" formatted="false">Cel kalorii dla celu</string>
+    <string name="calc_target_name" formatted="false">Cel i tempo</string>
+    <string name="calc_target_body" formatted="false">Tygodniowe tempo zamienia się w dzienną różnicę: poniżej kalorii na utrzymanie, aby schudnąć, lub powyżej, aby przytyć. Obliczone cele mieszczą się zawsze między 800 a 6 000 kcal, więc postępy mogą być wolniejsze niż wybrane tempo. AI może doprecyzować liczby, ale telefon odrzuci odpowiedź, w której się nie zgadzają lub zbytnio odbiegają od wzorów.</string>
+    <string name="calc_target_formula" formatted="false">Dzienna różnica = tygodniowe tempo(kg) × 7 700 ÷ 7\n1 kg ≈ 7 700 kcal · 1 lb ≈ 3 500 kcal</string>
+    <string name="calc_forecast_name" formatted="false">Prognoza wagi</string>
+    <string name="calc_forecast_body" formatted="false">Pokazuje, kiedy możesz osiągnąć wagę docelową, jeśli od jutra będziesz jeść zgodnie z celem kalorii, i dokąd prowadzi Twoje ostatnie tempo. Potrzeba 7 dni z pełnymi wpisami jedzenia z ostatnich 3 tygodni i 2 ważeń. Lżejsze ciało potrzebuje mniej energii, a cięższe więcej, więc z czasem postępy zwalniają. Zakres dat pokazuje, jak niepewna jest prognoza.</string>
+    <string name="calc_forecast_formula" formatted="false">Dzienna zmiana wagi(kg) = (zjedzone kalorie − utrzymanie) ÷ 7 700\nUtrzymanie zmienia się o 10 × mnożnik aktywności na każdy kg</string>
+    <string name="calc_balance_name" formatted="false">Łączny deficyt lub nadwyżka</string>
+    <string name="calc_balance_body" formatted="false">„Postęp” sumuje różnicę między kaloriami na utrzymanie a zjedzonymi z każdego dnia, w którym zapisano jedzenie, licząc utrzymanie z tego właśnie dnia. Dni bez wpisów jedzenia są pomijane.</string>
+    <string name="calc_balance_formula" formatted="false">Razem = utrzymanie − zjedzone kalorie, suma ze wszystkich dni\nZostało = brakujące kg × 7 700</string>
+    <string name="calc_sec_macros" formatted="false">Podział makroskładników</string>
+    <string name="calc_macros_name" formatted="false">Cele dla białka, węglowodanów i tłuszczu</string>
+    <string name="calc_macros_body" formatted="false">Wartości początkowe na podstawie Twojej wagi i poziomu aktywności. AI może zmieniać białko i tłuszcz w ustalonych granicach, a na węglowodany przypadają pozostałe kalorie. Gdy „Cele adaptacyjne” są wyłączone, możesz samodzielnie edytować lub zablokować te wartości. Badania poniżej dotyczą białka; ilość tłuszczu to własna wartość początkowa Fud AI.</string>
+    <string name="calc_macros_formula" formatted="false">Białko: 0,8–2,2 g na kg zależnie od poziomu aktywności, plus 0,2 przy redukcji\nTłuszcz: 0,6 g na kg\nWęglowodany: pozostałe kalorie ÷ 4</string>
+    <string name="calc_nutrients_name" formatted="false">Cele innych składników odżywczych</string>
+    <string name="calc_nutrients_body" formatted="false">Cele dla błonnika, cukru, sodu, witamin, minerałów i innych składników zaczynają się od tych samych stałych ilości dla każdej dorosłej osoby, zbliżonych do ogólnych zaleceń. AI może dopasować je do Ciebie, a cele ustawione przez Ciebie zostają bez zmian. Woda zaczyna się od 2 000 ml, a post od 16 godzin. Żadna z tych wartości nie jest obliczana z danych o Twoim ciele.</string>
+    <string name="calc_nutrients_formula" formatted="false">Błonnik 30 g · Cukier 50 g · Cukier dodany 25 g\nTłuszcze nasycone 20 g · Sód 2 300 mg\nPotas 3 500 mg · Kofeina 400 mg</string>
+    <string name="calc_sec_food" formatted="false">Wartości odżywcze</string>
+    <string name="calc_food_name" formatted="false">Skąd pochodzą dane o jedzeniu</string>
+    <string name="calc_food_photo" formatted="false">Zdjęcia, głos i tekst: AI szacuje kalorie, makro i składniki odżywcze.</string>
+    <string name="calc_food_label" formatted="false">Etykiety: AI odczytuje etykietę, a telefon przelicza wartości na Twoją porcję.</string>
+    <string name="calc_food_barcode" formatted="false">Kody kreskowe: wartości pochodzą z Open Food Facts albo z USDA FoodData Central, jeśli dodasz własny klucz.</string>
+    <string name="calc_food_usda" formatted="false">Gdy „Wartości referencyjne USDA” są włączone, kalorie i makro pasujących produktów pochodzą z danych USDA, a nie od AI.</string>
+    <string name="calc_food_check" formatted="false">AI może się mylić co do produktów i porcji, więc przy tym, co jesz często, sprawdzaj etykietę.</string>
+    <string name="calc_sec_workouts" formatted="false">Treningi</string>
+    <string name="calc_workouts_name" formatted="false">Kalorie z treningów</string>
+    <string name="calc_workouts_body" formatted="false">Szacowane na podstawie ćwiczenia, wysiłku, czasu i Twojej wagi; liczy się tylko energia ponad spoczynkową. Przy seriach siłowych bez stopera Fud AI szacuje czas z serii i powtórzeń. Te kalorie mają charakter informacyjny i nigdy nie zmieniają Twojego celu kalorii.</string>
+    <string name="calc_workouts_formula" formatted="false">kcal = (MET − 1) × 3,5 × masa ciała(kg) ÷ 200 × minuty\nUmiarkowany wysiłek: chodzenie 3,8 MET, bieganie 8,5 MET, serie siłowe ze stoperem 5 MET</string>
+    <string name="calc_sec_scores" formatted="false">Wyniki zdrowotne</string>
+    <string name="calc_diet_name" formatted="false">Jakość diety</string>
+    <string name="calc_diet_body" formatted="false">Ocenia składniki odżywcze w zapisanym jedzeniu od 0 do 100. Więcej błonnika, tłuszczów nienasyconych, białka, omega-3, witamin i minerałów podnosi wynik. Więcej cukru dodanego, tłuszczów nasyconych i sodu go obniża. Potrzeba 3 dni z wystarczająco szczegółowymi danymi. Wynik opiera się na ogólnych zaleceniach żywieniowych, ale to nie jest oficjalny Healthy Eating Index, który liczy grupy produktów.</string>
+    <string name="calc_diet_formula" formatted="false">Wynik = zdobyte punkty ÷ możliwe punkty × 100</string>
+    <string name="calc_age_name" formatted="false">Wiek zdrowotny</string>
+    <string name="calc_age_body" formatted="false">Zaczyna się od Twojego wieku i dodaje lub odejmuje lata za wagę, aktywność, jakość diety i wodę, najwyżej 8 lat w dół lub 12 lat w górę. Te lata to własna, zaokrąglona interpretacja dużych badań przez Fud AI. Badania opisują grupy ludzi, a nie Ciebie, więc to orientacyjna wskazówka, a nie ocena medyczna. Dowody dotyczące wody są słabe, dlatego liczy się ona za najwyżej pół roku.</string>
+    <string name="calc_age_formula" formatted="false">Wiek zdrowotny = Twój wiek + waga + aktywność + jakość diety + woda</string>
+    <string name="calc_sec_body" formatted="false">Pomiary ciała</string>
+    <string name="calc_scale_name" formatted="false">Tkanka tłuszczowa z wagi Bluetooth</string>
+    <string name="calc_scale_body" formatted="false">Niektóre wagi przesyłają opór elektryczny ciała. Fud AI przelicza go na tkankę tłuszczową według opublikowanych równań, a przy wysokim poziomie aktywności stosuje równanie dla sportowców. Powstały one dla urządzeń mierzących od dłoni do stopy, więc bardziej ufaj trendowi niż samej liczbie. Wynik może się różnić od tego w aplikacji wagi. Dla opcji „Inne” liczona jest średnia z wyników dla mężczyzn i kobiet.</string>
+    <string name="calc_scale_formula" formatted="false">Masa beztłuszczowa, gdzie H = wzrost(cm), R = opór(Ω), W = masa ciała(kg)\nMężczyźni: −10,68 + 0,65×H²÷R + 0,26×W + 0,02×R\nKobiety: −9,53 + 0,69×H²÷R + 0,17×W + 0,02×R\nSportowcy: −2,261 + 0,327×H²÷R + 0,525×W (mężczyźni + 5,462)\nTkanka tłuszczowa = 1 − masa beztłuszczowa ÷ masa ciała</string>
+    <string name="calc_tape_name" formatted="false">Tkanka tłuszczowa z pomiaru centymetrem</string>
+    <string name="calc_tape_body" formatted="false">Metoda marynarki wojennej USA: z obwodu szyi i talii oraz wzrostu, a u kobiet także z obwodu bioder. Zwykle myli się o 3–4 punkty procentowe. Dla opcji „Inne” stosuje się wzór dla mężczyzn.</string>
+    <string name="calc_tape_formula" formatted="false">Mężczyźni: 495 ÷ (1,0324 − 0,19077×log(talia − szyja) + 0,15456×log(wzrost)) − 450\nKobiety: 495 ÷ (1,29579 − 0,35004×log(talia + biodra − szyja) + 0,221×log(wzrost)) − 450</string>
+    <string name="calc_ratios_name" formatted="false">Proporcje talii i budowa ciała</string>
+    <string name="calc_ratios_body" formatted="false">Talia ÷ biodra i talia ÷ wzrost pokazują, gdzie odkłada się u Ciebie tłuszcz. Światowa Organizacja Zdrowia wiąże wynik talia ÷ biodra od 0,90 u mężczyzn i od 0,85 u kobiet z większym ryzykiem dla zdrowia. Brytyjskie zalecenia mówią, by talia była mniejsza niż połowa wzrostu. Budowa ciała to wzrost ÷ nadgarstek. Opisuje Twoją sylwetkę, a nie zdrowie.</string>
+    <string name="calc_ratios_formula" formatted="false">Drobna budowa: powyżej 10,4 (mężczyźni) lub 11,0 (kobiety)\nMasywna budowa: poniżej 9,6 (mężczyźni) lub 10,1 (kobiety)</string>
+    <string name="calc_health_age_outside_workouts" formatted="false">Gdy opcja „Trenuję poza Fud AI” jest włączona, wpisy pokazujące mniej ruchu w ogóle nie dodają lat.</string>
+</resources>

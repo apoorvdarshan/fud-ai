@@ -1309,10 +1309,6 @@
     <string name="settings_notif_goal_alerts">Meldingen bij bereikt doel</string>
     <string name="settings_notif_app_updates">App-updates</string>
     <string name="settings_notif_none_selected">Er is geen meldingstype geselecteerd. Je kunt meldingen toegestaan laten en alle appherinneringen uit laten staan.</string>
-    <string name="settings_calc_calorie_target">Caloriedoel voor je doel</string>
-    <string name="settings_calc_maintenance">Onderhoud en doelaanpassing</string>
-    <string name="settings_calc_macro_split">Macronutriëntenverdeling</string>
-    <string name="settings_calc_micro_values">Micronutriëntwaarden</string>
     <string name="settings_not_medical_advice">Geen medisch advies</string>
     <string name="settings_reset_autobalance">Terug naar auto-balans</string>
     <string name="settings_pace_loss_format">%1$s/week afvallen</string>
@@ -1331,33 +1327,6 @@
     <string name="import_note">Wordt met de exacte voedingswaarden van de afzender aan je logboek toegevoegd. Geen foto inbegrepen.</string>
     <string name="import_add_to_log">Toevoegen aan logboek</string>
     <string name="import_add_to_log_many_format">%1$d toevoegen aan logboek · %2$d kcal</string>
-    <string name="settings_calc_intro">Je dagelijkse calorie- en macrodoelen worden door AI bepaald. Wanneer je op ‘Doelen herberekenen’ tikt — of automatisch ongeveer één keer per week als Adaptieve doelen aanstaat — stuurt Fud AI je profiel, de onderstaande referentieformules, geaggregeerde privacyvriendelijke dagelijkse voedingstotalen, nauwkeurige gedateerde metingen van gewicht, lichaamsvet en lichaamsomtrek, geaggregeerde aantallen trainingen, duur, sets en herhalingen, en optionele energiegegevens uit Health Connect naar je AI-provider. Namen van voedingsmiddelen, notities, foto’s, ingrediënten en namen van oefeningen worden niet voor deze berekening verstuurd. De AI begint bij deze wetenschappelijk onderbouwde formules en past ze aan je echte gegevens aan om je werkelijke onderhoudsbehoefte en doelen te schatten.</string>
-    <string name="settings_calc_sec_bmr">Ruststofwisseling (BMR)</string>
-    <string name="settings_calc_sec_tdee">Dagelijks energieverbruik (TDEE)</string>
-    <string name="settings_calc_mifflin_name">Mifflin-St Jeor-vergelijking</string>
-    <string name="settings_calc_mifflin_used">Standaardformule voor de ruststofwisseling. Wordt gebruikt wanneer lichaamsvet niet beschikbaar is.</string>
-    <string name="settings_calc_mifflin_formula">Mannen: 10×gewicht(kg) + 6,25×lengte(cm) − 5×leeftijd + 5\nVrouwen: 10×gewicht(kg) + 6,25×lengte(cm) − 5×leeftijd − 161</string>
-    <string name="settings_calc_katch_name">Katch-McArdle-vergelijking</string>
-    <string name="settings_calc_katch_used">Wordt altijd gebruikt wanneer je een lichaamsvetpercentage hebt ingevoerd. BMR wordt afgeleid uit vetvrije massa in plaats van totaalgewicht.</string>
-    <string name="settings_calc_katch_formula">BMR = 370 + 21,6 × VVM(kg)\nVVM = gewicht × (1 − lichaamsvetpercentage)</string>
-    <string name="settings_calc_tdee_name">Activiteitsfactor-methode</string>
-    <string name="settings_calc_tdee_used">TDEE = BMR × activiteitsfactor. De factor hoort bij het door jou gekozen activiteitsniveau. Dit is de met de formule berekende onderhoudsbasis. Wanneer Energy Burn aanstaat, gebruikt de berekening in plaats daarvan het recente meetvenster voor energie uit Health Connect: gemeten totale energie wanneer er genoeg dagen beschikbaar zijn; anders de gemiddelde gemeten actieve energie + de formule-BMR.</string>
-    <string name="settings_calc_tdee_formula">Zittend: 1,2 · Licht: 1,375 · Gemiddeld: 1,465 · Actief: 1,55 · Zeer actief: 1,725 · Extreem actief: 1,9</string>
-    <string name="settings_calc_target_name">Onderhoud en doelaanpassing</string>
-    <string name="settings_calc_target_used">Onderhoud begint bij je TDEE — of, wanneer Energy Burn aanstaat, bij het recente meetvenster voor energie uit Health Connect in plaats van de formuleschatting: gemeten totale energie wanneer er genoeg dagen beschikbaar zijn; anders de gemiddelde gemeten actieve energie + de formule-BMR. De AI verfijnt het onderhoud aan de hand van je gelogde inname en gewichtstrend en past daarna je doel toe: een wekelijkse snelheid van gewichtsverandering wordt een dagelijks calorietekort voor afvallen of een calorieoverschot voor aankomen.</string>
-    <string name="settings_calc_target_logs">Zodra je genoeg eten en gewicht hebt gelogd, meestal na ongeveer 3 weken, bepalen je eigen gegevens je onderhoud, ook met Energieverbruik aan.</string>
-    <string name="settings_calc_target_formula">1 lb lichaamsvet ≈ 3.500 kcal · 1 kg ≈ 7.700 kcal\nJe wekelijkse snelheid ÷ 7 wordt van het onderhoud afgetrokken voor afvallen of erbij opgeteld voor aankomen om het dagelijkse caloriedoel vast te stellen.</string>
-    <string name="settings_calc_split_name">Doelen voor eiwitten, koolhydraten en vet</string>
-    <string name="settings_calc_split_used">De AI stemt eiwitten, koolhydraten en vet af op je caloriedoel en gebruikt deze referenties als richtlijn. Eiwit gebruikt activiteitsafhankelijke waarden op basis van het totale lichaamsgewicht; vet wordt bepaald uit lichaamsgewicht; koolhydraten vullen de rest. Je kunt elke waarde vergrendelen of zelf wijzigen in Instellingen.</string>
-    <string name="settings_calc_split_formula">Eiwit: ca. 0,8–2,2 g per kg afhankelijk van activiteitsniveau, iets hoger bij afvallen\nVet: ca. 0,6 g per kg lichaamsgewicht\nKoolhydraten: resterende calorieën ÷ 4 kcal/g</string>
-    <string name="settings_calc_micro_name">Schattingen per maaltijd</string>
-    <string name="settings_calc_micro_used">Calorieën, macro’s, vezels, suiker, verzadigd vet, cholesterol, cafeïne, natrium, kalium en andere gedetailleerde voedingswaarden per maaltijd zijn door AI gegenereerde schattingen op basis van de voedselfoto, stemtranscriptie of tekstbeschrijving via de door jou gekozen AI-provider.</string>
-    <string name="settings_calc_mifflin_citation">Mifflin MD, St Jeor ST, et al. (1990). ‘Een nieuwe voorspellende vergelijking voor energieverbruik in rust bij gezonde personen.’ Am J Clin Nutr 51(2):241–247.</string>
-    <string name="settings_calc_katch_citation">McArdle WD, Katch FI, Katch VL. Inspanningsfysiologie: voeding, energie en menselijk prestatievermogen, 7e druk. Lippincott Williams &amp; Wilkins, 2010.</string>
-    <string name="settings_calc_tdee_citation">Standaard-PAL-coëfficiënten (Physical Activity Level, lichamelijk activiteitsniveau) uit het gezamenlijke deskundigenoverleg van FAO/WHO/UNU over de menselijke energiebehoefte (2001). Ook breed toegepast door ACSM en in de USDA-voedingsrichtlijnen.</string>
-    <string name="settings_calc_target_citation">Hall KD, et al. (2011). ‘Kwantificering van het effect van energieonbalans op het lichaamsgewicht.’ Lancet 378(9793):826–837. De klassieke regel van 3.500 kcal per pond is afkomstig van Wishnofsky M (1958), Am J Clin Nutr 6:542–546.</string>
-    <string name="settings_calc_split_citation">Morton RW, et al. (2018). ‘Een systematische review, meta-analyse en meta-regressie van het effect van eiwitsuppletie op door krachttraining veroorzaakte toename in spiermassa en kracht.’ Br J Sports Med 52(6):376–384.</string>
-    <string name="settings_calc_micro_citation">De schattingen zijn gebaseerd op de trainingsgegevens van het onderliggende AI-model (USDA FoodData Central, voedingsetiketten van fabrikanten en wetenschappelijke literatuur). De nauwkeurigheid varieert per voedingsmiddel, de zichtbaarheid van de portiegrootte en het providermodel. Controleer bij voedingsmiddelen die je vaak logt altijd het etiket.</string>
     <string name="settings_not_medical_title">Geen medisch advies</string>
     <string name="settings_not_medical_body" formatted="false">Fud AI is een schattingshulpmiddel, geen klinisch instrument. Voorspellende formules hebben een inherente foutmarge (meestal ±10% voor het BMR). Raadpleeg een geregistreerde diëtist, arts of sportarts voordat je je voeding sterk aanpast — zeker als je een medische aandoening hebt, zwanger bent of borstvoeding geeft, jonger bent dan 18 of met een eetstoornis te maken hebt.</string>
     <string name="settings_waist_cm_format">Taille %1$.0f cm</string>

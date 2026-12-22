@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by scripts/build_calculation_methods.py from shared/calculation-methods/text. -->
+<resources>
+    <string name="calc_intro_title" formatted="false">كيف يحدد Fud AI أرقامك</string>
+    <string name="calc_intro_body" formatted="false">تحسب المعادلات على هاتفك تقديرًا أوليًا. وعند تحديد أهدافك، يعدّله الذكاء الاصطناعي وفق سجلاتك، ثم يتحقق هاتفك من النتيجة. وإذا لم يتوفر الذكاء الاصطناعي، تحدد المعادلات أهدافك وحدها.</string>
+    <string name="calc_intro_when" formatted="false">تُحدَّد الأهداف أثناء الإعداد، وعند الضغط على «إعادة حساب الأهداف»، وعند تشغيل «الأهداف التكيفية»، وعند تشغيل «حرق الطاقة» أو إيقافه، ومرة في الأسبوع تقريبًا ما دامت الأهداف التكيفية مفعّلة. لا يستهلك الإعداد ولا التحديث الأسبوعي أي عملية مسح مجانية من Fud AI؛ فبدون خطة تُستخدم المعادلات بدلًا من ذلك.</string>
+    <string name="calc_sent_title" formatted="false">ما الذي يتلقاه مزوّد الذكاء الاصطناعي</string>
+    <string name="calc_sent_body" formatted="false">لحساب الأهداف، يرسل Fud AI ملفك الشخصي وأهدافك الحالية ونتائج المعادلات وإجماليات التغذية اليومية، وقياسات الوزن ونسبة الدهون وشريط القياس مع تواريخها، وعدد التمارين ومدتها ومجموعاتها وتكراراتها، وما كتبته في «تعليمات مخصصة للذكاء الاصطناعي»، وبيانات الطاقة من Health Connect عند تشغيل حرق الطاقة. ولا تُرسل لهذا الغرض أسماء الأطعمة أو الملاحظات أو الصور أو المكوّنات أو أسماء التمارين.</string>
+    <string name="calc_sec_bmr" formatted="false">معدل الأيض الأساسي (BMR)</string>
+    <string name="calc_mifflin_name" formatted="false">معادلة ميفلين–سانت جيور</string>
+    <string name="calc_mifflin_body" formatted="false">الطاقة التي يستهلكها جسمك أثناء الراحة. تُستخدم هذه المعادلة عندما لا تكون نسبة دهون الجسم مدخلة في ملفك الشخصي. ومع خيار «آخر» تُستخدم معادلة النساء.</string>
+    <string name="calc_mifflin_formula" formatted="false">الرجال: 10×الوزن(كغ) + 6.25×الطول(سم) − 5×العمر + 5\nالنساء: 10×الوزن(كغ) + 6.25×الطول(سم) − 5×العمر − 161</string>
+    <string name="calc_katch_name" formatted="false">معادلة كاتش–مكاردل</string>
+    <string name="calc_katch_body" formatted="false">تُستخدم عندما تكون نسبة دهون الجسم مدخلة في ملفك الشخصي. وتعتمد على الكتلة الخالية من الدهون (LBM) بدلًا من الوزن الكلي. لا يُستخدم هنا التقدير المأخوذ من شريط القياس.</string>
+    <string name="calc_katch_formula" formatted="false">BMR = 370 + 21.6 × LBM(كغ)\nLBM = الوزن × (1 − نسبة دهون الجسم)</string>
+    <string name="calc_sec_maintenance" formatted="false">سعرات الحفاظ (TDEE)</string>
+    <string name="calc_sec_maintenance_body" formatted="false">السعرات التي تُبقي وزنك ثابتًا. يستخدم Fud AI أفضل تقدير متاح لديه: سجلاتك أولًا، ثم حرق الطاقة، ثم مستوى نشاطك.</string>
+    <string name="calc_logs_name" formatted="false">من سجلات طعامك ووزنك</string>
+    <string name="calc_logs_body" formatted="false">تقارن هذه الطريقة ما أكلته بتغيّر وزنك خلال آخر 4 إلى 13 أسبوعًا. وتحتاج إلى 14 يومًا مسجلًا بالكامل على الأقل وإلى تسجيل وزنك في 5 أيام، لذلك تبدأ عادةً بعد نحو 3 أسابيع. تُدمج النتيجة مع تقدير المعادلة، وتبيّن علامة ± مقدار الخطأ المعتاد.</string>
+    <string name="calc_logs_formula" formatted="false">سعرات الحفاظ = متوسط السعرات المتناولة − تغيّر الوزن اليومي(كغ) × 7,700</string>
+    <string name="calc_burn_name" formatted="false">من حرق الطاقة</string>
+    <string name="calc_burn_body" formatted="false">عند تشغيل حرق الطاقة، يحسب Fud AI متوسط الطاقة التي سجّلها Health Connect خلال آخر 14 يومًا كاملًا، متى توفرت بيانات 3 أيام على الأقل. ولا تدخل فيه تقديرات Fud AI نفسه للتمارين. قد تخطئ الساعات والهواتف في تقدير الطاقة التي تحرقها، لذلك تحل سجلاتك محلها متى أصبحت كافية.</string>
+    <string name="calc_burn_formula" formatted="false">متوسط إجمالي الطاقة\nأو BMR + متوسط الطاقة النشطة</string>
+    <string name="calc_activity_name" formatted="false">من مستوى نشاطك</string>
+    <string name="calc_activity_body" formatted="false">هذا هو التقدير الأولي. اختر مستوى يشمل تمارينك، لأن سعرات التمارين لا تُضاف فوقه. وعند تشغيل «أتمرّن خارج Fud AI»، يُتجاهل رقم حرق الطاقة إذا كان أقل من هذا التقدير. المعاملات أرقام تقريبية شائعة؛ أما إرشادات المصدر فتستخدم من 1.40 إلى 2.40.</string>
+    <string name="calc_activity_formula" formatted="false">سعرات الحفاظ = BMR × معامل النشاط</string>
+    <string name="calc_activity_factors" formatted="false">خامل: 1.2 · خفيف: 1.375 · متوسط: 1.465 · نشط: 1.55 · نشط جدًا: 1.725 · نشط للغاية: 1.9</string>
+    <string name="calc_sec_target" formatted="false">هدف السعرات الحرارية للهدف</string>
+    <string name="calc_target_name" formatted="false">الهدف والوتيرة</string>
+    <string name="calc_target_body" formatted="false">تتحول وتيرتك الأسبوعية إلى فارق يومي تحت سعرات الحفاظ لخسارة الوزن، أو فوقها لزيادته. تبقى الأهداف المحسوبة بين 800 و6,000 سعرة حرارية، لذلك قد يكون التقدم أبطأ من الوتيرة التي اخترتها. قد يضبط الذكاء الاصطناعي الأرقام، لكن هاتفك يرفض أي نتيجة لا يستقيم حسابها أو تبتعد كثيرًا عن المعادلات.</string>
+    <string name="calc_target_formula" formatted="false">الفارق اليومي = الوتيرة الأسبوعية(كغ) × 7,700 ÷ 7\nكل 1 كغ ≈ 7,700 سعرة حرارية · كل 1 رطل ≈ 3,500 سعرة حرارية</string>
+    <string name="calc_forecast_name" formatted="false">توقعات الوزن</string>
+    <string name="calc_forecast_body" formatted="false">تبيّن متى قد تبلغ وزن الهدف إذا التزمت بهدف السعرات ابتداءً من الغد، وإلى أين تقودك وتيرتك الأخيرة. وتحتاج إلى 7 أيام مسجلة بالكامل خلال آخر 3 أسابيع وإلى تسجيل الوزن مرتين. الجسم الأخف يحتاج إلى طاقة أقل والأثقل إلى طاقة أكثر، لذلك يتباطأ التقدم مع الوقت. ويبيّن نطاق التواريخ مدى عدم اليقين في التوقع.</string>
+    <string name="calc_forecast_formula" formatted="false">تغيّر الوزن اليومي(كغ) = (السعرات المتناولة − سعرات الحفاظ) ÷ 7,700\nتتغير سعرات الحفاظ بمقدار 10 × معامل النشاط لكل كغ</string>
+    <string name="calc_balance_name" formatted="false">إجمالي العجز أو الفائض</string>
+    <string name="calc_balance_body" formatted="false">يجمع قسم «التقدم» الفارق بين سعرات الحفاظ والسعرات المتناولة لكل يوم سجّلت فيه طعامًا، باستخدام سعرات الحفاظ الخاصة بذلك اليوم. ولا تُحتسب الأيام التي لم تسجّل فيها طعامًا.</string>
+    <string name="calc_balance_formula" formatted="false">الإجمالي = سعرات الحفاظ − السعرات المتناولة، مجموعًا لكل الأيام\nالمتبقي حتى الهدف = الوزن المتبقي(كغ) × 7,700</string>
+    <string name="calc_sec_macros" formatted="false">تقسيم المغذيات الكبرى</string>
+    <string name="calc_macros_name" formatted="false">أهداف البروتين والكربوهيدرات والدهون</string>
+    <string name="calc_macros_body" formatted="false">نقاط بداية مبنية على وزنك ومستوى نشاطك. قد يعدّل الذكاء الاصطناعي البروتين والدهون ضمن حدود، وتأخذ الكربوهيدرات السعرات المتبقية. عند إيقاف الأهداف التكيفية، يمكنك تعديلها أو تثبيتها بنفسك. الدراسات أدناه عن البروتين؛ أما كمية الدهون فهي نقطة بداية من وضع Fud AI.</string>
+    <string name="calc_macros_formula" formatted="false">البروتين: 0.8–2.2 غ لكل كغ حسب مستوى النشاط، مع زيادة 0.2 عند خسارة الوزن\nالدهون: 0.6 غ لكل كغ\nالكربوهيدرات: السعرات المتبقية ÷ 4</string>
+    <string name="calc_nutrients_name" formatted="false">أهداف العناصر الغذائية الأخرى</string>
+    <string name="calc_nutrients_body" formatted="false">أهداف الألياف والسكر والصوديوم والفيتامينات والمعادن وغيرها تنطلق من كميات ثابتة واحدة لكل البالغين، قريبة من التوصيات العامة. قد يعدّلها الذكاء الاصطناعي لتناسبك، وتبقى الأهداف التي تحددها بنفسك كما هي. يبدأ هدف الماء من 2,000 مل وهدف الصيام من 16 ساعة، ولا يُحسب أي منهما بناءً على جسمك.</string>
+    <string name="calc_nutrients_formula" formatted="false">الألياف 30 غ · السكر 50 غ · السكر المضاف 25 غ\nالدهون المشبعة 20 غ · الصوديوم 2,300 ملغ\nالبوتاسيوم 3,500 ملغ · الكافيين 400 ملغ</string>
+    <string name="calc_sec_food" formatted="false">القيم الغذائية</string>
+    <string name="calc_food_name" formatted="false">من أين تأتي القيم الغذائية</string>
+    <string name="calc_food_photo" formatted="false">الصور والصوت والنص: يقدّر الذكاء الاصطناعي السعرات والمغذيات الكبرى والعناصر الغذائية.</string>
+    <string name="calc_food_label" formatted="false">ملصقات القيم الغذائية: يقرأ الذكاء الاصطناعي الملصق، ويحسب هاتفك القيم بحسب حصتك.</string>
+    <string name="calc_food_barcode" formatted="false">الباركود: تأتي القيم من Open Food Facts، أو من USDA FoodData Central إذا أضفت مفتاحك الخاص.</string>
+    <string name="calc_food_usda" formatted="false">عند تشغيل «القيم المرجعية من USDA»، تأتي سعرات الأطعمة المطابقة ومغذياتها الكبرى من بيانات USDA بدلًا من الذكاء الاصطناعي.</string>
+    <string name="calc_food_check" formatted="false">قد يخطئ الذكاء الاصطناعي في الأطعمة والكميات، لذلك تحقّق من الملصق للأطعمة التي تأكلها كثيرًا.</string>
+    <string name="calc_sec_workouts" formatted="false">التمارين</string>
+    <string name="calc_workouts_name" formatted="false">سعرات التمارين</string>
+    <string name="calc_workouts_body" formatted="false">تُقدَّر من نوع التمرين وجهدك والمدة ووزنك، ولا تُحتسب إلا الطاقة التي تزيد على طاقة الراحة. في مجموعات القوة بدون مؤقت، يقدّر Fud AI المدة من مجموعاتك وتكراراتك. هذه السعرات للاطلاع فقط ولا تغيّر هدف السعرات أبدًا.</string>
+    <string name="calc_workouts_formula" formatted="false">السعرات الحرارية = (MET − 1) × 3.5 × الوزن(كغ) ÷ 200 × الدقائق\nجهد متوسط: المشي 3.8 MET، الجري 8.5 MET، تمارين القوة بالمؤقت 5 MET</string>
+    <string name="calc_sec_scores" formatted="false">المؤشرات الصحية</string>
+    <string name="calc_diet_name" formatted="false">جودة النظام الغذائي</string>
+    <string name="calc_diet_body" formatted="false">درجة من 0 إلى 100 للعناصر الغذائية في طعامك المسجّل. ترتفع مع زيادة الألياف والدهون غير المشبعة والبروتين وأوميغا 3 والفيتامينات والمعادن، وتنخفض مع زيادة السكر المضاف والدهون المشبعة والصوديوم. وتحتاج إلى 3 أيام فيها تفاصيل كافية. تتبع الدرجة الإرشادات الغذائية العامة، لكنها ليست Healthy Eating Index الرسمي الذي يعدّ المجموعات الغذائية.</string>
+    <string name="calc_diet_formula" formatted="false">الدرجة = النقاط المكتسبة ÷ النقاط الممكنة × 100</string>
+    <string name="calc_age_name" formatted="false">العمر الصحي</string>
+    <string name="calc_age_body" formatted="false">يبدأ من عمرك ويضيف سنوات أو يطرحها حسب الوزن والنشاط وجودة النظام الغذائي والماء، بحد أقصى 8 سنوات نزولًا أو 12 سنة صعودًا. هذه السنوات أرقام مقرّبة استخلصها Fud AI بنفسه من دراسات كبيرة. وتلك الدراسات تصف مجموعات من الناس، لا أنت، لذلك فهو دليل تقريبي وليس تقييمًا طبيًا. الأدلة على تأثير الماء ضعيفة، لذلك لا يُحتسب له أكثر من نصف سنة.</string>
+    <string name="calc_age_formula" formatted="false">العمر الصحي = عمرك + الوزن + النشاط + جودة النظام الغذائي + الماء</string>
+    <string name="calc_sec_body" formatted="false">مقاييس الجسم</string>
+    <string name="calc_scale_name" formatted="false">نسبة دهون الجسم من ميزان بلوتوث</string>
+    <string name="calc_scale_body" formatted="false">ترسل بعض الموازين المقاومة الكهربائية لجسمك. يحوّلها Fud AI إلى نسبة دهون الجسم بمعادلات منشورة، ويستخدم معادلة الرياضيين عند مستويات النشاط العالية. وُضعت هذه المعادلات باستخدام أجهزة تقيس من اليد إلى القدم، لذلك ثق بالاتجاه أكثر من الرقم. وقد تختلف النتيجة عن تطبيق ميزانك. ومع خيار «آخر» يُؤخذ متوسط نتيجتي الرجال والنساء.</string>
+    <string name="calc_scale_formula" formatted="false">الكتلة الخالية من الدهون، من الطول(سم) والمقاومة(أوم) والوزن(كغ)\nالرجال: −10.68 + 0.65×الطول²÷المقاومة + 0.26×الوزن + 0.02×المقاومة\nالنساء: −9.53 + 0.69×الطول²÷المقاومة + 0.17×الوزن + 0.02×المقاومة\nالرياضيون: −2.261 + 0.327×الطول²÷المقاومة + 0.525×الوزن (للرجال + 5.462)\nنسبة دهون الجسم = 1 − الكتلة الخالية من الدهون ÷ الوزن</string>
+    <string name="calc_tape_name" formatted="false">نسبة دهون الجسم من شريط القياس</string>
+    <string name="calc_tape_body" formatted="false">طريقة البحرية الأمريكية، من قياس الرقبة والخصر والطول، ومعها الوركان للنساء. يبلغ خطؤها المعتاد 3 إلى 4 نقاط مئوية. ومع خيار «آخر» تُستخدم معادلة الرجال.</string>
+    <string name="calc_tape_formula" formatted="false">الرجال: 495 ÷ (1.0324 − 0.19077×log(الخصر − الرقبة) + 0.15456×log(الطول)) − 450\nالنساء: 495 ÷ (1.29579 − 0.35004×log(الخصر + الوركان − الرقبة) + 0.221×log(الطول)) − 450</string>
+    <string name="calc_ratios_name" formatted="false">نسب الخصر وحجم البنية</string>
+    <string name="calc_ratios_body" formatted="false">تبيّن نسبة الخصر ÷ الوركين ونسبة الخصر ÷ الطول أين تتركز الدهون في جسمك. تربط منظمة الصحة العالمية نسبة الخصر ÷ الوركين البالغة 0.90 أو أكثر لدى الرجال و0.85 أو أكثر لدى النساء بمخاطر صحية أعلى. وتنصح الإرشادات البريطانية بإبقاء الخصر أقل من نصف الطول. أما حجم البنية فهو الطول ÷ المعصم، ويصف بنيتك لا صحتك.</string>
+    <string name="calc_ratios_formula" formatted="false">بنية صغيرة: أكثر من 10.4 (الرجال) أو 11.0 (النساء)\nبنية كبيرة: أقل من 9.6 (الرجال) أو 10.1 (النساء)</string>
+    <string name="calc_health_age_outside_workouts" formatted="false">عند تشغيل «أتمرّن خارج Fud AI»، لا تضيف السجلات التي تُظهر حركة أقل أي سنوات إطلاقًا.</string>
+</resources>

@@ -1348,10 +1348,6 @@
     <string name="settings_notif_goal_alerts">Alerty o osiągnięciu celu</string>
     <string name="settings_notif_app_updates">Aktualizacje aplikacji</string>
     <string name="settings_notif_none_selected">Nie wybrano żadnego rodzaju powiadomień. Możesz zostawić powiadomienia włączone i wyłączyć wszystkie przypomnienia aplikacji.</string>
-    <string name="settings_calc_calorie_target">Cel kalorii dla celu</string>
-    <string name="settings_calc_maintenance">Utrzymanie i korekta celu</string>
-    <string name="settings_calc_macro_split">Podział makroskładników</string>
-    <string name="settings_calc_micro_values">Wartości mikroelementów</string>
     <string name="settings_not_medical_advice">To nie jest porada medyczna</string>
     <string name="settings_reset_autobalance">Resetuj do automatycznego równoważenia</string>
     <string name="settings_pace_loss_format">Utrata %1$s/tydzień</string>
@@ -1372,33 +1368,6 @@
     <string name="import_note">Dodaje się do dziennika z dokładnymi wartościami odżywczymi od nadawcy. Bez zdjęcia.</string>
     <string name="import_add_to_log">Dodaj do dziennika</string>
     <string name="import_add_to_log_many_format">Dodaj %1$d do dziennika · %2$d kcal</string>
-    <string name="settings_calc_intro">Twoje dzienne cele kalorii i makro ustawia AI. Gdy stukniesz Przelicz cele — albo automatycznie co ok. tydzień, jeśli Cele adaptacyjne są włączone — Fud AI wysyła do dostawcy AI Twój profil, poniższe równania referencyjne, bezpieczne pod względem prywatności dzienne sumy żywieniowe, dokładne datowane pomiary wagi, tkanki tłuszczowej i obwodów, zagregowane liczby treningów, czas, serie i powtórzenia oraz opcjonalną energię z Health Connect. Nazwy posiłków, notatki, zdjęcia, składniki i nazwy ćwiczeń nie są wysyłane do tej kalkulacji. Zaczyna od tych recenzowanych wzorów, a potem dopasowuje je do Twoich danych, aby oszacować prawdziwe utrzymanie i cele.</string>
-    <string name="settings_calc_sec_bmr">Metabolizm spoczynkowy (BMR)</string>
-    <string name="settings_calc_sec_tdee">Dzienne wydatkowanie energii (TDEE)</string>
-    <string name="settings_calc_mifflin_name">Równanie Mifflina–St Jeora</string>
-    <string name="settings_calc_mifflin_used">Domyślny wzór metabolizmu spoczynkowego. Używany, gdy poziom tkanki tłuszczowej jest niedostępny.</string>
-    <string name="settings_calc_mifflin_formula">Mężczyźni: 10×masa ciała(kg) + 6,25×wzrost(cm) − 5×wiek + 5\nKobiety: 10×masa ciała(kg) + 6,25×wzrost(cm) − 5×wiek − 161</string>
-    <string name="settings_calc_katch_name">Równanie Katcha–McArdle’a</string>
-    <string name="settings_calc_katch_used">Używany zawsze, gdy podasz procent tkanki tłuszczowej. Oblicza BMR z beztłuszczowej masy ciała zamiast z masy całkowitej.</string>
-    <string name="settings_calc_katch_formula">BMR = 370 + 21,6 × BMC(kg)\nBMC = masa ciała × (1 − procent tkanki tłuszczowej)</string>
-    <string name="settings_calc_tdee_name">Metoda mnożnika aktywności</string>
-    <string name="settings_calc_tdee_used">TDEE = BMR × mnożnik aktywności. Mnożnik odpowiada wybranemu poziomowi aktywności. To bazowe utrzymanie ze wzoru. Gdy Spalanie energii jest włączone, kalkulacja używa zamiast tego niedawnego okna zmierzonej energii z Health Connect: zmierzona całkowita energia, gdy jest wystarczająco dni; w przeciwnym razie średnia zmierzona energia aktywna + BMR ze wzoru.</string>
-    <string name="settings_calc_tdee_formula">Siedzący: 1,2 · Lekki: 1,375 · Umiarkowany: 1,465 · Aktywny: 1,55 · Bardzo aktywny: 1,725 · Extra aktywny: 1,9</string>
-    <string name="settings_calc_target_name">Utrzymanie i korekta celu</string>
-    <string name="settings_calc_target_used">Utrzymanie zaczyna od TDEE — albo, gdy Spalanie energii jest włączone, od niedawnego okna zmierzonej energii z Health Connect zamiast szacunku ze wzoru: zmierzona całkowita energia, gdy jest wystarczająco dni; w przeciwnym razie średnia zmierzona energia aktywna + BMR ze wzoru. AI doprecyzowuje utrzymanie względem zapisanego spożycia i trendu wagi, potem stosuje Twój cel: tygodniowa zmiana wagi staje się dziennym deficytem (Schudnąć) lub nadwyżką (Przybrać).</string>
-    <string name="settings_calc_target_logs">Gdy zapiszesz wystarczająco dużo jedzenia i pomiarów wagi, zwykle po około 3 tygodniach, zapotrzebowanie na utrzymanie wagi wynika z Twoich własnych danych, nawet przy włączonym Spalaniu energii.</string>
-    <string name="settings_calc_target_formula">1 lb tkanki tłuszczowej ≈ 3500 kcal · 1 kg ≈ 7700 kcal\nTygodniowe tempo ÷ 7 jest odejmowane od zapotrzebowania (utrata) lub do niego dodawane (przyrost), aby ustalić dzienny cel kalorii.</string>
-    <string name="settings_calc_split_name">Cele dla białka, węglowodanów i tłuszczu</string>
-    <string name="settings_calc_split_used">AI dopasowuje białko, węglowodany i tłuszcz do celu kalorii, kierując się tymi wartościami referencyjnymi. Białko korzysta ze stawek zależnych od aktywności, liczonych od całkowitej masy ciała; tłuszcz jest ustalany z masy ciała; węglowodany uzupełniają resztę. Każdą wartość możesz zablokować lub edytować w Ustawieniach.</string>
-    <string name="settings_calc_split_formula">Białko: ok. 0,8–2,2 g na kg zależnie od poziomu aktywności (nieco więcej przy redukcji)\nTłuszcz: ok. 0,6 g na kg masy ciała\nWęglowodany: pozostałe kalorie ÷ 4 kcal/g</string>
-    <string name="settings_calc_micro_name">Szacunki dla każdego posiłku</string>
-    <string name="settings_calc_micro_used">Kalorie, makroskładniki, błonnik, cukier, tłuszcze nasycone, cholesterol, kofeina, sód, potas i inne szczegółowe wartości odżywcze zwracane dla każdego posiłku są szacunkami generowanymi przez AI na podstawie zdjęcia jedzenia, transkrypcji głosu lub opisu tekstowego przy użyciu wybranego dostawcy AI.</string>
-    <string name="settings_calc_mifflin_citation">Mifflin MD, St Jeor ST, et al. (1990). „Nowe równanie prognostyczne spoczynkowego wydatku energetycznego u osób zdrowych”. Am J Clin Nutr 51(2):241–247.</string>
-    <string name="settings_calc_katch_citation">McArdle WD, Katch FI, Katch VL. Fizjologia wysiłku: żywienie, energia i sprawność człowieka, wyd. 7. Lippincott Williams &amp; Wilkins, 2010.</string>
-    <string name="settings_calc_tdee_citation">Standardowe współczynniki PAL (poziomu aktywności fizycznej) ze wspólnej konsultacji ekspertów FAO/WHO/UNU dotyczącej zapotrzebowania energetycznego człowieka (2001). Są też powszechnie stosowane przez ACSM i w wytycznych żywieniowych USDA.</string>
-    <string name="settings_calc_target_citation">Hall KD, et al. (2011). „Ilościowe określenie wpływu nierównowagi energetycznej na masę ciała”. Lancet 378(9793):826–837. Klasyczna reguła 3500 kcal na funt pochodzi od Wishnofsky M (1958), Am J Clin Nutr 6:542–546.</string>
-    <string name="settings_calc_split_citation">Morton RW, et al. (2018). „Przegląd systematyczny, metaanaliza i metaregresja wpływu suplementacji białkiem na przyrost masy mięśniowej i siły wywołany treningiem oporowym”. Br J Sports Med 52(6):376–384.</string>
-    <string name="settings_calc_micro_citation">Szacunki opierają się na danych treningowych bazowego modelu AI (USDA FoodData Central, etykietach producentów i literaturze naukowej). Dokładność zależy od produktu, widoczności wielkości porcji i modelu dostawcy. W przypadku często rejestrowanych produktów zawsze porównuj wynik z etykietą.</string>
     <string name="settings_not_medical_title">To nie jest porada medyczna</string>
     <string name="settings_not_medical_body" formatted="false">Fud AI to narzędzie do szacowania, a nie instrument kliniczny. Równania predykcyjne mają nieodłączny błąd (zwykle ±10% dla BMR). Przed istotnymi zmianami w diecie skonsultuj się z dietetykiem, lekarzem lub specjalistą medycyny sportowej — zwłaszcza jeśli masz chorobę, jesteś w ciąży lub karmisz piersią, masz mniej niż 18 lat albo zmagasz się z zaburzeniami odżywiania.</string>
     <string name="settings_waist_cm_format">Talia %1$.0f cm</string>

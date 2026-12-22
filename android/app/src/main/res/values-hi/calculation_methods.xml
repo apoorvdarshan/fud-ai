@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by scripts/build_calculation_methods.py from shared/calculation-methods/text. -->
+<resources>
+    <string name="calc_intro_title" formatted="false">Fud AI आपके आँकड़े कैसे तय करता है</string>
+    <string name="calc_intro_body" formatted="false">आपके फ़ोन पर फ़ॉर्मूले पहला अनुमान निकालते हैं। लक्ष्य तय करते समय AI उसे आपके लॉग के हिसाब से बदलता है, और आपका फ़ोन नतीजे की जाँच करता है। AI उपलब्ध न हो, तो फ़ॉर्मूले अकेले ही आपके लक्ष्य तय करते हैं।</string>
+    <string name="calc_intro_when" formatted="false">लक्ष्य सेटअप के दौरान, “लक्ष्य पुनः गणना करें” पर टैप करने पर, अनुकूली लक्ष्य चालू करने पर, एनर्जी बर्न चालू या बंद करने पर, और अनुकूली लक्ष्य चालू रहने पर हफ़्ते में लगभग एक बार तय होते हैं। सेटअप और साप्ताहिक अपडेट में Fud AI का मुफ़्त स्कैन कभी खर्च नहीं होता; प्लान न हो तो उनमें फ़ॉर्मूले इस्तेमाल होते हैं।</string>
+    <string name="calc_sent_title" formatted="false">आपके AI प्रदाता को क्या मिलता है</string>
+    <string name="calc_sent_body" formatted="false">लक्ष्यों के लिए Fud AI आपकी प्रोफ़ाइल, मौजूदा लक्ष्य, फ़ॉर्मूलों के नतीजे, रोज़ के पोषण का कुल जोड़, तारीख के साथ वज़न, बॉडी फैट और टेप के माप, वर्कआउट की संख्या, अवधि, सेट और रेप्स, आपके कस्टम AI निर्देश और एनर्जी बर्न चालू होने पर Health Connect से मिली ऊर्जा का डेटा भेजता है। इसके लिए खाने के नाम, नोट्स, फ़ोटो, सामग्री और एक्सरसाइज़ के नाम नहीं भेजे जाते।</string>
+    <string name="calc_sec_bmr" formatted="false">विश्राम चयापचय (BMR)</string>
+    <string name="calc_mifflin_name" formatted="false">मिफ्लिन-सेंट जियोर समीकरण</string>
+    <string name="calc_mifflin_body" formatted="false">यह बताता है कि आराम की हालत में आपका शरीर कितनी ऊर्जा खर्च करता है। इसका इस्तेमाल तब होता है जब आपकी प्रोफ़ाइल में बॉडी फैट % न हो। “अन्य” के लिए महिलाओं का फ़ॉर्मूला इस्तेमाल होता है।</string>
+    <string name="calc_mifflin_formula" formatted="false">पुरुष: 10×वज़न(kg) + 6.25×ऊँचाई(cm) − 5×आयु + 5\nमहिलाएँ: 10×वज़न(kg) + 6.25×ऊँचाई(cm) − 5×आयु − 161</string>
+    <string name="calc_katch_name" formatted="false">कैच-मैकआर्डल समीकरण</string>
+    <string name="calc_katch_body" formatted="false">इसका इस्तेमाल तब होता है जब आपकी प्रोफ़ाइल में बॉडी फैट % हो। यह कुल वज़न के बजाय लीन मास (LBM) से हिसाब लगाता है। टेप के माप से निकला अनुमान यहाँ इस्तेमाल नहीं होता।</string>
+    <string name="calc_katch_formula" formatted="false">BMR = 370 + 21.6 × LBM(kg)\nLBM = वज़न × (1 − शरीर की वसा का प्रतिशत)</string>
+    <string name="calc_sec_maintenance" formatted="false">मेंटेनेंस कैलोरी (TDEE)</string>
+    <string name="calc_sec_maintenance_body" formatted="false">इतनी कैलोरी पर आपका वज़न स्थिर रहता है। Fud AI उपलब्ध अनुमानों में से सबसे अच्छा लेता है: पहले आपके लॉग, फिर एनर्जी बर्न, फिर आपका गतिविधि स्तर।</string>
+    <string name="calc_logs_name" formatted="false">आपके खाने और वज़न के लॉग से</string>
+    <string name="calc_logs_body" formatted="false">यह पिछले 4 से 13 हफ़्तों में खाई गई कैलोरी की तुलना आपके वज़न में आए बदलाव से करता है। इसके लिए कम से कम 14 पूरी तरह लॉग किए गए दिन और 5 दिनों का वज़न चाहिए, इसलिए यह आम तौर पर लगभग 3 हफ़्ते बाद शुरू होता है। नतीजे को फ़ॉर्मूले के अनुमान के साथ मिलाया जाता है, और ± बताता है कि इसमें आम तौर पर कितनी चूक हो सकती है।</string>
+    <string name="calc_logs_formula" formatted="false">मेंटेनेंस = खाई गई औसत कैलोरी − वज़न में रोज़ का बदलाव(kg) × 7,700</string>
+    <string name="calc_burn_name" formatted="false">एनर्जी बर्न से</string>
+    <string name="calc_burn_body" formatted="false">एनर्जी बर्न चालू होने पर Fud AI पिछले 14 पूरे दिनों में Health Connect में दर्ज ऊर्जा का औसत निकालता है, बशर्ते कम से कम 3 दिनों का डेटा हो। वर्कआउट के लिए Fud AI के अपने अनुमान इसमें शामिल नहीं होते। घड़ियाँ और फ़ोन खर्च हुई ऊर्जा का गलत अंदाज़ा लगा सकते हैं, इसलिए पर्याप्त लॉग होते ही उनकी जगह आपके लॉग इस्तेमाल होते हैं।</string>
+    <string name="calc_burn_formula" formatted="false">औसत कुल ऊर्जा\nया BMR + औसत सक्रिय ऊर्जा</string>
+    <string name="calc_activity_name" formatted="false">आपके गतिविधि स्तर से</string>
+    <string name="calc_activity_body" formatted="false">यह शुरुआती अनुमान है। ऐसा स्तर चुनें जिसमें आपके वर्कआउट भी शामिल हों, क्योंकि वर्कआउट की कैलोरी ऊपर से नहीं जोड़ी जाती। “मेरा वर्कआउट Fud AI के बाहर होता है” चालू होने पर, एनर्जी बर्न का आँकड़ा इस अनुमान से कम हो तो उसे नहीं लिया जाता। ये गुणक आम तौर पर इस्तेमाल होने वाले मोटे अनुमान हैं; स्रोत के दिशानिर्देशों में ये 1.40 से 2.40 तक हैं।</string>
+    <string name="calc_activity_formula" formatted="false">मेंटेनेंस = BMR × गतिविधि गुणक</string>
+    <string name="calc_activity_factors" formatted="false">गतिहीन: 1.2 · हल्का: 1.375 · मध्यम: 1.465 · सक्रिय: 1.55 · बहुत सक्रिय: 1.725 · अत्यधिक सक्रिय: 1.9</string>
+    <string name="calc_sec_target" formatted="false">लक्ष्य के लिए कैलोरी लक्ष्य</string>
+    <string name="calc_target_name" formatted="false">लक्ष्य और गति</string>
+    <string name="calc_target_body" formatted="false">आपकी साप्ताहिक गति से रोज़ का अंतर निकलता है: वज़न घटाने के लिए मेंटेनेंस से कम, बढ़ाने के लिए उससे ज़्यादा। गणना से निकले लक्ष्य 800 से 6,000 kcal के बीच रहते हैं, इसलिए प्रगति आपकी चुनी हुई गति से धीमी हो सकती है। AI इन संख्याओं को थोड़ा बदल सकता है, लेकिन जिस नतीजे का हिसाब न बैठे या जो फ़ॉर्मूलों से बहुत दूर हो, उसे आपका फ़ोन नहीं मानता।</string>
+    <string name="calc_target_formula" formatted="false">रोज़ का अंतर = साप्ताहिक गति(kg) × 7,700 ÷ 7\n1 kg ≈ 7,700 kcal · 1 lb ≈ 3,500 kcal</string>
+    <string name="calc_forecast_name" formatted="false">वज़न पूर्वानुमान</string>
+    <string name="calc_forecast_body" formatted="false">यह दिखाता है कि कल से अपने कैलोरी लक्ष्य के हिसाब से खाने पर आप लक्ष्य वज़न तक कब पहुँच सकते हैं, और आपकी हाल की गति आपको कहाँ ले जा रही है। इसके लिए पिछले 3 हफ़्तों में 7 पूरी तरह लॉग किए गए दिन और 2 वज़न रिकॉर्ड चाहिए। हल्के शरीर को कम और भारी शरीर को ज़्यादा ऊर्जा चाहिए, इसलिए समय के साथ प्रगति धीमी होती है। तारीखों की रेंज दिखाती है कि यह कितना अनिश्चित है।</string>
+    <string name="calc_forecast_formula" formatted="false">वज़न में रोज़ का बदलाव(kg) = (खाई गई कैलोरी − मेंटेनेंस) ÷ 7,700\nहर kg पर मेंटेनेंस में 10 × गतिविधि गुणक का बदलाव होता है</string>
+    <string name="calc_balance_name" formatted="false">कुल डेफ़िसिट या सरप्लस</string>
+    <string name="calc_balance_body" formatted="false">“प्रगति” में हर उस दिन के मेंटेनेंस और खाई गई कैलोरी का अंतर जोड़ा जाता है जिस दिन आपने खाना लॉग किया, और इसके लिए उसी दिन का मेंटेनेंस लिया जाता है। जिन दिनों खाना लॉग नहीं हुआ, वे नहीं गिने जाते।</string>
+    <string name="calc_balance_formula" formatted="false">कुल = मेंटेनेंस − खाई गई कैलोरी, सभी दिनों का जोड़\nअभी बाकी = बचे हुए kg × 7,700</string>
+    <string name="calc_sec_macros" formatted="false">मैक्रोन्यूट्रिएंट विभाजन</string>
+    <string name="calc_macros_name" formatted="false">प्रोटीन, कार्ब्स और फैट के लक्ष्य</string>
+    <string name="calc_macros_body" formatted="false">ये आपके वज़न और गतिविधि स्तर पर आधारित शुरुआती मान हैं। AI प्रोटीन और फैट को एक सीमा के भीतर बदल सकता है, और बची हुई कैलोरी कार्ब्स को मिलती है। अनुकूली लक्ष्य बंद होने पर आप इन्हें खुद बदल या लॉक कर सकते हैं। नीचे दिए गए अध्ययन प्रोटीन के बारे में हैं; फैट की मात्रा Fud AI का अपना शुरुआती मान है।</string>
+    <string name="calc_macros_formula" formatted="false">प्रोटीन: गतिविधि स्तर के अनुसार 0.8–2.2 g प्रति kg, वज़न घटाते समय 0.2 अतिरिक्त\nफैट: 0.6 g प्रति kg\nकार्ब्स: बची हुई कैलोरी ÷ 4</string>
+    <string name="calc_nutrients_name" formatted="false">अन्य पोषक तत्वों के लक्ष्य</string>
+    <string name="calc_nutrients_body" formatted="false">फ़ाइबर, चीनी, सोडियम, विटामिन, खनिज और बाकी लक्ष्य हर वयस्क के लिए एक जैसी तय मात्राओं से शुरू होते हैं, जो सामान्य सिफ़ारिशों के करीब हैं। AI इन्हें आपके हिसाब से बदल सकता है, और आपके खुद तय किए लक्ष्य वैसे ही रहते हैं। पानी का लक्ष्य 2,000 ml और उपवास का 16 घंटे से शुरू होता है। इन दोनों की गणना आपके शरीर के हिसाब से नहीं होती।</string>
+    <string name="calc_nutrients_formula" formatted="false">फ़ाइबर 30 g · चीनी 50 g · अतिरिक्त चीनी 25 g\nसंतृप्त फैट 20 g · सोडियम 2,300 mg\nपोटैशियम 3,500 mg · कैफ़ीन 400 mg</string>
+    <string name="calc_sec_food" formatted="false">खाने के पोषण मान</string>
+    <string name="calc_food_name" formatted="false">खाने के पोषण मान कहाँ से आते हैं</string>
+    <string name="calc_food_photo" formatted="false">फ़ोटो, आवाज़ और टेक्स्ट: AI कैलोरी, मैक्रो और पोषक तत्वों का अनुमान लगाता है।</string>
+    <string name="calc_food_label" formatted="false">पोषण लेबल: AI लेबल पढ़ता है और आपका फ़ोन आपकी सर्विंग के हिसाब से मान निकालता है।</string>
+    <string name="calc_food_barcode" formatted="false">बारकोड: मान Open Food Facts से आते हैं, या अगर आपने अपनी कुंजी जोड़ी है तो USDA FoodData Central से।</string>
+    <string name="calc_food_usda" formatted="false">USDA संदर्भ मान चालू होने पर, मेल खाने वाले खाद्य पदार्थों की कैलोरी और मैक्रो AI के बजाय USDA डेटा से आते हैं।</string>
+    <string name="calc_food_check" formatted="false">AI खाने और उसकी मात्रा को लेकर गलत हो सकता है, इसलिए जो चीज़ें आप अक्सर खाते हैं उनका लेबल जाँच लें।</string>
+    <string name="calc_sec_workouts" formatted="false">वर्कआउट</string>
+    <string name="calc_workouts_name" formatted="false">वर्कआउट कैलोरी</string>
+    <string name="calc_workouts_body" formatted="false">इसका अनुमान एक्सरसाइज़, आपके प्रयास, समय और वज़न से लगाया जाता है, और सिर्फ़ वही ऊर्जा गिनी जाती है जो आराम की हालत से ज़्यादा खर्च हुई। बिना टाइमर वाले स्ट्रेंथ सेट के लिए Fud AI आपके सेट और रेप्स से समय का अनुमान लगाता है। यह कैलोरी सिर्फ़ जानकारी के लिए है और इससे आपका कैलोरी लक्ष्य कभी नहीं बदलता।</string>
+    <string name="calc_workouts_formula" formatted="false">kcal = (MET − 1) × 3.5 × वज़न(kg) ÷ 200 × मिनट\nमध्यम प्रयास: पैदल चलना 3.8 MET, दौड़ना 8.5 MET, टाइमर के साथ स्ट्रेंथ 5 MET</string>
+    <string name="calc_sec_scores" formatted="false">स्वास्थ्य स्कोर</string>
+    <string name="calc_diet_name" formatted="false">आहार गुणवत्ता</string>
+    <string name="calc_diet_body" formatted="false">यह आपके लॉग किए खाने के पोषक तत्वों को 0 से 100 तक स्कोर देता है। फ़ाइबर, असंतृप्त फैट, प्रोटीन, ओमेगा-3, विटामिन और खनिज ज़्यादा होने पर स्कोर बढ़ता है। अतिरिक्त चीनी, संतृप्त फैट और सोडियम ज़्यादा होने पर घटता है। इसके लिए पर्याप्त पोषण विवरण वाले 3 दिन चाहिए। यह सामान्य आहार दिशानिर्देशों पर चलता है, लेकिन आधिकारिक Healthy Eating Index नहीं है, जो खाद्य समूहों को गिनता है।</string>
+    <string name="calc_diet_formula" formatted="false">स्कोर = मिले हुए अंक ÷ कुल संभव अंक × 100</string>
+    <string name="calc_age_name" formatted="false">स्वास्थ्य आयु</string>
+    <string name="calc_age_body" formatted="false">यह आपकी उम्र से शुरू होती है और वज़न, गतिविधि, आहार गुणवत्ता और पानी के हिसाब से साल जोड़ती या घटाती है, ज़्यादा से ज़्यादा 8 साल नीचे या 12 साल ऊपर। ये साल Fud AI ने बड़े अध्ययनों के आधार पर खुद मोटे तौर पर तय किए हैं। वे अध्ययन लोगों के समूहों के बारे में हैं, आपके बारे में नहीं, इसलिए यह एक मोटा अंदाज़ा है, चिकित्सीय आकलन नहीं। पानी के असर के प्रमाण कमज़ोर हैं, इसलिए उससे ज़्यादा से ज़्यादा आधे साल का फ़र्क पड़ता है।</string>
+    <string name="calc_age_formula" formatted="false">स्वास्थ्य आयु = आपकी उम्र + वज़न + गतिविधि + आहार गुणवत्ता + पानी</string>
+    <string name="calc_sec_body" formatted="false">शरीर के माप</string>
+    <string name="calc_scale_name" formatted="false">ब्लूटूथ वज़न मशीन से बॉडी फैट</string>
+    <string name="calc_scale_body" formatted="false">कुछ वज़न मशीनें आपके शरीर का विद्युत प्रतिरोध भेजती हैं। Fud AI प्रकाशित समीकरणों से इसे बॉडी फैट में बदलता है, और ऊँचे गतिविधि स्तरों पर एथलीटों वाला समीकरण इस्तेमाल करता है। ये समीकरण हाथ से पैर तक मापने वाले उपकरणों से बनाए गए थे, इसलिए संख्या से ज़्यादा रुझान पर भरोसा करें। नतीजा आपकी मशीन के अपने ऐप से अलग हो सकता है। “अन्य” के लिए पुरुषों और महिलाओं के नतीजों का औसत लिया जाता है।</string>
+    <string name="calc_scale_formula" formatted="false">लीन मास, जहाँ H = ऊँचाई(cm), R = ओम, W = वज़न(kg)\nपुरुष: −10.68 + 0.65×H²÷R + 0.26×W + 0.02×R\nमहिलाएँ: −9.53 + 0.69×H²÷R + 0.17×W + 0.02×R\nएथलीट: −2.261 + 0.327×H²÷R + 0.525×W (पुरुष + 5.462)\nबॉडी फैट = 1 − लीन मास ÷ वज़न</string>
+    <string name="calc_tape_name" formatted="false">टेप के माप से बॉडी फैट</string>
+    <string name="calc_tape_body" formatted="false">यह अमेरिकी नौसेना का तरीका है, जिसमें गर्दन, कमर और ऊँचाई के माप लगते हैं, और महिलाओं के लिए कूल्हों का भी। इसमें आम तौर पर 3 से 4 प्रतिशत अंक की चूक होती है। “अन्य” के लिए पुरुषों का फ़ॉर्मूला इस्तेमाल होता है।</string>
+    <string name="calc_tape_formula" formatted="false">पुरुष: 495 ÷ (1.0324 − 0.19077×log(कमर − गर्दन) + 0.15456×log(ऊँचाई)) − 450\nमहिलाएँ: 495 ÷ (1.29579 − 0.35004×log(कमर + कूल्हे − गर्दन) + 0.221×log(ऊँचाई)) − 450</string>
+    <string name="calc_ratios_name" formatted="false">कमर के अनुपात और शारीरिक बनावट</string>
+    <string name="calc_ratios_body" formatted="false">कमर ÷ कूल्हे और कमर ÷ ऊँचाई बताते हैं कि आपके शरीर में चर्बी कहाँ जमा है। विश्व स्वास्थ्य संगठन पुरुषों में 0.90 या उससे ज़्यादा और महिलाओं में 0.85 या उससे ज़्यादा कमर ÷ कूल्हे को स्वास्थ्य के ज़्यादा जोखिम से जोड़ता है। ब्रिटेन के दिशानिर्देश कमर को ऊँचाई के आधे से कम रखने की सलाह देते हैं। शारीरिक बनावट ऊँचाई ÷ कलाई से निकलती है। यह आपके शरीर का ढाँचा बताती है, सेहत नहीं।</string>
+    <string name="calc_ratios_formula" formatted="false">छोटी बनावट: 10.4 (पुरुष) या 11.0 (महिलाएँ) से ऊपर\nबड़ी बनावट: 9.6 (पुरुष) या 10.1 (महिलाएँ) से नीचे</string>
+    <string name="calc_health_age_outside_workouts" formatted="false">“मेरा वर्कआउट Fud AI के बाहर होता है” चालू होने पर, कम हलचल दिखाने वाले लॉग से कोई साल नहीं जुड़ता।</string>
+</resources>

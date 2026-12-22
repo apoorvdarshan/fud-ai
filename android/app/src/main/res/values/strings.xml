@@ -1472,10 +1472,6 @@
     <string name="settings_notif_goal_alerts">Goal reached alerts</string>
     <string name="settings_notif_app_updates">App updates</string>
     <string name="settings_notif_none_selected">No notification type is selected. You can leave notifications allowed and keep every app reminder off.</string>
-    <string name="settings_calc_calorie_target">Calorie target for goal</string>
-    <string name="settings_calc_maintenance">Maintenance &amp; goal adjustment</string>
-    <string name="settings_calc_macro_split">Macronutrient split</string>
-    <string name="settings_calc_micro_values">Micronutrient values</string>
     <string name="settings_not_medical_advice">Not medical advice</string>
     <string name="settings_reset_autobalance">Reset to Auto-balance</string>
     <string name="settings_pace_loss_format">%1$s/week loss</string>
@@ -1564,33 +1560,6 @@
     <string name="post_update_meet_dev_greeting">Hi, I\'m Apoorv 👋</string>
     <string name="post_update_meet_dev_body">I build Fud AI on my own, in the open. Come say hi, share feedback, or just follow along — it genuinely helps.</string>
     <string name="post_update_outside_workouts_title">Do you work out outside Fud AI?</string>
-    <string name="settings_calc_intro">Your daily calorie and macro targets are set by AI. When you tap Recalculate Goals — or automatically about once a week if Adaptive Goals is on — Fud AI sends your profile, the reference equations below, privacy-safe daily nutrition totals, exact dated weight, body-fat, and tape measurements, aggregate workout counts, duration, sets, and reps, and optional Health Connect energy to your AI provider. Food names, notes, photos, ingredients, and exercise names are not sent for this calculation. It starts from these peer-reviewed formulas, then adjusts them to your real data to estimate your true maintenance and targets.</string>
-    <string name="settings_calc_sec_bmr">Resting metabolism (BMR)</string>
-    <string name="settings_calc_sec_tdee">Daily energy expenditure (TDEE)</string>
-    <string name="settings_calc_mifflin_name">Mifflin-St Jeor equation</string>
-    <string name="settings_calc_mifflin_used">Default formula for resting metabolism. Used when body fat is unavailable.</string>
-    <string name="settings_calc_mifflin_formula">Men: 10×weight(kg) + 6.25×height(cm) − 5×age + 5\nWomen: 10×weight(kg) + 6.25×height(cm) − 5×age − 161</string>
-    <string name="settings_calc_katch_name">Katch-McArdle equation</string>
-    <string name="settings_calc_katch_used">Used whenever you\'ve entered a body fat %. It derives BMR from lean body mass instead of total weight.</string>
-    <string name="settings_calc_katch_formula">BMR = 370 + 21.6 × LBM(kg)\nLBM = weight × (1 − bodyFat%)</string>
-    <string name="settings_calc_tdee_name">Activity-multiplier method</string>
-    <string name="settings_calc_tdee_used">TDEE = BMR × activity multiplier. The multiplier corresponds to your selected activity level. This is the formula maintenance baseline. When Energy Burn is on, the calculation instead uses Health Connect\'s recent measured-energy window: measured total energy when enough days are available; otherwise, average measured active energy + formula BMR.</string>
-    <string name="settings_calc_tdee_formula">Sedentary: 1.2 · Light: 1.375 · Moderate: 1.465 · Active: 1.55 · Very Active: 1.725 · Extra Active: 1.9</string>
-    <string name="settings_calc_target_name">Maintenance &amp; goal adjustment</string>
-    <string name="settings_calc_target_used">Maintenance starts from your TDEE — or, when Energy Burn is on, from Health Connect\'s recent measured-energy window instead of the formula estimate: measured total energy when enough days are available; otherwise, average measured active energy + formula BMR. The AI refines maintenance against your logged intake and weight trend, then applies your goal: a weekly weight-change rate becomes a daily calorie deficit (Lose) or surplus (Gain).</string>
-    <string name="settings_calc_target_logs">Once you’ve logged enough food and weight, usually after about 3 weeks, your own logs set your maintenance, even with Energy Burn on.</string>
-    <string name="settings_calc_target_formula">1 lb of body fat ≈ 3,500 kcal · 1 kg ≈ 7,700 kcal\nYour weekly rate ÷ 7 is subtracted from (Lose) or added to (Gain) maintenance to set the daily calorie target.</string>
-    <string name="settings_calc_split_name">Protein, carbs, fat targets</string>
-    <string name="settings_calc_split_used">The AI fits protein, carbs, and fat to your calorie target, using these references as a guide. Protein uses activity-based full-bodyweight rates; fat is set from bodyweight; carbs fill the rest. You can lock any value or edit it yourself in Settings.</string>
-    <string name="settings_calc_split_formula">Protein: ~0.8–2.2 g per kg by activity level (raised slightly when losing)\nFat: ~0.6 g per kg bodyweight\nCarbs: remaining calories ÷ 4 kcal/g</string>
-    <string name="settings_calc_micro_name">Per-meal estimates</string>
-    <string name="settings_calc_micro_used">Calorie, macro, fiber, sugar, saturated fat, cholesterol, caffeine, sodium, potassium and other detailed nutrition values returned per meal are AI-generated estimates from the food image, voice transcript, or text description, using the AI provider you selected.</string>
-    <string name="settings_calc_mifflin_citation">Mifflin MD, St Jeor ST, et al. (1990). “A new predictive equation for resting energy expenditure in healthy individuals.” Am J Clin Nutr 51(2):241–247.</string>
-    <string name="settings_calc_katch_citation">McArdle WD, Katch FI, Katch VL. Exercise Physiology: Nutrition, Energy, and Human Performance, 7th ed. Lippincott Williams &amp; Wilkins, 2010.</string>
-    <string name="settings_calc_tdee_citation">Standard PAL (Physical Activity Level) coefficients from FAO/WHO/UNU joint expert consultation on human energy requirements (2001). Also widely used by ACSM and USDA Dietary Guidelines.</string>
-    <string name="settings_calc_target_citation">Hall KD, et al. (2011). “Quantification of the effect of energy imbalance on bodyweight.” Lancet 378(9793):826–837. The classic 3,500-kcal-per-pound rule originates from Wishnofsky M (1958), Am J Clin Nutr 6:542–546.</string>
-    <string name="settings_calc_split_citation">Morton RW, et al. (2018). “A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength.” Br J Sports Med 52(6):376–384.</string>
-    <string name="settings_calc_micro_citation">Estimates rely on the underlying AI model\'s training data (USDA FoodData Central, manufacturer panels, scientific literature). Accuracy varies by food, portion-size visibility, and provider model. Always cross-check labels for foods you log frequently.</string>
     <string name="settings_not_medical_title">Not medical advice</string>
     <string name="settings_not_medical_body" formatted="false">Fud AI is an estimation tool, not a clinical instrument. Predictive equations carry inherent error (typically ±10% for BMR). Consult a registered dietitian, physician, or sports medicine professional before significant diet changes — especially if you have a medical condition, are pregnant or breastfeeding, are under 18, or are managing an eating disorder.</string>
     <string name="settings_waist_cm_format">Waist %1$.0f cm</string>

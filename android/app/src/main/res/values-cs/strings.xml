@@ -1367,10 +1367,6 @@
     <string name="settings_notif_goal_alerts">Upozornění na dosažení cíle</string>
     <string name="settings_notif_app_updates">Aktualizace aplikace</string>
     <string name="settings_notif_none_selected">Není vybraný žádný typ oznámení. Oznámení můžeš nechat povolená a všechna připomenutí aplikace vypnutá.</string>
-    <string name="settings_calc_calorie_target">Kalorický cíl podle cíle</string>
-    <string name="settings_calc_maintenance">Udržovací příjem a úprava podle cíle</string>
-    <string name="settings_calc_macro_split">Rozložení makroživin</string>
-    <string name="settings_calc_micro_values">Hodnoty mikroživin</string>
     <string name="settings_not_medical_advice">Nejde o lékařské doporučení</string>
     <string name="settings_reset_autobalance">Vrátit na automatické dorovnání</string>
     <string name="settings_pace_loss_format">%1$s/týden úbytek</string>
@@ -1451,33 +1447,6 @@
     <string name="post_update_meet_dev_greeting">Ahoj, já jsem Apoorv 👋</string>
     <string name="post_update_meet_dev_body">Fud AI stavím sám a otevřeně. Přijď pozdravit, podělit se o zpětnou vazbu nebo jen sledovat dění — opravdu to pomáhá.</string>
     <string name="post_update_outside_workouts_title">Cvičíš mimo Fud AI?</string>
-    <string name="settings_calc_intro">Tvoje denní kalorické a makro cíle nastavuje AI. Když klepneš na Přepočítat cíle — nebo automaticky zhruba jednou týdně, pokud jsou zapnuté Adaptivní cíle — pošle Fud AI tvému AI poskytovateli tvůj profil, referenční rovnice níže, denní nutriční součty bez citlivých údajů, přesné datované hodnoty váhy, tělesného tuku a tělesných měr, souhrnné počty tréninků, jejich délku, série a opakování a volitelně energii z Health Connect. Názvy jídel, poznámky, fotky, ingredience ani názvy cviků se pro tento výpočet neposílají. Vyjde z těchto recenzovaných vzorců a přizpůsobí je tvým skutečným datům pro odhad tvého skutečného udržovacího příjmu a cílů.</string>
-    <string name="settings_calc_sec_bmr">Klidový metabolismus (BMR)</string>
-    <string name="settings_calc_sec_tdee">Denní energetický výdej (TDEE)</string>
-    <string name="settings_calc_mifflin_name">Rovnice Mifflin-St Jeor</string>
-    <string name="settings_calc_mifflin_used">Výchozí vzorec pro klidový metabolismus. Používá se, když nemáš zadaný tělesný tuk.</string>
-    <string name="settings_calc_mifflin_formula">Muži: 10×váha(kg) + 6,25×výška(cm) − 5×věk + 5\nŽeny: 10×váha(kg) + 6,25×výška(cm) − 5×věk − 161</string>
-    <string name="settings_calc_katch_name">Rovnice Katch-McArdle</string>
-    <string name="settings_calc_katch_used">Použije se vždy, když zadáš procento tělesného tuku. BMR počítá z tělesné hmotnosti bez tuku místo z celkové váhy.</string>
-    <string name="settings_calc_katch_formula">BMR = 370 + 21,6 × LBM(kg)\nLBM = váha × (1 − podíl tuku)</string>
-    <string name="settings_calc_tdee_name">Metoda koeficientu aktivity</string>
-    <string name="settings_calc_tdee_used">TDEE = BMR × koeficient aktivity. Koeficient odpovídá zvolené úrovni aktivity. To je udržovací základ podle vzorce. Když je zapnutá Spálená energie, výpočet místo toho použije nedávné okno naměřené energie z Health Connect: naměřenou celkovou energii, pokud je k dispozici dost dní; jinak průměrnou naměřenou aktivní energii + BMR ze vzorce.</string>
-    <string name="settings_calc_tdee_formula">Sedavý: 1,2 · Lehce aktivní: 1,375 · Středně: 1,465 · Aktivní: 1,55 · Velmi aktivní: 1,725 · Extrémně aktivní: 1,9</string>
-    <string name="settings_calc_target_name">Udržovací příjem a úprava podle cíle</string>
-    <string name="settings_calc_target_used">Udržovací příjem vychází z tvého TDEE — nebo, když je zapnutá Spálená energie, z nedávného okna naměřené energie z Health Connect místo odhadu ze vzorce: z naměřené celkové energie, pokud je k dispozici dost dní; jinak z průměrné naměřené aktivní energie + BMR ze vzorce. AI ho zpřesní podle tvého zapsaného příjmu a trendu váhy a pak aplikuje tvůj cíl: týdenní tempo změny váhy se přepočte na denní kalorický deficit (Zhubnout) nebo přebytek (Přibrat).</string>
-    <string name="settings_calc_target_logs">Jakmile zapíšeš dost jídla a vážení, obvykle asi po 3 týdnech, určují udržovací příjem tvé vlastní záznamy, i když je zapnutá Spálená energie.</string>
-    <string name="settings_calc_target_formula">1 lb tělesného tuku ≈ 3 500 kcal · 1 kg ≈ 7 700 kcal\nTvoje týdenní tempo ÷ 7 se odečte od (Zhubnout), nebo přičte k (Přibrat) udržovacímu příjmu a určí denní kalorický cíl.</string>
-    <string name="settings_calc_split_name">Cíle bílkovin, sacharidů a tuků</string>
-    <string name="settings_calc_split_used">AI napasuje bílkoviny, sacharidy a tuky na tvůj kalorický cíl podle těchto referencí. Bílkoviny se počítají z celé tělesné váhy sazbou podle úrovně aktivity; tuky se určí z tělesné váhy; sacharidy doplní zbytek. Cokoli můžeš zamknout nebo upravit ručně v Nastavení.</string>
-    <string name="settings_calc_split_formula">Bílkoviny: ~0,8–2,2 g na kg podle aktivity (při hubnutí mírně víc)\nTuky: ~0,6 g na kg tělesné váhy\nSacharidy: zbylé kalorie ÷ 4 kcal/g</string>
-    <string name="settings_calc_micro_name">Odhady pro jednotlivá jídla</string>
-    <string name="settings_calc_micro_used">Kalorie, makra, vláknina, cukr, nasycené tuky, cholesterol, kofein, sodík, draslík a další podrobné nutriční hodnoty u každého jídla jsou odhady generované AI z fotky jídla, hlasového přepisu nebo textového popisu, přes tebou vybraného AI poskytovatele.</string>
-    <string name="settings_calc_mifflin_citation">Mifflin MD, St Jeor ST a kol. (1990). „A new predictive equation for resting energy expenditure in healthy individuals.“ Am J Clin Nutr 51(2):241–247.</string>
-    <string name="settings_calc_katch_citation">McArdle WD, Katch FI, Katch VL. Exercise Physiology: Nutrition, Energy, and Human Performance, 7. vydání. Lippincott Williams &amp; Wilkins, 2010.</string>
-    <string name="settings_calc_tdee_citation">Standardní koeficienty PAL (úrovně fyzické aktivity) ze společné odborné konzultace FAO/WHO/UNU o energetických potřebách člověka (2001). Široce je používají také ACSM a výživová doporučení USDA.</string>
-    <string name="settings_calc_target_citation">Hall KD a kol. (2011). „Quantification of the effect of energy imbalance on bodyweight.“ Lancet 378(9793):826–837. Klasické pravidlo 3 500 kcal na libru pochází od Wishnofsky M (1958), Am J Clin Nutr 6:542–546.</string>
-    <string name="settings_calc_split_citation">Morton RW a kol. (2018). „A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength.“ Br J Sports Med 52(6):376–384.</string>
-    <string name="settings_calc_micro_citation">Odhady vycházejí z trénovacích dat použitého modelu AI (USDA FoodData Central, údaje výrobců, odborná literatura). Přesnost se liší podle jídla, viditelnosti velikosti porce a modelu poskytovatele. U jídel, která zapisuješ často, si vždy ověř údaje na etiketě.</string>
     <string name="settings_not_medical_title">Nejde o lékařské doporučení</string>
     <string name="settings_not_medical_body" formatted="false">Fud AI je odhadovací nástroj, ne klinický přístroj. Predikční rovnice mají přirozenou chybu (u BMR typicky ±10 %). Před zásadními změnami stravy se poraď s nutričním terapeutem, lékařem nebo sportovním lékařem — zvlášť pokud máš zdravotní potíže, čekáš dítě nebo kojíš, je ti méně než 18, nebo řešíš poruchu příjmu potravy.</string>
     <string name="settings_waist_cm_format">Pas %1$.0f cm</string>

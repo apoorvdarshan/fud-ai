@@ -1311,10 +1311,6 @@
     <string name="settings_notif_goal_alerts">Avisos de objetivo alcanzado</string>
     <string name="settings_notif_app_updates">Actualizaciones de la app</string>
     <string name="settings_notif_none_selected">No hay ningún tipo de notificación seleccionado. Puedes dejar las notificaciones permitidas y mantener desactivados todos los recordatorios de la app.</string>
-    <string name="settings_calc_calorie_target">Objetivo de calorías para la meta</string>
-    <string name="settings_calc_maintenance">Mantenimiento y ajuste del objetivo</string>
-    <string name="settings_calc_macro_split">Reparto de macronutrientes</string>
-    <string name="settings_calc_micro_values">Valores de micronutrientes</string>
     <string name="settings_not_medical_advice">No es asesoramiento médico</string>
     <string name="settings_reset_autobalance">Restablecer a Autoequilibrado</string>
     <string name="settings_pace_loss_format">Pérdida de %1$s/semana</string>
@@ -1334,33 +1330,6 @@
     <string name="import_note">Se añade a tu registro con los nutrientes exactos del remitente. No se incluye ninguna foto.</string>
     <string name="import_add_to_log">Añadir al registro</string>
     <string name="import_add_to_log_many_format">Añadir %1$d al registro · %2$d kcal</string>
-    <string name="settings_calc_intro">Tus objetivos diarios de calorías y macros los establece la IA. Cuando tocas «Recalcular objetivos» — o automáticamente una vez a la semana si los Objetivos adaptativos están activados — Fud AI envía a tu proveedor de IA tu perfil, las ecuaciones de referencia de abajo, totales nutricionales diarios agregados que protegen tu privacidad, mediciones exactas y fechadas de peso, grasa corporal y perímetros corporales, datos agregados de entrenamientos —cantidad, duración, series y repeticiones— y datos opcionales de energía de Health Connect. Para este cálculo no se envían nombres de alimentos, notas, fotos, ingredientes ni nombres de ejercicios. La IA parte de estas fórmulas revisadas por pares y luego las ajusta a tus datos reales para estimar tu mantenimiento y objetivos verdaderos.</string>
-    <string name="settings_calc_sec_bmr">Metabolismo basal (BMR)</string>
-    <string name="settings_calc_sec_tdee">Gasto energético diario (TDEE)</string>
-    <string name="settings_calc_mifflin_name">Ecuación de Mifflin-St Jeor</string>
-    <string name="settings_calc_mifflin_used">Fórmula predeterminada para el metabolismo en reposo. Se usa cuando la grasa corporal no está disponible.</string>
-    <string name="settings_calc_mifflin_formula">Hombres: 10×peso(kg) + 6,25×altura(cm) − 5×edad + 5\nMujeres: 10×peso(kg) + 6,25×altura(cm) − 5×edad − 161</string>
-    <string name="settings_calc_katch_name">Ecuación de Katch-McArdle</string>
-    <string name="settings_calc_katch_used">Se usa siempre que hayas introducido un porcentaje de grasa corporal. Calcula el BMR a partir de la masa corporal magra en vez del peso total.</string>
-    <string name="settings_calc_katch_formula">BMR = 370 + 21,6 × MCM(kg)\nMCM = peso × (1 − porcentaje de grasa corporal)</string>
-    <string name="settings_calc_tdee_name">Método del multiplicador de actividad</string>
-    <string name="settings_calc_tdee_used">TDEE = BMR × multiplicador de actividad. El multiplicador corresponde al nivel de actividad seleccionado. Esta es la base de mantenimiento calculada por la fórmula. Cuando Energy Burn está activado, el cálculo usa en su lugar la ventana reciente de energía medida de Health Connect: energía total medida cuando hay suficientes días; de lo contrario, energía activa medida promedio + BMR de la fórmula.</string>
-    <string name="settings_calc_tdee_formula">Sedentario: 1,2 · Ligero: 1,375 · Moderado: 1,465 · Activo: 1,55 · Muy activo: 1,725 · Extremadamente activo: 1,9</string>
-    <string name="settings_calc_target_name">Mantenimiento y ajuste del objetivo</string>
-    <string name="settings_calc_target_used">El mantenimiento parte de tu TDEE o, cuando Energy Burn está activado, de la ventana reciente de energía medida de Health Connect en vez de la estimación de la fórmula: energía total medida cuando hay suficientes días; de lo contrario, energía activa medida promedio + BMR de la fórmula. La IA ajusta el mantenimiento contrastándolo con tu ingesta registrada y la tendencia de tu peso, y después aplica tu objetivo: una tasa semanal de cambio de peso se convierte en un déficit calórico diario para perder peso o en un superávit para ganarlo.</string>
-    <string name="settings_calc_target_logs">Cuando hayas registrado suficiente comida y peso, normalmente tras unas 3 semanas, tus propios datos fijan tu mantenimiento, incluso con Quema de energía activada.</string>
-    <string name="settings_calc_target_formula">1 lb de grasa corporal ≈ 3500 kcal · 1 kg ≈ 7700 kcal\nTu tasa semanal ÷ 7 se resta del mantenimiento para perder peso o se suma para ganarlo y así establecer el objetivo diario de calorías.</string>
-    <string name="settings_calc_split_name">Objetivos de proteínas, carbohidratos y grasas</string>
-    <string name="settings_calc_split_used">La IA ajusta proteínas, carbohidratos y grasas a tu objetivo calórico usando estas referencias como guía. La proteína usa tasas según la actividad aplicadas al peso corporal total; la grasa se establece a partir del peso corporal; los carbohidratos completan el resto. Puedes bloquear cualquier valor o editarlo en Ajustes.</string>
-    <string name="settings_calc_split_formula">Proteína: aprox. 0,8–2,2 g por kg según el nivel de actividad, un poco más al perder peso\nGrasa: aprox. 0,6 g por kg de peso corporal\nCarbohidratos: calorías restantes ÷ 4 kcal/g</string>
-    <string name="settings_calc_micro_name">Estimaciones por comida</string>
-    <string name="settings_calc_micro_used">Las calorías, macros, fibra, azúcar, grasas saturadas, colesterol, cafeína, sodio, potasio y otros valores nutricionales detallados de cada comida son estimaciones generadas por IA a partir de la foto del alimento, la transcripción de voz o la descripción de texto, usando el proveedor de IA que seleccionaste.</string>
-    <string name="settings_calc_mifflin_citation">Mifflin MD, St Jeor ST, et al. (1990). «Una nueva ecuación predictiva del gasto energético en reposo en personas sanas». Am J Clin Nutr 51(2):241–247.</string>
-    <string name="settings_calc_katch_citation">McArdle WD, Katch FI, Katch VL. Fisiología del ejercicio: nutrición, energía y rendimiento humano, 7.ª ed. Lippincott Williams &amp; Wilkins, 2010.</string>
-    <string name="settings_calc_tdee_citation">Coeficientes PAL (nivel de actividad física) estándar de la consulta conjunta de expertos de FAO/WHO/UNU sobre las necesidades energéticas humanas (2001). También se usan ampliamente en ACSM y en las Guías Alimentarias de USDA.</string>
-    <string name="settings_calc_target_citation">Hall KD, et al. (2011). «Cuantificación del efecto del desequilibrio energético sobre el peso corporal». Lancet 378(9793):826–837. La regla clásica de 3500 kcal por libra procede de Wishnofsky M (1958), Am J Clin Nutr 6:542–546.</string>
-    <string name="settings_calc_split_citation">Morton RW, et al. (2018). «Revisión sistemática, metaanálisis y metarregresión del efecto de la suplementación con proteínas sobre el aumento de masa muscular y fuerza inducido por el entrenamiento de resistencia». Br J Sports Med 52(6):376–384.</string>
-    <string name="settings_calc_micro_citation">Las estimaciones se basan en los datos de entrenamiento del modelo de IA subyacente (USDA FoodData Central, etiquetas de fabricantes y literatura científica). La precisión varía según el alimento, la visibilidad del tamaño de la porción y el modelo del proveedor. Contrasta siempre las etiquetas de los alimentos que registras con frecuencia.</string>
     <string name="settings_not_medical_title">No es asesoramiento médico</string>
     <string name="settings_not_medical_body" formatted="false">Fud AI es una herramienta de estimación, no un instrumento clínico. Las ecuaciones predictivas tienen un error inherente (normalmente ±10\u00A0% en el BMR). Consulta a un dietista-nutricionista, médico o especialista en medicina deportiva antes de hacer cambios importantes en tu dieta, sobre todo si tienes una afección médica, estás embarazada o en periodo de lactancia, eres menor de 18 años o tienes un trastorno de la conducta alimentaria.</string>
     <string name="settings_waist_cm_format">Cintura %1$.0f cm</string>

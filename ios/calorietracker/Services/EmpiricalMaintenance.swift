@@ -68,6 +68,8 @@ struct EmpiricalMaintenance: Equatable {
         let today = calendar.startOfDay(for: now)
         let tomorrow = calendar.date(byAdding: .day, value: 1, to: today) ?? now
         var best: (tdee: Double, error: Double, window: Int, complete: Int, weighed: Int, slope: Double)?
+        // Rounded to whole days: the clocks changing makes a day 23 or 25 hours long.
+        func dayNumber(_ day: Date, since start: Date) -> Double { (day.timeIntervalSince(start) / 86_400).rounded() }
 
         for window in windows {
             guard let start = calendar.date(byAdding: .day, value: -window, to: today) else { continue }
@@ -79,7 +81,7 @@ struct EmpiricalMaintenance: Equatable {
                 calendar.startOfDay(for: $0.date)
             }
             let points = byDay.map { day, readings in
-                (x: day.timeIntervalSince(start) / 86_400, y: readings.reduce(0) { $0 + $1.kg } / Double(readings.count))
+                (x: dayNumber(day, since: start), y: readings.reduce(0) { $0 + $1.kg } / Double(readings.count))
             }.sorted { $0.x < $1.x }
             guard points.count >= minimumWeighInDays, let first = points.first, let last = points.last,
                   last.x - first.x >= max(14, Double(window) * minimumWeightSpan) else { continue }
@@ -87,8 +89,8 @@ struct EmpiricalMaintenance: Equatable {
             // Intake and weight have to be about the same days: only the diary between
             // the first weigh-in and the last counts, and it has to cover those days.
             let complete = inWindow.filter {
-                let x = calendar.startOfDay(for: $0.date).timeIntervalSince(start) / 86_400
-                return x >= first.x - 0.5 && x <= last.x + 0.5
+                let x = dayNumber(calendar.startOfDay(for: $0.date), since: start)
+                return x >= first.x && x <= last.x
             }
             guard complete.count >= minimumCompleteDays,
                   Double(complete.count) >= (last.x - first.x + 1) * minimumCoverage else { continue }

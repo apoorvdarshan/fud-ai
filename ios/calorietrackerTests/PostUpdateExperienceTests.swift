@@ -17,6 +17,187 @@ struct PostUpdateExperienceTests {
         #expect(!PostUpdatePrompts.shouldIntroduceBluetoothScale(seen: true, shortcutIntroStep: 2))
     }
 
+    @Test func theMascotInviteIsOnlyForPeopleAlreadySetUpAtLaunch() {
+        #expect(!PostUpdatePrompts.shouldInviteToMascotCafe(onboarded: false, seen: false))
+        #expect(PostUpdatePrompts.shouldInviteToMascotCafe(onboarded: true, seen: false))
+        #expect(!PostUpdatePrompts.shouldInviteToMascotCafe(onboarded: true, seen: true))
+        #expect(PostUpdatePrompts.mascotCafeSeenKey == "hasSeenMascotCafeWelcome")
+    }
+
+    @Test @MainActor
+    func finishingOnboardingMarksEveryIntroSeenButLeavesTheAsksOpen() throws {
+        let suite = "PostUpdateExperienceTests.fresh.\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+
+        PostUpdatePrompts.markAllSeenForFreshInstall(defaults)
+        #expect(defaults.integer(forKey: PostUpdatePrompts.shortcutIntroStepKey) == 2)
+        for key in [
+            PostUpdatePrompts.mascotCafeSeenKey, PostUpdatePrompts.outsideWorkoutsSeenKey,
+            PostUpdatePrompts.bluetoothScaleIntroSeenKey,
+            PostUpdatePrompts.plusIntroSeenKey, PostUpdatePrompts.hostedUpsellSeenKey,
+            PostUpdatePrompts.meetDeveloperSeenKey, PostUpdatePrompts.whatsNewSeenKey,
+        ] {
+            #expect(defaults.bool(forKey: key), "\(key)")
+        }
+        // Their next launch: no invite, and Wrapped may still ask once.
+        #expect(!PostUpdatePrompts.shouldInviteToMascotCafe(
+            onboarded: true, seen: defaults.bool(forKey: PostUpdatePrompts.mascotCafeSeenKey)
+        ))
+        #expect(PostUpdatePrompts.asked(defaults).isEmpty)
+    }
+
+    @Test @MainActor
+    func eachAskIsRememberedOnItsOwnAndNeverReadFromOlderSeenKeys() throws {
+        let suite = "PostUpdateExperienceTests.asks.\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        #expect(PostUpdatePrompts.followAskedKey == "updateIntro.followAsked")
+        #expect(PostUpdatePrompts.supportAskedKey == "updateIntro.supportAsked")
+
+        defaults.set(true, forKey: PostUpdatePrompts.mascotCafeSeenKey)
+        defaults.set(2, forKey: PostUpdatePrompts.shortcutIntroStepKey)
+        #expect(PostUpdatePrompts.asked(defaults).isEmpty)
+        PostUpdatePrompts.markAsked(.follow, defaults)
+        #expect(PostUpdatePrompts.asked(defaults) == [.follow])
+        #expect(defaults.bool(forKey: "updateIntro.followAsked"))
+        PostUpdatePrompts.markAsked(.support, defaults)
+        #expect(PostUpdatePrompts.asked(defaults) == [.follow, .support])
+        #expect(defaults.bool(forKey: "updateIntro.supportAsked"))
+    }
+
+    @Test func theMascotInviteLeavesOutWhatWasAskedAndAlwaysEndsWithRating() {
+        #expect(MascotCafeInvite.pagesAfterVideo(asked: []) == [.community, .tips, .rating])
+        #expect(MascotCafeInvite.pagesAfterVideo(asked: [.follow]) == [.tips, .rating])
+        #expect(MascotCafeInvite.pagesAfterVideo(asked: [.support]) == [.community, .rating])
+        #expect(MascotCafeInvite.pagesAfterVideo(asked: [.follow, .support]) == [.rating])
+    }
+
+    @Test func theShortcutsIntroductionSkipsItsSecondPageOnlyWhenBothWereAsked() {
+        for asked: Set<UpdateAsk> in [[], [.follow], [.support]] {
+            #expect(PostUpdatePrompts.settledShortcutStep(0, asked: asked) == 0)
+            #expect(PostUpdatePrompts.settledShortcutStep(1, asked: asked) == 1)
+        }
+        let both: Set<UpdateAsk> = [.follow, .support]
+        // The shortcuts themselves are still explained; the page after them is not reached.
+        #expect(PostUpdatePrompts.settledShortcutStep(0, asked: both) == 0)
+        #expect(PostUpdatePrompts.settledShortcutStep(1, asked: both) == 2)
+        #expect(PostUpdatePrompts.settledShortcutStep(2, asked: both) == 2)
+        // Stored at step 1 with nothing left: the launch goes on to the next introduction.
+        #expect(PostUpdatePrompts.shouldIntroduceBluetoothScale(
+            seen: false, shortcutIntroStep: PostUpdatePrompts.settledShortcutStep(1, asked: both)
+        ))
+    }
+
+    /// Late in the evening, so a workout's time of day never decides whether its day counts.
+    private static let outsideWorkoutsNow = Calendar.current.date(
+        from: DateComponents(year: 2026, month: 12, day: 22, hour: 23, minute: 30)
+    )!
+
+    private static func day(_ daysAgo: Int) -> Date {
+        Calendar.current.date(byAdding: .day, value: -daysAgo, to: Calendar.current.startOfDay(for: outsideWorkoutsNow))!
+    }
+
+    /// A workout saved with its calculated burn.
+    private static func calculated(daysAgo: Int) -> [StrengthWorkoutSession] {
+        [StrengthWorkoutSession(
+            diaryDate: day(daysAgo), diaryDateKey: StrengthWorkoutDate.key(for: day(daysAgo)),
+            startedAt: day(daysAgo), completedAt: day(daysAgo), durationSeconds: 0, exercises: [], caloriesBurned: 200
+        )]
+    }
+
+    /// An exercise in the diary, never calculated.
+    private static func planned(
+        daysAgo: Int, reps: String = "", timer: StrengthExerciseTimer? = nil
+    ) -> [String: StrengthWorkoutDayPlan] {
+        var exercise = StrengthPlannedExercise(item: ExerciseLibraryItem(id: "squat", name: "Squat", category: "strength"))
+        exercise.sets = [StrengthPlannedSet(reps: reps)]
+        exercise.timer = timer
+        let key = StrengthWorkoutDate.key(for: day(daysAgo))
+        return [key: StrengthWorkoutDayPlan(dateKey: key, exercises: [exercise])]
+    }
+
+    /// The offer for a person who hasn't seen it, with the setting off, unless told otherwise.
+    private func outsideWorkoutsOffer(
+        seen: Bool = false, settingOn: Bool = false, readable: Bool = true,
+        dayPlans: [String: StrengthWorkoutDayPlan] = [:], sessions: [StrengthWorkoutSession] = []
+    ) -> PostUpdatePrompts.OutsideWorkoutsOffer {
+        PostUpdatePrompts.outsideWorkoutsOffer(
+            seen: seen, settingOn: settingOn, workoutsReadable: readable,
+            dayPlans: dayPlans, sessions: sessions, now: Self.outsideWorkoutsNow
+        )
+    }
+
+    @Test func outsideWorkoutsAreOfferedToSomeoneWithNoneHere() {
+        #expect(outsideWorkoutsOffer() == .show)
+        #expect(outsideWorkoutsOffer(sessions: Self.calculated(daysAgo: 40)) == .show)
+        #expect(outsideWorkoutsOffer(dayPlans: Self.planned(daysAgo: 40, reps: "8")) == .show)
+        // A plan nobody worked through is not a workout.
+        #expect(outsideWorkoutsOffer(dayPlans: Self.planned(daysAgo: 5)) == .show)
+        #expect(PostUpdatePrompts.outsideWorkoutsSeenKey == "updateIntro.outsideWorkouts.seen")
+    }
+
+    @Test func outsideWorkoutsAreMarkedSeenForWhoeverDoesNotNeedTheOffer() {
+        #expect(outsideWorkoutsOffer(settingOn: true) == .markSeen)
+        #expect(outsideWorkoutsOffer(settingOn: true, sessions: Self.calculated(daysAgo: 40)) == .markSeen)
+        #expect(outsideWorkoutsOffer(sessions: Self.calculated(daysAgo: 5)) == .markSeen)
+        // Logged but never calculated: sets with reps, or a saved timer.
+        #expect(outsideWorkoutsOffer(dayPlans: Self.planned(daysAgo: 5, reps: "8")) == .markSeen)
+        let timer = StrengthExerciseTimer(accumulatedSeconds: 600, savedDurationSeconds: 600)
+        #expect(outsideWorkoutsOffer(dayPlans: Self.planned(daysAgo: 5, timer: timer)) == .markSeen)
+    }
+
+    @Test func outsideWorkoutsCountTheLast30DaysWithToday() {
+        for daysAgo in [0, 29] {
+            #expect(outsideWorkoutsOffer(sessions: Self.calculated(daysAgo: daysAgo)) == .markSeen, "\(daysAgo)")
+            #expect(outsideWorkoutsOffer(dayPlans: Self.planned(daysAgo: daysAgo, reps: "8")) == .markSeen, "\(daysAgo)")
+        }
+        #expect(outsideWorkoutsOffer(sessions: Self.calculated(daysAgo: 30)) == .show)
+        #expect(outsideWorkoutsOffer(dayPlans: Self.planned(daysAgo: 30, reps: "8")) == .show)
+    }
+
+    @Test func outsideWorkoutsAreOfferedOnce() {
+        #expect(outsideWorkoutsOffer(seen: true) == .skip)
+        #expect(outsideWorkoutsOffer(seen: true, settingOn: true) == .skip)
+        #expect(outsideWorkoutsOffer(seen: true, sessions: Self.calculated(daysAgo: 5)) == .skip)
+        // Saved workouts that can't be read say nothing about the person: a later launch decides.
+        #expect(outsideWorkoutsOffer(readable: false) == .skip)
+    }
+
+    @Test func outsideWorkoutsComeBeforeTheOtherIntroductionsAndAloneOnTheirLaunch() {
+        func next(_ offer: PostUpdatePrompts.OutsideWorkoutsOffer, step: Int, scaleSeen: Bool) -> PostUpdatePrompts.UpdateIntro {
+            PostUpdatePrompts.nextIntro(outsideWorkouts: offer, shortcutIntroStep: step, bluetoothScaleIntroSeen: scaleSeen)
+        }
+        #expect(next(.show, step: 0, scaleSeen: false) == .outsideWorkouts)
+        #expect(next(.show, step: 2, scaleSeen: true) == .outsideWorkouts)
+        // Nothing to offer, or already seen: the same launch goes on to the others, in their order.
+        for offer in [PostUpdatePrompts.OutsideWorkoutsOffer.markSeen, .skip] {
+            #expect(next(offer, step: 0, scaleSeen: false) == .shortcuts)
+            #expect(next(offer, step: 1, scaleSeen: false) == .shortcuts)
+            #expect(next(offer, step: 2, scaleSeen: false) == .bluetoothScale)
+            #expect(next(offer, step: 2, scaleSeen: true) == .plus)
+        }
+    }
+
+    @Test func aNewUserIsNeverOfferedOutsideWorkouts() throws {
+        let suite = "PostUpdateExperienceTests.outside.\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        #expect(outsideWorkoutsOffer(seen: defaults.bool(forKey: PostUpdatePrompts.outsideWorkoutsSeenKey)) == .show)
+        PostUpdatePrompts.markAllSeenForFreshInstall(defaults)
+        #expect(outsideWorkoutsOffer(seen: defaults.bool(forKey: PostUpdatePrompts.outsideWorkoutsSeenKey)) == .skip)
+    }
+
+    @Test func outsideWorkoutsOfferIsTranslatedInEveryLanguage() throws {
+        for language in LocalizationCatalogTests.appLanguages {
+            let path = try #require(Bundle.main.path(forResource: language, ofType: "lproj"), "\(language)")
+            let bundle = try #require(Bundle(path: path))
+            for key in ["Do you work out outside Fud AI?", "Turn On", "Not now"] {
+                #expect(bundle.localizedString(forKey: key, value: "missing", table: nil) != "missing", "\(language): \(key)")
+            }
+        }
+    }
+
     @Test func failedRefreshKeepsKnownUpdateButConfirmedUpToDateClearsIt() throws {
         let url = try #require(URL(string: "https://apps.apple.com/app/id6758935726"))
         let available = AppUpdateState.available(current: "9.0", latest: "9.1", url: url)

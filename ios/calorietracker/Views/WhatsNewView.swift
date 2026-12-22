@@ -13,6 +13,15 @@ nonisolated enum WhatsNewPage: Hashable, Sendable {
     case developer
     /// The free scans and Plus, for someone who has been using their own key.
     case plusOffer
+
+    /// The shared ask this page makes. Such a page is left out once another popup made it.
+    var ask: UpdateAsk? {
+        switch self {
+        case .support: .support
+        case .developer: .follow
+        case .liveVoice, .access, .plusOffer: nil
+        }
+    }
 }
 
 /// Which one-time pop-up this is.
@@ -33,17 +42,34 @@ nonisolated struct WhatsNewAccess: Equatable, Sendable {
 nonisolated enum WhatsNewPages {
     /// - Parameter access: nil when the subscription couldn't be checked. The access page is
     ///   then left out, so a subscriber is never asked to subscribe.
-    static func pages(access: WhatsNewAccess?, edition: WhatsNewEdition = .liveVoice) -> [WhatsNewPage] {
+    /// - Parameter asked: what other popups had already asked when this one opened.
+    static func pages(
+        access: WhatsNewAccess?, edition: WhatsNewEdition = .liveVoice, asked: Set<UpdateAsk> = []
+    ) -> [WhatsNewPage] {
+        let asks = [WhatsNewPage.support, .developer].filter { !($0.ask.map(asked.contains) ?? false) }
         if edition == .plus {
             // A subscriber, or someone whose plans could not be loaded, is not offered them.
-            return (access?.canBuyPlans == true ? [.plusOffer] : []) + [.support, .developer]
+            return (access?.canBuyPlans == true ? [.plusOffer] : []) + asks
         }
         var pages: [WhatsNewPage] = [.liveVoice]
         if let access, access.canBuyPlans || access.needsLiveVoiceSetup {
             pages.append(.access)
         }
-        pages.append(contentsOf: [.support, .developer])
-        return pages
+        return pages + asks
+    }
+
+    enum PlusLaunch: Equatable {
+        case show
+        /// Nothing left to say: it counts as seen.
+        case done
+        /// Nothing to say now, but the plans couldn't be checked and may still be offered.
+        case later
+    }
+
+    /// What a launch does with the Plus introduction when it is its turn.
+    static func plusLaunch(access: WhatsNewAccess?, asked: Set<UpdateAsk>) -> PlusLaunch {
+        if !pages(access: access, edition: .plus, asked: asked).isEmpty { return .show }
+        return access == nil ? .later : .done
     }
 }
 
@@ -160,9 +186,11 @@ struct WhatsNewSheet: View {
 
     @State private var muted = false
     @State private var showPlans = false
+    /// What other popups had already asked when this one opened.
+    @State private var askedBefore = PostUpdatePrompts.asked()
     @Environment(\.scenePhase) private var scenePhase
 
-    private var pages: [WhatsNewPage] { WhatsNewPages.pages(access: access, edition: edition) }
+    private var pages: [WhatsNewPage] { WhatsNewPages.pages(access: access, edition: edition, asked: askedBefore) }
     private var isLast: Bool { selection >= pages.count - 1 }
 
     var body: some View {
@@ -194,6 +222,10 @@ struct WhatsNewSheet: View {
         .onDisappear { if edition == .liveVoice { WhatsNewAudio.end() } }
         .onChange(of: selection) { _, page in
             if page != 0 { muted = true }
+        }
+        // From the selected page: the pager may build its neighbours before they are seen.
+        .onChange(of: selection, initial: true) { _, index in
+            if pages.indices.contains(index), let ask = pages[index].ask { PostUpdatePrompts.markAsked(ask) }
         }
         .onChange(of: muted) { _, isMuted in
             if edition == .liveVoice { WhatsNewAudio.apply(isMuted ? .muted : .on) }

@@ -12,6 +12,15 @@ enum FudAILinks {
     static let appStore = URL(string: "https://apps.apple.com/us/app/fud-ai-calorie-tracker/id6758935726")!
 }
 
+/// What more than one update popup asks of the person. Each is asked once across all of
+/// them, by whichever popup gets there first. Settings and About don't take part.
+nonisolated enum UpdateAsk: CaseIterable, Sendable {
+    /// The X, Instagram and Discord links.
+    case follow
+    /// The tip jar.
+    case support
+}
+
 /// The Hosted Plans invitation is for existing users only. Legacy markers are
 /// kept for onboarding/storage compatibility, not to gate the 9.0 invitation.
 enum PostUpdatePrompts {
@@ -23,6 +32,13 @@ enum PostUpdatePrompts {
     static let meetDeveloperSeenKey = "hasCompletedMeetDeveloperPrompt"
     /// Separate from Meet the developer so people who already tapped Done still get the launch-day sheet.
     static let productHuntLaunchPromptSeenKey = "hasSeenProductHuntLaunchPrompt.2026-09-29"
+    /// The Mascot Café video invite. Set when it closes or its video ends.
+    static let mascotCafeSeenKey = "hasSeenMascotCafeWelcome"
+    static let followAskedKey = "updateIntro.followAsked"
+    static let supportAskedKey = "updateIntro.supportAsked"
+    /// The offer to turn on "I work out outside Fud AI". Set only by its own buttons, or when
+    /// it has nothing to offer, so a killed app shows it again on the next launch.
+    static let outsideWorkoutsSeenKey = "updateIntro.outsideWorkouts.seen"
     /// The Live Voice "What's new" pop-up. Set only when it is finished, so a swipe,
     /// a system tear-down or a killed app shows it again on the next launch.
     static let shortcutIntroStepKey = "updateIntro.homeShortcuts.step"
@@ -37,6 +53,79 @@ enum PostUpdatePrompts {
     /// The expiry of the monthly plan the "switch to yearly" note was last shown for.
     static let renewalOfferShownForKey = "renewalOffer.shownForExpiry"
 
+    /// The Mascot Café invite is for people who had already set up the app when it launched.
+    static func shouldInviteToMascotCafe(onboarded: Bool, seen: Bool) -> Bool {
+        onboarded && !seen
+    }
+
+    private static func askedKey(_ ask: UpdateAsk) -> String {
+        switch ask {
+        case .follow: followAskedKey
+        case .support: supportAskedKey
+        }
+    }
+
+    /// The asks some popup has already put on screen. A popup reads this once, as it opens,
+    /// so its own pages stay put while the person looks at them.
+    static func asked(_ defaults: UserDefaults = .standard) -> Set<UpdateAsk> {
+        Set(UpdateAsk.allCases.filter { defaults.bool(forKey: askedKey($0)) })
+    }
+
+    /// Called when a popup puts the ask on screen.
+    static func markAsked(_ ask: UpdateAsk, _ defaults: UserDefaults = .standard) {
+        defaults.set(true, forKey: askedKey(ask))
+    }
+
+    /// The Home shortcuts introduction's step: 0 explains them, 1 asks to follow and tip,
+    /// 2 is done. Step 1 counts as done when other popups already asked both.
+    static func settledShortcutStep(_ step: Int, asked: Set<UpdateAsk>) -> Int {
+        step == 1 && asked.isSuperset(of: UpdateAsk.allCases) ? 2 : step
+    }
+
+    nonisolated enum OutsideWorkoutsOffer: Equatable {
+        case show
+        /// Nothing to offer this person: it counts as seen, and the launch goes on.
+        case markSeen
+        /// Already seen, or their saved workouts can't be read: the launch goes on, nothing is saved.
+        case skip
+    }
+
+    /// Offers "I work out outside Fud AI" to someone who has it off and has no workout in the
+    /// Fud AI diary in the last 30 days, today included. A day counts as it does in the weekly
+    /// recap: a calculated workout, sets with reps or a saved timer.
+    static func outsideWorkoutsOffer(
+        seen: Bool, settingOn: Bool, workoutsReadable: Bool,
+        dayPlans: [String: StrengthWorkoutDayPlan], sessions: [StrengthWorkoutSession],
+        now: Date = .now, calendar: Calendar = .current
+    ) -> OutsideWorkoutsOffer {
+        if seen { return .skip }
+        if settingOn { return .markSeen }
+        let today = calendar.startOfDay(for: now)
+        guard workoutsReadable, let first = calendar.date(byAdding: .day, value: -29, to: today) else { return .skip }
+        let workoutDays = WeeklyRecap.workoutDays(
+            in: first...today, dayPlans: dayPlans, sessions: sessions, calendar: calendar
+        )
+        return workoutDays.isEmpty ? .show : .markSeen
+    }
+
+    nonisolated enum UpdateIntro: Equatable {
+        case outsideWorkouts, shortcuts, bluetoothScale
+        /// The Plus introduction, then the note about yearly.
+        case plus
+    }
+
+    /// The one introduction a launch may open once Wrapped has nothing to show.
+    static func nextIntro(
+        outsideWorkouts: OutsideWorkoutsOffer, shortcutIntroStep: Int, bluetoothScaleIntroSeen: Bool
+    ) -> UpdateIntro {
+        if outsideWorkouts == .show { return .outsideWorkouts }
+        if shortcutIntroStep < 2 { return .shortcuts }
+        if shouldIntroduceBluetoothScale(seen: bluetoothScaleIntroSeen, shortcutIntroStep: shortcutIntroStep) {
+            return .bluetoothScale
+        }
+        return .plus
+    }
+
     /// The Plus introduction comes after the Bluetooth scale one: one sheet per launch.
     static func shouldIntroducePlus(seen: Bool, bluetoothScaleIntroSeen: Bool, shortcutIntroStep: Int) -> Bool {
         !seen && bluetoothScaleIntroSeen && shortcutIntroStep >= 2
@@ -48,35 +137,22 @@ enum PostUpdatePrompts {
         return abs(endingExpiry.timeIntervalSince1970 - shownFor) > 1
     }
 
-    static var hasSeenHostedUpsell: Bool {
-        get { UserDefaults.standard.bool(forKey: hostedUpsellSeenKey) }
-        set { UserDefaults.standard.set(newValue, forKey: hostedUpsellSeenKey) }
-    }
-
-    static var hasSeenMeetDeveloper: Bool {
-        get { UserDefaults.standard.bool(forKey: meetDeveloperSeenKey) }
-        set { UserDefaults.standard.set(newValue, forKey: meetDeveloperSeenKey) }
-    }
-
     static var hasSeenProductHuntLaunchPrompt: Bool {
         get { UserDefaults.standard.bool(forKey: productHuntLaunchPromptSeenKey) }
         set { UserDefaults.standard.set(newValue, forKey: productHuntLaunchPromptSeenKey) }
     }
 
-    static var hasSeenWhatsNew: Bool {
-        get { UserDefaults.standard.bool(forKey: whatsNewSeenKey) }
-        set { UserDefaults.standard.set(newValue, forKey: whatsNewSeenKey) }
-    }
-
     /// Called when onboarding completes so a brand-new user is never treated as
-    /// an "existing user who just updated".
-    static func markAllSeenForFreshInstall() {
-        UserDefaults.standard.set(2, forKey: shortcutIntroStepKey)
-        UserDefaults.standard.set(true, forKey: bluetoothScaleIntroSeenKey)
-        UserDefaults.standard.set(true, forKey: plusIntroSeenKey)
-        hasSeenHostedUpsell = true
-        hasSeenMeetDeveloper = true
-        hasSeenWhatsNew = true
+    /// an "existing user who just updated". The follow and support asks stay open: Wrapped
+    /// may still make them once.
+    static func markAllSeenForFreshInstall(_ defaults: UserDefaults = .standard) {
+        defaults.set(2, forKey: shortcutIntroStepKey)
+        for key in [
+            mascotCafeSeenKey, outsideWorkoutsSeenKey, bluetoothScaleIntroSeenKey, plusIntroSeenKey,
+            hostedUpsellSeenKey, meetDeveloperSeenKey, whatsNewSeenKey,
+        ] {
+            defaults.set(true, forKey: key)
+        }
     }
 
     /// An active Plus/Pro entitlement suppresses the invite, regardless of AI mode.

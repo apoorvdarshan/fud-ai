@@ -19,6 +19,12 @@ class ProfileStore {
         }
     }
 
+    /// "I work out outside Fud AI", from Settings and from its one-time offer.
+    func setTrainsOutsideApp(_ on: Bool) {
+        profile.worksOutElsewhere = on
+        profile.save()
+    }
+
     /// Reload from disk (e.g., after `--reset-onboarding` wipes UserDefaults).
     func reloadFromDisk() {
         profile = UserProfile.load() ?? .default

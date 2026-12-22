@@ -18,6 +18,14 @@ enum WrappedSeason {
         case follow, support, plans, rate
         var id: Self { self }
         var doneKey: String { "wrapped.2026.followUp.\(rawValue)" }
+        /// The ask shared with the update popups, if this is one.
+        var ask: UpdateAsk? {
+            switch self {
+            case .follow: .follow
+            case .support: .support
+            case .plans, .rate: nil
+            }
+        }
     }
 
     /// Gregorian, whatever calendar the phone uses (Buddhist, Islamic, …), with the person's
@@ -82,9 +90,12 @@ enum WrappedSeason {
         eligible || (!hasEntitlement && !offeringsKnown)
     }
 
-    static func pendingFollowUps(done: Set<FollowUp>, plansOffered: Bool) -> [FollowUp] {
+    /// `asked` is what the popups had already asked when Wrapped opened: follow and support are
+    /// asked once across all of them.
+    static func pendingFollowUps(done: Set<FollowUp>, plansOffered: Bool, asked: Set<UpdateAsk> = []) -> [FollowUp] {
         FollowUp.allCases.filter { followUp in
             guard !done.contains(followUp) else { return false }
+            if let ask = followUp.ask, asked.contains(ask) { return false }
             return followUp != .plans || plansOffered
         }
     }

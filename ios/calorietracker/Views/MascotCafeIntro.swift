@@ -4,15 +4,41 @@ import SwiftUI
 struct MascotCafeInvite: View {
     let onWatched: () -> Void
     let finish: () -> Void
-    private enum Page { case preview, video, community, tips, rating }
+    nonisolated enum Page {
+        case preview, video, community, tips, rating
+
+        var ask: UpdateAsk? {
+            switch self {
+            case .community: .follow
+            case .tips: .support
+            case .preview, .video, .rating: nil
+            }
+        }
+    }
     @State private var page: Page = .preview
+    /// What other popups had already asked when this one opened.
+    @State private var askedBefore = PostUpdatePrompts.asked()
     @Environment(\.openURL) private var openURL
+
+    /// The pages after the video, without what was already asked. Rating always ends them.
+    static func pagesAfterVideo(asked: Set<UpdateAsk>) -> [Page] {
+        [Page.community, .tips, .rating].filter { !($0.ask.map(asked.contains) ?? false) }
+    }
+
+    /// The first page after the video, or the one after `current`.
+    private func showNextPage(after current: Page? = nil) {
+        let pages = Self.pagesAfterVideo(asked: askedBefore)
+        let next = current.flatMap(pages.firstIndex(of:)).map { $0 + 1 } ?? 0
+        guard pages.indices.contains(next) else { return }
+        page = pages[next]
+        if let ask = page.ask { PostUpdatePrompts.markAsked(ask) }
+    }
 
     var body: some View {
         if page == .video, let url = Bundle.main.url(forResource: "mascot_cafe", withExtension: "mp4") {
             MascotCafeIntro(url: url) {
                 onWatched()
-                page = .community
+                showNextPage()
             }
                 .presentationDetents([.large])
         } else if page == .community || page == .tips || page == .rating {
@@ -40,7 +66,7 @@ struct MascotCafeInvite: View {
                 if page == .rating {
                     Button("Done", action: finish)
                 } else {
-                    Button("Continue") { page = page == .community ? .tips : .rating }
+                    Button("Continue") { showNextPage(after: page) }
                         .buttonStyle(.borderedProminent)
                     Button("Done", action: finish)
                 }

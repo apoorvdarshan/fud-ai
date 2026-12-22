@@ -17,6 +17,33 @@ struct WhatsNewTests {
         #expect(WhatsNewPages.pages(access: nil, edition: .plus) == [.support, .developer])
     }
 
+    @Test func thePlusEditionLeavesOutWhatWasAlreadyAsked() {
+        let canBuy = WhatsNewAccess(canBuyPlans: true, needsLiveVoiceSetup: false)
+        let subscribed = WhatsNewAccess(canBuyPlans: false, needsLiveVoiceSetup: false)
+        func pages(_ access: WhatsNewAccess?, _ asked: Set<UpdateAsk>) -> [WhatsNewPage] {
+            WhatsNewPages.pages(access: access, edition: .plus, asked: asked)
+        }
+        #expect(pages(canBuy, []) == [.plusOffer, .support, .developer])
+        #expect(pages(canBuy, [.follow]) == [.plusOffer, .support])
+        #expect(pages(canBuy, [.support]) == [.plusOffer, .developer])
+        #expect(pages(canBuy, [.follow, .support]) == [.plusOffer])
+        #expect(pages(subscribed, [.follow]) == [.support])
+        #expect(pages(subscribed, [.support]) == [.developer])
+        #expect(pages(subscribed, [.follow, .support]).isEmpty)
+    }
+
+    @Test func aPlusIntroductionWithNothingLeftIsNeverShownEmpty() {
+        let both: Set<UpdateAsk> = [.follow, .support]
+        let canBuy = WhatsNewAccess(canBuyPlans: true, needsLiveVoiceSetup: false)
+        let subscribed = WhatsNewAccess(canBuyPlans: false, needsLiveVoiceSetup: false)
+        #expect(WhatsNewPages.plusLaunch(access: canBuy, asked: both) == .show)
+        #expect(WhatsNewPages.plusLaunch(access: subscribed, asked: both) == .done)
+        // The plans couldn't be checked: the offer is kept for a later launch.
+        #expect(WhatsNewPages.plusLaunch(access: nil, asked: both) == .later)
+        #expect(WhatsNewPages.plusLaunch(access: nil, asked: [.follow]) == .show)
+        #expect(WhatsNewPages.plusLaunch(access: subscribed, asked: []) == .show)
+    }
+
     @Test func thePlusIntroductionWaitsItsTurnAndYearlyIsOfferedOncePerPlanPeriod() {
         #expect(PostUpdatePrompts.shouldIntroducePlus(seen: false, bluetoothScaleIntroSeen: true, shortcutIntroStep: 2))
         #expect(!PostUpdatePrompts.shouldIntroducePlus(seen: false, bluetoothScaleIntroSeen: false, shortcutIntroStep: 2))

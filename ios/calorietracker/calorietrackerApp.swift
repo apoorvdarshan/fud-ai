@@ -16,7 +16,12 @@ struct calorietrackerApp: App {
     // Keep this before every store/AppStorage initializer so reset launches do
     // not retain values loaded from the previous UI test's defaults.
     private let simulatorTestPreparation: Void = SimulatorTestEnvironment.prepare()
-    @State private var showMascotCafe = !UserDefaults.standard.bool(forKey: "hasSeenMascotCafeWelcome") && !SimulatorTestEnvironment.isRunningTests
+    @State private var showMascotCafe = PostUpdatePrompts.shouldInviteToMascotCafe(
+        onboarded: UserDefaults.standard.bool(forKey: "hasCompletedOnboarding"),
+        seen: UserDefaults.standard.bool(forKey: PostUpdatePrompts.mascotCafeSeenKey)
+    ) && !SimulatorTestEnvironment.isRunningTests
+    @AppStorage(PostUpdatePrompts.outsideWorkoutsSeenKey) private var outsideWorkoutsSeen = false
+    @State private var showOutsideWorkoutsIntro = false
     @AppStorage(PostUpdatePrompts.shortcutIntroStepKey) private var shortcutIntroStep = 0
     @State private var showShortcutIntro = false
     @State private var shortcutLaunchHasPriority = false
@@ -102,9 +107,9 @@ struct calorietrackerApp: App {
         ExerciseCatalogWarmup.startIfNeeded()
     }
 
-    /// At most one introduction per launch: Wrapped 2026 in its season, then the Home
-    /// shortcuts one until it is done, then the Bluetooth scale one. None while the voice
-    /// assistant has the screen.
+    /// At most one introduction per launch: Wrapped 2026 in its season, then the offer for
+    /// people who work out elsewhere, then the Home shortcuts one until it is done, then the
+    /// Bluetooth scale one. None while the voice assistant has the screen.
     private func presentUpdateIntroIfNeeded() {
         if openWrappedFromNotificationIfRequested() { return }
         let blocker = WrappedLaunchRules.blocker(
@@ -119,14 +124,28 @@ struct calorietrackerApp: App {
         guard blocker == .none, wrappedPresentation == nil else { return }
         if let wrapped = automaticWrapped() {
             wrappedPresentation = wrapped
-        } else if shortcutIntroStep < 2 {
-            showShortcutIntro = true
-        } else if PostUpdatePrompts.shouldIntroduceBluetoothScale(
-            seen: bluetoothScaleIntroSeen, shortcutIntroStep: shortcutIntroStep
+            return
+        }
+        // The workouts are read in full when StrengthWorkoutStore is created, like the diary.
+        let outsideWorkouts = PostUpdatePrompts.outsideWorkoutsOffer(
+            seen: outsideWorkoutsSeen,
+            settingOn: profileStore.profile.trainsOutsideApp,
+            workoutsReadable: !strengthWorkoutStore.isPersistenceBlocked,
+            dayPlans: strengthWorkoutStore.dayPlans,
+            sessions: strengthWorkoutStore.completedSessions
+        )
+        if outsideWorkouts == .markSeen { outsideWorkoutsSeen = true }
+        // Stopped at the follow and tip page, and other popups asked both since: it is done.
+        let shortcutStep = PostUpdatePrompts.settledShortcutStep(shortcutIntroStep, asked: PostUpdatePrompts.asked())
+        if shortcutStep != shortcutIntroStep { shortcutIntroStep = shortcutStep }
+        switch PostUpdatePrompts.nextIntro(
+            outsideWorkouts: outsideWorkouts, shortcutIntroStep: shortcutStep,
+            bluetoothScaleIntroSeen: bluetoothScaleIntroSeen
         ) {
-            showBluetoothScaleIntro = true
-        } else {
-            Task { await presentPlusPromptsIfNeeded() }
+        case .outsideWorkouts: showOutsideWorkoutsIntro = true
+        case .shortcuts: showShortcutIntro = true
+        case .bluetoothScale: showBluetoothScaleIntro = true
+        case .plus: Task { await presentPlusPromptsIfNeeded() }
         }
     }
 
@@ -145,7 +164,8 @@ struct calorietrackerApp: App {
                 eligible: PostUpdatePrompts.isHostedUpsellEligible,
                 hasEntitlement: RevenueCatManager.shared.hasHostedEntitlement,
                 offeringsKnown: RevenueCatManager.shared.offerings != nil
-            )
+            ),
+            asked: PostUpdatePrompts.asked()
         ).isEmpty
         guard let mode = WrappedLaunchRules.automaticMode(
             inSeason: inSeason,
@@ -219,10 +239,18 @@ struct calorietrackerApp: App {
             seen: plusIntroSeen, bluetoothScaleIntroSeen: bluetoothScaleIntroSeen, shortcutIntroStep: shortcutIntroStep
         ) {
             plusIntroAccess = await WhatsNewAccessCheck.current()
-            guard !showShortcutIntro, !showBluetoothScaleIntro, !shortcutLaunchHasPriority else { return }
-            plusIntroPage = 0
-            showPlusIntro = true
-            return
+            guard !showOutsideWorkoutsIntro, !showShortcutIntro, !showBluetoothScaleIntro,
+                  !shortcutLaunchHasPriority else { return }
+            switch WhatsNewPages.plusLaunch(access: plusIntroAccess, asked: PostUpdatePrompts.asked()) {
+            case .show:
+                plusIntroPage = 0
+                showPlusIntro = true
+                return
+            case .later:
+                return
+            case .done:
+                plusIntroSeen = true
+            }
         }
         guard await RevenueCatManager.shared.refreshCustomerInfo() else { return }
         let ending = RevenueCatManager.shared.endingMonthlyPlanExpiry
@@ -286,10 +314,10 @@ struct calorietrackerApp: App {
                 }
             }
             .sheet(isPresented: $showMascotCafe, onDismiss: {
-                UserDefaults.standard.set(true, forKey: "hasSeenMascotCafeWelcome")
+                UserDefaults.standard.set(true, forKey: PostUpdatePrompts.mascotCafeSeenKey)
             }) {
                 MascotCafeInvite(onWatched: {
-                    UserDefaults.standard.set(true, forKey: "hasSeenMascotCafeWelcome")
+                    UserDefaults.standard.set(true, forKey: PostUpdatePrompts.mascotCafeSeenKey)
                 }, finish: { showMascotCafe = false })
             }
             .task(id: showMascotCafe) {
@@ -299,6 +327,7 @@ struct calorietrackerApp: App {
             }
             .onReceive(NotificationCenter.default.publisher(for: .deferShortcutIntro)) { _ in
                 shortcutLaunchHasPriority = true
+                showOutsideWorkoutsIntro = false
                 showShortcutIntro = false
                 showBluetoothScaleIntro = false
                 showPlusIntro = false
@@ -329,6 +358,16 @@ struct calorietrackerApp: App {
                 if let presentation = wrappedPresentation { WrappedDemo.exportAllIfRequested(presentation) }
             }
             #endif
+            .sheet(isPresented: $showOutsideWorkoutsIntro) {
+                OutsideWorkoutsIntro {
+                    profileStore.setTrainsOutsideApp(true)
+                    outsideWorkoutsSeen = true
+                    showOutsideWorkoutsIntro = false
+                } notNow: {
+                    outsideWorkoutsSeen = true
+                    showOutsideWorkoutsIntro = false
+                }
+            }
             .sheet(isPresented: $showShortcutIntro) {
                 ShortcutUpdateIntro(step: $shortcutIntroStep) {
                     shortcutIntroStep = 2

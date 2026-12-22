@@ -19,6 +19,8 @@ struct WrappedPresentation: Identifiable {
     var mode: Mode
     var startCard: WrappedCard? = nil
     var startFollowUp: WrappedSeason.FollowUp? = nil
+    /// What other popups had already asked when this one opened.
+    var askedBefore = PostUpdatePrompts.asked()
 }
 
 /// The one place Wrapped is shown from, at the app's root, so nothing in a tab (a banner
@@ -405,7 +407,8 @@ struct WrappedFlowView: View {
     private func nextFollowUp(after current: WrappedSeason.FollowUp?) -> WrappedSeason.FollowUp? {
         let pending = WrappedSeason.pendingFollowUps(
             done: WrappedSource.followUpsDone(),
-            plansOffered: PostUpdatePrompts.isHostedUpsellEligible
+            plansOffered: PostUpdatePrompts.isHostedUpsellEligible,
+            asked: presentation.askedBefore
         )
         guard let current, let position = WrappedSeason.FollowUp.allCases.firstIndex(of: current) else { return pending.first }
         return pending.first { WrappedSeason.FollowUp.allCases.firstIndex(of: $0)! > position }

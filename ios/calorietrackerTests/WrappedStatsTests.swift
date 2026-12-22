@@ -145,6 +145,24 @@ struct WrappedStatsTests {
         #expect(WrappedSeason.completedKey == "wrapped.2026.completed")
     }
 
+    @Test func followUpsLeaveOutWhatOtherPopupsAsked() {
+        typealias FollowUp = WrappedSeason.FollowUp
+        func pending(_ done: Set<FollowUp> = [], plans: Bool = true, asked: Set<UpdateAsk>) -> [FollowUp] {
+            WrappedSeason.pendingFollowUps(done: done, plansOffered: plans, asked: asked)
+        }
+        #expect(pending(asked: []) == [.follow, .support, .plans, .rate])
+        #expect(pending(asked: [.follow]) == [.support, .plans, .rate])
+        #expect(pending(asked: [.support]) == [.follow, .plans, .rate])
+        #expect(pending(asked: [.follow, .support]) == [.plans, .rate])
+        #expect(pending(plans: false, asked: [.follow, .support]) == [.rate])
+        // A killed app left only follow and support, both asked elsewhere: nothing opens.
+        let left = pending([.plans, .rate], asked: [.follow, .support])
+        #expect(left.isEmpty)
+        #expect(WrappedLaunchRules.automaticMode(
+            inSeason: true, eligible: true, hidden: false, completed: true, hasPendingFollowUps: !left.isEmpty
+        ) == nil)
+    }
+
     // MARK: - Days, meals, energy
 
     @Test func daysMealsAndShareOfTheYear() throws {

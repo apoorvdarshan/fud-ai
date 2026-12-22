@@ -424,7 +424,7 @@ struct ProfileView: View {
                     ) { title in
                         Toggle(title, isOn: Binding(
                             get: { profile.trainsOutsideApp },
-                            set: { profile.worksOutElsewhere = $0; saveProfile() }
+                            set: { profileStore.setTrainsOutsideApp($0) }
                         ))
                         .tint(AppColors.calorie)
                         .accessibilityIdentifier("settings.trainsOutsideApp")

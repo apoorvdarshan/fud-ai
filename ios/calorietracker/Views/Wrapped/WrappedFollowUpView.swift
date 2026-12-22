@@ -28,7 +28,10 @@ struct WrappedFollowUpView: View {
             .defaultScrollAnchor(.center)
         }
         .foregroundStyle(.white)
-        .onAppear { shown = true }
+        .onAppear {
+            shown = true
+            if let ask = followUp.ask { PostUpdatePrompts.markAsked(ask) }
+        }
         .sheet(isPresented: $showPaywall, onDismiss: onContinue) {
             HostedPaywallView()
                 .environment(\.colorScheme, .dark)

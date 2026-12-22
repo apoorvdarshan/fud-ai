@@ -9,10 +9,10 @@ enum WidgetSnapshotWriter {
     /// publishes them to the widget.
     static func publish(foods: [FoodEntry], profile: UserProfile) {
         let calendar = Calendar.current
-        let startOfDay = calendar.startOfDay(for: Date())
-        // Must be same-day — `timestamp >= startOfDay` alone would fold future-logged
+        guard let day = calendar.dateInterval(of: .day, for: Date()) else { return }
+        // Must be same-day — `timestamp >= day.start` alone would fold future-logged
         // entries (meals planned on tomorrow via the week strip) into today's totals.
-        let today = foods.filter { calendar.isDate($0.timestamp, inSameDayAs: Date()) }
+        let today = foods.filter { $0.timestamp >= day.start && $0.timestamp < day.end }
 
         let cal = today.reduce(0) { $0 + $1.calories }
         let p = today.reduce(0) { $0 + $1.protein }
@@ -28,14 +28,14 @@ enum WidgetSnapshotWriter {
         ) ?? .defaultColor
         let waterEntries: [WaterEntry] = UserDefaults.standard.data(forKey: WaterSettings.entriesKey)
             .flatMap { try? JSONDecoder().decode([WaterEntry].self, from: $0) } ?? []
-        let todaysWater = waterEntries.filter { calendar.isDate($0.date, inSameDayAs: Date()) }
+        let todaysWater = waterEntries.filter { $0.date >= day.start && $0.date < day.end }
         let waterCurrentMl = todaysWater.reduce(0) { $0 + $1.milliliters }
         let storedWaterGoal = UserDefaults.standard.integer(forKey: WaterSettings.dailyGoalKey)
         let waterGoalMl = storedWaterGoal > 0 ? storedWaterGoal : WaterSettings.defaultDailyGoalMl
 
         let snapshot = WidgetSnapshot(
             date: Date(),
-            dayStart: startOfDay,
+            dayStart: day.start,
             calories: cal,
             calorieGoal: profile.effectiveCalories,
             protein: p,

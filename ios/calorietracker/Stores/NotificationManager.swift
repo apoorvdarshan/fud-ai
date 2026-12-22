@@ -444,7 +444,9 @@ class NotificationManager {
         let bodyFatLogMinute = UserDefaults.standard.object(forKey: "bodyFatLogReminderMinute") as? Int ?? 0
 
         let hasLoggedToday = !foodStore.todayEntries.isEmpty
-        let currentStreak = computeCurrentStreak(foodStore: foodStore)
+        let currentStreak = Self.currentStreak(
+            loggedAt: foodStore.entries.map(\.timestamp), now: .now, calendar: .current
+        )
 
         let calendar = Calendar.current
         let hasLoggedWeightToday = weightStore.entries.contains { calendar.isDateInToday($0.date) }
@@ -617,17 +619,19 @@ class NotificationManager {
 
     // MARK: - Streak Computation
 
-    private func computeCurrentStreak(foodStore: FoodStore) -> Int {
-        let calendar = Calendar.current
-        let today = calendar.startOfDay(for: .now)
+    /// Days in a row with food logged, counting back from today. Walks the sorted times once:
+    /// asking the store for each day would read the whole diary per day of the streak.
+    nonisolated static func currentStreak(loggedAt times: [Date], now: Date, calendar: Calendar) -> Int {
+        let times = times.sorted(by: >)
+        var next = 0
         var count = 0
-        var day = today
-        while true {
-            let dayEntries = foodStore.entries(for: day)
-            if dayEntries.isEmpty { break }
+        var date = calendar.startOfDay(for: now)
+        while let day = calendar.dateInterval(of: .day, for: date) {
+            while next < times.count, times[next] >= day.end { next += 1 }
+            guard next < times.count, times[next] >= day.start else { break }
             count += 1
-            guard let prev = calendar.date(byAdding: .day, value: -1, to: day) else { break }
-            day = prev
+            guard let previous = calendar.date(byAdding: .day, value: -1, to: date) else { break }
+            date = previous
         }
         return count
     }

@@ -227,8 +227,10 @@ final class WaterStore {
     }
 
     func entries(on date: Date) -> [WaterEntry] {
-        entries
-            .filter { Calendar.current.isDate($0.date, inSameDayAs: date) }
+        // Look the day up once: Calendar.isDate(_:inSameDayAs:) does it again for every entry.
+        guard let day = Calendar.current.dateInterval(of: .day, for: date) else { return [] }
+        return entries
+            .filter { $0.date >= day.start && $0.date < day.end }
             .sorted { $0.date > $1.date }
     }
 

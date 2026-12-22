@@ -81,6 +81,12 @@ from 0 through 7, `activityKcal` is 0 through 14,000, and `overallPoints` is 0
 through 28 and must equal the four day metrics' sum. Returns
 `{"score":{<request fields>,"updatedAt":"ISO-8601"}}`.
 
+Apps that know the points board also send
+`"points": {"activity": 50, "nutrition": 90, "consistency": 60, "hydration": 12}`: the week's points per habit, up to
+100 a day (`shared/challenge/README.md` has the rules). `activity` must be 25 for each activity day, `consistency` 20 for
+each consistency day, `nutrition` at most 40 for each consistency day, and `hydration` 15 to 105 in line with the
+hydration days. Without `points` the week counts as sent by an older app and loses any points stored before.
+
 ### `GET /leaderboard`
 
 Authenticated. Query parameters are `category`, `weekStart`, optional `limit`
@@ -129,6 +135,13 @@ still matches, the person who first reached the same day counts places higher.
 when outside the requested range, or `null` if not ranked on Daily or Monthly.
 `totalCount` is not limited to the requested page. The clients don't inject the
 viewer into a page they're not on.
+
+With `scoring=points` (weekly only) the board ranks by points instead. Rows have the same fields plus `points` per habit,
+`totalPoints` and, on Overall, `previousRank` (the place at the last 00:17 UTC, or `null`); `score` is the chosen
+category's points. Scores from older apps are turned into points: 25 a workout day, 28 a day on the calorie goal, 20 a
+logged day, 15 a day on the water goal. Only people with points in that category are listed and counted, so `viewer`
+can be `null`. `ahead` and `behind` are the full rows directly above and below the viewer, or `null`. Ties go to the
+higher total, then more logged days, then whoever reached the points first. Without `scoring` the response is unchanged.
 
 ### `PUT /period-score` and `DELETE /period-score`
 

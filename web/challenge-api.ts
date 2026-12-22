@@ -8,8 +8,12 @@ import {
   parseWeeklyScoreInput,
   type ChallengeCategory,
   type ChallengePeriod,
+  type LeaderboardQuery,
   type SocialPlatform,
   type WeeklyScoreInput,
+  ACTIVITY_POINTS_PER_DAY,
+  CONSISTENCY_POINTS_PER_DAY,
+  HYDRATION_POINTS_PER_DAY,
 } from "./challenge-validation";
 
 export const CHALLENGE_API_PREFIX = "/api/challenge/v1";
@@ -327,8 +331,9 @@ async function putWeeklyScore(
       .prepare(
         `INSERT INTO challenge_weekly_scores (
           participant_id, week_start, overall_points, activity_days, nutrition_days,
-          consistency_days, hydration_days, activity_kcal, updated_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+          consistency_days, hydration_days, activity_kcal, updated_at,
+          activity_points, nutrition_points, consistency_points, hydration_points, points_updated_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT(participant_id, week_start) DO UPDATE SET
           overall_points = excluded.overall_points,
           activity_days = excluded.activity_days,
@@ -336,7 +341,12 @@ async function putWeeklyScore(
           consistency_days = excluded.consistency_days,
           hydration_days = excluded.hydration_days,
           activity_kcal = excluded.activity_kcal,
-          updated_at = ${REACHED_AT_ASSIGNMENT}`,
+          updated_at = ${REACHED_AT_ASSIGNMENT},
+          activity_points = excluded.activity_points,
+          nutrition_points = excluded.nutrition_points,
+          consistency_points = excluded.consistency_points,
+          hydration_points = excluded.hydration_points,
+          points_updated_at = ${POINTS_REACHED_AT_ASSIGNMENT}`,
       )
       .bind(
         participant.participant_id,
@@ -348,6 +358,11 @@ async function putWeeklyScore(
         input.hydrationDays,
         input.activityKcal,
         now,
+        input.points?.activity ?? null,
+        input.points?.nutrition ?? null,
+        input.points?.consistency ?? null,
+        input.points?.hydration ?? null,
+        input.points ? now : null,
       ),
     database
       .prepare("UPDATE challenge_participants SET last_active_at = ? WHERE participant_id = ?")
@@ -411,6 +426,9 @@ async function getLeaderboard(
 ): Promise<Response> {
   const participant = await authenticate(request, database);
   const query = parseLeaderboardQuery(url);
+  if (query.scoring === "points") {
+    return getPointsLeaderboard(participant.participant_id, query, database, origin);
+  }
   const ranking = rankingSpecification(query.category);
   const weekly = query.period === "weekly";
   const range = weekly ? [query.weekStart] : [query.period, query.weekStart];
@@ -481,6 +499,87 @@ async function getLeaderboard(
     200,
     origin,
   );
+}
+
+interface PointsRankingRow extends RankingDatabaseRow {
+  activity_points: number;
+  nutrition_points: number;
+  consistency_points: number;
+  hydration_points: number;
+  total_points: number;
+  previous_rank: number | null;
+}
+
+/** Everyone with points in the chosen category, most points first. */
+async function getPointsLeaderboard(
+  participantId: string,
+  query: LeaderboardQuery,
+  database: ChallengeDatabase,
+  origin: string | null,
+): Promise<Response> {
+  const ranked = pointsRanking(query.category);
+  const now = new Date().toISOString();
+  const [rankingsResult, countResult] = await database.batch([
+    database.prepare(
+      `${ranked}
+       SELECT *, participant_id = ? AS is_viewer FROM ranked
+       WHERE rank BETWEEN ? AND ?
+          OR ABS(rank - (SELECT rank FROM ranked WHERE participant_id = ?)) <= 1
+       ORDER BY rank ASC`,
+    ).bind(query.weekStart, participantId, query.offset + 1, query.offset + query.limit, participantId),
+    database.prepare(`${ranked} SELECT COUNT(*) AS total FROM ranked`).bind(query.weekStart),
+    database
+      .prepare("UPDATE challenge_participants SET last_active_at = ? WHERE participant_id = ?")
+      .bind(now, participantId),
+  ]);
+  const rows = rankingsResult.results as unknown as PointsRankingRow[];
+  const respond = (row: PointsRankingRow | undefined) => row === undefined ? null : {
+    ...rankingResponse(row),
+    points: {
+      activity: row.activity_points,
+      nutrition: row.nutrition_points,
+      consistency: row.consistency_points,
+      hydration: row.hydration_points,
+    },
+    totalPoints: row.total_points,
+    previousRank: query.category === "overall" ? row.previous_rank : null,
+  };
+  const viewer = rows.find((row) => row.participant_id === participantId);
+  const neighbour = (step: number) => viewer && rows.find((row) => row.rank === viewer.rank + step);
+  return jsonResponse(
+    {
+      weekStart: query.weekStart,
+      category: query.category,
+      scoring: "points",
+      updatedAt: now,
+      offset: query.offset,
+      totalCount: Number((countResult?.results[0] as { total?: number } | undefined)?.total ?? 0),
+      period: "weekly",
+      rankings: rows
+        .filter((row) => row.rank > query.offset && row.rank <= query.offset + query.limit)
+        .map(respond),
+      viewer: respond(viewer),
+      ahead: respond(neighbour(-1)),
+      behind: respond(neighbour(1)),
+    },
+    200,
+    origin,
+  );
+}
+
+/** Remembers today's starting places, so the apps can show who moved. Runs hourly, works once a day. */
+export async function snapshotChallengeRanks(database: D1Database, now = new Date()): Promise<void> {
+  if (now.getUTCHours() !== 0) return;
+  const week = startOfUtcWeek(now).toISOString().slice(0, 10);
+  await database
+    .prepare(
+      `${pointsRanking("overall")}
+       UPDATE challenge_weekly_scores SET previous_rank = ranked.rank FROM ranked
+       WHERE challenge_weekly_scores.week_start = ?
+         AND challenge_weekly_scores.participant_id = ranked.participant_id`,
+    )
+    .bind(week, week)
+    .run();
 }
 
 async function createReport(
@@ -641,6 +740,7 @@ function scoreResponse(input: WeeklyScoreInput, updatedAt: string): Record<strin
     consistencyDays: input.consistencyDays,
     hydrationDays: input.hydrationDays,
     activityKcal: input.activityKcal,
+    ...(input.points && { points: input.points }),
     updatedAt,
   };
 }
@@ -684,6 +784,44 @@ export const REACHED_AT_ASSIGNMENT = `CASE
   THEN challenge_weekly_scores.updated_at
   ELSE excluded.updated_at
 END`;
+
+const POINTS_REACHED_AT_ASSIGNMENT = `CASE
+  WHEN challenge_weekly_scores.activity_points = excluded.activity_points
+   AND challenge_weekly_scores.nutrition_points = excluded.nutrition_points
+   AND challenge_weekly_scores.consistency_points = excluded.consistency_points
+   AND challenge_weekly_scores.hydration_points = excluded.hydration_points
+  THEN challenge_weekly_scores.points_updated_at
+  ELSE excluded.points_updated_at
+END`;
+
+/** A day on the calorie goal without a known protein amount: about 19 of 25, plus 9 of 15. */
+const NUTRITION_POINTS_FOR_A_DAY_COUNT = 28;
+
+/** CTEs ending in `ranked`; binds the week start. Day counts from older apps are turned into points. */
+function pointsRanking(category: ChallengeCategory): string {
+  const score = category === "overall" ? "total_points" : `${category}_points`;
+  return `WITH scored AS (
+    SELECT p.participant_id, p.display_name, p.social_platform, p.social_handle,
+      s.overall_points, s.activity_days, s.nutrition_days, s.consistency_days, s.hydration_days, s.activity_kcal,
+      NULL AS balanced_days, NULL AS longest_streak, s.previous_rank,
+      COALESCE(s.points_updated_at, s.updated_at) AS updated_at,
+      COALESCE(s.activity_points, s.activity_days * ${ACTIVITY_POINTS_PER_DAY}) AS activity_points,
+      COALESCE(s.nutrition_points, s.nutrition_days * ${NUTRITION_POINTS_FOR_A_DAY_COUNT}) AS nutrition_points,
+      COALESCE(s.consistency_points, s.consistency_days * ${CONSISTENCY_POINTS_PER_DAY}) AS consistency_points,
+      COALESCE(s.hydration_points, s.hydration_days * ${HYDRATION_POINTS_PER_DAY}) AS hydration_points
+    FROM challenge_weekly_scores s
+    INNER JOIN challenge_participants p ON p.participant_id = s.participant_id
+    WHERE s.week_start = ?
+  ), totals AS (
+    SELECT *, activity_points + nutrition_points + consistency_points + hydration_points AS total_points FROM scored
+  ), ranked AS (
+    SELECT *, ${score} AS score, COUNT(*) OVER () AS participant_count,
+      ROW_NUMBER() OVER (
+        ORDER BY ${score} DESC, total_points DESC, consistency_days DESC, updated_at ASC, participant_id ASC
+      ) AS rank
+    FROM totals WHERE ${score} > 0
+  )`;
+}
 
 /** Category score, balanced habits, then who got there first. */
 export function leaderboardOrder(category: ChallengeCategory, period: ChallengePeriod = "weekly"): string {

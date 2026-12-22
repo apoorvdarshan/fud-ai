@@ -159,7 +159,7 @@ describe("leaderboard and report validation", () => {
         ),
         NOW,
       ),
-    ).toEqual({ category: "activity", weekStart: "2026-08-31", limit: 100, offset: 0, period: "weekly" });
+    ).toEqual({ category: "activity", weekStart: "2026-08-31", limit: 100, offset: 0, period: "weekly", scoring: "days" });
     expect(() =>
       parseLeaderboardQuery(
         new URL(

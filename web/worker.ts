@@ -5,6 +5,7 @@ import { MEAL_SHARE_API, handleMealShareRequest } from "./meal-shares";
 import {
   CHALLENGE_API_PREFIX,
   cleanupChallengeData,
+  snapshotChallengeRanks,
   handleChallengeRequest,
 } from "./challenge-api";
 import { HOSTED_AI_API_PREFIX, handleHostedAIRequest } from "./hosted-ai-api";
@@ -150,6 +151,7 @@ async function runScheduledMaintenance(env: Env): Promise<void> {
   const tasks = [
     { name: "star_history", promise: refreshHistory(env) },
     { name: "challenge_cleanup", promise: cleanupChallengeData(env.CHALLENGE_DB) },
+    { name: "challenge_rank_snapshot", promise: snapshotChallengeRanks(env.CHALLENGE_DB) },
     { name: "hosted_ai_ledger_cleanup", promise: cleanupHostedAILedger(env.CHALLENGE_DB) },
     { name: "android_play_announcements", promise: announceAndroidPlayReleases(env) },
     { name: "ios_appstore_announcements", promise: announceIOSAppStoreRelease(env) },

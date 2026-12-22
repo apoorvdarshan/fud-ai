@@ -1,0 +1,292 @@
+{
+  "days": [
+    {
+      "name": "perfect day",
+      "foodsLogged": 4,
+      "calories": 2000,
+      "calorieGoal": 2000,
+      "protein": 130,
+      "proteinGoal": 130,
+      "workout": true,
+      "waterMl": 2500,
+      "waterGoalMl": 2500,
+      "points": {
+        "consistency": 20,
+        "nutrition": 40,
+        "activity": 25,
+        "hydration": 15
+      },
+      "total": 100
+    },
+    {
+      "name": "nothing logged",
+      "foodsLogged": 0,
+      "calories": 0,
+      "calorieGoal": 2000,
+      "protein": 0,
+      "proteinGoal": 130,
+      "workout": false,
+      "waterMl": 0,
+      "waterGoalMl": 2500,
+      "points": {
+        "consistency": 0,
+        "nutrition": 0,
+        "activity": 0,
+        "hydration": 0
+      },
+      "total": 0
+    },
+    {
+      "name": "only water",
+      "foodsLogged": 0,
+      "calories": 0,
+      "calorieGoal": 2000,
+      "protein": 0,
+      "proteinGoal": 130,
+      "workout": false,
+      "waterMl": 1250,
+      "waterGoalMl": 2500,
+      "points": {
+        "consistency": 0,
+        "nutrition": 0,
+        "activity": 0,
+        "hydration": 8
+      },
+      "total": 8
+    },
+    {
+      "name": "only a workout",
+      "foodsLogged": 0,
+      "calories": 0,
+      "calorieGoal": 2000,
+      "protein": 0,
+      "proteinGoal": 130,
+      "workout": true,
+      "waterMl": 0,
+      "waterGoalMl": 0,
+      "points": {
+        "consistency": 0,
+        "nutrition": 0,
+        "activity": 25,
+        "hydration": 0
+      },
+      "total": 25
+    },
+    {
+      "name": "5% under still gets full calorie points",
+      "foodsLogged": 3,
+      "calories": 1900,
+      "calorieGoal": 2000,
+      "protein": 0,
+      "proteinGoal": 130,
+      "workout": false,
+      "waterMl": 0,
+      "waterGoalMl": 0,
+      "points": {
+        "consistency": 20,
+        "nutrition": 25,
+        "activity": 0,
+        "hydration": 0
+      },
+      "total": 45
+    },
+    {
+      "name": "just past 5%",
+      "foodsLogged": 3,
+      "calories": 1880,
+      "calorieGoal": 2000,
+      "protein": 0,
+      "proteinGoal": 130,
+      "workout": false,
+      "waterMl": 0,
+      "waterGoalMl": 0,
+      "points": {
+        "consistency": 20,
+        "nutrition": 24,
+        "activity": 0,
+        "hydration": 0
+      },
+      "total": 44
+    },
+    {
+      "name": "15% under",
+      "foodsLogged": 3,
+      "calories": 1700,
+      "calorieGoal": 2000,
+      "protein": 65,
+      "proteinGoal": 130,
+      "workout": false,
+      "waterMl": 0,
+      "waterGoalMl": 0,
+      "points": {
+        "consistency": 20,
+        "nutrition": 21,
+        "activity": 0,
+        "hydration": 0
+      },
+      "total": 41
+    },
+    {
+      "name": "15% over",
+      "foodsLogged": 3,
+      "calories": 2300,
+      "calorieGoal": 2000,
+      "protein": 130,
+      "proteinGoal": 130,
+      "workout": false,
+      "waterMl": 0,
+      "waterGoalMl": 0,
+      "points": {
+        "consistency": 20,
+        "nutrition": 28,
+        "activity": 0,
+        "hydration": 0
+      },
+      "total": 48
+    },
+    {
+      "name": "24% over",
+      "foodsLogged": 3,
+      "calories": 2480,
+      "calorieGoal": 2000,
+      "protein": 200,
+      "proteinGoal": 130,
+      "workout": false,
+      "waterMl": 0,
+      "waterGoalMl": 0,
+      "points": {
+        "consistency": 20,
+        "nutrition": 16,
+        "activity": 0,
+        "hydration": 0
+      },
+      "total": 36
+    },
+    {
+      "name": "25% under",
+      "foodsLogged": 2,
+      "calories": 1500,
+      "calorieGoal": 2000,
+      "protein": 40,
+      "proteinGoal": 130,
+      "workout": false,
+      "waterMl": 0,
+      "waterGoalMl": 0,
+      "points": {
+        "consistency": 20,
+        "nutrition": 5,
+        "activity": 0,
+        "hydration": 0
+      },
+      "total": 25
+    },
+    {
+      "name": "breakfast only so far",
+      "foodsLogged": 1,
+      "calories": 420,
+      "calorieGoal": 2150,
+      "protein": 22,
+      "proteinGoal": 118,
+      "workout": false,
+      "waterMl": 300,
+      "waterGoalMl": 2000,
+      "points": {
+        "consistency": 20,
+        "nutrition": 3,
+        "activity": 0,
+        "hydration": 2
+      },
+      "total": 25
+    },
+    {
+      "name": "water beyond the goal is capped",
+      "foodsLogged": 2,
+      "calories": 1000,
+      "calorieGoal": 2000,
+      "protein": 50,
+      "proteinGoal": 130,
+      "workout": false,
+      "waterMl": 6000,
+      "waterGoalMl": 2500,
+      "points": {
+        "consistency": 20,
+        "nutrition": 6,
+        "activity": 0,
+        "hydration": 15
+      },
+      "total": 41
+    },
+    {
+      "name": "water tracking off",
+      "foodsLogged": 3,
+      "calories": 2050,
+      "calorieGoal": 2000,
+      "protein": 101,
+      "proteinGoal": 130,
+      "workout": true,
+      "waterMl": 1800,
+      "waterGoalMl": 0,
+      "points": {
+        "consistency": 20,
+        "nutrition": 37,
+        "activity": 25,
+        "hydration": 0
+      },
+      "total": 82
+    },
+    {
+      "name": "a drink with 0 kcal",
+      "foodsLogged": 1,
+      "calories": 0,
+      "calorieGoal": 2000,
+      "protein": 0,
+      "proteinGoal": 130,
+      "workout": false,
+      "waterMl": 330,
+      "waterGoalMl": 2000,
+      "points": {
+        "consistency": 20,
+        "nutrition": 0,
+        "activity": 0,
+        "hydration": 2
+      },
+      "total": 22
+    },
+    {
+      "name": "odd goals round half up",
+      "foodsLogged": 3,
+      "calories": 1733,
+      "calorieGoal": 1977,
+      "protein": 87,
+      "proteinGoal": 141,
+      "workout": false,
+      "waterMl": 1111,
+      "waterGoalMl": 2350,
+      "points": {
+        "consistency": 20,
+        "nutrition": 25,
+        "activity": 0,
+        "hydration": 7
+      },
+      "total": 52
+    },
+    {
+      "name": "no protein goal",
+      "foodsLogged": 3,
+      "calories": 2000,
+      "calorieGoal": 2000,
+      "protein": 80,
+      "proteinGoal": 0,
+      "workout": false,
+      "waterMl": 0,
+      "waterGoalMl": 0,
+      "points": {
+        "consistency": 20,
+        "nutrition": 25,
+        "activity": 0,
+        "hydration": 0
+      },
+      "total": 45
+    }
+  ]
+}

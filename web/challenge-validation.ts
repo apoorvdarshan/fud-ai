@@ -42,7 +42,22 @@ export interface WeeklyScoreInput {
   consistencyDays: number;
   hydrationDays: number;
   activityKcal: number;
+  /** Missing from app versions that only send day counts. */
+  points?: WeeklyPoints;
 }
+
+/** Up to 100 points a day; the rules are in shared/challenge/README.md. */
+export interface WeeklyPoints {
+  activity: number;
+  nutrition: number;
+  consistency: number;
+  hydration: number;
+}
+
+export const ACTIVITY_POINTS_PER_DAY = 25;
+export const NUTRITION_POINTS_PER_DAY = 40;
+export const CONSISTENCY_POINTS_PER_DAY = 20;
+export const HYDRATION_POINTS_PER_DAY = 15;
 
 export interface ReportInput {
   reportedParticipantId: string;
@@ -56,6 +71,8 @@ export interface LeaderboardQuery {
     limit: number;
   offset: number;
   period: ChallengePeriod;
+  /** "points" is the 100-a-day board; "days" is the board older app versions read. */
+  scoring: "days" | "points";
 }
 
 export interface PeriodScoreInput {
@@ -172,7 +189,7 @@ export function parseWeeklyScoreInput(value: unknown, now = new Date()): WeeklyS
     "hydrationDays",
     "activityKcal",
   ];
-  assertKnownKeys(body, keys);
+  assertKnownKeys(body, [...keys, "points"]);
 
   const result: WeeklyScoreInput = {
     weekStart: parseWeekStart(body.weekStart),
@@ -203,7 +220,29 @@ export function parseWeeklyScoreInput(value: unknown, now = new Date()): WeeklyS
     );
   }
 
+  if (body.points !== undefined) result.points = parseWeeklyPoints(body.points, result);
   return result;
+}
+
+function parseWeeklyPoints(value: unknown, days: WeeklyScoreInput): WeeklyPoints {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) {
+    throw new ChallengeValidationError("points must be an object.", ["points"]);
+  }
+  const body = value as Record<string, unknown>;
+  assertKnownKeys(body, ["activity", "nutrition", "consistency", "hydration"]);
+  const points: WeeklyPoints = {
+    activity: parseInteger(body.activity, "points.activity", 0, 7 * ACTIVITY_POINTS_PER_DAY),
+    nutrition: parseInteger(body.nutrition, "points.nutrition", 0, 7 * NUTRITION_POINTS_PER_DAY),
+    consistency: parseInteger(body.consistency, "points.consistency", 0, 7 * CONSISTENCY_POINTS_PER_DAY),
+    hydration: parseInteger(body.hydration, "points.hydration", 0, 7 * HYDRATION_POINTS_PER_DAY),
+  };
+  if (points.activity !== ACTIVITY_POINTS_PER_DAY * days.activityDays ||
+      points.consistency !== CONSISTENCY_POINTS_PER_DAY * days.consistencyDays ||
+      points.nutrition > NUTRITION_POINTS_PER_DAY * days.consistencyDays ||
+      points.hydration < HYDRATION_POINTS_PER_DAY * days.hydrationDays) {
+    throw new ChallengeValidationError("Points must agree with the day metrics.", ["points"]);
+  }
+  return points;
 }
 
 export function parseReportInput(value: unknown): ReportInput {
@@ -251,7 +290,7 @@ export function parseReportInput(value: unknown): ReportInput {
 }
 
 export function parseLeaderboardQuery(url: URL, now = new Date()): LeaderboardQuery {
-  const knownKeys = new Set(["category", "weekStart", "period", "periodStart", "limit", "offset"]);
+  const knownKeys = new Set(["category", "weekStart", "period", "periodStart", "limit", "offset", "scoring"]);
   const unknownKeys = [...url.searchParams.keys()].filter((key) => !knownKeys.has(key));
   if (unknownKeys.length > 0) {
     throw new ChallengeValidationError("Unknown query parameter.", unknownKeys);
@@ -293,6 +332,10 @@ export function parseLeaderboardQuery(url: URL, now = new Date()): LeaderboardQu
   if (periodValue !== "weekly" && periodValue !== "daily" && periodValue !== "monthly") {
     throw new ChallengeValidationError("Invalid challenge period.", ["period"]);
   }
+  const scoring = url.searchParams.get("scoring") ?? "days";
+  if ((scoring !== "days" && scoring !== "points") || (scoring === "points" && periodValue !== "weekly")) {
+    throw new ChallengeValidationError("Invalid leaderboard scoring.", ["scoring"]);
+  }
   let weekStart: string;
   if (periodValue === "weekly") {
     if (url.searchParams.has("periodStart")) throw new ChallengeValidationError("Use weekStart for the weekly board.", ["periodStart"]);
@@ -308,6 +351,7 @@ export function parseLeaderboardQuery(url: URL, now = new Date()): LeaderboardQu
     limit,
     offset,
     period: periodValue,
+    scoring,
   };
 }
 

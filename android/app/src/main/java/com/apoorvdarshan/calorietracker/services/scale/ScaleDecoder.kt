@@ -380,11 +380,15 @@ object ScaleDecoder {
         }
     }
 
+    /** What the Bluetooth standard sends in place of a weight when a weigh-in failed.
+     *  In pounds it would read as a plausible 297 kg. */
+    private const val MEASUREMENT_UNSUCCESSFUL = 0xFFFF
+
     /** Bluetooth Weight Measurement: flags, then the weight in 0.005 kg or 0.01 lb, then
      *  the scale's time stamp when flag bit 1 says there is one. The scale indicates it
      *  once the measurement is finished. */
     private fun standardWeight(d: IntArray, zone: ZoneId): ScaleFrame? {
-        if (d.size < 3) return null
+        if (d.size < 3 || le16(d, 1) == MEASUREMENT_UNSUCCESSFUL) return null
         val raw = le16(d, 1).toDouble()
         val kg = if (d[0] and 0x01 != 0) raw * 0.01 / POUNDS_PER_KILOGRAM else raw * 0.005
         val stampedAt = if (d[0] and 0x02 != 0) dateTime(d, 3, zone) else null
@@ -416,7 +420,7 @@ object ScaleDecoder {
         if (flags and (1 shl 1) != 0) offset += 7              // time stamp
         if (flags and (1 shl 2) != 0) offset += 1              // user id
         for (bit in 3..9) if (flags and (1 shl bit) != 0) offset += 2   // basal metabolism … impedance
-        if (d.size < offset + 2) return null
+        if (d.size < offset + 2 || le16(d, offset) == MEASUREMENT_UNSUCCESSFUL) return null
         val raw = le16(d, offset).toDouble()
         val kg = if (flags and 0x01 != 0) raw * 0.01 / POUNDS_PER_KILOGRAM else raw * 0.005
         return frame(ScaleFamily.BLUETOOTH_STANDARD, kg, true, stampedAt)

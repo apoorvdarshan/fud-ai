@@ -367,11 +367,15 @@ nonisolated enum ScaleDecoder {
         }
     }
 
+    /// What the Bluetooth standard sends in place of a weight when a weigh-in failed.
+    /// In pounds it would read as a plausible 297 kg.
+    private static let measurementUnsuccessful = 0xFFFF
+
     /// Bluetooth Weight Measurement: flags, then the weight in 0.005 kg or 0.01 lb,
     /// then the scale's time stamp when flag bit 1 says there is one. The scale
     /// indicates it once the measurement is finished.
     fileprivate static func standardWeight(_ d: [UInt8], timeZone: TimeZone) -> ScaleFrame? {
-        guard d.count >= 3 else { return nil }
+        guard d.count >= 3, le16(d, 1) != measurementUnsuccessful else { return nil }
         let raw = Double(le16(d, 1))
         let kg = d[0] & 0x01 != 0 ? raw * 0.01 / poundsPerKilogram : raw * 0.005
         let stampedAt = d[0] & 0x02 != 0 ? dateTime(d, 3, timeZone: timeZone) : nil
@@ -391,7 +395,10 @@ nonisolated enum ScaleDecoder {
         // The year is a Gregorian one whatever calendar the phone is set to.
         var gregorian = Calendar(identifier: .gregorian)
         gregorian.timeZone = timeZone
-        return gregorian.date(from: DateComponents(year: year, month: month, day: day, hour: hour, minute: minute, second: second))
+        // Calendar turns 31 February into 3 March instead of refusing it.
+        guard let date = gregorian.date(from: DateComponents(year: year, month: month, day: day, hour: hour, minute: minute, second: second)),
+              gregorian.component(.day, from: date) == day else { return nil }
+        return date
     }
 
     /// Bluetooth Body Composition Measurement: the weight is optional and sits after
@@ -405,7 +412,7 @@ nonisolated enum ScaleDecoder {
         if flags & (1 << 1) != 0 { offset += 7 }            // time stamp
         if flags & (1 << 2) != 0 { offset += 1 }            // user id
         for bit in 3...9 where flags & (1 << bit) != 0 { offset += 2 }   // basal metabolism … impedance
-        guard d.count >= offset + 2 else { return nil }
+        guard d.count >= offset + 2, le16(d, offset) != measurementUnsuccessful else { return nil }
         let raw = Double(le16(d, offset))
         let kg = flags & 0x01 != 0 ? raw * 0.01 / poundsPerKilogram : raw * 0.005
         return frame(.bluetoothStandard, kg, true, stampedAt: stampedAt)

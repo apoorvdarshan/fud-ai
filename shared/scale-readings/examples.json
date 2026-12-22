@@ -1,0 +1,162 @@
+{
+  "advertisements": [
+    {"name": "Fitdays, locked", "localName": "AAA002", "manufacturer": "ACA066554433221120A1BA3E0DA6", "weight": {"family": "icomonBroadcast", "kg": 72.35, "stable": true}, "known": "icomonBroadcast"},
+    {"name": "Fitdays, still settling", "services": ["FFB0"], "manufacturer": "ACA0665544332211A0A1B87C0DA2", "weight": {"family": "icomonBroadcast", "kg": 71.9, "stable": false}, "known": "icomonBroadcast"},
+    {"name": "Fitdays with another key and no name", "manufacturer": "AC5C665544332211DC5D64A1F15F", "weight": {"family": "icomonBroadcast", "kg": 80.125, "stable": true}, "known": null},
+    {"name": "Fitdays with nobody on it", "localName": "AAA044", "manufacturer": "ACA0665544332211A0A0A0A00DAD", "weight": null, "known": "icomonBroadcast"},
+    {"name": "Fitdays with a wrong checksum", "localName": "AAA002", "manufacturer": "ACA066554433221120A1BA3E0DA7", "weight": null, "known": null},
+    {"name": "Fitdays, the body measurement after the weight", "localName": "AAA044", "manufacturer": "ACA0665544332211A154A0A006BB", "weight": null, "known": "icomonBroadcast"},
+    {"name": "Xiaomi, kilograms", "serviceData": {"181D": "228638EA070C05170000"}, "weight": {"family": "xiaomi", "kg": 72.35, "stable": true}, "known": "xiaomi"},
+    {"name": "Xiaomi, pounds, settling", "serviceData": {"181D": "034E3EEA070C05170000"}, "weight": {"family": "xiaomi", "kg": 72.348, "stable": false}, "known": "xiaomi"},
+    {"name": "Xiaomi, jin", "serviceData": {"181D": "328638EA070C05170000"}, "weight": {"family": "xiaomi", "kg": 72.35, "stable": true}, "known": "xiaomi"},
+    {"name": "Xiaomi, stepped off", "serviceData": {"181D": "A28638EA070C05170000"}, "weight": null, "known": "xiaomi"},
+    {"name": "Xiaomi, a frame that is too short", "serviceData": {"181D": "228638EA070C051700"}, "weight": null, "known": null},
+    {"name": "Xiaomi body composition", "serviceData": {"181B": "0226EA070C05170000F4018638"}, "weight": {"family": "xiaomi", "kg": 72.35, "stable": true}, "known": "xiaomi"},
+    {"name": "Xiaomi body composition, stepped off", "serviceData": {"181B": "02A6EA070C05170000F4018638"}, "weight": null, "known": "xiaomi"},
+    {"name": "Renpho, locked", "manufacturer": "FFFFAABB000000000000000000000000002000431C000000", "weight": {"family": "qnBroadcast", "kg": 72.35, "stable": true}, "known": "qnBroadcast"},
+    {"name": "Renpho, settling", "manufacturer": "FFFFAABB000000000000000000000000001500431C000000", "weight": {"family": "qnBroadcast", "kg": 72.35, "stable": false}, "known": "qnBroadcast"},
+    {"name": "Fitindex, which locks with another bit", "manufacturer": "FFFFAABB000000000000000000000000001500431C510E03", "weight": {"family": "qnBroadcast", "kg": 72.35, "stable": true}, "known": "qnBroadcast"},
+    {"name": "OKOK 20, two decimals", "manufacturer": "CA2000000000000005001C4300007A000000000000", "weight": {"family": "okok", "kg": 72.35, "stable": true}, "known": "okok"},
+    {"name": "OKOK 20, one decimal", "manufacturer": "CA20000000000000010002D30000F0000000000000", "weight": {"family": "okok", "kg": 72.3, "stable": true}, "known": "okok"},
+    {"name": "OKOK 20 with a wrong checksum", "manufacturer": "CA20000000000000010002D300000F000000000000", "weight": null, "known": null},
+    {"name": "OKOK 11, kilograms", "manufacturer": "CA110000001C43000000000400000000000080000000000000", "weight": {"family": "okok", "kg": 72.35, "stable": null}, "known": "okok"},
+    {"name": "OKOK 11, pounds", "manufacturer": "CA11000000063B0000000010000000000000F6000000000000", "weight": {"family": "okok", "kg": 72.348, "stable": null}, "known": "okok"},
+    {"name": "OKOK F0, which has no checksum", "manufacturer": "FFF00000D302", "weight": {"family": "okok", "kg": 72.3, "stable": null}, "known": null},
+    {"name": "OKOK C0, stones and pounds", "manufacturer": "C0100B370000000019000000000000", "weight": {"family": "okok", "kg": 72.348, "stable": true}, "known": null},
+    {"name": "Etekcity", "services": ["FFD0"], "manufacturer": "D006010000000000000000009E1A0100000100000000", "weight": {"family": "etekcityBroadcast", "kg": 72.35, "stable": true}, "known": "etekcityBroadcast"},
+    {"name": "Etekcity's company without its service", "manufacturer": "D006010000000000000000009E1A0100000100000000", "weight": null, "known": null},
+    {"name": "Eufy", "manufacturer": "64BC000000000000000000000100431C0000000000", "weight": {"family": "eufyBroadcast", "kg": 72.35, "stable": null}, "known": null},
+    {"name": "Eufy, a frame without a weight", "manufacturer": "64BC000000000000000000004000431C0000000000", "weight": null, "known": null},
+    {"name": "Yunmai, locked", "manufacturer": "6655443322110B741704021C43000059", "weight": {"family": "yunmaiBroadcast", "kg": 72.35, "stable": true}, "known": "yunmaiBroadcast"},
+    {"name": "Yunmai, settling", "manufacturer": "6655443322110B741704011C4300005A", "weight": {"family": "yunmaiBroadcast", "kg": 72.35, "stable": false}, "known": "yunmaiBroadcast"},
+    {"name": "PICOOC", "localName": "PICOOC-L", "manufacturer": "112233445566391F05A7FFFF063B0057", "weight": {"family": "picoocBroadcast", "kg": 72.35, "stable": true}, "known": "picoocBroadcast"},
+    {"name": "Sinocare", "localName": "Weight Scale", "manufacturer": "64FF000000000000CE0102431C000000000092", "weight": {"family": "lefuBroadcast", "kg": 72.35, "stable": null}, "known": "lefuBroadcast"},
+    {"name": "another brand with Sinocare's company", "localName": "eufy T9149", "manufacturer": "64FF000000000000CE0102431C000000000092", "weight": null, "known": null},
+    {"name": "Scale Up, locked", "localName": "da", "manufacturer": "E01C4301F4112233445566", "weight": {"family": "scaleUp", "kg": 72.35, "stable": true}, "known": "scaleUp"},
+    {"name": "Scale Up, settling", "localName": "da", "manufacturer": "D01C430000112233445566", "weight": {"family": "scaleUp", "kg": 72.35, "stable": false}, "known": "scaleUp"},
+    {"name": "earbuds that start like Scale Up", "localName": "Pixel Buds", "manufacturer": "E01C4301F4112233445566", "weight": null, "known": null},
+    {"name": "a phone", "manufacturer": "4C0010050B1C6E2F5A", "weight": null, "known": null},
+    {"name": "one byte", "manufacturer": "FF", "weight": null, "known": null},
+    {"name": "nothing", "weight": null, "known": null}
+  ],
+  "bodyMeasurements": [
+    {"name": "a person", "manufacturer": "ACA0665544332211A154A0A006BB", "ohms": 500, "failed": false},
+    {"name": "the lowest a person has", "manufacturer": "ACA0665544332211A068A0A006AE", "ohms": 200, "failed": false},
+    {"name": "below it", "manufacturer": "ACA0665544332211A067A0A006AD", "ohms": null, "failed": true},
+    {"name": "the highest", "manufacturer": "ACA0665544332211A57CA0A006A7", "ohms": 1500, "failed": false},
+    {"name": "above it", "manufacturer": "ACA0665544332211A57DA0A006A8", "ohms": null, "failed": true},
+    {"name": "socks", "manufacturer": "ACA0665544332211A0A0A0A006A6", "ohms": null, "failed": true},
+    {"name": "a weight frame", "manufacturer": "ACA066554433221120A1BA3E0DA6", "ohms": null, "failed": false},
+    {"name": "a wrong checksum", "manufacturer": "ACA0665544332211A154A0A006BC", "ohms": null, "failed": false}
+  ],
+  "connections": [
+    {"name": "Bluetooth standard, kilograms", "zone": "UTC", "frames": [
+      {"from": "2A9D", "bytes": "008638", "weight": {"family": "bluetoothStandard", "kg": 72.35, "stable": true}}
+    ]},
+    {"name": "Bluetooth standard, pounds", "zone": "UTC", "frames": [
+      {"from": "2A9D", "bytes": "014E3E", "weight": {"family": "bluetoothStandard", "kg": 72.348, "stable": true}}
+    ]},
+    {"name": "its time stamp is on the phone's clock", "zone": "Asia/Kolkata", "frames": [
+      {"from": "2A9D", "bytes": "028638EA070C05170409", "weight": {"family": "bluetoothStandard", "kg": 72.35, "stable": true, "at": "2026-12-05T17:34:09Z"}}
+    ]},
+    {"name": "a flag, not the length, says there is a time stamp", "zone": "UTC", "frames": [
+      {"from": "2A9D", "bytes": "048638EA070C05170409", "weight": {"family": "bluetoothStandard", "kg": 72.35, "stable": true}}
+    ]},
+    {"name": "an unknown date leaves the weight", "zone": "UTC", "frames": [
+      {"from": "2A9D", "bytes": "02863800000000000000", "weight": {"family": "bluetoothStandard", "kg": 72.35, "stable": true}}
+    ]},
+    {"name": "month 13 leaves the weight", "zone": "UTC", "frames": [
+      {"from": "2A9D", "bytes": "028638EA070D05170409", "weight": {"family": "bluetoothStandard", "kg": 72.35, "stable": true}}
+    ]},
+    {"name": "31 February leaves the weight", "zone": "UTC", "frames": [
+      {"from": "2A9D", "bytes": "028638EA07021F170409", "weight": {"family": "bluetoothStandard", "kg": 72.35, "stable": true}}
+    ]},
+    {"name": "29 February of a common year leaves the weight", "zone": "UTC", "frames": [
+      {"from": "2A9D", "bytes": "028638EA07021D170409", "weight": {"family": "bluetoothStandard", "kg": 72.35, "stable": true}}
+    ]},
+    {"name": "hour 24 leaves the weight", "zone": "UTC", "frames": [
+      {"from": "2A9D", "bytes": "028638EA070C05180409", "weight": {"family": "bluetoothStandard", "kg": 72.35, "stable": true}}
+    ]},
+    {"name": "minute 60 leaves the weight", "zone": "UTC", "frames": [
+      {"from": "2A9D", "bytes": "028638EA070C05173C09", "weight": {"family": "bluetoothStandard", "kg": 72.35, "stable": true}}
+    ]},
+    {"name": "a time stamp cut short leaves the weight", "zone": "UTC", "frames": [
+      {"from": "2A9D", "bytes": "028638EA070C", "weight": {"family": "bluetoothStandard", "kg": 72.35, "stable": true}}
+    ]},
+    {"name": "29 February of a leap year", "zone": "UTC", "frames": [
+      {"from": "2A9D", "bytes": "028638EC07021D080000", "weight": {"family": "bluetoothStandard", "kg": 72.35, "stable": true, "at": "2028-02-29T08:00:00Z"}}
+    ]},
+    {"name": "10 kg is the least", "zone": "UTC", "frames": [
+      {"from": "2A9D", "bytes": "00D007", "weight": {"family": "bluetoothStandard", "kg": 10, "stable": true}},
+      {"from": "2A9D", "bytes": "00CF07", "weight": null}
+    ]},
+    {"name": "300 kg is the most", "zone": "UTC", "frames": [
+      {"from": "2A9D", "bytes": "0060EA", "weight": {"family": "bluetoothStandard", "kg": 300, "stable": true}},
+      {"from": "2A9D", "bytes": "0061EA", "weight": null}
+    ]},
+    {"name": "a failed weigh-in", "zone": "UTC", "frames": [
+      {"from": "2A9D", "bytes": "01FFFF", "weight": null},
+      {"from": "2A9D", "bytes": "00FFFF", "weight": null},
+      {"from": "2A9C", "bytes": "0104C800FFFF", "weight": null}
+    ]},
+    {"name": "200 lb is kept to the gram", "zone": "UTC", "frames": [
+      {"from": "2A9D", "bytes": "01204E", "weight": {"family": "bluetoothStandard", "kg": 90.718, "stable": true}}
+    ]},
+    {"name": "body composition, with a stamp and impedance before the weight", "zone": "UTC", "frames": [
+      {"from": "2A9C", "bytes": "0206C800EA070C0517040988138638", "weight": {"family": "bluetoothStandard", "kg": 72.35, "stable": true, "at": "2026-12-05T23:04:09Z"}}
+    ]},
+    {"name": "body composition without a weight", "zone": "UTC", "frames": [
+      {"from": "2A9C", "bytes": "0000C800", "weight": null},
+      {"from": "2A9C", "bytes": "0004C800", "weight": null},
+      {"from": "2A9C", "bytes": "0004C8", "weight": null}
+    ]},
+    {"name": "Fitdays AC 27", "zone": "UTC", "frames": [
+      {"from": "FFB2", "bytes": "AC2700695B8A000000000000000000000000D523", "weight": {"family": "icomonConnected", "kg": 88.97, "stable": false}},
+      {"from": "FFB2", "bytes": "AC2780695B8A000000000000000000000000D523", "weight": {"family": "icomonConnected", "kg": 88.97, "stable": true}},
+      {"from": "FFB2", "bytes": "AC2700695B8A000000000000000000000000D826", "weight": null},
+      {"from": "FFB2", "bytes": "AC2780695B8A000000000000000000000000D524", "weight": null}
+    ]},
+    {"name": "Fitdays with numbered frames", "zone": "UTC", "frames": [
+      {"from": "FFB2", "bytes": "071400A20200011A9E000000000000000000001D", "weight": {"family": "icomonConnected", "kg": 72.35, "stable": false}},
+      {"from": "FFB2", "bytes": "071400A20400691A9E0000000000000000000007", "weight": {"family": "icomonConnected", "kg": 72.35, "stable": true}},
+      {"from": "FFB3", "bytes": "071400A300011A9E480210000000000000000016", "weight": {"family": "icomonConnected", "kg": 72.35, "stable": true}},
+      {"from": "FFB3", "bytes": "071400A400011A9E00000000000000000000001D", "weight": null}
+    ]},
+    {"name": "Fitdays AC 02", "zone": "UTC", "frames": [
+      {"from": "FFB2", "bytes": "AC021C430000CE2D", "weight": {"family": "icomonConnected", "kg": 72.35, "stable": false}},
+      {"from": "FFB2", "bytes": "AC021C430000CA29", "weight": {"family": "icomonConnected", "kg": 72.35, "stable": true}},
+      {"from": "FFB2", "bytes": "AC021C430000CA00", "weight": null},
+      {"from": "FFB2", "bytes": "AC02FF00000000000000000002D3000000000000", "weight": {"family": "icomonConnected", "kg": 72.3, "stable": true}}
+    ]},
+    {"name": "Renpho in 0.01 kg", "zone": "UTC", "frames": [
+      {"from": "FFE1", "bytes": "100B151C430000000000", "weight": {"family": "qnConnected", "kg": 72.35, "stable": false}},
+      {"from": "FFE1", "bytes": "100B151C430101F401F0", "weight": {"family": "qnConnected", "kg": 72.35, "stable": true}},
+      {"from": "FFE1", "bytes": "100B1561A80100000000", "weight": {"family": "qnConnected", "kg": 250, "stable": true}}
+    ]},
+    {"name": "Renpho that announced 0.1 kg", "zone": "UTC", "frames": [
+      {"from": "FFF1", "bytes": "1211FF0000000000000000000000", "weight": null},
+      {"from": "FFF1", "bytes": "100CFF010002D30000000000", "weight": {"family": "qnConnected", "kg": 72.3, "stable": false}},
+      {"from": "FFF1", "bytes": "100CFF010102D30000000000", "weight": {"family": "qnConnected", "kg": 72.3, "stable": null}},
+      {"from": "FFF1", "bytes": "100CFF010202D301F401F000", "weight": {"family": "qnConnected", "kg": 72.3, "stable": true}}
+    ]},
+    {"name": "Renpho that announced 0.1 kg and counts in 0.01 kg", "zone": "UTC", "frames": [
+      {"from": "FFE1", "bytes": "1211FF0000000000000000000000", "weight": null},
+      {"from": "FFE1", "bytes": "100B151C430100000000", "weight": {"family": "qnConnected", "kg": 72.35, "stable": true}}
+    ]},
+    {"name": "not a weight", "zone": "UTC", "frames": [
+      {"from": "2A19", "bytes": "100B151C430100000000", "weight": null},
+      {"from": "FFB2", "bytes": "", "weight": null},
+      {"from": "2A9D", "bytes": "00", "weight": null}
+    ]}
+  ],
+  "families": [
+    [["181B"], "MIBFS", "bluetoothStandard"],
+    [["181D"], null, "bluetoothStandard"],
+    [["FFB0"], "MY_SCALE", "icomonConnected"],
+    [["FFE0"], "QN-Scale", "qnConnected"],
+    [["FFF0", "AE00"], "Fit Plus", "qnConnected"],
+    [["FFF0"], "eufy T9146", null],
+    [["180F"], "Headphones", null],
+    [[], null, null]
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "amounts": [
+    ["150", "en_US", 150], ["1.5", "en_US", 1.5], ["1.5", "de_DE", 1.5], ["1,5", "de_DE", 1.5], ["1,5", "fr_FR", 1.5],
+    [".5", "en_US", 0.5], ["5.", "en_US", 5], ["0", "en_US", 0], ["007", "en_US", 7], ["  42  ", "en_US", 42],
+    ["100+50", "en_US", 150], ["100 + 50 * 2", "en_US", 200], ["100-30-20", "en_US", 50], ["100/4/5", "en_US", 5], ["3×50", "en_US", 150],
+    ["100÷4", "en_US", 25], ["100−30", "en_US", 70], ["2*-3", "en_US", -6], ["-5", "en_US", -5], ["+5", "en_US", 5], ["5--3", "en_US", 8],
+    ["1,5+2.5", "de_DE", 4], ["0,1+0,2", "pl_PL", 0.3],
+    ["", "en_US", null], ["   ", "en_US", null], ["+", "en_US", null], [".", "en_US", null], ["100+", "en_US", null], ["*5", "en_US", null],
+    ["1/0", "en_US", null], ["1/(2)", "en_US", null], ["abc", "en_US", null], ["100g", "en_US", null], ["1 000", "en_US", null],
+    ["1,234", "en_US", null], ["1.234,5", "de_DE", null], ["1.2.3", "en_US", null], ["1e3", "en_US", null], ["½", "en_US", null], ["5²", "en_US", null]
+  ],
+  "operators": [
+    ["100", "+", "100+"], ["100+", "×", "100×"], ["100 ", "÷", "100÷"], ["100−", "-", "100-"], ["", "+", ""], ["  ", "+", "  "], ["100", "x", "100"]
+  ],
+  "operations": [["100", false], ["100+", true], ["-100", false], ["-100-5", true], ["3×50", true], ["", false], ["1,5", false]],
+  "repairs": [
+    { "noUnits": true, "weightKnown": true, "calories": 0, "protein": 0, "carbs": 0, "fat": 0, "ask": true },
+    { "noUnits": false, "weightKnown": true, "calories": 0, "protein": 0, "carbs": 0, "fat": 0, "ask": false },
+    { "noUnits": true, "weightKnown": false, "calories": 0, "protein": 0, "carbs": 0, "fat": 0, "ask": false },
+    { "noUnits": true, "weightKnown": true, "calories": 2, "protein": 0, "carbs": 0, "fat": 0, "ask": false },
+    { "noUnits": true, "weightKnown": true, "calories": 0, "protein": 0.1, "carbs": 0, "fat": 0, "ask": false },
+    { "noUnits": true, "weightKnown": true, "calories": 0, "protein": 0, "carbs": 0.1, "fat": 0, "ask": false },
+    { "noUnits": true, "weightKnown": true, "calories": 0, "protein": 0, "carbs": 0, "fat": 0.1, "ask": false }
+  ],
+  "splitAvailable": [[2, 500, true, true], [1, 500, true, false], [0, 500, true, false], [2, 0, true, false], [2, -1, true, false], [2, 500, false, false]],
+  "loggedPortions": [[[], false], [["cup"], false], [["cup", " Serving "], true], [["servings"], false]],
+  "splits": [
+    { "units": [["cup", 240]], "grams": 1000, "servings": 4, "expected": { "servings": 4, "units": [["serving", 250], ["cup", 240]], "selected": "serving", "grams": 250, "amount": "1" } },
+    { "units": [["Serving", 400], ["bowl", 300]], "grams": 900, "servings": 2, "expected": { "servings": 2, "units": [["serving", 450], ["bowl", 300]], "selected": "serving", "grams": 450, "amount": "1" } },
+    { "units": [], "grams": 700, "servings": 0, "expected": { "servings": 1, "units": [["serving", 700]], "selected": "serving", "grams": 700, "amount": "1" } },
+    { "units": [], "grams": 700, "servings": 51, "expected": { "servings": 50, "units": [["serving", 14]], "selected": "serving", "grams": 14, "amount": "1" } }
+  ],
+  "splitEdits": [
+    {
+      "name": "one of four servings, with more rice",
+      "portion": [["Rice", 150, 195, 4, 42, 0.5], ["Beans", 50, 60, 4, 10, 0.25]], "scale": 0.25, "servings": 4, "units": [["serving", 175], ["cup", 160]], "selected": "serving",
+      "expected": {
+        "recipe": [["Rice", 600, 780, 16, 168, 2], ["Beans", 200, 240, 16, 40, 1]],
+        "units": [["serving", 200], ["cup", 160]], "selected": "serving", "grams": 200, "amount": "1"
+      }
+    },
+    {
+      "name": "shown in cups, one and a half servings",
+      "portion": [["Rice", 240, 312, 6, 66, 0.6], ["Beans", 60, 71, 5, 12, 0.3]], "scale": 0.75, "servings": 2, "units": [["serving", 200], ["cup", 160]], "selected": "cup",
+      "expected": {
+        "recipe": [["Rice", 320, 416, 8, 88, 0.8], ["Beans", 80, 95, 6.6666667, 16, 0.4]],
+        "units": [["serving", 200], ["cup", 160]], "selected": "cup", "grams": 300, "amount": "1.88"
+      }
+    },
+    {
+      "name": "a unit that is gone falls back to grams",
+      "portion": [["Rice", 100, 130, 3, 28, 0.3], ["Beans", 23.4, 28, 2, 5, 0.1]], "scale": 0.5, "servings": 2, "units": [["cup", 160]], "selected": "bowl",
+      "expected": {
+        "recipe": [["Rice", 200, 260, 6, 56, 0.6], ["Beans", 46.8, 56, 4, 10, 0.2]],
+        "units": [["serving", 123.4], ["cup", 160]], "selected": "g", "grams": 123.4, "amount": "123.4"
+      }
+    },
+    { "name": "no split", "portion": [["Rice", 100, 130, 3, 28, 0.3], ["Beans", 50, 60, 4, 10, 0.2]], "scale": 1, "servings": 1, "units": [], "selected": "g", "expected": null },
+    { "name": "one ingredient left", "portion": [["Rice", 100, 130, 3, 28, 0.3]], "scale": 0.5, "servings": 2, "units": [], "selected": "g", "expected": null },
+    { "name": "scale of zero", "portion": [["Rice", 100, 130, 3, 28, 0.3], ["Beans", 50, 60, 4, 10, 0.2]], "scale": 0, "servings": 2, "units": [], "selected": "g", "expected": null },
+    { "name": "ingredients without a weight", "portion": [["Rice", 0, 130, 3, 28, 0.3], ["Beans", 0, 60, 4, 10, 0.2]], "scale": 0.5, "servings": 2, "units": [], "selected": "g", "expected": null }
+  ],
+  "portions": [
+    { "from": [100, 130, 2.7, 28, 0.3], "grams": 150, "expected": [150, 195, 4.05, 42, 0.45] },
+    { "from": [30, 100, 1, 2, 3], "grams": 10, "expected": [10, 33.3333333, 0.3333333, 0.6666667, 1] },
+    { "from": [100, 0, 0, 0, 0], "grams": 0.5, "expected": [0.5, 0, 0, 0, 0] },
+    { "from": [0, 130, 2.7, 28, 0.3], "grams": 150, "expected": null },
+    { "from": [-100, 130, 2.7, 28, 0.3], "grams": 150, "expected": null },
+    { "from": [100, 130, 2.7, 28, 0.3], "grams": 0, "expected": null },
+    { "from": [100, 130, -2.7, 28, 0.3], "grams": 150, "expected": null },
+    { "from": [1, 1000, 0, 0, 0], "grams": 2147483.646, "expected": [2147483.646, 2147483646, 0, 0, 0] },
+    { "from": [1, 1000, 0, 0, 0], "grams": 2147483.647, "expected": null }
+  ]
+}

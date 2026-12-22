@@ -205,8 +205,8 @@ struct AminoAcidTests {
     }
 
     @Test func promptsOnlyAskForAminoAcidsWhenTheSettingIsOn() {
-        let off = GeminiService.foodNutrientInstruction(includingAminoAcids: false)
-        let on = GeminiService.foodNutrientInstruction(includingAminoAcids: true)
+        let off = GeminiService.withFoodAnalysisAddenda("Prompt", referenceFoods: false, aminoAcids: false)
+        let on = GeminiService.withFoodAnalysisAddenda("Prompt", referenceFoods: false, aminoAcids: true)
 
         #expect(on.hasPrefix(off))
         for aminoAcid in AminoAcid.allCases {

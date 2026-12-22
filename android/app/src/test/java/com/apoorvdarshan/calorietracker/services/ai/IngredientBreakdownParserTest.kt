@@ -5,6 +5,10 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class IngredientBreakdownParserTest {
+    init {
+        SharedAiPrompts.install()
+    }
+
     @Test
     fun repairsIngredientWithoutGramsFromRemainingMealWeight() {
         val ingredients = FoodJsonParser.parseIngredients(

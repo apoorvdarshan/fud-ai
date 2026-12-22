@@ -14,18 +14,14 @@ object ReferenceFoodSettings {
     /** The asset both apps bundle; Android reads iOS's copy (see app/build.gradle.kts). */
     const val ASSET_NAME = "reference_foods.tsv"
 
-    /**
-     * Appended to the food-analysis prompts only while the setting is on.
-     * Kept identical to iOS's `ReferenceFoodSettings.promptInstruction`.
-     */
-    const val PROMPT =
-        "Also include a \"usda\" string for the whole food and for each listed ingredient: the closest generic food description from USDA FoodData Central SR Legacy, in English and in USDA's own wording including the preparation state, for example \"Rice, white, long-grain, regular, enriched, cooked\", \"Chicken, broilers or fryers, breast, meat only, cooked, roasted\", \"Oil, olive, salad or cooking\", \"Nuts, almonds\" or \"Bananas, raw\". Use \"\" for a branded or packaged product, a mixed or restaurant dish with no single generic equivalent, anything whose values you read from a label, menu or screen, and whenever you are unsure. When you list ingredients, use \"\" for the whole food."
+    /** Appended to the food-analysis prompts only while the setting is on. */
+    val prompt: String get() = AiPrompts.text("food.usda_names")
 
     /**
      * Users who never opt in keep exactly the same prompt. The instruction follows the
      * allergen one after a blank line, as on iOS.
      */
-    fun prompt(base: String, enabled: Boolean): String = if (enabled) "$base\n\n$PROMPT" else base
+    fun prompt(base: String, enabled: Boolean): String = if (enabled) AiPrompts.joined(base, prompt) else base
 }
 
 /** One USDA SR Legacy food. Every amount is per 100 g edible portion. */

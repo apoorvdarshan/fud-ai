@@ -24,51 +24,53 @@ import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import java.util.Locale
 import java.util.concurrent.TimeUnit
+import kotlin.math.roundToInt
 import com.apoorvdarshan.calorietracker.models.OpenRouterReasoningEffort
 import com.apoorvdarshan.calorietracker.models.CanonicalFoodAllergens
 
 internal fun multiPhotoAnalysisPrompt(
     progressiveMeal: Boolean,
     description: String? = null
-): String {
-    val interpretation = if (progressiveMeal) {
-        """
-            These images are a chronological progressive-meal sequence in the exact order the user captured or selected them.
-            - Photo 1 shows the first ingredient on the plate. Each later photo shows the same plate after one or more new ingredients were added.
-            - Compare each photo with the previous photo. Return foods already present only once, and add each newly visible food as its own ingredient.
-            - When the photos show reliable cumulative scale totals with the same plate and tare, the first ingredient weight is the first reading. Each later added weight is the current scale total minus the previous scale total.
-            - If the scale was visibly tared or reset before a photo, use that photo's reading directly for the newly added ingredient.
-            - Never subtract unreadable, incompatible, or decreasing readings. In that case estimate only the newly added food from the visual change and user context.
-            - The final meal weight should match the latest reliable cumulative reading, and ingredient weights and macros should add up approximately to the meal totals.
-        """.trimIndent()
-    } else {
-        """
-            Use every image once. Do not double-count the same food shown from multiple angles. When separate ingredients are shown, combine their nutrition into one meal total. Read visible scale weights and nutrition labels when available; prefer those measurements over visual portion estimates.
-            Treat the photos as multiple views of the same item unless there are clearly separate foods.
-        """.trimIndent()
-    }
+): String = AiPrompts.joined(
+    AiPrompts.text(if (progressiveMeal) "food.photos_progressive" else "food.photos"),
+    mealNote(description)
+)
 
-    return buildString {
-        append(
-            """
-                Analyze these food images together as one meal logging request. They may show different angles of the same food, separate ingredients, kitchen-scale readings, packaging, or nutrition labels.
-                $interpretation
-                Respond ONLY with JSON:
-                {"name":"...","calories":0,"protein":0.0,"carbs":0.0,"fat":0.0,"serving_size_grams":0.0,"sugar":0.0,"added_sugar":0.0,"fiber":0.0,"saturated_fat":0.0,"monounsaturated_fat":0.0,"polyunsaturated_fat":0.0,"cholesterol":0.0,"caffeine":0.0,"creatine":0.0,"beta_alanine":0.0,"l_citrulline":0.0,"l_carnitine":0.0,"l_arginine":0.0,"taurine":0.0,"betaine":0.0,"hmb":0.0,"sodium":0.0,"potassium":0.0,"trans_fat":0.0,"calcium":0.0,"iron":0.0,"magnesium":0.0,"zinc":0.0,"vitamin_a":0.0,"vitamin_c":0.0,"vitamin_d":0.0,"vitamin_b12":0.0,"vitamin_e":0.0,"vitamin_k":0.0,"folate":0.0,"omega_3":0.0,"ingredients":[],"unit_options":[]}
-                Calories are integers. Protein/carbs/fat are decimal gram values when needed. serving_size_grams is the estimated weight in grams of the serving shown. Nutrients are numbers: sugar/fiber/sat fat/mono fat/poly fat/trans fat/omega-3 in grams; cholesterol/caffeine/sodium/potassium/calcium/iron/magnesium/zinc/vitamin C/vitamin E in milligrams; vitamin A/vitamin D/vitamin B12/vitamin K/folate in micrograms.
-                Creatine, beta-alanine, L-citrulline, L-carnitine, L-arginine, taurine, betaine, and HMB are grams. Only report them when explicitly present in a label or description; otherwise use 0.
-                unit_options is required. It must be [] or a JSON array of complete objects, never an array of strings.
-                Every unit_options object must have this exact shape (the values are schema examples only; never copy them): {"unit":"slice","quantity":2.0,"grams_per_unit":60.0}. unit is a non-gram unit name, quantity is the positive number of those units in the whole analyzed amount, and grams_per_unit is the positive gram weight of one unit. All three fields are required.
-                For every option, quantity * grams_per_unit must approximately equal serving_size_grams.
-                ingredients is required. Return each clearly separate food once using {"name":"...","grams":0.0,"calories":0,"protein":0.0,"carbs":0.0,"fat":0.0}. Ingredient grams and macros must describe the full meal and add up approximately to the meal totals. Return [] only when a reliable breakdown is not possible. Every ingredient must have a positive grams estimate even when no weight is shown. For screenshots or photos of menus, recipes, meal plans, or food-logging apps that list several dishes, return each listed dish as its own ingredient using its listed calories/macros. Return at most 20 ingredients; when there are more foods or dishes, combine similar or minor ones so the list still covers the whole meal. Never add a total or subtotal row as an ingredient.
-                Only return a count when it is visible in the images, stated in the user context, or strongly implied by an unambiguous single-item portion. Never invent a count from the food name or serving_size_grams alone.
-                Use slice/piece for visibly counted foods; use ml/cup/fl oz for visible or labeled liquid volumes; use tbsp/tsp for visible or labeled spoon measures; use can/packet only when visible or labeled. Use [] when no reliable non-gram unit exists. Do not include g/gram/grams in unit_options.
-                Use null for any nutrient you cannot estimate.
-            """.trimIndent()
+/** What the user typed about their photos, or null when they typed nothing. */
+private fun mealNote(description: String?): String? =
+    description?.takeIf { it.isNotBlank() }?.let { AiPrompts.text("food.note", "description" to it) }
+
+/** Food names follow the app's own language, not the one the food was described in. */
+internal fun foodNameInstruction(languageTag: String): String = AiPrompts.text(
+    "food.language",
+    "language" to Locale.forLanguageTag(languageTag).getDisplayName(Locale.ENGLISH),
+    "language_code" to languageTag
+)
+
+/** The rules every food and label request ends with, whichever prompt it starts from. */
+internal fun withFoodRules(prompt: String, languageTag: String): String =
+    AiPrompts.joined(prompt, foodNameInstruction(languageTag), CanonicalFoodAllergens.prompt)
+
+private data class MacroTotals(val calories: Int, val protein: Double, val carbs: Double, val fat: Double) {
+    operator fun plus(other: MacroTotals) =
+        MacroTotals(calories + other.calories, protein + other.protein, carbs + other.carbs, fat + other.fat)
+
+    operator fun minus(other: MacroTotals) =
+        MacroTotals(calories - other.calories, protein - other.protein, carbs - other.carbs, fat - other.fat)
+
+    /** As the AI reads it. */
+    override fun toString(): String =
+        "$calories kcal, ${grams(protein)} protein, ${grams(carbs)} carbs, ${grams(fat)} fat"
+
+    private fun grams(value: Double): String = String.format(Locale.US, "%.1f", value).removeSuffix(".0") + "g"
+
+    companion object {
+        fun of(entries: List<FoodEntry>) = MacroTotals(
+            calories = entries.sumOf { it.calories },
+            protein = entries.sumOf { it.protein },
+            carbs = entries.sumOf { it.carbs },
+            fat = entries.sumOf { it.fat }
         )
-        if (!description.isNullOrBlank()) {
-            append("\n\nAdditional context from the user about this complete meal: $description\nApply this note to the full image set.")
-        }
     }
 }
 
@@ -83,7 +85,9 @@ class FoodAnalysisService(
     private val localGemma: LocalGemmaRuntime? = null,
     private val hosted: HostedAiAccess? = null,
     /** The bundled USDA catalog (#762); null leaves every analysis the model's own. */
-    private val referenceFoods: ReferenceFoodCatalogLoader? = null
+    private val referenceFoods: ReferenceFoodCatalogLoader? = null,
+    /** The language the app is shown in, which food names are written in. */
+    private val appLanguage: () -> String = { "en" }
 ) {
 
     suspend fun analyzeWorkout(
@@ -201,78 +205,67 @@ class FoodAnalysisService(
 
         // Energy Burn toggle: when on (and Health Connect has enough data) this measured
         // maintenance replaces the formula TDEE as the calorie anchor.
-        val measuredSection = if (measuredTdee != null) {
-            "\nENERGY BURN MAINTENANCE ANCHOR — $measuredTdee kcal/day, derived from the recent Health Connect energy window. It uses measured total energy when at least 3 total-energy days exist; otherwise it combines average measured external active energy with formula BMR. Prefer this over formula TDEE, apply the goal/weekly adjustment, and sanity-check against complete-diary and weight trends."
-        } else ""
+        val measuredSection = measuredTdee?.let {
+            AiPrompts.text("goals.energy_burn", "calories" to it, "health_source" to "Health Connect")
+        }
 
         // Maintenance worked out from the user's own diary and scale. It is arithmetic on the
         // evidence pack, done here so the model starts from the figure instead of redoing it.
         val learned = evidence?.let { EmpiricalMaintenance.estimate(it, profile.tdee) }
-        val learnedSection = if (learned != null) {
-            "\nDATA-DERIVED MAINTENANCE — ${learned.calories} kcal/day (about ±${learned.margin}), from the user's own logs over the last ${learned.windowDays} days: average intake on ${learned.completeDays} likely-complete diary days, less the energy in the fitted weight trend (${String.format(Locale.US, "%+.2f", learned.weeklyChangeKg)} kg/week across ${learned.weighInDays} weigh-in days, 7,700 kcal per kg), weighed against the formula TDEE by the uncertainty of each. The data alone gives ${learned.caloriesFromDataAlone} kcal/day. Treat this as the user's real maintenance and set the calorie target from it for their goal and pace, unless an Energy Burn anchor above is present, in which case reconcile the two and prefer the one better supported. Systematic under-logging would make it read low."
-        } else ""
+        val learnedSection = learned?.let {
+            AiPrompts.text(
+                "goals.learned_maintenance",
+                "calories" to it.calories,
+                "margin" to it.margin,
+                "window_days" to it.windowDays,
+                "complete_days" to it.completeDays,
+                "weekly_change" to String.format(Locale.US, "%+.2f", it.weeklyChangeKg),
+                "weigh_in_days" to it.weighInDays,
+                "data_only_calories" to it.caloriesFromDataAlone
+            )
+        }
 
         // Optional tape-measure circumferences + derived metrics. Extra signal only — never overrides
         // the formulas. A shrinking waist alongside flat/declining weight implies recomposition.
-        val measurementsSummary = if (evidence == null) {
+        val measurementsSection = if (evidence == null) {
             measurement?.promptSummary(profile.gender, profile.heightCm)
+                ?.let { AiPrompts.text("goals.measurements", "measurements" to it) }
         } else null
-        val measurementsSection = if (measurementsSummary != null) {
-            "\nBODY MEASUREMENTS — the user's latest tape-measure circumferences and the metrics derived from them. Use as extra signal: a shrinking waist with steady or falling weight suggests recomposition, so keep protein high and don't over-cut. Treat the US-Navy body-fat figure as a rough estimate, not exact.\n$measurementsSummary"
-        } else ""
 
         val evidenceSection = evidence?.let {
-            "\n\n${it.promptSection(profile)}\nUse the confidence and completeness labels explicitly. Prefer likely-complete days and measured trends; never interpret missing or likely-partial days as true low intake."
-        } ?: ""
+            AiPrompts.text("goals.evidence", "evidence" to it.promptSection(profile))
+        }
 
-        val prompt = """
-            You are the goal calculator for a calorie & macro tracking app. Using the FORMULAS, USER PROFILE, and GOAL EVIDENCE below, compute the user's daily targets.
-            Return ONLY valid JSON with these exact keys (integers, plus a short reason):
-            {"maintenance":2000,"calories":2000,"protein":150,"carbs":215,"fat":60,"nutrients":{"fiber":30,"sugar":50,"added_sugar":25,"saturated_fat":20,"cholesterol":300,"caffeine":400,"creatine":0,"beta_alanine":0,"l_citrulline":0,"l_carnitine":0,"l_arginine":0,"taurine":0,"betaine":0,"hmb":0,"sodium":2300,"potassium":3500,"trans_fat":0,"calcium":1000,"iron":18,"magnesium":400,"zinc":11,"vitamin_a":900,"vitamin_c":90,"vitamin_d":20,"vitamin_b12":3,"vitamin_e":15,"vitamin_k":120,"folate":400,"omega_3":2},"reason":"Short reason under 100 characters"}
-
-            Use the app's formulas as the basis. Use empirical signals only according to the evidence confidence/completeness labels; never infer low intake from partial or missing diary days.
-            FORMULAS
-            - BMR (Mifflin-St Jeor): base = 10*weightKg + 6.25*heightCm - 5*age - 161; if male add 166; female/other use base.
-            - BMR (Katch-McArdle, used automatically when body fat is known): 370 + 21.6 * (1 - bodyFatFraction) * weightKg.
-            - TDEE = BMR * activity multiplier. Multipliers: sedentary 1.2, light 1.375, moderate 1.465, active 1.55, very active 1.725, extra active 1.9.
-            - Calorie target = TDEE + adjustment. adjustment = 0 for maintain; lose: -(weeklyChangeKg*7700/7); gain: +(weeklyChangeKg*7700/7).
-            - Guarded empirical maintenance: for a matching 14/28/90-day window, maintenance ≈ average likely-complete intake − (weightChangeKg × 7700 ÷ weightSpanDays). Use only when evidence confidence is medium/high, at least half the window is likely-complete, there are at least 2 weigh-ins spanning 14+ days, and the implied trend is physiologically plausible. Never use partial/missing intake, never divide by the nominal window when the reported weight span differs, and ignore this estimate when those guards fail. Priority: measured Energy Burn anchor when available; otherwise a well-supported empirical estimate; otherwise formula TDEE.
-            - Protein: aim NEAR the formula protein value shown below — the activity rates (sedentary 0.8, light 1.2, moderate 1.6, active 1.8, very active 2.0, extra active 2.2 g/kg; +0.2 if losing) are full-bodyweight equivalents and are applied directly to bodyweight. You may choose a value within about ±15% based on the weight goal and observed history (lean toward the higher end during a calorie deficit to preserve muscle). Do NOT reinterpret these as lean-mass rates or scale protein down just to fit a lower calorie target.
-            - Fat: 0.6 g/kg of full bodyweight.
-            - Carbs: the calories remaining after protein (4 kcal/g) and fat (9 kcal/g), divided by 4. Keep 4*protein + 4*carbs + 9*fat approximately equal to calories.
-            BMR method in effect for this user: $bmrMethod.
-            Estimate maintenance (full-day kcal before goal adjustment) using the evidence above and below.
-            Calories MUST equal maintenance plus the signed daily adjustment (${profile.calorieAdjustment} kcal), clamped to 800-6000.
-            Return every nutrient as an integer daily goal, using the example as general adult guidance. Adjust modestly for the profile.
-            Sugar, added sugar, saturated fat, cholesterol, caffeine, sodium and trans fat are limits. Keep all eight optional supplements at zero.
-            Use grams for fiber, sugars, fats, omega_3 and supplements; micrograms for vitamin_a, vitamin_d, vitamin_b12, vitamin_k and folate; milligrams for the rest.
-
-            USER PROFILE
-            - Gender: ${profile.gender.name.lowercase()}
-            - Age: ${profile.age}
-            - Height: $canonicalHeight (preferred display: $height)
-            - Weight: $canonicalWeight (preferred display: $weight)
-            - Body fat: $bodyFat
-            - Activity level: ${profile.activityLevel.name.lowercase()}
-            - Weight goal: ${profile.goal.name.lowercase()}
-            - Weekly change preference: $weekly
-            - Goal weight: $goalWeight
-
-            APP FORMULA REFERENCE (already computed deterministically — use as the anchor)
-            - BMR: ${profile.bmr.toInt()} kcal/day
-            - TDEE: ${profile.tdee.toInt()} kcal/day
-            - Formula calorie target: ${profile.dailyCalories} kcal/day
-            - Formula macros: ${profile.proteinGoal} g protein, ${profile.carbsGoal} g carbs, ${profile.fatGoal} g fat
-
-            CURRENT SAVED TARGETS (before this recalculation)
-            - Calories: ${profile.effectiveCalories} kcal/day
-            - Protein: ${profile.effectiveProtein} g/day
-            - Carbs: ${profile.effectiveCarbs} g/day
-            - Fat: ${profile.effectiveFat} g/day
-            $measuredSection$learnedSection
-            $measurementsSection
-            $evidenceSection
-        """.trimIndent()
+        val prompt = AiPrompts.joined(
+            AiPrompts.text(
+                "goals.calculate",
+                "bmr_method" to bmrMethod,
+                "calorie_adjustment" to profile.calorieAdjustment,
+                "gender" to profile.gender.name.lowercase(),
+                "age" to profile.age,
+                "height" to "$canonicalHeight (preferred display: $height)",
+                "weight" to "$canonicalWeight (preferred display: $weight)",
+                "body_fat" to bodyFat,
+                "activity" to CoachContext.activityEnglish(profile.activityLevel),
+                "goal" to CoachContext.goalEnglish(profile.goal),
+                "weekly_change" to weekly,
+                "goal_weight" to goalWeight,
+                "bmr" to profile.bmr.toInt(),
+                "tdee" to profile.tdee.toInt(),
+                "formula_calories" to profile.dailyCalories,
+                "formula_protein" to profile.proteinGoal,
+                "formula_carbs" to profile.carbsGoal,
+                "formula_fat" to profile.fatGoal,
+                "saved_calories" to profile.effectiveCalories,
+                "saved_protein" to profile.effectiveProtein,
+                "saved_carbs" to profile.effectiveCarbs,
+                "saved_fat" to profile.effectiveFat
+            ),
+            measuredSection,
+            learnedSection,
+            measurementsSection,
+            evidenceSection
+        )
         return try {
             val text = callAi(prompt, emptyList(), automatic = automatic, validatePrimary = {
                 FoodJsonParser.parseGoalCalculation(it, profile, combined = true)
@@ -291,65 +284,39 @@ class FoodAnalysisService(
         profile: UserProfile,
         weightMetric: Boolean
     ): String {
-        val beforeCalories = dayEntries.sumOf { it.calories }
-        val beforeProtein = dayEntries.sumOf { it.protein }
-        val beforeCarbs = dayEntries.sumOf { it.carbs }
-        val beforeFat = dayEntries.sumOf { it.fat }
-        val afterCalories = beforeCalories + entry.calories
-        val afterProtein = beforeProtein + entry.protein
-        val afterCarbs = beforeCarbs + entry.carbs
-        val afterFat = beforeFat + entry.fat
+        val logged = MacroTotals.of(dayEntries)
+        val meal = MacroTotals.of(listOf(entry))
+        val after = logged + meal
+        val targets = MacroTotals(
+            calories = profile.effectiveCalories,
+            protein = profile.effectiveProtein.toDouble(),
+            carbs = profile.effectiveCarbs.toDouble(),
+            fat = profile.effectiveFat.toDouble()
+        )
         val weight = if (weightMetric) {
             String.format(Locale.US, "%.1f kg", profile.weightKg)
         } else {
             String.format(Locale.US, "%.1f lb", profile.weightKg * 2.20462)
         }
-        val bodyFat = profile.bodyFatPercentage
-            ?.let { "${(it * 100).toInt()}%" }
-            ?: "not set"
-        fun grams(value: Double) = String.format(Locale.US, "%.1fg", value)
-        // Empty for kcal users, so their prompt is unchanged.
-        val energyHint = prefs.energyUnit.first().aiReplyInstruction()?.let { "\n\n$it" }.orEmpty()
-
-        val prompt = """
-            The user tapped "What if?" before logging a meal in a nutrition tracker.
-            Return 2-4 short sentences, no markdown, under 90 words.
-            Explain how this meal changes today's calorie/protein/carbs/fat totals compared with the user's goals, then give one practical action: log it as-is, reduce portion, replace part of it, or adjust the next meal.
-            Stay practical and non-medical.
-
-            User profile:
-            - Gender: ${profile.gender.name.lowercase()}
-            - Age: ${profile.age}
-            - Weight: $weight
-            - Activity level: ${profile.activityLevel.name.lowercase()}
-            - Weight goal: ${profile.goal.name.lowercase()}
-            - Body fat: $bodyFat
-
-            Daily goals:
-            - Calories: ${profile.effectiveCalories} kcal
-            - Protein: ${profile.effectiveProtein}g
-            - Carbs: ${profile.effectiveCarbs}g
-            - Fat: ${profile.effectiveFat}g
-
-            Today's totals before this meal:
-            - Calories: $beforeCalories kcal
-            - Protein: ${grams(beforeProtein)}
-            - Carbs: ${grams(beforeCarbs)}
-            - Fat: ${grams(beforeFat)}
-
-            Meal being reviewed:
-            - Name: ${entry.name}
-            - Calories: ${entry.calories} kcal
-            - Protein: ${grams(entry.protein)}
-            - Carbs: ${grams(entry.carbs)}
-            - Fat: ${grams(entry.fat)}
-
-            Today's totals if logged:
-            - Calories: $afterCalories kcal
-            - Protein: ${grams(afterProtein)}
-            - Carbs: ${grams(afterCarbs)}
-            - Fat: ${grams(afterFat)}
-        """.trimIndent() + energyHint
+        val existingMeals = dayEntries.take(12).joinToString("\n") { "- ${it.name}: ${MacroTotals.of(listOf(it))}" }
+        val prompt = AiPrompts.joined(
+            AiPrompts.text(
+                "what_if.meal",
+                "goal" to CoachContext.goalEnglish(profile.goal),
+                "activity" to CoachContext.activityEnglish(profile.activityLevel),
+                "weight" to weight,
+                "body_fat" to (profile.bodyFatPercentage?.let { "${(it * 100).roundToInt()}%" } ?: "not set"),
+                "targets" to targets,
+                "logged" to logged,
+                "meal_name" to entry.name,
+                "meal" to meal,
+                "after" to after,
+                "remaining" to targets - after,
+                "existing_meals" to existingMeals.ifEmpty { AiPrompts.text("what_if.no_meals") }
+            ),
+            // Null for kcal users, so their prompt is unchanged.
+            prefs.energyUnit.first().aiReplyInstruction()
+        )
         return callAi(prompt, imageBytesList = emptyList(), jsonResponse = false).trim()
     }
 
@@ -357,21 +324,7 @@ class FoodAnalysisService(
         description: String,
         progress: AnalysisProgressReporter? = null
     ): FoodAnalysis {
-        val prompt = """
-            Estimate the nutritional content for: $description
-            Parse any quantities, brands, and multiple items from the text. If a brand is mentioned, use that brand's known nutritional data. If multiple items are described, sum up the total nutrition.
-            Respond ONLY with JSON:
-            {"name":"...","calories":0,"protein":0.0,"carbs":0.0,"fat":0.0,"serving_size_grams":0.0,"emoji":"<single specific food emoji>","sugar":0.0,"added_sugar":0.0,"fiber":0.0,"saturated_fat":0.0,"monounsaturated_fat":0.0,"polyunsaturated_fat":0.0,"cholesterol":0.0,"caffeine":0.0,"creatine":0.0,"beta_alanine":0.0,"l_citrulline":0.0,"l_carnitine":0.0,"l_arginine":0.0,"taurine":0.0,"betaine":0.0,"hmb":0.0,"sodium":0.0,"potassium":0.0,"trans_fat":0.0,"calcium":0.0,"iron":0.0,"magnesium":0.0,"zinc":0.0,"vitamin_a":0.0,"vitamin_c":0.0,"vitamin_d":0.0,"vitamin_b12":0.0,"vitamin_e":0.0,"vitamin_k":0.0,"folate":0.0,"omega_3":0.0,"ingredients":[],"unit_options":[]}
-            Calories are integers. Protein/carbs/fat are decimal gram values when needed. serving_size_grams is the estimated total weight in grams. Nutrients are numbers: sugar/fiber/sat fat/mono fat/poly fat/trans fat/omega-3 in grams; cholesterol/caffeine/sodium/potassium/calcium/iron/magnesium/zinc/vitamin C/vitamin E in milligrams; vitamin A/vitamin D/vitamin B12/vitamin K/folate in micrograms.
-            Creatine, beta-alanine, L-citrulline, L-carnitine, L-arginine, taurine, betaine, and HMB are grams. Only report them when explicitly present in a label or description; otherwise use 0.
-            unit_options is required. It must be [] or a JSON array of complete objects, never an array of strings.
-            Every unit_options object must have this exact shape (the values are schema examples only; never copy them): {"unit":"slice","quantity":2.0,"grams_per_unit":60.0}. unit is a non-gram unit name, quantity is the positive number of those units in the whole analyzed amount, and grams_per_unit is the positive gram weight of one unit. All three fields are required.
-            For every option, quantity * grams_per_unit must approximately equal serving_size_grams.
-            ingredients is required. For a meal with multiple meaningful foods, return each food once using {"name":"...","grams":0.0,"calories":0,"protein":0.0,"carbs":0.0,"fat":0.0}. Ingredient grams and macros must describe the analyzed amount and add up approximately to the meal totals. Return [] for a single simple food or when a reliable breakdown is not possible. Every ingredient must have a positive grams estimate even when no weight is shown. For screenshots or photos of menus, recipes, meal plans, or food-logging apps that list several dishes, return each listed dish as its own ingredient using its listed calories/macros. Return at most 20 ingredients; when there are more foods or dishes, combine similar or minor ones so the list still covers the whole meal. Never add a total or subtotal row as an ingredient.
-            Only return a count when it is stated in the text or user context, or strongly implied by an unambiguous described portion. Never invent a count from the food name or serving_size_grams alone.
-            Use slice/piece for explicitly counted pizza, cake, bread, cookies, fruit pieces, etc.; use ml/cup/fl oz for stated liquid volumes; use tbsp/tsp for stated spoon measures; use can/packet only when stated or strongly implied. Use [] when no reliable non-gram unit exists. Do not include g/gram/grams in unit_options.
-            For "emoji" pick the single most specific food emoji that depicts this dish — e.g. 🥚 for eggs, 🍕 for pizza, 🍎 for an apple, 🥗 for a salad, 🍔 for a burger, 🍜 for ramen, 🍰 for cake, 🥑 for avocado, ☕ for coffee, 🍣 for sushi. Only fall back to 🍽️ when the food truly cannot be represented by any specific emoji. Use null for any nutrient you cannot estimate.
-        """.trimIndent()
+        val prompt = AiPrompts.text("food.text", "description" to description)
         progress?.onProgress(AnalysisProgressUpdate(AnalysisStage.PREPARING))
         val parsed = requestFoodAnalysis(prompt, emptyList(), progress, AnalysisDurationEstimate.Kind.TEXT)
         val analysis = addingFallbackServingUnits(
@@ -392,24 +345,7 @@ class FoodAnalysisService(
         imageBytes: ByteArray,
         progress: AnalysisProgressReporter? = null
     ): FoodAnalysis {
-        val prompt = """
-            Analyze this image. It could be either a photo of food OR a nutrition facts label.
-
-            If it's a food photo: identify the food and estimate nutritional content for the serving shown.
-            If it's a nutrition label: read the values and calculate for one serving size as listed on the label.
-
-            Respond ONLY with JSON:
-            {"name":"...","calories":0,"protein":0.0,"carbs":0.0,"fat":0.0,"serving_size_grams":0.0,"sugar":0.0,"added_sugar":0.0,"fiber":0.0,"saturated_fat":0.0,"monounsaturated_fat":0.0,"polyunsaturated_fat":0.0,"cholesterol":0.0,"caffeine":0.0,"creatine":0.0,"beta_alanine":0.0,"l_citrulline":0.0,"l_carnitine":0.0,"l_arginine":0.0,"taurine":0.0,"betaine":0.0,"hmb":0.0,"sodium":0.0,"potassium":0.0,"trans_fat":0.0,"calcium":0.0,"iron":0.0,"magnesium":0.0,"zinc":0.0,"vitamin_a":0.0,"vitamin_c":0.0,"vitamin_d":0.0,"vitamin_b12":0.0,"vitamin_e":0.0,"vitamin_k":0.0,"folate":0.0,"omega_3":0.0,"ingredients":[],"unit_options":[]}
-            Calories are integers. Protein/carbs/fat are decimal gram values when needed. serving_size_grams is the estimated weight in grams of the serving. Nutrients are numbers: sugar/fiber/sat fat/mono fat/poly fat/trans fat/omega-3 in grams; cholesterol/caffeine/sodium/potassium/calcium/iron/magnesium/zinc/vitamin C/vitamin E in milligrams; vitamin A/vitamin D/vitamin B12/vitamin K/folate in micrograms.
-            Creatine, beta-alanine, L-citrulline, L-carnitine, L-arginine, taurine, betaine, and HMB are grams. Only report them when explicitly present in a label or description; otherwise use 0.
-            unit_options is required. It must be [] or a JSON array of complete objects, never an array of strings.
-            Every unit_options object must have this exact shape (the values are schema examples only; never copy them): {"unit":"slice","quantity":2.0,"grams_per_unit":60.0}. unit is a non-gram unit name, quantity is the positive number of those units in the whole analyzed amount, and grams_per_unit is the positive gram weight of one unit. All three fields are required.
-            For every option, quantity * grams_per_unit must approximately equal serving_size_grams.
-            ingredients is required. For a food photo with multiple meaningful foods, return each food once using {"name":"...","grams":0.0,"calories":0,"protein":0.0,"carbs":0.0,"fat":0.0}. Ingredient grams and macros must describe the analyzed amount and add up approximately to the meal totals. Return [] for a nutrition label, a single simple food, or when a reliable breakdown is not possible. Every ingredient must have a positive grams estimate even when no weight is shown. For screenshots or photos of menus, recipes, meal plans, or food-logging apps that list several dishes, return each listed dish as its own ingredient using its listed calories/macros. Return at most 20 ingredients; when there are more foods or dishes, combine similar or minor ones so the list still covers the whole meal. Never add a total or subtotal row as an ingredient.
-            Only return a count when it is visible in the image or label, stated in visible text, or strongly implied by an unambiguous single-item portion. Never invent a count from the food name or serving_size_grams alone.
-            Use slice/piece for visibly counted pizza, cake, bread, cookies, fruit pieces, etc.; use ml/cup/fl oz for visible or labeled liquid volumes; use tbsp/tsp for visible or labeled spoon measures; use can/packet only when visible or labeled. Use [] when no reliable non-gram unit exists. Do not include g/gram/grams in unit_options.
-            Use null for any nutrient you cannot estimate.
-        """.trimIndent()
+        val prompt = AiPrompts.text("food.photo_or_label")
         progress?.onProgress(AnalysisProgressUpdate(AnalysisStage.PREPARING))
         val parsed = requestFoodAnalysis(prompt, listOf(imageBytes), progress, AnalysisDurationEstimate.Kind.IMAGE)
         val analysis = addingFallbackServingUnits(
@@ -429,23 +365,7 @@ class FoodAnalysisService(
         description: String? = null,
         progress: AnalysisProgressReporter? = null
     ): FoodAnalysis {
-        var prompt = """
-            Analyze this food image. Identify the food and estimate its nutritional content.
-            Respond ONLY with JSON:
-            {"name":"...","calories":0,"protein":0.0,"carbs":0.0,"fat":0.0,"serving_size_grams":0.0,"sugar":0.0,"added_sugar":0.0,"fiber":0.0,"saturated_fat":0.0,"monounsaturated_fat":0.0,"polyunsaturated_fat":0.0,"cholesterol":0.0,"caffeine":0.0,"creatine":0.0,"beta_alanine":0.0,"l_citrulline":0.0,"l_carnitine":0.0,"l_arginine":0.0,"taurine":0.0,"betaine":0.0,"hmb":0.0,"sodium":0.0,"potassium":0.0,"trans_fat":0.0,"calcium":0.0,"iron":0.0,"magnesium":0.0,"zinc":0.0,"vitamin_a":0.0,"vitamin_c":0.0,"vitamin_d":0.0,"vitamin_b12":0.0,"vitamin_e":0.0,"vitamin_k":0.0,"folate":0.0,"omega_3":0.0,"ingredients":[],"unit_options":[]}
-            Calories are integers. Protein/carbs/fat are decimal gram values when needed. serving_size_grams is the estimated weight in grams of the serving shown. Nutrients are numbers: sugar/fiber/sat fat/mono fat/poly fat/trans fat/omega-3 in grams; cholesterol/caffeine/sodium/potassium/calcium/iron/magnesium/zinc/vitamin C/vitamin E in milligrams; vitamin A/vitamin D/vitamin B12/vitamin K/folate in micrograms.
-            Creatine, beta-alanine, L-citrulline, L-carnitine, L-arginine, taurine, betaine, and HMB are grams. Only report them when explicitly present in a label or description; otherwise use 0.
-            unit_options is required. It must be [] or a JSON array of complete objects, never an array of strings.
-            Every unit_options object must have this exact shape (the values are schema examples only; never copy them): {"unit":"slice","quantity":2.0,"grams_per_unit":60.0}. unit is a non-gram unit name, quantity is the positive number of those units in the whole analyzed amount, and grams_per_unit is the positive gram weight of one unit. All three fields are required.
-            For every option, quantity * grams_per_unit must approximately equal serving_size_grams.
-            ingredients is required. For a meal with multiple meaningful foods, return each food once using {"name":"...","grams":0.0,"calories":0,"protein":0.0,"carbs":0.0,"fat":0.0}. Ingredient grams and macros must describe the visible amount and add up approximately to the meal totals. Return [] for a single simple food or when a reliable breakdown is not possible. Every ingredient must have a positive grams estimate even when no weight is shown. For screenshots or photos of menus, recipes, meal plans, or food-logging apps that list several dishes, return each listed dish as its own ingredient using its listed calories/macros. Return at most 20 ingredients; when there are more foods or dishes, combine similar or minor ones so the list still covers the whole meal. Never add a total or subtotal row as an ingredient.
-            Only return a count when it is visible in the image, stated in the user context, or strongly implied by an unambiguous single-item portion. Never invent a count from the food name or serving_size_grams alone.
-            Use slice/piece for visibly counted pizza, cake, bread, cookies, fruit pieces, etc.; use ml/cup/fl oz for visible liquid volumes; use tbsp/tsp for visible spoon measures; use can/packet only when visible or strongly implied by packaging. Use [] when no reliable non-gram unit exists. Do not include g/gram/grams in unit_options.
-            Give your best estimate for the visible food amount shown in the image. For whole/mostly-whole cakes, pizzas, pies, loaves, or similar foods, estimate the total visible item/remaining item weight rather than defaulting to one slice. Use null for any nutrient you cannot estimate.
-        """.trimIndent()
-        if (!description.isNullOrBlank()) {
-            prompt += "\n\nAdditional context from the user about this meal: $description\nUse this context to improve accuracy of identification, portion size, and nutrition estimates."
-        }
+        val prompt = AiPrompts.joined(AiPrompts.text("food.photo"), mealNote(description))
         progress?.onProgress(AnalysisProgressUpdate(AnalysisStage.PREPARING))
         val parsed = requestFoodAnalysis(prompt, listOf(imageBytes), progress, AnalysisDurationEstimate.Kind.IMAGE)
         val analysis = addingFallbackServingUnits(
@@ -484,19 +404,12 @@ class FoodAnalysisService(
     }
 
     suspend fun analyzeNutritionLabel(imageBytes: ByteArray, servingGrams: Double): FoodAnalysis {
-        val prompt = """
-            Read this nutrition facts label and extract per-100g values. If the label only shows per-serving, normalize using the serving size listed on the label.
-            Respond ONLY with JSON:
-            {"name":"...","calories_per_100g":0.0,"protein_per_100g":0.0,"carbs_per_100g":0.0,"fat_per_100g":0.0,"serving_size_grams":0.0,"sugar_per_100g":0.0,"added_sugar_per_100g":0.0,"fiber_per_100g":0.0,"saturated_fat_per_100g":0.0,"monounsaturated_fat_per_100g":0.0,"polyunsaturated_fat_per_100g":0.0,"cholesterol_per_100g":0.0,"caffeine_per_100g":0.0,"creatine_per_100g":0.0,"beta_alanine_per_100g":0.0,"l_citrulline_per_100g":0.0,"l_carnitine_per_100g":0.0,"l_arginine_per_100g":0.0,"taurine_per_100g":0.0,"betaine_per_100g":0.0,"hmb_per_100g":0.0,"sodium_per_100g":0.0,"potassium_per_100g":0.0,"trans_fat_per_100g":0.0,"calcium_per_100g":0.0,"iron_per_100g":0.0,"magnesium_per_100g":0.0,"zinc_per_100g":0.0,"vitamin_a_per_100g":0.0,"vitamin_c_per_100g":0.0,"vitamin_d_per_100g":0.0,"vitamin_b12_per_100g":0.0,"vitamin_e_per_100g":0.0,"vitamin_k_per_100g":0.0,"folate_per_100g":0.0,"omega_3_per_100g":0.0,"unit_options":[]}
-            All nutrient and serving values should be numbers. If serving size or any nutrient is not available, use null.
-            unit_options is required. It must be [] or a JSON array of complete objects, never an array of strings.
-            Every unit_options object must have this exact shape (the values are schema examples only; never copy them): {"unit":"slice","quantity":2.0,"grams_per_unit":60.0}. unit is a non-gram unit name, quantity is the positive number of those units in the whole analyzed amount, and grams_per_unit is the positive gram weight of one unit. All three fields are required.
-            For every option, quantity * grams_per_unit must approximately equal serving_size_grams.
-            Only return a count or volume when it is printed on the label, visible in the image, or strongly implied by an unambiguous labeled single-item serving. Never invent a count from the product name or serving_size_grams alone.
-            Use [] when no reliable non-gram label unit is visible. Do not include g/gram/grams in unit_options.
-        """.trimIndent()
         val parsed = FoodJsonParser.parseLabelResponse(
-            callAi("$prompt\n\n${CanonicalFoodAllergens.prompt}", imageBytes, aminoAcidInstruction = AminoAcidEstimates.labelPromptInstruction)
+            callAi(
+                withFoodRules(AiPrompts.text("label.per_100g"), appLanguage()),
+                imageBytes,
+                aminoAcidInstruction = AminoAcidEstimates.labelPromptInstruction
+            )
         )
         return addingFallbackServingUnits(
             analysis = parsed.analysis,
@@ -512,15 +425,7 @@ class FoodAnalysisService(
     suspend fun extractAllergensFromLabReport(imageBytesList: List<ByteArray>): List<String> {
         val images = imageBytesList.filter { it.isNotEmpty() }
         if (images.isEmpty()) throw AiError.InvalidResponse
-        val prompt = """
-            This image is an allergy blood-test lab report (ISAC, ALEX, or similar multiplex IgE / component-resolved diagnostics).
-            Extract ONLY clearly positive or elevated sensitizations.
-            Map each to a plain common food or allergen name (e.g. "milk", "peanut", "egg", "wheat", "shrimp") — NOT component codes like Ara h 2, Gal d 1, or ISAC allergen codes.
-            If nothing is clearly positive/elevated, return an empty array.
-            Do not invent allergens. Do not claim anything is safe.
-            Respond ONLY with JSON:
-            {"allergens":["milk","peanut"]}
-        """.trimIndent()
+        val prompt = AiPrompts.text("lab_report.allergens")
         return FoodJsonParser.parseAllergensFromLabReport(callAi(prompt, images))
     }
 
@@ -544,10 +449,10 @@ class FoodAnalysisService(
     }
 
     /**
-     * One standard food-JSON request (text, photo, photos, auto). The allergen instruction is
-     * always added; the amino acid and USDA instructions only while their opt-in settings are
-     * on. The reply is matched against the USDA catalog only when this request asked for the
-     * names, so the prompt and the parse always agree.
+     * One standard food-JSON request (text, photo, photos, auto). The language and allergen
+     * instructions are always added; the amino acid and USDA ones only while their opt-in
+     * settings are on. The reply is matched against the USDA catalog only when this request
+     * asked for the names, so the prompt and the parse always agree.
      */
     private suspend fun requestFoodAnalysis(
         prompt: String,
@@ -557,7 +462,7 @@ class FoodAnalysisService(
     ): ParsedFoodResponse {
         val referenceFoodRequest = ReferenceFoodRequest()
         val text = callAi(
-            "$prompt\n\n${CanonicalFoodAllergens.prompt}",
+            withFoodRules(prompt, appLanguage()),
             images,
             aminoAcidInstruction = AminoAcidEstimates.foodPromptInstruction,
             referenceFoodRequest = referenceFoodRequest,
@@ -845,25 +750,13 @@ class FoodAnalysisService(
         kind: AnalysisDurationEstimate.Kind
     ): List<com.apoorvdarshan.calorietracker.models.ServingUnitOption> {
         val context = description?.trim()?.takeIf { it.isNotEmpty() }
-        val contextLine = context?.let { "\nUser context: $it" }.orEmpty()
-        val prompt = """
-            The previous food analysis omitted unit_options or returned it in a malformed format. Repair only that field for the same food and analyzed amount.
-
-            Food: $name
-            Total grams for the analyzed amount: ${String.format(java.util.Locale.US, "%.1f", servingSizeGrams)}$contextLine
-
-            Return ONLY JSON:
-            {"unit_options":[]}
-
-            Rules:
-            - unit_options must be [] or an array of complete objects, never strings.
-            - Every object requires unit, quantity, and grams_per_unit. quantity and grams_per_unit must be positive numbers.
-            - For every option, quantity * grams_per_unit must approximately equal the total grams above.
-            - Return a count only when it is stated in User context, visible in the attached image or label, or strongly implied by an unambiguous single-item portion.
-            - Never invent a count from the food name or total grams alone.
-            - Return {"unit_options":[]} when no reliable non-gram unit exists.
-            - Do not include g, gram, or grams as an option.
-        """.trimIndent()
+            ?.let { "\n" + AiPrompts.text("food.serving_units_repair_context", "description" to it) }
+        val prompt = AiPrompts.text(
+            "food.serving_units_repair",
+            "name" to name,
+            "grams" to String.format(Locale.US, "%.1f", servingSizeGrams),
+            "context" to context.orEmpty()
+        )
         return FoodJsonParser.parseServingUnitOptions(
             // A follow-up the user did not ask for: on the free scans it is left out rather
             // than cost a second one.

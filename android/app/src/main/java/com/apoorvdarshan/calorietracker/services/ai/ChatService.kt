@@ -91,9 +91,10 @@ class ChatService(
                 canProposeWorkoutChanges = proposalCards,
                 energyUnit = energyUnit
             )
-            return if (userContext.isNotBlank())
-                "$baseSystemPrompt\n\n## User-provided context\n$userContext"
-            else baseSystemPrompt
+            return AiPrompts.joined(
+                baseSystemPrompt,
+                userContext.takeIf { it.isNotBlank() }?.let { AiPrompts.text("coach.user_context", "user_context" to it) }
+            )
         }
         val systemPrompt = systemPromptFor(proposalCards = proposals != null)
         // The on-device model answers without tools, so it is never told about proposal cards it
@@ -288,47 +289,25 @@ class ChatService(
         val currentDate = LocalDate.now(zone).format(DateTimeFormatter.ISO_LOCAL_DATE)
         val currentTimeZone = zone.id
 
-        val lines = mutableListOf<String>()
-        lines.add("You are Coach, an AI nutrition, weight-change, and strength-training assistant inside a calorie tracking app. Answer in plain English, be specific and factual, and ground your recommendations in the user's own data. Avoid medical advice; when relevant, suggest consulting a doctor. Be concise — 2–5 sentences per response unless the user asks for detail.")
-        lines.add("")
-        lines.add("## Current date")
-        lines.add("- Today: $currentDate ($currentTimeZone)")
-        lines.add("- Treat \"today\" as $currentDate when choosing tool date ranges.")
-        lines.add("")
-        lines.add("## How to use the data tools")
-        lines.add("You have access to functions that fetch the user's history on demand. The user profile + formulas + forecast below cover what's needed for most questions. Call a tool ONLY when the user asks about specific past dates, longer time ranges, individual meals, or trends that need raw data. Examples:")
-        lines.add("- \"How was my weight in March?\" → call get_weight_history(from, to)")
-        lines.add("- \"What did I eat last Tuesday?\" → call get_food_entries(from, to)")
-        lines.add("- \"How consistent has my fasting been?\" → call get_fasting_history(from, to)")
-        lines.add("- \"What's my data range?\" → call get_data_summary")
-        lines.add("- \"How is my training progressing?\" → call get_training_summary(from, to), then get_workout_history only if individual sets are needed")
-        lines.add("- \"What did I bench last?\" / one-lift trends → call get_exercise_lift_history(exercise)")
-        lines.add("- \"What workout do I have planned?\" → call get_workout_plans")
-        lines.add("- A photo of a gym machine, or \"is this exercise in my library?\" → identify the exercise, then call search_exercise_library(query)")
-        lines.add("- Use get_workout_preferences when injuries, available equipment, split, schedule, RPE scale, or strength baselines affect the answer.")
-        if (canProposeWorkoutChanges) {
-            lines.add("- \"Add this to my workout\" → search_exercise_library, then propose_add_exercise_to_day. A gym machine that is not in the library → propose_custom_exercise. These only show the user a card to confirm; nothing is saved until they tap Add, so never say a change was made.")
-        }
-        lines.add("Do NOT call tools for questions you can answer from the profile/forecast below.")
-        lines.add("")
-        lines.addAll(
-            CoachContext.summaryLines(
-                profile = profile,
-                weights = weights,
-                bodyFats = bodyFats,
-                measurements = measurements,
-                foods = foods,
-                fastingSessions = fastingSessions,
-                heightMetric = heightMetric,
-                weightMetric = weightMetric,
-                workoutSessions = workoutSessions,
-                workoutPlans = workoutPlans,
-                energyUnit = energyUnit
-            )
+        val summary = CoachContext.summaryLines(
+            profile = profile,
+            weights = weights,
+            bodyFats = bodyFats,
+            measurements = measurements,
+            foods = foods,
+            fastingSessions = fastingSessions,
+            heightMetric = heightMetric,
+            weightMetric = weightMetric,
+            workoutSessions = workoutSessions,
+            workoutPlans = workoutPlans,
+            energyUnit = energyUnit
         )
-        lines.add("")
-        lines.add("When the user asks how to lose or gain, give a concrete calorie target and at least one actionable food or activity change. When they ask expected weight, reference the forecast numbers above.")
-        return lines.joinToString("\n")
+        return AiPrompts.text(
+            if (canProposeWorkoutChanges) "coach.system_workout_changes" else "coach.system_workouts",
+            "today" to currentDate,
+            "time_zone" to currentTimeZone,
+            "summary" to summary.joinToString("\n")
+        )
     }
 
     // MARK: - OpenAI-compatible tool loop (10 of 13 providers)

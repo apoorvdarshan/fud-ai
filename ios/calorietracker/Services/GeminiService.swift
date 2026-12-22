@@ -238,60 +238,34 @@ struct GeminiService {
         return AIErrorKind.generic.message
     }
 
-    private static let foodAnalysisJSONShape = """
-    {"name":"...","calories":0,"protein":0.0,"carbs":0.0,"fat":0.0,"serving_size_grams":0.0,"emoji":"🍽️","sugar":0.0,"added_sugar":0.0,"fiber":0.0,"saturated_fat":0.0,"monounsaturated_fat":0.0,"polyunsaturated_fat":0.0,"trans_fat":0.0,"cholesterol":0.0,"caffeine":0.0,"creatine":0.0,"beta_alanine":0.0,"l_citrulline":0.0,"l_carnitine":0.0,"l_arginine":0.0,"taurine":0.0,"betaine":0.0,"hmb":0.0,"sodium":0.0,"potassium":0.0,"calcium":0.0,"iron":0.0,"magnesium":0.0,"zinc":0.0,"vitamin_a":0.0,"vitamin_c":0.0,"vitamin_d":0.0,"vitamin_b12":0.0,"vitamin_e":0.0,"vitamin_k":0.0,"folate":0.0,"omega_3":0.0,"ingredients":[],"unit_options":[]}
-    """
-
-    private static let foodAnalysisJSONShapeWithoutEmoji = """
-    {"name":"...","calories":0,"protein":0.0,"carbs":0.0,"fat":0.0,"serving_size_grams":0.0,"sugar":0.0,"added_sugar":0.0,"fiber":0.0,"saturated_fat":0.0,"monounsaturated_fat":0.0,"polyunsaturated_fat":0.0,"trans_fat":0.0,"cholesterol":0.0,"caffeine":0.0,"creatine":0.0,"beta_alanine":0.0,"l_citrulline":0.0,"l_carnitine":0.0,"l_arginine":0.0,"taurine":0.0,"betaine":0.0,"hmb":0.0,"sodium":0.0,"potassium":0.0,"calcium":0.0,"iron":0.0,"magnesium":0.0,"zinc":0.0,"vitamin_a":0.0,"vitamin_c":0.0,"vitamin_d":0.0,"vitamin_b12":0.0,"vitamin_e":0.0,"vitamin_k":0.0,"folate":0.0,"omega_3":0.0,"ingredients":[],"unit_options":[]}
-    """
-
-    private static let nutritionLabelJSONShape = """
-    {"name":"Product Name","calories_per_100g":0.0,"protein_per_100g":0.0,"carbs_per_100g":0.0,"fat_per_100g":0.0,"serving_size_grams":0.0,"sugar_per_100g":0.0,"added_sugar_per_100g":0.0,"fiber_per_100g":0.0,"saturated_fat_per_100g":0.0,"monounsaturated_fat_per_100g":0.0,"polyunsaturated_fat_per_100g":0.0,"trans_fat_per_100g":0.0,"cholesterol_per_100g":0.0,"caffeine_per_100g":0.0,"creatine_per_100g":0.0,"beta_alanine_per_100g":0.0,"l_citrulline_per_100g":0.0,"l_carnitine_per_100g":0.0,"l_arginine_per_100g":0.0,"taurine_per_100g":0.0,"betaine_per_100g":0.0,"hmb_per_100g":0.0,"sodium_per_100g":0.0,"potassium_per_100g":0.0,"calcium_per_100g":0.0,"iron_per_100g":0.0,"magnesium_per_100g":0.0,"zinc_per_100g":0.0,"vitamin_a_per_100g":0.0,"vitamin_c_per_100g":0.0,"vitamin_d_per_100g":0.0,"vitamin_b12_per_100g":0.0,"vitamin_e_per_100g":0.0,"vitamin_k_per_100g":0.0,"folate_per_100g":0.0,"omega_3_per_100g":0.0,"unit_options":[]}
-    """
-
-    private static var nutrientUnitsInstruction: String {
-        foodNutrientInstruction(includingAminoAcids: AminoAcidSettings.isEnabled)
-    }
-
-    /// Amino acid keys join the shared nutrient instruction only while the opt-in setting is on (#491),
-    /// so everyone else keeps exactly the same food-analysis prompts.
-    static func foodNutrientInstruction(includingAminoAcids: Bool) -> String {
-        includingAminoAcids
-            ? baseNutrientUnitsInstruction + "\n" + AminoAcidEstimates.foodPromptInstruction
-            : baseNutrientUnitsInstruction
-    }
-
-    private static let baseNutrientUnitsInstruction = "Calories are integers. Protein/carbs/fat are decimal gram values when needed. serving_size_grams is the estimated weight in grams. Nutrients are numbers: sugar/fiber/fats/omega_3/creatine/beta_alanine/l_citrulline/l_carnitine/l_arginine/taurine/betaine/hmb in grams; cholesterol/caffeine/sodium/potassium/calcium/iron/magnesium/zinc/vitamin_c/vitamin_e in milligrams; vitamin_a/vitamin_d/vitamin_b12/vitamin_k/folate in micrograms. Only report sports-nutrition compounds when explicitly present in a label or description; otherwise use 0."
-
-    private static let servingUnitOptionsInstruction = """
-    unit_options is required and must always be a JSON array. Each item must be a complete object with this exact schema (the values are schema examples only; never copy them):
-    {"unit":"slice","quantity":2.0,"grams_per_unit":60.0}
-    quantity is the number of units in the whole analyzed amount, and grams_per_unit is the grams in one unit. For every item, quantity * grams_per_unit must approximately equal serving_size_grams. Do not include g/gram/grams as an option.
-    Return [] when there is no reliable non-gram unit. An empty array is a complete, valid answer.
-    Never invent a count from the food name or total grams. Only return a countable unit when its quantity is stated in the user's text, visible in the image or label, or strongly implied by the described or visible analyzed portion. Do not assume quantity is 1 merely because the food is commonly sold or served as one piece.
-    """
-
-    private static let ingredientBreakdownInstruction = """
-    ingredients is required. For a meal with multiple meaningful foods, return each food once using this exact object shape: {"name":"...","grams":0.0,"calories":0,"protein":0.0,"carbs":0.0,"fat":0.0}. Ingredient grams and macros must describe the analyzed amount and add up approximately to the meal totals. Return [] for a nutrition label, a single simple food, or when a reliable breakdown is not possible. Every ingredient must have a positive grams estimate even when no weight is shown. For screenshots or photos of menus, recipes, meal plans, or food-logging apps that list several dishes, return each listed dish as its own ingredient using its listed calories/macros. Return at most 20 ingredients; when there are more foods or dishes, combine similar or minor ones so the list still covers the whole meal. Never add a total or subtotal row as an ingredient.
-    """
-
     static func foodNameInstruction(
         localization: String = Bundle.main.preferredLocalizations.first(where: { $0 != "Base" }) ?? "en"
     ) -> String {
         let language = Locale(identifier: "en").localizedString(forIdentifier: localization) ?? localization
-        return "Write the meal name and all ingredient names in \(language) (\(localization)). Preserve brand names, JSON keys, unit codes, allergen identifiers and English USDA lookup names."
+        return AIPrompts.text("food.language", ["language": language, "language_code": localization])
     }
 
-    /// Keep the USDA lookup instruction opt-in (#762).
+    /// The rules every food request ends with, whichever prompt it starts from. The USDA (#762)
+    /// and amino acid (#491) instructions stay opt-in.
     static func withFoodAnalysisAddenda(
         _ prompt: String,
-        referenceFoods: Bool = ReferenceFoodSettings.isEnabled
+        referenceFoods: Bool = ReferenceFoodSettings.isEnabled,
+        aminoAcids: Bool = AminoAcidSettings.isEnabled
     ) -> String {
-        let result = prompt + "\n\n" + foodNameInstruction() + "\n\n" + CanonicalFoodAllergens.prompt
-        guard referenceFoods else { return result }
-        ReferenceFoodSettings.preloadIfEnabled()
-        return result + "\n\n" + ReferenceFoodSettings.promptInstruction
+        if referenceFoods { ReferenceFoodSettings.preloadIfEnabled() }
+        return AIPrompts.joined(
+            prompt,
+            foodNameInstruction(),
+            CanonicalFoodAllergens.prompt,
+            referenceFoods ? ReferenceFoodSettings.promptInstruction : nil,
+            aminoAcids ? AminoAcidEstimates.foodPromptInstruction : nil
+        )
+    }
+
+    /// What the user typed about their photos, or nil when they typed nothing.
+    private static func mealNote(_ description: String?) -> String? {
+        guard let description, !description.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
+        return AIPrompts.text("food.note", ["description": description])
     }
 
     // MARK: - Public API (unchanged interface)
@@ -319,49 +293,29 @@ struct GeminiService {
             fat: goals.fat - after.fat
         )
         let existingMeals = dayEntries.isEmpty
-            ? "No meals logged yet for this day."
-            : dayEntries
-                .prefix(12)
-                .map { "- \($0.name): \($0.calories) kcal, \(formatGrams($0.protein))g protein, \(formatGrams($0.carbs))g carbs, \(formatGrams($0.fat))g fat" }
-                .joined(separator: "\n")
+            ? AIPrompts.text("what_if.no_meals")
+            : dayEntries.prefix(12).map { "- \($0.name): \(macroLine(macroTotals(for: $0)))" }.joined(separator: "\n")
         let weight = weightMetric
             ? String(format: "%.1f kg", profile.weightKg)
             : String(format: "%.1f lb", profile.weightKg * 2.20462)
         let bodyFat = profile.bodyFatPercentage.map { "\(Int(($0 * 100).rounded()))%" } ?? "not set"
-        // Empty for kcal users, so their prompt is unchanged.
-        let energyHint = EnergyUnit.current.aiReplyInstruction().map { "\n\($0)" } ?? ""
-
-        let prompt = """
-        You are a concise nutrition coach inside Fud AI. The user is reviewing a meal before logging it.
-        Analyze this what-if scenario only. Do not say the meal has already been logged. Do not change the user's goals.
-
-        Return 2-4 short plain-English sentences, no markdown and no bullets.
-        Say whether logging this meal as-is fits the remaining daily targets. If it does not fit well, suggest one practical action: reduce quantity, replace an item, add a protein/fiber source, or balance the next meal. Be specific with calories/macros from the data below.\(energyHint)
-
-        User:
-        - Goal: \(profile.goal.displayName)
-        - Activity: \(profile.activityLevel.displayName)
-        - Weight: \(weight)
-        - Body fat: \(bodyFat)
-
-        Daily targets:
-        \(macroLine(goals))
-
-        Already logged today:
-        \(macroLine(current))
-
-        Meal being reviewed:
-        - \(entry.name): \(macroLine(meal))
-
-        If logged, daily total becomes:
-        \(macroLine(after))
-
-        Remaining after logging (negative means over target):
-        \(macroLine(remaining))
-
-        Existing meals today:
-        \(existingMeals)
-        """
+        let prompt = AIPrompts.joined(
+            AIPrompts.text("what_if.meal", [
+                "goal": profile.goal.displayName,
+                "activity": profile.activityLevel.displayName,
+                "weight": weight,
+                "body_fat": bodyFat,
+                "targets": macroLine(goals),
+                "logged": macroLine(current),
+                "meal_name": entry.name,
+                "meal": macroLine(meal),
+                "after": macroLine(after),
+                "remaining": macroLine(remaining),
+                "existing_meals": existingMeals,
+            ]),
+            // Nil for kcal users, so their prompt is unchanged.
+            EnergyUnit.current.aiReplyInstruction()
+        )
 
         let text = try await callAI(prompt: prompt, image: nil, jsonResponse: false)
         return text.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -386,17 +340,7 @@ struct GeminiService {
         skipHostedMetering: Bool = false,
         progress: AnalysisProgressReporter? = nil
     ) async throws -> FoodAnalysis {
-        let prompt = """
-        Estimate the nutritional content for: \(description)
-        Parse any quantities, brands, and multiple items from the text. If a brand is mentioned, use that brand's known nutritional data. If multiple items are described, sum up the total nutrition.
-        Respond ONLY with JSON:
-        \(Self.foodAnalysisJSONShape)
-        \(Self.nutrientUnitsInstruction)
-        \(Self.servingUnitOptionsInstruction)
-        \(Self.ingredientBreakdownInstruction)
-        When supported by the text, use slice/piece for discrete foods, ml/cup/fl oz for liquids, tbsp/tsp for spooned foods, and can/packet for packaged foods.
-        Include a single food emoji that best represents the food. Use null for any nutrient you cannot estimate.
-        """
+        let prompt = AIPrompts.text("food.text", ["description": description])
         progress?(AnalysisProgressUpdate(stage: .preparing))
         return try await runWithHostedQuota(.textFood, skip: skipHostedMetering) {
             let analysis = try await callTextFoodAnalysis(
@@ -421,20 +365,7 @@ struct GeminiService {
         image: UIImage,
         progress: AnalysisProgressReporter? = nil
     ) async throws -> FoodAnalysis {
-        let prompt = """
-        Analyze this image. It could be either a photo of food OR a nutrition facts label.
-
-        If it's a food photo: identify the food and estimate nutritional content for the serving shown.
-        If it's a nutrition label: read the values and calculate for one serving size as listed on the label.
-
-        Respond ONLY with JSON:
-        \(Self.foodAnalysisJSONShapeWithoutEmoji)
-        \(Self.nutrientUnitsInstruction)
-        \(Self.servingUnitOptionsInstruction)
-        \(Self.ingredientBreakdownInstruction)
-        When supported by the image or label, use slice/piece for discrete foods, ml/cup/fl oz for liquids, tbsp/tsp for spooned foods, and can/packet for packaged foods. For a whole or mostly-whole divisible food, count only clearly visible pieces or slices and derive grams_per_unit from serving_size_grams / quantity.
-        Use null for any nutrient you cannot estimate.
-        """
+        let prompt = AIPrompts.text("food.photo_or_label")
         progress?(AnalysisProgressUpdate(stage: .preparing))
         return try await runWithHostedQuota(.photoFood) {
             let text = try await callAI(prompt: withFoodAnalysisAddenda(prompt), image: image, progress: progress)
@@ -456,22 +387,7 @@ struct GeminiService {
         skipHostedMetering: Bool = false,
         progress: AnalysisProgressReporter? = nil
     ) async throws -> FoodAnalysis {
-        var prompt = """
-        Analyze this food image. Identify the food and estimate its nutritional content.
-
-        Respond ONLY with a JSON object in this exact format, no other text:
-        \(Self.foodAnalysisJSONShapeWithoutEmoji)
-
-        \(Self.nutrientUnitsInstruction)
-        \(Self.servingUnitOptionsInstruction)
-        \(Self.ingredientBreakdownInstruction)
-        When supported by the image, use slice/piece for discrete foods, ml/cup/fl oz for liquids, tbsp/tsp for spooned foods, and can/packet for packaged foods. For a whole or mostly-whole divisible food, count only clearly visible pieces or slices and derive grams_per_unit from serving_size_grams / quantity.
-        Give your best estimate for the visible food amount shown in the image. For whole/mostly-whole cakes, pizzas, pies, loaves, or similar foods, estimate the total visible item/remaining item weight rather than defaulting to one slice. Use null for any nutrient you cannot estimate.
-        """
-
-        if let description, !description.trimmingCharacters(in: .whitespaces).isEmpty {
-            prompt += "\n\nAdditional context from the user about this meal: \(description)\nUse this context to improve accuracy of identification, portion size, and nutrition estimates."
-        }
+        let prompt = AIPrompts.joined(AIPrompts.text("food.photo"), mealNote(description))
 
         progress?(AnalysisProgressUpdate(stage: .preparing))
         return try await runWithHostedQuota(.photoFood, skip: skipHostedMetering) {
@@ -507,46 +423,11 @@ struct GeminiService {
         description: String? = nil,
         portionScaleSection: String? = nil
     ) -> String {
-        let interpretation: String
-        if progressiveMeal {
-            interpretation = """
-            These images are a chronological progressive-meal sequence in the exact order the user captured or selected them.
-            - Photo 1 shows the first ingredient on the plate. Each later photo shows the same plate after one or more new ingredients were added.
-            - Compare each photo with the previous photo. Return foods already present only once, and add each newly visible food as its own ingredient.
-            - When the photos show reliable cumulative scale totals with the same plate and tare, the first ingredient weight is the first reading. Each later added weight is the current scale total minus the previous scale total.
-            - If the scale was visibly tared or reset before a photo, use that photo's reading directly for the newly added ingredient.
-            - Never subtract unreadable, incompatible, or decreasing readings. In that case estimate only the newly added food from the visual change and user context.
-            - The final meal weight should match the latest reliable cumulative reading, and ingredient weights and macros should add up approximately to the meal totals.
-            """
-        } else {
-            interpretation = """
-            Use every image once. Do not double-count the same food shown from multiple angles. When separate ingredients are shown, combine their nutrition into one meal total. Read visible scale weights and nutrition labels when available; prefer those measurements over visual portion estimates.
-            Treat the photos as multiple views of the same item unless there are clearly separate foods.
-            """
-        }
-
-        var prompt = """
-        Analyze these food-related images together as one meal logging request. They may show different angles of the same food, separate ingredients, kitchen-scale readings, packaging, or nutrition labels.
-
-        \(interpretation)
-
-        Respond ONLY with a JSON object in this exact format, no other text:
-        \(Self.foodAnalysisJSONShapeWithoutEmoji)
-
-        \(Self.nutrientUnitsInstruction)
-        \(Self.servingUnitOptionsInstruction)
-        \(Self.ingredientBreakdownInstruction)
-        When supported by the images or label, use slice/piece for discrete foods, ml/cup/fl oz for liquids, tbsp/tsp for spooned foods, and can/packet/bar for packaged foods.
-        Give your best estimate for the actual amount shown or implied across the images. Use null for any nutrient you cannot estimate.
-        """
-
-        if let description, !description.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            prompt += "\n\nAdditional context from the user about this complete meal: \(description)\nApply this note to the full image set."
-        }
-        if let portionScaleSection {
-            prompt += "\n\n" + portionScaleSection
-        }
-        return prompt
+        AIPrompts.joined(
+            AIPrompts.text(progressiveMeal ? "food.photos_progressive" : "food.photos"),
+            mealNote(description),
+            portionScaleSection
+        )
     }
 
     static func analyzeFood(
@@ -603,24 +484,14 @@ struct GeminiService {
     }
 
     static func analyzeNutritionLabel(image: UIImage) async throws -> NutritionLabelAnalysis {
-        let basePrompt = """
-        Read this nutrition label image. Extract the nutritional values per 100g (or per 100ml).
-        If the label shows per-serving values, convert them to per-100g using the serving size.
-
-        For the name, identify the product or brand name visible on the packaging or label.
-        If no name is visible, describe the food type (e.g. "Protein Bar", "Yogurt", "Cereal").
-
-        Respond ONLY with JSON:
-        \(Self.nutritionLabelJSONShape)
-
-        \(Self.servingUnitOptionsInstruction)
-        All nutrient and serving-size values should be numbers. If serving size or any nutrient is not available, use null. Only include a label serving unit such as slice, piece, tbsp, cup, ml, fl oz, can, or packet when its quantity is actually printed or otherwise visible on the label.
-        """
-        let prompt = AminoAcidSettings.isEnabled
-            ? basePrompt + "\n" + AminoAcidEstimates.labelPromptInstruction
-            : basePrompt
+        let prompt = AIPrompts.joined(
+            AIPrompts.text("label.per_100g"),
+            foodNameInstruction(),
+            CanonicalFoodAllergens.prompt,
+            AminoAcidSettings.isEnabled ? AminoAcidEstimates.labelPromptInstruction : nil
+        )
         return try await runWithHostedQuota(.photoFood) {
-            let text = try await callAI(prompt: prompt + "\n\n" + CanonicalFoodAllergens.prompt, image: image)
+            let text = try await callAI(prompt: prompt, image: image)
             let analysis = try parseNutritionLabel(from: text)
             return await addingFallbackServingUnits(to: analysis, image: image)
         }
@@ -634,15 +505,7 @@ struct GeminiService {
 
     static func extractAllergensFromLabReport(images: [UIImage]) async throws -> [String] {
         guard !images.isEmpty else { throw AnalysisError.imageConversionFailed }
-        let prompt = """
-        This image is an allergy blood-test lab report (ISAC, ALEX, or similar multiplex IgE / component-resolved diagnostics).
-        Extract ONLY clearly positive or elevated sensitizations.
-        Map each to a plain common food or allergen name (e.g. "milk", "peanut", "egg", "wheat", "shrimp") — NOT component codes like Ara h 2, Gal d 1, or ISAC allergen codes.
-        If nothing is clearly positive/elevated, return an empty array.
-        Do not invent allergens. Do not claim anything is safe.
-        Respond ONLY with JSON:
-        {"allergens":["milk","peanut"]}
-        """
+        let prompt = AIPrompts.text("lab_report.allergens")
         return try await runWithHostedQuota(.allergensLab) {
             let text = try await callAI(prompt: prompt, images: images)
             return try parseAllergensFromLabReport(from: text)
@@ -698,87 +561,69 @@ struct GeminiService {
 
         // Energy Burn toggle: when the user has it on (and Apple Health has enough data), this is
         // their REAL measured maintenance and replaces the formula TDEE as the calorie anchor.
-        let measuredSection: String
-        if let measuredTdee {
-            measuredSection = "\nENERGY BURN MAINTENANCE ANCHOR — \(measuredTdee) kcal/day, derived from the recent Apple Health energy window. It uses measured total energy when at least 3 total-energy days exist; otherwise it combines average measured active energy with formula BMR. Prefer this over formula TDEE, apply the goal/weekly adjustment, and sanity-check against complete-diary and weight trends."
-        } else {
-            measuredSection = ""
+        let measuredSection = measuredTdee.map {
+            AIPrompts.text("goals.energy_burn", ["calories": "\($0)", "health_source": "Apple Health"])
         }
 
         // Maintenance worked out from the user's own diary and scale. It is arithmetic on the
         // evidence pack, done here so the model starts from the figure instead of redoing it.
-        let learnedSection: String
-        if let evidence, let learned = EmpiricalMaintenance.estimate(evidence: evidence, formulaCalories: profile.tdee) {
-            learnedSection = "\nDATA-DERIVED MAINTENANCE — \(learned.calories) kcal/day (about ±\(learned.margin)), from the user's own logs over the last \(learned.windowDays) days: average intake on \(learned.completeDays) likely-complete diary days, less the energy in the fitted weight trend (\(String(format: "%+.2f", learned.weeklyChangeKg)) kg/week across \(learned.weighInDays) weigh-in days, 7,700 kcal per kg), weighed against the formula TDEE by the uncertainty of each. The data alone gives \(learned.caloriesFromDataAlone) kcal/day. Treat this as the user's real maintenance and set the calorie target from it for their goal and pace, unless an Energy Burn anchor above is present, in which case reconcile the two and prefer the one better supported. Systematic under-logging would make it read low."
-        } else {
-            learnedSection = ""
-        }
+        let learnedSection = evidence
+            .flatMap { EmpiricalMaintenance.estimate(evidence: $0, formulaCalories: profile.tdee) }
+            .map { learned in
+                AIPrompts.text("goals.learned_maintenance", [
+                    "calories": "\(learned.calories)",
+                    "margin": "\(learned.margin)",
+                    "window_days": "\(learned.windowDays)",
+                    "complete_days": "\(learned.completeDays)",
+                    "weekly_change": String(format: "%+.2f", learned.weeklyChangeKg),
+                    "weigh_in_days": "\(learned.weighInDays)",
+                    "data_only_calories": "\(learned.caloriesFromDataAlone)",
+                ])
+            }
 
         // Optional tape-measure circumferences + derived metrics. Extra signal only — never overrides
         // the formulas. A shrinking waist alongside flat/declining weight implies recomposition.
-        let measurementsSection: String
-        if evidence != nil {
-            // An evidence pack owns recency. When it has no recent measurements, do not silently
-            // fall back to an undated value that may be years old.
-            measurementsSection = ""
-        } else if let summary = measurement?.promptSummary(gender: profile.gender, heightCm: profile.heightCm) {
-            measurementsSection = "\nBODY MEASUREMENTS — the user's latest tape-measure circumferences and the metrics derived from them. Use as extra signal: a shrinking waist with steady or falling weight suggests recomposition, so keep protein high and don't over-cut. Treat the US-Navy body-fat figure as a rough estimate, not exact.\n\(summary)"
-        } else {
-            measurementsSection = ""
-        }
+        // An evidence pack owns recency. When it has no recent measurements, do not silently
+        // fall back to an undated value that may be years old.
+        let measurementsSection = evidence == nil
+            ? measurement?.promptSummary(gender: profile.gender, heightCm: profile.heightCm)
+                .map { AIPrompts.text("goals.measurements", ["measurements": $0]) }
+            : nil
 
         let evidenceSection = evidence.map {
-            "\n\($0.promptSection(profile: profile))\nUse the confidence and completeness labels explicitly. Prefer likely-complete days and measured trends; never interpret missing or likely-partial days as true low intake."
-        } ?? ""
+            AIPrompts.text("goals.evidence", ["evidence": $0.promptSection(profile: profile)])
+        }
 
-        let prompt = """
-        You are the goal calculator for a calorie & macro tracking app. Using the FORMULAS, USER PROFILE, and GOAL EVIDENCE below, compute the user's daily targets.
-        Return ONLY valid JSON with these exact keys (integers, plus a short reason):
-        {"maintenance":2000,"calories":2000,"protein":150,"carbs":215,"fat":60,"nutrients":{"fiber":30,"sugar":50,"added_sugar":25,"saturated_fat":20,"cholesterol":300,"caffeine":400,"creatine":0,"beta_alanine":0,"l_citrulline":0,"l_carnitine":0,"l_arginine":0,"taurine":0,"betaine":0,"hmb":0,"sodium":2300,"potassium":3500,"trans_fat":0,"calcium":1000,"iron":18,"magnesium":400,"zinc":11,"vitamin_a":900,"vitamin_c":90,"vitamin_d":20,"vitamin_b12":3,"vitamin_e":15,"vitamin_k":120,"folate":400,"omega_3":2},"reason":"Short reason under 100 characters"}
-
-        Use the app's formulas as the basis. Use empirical signals only according to the evidence confidence/completeness labels; never infer low intake from partial or missing diary days.
-        FORMULAS
-        - BMR (Mifflin-St Jeor): base = 10*weightKg + 6.25*heightCm - 5*age - 161; if male add 166; female/other use base.
-        - BMR (Katch-McArdle, used automatically when body fat is known): 370 + 21.6 * (1 - bodyFatFraction) * weightKg.
-        - TDEE = BMR * activity multiplier. Multipliers: sedentary 1.2, light 1.375, moderate 1.465, active 1.55, very active 1.725, extra active 1.9.
-        - Calorie target = TDEE + adjustment. adjustment = 0 for maintain; lose: -(weeklyChangeKg*7700/7); gain: +(weeklyChangeKg*7700/7).
-        - Guarded empirical maintenance: for a matching 14/28/90-day window, maintenance ≈ average likely-complete intake − (weightChangeKg × 7700 ÷ weightSpanDays). Use only when evidence confidence is medium/high, at least half the window is likely-complete, there are at least 2 weigh-ins spanning 14+ days, and the implied trend is physiologically plausible. Never use partial/missing intake, never divide by the nominal window when the reported weight span differs, and ignore this estimate when those guards fail. Priority: measured Energy Burn anchor when available; otherwise a well-supported empirical estimate; otherwise formula TDEE.
-        - Protein: aim NEAR the formula protein value shown below — these activity rates are full-bodyweight equivalents (sedentary 0.8, light 1.2, moderate 1.6, active 1.8, very active 2.0, extra active 2.2 g/kg of full bodyweight; +0.2 if losing). You may choose a value within about ±15% of it based on the weight goal and the observed history (lean toward the higher end during a calorie deficit to preserve muscle). Do NOT reinterpret these rates as lean-mass rates or scale protein down merely to fit a lower calorie target.
-        - Fat: 0.6 g/kg of full bodyweight.
-        - Carbs: the calories remaining after protein (4 kcal/g) and fat (9 kcal/g), divided by 4. Keep 4*protein + 4*carbs + 9*fat approximately equal to calories.
-        BMR method in effect for this user: \(bmrMethod).
-        Estimate maintenance (full-day kcal before goal adjustment) using the evidence above and below.
-        Calories MUST equal maintenance plus the signed daily adjustment (\(profile.calorieAdjustment) kcal), clamped to 800-6000.
-        Return every nutrient as an integer daily goal, using the example as general adult guidance. Adjust modestly for the profile.
-        Sugar, added sugar, saturated fat, cholesterol, caffeine, sodium and trans fat are limits. Keep all eight optional supplements at zero.
-        Use grams for fiber, sugars, fats, omega_3 and supplements; micrograms for vitamin_a, vitamin_d, vitamin_b12, vitamin_k and folate; milligrams for the rest.
-
-        USER PROFILE
-        - Gender: \(profile.gender.displayName)
-        - Age: \(profile.age)
-        - Height: \(canonicalHeight) (preferred display: \(height))
-        - Weight: \(canonicalWeight) (preferred display: \(weight))
-        - Body fat: \(bodyFat)
-        - Activity level: \(profile.activityLevel.displayName)
-        - Weight goal: \(profile.goal.displayName)
-        - Weekly change preference: \(weekly)
-        - Goal weight: \(goalWeight)
-
-        APP FORMULA REFERENCE (already computed deterministically — use as the anchor)
-        - BMR: \(Int(profile.bmr.rounded())) kcal/day
-        - TDEE: \(Int(profile.tdee.rounded())) kcal/day
-        - Formula calorie target: \(profile.dailyCalories) kcal/day
-        - Formula macros: \(profile.proteinGoal) g protein, \(profile.carbsGoal) g carbs, \(profile.fatGoal) g fat
-
-        CURRENT SAVED TARGETS (before this recalculation)
-        - Calories: \(profile.effectiveCalories) kcal/day
-        - Protein: \(profile.effectiveProtein) g/day
-        - Carbs: \(profile.effectiveCarbs) g/day
-        - Fat: \(profile.effectiveFat) g/day
-        \(measuredSection)\(learnedSection)
-        \(measurementsSection)
-        \(evidenceSection)
-        """
+        let prompt = AIPrompts.joined(
+            AIPrompts.text("goals.calculate", [
+                "bmr_method": bmrMethod,
+                "calorie_adjustment": "\(profile.calorieAdjustment)",
+                "gender": profile.gender.displayName,
+                "age": "\(profile.age)",
+                "height": "\(canonicalHeight) (preferred display: \(height))",
+                "weight": "\(canonicalWeight) (preferred display: \(weight))",
+                "body_fat": bodyFat,
+                "activity": profile.activityLevel.displayName,
+                "goal": profile.goal.displayName,
+                "weekly_change": weekly,
+                "goal_weight": goalWeight,
+                // Truncated like the formula calorie target, so the two add up.
+                "bmr": "\(Int(profile.bmr))",
+                "tdee": "\(Int(profile.tdee))",
+                "formula_calories": "\(profile.dailyCalories)",
+                "formula_protein": "\(profile.proteinGoal)",
+                "formula_carbs": "\(profile.carbsGoal)",
+                "formula_fat": "\(profile.fatGoal)",
+                "saved_calories": "\(profile.effectiveCalories)",
+                "saved_protein": "\(profile.effectiveProtein)",
+                "saved_carbs": "\(profile.effectiveCarbs)",
+                "saved_fat": "\(profile.effectiveFat)",
+            ]),
+            measuredSection,
+            learnedSection,
+            measurementsSection,
+            evidenceSection
+        )
 
         let text = try await callAI(prompt: prompt, images: [], validatePrimary: {
             _ = try parseGoalCalculation(from: $0, profile: profile, combined: true)
@@ -861,17 +706,11 @@ struct GeminiService {
             lines.append("- NOTE: predicted and observed trends differ by >0.3 kg/week (possibly under-logging food).")
         }
 
-        // Empty for kcal users, so their prompt is unchanged.
-        let energyHint = EnergyUnit.current.aiReplyInstruction().map { "\n\($0)" } ?? ""
-        let prompt = """
-        You are a nutrition coach analyzing a user's weight trend. Write 3–4 short sentences (plain English, no bullets, no markdown, no bold) that:
-        1. State the predicted weight in \(unit) 30 days out and whether they're on track for their goal.
-        2. Give one or two specific, actionable suggestions (e.g. calorie target, protein amount, activity change) grounded in the numbers below.
-        3. If predicted and observed trends disagree, mention possible under-logging briefly.
-        Be direct, factual, and encouraging. Do not exceed 100 words.\(energyHint)
-
-        \(lines.joined(separator: "\n"))
-        """
+        let prompt = AIPrompts.joined(
+            AIPrompts.text("weight_trend.insight", ["weight_unit": unit, "trend": lines.joined(separator: "\n")]),
+            // Nil for kcal users, so their prompt is unchanged.
+            EnergyUnit.current.aiReplyInstruction()
+        )
         return try await callAI(prompt: prompt, image: nil, jsonResponse: false)
     }
 
@@ -2211,27 +2050,12 @@ struct GeminiService {
         progress: AnalysisProgressReporter? = nil
     ) async throws -> [ServingUnitOption] {
         let context = description?.trimmingCharacters(in: .whitespacesAndNewlines)
-        let contextLine = context.map { "\nUser context: \($0)" } ?? ""
-        let prompt = """
-        The previous food analysis omitted unit_options or returned it in a malformed format. Recover non-gram serving unit options for the same food and amount only when the source provides enough evidence.
-
-        Food: \(name)
-        Total grams for the analyzed amount: \(String(format: "%.1f", servingSizeGrams))\(contextLine)
-
-        Return ONLY JSON:
-        {"unit_options":[]}
-
-        \(Self.servingUnitOptionsInstruction)
-
-        Rules:
-        - For countable portions, use slice or piece only when the count is stated in the user context, clearly visible in the image, or strongly implied by wording such as "a slice" or "one bar".
-        - A food name, typical package, or total gram value alone is not evidence of a count. Never assume the whole analyzed amount is one unit.
-        - For liquids or pourable foods like milk, juice, soup, smoothies, dal, sauces, or yogurt, use ml when the volume is clearer than a count.
-        - For spooned foods like peanut butter, honey, oil, chutney, or ghee, use tbsp or tsp.
-        - For packaged foods/drinks, use can, packet, bar, scoop, or bowl only when that unit is visible or strongly implied.
-        - grams_per_unit is grams for one unit. For countable units, use total grams / visible quantity. For ml, use grams per ml.
-        - Return [] when the evidence does not support a reliable non-gram option.
-        """
+        let contextLine = context.map { "\n" + AIPrompts.text("food.serving_units_repair_context", ["description": $0]) }
+        let prompt = AIPrompts.text("food.serving_units_repair", [
+            "name": name,
+            "grams": String(format: "%.1f", servingSizeGrams),
+            "context": contextLine ?? "",
+        ])
 
         let text = try await callAI(prompt: prompt, image: image, progress: progress)
         return try parseServingUnitOptions(from: text, servingSizeGrams: servingSizeGrams)

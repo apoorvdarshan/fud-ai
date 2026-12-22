@@ -2,6 +2,7 @@ package com.apoorvdarshan.calorietracker.models
 
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.services.ai.NutritionLabelAnalysis
+import com.apoorvdarshan.calorietracker.services.ai.SharedAiPrompts
 import com.apoorvdarshan.calorietracker.services.voice.RepoFiles
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
@@ -12,6 +13,10 @@ import org.junit.Test
 import java.io.File
 
 class AminoAcidTest {
+    init {
+        SharedAiPrompts.install()
+    }
+
     @Test
     fun validEstimatesAreKeyedByStorageKey() {
         val parsed = AminoAcidEstimates.parse(
@@ -205,7 +210,7 @@ class AminoAcidTest {
 
         assertEquals(base, AminoAcidEstimates.prompt(base, instruction, enabled = false))
         assertEquals(base, AminoAcidEstimates.prompt(base, null, enabled = true))
-        assertEquals("$base\n$instruction", AminoAcidEstimates.prompt(base, instruction, enabled = true))
+        assertEquals("$base\n\n$instruction", AminoAcidEstimates.prompt(base, instruction, enabled = true))
         AminoAcid.values().forEach { aminoAcid ->
             assertTrue(instruction.contains("\"${aminoAcid.apiKey}\":0.0"))
             assertTrue(AminoAcidEstimates.labelPromptInstruction.contains("\"${aminoAcid.apiKey}_per_100g\":0.0"))

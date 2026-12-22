@@ -94,14 +94,14 @@ enum AminoAcidEstimates {
     /// No single food comes near this many grams of one amino acid.
     nonisolated static let maxGrams = 1_000.0
 
-    /// Appended to the food-analysis nutrient instructions only while the setting is on.
+    /// Appended to the food-analysis prompts only while the setting is on.
     nonisolated static var foodPromptInstruction: String {
-        "Also include these keys in the same JSON object: \(promptKeys(suffix: "")). They are your estimate of the grams of each essential amino acid in the analyzed amount, based on its protein sources. Use null for any amino acid you cannot estimate."
+        AIPrompts.text("food.amino_acids", ["amino_acid_keys": promptKeys(suffix: "")])
     }
 
     /// Appended to the nutrition-label prompt only while the setting is on.
     nonisolated static var labelPromptInstruction: String {
-        "Also include these keys in the same JSON object: \(promptKeys(suffix: "_per_100g")). They are the grams of each essential amino acid per 100g: use printed values when the label lists them, otherwise estimate them from the product's protein sources. Use null for any amino acid you cannot estimate."
+        AIPrompts.text("label.amino_acids", ["amino_acid_keys": promptKeys(suffix: "_per_100g")])
     }
 
     private nonisolated static func promptKeys(suffix: String) -> String {

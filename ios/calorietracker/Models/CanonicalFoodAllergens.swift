@@ -41,8 +41,6 @@ enum CanonicalFoodAllergens {
     }
 
     nonisolated static var prompt: String {
-        """
-        Include an "allergens" JSON array for the whole food and each listed ingredient. Use only these exact IDs: \(ids.joined(separator: ", ")). List only possible allergens supported by the visible label, described ingredients, or recognizable food. Use [] if unknown; this is not evidence of absence. Do not translate IDs.
-        """
+        AIPrompts.text("food.allergens", ["allergen_ids": ids.joined(separator: ", ")])
     }
 }

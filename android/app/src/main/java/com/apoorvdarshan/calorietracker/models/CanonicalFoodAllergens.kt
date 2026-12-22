@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.models
 
+import com.apoorvdarshan.calorietracker.services.ai.AiPrompts
 import java.util.Locale
 
 internal object CanonicalFoodAllergens {
@@ -36,6 +37,6 @@ internal object CanonicalFoodAllergens {
     fun clean(values: List<String>): List<String> =
         values.map { it.trim().lowercase(Locale.ROOT) }.filter { it in allowed }.distinct()
 
-    val prompt: String =
-        """Include an "allergens" JSON array for the whole food and each listed ingredient. Use only these exact IDs: ${ids.joinToString(", ")}. List only possible allergens supported by the visible label, described ingredients, or recognizable food. Use [] if unknown; this is not evidence of absence. Do not translate IDs."""
+    val prompt: String
+        get() = AiPrompts.text("food.allergens", "allergen_ids" to ids.joinToString(", "))
 }

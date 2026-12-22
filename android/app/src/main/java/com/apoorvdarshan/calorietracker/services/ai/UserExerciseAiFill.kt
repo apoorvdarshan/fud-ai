@@ -43,23 +43,13 @@ object UserExerciseAiFill {
     private val whitespace = Regex("""\s+""")
     private val combiningMarks = Regex("""\p{Mn}+""")
 
-    fun prompt(options: Options): String = """
-        Identify the exercise in this photo. It may show a gym machine, a piece of exercise equipment, or a person doing the exercise. Your answer prefills a custom exercise form that the user reviews before saving.
-        Respond ONLY with a JSON object in this exact format, no other text:
-        {"name":"...","category":"...","equipment":"...","primary_muscles":["..."],"secondary_muscles":["..."],"instructions":["..."]}
-        - name: the common name of the exercise, at most 60 characters.
-        - category: exactly one value from the allowed categories.
-        - equipment: exactly one value from the allowed equipment, or null when none fits.
-        - primary_muscles: 1 to 3 main muscles worked, each from the allowed primary muscles.
-        - secondary_muscles: up to 4 other muscles worked, each from the allowed secondary muscles. Never repeat a primary muscle.
-        - instructions: 2 to 6 short steps for doing the exercise with good form, one step per item, without numbering.
-        Copy every category, equipment and muscle value exactly as written in the lists below. Never use a value that is not listed.
-        If the photo shows no exercise, exercise equipment or person exercising, return {"name":null}.
-        Allowed categories: ${jsonList(options.categories)}
-        Allowed equipment: ${jsonList(options.equipment)}
-        Allowed primary muscles: ${jsonList(options.primaryMuscles)}
-        Allowed secondary muscles: ${jsonList(options.secondaryMuscles)}
-    """.trimIndent()
+    fun prompt(options: Options): String = AiPrompts.text(
+        "exercise.fill",
+        "categories" to jsonList(options.categories),
+        "equipment" to jsonList(options.equipment),
+        "primary_muscles" to jsonList(options.primaryMuscles),
+        "secondary_muscles" to jsonList(options.secondaryMuscles)
+    )
 
     /**
      * Reads the AI reply. A missing name means the reply is unusable ([AiError.InvalidResponse]);

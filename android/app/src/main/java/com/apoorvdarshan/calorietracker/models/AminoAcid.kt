@@ -1,6 +1,7 @@
 package com.apoorvdarshan.calorietracker.models
 
 import com.apoorvdarshan.calorietracker.R
+import com.apoorvdarshan.calorietracker.services.ai.AiPrompts
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
@@ -59,18 +60,18 @@ object AminoAcidEstimates {
 
     /** Appended to food-analysis prompts only while the setting is on. */
     val foodPromptInstruction: String
-        get() = "Also include these keys in the same JSON object: ${promptKeys("")}. They are your estimate of the grams of each essential amino acid in the analyzed amount, based on its protein sources. Use null for any amino acid you cannot estimate."
+        get() = AiPrompts.text("food.amino_acids", "amino_acid_keys" to promptKeys(""))
 
     /** Appended to the nutrition-label prompt only while the setting is on. */
     val labelPromptInstruction: String
-        get() = "Also include these keys in the same JSON object: ${promptKeys("_per_100g")}. They are the grams of each essential amino acid per 100g: use printed values when the label lists them, otherwise estimate them from the product's protein sources. Use null for any amino acid you cannot estimate."
+        get() = AiPrompts.text("label.amino_acids", "amino_acid_keys" to promptKeys("_per_100g"))
 
     private fun promptKeys(suffix: String): String =
         AminoAcid.values().joinToString(",") { "\"${it.apiKey}$suffix\":0.0" }
 
     /** Users who never opt in keep exactly the same prompt. */
     fun prompt(base: String, instruction: String?, enabled: Boolean): String =
-        if (enabled && instruction != null) "$base\n$instruction" else base
+        AiPrompts.joined(base, instruction.takeIf { enabled })
 
     /**
      * Valid amino acid estimates from an AI response, keyed by storage key. A missing or invalid

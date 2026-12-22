@@ -86,22 +86,27 @@ object CoachContext {
             lines.add("- Expected weight in 90 days: ${wUnit(forecast.predictedWeight90dKg)}")
             forecast.daysToGoal?.let { lines.add("- Days to goal at current pace: ~$it days") }
             if (forecast.trendsDisagree) {
-                lines.add("- NOTE: Predicted and observed trends differ by >0.3 kg/week — user may be under-logging food.")
+                lines.add(AiPrompts.text("coach.trends_disagree"))
             }
         } else {
-            lines.add("- Not enough data yet (need ≥2 days food + ≥2 weights). Encourage the user to log more.")
+            lines.add(AiPrompts.text("coach.not_enough_data"))
         }
         lines.add("")
-        lines.add("## Data available")
-        lines.add("- ${weights.size} weight entries, ${bodyFats.size} body-fat readings, ${foods.size} food entries logged total. Use get_data_summary to see exact date ranges.")
-        lines.add("- ${fastingSessions.size} explicitly tracked fasting sessions are available. Never treat a missing food log as a fast.")
-        lines.add("- ${workoutSessions.size} completed strength workouts and ${workoutPlans.size} dated workout plans are available through the workout tools.")
-        lines.add("- Workout logs may guide training, recovery, exercise selection, and progressive-overload advice. Never use estimated workout burn or workout volume to recalculate calorie/macro targets, alter the nutrition forecast, or invent energy expenditure.")
+        lines.add(
+            AiPrompts.text(
+                "coach.data_available",
+                "weight_count" to weights.size,
+                "body_fat_count" to bodyFats.size,
+                "food_count" to foods.size,
+                "fasting_count" to fastingSessions.size
+            )
+        )
+        lines.add(
+            AiPrompts.text("coach.workouts_available", "workout_count" to workoutSessions.size, "plan_count" to workoutPlans.size)
+        )
         measurements.maxByOrNull { it.date }?.promptSummary(profile.gender, profile.heightCm)?.let { summary ->
             lines.add("")
-            lines.add("## Body measurements (latest)")
-            lines.add("- $summary")
-            lines.add("A shrinking waist alongside steady or rising weight is recomposition (fat down, muscle up) — read it that way instead of calling a flat scale a plateau. Treat the US-Navy body-fat figure as an estimate.")
+            lines.add(AiPrompts.text("coach.measurements", "measurements" to summary))
         }
         return lines
     }

@@ -54,6 +54,7 @@ jobs:
             /shared/health-insights/
             /shared/nutrition-goals/
             /shared/reference-foods/examples.json
+            /shared/ai-prompts/examples.json
             /ios/calorietrackerTests/HealthInsightsVectors.json
             /shared/workout-vectors/
             !/shared/workout-vectors/*_v2_*.png

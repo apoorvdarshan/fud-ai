@@ -1,12 +1,17 @@
 package com.apoorvdarshan.calorietracker.models
 
 import com.apoorvdarshan.calorietracker.data.ExerciseItem
+import com.apoorvdarshan.calorietracker.services.ai.SharedAiPrompts
 import org.junit.Assert.*
 import org.junit.Test
 import kotlinx.serialization.json.*
 import java.time.LocalDate
 
 class WorkoutTextDraftTest {
+    init {
+        SharedAiPrompts.install()
+    }
+
     private val bench = ExerciseItem("Bench", "Bench press", "", emptyList(), "", "", "strength", "", emptyList(), emptyList(), emptyList())
     private val library = listOf(bench)
     private val today = LocalDate.of(2026, 9, 10)

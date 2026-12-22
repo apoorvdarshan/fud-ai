@@ -29,6 +29,10 @@ import org.junit.Test
  * are the same files iOS and `scripts/build_reference_foods.py` are checked against.
  */
 class ReferenceFoodCatalogTest {
+    init {
+        SharedAiPrompts.install()
+    }
+
     private val catalogText = repoFile("ios/calorietracker/Resources/ReferenceFoods/reference_foods.tsv").readText()
     private val catalog = ReferenceFoodCatalog.parse(catalogText)!!
     private val examples = Json.parseToJsonElement(
@@ -178,9 +182,9 @@ class ReferenceFoodCatalogTest {
     fun settingOffLeavesThePromptAndTheParsedResultUnchanged() {
         val base = "Analyze this food image."
         assertEquals(base, ReferenceFoodSettings.prompt(base, enabled = false))
-        assertEquals("$base\n\n${ReferenceFoodSettings.PROMPT}", ReferenceFoodSettings.prompt(base, enabled = true))
-        assertTrue(ReferenceFoodSettings.PROMPT.startsWith("Also include a \"usda\" string for the whole food and for each listed ingredient"))
-        assertTrue(ReferenceFoodSettings.PROMPT.endsWith("When you list ingredients, use \"\" for the whole food."))
+        assertEquals("$base\n\n${ReferenceFoodSettings.prompt}", ReferenceFoodSettings.prompt(base, enabled = true))
+        assertTrue(ReferenceFoodSettings.prompt.startsWith("Also include a \"usda\" string for the whole food and for each listed ingredient"))
+        assertTrue(ReferenceFoodSettings.prompt.endsWith("When you list ingredients, use \"\" for the whole food."))
 
         var replaced = 0
         for (case in cases("responses")) {

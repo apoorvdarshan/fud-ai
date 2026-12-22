@@ -291,34 +291,14 @@ struct ChatService {
         workoutAccessEnabled: Bool = false,
         canProposeWorkoutChanges: Bool = false
     ) -> String {
-        var lines: [String] = []
-        if workoutAccessEnabled {
-            lines.append("You are Coach, an AI nutrition, weight-change, and strength-training assistant inside a calorie tracking app. Answer in plain English, be specific and factual, and ground your recommendations in the user's own data. Avoid medical advice; when relevant, suggest consulting a doctor. Be concise — 2–5 sentences per response unless the user asks for detail.")
+        let template = if !workoutAccessEnabled {
+            "coach.system"
+        } else if canProposeWorkoutChanges {
+            "coach.system_workout_changes"
         } else {
-            lines.append("You are Coach, an AI nutrition and weight-change assistant inside a calorie tracking app. Answer in plain English, be specific and factual, and ground your recommendations in the user's own data. Avoid medical advice; when relevant, suggest consulting a doctor. Be concise — 2–5 sentences per response unless the user asks for detail.")
+            "coach.system_workouts"
         }
-        lines.append("")
-        lines += currentDateLines()
-        lines.append("")
-        lines.append("## How to use the data tools")
-        lines.append("You have access to functions that fetch the user's history on demand. The user profile + formulas + forecast below cover what's needed for most questions. Call a tool ONLY when the user asks about specific past dates, longer time ranges, individual meals, or trends that need raw data. Examples:")
-        lines.append("- \"How was my weight in March?\" → call get_weight_history(from, to)")
-        lines.append("- \"What did I eat last Tuesday?\" → call get_food_entries(from, to)")
-        lines.append("- \"How consistent has my fasting been?\" → call get_fasting_history(from, to)")
-        lines.append("- \"What's my data range?\" → call get_data_summary")
-        if workoutAccessEnabled {
-            lines.append("- \"How is my training progressing?\" → call get_training_summary(from, to), then get_workout_history only if individual sets are needed")
-            lines.append("- \"What did I bench last?\" / one-lift trends → call get_exercise_lift_history(exercise)")
-            lines.append("- \"What workout do I have planned?\" → call get_workout_plans")
-            lines.append("- A photo of a gym machine, or \"is this exercise in my library?\" → identify the exercise, then call search_exercise_library(query)")
-            lines.append("- Use get_workout_preferences when injuries, available equipment, split, schedule, RPE scale, or strength baselines affect the answer.")
-            if canProposeWorkoutChanges {
-                lines.append("- \"Add this to my workout\" → search_exercise_library, then propose_add_exercise_to_day. A gym machine that is not in the library → propose_custom_exercise. These only show the user a card to confirm; nothing is saved until they tap Add, so never say a change was made.")
-            }
-        }
-        lines.append("Do NOT call tools for questions you can answer from the profile/forecast below.")
-        lines.append("")
-        lines += profileSummaryLines(
+        let summary = profileSummaryLines(
             profile: profile,
             weights: weights,
             bodyFats: bodyFats,
@@ -330,26 +310,22 @@ struct ChatService {
             workoutSessions: workoutSessions,
             workoutPlans: workoutPlans,
             workoutAccessEnabled: workoutAccessEnabled
-        )
-        lines.append("")
-        lines.append("When the user asks how to lose or gain, give a concrete calorie target and at least one actionable food or activity change. When they ask expected weight, reference the forecast numbers above.")
-        lines += userContextLines()
-        return lines.joined(separator: "\n")
+        ).joined(separator: "\n")
+        let prompt = AIPrompts.text(template, currentDateValues().merging(["summary": summary]) { $1 })
+        return ([prompt] + userContextLines()).joined(separator: "\n")
     }
 
     /// Today's date and time zone, so relative dates resolve the way the user means them.
     static func currentDateLines(now: Date = Date()) -> [String] {
+        [AIPrompts.text("coach.date", currentDateValues(now: now))]
+    }
+
+    private static func currentDateValues(now: Date = Date()) -> [String: String] {
         let currentDateFormatter = DateFormatter()
         currentDateFormatter.dateFormat = "yyyy-MM-dd"
         currentDateFormatter.locale = Locale(identifier: "en_US_POSIX")
         currentDateFormatter.timeZone = .current
-        let currentDate = currentDateFormatter.string(from: now)
-        let currentTimeZone = TimeZone.current.identifier
-        return [
-            "## Current date",
-            "- Today: \(currentDate) (\(currentTimeZone))",
-            "- Treat \"today\" as \(currentDate) when choosing tool date ranges.",
-        ]
+        return ["today": currentDateFormatter.string(from: now), "time_zone": TimeZone.current.identifier]
     }
 
     /// The profile, formulas, forecast and data overview Coach is given. The voice
@@ -430,25 +406,28 @@ struct ChatService {
                 lines.append("- Days to goal at current pace: ~\(days) days")
             }
             if forecast.trendsDisagree {
-                lines.append("- NOTE: Predicted and observed trends differ by >0.3 kg/week — user may be under-logging food.")
+                lines.append(AIPrompts.text("coach.trends_disagree"))
             }
         } else {
-            lines.append("- Not enough data yet (need ≥2 days food + ≥2 weights). Encourage the user to log more.")
+            lines.append(AIPrompts.text("coach.not_enough_data"))
         }
         lines.append("")
-        lines.append("## Data available")
-        lines.append("- \(weights.count) weight entries, \(bodyFats.count) body-fat readings, \(foods.count) food entries logged total. Use get_data_summary to see exact date ranges.")
-        lines.append("- \(fastingSessions.count) explicitly tracked fasting sessions are available. Never treat a missing food log as a fast.")
+        lines.append(AIPrompts.text("coach.data_available", [
+            "weight_count": "\(weights.count)",
+            "body_fat_count": "\(bodyFats.count)",
+            "food_count": "\(foods.count)",
+            "fasting_count": "\(fastingSessions.count)",
+        ]))
         if workoutAccessEnabled {
-            lines.append("- \(workoutSessions.count) completed strength workouts and \(workoutPlans.count) dated workout plans are available through the workout tools.")
-            lines.append("- Workout logs may guide training, recovery, exercise selection, and progressive-overload advice. Never use estimated workout burn or workout volume to recalculate calorie/macro targets, alter the nutrition forecast, or invent energy expenditure.")
+            lines.append(AIPrompts.text("coach.workouts_available", [
+                "workout_count": "\(workoutSessions.count)",
+                "plan_count": "\(workoutPlans.count)",
+            ]))
         }
         if let latest = measurements.max(by: { $0.date < $1.date }),
            let summary = latest.promptSummary(gender: profile.gender, heightCm: profile.heightCm) {
             lines.append("")
-            lines.append("## Body measurements (latest)")
-            lines.append("- \(summary)")
-            lines.append("A shrinking waist alongside steady or rising weight is recomposition (fat down, muscle up) — read it that way instead of calling a flat scale a plateau. Treat the US-Navy body-fat figure as an estimate.")
+            lines.append(AIPrompts.text("coach.measurements", ["measurements": summary]))
         }
         return lines
     }
@@ -456,7 +435,7 @@ struct ChatService {
     /// The user's own instructions from AI provider settings, when they wrote any.
     static func userContextLines() -> [String] {
         guard let userContext = AIProviderSettings.currentUserContext else { return [] }
-        return ["", "## User-supplied context (Settings → AI Models)", userContext]
+        return ["", AIPrompts.text("coach.user_context", ["user_context": userContext])]
     }
 
     // MARK: - OpenAI-compatible (/chat/completions) — covers 10 of 13 providers

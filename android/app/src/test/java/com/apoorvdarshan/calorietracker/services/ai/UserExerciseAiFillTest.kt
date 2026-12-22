@@ -10,6 +10,10 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class UserExerciseAiFillTest {
+    init {
+        SharedAiPrompts.install()
+    }
+
     private val options = UserExerciseAiFill.Options(
         categories = listOf("Strength", "Stretching", "Cardio"),
         equipment = listOf("Barbell", "Body Only", "Cable", "E-Z Curl Bar", "Machine"),

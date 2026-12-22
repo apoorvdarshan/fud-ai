@@ -15,10 +15,7 @@ enum ReferenceFoodSettings {
     }
 
     /// Appended to the food-analysis prompts only while the setting is on.
-    /// Kept identical to Android's `ReferenceFoodSettings.PROMPT`.
-    nonisolated static let promptInstruction = """
-    Also include a "usda" string for the whole food and for each listed ingredient: the closest generic food description from USDA FoodData Central SR Legacy, in English and in USDA's own wording including the preparation state, for example "Rice, white, long-grain, regular, enriched, cooked", "Chicken, broilers or fryers, breast, meat only, cooked, roasted", "Oil, olive, salad or cooking", "Nuts, almonds" or "Bananas, raw". Use "" for a branded or packaged product, a mixed or restaurant dish with no single generic equivalent, anything whose values you read from a label, menu or screen, and whenever you are unsure. When you list ingredients, use "" for the whole food.
-    """
+    nonisolated static var promptInstruction: String { AIPrompts.text("food.usda_names") }
 
     /// The catalog takes a moment to read; start while the provider is still answering.
     nonisolated static func preloadIfEnabled() {

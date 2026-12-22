@@ -2,6 +2,7 @@ package com.apoorvdarshan.calorietracker.models
 
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.services.ai.CoachContext
+import com.apoorvdarshan.calorietracker.services.ai.SharedAiPrompts
 import com.apoorvdarshan.calorietracker.services.voice.RepoFiles
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
@@ -15,6 +16,10 @@ import java.util.Locale
 
 /** kcal / kJ display preference (#520): storage stays kcal, display and input convert. */
 class EnergyUnitTest {
+    init {
+        SharedAiPrompts.install()
+    }
+
     @Test
     fun preferenceDefaultsToKilocalories() {
         assertEquals(EnergyUnit.KCAL, EnergyUnit.Default)

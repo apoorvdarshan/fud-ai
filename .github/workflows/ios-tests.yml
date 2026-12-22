@@ -36,6 +36,7 @@ jobs:
             /scripts/ci/test_check_ios_test_counts.py
             /shared/nutrition-goals/
             /shared/reference-foods/examples.json
+            /shared/ai-prompts/examples.json
             /shared/workout-vectors/sample-pack.txt
             /shared/workout-vectors/exercise-visual-manifest.json
       - name: Check out only the workout sample frames

@@ -14,6 +14,10 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class MealIngredientTest {
+    init {
+        SharedAiPrompts.install()
+    }
+
     @Test
     fun ingredientListReplacesDisagreedMealMacros() {
         val analysis = FoodAnalysis(

@@ -114,9 +114,9 @@ struct ReferenceFoodParityTests {
         #expect(analysis.ingredients.allSatisfy { $0.referenceFood == nil })
         #expect(analysis.fiber == 3)
 
-        let off = GeminiService.withFoodAnalysisAddenda("Prompt", referenceFoods: false)
+        let off = GeminiService.withFoodAnalysisAddenda("Prompt", referenceFoods: false, aminoAcids: false)
         #expect(off == "Prompt\n\n" + GeminiService.foodNameInstruction() + "\n\n" + CanonicalFoodAllergens.prompt)
-        let on = GeminiService.withFoodAnalysisAddenda("Prompt", referenceFoods: true)
+        let on = GeminiService.withFoodAnalysisAddenda("Prompt", referenceFoods: true, aminoAcids: false)
         #expect(on == off + "\n\n" + ReferenceFoodSettings.promptInstruction)
         #expect(ReferenceFoodSettings.promptInstruction.contains("\"usda\""))
     }

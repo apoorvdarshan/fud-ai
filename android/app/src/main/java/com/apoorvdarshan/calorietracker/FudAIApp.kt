@@ -41,6 +41,7 @@ import com.apoorvdarshan.calorietracker.models.UserProfile
 import com.apoorvdarshan.calorietracker.models.CurrentMealSchedule
 import com.apoorvdarshan.calorietracker.models.WorkoutRestTimer
 import com.apoorvdarshan.calorietracker.models.WorkoutSession
+import com.apoorvdarshan.calorietracker.services.ai.AiPrompts
 import com.apoorvdarshan.calorietracker.services.ai.ChatService
 import com.apoorvdarshan.calorietracker.services.ai.AnalysisProgressReporter
 import com.apoorvdarshan.calorietracker.services.ai.FoodAnalysis
@@ -75,6 +76,7 @@ import com.apoorvdarshan.calorietracker.services.scale.ScaleSettings
 import com.apoorvdarshan.calorietracker.services.speech.SpeechService
 import com.apoorvdarshan.calorietracker.services.voice.VoiceAssistantController
 import com.apoorvdarshan.calorietracker.services.voice.createVoicePreviewController
+import com.apoorvdarshan.calorietracker.services.voice.shownAppLanguage
 import com.apoorvdarshan.calorietracker.ui.navigation.AppNavigator
 import com.apoorvdarshan.calorietracker.ui.components.WaitingFactCatalog
 import com.apoorvdarshan.calorietracker.ui.components.WaitingFactFeed
@@ -311,6 +313,12 @@ class AppContainer(app: FudAIApp) {
     internal val analyzeFoodText = app::analyzeFoodText
     val backgroundServicesEnabled = app.backgroundServicesEnabled
     val appContext = app.applicationContext
+
+    init {
+        // Before anything that can write a prompt; the file itself is read on first use.
+        AiPrompts.install { assetText(AiPrompts.ASSET_NAME) }
+    }
+
     val localModels = LocalModelManager(app, FoodAnalysisService.defaultClient)
     val prefs = PreferencesStore(
         app,
@@ -520,12 +528,16 @@ class AppContainer(app: FudAIApp) {
         )
     }
 
+    private fun assetText(name: String): String =
+        appContext.assets.open(name).bufferedReader(Charsets.UTF_8).use { it.readText() }
+
     /** The bundled USDA reference foods (#762): read on first use, only while the setting is on. */
-    private val referenceFoods = ReferenceFoodCatalogLoader {
-        appContext.assets.open(ReferenceFoodSettings.ASSET_NAME).bufferedReader(Charsets.UTF_8).use { it.readText() }
-    }
+    private val referenceFoods = ReferenceFoodCatalogLoader { assetText(ReferenceFoodSettings.ASSET_NAME) }
     val foodAnalysis by lazy {
-        FoodAnalysisService(prefs, keyStore, localGemma = localGemma, hosted = hostedAccess, referenceFoods = referenceFoods)
+        FoodAnalysisService(
+            prefs, keyStore, localGemma = localGemma, hosted = hostedAccess,
+            referenceFoods = referenceFoods, appLanguage = ::shownAppLanguage
+        )
     }
     val chatService by lazy { ChatService(prefs, keyStore, localGemma = localGemma, hosted = hostedAccess) }
     val speechService by lazy {

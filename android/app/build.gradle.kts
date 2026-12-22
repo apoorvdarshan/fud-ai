@@ -165,6 +165,7 @@ android {
                 "src/main/assets",
                 "../../ios/calorietracker/Resources/WaitingFactsData",
                 "../../ios/calorietracker/Resources/ReferenceFoods",
+                "../../ios/calorietracker/Resources/SharedAI",
                 "../../local-models/legal"
             )
         }

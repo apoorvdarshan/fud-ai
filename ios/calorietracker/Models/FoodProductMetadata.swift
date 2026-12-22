@@ -3,7 +3,7 @@ import Foundation
 /// Product-label details supplied by Open Food Facts for a barcode lookup.
 /// Nutrition remains on `FoodEntry`; this type keeps optional product metadata
 /// separate so legacy and non-barcode food logs stay lightweight.
-struct FoodProductMetadata: Codable, Equatable, Sendable {
+struct FoodProductMetadata: nonisolated Codable, Equatable, Sendable {
     var barcode: String
     var packageQuantity: String?
     var ingredientsText: String?

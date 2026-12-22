@@ -786,11 +786,11 @@ class FoodStore {
         // UserDefaults accepts this value immediately and flushes asynchronously.
         // A synchronize() failure would not undo that accepted write, so it must
         // not trigger an in-memory rollback or deletion of the saved photos.
-        entriesBlob.save(entries)
+        entriesBlob.saveLongList(entries)
     }
 
     private func loadEntries(isInitialLoad: Bool) {
-        switch entriesBlob.loadList(FoodEntry.self) {
+        switch entriesBlob.loadLongList(FoodEntry.self) {
         case .missing:
             droppedEntriesOnLoad = 0
             entries = []

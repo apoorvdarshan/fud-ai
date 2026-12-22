@@ -92,6 +92,23 @@ final class PersistedBlobGuard {
         _ type: Element.Type,
         decoder: JSONDecoder = JSONDecoder()
     ) -> PersistedBlobLoad<[Element]> {
+        loadList(type, decoder: decoder) { try? decoder.decode([Element].self, from: $0) }
+    }
+
+    /// `loadList` for a list that can grow for years: the same outcome for the same bytes,
+    /// decoded on several cores.
+    func loadLongList<Element: Decodable & Sendable>(_ type: Element.Type) -> PersistedBlobLoad<[Element]> {
+        let decoder = JSONDecoder()
+        return loadList(type, decoder: decoder) {
+            ParallelJSONList.decode(Element.self, from: $0) ?? (try? decoder.decode([Element].self, from: $0))
+        }
+    }
+
+    private func loadList<Element: Decodable>(
+        _ type: Element.Type,
+        decoder: JSONDecoder,
+        decodeWhole: (Data) -> [Element]?
+    ) -> PersistedBlobLoad<[Element]> {
         isFullyReadable = { (try? decoder.decode([Element].self, from: $0)) != nil }
         guard let raw = observeCurrentBlob() else { return .missing }
         guard case .data(let data) = raw else {
@@ -99,7 +116,7 @@ final class PersistedBlobGuard {
             return .corrupt
         }
 
-        if let decoded = try? decoder.decode([Element].self, from: data) {
+        if let decoded = decodeWhole(data) {
             pendingCorruptBlob = nil
             return .decoded(decoded, droppedElements: 0)
         }
@@ -165,8 +182,19 @@ final class PersistedBlobGuard {
     /// up yet.
     @discardableResult
     func save<Value: Encodable>(_ value: Value, encoder: JSONEncoder = JSONEncoder()) -> Bool {
+        save { try? encoder.encode(value) }
+    }
+
+    /// `save` for a list that can grow for years, encoded on several cores. The value is
+    /// stored when this returns, exactly as with `save`.
+    @discardableResult
+    func saveLongList<Element: Encodable & Sendable>(_ list: [Element]) -> Bool {
+        save { ParallelJSONList.encode(list) ?? (try? JSONEncoder().encode(list)) }
+    }
+
+    private func save(encoded: () -> Data?) -> Bool {
         guard ensureCurrentBlobIsSafeToReplace() else { return false }
-        guard let data = try? encoder.encode(value) else {
+        guard let data = encoded() else {
             logger.error("Refusing to persist '\(self.key, privacy: .public)': encoding failed")
             return false
         }

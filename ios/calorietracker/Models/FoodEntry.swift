@@ -70,7 +70,7 @@ enum LocalizedDisplayText {
     ]
 }
 
-enum FoodSource: String, Codable {
+nonisolated enum FoodSource: String, Codable {
     case snapFood
     case nutritionLabel
     case barcode
@@ -78,7 +78,7 @@ enum FoodSource: String, Codable {
     case manual
 }
 
-enum MealType: String, Codable, CaseIterable {
+enum MealType: String, nonisolated Codable, CaseIterable {
     case breakfast
     case lunch
     case dinner
@@ -178,7 +178,7 @@ enum MealScheduleSettings {
     }
 }
 
-struct ServingUnitOption: Codable, Hashable, Identifiable {
+nonisolated struct ServingUnitOption: Codable, Hashable, Identifiable {
     var unit: String
     var gramsPerUnit: Double
     var quantity: Double?
@@ -258,7 +258,7 @@ enum MacroValueFormatter {
     }
 }
 
-struct MealIngredient: Identifiable, Codable, Equatable, Sendable {
+nonisolated struct MealIngredient: Identifiable, Codable, Equatable, Sendable {
     var id: UUID
     var name: String
     var grams: Double
@@ -339,7 +339,7 @@ extension Collection where Element == MealIngredient {
     }
 }
 
-struct FoodEntry: Identifiable, Codable {
+struct FoodEntry: Identifiable, nonisolated Codable {
     let id: UUID
     var name: String
     var calories: Int
@@ -536,7 +536,7 @@ struct FoodEntry: Identifiable, Codable {
         self.repeatingFoodID = repeatingFoodID
     }
 
-    private enum CodingKeys: String, CodingKey {
+    private nonisolated enum CodingKeys: String, CodingKey {
         case id, name, calories, protein, carbs, fat, timestamp
         case imageData     // legacy — old rows stored bytes inline; kept only for decode
         case imageFilename // current — filename on disk
@@ -553,7 +553,7 @@ struct FoodEntry: Identifiable, Codable {
         case repeatingFoodID = "repeatingFoodId"
     }
 
-    private static func decodeDouble(
+    private nonisolated static func decodeDouble(
         _ container: KeyedDecodingContainer<CodingKeys>,
         forKey key: CodingKeys
     ) throws -> Double {
@@ -569,7 +569,7 @@ struct FoodEntry: Identifiable, Codable {
         )
     }
 
-    init(from decoder: Decoder) throws {
+    nonisolated init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         id = try container.decode(UUID.self, forKey: .id)
         name = try container.decode(String.self, forKey: .name)
@@ -629,7 +629,7 @@ struct FoodEntry: Identifiable, Codable {
         repeatingFoodID = try? container.decodeIfPresent(UUID.self, forKey: .repeatingFoodID)
     }
 
-    func encode(to encoder: Encoder) throws {
+    nonisolated func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(id, forKey: .id)
         try container.encode(name, forKey: .name)

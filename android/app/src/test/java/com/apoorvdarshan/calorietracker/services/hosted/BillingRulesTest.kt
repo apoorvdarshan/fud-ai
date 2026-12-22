@@ -1,6 +1,7 @@
 package com.apoorvdarshan.calorietracker.services.hosted
 
 import com.apoorvdarshan.calorietracker.ui.hosted.offersOwnKeyLink
+import com.apoorvdarshan.calorietracker.ui.hosted.yearlyPricePerMonth
 import com.apoorvdarshan.calorietracker.ui.hosted.yearlySavingsPercent
 import com.apoorvdarshan.calorietracker.ui.navigation.FudAIRoutes
 import com.revenuecat.purchases.models.Period
@@ -9,6 +10,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.util.Locale
 
 class BillingRulesTest {
     private val plusMonthly = HostedEntitlement(HostedPlan.PLUS, "plus", "monthly", isPlayStore = true, loaded = true)
@@ -91,6 +93,29 @@ class BillingRulesTest {
         assertEquals(25, yearlySavingsPercent(19_990_000, "USD", 179_990_000, "USD"))
         assertNull(yearlySavingsPercent(8_990_000, "USD", 69_990_000, "EUR"))
         assertNull(yearlySavingsPercent(8_990_000, "USD", 107_000_000, "USD"))
+    }
+
+    @Test
+    fun yearlyPricePerMonthLooksLikeTheStorePrice() {
+        val german = Locale.GERMANY
+        assertEquals("$3.33", yearlyPricePerMonth("$39.99", 39_990_000, "USD", Locale.US))
+        // Sign, digits and separators are the store's own, whatever language the app is in.
+        assertEquals("3,33 €", yearlyPricePerMonth("39,99 €", 39_990_000, "EUR", german))
+        assertEquals("3,33 €", yearlyPricePerMonth("39,99 €", 39_990_000, "EUR", Locale.US))
+        assertEquals("$3.33", yearlyPricePerMonth("$39.99", 39_990_000, "USD", german))
+        assertEquals("Rp 54.083", yearlyPricePerMonth("Rp 649.000,00", 649_000_000_000, "IDR", Locale.US))
+        assertEquals("US$3.33", yearlyPricePerMonth("US$39.99", 39_990_000, "USD", Locale.forLanguageTag("en-IN")))
+        // Cents say nothing about a large whole amount, and some currencies have none.
+        assertEquals("₹567", yearlyPricePerMonth("₹6,800.00", 6_800_000_000, "INR", Locale.forLanguageTag("en-IN")))
+        assertEquals("¥483", yearlyPricePerMonth("¥5,800", 5_800_000_000, "JPY", Locale.JAPAN))
+        assertEquals("108 Kč", yearlyPricePerMonth("1 299,00 Kč", 1_299_000_000, "CZK", german))
+        // Arabic digits only next to Arabic digits.
+        val egypt = Locale.forLanguageTag("ar-EG")
+        assertEquals("$3.33", yearlyPricePerMonth("$39.99", 39_990_000, "USD", egypt))
+        assertEquals("٣٫٣٣ US$", yearlyPricePerMonth("٣٩٫٩٩ US$", 39_990_000, "USD", egypt))
+        assertNull(yearlyPricePerMonth("$0.00", 0, "USD", Locale.US))
+        assertNull(yearlyPricePerMonth("–", 39_990_000, "USD", Locale.US))
+        assertNull(yearlyPricePerMonth("$39.99", 39_990_000, "?", Locale.US))
     }
 
     @Test

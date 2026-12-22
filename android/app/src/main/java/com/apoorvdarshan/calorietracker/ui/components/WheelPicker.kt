@@ -143,12 +143,16 @@ fun DateWheelPicker(
     onSelect: (LocalDate) -> Unit,
     minYear: Int = 1920,
     maxYear: Int = LocalDate.now().year,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    /** The last day the wheels reach. In its year and month they stop there. */
+    maxDate: LocalDate = LocalDate.of(maxYear, 12, 31)
 ) {
-    val months = remember { (1..12).toList() }
-    val years = remember(minYear, maxYear) { (minYear..maxYear).toList().reversed() }
-    val daysInMonth = remember(selected.year, selected.monthValue) {
-        YearMonth.of(selected.year, selected.monthValue).lengthOfMonth()
+    val lastMonth = if (selected.year == maxDate.year) maxDate.monthValue else 12
+    val months = remember(lastMonth) { (1..lastMonth).toList() }
+    val years = remember(minYear, maxDate.year) { (minYear..maxDate.year).toList().reversed() }
+    val daysInMonth = remember(selected.year, selected.monthValue, maxDate) {
+        val month = YearMonth.from(selected)
+        if (month == YearMonth.from(maxDate)) maxDate.dayOfMonth else month.lengthOfMonth()
     }
     val days = remember(daysInMonth) { (1..daysInMonth).toList() }
 
@@ -184,7 +188,7 @@ fun DateWheelPicker(
                 selected = selected.monthValue,
                 onSelect = { m ->
                     val clampedDay = selected.dayOfMonth.coerceAtMost(YearMonth.of(selected.year, m).lengthOfMonth())
-                    onSelect(LocalDate.of(selected.year, m, clampedDay))
+                    onSelect(minOf(LocalDate.of(selected.year, m, clampedDay), maxDate))
                 },
                 label = { monthNames[it - 1] },
                 modifier = Modifier.weight(1.2f),
@@ -195,7 +199,7 @@ fun DateWheelPicker(
                 selected = selected.year,
                 onSelect = { y ->
                     val clampedDay = selected.dayOfMonth.coerceAtMost(YearMonth.of(y, selected.monthValue).lengthOfMonth())
-                    onSelect(LocalDate.of(y, selected.monthValue, clampedDay))
+                    onSelect(minOf(LocalDate.of(y, selected.monthValue, clampedDay), maxDate))
                 },
                 modifier = Modifier.weight(0.7f),
                 showSelectionHighlight = false

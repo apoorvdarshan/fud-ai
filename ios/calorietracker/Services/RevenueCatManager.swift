@@ -119,25 +119,34 @@ final class RevenueCatManager: NSObject {
     /// followed by a forced server-side re-verification to surface the new
     /// balance immediately.
     func purchase(package: Package) async throws {
-        let result = try await Purchases.shared.purchase(package: package)
+        let result = try await configuredPurchases().purchase(package: package)
         applyCustomerInfo(result.customerInfo)
         await HostedAIQuotaManager.shared.refresh(force: true)
     }
 
     func purchase(product: StoreProduct) async throws {
-        let result = try await Purchases.shared.purchase(product: product)
+        let result = try await configuredPurchases().purchase(product: product)
         applyCustomerInfo(result.customerInfo)
         await HostedAIQuotaManager.shared.refresh(force: true)
     }
 
     func restorePurchases() async throws {
-        let info = try await Purchases.shared.restorePurchases()
+        let info = try await configuredPurchases().restorePurchases()
         applyCustomerInfo(info)
         await HostedAIQuotaManager.shared.refresh(force: true)
     }
 
-    func appUserID() async -> String {
-        (try? await Purchases.shared.customerInfo().originalAppUserId) ?? Purchases.shared.appUserID
+    /// Nil while RevenueCat isn't configured, when nobody can be identified. The app configures
+    /// it at launch; test launches never do.
+    func appUserID() async -> String? {
+        guard Purchases.isConfigured else { return nil }
+        return (try? await Purchases.shared.customerInfo().originalAppUserId) ?? Purchases.shared.appUserID
+    }
+
+    /// `Purchases.shared` stops the app when RevenueCat isn't configured; this is an error instead.
+    private func configuredPurchases() throws -> Purchases {
+        guard Purchases.isConfigured else { throw HostedAIServiceError.upstreamUnavailable }
+        return Purchases.shared
     }
 
     private var trialReminderRevision = 0

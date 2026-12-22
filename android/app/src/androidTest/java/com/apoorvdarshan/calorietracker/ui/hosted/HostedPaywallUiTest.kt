@@ -45,14 +45,14 @@ import org.junit.Test
 import java.io.File
 import java.util.concurrent.atomic.AtomicInteger
 
+private const val PURCHASE = "hostedPaywall.purchase"
+
 /**
- * Actual production popup, router, paywall, preference persistence and trial detection.
- * Only billing I/O and unrelated background services are replaced. Real RevenueCat
- * pricing phases/default-offer selection represent what Play returns for an eligible
- * account or an account without an offer. These are UI tests, not store eligibility tests.
- * No production source, purchase, network call or personal device is involved.
+ * Actual production popup, router, paywall and preference persistence. Only billing I/O and
+ * unrelated background services are replaced. There is no free trial, so the plans are what
+ * Play returns without one. No purchase, network call or personal device is involved.
  */
-class TrialOfferUiTest {
+class HostedPaywallUiTest {
     @get:Rule val compose = createComposeRule()
     private val instrumentation get() = InstrumentationRegistry.getInstrumentation()
     private val context get() = instrumentation.targetContext
@@ -78,15 +78,13 @@ class TrialOfferUiTest {
         billing = spyk(BillingManager(scope, mockk()))
         every { billing.isAvailable } returns true
         // Seed the actual backing flows, rather than mocking their public getters:
-        // Kotlin reads backing fields directly inside BillingManager's computed
-        // properties. This preserves its real trial detection without app changes.
+        // Kotlin reads backing fields directly inside BillingManager's computed properties.
         entitlement = billingState("_entitlement")
         offerings = billingState("_offerings")
         entitlement.value = HostedEntitlement(loaded = true)
         coEvery { billing.refreshCustomerInfo() } returns true
         coEvery { billing.loadOfferings() } answers { offerings.value }
         coEvery { billing.loadProducts(any()) } returns emptyList()
-        // hasEligibleYearlyTrial and PlanOption.hasThreeDayTrial run unchanged.
         container = mockk()
         every { container.prefs } returns prefs
         every { container.billing } returns billing
@@ -97,8 +95,7 @@ class TrialOfferUiTest {
         every { container.navigator } returns AppNavigator()
         every { container.keyStore } returns actual.keyStore
         every { container.voiceAssistant.isActive } returns false
-        catalog(eligible = true)
-        check(billing.hasEligibleYearlyTrial) { "Eligible billing fixture must reach the real computed property" }
+        catalog()
     }
 
     @After fun cleanUp() {
@@ -113,8 +110,8 @@ class TrialOfferUiTest {
         compose.onNodeWithText(text(R.string.hosted_trial_invite_title)).assertDoesNotExist()
         screenshot("existing-user-hosted-plans-popup")
         compose.onNodeWithText(text(R.string.hosted_upsell_cta)).performClick()
-        assertTrialPaywall("₹6,800.00", 2)
-        screenshot("existing-user-plus-trial-paywall")
+        assertYearlyPaywall()
+        screenshot("existing-user-plus-paywall")
         // Pro is no longer sold: only someone who has it still sees its card.
         compose.onNodeWithText(text(R.string.hosted_plan_pro)).assertDoesNotExist()
         assertTrue(runBlocking { prefs.hasSeenHostedUpsellPrompt.first() })
@@ -135,9 +132,9 @@ class TrialOfferUiTest {
         // Starting free needs no plan, so nothing is offered yet.
         assertNull(router.prompt.value)
         instrumentation.runOnMainSync { vm.finish {} }
-        assertTrialPaywall("₹6,800.00", 2)
+        assertYearlyPaywall()
         compose.onNodeWithText(text(R.string.hosted_upsell_cta)).assertDoesNotExist()
-        screenshot("new-user-trial-paywall")
+        screenshot("new-user-paywall")
         // Closing the plans, bought or not, lets onboarding go on into the app.
         compose.runOnIdle { router.dismiss() }
         compose.waitUntil(5_000) { vm.ui.value.finalPlans == FinalPlansOffer.CLOSED }
@@ -155,17 +152,17 @@ class TrialOfferUiTest {
         assertTrue(runBlocking { prefs.hasSeenHostedUpsellPrompt.first() })
         // Fresh users can still get the offer by opening the paywall themselves.
         compose.runOnIdle { router.show(HostedPrompt.Paywall) }
-        assertTrialPaywall("₹6,800.00", 2)
+        assertYearlyPaywall()
     }
 
-    @Test fun plansUnavailableAtFirstLaunchRemainEligibleForPopupOnNextLaunch() {
+    @Test fun plansUnavailableAtFirstLaunchKeepThePopupForTheNextLaunch() {
         offerings.value = OfferingsState.Failed
         render()
         settlePrompt()
         coVerify(exactly = 1) { billing.loadOfferings() }
         assertNoInvite()
         assertFalse(runBlocking { prefs.hasSeenHostedUpsellPrompt.first() })
-        catalog(eligible = false)
+        catalog()
         relaunchPrompt()
         waitFor(R.string.hosted_upsell_cta)
         compose.onNodeWithText(text(R.string.hosted_upsell_title)).assertIsDisplayed()
@@ -194,7 +191,7 @@ class TrialOfferUiTest {
         assertTrue(runBlocking { prefs.hasSeenHostedUpsellPrompt.first() })
     }
 
-    @Test fun activeSubscriberDoesNotGetTrialPopupOrTrialPurchaseButton() {
+    @Test fun activeSubscriberGetsNoPopupAndCannotBuyTheSamePlanAgain() {
         entitlement.value = HostedEntitlement(
             plan = HostedPlan.PLUS, subscriptionId = "plus", basePlanId = "yearly",
             isPlayStore = true, loaded = true
@@ -203,15 +200,14 @@ class TrialOfferUiTest {
         settlePrompt()
         assertNoInvite()
         compose.runOnIdle { router.show(HostedPrompt.Paywall) }
-        // Plus is the only plan on sale, and it is the one they have.
-        waitFor(R.string.hosted_cta_current)
+        // Plus is the only plan on sale, and yearly is the one they have.
+        waitForPurchaseButton(text(R.string.hosted_cta_current))
+        compose.onNodeWithTag(PURCHASE).assertIsNotEnabled()
+        compose.onNodeWithText(text(R.string.hosted_current_plan)).assertIsSelected()
         compose.onNodeWithText(text(R.string.hosted_plan_pro)).assertDoesNotExist()
-        compose.onNodeWithText(text(R.string.hosted_trial_cta)).assertDoesNotExist()
     }
 
-    @Test fun ineligibleAccountSeesPaidTermsWithoutMisleadingTrialText() {
-        catalog(eligible = false)
-        // Closing a past campaign must not suppress the separate 9.0 invitation.
+    @Test fun closingThePastTrialCampaignDoesNotSuppressTheInvite() {
         runBlocking {
             context.fudaiDataStore.edit {
                 it[booleanPreferencesKey("hasSeenHostedUpsellPrompt.yearly-trial-2026-11")] = true
@@ -221,30 +217,53 @@ class TrialOfferUiTest {
         waitFor(R.string.hosted_upsell_cta)
         compose.onNodeWithText(text(R.string.hosted_upsell_title)).assertIsDisplayed()
         compose.onNodeWithText(text(R.string.hosted_trial_invite_title)).assertDoesNotExist()
-        compose.onNodeWithText(text(R.string.hosted_upsell_cta)).performClick()
-        waitForText(context.getString(R.string.hosted_cta_subscribe, "Plus"))
-        compose.onNodeWithText(text(R.string.hosted_trial_cta)).assertDoesNotExist()
-        compose.onNodeWithText(context.getString(R.string.hosted_trial_disclosure, "₹6,800.00")).assertDoesNotExist()
-        screenshot("ineligible-user-paid-paywall")
     }
 
-    @Test fun monthlyPlanHasPaidTermsAndSwitchingBackRestoresYearlyTrial() {
+    @Test fun choosingAPeriodChangesWhatIsCharged() {
         // Avoid the separate invite while testing period selection in the open paywall.
         runBlocking { prefs.setHasSeenHostedUpsellPrompt(true) }
         render()
         compose.runOnIdle { router.show(HostedPrompt.Paywall) }
-        assertTrialPaywall("₹6,800.00", 2)
+        assertYearlyPaywall()
         compose.onNodeWithText(text(R.string.hosted_period_monthly)).performClick()
-        waitForText(context.getString(R.string.hosted_cta_subscribe, "Plus"))
-        compose.onNodeWithText(text(R.string.hosted_trial_cta)).assertDoesNotExist()
+        assertSubscribes("₹899.00", R.string.hosted_per_month)
         compose.onNodeWithText(text(R.string.hosted_period_yearly)).performClick()
-        assertTrialPaywall("₹6,800.00", 2)
+        assertYearlyPaywall()
+    }
+
+    @Test fun bothPeriodsShowTheirPricesWithYearlyChosen() {
+        runBlocking { prefs.setHasSeenHostedUpsellPrompt(true) }
+        render()
+        compose.runOnIdle { router.show(HostedPrompt.Paywall) }
+        assertYearlyPaywall()
+        // One node per card: what is read out together is what belongs together.
+        compose.onNodeWithText(text(R.string.hosted_period_yearly)).assertIsSelected()
+            .assert(hasText("₹6,800.00")).assert(hasText(text(R.string.hosted_per_year)))
+            .assert(hasText("≈ ₹567 ${text(R.string.hosted_per_month)}"))
+            .assert(hasText(context.getString(R.string.hosted_save_percent, 37)))
+        compose.onNodeWithText(text(R.string.hosted_period_monthly)).assertIsNotSelected()
+            .assert(hasText("₹899.00")).assert(hasText(text(R.string.hosted_per_month)))
+    }
+
+    @Test fun someoneOnProSeesItAsARowAndCanSwitchToPlus() {
+        runBlocking { prefs.setHasSeenHostedUpsellPrompt(true) }
+        entitlement.value = HostedEntitlement(
+            plan = HostedPlan.PRO, subscriptionId = "pro", basePlanId = "yearly",
+            isPlayStore = true, loaded = true
+        )
+        render()
+        compose.runOnIdle { router.show(HostedPrompt.Paywall) }
+        waitForPurchaseButton(text(R.string.hosted_cta_switch))
+        compose.onNodeWithTag(PURCHASE).assertIsEnabled()
+        compose.onNodeWithText(text(R.string.hosted_plan_pro)).assertIsDisplayed()
+            .assert(hasText(text(R.string.hosted_current_plan))).assertHasNoClickAction()
+        compose.onNodeWithText(text(R.string.hosted_period_yearly)).assertIsSelected().assert(hasText("₹6,800.00"))
+        screenshot("pro-subscriber-paywall")
     }
 
     @Test fun expiredSubscriberWithHostedStillSelectedGetsThePaidPlansInviteOnce() {
         runBlocking { prefs.setAiAccessMode(AiAccessMode.HOSTED) }
         entitlement.value = HostedEntitlement(loaded = true)
-        catalog(eligible = false)
         render()
         waitFor(R.string.hosted_upsell_cta)
         compose.onNodeWithText(text(R.string.hosted_trial_invite_title)).assertDoesNotExist()
@@ -262,7 +281,6 @@ class TrialOfferUiTest {
             prefs.setHasSeenMeetDeveloperPrompt(false)
             prefs.setHasSeenProductHuntLaunchPrompt(false)
         }
-        catalog(eligible = false)
         render()
         waitFor(R.string.hosted_upsell_cta)
         compose.onNodeWithText(text(R.string.hosted_upsell_title)).assertIsDisplayed()
@@ -307,11 +325,15 @@ class TrialOfferUiTest {
         compose.onNodeWithText(text(R.string.hosted_upsell_cta)).assertDoesNotExist()
     }
 
-    private fun assertTrialPaywall(price: String, minutes: Int) {
-        waitFor(R.string.hosted_trial_cta)
-        compose.onNodeWithText(text(R.string.hosted_trial_cta)).assertIsDisplayed()
-        compose.onNodeWithText(context.getString(R.string.hosted_trial_disclosure, price)).assertIsDisplayed()
-        compose.onNodeWithText(context.getString(R.string.hosted_trial_limits, minutes)).assertIsDisplayed()
+    private fun assertYearlyPaywall() = assertSubscribes("₹6,800.00", R.string.hosted_per_year)
+
+    /** The button and, right with it, what is charged. */
+    private fun assertSubscribes(price: String, perUnit: Int) {
+        val charged = context.getString(R.string.hosted_disclosure, price, text(perUnit))
+        waitForText(charged)
+        waitForPurchaseButton(context.getString(R.string.hosted_cta_subscribe, "Plus"))
+        compose.onNodeWithTag(PURCHASE).assertIsDisplayed()
+        compose.onNodeWithText(charged).assertIsDisplayed()
     }
 
     private fun text(id: Int) = context.getString(id)
@@ -319,6 +341,12 @@ class TrialOfferUiTest {
     @Suppress("UNCHECKED_CAST")
     private fun <T> billingState(name: String): MutableStateFlow<T> =
         BillingManager::class.java.getDeclaredField(name).apply { isAccessible = true }.get(billing) as MutableStateFlow<T>
+
+    private fun waitForPurchaseButton(title: String) {
+        compose.waitUntil(10_000) {
+            compose.onAllNodes(hasTestTag(PURCHASE) and hasText(title)).fetchSemanticsNodes().isNotEmpty()
+        }
+    }
 
     private fun waitFor(id: Int) = waitForText(text(id))
     private fun waitForText(value: String) {
@@ -333,18 +361,18 @@ class TrialOfferUiTest {
         bitmap.recycle()
     }
 
-    private fun catalog(eligible: Boolean) {
+    private fun catalog() {
         offerings.value = OfferingsState.Loaded(HostedCatalog(
             plans = listOf(
-                option(HostedPlan.PLUS, BillingPeriod.YEARLY, "₹6,800.00", 6_800_000_000, eligible),
-                option(HostedPlan.PRO, BillingPeriod.YEARLY, "₹17,100.00", 17_100_000_000, eligible),
-                option(HostedPlan.PLUS, BillingPeriod.MONTHLY, "₹899.00", 899_000_000, false),
-                option(HostedPlan.PRO, BillingPeriod.MONTHLY, "₹1,999.00", 1_999_000_000, false)
+                option(HostedPlan.PLUS, BillingPeriod.YEARLY, "₹6,800.00", 6_800_000_000),
+                option(HostedPlan.PRO, BillingPeriod.YEARLY, "₹17,100.00", 17_100_000_000),
+                option(HostedPlan.PLUS, BillingPeriod.MONTHLY, "₹899.00", 899_000_000),
+                option(HostedPlan.PRO, BillingPeriod.MONTHLY, "₹1,999.00", 1_999_000_000)
             ), creditPacks = emptyList()
         ))
     }
 
-    private fun option(plan: HostedPlan, period: BillingPeriod, formatted: String, micros: Long, eligible: Boolean): PlanOption {
+    private fun option(plan: HostedPlan, period: BillingPeriod, formatted: String, micros: Long): PlanOption {
         val id = if (plan == HostedPlan.PLUS) "plus" else "pro"
         val baseId = if (period == BillingPeriod.YEARLY) "yearly" else "monthly"
         val price = Price(formatted, micros, "INR")
@@ -352,12 +380,7 @@ class TrialOfferUiTest {
         val paid = PricingPhase(billingPeriod, RecurrenceMode.INFINITE_RECURRING, null, price)
         val details = mockk<ProductDetails>()
         val base = GoogleSubscriptionOption(id, baseId, null, listOf(paid), emptyList(), details, "test-base")
-        val trial = GoogleSubscriptionOption(
-            id, baseId, "three-day-trial",
-            listOf(PricingPhase(Period.create("P3D"), RecurrenceMode.FINITE_RECURRING, 1, Price("₹0.00", 0, "INR")), paid),
-            emptyList(), details, "test-trial"
-        )
-        val options = SubscriptionOptions(if (eligible) listOf(base, trial) else listOf(base))
+        val options = SubscriptionOptions(listOf(base))
         val product = mockk<StoreProduct> {
             every { this@mockk.price } returns price
             every { this@mockk.period } returns billingPeriod

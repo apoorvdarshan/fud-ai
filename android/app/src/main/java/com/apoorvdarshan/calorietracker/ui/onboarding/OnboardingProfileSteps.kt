@@ -1,80 +1,125 @@
 package com.apoorvdarshan.calorietracker.ui.onboarding
 
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.DirectionsRun
 import androidx.compose.material.icons.automirrored.outlined.DirectionsWalk
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.outlined.Accessibility
-import androidx.compose.material.icons.outlined.Cancel
+import androidx.compose.material.icons.outlined.Calculate
 import androidx.compose.material.icons.outlined.Chair
-import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.FitnessCenter
 import androidx.compose.material.icons.outlined.LocalFireDepartment
 import androidx.compose.material.icons.outlined.Man
 import androidx.compose.material.icons.outlined.SportsKabaddi
 import androidx.compose.material.icons.outlined.Woman
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.ActivityLevel
 import com.apoorvdarshan.calorietracker.models.Gender
-import com.apoorvdarshan.calorietracker.ui.components.DateWheelPicker
-import com.apoorvdarshan.calorietracker.ui.components.DecimalWheelPicker
 import com.apoorvdarshan.calorietracker.ui.components.GlassSwitch
-import com.apoorvdarshan.calorietracker.ui.components.NumericWheelPicker
-import com.apoorvdarshan.calorietracker.ui.components.SplitDecimalWheelPicker
 import com.apoorvdarshan.calorietracker.ui.components.UnitToggle
+import com.apoorvdarshan.calorietracker.ui.settings.SettingHelpButton
 import java.time.LocalDate
+import java.time.Period
 
+/** The Continue most pages end with. */
 @Composable
-internal fun GenderStep(selected: Gender, onSelect: (Gender) -> Unit) {
-    Column(Modifier.fillMaxSize()) {
-        StepHeader(
-            stringResource(R.string.onboarding_gender_title),
-            subtitle = stringResource(R.string.onboarding_gender_subtitle)
-        )
-        Spacer(Modifier.weight(1f))
-        for (g in Gender.choices) {
-            SelectionCard(
-                icon = when (g) {
-                    Gender.MALE -> Icons.Outlined.Man
-                    Gender.FEMALE -> Icons.Outlined.Woman
-                    Gender.OTHER -> Icons.Outlined.Accessibility
-                },
-                title = stringResource(g.displayNameRes),
-                selected = g == selected
-            ) { onSelect(g) }
-            Spacer(Modifier.height(12.dp))
+private fun ContinueFooter(onContinue: () -> Unit, enabled: Boolean = true) {
+    OnboardingFooter(text = stringResource(R.string.action_continue), onClick = onContinue, enabled = enabled)
+}
+
+/** Nothing is chosen at first: a wrong default would give a wrong calorie goal. */
+@Composable
+internal fun GenderStep(selected: Gender?, onSelect: (Gender) -> Unit, onContinue: () -> Unit) {
+    OnboardingPage(
+        title = stringResource(R.string.onboarding_gender_title),
+        subtitle = stringResource(R.string.onboarding_gender_subtitle),
+        footer = { ContinueFooter(onContinue, enabled = selected != null) }
+    ) {
+        Row(
+            Modifier.fillMaxWidth().height(IntrinsicSize.Max),
+            horizontalArrangement = Arrangement.spacedBy(OnboardingLayout.Spacing)
+        ) {
+            for (gender in Gender.choices) {
+                OnboardingTile(
+                    icon = when (gender) {
+                        Gender.MALE -> Icons.Outlined.Man
+                        Gender.FEMALE -> Icons.Outlined.Woman
+                        Gender.OTHER -> Icons.Outlined.Accessibility
+                    },
+                    title = stringResource(gender.displayNameRes),
+                    selected = gender == selected,
+                    onClick = { onSelect(gender) },
+                    modifier = Modifier.weight(1f),
+                    iconSize = 64.dp,
+                    minHeight = 152.dp
+                )
+            }
         }
-        Spacer(Modifier.weight(1f))
     }
 }
 
 @Composable
-internal fun BirthdayStep(current: LocalDate, onChange: (LocalDate) -> Unit) {
-    Column(Modifier.fillMaxSize()) {
-        StepHeader(
-            stringResource(R.string.onboarding_birthday_title),
-            subtitle = stringResource(R.string.onboarding_birthday_subtitle)
-        )
-        Spacer(Modifier.weight(1f))
-        DateWheelPicker(selected = current, onSelect = onChange)
-        Spacer(Modifier.weight(1f))
+internal fun BirthdayStep(current: LocalDate, onChange: (LocalDate) -> Unit, onContinue: () -> Unit) {
+    val today = remember { LocalDate.now() }
+    OnboardingPage(
+        title = stringResource(R.string.onboarding_birthday_title),
+        subtitle = stringResource(R.string.onboarding_birthday_subtitle),
+        footer = { ContinueFooter(onContinue) }
+    ) {
+        OnboardingLabeledCard(stringResource(R.string.settings_birthday)) {
+            OnboardingDateWheel(selected = current, latest = OnboardingRules.latestBirthday(today), onSelect = onChange)
+            OnboardingCardDivider()
+            Text(
+                stringResource(R.string.health_insights_your_age, Period.between(current, today).years),
+                style = MaterialTheme.typography.bodyLarge,
+                fontWeight = FontWeight.SemiBold,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
     }
+}
+
+@Composable
+internal fun OnboardingCardDivider() {
+    HorizontalDivider(
+        Modifier.padding(vertical = 12.dp),
+        color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.1f)
+    )
 }
 
 @Composable
@@ -85,172 +130,220 @@ internal fun HeightWeightStep(
     weightMetric: Boolean,
     onHeightChange: (Int) -> Unit,
     onWeightChange: (Double) -> Unit,
-    onToggle: (Boolean) -> Unit
+    onToggle: (Boolean) -> Unit,
+    onContinue: () -> Unit
 ) {
-    // iOS combines height + weight onto a single onboarding step. The
-    // Imperial layout shows three columns (Feet | Inches | Weight) and the
-    // Metric layout shows two (Height | Weight). Match that. The height and
-    // weight wheels each follow their own unit pref (mixed configs are valid);
-    // the single toggle shows Metric only when both are metric, and writes both.
-    Column(Modifier.fillMaxSize()) {
-        StepHeader(
-            stringResource(R.string.onboarding_height_weight_title),
-            subtitle = stringResource(R.string.onboarding_height_weight_subtitle)
-        )
+    OnboardingPage(
+        title = stringResource(R.string.onboarding_height_weight_title),
+        subtitle = stringResource(R.string.onboarding_height_weight_subtitle),
+        footer = { ContinueFooter(onContinue) }
+    ) {
+        // Each card reads its own unit setting, so ft/in with kg stays possible. The switch
+        // shows Metric only when both are, and writes both.
         UnitToggle(
             leftLabel = stringResource(R.string.onboarding_imperial),
             rightLabel = stringResource(R.string.onboarding_metric),
-            // metric=false → Imperial selected (left segment).
             isLeft = !(heightMetric && weightMetric),
-            onSelect = { isLeftSel -> onToggle(!isLeftSel) },
+            onSelect = { imperial -> onToggle(!imperial) },
             modifier = Modifier.fillMaxWidth()
         )
-        Spacer(Modifier.weight(1f))
-        if (heightMetric) {
-            HeightWeightMetricWheels(
+        OnboardingLabeledCard(stringResource(R.string.onboarding_height)) {
+            OnboardingHeightWheel(
                 cm = cm,
-                kg = kg,
-                weightMetric = weightMetric,
-                onHeightChange = onHeightChange,
-                onWeightChange = onWeightChange
-            )
-        } else {
-            HeightWeightImperialWheels(
-                cm = cm,
-                kg = kg,
-                weightMetric = weightMetric,
-                onHeightChange = onHeightChange,
-                onWeightChange = onWeightChange
+                metric = heightMetric,
+                cmUnit = stringResource(R.string.unit_cm),
+                feetUnit = stringResource(R.string.unit_ft),
+                inchUnit = stringResource(R.string.unit_in),
+                onChange = onHeightChange
             )
         }
-        Spacer(Modifier.weight(1f))
+        OnboardingLabeledCard(stringResource(R.string.onboarding_weight)) {
+            OnboardingWeightWheel(
+                kg = kg,
+                metric = weightMetric,
+                unit = stringResource(if (weightMetric) R.string.unit_kg else R.string.unit_lbs),
+                onChange = onWeightChange
+            )
+        }
     }
 }
 
 @Composable
-private fun OnboardingWeightWheel(kg: Double, weightMetric: Boolean, onWeightChange: (Double) -> Unit) {
-    if (weightMetric) {
-        SplitDecimalWheelPicker(
-            value = kg.coerceIn(30.0, 250.0),
-            onValueChange = onWeightChange,
-            min = 30,
-            max = 250,
-            unit = stringResource(R.string.unit_kg)
-        )
-    } else {
-        val lbs = (kg * 2.20462).coerceIn(60.0, 500.0)
-        SplitDecimalWheelPicker(
-            value = lbs,
-            onValueChange = { newLbs -> onWeightChange(newLbs / 2.20462) },
-            min = 60,
-            max = 500,
-            unit = stringResource(R.string.unit_lbs)
-        )
-    }
-}
-
-@Composable
-private fun HeightWeightMetricWheels(
-    cm: Int,
-    kg: Double,
-    weightMetric: Boolean,
-    onHeightChange: (Int) -> Unit,
-    onWeightChange: (Double) -> Unit
+internal fun BodyFatStep(
+    bodyFat: Double?,
+    goalBodyFat: Double?,
+    onChange: (Double?) -> Unit,
+    onGoalChange: (Double?) -> Unit,
+    onContinue: () -> Unit
 ) {
-    Row(
-        Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.Top
+    OnboardingPage(
+        title = stringResource(R.string.onboarding_body_fat_title),
+        subtitle = stringResource(R.string.onboarding_body_fat_subtitle),
+        footer = { ContinueFooter(onContinue) }
     ) {
-        WheeledColumn(label = stringResource(R.string.onboarding_height), modifier = Modifier.weight(0.9f)) {
-            NumericWheelPicker(value = cm, onValueChange = onHeightChange, min = 100, max = 250, unit = stringResource(R.string.unit_cm))
+        Row(
+            Modifier.fillMaxWidth().height(IntrinsicSize.Max),
+            horizontalArrangement = Arrangement.spacedBy(OnboardingLayout.Spacing)
+        ) {
+            OnboardingTile(
+                icon = Icons.Filled.Check,
+                title = stringResource(R.string.onboarding_yes),
+                selected = bodyFat != null,
+                onClick = { if (bodyFat == null) onChange(0.20) },
+                modifier = Modifier.weight(1f),
+                minHeight = 76.dp
+            )
+            OnboardingTile(
+                icon = Icons.Filled.Close,
+                title = stringResource(R.string.onboarding_no),
+                selected = bodyFat == null,
+                onClick = { if (bodyFat != null) onChange(null) },
+                modifier = Modifier.weight(1f),
+                minHeight = 76.dp
+            )
         }
-        // Weight column gets extra width — it has int + "." + tenths + unit (4 cells)
-        // vs the height column's int + unit (2 cells), so 1f / 1f cramped the digits.
-        WheeledColumn(label = stringResource(R.string.onboarding_weight), modifier = Modifier.weight(1.4f)) {
-            OnboardingWeightWheel(kg = kg, weightMetric = weightMetric, onWeightChange = onWeightChange)
+        if (bodyFat != null) {
+            OnboardingLabeledCard(stringResource(R.string.progress_stat_current)) {
+                OnboardingBodyFatWheel(fraction = bodyFat, onChange = onChange)
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    stringResource(R.string.onboarding_body_fat_ranges),
+                    fontSize = 13.sp,
+                    lineHeight = 18.sp,
+                    color = secondaryColor(),
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+            GoalBodyFatCard(bodyFat = bodyFat, goal = goalBodyFat, onChange = onGoalChange)
+        } else {
+            OnboardingCard {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Outlined.Calculate, contentDescription = null, tint = secondaryColor(), modifier = Modifier.size(26.dp))
+                    Spacer(Modifier.width(14.dp))
+                    Text(
+                        stringResource(R.string.onboarding_body_fat_no_worries).onOneLine(),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = secondaryColor()
+                    )
+                }
+            }
         }
     }
 }
 
+/** The optional goal. It only draws a line in Progress and never changes the calorie math. */
 @Composable
-private fun HeightWeightImperialWheels(
-    cm: Int,
-    kg: Double,
-    weightMetric: Boolean,
-    onHeightChange: (Int) -> Unit,
-    onWeightChange: (Double) -> Unit
-) {
-    // Round to nearest inch both ways, or 5'7" (170 cm) snaps back to 5'6".
-    val totalInches = Math.round(cm / 2.54).toInt().coerceIn(36, 96)
-    val feet = (totalInches / 12).coerceIn(3, 8)
-    val inches = (totalInches % 12).coerceIn(0, 11)
-
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
-        WheeledColumn(label = stringResource(R.string.onboarding_feet), modifier = Modifier.weight(0.7f)) {
-            NumericWheelPicker(
-                value = feet,
-                onValueChange = { newFt ->
-                    val newCm = Math.round((newFt * 12 + inches) * 2.54).toInt()
-                    onHeightChange(newCm)
-                },
-                min = 3,
-                max = 8,
-                unit = stringResource(R.string.unit_ft)
-            )
+private fun GoalBodyFatCard(bodyFat: Double, goal: Double?, onChange: (Double?) -> Unit) {
+    // Starts at the current value, so there is little to scroll.
+    val toggle = { on: Boolean -> onChange(if (on) bodyFat else null) }
+    OnboardingCard {
+        SwitchRow(checked = goal != null, onCheckedChange = toggle) {
+            OnboardingCardLabel(stringResource(R.string.onboarding_goal_optional), Modifier.weight(1f))
         }
-        WheeledColumn(label = stringResource(R.string.onboarding_inches), modifier = Modifier.weight(0.7f)) {
-            NumericWheelPicker(
-                value = inches,
-                onValueChange = { newIn ->
-                    val newCm = Math.round((feet * 12 + newIn) * 2.54).toInt()
-                    onHeightChange(newCm)
-                },
-                min = 0,
-                max = 11,
-                unit = stringResource(R.string.unit_in)
+        Spacer(Modifier.height(8.dp))
+        if (goal != null) {
+            OnboardingBodyFatWheel(fraction = goal, onChange = onChange)
+        } else {
+            Text(
+                stringResource(R.string.onboarding_goal_set_later),
+                fontSize = 13.sp,
+                lineHeight = 18.sp,
+                color = secondaryColor()
             )
-        }
-        // Weight column needs ~50% of the row — three-digit lbs (e.g. 152) plus
-        // "." + tenths + "lbs" can't fit when all three columns share width 1:1:1.
-        WheeledColumn(label = stringResource(R.string.onboarding_weight), modifier = Modifier.weight(1.6f)) {
-            OnboardingWeightWheel(kg = kg, weightMetric = weightMetric, onWeightChange = onWeightChange)
         }
     }
 }
 
+/** A label and the app's switch; the whole row is one touch target. */
 @Composable
-private fun WheeledColumn(
-    label: String,
+private fun SwitchRow(
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
-    content: @Composable () -> Unit
+    contentPadding: PaddingValues = PaddingValues(),
+    label: @Composable RowScope.() -> Unit
 ) {
-    Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(
-            label,
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.55f),
-            fontWeight = FontWeight.Medium
-        )
-        Spacer(Modifier.height(4.dp))
-        content()
+    val haptics = LocalHapticFeedback.current
+    Row(
+        modifier
+            .fillMaxWidth()
+            .toggleable(value = checked, role = Role.Switch) { on ->
+                haptics.performHapticFeedback(if (on) HapticFeedbackType.ToggleOn else HapticFeedbackType.ToggleOff)
+                onCheckedChange(on)
+            }
+            .padding(contentPadding)
+            .heightIn(min = 32.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        label()
+        Spacer(Modifier.width(12.dp))
+        GlassSwitch(checked = checked, onCheckedChange = null)
     }
 }
 
 @Composable
-internal fun ActivityStep(selected: ActivityLevel, onSelect: (ActivityLevel) -> Unit) {
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-        StepHeader(
-            stringResource(R.string.onboarding_activity_title),
-            subtitle = stringResource(R.string.onboarding_activity_subtitle)
-        )
-        for (a in ActivityLevel.values()) {
-            SelectionCard(
-                icon = activityIcon(a),
-                title = stringResource(a.displayNameRes),
-                subtitle = stringResource(a.subtitleRes),
-                selected = a == selected
-            ) { onSelect(a) }
-            Spacer(Modifier.height(12.dp))
+internal fun ActivityStep(
+    selected: ActivityLevel,
+    trainsOutsideApp: Boolean,
+    onSelect: (ActivityLevel) -> Unit,
+    onTrainsOutsideAppChange: (Boolean) -> Unit,
+    onContinue: () -> Unit
+) {
+    // The largest text and low windows need the height for the list, so the switch then scrolls with it.
+    val pinsSwitch = LocalDensity.current.fontScale <= 1.5f && LocalConfiguration.current.screenHeightDp >= 600
+    val switchCard: @Composable () -> Unit = {
+        OutsideWorkoutsCard(checked = trainsOutsideApp, onCheckedChange = onTrainsOutsideAppChange)
+    }
+    OnboardingPage(
+        title = stringResource(R.string.onboarding_activity_title),
+        subtitle = stringResource(R.string.onboarding_activity_subtitle),
+        footer = {
+            OnboardingFooter(
+                text = stringResource(R.string.action_continue),
+                onClick = onContinue,
+                accessory = switchCard.takeIf { pinsSwitch }
+            )
+        }
+    ) {
+        for (level in ActivityLevel.entries) {
+            // "What it means\nSteps a day"
+            val lines = stringResource(level.subtitleRes).split('\n', limit = 2)
+            OnboardingChoiceCard(
+                icon = activityIcon(level),
+                title = stringResource(level.displayNameRes),
+                selected = level == selected,
+                onClick = { onSelect(level) },
+                detail = lines.first(),
+                selectedDetail = lines.getOrNull(1),
+                compact = true
+            )
+        }
+        if (!pinsSwitch) switchCard()
+    }
+}
+
+/** The row from Settings, with its explanation behind the "i", so the list keeps its height. */
+@Composable
+private fun OutsideWorkoutsCard(checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
+    val title = stringResource(R.string.settings_trains_outside_app)
+    OnboardingCard(padding = 0.dp) {
+        SwitchRow(
+            checked,
+            onCheckedChange,
+            Modifier.testTag("onboarding.trainsOutsideApp"),
+            PaddingValues(horizontal = OnboardingLayout.CardPadding, vertical = 8.dp)
+        ) {
+            Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    title,
+                    fontSize = 15.sp,
+                    lineHeight = 20.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.weight(1f, fill = false)
+                )
+                SettingHelpButton(title, stringResource(R.string.settings_help_trains_outside_app))
+            }
         }
     }
 }
@@ -262,111 +355,4 @@ private fun activityIcon(level: ActivityLevel): ImageVector = when (level) {
     ActivityLevel.ACTIVE -> Icons.Outlined.LocalFireDepartment
     ActivityLevel.VERY_ACTIVE -> Icons.Outlined.FitnessCenter
     ActivityLevel.EXTRA_ACTIVE -> Icons.Outlined.SportsKabaddi
-}
-
-@Composable
-internal fun BodyFatStep(
-    bodyFat: Double?,
-    goalBodyFat: Double?,
-    onChange: (Double?) -> Unit,
-    onGoalChange: (Double?) -> Unit
-) {
-    // Mirrors iOS: Yes/No SelectionCards. "No" reveals a small explanatory
-    // ƒ(x) message; "Yes" reveals a body-fat % wheel picker + an optional Goal toggle.
-    val knows = bodyFat != null
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-        StepHeader(
-            stringResource(R.string.onboarding_body_fat_title),
-            subtitle = stringResource(R.string.onboarding_body_fat_subtitle)
-        )
-        SelectionCard(
-            icon = Icons.Outlined.CheckCircle,
-            title = stringResource(R.string.onboarding_yes),
-            selected = knows,
-            onClick = { if (!knows) onChange(0.20) }
-        )
-        Spacer(Modifier.height(12.dp))
-        SelectionCard(
-            icon = Icons.Outlined.Cancel,
-            title = stringResource(R.string.onboarding_no),
-            selected = !knows,
-            onClick = { if (knows) onChange(null) }
-        )
-        Spacer(Modifier.height(20.dp))
-        if (knows) {
-            DecimalWheelPicker(
-                value = (bodyFat ?: 0.20) * 100,
-                onValueChange = { onChange(it / 100.0) },
-                min = 3.0,
-                max = 60.0,
-                step = 0.1,
-                unit = stringResource(R.string.unit_percent)
-            )
-            Spacer(Modifier.height(8.dp))
-            Text(
-                stringResource(R.string.onboarding_body_fat_ranges),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.55f),
-                modifier = Modifier.fillMaxWidth(),
-                textAlign = androidx.compose.ui.text.style.TextAlign.Center
-            )
-
-            // Optional goal sub-section. Off by default — the toggle defaults
-            // the goal value to the current body-fat % so the wheel has a sane
-            // starting point. Goal body fat is display-only (Progress chart
-            // overlay) and does NOT participate in BMR/TDEE/macro math.
-            Spacer(Modifier.height(20.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    stringResource(R.string.onboarding_goal_optional),
-                    style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f),
-                    modifier = Modifier.weight(1f)
-                )
-                GlassSwitch(
-                    checked = goalBodyFat != null,
-                    onCheckedChange = { isOn ->
-                        onGoalChange(if (isOn) bodyFat else null)
-                    }
-                )
-            }
-            if (goalBodyFat != null) {
-                Spacer(Modifier.height(8.dp))
-                DecimalWheelPicker(
-                    value = goalBodyFat * 100,
-                    onValueChange = { onGoalChange(it / 100.0) },
-                    min = 3.0,
-                    max = 60.0,
-                    step = 0.1,
-                    unit = stringResource(R.string.unit_percent)
-                )
-            } else {
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    stringResource(R.string.onboarding_goal_set_later),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.45f)
-                )
-            }
-        } else {
-            Spacer(Modifier.height(12.dp))
-            Column(
-                Modifier.fillMaxWidth(),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Text(
-                    "ƒ(x)",
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.55f)
-                )
-                Spacer(Modifier.height(8.dp))
-                Text(
-                    stringResource(R.string.onboarding_body_fat_no_worries),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.55f),
-                    textAlign = androidx.compose.ui.text.style.TextAlign.Center
-                )
-            }
-        }
-    }
 }

@@ -1845,20 +1845,26 @@ class PreferencesStore(
     suspend fun updateFoodEntries(transform: (List<FoodEntry>) -> List<FoodEntry>): List<FoodEntry> =
         updateJsonList(Keys.FOOD_ENTRIES, FoodEntry.serializer(), transform)
 
-    /** Check the fast in the same transaction that logs the meal, before reading the diary. */
-    private suspend fun editUnlessFasting(edit: (MutablePreferences, PersistedListDecode<FoodEntry>) -> Unit) {
+    /**
+     * Check the fast in the same transaction that logs the meal, before reading the diary.
+     * [duringFast] is for food planned on a later day, which a running fast does not hold back.
+     */
+    private suspend fun editUnlessFasting(
+        duringFast: Boolean = false,
+        edit: (MutablePreferences, PersistedListDecode<FoodEntry>) -> Unit
+    ) {
         ds.edit { prefs ->
             // An unreadable fasting list reads as no fast, as the fastingSessions flow does.
             val fasts = cachedList(Keys.FASTING_SESSIONS, FastingSession.serializer(), prefs[Keys.FASTING_SESSIONS])
-            if (fasts.itemsOrEmpty.any { it.isActive }) return@edit
+            if (!duringFast && fasts.itemsOrEmpty.any { it.isActive }) return@edit
             val decoded = cachedList(Keys.FOOD_ENTRIES, FoodEntry.serializer(), prefs[Keys.FOOD_ENTRIES])
             edit(prefs, decoded)
         }
     }
 
-    internal suspend fun appendFoodEntry(entry: FoodEntry): Boolean {
+    internal suspend fun appendFoodEntry(entry: FoodEntry, duringFast: Boolean = false): Boolean {
         var appended = false
-        editUnlessFasting { prefs, decoded ->
+        editUnlessFasting(duringFast) { prefs, decoded ->
             appendFoodEntries(prefs, decoded, listOf(entry))
             appended = true
         }
@@ -1866,8 +1872,11 @@ class PreferencesStore(
     }
 
     /** A missing selection or an active fast must leave the original rows untouched. */
-    internal suspend fun mergeFoodEntriesUnlessFasting(transform: (List<FoodEntry>) -> List<FoodEntry>?) {
-        editUnlessFasting { prefs, decoded ->
+    internal suspend fun mergeFoodEntriesUnlessFasting(
+        duringFast: Boolean = false,
+        transform: (List<FoodEntry>) -> List<FoodEntry>?
+    ) {
+        editUnlessFasting(duringFast) { prefs, decoded ->
             val merged = transform(decoded.itemsOrEmpty) ?: return@editUnlessFasting
             preserveIfUnreadable(prefs, Keys.FOOD_ENTRIES, decoded)
             prefs[Keys.FOOD_ENTRIES] = json.encodeToString(ListSerializer(FoodEntry.serializer()), merged)
@@ -2114,6 +2123,11 @@ class PreferencesStore(
     val hasSeenPlusIntro: Flow<Boolean> = ds.data.map { it[Keys.HAS_SEEN_PLUS_INTRO] ?: false }
     suspend fun setHasSeenPlusIntro(v: Boolean) { ds.edit { it[Keys.HAS_SEEN_PLUS_INTRO] = v } }
 
+    /// Whether the last free scan has had its moment: the paywall that opens by itself once
+    /// its food is logged, or nothing because it could not show then.
+    val lastFreeScanHandled: Flow<Boolean> = ds.data.map { it[Keys.LAST_FREE_SCAN_HANDLED] ?: false }
+    suspend fun setLastFreeScanHandled(v: Boolean) { ds.edit { it[Keys.LAST_FREE_SCAN_HANDLED] = v } }
+
     /// The one-time offer of "I work out outside Fud AI". Set by its own buttons, or without
     /// showing it when its turn comes and the person doesn't need it.
     val hasSeenOutsideWorkoutsIntro: Flow<Boolean> = ds.data.map { it[Keys.HAS_SEEN_OUTSIDE_WORKOUTS_INTRO] ?: false }
@@ -2324,6 +2338,7 @@ class PreferencesStore(
         val HAS_SEEN_BLUETOOTH_SCALE_INTRO = booleanPreferencesKey("updateIntro.bluetoothScale.seen")
         val HAS_SEEN_PLUS_INTRO = booleanPreferencesKey("updateIntro.plus.seen")
         val HAS_SEEN_OUTSIDE_WORKOUTS_INTRO = booleanPreferencesKey("updateIntro.outsideWorkouts.seen")
+        val LAST_FREE_SCAN_HANDLED = booleanPreferencesKey("hostedAI.lastFreeScanHandled")
         // Epoch milliseconds as a string: a Drive backup carries no long values.
         val RENEWAL_OFFER_SHOWN_FOR_EXPIRY = stringPreferencesKey("renewalOffer.shownForExpiry")
         val DELETED_BODY_FAT_ENTRY_IDS = stringPreferencesKey("deletedBodyFatEntryIds")

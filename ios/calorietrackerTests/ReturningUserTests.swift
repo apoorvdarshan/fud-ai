@@ -62,13 +62,6 @@ struct ReturningUserTests {
         #expect(ReturningUser.bodyFatWheel(fraction: .nan) == nil)
     }
 
-    @Test func birthdayNeverLandsInTheFuture() {
-        let now = Date(timeIntervalSince1970: 1_800_000_000)
-        #expect(ReturningUser.birthdayWheel(now.addingTimeInterval(86_400), now: now) == now)
-        let past = now.addingTimeInterval(-30 * 365 * 86_400)
-        #expect(ReturningUser.birthdayWheel(past, now: now) == past)
-    }
-
     @Test func onlyMaleAndFemaleMapToTheWizard() {
         #expect(ReturningUser.gender(for: .male) == .male)
         #expect(ReturningUser.gender(for: .female) == .female)

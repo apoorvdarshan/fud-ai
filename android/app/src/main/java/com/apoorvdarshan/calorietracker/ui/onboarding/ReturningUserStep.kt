@@ -11,7 +11,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -24,8 +23,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -35,18 +32,17 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.PriorityHigh
 import androidx.compose.material.icons.filled.Remove
-import androidx.compose.material.icons.outlined.ChevronLeft
 import androidx.compose.material.icons.outlined.CloudDownload
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -58,7 +54,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
@@ -85,18 +80,15 @@ import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.services.health.HealthConnectAvailability
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialog
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialogActions
-import com.apoorvdarshan.calorietracker.ui.components.FudGlassSurface
 import com.apoorvdarshan.calorietracker.ui.hosted.findActivity
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
-/** Google Drive's blue into its green, for the restore tile. */
-private val DriveTileGradient = listOf(Color(0xFF4285F4), Color(0xFF34A853))
-
-/** Health Connect's pink into red, for the import tile. */
-private val HealthTileGradient = listOf(Color(0xFFFF6F91), Color(0xFFE5304F))
+/** Google Drive's blue and Health Connect's red, the colors people know them by. */
+private val DriveTile = Color(0xFF4285F4)
+private val HealthTile = Color(0xFFE5304F)
 
 /** False when the system turned animations off (Developer options or accessibility). */
 internal fun animationsEnabled(context: Context): Boolean =
@@ -205,41 +197,43 @@ internal fun ReturningUserStep(container: AppContainer, vm: OnboardingViewModel,
             .fillMaxSize()
             .testTag("onboarding.RETURNING")
     ) {
-        // Gone while working, and after a restore (the welcome's Get Started would run the
+        // Back is gone while working, and after a restore (the welcome's Get Started would run the
         // whole setup over the restored data).
         if (!state.busy && !state.restoredBackup) {
             IconButton(
                 onClick = { vm.closeReturningUser() },
-                // Line the chevron up with the content edge while keeping the 48dp target.
-                modifier = Modifier.offset(x = (-12).dp)
+                modifier = Modifier.padding(start = 8.dp, top = 2.dp, bottom = 2.dp).size(48.dp)
             ) {
                 Icon(
-                    imageVector = Icons.Outlined.ChevronLeft,
+                    imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
                     contentDescription = stringResource(R.string.onboarding_back),
                     tint = MaterialTheme.colorScheme.onBackground,
-                    modifier = Modifier.size(28.dp)
+                    modifier = Modifier.size(32.dp)
                 )
             }
         } else {
-            Spacer(Modifier.height(48.dp))
+            Spacer(Modifier.height(OnboardingLayout.TopBarHeight))
         }
         Column(
             Modifier
                 .weight(1f)
-                .fillMaxWidth()
-                .verticalScroll(rememberScrollState()),
+                .fadingEdges()
+                .verticalScroll(rememberScrollState())
+                .onboardingColumn()
+                .padding(top = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             // The same logo, size and headline as the plain welcome.
             Image(
                 painter = painterResource(id = R.drawable.ic_logo),
                 contentDescription = stringResource(R.string.onboarding_logo_description),
-                modifier = Modifier.size(120.dp)
+                modifier = Modifier.size(112.dp)
             )
-            Spacer(Modifier.height(20.dp))
+            Spacer(Modifier.height(16.dp))
             Text(
                 stringResource(R.string.returning_title),
-                fontSize = 32.sp,
+                fontSize = 34.sp,
+                lineHeight = 41.sp,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center
             )
@@ -247,10 +241,10 @@ internal fun ReturningUserStep(container: AppContainer, vm: OnboardingViewModel,
             Text(
                 stringResource(R.string.returning_subtitle),
                 style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f),
+                color = secondaryColor(),
                 textAlign = TextAlign.Center
             )
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(28.dp))
 
             if (state.phase == ReturningPhase.SELECTING) {
                 Text(
@@ -261,21 +255,20 @@ internal fun ReturningUserStep(container: AppContainer, vm: OnboardingViewModel,
                         .fillMaxWidth()
                         .padding(bottom = 10.dp)
                 )
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(OnboardingLayout.Spacing)) {
                     ReturningSourceCard(
                         icon = Icons.Outlined.CloudDownload,
-                        tile = DriveTileGradient,
+                        tile = DriveTile,
                         title = stringResource(R.string.returning_drive_title),
                         detail = stringResource(R.string.returning_drive_detail),
                         note = stringResource(R.string.returning_drive_note),
                         selected = ReturningSource.DRIVE in state.selected,
                         enabled = true,
-                        animate = animate,
                         onToggle = { vm.toggleReturningSource(ReturningSource.DRIVE) }
                     )
                     ReturningSourceCard(
                         icon = Icons.Filled.Favorite,
-                        tile = HealthTileGradient,
+                        tile = HealthTile,
                         title = stringResource(R.string.returning_health_title),
                         detail = stringResource(R.string.returning_health_detail),
                         note = when (healthAvailability) {
@@ -285,7 +278,6 @@ internal fun ReturningUserStep(container: AppContainer, vm: OnboardingViewModel,
                         },
                         selected = ReturningSource.HEALTH in state.selected,
                         enabled = healthAvailability == HealthConnectAvailability.AVAILABLE,
-                        animate = animate,
                         onToggle = { vm.toggleReturningSource(ReturningSource.HEALTH) },
                         // Tapping it opens the Play Store instead of picking an unusable source.
                         onDisabledClick = if (healthAvailability == HealthConnectAvailability.PROVIDER_UPDATE_REQUIRED) {
@@ -301,51 +293,29 @@ internal fun ReturningUserStep(container: AppContainer, vm: OnboardingViewModel,
             Spacer(Modifier.height(24.dp))
         }
 
-        Column(
-            Modifier
-                .fillMaxWidth()
-                .padding(top = 8.dp, bottom = 16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            when (state.phase) {
-                ReturningPhase.SELECTING -> {
-                    GradientButton(
-                        text = stringResource(R.string.action_continue),
-                        enabled = state.canContinue,
-                        onClick = onContinue
+        when (state.phase) {
+            ReturningPhase.SELECTING -> OnboardingFooter(
+                text = stringResource(R.string.action_continue),
+                enabled = state.canContinue,
+                onClick = onContinue
+            ) {
+                OnboardingQuietButton(stringResource(R.string.returning_start_fresh), onClick = vm::startFresh)
+            }
+            // As high as the footer, so the page doesn't jump while it works.
+            ReturningPhase.RUNNING -> Spacer(Modifier.height(12.dp + 54.dp + 2.dp + OnboardingLayout.QuietSlot))
+            ReturningPhase.FINISHED -> OnboardingFooter(
+                text = stringResource(
+                    if (state.restoredSetup) R.string.action_continue else R.string.returning_continue_setup
+                ),
+                enabled = !state.restartRequested,
+                onClick = vm::finishReturning
+            ) {
+                if (state.anyStepUnfinished) {
+                    OnboardingQuietButton(
+                        stringResource(R.string.action_retry),
+                        onClick = vm::retryReturning,
+                        color = AppColors.Calorie
                     )
-                    Spacer(Modifier.height(4.dp))
-                    TextButton(onClick = vm::startFresh, modifier = Modifier.heightIn(min = 48.dp)) {
-                        Text(
-                            stringResource(R.string.returning_start_fresh),
-                            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.65f),
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.SemiBold
-                        )
-                    }
-                }
-                ReturningPhase.RUNNING -> Spacer(Modifier.height(56.dp + 4.dp + 48.dp))
-                ReturningPhase.FINISHED -> {
-                    GradientButton(
-                        text = stringResource(
-                            if (state.restoredSetup) R.string.action_continue else R.string.returning_continue_setup
-                        ),
-                        enabled = !state.restartRequested,
-                        onClick = vm::finishReturning
-                    )
-                    Spacer(Modifier.height(4.dp))
-                    if (state.anyStepUnfinished) {
-                        TextButton(onClick = vm::retryReturning, modifier = Modifier.heightIn(min = 48.dp)) {
-                            Text(
-                                stringResource(R.string.action_retry),
-                                color = AppColors.Calorie,
-                                style = MaterialTheme.typography.titleSmall,
-                                fontWeight = FontWeight.SemiBold
-                            )
-                        }
-                    } else {
-                        Spacer(Modifier.height(48.dp))
-                    }
                 }
             }
         }
@@ -383,40 +353,24 @@ internal fun ReturningUserStep(container: AppContainer, vm: OnboardingViewModel,
 @Composable
 private fun ReturningSourceCard(
     icon: ImageVector,
-    tile: List<Color>,
+    tile: Color,
     title: String,
     detail: String,
     note: String?,
     selected: Boolean,
     enabled: Boolean,
-    animate: Boolean,
     onToggle: () -> Unit,
     onDisabledClick: (() -> Unit)? = null
 ) {
-    // The onboarding card surface and outline; picked cards get a solid accent border.
-    val shape = RoundedCornerShape(20.dp)
-    val border = if (selected) {
-        Modifier.border(BorderStroke(2.dp, AppColors.Calorie), shape)
-    } else {
-        Modifier.border(BorderStroke(1.dp, MaterialTheme.colorScheme.onBackground.copy(alpha = 0.08f)), shape)
-    }
     val interaction = when {
         enabled -> Modifier.toggleable(value = selected, role = Role.Checkbox, onValueChange = { onToggle() })
         onDisabledClick != null -> Modifier.clickable(role = Role.Button, onClick = onDisabledClick)
         else -> Modifier
     }
     val contentAlpha = if (enabled) 1f else 0.5f
-    FudGlassSurface(
-        modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(min = 48.dp)
-            .then(border)
-            .then(interaction),
-        cornerRadius = 20.dp,
-        padding = 16.dp
-    ) {
+    OnboardingCard(selected = selected, interaction = interaction) {
         Row(verticalAlignment = Alignment.Top) {
-            GradientTile(icon = icon, colors = tile, alpha = contentAlpha)
+            SourceTile(icon = icon, color = tile, alpha = contentAlpha)
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
                 Text(
@@ -441,63 +395,27 @@ private fun ReturningSourceCard(
                 }
             }
             Spacer(Modifier.width(10.dp))
-            if (enabled) SelectionCheck(selected = selected, animate = animate)
+            if (enabled) OnboardingCheckmark(checked = selected)
         }
     }
 }
 
 @Composable
-private fun GradientTile(icon: ImageVector, colors: List<Color>, alpha: Float, size: Dp = 56.dp) {
+private fun SourceTile(icon: ImageVector, color: Color, alpha: Float, size: Dp = 52.dp) {
     Box(
         Modifier
             .size(size)
-            .clip(RoundedCornerShape(16.dp))
-            .background(Brush.linearGradient(colors.map { it.copy(alpha = it.alpha * alpha) })),
+            .background(color.copy(alpha = alpha), RoundedCornerShape(14.dp)),
         contentAlignment = Alignment.Center
     ) {
-        Icon(icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(size * 0.5f))
-    }
-}
-
-/** The card's check: a solid accent circle that scales in when picked (instantly with
- *  animations off). */
-@Composable
-private fun SelectionCheck(selected: Boolean, animate: Boolean) {
-    val pop = remember { Animatable(if (selected) 1f else 0f) }
-    LaunchedEffect(selected) {
-        val target = if (selected) 1f else 0f
-        if (animate) {
-            pop.animateTo(target, spring(stiffness = Spring.StiffnessMedium))
-        } else {
-            pop.snapTo(target)
-        }
-    }
-    Box(
-        Modifier
-            .padding(top = 2.dp)
-            .size(26.dp)
-            .border(1.5.dp, MaterialTheme.colorScheme.onBackground.copy(alpha = 0.22f), CircleShape),
-        contentAlignment = Alignment.Center
-    ) {
-        if (pop.value > 0f) {
-            Box(
-                Modifier
-                    .size(26.dp)
-                    .scale(pop.value)
-                    .clip(CircleShape)
-                    .background(AppColors.Calorie),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(Icons.Filled.Check, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp))
-            }
-        }
+        Icon(icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(size * 0.46f))
     }
 }
 
 /** One row per picked source: waiting, working, then how it went. */
 @Composable
 private fun ReturningStepList(state: ReturningUserState, animate: Boolean) {
-    FudGlassSurface(modifier = Modifier.fillMaxWidth(), cornerRadius = 20.dp, padding = 18.dp) {
+    OnboardingCard(padding = 20.dp) {
         Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
             for (step in state.steps) {
                 val title = stringResource(
@@ -524,8 +442,8 @@ private fun ReturningStepList(state: ReturningUserState, animate: Boolean) {
                 }
                 ReturningStepRow(
                     tile = when (step.source) {
-                        ReturningSource.DRIVE -> DriveTileGradient
-                        ReturningSource.HEALTH -> HealthTileGradient
+                        ReturningSource.DRIVE -> DriveTile
+                        ReturningSource.HEALTH -> HealthTile
                     },
                     icon = when (step.source) {
                         ReturningSource.DRIVE -> Icons.Outlined.CloudDownload
@@ -543,7 +461,7 @@ private fun ReturningStepList(state: ReturningUserState, animate: Boolean) {
 
 @Composable
 private fun ReturningStepRow(
-    tile: List<Color>,
+    tile: Color,
     icon: ImageVector,
     title: String,
     detail: String,
@@ -551,7 +469,7 @@ private fun ReturningStepRow(
     animate: Boolean
 ) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        GradientTile(icon = icon, colors = tile, alpha = if (status == ReturningStepStatus.WAITING) 0.45f else 1f, size = 44.dp)
+        SourceTile(icon = icon, color = tile, alpha = if (status == ReturningStepStatus.WAITING) 0.45f else 1f, size = 44.dp)
         Spacer(Modifier.width(14.dp))
         Column(
             Modifier
@@ -632,32 +550,6 @@ private fun StatusDot(pop: Float, background: Color, icon: ImageVector, descript
         contentAlignment = Alignment.Center
     ) {
         Icon(icon, contentDescription = description, tint = Color.White, modifier = Modifier.size(15.dp))
-    }
-}
-
-/** Onboarding's calorie-gradient Get Started capsule; disabled, it uses the same faded fill
- *  as the Health Connect step's unavailable button. */
-@Composable
-private fun GradientButton(text: String, enabled: Boolean, onClick: () -> Unit) {
-    val disabled = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.15f)
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(56.dp)
-            .clip(RoundedCornerShape(14.dp))
-            .background(
-                if (enabled) Brush.horizontalGradient(listOf(AppColors.CalorieStart, AppColors.CalorieEnd))
-                else Brush.horizontalGradient(listOf(disabled, disabled))
-            )
-            .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text,
-            color = Color.White,
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.SemiBold
-        )
     }
 }
 

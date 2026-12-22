@@ -1,9 +1,13 @@
 package com.apoorvdarshan.calorietracker.ui.onboarding
 
 import com.apoorvdarshan.calorietracker.models.AIProvider
+import com.apoorvdarshan.calorietracker.models.Gender
+import com.apoorvdarshan.calorietracker.models.WeightGoal
+import com.apoorvdarshan.calorietracker.services.ai.GoalCalculation
 import com.apoorvdarshan.calorietracker.services.hosted.AiAccessMode
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -136,5 +140,79 @@ class OnboardingStateTest {
         assertEquals(OnboardingAiPhase.HOSTED, startingFree.aiPhaseForProviderStep())
         // A key typed in before choosing Start Free does not pull the step back to it.
         assertEquals(OnboardingAiPhase.HOSTED, startingFree.copy(apiKey = "saved").aiPhaseForProviderStep())
+    }
+
+    @Test
+    fun sexHasToBeChosen() {
+        val state = OnboardingState(step = OnboardingStep.GENDER)
+        assertNull(state.gender)
+        assertFalse(state.canAdvance)
+        assertTrue(state.copy(gender = Gender.FEMALE).canAdvance)
+    }
+
+    @Test
+    fun theTargetHasToMatchTheGoal() {
+        val lose = OnboardingState(
+            step = OnboardingStep.GOAL_WEIGHT, goal = WeightGoal.LOSE, weightMetric = true, weightKg = 70.0
+        )
+        assertTrue(lose.copy(goalWeightKg = 69.9).canAdvance)
+        assertFalse(lose.copy(goalWeightKg = 70.0).canAdvance)
+        assertFalse(lose.copy(goalWeightKg = 71.0).canAdvance)
+        val gain = lose.copy(goal = WeightGoal.GAIN)
+        assertTrue(gain.copy(goalWeightKg = 70.1).canAdvance)
+        assertFalse(gain.copy(goalWeightKg = 70.0).canAdvance)
+        assertFalse(gain.copy(goalWeightKg = 65.0).canAdvance)
+    }
+
+    @Test
+    fun weightsThatLookTheSameOnTheWheelsCountAsNoChange() {
+        // Both read 70.0 kg.
+        val state = OnboardingState(
+            step = OnboardingStep.GOAL_WEIGHT, goal = WeightGoal.LOSE, weightMetric = true,
+            weightKg = 70.04, goalWeightKg = 69.96
+        )
+        assertFalse(state.canAdvance)
+    }
+
+    @Test
+    fun theTargetStartsInTheDirectionOfTheGoal() {
+        val kg = OnboardingState(goal = WeightGoal.LOSE, weightMetric = true, weightKg = 70.0)
+        assertEquals(65.0, kg.withTargetSeeded().goalWeightKg, 0.001)
+        assertEquals(75.0, kg.copy(goal = WeightGoal.GAIN).withTargetSeeded().goalWeightKg, 0.001)
+        val lbs = kg.copy(weightMetric = false).withTargetSeeded()
+        assertEquals(10.0, (lbs.shownWeightKg - lbs.shownGoalWeightKg) * 2.20462, 0.06)
+    }
+
+    @Test
+    fun outsideWorkoutsReachTheProfileThePlanIsMadeFrom() {
+        val state = OnboardingState(gender = Gender.FEMALE)
+        assertFalse(state.buildProfile().trainsOutsideApp)
+        assertTrue(state.copy(trainsOutsideApp = true).buildProfile().trainsOutsideApp)
+    }
+
+    @Test
+    fun maintainingLeavesTargetAndPaceOutOfTheProfile() {
+        val profile = OnboardingState(gender = Gender.MALE, goal = WeightGoal.MAINTAIN, goalWeightKg = 60.0).buildProfile()
+        assertNull(profile.goalWeightKg)
+        assertNull(profile.weeklyChangeKg)
+    }
+
+    @Test
+    fun theBuildingPageEndsOnlyOnceThePlanIsThere() {
+        val building = OnboardingState(step = OnboardingStep.BUILDING_PLAN)
+        assertFalse(building.canAdvance)
+        assertTrue(building.copy(plan = PlanValues(2000, 150, 200, 66)).canAdvance)
+    }
+
+    @Test
+    fun onlyChangedNumbersCountAsAnEditedPlan() {
+        val calculated = GoalCalculation(2000, 150, 200, 66)
+        val state = OnboardingState(gender = Gender.MALE, calculatedPlan = calculated, plan = calculated.values)
+        assertFalse(state.planEdited)
+        val edited = state.copy(plan = state.plan!!.withCalories(2100))
+        assertTrue(edited.planEdited)
+        val profile = edited.buildProfile()
+        assertEquals(2100, profile.effectiveCalories)
+        assertEquals(edited.plan!!.carbs, profile.effectiveCarbs)
     }
 }

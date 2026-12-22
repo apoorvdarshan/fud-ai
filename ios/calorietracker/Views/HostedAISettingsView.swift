@@ -197,23 +197,101 @@ struct HostedPaywallCatalog {
     var creditPackIDs: [String] = []
     var creditPacks: [String: Package] = [:]
 
-    var hasSubscriptions: Bool { subscriptions.values.contains { !$0.isEmpty } }
     var hasCreditPacks: Bool { !creditPackIDs.isEmpty }
 }
 
+// MARK: - Sample store data (Debug simulator only)
+
+#if DEBUG && targetEnvironment(simulator)
+/// A plain Simulator run gets no prices from the store. With `--ui-testing-paywall-samples`
+/// (alongside `--ui-testing`) the paywall and the credits sheet show these sample products
+/// instead, for pictures and layout checks. Nothing here is compiled into a device or Release
+/// build, and a sample can't be bought.
+///
+/// `-paywallSample <name>` picks the state: `offer` (the default), `freeDone` (free scans used
+/// up, 12 meals logged), `freeDoneShort` (the same with the meals really in the diary), `plus`,
+/// `pro`, `loading` or `unavailable`. With either `freeDone` and `-aiAccessMode hosted`, a food
+/// described on Home gets a sample answer that uses the last free scan.
+enum HostedPaywallSample: String {
+    case offer, freeDone, freeDoneShort, plus, pro, loading, unavailable
+
+    static let current: HostedPaywallSample? = {
+        let arguments = CommandLine.arguments
+        guard arguments.contains("--ui-testing"), arguments.contains("--ui-testing-paywall-samples") else { return nil }
+        return UserDefaults.standard.string(forKey: "paywallSample").flatMap(HostedPaywallSample.init(rawValue:)) ?? .offer
+    }()
+
+    var activePlan: HostedPlan {
+        switch self {
+        case .plus: .plus
+        case .pro: .pro
+        default: .none
+        }
+    }
+
+    var freeScansAreDone: Bool { self == .freeDone || self == .freeDoneShort }
+
+    /// Nil when this launch isn't about the last free scan.
+    static func scanWithLastFreeScan() -> GeminiService.FoodAnalysis? {
+        guard current?.freeScansAreDone == true else { return nil }
+        HostedAIQuotaManager.shared.apply(HostedAIQuotaSnapshot(
+            plan: .none, day: HostedAIConstants.freeUsageDay,
+            dailyUsed: HostedAIConstants.freeActions, dailyLimit: HostedAIConstants.freeActions, creditBank: 0
+        ))
+        return GeminiService.FoodAnalysis(
+            name: "Oatmeal", calories: 300, protein: 10, carbs: 50, fat: 6, servingSizeGrams: 250
+        )
+    }
+
+    func packages(for plan: HostedPlan) -> [Package] {
+        guard self != .loading, self != .unavailable else { return [] }
+        let isPro = plan == .pro
+        return [
+            Self.package(isPro ? HostedAIConstants.proMonthlyProductID : HostedAIConstants.plusMonthlyProductID,
+                         price: isPro ? "19.99" : "8.99", type: .monthly, period: .init(value: 1, unit: .month)),
+            Self.package(isPro ? HostedAIConstants.proYearlyProductID : HostedAIConstants.plusYearlyProductID,
+                         price: isPro ? "179.99" : "39.99", type: .annual, period: .init(value: 1, unit: .year)),
+        ] + Self.creditPacks
+    }
+
+    static var creditPacks: [Package] {
+        [
+            package(HostedAIConstants.credits50ProductID, price: "1.99"),
+            package(HostedAIConstants.credits150ProductID, price: "4.99"),
+            package(HostedAIConstants.credits400ProductID, price: "9.99"),
+        ]
+    }
+
+    private static func package(
+        _ productID: String, price: String, type: PackageType = .custom, period: SubscriptionPeriod? = nil
+    ) -> Package {
+        let amount = Decimal(string: price) ?? 0
+        let product = TestStoreProduct(
+            localizedTitle: "Sample", price: amount, currencyCode: "USD",
+            localizedPriceString: amount.formatted(.currency(code: "USD")), productIdentifier: productID,
+            productType: period == nil ? .consumable : .autoRenewableSubscription, localizedDescription: "Sample",
+            subscriptionPeriod: period, locale: .current
+        )
+        return Package(identifier: productID, packageType: type, storeProduct: product.toStoreProduct(),
+                       offeringIdentifier: "sample", webCheckoutUrl: nil)
+    }
+}
+#endif
+
 // MARK: - Paywall
 
-/// Hosted AI paywall: Fud AI logo hero → Plus/Pro plan cards with a
-/// monthly/yearly toggle → pinned subscribe CTA, with credit packs demoted to a
-/// secondary section. Styled like the rest of the app (app card / accent
-/// colour, rounded fonts, minimal chrome). Purchase/restore plumbing is
-/// unchanged from the original List-based sheet; only the presentation differs.
+/// Hosted AI paywall: header → what Plus costs (yearly and monthly option cards) → what's
+/// included → credit packs, with the subscribe button and its terms pinned below. It shares the
+/// onboarding's look (24 at the sides, corner 18 cards, the same main button), written out here
+/// so every type stays concrete (see the crash notes above).
 struct HostedPaywallView: View {
     private static let plans: [HostedPlan] = [.plus, .pro]
     private static let termsURL = URL(string: "https://fud-ai.app/terms.html")!
     private static let privacyURL = URL(string: "https://fud-ai.app/privacy.html")!
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     var onSubscribed: (() -> Void)? = nil
     /// The way out to an own key under the purchase button. Onboarding leaves it out:
     /// the choice was just made there, and Settings is not on screen yet.
@@ -223,43 +301,48 @@ struct HostedPaywallView: View {
     @State private var errorMessage: String?
     @State private var isRestoring = false
     @State private var restoreMessage: String?
-    @State private var selectedPlan: HostedPlan = .plus
     @State private var selectedPeriod: HostedBillingPeriod = .yearly
     @State private var didFinishInitialLoad = false
 
     private var isBusy: Bool { purchasingID != nil || isRestoring }
 
+    /// From this text size on, the cards put the price under the name, and only the button stays
+    /// pinned: its terms and links move into the page, which would otherwise be mostly bar.
+    private var usesLargeText: Bool { dynamicTypeSize >= .xxxLarge }
+
     var body: some View {
         NavigationStack {
             ScrollView(showsIndicators: false) {
-                VStack(spacing: 24) {
-                    hero
+                VStack(alignment: .leading, spacing: 28) {
+                    HostedPaywallHeader(title: headerTitle, subtitle: headerSubtitle, note: freeScansNote)
                     plansSection
-                    if catalog.hasSubscriptions {
-                        featureList
-                    }
+                    featureList
                     if catalog.hasCreditPacks {
                         creditPacksSection
                     }
+                    if usesLargeText {
+                        purchaseLinks
+                    }
                 }
-                .padding(.horizontal, 20)
-                .padding(.top, 4)
-                .padding(.bottom, 12)
+                .padding(.bottom, 24)
+                .frame(maxWidth: 560)
+                .padding(.horizontal, 24)
+                .frame(maxWidth: .infinity)
             }
             .background(AppColors.appBackground.ignoresSafeArea())
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 purchaseBar
             }
             .navigationBarTitleDisplayMode(.inline)
+            .toolbarBackground(AppColors.appBackground, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         dismiss()
                     } label: {
-                        Image(systemName: "xmark.circle.fill")
-                            .font(.title2)
-                            .symbolRenderingMode(.hierarchical)
-                            .foregroundStyle(.secondary)
+                        Image(systemName: "xmark")
+                            .font(.system(size: 15, weight: .semibold))
+                            .foregroundStyle(Color.secondary)
                     }
                     .accessibilityLabel("Close")
                 }
@@ -269,15 +352,7 @@ struct HostedPaywallView: View {
                 didFinishInitialLoad = true
                 reconcileSelection()
             }
-            .onChange(of: selectedPeriod) { _, _ in
-                reconcileSelection()
-            }
             .onChange(of: rc.offerings) { _, _ in
-                reconcileSelection()
-            }
-            // The plans on sale follow the active plan (a restore can end Pro while
-            // this sheet is open), so the selection has to follow it too.
-            .onChange(of: rc.activePlan) { _, _ in
                 reconcileSelection()
             }
             .alert("Purchase", isPresented: Binding(
@@ -299,118 +374,124 @@ struct HostedPaywallView: View {
         }
     }
 
-    // MARK: Hero
+    // MARK: Header
 
-    /// Same logo treatment as About / Meet the developer: the real app mark,
-    /// a short title, one quiet line. No decorative tile, glow or badges.
-    private var hero: some View {
-        VStack(spacing: 12) {
-            Image("onboardingLogo")
-                .resizable()
-                .scaledToFit()
-                .frame(width: 60, height: 60)
-                .accessibilityHidden(true)
+    /// Only the texts differ once the free scans are used up; the header stays the same view.
+    private var headline: PaywallHeadline {
+        PaywallHeadline(
+            needsPlan: needsPlan, freeScansLeft: freeScansLeft, offersOwnKey: showsOwnKeyLink, aiMeals: aiMeals
+        )
+    }
 
-            VStack(spacing: 4) {
-                Text("Hosted AI")
-                    .font(.system(.title2, design: .rounded, weight: .bold))
-                Text("Fud AI runs the models. No API keys, no setup.")
-                    .font(.system(.subheadline, design: .rounded))
-                    .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
-                    .fixedSize(horizontal: false, vertical: true)
-                if !rc.hasHostedEntitlement, HostedAIQuotaManager.shared.freeActionsRemaining > 0 {
-                    Text("Free scans left: \(HostedAIQuotaManager.shared.freeActionsRemaining)")
-                        .font(.system(.footnote, design: .rounded, weight: .semibold))
-                        .foregroundStyle(AppColors.calorie)
-                }
-            }
+    private var headerTitle: String {
+        switch headline {
+        case .plans: String(localized: "Hosted AI")
+        case .freeScansDone(let meals?): String(localized: "You've logged \(meals) meals")
+        case .freeScansDone(nil): String(localized: "Your free scans are used up")
         }
-        .frame(maxWidth: .infinity)
-        .padding(.top, 4)
+    }
+
+    private var headerSubtitle: String {
+        switch headline {
+        case .plans:
+            String(localized: "Fud AI runs the models. No API keys, no setup.")
+        case .freeScansDone(.some):
+            String(localized: "Your 3 free scans are used up. Keep going with Plus, or use your own AI key for free.")
+        case .freeScansDone(nil):
+            String(localized: "Keep going with Plus, or use your own AI key for free.")
+        }
+    }
+
+    /// The free scans someone without a plan still has; nil when there is nothing to say.
+    private var freeScansNote: String? {
+        guard activePlan == .none, freeScansLeft > 0 else { return nil }
+        return String(localized: "Free scans left: \(freeScansLeft)")
+    }
+
+    private var freeScansLeft: Int {
+        #if DEBUG && targetEnvironment(simulator)
+        if HostedPaywallSample.current?.freeScansAreDone == true { return 0 }
+        #endif
+        return HostedAIQuotaManager.shared.freeActionsRemaining
+    }
+
+    /// The app's own diary: the paywall also opens in windows that don't pass one down.
+    private var aiMeals: Int {
+        #if DEBUG && targetEnvironment(simulator)
+        if HostedPaywallSample.current == .freeDone { return 12 }
+        #endif
+        return PaywallHeadline.aiMealCount(DiaryShortcutService.liveFoodStore?.loggedEntries ?? [])
     }
 
     // MARK: Plans
 
-    @ViewBuilder
+    /// Only Plus is sold, so the choice is how often to pay. Pro is no longer sold; someone who
+    /// has it still sees it above the options.
     private var plansSection: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            if catalog.hasSubscriptions {
-                if availablePeriods.count > 1 {
-                    periodToggle
-                }
-                // Two explicit cards; deliberately not a ForEach over HostedPlan.
-                VStack(spacing: 8) {
-                    if let package = package(for: .plus) {
-                        planCard(plan: .plus, package: package)
-                    }
-                    // Pro is no longer sold. Someone who has it still sees their plan.
-                    if rc.activePlan == .pro, let package = package(for: .pro) {
-                        planCard(plan: .pro, package: package)
-                    }
-                }
-            } else {
+        VStack(alignment: .leading, spacing: 12) {
+            if activePlan == .pro {
+                HostedCurrentPlanRow(
+                    label: String(localized: "Current plan"),
+                    plan: HostedPlan.pro.displayName,
+                    detail: dailyActions(for: .pro)
+                )
+                .padding(.bottom, 12)
+            }
+            HostedPlanHeading(
+                title: HostedPlan.plus.displayName,
+                badge: activePlan == .plus ? String(localized: "Current plan") : nil,
+                detail: dailyActions(for: .plus)
+            )
+            if availablePeriods.isEmpty {
                 HostedPlansStatusCard(
-                    isLoading: rc.isLoadingOfferings || !didFinishInitialLoad,
+                    isLoading: isLoadingPlans,
                     retry: { Task { await rc.loadOfferings() } }
                 )
+            } else {
+                // Two explicit cards; deliberately not a ForEach over HostedBillingPeriod.
+                if let package = package(for: .yearly) {
+                    optionCard(period: .yearly, package: package)
+                }
+                if let package = package(for: .monthly) {
+                    optionCard(period: .monthly, package: package)
+                }
+                if usesLargeText {
+                    HostedRenewalNote(text: ctaDetail, isCentered: false)
+                }
             }
         }
     }
 
-    /// Two fixed buttons in a plain `HStack`; see the crash notes above.
-    private var periodToggle: some View {
-        HStack(spacing: 4) {
-            HostedPeriodButton(
-                title: HostedBillingPeriod.monthly.title,
-                savingsLabel: nil,
-                isSelected: selectedPeriod == .monthly,
-                action: { select(period: .monthly) }
-            )
-            HostedPeriodButton(
-                title: HostedBillingPeriod.yearly.title,
-                savingsLabel: yearlySavingsLabel,
-                isSelected: selectedPeriod == .yearly,
-                action: { select(period: .yearly) }
-            )
-        }
-        .padding(3)
-        .background(AppColors.appCard, in: Capsule())
-        .disabled(isBusy)
+    private func dailyActions(for plan: HostedPlan) -> String {
+        String(localized: "\(HostedAIConstants.dailyLimit(for: plan)) AI actions every day")
+    }
+
+    /// Builds the concrete card for one billing period. The returned type is always exactly
+    /// `HostedOptionCard`; everything that differs is in stored values.
+    private func optionCard(period: HostedBillingPeriod, package: Package) -> HostedOptionCard {
+        let product = package.storeProduct
+        let savings = period == .yearly ? yearlySavingsLabel : nil
+        let perMonth = monthlyEquivalent(for: product).map { String(localized: "≈ \($0) / mo") }
+        let spoken = [period.title, "\(product.localizedPriceString) \(period.perUnit)", perMonth, savings]
+        return HostedOptionCard(
+            title: period.title,
+            savings: savings,
+            price: product.localizedPriceString,
+            perUnit: period.perUnit,
+            perMonth: perMonth,
+            isSelected: selectedPeriod == period,
+            isEnabled: !isBusy,
+            isStacked: usesLargeText,
+            accessibilityLabel: spoken.compactMap { $0 }.joined(separator: ", "),
+            identifier: "hostedPaywall.\(period.rawValue)",
+            action: { select(period: period) }
+        )
     }
 
     private func select(period: HostedBillingPeriod) {
-        withAnimation(.snappy) { selectedPeriod = period }
-    }
-
-    /// Builds the concrete card view for one plan. The returned type is always
-    /// exactly `HostedPlanCard`; all per-plan variation is in stored values.
-    private func planCard(plan: HostedPlan, package: Package) -> HostedPlanCard {
-        let product = package.storeProduct
-        let period = HostedBillingPeriod(package: package) ?? selectedPeriod
-        let dailyLimit = HostedAIConstants.dailyLimit(for: plan)
-
-        // Only a functional marker; no marketing badges on the cards.
-        let badge: String? = rc.activePlan == plan ? String(localized: "Current plan") : nil
-
-        let priceDetail: String
-        if let perMonth = monthlyEquivalent(for: product) {
-            priceDetail = String(localized: "≈ \(perMonth) / mo")
-        } else {
-            priceDetail = period.perUnit
-        }
-
-        return HostedPlanCard(
-            title: plan.displayName,
-            badge: badge,
-            subtitle: String(localized: "\(dailyLimit) AI actions every day"),
-            price: product.localizedPriceString,
-            priceDetail: priceDetail,
-            isSelected: selectedPlan == plan,
-            isEnabled: !isBusy,
-            accessibilityLabel: "\(product.localizedTitle), \(product.localizedPriceString) \(period.perUnit)",
-            action: { withAnimation(.snappy) { selectedPlan = plan } }
-        )
+        guard selectedPeriod != period else { return }
+        AppHaptics.selection()
+        withAnimation(reduceMotion ? nil : .snappy(duration: 0.2)) { selectedPeriod = period }
     }
 
     // MARK: Features
@@ -418,25 +499,22 @@ struct HostedPaywallView: View {
     private var featureList: some View {
         VStack(alignment: .leading, spacing: 10) {
             HostedSectionTitle("What's included")
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: 14) {
                 HostedFeatureRow(
-                    icon: "camera.viewfinder",
                     title: String(localized: "Every AI feature"),
                     detail: String(localized: "Photo, voice and text logging, Coach, and workout AI.")
                 )
                 HostedFeatureRow(
-                    icon: "clock.arrow.circlepath",
                     title: String(localized: "Daily allowance"),
                     detail: String(localized: "Resets at midnight UTC. Credit packs cover busy days.")
                 )
                 HostedFeatureRow(
-                    icon: "lock.shield",
                     title: String(localized: "Only your request is sent"),
                     detail: String(localized: "Your diary and history stay on this device. Cancel anytime in the App Store.")
                 )
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 14)
+            .padding(16)
+            .frame(maxWidth: .infinity, alignment: .leading)
             .background(HostedCardBackground())
         }
     }
@@ -474,10 +552,15 @@ struct HostedPaywallView: View {
 
     // MARK: Purchase bar
 
-    /// Flat, single-colour CTA in the app accent (no gradient or drop shadow);
-    /// disclosure and legal links stay small and secondary.
+    /// False while there is nothing to buy (loading, or no plans). The button is then grey with
+    /// dark text: `.plain` dims a disabled label by about half, and white text on a faded accent
+    /// can't be read in light mode.
+    private var canSubscribe: Bool { selectedPackage != nil }
+
+    /// The button, what it costs, and the small links, on the page's own colour. The page fades
+    /// out just above it instead of ending at an edge.
     private var purchaseBar: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: 0) {
             Button {
                 if let package = selectedPackage {
                     Task { await purchase(package) }
@@ -491,76 +574,67 @@ struct HostedPaywallView: View {
                         .opacity(isPurchasingSelectedPackage ? 1 : 0)
                 }
                 .font(.system(.body, design: .rounded, weight: .semibold))
-                .foregroundStyle(.white)
-                .frame(maxWidth: .infinity)
-                .frame(height: 52)
-                .background(AppColors.calorie, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .multilineTextAlignment(.center)
+                .foregroundStyle(canSubscribe ? Color.white : Color.primary)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 8)
+                .frame(maxWidth: .infinity, minHeight: 54)
+                .background(
+                    canSubscribe ? AppColors.calorie : Color.primary.opacity(0.14),
+                    in: RoundedRectangle(cornerRadius: 16, style: .continuous)
+                )
+                .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
             }
             .buttonStyle(.plain)
-            .disabled(selectedPackage == nil || isBusy)
-            .opacity(selectedPackage == nil ? 0.45 : 1)
+            .disabled(!canSubscribe || isBusy)
+            .accessibilityIdentifier("hostedPaywall.subscribe")
 
-            Text(ctaDetail)
-                .font(.system(.caption, design: .rounded))
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(height: ctaDetail.isEmpty ? 0 : nil)
-                .opacity(ctaDetail.isEmpty ? 0 : 1)
-                .accessibilityHidden(ctaDetail.isEmpty)
+            if !usesLargeText {
+                HostedRenewalNote(text: ctaDetail, isCentered: true)
+                    .padding(.top, ctaDetail.isEmpty ? 0 : 10)
+                purchaseLinks
+                    .padding(.top, 4)
+            }
+        }
+        .padding(.top, 12)
+        .padding(.bottom, usesLargeText ? 12 : 0)
+        .frame(maxWidth: 560)
+        .padding(.horizontal, 24)
+        .frame(maxWidth: .infinity)
+        .background(AppColors.appBackground.ignoresSafeArea())
+        .overlay(alignment: .top) {
+            LinearGradient(
+                colors: [AppColors.appBackground.opacity(0), AppColors.appBackground],
+                startPoint: .top, endPoint: .bottom
+            )
+            .frame(height: 20)
+            .offset(y: -20)
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+        }
+    }
 
-            // Always in the tree (see the crash notes above); collapsed for a subscriber.
-            Button {
+    private var purchaseLinks: HostedPurchaseLinks {
+        HostedPurchaseLinks(
+            offersOwnKey: offersOwnKeyLink,
+            isRestoring: isRestoring,
+            isBusy: isBusy,
+            isStacked: usesLargeText,
+            termsURL: Self.termsURL,
+            privacyURL: Self.privacyURL,
+            useOwnKey: {
                 AIModeSettings.mode = .byok
                 dismiss()
                 VoiceAssistantNavigator.shared.show(.settings, settingsSection: .aiProviders)
-            } label: {
-                Text("Use my own AI key instead (free)")
-                    .font(.system(.footnote, design: .rounded, weight: .semibold))
-                    .foregroundStyle(AppColors.calorie)
-                    .frame(maxWidth: .infinity)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .disabled(isBusy || !offersOwnKeyLink)
-            .frame(height: offersOwnKeyLink ? nil : 0)
-            .opacity(offersOwnKeyLink ? 1 : 0)
-            .accessibilityHidden(!offersOwnKeyLink)
-            .accessibilityIdentifier("hostedPaywall.useOwnKey")
-
-            HStack(spacing: 6) {
-                Button {
-                    Task { await restore() }
-                } label: {
-                    HStack(spacing: isRestoring ? 6 : 0) {
-                        ProgressView()
-                            .controlSize(.mini)
-                            .frame(width: isRestoring ? nil : 0)
-                            .opacity(isRestoring ? 1 : 0)
-                        Text("Restore Purchases")
-                    }
-                }
-                .disabled(isBusy)
-                Text("·")
-                Link("Terms", destination: Self.termsURL)
-                Text("·")
-                Link("Privacy", destination: Self.privacyURL)
-            }
-            .font(.system(.caption, design: .rounded, weight: .medium))
-            .foregroundStyle(.secondary)
-            .tint(.secondary)
-        }
-        .padding(.horizontal, 20)
-        .padding(.top, 10)
-        .padding(.bottom, 6)
-        .background(.bar)
+            },
+            restore: { Task { await restore() } }
+        )
     }
 
     /// Someone without a plan can always carry on with their own key, free. Not shown to
     /// someone already running on a key of their own that is set up: it would change nothing.
     private var offersOwnKeyLink: Bool {
-        showsOwnKeyLink && !rc.hasHostedEntitlement
+        showsOwnKeyLink && activePlan == .none
             && (AIModeSettings.isHosted || !AIGate.ownProviderReady)
     }
 
@@ -573,6 +647,39 @@ struct HostedPaywallView: View {
         return product.localizedTitle
     }
 
+    // MARK: Store state
+
+    /// These four read the store's answer. In a Debug simulator run started for pictures they
+    /// read the sample products instead (see `HostedPaywallSample`).
+    private var activePlan: HostedPlan {
+        #if DEBUG && targetEnvironment(simulator)
+        if let sample = HostedPaywallSample.current { return sample.activePlan }
+        #endif
+        return rc.activePlan
+    }
+
+    /// RevenueCat has answered that there is no plan.
+    private var needsPlan: Bool {
+        #if DEBUG && targetEnvironment(simulator)
+        if let sample = HostedPaywallSample.current { return sample.activePlan == .none }
+        #endif
+        return rc.hasLoadedCustomerInfo && rc.activePlan == .none
+    }
+
+    private func availablePackages(for plan: HostedPlan) -> [Package]? {
+        #if DEBUG && targetEnvironment(simulator)
+        if let sample = HostedPaywallSample.current { return sample.packages(for: plan) }
+        #endif
+        return rc.offerings?.offering(identifier: plan.rawValue)?.availablePackages
+    }
+
+    private var isLoadingPlans: Bool {
+        #if DEBUG && targetEnvironment(simulator)
+        if let sample = HostedPaywallSample.current { return sample == .loading }
+        #endif
+        return rc.isLoadingOfferings || !didFinishInitialLoad
+    }
+
     // MARK: Catalog
 
     /// Splits the `plus` / `pro` offerings into subscriptions keyed by plan and
@@ -581,15 +688,14 @@ struct HostedPaywallView: View {
     private var catalog: HostedPaywallCatalog {
         var result = HostedPaywallCatalog()
         for plan in Self.plans {
-            guard let packages = rc.offerings?.offering(identifier: plan.rawValue)?.availablePackages else { continue }
+            guard let packages = availablePackages(for: plan) else { continue }
             for package in packages {
                 let product = package.storeProduct
                 let isSubscription = product.productCategory == .subscription
                     || HostedAIConstants.subscriptionProductIDs.contains(product.productIdentifier)
                 if isSubscription {
-                    // Only the plans on sale to this user: a period that just a hidden
-                    // plan offers must not appear in the toggle with no card under it.
-                    if rc.offeredPlans.contains(plan), let period = HostedBillingPeriod(package: package) {
+                    // Only the plans on sale to this user.
+                    if RevenueCatManager.offeredPlans(activePlan: activePlan).contains(plan), let period = HostedBillingPeriod(package: package) {
                         result.subscriptions[plan, default: [:]][period] = package
                     }
                 } else if HostedAIConstants.creditAmount(for: product.productIdentifier) != nil {
@@ -603,27 +709,18 @@ struct HostedPaywallView: View {
         return result
     }
 
+    /// How Plus can be paid for, from what the store returned.
     private var availablePeriods: [HostedBillingPeriod] {
-        let catalog = self.catalog
-        return HostedBillingPeriod.allCases.filter { period in
-            Self.plans.contains { catalog.subscriptions[$0]?[period] != nil }
-        }
+        let plus = catalog.subscriptions[.plus] ?? [:]
+        return HostedBillingPeriod.allCases.filter { plus[$0] != nil }
     }
 
-    /// The package shown on a plan card for the selected period only. A plan
-    /// that doesn't offer the selected period gets no card, so the toggle, the
-    /// displayed price and the purchased product always share one term.
-    private func package(for plan: HostedPlan) -> Package? {
-        catalog.subscriptions[plan]?[selectedPeriod]
-    }
-
-    /// Plans that render a card for the selected period, in display order.
-    private var visiblePlans: [HostedPlan] {
-        Self.plans.filter { ($0 != .pro || rc.activePlan == .pro) && package(for: $0) != nil }
+    private func package(for period: HostedBillingPeriod) -> Package? {
+        catalog.subscriptions[.plus]?[period]
     }
 
     private var selectedPackage: Package? {
-        package(for: selectedPlan)
+        package(for: selectedPeriod)
     }
 
     private var isPurchasingSelectedPackage: Bool {
@@ -631,52 +728,39 @@ struct HostedPaywallView: View {
         return purchasingID == package.storeProduct.productIdentifier
     }
 
-    /// Keeps the selection purchasable: snap the period to one the catalog
-    /// offers, then make sure the selected plan has a visible card for it.
-    /// Prefers a plan the user isn't already on so the CTA is never a no-op.
+    /// Keeps the selection purchasable: when the store doesn't offer the selected period, the
+    /// one it does offer is selected, so the card, the price and the button never disagree.
     private func reconcileSelection() {
         let periods = availablePeriods
         if !periods.isEmpty, !periods.contains(selectedPeriod) {
             selectedPeriod = periods.contains(.yearly) ? .yearly : periods[0]
         }
-        guard package(for: selectedPlan) == nil else { return }
-        let candidates = visiblePlans
-        if let plan = candidates.first(where: { $0 != rc.activePlan }) ?? candidates.first {
-            selectedPlan = plan
-        }
     }
 
     private var ctaTitle: String {
-        if let package = selectedPackage, rc.hasThreeDayTrial(package), !rc.hasHostedEntitlement {
-            return String(localized: "Try free for 3 days")
-        }
-        if rc.activePlan == .plus && selectedPlan == .pro {
-            return String(localized: "Upgrade to Pro")
-        }
-        return String(localized: "Subscribe to \(selectedPlan.displayName)")
+        String(localized: "Subscribe to \(HostedPlan.plus.displayName)")
     }
 
     /// Renewal disclosure under the CTA; empty while no package is selected.
     private var ctaDetail: String {
-        guard let package = selectedPackage else { return "" }
-        let product = package.storeProduct
-        if rc.hasThreeDayTrial(package), !rc.hasHostedEntitlement {
-            let minutes = selectedPlan == .plus ? 2 : 5
-            return String(localized: "3 days free, then \(product.localizedPriceString)/year. Renews automatically. Cancel before the trial ends to avoid a charge.")
-                + "\n" + String(localized: "Trial: 20 AI actions and \(minutes) voice minutes/day (UTC). Full plan limits after trial. Extra credits cost money.")
-        }
-        let period = HostedBillingPeriod(package: package) ?? selectedPeriod
-        return String(localized: "\(product.localizedPriceString) \(period.perUnit) · Renews automatically, cancel anytime.")
+        guard let product = selectedPackage?.storeProduct else { return "" }
+        return String(localized: "\(product.localizedPriceString) \(selectedPeriod.perUnit) · Renews automatically, cancel anytime.")
     }
 
-    /// Yearly discount versus paying monthly for the selected plan, only when
-    /// both prices exist in the same currency and the saving is meaningful.
+    /// Yearly discount versus paying monthly, only when both prices exist in the same currency
+    /// and the saving is meaningful.
     private var yearlySavingsPercent: Int? {
-        guard let monthly = catalog.subscriptions[selectedPlan]?[.monthly]?.storeProduct,
-              let yearly = catalog.subscriptions[selectedPlan]?[.yearly]?.storeProduct,
+        guard let monthly = package(for: .monthly)?.storeProduct,
+              let yearly = package(for: .yearly)?.storeProduct,
               monthly.currencyCode == yearly.currencyCode else { return nil }
-        let monthlyAnnualized = NSDecimalNumber(decimal: monthly.price * 12).doubleValue
-        let yearlyPrice = NSDecimalNumber(decimal: yearly.price).doubleValue
+        return Self.savingsPercent(monthly: monthly.price, yearly: yearly.price)
+    }
+
+    /// Whole percent a yearly price saves over twelve monthly ones; nil under 5%, where a tag
+    /// would say more than the saving does.
+    nonisolated static func savingsPercent(monthly: Decimal, yearly: Decimal) -> Int? {
+        let monthlyAnnualized = NSDecimalNumber(decimal: monthly * 12).doubleValue
+        let yearlyPrice = NSDecimalNumber(decimal: yearly).doubleValue
         guard monthlyAnnualized > 0, yearlyPrice < monthlyAnnualized else { return nil }
         let percent = Int(((1 - yearlyPrice / monthlyAnnualized) * 100).rounded())
         return percent >= 5 ? percent : nil
@@ -706,6 +790,12 @@ struct HostedPaywallView: View {
     private func purchase(_ package: Package) async {
         purchasingID = package.storeProduct.productIdentifier
         defer { purchasingID = nil }
+        #if DEBUG && targetEnvironment(simulator)
+        if HostedPaywallSample.current != nil {
+            try? await Task.sleep(for: .seconds(3))
+            return
+        }
+        #endif
         do {
             try await rc.purchase(package: package)
             AIModeSettings.mode = .hosted
@@ -719,6 +809,12 @@ struct HostedPaywallView: View {
     private func restore() async {
         isRestoring = true
         defer { isRestoring = false }
+        #if DEBUG && targetEnvironment(simulator)
+        if HostedPaywallSample.current != nil {
+            try? await Task.sleep(for: .seconds(3))
+            return
+        }
+        #endif
         do {
             try await rc.restorePurchases()
             if rc.hasHostedEntitlement {
@@ -742,13 +838,50 @@ struct HostedPaywallView: View {
 
 /// Card chrome shared by the paywall sections.
 struct HostedCardBackground: View {
+    var isSelected = false
+
     var body: some View {
         ZStack {
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
+            RoundedRectangle(cornerRadius: 18, style: .continuous)
                 .fill(AppColors.appCard)
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .strokeBorder(Color.primary.opacity(0.06), lineWidth: 1)
+            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                .fill(AppColors.calorie.opacity(isSelected ? 0.08 : 0))
+            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                .strokeBorder(
+                    isSelected ? AppColors.calorie : Color.primary.opacity(0.06),
+                    lineWidth: isSelected ? 1.5 : 1
+                )
         }
+    }
+}
+
+/// Title and one quiet line, left aligned like every onboarding page. The note under them (free
+/// scans left) collapses when there is none.
+struct HostedPaywallHeader: View {
+    let title: String
+    let subtitle: String
+    let note: String?
+    @ScaledMetric(relativeTo: .title) private var titleSize: CGFloat = 30
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(title)
+                .font(.system(size: titleSize, weight: .bold, design: .rounded))
+                .accessibilityAddTraits(.isHeader)
+            Text(subtitle)
+                .font(.system(.callout, design: .rounded))
+                .foregroundStyle(.secondary)
+                .padding(.top, 8)
+            Text(note ?? "")
+                .font(.system(.footnote, design: .rounded, weight: .semibold))
+                .foregroundStyle(AppColors.calorie)
+                .padding(.top, note == nil ? 0 : 8)
+                .frame(height: note == nil ? 0 : nil)
+                .opacity(note == nil ? 0 : 1)
+                .accessibilityHidden(note == nil)
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 
@@ -763,137 +896,263 @@ struct HostedSectionTitle: View {
         Text(title)
             .font(.system(.subheadline, design: .rounded, weight: .semibold))
             .foregroundStyle(.secondary)
-            .padding(.leading, 4)
+            .accessibilityAddTraits(.isHeader)
     }
 }
 
-/// One half of the monthly/yearly toggle. The savings text is always part of
-/// the tree and collapses to zero width when there is nothing to show, so the
-/// monthly and yearly buttons are the exact same type with the same layout.
-struct HostedPeriodButton: View {
-    let title: String
-    let savingsLabel: String?
-    let isSelected: Bool
-    let action: () -> Void
-
-    private var hasSavings: Bool { savingsLabel != nil }
-
-    var body: some View {
-        Button(action: action) {
-            HStack(spacing: hasSavings ? 5 : 0) {
-                Text(title)
-                    .font(.system(.subheadline, design: .rounded, weight: .semibold))
-                    .foregroundStyle(isSelected ? Color.white : Color.primary)
-                Text(savingsLabel ?? "")
-                    .font(.system(.caption2, design: .rounded, weight: .semibold))
-                    .foregroundStyle(isSelected ? Color.white.opacity(0.85) : AppColors.calorie)
-                    .frame(width: hasSavings ? nil : 0)
-                    .opacity(hasSavings ? 1 : 0)
-                    .accessibilityHidden(!hasSavings)
-            }
-            .frame(maxWidth: .infinity)
-            .frame(height: 36)
-            .background(isSelected ? AppColors.calorie : Color.clear, in: Capsule())
-            .contentShape(Capsule())
-        }
-        .buttonStyle(.plain)
-        .accessibilityAddTraits(isSelected ? .isSelected : [])
-    }
-}
-
-/// Selectable Plus / Pro plan card. The badge ("Current plan") is always in
-/// the tree and collapses when nil.
-struct HostedPlanCard: View {
+/// What the options below pay for: the plan's name and its daily actions. The badge ("Current
+/// plan") is always in the tree and collapses when nil.
+struct HostedPlanHeading: View {
     let title: String
     let badge: String?
-    let subtitle: String
-    let price: String
-    let priceDetail: String
-    let isSelected: Bool
-    let isEnabled: Bool
-    let accessibilityLabel: String
-    let action: () -> Void
+    let detail: String
 
     private var hasBadge: Bool { badge != nil }
 
     var body: some View {
-        Button(action: action) {
-            HStack(alignment: .center, spacing: 12) {
-                Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                    .font(.system(size: 20, weight: .medium))
-                    .foregroundStyle(isSelected ? AppColors.calorie : Color.secondary.opacity(0.4))
+        VStack(alignment: .leading, spacing: 2) {
+            HStack(spacing: hasBadge ? 8 : 0) {
+                Text(title)
+                    .font(.system(.title3, design: .rounded, weight: .semibold))
+                HostedTag(text: badge)
+            }
+            Text(detail)
+                .font(.system(.subheadline, design: .rounded))
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isHeader)
+    }
+}
 
-                VStack(alignment: .leading, spacing: 2) {
-                    HStack(spacing: hasBadge ? 6 : 0) {
+/// A few words on a light accent tint. Collapses to nothing when nil.
+struct HostedTag: View {
+    let text: String?
+
+    private var isShown: Bool { text != nil }
+
+    var body: some View {
+        Text(text ?? "")
+            .font(.system(.caption, design: .rounded, weight: .semibold))
+            .foregroundStyle(AppColors.calorie)
+            .lineLimit(1)
+            .padding(.horizontal, isShown ? 7 : 0)
+            .padding(.vertical, isShown ? 2 : 0)
+            .background(AppColors.calorie.opacity(0.12), in: Capsule())
+            .frame(width: isShown ? nil : 0, height: isShown ? nil : 0)
+            .opacity(isShown ? 1 : 0)
+            .accessibilityHidden(!isShown)
+    }
+}
+
+/// The plan someone already has and can't buy here any more. Not a button.
+struct HostedCurrentPlanRow: View {
+    let label: String
+    let plan: String
+    let detail: String
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(plan)
+                    .font(.system(.body, design: .rounded, weight: .semibold))
+                Text(detail)
+                    .font(.system(.footnote, design: .rounded))
+                    .foregroundStyle(.secondary)
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            Text(label)
+                .font(.system(.footnote, design: .rounded))
+                .foregroundStyle(.secondary)
+        }
+        .padding(16)
+        .background(HostedCardBackground())
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// One way to pay for Plus. The amount that is charged is the largest text on the card; the
+/// price per month stays small under it. The tag and the price per month are always in the tree
+/// and collapse when there is nothing to show, so the yearly and monthly cards are the exact
+/// same type.
+struct HostedOptionCard: View {
+    let title: String
+    let savings: String?
+    let price: String
+    let perUnit: String
+    let perMonth: String?
+    let isSelected: Bool
+    let isEnabled: Bool
+    /// Large text: the price goes under the name.
+    let isStacked: Bool
+    let accessibilityLabel: String
+    let identifier: String
+    let action: () -> Void
+
+    private var layout: AnyLayout {
+        isStacked
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+            : AnyLayout(HStackLayout(spacing: 12))
+    }
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 14) {
+                Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+                    .font(.system(size: 22))
+                    .foregroundStyle(isSelected ? AppColors.calorie : Color.primary.opacity(0.2))
+                    .frame(width: 24)
+
+                layout {
+                    FlashAdaptiveStack(spacing: savings == nil ? 0 : 8) {
                         Text(title)
                             .font(.system(.body, design: .rounded, weight: .semibold))
-                            .foregroundStyle(.primary)
-                        Text(badge ?? "")
-                            .font(.system(.caption2, design: .rounded, weight: .semibold))
-                            .foregroundStyle(AppColors.calorie)
-                            .frame(width: hasBadge ? nil : 0)
-                            .opacity(hasBadge ? 1 : 0)
-                            .accessibilityHidden(!hasBadge)
+                            .foregroundStyle(Color.primary)
+                        HostedTag(text: savings)
                     }
-                    Text(subtitle)
-                        .font(.system(.footnote, design: .rounded))
-                        .foregroundStyle(.secondary)
-                }
+                    .frame(maxWidth: .infinity, alignment: .leading)
 
-                Spacer(minLength: 8)
-
-                VStack(alignment: .trailing, spacing: 1) {
-                    Text(price)
-                        .font(.system(.body, design: .rounded, weight: .semibold))
-                        .foregroundStyle(.primary)
-                    Text(priceDetail)
-                        .font(.system(.caption2, design: .rounded))
-                        .foregroundStyle(.secondary)
+                    VStack(alignment: isStacked ? .leading : .trailing, spacing: 0) {
+                        Text(price)
+                            .font(.system(.title3, design: .rounded, weight: .semibold))
+                            .foregroundStyle(Color.primary)
+                        Text(perUnit)
+                            .font(.system(.footnote, design: .rounded))
+                            .foregroundStyle(Color.secondary)
+                        Text(perMonth ?? "")
+                            .font(.system(.footnote, design: .rounded))
+                            .foregroundStyle(Color.secondary)
+                            .frame(height: perMonth == nil ? 0 : nil)
+                            .opacity(perMonth == nil ? 0 : 1)
+                    }
+                    .monospacedDigit()
+                    .layoutPriority(1)
                 }
             }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 13)
-            .background(AppColors.appCard, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-            .overlay {
-                RoundedRectangle(cornerRadius: 14, style: .continuous)
-                    .strokeBorder(
-                        isSelected ? AppColors.calorie : Color.primary.opacity(0.06),
-                        lineWidth: isSelected ? 1.5 : 1
-                    )
-            }
-            .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .padding(16)
+            .background(HostedCardBackground(isSelected: isSelected))
+            .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
         }
         .buttonStyle(.plain)
         .disabled(!isEnabled)
         .accessibilityElement(children: .combine)
         .accessibilityLabel(accessibilityLabel)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
+        .accessibilityIdentifier(identifier)
+    }
+}
+
+/// What the subscription costs and when it renews. Collapses while nothing can be bought.
+struct HostedRenewalNote: View {
+    let text: String
+    let isCentered: Bool
+
+    var body: some View {
+        Text(text)
+            .font(.system(.caption, design: .rounded))
+            .foregroundStyle(.secondary)
+            .multilineTextAlignment(isCentered ? .center : .leading)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: isCentered ? .center : .leading)
+            .frame(height: text.isEmpty ? 0 : nil)
+            .opacity(text.isEmpty ? 0 : 1)
+            .accessibilityHidden(text.isEmpty)
+    }
+}
+
+/// Own key, Restore Purchases, Terms and Privacy. The own-key link is always in the tree (see
+/// the crash notes above) and collapses for a subscriber.
+struct HostedPurchaseLinks: View {
+    let offersOwnKey: Bool
+    let isRestoring: Bool
+    let isBusy: Bool
+    /// Large text: one link per line.
+    let isStacked: Bool
+    let termsURL: URL
+    let privacyURL: URL
+    let useOwnKey: () -> Void
+    let restore: () -> Void
+
+    private var layout: AnyLayout {
+        isStacked
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
+            : AnyLayout(HStackLayout(spacing: 20))
+    }
+
+    var body: some View {
+        VStack(alignment: isStacked ? .leading : .center, spacing: 0) {
+            Button(action: useOwnKey) {
+                Text("Use my own AI key instead (free)")
+                    .font(.system(.footnote, design: .rounded, weight: .semibold))
+                    .foregroundStyle(AppColors.calorie)
+                    .multilineTextAlignment(isStacked ? .leading : .center)
+                    .frame(minHeight: offersOwnKey ? 36 : 0)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .disabled(isBusy || !offersOwnKey)
+            .frame(height: offersOwnKey ? nil : 0)
+            .opacity(offersOwnKey ? 1 : 0)
+            .accessibilityHidden(!offersOwnKey)
+            .accessibilityIdentifier("hostedPaywall.useOwnKey")
+
+            layout {
+                Button(action: restore) {
+                    HStack(spacing: isRestoring ? 6 : 0) {
+                        ProgressView()
+                            .controlSize(.mini)
+                            .frame(width: isRestoring ? nil : 0)
+                            .opacity(isRestoring ? 1 : 0)
+                        Text("Restore Purchases")
+                    }
+                    .frame(minHeight: 36)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .disabled(isBusy)
+                Link(destination: termsURL) {
+                    Text("Terms")
+                        .frame(minHeight: 36)
+                        .contentShape(Rectangle())
+                }
+                Link(destination: privacyURL) {
+                    Text("Privacy")
+                        .frame(minHeight: 36)
+                        .contentShape(Rectangle())
+                }
+            }
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
+            .font(.system(.caption, design: .rounded, weight: .medium))
+            .foregroundStyle(.secondary)
+            .tint(.secondary)
+        }
     }
 }
 
 struct HostedFeatureRow: View {
-    let icon: String
     let title: String
     let detail: String
 
     var body: some View {
-        HStack(alignment: .top, spacing: 12) {
-            Image(systemName: icon)
-                .font(.system(size: 15, weight: .semibold))
+        HStack(alignment: .firstTextBaseline, spacing: 14) {
+            Image(systemName: "checkmark")
+                .font(.system(.footnote, weight: .bold))
                 .foregroundStyle(AppColors.calorie)
-                .frame(width: 22, height: 22)
-                .padding(.top, 1)
+                .frame(width: 24)
                 .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 1) {
+            VStack(alignment: .leading, spacing: 2) {
                 Text(title)
                     .font(.system(.subheadline, design: .rounded, weight: .semibold))
-                    .foregroundStyle(.primary)
                 Text(detail)
                     .font(.system(.footnote, design: .rounded))
                     .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
             }
+            .fixedSize(horizontal: false, vertical: true)
         }
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -910,11 +1169,11 @@ struct HostedCreditRow: View {
     var body: some View {
         VStack(spacing: 0) {
             Button(action: action) {
-                HStack(spacing: 12) {
+                HStack(spacing: 14) {
                     Image(systemName: "bolt.fill")
                         .font(.system(size: 14, weight: .semibold))
                         .foregroundStyle(AppColors.calorie)
-                        .frame(width: 22, height: 22)
+                        .frame(width: 24, height: 22)
                         .accessibilityHidden(true)
                     Text(title)
                         .font(.system(.body, design: .rounded))
@@ -922,22 +1181,23 @@ struct HostedCreditRow: View {
                     Spacer()
                     ZStack(alignment: .trailing) {
                         Text(price)
-                            .font(.system(.subheadline, design: .rounded, weight: .semibold))
-                            .foregroundStyle(.secondary)
+                            .font(.system(.body, design: .rounded, weight: .semibold))
+                            .monospacedDigit()
+                            .foregroundStyle(.primary)
                             .opacity(isPurchasing ? 0 : 1)
                         ProgressView()
                             .opacity(isPurchasing ? 1 : 0)
                     }
                 }
-                .padding(.horizontal, 14)
-                .padding(.vertical, 12)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 14)
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .disabled(!isEnabled)
 
             Divider()
-                .padding(.leading, 48)
+                .padding(.leading, 54)
                 .frame(height: showsDivider ? nil : 0)
                 .opacity(showsDivider ? 1 : 0)
         }
@@ -980,7 +1240,7 @@ struct HostedPlansStatusCard: View {
             .accessibilityHidden(isLoading)
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 28)
+        .padding(.vertical, 24)
         .padding(.horizontal, 16)
         .background(HostedCardBackground())
     }
@@ -988,6 +1248,7 @@ struct HostedPlansStatusCard: View {
 
 // MARK: - Credits sheet
 
+/// The credit packs on their own, in the paywall's rows and colours.
 struct HostedCreditsSheet: View {
     @Environment(\.dismiss) private var dismiss
     @State private var rc = RevenueCatManager.shared
@@ -998,34 +1259,53 @@ struct HostedCreditsSheet: View {
 
     var body: some View {
         NavigationStack {
-            List {
-                ForEach(HostedAIConstants.creditProductIDs, id: \.self) { productID in
-                    Button {
-                        if let product = products[productID] {
-                            Task { await purchase(product) }
-                        }
-                    } label: {
-                        HStack {
-                            Text(creditLabel(productID))
-                            Spacer()
-                            if purchasingID == productID {
-                                ProgressView()
-                            } else if let product = products[productID] {
-                                Text(product.localizedPriceString)
-                                    .foregroundStyle(.secondary)
-                            }
+            ScrollView {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("One-time top-ups, spent only while a plan is active.")
+                        .font(.system(.subheadline, design: .rounded))
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    VStack(spacing: 0) {
+                        ForEach(HostedAIConstants.creditProductIDs, id: \.self) { productID in
+                            HostedCreditRow(
+                                title: creditLabel(productID),
+                                price: products[productID]?.localizedPriceString ?? "",
+                                isPurchasing: purchasingID == productID,
+                                isEnabled: products[productID] != nil && purchasingID == nil,
+                                showsDivider: productID != HostedAIConstants.creditProductIDs.last,
+                                action: {
+                                    if let product = products[productID] {
+                                        Task { await purchase(product) }
+                                    }
+                                }
+                            )
                         }
                     }
-                    .disabled(products[productID] == nil || purchasingID != nil)
+                    .background(HostedCardBackground())
                 }
+                .padding(.vertical, 16)
+                .frame(maxWidth: 560)
+                .padding(.horizontal, 24)
+                .frame(maxWidth: .infinity)
             }
+            .background(AppColors.appBackground.ignoresSafeArea())
             .navigationTitle("Buy Credits")
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Done") { dismiss() }
                 }
             }
             .task {
+                #if DEBUG && targetEnvironment(simulator)
+                if HostedPaywallSample.current != nil {
+                    products = Dictionary(uniqueKeysWithValues: HostedPaywallSample.creditPacks.map {
+                        ($0.storeProduct.productIdentifier, $0.storeProduct)
+                    })
+                    return
+                }
+                #endif
+                guard Purchases.isConfigured else { return }
                 let fetched = await Purchases.shared.products(HostedAIConstants.creditProductIDs)
                 products = Dictionary(uniqueKeysWithValues: fetched.map { ($0.productIdentifier, $0) })
             }
@@ -1053,6 +1333,12 @@ struct HostedCreditsSheet: View {
     private func purchase(_ product: StoreProduct) async {
         purchasingID = product.productIdentifier
         defer { purchasingID = nil }
+        #if DEBUG && targetEnvironment(simulator)
+        if HostedPaywallSample.current != nil {
+            try? await Task.sleep(for: .seconds(3))
+            return
+        }
+        #endif
         do {
             try await rc.purchase(product: product)
             didPurchase = true

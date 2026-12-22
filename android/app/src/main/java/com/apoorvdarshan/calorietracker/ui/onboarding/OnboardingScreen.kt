@@ -1,82 +1,71 @@
 package com.apoorvdarshan.calorietracker.ui.onboarding
 
-import com.apoorvdarshan.calorietracker.ui.components.GlassAlertDialog
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedContentTransitionScope.SlideDirection
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterExitState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ChevronLeft
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Icon
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.animation.Crossfade
-import androidx.compose.animation.core.tween
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.runtime.withFrameNanos
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.activity.compose.BackHandler
 import com.apoorvdarshan.calorietracker.AppContainer
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.services.hosted.HostedPlan
-import com.apoorvdarshan.calorietracker.ui.theme.AppColors
+import com.apoorvdarshan.calorietracker.ui.settings.CalculationMethodsScreen
+
+/** What is on screen: a step, or one of the pages inside the first and the AI step. */
+private data class Page(
+    val step: OnboardingStep,
+    /** Welcome back, a state of WELCOME: the step list and the onboarding.WELCOME tag stay. */
+    val returning: Boolean,
+    /** Only told apart on the AI step. */
+    val aiPhase: OnboardingAiPhase
+) {
+    val order: Int get() = step.ordinal * 2 + if (returning || aiPhase != OnboardingAiPhase.CHOICE) 1 else 0
+}
 
 @Composable
 fun OnboardingScreen(container: AppContainer, onComplete: () -> Unit) {
     val vm: OnboardingViewModel = viewModel(factory = OnboardingViewModel.Factory(container))
     val ui by vm.ui.collectAsState()
-    var showMissingApiKey by remember { mutableStateOf(false) }
+    val returning by vm.returning.collectAsState()
     val entitlement by container.billing.entitlement.collectAsState()
     val hostedPlanName = when (entitlement.plan) {
         HostedPlan.PLUS -> stringResource(R.string.hosted_plan_plus)
         HostedPlan.PRO -> stringResource(R.string.hosted_plan_pro)
         HostedPlan.NONE -> null
     }
+    var showsMethods by rememberSaveable { mutableStateOf(false) }
 
     // Match the on-screen chevron: system back / gesture must use vm.back() so BYOK → choice
     // (and other nested steps) don't pop the whole onboarding destination.
-    val canNavigateBack = ui.step != OnboardingStep.WELCOME && ui.step != OnboardingStep.BUILDING_PLAN
-    BackHandler(enabled = canNavigateBack) { vm.back() }
+    val canGoBack = OnboardingRules.previous(ui.step, ui.goal) != null
+    BackHandler(enabled = canGoBack) { vm.back() }
 
-    // Welcome back is a state of WELCOME (its own BackHandler returns to the welcome), so the
-    // step list, progress and the onboarding.WELCOME tag stay as they are.
-    val returning by vm.returning.collectAsState()
-    val showReturning = ui.step == OnboardingStep.WELCOME && returning.visible
-    // Fade only, and not at all when the system turned animations off.
-    val screenContext = LocalContext.current
-    val animateReturning = remember(screenContext) { animationsEnabled(screenContext) }
     LaunchedEffect(Unit) {
         // After the first frame: the check is Health Connect IPC and must never hold the splash.
         withFrameNanos { }
@@ -88,287 +77,126 @@ fun OnboardingScreen(container: AppContainer, onComplete: () -> Unit) {
         if (ui.finalPlans == FinalPlansOffer.CLOSED) vm.complete(onComplete)
     }
 
-    Column(
-        Modifier
-            .testTag("onboarding.${ui.step.name}")
-            .fillMaxSize()
-            .statusBarsPadding()
-            // Shrink for the keyboard so the API-key field (Provider step) and the
-            // footer CTA stay reachable while typing instead of being covered.
-            .imePadding()
-            .background(MaterialTheme.colorScheme.background)
-    ) {
-        // iOS shows a chevron-left back button + a thin Capsule progress bar at
-        // the top, only on steps 1..N-2 (hidden on Welcome and Review).
-        if (ui.step != OnboardingStep.WELCOME && ui.step != OnboardingStep.BUILDING_PLAN) {
-            Spacer(Modifier.height(12.dp))
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 24.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(16.dp)
-            ) {
-                Icon(
-                    imageVector = Icons.Outlined.ChevronLeft,
-                    contentDescription = stringResource(R.string.onboarding_back),
-                    tint = MaterialTheme.colorScheme.onBackground,
-                    modifier = Modifier
-                        .size(28.dp)
-                        .clickable { vm.back() }
+    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+        Column(
+            // What the calculation methods cover is not there for a screen reader either.
+            (if (showsMethods) Modifier.clearAndSetSemantics { } else Modifier.testTag("onboarding.${ui.step.name}"))
+                .fillMaxSize()
+                .safeDrawingPadding()
+                // Shrink for the keyboard so the API-key field and the button stay reachable.
+                .imePadding()
+        ) {
+            if (ui.step != OnboardingStep.WELCOME) {
+                OnboardingTopBar(
+                    progress = OnboardingRules.progress(ui.step),
+                    onBack = if (canGoBack) vm::back else null
                 )
-                val totalSteps = OnboardingStep.values().size
-                val progress = ui.step.ordinal.toFloat() / (totalSteps - 1).toFloat()
-                Box(
-                    Modifier
-                        .weight(1f)
-                        .height(4.dp)
-                        .clip(RoundedCornerShape(2.dp))
-                        .background(MaterialTheme.colorScheme.onBackground.copy(alpha = 0.08f))
-                ) {
-                    Box(
-                        Modifier
-                            .fillMaxHeight()
-                            .fillMaxWidth(progress)
-                            .clip(RoundedCornerShape(2.dp))
-                            .background(MaterialTheme.colorScheme.onBackground)
-                    )
-                }
             }
-            Spacer(Modifier.height(8.dp))
-        } else {
-            Spacer(Modifier.height(24.dp))
-        }
-
-        Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 24.dp)) {
-            when (ui.step) {
-                OnboardingStep.WELCOME -> Crossfade(
-                    targetState = showReturning,
-                    animationSpec = tween(durationMillis = if (animateReturning) 220 else 0),
-                    label = "returning_user"
-                ) { returningVisible ->
-                    if (returningVisible) {
-                        ReturningUserStep(container = container, vm = vm, state = returning)
-                    } else {
-                        WelcomeStep()
-                    }
+            AnimatedContent(
+                targetState = Page(
+                    step = ui.step,
+                    returning = ui.step == OnboardingStep.WELCOME && returning.visible,
+                    aiPhase = if (ui.step == OnboardingStep.PROVIDER) ui.aiPhase else OnboardingAiPhase.CHOICE
+                ),
+                transitionSpec = {
+                    val direction = if (targetState.order >= initialState.order) SlideDirection.Start else SlideDirection.End
+                    (slideIntoContainer(direction, tween(300)) + fadeIn(tween(300))) togetherWith
+                        (slideOutOfContainer(direction, tween(300)) + fadeOut(tween(200)))
+                },
+                label = "onboarding_page",
+                modifier = Modifier.weight(1f).fillMaxWidth()
+            ) { page ->
+                // The page that is leaving can't be read or found any more.
+                val leaving = transition.targetState != EnterExitState.Visible
+                Box(if (leaving) Modifier.fillMaxSize().clearAndSetSemantics { } else Modifier.fillMaxSize()) {
+                    OnboardingPageContent(page, container, vm, ui, returning, hostedPlanName, onComplete) { showsMethods = true }
                 }
-                OnboardingStep.GENDER -> GenderStep(selected = ui.gender, onSelect = vm::setGender)
-                OnboardingStep.BIRTHDAY -> BirthdayStep(current = ui.birthday, onChange = vm::setBirthday)
-                OnboardingStep.HEIGHT_WEIGHT -> HeightWeightStep(
-                    cm = ui.heightCm,
-                    kg = ui.weightKg,
-                    heightMetric = ui.heightMetric,
-                    weightMetric = ui.weightMetric,
-                    onHeightChange = vm::setHeight,
-                    onWeightChange = vm::setWeight,
-                    onToggle = vm::setUseMetric
-                )
-                OnboardingStep.BODY_FAT -> BodyFatStep(
-                    bodyFat = ui.bodyFatPercentage,
-                    goalBodyFat = ui.goalBodyFatPercentage,
-                    onChange = vm::setBodyFat,
-                    onGoalChange = vm::setGoalBodyFat
-                )
-                OnboardingStep.ACTIVITY -> ActivityStep(
-                    selected = ui.activity,
-                    onSelect = vm::setActivity
-                )
-                OnboardingStep.GOAL -> GoalStep(selected = ui.goal, onSelect = vm::setGoal)
-                OnboardingStep.GOAL_WEIGHT -> GoalWeightStep(
-                    current = ui.goalWeightKg,
-                    goal = ui.goal,
-                    heightMetric = ui.heightMetric,
-                    weightMetric = ui.weightMetric,
-                    onChange = vm::setGoalWeight,
-                    onToggle = vm::setUseMetric
-                )
-                OnboardingStep.GOAL_SPEED -> GoalSpeedStep(
-                    weeklyKg = ui.weeklyChangeKg,
-                    goal = ui.goal,
-                    useMetric = ui.weightMetric,
-                    currentKg = ui.weightKg,
-                    targetKg = ui.goalWeightKg,
-                    onSelect = vm::setWeeklyChange
-                )
-                OnboardingStep.NOTIFICATIONS -> NotificationsStep(
-                    enabled = ui.notificationsEnabled,
-                    onToggle = vm::setNotificationsEnabled
-                )
-                OnboardingStep.HEALTH_CONNECT -> HealthConnectStep(
-                    container = container,
-                    enabled = ui.healthConnectEnabled,
-                    onToggle = vm::setHealthConnectEnabled
-                )
-                OnboardingStep.PROVIDER -> ProviderStep(
-                    phase = ui.aiPhase,
-                    hostedPlanName = hostedPlanName,
-                    hostedAvailable = container.billing.isAvailable,
-                    onSelectHosted = vm::selectHostedSetup,
-                    onViewHostedPlans = vm::showHostedPlans,
-                    provider = ui.aiProvider,
-                    model = ui.aiModel,
-                    apiKey = ui.apiKey,
-                    acceptedTerms = ui.acceptedTerms,
-                    onSelectByok = vm::selectByokSetup,
-                    onProviderChange = vm::setAiProvider,
-                    onModelChange = vm::setAiModel,
-                    onKeyChange = vm::setApiKey,
-                    onAcceptedTermsChange = vm::setAcceptedTerms
-                )
-                OnboardingStep.BUILDING_PLAN -> BuildingPlanStep(vm = vm, onComplete = vm::next)
-                OnboardingStep.PLAN_READY -> PlanReadyStep(state = ui, vm = vm)
             }
         }
-
-        when (ui.step) {
-            // Welcome back draws its own actions.
-            OnboardingStep.WELCOME -> if (!showReturning) {
-                // iOS Welcome: full-width pink-gradient "Get Started" capsule.
-                Column(
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 24.dp)
-                        .padding(top = 28.dp, bottom = 16.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(56.dp)
-                            .clip(RoundedCornerShape(14.dp))
-                            .background(
-                                Brush.horizontalGradient(
-                                    listOf(AppColors.CalorieStart, AppColors.CalorieEnd)
-                                )
-                            )
-                            .clickable { vm.next() },
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            stringResource(R.string.action_get_started),
-                            color = Color.White,
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.SemiBold
-                        )
-                    }
-                    Spacer(Modifier.height(4.dp))
-                    TextButton(
-                        onClick = vm::openReturningUser,
-                        modifier = Modifier
-                            .heightIn(min = 48.dp)
-                            .testTag("onboarding.returningEntry")
-                    ) {
-                        Text(
-                            stringResource(R.string.returning_entry),
-                            color = AppColors.Calorie,
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.SemiBold
-                        )
-                    }
-                }
-            }
-            OnboardingStep.BUILDING_PLAN -> {
-                // Auto-advancing animation; no CTA. Reserve the same footer
-                // height so layout doesn't jump when we land on this step.
-                Spacer(Modifier.height(54.dp + 36.dp + 24.dp))
-            }
-            OnboardingStep.PLAN_READY -> {
-                // Final step — completes onboarding (the old Rate-fud review step was
-                // removed; store-rating pressure in onboarding is rejection bait on
-                // both stores). Someone starting on the free scans sees the plans first.
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 24.dp)
-                        .padding(bottom = 36.dp)
-                        .height(54.dp)
-                        .clip(RoundedCornerShape(28.dp))
-                        .background(
-                            Brush.horizontalGradient(
-                                listOf(AppColors.CalorieStart, AppColors.CalorieEnd)
-                            )
-                        )
-                        .clickable { vm.finish(onComplete) },
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        stringResource(R.string.action_get_started),
-                        color = Color.White,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                }
-            }
-            else -> {
-                // iOS hides the provider-step CTA on the choice screen; BYOK shows Continue once valid.
-                val showContinue = ui.step != OnboardingStep.PROVIDER ||
-                    ui.aiPhase != OnboardingAiPhase.CHOICE
-                if (showContinue) {
-                    val onByok = ui.step == OnboardingStep.PROVIDER &&
-                        ui.aiPhase == OnboardingAiPhase.BYOK
-                    // Starting free needs no plan: accepting the terms is enough to go on.
-                    val onHosted = ui.step == OnboardingStep.PROVIDER &&
-                        ui.aiPhase == OnboardingAiPhase.HOSTED
-                    val waitingForByokKey = onByok && ui.acceptedTerms && !ui.byokSetupComplete
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 24.dp)
-                            .padding(bottom = 36.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                        if (waitingForByokKey) {
-                            Text(
-                                stringResource(
-                                    R.string.onboarding_paste_api_key_helper,
-                                    ui.aiProvider.apiKeyBrandName
-                                ),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.55f),
-                                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                                modifier = Modifier.padding(bottom = 10.dp)
-                            )
-                        }
-                        Button(
-                            onClick = {
-                                if (waitingForByokKey) showMissingApiKey = true else vm.next()
-                            },
-                            enabled = if (onByok || onHosted) ui.acceptedTerms else ui.canAdvance,
-                            shape = RoundedCornerShape(28.dp),
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = MaterialTheme.colorScheme.onBackground,
-                                contentColor = MaterialTheme.colorScheme.background
-                            ),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(54.dp)
-                        ) {
-                            Text(
-                                stringResource(R.string.action_continue),
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.SemiBold
-                            )
-                        }
-                    }
-                } else {
-                    // Reserve footer height so the choice cards don't jump when BYOK opens.
-                    Spacer(Modifier.height(54.dp + 36.dp))
-                }
-            }
+        AnimatedVisibility(
+            visible = showsMethods,
+            enter = slideInVertically(tween(300)) { it } + fadeIn(tween(300)),
+            exit = slideOutVertically(tween(250)) { it } + fadeOut(tween(250))
+        ) {
+            BackHandler { showsMethods = false }
+            CalculationMethodsScreen(onBack = { showsMethods = false })
         }
     }
+}
 
-    if (showMissingApiKey) {
-        GlassAlertDialog(
-            onDismissRequest = { showMissingApiKey = false },
-            title = { Text(stringResource(R.string.onboarding_missing_api_key_title, ui.aiProvider.apiKeyBrandName)) },
-            text = { Text(stringResource(R.string.onboarding_missing_api_key_message, ui.aiProvider.apiKeyBrandName)) },
-            confirmButton = {
-                TextButton(onClick = { showMissingApiKey = false }) {
-                    Text(stringResource(R.string.action_ok), color = AppColors.Calorie)
-                }
+@Composable
+private fun OnboardingPageContent(
+    page: Page,
+    container: AppContainer,
+    vm: OnboardingViewModel,
+    ui: OnboardingState,
+    returning: ReturningUserState,
+    hostedPlanName: String?,
+    onComplete: () -> Unit,
+    onShowMethods: () -> Unit
+) {
+    val goOn = { vm.next(page.step) }
+    when (page.step) {
+        OnboardingStep.WELCOME ->
+            if (page.returning) {
+                ReturningUserStep(container = container, vm = vm, state = returning)
+            } else {
+                WelcomeStep(onStart = goOn, onUsedBefore = vm::openReturningUser)
             }
+        OnboardingStep.GENDER -> GenderStep(selected = ui.gender, onSelect = vm::setGender, onContinue = goOn)
+        OnboardingStep.BIRTHDAY -> BirthdayStep(current = ui.birthday, onChange = vm::setBirthday, onContinue = goOn)
+        OnboardingStep.HEIGHT_WEIGHT -> HeightWeightStep(
+            cm = ui.heightCm,
+            kg = ui.weightKg,
+            heightMetric = ui.heightMetric,
+            weightMetric = ui.weightMetric,
+            onHeightChange = vm::setHeight,
+            onWeightChange = vm::setWeight,
+            onToggle = vm::setUseMetric,
+            onContinue = goOn
+        )
+        OnboardingStep.BODY_FAT -> BodyFatStep(
+            bodyFat = ui.bodyFatPercentage,
+            goalBodyFat = ui.goalBodyFatPercentage,
+            onChange = vm::setBodyFat,
+            onGoalChange = vm::setGoalBodyFat,
+            onContinue = goOn
+        )
+        OnboardingStep.ACTIVITY -> ActivityStep(
+            selected = ui.activity,
+            trainsOutsideApp = ui.trainsOutsideApp,
+            onSelect = vm::setActivity,
+            onTrainsOutsideAppChange = vm::setTrainsOutsideApp,
+            onContinue = goOn
+        )
+        OnboardingStep.GOAL -> GoalStep(selected = ui.goal, onSelect = vm::setGoal, onContinue = goOn)
+        OnboardingStep.GOAL_WEIGHT -> GoalWeightStep(state = ui, onChange = vm::setGoalWeight, onContinue = goOn)
+        OnboardingStep.GOAL_SPEED -> GoalSpeedStep(state = ui, onSelect = vm::setWeeklyChange, onContinue = goOn)
+        OnboardingStep.NOTIFICATIONS -> NotificationsStep(
+            hasBodyFat = ui.bodyFatPercentage != null,
+            onAnswer = vm::answerNotifications
+        )
+        OnboardingStep.HEALTH_CONNECT -> HealthConnectStep(
+            container = container,
+            enabled = ui.healthConnectEnabled,
+            onToggle = vm::setHealthConnectEnabled,
+            onContinue = goOn
+        )
+        OnboardingStep.PROVIDER -> ProviderStep(
+            phase = page.aiPhase,
+            state = ui,
+            hostedPlanName = hostedPlanName,
+            hostedAvailable = container.billing.isAvailable,
+            vm = vm
+        )
+        OnboardingStep.BUILDING_PLAN -> BuildingPlanStep(ready = ui.plan != null, onComplete = goOn)
+        // Someone starting on the free scans sees the plans before onboarding ends.
+        OnboardingStep.PLAN_READY -> PlanReadyStep(
+            state = ui,
+            onChange = vm::changePlan,
+            onReset = vm::resetPlan,
+            onShowMethods = onShowMethods,
+            onFinish = { vm.finish(onComplete) }
         )
     }
 }

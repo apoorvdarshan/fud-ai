@@ -1,130 +1,143 @@
 package com.apoorvdarshan.calorietracker.ui.onboarding
 
 import android.Manifest
+import android.content.pm.PackageManager
 import android.os.Build
 import android.util.Log
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.DirectionsWalk
-import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.outlined.Accessibility
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.MonitorWeight
-import androidx.compose.material.icons.outlined.NotificationsActive
+import androidx.compose.material.icons.outlined.Percent
 import androidx.compose.material.icons.outlined.Restaurant
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.content.ContextCompat
 import com.apoorvdarshan.calorietracker.AppContainer
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
+import com.apoorvdarshan.calorietracker.ui.util.clockTimePattern
+import java.time.LocalTime
+import java.time.format.DateTimeFormatter
 
+// -- 9: Notifications -------------------------------------------------------------------
+
+/** Continue asks for the permission and goes on with either answer. The cards are the reminders
+ *  that it sets up, in the words and at the times the app sends them. */
 @Composable
-internal fun NotificationsStep(enabled: Boolean, onToggle: (Boolean) -> Unit) {
-    // iOS notificationsStep: centered bell.badge.fill in pink + big headline
-    // "Be reminded to\nlog meals" + subtitle + pink CTA.
-    val notifLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.RequestPermission()
-    ) { granted -> onToggle(granted) }
-    Column(
-        Modifier.fillMaxSize(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+internal fun NotificationsStep(hasBodyFat: Boolean, onAnswer: (Boolean) -> Unit) {
+    val context = LocalContext.current
+    var asking by remember { mutableStateOf(false) }
+    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        asking = false
+        onAnswer(granted)
+    }
+    val allow = {
+        val granted = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+        if (granted) {
+            onAnswer(true)
+        } else if (!asking) {
+            asking = true
+            launcher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
+    OnboardingPage(
+        title = stringResource(R.string.onboarding_notifications_title),
+        subtitle = stringResource(R.string.onboarding_notifications_subtitle),
+        footer = {
+            OnboardingFooter(text = stringResource(R.string.action_continue), onClick = allow) {
+                OnboardingQuietButton(stringResource(R.string.workout_rest_skip), onClick = { onAnswer(false) })
+            }
+        }
     ) {
-        Icon(
-            imageVector = Icons.Outlined.NotificationsActive,
-            contentDescription = null,
-            tint = AppColors.Calorie,
-            modifier = Modifier.size(56.dp)
+        ReminderCard(
+            Icons.Outlined.Restaurant, hour = 19,
+            title = stringResource(R.string.notif_streak_title), text = stringResource(R.string.notif_streak_text)
         )
-        Spacer(Modifier.height(20.dp))
-        Text(
-            stringResource(R.string.onboarding_notifications_title),
-            fontSize = 28.sp,
-            fontWeight = FontWeight.Bold,
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center
+        ReminderCard(
+            Icons.Outlined.MonitorWeight, hour = 8,
+            title = stringResource(R.string.notif_weight_log_title), text = stringResource(R.string.notif_weight_log_text)
         )
-        Spacer(Modifier.height(10.dp))
-        Text(
-            stringResource(R.string.onboarding_notifications_subtitle),
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f),
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center
-        )
-        Spacer(Modifier.height(28.dp))
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(52.dp)
-                .clip(RoundedCornerShape(14.dp))
-                .background(
-                    Brush.horizontalGradient(listOf(AppColors.CalorieStart, AppColors.CalorieEnd))
-                )
-                .clickable {
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                        notifLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-                    } else {
-                        onToggle(true)
-                    }
-                },
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                if (enabled) stringResource(R.string.onboarding_notifications_enabled) else stringResource(R.string.onboarding_notifications_allow),
-                color = Color.White,
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold
+        // Only sent to people who gave their body fat.
+        if (hasBodyFat) {
+            ReminderCard(
+                Icons.Outlined.Percent, hour = 8,
+                title = stringResource(R.string.notif_body_fat_log_title), text = stringResource(R.string.notif_body_fat_log_text)
             )
         }
-        Spacer(Modifier.height(10.dp))
-        Text(
-            stringResource(R.string.onboarding_notifications_change_anytime),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.55f)
-        )
     }
 }
 
 @Composable
-internal fun HealthConnectStep(container: AppContainer, enabled: Boolean, onToggle: (Boolean) -> Unit) {
-    // iOS appleHealthStep: heart.fill in pink circle, title "Connect to\nApple Health",
-    // feature row list, pink CTA "Connect". Android maps Apple Health → Health Connect.
+private fun ReminderCard(icon: ImageVector, hour: Int, title: String, text: String) {
+    val context = LocalContext.current
+    val time = remember(hour) { DateTimeFormatter.ofPattern(clockTimePattern(context)).format(LocalTime.of(hour, 0)) }
+    OnboardingCard(interaction = Modifier.semantics(mergeDescendants = true) { }) {
+        Row {
+            Icon(icon, contentDescription = null, tint = AppColors.Calorie, modifier = Modifier.size(24.dp))
+            Spacer(Modifier.width(14.dp))
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Row {
+                    Text(
+                        title,
+                        fontSize = 16.sp,
+                        lineHeight = 22.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.weight(1f).alignByBaseline()
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    Text(time, fontSize = 13.sp, color = secondaryColor(), modifier = Modifier.alignByBaseline())
+                }
+                Text(text, style = MaterialTheme.typography.bodyMedium, color = secondaryColor())
+            }
+        }
+    }
+}
+
+// -- 10: Health Connect -----------------------------------------------------------------
+
+/** The main button connects and goes on, as on iPhone. Once connected it only goes on. */
+@Composable
+internal fun HealthConnectStep(
+    container: AppContainer,
+    enabled: Boolean,
+    onToggle: (Boolean) -> Unit,
+    onContinue: () -> Unit
+) {
     val hcLauncher = rememberLauncherForActivityResult(
         container.health.permissionRequestContract()
     ) { granted ->
         // Every downstream read/write path checks its own permission. A partial grant is a
         // valid connection and must not trap the user in a repeated permission loop.
         onToggle(granted.any { it in container.health.permissions })
+        onContinue()
     }
     val context = LocalContext.current
     val available = remember { container.health.isAvailable() }
@@ -137,105 +150,54 @@ internal fun HealthConnectStep(container: AppContainer, enabled: Boolean, onTogg
             Toast.makeText(context, unavailableMessage, Toast.LENGTH_SHORT).show()
         }
     }
-    Column(
-        Modifier.fillMaxSize(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
-        Box(
-            Modifier
-                .size(120.dp)
-                .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.onBackground.copy(alpha = 0.06f)),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                imageVector = Icons.Filled.Favorite,
-                contentDescription = null,
-                modifier = Modifier.size(56.dp),
-                tint = AppColors.Calorie
-            )
-        }
-        Spacer(Modifier.height(20.dp))
-        Text(
-            stringResource(R.string.onboarding_health_title),
-            fontSize = 28.sp,
-            fontWeight = FontWeight.Bold,
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center
-        )
-        Spacer(Modifier.height(10.dp))
-        Text(
-            stringResource(R.string.onboarding_health_subtitle),
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f),
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center
-        )
-        Spacer(Modifier.height(18.dp))
-        Column(
-            Modifier.padding(horizontal = 40.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            HealthFeatureRow(icon = Icons.Outlined.Restaurant, label = stringResource(R.string.onboarding_health_feature_nutrition))
-            HealthFeatureRow(icon = Icons.Outlined.MonitorWeight, label = stringResource(R.string.onboarding_health_feature_weight))
-            HealthFeatureRow(icon = Icons.Outlined.Accessibility, label = stringResource(R.string.onboarding_health_feature_body))
-            HealthFeatureRow(icon = Icons.AutoMirrored.Outlined.DirectionsWalk, label = stringResource(R.string.onboarding_health_feature_steps))
-        }
-        Spacer(Modifier.height(24.dp))
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(52.dp)
-                .clip(RoundedCornerShape(14.dp))
-                .background(
-                    if (available)
-                        Brush.horizontalGradient(listOf(AppColors.CalorieStart, AppColors.CalorieEnd))
-                    else
-                        Brush.horizontalGradient(listOf(
-                            MaterialTheme.colorScheme.onBackground.copy(alpha = 0.15f),
-                            MaterialTheme.colorScheme.onBackground.copy(alpha = 0.15f)
-                        ))
-                )
-                .clickable(enabled = available) {
-                    openHealthConnect { hcLauncher.launch(container.health.connectPermissions) }
-                },
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                when {
-                    !available -> stringResource(R.string.onboarding_health_unavailable)
-                    enabled -> stringResource(R.string.onboarding_health_connected)
-                    else -> stringResource(R.string.onboarding_health_connect)
-                },
-                color = Color.White,
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold
-            )
-        }
-        if (available) {
-            TextButton(onClick = { openHealthConnect { context.startActivity(container.health.manageAccessIntent()) } }) {
-                Text(
-                    stringResource(R.string.settings_manage_health_access),
-                    color = AppColors.Calorie
-                )
+    OnboardingPage(
+        title = stringResource(R.string.onboarding_health_title),
+        subtitle = stringResource(R.string.onboarding_health_subtitle),
+        footer = {
+            if (available && !enabled) {
+                OnboardingFooter(
+                    text = stringResource(R.string.onboarding_health_connect),
+                    onClick = { openHealthConnect { hcLauncher.launch(container.health.connectPermissions) } }
+                ) {
+                    OnboardingQuietButton(stringResource(R.string.workout_rest_skip), onClick = onContinue)
+                }
+            } else {
+                OnboardingFooter(text = stringResource(R.string.action_continue), onClick = onContinue) {
+                    if (available) {
+                        OnboardingQuietButton(
+                            text = stringResource(R.string.settings_manage_health_access),
+                            onClick = { openHealthConnect { context.startActivity(container.health.manageAccessIntent()) } }
+                        )
+                    }
+                }
             }
         }
-    }
-}
-
-@Composable
-private fun HealthFeatureRow(icon: ImageVector, label: String) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Icon(
-            imageVector = icon,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f),
-            modifier = Modifier.size(22.dp)
-        )
-        Spacer(Modifier.width(14.dp))
-        Text(
-            label,
-            style = MaterialTheme.typography.bodyLarge,
-            fontWeight = FontWeight.Medium
-        )
+    ) {
+        OnboardingCard(padding = 20.dp) {
+            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                OnboardingFeatureRow(Icons.Outlined.Restaurant, stringResource(R.string.onboarding_health_feature_nutrition))
+                OnboardingFeatureRow(Icons.Outlined.MonitorWeight, stringResource(R.string.onboarding_health_feature_weight))
+                OnboardingFeatureRow(Icons.Outlined.Accessibility, stringResource(R.string.onboarding_health_feature_body))
+                OnboardingFeatureRow(Icons.AutoMirrored.Outlined.DirectionsWalk, stringResource(R.string.onboarding_health_feature_steps))
+            }
+            if (enabled || !available) {
+                OnboardingCardDivider()
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    val color = if (available) AppColors.Calorie else secondaryColor()
+                    Icon(
+                        if (available) Icons.Filled.CheckCircle else Icons.Outlined.Info,
+                        contentDescription = null,
+                        tint = color,
+                        modifier = Modifier.size(22.dp)
+                    )
+                    Spacer(Modifier.width(16.dp))
+                    Text(
+                        if (available) stringResource(R.string.onboarding_health_connected) else unavailableMessage,
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = color
+                    )
+                }
+            }
+        }
     }
 }

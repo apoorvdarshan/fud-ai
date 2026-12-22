@@ -144,11 +144,6 @@ enum ReturningUser {
         return Int(min(max(fraction * 100, 3), 60).rounded())
     }
 
-    /// The birthday picker stops at today.
-    static func birthdayWheel(_ date: Date, now: Date = Date()) -> Date {
-        min(date, now)
-    }
-
     /// Only male and female map to the wizard; "other" and "not set" keep its choice.
     static func gender(for sex: HKBiologicalSex?) -> Gender? {
         switch sex {
@@ -245,7 +240,7 @@ struct ReturningUserView: View {
                 VStack(spacing: 28) {
                     hero
 
-                    VStack(spacing: 14) {
+                    VStack(spacing: OnboardingLayout.spacing) {
                         sourceCard(.iCloud)
                             .entrance(appeared, delay: 0.08, reduceMotion: reduceMotion)
                         sourceCard(.health)
@@ -254,9 +249,9 @@ struct ReturningUserView: View {
 
                     orderNote
                 }
-                .padding(.horizontal, 24)
                 .padding(.top, 40)
                 .padding(.bottom, 20)
+                .onboardingColumn()
             }
             .scrollBounceBehavior(.basedOnSize)
 
@@ -330,7 +325,7 @@ struct ReturningUserView: View {
                     .font(.system(size: 22, weight: .semibold))
                     .foregroundStyle(.white)
                     .frame(width: 52, height: 52)
-                    .background(source.gradient, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .background(source.color, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
 
                 VStack(alignment: .leading, spacing: 5) {
                     Text(source.title)
@@ -351,15 +346,7 @@ struct ReturningUserView: View {
                 indicator(for: source)
                     .frame(width: 28, height: 28)
             }
-            .padding(16)
-            .background(AppColors.appCard, in: RoundedRectangle(cornerRadius: 16))
-            .overlay {
-                RoundedRectangle(cornerRadius: 16)
-                    .strokeBorder(
-                        isSelected ? AppColors.calorie : Color.primary.opacity(0.06),
-                        lineWidth: isSelected ? 2 : 1
-                    )
-            }
+            .onboardingCard(isSelected: isSelected)
             .opacity(phase != .choosing && !isSelected && steps[source] == nil ? 0.4 : 1)
         }
         .buttonStyle(PressableCardStyle(reduceMotion: reduceMotion))
@@ -477,7 +464,10 @@ struct ReturningUserView: View {
             }
             .padding(14)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(AppColors.calorie.opacity(0.08), in: RoundedRectangle(cornerRadius: 14))
+            .background(
+                AppColors.calorie.opacity(0.08),
+                in: RoundedRectangle(cornerRadius: OnboardingLayout.cardCorner, style: .continuous)
+            )
             .accessibilityElement(children: .combine)
             .transition(.opacity.combined(with: .scale(scale: 0.96)))
         }
@@ -486,48 +476,27 @@ struct ReturningUserView: View {
     // MARK: - Buttons
 
     private var bottomButtons: some View {
-        VStack(spacing: 6) {
-            Button(action: primaryAction) {
-                ZStack {
-                    if phase == .running {
-                        ProgressView().tint(.white)
-                    } else {
-                        Text(primaryTitle)
+        let secondary = secondaryAction
+        return OnboardingFooter(
+            title: phase == .running ? String(localized: "Bringing your data back…") : primaryTitle,
+            isEnabled: phase != .choosing || canContinue,
+            isBusy: phase == .running,
+            action: primaryAction,
+            quiet: {
+                OnboardingQuietButton(
+                    title: secondary == .tryAgain ? String(localized: "Try again") : String(localized: "Start fresh"),
+                    tint: AppColors.calorie
+                ) {
+                    switch secondary {
+                    case .tryAgain?: tryAgain()
+                    case .startFresh?, nil: onStartSetup()
                     }
                 }
-                .font(.system(.headline, design: .rounded, weight: .semibold))
-                .frame(maxWidth: .infinity, minHeight: 22)
-                .padding(.vertical, 16)
-                .background(LinearGradient(colors: AppColors.calorieGradient, startPoint: .leading, endPoint: .trailing))
-                .foregroundStyle(.white)
-                .clipShape(RoundedRectangle(cornerRadius: 14))
-                .opacity(phase == .choosing && !canContinue ? 0.4 : 1)
+                .opacity(secondary == nil ? 0 : 1)
+                .disabled(secondary == nil)
+                .accessibilityHidden(secondary == nil)
             }
-            .disabled(phase == .running || (phase == .choosing && !canContinue))
-            .accessibilityLabel(Text(phase == .running ? String(localized: "Bringing your data back…") : primaryTitle))
-
-            let secondary = secondaryAction
-            Button {
-                switch secondary {
-                case .tryAgain?: tryAgain()
-                case .startFresh?, nil: onStartSetup()
-                }
-            } label: {
-                Text(secondary == .tryAgain ? String(localized: "Try again") : String(localized: "Start fresh"))
-                    .font(.system(.subheadline, design: .rounded, weight: .semibold))
-                    .foregroundStyle(AppColors.calorie)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 10)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            // Kept in place while hidden so the main button doesn't jump.
-            .opacity(secondary == nil ? 0 : 1)
-            .disabled(secondary == nil)
-            .accessibilityHidden(secondary == nil)
-        }
-        .padding(.horizontal, 24)
-        .padding(.bottom, 26)
+        )
     }
 
     private var canContinue: Bool {
@@ -787,15 +756,11 @@ private extension ReturningUserView.Source {
     }
 
     /// iCloud blue and Health pink, the colors people know these services by.
-    var colors: [Color] {
+    var color: Color {
         switch self {
-        case .iCloud: [Color(red: 0.38, green: 0.70, blue: 1.0), Color(red: 0.10, green: 0.45, blue: 0.96)]
-        case .health: [Color(red: 1.0, green: 0.45, blue: 0.52), Color(red: 0.96, green: 0.16, blue: 0.33)]
+        case .iCloud: Color(red: 0.10, green: 0.45, blue: 0.96)
+        case .health: Color(red: 0.96, green: 0.16, blue: 0.33)
         }
-    }
-
-    var gradient: LinearGradient {
-        LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing)
     }
 }
 

@@ -11,32 +11,44 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AutoAwesome
-import androidx.compose.material.icons.filled.CalendarToday
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.HourglassEmpty
-import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.outlined.RadioButtonUnchecked
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -52,15 +64,24 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.graphics.luminance
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.AppContainer
@@ -69,24 +90,32 @@ import com.apoorvdarshan.calorietracker.services.hosted.AiAccessMode
 import com.apoorvdarshan.calorietracker.services.hosted.BillingPeriod
 import com.apoorvdarshan.calorietracker.services.hosted.HostedAiConstants
 import com.apoorvdarshan.calorietracker.services.hosted.HostedCatalog
+import com.apoorvdarshan.calorietracker.services.hosted.HostedEntitlement
 import com.apoorvdarshan.calorietracker.services.hosted.HostedPlan
 import com.apoorvdarshan.calorietracker.services.hosted.HostedPrompt
 import com.apoorvdarshan.calorietracker.services.hosted.OfferingsState
+import com.apoorvdarshan.calorietracker.services.hosted.PaywallHeadline
 import com.apoorvdarshan.calorietracker.services.hosted.PlanChange
 import com.apoorvdarshan.calorietracker.services.hosted.PlanOption
 import com.apoorvdarshan.calorietracker.services.hosted.PurchaseOutcome
 import com.apoorvdarshan.calorietracker.services.hosted.RestoreOutcome
+import com.apoorvdarshan.calorietracker.services.hosted.aiMealCount
+import com.apoorvdarshan.calorietracker.services.hosted.paywallHeadline
 import com.apoorvdarshan.calorietracker.services.hosted.planChange
 import com.apoorvdarshan.calorietracker.services.voice.VoiceSettingsSection
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialog
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialogActions
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassPrimaryButton
-import com.apoorvdarshan.calorietracker.ui.components.FudGlassSurface
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassTextButton
 import com.apoorvdarshan.calorietracker.ui.navigation.FudAIRoutes
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import com.revenuecat.purchases.models.StoreProduct
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import java.text.DecimalFormat
+import java.text.DecimalFormatSymbols
+import java.util.Currency
+import java.util.Locale
 import kotlin.math.roundToInt
 
 /**
@@ -178,6 +207,37 @@ fun yearlySavingsPercent(monthlyMicros: Long, monthlyCurrency: String, yearlyMic
     return ((1 - yearlyMicros / twelveMonths) * 100).roundToInt().takeIf { it >= 5 }
 }
 
+/**
+ * What a yearly price comes to per month, for the "≈" line under it: the store's own text with
+ * the number replaced, so both prices carry the same currency sign. The cents go once the year
+ * is a whole amount and they no longer say anything (₹6,800.00 a year is ≈ ₹567, $39.99 is ≈ $3.33).
+ */
+fun yearlyPricePerMonth(yearlyFormatted: String, yearlyMicros: Long, currencyCode: String, locale: Locale): String? {
+    if (yearlyMicros <= 0) return null
+    val number = storeNumber.find(yearlyFormatted) ?: return null
+    val currency = runCatching { Currency.getInstance(currencyCode) }.getOrNull() ?: return null
+    val perMonth = yearlyMicros / 12.0 / 1_000_000
+    val digits = if (perMonth >= 100 && yearlyMicros % 1_000_000 == 0L) 0 else currency.defaultFractionDigits.coerceAtLeast(0)
+    // The app's language may write other digits (٣) or separators than the store did.
+    val symbols = DecimalFormatSymbols.getInstance(locale)
+        .takeIf { number.value.first() - it.zeroDigit in 0..9 } ?: DecimalFormatSymbols.getInstance(Locale.US)
+    storeCents.find(number.value)?.value?.first()?.takeIf { it != symbols.decimalSeparator }?.let {
+        symbols.decimalSeparator = it
+        symbols.groupingSeparator = if (it == ',') '.' else ','
+    }
+    val format = DecimalFormat("#,##0", symbols).apply {
+        minimumFractionDigits = digits
+        maximumFractionDigits = digits
+    }
+    return yearlyFormatted.replaceRange(number.range, format.format(perMonth))
+}
+
+/** The decimal separator of a store price and what follows it. */
+private val storeCents = Regex("""[.,٫]\p{Nd}{1,2}$""")
+
+/** The amount inside a store price: digits with whatever groups and separates them. */
+private val storeNumber = Regex("""\p{Nd}(?:[\p{Nd}.,'’٫٬\s\u00A0\u202F]*\p{Nd})?""")
+
 private data class HostedMessage(val title: String?, val body: String, val closeOnOk: Boolean)
 
 internal fun Context.findActivity(): Activity? {
@@ -193,9 +253,9 @@ private fun Context.openUrl(url: String) {
     runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
 }
 
-/** Opaque: the full-height paywall must not show the screen behind it. */
+/** For a sheet that leaves part of the page visible: a shade off the page, so its edge shows. */
 @Composable
-private fun sheetContainerColor(): Color {
+internal fun sheetContainerColor(): Color {
     val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
     return if (isDark) Color(0xFF141416) else Color(0xFFFAF3EE)
 }
@@ -227,10 +287,11 @@ fun HostedPaywallSheet(
     val quota by container.hostedQuota.snapshot.collectAsState()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    // Read out here: inside the sheet's own window it would skip the app's haptics setting.
+    val haptics = LocalHapticFeedback.current
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
     var period by rememberSaveable { mutableStateOf(initialPeriod) }
-    var plan by rememberSaveable { mutableStateOf<HostedPlan?>(null) }
     var purchasing by remember { mutableStateOf(false) }
     var restoring by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<HostedMessage?>(null) }
@@ -244,18 +305,20 @@ fun HostedPaywallSheet(
     val catalog = (offerings as? OfferingsState.Loaded)?.catalog
         ?.offeredTo(entitlement.plan)
         ?.takeIf { it.hasPurchasablePlans }
-    // The user's picks, snapped to what the store actually offers (yearly preferred).
+    // The user's pick, snapped to what the store actually offers (yearly preferred).
     val selected: PlanOption? = catalog?.let { c ->
         val periods = c.periods
         val resolvedPeriod = period?.takeIf { it in periods }
             ?: entitlement.activePeriod?.takeIf { it in periods }
             ?: BillingPeriod.YEARLY.takeIf { it in periods }
             ?: periods.first()
-        c.option(plan ?: HostedPlan.PLUS, resolvedPeriod) ?: c.plans.first { it.period == resolvedPeriod }
+        c.option(HostedPlan.PLUS, resolvedPeriod) ?: c.plans.first { it.period == resolvedPeriod }
     }
     // Shown only once RevenueCat has said there is no plan, so a subscriber never sees it.
-    val freeScansLeft = remember(quota, entitlement) {
-        container.hostedQuota.freeActionsRemaining.takeIf { entitlement.loaded && !entitlement.isEntitled && it > 0 }
+    val needsPlan = entitlement.loaded && !entitlement.isEntitled
+    val freeScansLeft = remember(quota) { container.hostedQuota.freeActionsRemaining }
+    val aiMeals by produceState(0, needsPlan && freeScansLeft <= 0) {
+        if (needsPlan && freeScansLeft <= 0) value = aiMealCount(container.foodRepository.loggedEntries.first())
     }
     // Not while a purchase or a restore is running.
     val ownKeyLinkEnabled = !purchasing && !restoring
@@ -313,67 +376,55 @@ fun HostedPaywallSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-        containerColor = sheetContainerColor(),
+        // The app's page background, opaque: nothing of the screen behind it may show.
+        containerColor = MaterialTheme.colorScheme.background,
         dragHandle = null
     ) {
-        Column(Modifier.fillMaxSize().navigationBarsPadding()) {
-            Row(Modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp, top = 8.dp), horizontalArrangement = Arrangement.End) {
-                IconButton(onClick = onDismiss) {
-                    Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.hosted_close))
+        PaywallLayout(
+            onClose = onDismiss,
+            purchase = selected?.let {
+                {
+                    PurchaseSection(
+                        option = it,
+                        change = planChange(entitlement, it.plan, it.period),
+                        purchasing = purchasing,
+                        restoring = restoring,
+                        onPurchase = { purchase(it) }
+                    )
                 }
-            }
-            Column(
-                Modifier
-                    .weight(1f)
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 20.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp)
-            ) {
-                PaywallHero(freeScansLeft = freeScansLeft)
-                when {
-                    catalog != null && selected != null -> {
-                        if (catalog.periods.size > 1) {
-                            PeriodToggle(catalog = catalog, selectedPlan = selected.plan, period = selected.period) { period = it }
-                        }
-                        catalog.plans.filter { it.period == selected.period }.forEach { option ->
-                            PlanCard(
-                                option = option,
-                                isSelected = option.plan == selected.plan,
-                                isCurrent = entitlement.plan == option.plan,
-                                onClick = { plan = option.plan }
-                            )
-                        }
-                        IncludedFeatures()
-                        if (entitlement.isEntitled) {
-                            FudGlassTextButton(
-                                text = stringResource(R.string.hosted_buy_credits),
-                                onClick = onOpenCredits,
-                                modifier = Modifier.fillMaxWidth()
-                            )
-                        }
-                    }
-                    offerings is OfferingsState.Failed || (offerings is OfferingsState.Loaded && catalog == null) ->
-                        PlansUnavailable(onRetry = { scope.launch { billing.loadOfferings() } })
-                    else -> PlansLoading()
+            },
+            footer = {
+                // Said to someone without a plan, unless the link already says it.
+                if (selected != null && !entitlement.isEntitled && onUseOwnKey == null) {
+                    SmallCenteredText(stringResource(R.string.hosted_optional_note))
                 }
-                Spacer(Modifier.height(4.dp))
-            }
-            if (selected != null) {
-                PurchaseBar(
-                    option = selected,
-                    change = planChange(entitlement, selected.plan, selected.period),
-                    purchasing = purchasing,
-                    restoring = restoring,
-                    onPurchase = { purchase(selected) },
-                    onRestore = ::restore,
-                    onOpenUrl = context::openUrl,
-                    onUseOwnKey = onUseOwnKey,
-                    useOwnKeyEnabled = ownKeyLinkEnabled
-                )
-            } else {
-                // No plans to buy right now is when the way out matters most.
+                // Also without plans to buy: that is when the way out matters most.
                 onUseOwnKey?.let { OwnKeyLink(enabled = ownKeyLinkEnabled, onClick = it) }
                 LegalLinks(restoring = restoring, onRestore = ::restore, onOpenUrl = context::openUrl)
+            }
+        ) {
+            PaywallHeader(
+                headline = paywallHeadline(needsPlan, freeScansLeft, offersOwnKey = onUseOwnKey != null, aiMeals),
+                freeScansLeft = freeScansLeft.takeIf { needsPlan && it > 0 }
+            )
+            when {
+                catalog != null && selected != null -> {
+                    PlanOptions(
+                        catalog = catalog,
+                        selected = selected,
+                        entitlement = entitlement,
+                        enabled = !purchasing && !restoring,
+                        onSelect = {
+                            if (it != selected.period) haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                            period = it
+                        }
+                    )
+                    IncludedFeatures()
+                    if (entitlement.isEntitled) BuyCreditsRow(onClick = onOpenCredits)
+                }
+                offerings is OfferingsState.Failed || (offerings is OfferingsState.Loaded && catalog == null) ->
+                    PlansUnavailable(onRetry = { scope.launch { billing.loadOfferings() } })
+                else -> PlansLoading()
             }
         }
     }
@@ -386,64 +437,54 @@ fun HostedPaywallSheet(
     }
 }
 
-/** [freeScansLeft] is the count to show someone without a plan, or null to leave the line out. */
+/**
+ * The page around the paywall: the close button always on top, [content] scrolling, [purchase]
+ * (the button and what it costs) always at the bottom. The small print in [footer] sits under
+ * it, or ends the scrolling part where it would leave too little room to read the plans (large
+ * text, landscape).
+ */
 @Composable
-private fun PaywallHero(freeScansLeft: Int?) {
-    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Image(painter = painterResource(R.drawable.ic_logo), contentDescription = null, modifier = Modifier.size(64.dp))
-        Text(stringResource(R.string.hosted_paywall_title), fontSize = 26.sp, fontWeight = FontWeight.Bold)
-        Text(
-            stringResource(R.string.hosted_paywall_subtitle),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
-            textAlign = TextAlign.Center
-        )
-        if (freeScansLeft != null) {
-            Text(
-                stringResource(R.string.hosted_free_scans_left_format, freeScansLeft),
-                fontSize = 13.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = AppColors.Calorie,
-                textAlign = TextAlign.Center
-            )
-        }
-    }
-}
-
-@Composable
-private fun PeriodToggle(catalog: HostedCatalog, selectedPlan: HostedPlan, period: BillingPeriod, onSelect: (BillingPeriod) -> Unit) {
-    val monthly = catalog.option(selectedPlan, BillingPeriod.MONTHLY)?.product?.price
-    val yearly = catalog.option(selectedPlan, BillingPeriod.YEARLY)?.product?.price
-    val savings = if (monthly != null && yearly != null) {
-        yearlySavingsPercent(monthly.amountMicros, monthly.currencyCode, yearly.amountMicros, yearly.currencyCode)
-    } else null
-    val shape = RoundedCornerShape(14.dp)
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
-            .padding(4.dp),
-        horizontalArrangement = Arrangement.spacedBy(4.dp)
-    ) {
-        for (option in catalog.periods) {
-            val active = option == period
+private fun PaywallLayout(
+    onClose: () -> Unit,
+    purchase: (@Composable ColumnScope.() -> Unit)?,
+    footer: @Composable ColumnScope.() -> Unit,
+    content: @Composable ColumnScope.() -> Unit
+) {
+    BoxWithConstraints(Modifier.fillMaxSize().navigationBarsPadding(), contentAlignment = Alignment.TopCenter) {
+        val roomy = maxHeight >= 600.dp && !usesLargeText()
+        val scroll = rememberScrollState()
+        Column(Modifier.fillMaxHeight().widthIn(max = 560.dp)) {
+            Row(
+                Modifier.fillMaxWidth().padding(start = PaywallMargin, end = 12.dp, top = 8.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                // The artwork has its own margin; this lines it up with the text below.
+                Image(painterResource(R.drawable.ic_logo), contentDescription = null, modifier = Modifier.offset(x = (-6).dp).size(44.dp))
+                IconButton(onClick = onClose) {
+                    Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.hosted_close), tint = secondaryText())
+                }
+            }
             Column(
                 Modifier
                     .weight(1f)
-                    .clip(RoundedCornerShape(11.dp))
-                    .background(if (active) AppColors.Calorie.copy(alpha = 0.16f) else Color.Transparent)
-                    .clickable(role = Role.Tab) { onSelect(option) }
-                    .padding(vertical = 9.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
+                    .verticalScroll(scroll)
+                    .padding(horizontal = PaywallMargin)
+                    .padding(top = 8.dp, bottom = 20.dp),
+                verticalArrangement = Arrangement.spacedBy(24.dp)
             ) {
-                Text(
-                    stringResource(if (option == BillingPeriod.MONTHLY) R.string.hosted_period_monthly else R.string.hosted_period_yearly),
-                    fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal,
-                    color = if (active) AppColors.Calorie else MaterialTheme.colorScheme.onSurface
+                content()
+                if (!roomy) PaywallBar(content = footer)
+            }
+            if (roomy || purchase != null) {
+                // A hairline only while something is hidden behind the bar.
+                HorizontalDivider(
+                    thickness = 0.75.dp,
+                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = if (scroll.canScrollForward) 0.12f else 0f)
                 )
-                if (option == BillingPeriod.YEARLY && savings != null) {
-                    Text(stringResource(R.string.hosted_save_percent, savings), fontSize = 11.sp, color = AppColors.Calorie)
+                PaywallBar(Modifier.padding(horizontal = PaywallMargin).padding(top = 12.dp, bottom = 4.dp)) {
+                    purchase?.invoke(this)
+                    if (roomy) footer()
                 }
             }
         }
@@ -451,174 +492,386 @@ private fun PeriodToggle(catalog: HostedCatalog, selectedPlan: HostedPlan, perio
 }
 
 @Composable
-private fun PlanCard(option: PlanOption, isSelected: Boolean, isCurrent: Boolean, onClick: () -> Unit) {
+private fun PaywallBar(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+    Column(
+        modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        content = content
+    )
+}
+
+@Composable
+private fun usesLargeText(): Boolean = LocalDensity.current.fontScale > 1.15f
+
+private val PaywallMargin = 24.dp
+
+@Composable
+private fun secondaryText(): Color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.65f)
+
+/** [freeScansLeft] is the count to show someone without a plan, or null to leave the line out. */
+@Composable
+private fun PaywallHeader(headline: PaywallHeadline, freeScansLeft: Int?) {
+    val meals = (headline as? PaywallHeadline.FreeScansDone)?.meals
+    val title = when {
+        headline is PaywallHeadline.Plans -> stringResource(R.string.hosted_paywall_title)
+        meals != null -> pluralStringResource(R.plurals.hosted_free_done_title, meals, meals)
+        else -> stringResource(R.string.hosted_free_done_title_short)
+    }
+    val text = stringResource(
+        when {
+            headline is PaywallHeadline.Plans -> R.string.hosted_paywall_subtitle
+            meals != null -> R.string.hosted_free_done_body
+            else -> R.string.hosted_free_done_body_short
+        }
+    )
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(
+            title,
+            fontSize = 30.sp,
+            lineHeight = 36.sp,
+            fontWeight = FontWeight.Bold,
+            // Even lines, so no word is left alone on the second one.
+            style = LocalTextStyle.current.copy(lineBreak = LineBreak.Heading),
+            modifier = Modifier.semantics { heading() }
+        )
+        Text(text, style = MaterialTheme.typography.bodyLarge.copy(lineBreak = LineBreak.Heading), color = secondaryText())
+        if (freeScansLeft != null) {
+            Text(
+                stringResource(R.string.hosted_free_scans_left_format, freeScansLeft),
+                style = MaterialTheme.typography.labelLarge,
+                color = AppColors.Calorie
+            )
+        }
+    }
+}
+
+/**
+ * What is on sale: Plus, yearly first, one card per billing period. A plan someone has that is
+ * not one of the cards (Pro, which is no longer sold) is a quiet row above them.
+ */
+@Composable
+private fun PlanOptions(
+    catalog: HostedCatalog,
+    selected: PlanOption,
+    entitlement: HostedEntitlement,
+    enabled: Boolean,
+    onSelect: (BillingPeriod) -> Unit
+) {
+    val yearly = catalog.option(selected.plan, BillingPeriod.YEARLY)
+    val monthly = catalog.option(selected.plan, BillingPeriod.MONTHLY)
+    val options = listOfNotNull(yearly, monthly)
+    val savings = if (monthly != null && yearly != null) {
+        val (perMonth, perYear) = monthly.product.price to yearly.product.price
+        yearlySavingsPercent(perMonth.amountMicros, perMonth.currencyCode, perYear.amountMicros, perYear.currencyCode)
+    } else null
+    // Where name and price don't fit side by side in every language: large text, narrow phones, long prices.
+    val stacked = usesLargeText() || LocalConfiguration.current.screenWidthDp < 380 ||
+        options.any { it.product.price.formatted.length > 11 }
+    fun isCurrent(option: PlanOption) = planChange(entitlement, option.plan, option.period) == PlanChange.CURRENT
+
+    if (entitlement.isEntitled && options.none(::isCurrent)) CurrentPlanRow(entitlement.plan)
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.semantics(mergeDescendants = true) { heading() }) {
+            Text(planName(selected.plan), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text(
+                stringResource(R.string.hosted_plan_actions, selected.plan.dailyLimit),
+                style = MaterialTheme.typography.bodyMedium,
+                color = secondaryText()
+            )
+        }
+        Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            options.forEach { option ->
+                PlanOptionCard(
+                    option = option,
+                    isSelected = option.period == selected.period,
+                    isCurrent = isCurrent(option),
+                    savings = savings.takeIf { option.period == BillingPeriod.YEARLY },
+                    stacked = stacked,
+                    enabled = enabled,
+                    onClick = { onSelect(option.period) }
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun PlanOptionCard(
+    option: PlanOption,
+    isSelected: Boolean,
+    isCurrent: Boolean,
+    savings: Int?,
+    stacked: Boolean,
+    enabled: Boolean,
+    onClick: () -> Unit
+) {
     val shape = RoundedCornerShape(18.dp)
-    val perUnit = stringResource(if (option.period == BillingPeriod.MONTHLY) R.string.hosted_per_month else R.string.hosted_per_year)
+    val isYearly = option.period == BillingPeriod.YEARLY
+    val price = option.product.price
+    val perMonth = if (isYearly) {
+        yearlyPricePerMonth(price.formatted, price.amountMicros, price.currencyCode, LocalConfiguration.current.locales[0])
+    } else null
     Row(
         Modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(MaterialTheme.colorScheme.onSurface.copy(alpha = if (isSelected) 0.07f else 0.03f))
+            .background(MaterialTheme.colorScheme.surface)
+            .background(if (isSelected) AppColors.Calorie.copy(alpha = 0.08f) else Color.Transparent)
             .border(
-                width = if (isSelected) 2.dp else 1.dp,
-                color = if (isSelected) AppColors.Calorie else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f),
+                width = if (isSelected) 1.5.dp else 1.dp,
+                color = if (isSelected) AppColors.Calorie else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f),
                 shape = shape
             )
-            .clickable(role = Role.RadioButton, onClick = onClick)
+            .selectable(selected = isSelected, enabled = enabled, role = Role.RadioButton, onClick = onClick)
             .padding(16.dp),
-        verticalAlignment = Alignment.CenterVertically
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = if (stacked) Alignment.Top else Alignment.CenterVertically
     ) {
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(planName(option.plan), fontSize = 19.sp, fontWeight = FontWeight.Bold)
-                if (isCurrent) {
-                    Spacer(Modifier.width(8.dp))
-                    Text(
-                        stringResource(R.string.hosted_current_plan),
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = AppColors.Calorie,
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(8.dp))
-                            .background(AppColors.Calorie.copy(alpha = 0.14f))
-                            .padding(horizontal = 8.dp, vertical = 2.dp)
-                    )
+        Icon(
+            if (isSelected) Icons.Filled.CheckCircle else Icons.Outlined.RadioButtonUnchecked,
+            contentDescription = null,
+            tint = if (isSelected) AppColors.Calorie else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f),
+            modifier = Modifier.size(24.dp)
+        )
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    stringResource(if (isYearly) R.string.hosted_period_yearly else R.string.hosted_period_monthly),
+                    fontSize = 17.sp,
+                    lineHeight = 24.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
+                when {
+                    isCurrent -> PlanTag(stringResource(R.string.hosted_current_plan), quiet = true)
+                    savings != null -> PlanTag(stringResource(R.string.hosted_save_percent, savings), quiet = false)
                 }
             }
+            if (stacked) PlanPrice(price.formatted, option.period, perMonth, stacked = true)
+        }
+        if (!stacked) PlanPrice(price.formatted, option.period, perMonth, stacked = false)
+    }
+}
+
+/** The billed amount is the most prominent price (Play subscriptions policy). */
+@Composable
+private fun PlanPrice(formatted: String, period: BillingPeriod, perMonth: String?, stacked: Boolean) {
+    val perMonthUnit = stringResource(R.string.hosted_per_month)
+    val unit = if (period == BillingPeriod.MONTHLY) perMonthUnit else stringResource(R.string.hosted_per_year)
+    val unitStyle = MaterialTheme.typography.bodyMedium.copy(color = secondaryText())
+    Column(horizontalAlignment = if (stacked) Alignment.Start else Alignment.End) {
+        Text(
+            buildAnnotatedString {
+                append(formatted)
+                if (stacked) withStyle(unitStyle.toSpanStyle()) { append(" $unit") }
+            },
+            style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.Bold
+        )
+        if (!stacked) Text(unit, style = unitStyle)
+        perMonth?.let { Text("≈ $it $perMonthUnit", style = MaterialTheme.typography.bodySmall, color = secondaryText()) }
+    }
+}
+
+@Composable
+private fun PlanTag(text: String, quiet: Boolean) {
+    Text(
+        text,
+        style = MaterialTheme.typography.labelMedium,
+        color = if (quiet) secondaryText() else Color.White,
+        modifier = Modifier
+            .clip(RoundedCornerShape(8.dp))
+            .background(if (quiet) MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f) else AppColors.Calorie)
+            .padding(horizontal = 8.dp, vertical = 3.dp)
+    )
+}
+
+/** The plan someone has when it isn't one of the cards. Nothing to choose, so it is not a card to tap. */
+@Composable
+private fun CurrentPlanRow(plan: HostedPlan) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(18.dp))
+            .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f))
+            .semantics(mergeDescendants = true) {}
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(planName(plan), style = MaterialTheme.typography.titleMedium)
             Text(
-                stringResource(R.string.hosted_plan_actions, option.plan.dailyLimit),
+                stringResource(R.string.hosted_plan_actions, plan.dailyLimit),
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+                color = secondaryText()
             )
         }
-        // The billed amount is the most prominent price (Play subscriptions policy).
-        Column(horizontalAlignment = Alignment.End) {
-            Text(option.product.price.formatted, fontSize = 19.sp, fontWeight = FontWeight.Bold)
-            Text(perUnit, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
-        }
+        PlanTag(stringResource(R.string.hosted_current_plan), quiet = true)
     }
 }
 
 @Composable
 private fun IncludedFeatures() {
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text(stringResource(R.string.hosted_included_title), fontWeight = FontWeight.SemiBold)
-        FeatureRow(Icons.Filled.AutoAwesome, R.string.hosted_feature_all_title, R.string.hosted_feature_all_body)
-        FeatureRow(Icons.Filled.CalendarToday, R.string.hosted_feature_daily_title, R.string.hosted_feature_daily_body)
-        FeatureRow(Icons.Filled.Lock, R.string.hosted_feature_private_title, R.string.hosted_feature_private_body)
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(
+            stringResource(R.string.hosted_included_title),
+            style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.semantics { heading() }
+        )
+        PaywallCard {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                FeatureRow(R.string.hosted_feature_all_title, R.string.hosted_feature_all_body)
+                FeatureRow(R.string.hosted_feature_daily_title, R.string.hosted_feature_daily_body)
+                FeatureRow(R.string.hosted_feature_private_title, R.string.hosted_feature_private_body)
+            }
+        }
     }
 }
 
 @Composable
-private fun FeatureRow(icon: ImageVector, titleRes: Int, bodyRes: Int) {
-    Row(verticalAlignment = Alignment.Top) {
-        Icon(icon, contentDescription = null, tint = AppColors.Calorie, modifier = Modifier.size(20.dp))
-        Spacer(Modifier.width(12.dp))
-        Column {
-            Text(stringResource(titleRes), fontWeight = FontWeight.Medium)
-            Text(
-                stringResource(bodyRes),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.65f)
-            )
+private fun PaywallCard(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    val shape = RoundedCornerShape(18.dp)
+    Box(
+        modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(MaterialTheme.colorScheme.surface)
+            .border(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f), shape)
+    ) { content() }
+}
+
+@Composable
+private fun FeatureRow(titleRes: Int, bodyRes: Int) {
+    Row(Modifier.semantics(mergeDescendants = true) {}, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Icon(Icons.Filled.Check, contentDescription = null, tint = AppColors.Calorie, modifier = Modifier.size(22.dp))
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(stringResource(titleRes), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(bodyRes), style = MaterialTheme.typography.bodyMedium, color = secondaryText())
+        }
+    }
+}
+
+/** Credits are only spendable while a plan is active, so only a subscriber sees this. */
+@Composable
+private fun BuyCreditsRow(onClick: () -> Unit) {
+    PaywallCard {
+        Row(
+            Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onClick).padding(16.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(stringResource(R.string.hosted_buy_credits), style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.hosted_credits_subtitle), style = MaterialTheme.typography.bodyMedium, color = secondaryText())
+            }
+            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = secondaryText())
         }
     }
 }
 
 @Composable
 private fun PlansLoading() {
-    Row(Modifier.fillMaxWidth().padding(vertical = 24.dp), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+    Row(
+        Modifier.fillMaxWidth().padding(vertical = 40.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
         CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = AppColors.Calorie)
-        Spacer(Modifier.width(10.dp))
-        Text(stringResource(R.string.hosted_plans_loading))
+        Text(stringResource(R.string.hosted_plans_loading), color = secondaryText())
     }
 }
 
 @Composable
 private fun PlansUnavailable(onRetry: () -> Unit) {
-    FudGlassSurface(modifier = Modifier.fillMaxWidth(), cornerRadius = 18.dp) {
-        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(stringResource(R.string.hosted_plans_unavailable_title), fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
+    PaywallCard {
+        Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(stringResource(R.string.hosted_plans_unavailable_title), style = MaterialTheme.typography.titleMedium)
             Text(
                 stringResource(R.string.hosted_plans_unavailable_body),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.65f),
-                textAlign = TextAlign.Center
+                style = MaterialTheme.typography.bodyMedium,
+                color = secondaryText()
             )
-            FudGlassTextButton(text = stringResource(R.string.hosted_try_again), onClick = onRetry)
+            QuietButton(stringResource(R.string.hosted_try_again), onRetry, Modifier.align(Alignment.End))
         }
     }
 }
 
+/** A plain accent text button with a full touch target. */
 @Composable
-private fun PurchaseBar(
+private fun QuietButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
+    TextButton(onClick = onClick, enabled = enabled, modifier = modifier.heightIn(min = 48.dp)) {
+        Text(
+            text,
+            style = MaterialTheme.typography.labelLarge,
+            color = AppColors.Calorie.copy(alpha = if (enabled) 1f else 0.4f),
+            textAlign = TextAlign.Center
+        )
+    }
+}
+
+/** The button and, always with it, what is charged and when. */
+@Composable
+private fun PurchaseSection(
     option: PlanOption,
     change: PlanChange,
     purchasing: Boolean,
     restoring: Boolean,
-    onPurchase: () -> Unit,
-    onRestore: () -> Unit,
-    onOpenUrl: (String) -> Unit,
-    onUseOwnKey: (() -> Unit)?,
-    useOwnKeyEnabled: Boolean
+    onPurchase: () -> Unit
 ) {
     val perUnit = stringResource(if (option.period == BillingPeriod.MONTHLY) R.string.hosted_per_month else R.string.hosted_per_year)
-    val trial = change == PlanChange.NEW && option.hasThreeDayTrial
-    val title = if (trial) stringResource(R.string.hosted_trial_cta) else when (change) {
+    val title = when (change) {
         PlanChange.NEW -> stringResource(R.string.hosted_cta_subscribe, planName(option.plan))
         PlanChange.UPGRADE -> stringResource(R.string.hosted_cta_upgrade)
         PlanChange.SWITCH -> stringResource(R.string.hosted_cta_switch)
         PlanChange.CURRENT -> stringResource(R.string.hosted_cta_current)
     }
-    Column(
-        Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
+    PurchaseButton(
+        title = title,
+        busy = purchasing,
+        enabled = change != PlanChange.CURRENT && !purchasing && !restoring,
+        onClick = onPurchase
+    )
+    Spacer(Modifier.height(2.dp))
+    when (change) {
+        PlanChange.UPGRADE -> SmallCenteredText(stringResource(R.string.hosted_upgrade_note))
+        PlanChange.SWITCH -> SmallCenteredText(stringResource(R.string.hosted_switch_note))
+        else -> Unit
+    }
+    SmallCenteredText(stringResource(R.string.hosted_disclosure, option.product.price.formatted, perUnit))
+}
+
+/** Flat accent button; 40% when it can't be used, full strength while the purchase runs. */
+@Composable
+private fun PurchaseButton(title: String, busy: Boolean, enabled: Boolean, onClick: () -> Unit) {
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 54.dp)
+            .clip(RoundedCornerShape(16.dp))
+            .background(AppColors.Calorie.copy(alpha = if (enabled || busy) 1f else 0.4f))
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .testTag("hostedPaywall.purchase")
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+        contentAlignment = Alignment.Center
     ) {
-        FudGlassPrimaryButton(
-            text = title,
-            onClick = onPurchase,
-            enabled = change != PlanChange.CURRENT && !purchasing && !restoring
-        ) {
-            if (purchasing) {
-                CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = Color.White)
-            } else {
-                Text(title, color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
-            }
-        }
-        val note = when (change) {
-            PlanChange.UPGRADE -> stringResource(R.string.hosted_upgrade_note)
-            PlanChange.SWITCH -> stringResource(R.string.hosted_switch_note)
-            else -> null
-        }
-        note?.let { SmallCenteredText(it) }
-        if (trial) {
-            SmallCenteredText(stringResource(R.string.hosted_trial_disclosure, option.product.price.formatted))
-            SmallCenteredText(stringResource(R.string.hosted_trial_limits, if (option.plan == HostedPlan.PLUS) 2 else 5))
+        if (busy) {
+            CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp, color = Color.White)
         } else {
-            SmallCenteredText(stringResource(R.string.hosted_disclosure, option.product.price.formatted, perUnit))
+            Text(title, color = Color.White, fontSize = 17.sp, lineHeight = 22.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
         }
-        SmallCenteredText(stringResource(R.string.hosted_optional_note))
-        onUseOwnKey?.let { OwnKeyLink(enabled = useOwnKeyEnabled, onClick = it) }
-        LegalLinks(restoring = restoring, onRestore = onRestore, onOpenUrl = onOpenUrl, padded = false)
     }
 }
 
 /** The free way on for someone without a plan: their own AI key. */
 @Composable
 private fun OwnKeyLink(enabled: Boolean, onClick: () -> Unit) {
-    Text(
+    QuietButton(
         stringResource(R.string.hosted_use_own_key),
-        fontSize = 14.sp,
-        fontWeight = FontWeight.SemiBold,
-        color = AppColors.Calorie.copy(alpha = if (enabled) 1f else 0.4f),
-        textAlign = TextAlign.Center,
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(10.dp))
-            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 10.dp)
-            .testTag("hostedPaywall.useOwnKey")
+        onClick,
+        Modifier.fillMaxWidth().testTag("hostedPaywall.useOwnKey"),
+        enabled
     )
 }
 
@@ -626,45 +879,44 @@ private fun OwnKeyLink(enabled: Boolean, onClick: () -> Unit) {
 private fun SmallCenteredText(text: String) {
     Text(
         text,
-        fontSize = 12.sp,
-        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
+        // Even lines, so no single word is left on the last one.
+        style = MaterialTheme.typography.bodySmall.copy(lineHeight = 16.sp, lineBreak = LineBreak.Heading),
+        color = secondaryText(),
         textAlign = TextAlign.Center,
         modifier = Modifier.fillMaxWidth()
     )
 }
 
+/** No dots between the links: where they need a second line, one would be left hanging. */
 @Composable
-private fun LegalLinks(restoring: Boolean, onRestore: () -> Unit, onOpenUrl: (String) -> Unit, padded: Boolean = true) {
-    Row(
-        Modifier.fillMaxWidth().padding(vertical = if (padded) 12.dp else 0.dp),
-        horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically
+private fun LegalLinks(restoring: Boolean, onRestore: () -> Unit, onOpenUrl: (String) -> Unit) {
+    FlowRow(
+        Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
+        itemVerticalAlignment = Alignment.CenterVertically
     ) {
         if (restoring) {
-            CircularProgressIndicator(Modifier.size(14.dp), strokeWidth = 2.dp, color = AppColors.Calorie)
+            CircularProgressIndicator(Modifier.padding(horizontal = 24.dp).size(14.dp), strokeWidth = 2.dp, color = AppColors.Calorie)
         } else {
             LinkText(stringResource(R.string.hosted_restore), onRestore)
         }
-        Dot()
         LinkText(stringResource(R.string.hosted_terms)) { onOpenUrl(HostedAiConstants.TERMS_URL) }
-        Dot()
         LinkText(stringResource(R.string.hosted_privacy)) { onOpenUrl(HostedAiConstants.PRIVACY_URL) }
     }
 }
 
 @Composable
 private fun LinkText(text: String, onClick: () -> Unit) {
-    Text(
-        text,
-        fontSize = 13.sp,
-        color = AppColors.Calorie,
-        modifier = Modifier.clip(RoundedCornerShape(6.dp)).clickable(onClick = onClick).padding(horizontal = 6.dp, vertical = 4.dp)
-    )
-}
-
-@Composable
-private fun Dot() {
-    Text("·", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f))
+    Box(
+        Modifier
+            .clip(RoundedCornerShape(8.dp))
+            .clickable(role = Role.Button, onClick = onClick)
+            .heightIn(min = 44.dp)
+            .padding(horizontal = 8.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(text, fontSize = 13.sp, lineHeight = 18.sp, color = secondaryText())
+    }
 }
 
 @Composable
@@ -731,44 +983,12 @@ fun HostedCreditsSheet(
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
         containerColor = sheetContainerColor()
     ) {
-        Column(
-            Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            Text(stringResource(R.string.hosted_credits_title), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-            Text(
-                stringResource(R.string.hosted_credits_subtitle),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.65f)
-            )
-            val loaded = products
-            when {
-                loaded == null -> PlansLoading()
-                loaded.isEmpty() -> Text(stringResource(R.string.hosted_credits_unavailable))
-                else -> FudGlassSurface(modifier = Modifier.fillMaxWidth(), cornerRadius = 18.dp, padding = 0.dp) {
-                    Column {
-                        HostedAiConstants.CREDIT_PACKS.forEach { pack ->
-                            val product = loaded[pack.productId] ?: return@forEach
-                            Row(
-                                Modifier
-                                    .fillMaxWidth()
-                                    .clickable(enabled = purchasingId == null) { buy(product) }
-                                    .padding(horizontal = 16.dp, vertical = 14.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Text(stringResource(R.string.hosted_credits_amount, pack.credits), Modifier.weight(1f), fontSize = 17.sp)
-                                if (purchasingId == pack.productId) {
-                                    CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = AppColors.Calorie)
-                                } else {
-                                    Text(product.price.formatted, color = AppColors.Calorie, fontWeight = FontWeight.SemiBold)
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            FudGlassTextButton(text = stringResource(R.string.action_done), onClick = onDismiss, modifier = Modifier.align(Alignment.End))
-        }
+        CreditsContent(
+            prices = products?.mapValues { it.value.price.formatted },
+            purchasingId = purchasingId,
+            onBuy = { id -> products?.get(id)?.let(::buy) },
+            onDone = onDismiss
+        )
     }
 
     message?.let { current ->
@@ -776,6 +996,78 @@ fun HostedCreditsSheet(
             message = null
             if (current.closeOnOk) onDismiss()
         }
+    }
+}
+
+/** [prices] by product id: null while they load, empty when the store has none. */
+@Composable
+internal fun CreditsContent(
+    prices: Map<String, String>?,
+    purchasingId: String?,
+    onBuy: (String) -> Unit,
+    onDone: () -> Unit
+) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = PaywallMargin)
+            .padding(bottom = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(
+                stringResource(R.string.hosted_credits_title),
+                style = MaterialTheme.typography.headlineLarge,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.semantics { heading() }
+            )
+            Text(stringResource(R.string.hosted_credits_subtitle), style = MaterialTheme.typography.bodyMedium, color = secondaryText())
+        }
+        when {
+            prices == null -> PlansLoading()
+            prices.isEmpty() -> Text(stringResource(R.string.hosted_credits_unavailable))
+            else -> PaywallCard {
+                Column {
+                    val packs = HostedAiConstants.CREDIT_PACKS.filter { it.productId in prices }
+                    packs.forEachIndexed { index, pack ->
+                        if (index > 0) {
+                            HorizontalDivider(
+                                Modifier.padding(start = 16.dp),
+                                thickness = 0.75.dp,
+                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f)
+                            )
+                        }
+                        Row(
+                            Modifier
+                                .fillMaxWidth()
+                                .clickable(enabled = purchasingId == null, role = Role.Button) { onBuy(pack.productId) }
+                                .heightIn(min = 56.dp)
+                                .padding(horizontal = 16.dp, vertical = 12.dp),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                stringResource(R.string.hosted_credits_amount, pack.credits),
+                                Modifier.weight(1f),
+                                style = MaterialTheme.typography.titleMedium
+                            )
+                            if (purchasingId == pack.productId) {
+                                CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = AppColors.Calorie)
+                            } else {
+                                Text(
+                                    prices.getValue(pack.productId),
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = AppColors.Calorie
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        QuietButton(stringResource(R.string.action_done), onDone, Modifier.align(Alignment.CenterHorizontally))
     }
 }
 

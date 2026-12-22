@@ -177,14 +177,60 @@ final class calorietrackerUITests: XCTestCase {
         XCTAssertFalse(app.buttons["home.add"].exists)
         start.tap()
 
-        for title in ["What's your gender?", "When's your birthday?"] {
-            XCTAssertTrue(app.staticTexts[title].waitForExistence(timeout: 5))
-            app.buttons["Continue"].tap()
-        }
+        // Nothing is chosen for them: a wrong sex would give a wrong calorie goal.
+        XCTAssertTrue(app.staticTexts["What's your sex?"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["Continue"].isEnabled)
+        let female = app.buttons["Female"]
+        female.tap()
+        XCTAssertTrue(female.isSelected)
+        XCTAssertFalse(app.buttons["Male"].isSelected)
+        app.buttons["Continue"].tap()
+
+        XCTAssertTrue(app.staticTexts["When's your birthday?"].waitForExistence(timeout: 5))
+        app.buttons["onboarding.back"].tap()
+        XCTAssertTrue(app.staticTexts["What's your sex?"].waitForExistence(timeout: 5))
+        XCTAssertTrue(female.isSelected)
+        app.buttons["Continue"].tap()
+        XCTAssertTrue(app.staticTexts["When's your birthday?"].waitForExistence(timeout: 5))
+        app.buttons["Continue"].tap()
         XCTAssertTrue(app.staticTexts["Height & Weight"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.segmentedControls.buttons["Imperial"].exists)
         XCTAssertTrue(app.segmentedControls.buttons["Metric"].exists)
         XCTAssertFalse(app.buttons["home.add"].exists)
+    }
+
+    @MainActor
+    func testMaintainingSkipsTargetWeightAndPaceInOnboarding() throws {
+        let app = makeApp(onboarded: false)
+        app.launch()
+        let start = app.buttons["Get Started"]
+        XCTAssertTrue(start.waitForExistence(timeout: 15))
+        start.tap()
+        XCTAssertTrue(app.buttons["Male"].waitForExistence(timeout: 5))
+        app.buttons["Male"].tap()
+
+        func continueTo(_ title: String) {
+            app.buttons["Continue"].tap()
+            let page = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", title)).firstMatch
+            XCTAssertTrue(page.waitForExistence(timeout: 5), "\(title) did not open")
+        }
+        continueTo("When's your birthday?")
+        continueTo("Height & Weight")
+        continueTo("Do you know your")
+        continueTo("How active are you?")
+        XCTAssertTrue(app.switches["onboarding.trainsOutsideApp"].exists)
+        continueTo("What's your goal?")
+
+        // Maintain is preselected and has no target to ask about.
+        continueTo("Be reminded to")
+        app.buttons["onboarding.back"].tap()
+        XCTAssertTrue(app.staticTexts["What's your goal?"].waitForExistence(timeout: 5))
+
+        let lose = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Lose Weight")).firstMatch
+        lose.tap()
+        continueTo("desired weight?")
+        continueTo("How fast do you want")
+        continueTo("Be reminded to")
     }
 
     @MainActor
@@ -212,7 +258,7 @@ final class calorietrackerUITests: XCTestCase {
         XCTAssertFalse(continueButton.isEnabled)
 
         app.buttons["Start fresh"].tap()
-        XCTAssertTrue(app.staticTexts["What's your gender?"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["What's your sex?"].waitForExistence(timeout: 5))
     }
 
     @MainActor
@@ -246,8 +292,18 @@ final class calorietrackerUITests: XCTestCase {
         reveal(viewMore, in: app)
         viewMore.swipeLeft()
         XCTAssertFalse(details.exists)
+        reveal(today, in: app)
+        XCTAssertTrue(today.isSelected)
+        // Tomorrow opens too, for food only: it says so and has no energy balance.
+        let planned = app.descendants(matching: .any)["home.planned"].firstMatch
+        XCTAssertFalse(planned.exists)
         reveal(viewMore, in: app)
         viewMore.swipeLeft()
+        XCTAssertFalse(details.exists)
+        XCTAssertTrue(planned.waitForExistence(timeout: 5))
+        XCTAssertFalse(maintenance.exists)
+        reveal(viewMore, in: app)
+        viewMore.swipeRight()
         XCTAssertFalse(details.exists)
         reveal(today, in: app)
         XCTAssertTrue(today.isSelected)

@@ -456,6 +456,8 @@ class AppFlowsTest {
 
         clickText(R.string.action_get_started)
         waitFor(hasTestTag("onboarding.GENDER"))
+        // Nothing is chosen at first, so there is no way on yet.
+        compose.onNode(hasText(string(R.string.action_continue)) and hasClickAction()).assertIsNotEnabled()
         clickText(R.string.gender_female)
         clickText(R.string.action_continue)
         waitFor(hasTestTag("onboarding.BIRTHDAY"))

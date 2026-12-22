@@ -14,11 +14,15 @@ import com.apoorvdarshan.calorietracker.models.Gender
 import com.apoorvdarshan.calorietracker.models.UserProfile
 import com.apoorvdarshan.calorietracker.models.WeightGoal
 import com.apoorvdarshan.calorietracker.services.AndroidAppIconManager
+import com.apoorvdarshan.calorietracker.services.ai.GoalCalculation
 import com.apoorvdarshan.calorietracker.services.hosted.AiAccessMode
 import com.apoorvdarshan.calorietracker.services.hosted.HostedPrompt
+import com.apoorvdarshan.calorietracker.ui.components.WEIGHT_WHEEL_LBS_PER_KG
+import com.apoorvdarshan.calorietracker.ui.components.weightWheelsKg
 import com.apoorvdarshan.calorietracker.ui.theme.AppThemeColor
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -57,7 +61,8 @@ enum class FinalPlansOffer {
 
 data class OnboardingState(
     val step: OnboardingStep = OnboardingStep.WELCOME,
-    val gender: Gender = Gender.MALE,
+    /** Null until it is chosen: a wrong default would give a wrong calorie goal. */
+    val gender: Gender? = null,
     val birthday: LocalDate = LocalDate.now().minusYears(25),
     val heightCm: Int = 175,
     val weightKg: Double = 70.0,
@@ -67,6 +72,8 @@ data class OnboardingState(
      *  setting a goal). Display-only — does NOT participate in BMR/TDEE/macro math. */
     val goalBodyFatPercentage: Double? = null,
     val activity: ActivityLevel = ActivityLevel.MODERATE,
+    /** "I work out outside Fud AI", the same profile field as in Settings. */
+    val trainsOutsideApp: Boolean = false,
     val goal: WeightGoal = WeightGoal.MAINTAIN,
     val goalWeightKg: Double = 70.0,
     /** 0.25 (slow), 0.5 (moderate), 1.0 (fast) kg/week */
@@ -87,11 +94,10 @@ data class OnboardingState(
     val hostedEntitled: Boolean = false,
     val finalPlans: FinalPlansOffer = FinalPlansOffer.NOT_SHOWN,
     val submitting: Boolean = false,
-    /** Manual overrides applied on the Plan Ready step. Null = use formula default. */
-    val customCalories: Int? = null,
-    val customProtein: Int? = null,
-    val customCarbs: Int? = null,
-    val customFat: Int? = null
+    /** What the building page worked out. Null until then, and again when it starts over. */
+    val calculatedPlan: GoalCalculation? = null,
+    /** The numbers on the plan page: the calculated ones, then as the user changes them. */
+    val plan: PlanValues? = null
 ) {
     /** PLAN_READY is the final step (the old Rate-fud review step was removed). */
     val isLastStep: Boolean get() = step == OnboardingStep.PLAN_READY
@@ -100,10 +106,14 @@ data class OnboardingState(
     val byokSetupComplete: Boolean
         get() = !aiProvider.requiresApiKey || apiKey.trim().isNotEmpty()
 
-    /** BYOK users must enter an API key before leaving
-     *  the provider step (Ollama needs none). Starting free needs neither a key nor a plan.
+    /** Sex has to be chosen and the target has to match the goal. BYOK users must enter an
+     *  API key before leaving the provider step (Ollama needs none); starting free needs
+     *  neither a key nor a plan. The building page ends once the plan is worked out.
      *  All other steps advance freely. */
     val canAdvance: Boolean get() = when (step) {
+        OnboardingStep.GENDER -> gender != null
+        OnboardingStep.GOAL_WEIGHT -> targetProblem == null
+        OnboardingStep.BUILDING_PLAN -> plan != null
         OnboardingStep.PROVIDER -> when (aiPhase) {
             OnboardingAiPhase.CHOICE -> false
             OnboardingAiPhase.BYOK -> byokSetupComplete
@@ -111,6 +121,37 @@ data class OnboardingState(
         }
         else -> true
     }
+
+    /** Weights as the wheels show them, so 70.0 next to 70.0 counts as no difference. */
+    val shownWeightKg: Double get() = shownKg(weightKg)
+    val shownGoalWeightKg: Double get() = shownKg(goalWeightKg)
+
+    private fun shownKg(kg: Double) = weightWheelsKg(kg, weightMetric, WEIGHT_ROWS_KG, WEIGHT_ROWS_LB)
+
+    internal val targetProblem: OnboardingRules.TargetProblem?
+        get() = OnboardingRules.targetProblem(goal, shownWeightKg, shownGoalWeightKg)
+
+    val targetIsBelowHealthyWeight: Boolean
+        get() = OnboardingRules.isBelowHealthyWeight(shownGoalWeightKg, heightCm.toDouble())
+
+    val daysToGoal: Int
+        get() = OnboardingRules.daysToGoal(shownWeightKg, shownGoalWeightKg, weeklyChangeKg)
+
+    /** Starts the target 5 kg or 10 lbs from today's weight, in the direction of the goal. */
+    fun withTargetSeeded(): OnboardingState {
+        val direction = if (goal == WeightGoal.LOSE) -1 else 1
+        val target = if (weightMetric) {
+            (weightKg + 5 * direction).coerceIn(WEIGHT_ROWS_KG.first.toDouble(), WEIGHT_ROWS_KG.last.toDouble())
+        } else {
+            (weightKg * WEIGHT_WHEEL_LBS_PER_KG + 10 * direction)
+                .coerceIn(WEIGHT_ROWS_LB.first.toDouble(), WEIGHT_ROWS_LB.last.toDouble()) / WEIGHT_WHEEL_LBS_PER_KG
+        }
+        return copy(goalWeightKg = target)
+    }
+
+    /** The user changed the plan. Adaptive Goals then stays off when onboarding ends, so its
+     *  first weekly run can't overwrite their numbers. */
+    val planEdited: Boolean get() = plan != null && plan != calculatedPlan?.values
 
     /** When returning to the provider step, reopen the path the user already set up. */
     fun aiPhaseForProviderStep(): OnboardingAiPhase = when {
@@ -138,8 +179,10 @@ data class OnboardingState(
     /** Someone starting on the free scans is offered the plans as onboarding ends. */
     val offersPlansAtEnd: Boolean get() = startsOnFreeScans
 
+    /** The sex page can't be left without a choice, so there is always one by the time a plan
+     *  is needed. */
     fun buildProfile(): UserProfile = UserProfile(
-        gender = gender,
+        gender = checkNotNull(gender) { "Sex is chosen before the plan is built" },
         birthday = birthday.atStartOfDay(ZoneId.systemDefault()).toInstant(),
         heightCm = heightCm.toDouble(),
         weightKg = weightKg,
@@ -149,12 +192,19 @@ data class OnboardingState(
         goalBodyFatPercentage = if (bodyFatPercentage != null) goalBodyFatPercentage else null,
         weeklyChangeKg = if (goal == WeightGoal.MAINTAIN) null else weeklyChangeKg,
         goalWeightKg = if (goal == WeightGoal.MAINTAIN) null else goalWeightKg,
-        customCalories = customCalories,
-        customProtein = customProtein,
-        customCarbs = customCarbs,
-        customFat = customFat
+        customCalories = plan?.calories,
+        customProtein = plan?.protein,
+        customCarbs = plan?.carbs,
+        customFat = plan?.fat,
+        trainsOutsideApp = trainsOutsideApp
     )
 }
+
+/** The whole-number rows of the weight wheels, for today's weight and the target. */
+internal val WEIGHT_ROWS_KG = 30..250
+internal val WEIGHT_ROWS_LB = 60..500
+
+internal val GoalCalculation.values: PlanValues get() = PlanValues(calories, protein, carbs, fat)
 
 class OnboardingViewModel(private val container: AppContainer) : ViewModel() {
     private val _ui = MutableStateFlow(OnboardingState())
@@ -191,9 +241,11 @@ class OnboardingViewModel(private val container: AppContainer) : ViewModel() {
     }
 
     fun setGender(v: Gender) { _ui.value = _ui.value.copy(gender = v) }
-    fun setBirthday(v: LocalDate) { _ui.value = _ui.value.copy(birthday = v) }
+    fun setBirthday(v: LocalDate) {
+        _ui.value = _ui.value.copy(birthday = OnboardingRules.birthdayOnWheels(v))
+    }
     fun setHeight(cm: Int) { _ui.value = _ui.value.copy(heightCm = cm) }
-    fun setWeight(kg: Double) { _ui.value = _ui.value.copy(weightKg = kg, goalWeightKg = kg) }
+    fun setWeight(kg: Double) { _ui.value = _ui.value.copy(weightKg = kg) }
     fun setBodyFat(pct: Double?) {
         // Clear the goal alongside the current value so a stale goal doesn't
         // linger when the user backs out of "Yes I know my body fat".
@@ -204,18 +256,17 @@ class OnboardingViewModel(private val container: AppContainer) : ViewModel() {
     }
     fun setGoalBodyFat(pct: Double?) { _ui.value = _ui.value.copy(goalBodyFatPercentage = pct) }
     fun setActivity(v: ActivityLevel) { _ui.value = _ui.value.copy(activity = v) }
-    fun setGoal(v: WeightGoal) {
-        val defaultGoalWeight = when (v) {
-            WeightGoal.LOSE -> _ui.value.weightKg - 5
-            WeightGoal.GAIN -> _ui.value.weightKg + 5
-            WeightGoal.MAINTAIN -> _ui.value.weightKg
-        }
-        _ui.value = _ui.value.copy(goal = v, goalWeightKg = defaultGoalWeight)
-    }
+    fun setTrainsOutsideApp(v: Boolean) { _ui.value = _ui.value.copy(trainsOutsideApp = v) }
+    fun setGoal(v: WeightGoal) { _ui.value = _ui.value.copy(goal = v) }
     fun setGoalWeight(v: Double) { _ui.value = _ui.value.copy(goalWeightKg = v) }
     fun setWeeklyChange(v: Double) { _ui.value = _ui.value.copy(weeklyChangeKg = v) }
-    fun setNotificationsEnabled(v: Boolean) {
-        _ui.value = _ui.value.copy(notificationsEnabled = v)
+    /** The answer to the reminders page, which then goes on. The page shows the meal reminder,
+     *  so allowing it turns that one on too; it is off by default. */
+    fun answerNotifications(allowed: Boolean) {
+        if (_ui.value.step != OnboardingStep.NOTIFICATIONS) return
+        _ui.value = _ui.value.copy(notificationsEnabled = allowed)
+        viewModelScope.launch { container.prefs.setStreakReminderEnabled(allowed) }
+        next(OnboardingStep.NOTIFICATIONS)
     }
     fun setHealthConnectEnabled(v: Boolean) {
         _ui.value = _ui.value.copy(healthConnectEnabled = v)
@@ -272,84 +323,82 @@ class OnboardingViewModel(private val container: AppContainer) : ViewModel() {
         }
     }
 
-    fun setCustomCalories(v: Int?) { planEdited = true; _ui.value = _ui.value.copy(customCalories = v) }
-    fun setCustomProtein(v: Int?) { planEdited = true; _ui.value = _ui.value.copy(customProtein = v) }
-    fun setCustomCarbs(v: Int?) { planEdited = true; _ui.value = _ui.value.copy(customCarbs = v) }
-    fun setCustomFat(v: Int?) { planEdited = true; _ui.value = _ui.value.copy(customFat = v) }
+    /** The goal and weight the target was last started from. A target the user picked stays
+     *  until one of them changes. */
+    private var targetSeed: Pair<WeightGoal, Double>? = null
 
-    /** The user hand-tuned the plan — Adaptive Goals then stays off at completion
-     *  so its first weekly run can't overwrite their numbers. */
-    private var planEdited = false
-    private var initialPlan: com.apoorvdarshan.calorietracker.services.ai.GoalCalculation? = null
+    fun changePlan(change: (PlanValues) -> PlanValues) {
+        _ui.update { it.copy(plan = it.plan?.let(change)) }
+    }
 
-    /** Build the same plan as Adaptive Goals without spending a free scan. */
-    fun buildPlanWithAI(onDone: () -> Unit) {
-        viewModelScope.launch {
+    /** Back to the calculated numbers. */
+    fun resetPlan() {
+        _ui.update { it.copy(plan = it.calculatedPlan?.values) }
+    }
+
+    private var planJob: Job? = null
+
+    /** Works out the same plan as Adaptive Goals without spending a free scan, always from
+     *  fresh numbers. It belongs to the building page, which can't be left before it is done;
+     *  recreating the Activity meanwhile doesn't start it again. */
+    private fun buildPlan() {
+        planJob?.cancel()
+        _ui.update { it.copy(calculatedPlan = null, plan = null) }
+        planJob = viewModelScope.launch {
             val state = _ui.value
-            val result = container.foodAnalysis.calculateGoals(
-                state.buildProfile(),
-                heightMetric = state.heightMetric,
-                weightMetric = state.weightMetric,
-                automatic = true
-            )
-            initialPlan = result
-            _ui.value = _ui.value.copy(
-                customCalories = result.calories,
-                customProtein = result.protein,
-                customFat = result.fat,
-                customCarbs = result.carbs
-            )
-            onDone()
+            val profile = state.buildProfile()
+            val result = try {
+                container.foodAnalysis.calculateGoals(
+                    profile,
+                    heightMetric = state.heightMetric,
+                    weightMetric = state.weightMetric,
+                    automatic = true
+                )
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                GoalCalculation.local(profile, measured = null, learned = null)
+            }
+            _ui.update { it.copy(calculatedPlan = result, plan = result.values) }
         }
     }
 
-    fun next() {
-        if (_ui.value.step == OnboardingStep.PLAN_READY) return
-        val nextStep = OnboardingStep.values().getOrNull(_ui.value.step.ordinal + 1) ?: return
-        if (_ui.value.step == OnboardingStep.PROVIDER) {
-            // Persist the AI mode before BUILDING_PLAN, whose goal calculation goes through
-            // it. Someone starting on the free scans stays on BYOK until onboarding ends
-            // (see OnboardingState.planBuildingAccessMode).
-            viewModelScope.launch {
-                container.prefs.setAiAccessMode(_ui.value.planBuildingAccessMode)
-                _ui.value = _ui.value.copy(step = nextStep)
+    /** Leaves [from] for the next page. A second tap, or an answer that comes after the page
+     *  was left (a permission), does nothing. */
+    fun next(from: OnboardingStep = _ui.value.step) {
+        val state = _ui.value
+        if (state.step != from || !state.canAdvance) return
+        val nextStep = OnboardingRules.next(from, state.goal) ?: return
+        when (nextStep) {
+            OnboardingStep.GOAL_WEIGHT -> {
+                val seed = state.goal to state.weightKg
+                val seeded = if (seed == targetSeed) state else state.withTargetSeeded()
+                targetSeed = seed
+                _ui.value = seeded.copy(step = nextStep)
             }
-            return
+            OnboardingStep.BUILDING_PLAN -> viewModelScope.launch {
+                // Persist the AI mode before BUILDING_PLAN, whose goal calculation goes through
+                // it. Someone starting on the free scans stays on BYOK until onboarding ends
+                // (see OnboardingState.planBuildingAccessMode).
+                container.prefs.setAiAccessMode(_ui.value.planBuildingAccessMode)
+                if (_ui.value.step != from) return@launch
+                _ui.update { it.copy(step = nextStep) }
+                buildPlan()
+            }
+            else -> _ui.value = state.copy(step = nextStep)
         }
-        _ui.value = _ui.value.copy(step = nextStep)
     }
 
     fun back() {
-        if (_ui.value.step == OnboardingStep.PROVIDER && _ui.value.aiPhase != OnboardingAiPhase.CHOICE) {
-            _ui.value = _ui.value.copy(aiPhase = OnboardingAiPhase.CHOICE)
+        val state = _ui.value
+        if (state.step == OnboardingStep.PROVIDER && state.aiPhase != OnboardingAiPhase.CHOICE) {
+            _ui.value = state.copy(aiPhase = OnboardingAiPhase.CHOICE)
             return
         }
-        // PLAN_READY's previous ordinal is BUILDING_PLAN, which auto-reruns AI and can
-        // overwrite edited targets — skip it and return to PROVIDER instead.
-        if (_ui.value.step == OnboardingStep.PLAN_READY) {
-            val state = _ui.value
-            _ui.value = state.copy(
-                step = OnboardingStep.PROVIDER,
-                aiPhase = state.aiPhaseForProviderStep()
-            )
-            return
-        }
-        val prevStep = OnboardingStep.values().getOrNull(_ui.value.step.ordinal - 1) ?: return
-        if (prevStep == OnboardingStep.BUILDING_PLAN) {
-            val state = _ui.value
-            _ui.value = state.copy(
-                step = OnboardingStep.PROVIDER,
-                aiPhase = state.aiPhaseForProviderStep()
-            )
-            return
-        }
-        _ui.value = _ui.value.copy(
-            step = prevStep,
-            aiPhase = if (prevStep == OnboardingStep.PROVIDER) {
-                _ui.value.aiPhaseForProviderStep()
-            } else {
-                _ui.value.aiPhase
-            }
+        val previous = OnboardingRules.previous(state.step, state.goal) ?: return
+        _ui.value = state.copy(
+            step = previous,
+            aiPhase = if (previous == OnboardingStep.PROVIDER) state.aiPhaseForProviderStep() else state.aiPhase
         )
     }
 
@@ -395,8 +444,9 @@ class OnboardingViewModel(private val container: AppContainer) : ViewModel() {
     /** Start fresh: skips both and runs the normal onboarding from its first question. */
     fun startFresh() {
         if (_returning.value.phase != ReturningPhase.SELECTING) return
+        // First on to the next page, so the welcome doesn't show in between.
+        next(OnboardingStep.WELCOME)
         _returning.update { it.closed() }
-        if (_ui.value.step == OnboardingStep.WELCOME) next()
     }
 
     /** The finished run's Continue: into the restored app, or on to the short setup. */
@@ -406,8 +456,8 @@ class OnboardingViewModel(private val container: AppContainer) : ViewModel() {
         if (state.restoredSetup) {
             _returning.update { it.copy(restartRequested = true) }
         } else {
+            next(OnboardingStep.WELCOME)
             _returning.update { it.copy(visible = false) }
-            if (_ui.value.step == OnboardingStep.WELCOME) next()
         }
     }
 
@@ -632,10 +682,11 @@ class OnboardingViewModel(private val container: AppContainer) : ViewModel() {
         viewModelScope.launch {
             _ui.value = _ui.value.copy(submitting = true)
             val state = _ui.value
+            val calculated = state.calculatedPlan
             val profile = state.buildProfile().copy(
-                planMaintenance = initialPlan?.maintenance, planMaintenanceFromLogs = initialPlan?.fromLogs
+                planMaintenance = calculated?.maintenance, planMaintenanceFromLogs = calculated?.fromLogs
             )
-            initialPlan?.nutrients?.let {
+            calculated?.nutrients?.let {
                 container.prefs.setOptionalNutrientGoals(container.prefs.optionalNutrientGoals.first().applying(it))
             }
             container.profileRepository.save(profile)
@@ -670,7 +721,7 @@ class OnboardingViewModel(private val container: AppContainer) : ViewModel() {
             // untouched — these prefs are only written here and by the Settings toggles.
             // Onboarding just calculated goals, so stamp the weekly adaptive check as done;
             // the first auto-run lands next week.
-            container.prefs.setAdaptiveGoalsEnabled(!planEdited)
+            container.prefs.setAdaptiveGoalsEnabled(!state.planEdited)
             container.prefs.setHealthEnergyGoalsEnabled(true)
             container.prefs.setAdaptiveGoalsLastCheckDay(LocalDate.now().toString())
             container.prefs.setOnboardingCompleted(true)

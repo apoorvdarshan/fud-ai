@@ -1,0 +1,151 @@
+{
+  "seasonDays": [
+    ["2025-12-15", false], ["2026-11-30", false], ["2026-12-01", true], ["2026-12-31", true],
+    ["2027-01-31", true], ["2027-02-01", false], ["2027-12-15", false]
+  ],
+  "eligibility": [[true, 6, false], [true, 7, true], [false, 300, false]],
+  "badges": [[0, "earlyBird"], [8, "earlyBird"], [9, "onTime"], [11, "onTime"], [12, "lateStarter"], [23, "lateStarter"]],
+  "weightTrends": [
+    { "first": 80, "last": 75, "goal": "lose", "goalKg": 70, "towardsGoal": true },
+    { "first": 80, "last": 78, "goal": "lose", "goalKg": 79.5, "towardsGoal": false },
+    { "first": 80, "last": 79.2, "goal": "lose", "goalKg": 79.5, "towardsGoal": true },
+    { "first": 80, "last": 81, "goal": "lose", "goalKg": 70, "towardsGoal": false },
+    { "first": 80, "last": 79.98, "goal": "lose", "goalKg": 70, "towardsGoal": false },
+    { "first": 80, "last": 78, "goal": "maintain", "goalKg": 75, "towardsGoal": true },
+    { "first": 80, "last": 78, "goal": "maintain", "goalKg": null, "towardsGoal": false },
+    { "first": 80, "last": 78, "goal": "lose", "goalKg": null, "towardsGoal": true },
+    { "first": 80, "last": 79.96, "goal": "lose", "goalKg": null, "towardsGoal": false },
+    { "first": 60, "last": 62, "goal": "gain", "goalKg": null, "towardsGoal": true },
+    { "first": 60, "last": 59, "goal": "gain", "goalKg": null, "towardsGoal": false },
+    { "first": 80, "last": 78, "goal": "lose", "goalKg": 80.02, "towardsGoal": true }
+  ],
+  "years": [
+    {
+      "name": "nothing logged in 2026",
+      "zone": "Europe/Berlin", "now": "2026-12-16T10:00",
+      "foods": [["2025-12-31T23:59", "Late snack", 200, 5, "snack"]],
+      "expected": null
+    },
+    {
+      "name": "one meal on the first day, and nothing the person does not use",
+      "zone": "UTC", "now": "2026-12-01T09:00",
+      "foods": [["2026-01-01T00:00", "Toast", 0, 0, "other"]],
+      "waterGoal": 2000, "water": [["2026-02-01T10:00", 500]], "weights": [["2026-02-01T07:00", 80]],
+      "expected": {
+        "daysLogged": 1, "meals": 1, "daysElapsed": 335, "percent": 0, "kcal": 0, "pizzas": null,
+        "topFoods": [["Toast", 1]], "distinctFoods": 1, "favouriteMeal": "other", "firstHour": 0, "badge": "earlyBird",
+        "protein": 0, "averageProtein": 0, "streak": null, "busiestMonth": [1, 1],
+        "water": null, "weight": null, "workouts": null, "personality": "earlyBird",
+        "cards": ["intro", "logs", "rhythm", "personality", "summary"]
+      }
+    },
+    {
+      "name": "a full diary with every card",
+      "zone": "America/New_York", "now": "2026-12-16T10:00",
+      "foods": [
+        ["2026-03-07T09:30", "Oats", 400, 20.25, "breakfast"],
+        ["2026-03-07T13:00", "Rice bowl", 700, 30, "lunch"],
+        ["2026-03-08T01:30", "Banana", 100, 1, "snack"],
+        ["2026-03-08T09:15", "oats ", 400, 20, "breakfast"],
+        ["2026-03-09T09:00", " OATS", 400, 20, "breakfast"],
+        ["2026-03-09T23:59", "rice bowl", 700, 30, "dinner"],
+        ["2026-06-01T11:59", "Salad", 300, 8.5, "lunch"],
+        ["2026-12-16T09:59", "Apple", 95, 0.5, "breakfast"],
+        ["2026-12-16T10:01", "Logged ahead", 5000, 500, "lunch"]
+      ],
+      "waterOn": true, "waterGoal": 2000,
+      "water": [["2026-04-01T08:00", 1500], ["2026-04-01T20:00", 500], ["2026-04-02T08:00", 1999], ["2026-04-03T08:00", 0], ["2025-12-31T12:00", 3000]],
+      "weights": [["2026-11-01T07:00", 78.4], ["2026-01-05T07:00", 82], ["2025-12-30T07:00", 90]],
+      "goal": "lose", "goalKg": 75, "proteinGoal": 120,
+      "workouts": [["2026-05-01", 45], ["2026-12-16", 30], ["2026-12-17", 60], ["2025-12-31", 20]],
+      "expected": {
+        "daysLogged": 5, "meals": 8, "daysElapsed": 350, "percent": 1, "kcal": 3095, "pizzas": 2,
+        "topFoods": [["OATS", 3], ["rice bowl", 2], ["Apple", 1], ["Salad", 1], ["Banana", 1]],
+        "distinctFoods": 5, "favouriteMeal": "breakfast", "firstHour": 9, "badge": "onTime",
+        "protein": 130, "averageProtein": 26, "streak": [3, "2026-03-07", "2026-03-09"], "busiestMonth": [3, 6],
+        "water": [3999, 1, 2], "weight": { "weighIns": 2, "towardsGoal": true }, "workouts": [2, 75],
+        "personality": "hydrationHero",
+        "cards": ["intro", "logs", "ate", "topFoods", "rhythm", "beyond", "personality", "summary"]
+      }
+    },
+    {
+      "name": "ties: earlier meal and hour, later month and streak, most recent food first",
+      "zone": "Asia/Kolkata", "now": "2027-01-10T12:00",
+      "foods": [
+        ["2026-02-01T10:00", "Dal", 300, 10, "dinner"],
+        ["2026-02-02T14:00", "Rice", 300, 5, "lunch"],
+        ["2026-05-10T10:00", "Roti", 200, 5, "dinner"],
+        ["2026-05-11T14:00", "Curd", 200, 5, "lunch"],
+        ["2027-01-01T00:00", "Next year", 900, 90, "breakfast"]
+      ],
+      "expected": {
+        "daysLogged": 4, "meals": 4, "daysElapsed": 365, "percent": 1, "kcal": 1000, "pizzas": 1,
+        "topFoods": [["Curd", 1], ["Roti", 1], ["Rice", 1], ["Dal", 1]], "distinctFoods": 4,
+        "favouriteMeal": "lunch", "firstHour": 10, "badge": "onTime",
+        "protein": 25, "averageProtein": 6, "streak": [2, "2026-05-10", "2026-05-11"], "busiestMonth": [5, 2],
+        "water": null, "weight": null, "workouts": null, "personality": "curiousFoodie",
+        "cards": ["intro", "logs", "ate", "topFoods", "rhythm", "personality", "summary"]
+      }
+    },
+    {
+      "name": "the last evening of the year still counts in January",
+      "zone": "Pacific/Auckland", "now": "2027-01-31T23:59",
+      "foods": [["2026-12-30T19:00", "Soup", 250, 9, "dinner"], ["2026-12-31T23:58", "Cake", 450, 6, "snack"], ["2027-01-01T00:01", "More cake", 450, 6, "snack"]],
+      "waterOn": true, "waterGoal": 2000,
+      "expected": {
+        "daysLogged": 2, "meals": 2, "daysElapsed": 365, "percent": 1, "kcal": 700, "pizzas": 1,
+        "topFoods": [["Cake", 1], ["Soup", 1]], "distinctFoods": 2, "favouriteMeal": "dinner", "firstHour": 19, "badge": "lateStarter",
+        "protein": 15, "averageProtein": 8, "streak": [2, "2026-12-30", "2026-12-31"], "busiestMonth": [12, 2],
+        "water": null, "weight": null, "workouts": null, "personality": "curiousFoodie",
+        "cards": ["intro", "logs", "ate", "rhythm", "personality", "summary"]
+      }
+    },
+    {
+      "name": "57.5% of the days rounds up",
+      "zone": "UTC", "now": "2026-12-26T20:00",
+      "foodRuns": [{ "start": "2026-01-01", "days": 207, "time": "12:00", "name": "Lunch", "kcal": 500, "protein": 25, "meal": "lunch" }],
+      "proteinGoal": 25,
+      "expected": {
+        "daysLogged": 207, "meals": 207, "daysElapsed": 360, "percent": 58, "kcal": 103500, "pizzas": 52,
+        "topFoods": [["Lunch", 207]], "distinctFoods": 1, "favouriteMeal": "lunch", "firstHour": 12, "badge": "lateStarter",
+        "protein": 5175, "averageProtein": 25, "streak": [207, "2026-01-01", "2026-07-26"], "busiestMonth": [5, 31],
+        "water": null, "weight": null, "workouts": null, "personality": "streakMaster",
+        "cards": ["intro", "logs", "ate", "rhythm", "personality", "summary"]
+      }
+    },
+    {
+      "name": "29 days in a row is not yet a streak master; the protein goal is",
+      "zone": "UTC", "now": "2026-12-31T23:59",
+      "foodRuns": [{ "start": "2026-02-01", "days": 29, "time": "07:00", "name": "Shake", "kcal": 0, "protein": 30, "meal": "breakfast" }],
+      "proteinGoal": 30,
+      "expected": {
+        "daysLogged": 29, "meals": 29, "daysElapsed": 365, "percent": 8, "kcal": 0, "pizzas": null,
+        "topFoods": [["Shake", 29]], "distinctFoods": 1, "favouriteMeal": "breakfast", "firstHour": 7, "badge": "earlyBird",
+        "protein": 870, "averageProtein": 30, "streak": [29, "2026-02-01", "2026-03-01"], "busiestMonth": [2, 28],
+        "water": null, "weight": null, "workouts": null, "personality": "proteinPro",
+        "cards": ["intro", "logs", "ate", "rhythm", "personality", "summary"]
+      }
+    },
+    {
+      "name": "a hundred different foods, water below half the days, weight the wrong way",
+      "zone": "UTC", "now": "2026-12-10T12:00",
+      "foodRuns": [
+        { "start": "2026-01-01", "days": 20, "time": "10:00", "name": "Dish A#", "kcal": 100, "protein": 1, "meal": "lunch" },
+        { "start": "2026-02-01", "days": 20, "time": "10:00", "name": "Dish B#", "kcal": 100, "protein": 1, "meal": "lunch" },
+        { "start": "2026-03-01", "days": 20, "time": "10:00", "name": "Dish C#", "kcal": 100, "protein": 1, "meal": "lunch" },
+        { "start": "2026-04-01", "days": 20, "time": "10:00", "name": "Dish D#", "kcal": 100, "protein": 1, "meal": "lunch" },
+        { "start": "2026-05-01", "days": 20, "time": "10:00", "name": "Dish E#", "kcal": 100, "protein": 1, "meal": "lunch" }
+      ],
+      "waterOn": true, "waterGoal": 1500, "water": [["2026-05-01T09:00", 1500], ["2026-05-02T09:00", 1000], ["2026-05-03T09:00", 1499]],
+      "weights": [["2026-01-01T07:00", 70], ["2026-02-01T07:00", 71], ["2026-03-01T07:00", 72]], "goal": "lose", "goalKg": 65, "proteinGoal": 100,
+      "expected": {
+        "daysLogged": 100, "meals": 100, "daysElapsed": 344, "percent": 29, "kcal": 10000, "pizzas": 5,
+        "topFoods": [["Dish E20", 1], ["Dish E19", 1], ["Dish E18", 1], ["Dish E17", 1], ["Dish E16", 1]],
+        "distinctFoods": 100, "favouriteMeal": "lunch", "firstHour": 10, "badge": "onTime",
+        "protein": 100, "averageProtein": 1, "streak": [20, "2026-05-01", "2026-05-20"], "busiestMonth": [5, 20],
+        "water": [3999, 1, 3], "weight": { "weighIns": 3, "towardsGoal": false }, "workouts": null, "personality": "explorer",
+        "cards": ["intro", "logs", "ate", "topFoods", "rhythm", "beyond", "personality", "summary"]
+      }
+    }
+  ]
+}

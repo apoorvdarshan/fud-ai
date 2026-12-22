@@ -312,8 +312,7 @@ enum WrappedStats {
         let firstHour = firstLogHour(byDay: byDay, calendar: calendar)
         let badge = WrappedRhythmBadge.badge(forHour: firstHour)
 
-        let proteinByDay = byDay.mapValues { $0.reduce(0.0) { $0 + max(0, $1.protein) } }
-        let totalProtein = proteinByDay.values.reduce(0, +)
+        let totalProtein = foods.reduce(0.0) { $0 + max(0, $1.protein) }
         let averageProtein = totalProtein / Double(days.count)
 
         let streak = longestStreak(days: days, calendar: calendar)
@@ -335,7 +334,8 @@ enum WrappedStats {
             meals: foods.count,
             daysElapsed: daysElapsed,
             shareOfDays: share,
-            percentOfDays: Int((share * 100).rounded()),
+            // Multiplied before dividing: 207 of 360 days is 57.5%, but 207 / 360 * 100 falls just short of it.
+            percentOfDays: min(100, Int((Double(days.count) * 100 / Double(max(1, daysElapsed))).rounded())),
             totalKcal: totalKcal,
             pizzas: totalKcal > 0 ? max(1, Int((Double(totalKcal) / kcalPerPizza).rounded())) : 0,
             topFoods: topFoods(foods),

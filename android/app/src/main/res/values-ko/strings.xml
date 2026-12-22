@@ -798,6 +798,10 @@
     <string name="settings_maintenance_starting">초기 추정값</string>
     <string name="settings_activity_count_all">걸음 수뿐 아니라 모든 운동을 포함하세요.</string>
     <string name="settings_trains_outside_app">Fud AI 밖에서 운동해요</string>
+    <string name="optional_calorie_range">칼로리 범위(선택 사항)</string>
+    <string name="calorie_floor">칼로리 하한(%1$s)</string>
+    <string name="calorie_ceiling">칼로리 상한(%1$s)</string>
+    <string name="calorie_range_hint">필요 없는 한도는 비워 두세요. 이 범위는 참고용이며 목표를 바꾸지 않습니다.</string>
     <string name="settings_maintenance_deficit_format">칼로리 적자: %1$,d kcal/일</string>
     <string name="settings_maintenance_deficit_format_kj">칼로리 적자: %1$,d kJ/일</string>
     <string name="settings_maintenance_surplus_format">칼로리 잉여: %1$,d kcal/일</string>

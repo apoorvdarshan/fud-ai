@@ -798,6 +798,10 @@
     <string name="settings_maintenance_starting">初始估算</string>
     <string name="settings_activity_count_all">请算上你的所有运动，而不只是步数。</string>
     <string name="settings_trains_outside_app">我在 Fud AI 之外锻炼</string>
+    <string name="optional_calorie_range">可选卡路里范围</string>
+    <string name="calorie_floor">卡路里下限（%1$s）</string>
+    <string name="calorie_ceiling">卡路里上限（%1$s）</string>
+    <string name="calorie_range_hint">不需要的界限可以留空。此范围仅供参考，不会改变你的目标。</string>
     <string name="settings_maintenance_deficit_format">热量缺口：%1$,d kcal/天</string>
     <string name="settings_maintenance_deficit_format_kj">热量缺口：%1$,d kJ/天</string>
     <string name="settings_maintenance_surplus_format">热量盈余：%1$,d kcal/天</string>

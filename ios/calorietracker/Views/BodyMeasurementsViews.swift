@@ -58,7 +58,7 @@ struct BodyMeasurementsDetailView: View {
     private var unit: String { useMetric ? "cm" : "in" }
 
     private func displayValue(_ site: BodyMeasurement.Site) -> String {
-        guard let cm = latest?.value(for: site) else { return "Not set" }
+        guard let cm = latest?.value(for: site) else { return String(localized: "Not set") }
         return useMetric ? String(format: "%.0f cm", cm) : String(format: "%.0f in", cm / 2.54)
     }
 

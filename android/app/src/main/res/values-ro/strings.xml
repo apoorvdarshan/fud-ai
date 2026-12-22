@@ -812,6 +812,10 @@
     <string name="settings_maintenance_starting">Estimare inițială</string>
     <string name="settings_activity_count_all">Ia în calcul toată mișcarea ta, nu doar pașii.</string>
     <string name="settings_trains_outside_app">Mă antrenez în afara Fud AI</string>
+    <string name="optional_calorie_range">Interval de calorii opțional</string>
+    <string name="calorie_floor">Minim de calorii (%1$s)</string>
+    <string name="calorie_ceiling">Maxim de calorii (%1$s)</string>
+    <string name="calorie_range_hint">Lasă necompletată o limită ca să o omiți. Intervalul este doar orientativ și nu îți schimbă obiectivele.</string>
     <string name="settings_maintenance_deficit_format">Deficit: %1$,d kcal/zi</string>
     <string name="settings_maintenance_deficit_format_kj">Deficit: %1$,d kJ/zi</string>
     <string name="settings_maintenance_surplus_format">Surplus: %1$,d kcal/zi</string>

@@ -155,7 +155,7 @@ struct ProfileView: View {
 
     // Goal weight display
     private var goalWeightDisplay: String {
-        guard let gw = profile.goalWeightKg else { return "Not set" }
+        guard let gw = profile.goalWeightKg else { return String(localized: "Not set") }
         if weightMetric {
             return String(format: "%.1f kg", gw)
         }
@@ -164,7 +164,7 @@ struct ProfileView: View {
 
     /// Glanceable value for the Body Measurements row — the latest waist, or "Not set".
     private var bodyMeasurementsRowValue: String {
-        guard let latest = bodyMeasurementStore.latestEntry else { return "Not set" }
+        guard let latest = bodyMeasurementStore.latestEntry else { return String(localized: "Not set") }
         if let waist = latest.waistCm {
             return heightMetric ? String(format: "Waist %.0f cm", waist) : String(format: "Waist %.0f in", waist / 2.54)
         }
@@ -344,7 +344,7 @@ struct ProfileView: View {
                             HStack {
                                 Text("Allergen sensitivities")
                                 Spacer()
-                                Text(allergenSummary.isEmpty ? "Not set" : allergenSummary)
+                                Text(allergenSummary.isEmpty ? String(localized: "Not set") : allergenSummary)
                                     .foregroundStyle(.secondary)
                                     .lineLimit(1)
                             }

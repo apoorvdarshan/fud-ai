@@ -798,6 +798,10 @@
     <string name="settings_maintenance_starting">最初の推定値</string>
     <string name="settings_activity_count_all">歩数だけでなく、すべての運動を含めて選んでください。</string>
     <string name="settings_trains_outside_app">Fud AI以外で運動している</string>
+    <string name="optional_calorie_range">カロリー範囲（任意）</string>
+    <string name="calorie_floor">カロリーの下限（%1$s）</string>
+    <string name="calorie_ceiling">カロリーの上限（%1$s）</string>
+    <string name="calorie_range_hint">設定しない側は空欄のままにしてください。この範囲は目安であり、目標は変わりません。</string>
     <string name="settings_maintenance_deficit_format">カロリー不足: %1$,d kcal/日</string>
     <string name="settings_maintenance_deficit_format_kj">カロリー不足: %1$,d kJ/日</string>
     <string name="settings_maintenance_surplus_format">カロリー余剰: %1$,d kcal/日</string>

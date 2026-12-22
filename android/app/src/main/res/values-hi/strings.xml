@@ -804,6 +804,10 @@
     <string name="settings_maintenance_starting">शुरुआती अनुमान</string>
     <string name="settings_activity_count_all">सिर्फ़ कदम नहीं, अपनी पूरी एक्सरसाइज़ गिनें।</string>
     <string name="settings_trains_outside_app">मेरा वर्कआउट Fud AI के बाहर होता है</string>
+    <string name="optional_calorie_range">वैकल्पिक कैलोरी रेंज</string>
+    <string name="calorie_floor">न्यूनतम कैलोरी (%1$s)</string>
+    <string name="calorie_ceiling">अधिकतम कैलोरी (%1$s)</string>
+    <string name="calorie_range_hint">जिस सीमा की ज़रूरत न हो, उसे खाली छोड़ दें। यह रेंज केवल संदर्भ के लिए है और आपके लक्ष्य नहीं बदलती।</string>
     <string name="settings_maintenance_deficit_format">घाटा: %1$,d kcal/दिन</string>
     <string name="settings_maintenance_deficit_format_kj">घाटा: %1$,d kJ/दिन</string>
     <string name="settings_maintenance_surplus_format">अधिशेष: %1$,d kcal/दिन</string>

@@ -805,6 +805,10 @@
     <string name="settings_maintenance_starting">Stima iniziale</string>
     <string name="settings_activity_count_all">Conta tutto l’esercizio che fai, non solo i passi.</string>
     <string name="settings_trains_outside_app">Mi alleno fuori da Fud AI</string>
+    <string name="optional_calorie_range">Intervallo calorico facoltativo</string>
+    <string name="calorie_floor">Calorie minime (%1$s)</string>
+    <string name="calorie_ceiling">Calorie massime (%1$s)</string>
+    <string name="calorie_range_hint">Lascia vuoto un limite per ignorarlo. Questo intervallo è solo un riferimento e non cambia i tuoi obiettivi.</string>
     <string name="settings_maintenance_deficit_format">Deficit: %1$,d kcal/giorno</string>
     <string name="settings_maintenance_deficit_format_kj">Deficit: %1$,d kJ/giorno</string>
     <string name="settings_maintenance_surplus_format">Surplus: %1$,d kcal/giorno</string>

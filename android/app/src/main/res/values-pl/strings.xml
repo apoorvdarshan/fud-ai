@@ -822,6 +822,10 @@
     <string name="settings_maintenance_starting">Wstępne oszacowanie</string>
     <string name="settings_activity_count_all">Uwzględnij cały swój ruch, nie tylko kroki.</string>
     <string name="settings_trains_outside_app">Trenuję poza Fud AI</string>
+    <string name="optional_calorie_range">Opcjonalny zakres kalorii</string>
+    <string name="calorie_floor">Minimum kalorii (%1$s)</string>
+    <string name="calorie_ceiling">Maksimum kalorii (%1$s)</string>
+    <string name="calorie_range_hint">Zostaw puste pole, aby pominąć daną granicę. Zakres służy tylko jako punkt odniesienia i nie zmienia twoich celów.</string>
     <string name="settings_maintenance_deficit_format">Deficyt: %1$,d kcal/dzień</string>
     <string name="settings_maintenance_deficit_format_kj">Deficyt: %1$,d kJ/dzień</string>
     <string name="settings_maintenance_surplus_format">Nadwyżka: %1$,d kcal/dzień</string>

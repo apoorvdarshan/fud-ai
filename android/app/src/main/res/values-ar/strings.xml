@@ -836,6 +836,10 @@
     <string name="settings_maintenance_starting">تقدير أولي</string>
     <string name="settings_activity_count_all">احسب كل تمارينك، لا الخطوات فقط.</string>
     <string name="settings_trains_outside_app">أتمرّن خارج Fud AI</string>
+    <string name="optional_calorie_range">نطاق السعرات الحرارية (اختياري)</string>
+    <string name="calorie_floor">الحد الأدنى للسعرات (%1$s)</string>
+    <string name="calorie_ceiling">الحد الأقصى للسعرات (%1$s)</string>
+    <string name="calorie_range_hint">اترك أي حدّ فارغًا لتجاوزه. هذا النطاق للاسترشاد فقط ولا يغيّر أهدافك.</string>
     <string name="settings_maintenance_deficit_format">العجز: %1$,d kcal/يوم</string>
     <string name="settings_maintenance_deficit_format_kj">العجز: %1$,d kJ/يوم</string>
     <string name="settings_maintenance_surplus_format">الفائض: %1$,d kcal/يوم</string>

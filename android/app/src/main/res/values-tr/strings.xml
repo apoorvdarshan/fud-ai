@@ -821,6 +821,10 @@
     <string name="settings_maintenance_starting">Başlangıç tahmini</string>
     <string name="settings_activity_count_all">Yalnızca adımları değil, tüm egzersizini say.</string>
     <string name="settings_trains_outside_app">Fud AI dışında antrenman yapıyorum</string>
+    <string name="optional_calorie_range">İsteğe Bağlı Kalori Aralığı</string>
+    <string name="calorie_floor">Kalori alt sınırı (%1$s)</string>
+    <string name="calorie_ceiling">Kalori üst sınırı (%1$s)</string>
+    <string name="calorie_range_hint">Kullanmak istemediğiniz sınırı boş bırakın. Bu aralık yalnızca referans içindir ve hedeflerinizi değiştirmez.</string>
     <string name="settings_maintenance_deficit_format">Kalori açığı: %1$,d kcal/gün</string>
     <string name="settings_maintenance_deficit_format_kj">Kalori açığı: %1$,d kJ/gün</string>
     <string name="settings_maintenance_surplus_format">Kalori fazlası: %1$,d kcal/gün</string>

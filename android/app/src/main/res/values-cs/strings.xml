@@ -845,6 +845,10 @@
     <string name="settings_maintenance_starting">Počáteční odhad</string>
     <string name="settings_activity_count_all">Počítej veškerý pohyb, nejen kroky.</string>
     <string name="settings_trains_outside_app">Cvičím mimo Fud AI</string>
+    <string name="optional_calorie_range">Volitelné rozmezí kalorií</string>
+    <string name="calorie_floor">Minimum kalorií (%1$s)</string>
+    <string name="calorie_ceiling">Maximum kalorií (%1$s)</string>
+    <string name="calorie_range_hint">Hranici, kterou nepotřebuješ, nech prázdnou. Rozmezí je jen orientační a tvoje cíle nemění.</string>
     <string name="settings_maintenance_deficit_format">Deficit: %1$,d kcal/den</string>
     <string name="settings_maintenance_deficit_format_kj">Deficit: %1$,d kJ/den</string>
     <string name="settings_maintenance_surplus_format">Přebytek: %1$,d kcal/den</string>

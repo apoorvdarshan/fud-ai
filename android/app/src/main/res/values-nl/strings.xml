@@ -804,6 +804,10 @@
     <string name="settings_maintenance_starting">Eerste schatting</string>
     <string name="settings_activity_count_all">Tel al je beweging mee, niet alleen stappen.</string>
     <string name="settings_trains_outside_app">Ik train buiten Fud AI</string>
+    <string name="optional_calorie_range">Optioneel caloriebereik</string>
+    <string name="calorie_floor">Minimum calorieën (%1$s)</string>
+    <string name="calorie_ceiling">Maximum calorieën (%1$s)</string>
+    <string name="calorie_range_hint">Laat een grens leeg om die over te slaan. Dit bereik is alleen ter referentie en verandert je doelen niet.</string>
     <string name="settings_maintenance_deficit_format">Tekort: %1$,d kcal/dag</string>
     <string name="settings_maintenance_deficit_format_kj">Tekort: %1$,d kJ/dag</string>
     <string name="settings_maintenance_surplus_format">Overschot: %1$,d kcal/dag</string>

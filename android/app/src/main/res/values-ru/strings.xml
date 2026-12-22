@@ -767,6 +767,10 @@
     <string name="settings_maintenance_starting">Начальная оценка</string>
     <string name="settings_activity_count_all">Учитывайте все тренировки, а не только шаги.</string>
     <string name="settings_trains_outside_app">Я тренируюсь вне Fud AI</string>
+    <string name="optional_calorie_range">Диапазон калорий (необязательно)</string>
+    <string name="calorie_floor">Минимум калорий (%1$s)</string>
+    <string name="calorie_ceiling">Максимум калорий (%1$s)</string>
+    <string name="calorie_range_hint">Оставьте поле пустым, чтобы не задавать эту границу. Диапазон служит только ориентиром и не меняет ваши цели.</string>
     <string name="settings_maintenance_deficit_format">Дефицит: %1$,d ккал/день</string>
     <string name="settings_maintenance_deficit_format_kj">Дефицит: %1$,d кДж/день</string>
     <string name="settings_maintenance_surplus_format">Профицит: %1$,d ккал/день</string>

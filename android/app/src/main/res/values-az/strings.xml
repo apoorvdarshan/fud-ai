@@ -804,6 +804,10 @@
     <string name="settings_maintenance_starting">İlkin təxmin</string>
     <string name="settings_activity_count_all">Təkcə addımları yox, bütün məşqlərini hesaba al.</string>
     <string name="settings_trains_outside_app">Fud AI-dən kənarda məşq edirəm</string>
+    <string name="optional_calorie_range">İstəyə Bağlı Kalori Aralığı</string>
+    <string name="calorie_floor">Minimum kalori (%1$s)</string>
+    <string name="calorie_ceiling">Maksimum kalori (%1$s)</string>
+    <string name="calorie_range_hint">Lazım olmayan həddi boş buraxın. Bu aralıq yalnız istinad üçündür və hədəflərinizi dəyişmir.</string>
     <string name="settings_maintenance_deficit_format">Kəsir: %1$,d kcal/gün</string>
     <string name="settings_maintenance_deficit_format_kj">Kəsir: %1$,d kJ/gün</string>
     <string name="settings_maintenance_surplus_format">Artıq kalori: %1$,d kcal/gün</string>

@@ -1,0 +1,277 @@
+{
+  "labels": [
+    {
+      "name": "a list with a decimal comma, brackets and a note",
+      "text": "Ingredients: Water, _milk_ powder 8,7%, sugar (cane, beet), salt. May contain traces of nuts.",
+      "sensitivities": ["milk", "nuts"],
+      "items": ["Water", "_milk_ powder 8,7%", "sugar (cane, beet)", "salt"],
+      "notes": ["May contain traces of nuts."],
+      "paragraph": null,
+      "flagged": ["_milk_ powder 8,7%", "May contain traces of nuts."]
+    },
+    {
+      "name": "a statement in lower case is still a note",
+      "text": "Oats, sugar, salt. may contain soya",
+      "sensitivities": ["soy"],
+      "items": ["Oats", "sugar", "salt"],
+      "notes": ["may contain soya"],
+      "paragraph": null,
+      "flagged": ["may contain soya"]
+    },
+    {
+      "name": "an abbreviation is not the end of the list",
+      "text": "Water, vit. C, milk 8.7%, salt",
+      "sensitivities": [],
+      "items": ["Water", "vit. C", "milk 8.7%", "salt"],
+      "notes": [],
+      "paragraph": null,
+      "flagged": []
+    },
+    {
+      "name": "a line break after a full stop starts a note",
+      "text": "Sugar, salt.\nkeep in a cool place",
+      "sensitivities": [],
+      "items": ["Sugar", "salt"],
+      "notes": ["keep in a cool place"],
+      "paragraph": null,
+      "flagged": []
+    },
+    {
+      "name": "capitals",
+      "text": "INGREDIENTS: SUGAR, SALT. STORE COOL.",
+      "sensitivities": [],
+      "items": ["SUGAR", "SALT"],
+      "notes": ["STORE COOL."],
+      "paragraph": null,
+      "flagged": []
+    },
+    {
+      "name": "nested brackets",
+      "text": "Chocolate (sugar, cocoa butter (from beans), milk), salt",
+      "sensitivities": ["dairy"],
+      "items": ["Chocolate (sugar, cocoa butter (from beans), milk)", "salt"],
+      "notes": [],
+      "paragraph": null,
+      "flagged": ["Chocolate (sugar, cocoa butter (from beans), milk)"]
+    },
+    {
+      "name": "a bracket that never closes",
+      "text": "Sauce (tomato, salt, water",
+      "sensitivities": ["wheat"],
+      "items": [],
+      "notes": [],
+      "paragraph": "Sauce (tomato, salt, water",
+      "flagged": []
+    },
+    {
+      "name": "a bracket that never opened",
+      "text": "Water), sugar",
+      "sensitivities": [],
+      "items": ["Water)", "sugar"],
+      "notes": [],
+      "paragraph": null,
+      "flagged": []
+    },
+    {
+      "name": "empty entries and extra spaces",
+      "text": "Palm  oil (RSPO),\n sea\tsalt, ,  , sugar.",
+      "sensitivities": [],
+      "items": ["Palm oil (RSPO)", "sea salt", "sugar"],
+      "notes": [],
+      "paragraph": null,
+      "flagged": []
+    },
+    {
+      "name": "an underscore without its pair",
+      "text": "Sucre, _lait_, œufs_ , sel",
+      "sensitivities": ["lait"],
+      "items": ["Sucre", "_lait_", "œufs", "sel"],
+      "notes": [],
+      "paragraph": null,
+      "flagged": ["_lait_"]
+    },
+    {
+      "name": "text before a colon that is no heading",
+      "text": "Note: contains milk, sugar",
+      "sensitivities": [],
+      "items": ["Note: contains milk", "sugar"],
+      "notes": [],
+      "paragraph": null,
+      "flagged": []
+    },
+    {
+      "name": "German",
+      "text": "Zutaten: Weizenmehl, Zucker; Salz. Kann Spuren von Milch enthalten.",
+      "sensitivities": ["Milch"],
+      "items": ["Weizenmehl", "Zucker", "Salz"],
+      "notes": ["Kann Spuren von Milch enthalten."],
+      "paragraph": null,
+      "flagged": ["Kann Spuren von Milch enthalten."]
+    },
+    {
+      "name": "Turkish",
+      "text": "İçindekiler: un, şeker",
+      "sensitivities": [],
+      "items": ["un", "şeker"],
+      "notes": [],
+      "paragraph": null,
+      "flagged": []
+    },
+    {
+      "name": "Japanese",
+      "text": "原材料：小麦粉（国内製造、米国産）、砂糖、ゴマ",
+      "sensitivities": [],
+      "items": ["小麦粉（国内製造、米国産）", "砂糖", "ゴマ"],
+      "notes": [],
+      "paragraph": null,
+      "flagged": []
+    },
+    {
+      "name": "Arabic, for someone who avoids milk",
+      "text": "المكونات: سكر، ملح؛ حليب",
+      "sensitivities": ["milk"],
+      "items": ["سكر", "ملح", "حليب"],
+      "notes": [],
+      "paragraph": null,
+      "flagged": ["حليب"]
+    },
+    {
+      "name": "Hindi, for someone who avoids milk",
+      "text": "सामग्री: दूध, चीनी",
+      "sensitivities": ["milk"],
+      "items": ["दूध", "चीनी"],
+      "notes": [],
+      "paragraph": null,
+      "flagged": ["दूध"]
+    },
+    {
+      "name": "one ingredient",
+      "text": "100% peanuts.",
+      "sensitivities": ["peanut"],
+      "items": [],
+      "notes": [],
+      "paragraph": "100% peanuts.",
+      "flagged": ["100% peanuts."]
+    },
+    {
+      "name": "only a heading",
+      "text": "Ingredients:",
+      "sensitivities": [],
+      "items": [],
+      "notes": [],
+      "paragraph": "Ingredients:",
+      "flagged": []
+    },
+    {
+      "name": "blank",
+      "text": "  \n ",
+      "sensitivities": ["milk"],
+      "items": [],
+      "notes": [],
+      "paragraph": null,
+      "flagged": []
+    },
+    {
+      "name": "60 entries",
+      "text": "a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a",
+      "sensitivities": [],
+      "items": ["a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a"],
+      "notes": [],
+      "paragraph": null,
+      "flagged": []
+    },
+    {
+      "name": "61 entries",
+      "text": "a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a",
+      "sensitivities": [],
+      "items": [],
+      "notes": [],
+      "paragraph": "a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a, a",
+      "flagged": []
+    }
+  ],
+  "markings": [
+    ["Sugar, milk", "Sugar, <span class=\"allergen\">milk</span>", "Sugar, _milk_"],
+    ["Sugar,  milk", "Sugar, <SPAN class='allergen'>milk</SPAN>", "Sugar, _milk_"],
+    [null, "<span class=\"allergen\">Milk</span>, sugar", "_Milk_, sugar"],
+    ["Sugar, milk", null, "Sugar, milk"],
+    [" Sugar, milk ", "  ", "Sugar, milk"],
+    ["Sugar, milk", "Sugar, <span class=\"allergen\">soy</span>", "Sugar, milk"],
+    ["Salt &amp; milk", "Salt &amp; <span class=\"allergen\">milk</span>", "Salt & _milk_"],
+    ["Crème, lait", "Cr&#xE8;me, <span class=\"allergen\">lait</span>", "Crème, _lait_"],
+    ["Peut contenir: cacahuète.", "Peut contenir<span class=\"allergen\">: cacahuète.</span>", "Peut contenir: _cacahuète_."],
+    ["Sugar, milk", "Sugar<span class=\"allergen\">, </span>milk", "Sugar, milk"],
+    ["  ", null, null],
+    [null, null, null]
+  ],
+  "names": [
+    ["milk", "milk"],
+    ["MILK", "milk"],
+    ["en:milk", "milk"],
+    ["  Dairy ", "milk"],
+    ["Milch", "milk"],
+    ["mléko", "milk"],
+    ["mleko", "milk"],
+    ["حليب", "milk"],
+    ["حَلِيب", "milk"],
+    ["दूध", "milk"],
+    ["우유", "milk"],
+    ["молоко", "milk"],
+    ["Œuf", "egg"],
+    ["яйцо", "egg"],
+    ["अंडा", "egg"],
+    ["fr:arachide", "peanut"],
+    ["tree-nuts", "tree nut"],
+    ["en:nuts", "tree nut"],
+    ["पेड़ के मेवे", "tree nut"],
+    ["blé", "wheat"],
+    ["गेहूँ", "wheat"],
+    ["グルテン", "gluten"],
+    ["en:soybeans", "soy"],
+    ["大豆", "soy"],
+    ["balık", "fish"],
+    ["मछली", "fish"],
+    ["Krebstiere", "shellfish"],
+    ["ごま", "sesame"],
+    ["芝麻", "sesame"],
+    ["țelină", "celery"],
+    ["hořčice", "mustard"],
+    ["ŁUBIN", "lupin"],
+    ["sulfur dioxide", "sulphite"],
+    ["měkkýši", "mollusc"],
+    ["milk chocolate", null],
+    ["eggplant", null],
+    ["", null],
+    ["  ", null],
+    ["17", null]
+  ],
+  "fromModel": [
+    [["milk"], ["milk"]],
+    [[" Milk ", "tree nut", "milk"], ["milk", "tree nut"]],
+    [["Milch", "nuts", "soya", "en:egg", ""], []],
+    [[], []]
+  ],
+  "checks": [
+    {"name": "declared comes before traces", "sensitivities": ["Milk", "nuts"], "allergens": ["en:milk"], "traces": ["en:nuts"], "result": "declared", "matched": ["Milk"], "source": "Declared product allergens"},
+    {"name": "a trace warning", "sensitivities": ["peanut"], "traces": ["en:peanuts"], "result": "mayContain", "matched": ["peanut"], "source": "Trace warning"},
+    {"name": "several at once, in the person's order", "sensitivities": ["soy", "milk", "egg"], "allergens": ["en:milk", "en:soybeans"], "result": "declared", "matched": ["soy", "milk"], "source": "Declared product allergens"},
+    {"name": "listed twice, shown once", "sensitivities": [" milk ", "milk"], "allergens": ["en:milk"], "result": "declared", "matched": ["milk"], "source": "Declared product allergens"},
+    {"name": "cashews say nothing about almonds", "sensitivities": ["almond"], "allergens": ["en:cashews"], "result": "unknown", "matched": [], "source": null},
+    {"name": "cashews are tree nuts", "sensitivities": ["tree nuts"], "allergens": ["en:cashews"], "result": "declared", "matched": ["tree nuts"], "source": "Declared product allergens"},
+    {"name": "tree nuts may be almonds", "sensitivities": ["almond"], "allergens": ["en:nuts"], "result": "possible", "matched": ["almond"], "source": "Declared product allergens"},
+    {"name": "traces of crustaceans may be shrimp", "sensitivities": ["shrimp"], "traces": ["en:crustaceans"], "result": "possible", "matched": ["shrimp"], "source": "Trace warning"},
+    {"name": "wheat contains gluten", "sensitivities": ["gluten"], "allergens": ["en:wheat"], "result": "declared", "matched": ["gluten"], "source": "Declared product allergens"},
+    {"name": "oats on the label, for gluten", "sensitivities": ["gluten"], "label": "Rolled oats, sugar", "result": "possible", "matched": ["gluten"], "source": "Ingredient label"},
+    {"name": "a name of two words on the label", "sensitivities": ["sulfur dioxide"], "label": "Grapes, preservative (sulfur dioxide)", "result": "possible", "matched": ["sulfur dioxide"], "source": "Ingredient label"},
+    {"name": "the model's allergens, listed in Chinese", "sensitivities": ["芝麻"], "modelAllergens": ["sesame", "invented"], "result": "possible", "matched": ["芝麻"], "source": "Possible allergen"},
+    {"name": "the model's allergens of an ingredient", "sensitivities": ["egg"], "ingredients": [["Sauce", ["egg"]]], "result": "possible", "matched": ["egg"], "source": "Possible allergen"},
+    {"name": "an ingredient's name", "sensitivities": ["sesame"], "ingredients": [["Bread", []], ["Sesame seeds", []]], "result": "possible", "matched": ["sesame"], "source": "Ingredient name"},
+    {"name": "the food's name", "sensitivities": ["peanuts"], "food": "Peanut butter toast", "result": "possible", "matched": ["peanuts"], "source": "Food name"},
+    {"name": "listed in Hindi", "sensitivities": ["दूध"], "allergens": ["en:milk"], "result": "declared", "matched": ["दूध"], "source": "Declared product allergens"},
+    {"name": "listed in Arabic with vowel marks", "sensitivities": ["حَلِيب"], "allergens": ["en:milk"], "result": "declared", "matched": ["حَلِيب"], "source": "Declared product allergens"},
+    {"name": "words match whole", "sensitivities": ["egg", "oat"], "food": "Eggplant and goat cheese", "result": "unknown", "matched": [], "source": null},
+    {"name": "nothing known about the food", "sensitivities": ["milk"], "result": "unknown", "matched": [], "source": null},
+    {"name": "nothing listed", "sensitivities": [], "allergens": ["en:milk"], "result": "unknown", "matched": [], "source": null},
+    {"name": "blanks listed", "sensitivities": ["  ", "-"], "allergens": ["en:milk"], "result": "unknown", "matched": [], "source": null}
+  ]
+}

@@ -85,6 +85,9 @@ struct AllergenAnalysis: Equatable, Sendable {
     nonisolated static func normalize(_ value: String) -> String {
         let folded = value.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: Locale(identifier: "en_US_POSIX"))
         return folded
+            // Folding leaves the marks of Hindi and Arabic, which would split a word into single letters below.
+            .decomposedStringWithCanonicalMapping
+            .replacingOccurrences(of: "\\p{Mn}+", with: "", options: .regularExpression)
             .replacingOccurrences(of: "^[a-z]{2}:", with: "", options: .regularExpression)
             .replacingOccurrences(of: "[^\\p{L}\\p{N}]+", with: " ", options: .regularExpression)
             .trimmingCharacters(in: .whitespacesAndNewlines)

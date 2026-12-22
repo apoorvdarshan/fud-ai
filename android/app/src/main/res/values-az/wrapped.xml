@@ -142,7 +142,7 @@
     <!-- Hiding Wrapped -->
     <string name="wrapped_hide_action">Wrapped-i gizlət</string>
     <string name="wrapped_hide_title">2026 Wrapped gizlədilsin?</string>
-    <string name="wrapped_hide_body">Banner, avtomatik göstərmə və bildiriş dayanacaq. Onu Ayarlardan yenidən aça bilərsən.</string>
+    <string name="wrapped_hide_body">Banner, avtomatik göstərmə və bildiriş dayanacaq. Onu Parametrlərdən yenidən aça bilərsən.</string>
     <string name="wrapped_hide_confirm">Gizlət</string>
     <string name="wrapped_hide_cancel">Ləğv et</string>
     <string name="wrapped_setting_subtitle">İlinin xülasəsi, 31 yanvaradək</string>

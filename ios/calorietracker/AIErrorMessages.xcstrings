@@ -61,7 +61,7 @@
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "API açarı təyin edilməyib. Açarınızı Ayarlar → Süni intellekt modelləri bölməsində əlavə edin."
+            "value": "API açarı təyin edilməyib. Açarınızı Parametrlər → Süni intellekt modelləri bölməsində əlavə edin."
           }
         },
         "cs": {

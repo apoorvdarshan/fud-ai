@@ -22,7 +22,7 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "يوم واحد على التوالي"
+                  "value" : "%lld يوم على التوالي"
                 }
               },
               "other" : {
@@ -34,7 +34,7 @@
               "two" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "يومان على التوالي"
+                  "value" : "%lld يومان على التوالي"
                 }
               },
               "zero" : {
@@ -6481,13 +6481,13 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Поддержи Fud AI"
+            "value" : "Поддержите Fud AI"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fud AI'ı destekle"
+            "value" : "Fud AI'ı Destekle"
           }
         },
         "uk" : {
@@ -7985,7 +7985,7 @@
         "az" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Onu Ayarlarda yenidən aktiv edə bilərsən."
+            "value" : "Onu Parametrlərdə yenidən aktiv edə bilərsən."
           }
         },
         "cs" : {

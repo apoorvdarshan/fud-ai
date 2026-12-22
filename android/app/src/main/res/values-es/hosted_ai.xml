@@ -2,7 +2,7 @@
 <!-- Hosted AI (Plus/Pro), Google Play billing, and the tip jar. -->
 <resources>
     <!-- Errors -->
-    <string name="hosted_error_subscription_required">Has usado tus escaneos gratis. Suscríbete a Plus o cambia a tu propia clave en Ajustes → Acceso a la IA.</string>
+    <string name="hosted_error_subscription_required">Has usado tus escaneos gratis. Suscríbete a Plus o cambia a tu propia clave en Ajustes → Acceso a IA.</string>
     <string name="hosted_error_quota_exceeded">Se te acabaron las acciones de IA alojada por hoy. Compra créditos, mejora tu plan o cambia a BYOK.</string>
     <string name="hosted_error_rate_limited">La IA alojada está ocupada. Espera un momento e inténtalo de nuevo.</string>
     <string name="hosted_error_unavailable">La IA alojada no está disponible temporalmente. Inténtalo de nuevo en breve.</string>

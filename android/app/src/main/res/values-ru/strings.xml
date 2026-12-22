@@ -40,7 +40,7 @@
     <string name="action_remove">Убрать</string>
     <string name="action_continue">Продолжить</string>
     <string name="action_get_started">Начать</string>
-    <string name="action_log">Запись</string>
+    <string name="action_log">Записать</string>
     <string name="action_analyze">Анализ</string>
     <string name="action_discard">Отклонить</string>
     <string name="action_reset">Сбросить</string>
@@ -502,7 +502,7 @@
     <string name="saved_meals_no_logs">Пока нет записей о еде</string>
     <string name="saved_meals_no_favorites">Пока нет избранного\nСмахните влево по любой еде, чтобы добавить</string>
     <string name="saved_meals_count_format">%1$d× записей</string>
-    <string name="saved_meals_log_action">Запись</string>
+    <string name="saved_meals_log_action">Записать</string>
     <string name="saved_meals_remove_favorite">Убрать из избранного</string>
     <string name="saved_meals_move_up">Переместить вверх</string>
     <string name="saved_meals_move_down">Переместить вниз</string>

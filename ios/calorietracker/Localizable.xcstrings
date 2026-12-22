@@ -13714,7 +13714,7 @@
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulsuz skanlarınız bitdi. Plus-a abunə olun və ya Ayarlar → AI girişi bölməsində öz açarınıza keçin."
+            "value": "Pulsuz skanlarınız bitdi. Plus-a abunə olun və ya Parametrlər → AI Girişi bölməsində öz açarınıza keçin."
           }
         },
         "cs": {
@@ -13732,7 +13732,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Has usado tus escaneos gratis. Suscríbete a Plus o cambia a tu propia clave en Ajustes → Acceso a la IA."
+            "value": "Has usado tus escaneos gratis. Suscríbete a Plus o cambia a tu propia clave en Ajustes → Acceso a IA."
           }
         },
         "fr": {
@@ -13798,7 +13798,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ücretsiz taramaların bitti. Plus’a abone ol veya Ayarlar → AI Erişimi’nden kendi anahtarına geç."
+            "value": "Ücretsiz taramaların bitti. Plus’a abone ol veya Ayarlar → Yapay Zekâ Erişimi’nden kendi anahtarına geç."
           }
         },
         "uk": {
@@ -13810,7 +13810,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "免费扫描次数已用完。请订阅 Plus，或在“设置 → AI 访问”中切换为自己的密钥。"
+            "value": "免费扫描次数已用完。请订阅 Plus，或在“设置 → AI 接入”中切换为自己的密钥。"
           }
         }
       }
@@ -13826,7 +13826,7 @@
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fud AI süni intellekti sizin yerinizə işlədir, API açarı qurmağa ehtiyac yoxdur. İstənilən vaxt Ayarlarda öz açarınıza keçə bilərsiniz."
+            "value": "Fud AI süni intellekti sizin yerinizə işlədir, API açarı qurmağa ehtiyac yoxdur. İstənilən vaxt Parametrlərdə öz açarınıza keçə bilərsiniz."
           }
         },
         "cs": {
@@ -14274,7 +14274,7 @@
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fud AI-ni sınamaq üçün 3 pulsuz AI skanı alırsınız. Sonra Plus seçin və ya Ayarlarda öz açarınıza keçin. Tətbiqdə heç nə kilidli deyil."
+            "value": "Fud AI-ni sınamaq üçün 3 pulsuz AI skanı alırsınız. Sonra Plus seçin və ya Parametrlərdə öz açarınıza keçin. Tətbiqdə heç nə kilidli deyil."
           }
         },
         "cs": {
@@ -49327,7 +49327,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Log"
+            "value": "Eintragen"
           }
         },
         "en": {
@@ -49339,13 +49339,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Registro"
+            "value": "Registrar"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Journal"
+            "value": "Enregistrer"
           }
         },
         "hi": {
@@ -49375,7 +49375,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Log"
+            "value": "Loggen"
           }
         },
         "pl": {
@@ -49399,7 +49399,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Журнал"
+            "value": "Записать"
           }
         },
         "uk": {
@@ -73600,7 +73600,7 @@
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "AI yemək analizini aktivləşdirmək üçün \"İcazə Ver\" düyməsinə toxunun. Əl ilə daxil etmə həmişə əlçatandır və heç bir məlumat göndərmir. Sonradan tətbiqi silməklə və ya Ayarlar → Bütün Məlumatları Sil bölməsindən razılığı geri ala bilərsiniz."
+            "value": "AI yemək analizini aktivləşdirmək üçün \"İcazə Ver\" düyməsinə toxunun. Əl ilə daxil etmə həmişə əlçatandır və heç bir məlumat göndərmir. Sonradan tətbiqi silməklə və ya Parametrlər → Bütün Məlumatları Sil bölməsindən razılığı geri ala bilərsiniz."
           }
         },
         "de": {
@@ -73624,7 +73624,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "AI फूड विश्लेषण सक्षम करने के लिए \"अनुमति दें\" पर टैप करें। मैनुअल एंट्री हमेशा उपलब्ध है और कहीं भी डेटा नहीं भेजती। आप ऐप को हटाकर या सेटिंग्स → सभी डेटा हटाएँ के माध्यम से बाद में सहमति वापस ले सकते हैं।"
+            "value": "AI फूड विश्लेषण सक्षम करने के लिए \"अनुमति दें\" पर टैप करें। मैनुअल एंट्री हमेशा उपलब्ध है और कहीं भी डेटा नहीं भेजती। आप ऐप को हटाकर या सेटिंग्स → सभी डेटा हटाएं के माध्यम से बाद में सहमति वापस ले सकते हैं।"
           }
         },
         "it": {
@@ -73660,7 +73660,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toque em \"Permitir\" para habilitar a análise de alimentos com IA. A entrada manual está sempre disponível sem enviar dados. Você pode revogar o consentimento depois excluindo o app ou em Configurações → Excluir todos os dados."
+            "value": "Toque em \"Permitir\" para habilitar a análise de alimentos com IA. A entrada manual está sempre disponível sem enviar dados. Você pode revogar o consentimento depois excluindo o app ou em Ajustes → Apagar todos os dados."
           }
         },
         "ro": {
@@ -86223,7 +86223,7 @@
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bunu sonra Tənzimləmələrdə təyin edə bilərsiniz."
+            "value": "Bunu sonra Parametrlərdə təyin edə bilərsiniz."
           }
         },
         "de": {
@@ -87036,7 +87036,7 @@
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hazırda seçilmiş provayder: %@. Bunu istənilən vaxt Ayarlar → Süni intellekt modelləri bölməsindən dəyişə bilərsiniz. Hər provayderin öz məxfilik siyasəti var və sorğuları qeyd edə bilər."
+            "value": "Hazırda seçilmiş provayder: %@. Bunu istənilən vaxt Parametrlər → Süni intellekt modelləri bölməsindən dəyişə bilərsiniz. Hər provayderin öz məxfilik siyasəti var və sorğuları qeyd edə bilər."
           }
         },
         "de": {
@@ -87054,7 +87054,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fournisseur actuellement sélectionné : %@. Vous pouvez le modifier à tout moment dans Réglages → Fournisseur d'IA. Chaque fournisseur a sa propre politique de confidentialité et peut journaliser les requêtes."
+            "value": "Fournisseur actuellement sélectionné : %@. Vous pouvez le modifier à tout moment dans Réglages → Modèles d'IA. Chaque fournisseur a sa propre politique de confidentialité et peut journaliser les requêtes."
           }
         },
         "hi": {
@@ -87096,7 +87096,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Provedor selecionado atualmente: %@. Você pode alterar isso a qualquer momento em Configurações → Modelos de IA. Cada provedor tem sua própria política de privacidade e pode registrar solicitações."
+            "value": "Provedor selecionado atualmente: %@. Você pode alterar isso a qualquer momento em Ajustes → Modelos de IA. Cada provedor tem sua própria política de privacidade e pode registrar solicitações."
           }
         },
         "ro": {
@@ -89787,13 +89787,13 @@
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tənzimləmələr ← Haqqında bölməsindəki isteğe bağlı Bəxşiş Qutusu inkişafı dəstəkləməyə imkan verir."
+            "value": "Parametrlər → Haqqında bölməsindəki isteğe bağlı Bəxşiş Qutusu inkişafı dəstəkləməyə imkan verir."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Über eine optionale Tip-Jar unter Einstellungen ← Info kannst du die Entwicklung unterstützen."
+            "value": "Über eine optionale Tip-Jar unter Einstellungen → Info kannst du die Entwicklung unterstützen."
           }
         },
         "es": {
@@ -89805,61 +89805,61 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un Tip Jar facultatif dans Réglages ← À propos te permet de soutenir le développement."
+            "value": "Un Tip Jar facultatif dans Réglages → À propos vous permet de soutenir le développement."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "सेटिंग्स ← अबाउट में वैकल्पिक टिप जार से आप डेवलपमेंट का समर्थन कर सकते हैं।"
+            "value": "सेटिंग्स → परिचय में वैकल्पिक टिप जार से आप डेवलपमेंट का समर्थन कर सकते हैं।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un Tip Jar facoltativo in Impostazioni ← Info ti permette di supportare lo sviluppo."
+            "value": "Un Tip Jar facoltativo in Impostazioni → Informazioni ti permette di supportare lo sviluppo."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "設定 ← 情報にある任意のチップジャーで開発を応援できます。"
+            "value": "設定 → 情報にある任意のチップジャーで開発を応援できます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "설정 ← 정보의 선택형 팁 자에서 개발을 후원할 수 있습니다."
+            "value": "설정 → 정보의 선택형 팁 자에서 개발을 후원할 수 있습니다."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Met een optionele Tip Jar in Instellingen ← Over kun je de ontwikkeling steunen."
+            "value": "Met een optionele Tip Jar in Instellingen → Over kun je de ontwikkeling steunen."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Opcjonalny Tip Jar w Ustawienia ← Informacje pozwala wesprzeć rozwój."
+            "value": "Opcjonalny Tip Jar w Ustawienia → O aplikacji pozwala wesprzeć rozwój."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uma Tip Jar opcional em Ajustes ← Sobre permite apoiar o desenvolvimento."
+            "value": "Uma Tip Jar opcional em Ajustes → Sobre permite apoiar o desenvolvimento."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un Tip Jar opțional în Setări ← Despre îți permite să susții dezvoltarea."
+            "value": "Un Tip Jar opțional în Setări → Despre îți permite să susții dezvoltarea."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Необязательная «Копилка» в Настройках ← О приложении позволяет поддержать разработку."
+            "value": "Необязательная «Копилка» в Настройках → О приложении позволяет поддержать разработку."
           }
         },
         "uk": {
@@ -89871,7 +89871,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "设置 ← 关于中的可选打赏罐让你支持开发。"
+            "value": "设置 → 关于中的可选打赏罐让你支持开发。"
           }
         },
         "cs": {
@@ -168944,7 +168944,7 @@
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fud AI abunəliyinizi təsdiqləyə bilmədi. Ayarlar → Süni İntellektə Giriş bölməsində Alışları Bərpa Et seçimini sınayın."
+            "value": "Fud AI abunəliyinizi təsdiqləyə bilmədi. Parametrlər → AI Girişi bölməsində Alışları Bərpa Et seçimini sınayın."
           }
         },
         "cs": {
@@ -168992,7 +168992,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fud AI가 구독을 확인하지 못했습니다. 설정 → AI 접근에서 구입 내역 복원을 시도해 보세요."
+            "value": "Fud AI가 구독을 확인하지 못했습니다. 설정 → AI 액세스에서 구입 내역 복원을 시도해 보세요."
           }
         },
         "nl": {
@@ -169004,7 +169004,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fud AI nie mogło potwierdzić twojej subskrypcji. Spróbuj opcji Przywróć zakupy w Ustawienia → Dostęp AI."
+            "value": "Fud AI nie mogło potwierdzić twojej subskrypcji. Spróbuj opcji Przywróć zakupy w Ustawienia → Dostęp do AI."
           }
         },
         "pt-BR": {
@@ -169040,7 +169040,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fud AI 无法验证你的订阅。请在“设置 → AI 访问”中尝试“恢复购买”。"
+            "value": "Fud AI 无法验证你的订阅。请在“设置 → AI 接入”中尝试“恢复购买”。"
           }
         }
       }
@@ -169056,7 +169056,7 @@
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ API açarınızı rədd etdi və ya bu səs modelinə icazə vermir. Ayarlar → Süni intellekt modelləri bölməsində yoxlayın."
+            "value": "%@ API açarınızı rədd etdi və ya bu səs modelinə icazə vermir. Parametrlər → Süni intellekt modelləri bölməsində yoxlayın."
           }
         },
         "cs": {
@@ -172864,7 +172864,7 @@
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fud AI səsi Plus və Pro planlarına daxildir. Abunə olun və ya öz Gemini, OpenAI, xAI ya da Qwen API açarınızı əlavə edib Ayarlar → Səsli köməkçi bölməsində seçin."
+            "value": "Fud AI səsi Plus və Pro planlarına daxildir. Abunə olun və ya öz Gemini, OpenAI, xAI ya da Qwen API açarınızı əlavə edib Parametrlər → Səsli köməkçi bölməsində seçin."
           }
         },
         "cs": {
@@ -185821,7 +185821,7 @@
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "API açarı təyin edilməyib. Açarınızı Ayarlar → Süni intellekt modelləri bölməsində əlavə edin."
+            "value": "API açarı təyin edilməyib. Açarınızı Parametrlər → Süni intellekt modelləri bölməsində əlavə edin."
           }
         },
         "cs": {
@@ -186273,7 +186273,7 @@
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu nitq təminatçısı üçün API açarı təyin edilməyib. Onu Ayarlar → Nitqdən Mətnə bölməsində əlavə edin."
+            "value": "Bu nitq təminatçısı üçün API açarı təyin edilməyib. Onu Parametrlər → Nitqdən Mətnə bölməsində əlavə edin."
           }
         },
         "cs": {
@@ -186357,7 +186357,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu konuşma sağlayıcısı için yapılandırılmış API anahtarı yok. Ayarlar → Konuşmayı metne dönüştürme bölümünden bir anahtar ekleyin."
+            "value": "Bu konuşma sağlayıcısı için yapılandırılmış API anahtarı yok. Ayarlar → Konuşmadan Metne bölümünden bir anahtar ekleyin."
           }
         },
         "uk": {
@@ -201623,7 +201623,7 @@
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple Health-ə qoşulmaq mümkün olmadı. Sonra Ayarlarda yenidən cəhd edə bilərsiniz."
+            "value": "Apple Health-ə qoşulmaq mümkün olmadı. Sonra Parametrlərdə yenidən cəhd edə bilərsiniz."
           }
         },
         "cs": {

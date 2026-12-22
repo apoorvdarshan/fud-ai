@@ -3624,7 +3624,7 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gemma 4 nu este descărcat. Descărcați-l din Configurări → Modele AI."
+            "value": "Gemma 4 nu este descărcat. Descărcați-l din Setări → Modele AI."
           }
         },
         "ru": {
@@ -6272,7 +6272,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Whisper Base wurde nicht heruntergeladen. Lade es unter Einstellungen → Sprache-zu-Text herunter."
+            "value": "Whisper Base wurde nicht heruntergeladen. Lade es unter Einstellungen → Spracherkennung herunter."
           }
         },
         "en": {
@@ -6290,7 +6290,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Whisper Base n’est pas téléchargé. Téléchargez-le dans Réglages → Parole en texte."
+            "value": "Whisper Base n’est pas téléchargé. Téléchargez-le dans Réglages → Reconnaissance vocale."
           }
         },
         "hi": {
@@ -6302,13 +6302,13 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Whisper Base non è stato scaricato. Scaricalo in Impostazioni → Voce in testo."
+            "value": "Whisper Base non è stato scaricato. Scaricalo in Impostazioni → Da voce a testo."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Whisper Base はダウンロードされていません。「設定」→「音声テキスト変換」でダウンロードしてください。"
+            "value": "Whisper Base はダウンロードされていません。「設定」→「音声入力」でダウンロードしてください。"
           }
         },
         "ko": {
@@ -6320,7 +6320,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Whisper Base is niet gedownload. Download het via Instellingen → Spraak naar tekst."
+            "value": "Whisper Base is niet gedownload. Download het via Instellingen → Spraak-naar-tekst."
           }
         },
         "pl": {
@@ -6332,19 +6332,19 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Whisper Base não foi baixado. Baixe-o em Ajustes → Conversão de Fala em Texto."
+            "value": "O Whisper Base não foi baixado. Baixe-o em Ajustes → Voz para texto."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Whisper Base nu este descărcat. Descărcați-l din Configurări → Vorbire în text."
+            "value": "Whisper Base nu este descărcat. Descărcați-l din Setări → Voce în text."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Whisper Base не загружен. Загрузите его в разделе «Настройки → Распознавание речи»."
+            "value": "Whisper Base не загружен. Загрузите его в разделе «Настройки → Речь в текст»."
           }
         },
         "uk": {
@@ -6356,7 +6356,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Whisper Base 尚未下载。请前往“设置”→“语音转文本”下载。"
+            "value": "Whisper Base 尚未下载。请前往“设置”→“语音转文字”下载。"
           }
         },
         "tr": {

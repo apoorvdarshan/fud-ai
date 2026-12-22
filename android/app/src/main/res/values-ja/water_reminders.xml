@@ -8,7 +8,7 @@
     <string name="water_reminders_from">開始時刻</string>
     <string name="water_reminders_until">終了時刻</string>
     <plurals name="water_reminders_summary">
-        <item quantity="other">1日%1$d回のリマインダー、%2$s〜%3$s</item>
+        <item quantity="other">1日%1$d回、%2$s〜%3$s</item>
     </plurals>
     <string name="water_reminders_summary_single">1日1回のリマインダー、%1$s</string>
 </resources>

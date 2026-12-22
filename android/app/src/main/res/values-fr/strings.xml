@@ -41,7 +41,7 @@
     <string name="action_remove">Retirer</string>
     <string name="action_continue">Continuer</string>
     <string name="action_get_started">Commencer</string>
-    <string name="action_log">Journal</string>
+    <string name="action_log">Enregistrer</string>
     <string name="action_what_if">Et si ?</string>
     <string name="action_analyze">Analyser</string>
     <string name="action_discard">Annuler</string>
@@ -551,7 +551,7 @@
     <string name="saved_meals_no_logs">Aucun aliment enregistré pour le moment</string>
     <string name="saved_meals_no_favorites">Aucun favori pour le moment\nGlissez vers la gauche sur un aliment pour l\'ajouter</string>
     <string name="saved_meals_count_format">%1$d× enregistré</string>
-    <string name="saved_meals_log_action">Journal</string>
+    <string name="saved_meals_log_action">Enregistrer</string>
     <string name="saved_meals_remove_favorite">Retirer des favoris</string>
     <string name="saved_meals_move_up">Monter</string>
     <string name="saved_meals_move_down">Descendre</string>
@@ -1536,7 +1536,7 @@
     <string name="cd_move_up">Monter</string>
     <string name="cd_move_down">Descendre</string>
     <string name="cd_unfavorite">Retirer des favoris</string>
-    <string name="cd_log">Journal</string>
+    <string name="cd_log">Enregistrer</string>
     <string name="cd_close">Fermer</string>
     <string name="cd_clear_quantity">Effacer la quantité</string>
     <string name="cd_hold_to_record">Maintenez pour enregistrer, touchez pour verrouiller</string>

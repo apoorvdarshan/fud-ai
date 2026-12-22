@@ -41,7 +41,7 @@
     <string name="action_remove">Entfernen</string>
     <string name="action_continue">Weiter</string>
     <string name="action_get_started">Loslegen</string>
-    <string name="action_log">Log</string>
+    <string name="action_log">Eintragen</string>
     <string name="action_what_if">Was wäre, wenn?</string>
     <string name="action_analyze">Analysieren</string>
     <string name="action_discard">Verwerfen</string>
@@ -561,7 +561,7 @@
     <string name="saved_meals_no_logs">Noch keine Lebensmittel erfasst</string>
     <string name="saved_meals_no_favorites">Noch keine Favoriten\nWische bei einem Lebensmittel nach links, um es hinzuzufügen</string>
     <string name="saved_meals_count_format">%1$d× erfasst</string>
-    <string name="saved_meals_log_action">Log</string>
+    <string name="saved_meals_log_action">Eintragen</string>
     <string name="saved_meals_remove_favorite">Favorit entfernen</string>
     <string name="saved_meals_move_up">Nach oben</string>
     <string name="saved_meals_move_down">Nach unten</string>
@@ -1543,7 +1543,7 @@
     <string name="cd_move_up">Nach oben</string>
     <string name="cd_move_down">Nach unten</string>
     <string name="cd_unfavorite">Aus Favoriten entfernen</string>
-    <string name="cd_log">Log</string>
+    <string name="cd_log">Eintragen</string>
     <string name="cd_close">Schließen</string>
     <string name="cd_clear_quantity">Menge löschen</string>
     <string name="cd_hold_to_record">Zum Aufnehmen halten, zum Fixieren tippen</string>

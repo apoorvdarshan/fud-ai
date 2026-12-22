@@ -2,7 +2,7 @@
 <!-- Hosted AI (Plus/Pro), Google Play billing, and the tip jar. -->
 <resources>
     <!-- Errors -->
-    <string name="hosted_error_subscription_required">免费扫描次数已用完。请订阅 Plus，或在“设置 → AI 访问”中切换为自己的密钥。</string>
+    <string name="hosted_error_subscription_required">免费扫描次数已用完。请订阅 Plus，或在“设置 → AI 接入”中切换为自己的密钥。</string>
     <string name="hosted_error_quota_exceeded">今天的托管 AI 次数已用完。可以购买点数、升级方案，或切换到 BYOK。</string>
     <string name="hosted_error_rate_limited">托管 AI 正忙，请稍候再试。</string>
     <string name="hosted_error_unavailable">托管 AI 暂时不可用，请稍后再试。</string>

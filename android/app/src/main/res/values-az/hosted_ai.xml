@@ -2,7 +2,7 @@
 <!-- Hosted AI (Plus/Pro), Google Play billing, and the tip jar. -->
 <resources>
     <!-- Errors -->
-    <string name="hosted_error_subscription_required">Pulsuz skanlarınız bitdi. Plus-a abunə olun və ya Ayarlar → AI girişi bölməsində öz açarınıza keçin.</string>
+    <string name="hosted_error_subscription_required">Pulsuz skanlarınız bitdi. Plus-a abunə olun və ya Parametrlər → AI Girişi bölməsində öz açarınıza keçin.</string>
     <string name="hosted_error_quota_exceeded">Bu gün üçün host edilmiş AI əməliyyatlarınız bitdi. Kredit alın, planı yüksəldin və ya BYOK-a keçin.</string>
     <string name="hosted_error_rate_limited">Host edilmiş AI hazırda məşğuldur. Bir az gözləyin və yenidən cəhd edin.</string>
     <string name="hosted_error_unavailable">Host edilmiş AI müvəqqəti olaraq əlçatan deyil. Bir az sonra yenidən cəhd edin.</string>
@@ -98,9 +98,9 @@
     <string name="hosted_upsell_keep">BYOK ilə qal (pulsuz)</string>
 
     <!-- Onboarding: Hosted path -->
-    <string name="onboarding_ai_hosted_subtitle">Fud AI süni intellekti sizin yerinizə işlədir, API açarı qurmağa ehtiyac yoxdur. İstənilən vaxt Ayarlarda öz açarınıza keçə bilərsiniz.</string>
+    <string name="onboarding_ai_hosted_subtitle">Fud AI süni intellekti sizin yerinizə işlədir, API açarı qurmağa ehtiyac yoxdur. İstənilən vaxt Parametrlərdə öz açarınıza keçə bilərsiniz.</string>
     <string name="onboarding_ai_hosted_active">Aktiv plan: %s</string>
-    <string name="onboarding_ai_hosted_inactive">Fud AI-ni sınamaq üçün 3 pulsuz AI skanı alırsınız. Sonra Plus seçin və ya Ayarlarda öz açarınıza keçin. Tətbiqdə heç nə kilidli deyil.</string>
+    <string name="onboarding_ai_hosted_inactive">Fud AI-ni sınamaq üçün 3 pulsuz AI skanı alırsınız. Sonra Plus seçin və ya Parametrlərdə öz açarınıza keçin. Tətbiqdə heç nə kilidli deyil.</string>
     <string name="onboarding_ai_hosted_use_byok">Əvəzinə BYOK istifadə et</string>
     <string name="onboarding_ai_hosted_notice_analysis_body">Yemək fotoları, səs transkriptləri və yazılmış yeməklər Fud AI-nin host edilmiş xidməti vasitəsilə emal olunur.</string>
     <string name="onboarding_ai_hosted_notice_local_body">Yemək jurnalınız, çəki tarixçəniz və bədən yağı tarixçəniz bu cihazda qalır.</string>

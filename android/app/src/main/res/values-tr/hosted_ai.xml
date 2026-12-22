@@ -2,7 +2,7 @@
 <!-- Hosted AI (Plus/Pro), Google Play billing, and the tip jar. -->
 <resources>
     <!-- Errors -->
-    <string name="hosted_error_subscription_required">Ücretsiz taramaların bitti. Plus’a abone ol veya Ayarlar → AI Erişimi’nden kendi anahtarına geç.</string>
+    <string name="hosted_error_subscription_required">Ücretsiz taramaların bitti. Plus’a abone ol veya Ayarlar → Yapay Zekâ Erişimi’nden kendi anahtarına geç.</string>
     <string name="hosted_error_quota_exceeded">Bugünlük barındırılan yapay zekâ işlemleriniz bitti. Kredi satın alın, yükseltin veya BYOK\'a geçin.</string>
     <string name="hosted_error_rate_limited">Barındırılan yapay zekâ meşgul. Lütfen biraz bekleyip tekrar deneyin.</string>
     <string name="hosted_error_unavailable">Barındırılan Yapay Zekâ geçici olarak kullanılamıyor. Lütfen birazdan tekrar deneyin.</string>

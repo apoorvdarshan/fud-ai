@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="ai_error_no_key">API açarı təyin edilməyib. Açarınızı Ayarlar → Süni intellekt modelləri bölməsində əlavə edin.</string>
+    <string name="ai_error_no_key">API açarı təyin edilməyib. Açarınızı Parametrlər → Süni intellekt modelləri bölməsində əlavə edin.</string>
     <string name="ai_error_image_conversion">Şəkli emal etmək mümkün olmadı. Başqa foto sınayın.</string>
     <string name="ai_error_invalid_response">AI cavabını anlamaq mümkün olmadı. Yenidən cəhd edin.</string>
     <string name="ai_error_invalid_url">Yanlış API URL-i. Təminatçı ayarlarınızı yoxlayın.</string>

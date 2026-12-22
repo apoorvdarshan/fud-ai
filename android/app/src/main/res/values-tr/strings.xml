@@ -420,7 +420,7 @@
     <string name="home_no_foods_logged">Henüz yiyecek kaydedilmedi</string>
     <string name="home_swipe_delete">Sil</string>
     <string name="home_swipe_favorite">Favorile</string>
-    <string name="home_swipe_unfavorite">Favoriden Çıkar</string>
+    <string name="home_swipe_unfavorite">Favorilerden çıkar</string>
     <string name="home_favorited">Favorilere eklendi</string>
     <string name="home_macro_chip_format">%1$s %2$dg</string>
     <string name="home_analyzing_food">Yiyeceğiniz analiz ediliyor…</string>
@@ -1125,7 +1125,7 @@
     <string name="about_litert_notices">LiteRT-LM üçüncü taraf bildirimleri</string>
     <string name="about_litert_notices_load_error">LiteRT-LM üçüncü taraf bildirimleri yüklenemedi.</string>
     <string name="about_category_app_updates">Uygulama ve Güncellemeler</string>
-    <string name="about_category_support">Fud AI\'yı Destekle</string>
+    <string name="about_category_support">Fud AI\'ı Destekle</string>
     <string name="about_category_help_feedback">Yardım ve Geri Bildirim</string>
     <string name="about_category_community">Topluluk</string>
     <string name="about_category_legal">Yasal Bilgiler</string>
@@ -1285,7 +1285,7 @@
     <string name="cd_favorited">Favorilere eklendi</string>
     <string name="cd_move_up">Yukarı taşı</string>
     <string name="cd_move_down">Aşağı taşı</string>
-    <string name="cd_unfavorite">Favoriden çıkar</string>
+    <string name="cd_unfavorite">Favorilerden çıkar</string>
     <string name="cd_log">Kaydet</string>
     <string name="cd_close">Kapat</string>
     <string name="cd_clear_quantity">Miktarı temizle</string>

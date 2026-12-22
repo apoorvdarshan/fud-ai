@@ -25,13 +25,13 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Na hlavní obrazovce jsou nyní vedle + fotoaparát a hlas. V Nastavení → Nabídka + → Zkratky hlavní obrazovky můžete zvolit jinou akci nebo kteroukoli zkratku vypnout."
+            "value": "Na hlavní obrazovce jsou nyní vedle + fotoaparát a hlas. V Nastavení → Nabídka + → Zkratky na hlavní obrazovce můžete zvolit jinou akci nebo kteroukoli zkratku vypnout."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kamera und Sprache findest du jetzt neben + auf der Startseite. Unter Einstellungen → Menü + → Startseiten-Kurzbefehle kannst du andere Aktionen wählen oder einzelne Kurzbefehle ausschalten."
+            "value": "Kamera und Sprache findest du jetzt neben + auf der Startseite. Unter Einstellungen → Menü + → Kurzbefehle auf der Startseite kannst du andere Aktionen wählen oder einzelne Kurzbefehle ausschalten."
           }
         },
         "es": {
@@ -43,7 +43,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Appareil photo et Voix se trouvent maintenant à côté de + sur l’accueil. Dans Réglages → Menu + → Raccourcis d’accueil, choisissez une autre action ou désactivez l’un ou l’autre des raccourcis."
+            "value": "Appareil photo et Voix se trouvent maintenant à côté de + sur l’accueil. Dans Réglages → Menu + → Raccourcis de l’accueil, choisissez une autre action ou désactivez l’un ou l’autre des raccourcis."
           }
         },
         "hi": {
@@ -55,7 +55,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ora Fotocamera e Voce si trovano accanto a + nella schermata Home. In Impostazioni → Menu + → Scorciatoie Home puoi scegliere un’altra azione o disattivare una delle scorciatoie."
+            "value": "Ora Fotocamera e Voce si trovano accanto a + nella schermata Home. In Impostazioni → Menu + → Scorciatoie della schermata Home puoi scegliere un’altra azione o disattivare una delle scorciatoie."
           }
         },
         "ja": {
@@ -79,7 +79,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Na ekranie głównym obok + są teraz Aparat i Głos. W Ustawienia → Menu + → Skróty ekranu głównego możesz wybrać inną czynność lub wyłączyć dowolny skrót."
+            "value": "Na ekranie głównym obok + są teraz Aparat i Głos. W Ustawienia → Menu + → Skróty na ekranie głównym możesz wybrać inną czynność lub wyłączyć dowolny skrót."
           }
         },
         "pt-BR": {
@@ -91,13 +91,13 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Camera și vocea sunt acum lângă + pe ecranul principal. În Setări → Meniu + → Scurtături pe ecranul principal, alege altă acțiune sau dezactivează oricare dintre scurtături."
+            "value": "Camera și vocea sunt acum lângă + pe ecranul principal. În Setări → Meniu + → Comenzi rapide pe ecranul principal, alege altă acțiune sau dezactivează oricare dintre scurtături."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "На главном экране рядом с + теперь есть камера и голосовой ввод. В разделе Настройки → Меню + → Ярлыки главного экрана можно выбрать другое действие или отключить любой ярлык."
+            "value": "На главном экране рядом с + теперь есть камера и голосовой ввод. В разделе Настройки → Меню + → Быстрые действия на главном экране можно выбрать другое действие или отключить любой ярлык."
           }
         },
         "tr": {
@@ -109,13 +109,13 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "На головному екрані поруч із + тепер є камера та голосове введення. У розділі Налаштування → Меню + → Ярлики головного екрана виберіть іншу дію або вимкніть будь-який ярлик."
+            "value": "На головному екрані поруч із + тепер є камера та голосове введення. У розділі Налаштування → Меню + → Швидкі дії на головному екрані виберіть іншу дію або вимкніть будь-який ярлик."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "相机和语音快捷方式现在位于首页的 + 旁边。前往「设置」→「+ 菜单」→「首页快捷方式」，即可更换操作或关闭任一快捷方式。"
+            "value": "相机和语音快捷方式现在位于首页的 + 旁边。前往「设置」→「+ 菜单」→「主页快捷操作」，即可更换操作或关闭任一快捷方式。"
           }
         }
       }

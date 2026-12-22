@@ -96,7 +96,7 @@
     <string name="voice_notice_key_rejected_title">%1$s 拒绝了该密钥</string>
     <string name="voice_notice_key_rejected_body">请在“AI 模型”中检查你的 %1$s API 密钥、计费状态以及实时语音模型的访问权限。</string>
     <string name="voice_notice_unauthorized_title">无法验证你的套餐</string>
-    <string name="voice_notice_unauthorized_body">Fud AI 无法验证你的订阅。请在“设置 → AI 访问”中尝试“恢复购买”。</string>
+    <string name="voice_notice_unauthorized_body">Fud AI 无法验证你的订阅。请在“设置 → AI 接入”中尝试“恢复购买”。</string>
     <string name="voice_notice_busy_title">请求过多</string>
     <string name="voice_notice_busy_body">当前语音会话过多。请一分钟后再试。</string>
     <string name="voice_notice_unavailable_title">语音暂时不可用。请稍后再试。</string>

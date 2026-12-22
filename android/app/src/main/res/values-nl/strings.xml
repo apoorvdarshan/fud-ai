@@ -41,7 +41,7 @@
     <string name="action_remove">Verwijder</string>
     <string name="action_continue">Ga verder</string>
     <string name="action_get_started">Aan de slag</string>
-    <string name="action_log">Log</string>
+    <string name="action_log">Loggen</string>
     <string name="action_what_if">Wat als?</string>
     <string name="action_analyze">Analyseren</string>
     <string name="action_discard">Verwerpen</string>
@@ -550,7 +550,7 @@
     <string name="saved_meals_no_logs">Nog geen voedsel geregistreerd</string>
     <string name="saved_meals_no_favorites">Nog geen favorieten\nVeeg naar links op een gerecht om het toe te voegen</string>
     <string name="saved_meals_count_format">%1$d× geregistreerd</string>
-    <string name="saved_meals_log_action">Log</string>
+    <string name="saved_meals_log_action">Loggen</string>
     <string name="saved_meals_remove_favorite">Favoriet verwijderen</string>
     <string name="saved_meals_move_up">Omhoog</string>
     <string name="saved_meals_move_down">Omlaag</string>
@@ -1532,7 +1532,7 @@
     <string name="cd_move_up">Omhoog</string>
     <string name="cd_move_down">Omlaag</string>
     <string name="cd_unfavorite">Verwijder favoriet</string>
-    <string name="cd_log">Log</string>
+    <string name="cd_log">Loggen</string>
     <string name="cd_close">Sluiten</string>
     <string name="cd_clear_quantity">Hoeveelheid wissen</string>
     <string name="cd_hold_to_record">Ingedrukt houden om op te nemen, tikken om te vergrendelen</string>

@@ -97,7 +97,7 @@
     <string name="voice_notice_key_rejected_title">%1$s açarı rədd etdi</string>
     <string name="voice_notice_key_rejected_body">Süni intellekt modelləri bölməsində %1$s API açarını, ödəniş vəziyyətini və canlı səs modellərinə girişini yoxla.</string>
     <string name="voice_notice_unauthorized_title">Planını yoxlamaq mümkün olmadı</string>
-    <string name="voice_notice_unauthorized_body">Fud AI abunəliyinizi təsdiqləyə bilmədi. Ayarlar → Süni İntellektə Giriş bölməsində Alışları Bərpa Et seçimini sınayın.</string>
+    <string name="voice_notice_unauthorized_body">Fud AI abunəliyinizi təsdiqləyə bilmədi. Parametrlər → AI Girişi bölməsində Alışları Bərpa Et seçimini sınayın.</string>
     <string name="voice_notice_busy_title">Həddən artıq sorğu</string>
     <string name="voice_notice_busy_body">Hazırda çox sayda səsli sessiya var. Bir dəqiqədən sonra yenidən cəhd edin.</string>
     <string name="voice_notice_unavailable_title">Səs funksiyası hazırda əlçatan deyil. Sonra yenidən cəhd edin.</string>

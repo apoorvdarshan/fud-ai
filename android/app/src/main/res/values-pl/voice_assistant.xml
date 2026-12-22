@@ -99,7 +99,7 @@
     <string name="voice_notice_key_rejected_title">%1$s odrzucił klucz</string>
     <string name="voice_notice_key_rejected_body">W sekcji Modele AI sprawdź klucz API %1$s, jego rozliczenia i dostęp do modeli rozmów głosowych na żywo.</string>
     <string name="voice_notice_unauthorized_title">Nie udało się zweryfikować planu</string>
-    <string name="voice_notice_unauthorized_body">Fud AI nie mogło potwierdzić twojej subskrypcji. Spróbuj opcji Przywróć zakupy w Ustawienia → Dostęp AI.</string>
+    <string name="voice_notice_unauthorized_body">Fud AI nie mogło potwierdzić twojej subskrypcji. Spróbuj opcji Przywróć zakupy w Ustawienia → Dostęp do AI.</string>
     <string name="voice_notice_busy_title">Zbyt wiele żądań</string>
     <string name="voice_notice_busy_body">Za dużo sesji głosowych w tej chwili. Spróbuj ponownie za minutę.</string>
     <string name="voice_notice_unavailable_title">Głos jest teraz niedostępny. Spróbuj ponownie później.</string>

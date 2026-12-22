@@ -98,8 +98,8 @@
     </plurals>
     <plurals name="wrapped_streak_days">
         <item quantity="zero">%1$s يوم على التوالي</item>
-        <item quantity="one">يوم واحد على التوالي</item>
-        <item quantity="two">يومان على التوالي</item>
+        <item quantity="one">%1$s يوم على التوالي</item>
+        <item quantity="two">%1$s يومان على التوالي</item>
         <item quantity="few">%1$s أيام على التوالي</item>
         <item quantity="many">%1$s يومًا على التوالي</item>
         <item quantity="other">%1$s يوم على التوالي</item>

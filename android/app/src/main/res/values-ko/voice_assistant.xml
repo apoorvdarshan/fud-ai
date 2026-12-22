@@ -96,7 +96,7 @@
     <string name="voice_notice_key_rejected_title">%1$s에서 키를 거부했습니다</string>
     <string name="voice_notice_key_rejected_body">AI 모델에서 %1$s API 키, 결제 상태, 실시간 음성 모델 접근 권한을 확인하세요.</string>
     <string name="voice_notice_unauthorized_title">요금제를 확인하지 못했습니다</string>
-    <string name="voice_notice_unauthorized_body">Fud AI가 구독을 확인하지 못했습니다. 설정 → AI 접근에서 구입 내역 복원을 시도해 보세요.</string>
+    <string name="voice_notice_unauthorized_body">Fud AI가 구독을 확인하지 못했습니다. 설정 → AI 액세스에서 구입 내역 복원을 시도해 보세요.</string>
     <string name="voice_notice_busy_title">요청이 너무 많습니다</string>
     <string name="voice_notice_busy_body">지금은 음성 세션이 너무 많습니다. 1분 후 다시 시도하세요.</string>
     <string name="voice_notice_unavailable_title">지금은 음성을 사용할 수 없습니다. 나중에 다시 시도하세요.</string>

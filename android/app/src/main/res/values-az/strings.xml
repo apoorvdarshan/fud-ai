@@ -1064,7 +1064,7 @@
     <string name="notif_summary_balanced_kj">%1$d kJ qəbul edildi · %2$d kJ yandırıldı · təxmini balans</string>
 
     <string name="onboarding_goal_optional">Hədəf (isteğe bağlı)</string>
-    <string name="onboarding_goal_set_later">Bunu sonra Tənzimləmələrdə təyin edə bilərsiniz.</string>
+    <string name="onboarding_goal_set_later">Bunu sonra Parametrlərdə təyin edə bilərsiniz.</string>
     <string name="settings_goal_body_fat">Hədəf bədən yağı</string>
     <string name="settings_use_body_fat_bmr">BMR üçün bədən yağını istifadə et</string>
     <string name="settings_use_body_fat_bmr_subtitle">Açıq = Katch-McArdle (daha dəqiq BMR üçün arıq kütlədən istifadə edir). Bağlı = Mifflin-St Jeor (yalnız boy/çəki/yaş). Bədən yağı oxunuşunuz köhnəlibsə, bağlayın.</string>

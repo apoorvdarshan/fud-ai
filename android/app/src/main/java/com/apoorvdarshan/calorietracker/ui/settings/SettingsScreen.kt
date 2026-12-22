@@ -550,10 +550,9 @@ fun SettingsScreen(
             Modifier
                 .fillMaxSize()
                 .padding(padding)
-                // Keep search targets above the floating tabs when scrolling them into view.
-                .padding(bottom = BottomNavScrollPadding)
                 .verticalScroll(settingsDetailScrollState)
-                .padding(16.dp),
+                .padding(16.dp)
+                .padding(bottom = BottomNavScrollPadding),
             verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
             SettingsCategoryHeader(

@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.ui.settings
 
+import com.apoorvdarshan.calorietracker.ui.components.GlassDropdownMenu
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
@@ -25,8 +26,7 @@ internal fun InlinePicker(
         SettingRow(label, value, leadingContent = icon, inlineMenu = true, wrapValue = true,
             modifier = modifier) { open = true }
         Box(Modifier.align(Alignment.BottomEnd)) {
-            DropdownMenu(open, { open = false }, Modifier.heightIn(max = 420.dp),
-                containerColor = MaterialTheme.colorScheme.surface) {
+            GlassDropdownMenu(open, { open = false }, Modifier.heightIn(max = 420.dp)) {
                 options { open = false }
             }
         }

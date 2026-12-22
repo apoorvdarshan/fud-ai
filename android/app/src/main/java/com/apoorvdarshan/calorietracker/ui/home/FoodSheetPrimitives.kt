@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.ui.home
 
+import com.apoorvdarshan.calorietracker.ui.components.GlassDropdownMenu
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -24,7 +25,6 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Composable
@@ -604,52 +604,10 @@ internal fun SheetGlassDropdownMenu(
     menuWidth: Dp? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    val shape = RoundedCornerShape(22.dp)
-    val sizedModifier = if (menuWidth != null) modifier.width(menuWidth) else modifier
-    val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
-    val menuContainer = if (isDark) Color(0xF2141416) else Color(0xFFFAF3EE).copy(alpha = 0.98f)
-    val menuSheen = Brush.verticalGradient(
-        colors = if (isDark) {
-            listOf(
-                Color.White.copy(alpha = 0.045f),
-                Color.White.copy(alpha = 0.015f),
-                AppColors.Calorie.copy(alpha = 0.025f)
-            )
-        } else {
-            listOf(
-                Color.White.copy(alpha = 0.70f),
-                Color.White.copy(alpha = 0.24f),
-                AppColors.Calorie.copy(alpha = 0.040f)
-            )
-        }
-    )
-    val menuBorder = Brush.linearGradient(
-        colors = if (isDark) {
-            listOf(
-                Color.White.copy(alpha = 0.18f),
-                Color.White.copy(alpha = 0.055f),
-                AppColors.Calorie.copy(alpha = 0.08f)
-            )
-        } else {
-            listOf(
-                Color.White.copy(alpha = 0.95f),
-                Color.White.copy(alpha = 0.40f),
-                AppColors.Calorie.copy(alpha = 0.14f)
-            )
-        }
-    )
-
-    DropdownMenu(
+    GlassDropdownMenu(
         expanded = expanded,
         onDismissRequest = onDismissRequest,
-        shape = shape,
-        containerColor = menuContainer,
-        tonalElevation = 0.dp,
-        shadowElevation = 0.dp,
-        modifier = sizedModifier
-            .background(menuSheen, shape)
-            .border(0.8.dp, menuBorder, shape)
-            .padding(vertical = 5.dp),
+        modifier = (if (menuWidth != null) modifier.width(menuWidth) else modifier).padding(vertical = 3.dp),
         content = content
     )
 }

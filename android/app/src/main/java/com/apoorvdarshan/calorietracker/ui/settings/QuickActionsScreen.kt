@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.ui.settings
 
+import com.apoorvdarshan.calorietracker.ui.components.GlassDropdownMenu
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -16,7 +17,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -102,7 +102,7 @@ fun QuickActionsScreen(
                                 inlineMenu = true
                             ) { expandedSlot = slot }
                             Box(Modifier.align(Alignment.BottomEnd)) {
-                                DropdownMenu(
+                                GlassDropdownMenu(
                                     expanded = expandedSlot == slot,
                                     onDismissRequest = { expandedSlot = null }
                                 ) {

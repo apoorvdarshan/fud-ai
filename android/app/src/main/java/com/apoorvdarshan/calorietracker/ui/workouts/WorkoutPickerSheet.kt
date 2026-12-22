@@ -2,6 +2,7 @@
 
 package com.apoorvdarshan.calorietracker.ui.workouts
 
+import com.apoorvdarshan.calorietracker.ui.components.GlassSegmentedControl
 import android.content.Context
 import android.view.inputmethod.InputMethodManager
 import androidx.activity.compose.BackHandler
@@ -61,9 +62,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.ModalBottomSheetProperties
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -862,22 +860,12 @@ internal fun WorkoutCopySheet(
                 }
             }
             Text("What to copy", fontSize = 14.sp, fontWeight = FontWeight.Bold)
-            SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-                SegmentedButton(
-                    selected = !includeSetDetails,
-                    onClick = { includeSetDetails = false },
-                    shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2)
-                ) {
-                    Text("Without details", maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
-                SegmentedButton(
-                    selected = includeSetDetails,
-                    onClick = { includeSetDetails = true },
-                    shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2)
-                ) {
-                    Text("With set details", maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
-            }
+            GlassSegmentedControl(
+                options = listOf(false, true),
+                selected = includeSetDetails,
+                label = { details -> if (details) "With set details" else "Without details" },
+                onSelect = { includeSetDetails = it }
+            )
             Text(
                 if (includeSetDetails) {
                     "Copies sets, weights, reps, RPE, units, and timers."

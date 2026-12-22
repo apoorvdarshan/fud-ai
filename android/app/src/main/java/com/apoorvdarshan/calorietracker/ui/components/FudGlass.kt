@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.ui.components
 
+import androidx.compose.material3.TextButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -16,8 +17,6 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.padding
@@ -186,22 +185,21 @@ fun FudGlassDialog(
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit
 ) {
+    val backdrop = windowGlassBackdrop()
     Dialog(
         onDismissRequest = onDismissRequest,
         properties = DialogProperties(usePlatformDefaultWidth = false)
     ) {
-        FudGlassSurface(
-            modifier = modifier
+        GlassDialogDim()
+        Column(
+            modifier
                 .fillMaxWidth()
-                .padding(horizontal = 24.dp),
-            cornerRadius = 28.dp,
-            padding = 20.dp
-        ) {
-            Column(
-                verticalArrangement = Arrangement.spacedBy(16.dp),
-                content = content
-            )
-        }
+                .padding(horizontal = 24.dp)
+                .liquidGlass(backdrop, 32.dp, blur = 24.dp)
+                .padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+            content = content
+        )
     }
 }
 
@@ -281,7 +279,6 @@ fun FudGlassTextButton(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun FudGlassDialogActions(
     primaryText: String,
@@ -292,25 +289,18 @@ fun FudGlassDialogActions(
     destructive: Boolean = false,
     primaryEnabled: Boolean = true
 ) {
-    FlowRow(
-        modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.End),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
-        itemVerticalAlignment = Alignment.CenterVertically
-    ) {
+    GlassAlertButtons(modifier) {
         if (dismissText != null && onDismiss != null) {
-            FudGlassTextButton(
-                text = dismissText,
-                onClick = onDismiss,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.68f)
+            TextButton(onClick = onDismiss) {
+                Text(dismissText, color = MaterialTheme.colorScheme.onSurface, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+            }
+        }
+        val color = if (destructive) Color(0xFFFF453A) else AppColors.Calorie
+        TextButton(onClick = onPrimary, enabled = primaryEnabled) {
+            Text(
+                primaryText, color = color.copy(alpha = if (primaryEnabled) 1f else 0.38f),
+                fontSize = 15.sp, fontWeight = FontWeight.SemiBold
             )
         }
-        val primaryColor = if (destructive) Color(0xFFFF453A) else AppColors.Calorie
-        FudGlassTextButton(
-            text = primaryText,
-            onClick = onPrimary,
-            color = primaryColor,
-            enabled = primaryEnabled
-        )
     }
 }

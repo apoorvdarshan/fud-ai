@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.ui.settings
 
+import com.apoorvdarshan.calorietracker.ui.components.GlassAlertDialog
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -136,7 +137,7 @@ private fun SpeechKey(provider: SpeechProvider, masked: String, dedicated: Boole
             Text(stringResource(R.string.action_save))
         }
     }
-    if (confirm) AlertDialog(onDismissRequest = { confirm = false },
+    if (confirm) GlassAlertDialog(onDismissRequest = { confirm = false },
         title = { Text(stringResource(R.string.settings_clear_key)) },
         text = { Text(stringResource(R.string.sheet_speech_api_key_format, stringResource(provider.displayNameRes))) },
         confirmButton = { TextButton(onClick = { save(""); close() }) { Text(stringResource(R.string.action_delete)) } },

@@ -1,8 +1,8 @@
 package com.apoorvdarshan.calorietracker.ui.settings
 
+import com.apoorvdarshan.calorietracker.ui.components.GlassAlertDialog
 import android.app.DatePickerDialog
 import androidx.compose.foundation.layout.Column
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -45,7 +45,7 @@ internal fun DeleteFoodRangeDialog(repository: FoodRepository, onDismiss: () -> 
         }, date.year, date.monthValue - 1, date.dayOfMonth).show()
     }
 
-    AlertDialog(
+    GlassAlertDialog(
         onDismissRequest = { if (!busy) onDismiss() },
         title = { Text(stringResource(R.string.delete_food_by_date)) },
         text = {

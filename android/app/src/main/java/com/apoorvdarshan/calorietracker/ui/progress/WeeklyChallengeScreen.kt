@@ -1,5 +1,9 @@
 package com.apoorvdarshan.calorietracker.ui.progress
 
+import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
+import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
+import com.apoorvdarshan.calorietracker.ui.components.GlassAlertDialog
+import com.apoorvdarshan.calorietracker.ui.components.GlassDropdownMenu
 import com.apoorvdarshan.calorietracker.ui.components.SlantedSegmentBar
 import com.apoorvdarshan.calorietracker.models.WeeklyChallengeLeaderboard
 import com.apoorvdarshan.calorietracker.data.WeeklyChallengeResult
@@ -44,11 +48,9 @@ import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Restaurant
 import androidx.compose.material.icons.filled.WaterDrop
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -122,7 +124,7 @@ import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun WeeklyChallengeScreen(container: AppContainer) {
+internal fun WeeklyChallengeScreen(container: AppContainer, topInset: Dp = 0.dp) {
     val vm: WeeklyChallengeViewModel = viewModel(factory = WeeklyChallengeViewModel.Factory(container))
     val ui by vm.ui.collectAsStateWithLifecycle()
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -183,16 +185,24 @@ internal fun WeeklyChallengeScreen(container: AppContainer) {
         }
         .sortedWith(compareBy({ it.rank ?: Int.MAX_VALUE }, { it.participantId }))
 
+    val pull = rememberPullToRefreshState()
     PullToRefreshBox(
         isRefreshing = ui.isRefreshing,
         onRefresh = vm::refresh,
+        state = pull,
+        indicator = {
+            PullToRefreshDefaults.Indicator(
+                state = pull, isRefreshing = ui.isRefreshing,
+                modifier = Modifier.align(Alignment.TopCenter).padding(top = topInset)
+            )
+        },
         modifier = Modifier.fillMaxSize()
     ) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
                 start = 16.dp,
-                top = 12.dp,
+                top = topInset + 12.dp,
                 end = 16.dp,
                 bottom = BottomNavScrollPadding
             ),
@@ -342,7 +352,7 @@ internal fun WeeklyChallengeScreen(container: AppContainer) {
         )
     }
     ui.reportConfirmationName?.let { name ->
-        AlertDialog(
+        GlassAlertDialog(
             onDismissRequest = vm::dismissReportConfirmation,
             title = { Text(stringResource(R.string.challenge_report_sent_title)) },
             text = { Text(stringResource(R.string.challenge_report_sent_message, name)) },
@@ -1128,7 +1138,7 @@ private fun ParticipantActions(
         ) {
             Icon(Icons.Filled.MoreVert, contentDescription = null)
         }
-        DropdownMenu(expanded = menuOpen, onDismissRequest = onDismiss) {
+        GlassDropdownMenu(expanded = menuOpen, onDismissRequest = onDismiss) {
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.challenge_report_action)) },
                 onClick = onReport
@@ -1427,7 +1437,7 @@ private fun ChallengeProfileDialog(
     val canSubmit = nameValid && handleValid && !isBusy &&
         (!isCreating || (rulesAccepted && eligibilityAccepted))
 
-    AlertDialog(
+    GlassAlertDialog(
         onDismissRequest = { if (!isBusy) onDismiss() },
         title = {
             Text(
@@ -1643,7 +1653,7 @@ private fun LeaveChallengeDialog(
     onDismiss: () -> Unit,
     onLeave: () -> Unit
 ) {
-    AlertDialog(
+    GlassAlertDialog(
         onDismissRequest = { if (!isBusy) onDismiss() },
         title = { Text(stringResource(R.string.challenge_leave_title)) },
         text = { Text(stringResource(R.string.challenge_leave_message)) },
@@ -1674,7 +1684,7 @@ private fun ReportParticipantDialog(
     var reason by remember { mutableStateOf(WeeklyChallengeReportReason.INAPPROPRIATE_NAME) }
     var details by remember { mutableStateOf("") }
     val detailsLength = details.codePointCount(0, details.length)
-    AlertDialog(
+    GlassAlertDialog(
         onDismissRequest = { if (!isBusy) onDismiss() },
         title = { Text(stringResource(R.string.challenge_report_title, row.displayName)) },
         text = {
@@ -1744,7 +1754,7 @@ private fun BlockParticipantDialog(
     onDismiss: () -> Unit,
     onBlock: () -> Unit
 ) {
-    AlertDialog(
+    GlassAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.challenge_block_title, row.displayName)) },
         text = { Text(stringResource(R.string.challenge_block_message)) },
@@ -1768,7 +1778,7 @@ private fun ManageBlockedDialog(
     onDismiss: () -> Unit,
     onUnblock: (String) -> Unit
 ) {
-    AlertDialog(
+    GlassAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.challenge_blocked_title)) },
         text = {

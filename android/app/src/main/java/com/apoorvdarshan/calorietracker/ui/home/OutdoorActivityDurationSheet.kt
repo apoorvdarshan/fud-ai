@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.ui.home
 
+import com.apoorvdarshan.calorietracker.ui.components.GlassSegmentedControl
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -21,9 +22,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -38,7 +36,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.R
@@ -103,18 +100,13 @@ fun OutdoorActivityDurationSheet(
 
             // Chosen before the duration because the presets log immediately.
             Text(stringResource(R.string.workout_effort), fontWeight = FontWeight.SemiBold, fontSize = 18.sp)
-            SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-                WorkoutIntensity.entries.forEachIndexed { index, option ->
-                    SegmentedButton(
-                        selected = intensity == option,
-                        onClick = { intensity = option },
-                        enabled = !isSubmitting,
-                        shape = SegmentedButtonDefaults.itemShape(index = index, count = WorkoutIntensity.entries.size)
-                    ) {
-                        Text(stringResource(option.labelRes), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    }
-                }
-            }
+            GlassSegmentedControl(
+                options = WorkoutIntensity.entries,
+                selected = intensity,
+                label = { stringResource(it.labelRes) },
+                onSelect = { intensity = it },
+                enabled = !isSubmitting
+            )
 
             Text(stringResource(R.string.outdoor_activity_how_long), fontWeight = FontWeight.SemiBold, fontSize = 18.sp)
 

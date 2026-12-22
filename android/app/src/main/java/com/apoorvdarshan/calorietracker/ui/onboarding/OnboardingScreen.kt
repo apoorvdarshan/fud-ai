@@ -1,5 +1,7 @@
 package com.apoorvdarshan.calorietracker.ui.onboarding
 
+import com.apoorvdarshan.calorietracker.ui.components.GlassAlertDialog
+import com.apoorvdarshan.calorietracker.ui.components.GlassSwitch
 import android.content.Intent
 import android.net.Uri
 import android.util.Log
@@ -72,7 +74,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -109,8 +110,6 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.activity.compose.BackHandler
 import com.apoorvdarshan.calorietracker.AppContainer
@@ -443,7 +442,7 @@ fun OnboardingScreen(container: AppContainer, onComplete: () -> Unit) {
     }
 
     if (showMissingApiKey) {
-        AlertDialog(
+        GlassAlertDialog(
             onDismissRequest = { showMissingApiKey = false },
             title = { Text(stringResource(R.string.onboarding_missing_api_key_title, ui.aiProvider.apiKeyBrandName)) },
             text = { Text(stringResource(R.string.onboarding_missing_api_key_message, ui.aiProvider.apiKeyBrandName)) },
@@ -895,12 +894,11 @@ private fun BodyFatStep(
                     color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f),
                     modifier = Modifier.weight(1f)
                 )
-                Switch(
+                GlassSwitch(
                     checked = goalBodyFat != null,
                     onCheckedChange = { isOn ->
                         onGoalChange(if (isOn) bodyFat else null)
-                    },
-                    colors = SwitchDefaults.colors(checkedThumbColor = AppColors.Calorie)
+                    }
                 )
             }
             if (goalBodyFat != null) {
@@ -1311,7 +1309,7 @@ private fun ToggleCard(label: String, subtitle: String, enabled: Boolean, onTogg
                     color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.55f)
                 )
             }
-            Switch(checked = enabled, onCheckedChange = onToggle)
+            GlassSwitch(checked = enabled, onCheckedChange = onToggle)
         }
     }
 }
@@ -2323,7 +2321,7 @@ private fun PlanEditDialog(
     var picked by remember(currentValue) {
         mutableStateOf(currentValue.coerceIn(min, max))
     }
-    AlertDialog(
+    GlassAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(field.titleRes)) },
         text = {
@@ -2343,12 +2341,10 @@ private fun PlanEditDialog(
             }
         },
         dismissButton = {
-            Row {
-                if (onReset != null) {
-                    TextButton(onClick = onReset) { Text(stringResource(R.string.action_reset)) }
-                }
-                TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
+            if (onReset != null) {
+                TextButton(onClick = onReset) { Text(stringResource(R.string.action_reset)) }
             }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
         }
     )
 }

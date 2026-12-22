@@ -1,5 +1,11 @@
 package com.apoorvdarshan.calorietracker.ui.coach
 
+import com.apoorvdarshan.calorietracker.ui.components.GlassTint
+import com.apoorvdarshan.calorietracker.ui.components.ScrollEdge
+import com.apoorvdarshan.calorietracker.ui.components.glassBackdrop
+import com.apoorvdarshan.calorietracker.ui.components.liquidGlass
+import com.apoorvdarshan.calorietracker.ui.components.rememberGlassBackdrop
+import com.apoorvdarshan.calorietracker.ui.components.GlassAlertDialog
 import android.Manifest
 import android.content.res.Configuration
 import android.content.pm.PackageManager
@@ -64,7 +70,6 @@ import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material.icons.filled.NorthEast
 import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material3.AlertDialog
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -245,24 +250,25 @@ fun CoachScreen(container: AppContainer) {
         voice.nativeLocale = voiceLanguage.nativeLocaleTag()
     }
 
+    // Messages scroll up behind the title, which floats over them like iOS's.
+    val backdrop = rememberGlassBackdrop()
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
+            Box {
+            ScrollEdge(backdrop, Modifier.matchParentSize())
             // iOS Coach: centered "Coach" title, with a small circular dark
             // chip on the right wrapping a counterclockwise arrow reset icon.
             CenterAlignedTopAppBar(
                 title = { Text(stringResource(R.string.coach_title), fontWeight = FontWeight.SemiBold) },
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.background
-                ),
+                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = Color.Transparent),
                 actions = {
                     val canReset = ui.messages.isNotEmpty()
                     Box(
                         modifier = Modifier
                             .padding(end = 12.dp)
                             .size(44.dp)
-                            .clip(CircleShape)
-                            .background(MaterialTheme.colorScheme.onBackground.copy(alpha = 0.10f))
+                            .liquidGlass(backdrop, 22.dp, GlassTint.control(), blur = 8.dp)
                             .clickable(enabled = canReset) { showResetConfirm = true },
                         contentAlignment = Alignment.Center
                     ) {
@@ -277,6 +283,7 @@ fun CoachScreen(container: AppContainer) {
                     }
                 }
             )
+            }
         }
     ) { padding ->
         // The app is edge-to-edge, so the IME would otherwise overlay the input bar.
@@ -286,7 +293,6 @@ fun CoachScreen(container: AppContainer) {
         Column(
             Modifier
                 .fillMaxSize()
-                .padding(top = padding.calculateTopPadding())
                 // Track the keyboard rigidly: bottom inset = max(ime, rest clearance).
                 // windowInsetsPadding animates it in the layout phase, so the bar sits
                 // tight on the keyboard with no bounce and no floaty gap (a plain
@@ -315,6 +321,7 @@ fun CoachScreen(container: AppContainer) {
                 Modifier
                     .weight(1f)
                     .fillMaxWidth()
+                    .glassBackdrop(backdrop, MaterialTheme.colorScheme.background)
                     .pointerInput(Unit) {
                         detectTapGestures(onTap = { hideKeyboard() })
                     }
@@ -324,6 +331,7 @@ fun CoachScreen(container: AppContainer) {
                         prompts = resolvedChips,
                         enabled = !ui.sending,
                         onPromptTap = onPromptTap,
+                        topInset = padding.calculateTopPadding(),
                         modifier = Modifier.fillMaxSize()
                     )
                 } else if (ui.messages.isNotEmpty()) {
@@ -336,6 +344,7 @@ fun CoachScreen(container: AppContainer) {
                         resolvingProposalIds = ui.resolvingProposalIds,
                         onAddProposal = { message, proposal -> vm.addProposal(message.id, proposal.id) },
                         onDismissProposal = { message, proposal -> vm.dismissProposal(message.id, proposal.id) },
+                        topInset = padding.calculateTopPadding(),
                         modifier = Modifier.fillMaxSize()
                     )
                 }
@@ -379,7 +388,7 @@ fun CoachScreen(container: AppContainer) {
     }
 
     if (showResetConfirm) {
-        AlertDialog(
+        GlassAlertDialog(
             onDismissRequest = { showResetConfirm = false },
             title = { Text(stringResource(R.string.coach_reset_dialog_title)) },
             text = { Text(stringResource(R.string.coach_reset_dialog_message)) },
@@ -388,7 +397,7 @@ fun CoachScreen(container: AppContainer) {
                     listState.requestScrollToItem(0)
                     vm.resetConversation()
                     showResetConfirm = false
-                }) { Text(stringResource(R.string.coach_reset_confirm), color = Color(0xFFD32F2F)) }
+                }) { Text(stringResource(R.string.coach_reset_confirm), color = Color(0xFFFF453A)) }
             },
             dismissButton = {
                 TextButton(onClick = { showResetConfirm = false }) { Text(stringResource(R.string.action_cancel)) }
@@ -403,6 +412,7 @@ private fun EmptyState(
     prompts: List<ResolvedPrompt>,
     enabled: Boolean,
     onPromptTap: (Int) -> Unit,
+    topInset: Dp,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -410,7 +420,7 @@ private fun EmptyState(
             .fillMaxWidth()
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 32.dp)
-            .padding(top = 54.dp),
+            .padding(top = topInset + 54.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Top
     ) {
@@ -531,13 +541,15 @@ private fun MessageList(
     resolvingProposalIds: Set<String>,
     onAddProposal: (ChatMessage, CoachExerciseProposal) -> Unit,
     onDismissProposal: (ChatMessage, CoachExerciseProposal) -> Unit,
+    /** The height of the title floating over the list. */
+    topInset: Dp,
     modifier: Modifier = Modifier
 ) {
     LazyColumn(
         state = listState,
         modifier = modifier.fillMaxWidth().testTag("coach.messages"),
         reverseLayout = true,
-        contentPadding = PaddingValues(top = 8.dp),
+        contentPadding = PaddingValues(top = topInset + 8.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp, Alignment.Bottom)
     ) {
         // Keep the viewport attached to the bottom when content arrives there,
@@ -1023,28 +1035,12 @@ private fun InputBar(
     onSend: () -> Unit
 ) {
     val canSend = !sending && (value.trim().isNotEmpty() || attachedImageBytes != null)
-    val capsule = RoundedCornerShape(24.dp)
-
     Column(
         modifier = Modifier
             .padding(horizontal = 12.dp)
             .padding(top = 4.dp, bottom = 10.dp)
             .fillMaxWidth()
-            .shadow(
-                elevation = 14.dp,
-                shape = capsule,
-                ambientColor = Color.Black.copy(alpha = 0.18f),
-                spotColor = Color.Black.copy(alpha = 0.18f)
-            )
-            .clip(capsule)
-            .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.85f))
-            .border(
-                0.8.dp,
-                Brush.linearGradient(
-                    listOf(Color.White.copy(alpha = 0.25f), Color.White.copy(alpha = 0.05f))
-                ),
-                capsule
-            )
+            .liquidGlass(null, 24.dp, GlassTint.control())
             .padding(start = 4.dp, end = 5.dp, top = 4.dp, bottom = 4.dp),
     ) {
         attachedImageBytes?.let { bytes ->

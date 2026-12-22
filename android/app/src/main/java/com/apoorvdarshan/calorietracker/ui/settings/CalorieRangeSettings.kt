@@ -1,7 +1,7 @@
 package com.apoorvdarshan.calorietracker.ui.settings
 
+import com.apoorvdarshan.calorietracker.ui.components.GlassAlertDialog
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -47,7 +47,7 @@ internal fun CalorieRangeSettings(prefs: PreferencesStore) {
         val valid = floor != null && ceiling != null && floorKcal != null && ceilingKcal != null &&
             (floorKcal == 0 || ceilingKcal == 0 || floorKcal <= ceilingKcal) &&
             floorKcal <= MAX_STORED_RANGE_KCAL && ceilingKcal <= MAX_STORED_RANGE_KCAL
-        AlertDialog(
+        GlassAlertDialog(
             onDismissRequest = { editing = false },
             title = { Text(title) },
             text = {

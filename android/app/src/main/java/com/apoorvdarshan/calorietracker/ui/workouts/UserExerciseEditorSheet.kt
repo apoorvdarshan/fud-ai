@@ -1,6 +1,7 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 
 package com.apoorvdarshan.calorietracker.ui.workouts
+import com.apoorvdarshan.calorietracker.ui.components.GlassAlertDialog
 import com.apoorvdarshan.calorietracker.ui.components.WaitingFactCard
 
 import android.Manifest
@@ -32,7 +33,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.FitnessCenter
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenuItem
@@ -280,7 +280,7 @@ fun UserExerciseEditorSheet(
     }
 
     if (showCameraSettingsPrompt) {
-        AlertDialog(
+        GlassAlertDialog(
             onDismissRequest = { showCameraSettingsPrompt = false },
             title = { Text(stringResource(R.string.workout_exercise_camera_denied_title)) },
             text = { Text(stringResource(R.string.workout_exercise_camera_denied_message)) },
@@ -306,7 +306,7 @@ fun UserExerciseEditorSheet(
     }
 
     if (showDeleteConfirmation) {
-        AlertDialog(
+        GlassAlertDialog(
             onDismissRequest = { showDeleteConfirmation = false },
             title = { Text("Delete this custom exercise?") },
             text = {
@@ -541,7 +541,11 @@ private fun DropdownField(
                 .menuAnchor(type = ExposedDropdownMenuAnchorType.PrimaryNotEditable, enabled = enabled)
                 .fillMaxWidth()
         )
-        ExposedDropdownMenu(expanded = expanded && enabled, onDismissRequest = { expanded = false }) {
+        ExposedDropdownMenu(
+            expanded = expanded && enabled,
+            onDismissRequest = { expanded = false },
+            shape = RoundedCornerShape(24.dp)
+        ) {
             options.forEach { option ->
                 DropdownMenuItem(
                     text = { Text(option) },

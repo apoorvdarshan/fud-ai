@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.ui.wrapped
 
+import com.apoorvdarshan.calorietracker.ui.components.GlassAlertDialog
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -23,7 +24,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Celebration
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -173,7 +173,7 @@ fun WrappedProgressBanner(data: WrappedData, container: AppContainer) {
         WrappedStoryOrLoading(data, onClose = { open = false }, startCard = card, onCardChange = { card = it })
     }
     if (confirmHide) {
-        AlertDialog(
+        GlassAlertDialog(
             onDismissRequest = { confirmHide = false },
             title = { Text(stringResource(R.string.wrapped_hide_title)) },
             text = { Text(stringResource(R.string.wrapped_hide_body)) },

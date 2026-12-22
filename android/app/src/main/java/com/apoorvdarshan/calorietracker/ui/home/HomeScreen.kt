@@ -1,4 +1,5 @@
 package com.apoorvdarshan.calorietracker.ui.home
+import com.apoorvdarshan.calorietracker.ui.components.GlassAlertDialog
 import com.apoorvdarshan.calorietracker.ui.components.SlantedSegmentBar
 import com.apoorvdarshan.calorietracker.ui.components.WaitingFactCard
 
@@ -118,7 +119,6 @@ import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.NorthEast
 import androidx.compose.material.icons.filled.SouthEast
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -1246,14 +1246,14 @@ DisposableEffect(lifecycleOwner, vm) {
     }
 
     if (showMultiPhotoCapture && captureDraftBusy && pendingCaptureImageBytes.isEmpty()) {
-        AlertDialog(
+        GlassAlertDialog(
             onDismissRequest = { showMultiPhotoCapture = false; vm.clearLabelScanBarcode() },
             text = { CircularProgressIndicator() },
             confirmButton = {}
         )
     }
     if (captureDraftError != null) {
-        AlertDialog(
+        GlassAlertDialog(
             onDismissRequest = { captureDraft.dismissError() },
             text = { Text(captureDraftError.orEmpty()) },
             confirmButton = { TextButton(onClick = { captureDraft.dismissError() }) { Text(stringResource(R.string.action_ok)) } }

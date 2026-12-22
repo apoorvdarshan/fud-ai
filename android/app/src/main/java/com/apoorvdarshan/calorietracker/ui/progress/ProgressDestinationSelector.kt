@@ -1,8 +1,10 @@
 package com.apoorvdarshan.calorietracker.ui.progress
 
+import com.apoorvdarshan.calorietracker.ui.components.GlassBackdrop
+import com.apoorvdarshan.calorietracker.ui.components.GlassTint
+import com.apoorvdarshan.calorietracker.ui.components.liquidGlass
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -25,7 +27,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.testTag
@@ -56,16 +57,14 @@ internal fun ProgressDestinationSelector(
     onSelect: (ProgressDestination) -> Unit,
     modifier: Modifier = Modifier,
     /** The views offered: Health goes when both of its cards are switched off in Settings. */
-    destinations: List<ProgressDestination> = ProgressDestination.entries
+    destinations: List<ProgressDestination> = ProgressDestination.entries,
+    /** The page scrolling behind it. */
+    backdrop: GlassBackdrop? = null
 ) {
-    val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
-    val track = if (isDark) AppColors.AppCardDark else AppColors.AppCardLight
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(50))
-            .background(track)
-            .border(0.75.dp, AppColors.Calorie.copy(alpha = 0.12f), RoundedCornerShape(50))
+            .liquidGlass(backdrop, 40.dp, GlassTint.control(), blur = 8.dp)
             .padding(4.dp)
             .selectableGroup(),
         horizontalArrangement = Arrangement.spacedBy(6.dp),

@@ -1,8 +1,11 @@
 package com.apoorvdarshan.calorietracker.ui.progress
 
-import androidx.compose.ui.draw.drawBehind
+import com.apoorvdarshan.calorietracker.ui.components.ScrollEdge
+import com.apoorvdarshan.calorietracker.ui.components.glassBackdrop
+import com.apoorvdarshan.calorietracker.ui.components.rememberGlassBackdrop
+import androidx.compose.ui.layout.onSizeChanged
+import com.apoorvdarshan.calorietracker.ui.components.GlassSegmentedControl
 import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.only
@@ -42,10 +45,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -104,7 +104,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.luminance
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -118,7 +117,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.semantics.Role
 import com.apoorvdarshan.calorietracker.models.BodyMeasurement
 import com.apoorvdarshan.calorietracker.models.Gender
 import com.apoorvdarshan.calorietracker.ui.components.DecimalWheelPicker
@@ -240,22 +238,30 @@ fun ProgressScreen(container: AppContainer, showChallengesInitially: Boolean = f
         if (healthOff && destination == ProgressDestination.HEALTH) destination = ProgressDestination.MY_PROGRESS
     }
     val destinationState = rememberSaveableStateHolder()
-    Column(Modifier.fillMaxSize()) {
+    // The page scrolls up behind the glass selector.
+    val backdrop = rememberGlassBackdrop()
+    val density = LocalDensity.current
+    var headerHeight by remember { mutableStateOf(68.dp) }
+    Box(Modifier.fillMaxSize()) {
+        Box(Modifier.fillMaxSize().glassBackdrop(backdrop, MaterialTheme.colorScheme.background)) {
+            destinationState.SaveableStateProvider(destination.name) {
+                when (destination) {
+                    ProgressDestination.MY_PROGRESS -> MyProgressContent(container, topInset = headerHeight)
+                    ProgressDestination.WEEKLY_CHALLENGE -> WeeklyChallengeScreen(container, topInset = headerHeight)
+                    ProgressDestination.HEALTH -> MyProgressContent(container, healthOnly = true, topInset = headerHeight)
+                }
+            }
+        }
+        ScrollEdge(backdrop, Modifier.fillMaxWidth().height(headerHeight + 14.dp))
         ProgressDestinationSelector(
             selected = destination,
             onSelect = { destination = it },
             destinations = destinations,
-            modifier = Modifier.padding(start = 16.dp, top = 12.dp, end = 16.dp, bottom = 4.dp)
+            backdrop = backdrop,
+            modifier = Modifier
+                .onSizeChanged { headerHeight = with(density) { it.height.toDp() } }
+                .padding(start = 16.dp, top = 12.dp, end = 16.dp, bottom = 4.dp)
         )
-        Box(Modifier.weight(1f)) {
-            destinationState.SaveableStateProvider(destination.name) {
-                when (destination) {
-                    ProgressDestination.MY_PROGRESS -> MyProgressContent(container)
-                    ProgressDestination.WEEKLY_CHALLENGE -> WeeklyChallengeScreen(container)
-                    ProgressDestination.HEALTH -> MyProgressContent(container, healthOnly = true)
-                }
-            }
-        }
     }
 }
 
@@ -273,7 +279,7 @@ private suspend fun LazyListState.animateScrollToKey(key: Any) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun MyProgressContent(container: AppContainer, healthOnly: Boolean = false) {
+private fun MyProgressContent(container: AppContainer, healthOnly: Boolean = false, topInset: Dp = 0.dp) {
     val vm: ProgressViewModel = viewModel(factory = ProgressViewModel.Factory(container))
     val ui by vm.ui.collectAsState()
     val foods by container.foodRepository.entries.collectAsState(initial = emptyList())
@@ -507,7 +513,7 @@ private fun MyProgressContent(container: AppContainer, healthOnly: Boolean = fal
             modifier = Modifier.fillMaxSize().padding(padding).testTag("progress.list"),
             contentPadding = androidx.compose.foundation.layout.PaddingValues(
                 start = 16.dp,
-                top = 16.dp,
+                top = topInset + 16.dp,
                 end = 16.dp,
                 bottom = BottomNavScrollPadding
             ),
@@ -871,7 +877,7 @@ private fun TimeRangePicker(selected: TimeRange?, onSelect: (TimeRange?) -> Unit
     // Match iOS `.pickerStyle(.segmented)` for 1W / 1M / … — elevated selected
     // pill on a muted track, not the brand gradient chips.
     val customLabel = stringResource(R.string.progress_range_custom)
-    IosStyleSegmentedControl(
+    GlassSegmentedControl(
         options = TimeRange.values().toList() + null,
         selected = selected,
         label = { range -> if (range != null) stringResource(range.labelRes) else customLabel },
@@ -880,88 +886,6 @@ private fun TimeRangePicker(selected: TimeRange?, onSelect: (TimeRange?) -> Unit
         icon = { range -> if (range == null) Icons.Filled.DateRange else null },
         onSelect = onSelect
     )
-}
-
-/**
- * Plain iOS-style segmented control used for time range and progress metrics.
- */
-@Composable
-private fun <T> IosStyleSegmentedControl(
-    options: List<T>,
-    selected: T,
-    label: @Composable (T) -> String,
-    onSelect: (T) -> Unit,
-    modifier: Modifier = Modifier,
-    /** Drawn in place of the label, which is then what a screen reader says. */
-    icon: (T) -> ImageVector? = { null }
-) {
-    val shape = CircleShape
-    val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
-    val trackFill = if (isDark) {
-        MaterialTheme.colorScheme.surface
-    } else {
-        Color(0xFFE5DAD3).copy(alpha = 0.88f)
-    }
-    val selectedFill = if (isDark) Color.White.copy(alpha = 0.27f) else Color.White
-    val selectedIndex = options.indexOf(selected)
-    // Read only while drawing, so the slide doesn't recompose the control.
-    val thumb = animateFloatAsState(
-        selectedIndex.coerceAtLeast(0).toFloat(), spring(dampingRatio = 0.85f, stiffness = 500f), label = "segment"
-    )
-    Row(
-        modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .background(trackFill)
-            .padding(2.dp)
-            .drawBehind {
-                if (selectedIndex < 0) return@drawBehind
-                val width = size.width / options.size
-                val slot = if (layoutDirection == LayoutDirection.Rtl) options.size - 1 - thumb.value else thumb.value
-                drawRoundRect(selectedFill, Offset(slot * width, 0f), Size(width, size.height), CornerRadius(size.height / 2))
-            }
-            .selectableGroup()
-    ) {
-        options.forEach { option ->
-            val isSel = option == selected
-            Box(
-                Modifier
-                    .weight(1f)
-                    .clip(shape)
-                    .selectable(
-                        selected = isSel,
-                        role = Role.Tab,
-                        onClick = { onSelect(option) }
-                    )
-                    .padding(vertical = 8.dp, horizontal = 4.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                val contentColor = if (isSel) {
-                    MaterialTheme.colorScheme.onSurface
-                } else {
-                    MaterialTheme.colorScheme.onSurface.copy(alpha = 0.72f)
-                }
-                val optionIcon = icon(option)
-                if (optionIcon != null) {
-                    Icon(
-                        optionIcon,
-                        contentDescription = label(option),
-                        // No taller than a line of the labels beside it.
-                        modifier = Modifier.size(18.dp),
-                        tint = contentColor
-                    )
-                } else {
-                    Text(
-                        label(option),
-                        fontSize = 13.sp,
-                        fontWeight = if (isSel) FontWeight.SemiBold else FontWeight.Medium,
-                        maxLines = 1,
-                        color = contentColor
-                    )
-                }
-            }
-        }
-    }
 }
 
 /**
@@ -2663,7 +2587,7 @@ private fun ProgressMetricSelector(
         ProgressMetric.WORKOUTS to stringResource(R.string.progress_metric_workouts),
         ProgressMetric.STEPS to stringResource(R.string.progress_metric_steps)
     )
-    IosStyleSegmentedControl(
+    GlassSegmentedControl(
         options = metrics,
         selected = selected,
         label = { labels.getValue(it) },

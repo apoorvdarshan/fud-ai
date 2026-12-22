@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
@@ -75,7 +74,7 @@ fun rememberMealSharer(container: AppContainer): (List<FoodEntry>) -> Unit {
 private fun MealShareLinkChoiceDialog(onChoose: (MealShareLinkStyle) -> Unit, onDismiss: () -> Unit) {
     var selected by rememberSaveable { mutableStateOf(MealShareLinkStyle.Default) }
     val settingsPath = "${stringResource(R.string.nav_settings)} → ${stringResource(R.string.settings_section_app)}"
-    AlertDialog(
+    GlassAlertDialog(
         onDismissRequest = onDismiss,
         modifier = Modifier.testTag("mealShare.linkChoice"),
         title = { Text(stringResource(R.string.share_link_choice_title)) },

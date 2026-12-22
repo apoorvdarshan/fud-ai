@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.ui.workouts
 
+import com.apoorvdarshan.calorietracker.ui.components.GlassDropdownMenu
 import com.apoorvdarshan.calorietracker.ui.navigation.FudAIRoutes
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -49,7 +50,6 @@ import androidx.compose.material.icons.filled.Tag
 import androidx.compose.material.icons.filled.SportsGymnastics
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -561,12 +561,10 @@ internal fun FilterPill(
             }
             Icon(Icons.Filled.KeyboardArrowDown, null, tint = colors.mutedText, modifier = Modifier.size(16.dp))
         }
-        DropdownMenu(
+        GlassDropdownMenu(
             expanded = expanded,
             onDismissRequest = { expanded = false },
-            modifier = Modifier.heightIn(max = 340.dp),
-            containerColor = colors.card,
-            shape = RoundedCornerShape(16.dp)
+            modifier = Modifier.heightIn(max = 340.dp)
         ) {
             DropdownMenuItem(
                 text = { Text(clearLabel, color = if (!active) colors.accent else colors.charcoal, fontWeight = if (!active) FontWeight.Bold else FontWeight.Normal) },
@@ -631,11 +629,9 @@ internal fun ResultsHeader(
                     tint = if (count == 0) colors.mutedText else if (selectedSort == ExerciseSort.NAME) colors.mutedText else colors.accent,
                     enabled = count > 0, active = selectedSort != ExerciseSort.NAME, onClick = { sortExpanded = true }
                 )
-                DropdownMenu(
+                GlassDropdownMenu(
                     expanded = sortExpanded,
-                    onDismissRequest = { sortExpanded = false },
-                    containerColor = colors.card,
-                    shape = RoundedCornerShape(16.dp)
+                    onDismissRequest = { sortExpanded = false }
                 ) {
                     ExerciseSort.entries.forEach { sort ->
                         val isSel = selectedSort == sort

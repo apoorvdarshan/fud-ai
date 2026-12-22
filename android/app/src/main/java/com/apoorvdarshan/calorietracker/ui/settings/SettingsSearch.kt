@@ -1,5 +1,10 @@
 package com.apoorvdarshan.calorietracker.ui.settings
 
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.IntSize
+import com.apoorvdarshan.calorietracker.ui.navigation.BottomNavScrollPadding
 import android.content.res.Resources
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.relocation.BringIntoViewRequester
@@ -51,11 +56,14 @@ internal val LocalSettingsTarget = compositionLocalOf { SettingsTarget.TOP }
 internal fun Modifier.settingsAnchor(target: SettingsTarget?): Modifier {
     if (target == null || target != LocalSettingsTarget.current) return this
     val requester = remember { BringIntoViewRequester() }
+    var size by remember { mutableStateOf(IntSize.Zero) }
+    val tabs = with(LocalDensity.current) { BottomNavScrollPadding.toPx() }
     LaunchedEffect(target) {
         withFrameNanos { }
-        requester.bringIntoView()
+        // The page runs on under the floating tabs, so ask for the room above them too.
+        requester.bringIntoView(Rect(0f, 0f, size.width.toFloat(), size.height + tabs))
     }
-    return bringIntoViewRequester(requester)
+    return onSizeChanged { size = it }.bringIntoViewRequester(requester)
 }
 
 @Composable

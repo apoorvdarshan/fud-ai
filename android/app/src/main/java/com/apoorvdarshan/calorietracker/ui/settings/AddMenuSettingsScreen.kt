@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.ui.settings
 
+import com.apoorvdarshan.calorietracker.ui.components.GlassDropdownMenu
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -167,7 +168,7 @@ fun AddMenuSettingsScreen(
                                 Text(stringResource(R.string.settings_home_food_shortcut, slot + 1) + ": " +
                                     stringResource(current?.titleRes ?: R.string.voice_off))
                             }
-                            androidx.compose.material3.DropdownMenu(expanded, { expanded = false }) {
+                            GlassDropdownMenu(expanded, { expanded = false }) {
                                 (listOf(null) + FoodLogMethod.AddMenuCases).forEach { method ->
                                     androidx.compose.material3.DropdownMenuItem(
                                         text = { Text(stringResource(method?.titleRes ?: R.string.voice_off)) },

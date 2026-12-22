@@ -1,5 +1,7 @@
 package com.apoorvdarshan.calorietracker.ui.settings
 
+import com.apoorvdarshan.calorietracker.ui.components.GlassDropdownMenu
+import com.apoorvdarshan.calorietracker.ui.components.GlassSwitch
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -27,13 +29,11 @@ import androidx.compose.material.icons.outlined.QrCodeScanner
 import androidx.compose.material.icons.outlined.Tab
 import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material.icons.outlined.Tune
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -117,7 +117,7 @@ internal fun AppPreferenceSettings(
             // Zero-size anchor at the row's trailing edge so the menu drops
             // under the value text (right side), not the row's left edge.
             Box(Modifier.align(Alignment.BottomEnd)) {
-                DropdownMenu(
+                GlassDropdownMenu(
                     expanded = themeMenuExpanded,
                     onDismissRequest = { themeMenuExpanded = false },
                     modifier = Modifier.heightIn(max = 420.dp)
@@ -250,6 +250,6 @@ private fun ToggleRowWithInfo(
                 modifier = Modifier.size(18.dp)
             )
         }
-        Switch(checked = checked, onCheckedChange = onChange, enabled = enabled)
+        GlassSwitch(checked = checked, onCheckedChange = onChange, enabled = enabled)
     }
 }

@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.ui.home
 
+import com.apoorvdarshan.calorietracker.ui.components.GlassSwitch
 import androidx.compose.ui.platform.LocalConfiguration
 import android.widget.Toast
 import androidx.compose.foundation.background
@@ -30,8 +31,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -473,10 +472,9 @@ private fun RepeatingFoodRow(
                 )
             }
         }
-        Switch(
+        GlassSwitch(
             checked = !food.paused,
             onCheckedChange = { on -> onPausedChange(!on) },
-            colors = SwitchDefaults.colors(checkedTrackColor = AppColors.Calorie),
             modifier = Modifier.semantics { contentDescription = switchLabel }
         )
         Box {

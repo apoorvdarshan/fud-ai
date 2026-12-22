@@ -1,5 +1,7 @@
 package com.apoorvdarshan.calorietracker.ui.home
 
+import com.apoorvdarshan.calorietracker.ui.components.GlassAlertDialog
+import com.apoorvdarshan.calorietracker.ui.components.GlassSwitch
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -21,7 +23,6 @@ import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.PhotoLibrary
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -29,7 +30,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -264,7 +264,7 @@ fun MultiPhotoCaptureSheet(
                         color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.62f)
                     )
                 }
-                Switch(
+                GlassSwitch(
                     checked = progressiveMeal,
                     onCheckedChange = onProgressiveMealChange,
                     enabled = imageBytesList.size > 1
@@ -288,7 +288,7 @@ fun MultiPhotoCaptureSheet(
     }
 
     if (showProgressiveInfo) {
-        AlertDialog(
+        GlassAlertDialog(
             onDismissRequest = { showProgressiveInfo = false },
             title = { Text(stringResource(R.string.progressive_meal_info_title)) },
             text = { Text(stringResource(R.string.progressive_meal_info_body)) },

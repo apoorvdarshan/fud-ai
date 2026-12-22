@@ -16,6 +16,7 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.apoorvdarshan.calorietracker.ui.components.rememberGlassBackdrop
 import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -38,7 +39,11 @@ class BottomNavLabelTest {
             ) {
                 MaterialTheme {
                     Box(Modifier.width(300.dp)) {
-                        FudAIBottomNavBar(currentRoute = FudAIRoutes.WORKOUTS, onTap = {})
+                        FudAIBottomNavBar(
+                            currentRoute = FudAIRoutes.WORKOUTS,
+                            backdrop = rememberGlassBackdrop(),
+                            onTap = {}
+                        )
                     }
                 }
             }

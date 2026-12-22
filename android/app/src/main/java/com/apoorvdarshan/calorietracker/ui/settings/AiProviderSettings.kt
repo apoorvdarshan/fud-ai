@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.ui.settings
 
+import com.apoorvdarshan.calorietracker.ui.components.GlassAlertDialog
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.layout.Column
@@ -24,7 +25,6 @@ import androidx.compose.material.icons.outlined.Numbers
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -341,7 +341,7 @@ private fun ConnectionTest(slot: ModelSlot, choice: ModelChoice, endpoint: Strin
         if (busy) CircularProgressIndicator(Modifier.size(22.dp))
         else TextButton(onClick = { confirm = true }) { Text(stringResource(R.string.model_test), color = AppColors.Calorie) }
     }
-    if (confirm) AlertDialog(
+    if (confirm) GlassAlertDialog(
         onDismissRequest = { confirm = false },
         title = { Text(stringResource(R.string.model_test)) },
         text = { Text(stringResource(R.string.model_test_note)) },
@@ -400,7 +400,7 @@ private fun ProviderKeys(vm: SettingsViewModel, revision: Int, primary: AIProvid
         }
     }
     Note(R.string.model_shared_key)
-    if (confirm) AlertDialog(
+    if (confirm) GlassAlertDialog(
         onDismissRequest = { confirm = false },
         title = { Text(stringResource(R.string.settings_clear_key)) },
         text = { Text(stringResource(R.string.model_shared_key)) },

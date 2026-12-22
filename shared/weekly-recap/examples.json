@@ -1,0 +1,82 @@
+{
+  "weekStarts": [
+    ["2026-10-17", 0, "monday", "2026-10-05"], ["2026-10-17", 1, "monday", "2026-09-28"], ["2026-10-17", 0, "sunday", "2026-10-04"],
+    ["2026-10-18", 0, "monday", "2026-10-05"], ["2026-10-18", 0, "sunday", "2026-10-11"], ["2026-10-19", 0, "monday", "2026-10-12"],
+    ["2027-01-01", 0, "monday", "2026-12-21"], ["2027-01-03", 0, "sunday", "2026-12-27"], ["2026-03-10", -3, "monday", "2026-03-02"],
+    ["2028-03-06", 0, "monday", "2028-02-28"]
+  ],
+  "burnChanges": [[350, 300, 209], [300, 350, -209], [1, 0, 4], [0, 0, 0]],
+  "recaps": [
+    {
+      "name": "nothing logged",
+      "zone": "UTC", "now": "2026-10-14T12:00", "weekStartsOn": "monday", "calorieGoal": 2000, "proteinGoal": 100,
+      "expected": {
+        "weekStart": "2026-10-05", "weekEnd": "2026-10-11",
+        "current": { "loggedDays": 0, "calorieTargetDays": 0, "proteinGoalDays": 0, "averageCalories": null, "workouts": 0, "burn": 0, "weighIns": 0, "weightChangeKg": null, "streak": 0 },
+        "previous": { "loggedDays": 0, "calorieTargetDays": 0, "proteinGoalDays": 0, "averageCalories": null, "workouts": 0, "burn": 0, "weighIns": 0, "weightChangeKg": null, "streak": 0 },
+        "highlights": []
+      }
+    },
+    {
+      "name": "target edges, halves and a day of 0 kcal",
+      "zone": "UTC", "now": "2026-10-14T12:00", "weekStartsOn": "monday", "calorieGoal": 2000, "proteinGoal": 100,
+      "foods": [
+        ["2026-10-05T08:00", 1000, 50], ["2026-10-05T19:00", 800, 49.5],
+        ["2026-10-06T12:00", 1799, 99.4],
+        ["2026-10-08T12:00", 2200, 100],
+        ["2026-10-09T12:00", 2201, 150],
+        ["2026-10-10T09:00", 0, 0],
+        ["2026-10-11T23:59", 1501, 99.49]
+      ],
+      "expected": {
+        "weekStart": "2026-10-05", "weekEnd": "2026-10-11",
+        "current": { "loggedDays": 6, "calorieTargetDays": 2, "proteinGoalDays": 3, "averageCalories": 1584, "workouts": 0, "burn": 0, "weighIns": 0, "weightChangeKg": null, "streak": 4 },
+        "previous": { "loggedDays": 0, "calorieTargetDays": 0, "proteinGoalDays": 0, "averageCalories": null, "workouts": 0, "burn": 0, "weighIns": 0, "weightChangeKg": null, "streak": 0 },
+        "highlights": ["loggingStreak 4", "moreCalorieTargetDays 2", "moreProteinGoalDays 3"]
+      }
+    },
+    {
+      "name": "a better week than the one before",
+      "zone": "UTC", "now": "2026-10-14T12:00", "weekStartsOn": "monday", "calorieGoal": 2000, "proteinGoal": 0,
+      "foods": [
+        ["2026-09-28T12:00", 3000, 10],
+        ["2026-10-05T12:00", 2000, 10], ["2026-10-07T12:00", 2001, 10], ["2026-10-09T12:00", 2000, 10], ["2026-10-09T13:00", 1, 10],
+        ["2026-10-04T23:59", 900, 10], ["2026-10-12T00:00", 900, 10]
+      ],
+      "workouts": [["2026-10-05", 200], ["2026-10-05", 350], ["2026-10-07", null], ["2026-10-08", 0], ["2026-10-01", 100], ["2026-10-12", 500]],
+      "weights": [["2026-10-11T07:00", 80.4], ["2026-10-05T07:00", 81], ["2026-10-08T07:00", 82], ["2026-10-12T00:00", 70], ["2026-10-01T07:00", 81.5]],
+      "expected": {
+        "weekStart": "2026-10-05", "weekEnd": "2026-10-11",
+        "current": { "loggedDays": 3, "calorieTargetDays": 3, "proteinGoalDays": 0, "averageCalories": 2001, "workouts": 3, "burn": 350, "weighIns": 3, "weightChangeKg": -0.6, "streak": 1 },
+        "previous": { "loggedDays": 2, "calorieTargetDays": 0, "proteinGoalDays": 0, "averageCalories": 1950, "workouts": 1, "burn": 100, "weighIns": 1, "weightChangeKg": null, "streak": 1 },
+        "highlights": ["moreWorkouts 2", "moreCalorieTargetDays 3", "averageCaloriesOnTarget"]
+      }
+    },
+    {
+      "name": "a full week with the clocks going forward, weeks from Sunday",
+      "zone": "America/New_York", "now": "2026-03-18T12:00", "weekStartsOn": "sunday", "calorieGoal": 1800, "proteinGoal": 90,
+      "foods": [
+        ["2026-03-08T00:00", 1800, 90], ["2026-03-09T00:30", 1800, 90], ["2026-03-10T23:30", 1800, 90], ["2026-03-11T12:00", 1800, 90],
+        ["2026-03-12T12:00", 1800, 90], ["2026-03-13T12:00", 1800, 90], ["2026-03-14T23:59", 1800, 90],
+        ["2026-03-07T23:59", 500, 1], ["2026-03-15T00:00", 500, 1]
+      ],
+      "expected": {
+        "weekStart": "2026-03-08", "weekEnd": "2026-03-14",
+        "current": { "loggedDays": 7, "calorieTargetDays": 7, "proteinGoalDays": 7, "averageCalories": 1800, "workouts": 0, "burn": 0, "weighIns": 0, "weightChangeKg": null, "streak": 7 },
+        "previous": { "loggedDays": 1, "calorieTargetDays": 0, "proteinGoalDays": 0, "averageCalories": 500, "workouts": 0, "burn": 0, "weighIns": 0, "weightChangeKg": null, "streak": 1 },
+        "highlights": ["loggedEveryDay", "moreCalorieTargetDays 7", "moreProteinGoalDays 7"]
+      }
+    },
+    {
+      "name": "days follow the zone, not UTC, and two days on target say little about the average",
+      "zone": "Asia/Kolkata", "now": "2026-10-19T00:10", "weekStartsOn": "monday", "calorieGoal": 2000, "proteinGoal": 100,
+      "foods": [["2026-10-12T00:05", 2000, 100], ["2026-10-18T23:55", 2000, 99], ["2026-10-19T00:05", 2000, 100], ["2026-10-11T23:55", 2000, 100]],
+      "expected": {
+        "weekStart": "2026-10-12", "weekEnd": "2026-10-18",
+        "current": { "loggedDays": 2, "calorieTargetDays": 2, "proteinGoalDays": 1, "averageCalories": 2000, "workouts": 0, "burn": 0, "weighIns": 0, "weightChangeKg": null, "streak": 1 },
+        "previous": { "loggedDays": 1, "calorieTargetDays": 1, "proteinGoalDays": 1, "averageCalories": 2000, "workouts": 0, "burn": 0, "weighIns": 0, "weightChangeKg": null, "streak": 1 },
+        "highlights": ["moreCalorieTargetDays 1", "moreLoggedDays 1"]
+      }
+    }
+  ]
+}

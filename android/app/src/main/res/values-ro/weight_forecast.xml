@@ -20,6 +20,7 @@
     <string name="weight_forecast_legend_plan">Obiectivul tău caloric (%1$s kcal)</string>
     <string name="weight_forecast_legend_habit">Ultimele 3 săptămâni (%1$s kcal)</string>
     <string name="weight_forecast_habit_date">Ritmul recent ≈ %1$s</string>
+    <string name="weight_forecast_habit_next">Ritmul recent: %1$s ≈ %2$s</string>
     <string name="weight_forecast_habit_levels">Ritmul recent: se stabilizează în jur de %1$s</string>
     <string name="weight_forecast_habit_not_reached">Ritmul recent: nu se atinge</string>
     <string name="weight_forecast_today_extra">Cele %1$s kcal în plus de azi mută %2$s de pe %3$s pe %4$s.</string>

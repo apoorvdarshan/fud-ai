@@ -20,6 +20,7 @@
     <string name="weight_forecast_legend_plan">你的热量目标 (%1$s 千卡)</string>
     <string name="weight_forecast_legend_habit">最近 3 周 (%1$s 千卡)</string>
     <string name="weight_forecast_habit_date">按最近节奏 ≈ %1$s</string>
+    <string name="weight_forecast_habit_next">按最近节奏：%1$s ≈ %2$s</string>
     <string name="weight_forecast_habit_levels">按最近节奏：在 %1$s 附近趋于稳定</string>
     <string name="weight_forecast_habit_not_reached">按最近节奏：无法达到</string>
     <string name="weight_forecast_today_extra">今天多吃的 %1$s 千卡让 %2$s 从 %3$s 推迟到 %4$s。</string>

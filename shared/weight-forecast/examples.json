@@ -90,8 +90,14 @@
         "goal": {
           "status": "onTrack",
           "days": 102
+        },
+        "next": {
+          "kg": 81.0,
+          "isGoal": false,
+          "days": 9
         }
-      }
+      },
+      "home": "plan"
     }
   },
   {
@@ -169,8 +175,14 @@
         "goal": {
           "status": "onTrack",
           "days": 67
+        },
+        "next": {
+          "kg": 69.399715,
+          "isGoal": false,
+          "days": 13
         }
-      }
+      },
+      "home": "plan"
     }
   },
   {
@@ -306,8 +318,14 @@
         "nextDays": 83,
         "goal": {
           "status": "levelsOff"
+        },
+        "next": {
+          "kg": 89.0,
+          "isGoal": false,
+          "days": 83
         }
-      }
+      },
+      "home": "plan"
     }
   },
   {
@@ -377,8 +395,14 @@
         "nextDays": null,
         "goal": {
           "status": "away"
+        },
+        "next": {
+          "kg": 71.0,
+          "isGoal": false,
+          "days": 12
         }
-      }
+      },
+      "home": "plan"
     }
   },
   {
@@ -439,8 +463,10 @@
         "nextDays": null,
         "goal": {
           "status": "none"
-        }
-      }
+        },
+        "next": null
+      },
+      "home": "steady"
     }
   },
   {
@@ -508,8 +534,14 @@
         "goal": {
           "status": "onTrack",
           "days": 5
+        },
+        "next": {
+          "kg": 75.2,
+          "isGoal": true,
+          "days": 5
         }
-      }
+      },
+      "home": "plan"
     }
   },
   {
@@ -573,8 +605,14 @@
         "nextDays": 21,
         "goal": {
           "status": "reached"
+        },
+        "next": {
+          "kg": 64.0,
+          "isGoal": false,
+          "days": 21
         }
-      }
+      },
+      "home": "plan"
     }
   },
   {
@@ -643,8 +681,14 @@
         "goal": {
           "status": "onTrack",
           "days": 71
+        },
+        "next": {
+          "kg": 84.368281,
+          "isGoal": false,
+          "days": 6
         }
-      }
+      },
+      "home": "plan"
     }
   },
   {
@@ -726,8 +770,14 @@
         "goal": {
           "status": "onTrack",
           "days": 130
+        },
+        "next": {
+          "kg": 84.0,
+          "isGoal": false,
+          "days": 27
         }
-      }
+      },
+      "home": "plan"
     }
   },
   {
@@ -799,8 +849,14 @@
         "goal": {
           "status": "onTrack",
           "days": 74
+        },
+        "next": {
+          "kg": 79.0,
+          "isGoal": false,
+          "days": 23
         }
-      }
+      },
+      "home": "plan"
     }
   },
   {
@@ -868,8 +924,147 @@
         "goal": {
           "status": "onTrack",
           "days": 492
+        },
+        "next": {
+          "kg": 63.0,
+          "isGoal": false,
+          "days": 71
         }
-      }
+      },
+      "home": "plan"
+    }
+  },
+  {
+    "name": "overeating on a maintenance goal",
+    "intake": [
+      2800,
+      2750,
+      2900,
+      2850,
+      2700,
+      2820,
+      2780,
+      2860
+    ],
+    "weighIns": [
+      [
+        9,
+        71.8
+      ],
+      [
+        4,
+        72.1
+      ],
+      [
+        0,
+        72.3
+      ]
+    ],
+    "maintenance": 2290,
+    "margin": 120,
+    "activityFactor": 1.375,
+    "plan": 2300,
+    "today": 1000,
+    "goal": "maintain",
+    "goalKg": null,
+    "unit": "kg",
+    "expected": {
+      "completeDays": 8,
+      "weighInDays": 3,
+      "status": "ready",
+      "startKg": 72.308197,
+      "todayKg": 72.308197,
+      "dailyBalance": 10,
+      "todayBalance": 10,
+      "margin": 120,
+      "levelOffKg": 73.035469,
+      "direction": 0,
+      "next": null,
+      "goal": {
+        "status": "none"
+      },
+      "todayExtra": null,
+      "habit": {
+        "intake": 2807.5,
+        "balance": 517.5,
+        "todayBalance": 517.5,
+        "levelOffKg": 109.94456,
+        "worse": true,
+        "nextDays": null,
+        "goal": {
+          "status": "none"
+        },
+        "next": {
+          "kg": 73.0,
+          "isGoal": false,
+          "days": 11
+        }
+      },
+      "home": "habit"
+    }
+  },
+  {
+    "name": "undereating on a maintenance goal in pounds",
+    "intake": [
+      1700,
+      1750,
+      1800,
+      1650,
+      1720,
+      1780,
+      1690
+    ],
+    "weighIns": [
+      [
+        8,
+        70.4
+      ],
+      [
+        3,
+        70.0
+      ]
+    ],
+    "maintenance": 2290,
+    "margin": 120,
+    "activityFactor": 1.375,
+    "plan": 2300,
+    "today": 0,
+    "goal": "maintain",
+    "goalKg": null,
+    "unit": "lb",
+    "expected": {
+      "completeDays": 7,
+      "weighInDays": 2,
+      "status": "ready",
+      "startKg": 70.0,
+      "todayKg": 69.782395,
+      "dailyBalance": 10,
+      "todayBalance": 10,
+      "margin": 120,
+      "levelOffKg": 70.727273,
+      "direction": 0,
+      "next": null,
+      "goal": {
+        "status": "none"
+      },
+      "todayExtra": null,
+      "habit": {
+        "intake": 1727.142857,
+        "balance": -562.857143,
+        "todayBalance": -562.857143,
+        "levelOffKg": 29.064935,
+        "worse": true,
+        "nextDays": null,
+        "goal": {
+          "status": "none"
+        },
+        "next": {
+          "kg": 69.399715,
+          "isGoal": false,
+          "days": 6
+        }
+      },
+      "home": "habit"
     }
   }
 ]

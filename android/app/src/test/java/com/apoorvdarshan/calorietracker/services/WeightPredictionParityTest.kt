@@ -19,7 +19,7 @@ import org.junit.Test
 /** shared/weight-forecast/examples.json, worked out by its reference script. */
 class WeightPredictionParityTest {
     @Serializable
-    private data class Target(val kg: Double, val isGoal: Boolean, val days: Int?, val earliest: Int?, val latest: Int?)
+    private data class Target(val kg: Double, val isGoal: Boolean, val days: Int?, val earliest: Int? = null, val latest: Int? = null)
 
     @Serializable
     private data class Goal(val status: String, val days: Int? = null, val earliest: Int? = null, val latest: Int? = null)
@@ -36,6 +36,7 @@ class WeightPredictionParityTest {
         val worse: Boolean,
         val nextDays: Int?,
         val goal: Goal,
+        val next: Target?,
     )
 
     @Serializable
@@ -54,6 +55,7 @@ class WeightPredictionParityTest {
         val goal: Goal? = null,
         val todayExtra: Extra? = null,
         val habit: Habit? = null,
+        val home: String? = null,
     )
 
     @Serializable
@@ -158,6 +160,18 @@ class WeightPredictionParityTest {
             assertEquals(name, habit.worse, actual.worse)
             assertEquals(name, habit.nextDays, actual.nextDays)
             assertEquals(name, status(habit.goal), actual.goal)
+            assertEquals(name, habit.next == null, actual.next == null)
+            habit.next?.let {
+                assertEquals(name, it.kg, actual.next!!.kg, 1e-5)
+                assertEquals(name, it.isGoal, actual.next!!.isGoal)
+                assertEquals(name, it.days, actual.next!!.days)
+            }
+            val home = when (forecast.homeLine) {
+                is WeightPrediction.HomeLine.Plan -> "plan"
+                is WeightPrediction.HomeLine.Habit -> "habit"
+                WeightPrediction.HomeLine.Steady -> "steady"
+            }
+            assertEquals(name, expected.home, home)
 
             // The curve before today joins the weigh-in, where the chart's dashed line starts.
             assertEquals(name, forecast.startKg, forecast.weight(-forecast.todayOffset.toDouble()), 1e-9)

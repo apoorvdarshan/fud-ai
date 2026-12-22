@@ -20,6 +20,7 @@
     <string name="weight_forecast_legend_plan">カロリー目標 (%1$s kcal)</string>
     <string name="weight_forecast_legend_habit">直近3週間 (%1$s kcal)</string>
     <string name="weight_forecast_habit_date">最近のペース ≈ %1$s</string>
+    <string name="weight_forecast_habit_next">最近のペース: %1$s ≈ %2$s</string>
     <string name="weight_forecast_habit_levels">最近のペース: %1$s付近で横ばい</string>
     <string name="weight_forecast_habit_not_reached">最近のペース: 到達しません</string>
     <string name="weight_forecast_today_extra">今日の超過分 %1$s kcal で、%2$s の予定日が %3$s から %4$s に延びました。</string>

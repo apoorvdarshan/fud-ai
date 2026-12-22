@@ -71,8 +71,13 @@ With too little data the forecast is `locked`, and the app shows what is missing
     and today's balance, level-off weight, the day it reaches the same next
     target, and its goal status. The apps draw it beside the plan's curve and show
     its dates under the plan's. It is `worse` on a lose goal with `H` at least 50
-    kcal over the plan, or a gain goal with `H` at least 50 kcal under it; the
-    apps then warn.
+    kcal over the plan, a gain goal with `H` at least 50 kcal under it, or a
+    maintain goal with `H` at least 50 kcal from both the plan and `M0`; the apps
+    then warn. It also has its own next target, by rule 7 with `H` in place of
+    `P`. The apps show it where the plan's next target is not reached at `H`, so a
+    steady or opposite plan still shows where the recent eating leads.
+12. **Home** has room for one line: the plan's next target if it has a date,
+    otherwise the recent habit's if it has one, otherwise holding steady.
 
 The apps also compare the goal date with the forecast made 7 days earlier from
 the data available then, and show how many days it moved.

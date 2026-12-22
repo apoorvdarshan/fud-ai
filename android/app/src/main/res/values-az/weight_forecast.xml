@@ -20,6 +20,7 @@
     <string name="weight_forecast_legend_plan">Kalori hədəfin (%1$s kkal)</string>
     <string name="weight_forecast_legend_habit">Son 3 həftə (%1$s kkal)</string>
     <string name="weight_forecast_habit_date">Son temp ≈ %1$s</string>
+    <string name="weight_forecast_habit_next">Son temp: %1$s ≈ %2$s</string>
     <string name="weight_forecast_habit_levels">Son temp: %1$s ətrafında sabitləşir</string>
     <string name="weight_forecast_habit_not_reached">Son temp: çatılmır</string>
     <string name="weight_forecast_today_extra">Bu günkü əlavə %1$s kkal %2$s tarixini %3$s-dən %4$s-ə keçirir.</string>

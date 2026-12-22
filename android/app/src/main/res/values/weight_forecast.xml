@@ -20,6 +20,7 @@
     <string name="weight_forecast_legend_plan">Your calorie goal (%1$s kcal)</string>
     <string name="weight_forecast_legend_habit">Last 3 weeks (%1$s kcal)</string>
     <string name="weight_forecast_habit_date">Recent pace ≈ %1$s</string>
+    <string name="weight_forecast_habit_next">Recent pace: %1$s ≈ %2$s</string>
     <string name="weight_forecast_habit_levels">Recent pace: levels off near %1$s</string>
     <string name="weight_forecast_habit_not_reached">Recent pace: not reached</string>
     <string name="weight_forecast_today_extra">Today\'s extra %1$s kcal moves %2$s from %3$s to %4$s.</string>

@@ -74,6 +74,16 @@ enum WeightPrediction {
         /// When the plan's next target is reached at this pace.
         let nextDays: Int?
         let goal: GoalStatus
+        /// The next weight this pace leads to, whichever way it goes; nil when it holds steady.
+        let next: Target?
+    }
+
+    /// What Home's one line shows.
+    enum HomeLine: Equatable {
+        case plan(kg: Double, days: Int)
+        /// The plan leads nowhere new, but the recent average does.
+        case habit(kg: Double, days: Int)
+        case steady
     }
 
     struct Forecast: Equatable {
@@ -102,6 +112,12 @@ enum WeightPrediction {
         let goal: GoalStatus
         let todayExtra: TodayExtra?
         let habit: Habit
+
+        var homeLine: HomeLine {
+            if let next, let days = next.days { return .plan(kg: next.kg, days: days) }
+            if let next = habit.next, let days = next.days { return .habit(kg: next.kg, days: days) }
+            return .steady
+        }
 
         /// Weight `daysFromToday` days from today, on the plan or at the recent average (`habit`).
         /// From today on the balances are moved by `marginShift` margins; before today the logged days apply.
@@ -254,25 +270,22 @@ enum WeightPrediction {
         }
 
         let goalKg = inputs.goalKg
-        let towardGoal: Bool = {
-            guard let goalKg else { return false }
-            switch inputs.goal {
-            case .lose: return direction < 0 && goalKg < todayKg
-            case .gain: return direction > 0 && goalKg > todayKg
-            case .maintain: return false
+        /// The next whole number that way, or the goal if it comes first.
+        func nextTarget(_ way: Int) -> (kg: Double, isGoal: Bool) {
+            let factor = inputs.usesPounds ? poundsPerKilogram : 1
+            let target = ((todayKg * factor + 0.5).rounded(.down) + Double(way)) / factor
+            guard let goalKg else { return (target, false) }
+            let towardGoal = switch inputs.goal {
+            case .lose: way < 0 && goalKg < todayKg
+            case .gain: way > 0 && goalKg > todayKg
+            case .maintain: false
             }
-        }()
+            return towardGoal && (target - goalKg) * Double(way) > 0 ? (goalKg, true) : (target, false)
+        }
 
         var next: Target?
         if direction != 0 {
-            let factor = inputs.usesPounds ? poundsPerKilogram : 1
-            let shown = (todayKg * factor + 0.5).rounded(.down) + Double(direction)
-            var target = shown / factor
-            var isGoal = false
-            if towardGoal, let goalKg, (target - goalKg) * Double(direction) > 0 {
-                target = goalKg
-                isGoal = true
-            }
+            let (target, isGoal) = nextTarget(direction)
             let (days, earliest, latest) = dates(target)
             next = Target(kg: target, isGoal: isGoal, days: days, earliest: earliest, latest: latest)
         }
@@ -295,6 +308,18 @@ enum WeightPrediction {
 
         let habitBalance = habit - maintenance
         let habitToday = max(inputs.todayCalories, habit) - maintenance
+        let habitDirection = abs(habitBalance) < steadyKilocalories ? 0 : (habitBalance > 0 ? 1 : -1)
+        var habitNext: Target?
+        if habitDirection != 0 {
+            let (target, isGoal) = nextTarget(habitDirection)
+            habitNext = Target(kg: target, isGoal: isGoal,
+                               days: curve.crossing(target, today: habitToday, then: habitBalance), earliest: nil, latest: nil)
+        }
+        let worse = switch inputs.goal {
+        case .lose: habit - plan >= steadyKilocalories
+        case .gain: plan - habit >= steadyKilocalories
+        case .maintain: habitDirection != 0 && abs(habit - plan) >= steadyKilocalories
+        }
         var habitGoal = curve.goalStatus(goal: inputs.goal, goalKg: goalKg, today: habitToday, then: habitBalance, margin: 0)
         if case let .onTrack(days, _, _) = habitGoal { habitGoal = .onTrack(days: days, earliest: nil, latest: nil) }
         let habitForecast = Habit(
@@ -303,10 +328,10 @@ enum WeightPrediction {
             dailyBalance: habitBalance,
             todayBalance: habitToday,
             levelOffKg: startKg + habitBalance / slope,
-            worse: (inputs.goal == .lose && habit - plan >= steadyKilocalories)
-                || (inputs.goal == .gain && plan - habit >= steadyKilocalories),
+            worse: worse,
             nextDays: next.flatMap { curve.crossing($0.kg, today: habitToday, then: habitBalance) },
-            goal: habitGoal
+            goal: habitGoal,
+            next: habitNext
         )
 
         return .ready(Forecast(

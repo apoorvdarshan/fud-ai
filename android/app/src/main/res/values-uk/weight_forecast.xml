@@ -20,6 +20,7 @@
     <string name="weight_forecast_legend_plan">Ваша ціль за калоріями (%1$s ккал)</string>
     <string name="weight_forecast_legend_habit">Останні 3 тижні (%1$s ккал)</string>
     <string name="weight_forecast_habit_date">Нещодавній темп ≈ %1$s</string>
+    <string name="weight_forecast_habit_next">Нещодавній темп: %1$s ≈ %2$s</string>
     <string name="weight_forecast_habit_levels">Нещодавній темп: зупиниться біля %1$s</string>
     <string name="weight_forecast_habit_not_reached">Нещодавній темп: не досягається</string>
     <string name="weight_forecast_today_extra">Сьогоднішні зайві %1$s ккал зсувають %2$s з %3$s на %4$s.</string>

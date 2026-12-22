@@ -20,6 +20,7 @@
     <string name="weight_forecast_legend_plan">Ваша цель по калориям (%1$s ккал)</string>
     <string name="weight_forecast_legend_habit">Последние 3 недели (%1$s ккал)</string>
     <string name="weight_forecast_habit_date">Текущий темп ≈ %1$s</string>
+    <string name="weight_forecast_habit_next">Текущий темп: %1$s ≈ %2$s</string>
     <string name="weight_forecast_habit_levels">Текущий темп: остановится около %1$s</string>
     <string name="weight_forecast_habit_not_reached">Текущий темп: не достигается</string>
     <string name="weight_forecast_today_extra">Сегодняшние лишние %1$s ккал сдвигают %2$s с %3$s на %4$s.</string>

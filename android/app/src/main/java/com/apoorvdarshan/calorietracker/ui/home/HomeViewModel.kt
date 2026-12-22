@@ -143,8 +143,8 @@ data class HomeUiState(
 /** Daily step total from Health Connect for [date]; null when health is off, unreadable, or loading. */
     val dailySteps: Int? = null,
     val maintenance: DiaryMaintenance? = null,
-    /** The next whole kilogram or pound the weight forecast reaches today; null until it can tell. */
-    val weightForecastNext: WeightPrediction.Target? = null,
+    /** Where weight is heading today; null until the forecast can tell. */
+    val weightForecast: WeightPrediction.Forecast? = null,
     val healthEnergy: Pair<LocalDate, HealthDailyEnergy>? = null,
     val addMenuConfig: AddMenuConfig = AddMenuConfig.Default
 ) {
@@ -421,11 +421,11 @@ viewModelScope.launch {
         ) { profile, foods, weights, unit, _ ->
             profile ?: return@combine null
             WeightPrediction.make(profile, foods, weights, usesPounds = unit != "kg").let { result ->
-                with(WeightPrediction) { result.forecast }?.next?.takeIf { it.days != null }
+                with(WeightPrediction) { result.forecast }
             }
         }
             .flowOn(Dispatchers.Default)
-            .onEach { _ui.value = _ui.value.copy(weightForecastNext = it) }
+            .onEach { _ui.value = _ui.value.copy(weightForecast = it) }
             .launchIn(viewModelScope)
 
         combine(container.prefs.healthConnectEnabled, _selectedDate, _burnRefreshTick) { enabled, day, _ ->

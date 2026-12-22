@@ -123,19 +123,22 @@ def forecast(case):
         return central, early, late
 
     goal_kind, goal_kg = case.get("goal"), case.get("goalKg")
-    toward_goal = goal_kg is not None and goal_kind in ("lose", "gain") and (
-        (goal_kind == "lose" and direction < 0 and goal_kg < w_today)
-        or (goal_kind == "gain" and direction > 0 and goal_kg > w_today))
+
+    def next_target(way):
+        """The next whole number in the display unit that way, or the goal if it comes first."""
+        factor = LB_PER_KG if case["unit"] == "lb" else 1.0
+        target = (math.floor(w_today * factor + 0.5) + way) / factor
+        toward_goal = goal_kg is not None and (
+            (goal_kind == "lose" and way < 0 and goal_kg < w_today)
+            or (goal_kind == "gain" and way > 0 and goal_kg > w_today))
+        if toward_goal and (target - goal_kg) * way > 0:
+            return goal_kg, True
+        return target, False
 
     if direction == 0:
         out["next"] = None
     else:
-        factor = LB_PER_KG if case["unit"] == "lb" else 1.0
-        shown = math.floor(w_today * factor + 0.5) + direction
-        target = shown / factor
-        is_goal = False
-        if toward_goal and (target - goal_kg) * direction > 0:
-            target, is_goal = goal_kg, True
+        target, is_goal = next_target(direction)
         central, early, late = dates(target)
         out["next"] = {"kg": round(target, 6), "isGoal": is_goal, "days": central, "earliest": early, "latest": late}
 
@@ -159,13 +162,28 @@ def forecast(case):
     # without a range. `worse` marks an average that is behind the plan for the goal.
     habit_balance = habit - maintenance
     habit_today = max(eaten, habit) - maintenance
-    worse = (goal_kind == "lose" and habit - plan >= STEADY_KCAL) or (goal_kind == "gain" and plan - habit >= STEADY_KCAL)
+    habit_direction = 0 if abs(habit_balance) < STEADY_KCAL else (1 if habit_balance > 0 else -1)
+    worse = ((goal_kind == "lose" and habit - plan >= STEADY_KCAL)
+             or (goal_kind == "gain" and plan - habit >= STEADY_KCAL)
+             or (goal_kind == "maintain" and habit_direction != 0 and abs(habit - plan) >= STEADY_KCAL))
     goal = goal_status(curve, goal_kind, goal_kg, habit_today, habit_balance, 0, w_today)
     if goal["status"] == "onTrack":
         goal = {"status": "onTrack", "days": goal["days"]}
     next_days = curve.crossing(out["next"]["kg"], habit_today, habit_balance) if out["next"] else None
     out["habit"] = {"intake": round(habit, 6), "balance": round(habit_balance, 6), "todayBalance": round(habit_today, 6),
-                    "levelOffKg": round(w0 + habit_balance / s, 6), "worse": worse, "nextDays": next_days, "goal": goal}
+                    "levelOffKg": round(w0 + habit_balance / s, 6), "worse": worse, "nextDays": next_days, "goal": goal, "next": None}
+    if habit_direction != 0:
+        target, is_goal = next_target(habit_direction)
+        out["habit"]["next"] = {"kg": round(target, 6), "isGoal": is_goal,
+                                "days": curve.crossing(target, habit_today, habit_balance)}
+
+    # Home's one line: the plan's next weight, else where the recent average leads, else steady.
+    if out["next"] and out["next"]["days"] is not None:
+        out["home"] = "plan"
+    elif out["habit"]["next"] and out["habit"]["next"]["days"] is not None:
+        out["home"] = "habit"
+    else:
+        out["home"] = "steady"
     return out
 
 
@@ -278,6 +296,22 @@ CASES = [
         "maintenance": 2600, "margin": 130, "activityFactor": 1.55,
         "plan": 3000, "today": 1200,
         "goal": "gain", "goalKg": 66, "unit": "kg",
+    },
+    {
+        "name": "overeating on a maintenance goal",
+        "intake": [2800, 2750, 2900, 2850, 2700, 2820, 2780, 2860],
+        "weighIns": [[9, 71.8], [4, 72.1], [0, 72.3]],
+        "maintenance": 2290, "margin": 120, "activityFactor": 1.375,
+        "plan": 2300, "today": 1000,
+        "goal": "maintain", "goalKg": None, "unit": "kg",
+    },
+    {
+        "name": "undereating on a maintenance goal in pounds",
+        "intake": [1700, 1750, 1800, 1650, 1720, 1780, 1690],
+        "weighIns": [[8, 70.4], [3, 70.0]],
+        "maintenance": 2290, "margin": 120, "activityFactor": 1.375,
+        "plan": 2300, "today": 0,
+        "goal": "maintain", "goalKg": None, "unit": "lb",
     },
 ]
 

@@ -209,6 +209,21 @@ struct WeightForecastCard: View {
         forecast.habit.worse ? .orange : .secondary
     }
 
+    /// Under the calorie goal's next weight: when the last three weeks' average reaches it, or the
+    /// weight that average leads to instead.
+    @ViewBuilder
+    private func habitNextLine(_ forecast: WeightPrediction.Forecast) -> some View {
+        let habit = forecast.habit
+        if habit.nextDays == nil, let next = habit.next, let days = next.days {
+            Text("Recent pace: \(format.weight(next.kg)) ≈ \(format.date(daysFromToday: days))", tableName: WeightForecastText.table,
+                 comment: "Weight forecast: the weight the last three weeks' average calories lead to, and its date.")
+                .font(.system(.caption2, design: .rounded, weight: .semibold))
+                .foregroundStyle(habitColor(forecast))
+        } else if forecast.next != nil {
+            habitLine(forecast, days: habit.nextDays, levelsOffKg: nil)
+        }
+    }
+
     /// The date at the last three weeks' average, under the calorie goal's.
     private func habitLine(_ forecast: WeightPrediction.Forecast, days: Int?, levelsOffKg: Double?) -> some View {
         Group {
@@ -233,7 +248,7 @@ struct WeightForecastCard: View {
             if case let .onTrack(habitDays, _, _) = forecast.habit.goal { end = max(end, habitDays) }
             return min(max(end, 30), 365)
         }
-        if let next = forecast.next?.latest ?? forecast.next?.days { return min(max(next * 3, 30), 180) }
+        if let next = forecast.next?.latest ?? forecast.next?.days ?? forecast.habit.next?.days { return min(max(next * 3, 30), 180) }
         return 60
     }
 
@@ -248,7 +263,7 @@ struct WeightForecastCard: View {
                 if let range = format.range(earliest: next.earliest, latest: next.latest) {
                     Text(range).font(.system(.caption2, design: .rounded)).foregroundStyle(.secondary)
                 }
-                habitLine(forecast, days: forecast.habit.nextDays, levelsOffKg: nil)
+                habitNextLine(forecast)
             } else if forecast.direction == 0 {
                 Text(format.weight(forecast.todayKg))
                     .font(.system(.title3, design: .rounded, weight: .bold))
@@ -256,6 +271,7 @@ struct WeightForecastCard: View {
                      comment: "Weight forecast: intake matches maintenance.")
                     .font(.system(.subheadline, design: .rounded, weight: .semibold))
                     .foregroundStyle(AppColors.calorie)
+                habitNextLine(forecast)
             } else {
                 Text(format.weight(forecast.levelOffKg))
                     .font(.system(.title3, design: .rounded, weight: .bold))

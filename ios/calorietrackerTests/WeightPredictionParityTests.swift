@@ -31,6 +31,7 @@ struct WeightPredictionParityTests {
             let worse: Bool
             let nextDays: Int?
             let goal: Goal
+            let next: Target?
         }
         struct Expected: Decodable {
             let status: String
@@ -47,6 +48,7 @@ struct WeightPredictionParityTests {
             let goal: Goal?
             let todayExtra: Extra?
             let habit: Habit?
+            let home: String?
         }
         let name: String
         let intake: [Int?]
@@ -167,6 +169,18 @@ struct WeightPredictionParityTests {
             #expect(actual.worse == habit.worse, "\(example.name)")
             #expect(actual.nextDays == habit.nextDays, "\(example.name)")
             #expect(actual.goal == Self.status(habit.goal), "\(example.name)")
+            #expect((actual.next == nil) == (habit.next == nil), "\(example.name)")
+            if let next = actual.next, let expectedNext = habit.next {
+                #expect(abs(next.kg - expectedNext.kg) < 1e-5, "\(example.name)")
+                #expect(next.isGoal == expectedNext.isGoal, "\(example.name)")
+                #expect(next.days == expectedNext.days, "\(example.name)")
+            }
+            let home = switch forecast.homeLine {
+            case .plan: "plan"
+            case .habit: "habit"
+            case .steady: "steady"
+            }
+            #expect(home == expected.home, "\(example.name)")
 
             // The curve before today joins the weigh-in, and the chart's first point is on it.
             #expect(abs(forecast.weight(daysFromToday: Double(-forecast.todayOffset)) - forecast.startKg) < 1e-9, "\(example.name)")

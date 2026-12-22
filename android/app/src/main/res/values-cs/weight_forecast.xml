@@ -20,6 +20,7 @@
     <string name="weight_forecast_legend_plan">Váš kalorický cíl (%1$s kcal)</string>
     <string name="weight_forecast_legend_habit">Poslední 3 týdny (%1$s kcal)</string>
     <string name="weight_forecast_habit_date">Nedávné tempo ≈ %1$s</string>
+    <string name="weight_forecast_habit_next">Nedávné tempo: %1$s ≈ %2$s</string>
     <string name="weight_forecast_habit_levels">Nedávné tempo: ustálí se kolem %1$s</string>
     <string name="weight_forecast_habit_not_reached">Nedávné tempo: nedosaženo</string>
     <string name="weight_forecast_today_extra">Dnešních %1$s kcal navíc posouvá %2$s z %3$s na %4$s.</string>

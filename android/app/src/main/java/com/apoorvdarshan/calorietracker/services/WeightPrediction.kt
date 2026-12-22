@@ -78,7 +78,17 @@ object WeightPrediction {
         /** When the plan's next target is reached at this pace. */
         val nextDays: Int?,
         val goal: GoalStatus,
+        /** The next weight this pace leads to, whichever way it goes; null when it holds steady. */
+        val next: Target?,
     )
+
+    /** What Home's one line shows. */
+    sealed interface HomeLine {
+        data class Plan(val kg: Double, val days: Int) : HomeLine
+        /** The plan leads nowhere new, but the recent average does. */
+        data class Habit(val kg: Double, val days: Int) : HomeLine
+        data object Steady : HomeLine
+    }
 
     /** Weight from the last weigh-in: a day's balance pulls weight toward `startKg + balance / slope`. */
     class Curve(val startKg: Double, val slope: Double, past: List<Double>) {
@@ -154,6 +164,13 @@ object WeightPrediction {
         val todayExtra: TodayExtra?,
         val habit: Habit,
     ) {
+        val homeLine: HomeLine
+            get() {
+                next?.days?.let { return HomeLine.Plan(next.kg, it) }
+                habit.next?.days?.let { return HomeLine.Habit(habit.next.kg, it) }
+                return HomeLine.Steady
+            }
+
         /** Weight [daysFromToday] days from today, on the plan or at the recent average ([habit]).
          *  From today on the balances are moved by [marginShift] margins; before today the logged days apply. */
         fun weight(daysFromToday: Double, marginShift: Double = 0.0, habit: Boolean = false): Double {
@@ -245,21 +262,20 @@ object WeightPrediction {
         }
 
         val goalKg = inputs.goalKg
-        val towardGoal = goalKg != null && when (inputs.goal) {
-            WeightGoal.LOSE -> direction < 0 && goalKg < todayKg
-            WeightGoal.GAIN -> direction > 0 && goalKg > todayKg
-            WeightGoal.MAINTAIN -> false
+        /** The next whole number that way, or the goal if it comes first. */
+        fun nextTarget(way: Int): Pair<Double, Boolean> {
+            val factor = if (inputs.usesPounds) POUNDS_PER_KILOGRAM else 1.0
+            val target = (floor(todayKg * factor + 0.5) + way) / factor
+            val towardGoal = goalKg != null && when (inputs.goal) {
+                WeightGoal.LOSE -> way < 0 && goalKg < todayKg
+                WeightGoal.GAIN -> way > 0 && goalKg > todayKg
+                WeightGoal.MAINTAIN -> false
+            }
+            return if (towardGoal && goalKg != null && (target - goalKg) * way > 0) goalKg to true else target to false
         }
 
         val next = if (direction == 0) null else {
-            val factor = if (inputs.usesPounds) POUNDS_PER_KILOGRAM else 1.0
-            val shown = floor(todayKg * factor + 0.5) + direction
-            var target = shown / factor
-            var isGoal = false
-            if (towardGoal && goalKg != null && (target - goalKg) * direction > 0) {
-                target = goalKg
-                isGoal = true
-            }
+            val (target, isGoal) = nextTarget(direction)
             val (days, earliest, latest) = dates(target)
             Target(target, isGoal, days, earliest, latest)
         }
@@ -280,8 +296,12 @@ object WeightPrediction {
 
         val habitBalance = habit - maintenance
         val habitToday = max(inputs.todayCalories, habit) - maintenance
-        val worse = (inputs.goal == WeightGoal.LOSE && habit - plan >= STEADY_KILOCALORIES) ||
-            (inputs.goal == WeightGoal.GAIN && plan - habit >= STEADY_KILOCALORIES)
+        val habitDirection = direction(habitBalance)
+        val worse = when (inputs.goal) {
+            WeightGoal.LOSE -> habit - plan >= STEADY_KILOCALORIES
+            WeightGoal.GAIN -> plan - habit >= STEADY_KILOCALORIES
+            WeightGoal.MAINTAIN -> habitDirection != 0 && abs(habit - plan) >= STEADY_KILOCALORIES
+        }
         val habitGoal = curve.goalStatus(inputs.goal, goalKg, habitToday, habitBalance, 0.0).let {
             if (it is GoalStatus.OnTrack) GoalStatus.OnTrack(it.days, null, null) else it
         }
@@ -294,6 +314,10 @@ object WeightPrediction {
             worse = worse,
             nextDays = next?.let { curve.crossing(it.kg, habitToday, habitBalance) },
             goal = habitGoal,
+            next = if (habitDirection == 0) null else {
+                val (target, isGoal) = nextTarget(habitDirection)
+                Target(target, isGoal, curve.crossing(target, habitToday, habitBalance), null, null)
+            },
         )
 
         return Result.Ready(

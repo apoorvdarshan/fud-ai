@@ -20,6 +20,7 @@
     <string name="weight_forecast_legend_plan">आपका कैलोरी लक्ष्य (%1$s kcal)</string>
     <string name="weight_forecast_legend_habit">पिछले 3 हफ़्ते (%1$s kcal)</string>
     <string name="weight_forecast_habit_date">हाल की रफ़्तार ≈ %1$s</string>
+    <string name="weight_forecast_habit_next">हाल की रफ़्तार: %1$s ≈ %2$s</string>
     <string name="weight_forecast_habit_levels">हाल की रफ़्तार: %1$s के आसपास रुक जाएगा</string>
     <string name="weight_forecast_habit_not_reached">हाल की रफ़्तार: नहीं पहुँचेंगे</string>
     <string name="weight_forecast_today_extra">आज की अतिरिक्त %1$s kcal से %2$s %3$s से खिसककर %4$s हो गया है।</string>

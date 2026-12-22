@@ -828,9 +828,7 @@ struct HomeView: View {
                                 )
                                 guard !Task.isCancelled else { return }
                                 let format = WeightForecastFormat(usesPounds: weightUnitRaw != "kg")
-                                weightForecast = result.forecast?.next.flatMap { next in
-                                    next.days.map { HomeWeightForecast(weight: format.weight(next.kg), date: format.date(daysFromToday: $0)) }
-                                }
+                                weightForecast = result.forecast.map { HomeWeightForecast($0, format: format) }
                             }
                             .task(id: "\(dailyStepsTaskKey)-\(homeBurnRefreshGeneration)") {
                                 await refreshHomeEnergy()

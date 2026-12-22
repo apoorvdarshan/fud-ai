@@ -20,6 +20,7 @@
     <string name="weight_forecast_legend_plan">Tu objetivo de calorías (%1$s kcal)</string>
     <string name="weight_forecast_legend_habit">Últimas 3 semanas (%1$s kcal)</string>
     <string name="weight_forecast_habit_date">Ritmo reciente ≈ %1$s</string>
+    <string name="weight_forecast_habit_next">Ritmo reciente: %1$s ≈ %2$s</string>
     <string name="weight_forecast_habit_levels">Ritmo reciente: se estabiliza cerca de %1$s</string>
     <string name="weight_forecast_habit_not_reached">Ritmo reciente: no se alcanza</string>
     <string name="weight_forecast_today_extra">Las %1$s kcal de más de hoy mueven %2$s del %3$s al %4$s.</string>

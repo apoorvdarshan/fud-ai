@@ -20,6 +20,7 @@
     <string name="weight_forecast_legend_plan">Je caloriedoel (%1$s kcal)</string>
     <string name="weight_forecast_legend_habit">Laatste 3 weken (%1$s kcal)</string>
     <string name="weight_forecast_habit_date">Recent tempo ≈ %1$s</string>
+    <string name="weight_forecast_habit_next">Recent tempo: %1$s ≈ %2$s</string>
     <string name="weight_forecast_habit_levels">Recent tempo: stabiliseert rond %1$s</string>
     <string name="weight_forecast_habit_not_reached">Recent tempo: niet bereikt</string>
     <string name="weight_forecast_today_extra">Je %1$s kcal extra van vandaag schuiven %2$s op van %3$s naar %4$s.</string>

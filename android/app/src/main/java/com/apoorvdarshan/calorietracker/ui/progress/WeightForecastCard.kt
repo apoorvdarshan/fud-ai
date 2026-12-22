@@ -56,7 +56,7 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 
 private val GoalGreen = Color(0xFF34C759)
-private val AwayOrange = Color(0xFFFF9500)
+internal val AwayOrange = Color(0xFFFF9500)
 
 /** Weights and dates as the forecast shows them, shared by Progress and Home. */
 class WeightForecastFormat(val usesPounds: Boolean, val today: LocalDate = LocalDate.now()) {
@@ -229,6 +229,23 @@ private fun HabitWarning(habit: WeightPrediction.Habit) {
     WarningRow(Icons.Filled.Warning, "progress.weightForecast.habit", stringResource(res, kcal(habit.intake), kcal(habit.plannedCalories)))
 }
 
+/** Under the calorie goal's next weight: when the last three weeks' average reaches it, or the
+ *  weight that average leads to instead. */
+@Composable
+private fun HabitNextLine(forecast: WeightPrediction.Forecast, format: WeightForecastFormat) {
+    val habit = forecast.habit
+    val next = habit.next
+    val days = next?.days
+    if (habit.nextDays == null && next != null && days != null) {
+        Text(
+            stringResource(R.string.weight_forecast_habit_next, format.weight(next.kg), format.date(days)),
+            fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = habitColor(forecast), maxLines = 2
+        )
+    } else if (forecast.next != null) {
+        HabitLine(forecast, habit.nextDays, null, format)
+    }
+}
+
 /** The date at the last three weeks' average, under the calorie goal's. */
 @Composable
 private fun HabitLine(forecast: WeightPrediction.Forecast, days: Int?, levelsOffKg: Double?, format: WeightForecastFormat) {
@@ -256,7 +273,7 @@ private fun horizonDays(forecast: WeightPrediction.Forecast): Int {
         val habitDays = (forecast.habit.goal as? WeightPrediction.GoalStatus.OnTrack)?.days ?: 0
         return max(goal.latest ?: goal.days, habitDays).coerceIn(30, 365)
     }
-    val next = forecast.next?.latest ?: forecast.next?.days
+    val next = forecast.next?.latest ?: forecast.next?.days ?: forecast.habit.next?.days
     return next?.let { (it * 3).coerceIn(30, 180) } ?: 60
 }
 
@@ -308,11 +325,12 @@ private fun NextTile(forecast: WeightPrediction.Forecast, format: WeightForecast
                 BigValue(format.weight(next.kg))
                 DateValue("≈ ${format.date(days)}")
                 rangeText(next.earliest, next.latest, format)?.let { SmallValue(it) }
-                HabitLine(forecast, forecast.habit.nextDays, null, format)
+                HabitNextLine(forecast, format)
             }
             forecast.direction == 0 -> {
                 BigValue(format.weight(forecast.todayKg))
                 DateValue(stringResource(R.string.weight_forecast_steady))
+                HabitNextLine(forecast, format)
             }
             else -> {
                 BigValue(format.weight(forecast.levelOffKg))

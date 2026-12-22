@@ -20,6 +20,7 @@
     <string name="weight_forecast_legend_plan">칼로리 목표 (%1$s kcal)</string>
     <string name="weight_forecast_legend_habit">최근 3주 (%1$s kcal)</string>
     <string name="weight_forecast_habit_date">최근 속도 ≈ %1$s</string>
+    <string name="weight_forecast_habit_next">최근 속도: %1$s ≈ %2$s</string>
     <string name="weight_forecast_habit_levels">최근 속도: %1$s 근처에서 정체</string>
     <string name="weight_forecast_habit_not_reached">최근 속도: 도달하지 못함</string>
     <string name="weight_forecast_today_extra">오늘 초과한 %1$s kcal로 %2$s 도달일이 %3$s에서 %4$s(으)로 늦어졌어요.</string>

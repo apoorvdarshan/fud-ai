@@ -215,6 +215,7 @@ import com.apoorvdarshan.calorietracker.models.WaterEntry
 import com.apoorvdarshan.calorietracker.models.WaterUnit
 import com.apoorvdarshan.calorietracker.services.CalorieBalanceDirection
 import com.apoorvdarshan.calorietracker.services.DailySummaryPolicy
+import com.apoorvdarshan.calorietracker.services.WeightPrediction
 import com.apoorvdarshan.calorietracker.services.health.HealthDailyEnergy
 import com.apoorvdarshan.calorietracker.services.ai.AnalysisProgressState
 import com.apoorvdarshan.calorietracker.services.ai.FoodAnalysis
@@ -245,6 +246,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.material.icons.filled.MonitorWeight
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import com.apoorvdarshan.calorietracker.ui.navigation.FudAIRoutes
+import com.apoorvdarshan.calorietracker.ui.progress.AwayOrange
 import com.apoorvdarshan.calorietracker.ui.progress.WeightForecastFormat
 import java.time.LocalDate
 import java.time.ZoneId
@@ -755,10 +757,8 @@ DisposableEffect(lifecycleOwner, vm) {
                         maintenance = ui.maintenance?.calories,
                         healthEnergy = ui.healthEnergy?.second ?: demo?.energy,
                         steps = ui.dailySteps ?: demo?.steps,
-                        forecast = ui.weightForecastNext?.takeIf { ui.date == LocalDate.now() }?.let { next ->
-                            val format = WeightForecastFormat(usesPounds = !ui.weightMetric)
-                            next.days?.let { format.weight(next.kg) to format.date(it) }
-                        },
+                        forecast = ui.weightForecast?.takeIf { ui.date == LocalDate.now() }
+                            ?.let { homeForecast(it, WeightForecastFormat(usesPounds = !ui.weightMetric)) },
                         onForecastTap = { container.navigator.showWeightForecast() }
                     )
                     Spacer(Modifier.height(summaryGap.coerceAtMost(18.dp)))
@@ -1871,8 +1871,8 @@ private fun CalorieHero(
     maintenance: Int?,
     healthEnergy: HealthDailyEnergy?,
     steps: Int?,
-    /** The forecast's next weight and its date: ("80 kg", "Jan 3"). Opens Progress. */
-    forecast: Pair<String, String>? = null,
+    /** Where weight is heading. Opens Progress. */
+    forecast: HomeForecast? = null,
     onForecastTap: () -> Unit = {}
 ) {
     val energyUnit = LocalEnergyUnit.current
@@ -1899,7 +1899,6 @@ private fun CalorieHero(
         }
     }
     val hasActivity = burn != null || stepLabel != null
-    val forecastText = forecast?.let { "${it.first} · ${it.second}" }
     // Kept here, above the two layouts below, so switching between them never refills the dial.
     val ratio = if (goal > 0) (current.toFloat() / goal).coerceIn(0f, 1f) else 0f
     val fill = rememberLaunchFill(ratio)
@@ -1913,8 +1912,8 @@ private fun CalorieHero(
         // Measure the actual translated labels before placing the four rows beside the dial.
         val available = with(density) { (maxWidth - 196.dp - 14.dp - 20.dp).roundToPx() }
         fun fits(text: String) = measurer.measure(text, style, softWrap = false).size.width <= available
-        val sideBySide = (estimates.isNotEmpty() || hasActivity || forecastText != null) &&
-            listOfNotNull(burn, stepLabel, forecastText).all(::fits) &&
+        val sideBySide = (estimates.isNotEmpty() || hasActivity || forecast != null) &&
+            listOfNotNull(burn, stepLabel, forecast?.text).all(::fits) &&
             estimates.all { fits(it.value) && fits(it.label) }
         ProvideTextStyle(style) {
             if (sideBySide) {
@@ -1927,11 +1926,11 @@ private fun CalorieHero(
                             HorizontalDivider(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.14f))
                         }
                         HomeActivitySummary(burn, stepLabel)
-                        if (forecast != null && forecastText != null) {
+                        if (forecast != null) {
                             if (estimates.isNotEmpty() || hasActivity) {
                                 HorizontalDivider(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.14f))
                             }
-                            ForecastValue(forecastText, forecast, onForecastTap)
+                            ForecastValue(forecast, onForecastTap)
                         }
                     }
                 }
@@ -1940,7 +1939,7 @@ private fun CalorieHero(
                     CalorieDial(current, goal, dialFill)
                     if (estimates.isNotEmpty()) SummaryRow { estimates.forEach { EnergyValue(it) } }
                     if (hasActivity) SummaryRow { HomeActivitySummary(burn, stepLabel) }
-                    if (forecast != null && forecastText != null) ForecastValue(forecastText, forecast, onForecastTap)
+                    if (forecast != null) ForecastValue(forecast, onForecastTap)
                 }
             }
         }
@@ -2093,24 +2092,44 @@ private fun EnergyValue(estimate: HomeEstimate, wrap: Boolean = false) {
     }
 }
 
-/** "80 kg · Jan 3": the weight forecast's next whole number, tapping through to Progress. */
+/** The forecast line: "80 kg · Jan 3", or "Holding steady". [warning]: where recent eating leads,
+ *  when that is not what the goal is for. */
+private data class HomeForecast(val text: String, val description: String, val warning: Boolean)
+
 @Composable
-private fun ForecastValue(text: String, forecast: Pair<String, String>, onClick: () -> Unit) {
-    val description = stringResource(R.string.weight_forecast_home_a11y, forecast.first, forecast.second)
+private fun homeForecast(forecast: WeightPrediction.Forecast, format: WeightForecastFormat): HomeForecast =
+    when (val line = forecast.homeLine) {
+        is WeightPrediction.HomeLine.Plan -> {
+            val (weight, date) = format.weight(line.kg) to format.date(line.days)
+            HomeForecast("$weight · $date", stringResource(R.string.weight_forecast_home_a11y, weight, date), false)
+        }
+        is WeightPrediction.HomeLine.Habit -> {
+            val (weight, date) = format.weight(line.kg) to format.date(line.days)
+            HomeForecast("$weight · $date", stringResource(R.string.weight_forecast_habit_next, weight, date), forecast.habit.worse)
+        }
+        WeightPrediction.HomeLine.Steady -> {
+            val steady = stringResource(R.string.weight_forecast_steady)
+            HomeForecast(steady, "${stringResource(R.string.weight_forecast_title)}, $steady", false)
+        }
+    }
+
+/** Where weight is heading, tapping through to Progress. */
+@Composable
+private fun ForecastValue(forecast: HomeForecast, onClick: () -> Unit) {
     Row(
         Modifier
             .testTag("home.weightForecast")
             .clip(RoundedCornerShape(8.dp))
             .clickable(onClick = onClick)
             .clearAndSetSemantics {
-                contentDescription = description
+                contentDescription = forecast.description
                 role = Role.Button
             },
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp)
     ) {
-        Icon(Icons.Filled.MonitorWeight, contentDescription = null, tint = AppColors.Calorie, modifier = Modifier.size(16.dp))
-        Text(text, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+        Icon(Icons.Filled.MonitorWeight, contentDescription = null, tint = if (forecast.warning) AwayOrange else AppColors.Calorie, modifier = Modifier.size(16.dp))
+        Text(forecast.text, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
         Icon(
             Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null,
             tint = AppColors.Calorie.copy(alpha = 0.6f), modifier = Modifier.size(14.dp)

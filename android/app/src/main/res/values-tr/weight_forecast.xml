@@ -20,6 +20,7 @@
     <string name="weight_forecast_legend_plan">Kalori hedefin (%1$s kcal)</string>
     <string name="weight_forecast_legend_habit">Son 3 hafta (%1$s kcal)</string>
     <string name="weight_forecast_habit_date">Son tempo ≈ %1$s</string>
+    <string name="weight_forecast_habit_next">Son tempo: %1$s ≈ %2$s</string>
     <string name="weight_forecast_habit_levels">Son tempo: %1$s civarında sabitlenir</string>
     <string name="weight_forecast_habit_not_reached">Son tempo: ulaşılmıyor</string>
     <string name="weight_forecast_today_extra">Bugünkü fazladan %1$s kcal, %2$s tarihini %3$s yerine %4$s yapıyor.</string>

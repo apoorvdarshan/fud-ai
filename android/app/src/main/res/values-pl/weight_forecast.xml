@@ -20,6 +20,7 @@
     <string name="weight_forecast_legend_plan">Twój cel kaloryczny (%1$s kcal)</string>
     <string name="weight_forecast_legend_habit">Ostatnie 3 tygodnie (%1$s kcal)</string>
     <string name="weight_forecast_habit_date">Ostatnie tempo ≈ %1$s</string>
+    <string name="weight_forecast_habit_next">Ostatnie tempo: %1$s ≈ %2$s</string>
     <string name="weight_forecast_habit_levels">Ostatnie tempo: ustabilizuje się przy %1$s</string>
     <string name="weight_forecast_habit_not_reached">Ostatnie tempo: nieosiągalne</string>
     <string name="weight_forecast_today_extra">Dzisiejsze dodatkowe %1$s kcal przesuwa %2$s z %3$s na %4$s.</string>

@@ -20,6 +20,7 @@
     <string name="weight_forecast_legend_plan">هدف السعرات (%1$s سعرة)</string>
     <string name="weight_forecast_legend_habit">آخر 3 أسابيع (%1$s سعرة)</string>
     <string name="weight_forecast_habit_date">بالوتيرة الأخيرة ≈ %1$s</string>
+    <string name="weight_forecast_habit_next">بالوتيرة الأخيرة: %1$s ≈ %2$s</string>
     <string name="weight_forecast_habit_levels">بالوتيرة الأخيرة: يستقر قرب %1$s</string>
     <string name="weight_forecast_habit_not_reached">بالوتيرة الأخيرة: لن يتحقق</string>
     <string name="weight_forecast_today_extra">السعرات الزائدة اليوم (%1$s سعرة) تؤخر %2$s من %3$s إلى %4$s.</string>

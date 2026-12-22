@@ -553,10 +553,36 @@ struct MacroCard: View {
     }
 }
 
-/// The Home calorie dial's forecast line: "80 kg · Jan 3".
+/// The Home calorie dial's forecast line: "80 kg · Jan 3", or "Holding steady".
 struct HomeWeightForecast: Equatable {
-    let weight: String
-    let date: String
+    let text: String
+    let accessibilityLabel: String
+    /// Where recent eating leads, when that is not what the goal is for.
+    let isWarning: Bool
+
+    init(_ forecast: WeightPrediction.Forecast, format: WeightForecastFormat) {
+        switch forecast.homeLine {
+        case let .plan(kg, days):
+            let (weight, date) = (format.weight(kg), format.date(daysFromToday: days))
+            text = "\(weight) · \(date)"
+            accessibilityLabel = String(localized: "Next weight \(weight) around \(date)", table: WeightForecastText.table,
+                                        comment: "Home: the forecast's next weight and its date; opens Progress.")
+            isWarning = false
+        case let .habit(kg, days):
+            let (weight, date) = (format.weight(kg), format.date(daysFromToday: days))
+            text = "\(weight) · \(date)"
+            accessibilityLabel = String(localized: "Recent pace: \(weight) ≈ \(date)", table: WeightForecastText.table,
+                                        comment: "Weight forecast: the weight the last three weeks' average calories lead to, and its date.")
+            isWarning = forecast.habit.worse
+        case .steady:
+            text = String(localized: "Holding steady", table: WeightForecastText.table,
+                          comment: "Weight forecast: intake matches maintenance.")
+            let title = String(localized: "Weight Forecast", table: WeightForecastText.table,
+                               comment: "Progress: title of the card predicting future weight.")
+            accessibilityLabel = "\(title), \(text)"
+            isWarning = false
+        }
+    }
 }
 
 /// Semicircle speedometer-style gauge for total calories — segmented (dashed) accent arc with the
@@ -570,7 +596,7 @@ struct CalorieGauge: View {
     var steps: Int?
     /// Increments when the app is opened; drives the fill-from-zero reveal.
     var launchFillEpoch: Int = 0
-    /// The next weight the forecast reaches, and when; opens Progress.
+    /// Where weight is heading; opens Progress.
     var forecast: HomeWeightForecast? = nil
     var onForecastTap: () -> Void = {}
 
@@ -777,8 +803,8 @@ struct CalorieGauge: View {
             HStack(spacing: 4) {
                 Image(systemName: "scalemass.fill")
                     .frame(width: 15)
-                    .foregroundStyle(AppColors.calorie)
-                Text(verbatim: "\(forecast.weight) · \(forecast.date)")
+                    .foregroundStyle(forecast.isWarning ? Color.orange : AppColors.calorie)
+                Text(verbatim: forecast.text)
                     .monospacedDigit()
                     .foregroundStyle(.secondary)
                 Image(systemName: "chevron.right")
@@ -789,8 +815,7 @@ struct CalorieGauge: View {
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text("Next weight \(forecast.weight) around \(forecast.date)", tableName: WeightForecastText.table,
-                                 comment: "Home: the forecast's next weight and its date; opens Progress."))
+        .accessibilityLabel(Text(verbatim: forecast.accessibilityLabel))
         .accessibilityAddTraits(.isButton)
         .accessibilityIdentifier("home.weightForecast")
     }

@@ -1,5 +1,8 @@
 package com.apoorvdarshan.calorietracker.ui.settings
 
+import androidx.compose.material3.ScaffoldDefaults
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.only
 import android.Manifest
 import android.app.Activity
 import android.content.Intent
@@ -515,7 +518,11 @@ fun SettingsScreen(
     }
 
     CompositionLocalProvider(LocalSettingsTarget provides searchTarget) {
-    Scaffold(containerColor = MaterialTheme.colorScheme.background) { padding ->
+    Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
+        // The page scrolls on under the tab bar to the bottom edge.
+        contentWindowInsets = ScaffoldDefaults.contentWindowInsets.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)
+    ) { padding ->
         if (selectedCategory == null) {
             Column(
                 Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding).imePadding()

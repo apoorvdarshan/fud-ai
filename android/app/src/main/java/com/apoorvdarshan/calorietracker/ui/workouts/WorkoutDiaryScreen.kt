@@ -272,7 +272,7 @@ internal fun WorkoutDiaryScreen(
     ) {
         LazyColumn(
             state = listState,
-            modifier = Modifier.fillMaxSize().imePadding().padding(bottom = 8.dp),
+            modifier = Modifier.fillMaxSize().imePadding(),
             contentPadding = PaddingValues(
                 start = 16.dp,
                 // Room for the pinned rest countdown while it runs.

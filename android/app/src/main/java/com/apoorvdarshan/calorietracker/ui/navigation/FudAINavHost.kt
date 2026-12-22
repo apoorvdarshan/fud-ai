@@ -1,5 +1,14 @@
 package com.apoorvdarshan.calorietracker.ui.navigation
 
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.material3.MaterialTheme
+import androidx.navigation.NavBackStackEntry
+import com.apoorvdarshan.calorietracker.ui.components.glassBackdrop
+import com.apoorvdarshan.calorietracker.ui.components.rememberGlassBackdrop
 import android.annotation.SuppressLint
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -318,12 +327,14 @@ internal fun FudAINavHost(
         onVoiceLaunchHandled(request)
     }
 
+    val glassBackdrop = rememberGlassBackdrop()
     CompositionLocalProvider(LocalLaunchFillEpoch provides launchFillEpoch) {
     Scaffold(
         bottomBar = {
             if (showTabs) {
                 FudAIBottomNavBar(
                     currentRoute = selectedTabRoute,
+                    backdrop = glassBackdrop,
                     showAboutBadge = unreadUpdate != null,
                     workoutMode = workoutMode,
                     hiddenRoutes = hiddenTabs.orEmpty(),
@@ -332,10 +343,16 @@ internal fun FudAINavHost(
             }
         }
     ) { _ ->
-        Box(Modifier.fillMaxSize()) {
+        Box(Modifier.fillMaxSize().glassBackdrop(glassBackdrop, MaterialTheme.colorScheme.background)) {
+            // Tabs switch at once, as on iPhone. Cross-fading them would draw two whole screens
+            // on every frame while the tab bar's pill is still moving.
+            fun betweenTabs(from: NavBackStackEntry, to: NavBackStackEntry) =
+                listOf(from, to).all { entry -> BottomTabs.any { it.route == entry.destination.route } }
             NavHost(
                 navController = nav,
-                startDestination = if (startOnboarding) FudAIRoutes.ONBOARDING else FudAIRoutes.HOME
+                startDestination = if (startOnboarding) FudAIRoutes.ONBOARDING else FudAIRoutes.HOME,
+                enterTransition = { if (betweenTabs(initialState, targetState)) EnterTransition.None else fadeIn(tween(220)) },
+                exitTransition = { if (betweenTabs(initialState, targetState)) ExitTransition.None else fadeOut(tween(220)) }
             ) {
                 composable(FudAIRoutes.ONBOARDING) {
                     OnboardingScreen(container = container, onComplete = {

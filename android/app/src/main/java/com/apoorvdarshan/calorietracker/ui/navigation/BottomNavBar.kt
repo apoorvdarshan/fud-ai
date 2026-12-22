@@ -1,118 +1,213 @@
 package com.apoorvdarshan.calorietracker.ui.navigation
 
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.annotation.StringRes
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.awaitHorizontalTouchSlopOrCancellation
+import androidx.compose.foundation.gestures.horizontalDrag
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.BarChart
-import androidx.compose.material.icons.filled.FitnessCenter
-import androidx.compose.material.icons.filled.Forum
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.SportsGymnastics
+import androidx.compose.material.icons.rounded.Forum
+import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.SportsGymnastics
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.ui.res.stringResource
 import androidx.compose.runtime.Composable
-import androidx.annotation.StringRes
-import com.apoorvdarshan.calorietracker.R
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.scale
-import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.draw.dropShadow
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.RoundRect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.ClipOp
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.Outline
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.asComposeRenderEffect
+import androidx.compose.ui.graphics.drawscope.ContentDrawScope
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.layer.GraphicsLayer
+import androidx.compose.ui.graphics.layer.drawLayer
+import androidx.compose.ui.graphics.layer.setOutline
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.rememberGraphicsLayer
+import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.positionChange
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.DpOffset
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.apoorvdarshan.calorietracker.ui.theme.AppColors
+import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.WorkoutTabMode
+import com.apoorvdarshan.calorietracker.ui.components.GlassBackdrop
+import com.apoorvdarshan.calorietracker.ui.components.LiquidGlass
+import com.apoorvdarshan.calorietracker.ui.theme.AppColors
+import kotlin.math.abs
+import kotlin.math.roundToInt
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 data class BottomTab(val route: String, val icon: ImageVector, @get:StringRes val labelRes: Int)
 
 val BottomTabs = listOf(
-    BottomTab(FudAIRoutes.HOME, Icons.Filled.Home, R.string.nav_home),
-    BottomTab(FudAIRoutes.PROGRESS, Icons.Filled.BarChart, R.string.nav_progress),
-    BottomTab(FudAIRoutes.COACH, Icons.Filled.Forum, R.string.nav_coach),
-    BottomTab(FudAIRoutes.SETTINGS, Icons.Filled.Settings, R.string.nav_settings),
-    BottomTab(FudAIRoutes.WORKOUTS, Icons.Filled.FitnessCenter, R.string.nav_workouts)
+    BottomTab(FudAIRoutes.HOME, Icons.Rounded.Home, R.string.nav_home),
+    BottomTab(FudAIRoutes.PROGRESS, TabBarIcons.Bars, R.string.nav_progress),
+    BottomTab(FudAIRoutes.COACH, Icons.Rounded.Forum, R.string.nav_coach),
+    BottomTab(FudAIRoutes.SETTINGS, Icons.Rounded.Settings, R.string.nav_settings),
+    BottomTab(FudAIRoutes.WORKOUTS, TabBarIcons.Dumbbell, R.string.nav_workouts)
 )
 
 /** The Workouts tab icon for the current mode; Settings > Tab Bar shows the same one. */
 fun workoutsTabIcon(mode: WorkoutTabMode): ImageVector =
-    if (mode == WorkoutTabMode.LOG) Icons.Filled.SportsGymnastics else Icons.Filled.FitnessCenter
+    if (mode == WorkoutTabMode.LOG) Icons.Rounded.SportsGymnastics else TabBarIcons.Dumbbell
 
-private val BarHeight = 72.dp
-private val BarCorner = 36.dp
-private val PillCorner = 26.dp
-private val PillInsetH = 8.dp
-private val PillInsetV = 6.dp
+// The iPhone tab bar's own measurements.
+private val BarHeight = 62.dp
+private val BarSideMargin = 21.dp
+private val BarBottomMargin = 4.dp
+private val PillInset = 4.dp
+private val MaxTabPitch = 80.dp
+/** The pill is wider than the distance between two tabs. */
+private const val PillPerPitch = 1.3f
 
 val BottomNavScrollPadding = 132.dp
-val BottomNavDockedControlPadding = 82.dp
+val BottomNavDockedControlPadding = 72.dp
+
+/** Where the pill is and how far it has risen off the bar. Read only while drawing, so moving it
+ *  never recomposes anything. */
+private class PillMotion(start: Int, private val scope: CoroutineScope) {
+    /** In tabs: 1.5 is halfway between the second and the third. */
+    val position = Animatable(start.toFloat())
+    /** 0: a tint on the bar. 1: a clear lens above it. */
+    val lift = Animatable(0f)
+    var held = false
+    private var job: Job? = null
+
+    fun press() {
+        held = true
+        scope.launch { lift.animateTo(1f, spring(dampingRatio = 0.7f, stiffness = 500f)) }
+    }
+
+    fun follow(target: Float) {
+        job?.cancel()
+        job = scope.launch { position.animateTo(target, spring(dampingRatio = 0.9f, stiffness = 1100f)) }
+    }
+
+    fun release(tab: Int) {
+        held = false
+        settle(tab)
+    }
+
+    /** Glides to [tab] as a lens and sinks back into the bar on arrival. */
+    fun settle(tab: Int) {
+        job?.cancel()
+        job = scope.launch {
+            val target = tab.toFloat()
+            if (abs(position.value - target) > 0.05f) {
+                launch { lift.animateTo(1f, tween(120)) }
+                position.animateTo(target, spring(dampingRatio = 0.8f, stiffness = 300f)) {
+                    if (abs(value - target) < 0.12f && !held && lift.targetValue != 0f) sink()
+                }
+            }
+            if (!held) sink()
+        }
+    }
+
+    private fun sink() {
+        scope.launch { lift.animateTo(0f, spring(dampingRatio = 1f, stiffness = 260f)) }
+    }
+}
+
+/** Where the tabs sit, in px. Everything is laid out from the left; [slot] mirrors it for RTL. */
+private class BarMetrics(val count: Int, val pitch: Float, val pill: Size, val inset: Float, val rtl: Boolean) {
+    val width = inset * 2 + pill.width + pitch * (count - 1)
+    fun slot(position: Float) = if (rtl) count - 1 - position else position
+    fun center(position: Float) = inset + pill.width / 2 + slot(position) * pitch
+    fun positionAt(x: Float) = slot((x - inset - pill.width / 2) / pitch).coerceIn(0f, count - 1f)
+}
+
+private class BarColors(isDark: Boolean) {
+    val glass = if (isDark) Color.White.copy(alpha = 0.14f) else Color.White.copy(alpha = 0.62f)
+    /** Stands in for the blur before Android 12. */
+    val solid = if (isDark) Color(0xF03A3A3C) else Color(0xF5FBF7F3)
+    val pill = if (isDark) Color.Black.copy(alpha = 0.42f) else Color.Black.copy(alpha = 0.08f)
+    val rim = if (isDark) 0.26f else 0.9f
+    /** The raised pill's body and outline: it has to stand out from the bar it floats over. */
+    val raised = if (isDark) Color.White.copy(alpha = 0.08f) else Color.Black.copy(alpha = 0.05f)
+    val raisedEdge = Color.Black.copy(alpha = if (isDark) 0.25f else 0.14f)
+    val icon = if (isDark) Color.White else Color(0xFF1C1C1E)
+    val shadow = if (isDark) 0.30f else 0.12f
+}
 
 /**
- * Floating Liquid Glass tab bar — capsule with translucent backdrop, glassy
- * sheen, hairline border, soft shadow, and a spring-animated bright pill
- * behind the active tab.
- *
- * The pill is **draggable**: place a finger anywhere on the bar and slide
- * horizontally to drag it across tabs. Taps still work normally (drag is
- * only claimed after horizontal touch slop). On release the pill snaps to
- * the nearest tab; haptic ticks fire each time the pill crosses a boundary
- * during the drag, mirroring the iOS 26 Liquid Glass tab-bar feel.
+ * Floating Liquid Glass tab bar, matching the iPhone app's: a frosted capsule that blurs and
+ * bends what scrolls behind it, with a pill on the selected tab. Touching the bar lifts the pill
+ * into a clear lens that follows the finger, magnifies the tabs under it and tints them; letting
+ * go selects the nearest tab.
  */
 @Composable
 fun FudAIBottomNavBar(
     currentRoute: String?,
+    backdrop: GlassBackdrop,
     showAboutBadge: Boolean = false,
     workoutMode: WorkoutTabMode = WorkoutTabMode.Default,
     hiddenRoutes: Set<String> = emptySet(),
@@ -124,236 +219,234 @@ fun FudAIBottomNavBar(
             if (tab.route != FudAIRoutes.WORKOUTS) tab else tab.copy(icon = workoutsTabIcon(workoutMode))
         }
     }
-    val isDark = MaterialTheme.colorScheme.background.let {
-        (it.red + it.green + it.blue) / 3f < 0.5f
-    }
+    val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
+    val colors = remember(isDark) { BarColors(isDark) }
+    val accent = AppColors.Calorie
+    val selectedIndex = tabs.indexOfFirst { it.route == currentRoute }.coerceAtLeast(0)
 
-    val barShape = RoundedCornerShape(BarCorner)
-
-    val backdropColor = if (isDark) Color(0xFF15151A).copy(alpha = 0.86f)
-                        else Color(0xFFFCF6F1).copy(alpha = 0.74f)
-
-    val barSheen = Brush.verticalGradient(
-        colors = if (isDark)
-            listOf(Color.White.copy(alpha = 0.14f), Color.White.copy(alpha = 0.0f))
-        else
-            listOf(
-                Color.White.copy(alpha = 0.76f),
-                Color.White.copy(alpha = 0.22f),
-                AppColors.Calorie.copy(alpha = 0.035f)
-            )
-    )
-
-    val barBorder = Brush.linearGradient(
-        if (isDark) {
-            listOf(
-                Color.White.copy(alpha = 0.28f),
-                Color.White.copy(alpha = 0.06f)
-            )
-        } else {
-            listOf(
-                Color.White.copy(alpha = 0.95f),
-                Color.White.copy(alpha = 0.32f),
-                AppColors.Calorie.copy(alpha = 0.16f)
-            )
-        }
-    )
-    val shadowAlpha = if (isDark) 0.35f else 0.16f
-
-    Box(
-        modifier = modifier
+    BoxWithConstraints(
+        modifier
             .fillMaxWidth()
             .navigationBarsPadding()
-            .padding(horizontal = 14.dp, vertical = 10.dp)
+            .padding(start = BarSideMargin, end = BarSideMargin, bottom = BarBottomMargin),
+        contentAlignment = Alignment.BottomCenter
     ) {
-        BoxWithConstraints(
+        val density = LocalDensity.current
+        val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+        val metrics = remember(tabs.size, maxWidth, density, rtl) {
+            with(density) {
+                val inset = PillInset.toPx()
+                val pitch = ((maxWidth.toPx() - inset * 2) / (tabs.size - 1 + PillPerPitch)).coerceAtMost(MaxTabPitch.toPx())
+                BarMetrics(tabs.size, pitch, Size(pitch * PillPerPitch, BarHeight.toPx() - inset * 2), inset, rtl)
+            }
+        }
+        val haptic = LocalHapticFeedback.current
+        val scope = rememberCoroutineScope()
+        val motion = remember(tabs.size) { PillMotion(selectedIndex, scope) }
+        val selected by rememberUpdatedState(selectedIndex)
+        val select by rememberUpdatedState { index: Int -> if (tabs[index].route != currentRoute) onTap(tabs[index].route) }
+        LaunchedEffect(motion, selectedIndex) { if (!motion.held) motion.settle(selectedIndex) }
+
+        Box(
             Modifier
-                .fillMaxWidth()
+                .width(with(density) { metrics.width.toDp() })
                 .height(BarHeight)
-                .shadow(
-                    elevation = if (isDark) 22.dp else 18.dp,
-                    shape = barShape,
-                    ambientColor = Color.Black.copy(alpha = shadowAlpha),
-                    spotColor = Color.Black.copy(alpha = shadowAlpha)
+                .graphicsLayer {
+                    // The whole bar swells a little under the finger.
+                    val grow = 1f + 0.018f * motion.lift.value
+                    scaleX = grow
+                    scaleY = grow
+                }
+                .dropShadow(
+                    CircleShape,
+                    Shadow(radius = 18.dp, color = Color.Black, offset = DpOffset(0.dp, 5.dp), alpha = colors.shadow)
                 )
-                .clip(barShape)
-                .background(backdropColor)
-                .background(if (isDark) Brush.linearGradient(listOf(Color.Transparent, Color.Transparent)) else Brush.linearGradient(listOf(Color.White.copy(alpha = 0.18f), AppColors.Calorie.copy(alpha = 0.020f))))
-                .background(barSheen)
-                .border(0.8.dp, barBorder, barShape)
-        ) {
-            val density = LocalDensity.current
-            val haptic = LocalHapticFeedback.current
-            val scope = rememberCoroutineScope()
-
-            val barWidthDp = maxWidth
-            val tabCount = tabs.size
-            val tabWidthDp = barWidthDp / tabCount
-            val tabWidthPx = with(density) { tabWidthDp.toPx() }
-            val maxOffsetPx = tabWidthPx * (tabCount - 1)
-
-            val selectedIndex = tabs.indexOfFirst { it.route == currentRoute }
-                .coerceAtLeast(0)
-
-            // Spring animator drives the pill when it's NOT being dragged
-            // (initial mount, external route changes, settle-after-release).
-            val pillAnim = remember { Animatable(0f) }
-            var isDragging by remember { mutableStateOf(false) }
-            var dragOffsetPx by remember { mutableFloatStateOf(0f) }
-            var hoverIndex by remember { mutableIntStateOf(selectedIndex) }
-
-            // Sync pill position once the bar's width has been measured, and on
-            // any later external selectedIndex change. Skip while dragging so a
-            // mid-drag recomposition doesn't yank the pill back to a snapped
-            // position.
-            LaunchedEffect(selectedIndex, tabWidthPx) {
-                if (!isDragging) {
-                    val target = selectedIndex * tabWidthPx
-                    if (pillAnim.value == 0f && selectedIndex > 0) {
-                        pillAnim.snapTo(target)
-                    } else {
-                        pillAnim.animateTo(
-                            target,
-                            spring(
-                                dampingRatio = Spring.DampingRatioLowBouncy,
-                                stiffness = 320f
-                            )
-                        )
-                    }
-                }
-            }
-
-            val pillPx = if (isDragging) dragOffsetPx else pillAnim.value
-            val pillOffsetDp = with(density) { pillPx.toDp() }
-
-            val pillScale by animateFloatAsState(
-                targetValue = if (isDragging) 1.06f else 1f,
-                animationSpec = spring(
-                    dampingRatio = Spring.DampingRatioMediumBouncy,
-                    stiffness = 380f
-                ),
-                label = "pillDragScale"
-            )
-
-            // Active-tab pill — the bright glass disc.
-            ActivePill(
-                tabWidth = tabWidthDp,
-                isDark = isDark,
-                modifier = Modifier
-                    .offset(x = pillOffsetDp)
-                    .graphicsLayer {
-                        scaleX = pillScale
-                        scaleY = pillScale
-                        transformOrigin = TransformOrigin(0.5f, 0.5f)
-                    }
-            )
-
-            // Shared drag handlers used by every TabItem. clickable on the
-            // tab handles the tap (proven reliable); a sibling pointerInput
-            // with detectHorizontalDragGestures handles the drag — both can
-            // listen on the same pointer stream because clickable claims on
-            // release-without-slop and the drag detector claims on slop.
-            fun startDrag() {
-                isDragging = true
-                dragOffsetPx = pillAnim.value
-                hoverIndex = selectedIndex
-            }
-            fun endDrag() {
-                val landed = hoverIndex
-                scope.launch {
-                    pillAnim.snapTo(dragOffsetPx)
-                    isDragging = false
-                    pillAnim.animateTo(
-                        landed * tabWidthPx,
-                        spring(
-                            dampingRatio = Spring.DampingRatioLowBouncy,
-                            stiffness = 320f
-                        )
-                    )
-                }
-                if (tabs[landed].route != currentRoute) {
-                    onTap(tabs[landed].route)
-                }
-            }
-            fun onDragDelta(delta: Float) {
-                dragOffsetPx = (dragOffsetPx + delta).coerceIn(0f, maxOffsetPx)
-                val newHover = ((dragOffsetPx + tabWidthPx / 2f) / tabWidthPx)
-                    .toInt().coerceIn(0, tabCount - 1)
-                if (newHover != hoverIndex) {
-                    hoverIndex = newHover
-                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                }
-            }
-
-            Row(
-                Modifier.fillMaxWidth().fillMaxHeight(),
-                horizontalArrangement = Arrangement.SpaceEvenly,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                for (tab in tabs) {
-                    val selected = tab.route == currentRoute
-                    TabItem(
-                        tab = tab,
-                        selected = selected,
-                        showBadge = showAboutBadge && tab.route == FudAIRoutes.SETTINGS,
-                        isDark = isDark,
-                        modifier = Modifier
-                            .width(tabWidthDp)
-                            .fillMaxHeight()
-                            .pointerInput(tabWidthPx, tabs) {
-                                if (tabWidthPx <= 0f) return@pointerInput
-                                detectHorizontalDragGestures(
-                                    onDragStart = { startDrag() },
-                                    onDragEnd = { endDrag() },
-                                    onDragCancel = { endDrag() },
-                                    onHorizontalDrag = { change, dragAmount ->
-                                        onDragDelta(dragAmount)
-                                        change.consume()
+                .pointerInput(metrics, motion) {
+                    awaitEachGesture {
+                        val down = awaitFirstDown(requireUnconsumed = false)
+                        motion.press()
+                        var landing: Int? = null
+                        try {
+                            val drag = awaitHorizontalTouchSlopOrCancellation(down.id) { change, _ -> change.consume() }
+                            if (drag != null) {
+                                var hovered = selected
+                                fun moveTo(x: Float) {
+                                    val at = metrics.positionAt(x)
+                                    motion.follow(at)
+                                    if (at.roundToInt() != hovered) {
+                                        hovered = at.roundToInt()
+                                        haptic.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
                                     }
-                                )
+                                }
+                                moveTo(drag.position.x)
+                                horizontalDrag(drag.id) { change ->
+                                    if (change.positionChange() != Offset.Zero) moveTo(change.position.x)
+                                    change.consume()
+                                }
+                                landing = hovered
                             }
-                    ) { onTap(tab.route) }
+                        } finally {
+                            motion.release(landing ?: selected)
+                        }
+                        landing?.let(select)
+                    }
+                }
+                .liquidGlassBar(backdrop, metrics, motion, colors, accent)
+        ) {
+            Layout(
+                content = {
+                    tabs.forEachIndexed { index, tab ->
+                        TabItem(
+                            tab = tab,
+                            selected = tab.route == currentRoute,
+                            showBadge = showAboutBadge && tab.route == FudAIRoutes.SETTINGS,
+                            color = colors.icon
+                        ) {
+                            // Moves before the new screen is built, so the tap feels instant.
+                            motion.settle(index)
+                            onTap(tab.route)
+                        }
+                    }
+                }
+            ) { measurables, constraints ->
+                val height = constraints.maxHeight
+                val width = metrics.pitch.roundToInt()
+                val placeables = measurables.map { it.measure(Constraints.fixed(width, height)) }
+                layout(constraints.maxWidth, height) {
+                    placeables.forEachIndexed { i, tab -> tab.place((metrics.center(i.toFloat()) - width / 2f).roundToInt(), 0) }
                 }
             }
         }
     }
 }
 
-/**
- * Bright "glass-on-glass" pill highlighting the active tab. Layered on top of
- * the bar so it reads like a brighter slab of glass within the larger one.
- */
+/** Draws the glass, the tabs on it and the pill, all from layers, so a frame of motion or of
+ *  scrolling behind the bar only redraws. */
 @Composable
-private fun ActivePill(tabWidth: Dp, isDark: Boolean, modifier: Modifier = Modifier) {
-    val pillShape = RoundedCornerShape(PillCorner)
+private fun Modifier.liquidGlassBar(
+    backdrop: GlassBackdrop,
+    metrics: BarMetrics,
+    motion: PillMotion,
+    colors: BarColors,
+    accent: Color
+): Modifier {
+    val glass = rememberGraphicsLayer()
+    val tabs = rememberGraphicsLayer()
+    val tinted = rememberGraphicsLayer()
+    val lens = rememberGraphicsLayer()
+    val painter = remember(metrics, colors, accent) { BarPainter(backdrop, metrics, motion, colors, accent, glass, tabs, tinted, lens) }
+    return onGloballyPositioned { painter.origin = it.positionInRoot() }
+        .drawWithContent { with(painter) { paint() } }
+}
 
-    val fill = if (isDark) Color.White.copy(alpha = 0.16f)
-               else AppColors.Calorie.copy(alpha = 0.14f)
+private class BarPainter(
+    private val backdrop: GlassBackdrop,
+    private val metrics: BarMetrics,
+    private val motion: PillMotion,
+    private val colors: BarColors,
+    private val accent: Color,
+    private val glass: GraphicsLayer,
+    private val tabs: GraphicsLayer,
+    private val tinted: GraphicsLayer,
+    private val lens: GraphicsLayer
+) {
+    var origin by mutableStateOf(Offset.Zero)
+    private var frostedFor = Size.Unspecified
+    private val pillPath = Path()
 
-    val sheen = Brush.verticalGradient(
-        colors = if (isDark)
-            listOf(Color.White.copy(alpha = 0.20f), Color.White.copy(alpha = 0.0f))
-        else
-            listOf(Color.White.copy(alpha = 0.55f), Color.White.copy(alpha = 0.10f))
-    )
-
-    val border = Brush.linearGradient(
-        listOf(
-            Color.White.copy(alpha = if (isDark) 0.32f else 0.75f),
-            Color.White.copy(alpha = if (isDark) 0.06f else 0.18f)
+    fun ContentDrawScope.paint() {
+        val lift = motion.lift.value.coerceIn(0f, 1.2f)
+        // Fast glides stretch the pill along the way, like a drop.
+        val stretch = (abs(motion.position.velocity) * 0.018f).coerceAtMost(0.16f) * lift.coerceAtMost(1f)
+        val pillSize = Size(
+            metrics.pill.width * (1f + 0.10f * lift + stretch),
+            metrics.pill.height * (1f + 0.24f * lift - stretch * 0.6f)
         )
-    )
+        val center = Offset(metrics.center(motion.position.value), size.height / 2)
+        val pill = Rect(center - Offset(pillSize.width / 2, pillSize.height / 2), pillSize)
 
-    Box(
-        modifier
-            .width(tabWidth)
-            .fillMaxHeight()
-            .padding(horizontal = PillInsetH, vertical = PillInsetV)
-            .clip(pillShape)
-            .background(fill)
-            .background(sheen)
-            .border(0.7.dp, border, pillShape)
-    )
+        drawGlass()
+
+        val round = CornerRadius(pill.height / 2)
+        val rest = (1f - lift).coerceIn(0f, 1f)
+        if (rest > 0f) drawRoundRect(colors.pill, pill.topLeft, pill.size, round, alpha = rest)
+
+        // One set of tabs, drawn plain outside the pill and in the accent color inside it.
+        tabs.record { this@paint.drawContent() }
+        tinted.colorFilter = ColorFilter.tint(accent, BlendMode.SrcIn)
+        tinted.record { drawLayer(tabs) }
+        pillPath.rewind()
+        pillPath.addRoundRect(RoundRect(pill, round))
+        clipPath(pillPath, ClipOp.Difference) { drawLayer(tabs) }
+        if (lift >= 0.02f) {
+            if (LiquidGlass.canBend && backdrop.bends) {
+                drawLens(pill, lift)
+            }
+            val shown = lift.coerceAtMost(1f)
+            drawRoundRect(colors.raised, pill.topLeft, pill.size, round, alpha = shown)
+            drawRoundRect(colors.raisedEdge, pill.topLeft, pill.size, round, style = Stroke(1.dp.toPx()), alpha = shown)
+            drawRim(pill, shown)
+        }
+        // Magnified but never bent, so the labels stay readable.
+        clipPath(pillPath) { scale(1f + 0.10f * lift, pivot = center) { drawLayer(tinted) } }
+    }
+
+    private fun DrawScope.drawGlass() {
+        val bar = Rect(Offset.Zero, size)
+        if (LiquidGlass.canBlur) {
+            if (frostedFor != size) {
+                frostedFor = size
+                glass.renderEffect = LiquidGlass.frosted(size, blur = 8.dp.toPx(), edge = 16.dp.toPx(), bend = 14.dp.toPx(), bends = backdrop.bends)
+                    .asComposeRenderEffect()
+                glass.setOutline(Outline.Rounded(RoundRect(bar, CornerRadius(size.height / 2))))
+                glass.clip = true
+            }
+            val shift = backdrop.origin - origin
+            glass.record { translate(shift.x, shift.y) { drawLayer(backdrop.layer) } }
+            drawLayer(glass)
+            drawRoundRect(colors.glass, cornerRadius = CornerRadius(size.height / 2))
+        } else {
+            drawRoundRect(colors.solid, cornerRadius = CornerRadius(size.height / 2))
+        }
+        drawRim(bar, 1f)
+    }
+
+    /** A clear drop over the bar: the glass and the screen under it, magnified and bent at the rim. */
+    private fun DrawScope.drawLens(pill: Rect, lift: Float) {
+        val shown = (lift * 5f).coerceAtMost(1f)
+        val whole = this@drawLens.size
+        val area = IntSize(pill.width.roundToInt().coerceAtLeast(1), pill.height.roundToInt().coerceAtLeast(1))
+        lens.renderEffect = LiquidGlass.lens(
+            Size(area.width.toFloat(), area.height.toFloat()),
+            edge = 15.dp.toPx(), bend = 13.dp.toPx() * lift, zoom = 1f + 0.14f * lift
+        ).asComposeRenderEffect()
+        lens.setOutline(Outline.Rounded(RoundRect(Rect(Offset.Zero, Size(area.width.toFloat(), area.height.toFloat())), CornerRadius(area.height / 2f))))
+        lens.clip = true
+        lens.alpha = shown
+        val shift = backdrop.origin - origin
+        lens.record(size = area) {
+            translate(-pill.left, -pill.top) {
+                translate(shift.x, shift.y) { drawLayer(backdrop.layer) }
+                drawLayer(glass)
+                drawRoundRect(colors.glass, size = whole, cornerRadius = CornerRadius(whole.height / 2))
+            }
+        }
+        translate(pill.left, pill.top) { drawLayer(lens) }
+    }
+
+    /** Light catching the edge: brightest along the top and the bottom, faint at the ends. */
+    private fun DrawScope.drawRim(at: Rect, strength: Float) {
+        val hair = 0.8.dp.toPx()
+        val light = Color.White.copy(alpha = colors.rim * strength)
+        val edge = Rect(at.left + hair / 2, at.top + hair / 2, at.right - hair / 2, at.bottom - hair / 2)
+        drawRoundRect(
+            Brush.verticalGradient(
+                0f to light, 0.45f to light.copy(alpha = light.alpha * 0.3f), 0.6f to light.copy(alpha = light.alpha * 0.3f), 1f to light,
+                startY = at.top, endY = at.bottom
+            ),
+            edge.topLeft, edge.size, CornerRadius(edge.height / 2), style = Stroke(hair)
+        )
+    }
 }
 
 @Composable
@@ -361,64 +454,37 @@ private fun TabItem(
     tab: BottomTab,
     selected: Boolean,
     showBadge: Boolean,
-    isDark: Boolean,
-    modifier: Modifier = Modifier,
+    color: Color,
     onClick: () -> Unit
 ) {
-    val activeColor = AppColors.Calorie
-    val inactiveColor = if (isDark) Color.White.copy(alpha = 0.62f)
-                        else Color.Black.copy(alpha = 0.55f)
-    val tint = if (selected) activeColor else inactiveColor
-
-    val iconScale by animateFloatAsState(
-        targetValue = if (selected) 1.08f else 1.0f,
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = 380f
-        ),
-        label = "tabIconScale"
-    )
-
     val label = stringResource(tab.labelRes)
-    val interactionSource = remember { MutableInteractionSource() }
     Column(
-        modifier = modifier.testTag("nav.${tab.route}").semantics {
-            this.selected = selected
-            role = Role.Tab
-        }.clickable(
-            interactionSource = interactionSource,
-            indication = null,
-            onClick = onClick
-        ),
+        Modifier
+            .testTag("nav.${tab.route}")
+            .semantics {
+                this.selected = selected
+                role = Role.Tab
+            }
+            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
         Box {
-            Icon(
-                tab.icon,
-                contentDescription = label,
-                tint = tint,
-                modifier = Modifier.size(if (selected) 26.dp else 24.dp).scale(iconScale)
-            )
+            Icon(tab.icon, contentDescription = label, tint = color, modifier = Modifier.size(28.dp))
             if (showBadge) {
-                Box(
-                    Modifier
-                        .align(Alignment.TopEnd)
-                        .size(8.dp)
-                        .clip(CircleShape)
-                        .background(AppColors.Calorie)
-                )
+                Box(Modifier.align(Alignment.TopEnd).size(8.dp).clip(CircleShape).background(AppColors.Calorie))
             }
         }
-        Spacer(Modifier.height(3.dp))
+        Spacer(Modifier.height(1.dp))
         Text(
             label,
-            color = tint,
+            color = color,
             maxLines = 1,
             softWrap = false,
             overflow = TextOverflow.Ellipsis,
-            autoSize = TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = 11.sp, stepSize = 0.5.sp),
-            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium
+            autoSize = TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = 10.5.sp, stepSize = 0.5.sp),
+            lineHeight = 13.sp,
+            fontWeight = FontWeight.SemiBold
         )
     }
 }

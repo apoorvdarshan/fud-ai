@@ -1,5 +1,11 @@
 package com.apoorvdarshan.calorietracker.ui.progress
 
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.material3.ScaffoldDefaults
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.only
 import com.apoorvdarshan.calorietracker.ui.components.SlantedSegmentBar
 import com.apoorvdarshan.calorietracker.ui.navigation.FudAIRoutes
 import android.text.format.DateUtils
@@ -36,6 +42,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -490,7 +497,11 @@ private fun MyProgressContent(container: AppContainer, healthOnly: Boolean = fal
         onDispose { container.navigator.weightForecastRequested.value = false }
     }
 
-    Scaffold(containerColor = MaterialTheme.colorScheme.background) { padding ->
+    Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
+        // The page scrolls on under the tab bar to the bottom edge.
+        contentWindowInsets = ScaffoldDefaults.contentWindowInsets.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)
+    ) { padding ->
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize().padding(padding).testTag("progress.list"),
@@ -884,36 +895,31 @@ private fun <T> IosStyleSegmentedControl(
     /** Drawn in place of the label, which is then what a screen reader says. */
     icon: (T) -> ImageVector? = { null }
 ) {
-    val shape = RoundedCornerShape(16.dp)
+    val shape = CircleShape
     val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
     val trackFill = if (isDark) {
-        MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.34f)
+        MaterialTheme.colorScheme.surface
     } else {
         Color(0xFFE5DAD3).copy(alpha = 0.88f)
     }
-    val selectedFill = if (isDark) {
-        Color.White.copy(alpha = 0.18f)
-    } else {
-        Color.White
-    }
-    val shadowAlpha = if (isDark) 0.16f else 0.06f
+    val selectedFill = if (isDark) Color.White.copy(alpha = 0.27f) else Color.White
+    val selectedIndex = options.indexOf(selected)
+    // Read only while drawing, so the slide doesn't recompose the control.
+    val thumb = animateFloatAsState(
+        selectedIndex.coerceAtLeast(0).toFloat(), spring(dampingRatio = 0.85f, stiffness = 500f), label = "segment"
+    )
     Row(
         modifier
             .fillMaxWidth()
-            .shadow(
-                elevation = if (isDark) 10.dp else 4.dp,
-                shape = shape,
-                ambientColor = Color.Black.copy(alpha = shadowAlpha),
-                spotColor = Color.Black.copy(alpha = shadowAlpha)
-            )
             .clip(shape)
             .background(trackFill)
-            .border(
-                0.7.dp,
-                Color.White.copy(alpha = if (isDark) 0.10f else 0.45f),
-                shape
-            )
-            .padding(3.dp)
+            .padding(2.dp)
+            .drawBehind {
+                if (selectedIndex < 0) return@drawBehind
+                val width = size.width / options.size
+                val slot = if (layoutDirection == LayoutDirection.Rtl) options.size - 1 - thumb.value else thumb.value
+                drawRoundRect(selectedFill, Offset(slot * width, 0f), Size(width, size.height), CornerRadius(size.height / 2))
+            }
             .selectableGroup()
     ) {
         options.forEach { option ->
@@ -921,21 +927,7 @@ private fun <T> IosStyleSegmentedControl(
             Box(
                 Modifier
                     .weight(1f)
-                    .clip(RoundedCornerShape(13.dp))
-                    .then(
-                        if (isSel) {
-                            Modifier
-                                .shadow(
-                                    elevation = if (isDark) 2.dp else 3.dp,
-                                    shape = RoundedCornerShape(13.dp),
-                                    ambientColor = Color.Black.copy(alpha = if (isDark) 0.25f else 0.08f),
-                                    spotColor = Color.Black.copy(alpha = if (isDark) 0.25f else 0.08f)
-                                )
-                                .background(selectedFill)
-                        } else {
-                            Modifier.background(Color.Transparent)
-                        }
-                    )
+                    .clip(shape)
                     .selectable(
                         selected = isSel,
                         role = Role.Tab,

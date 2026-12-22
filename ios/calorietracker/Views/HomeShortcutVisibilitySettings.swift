@@ -5,7 +5,13 @@ struct HomeShortcutVisibilitySettings: View {
     @AppStorage("hideBarcodePhoto") private var hideBarcodePhoto = false
 
     var body: some View {
-        Toggle("Hide in-app voice shortcut", isOn: $hideVoiceShortcut)
-        Toggle("Hide barcode product photos", isOn: $hideBarcodePhoto)
+        SettingsHelpRow(String(localized: "Hide in-app voice shortcut"), systemImage: "mic", help: .hideVoice) { title in
+            Toggle(title, isOn: $hideVoiceShortcut)
+                .tint(AppColors.calorie)
+        }
+        SettingsHelpRow(String(localized: "Hide barcode product photos"), systemImage: "photo", help: .hideBarcodePhoto) { title in
+            Toggle(title, isOn: $hideBarcodePhoto)
+                .tint(AppColors.calorie)
+        }
     }
 }

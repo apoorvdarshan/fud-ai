@@ -24,8 +24,13 @@ struct MaintenanceEstimateRow: View {
                     .foregroundStyle(AppColors.calorie)
                     .frame(width: 22)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Estimated Maintenance")
-                        .foregroundStyle(.primary)
+                    HStack(spacing: 8) {
+                        Text("Estimated Maintenance")
+                            .foregroundStyle(.primary)
+                        Image(systemName: "info.circle")
+                            .foregroundStyle(.secondary)
+                            .accessibilityHidden(true)
+                    }
                     balanceText(breakdown)
                         .font(.caption)
                         .foregroundStyle(.secondary)
@@ -39,10 +44,6 @@ struct MaintenanceEstimateRow: View {
                 Spacer()
                 Text(energyUnit.format(kcal: breakdown.maintenanceCalories))
                     .foregroundStyle(.secondary)
-                Image(systemName: "info.circle")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                    .accessibilityHidden(true)
             }
             .contentShape(Rectangle())
         }
@@ -51,9 +52,9 @@ struct MaintenanceEstimateRow: View {
             Button("OK", role: .cancel) { }
         } message: {
             if profile.planMaintenance != nil {
-                Text("Maintenance estimates what you burn in a full day. Your plan uses your profile, food and weight trends, and measured energy when enabled.")
+                withTiming(String(localized: "Maintenance estimates what you burn in a full day. Your plan uses your profile, food and weight trends, and measured energy when enabled."))
             } else if let learned {
-                Text("This is what your own logs say you burn on a typical day: your average intake over the last \(learned.windowDays) days, less what your weight change over the same days accounts for, weighed against the formula from your profile (\(energyUnit.format(kcal: Int(profile.tdee)))). It sharpens as you keep logging food and weight.")
+                withTiming(String(localized: "This is what your own logs say you burn on a typical day: your average intake over the last \(learned.windowDays) days, less what your weight change over the same days accounts for, weighed against the formula from your profile (\(energyUnit.format(kcal: Int(profile.tdee)))). It sharpens as you keep logging food and weight."))
             } else {
                 formulaExplanation
             }
@@ -68,6 +69,11 @@ struct MaintenanceEstimateRow: View {
     private var refreshKey: String {
         if let planned = profile.planMaintenance { return "plan-\(planned)" }
         return "\(foodStore?.entriesRevision ?? 0)-\(EmpiricalMaintenance.signature(of: weightStore?.entries ?? []))-\(Int(profile.tdee))-\(profile.effectiveCalories)"
+    }
+
+    /// Where the figure comes from, then how often it moves.
+    private func withTiming(_ source: String) -> Text {
+        Text(verbatim: source + "\n\n" + SettingsHelp.maintenanceTiming.message)
     }
 
     private var formulaExplanation: Text {

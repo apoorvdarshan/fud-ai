@@ -114,9 +114,6 @@ struct ProfileView: View {
     @State private var showAutoMacroEditAlert = false
     @State private var showMaxPinnedAlert = false
     @State private var showInvalidGoalWeightAlert = false
-    @State private var showDefaultGramsInfo = false
-    @State private var showAdaptiveGoalsInfo = false
-    @State private var showEnergyBurnInfo = false
     @State private var showWaterHealthDenied = false
     @State private var energyBurnToggleReverting = false
     @State private var isRecalculatingGoals = false
@@ -298,7 +295,8 @@ struct ProfileView: View {
                     ProfileInfoRow(
                         icon: "percent",
                         label: "Body Fat",
-                        value: profile.bodyFatPercentage?.formatted(.percent.precision(.fractionLength(0...1))) ?? String(localized: "Not set")
+                        value: profile.bodyFatPercentage?.formatted(.percent.precision(.fractionLength(0...1))) ?? String(localized: "Not set"),
+                        help: .bodyFat
                     ) {
                         activeSheet = .editBodyFat
                     }
@@ -311,7 +309,8 @@ struct ProfileView: View {
                         ProfileInfoRow(
                             icon: "target",
                             label: "Goal Body Fat",
-                            value: profile.goalBodyFatPercentage?.formatted(.percent.precision(.fractionLength(0...1))) ?? String(localized: "Not set")
+                            value: profile.goalBodyFatPercentage?.formatted(.percent.precision(.fractionLength(0...1))) ?? String(localized: "Not set"),
+                            help: .goalBodyFat
                         ) {
                             activeSheet = .editGoalBodyFat
                         }
@@ -398,20 +397,17 @@ struct ProfileView: View {
                     }
 
                     VStack(alignment: .leading, spacing: 4) {
-                        Picker(selection: profileBinding.activityLevel) {
-                            ForEach(ActivityLevel.allCases, id: \.self) { level in
-                                Text(level.displayName).tag(level)
+                        SettingsHelpRow(
+                            String(localized: "Activity Level"), systemImage: profile.activityLevel.icon, help: .activityLevel
+                        ) { title in
+                            Picker(title, selection: profileBinding.activityLevel) {
+                                ForEach(ActivityLevel.allCases, id: \.self) { level in
+                                    Text(level.displayName).tag(level)
+                                }
                             }
-                        } label: {
-                            Label {
-                                Text("Activity Level")
-                            } icon: {
-                                Image(systemName: profile.activityLevel.icon)
-                                    .foregroundStyle(AppColors.calorie)
-                            }
+                            .pickerStyle(.menu)
+                            .tint(.secondary)
                         }
-                        .pickerStyle(.menu)
-                        .tint(.secondary)
 
                         Text(profile.activityLevel.subtitle)
                             .font(.system(.caption, design: .rounded))
@@ -421,55 +417,38 @@ struct ProfileView: View {
                     .onChange(of: profile.activityLevel) { _, _ in saveProfile() }
 
                     if profile.goal != .maintain {
-                        Picker(selection: Binding(
-                            get: { profile.weeklyChangeKg ?? 0.5 },
-                            set: { profile.weeklyChangeKg = $0; saveProfile() }
-                        )) {
-                            Text("Slow (\(WeightDisplayFormatter.weeklyChange(kilograms: 0.25, useMetric: weightMetric, period: "wk")))").tag(0.25)
-                            Text("Moderate (\(WeightDisplayFormatter.weeklyChange(kilograms: 0.5, useMetric: weightMetric, period: "wk")))").tag(0.5)
-                            Text("Fast (\(WeightDisplayFormatter.weeklyChange(kilograms: 1.0, useMetric: weightMetric, period: "wk")))").tag(1.0)
-                        } label: {
-                            Label {
-                                Text("Weekly Change")
-                            } icon: {
-                                Image(systemName: "gauge.with.dots.needle.33percent")
-                                    .foregroundStyle(AppColors.calorie)
+                        SettingsHelpRow(
+                            String(localized: "Weekly Change"), systemImage: "gauge.with.dots.needle.33percent", help: .weeklyChange
+                        ) { title in
+                            Picker(title, selection: Binding(
+                                get: { profile.weeklyChangeKg ?? 0.5 },
+                                set: { profile.weeklyChangeKg = $0; saveProfile() }
+                            )) {
+                                Text("Slow (\(WeightDisplayFormatter.weeklyChange(kilograms: 0.25, useMetric: weightMetric, period: "wk")))").tag(0.25)
+                                Text("Moderate (\(WeightDisplayFormatter.weeklyChange(kilograms: 0.5, useMetric: weightMetric, period: "wk")))").tag(0.5)
+                                Text("Fast (\(WeightDisplayFormatter.weeklyChange(kilograms: 1.0, useMetric: weightMetric, period: "wk")))").tag(1.0)
                             }
+                            .pickerStyle(.menu)
+                            .tint(.secondary)
                         }
-                        .pickerStyle(.menu)
-                        .tint(.secondary)
 
                         ProfileInfoRow(
                             icon: "flag.checkered",
                             label: "Goal Weight",
-                            value: goalWeightDisplay
+                            value: goalWeightDisplay,
+                            help: .goalWeight
                         ) {
                             activeSheet = .editGoalWeight
                         }
                     }
 
-                    HStack {
-                        Label {
-                            Text("Adaptive Goals")
-                        } icon: {
-                            Image(systemName: "chart.line.uptrend.xyaxis")
-                                .foregroundStyle(AppColors.calorie)
-                        }
-                        Spacer()
+                    SettingsHelpRow(
+                        String(localized: "Adaptive Goals"), systemImage: "chart.line.uptrend.xyaxis", help: .adaptiveGoals
+                    ) { title in
                         if isApplyingAdaptiveGoals {
                             ProgressView()
                         }
-                        Button {
-                            showAdaptiveGoalsInfo = true
-                        } label: {
-                            Image(systemName: "info.circle")
-                                .foregroundStyle(.secondary)
-                        }
-                        .buttonStyle(.borderless)
-                        .accessibilityLabel("About Adaptive Goals")
-
-                        Toggle("", isOn: $adaptiveGoalsEnabled)
-                            .labelsHidden()
+                        Toggle(title, isOn: $adaptiveGoalsEnabled)
                             .tint(AppColors.calorie)
                             .disabled(isRecalculatingGoals)
                             .onChange(of: adaptiveGoalsEnabled) { oldValue, enabled in
@@ -477,43 +456,27 @@ struct ProfileView: View {
                             }
                     }
 
-                    HStack {
-                        Label {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("Energy Burn")
-                                if !healthKitEnabled {
-                                    Text("Needs Apple Health")
-                                        .font(.caption)
-                                        .foregroundStyle(.secondary)
+                    VStack(alignment: .leading, spacing: 2) {
+                        SettingsHelpRow(String(localized: "Energy Burn"), systemImage: "flame", help: .energyBurn) { title in
+                            Toggle(title, isOn: $energyBurnEnabled)
+                                .tint(AppColors.calorie)
+                                .disabled(isRecalculatingGoals)
+                                .onChange(of: energyBurnEnabled) { _, enabled in
+                                    handleEnergyBurnToggle(enabled)
                                 }
-                            }
-                        } icon: {
-                            Image(systemName: "flame")
-                                .foregroundStyle(AppColors.calorie)
                         }
-                        Spacer()
-                        Button {
-                            showEnergyBurnInfo = true
-                        } label: {
-                            Image(systemName: "info.circle")
+                        if !healthKitEnabled {
+                            Text("Needs Apple Health")
+                                .font(.caption)
                                 .foregroundStyle(.secondary)
+                                .padding(.leading, 34)
                         }
-                        .buttonStyle(.borderless)
-                        .accessibilityLabel("About Energy Burn")
-
-                        Toggle("", isOn: $energyBurnEnabled)
-                            .labelsHidden()
-                            .tint(AppColors.calorie)
-                            .disabled(isRecalculatingGoals)
-                            .onChange(of: energyBurnEnabled) { _, enabled in
-                                handleEnergyBurnToggle(enabled)
-                            }
                     }
 
                 }
                 .listRowBackground(AppColors.appCard)
 
-                Section("Daily Targets") {
+                Section {
                     CalorieRangeSettings()
                         .id(SettingsTarget.targets)
                     lockableGoalRow(
@@ -586,6 +549,8 @@ struct ProfileView: View {
                         }
                     }
                     .tint(.primary)
+                } header: {
+                    SettingsHelpHeader(title: String(localized: "Daily Targets"), help: .dailyTargets)
                 }
                 .listRowBackground(AppColors.appCard)
                 }
@@ -595,16 +560,11 @@ struct ProfileView: View {
                 if settingsCategory == .appPreferences {
                 Section {
                     HomeShortcutVisibilitySettings()
-                    Toggle(isOn: $hapticsEnabled) {
-                        Label {
-                            Text("Haptics", tableName: "Haptics")
-                        } icon: {
-                            Image(systemName: "waveform")
-                                .foregroundStyle(AppColors.calorie)
-                        }
+                    SettingsHelpRow(String(localized: "Haptics", table: "Haptics"), systemImage: "waveform", help: .haptics) { title in
+                        Toggle(title, isOn: $hapticsEnabled)
+                            .tint(AppColors.calorie)
+                            .accessibilityIdentifier("settings.haptics")
                     }
-                    .tint(AppColors.calorie)
-                    .accessibilityIdentifier("settings.haptics")
                     FudCameraSettingsRows()
                     Picker(selection: $appearanceMode) {
                         Text("System").tag("system")
@@ -644,26 +604,8 @@ struct ProfileView: View {
                 }
                 .listRowBackground(AppColors.appCard)
                 Section {
-                    HStack {
-                        Label {
-                            HStack(spacing: 6) {
-                                Text("Default to Grams")
-                                Button {
-                                    showDefaultGramsInfo = true
-                                } label: {
-                                    Image(systemName: "info.circle")
-                                        .foregroundStyle(.secondary)
-                                }
-                                .buttonStyle(.borderless)
-                                .accessibilityLabel("About Default to Grams")
-                            }
-                        } icon: {
-                            Image(systemName: "scalemass")
-                                .foregroundStyle(AppColors.calorie)
-                        }
-                        Spacer()
-                        Toggle("Default to Grams", isOn: $preferGramsByDefault)
-                            .labelsHidden()
+                    SettingsHelpRow(String(localized: "Default to Grams"), systemImage: "scalemass", help: .defaultGrams) { title in
+                        Toggle(title, isOn: $preferGramsByDefault)
                             .tint(AppColors.calorie)
                     }
 
@@ -690,36 +632,26 @@ struct ProfileView: View {
                 .listRowBackground(AppColors.appCard)
                 .id(SettingsTarget.logging)
                 Section {
-                    Picker(selection: $weekStartsOnMonday) {
-                        Text("Sunday").tag(false)
-                        Text("Monday").tag(true)
-                    } label: {
-                        Label {
-                            Text("Week Starts On")
-                        } icon: {
-                            Image(systemName: "calendar")
-                                .foregroundStyle(AppColors.calorie)
+                    SettingsHelpRow(String(localized: "Week Starts On"), systemImage: "calendar", help: .weekStart) { title in
+                        Picker(title, selection: $weekStartsOnMonday) {
+                            Text("Sunday").tag(false)
+                            Text("Monday").tag(true)
                         }
+                        .pickerStyle(.menu)
+                        .tint(.secondary)
                     }
-                    .pickerStyle(.menu)
-                    .tint(.secondary)
 
-                    Picker(selection: $energyUnit) {
-                        ForEach(EnergyUnit.allCases) { unit in
-                            Text(unit.title).tag(unit)
+                    SettingsHelpRow(String(localized: "Energy Unit"), systemImage: "flame", help: .energyUnit) { title in
+                        Picker(title, selection: $energyUnit) {
+                            ForEach(EnergyUnit.allCases) { unit in
+                                Text(unit.title).tag(unit)
+                            }
                         }
-                    } label: {
-                        Label {
-                            Text("Energy Unit")
-                        } icon: {
-                            Image(systemName: "flame")
-                                .foregroundStyle(AppColors.calorie)
-                        }
+                        .pickerStyle(.menu)
+                        .tint(.secondary)
+                        .accessibilityIdentifier("settings.energyUnit")
+                        .accessibilityValue(Text(energyUnit.title))
                     }
-                    .pickerStyle(.menu)
-                    .tint(.secondary)
-                    .accessibilityIdentifier("settings.energyUnit")
-                    .accessibilityValue(Text(energyUnit.title))
                     .onChange(of: energyUnit) { _, _ in
                         // Widgets, the Watch and the scheduled daily summary render
                         // calorie text ahead of time, so refresh them in the new unit.
@@ -862,17 +794,9 @@ struct ProfileView: View {
                 }
                 .listRowBackground(AppColors.appCard)
                 Section {
-                    HStack {
-                        Label {
-                            Text("Water Tracking")
-                        } icon: {
-                            Image(systemName: "drop.fill")
-                                .foregroundStyle(AppColors.calorie)
-                        }
-                        Spacer()
-                        Toggle("Water Tracking", isOn: $waterTrackingEnabled)
+                    SettingsHelpRow(String(localized: "Water Tracking"), systemImage: "drop.fill", help: .waterTracking) { title in
+                        Toggle(title, isOn: $waterTrackingEnabled)
                             .accessibilityIdentifier("settings.water.enabled")
-                            .labelsHidden()
                             .tint(AppColors.calorie)
                             .onChange(of: waterTrackingEnabled) { _, isEnabled in
                                 if !isEnabled {
@@ -951,16 +875,8 @@ struct ProfileView: View {
                 .listRowBackground(AppColors.appCard)
                 .id(SettingsTarget.water)
                 Section {
-                    HStack {
-                        Label {
-                            Text("Fasting Tracking")
-                        } icon: {
-                            Image(systemName: "timer")
-                                .foregroundStyle(AppColors.calorie)
-                        }
-                        Spacer()
-                        Toggle("Fasting Tracking", isOn: $fastingTrackingEnabled)
-                            .labelsHidden()
+                    SettingsHelpRow(String(localized: "Fasting Tracking"), systemImage: "timer", help: .fastingTracking) { title in
+                        Toggle(title, isOn: $fastingTrackingEnabled)
                             .tint(AppColors.calorie)
                             .onChange(of: fastingTrackingEnabled) { _, isEnabled in
                                 if !isEnabled {
@@ -1069,29 +985,35 @@ struct ProfileView: View {
 
                 Section {
                     // Export Food Diary
-                    Button {
-                        showExportDiary = true
-                    } label: {
-                        Label {
-                            Text("Export Food Diary")
-                        } icon: {
-                            Image(systemName: "square.and.arrow.up")
-                                .foregroundStyle(AppColors.calorie)
+                    HStack(spacing: 8) {
+                        Button {
+                            showExportDiary = true
+                        } label: {
+                            Label {
+                                Text("Export Food Diary")
+                            } icon: {
+                                Image(systemName: "square.and.arrow.up")
+                                    .foregroundStyle(AppColors.calorie)
+                            }
                         }
+                        .buttonStyle(.plain)
+                        SettingsHelpButton(title: String(localized: "Export Food Diary"), help: .exportDiary)
                     }
-                    .buttonStyle(.plain)
 
-                    Button {
-                        showImportDiary = true
-                    } label: {
-                        Label {
-                            Text("Import Food Diary")
-                        } icon: {
-                            Image(systemName: "square.and.arrow.down")
-                                .foregroundStyle(AppColors.calorie)
+                    HStack(spacing: 8) {
+                        Button {
+                            showImportDiary = true
+                        } label: {
+                            Label {
+                                Text("Import Food Diary")
+                            } icon: {
+                                Image(systemName: "square.and.arrow.down")
+                                    .foregroundStyle(AppColors.calorie)
+                            }
                         }
+                        .buttonStyle(.plain)
+                        SettingsHelpButton(title: String(localized: "Import Food Diary"), help: .importDiary)
                     }
-                    .buttonStyle(.plain)
 
                 }
                 .listRowBackground(AppColors.appCard)
@@ -1320,21 +1242,6 @@ struct ProfileView: View {
                 }
             } message: {
                 Text("This will permanently delete all your logged food entries. Your profile, weight entries, favorites, and workout history will be kept. This action cannot be undone.")
-            }
-            .alert("Default to Grams", isPresented: $showDefaultGramsInfo) {
-                Button("OK", role: .cancel) { }
-            } message: {
-                Text("When enabled, new food results open with grams selected even if the AI detects cups, portions, or servings. You can still switch units for each food.")
-            }
-            .alert("Adaptive Goals", isPresented: $showAdaptiveGoalsInfo) {
-                Button("OK", role: .cancel) { }
-            } message: {
-                Text("When you open the app after 7 days, AI updates maintenance, calories, macros and other nutrients together. Local formulas take over if AI is unavailable. Custom nutrient goals are kept. Turning this off restores your previous plan. This is not medical advice.")
-            }
-            .alert("Energy Burn", isPresented: $showEnergyBurnInfo) {
-                Button("OK", role: .cancel) { }
-            } message: {
-                Text("When on, Fud AI uses Apple Health’s recent measured-energy window as your maintenance anchor when calculating goals instead of the formula estimate: measured total energy when enough days are available; otherwise, average measured active energy + formula BMR. No AI is used to read your burn. Requires Apple Health. Works with the Recalculate button and with Adaptive Goals.")
             }
             .alert("Apple Health", isPresented: $showWaterHealthDenied) {
                 Button("OK", role: .cancel) { }

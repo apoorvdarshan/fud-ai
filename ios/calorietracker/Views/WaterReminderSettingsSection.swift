@@ -73,11 +73,11 @@ struct WaterReminderSettingsSection: View {
 
     var body: some View {
         Section {
-            Toggle(isOn: $isEnabled) {
-                rowLabel(Text("Water Reminder"), icon: "drop.fill")
+            SettingsHelpRow(String(localized: "Water Reminder"), systemImage: "drop.fill", help: .waterReminder) { title in
+                Toggle(title, isOn: $isEnabled)
+                    .tint(AppColors.calorie)
+                    .accessibilityIdentifier("settings.water.reminder.enabled")
             }
-            .tint(AppColors.calorie)
-            .accessibilityIdentifier("settings.water.reminder.enabled")
             .onChange(of: isEnabled) { _, _ in reschedule() }
             .onChange(of: hour) { _, _ in reschedule() }
             .onChange(of: minute) { _, _ in reschedule() }

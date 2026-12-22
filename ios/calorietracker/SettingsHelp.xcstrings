@@ -1,0 +1,4151 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "About %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "معلومات: %@"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Məlumat: %@"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informace: %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Info: %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Información: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Infos : %@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जानकारी: %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informazioni: %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@について"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "정보: %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Info: %@"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informacje: %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informações: %@"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informații: %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Справка: %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bilgi: %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Довідка: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关于“%@”"
+          }
+        }
+      },
+      "comment" : "Read out by VoiceOver for an \"i\" button; the placeholder is the setting's name"
+    },
+    "About once a week, when you open the app, AI updates your maintenance, calories, macros and other nutrients from your recent food and weight logs. If AI isn’t available, formulas do it instead. Nutrient goals you set yourself are kept. Turning this off brings back your previous plan. This is not medical advice." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مرة في الأسبوع تقريبًا، عند فتح التطبيق، يحدّث الذكاء الاصطناعي سعرات الحفاظ والسعرات والماكروز والعناصر الغذائية الأخرى بناءً على سجلات طعامك ووزنك الأخيرة. إذا لم يتوفر الذكاء الاصطناعي، تتولى المعادلات ذلك. تبقى أهداف العناصر التي حددتها بنفسك كما هي. إيقافه يعيد خطتك السابقة. هذه ليست نصيحة طبية."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Təxminən həftədə bir dəfə, tətbiqi açanda süni intellekt son qida və çəki qeydlərinə əsasən saxlama kalorini, kalorilərini, makrolarını və digər qida maddələrini yeniləyir. Süni intellekt əlçatan deyilsə, düsturlar işə düşür. Özün təyin etdiyin qida maddəsi hədəfləri saxlanılır. Söndürsən, əvvəlki planın qayıdır. Bu, tibbi məsləhət deyil."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zhruba jednou týdně po otevření aplikace AI aktualizuje tvůj udržovací příjem, kalorie, makra a další živiny podle posledních záznamů jídla a váhy. Když AI není dostupná, použijí se vzorce. Cíle živin, které si nastavíš, zůstanou. Vypnutím se vrátí předchozí plán. Nejde o lékařskou radu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etwa einmal pro Woche aktualisiert die KI beim Öffnen der App deinen Erhaltungsbedarf, deine Kalorien, Makros und weiteren Nährstoffe anhand deiner letzten Ernährungs- und Gewichtseinträge. Ist keine KI verfügbar, übernehmen Formeln. Selbst gesetzte Nährstoffziele bleiben erhalten. Wenn du dies ausschaltest, kehrt dein vorheriger Plan zurück. Dies ist keine medizinische Beratung."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Más o menos una vez por semana, al abrir la app, la IA actualiza tu mantenimiento, calorías, macros y otros nutrientes según tus últimos registros de comida y peso. Si la IA no está disponible, se usan fórmulas. Los objetivos de nutrientes que hayas fijado tú se conservan. Al desactivarlo, vuelve tu plan anterior. Esto no es consejo médico."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Environ une fois par semaine, à l’ouverture de l’app, l’IA met à jour ton maintien, tes calories, tes macros et les autres nutriments à partir de tes derniers repas et pesées. Si l’IA n’est pas disponible, des formules prennent le relais. Les objectifs de nutriments que tu as fixés toi-même sont conservés. Désactiver cette option rétablit ton plan précédent. Ceci n’est pas un avis médical."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लगभग हफ़्ते में एक बार, ऐप खोलने पर AI आपके हाल के खाने और वज़न के रिकॉर्ड से मेंटेनेंस, कैलोरी, मैक्रो और दूसरे पोषक तत्व अपडेट करता है। AI उपलब्ध न हो तो फ़ॉर्मूले यह काम करते हैं। आपके खुद तय किए पोषक लक्ष्य बने रहते हैं। इसे बंद करने पर आपका पिछला प्लान वापस आ जाता है। यह चिकित्सीय सलाह नहीं है।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Circa una volta a settimana, quando apri l’app, l’IA aggiorna mantenimento, calorie, macro e altri nutrienti in base ai tuoi ultimi pasti e pesate. Se l’IA non è disponibile, si usano le formule. Gli obiettivi dei nutrienti che hai impostato tu restano. Disattivando questa opzione torna il piano precedente. Non è un parere medico."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "週に1回ほど、アプリを開いたときに、AIが最近の食事と体重の記録から維持カロリー、カロリー、マクロ、その他の栄養素を更新します。AIが使えない場合は計算式を使います。自分で設定した栄養素の目標はそのまま残ります。オフにすると以前のプランに戻ります。医学的な助言ではありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일주일에 한 번쯤 앱을 열 때 AI가 최근 식사와 체중 기록으로 유지 칼로리, 칼로리, 매크로와 다른 영양소를 업데이트해요. AI를 쓸 수 없으면 공식으로 계산해요. 직접 설정한 영양소 목표는 그대로 유지돼요. 끄면 이전 계획으로 돌아가요. 의학적 조언이 아니에요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ongeveer één keer per week, wanneer je de app opent, werkt AI je onderhoudsbehoefte, calorieën, macro’s en andere voedingsstoffen bij op basis van wat je recent hebt gegeten en gewogen. Is AI niet beschikbaar, dan doen formules het. Doelen voor voedingsstoffen die je zelf hebt ingesteld blijven staan. Zet je dit uit, dan komt je vorige plan terug. Dit is geen medisch advies."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mniej więcej raz w tygodniu, po otwarciu aplikacji, AI aktualizuje kalorie na utrzymanie, cel kalorii, makroskładniki i inne składniki na podstawie ostatnich wpisów jedzenia i wagi. Gdy AI jest niedostępna, robią to wzory. Cele składników ustawione przez Ciebie zostają bez zmian. Wyłączenie przywraca poprzedni plan. To nie jest porada medyczna."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerca de uma vez por semana, quando você abre o app, a IA atualiza sua manutenção, calorias, macros e outros nutrientes com base nos seus registros recentes de comida e peso. Se a IA não estiver disponível, são usadas fórmulas. As metas de nutrientes que você mesmo definiu são mantidas. Ao desativar, seu plano anterior volta. Isto não é orientação médica."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cam o dată pe săptămână, când deschizi aplicația, AI actualizează menținerea, caloriile, macronutrienții și ceilalți nutrienți pe baza ultimelor înregistrări de mâncare și greutate. Dacă AI nu este disponibilă, se folosesc formule. Obiectivele de nutrienți setate de tine se păstrează. Dacă dezactivezi opțiunea, revine planul anterior. Acesta nu este un sfat medical."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Примерно раз в неделю, когда вы открываете приложение, ИИ обновляет норму поддержания, калории, макронутриенты и другие нутриенты по недавним записям еды и веса. Если ИИ недоступен, расчёт идёт по формулам. Цели по нутриентам, заданные вами, сохраняются. При отключении вернётся прежний план. Это не медицинская рекомендация."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yaklaşık haftada bir, uygulamayı açtığında yapay zekâ son yiyecek ve kilo kayıtlarına göre koruma kalorini, kalorilerini, makrolarını ve diğer besin öğelerini günceller. Yapay zekâ kullanılamıyorsa formüller devreye girer. Kendi belirlediğin besin hedefleri korunur. Kapatırsan önceki planın geri gelir. Bu tıbbi tavsiye değildir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приблизно раз на тиждень, коли ви відкриваєте застосунок, ШІ оновлює норму підтримки, калорії, макронутрієнти та інші нутрієнти за нещодавніми записами їжі й ваги. Якщо ШІ недоступний, розрахунок іде за формулами. Цілі щодо нутрієнтів, які ви задали, зберігаються. Після вимкнення повернеться попередній план. Це не медична порада."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "大约每周一次，当你打开 App 时，AI 会根据近期的饮食和体重记录更新维持热量、热量、宏量营养素和其他营养素。如果 AI 不可用，则使用公式计算。你自己设置的营养素目标会保留。关闭后会恢复之前的计划。这不是医疗建议。"
+          }
+        }
+      }
+    },
+    "Adds a fasting timer to Home and the + menu. Food can’t be logged during a fast. Turning this off ends a running fast and keeps your past ones." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يضيف مؤقت صيام إلى الرئيسية وقائمة +. لا يمكن تسجيل الطعام أثناء الصيام. إيقافه ينهي الصيام الجاري ويحتفظ بالسابق."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ana Səhifəyə və + menyusuna oruc taymeri əlavə edir. Oruc zamanı qida qeyd etmək olmur. Söndürmək davam edən orucu bitirir, əvvəlkiləri saxlayır."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Přidá časovač půstu na Domů a do nabídky +. Během půstu nejde zapisovat jídlo. Vypnutím se probíhající půst ukončí a dřívější zůstanou."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fügt einen Fasten-Timer zu „Start“ und zum +-Menü hinzu. Während des Fastens kann kein Essen eingetragen werden. Beim Ausschalten endet ein laufendes Fasten, frühere bleiben erhalten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añade un temporizador de ayuno a Inicio y al menú +. Durante un ayuno no se puede registrar comida. Al desactivarlo termina el ayuno en curso y se conservan los anteriores."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajoute un minuteur de jeûne à Accueil et au menu +. Aucun repas ne peut être noté pendant un jeûne. Désactiver l’option met fin au jeûne en cours et garde les précédents."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "होम और + मेन्यू में उपवास टाइमर जोड़ता है। उपवास के दौरान खाना लॉग नहीं किया जा सकता। बंद करने पर चल रहा उपवास खत्म हो जाता है और पुराने बने रहते हैं।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiunge un timer del digiuno a Home e al menu +. Durante un digiuno non si può registrare cibo. Disattivandolo il digiuno in corso termina e quelli passati restano."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「ホーム」と＋メニューに断食タイマーを追加します。断食中は食事を記録できません。オフにすると進行中の断食は終了し、過去の記録は残ります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "홈과 + 메뉴에 단식 타이머를 추가해요. 단식 중에는 음식을 기록할 수 없어요. 끄면 진행 중인 단식이 끝나고 지난 기록은 유지돼요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voegt een vastentimer toe aan Home en het +-menu. Tijdens het vasten kun je geen eten loggen. Uitschakelen beëindigt een lopende vastenperiode en bewaart eerdere."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dodaje minutnik postu do ekranu głównego i menu +. Podczas postu nie można zapisywać jedzenia. Wyłączenie kończy trwający post i zachowuje poprzednie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adiciona um timer de jejum ao Início e ao menu +. Não dá para registrar comida durante um jejum. Ao desativar, o jejum em andamento termina e os anteriores são mantidos."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adaugă un cronometru de post în Acasă și în meniul +. În timpul postului nu se poate înregistra mâncare. Dezactivarea încheie postul în curs și le păstrează pe cele anterioare."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавляет таймер голодания на главный экран и в меню «+». Во время голодания нельзя записывать еду. При отключении текущее голодание завершится, а прошлые сохранятся."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ana Sayfa’ya ve + menüsüne oruç sayacı ekler. Oruç sırasında yiyecek kaydedilemez. Kapatmak süren orucu bitirir, geçmiştekileri korur."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Додає таймер голодування на головний екран і в меню «+». Під час голодування не можна записувати їжу. Після вимкнення поточне голодування завершиться, а попередні збережуться."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在“主页”和“+”菜单中加入禁食计时器。禁食期间无法记录食物。关闭后会结束正在进行的禁食，并保留以往记录。"
+          }
+        }
+      }
+    },
+    "Adds water to Home and the + menu, with a daily goal. Turning it off hides water but keeps what you’ve logged." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يضيف الماء إلى الرئيسية وقائمة + مع هدف يومي. إيقافه يخفي الماء ويحتفظ بما سجلته."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ana Səhifəyə və + menyusuna gündəlik hədəflə birlikdə su əlavə edir. Söndürmək suyu gizlədir, amma qeydlərini saxlayır."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Přidá vodu na Domů a do nabídky + s denním cílem. Vypnutím se voda skryje, ale záznamy zůstanou."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fügt Wasser zu „Start“ und zum +-Menü hinzu, mit einem Tagesziel. Beim Ausschalten wird Wasser ausgeblendet, deine Einträge bleiben erhalten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añade el agua a Inicio y al menú +, con un objetivo diario. Al desactivarlo se oculta el agua, pero se conserva lo que has registrado."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajoute l’eau à Accueil et au menu +, avec un objectif quotidien. Désactiver l’option masque l’eau mais garde ce que tu as noté."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "होम और + मेन्यू में दैनिक लक्ष्य के साथ पानी जोड़ता है। बंद करने पर पानी छिप जाता है, लेकिन आपके रिकॉर्ड बने रहते हैं।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiunge l’acqua a Home e al menu +, con un obiettivo giornaliero. Disattivandolo l’acqua viene nascosta, ma ciò che hai registrato resta."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「ホーム」と＋メニューに、1日の目標付きで水分を追加します。オフにすると水分は表示されなくなりますが、記録は残ります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "홈과 + 메뉴에 일일 목표와 함께 물을 추가해요. 끄면 물은 숨겨지지만 기록은 유지돼요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voegt water toe aan Home en het +-menu, met een dagdoel. Uitschakelen verbergt water, maar bewaart wat je hebt gelogd."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dodaje wodę do ekranu głównego i menu + wraz z celem dziennym. Wyłączenie ukrywa wodę, ale zachowuje zapisane wpisy."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adiciona água ao Início e ao menu +, com uma meta diária. Ao desativar, a água fica oculta, mas o que você registrou é mantido."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adaugă apa în Acasă și în meniul +, cu un obiectiv zilnic. Dezactivarea ascunde apa, dar păstrează ce ai înregistrat."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавляет воду на главный экран и в меню «+» вместе с дневной целью. При отключении вода скрывается, но записи сохраняются."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ana Sayfa’ya ve + menüsüne günlük hedefiyle birlikte su ekler. Kapatmak suyu gizler ama kaydettiklerini korur."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Додає воду на головний екран і в меню «+» разом із денною ціллю. Після вимкнення вода приховується, але записи зберігаються."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在“主页”和“+”菜单中加入饮水和每日目标。关闭后会隐藏饮水，但保留你的记录。"
+          }
+        }
+      }
+    },
+    "Foods you scan by barcode are saved without the product’s photo. The nutrition stays the same." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تُحفظ الأطعمة التي تمسح باركودها من دون صورة المنتج. تبقى القيم الغذائية كما هي."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Barkodla skan etdiyin qidalar məhsulun fotosu olmadan saxlanılır. Qida dəyəri eyni qalır."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Potraviny naskenované čárovým kódem se uloží bez fotky produktu. Nutriční hodnoty zůstávají stejné."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per Barcode gescannte Lebensmittel werden ohne Produktfoto gespeichert. Die Nährwerte bleiben gleich."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los alimentos que escaneas por código de barras se guardan sin la foto del producto. La información nutricional no cambia."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les aliments scannés par code-barres sont enregistrés sans la photo du produit. Les valeurs nutritionnelles restent les mêmes."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बारकोड से स्कैन किए गए खाने उत्पाद की फ़ोटो के बिना सेव होते हैं। पोषण की जानकारी वही रहती है।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gli alimenti scansionati con il codice a barre vengono salvati senza la foto del prodotto. I valori nutrizionali restano gli stessi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バーコードで読み取った食品を、商品写真なしで保存します。栄養情報は変わりません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "바코드로 스캔한 음식을 제품 사진 없이 저장해요. 영양 정보는 그대로예요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Producten die je met de barcode scant worden zonder productfoto opgeslagen. De voedingswaarden blijven gelijk."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Produkty skanowane kodem kreskowym są zapisywane bez zdjęcia produktu. Wartości odżywcze pozostają bez zmian."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os alimentos escaneados por código de barras são salvos sem a foto do produto. As informações nutricionais continuam iguais."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alimentele scanate după codul de bare sunt salvate fără fotografia produsului. Valorile nutriționale rămân la fel."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продукты, отсканированные по штрихкоду, сохраняются без фото товара. Пищевая ценность не меняется."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Barkodla taradığın yiyecekler ürün fotoğrafı olmadan kaydedilir. Besin değerleri aynı kalır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продукти, відскановані за штрихкодом, зберігаються без фото товару. Харчова цінність не змінюється."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "扫描条形码添加的食物在保存时不带商品照片。营养信息不变。"
+          }
+        }
+      }
+    },
+    "Hides the voice assistant button on Home and Workouts. You can still open the assistant with the shortcuts listed in its own settings." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يخفي زر المساعد الصوتي في الرئيسية والتمارين. لا يزال بإمكانك فتحه بالاختصارات المذكورة في إعداداته."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ana Səhifə və Məşqlər bölmələrində səsli köməkçi düyməsini gizlədir. Köməkçini öz ayarlarında göstərilən qısayollarla yenə aça bilərsən."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skryje tlačítko hlasového asistenta na Domů a v Trénincích. Asistenta můžeš dál otevřít zkratkami uvedenými v jeho nastavení."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blendet die Taste des Sprachassistenten auf „Start“ und „Training“ aus. Über die Kurzbefehle in seinen Einstellungen kannst du ihn weiterhin öffnen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oculta el botón del asistente de voz en Inicio y Entrenamientos. Puedes seguir abriéndolo con los accesos que aparecen en sus ajustes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masque le bouton de l’assistant vocal sur Accueil et Entraînements. Tu peux toujours l’ouvrir avec les raccourcis indiqués dans ses réglages."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "होम और वर्कआउट पर वॉइस असिस्टेंट का बटन छिपाता है। आप असिस्टेंट को उसकी सेटिंग में दिए शॉर्टकट से अब भी खोल सकते हैं।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nasconde il pulsante dell’assistente vocale in Home e Allenamenti. Puoi comunque aprirlo con le scorciatoie indicate nelle sue impostazioni."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「ホーム」と「ワークアウト」の音声アシスタントのボタンを隠します。アシスタントの設定に載っているショートカットからは引き続き開けます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "홈과 운동 화면의 음성 어시스턴트 버튼을 숨겨요. 어시스턴트 설정에 나온 단축 방법으로는 계속 열 수 있어요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbergt de knop van de spraakassistent op Home en Trainingen. Je kunt de assistent nog steeds openen met de snelkoppelingen in zijn eigen instellingen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukrywa przycisk asystenta głosowego na ekranie głównym i w Treningach. Nadal możesz go otworzyć skrótami podanymi w jego ustawieniach."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oculta o botão do assistente de voz em Início e Treinos. Você ainda pode abri-lo pelos atalhos listados nas configurações dele."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ascunde butonul asistentului vocal din Acasă și Antrenamente. Îl poți deschide în continuare cu scurtăturile din setările lui."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скрывает кнопку голосового ассистента на экранах «Главная» и «Тренировки». Его по-прежнему можно открыть способами, указанными в его настройках."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ana Sayfa ve Antrenmanlar’daki sesli asistan düğmesini gizler. Asistanı kendi ayarlarında listelenen kısayollarla açmaya devam edebilirsin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приховує кнопку голосового асистента на екранах «Головна» і «Тренування». Його й далі можна відкрити способами, указаними в його налаштуваннях."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "隐藏“主页”和“锻炼”中的语音助手按钮。你仍可通过语音助手设置中列出的快捷方式打开它。"
+          }
+        }
+      }
+    },
+    "How active you are in a normal week, workouts included. It sets the first estimate of what you burn. Once you’ve logged enough food and weight, your own logs count too." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مدى نشاطك في أسبوع عادي، بما في ذلك التمارين. يحدد التقدير الأول لما تحرقه. وبعد تسجيل ما يكفي من الطعام والوزن، تُحتسب سجلاتك أيضًا."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Məşqlər daxil olmaqla adi həftədə nə qədər aktiv olduğun. Yandırdığın kalorinin ilk təxminini müəyyən edir. Kifayət qədər qida və çəki qeyd etdikdən sonra öz qeydlərin də nəzərə alınır."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jak aktivní je tvůj běžný týden včetně tréninků. Určuje první odhad toho, kolik spálíš. Jakmile zapíšeš dost jídla a vážení, počítají se i tvé vlastní záznamy."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie aktiv du in einer normalen Woche bist, Training eingeschlossen. Daraus entsteht die erste Schätzung deines Verbrauchs. Sobald du genug Mahlzeiten und Gewicht eingetragen hast, zählen auch deine eigenen Daten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lo activo que eres en una semana normal, entrenos incluidos. Define la primera estimación de lo que quemas. Cuando hayas registrado suficiente comida y peso, tus propios datos también cuentan."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ton niveau d’activité pendant une semaine normale, entraînements compris. Il donne la première estimation de ce que tu brûles. Une fois que tu as noté assez de repas et de pesées, tes propres données comptent aussi."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वर्कआउट मिलाकर आप आम हफ़्ते में कितने सक्रिय रहते हैं। इससे आपकी खर्च होने वाली कैलोरी का पहला अनुमान बनता है। पर्याप्त खाना और वज़न लॉग करने के बाद आपके अपने रिकॉर्ड भी गिने जाते हैं।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quanto sei attivo in una settimana normale, allenamenti compresi. Definisce la prima stima di quanto bruci. Quando hai registrato abbastanza pasti e peso, contano anche i tuoi dati."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "運動も含めた、ふだんの1週間の活動量です。消費カロリーの最初の推定に使われます。食事と体重の記録が十分にたまると、あなた自身の記録も反映されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동을 포함해 평소 한 주 동안 얼마나 활동적인지예요. 소모 칼로리의 첫 추정값을 정해요. 식사와 체중을 충분히 기록하면 내 기록도 함께 반영돼요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoe actief je bent in een normale week, inclusief trainingen. Dit bepaalt de eerste schatting van wat je verbrandt. Zodra je genoeg eten en gewicht hebt gelogd, tellen ook je eigen gegevens mee."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jak aktywny jest Twój zwykły tydzień, razem z treningami. Na tej podstawie powstaje pierwsze oszacowanie tego, ile spalasz. Gdy zapiszesz wystarczająco dużo jedzenia i pomiarów wagi, liczą się też Twoje własne dane."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O quanto você é ativo em uma semana normal, incluindo treinos. Define a primeira estimativa do que você queima. Depois que você registrar comida e peso suficientes, seus próprios registros também contam."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cât de activă este o săptămână obișnuită, cu tot cu antrenamente. Stabilește prima estimare a ceea ce arzi. După ce ai înregistrat destule mese și cântăriri, contează și propriile tale date."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Насколько активна ваша обычная неделя вместе с тренировками. По нему строится первая оценка вашего расхода. Когда накопится достаточно записей еды и веса, учитываются и они."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antrenmanlar dahil normal bir haftada ne kadar aktif olduğun. Yaktığın kalorinin ilk tahminini belirler. Yeterince yiyecek ve kilo kaydettiğinde kendi kayıtların da hesaba katılır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Наскільки активний ваш звичайний тиждень разом із тренуваннями. За ним будується перша оцінка ваших витрат. Коли набереться досить записів їжі та ваги, враховуються й вони."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "包括锻炼在内，你平常一周的活动量。它决定消耗热量的初始估算。记录足够的饮食和体重后，也会参考你自己的数据。"
+          }
+        }
+      }
+    },
+    "How fast you want to lose or gain weight. A faster pace needs a bigger calorie deficit or surplus every day, so it’s harder to keep up. After changing it, tap Recalculate Goals." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "السرعة التي تريد بها خسارة الوزن أو زيادته. الوتيرة الأسرع تتطلب عجزًا أو فائضًا أكبر في السعرات كل يوم، لذا يصعب الالتزام بها. بعد تغييرها، اضغط على إعادة حساب الأهداف."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nə qədər sürətlə arıqlamaq və ya çəki artırmaq istədiyin. Daha sürətli temp hər gün daha böyük kalori kəsiri və ya artıqlığı tələb edir, ona görə saxlamaq çətindir. Dəyişdikdən sonra Hədəfləri Yenidən Hesabla düyməsinə toxun."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jak rychle chceš zhubnout nebo přibrat. Rychlejší tempo vyžaduje každý den větší kalorický deficit nebo přebytek, takže se hůř udržuje. Po změně klepni na Přepočítat cíle."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie schnell du ab- oder zunehmen möchtest. Ein höheres Tempo braucht jeden Tag ein größeres Kaloriendefizit oder einen größeren Überschuss und ist schwerer durchzuhalten. Tippe nach einer Änderung auf „Ziele neu berechnen“."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lo rápido que quieres perder o ganar peso. Un ritmo más rápido exige un déficit o superávit de calorías mayor cada día y cuesta más mantenerlo. Después de cambiarlo, toca Recalcular objetivos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La vitesse à laquelle tu veux perdre ou prendre du poids. Un rythme plus rapide demande chaque jour un déficit ou un surplus de calories plus grand, donc plus difficile à tenir. Après l’avoir changé, touche Recalculer les objectifs."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आप कितनी तेज़ी से वज़न घटाना या बढ़ाना चाहते हैं। तेज़ रफ़्तार के लिए हर दिन कैलोरी की ज़्यादा कमी या अधिकता चाहिए, इसलिए इसे निभाना मुश्किल होता है। बदलने के बाद “लक्ष्य पुनः गणना करें” पर टैप करें।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quanto velocemente vuoi perdere o prendere peso. Un ritmo più veloce richiede ogni giorno un deficit o un surplus calorico maggiore ed è più difficile da mantenere. Dopo averlo cambiato, tocca Ricalcola obiettivi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "体重を減らす、または増やす速さです。ペースを上げるほど毎日のカロリーの不足や余剰を大きくする必要があり、続けるのが難しくなります。変更したら「目標を再計算」をタップしてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "체중을 얼마나 빨리 줄이거나 늘리고 싶은지예요. 속도가 빠를수록 매일 더 큰 칼로리 부족이나 초과가 필요해서 유지하기 어려워요. 바꾼 뒤에는 목표 다시 계산을 탭하세요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoe snel je wilt afvallen of aankomen. Een sneller tempo vraagt elke dag een groter calorietekort of -overschot en is moeilijker vol te houden. Tik na een wijziging op Doelen opnieuw berekenen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jak szybko chcesz schudnąć lub przytyć. Szybsze tempo wymaga codziennie większego deficytu lub nadwyżki kalorii, więc trudniej je utrzymać. Po zmianie dotknij „Przelicz cele”."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A velocidade com que você quer perder ou ganhar peso. Um ritmo mais rápido exige um déficit ou superávit de calorias maior todo dia e é mais difícil de manter. Depois de mudar, toque em Recalcular metas."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cât de repede vrei să slăbești sau să iei în greutate. Un ritm mai rapid cere zilnic un deficit sau un surplus caloric mai mare, deci e mai greu de menținut. După ce îl schimbi, atinge Recalculează obiectivele."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Как быстро вы хотите худеть или набирать вес. Более быстрый темп требует каждый день большего дефицита или профицита калорий, поэтому его труднее держать. После изменения нажмите «Пересчитать цели»."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne kadar hızlı kilo vermek veya almak istediğin. Daha hızlı bir tempo her gün daha büyük bir kalori açığı veya fazlası gerektirir, bu yüzden sürdürmesi zordur. Değiştirdikten sonra Hedefleri Yeniden Hesapla’ya dokun."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Як швидко ви хочете худнути чи набирати вагу. Швидший темп потребує щодня більшого дефіциту або надлишку калорій, тож його важче тримати. Після зміни торкніться «Перерахувати цілі»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你希望减重或增重的速度。速度越快，每天需要的热量缺口或盈余越大，也越难坚持。更改后，请点按“重新计算目标”。"
+          }
+        }
+      }
+    },
+    "How long to wait for Gemini when you use your own key. Raise it if large photos often fail." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مدة انتظار Gemini عند استخدام مفتاحك الخاص. زِدها إذا كانت الصور الكبيرة تفشل كثيرًا."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öz açarından istifadə edəndə Gemini-ni gözləmə müddəti. Böyük fotolar tez-tez uğursuz olursa, artır."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jak dlouho čekat na Gemini, když používáš vlastní klíč. Zvyš, pokud velké fotky často selhávají."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie lange auf Gemini gewartet wird, wenn du deinen eigenen Schlüssel verwendest. Erhöhe den Wert, wenn große Fotos oft fehlschlagen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuánto se espera a Gemini cuando usas tu propia clave. Auméntalo si las fotos grandes fallan a menudo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temps d’attente pour Gemini quand tu utilises ta propre clé. Augmente-le si les grandes photos échouent souvent."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अपनी कुंजी इस्तेमाल करने पर Gemini का कितनी देर इंतज़ार किया जाए। अगर बड़ी फ़ोटो अक्सर विफल होती हैं तो इसे बढ़ाएँ।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quanto attendere Gemini quando usi la tua chiave. Aumentalo se le foto grandi falliscono spesso."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自分のキーを使うときにGeminiの応答を待つ時間です。大きな写真でよく失敗する場合は長くしてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내 키를 사용할 때 Gemini의 응답을 기다리는 시간이에요. 큰 사진이 자주 실패하면 늘리세요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoelang er op Gemini wordt gewacht als je je eigen sleutel gebruikt. Verhoog dit als grote foto’s vaak mislukken."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jak długo czekać na Gemini, gdy używasz własnego klucza. Zwiększ, jeśli duże zdjęcia często się nie udają."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quanto tempo esperar pelo Gemini quando você usa sua própria chave. Aumente se fotos grandes falharem com frequência."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cât să aștepte după Gemini când folosești propria cheie. Mărește valoarea dacă fotografiile mari dau greș des."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сколько ждать ответа Gemini при использовании своего ключа. Увеличьте, если большие фото часто не обрабатываются."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kendi anahtarını kullanırken Gemini için bekleme süresi. Büyük fotoğraflar sık sık başarısız oluyorsa artır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скільки чекати на Gemini, коли ви користуєтеся своїм ключем. Збільште, якщо великі фото часто не обробляються."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用自己的密钥时等待 Gemini 响应的时间。如果大照片经常失败，请调高。"
+          }
+        }
+      }
+    },
+    "How long to wait for Ollama or your own server before giving up, from 30 to 600 seconds. Raise it if a slow server often fails." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مدة انتظار Ollama أو خادمك الخاص قبل التوقف، من 30 إلى 600 ثانية. زِدها إذا كان خادم بطيء يفشل كثيرًا."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ollama və ya öz serverini gözləmə müddəti, 30-dan 600 saniyəyə qədər. Yavaş server tez-tez uğursuz olursa, artır."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jak dlouho čekat na Ollama nebo vlastní server, od 30 do 600 sekund. Zvyš, pokud pomalý server často selhává."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie lange auf Ollama oder deinen eigenen Server gewartet wird, bevor abgebrochen wird: 30 bis 600 Sekunden. Erhöhe den Wert, wenn ein langsamer Server oft fehlschlägt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuánto se espera a Ollama o a tu propio servidor antes de desistir, entre 30 y 600 segundos. Auméntalo si un servidor lento falla a menudo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temps d’attente pour Ollama ou ton propre serveur avant d’abandonner, de 30 à 600 secondes. Augmente-le si un serveur lent échoue souvent."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ollama या आपके अपने सर्वर का कितनी देर इंतज़ार किया जाए, 30 से 600 सेकंड। अगर धीमा सर्वर अक्सर विफल होता है तो इसे बढ़ाएँ।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quanto attendere Ollama o il tuo server prima di rinunciare, da 30 a 600 secondi. Aumentalo se un server lento fallisce spesso."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ollamaや自分のサーバーの応答を待つ時間です（30〜600秒）。遅いサーバーでよく失敗する場合は長くしてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ollama나 내 서버의 응답을 기다리는 시간이에요(30~600초). 느린 서버가 자주 실패하면 늘리세요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoelang er op Ollama of je eigen server wordt gewacht, van 30 tot 600 seconden. Verhoog dit als een trage server vaak mislukt."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jak długo czekać na Ollama lub własny serwer, od 30 do 600 sekund. Zwiększ, jeśli wolny serwer często zawodzi."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quanto tempo esperar pelo Ollama ou pelo seu próprio servidor antes de desistir, de 30 a 600 segundos. Aumente se um servidor lento falhar com frequência."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cât să aștepte după Ollama sau după propriul tău server, între 30 și 600 de secunde. Mărește valoarea dacă un server lent dă greș des."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сколько ждать ответа от Ollama или вашего сервера: от 30 до 600 секунд. Увеличьте, если медленный сервер часто не отвечает."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ollama veya kendi sunucun için bekleme süresi, 30 ile 600 saniye arası. Yavaş bir sunucu sık sık başarısız oluyorsa artır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скільки чекати на Ollama або ваш сервер: від 30 до 600 секунд. Збільште, якщо повільний сервер часто не відповідає."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "等待 Ollama 或你自己的服务器响应的时间，30 到 600 秒。如果较慢的服务器经常失败，请调高。"
+          }
+        }
+      }
+    },
+    "How you divide your training, such as push, pull and legs. It sets the groups you pick exercises from. Past workouts stay the same." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "طريقة تقسيم تدريبك، مثل الدفع والسحب والساقين. تحدد المجموعات التي تختار منها التمارين. تبقى التمارين السابقة كما هي."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Məşqini necə böldüyün, məsələn itələmə, dartma və ayaqlar. Məşqləri seçdiyin qrupları müəyyən edir. Keçmiş məşqlər dəyişmir."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jak si dělíš trénink, například na tlaky, tahy a nohy. Určuje skupiny, ze kterých vybíráš cviky. Dřívější tréninky se nemění."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie du dein Training aufteilst, zum Beispiel in Push, Pull und Beine. Danach richten sich die Gruppen, aus denen du Übungen auswählst. Frühere Trainings bleiben unverändert."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cómo divides tu entrenamiento, por ejemplo en empuje, tirón y piernas. Define los grupos de los que eliges ejercicios. Los entrenos anteriores no cambian."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La façon dont tu répartis ton entraînement, par exemple poussée, tirage et jambes. Elle définit les groupes dans lesquels tu choisis tes exercices. Les anciens entraînements ne changent pas."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आप अपनी ट्रेनिंग कैसे बाँटते हैं, जैसे पुश, पुल और लेग्स। इससे वे ग्रुप तय होते हैं जिनसे आप एक्सरसाइज़ चुनते हैं। पुराने वर्कआउट वही रहते हैं।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Come suddividi l’allenamento, per esempio spinta, trazione e gambe. Definisce i gruppi da cui scegli gli esercizi. Gli allenamenti passati non cambiano."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プッシュ、プル、脚など、トレーニングの分け方です。種目を選ぶときのグループが決まります。過去のワークアウトは変わりません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "밀기, 당기기, 다리처럼 운동을 나누는 방식이에요. 운동을 고를 때의 그룹이 정해져요. 지난 운동은 바뀌지 않아요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoe je je training verdeelt, bijvoorbeeld in duwen, trekken en benen. Dit bepaalt de groepen waaruit je oefeningen kiest. Eerdere trainingen blijven gelijk."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jak dzielisz trening, na przykład na pchanie, ciągnięcie i nogi. Określa grupy, z których wybierasz ćwiczenia. Wcześniejsze treningi się nie zmieniają."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como você divide seu treino, por exemplo empurrar, puxar e pernas. Define os grupos de onde você escolhe exercícios. Treinos anteriores não mudam."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cum îți împarți antrenamentul, de exemplu împins, tras și picioare. Stabilește grupele din care alegi exerciții. Antrenamentele trecute nu se schimbă."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Как вы делите тренировки, например на жимы, тяги и ноги. Определяет группы, из которых вы выбираете упражнения. Прошлые тренировки не меняются."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antrenmanını nasıl böldüğün; örneğin itiş, çekiş ve bacak. Egzersiz seçtiğin grupları belirler. Geçmiş antrenmanlar aynı kalır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Як ви ділите тренування, наприклад на жими, тяги й ноги. Визначає групи, з яких ви вибираєте вправи. Минулі тренування не змінюються."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你如何划分训练，例如推、拉、腿。它决定你挑选动作时的分组。以往的锻炼不会改变。"
+          }
+        }
+      }
+    },
+    "In Photo mode, the camera also looks for barcodes, so you can scan a product without switching to Barcode. The Photo / Barcode switch is hidden while this is on." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "في وضع الصورة، تبحث الكاميرا أيضًا عن الباركود، فيمكنك مسح منتج من دون التبديل إلى الباركود. يُخفى مفتاح الصورة / الباركود أثناء تشغيل هذا الخيار."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foto rejimində kamera barkodları da axtarır, ona görə Barkod rejiminə keçmədən məhsulu skan edə bilərsən. Bu açıq olanda Foto / Barkod keçidi gizlədilir."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V režimu Fotka hledá fotoaparát i čárové kódy, takže produkt naskenuješ bez přepnutí na Čárový kód. Přepínač Fotka / Čárový kód je přitom skrytý."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im Fotomodus sucht die Kamera auch nach Barcodes, sodass du ein Produkt scannen kannst, ohne zu „Barcode“ zu wechseln. Der Umschalter Foto / Barcode ist solange ausgeblendet."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En el modo Foto, la cámara también busca códigos de barras, así que puedes escanear un producto sin cambiar a Código de barras. El selector Foto / Código de barras se oculta mientras esté activado."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En mode Photo, l’appareil cherche aussi les codes-barres : tu peux scanner un produit sans passer en mode Code-barres. Le sélecteur Photo / Code-barres est masqué tant que l’option est activée."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ोटो मोड में कैमरा बारकोड भी ढूँढता है, इसलिए आप बारकोड पर स्विच किए बिना उत्पाद स्कैन कर सकते हैं। इसके चालू रहने पर फ़ोटो / बारकोड का स्विच छिपा रहता है।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In modalità Foto la fotocamera cerca anche i codici a barre, così puoi scansionare un prodotto senza passare a Codice a barre. Finché è attiva, il selettore Foto / Codice a barre è nascosto."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写真モードでもカメラがバーコードを探すので、「バーコード」に切り替えずに商品を読み取れます。オンの間、写真/バーコードの切り替えは表示されません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "사진 모드에서도 카메라가 바코드를 찾기 때문에 바코드로 전환하지 않고 제품을 스캔할 수 있어요. 켜져 있는 동안에는 사진 / 바코드 전환이 숨겨져요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In de fotostand zoekt de camera ook naar barcodes, zodat je een product kunt scannen zonder naar Barcode te wisselen. De schakelaar Foto / Barcode is dan verborgen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "W trybie Zdjęcie aparat szuka też kodów kreskowych, więc możesz zeskanować produkt bez przełączania na Kod kreskowy. Przełącznik Zdjęcie / Kod kreskowy jest wtedy ukryty."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No modo Foto, a câmera também procura códigos de barras, então você pode escanear um produto sem mudar para Código de barras. O seletor Foto / Código de barras fica oculto enquanto isso estiver ativado."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "În modul Foto, camera caută și coduri de bare, așa că poți scana un produs fără să treci la Cod de bare. Comutatorul Foto / Cod de bare este ascuns cât timp opțiunea e activată."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В режиме «Фото» камера ищет и штрихкоды, поэтому товар можно отсканировать, не переключаясь на «Штрихкод». Переключатель «Фото / Штрихкод» при этом скрыт."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotoğraf modunda kamera barkodları da arar; böylece Barkod’a geçmeden ürün tarayabilirsin. Bu açıkken Fotoğraf / Barkod seçici gizlenir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У режимі «Фото» камера шукає і штрихкоди, тож товар можна відсканувати, не перемикаючись на «Штрихкод». Перемикач «Фото / Штрихкод» тоді приховано."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在照片模式下，相机也会识别条形码，无需切换到“条形码”即可扫描商品。开启后，“照片/条形码”切换会隐藏。"
+          }
+        }
+      }
+    },
+    "In Photo mode, the camera uses AR to measure the size of your meal, which helps the AI judge the portion. You can also turn it on or off in the camera." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "في وضع الصورة، تستخدم الكاميرا الواقع المعزز لقياس حجم وجبتك، ما يساعد الذكاء الاصطناعي على تقدير الحصة. يمكنك أيضًا تشغيله أو إيقافه في الكاميرا."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foto rejimində kamera AR ilə yeməyinin ölçüsünü ölçür, bu da süni intellektə porsiyanı qiymətləndirməyə kömək edir. Bunu kamerada da yandırıb-söndürə bilərsən."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V režimu Fotka fotoaparát pomocí AR měří velikost jídla, což pomáhá AI odhadnout porci. Zapnout nebo vypnout to můžeš i ve fotoaparátu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im Fotomodus misst die Kamera mit AR die Größe deiner Mahlzeit. Das hilft der KI, die Portion einzuschätzen. Du kannst es auch in der Kamera ein- oder ausschalten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En el modo Foto, la cámara usa RA para medir el tamaño de tu comida, lo que ayuda a la IA a calcular la porción. También puedes activarlo o desactivarlo en la cámara."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En mode Photo, l’appareil mesure la taille de ton repas grâce à la RA, ce qui aide l’IA à évaluer la portion. Tu peux aussi l’activer ou la désactiver dans l’appareil photo."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ोटो मोड में कैमरा AR से आपके भोजन का आकार मापता है, जिससे AI को मात्रा का अंदाज़ा लगाने में मदद मिलती है। इसे कैमरे में भी चालू या बंद कर सकते हैं।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In modalità Foto la fotocamera usa la RA per misurare le dimensioni del pasto, così l’IA valuta meglio la porzione. Puoi attivarla o disattivarla anche nella fotocamera."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写真モードで、カメラがARを使って食事の大きさを測り、AIが量を判断しやすくします。カメラ画面でもオン/オフできます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "사진 모드에서 카메라가 AR로 식사 크기를 재서 AI가 양을 판단하도록 도와요. 카메라에서도 켜거나 끌 수 있어요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In de fotostand meet de camera met AR hoe groot je maaltijd is. Dat helpt de AI de portie in te schatten. Je kunt dit ook in de camera aan- of uitzetten."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "W trybie Zdjęcie aparat mierzy wielkość posiłku za pomocą AR, co pomaga AI ocenić porcję. Możesz to też włączyć lub wyłączyć w aparacie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No modo Foto, a câmera usa RA para medir o tamanho da sua refeição, o que ajuda a IA a avaliar a porção. Você também pode ativar ou desativar na câmera."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "În modul Foto, camera folosește AR ca să măsoare mărimea mesei, ceea ce ajută AI să aprecieze porția. O poți activa sau dezactiva și din cameră."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В режиме «Фото» камера с помощью AR измеряет размер блюда, и это помогает ИИ оценить порцию. Включить или отключить это можно и в камере."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotoğraf modunda kamera öğününün boyutunu AR ile ölçer; bu, yapay zekânın porsiyonu değerlendirmesine yardımcı olur. Kamerada da açıp kapatabilirsin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У режимі «Фото» камера за допомогою AR вимірює розмір страви, і це допомагає ШІ оцінити порцію. Увімкнути чи вимкнути це можна й у камері."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在照片模式下，相机用 AR 测量食物的大小，帮助 AI 判断分量。你也可以在相机中开启或关闭。"
+          }
+        }
+      }
+    },
+    "New foods open with grams selected, even if the AI found cups, slices or servings. You can still change the unit for each food." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تُفتح الأطعمة الجديدة بالغرامات، حتى لو وجد الذكاء الاصطناعي أكوابًا أو شرائح أو حصصًا. لا يزال بإمكانك تغيير الوحدة لكل طعام."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Süni intellekt fincan, dilim və ya porsiya tapsa belə, yeni qidalar qramla açılır. Hər qidanın vahidini yenə dəyişə bilərsən."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nové potraviny se otevřou v gramech, i když AI našla hrnky, plátky nebo porce. Jednotku můžeš u každé potraviny dál změnit."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neue Lebensmittel öffnen sich mit Gramm als Einheit, auch wenn die KI Tassen, Scheiben oder Portionen erkannt hat. Du kannst die Einheit weiterhin bei jedem Lebensmittel ändern."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los alimentos nuevos se abren en gramos, aunque la IA haya detectado tazas, rebanadas o porciones. Puedes seguir cambiando la unidad de cada alimento."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les nouveaux aliments s’ouvrent en grammes, même si l’IA a trouvé des tasses, des tranches ou des portions. Tu peux toujours changer l’unité de chaque aliment."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नए खाने ग्राम में खुलते हैं, भले ही AI को कप, स्लाइस या सर्विंग मिली हों। आप हर खाने की इकाई अब भी बदल सकते हैं।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I nuovi alimenti si aprono in grammi, anche se l’IA ha trovato tazze, fette o porzioni. Puoi sempre cambiare l’unità di ogni alimento."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AIがカップ、枚数、人前などを見つけた場合でも、新しい食品はグラムで開きます。単位は食品ごとに変更できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI가 컵, 조각, 인분을 찾았더라도 새 음식은 그램으로 열려요. 음식마다 단위를 바꿀 수 있어요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nieuwe producten openen in gram, ook als de AI kopjes, plakken of porties vond. Je kunt de eenheid per product nog steeds wijzigen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nowe produkty otwierają się w gramach, nawet jeśli AI znalazła szklanki, kromki lub porcje. Jednostkę nadal możesz zmienić dla każdego produktu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novos alimentos abrem em gramas, mesmo que a IA tenha encontrado xícaras, fatias ou porções. Você ainda pode mudar a unidade de cada alimento."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alimentele noi se deschid în grame, chiar dacă AI a găsit căni, felii sau porții. Poți schimba în continuare unitatea fiecărui aliment."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новые продукты открываются в граммах, даже если ИИ нашёл чашки, ломтики или порции. Единицу можно изменить для каждого продукта."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yapay zekâ bardak, dilim veya porsiyon bulsa bile yeni yiyecekler gram seçili olarak açılır. Her yiyeceğin birimini yine değiştirebilirsin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нові продукти відкриваються в грамах, навіть якщо ШІ знайшов чашки, скибки чи порції. Одиницю можна змінити для кожного продукту."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "即使 AI 识别出杯、片或份，新食物也会默认以克显示。你仍可为每种食物更改单位。"
+          }
+        }
+      }
+    },
+    "Reads a JSON file exported from Fud AI. You see what’s in it first, then choose to add it to your diary or replace the same dates." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يقرأ ملف JSON صُدّر من Fud AI. ترى محتواه أولًا، ثم تختار إضافته إلى يومياتك أو استبدال التواريخ نفسها."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fud AI-dan ixrac edilmiş JSON faylını oxuyur. Əvvəlcə içində nə olduğunu görürsən, sonra gündəliyə əlavə etməyi və ya eyni tarixləri əvəz etməyi seçirsən."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Načte soubor JSON exportovaný z Fud AI. Nejdřív uvidíš, co obsahuje, a pak zvolíš, zda ho přidat do deníku, nebo nahradit stejná data."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liest eine aus Fud AI exportierte JSON-Datei. Du siehst zuerst den Inhalt und entscheidest dann, ob er zum Tagebuch hinzugefügt wird oder dieselben Tage ersetzt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lee un archivo JSON exportado desde Fud AI. Primero ves lo que contiene y luego eliges si añadirlo a tu diario o reemplazar las mismas fechas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lit un fichier JSON exporté depuis Fud AI. Tu vois d’abord son contenu, puis tu choisis de l’ajouter à ton journal ou de remplacer les mêmes dates."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fud AI से एक्सपोर्ट की गई JSON फ़ाइल पढ़ता है। पहले आप देखते हैं कि उसमें क्या है, फिर उसे डायरी में जोड़ना या उन्हीं तारीख़ों को बदलना चुनते हैं।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legge un file JSON esportato da Fud AI. Prima vedi cosa contiene, poi scegli se aggiungerlo al diario o sostituire le stesse date."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fud AIから書き出したJSONファイルを読み込みます。先に内容を確認してから、日記に追加するか、同じ日付を置き換えるかを選べます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fud AI에서 내보낸 JSON 파일을 읽어요. 먼저 내용을 확인한 뒤 일기에 추가할지, 같은 날짜를 바꿀지 선택해요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leest een JSON-bestand dat uit Fud AI is geëxporteerd. Je ziet eerst wat erin staat en kiest dan of je het toevoegt aan je dagboek of dezelfde datums vervangt."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odczytuje plik JSON wyeksportowany z Fud AI. Najpierw widzisz jego zawartość, a potem wybierasz, czy dodać ją do dziennika, czy zastąpić te same dni."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lê um arquivo JSON exportado do Fud AI. Você vê primeiro o que há nele e depois escolhe adicionar ao diário ou substituir as mesmas datas."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Citește un fișier JSON exportat din Fud AI. Vezi întâi ce conține, apoi alegi dacă îl adaugi în jurnal sau înlocuiești aceleași date."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Читает файл JSON, экспортированный из Fud AI. Сначала вы увидите его содержимое, а потом решите, добавить его в дневник или заменить те же даты."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fud AI’dan dışa aktarılan bir JSON dosyasını okur. Önce içeriğini görürsün, sonra günlüğüne eklemeyi veya aynı tarihleri değiştirmeyi seçersin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Читає файл JSON, експортований із Fud AI. Спершу ви побачите його вміст, а потім вирішите, додати його до щоденника чи замінити ті самі дати."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "读取从 Fud AI 导出的 JSON 文件。你可以先查看内容，再选择添加到日记或替换相同日期。"
+          }
+        }
+      }
+    },
+    "Reminds you at this time if you haven’t logged any food today, so you don’t lose your streak." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يذكّرك في هذا الوقت إذا لم تسجل أي طعام اليوم، حتى لا تنقطع سلسلتك."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu gün heç bir qida qeyd etməmisənsə, seriyanı itirməmək üçün bu saatda xatırladır."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V tento čas tě upozorní, pokud dnes ještě nemáš zapsané žádné jídlo, ať nepřijdeš o sérii."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erinnert dich zu dieser Zeit, wenn du heute noch kein Essen eingetragen hast, damit deine Serie nicht abreißt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te avisa a esta hora si hoy no has registrado ninguna comida, para que no pierdas tu racha."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te prévient à cette heure si tu n’as noté aucun repas aujourd’hui, pour ne pas perdre ta série."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अगर आज आपने कोई खाना लॉग नहीं किया है तो इस समय याद दिलाता है, ताकि आपकी स्ट्रीक न टूटे।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ti avvisa a quest’ora se oggi non hai registrato alcun cibo, così non perdi la serie."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日まだ食事を記録していない場合、連続記録が途切れないようにこの時刻にお知らせします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘 아직 음식을 기록하지 않았다면 연속 기록이 끊기지 않도록 이 시간에 알려줘요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Herinnert je op deze tijd als je vandaag nog geen eten hebt gelogd, zodat je je reeks niet verliest."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przypomina o tej godzinie, jeśli dziś nie zapisano jeszcze jedzenia, żeby Twoja seria się nie przerwała."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avisa neste horário se você ainda não registrou comida hoje, para não perder sua sequência."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te anunță la această oră dacă nu ai înregistrat nicio mâncare azi, ca să nu îți pierzi seria."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Напомнит в это время, если сегодня ещё нет записей о еде, чтобы не прервалась серия."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bugün hiç yiyecek kaydetmediysen serini kaybetmemen için bu saatte hatırlatır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нагадає в цей час, якщо сьогодні ще немає записів про їжу, щоб не перервалася серія."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果你今天还没有记录任何食物，会在这个时间提醒你，避免连续记录中断。"
+          }
+        }
+      }
+    },
+    "Reminds you to drink water once a day, or every few hours between the times you choose." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يذكّرك بشرب الماء مرة في اليوم، أو كل بضع ساعات بين الوقتين اللذين تختارهما."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gündə bir dəfə və ya seçdiyin saatlar arasında bir neçə saatdan bir su içməyi xatırladır."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Připomene pití vody jednou denně, nebo každých pár hodin mezi časy, které zvolíš."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erinnert dich einmal am Tag ans Trinken oder alle paar Stunden zwischen den Zeiten, die du wählst."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te recuerda beber agua una vez al día, o cada pocas horas entre las horas que elijas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te rappelle de boire de l’eau une fois par jour, ou toutes les quelques heures entre les heures que tu choisis."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "दिन में एक बार, या आपके चुने समय के बीच हर कुछ घंटों में पानी पीने की याद दिलाता है।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ti ricorda di bere acqua una volta al giorno, oppure ogni poche ore tra gli orari che scegli."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1日1回、または選んだ時間帯に数時間ごとに、水分補給をお知らせします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "하루에 한 번, 또는 선택한 시간 사이에 몇 시간마다 물 마시기를 알려줘요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Herinnert je één keer per dag aan water drinken, of om de paar uur tussen de tijden die je kiest."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przypomina o piciu wody raz dziennie albo co kilka godzin w wybranych przez Ciebie godzinach."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lembra você de beber água uma vez por dia, ou a cada poucas horas entre os horários que você escolher."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Îți amintește să bei apă o dată pe zi sau la câteva ore, între orele alese de tine."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Напоминает пить воду раз в день или каждые несколько часов в выбранное вами время."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Günde bir kez veya seçtiğin saatler arasında birkaç saatte bir su içmeni hatırlatır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нагадує пити воду раз на день або кожні кілька годин у вибраний вами час."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每天提醒你喝水一次，或在你选择的时间段内每隔几小时提醒一次。"
+          }
+        }
+      }
+    },
+    "Reminds you to log each meal at the time you set. These come every day, even if you’ve already logged the meal." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يذكّرك بتسجيل كل وجبة في الوقت الذي تحدده. تصل التذكيرات كل يوم، حتى لو سجلت الوجبة بالفعل."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hər yeməyi təyin etdiyin vaxtda qeyd etməyi xatırladır. Yeməyi artıq qeyd etsən belə, hər gün gəlir."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Připomene zápis každého jídla v nastavený čas. Chodí každý den, i když už jídlo zapsané máš."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erinnert dich zur eingestellten Zeit daran, jede Mahlzeit einzutragen. Die Erinnerungen kommen täglich, auch wenn die Mahlzeit schon eingetragen ist."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te recuerda registrar cada comida a la hora que fijes. Llegan todos los días, aunque ya hayas registrado la comida."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te rappelle de noter chaque repas à l’heure choisie. Ces rappels arrivent tous les jours, même si le repas est déjà noté."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके तय समय पर हर भोजन लॉग करने की याद दिलाता है। ये हर दिन आते हैं, भले ही आप वह भोजन लॉग कर चुके हों।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ti ricorda di registrare ogni pasto all’ora impostata. Arrivano ogni giorno, anche se hai già registrato il pasto."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定した時刻に各食事の記録をお知らせします。すでに記録していても毎日届きます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정한 시간에 식사 기록을 알려줘요. 이미 기록했더라도 매일 와요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Herinnert je op de ingestelde tijd aan het loggen van elke maaltijd. Ze komen elke dag, ook als je de maaltijd al hebt gelogd."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przypomina o zapisaniu każdego posiłku o ustawionej godzinie. Przychodzą codziennie, nawet jeśli posiłek jest już zapisany."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lembra você de registrar cada refeição no horário definido. Chegam todos os dias, mesmo que a refeição já esteja registrada."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Îți amintește să înregistrezi fiecare masă la ora setată. Vin în fiecare zi, chiar dacă ai înregistrat deja masa."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Напоминает записать каждый приём пищи в заданное время. Приходит каждый день, даже если приём пищи уже записан."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Her öğünü belirlediğin saatte kaydetmeni hatırlatır. Öğünü zaten kaydetmiş olsan bile her gün gelir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нагадує записати кожен прийом їжі в заданий час. Надходить щодня, навіть якщо прийом їжі вже записано."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在你设定的时间提醒你记录每一餐。即使已经记录过，也会每天提醒。"
+          }
+        }
+      }
+    },
+    "Reminds you to log your body fat. It’s skipped on days you’ve already logged it." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يذكّرك بتسجيل نسبة الدهون. يُتخطى في الأيام التي سجلتها فيها بالفعل."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bədən yağını qeyd etməyi xatırladır. Artıq qeyd etdiyin günlərdə ötürülür."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Připomene zápis tělesného tuku. Ve dnech, kdy už ho máš zapsaný, se vynechá."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erinnert dich daran, deinen Körperfettanteil einzutragen. Entfällt an Tagen, an denen du das schon getan hast."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te recuerda registrar tu grasa corporal. Se omite los días en que ya la has registrado."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te rappelle de noter ta graisse corporelle. Ignoré les jours où c’est déjà fait."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बॉडी फैट लॉग करने की याद दिलाता है। जिन दिनों आप इसे लॉग कर चुके हों, उन दिनों नहीं आता।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ti ricorda di registrare il grasso corporeo. Viene saltato nei giorni in cui l’hai già registrato."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "体脂肪の記録をお知らせします。すでに記録した日は届きません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "체지방 기록을 알려줘요. 이미 기록한 날에는 오지 않아요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Herinnert je aan het loggen van je vetpercentage. Wordt overgeslagen op dagen dat je dat al hebt gedaan."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przypomina o zapisaniu tkanki tłuszczowej. Pomijane w dni, w których jest już zapisana."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lembra você de registrar a gordura corporal. É ignorado nos dias em que você já registrou."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Îți amintește să înregistrezi grăsimea corporală. Se omite în zilele în care ai făcut-o deja."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Напоминает записать процент жира. Не приходит в дни, когда он уже записан."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vücut yağını kaydetmeni hatırlatır. Zaten kaydettiğin günlerde atlanır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нагадує записати відсоток жиру. Не надходить у дні, коли його вже записано."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "提醒你记录体脂。已记录的日子会跳过。"
+          }
+        }
+      }
+    },
+    "Reminds you to weigh in. It’s skipped on days you’ve already logged your weight." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يذكّرك بقياس وزنك. يُتخطى في الأيام التي سجلت فيها وزنك بالفعل."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çəkilməyi xatırladır. Çəkini artıq qeyd etdiyin günlərdə ötürülür."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Připomene vážení. Ve dnech, kdy už máš váhu zapsanou, se vynechá."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erinnert dich ans Wiegen. Entfällt an Tagen, an denen du dein Gewicht schon eingetragen hast."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te recuerda pesarte. Se omite los días en que ya has registrado tu peso."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te rappelle de te peser. Ignoré les jours où tu as déjà noté ton poids."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वज़न लेने की याद दिलाता है। जिन दिनों आप वज़न लॉग कर चुके हों, उन दिनों नहीं आता।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ti ricorda di pesarti. Viene saltato nei giorni in cui hai già registrato il peso."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "体重測定をお知らせします。すでに体重を記録した日は届きません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "체중 측정을 알려줘요. 이미 체중을 기록한 날에는 오지 않아요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Herinnert je aan het wegen. Wordt overgeslagen op dagen dat je je gewicht al hebt gelogd."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przypomina o ważeniu. Pomijane w dni, w których waga jest już zapisana."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lembra você de se pesar. É ignorado nos dias em que você já registrou o peso."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Îți amintește să te cântărești. Se omite în zilele în care ți-ai înregistrat deja greutatea."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Напоминает взвеситься. Не приходит в дни, когда вес уже записан."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tartılmanı hatırlatır. Kilonu zaten kaydettiğin günlerde atlanır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нагадує зважитися. Не надходить у дні, коли вагу вже записано."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "提醒你称体重。已记录体重的日子会跳过。"
+          }
+        }
+      }
+    },
+    "Saves your food diary as a file to keep or share. Choose JSON if you want to import it again later." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يحفظ يوميات طعامك في ملف للاحتفاظ به أو مشاركته. اختر JSON إذا أردت استيراده مرة أخرى لاحقًا."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qida gündəliyini saxlamaq və ya paylaşmaq üçün fayla yazır. Sonra yenidən idxal etmək istəyirsənsə, JSON seç."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uloží deník jídel do souboru, který si můžeš nechat nebo sdílet. Zvol JSON, pokud ho budeš chtít později znovu importovat."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speichert dein Ernährungstagebuch als Datei zum Aufbewahren oder Teilen. Wähle JSON, wenn du sie später wieder importieren möchtest."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda tu diario de comidas en un archivo para conservarlo o compartirlo. Elige JSON si quieres volver a importarlo más adelante."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistre ton journal alimentaire dans un fichier à garder ou à partager. Choisis JSON si tu veux le réimporter plus tard."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपकी फ़ूड डायरी को रखने या शेयर करने के लिए फ़ाइल में सेव करता है। बाद में फिर इंपोर्ट करना हो तो JSON चुनें।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva il diario alimentare in un file da conservare o condividere. Scegli JSON se vuoi importarlo di nuovo in seguito."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "食事日記を、保管や共有ができるファイルに保存します。後で読み込み直す場合はJSONを選んでください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "식사 일기를 보관하거나 공유할 수 있는 파일로 저장해요. 나중에 다시 가져오려면 JSON을 선택하세요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slaat je voedingsdagboek op als bestand om te bewaren of te delen. Kies JSON als je het later weer wilt importeren."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapisuje dziennik jedzenia w pliku do zachowania lub udostępnienia. Wybierz JSON, jeśli chcesz go później zaimportować."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva seu diário alimentar em um arquivo para guardar ou compartilhar. Escolha JSON se quiser importá-lo de novo depois."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvează jurnalul alimentar într-un fișier de păstrat sau de distribuit. Alege JSON dacă vrei să îl imporți din nou mai târziu."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохраняет дневник питания в файл, который можно хранить или отправить. Выберите JSON, если захотите потом импортировать его снова."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yiyecek günlüğünü saklamak veya paylaşmak için dosyaya kaydeder. Daha sonra yeniden içe aktarmak istiyorsan JSON seç."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зберігає щоденник харчування у файл, який можна зберегти або надіслати. Виберіть JSON, якщо захочете згодом імпортувати його знову."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "把饮食日记保存为文件，方便保留或分享。如果以后想重新导入，请选择 JSON。"
+          }
+        }
+      }
+    },
+    "Shows energy in calories or kilojoules. Only the display changes; your logs and goals stay the same. 1 kcal is about 4.2 kJ." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يعرض الطاقة بالسعرات الحرارية أو بالكيلوجول. يتغير العرض فقط، وتبقى سجلاتك وأهدافك كما هي. 1 سعرة تساوي نحو 4.2 كيلوجول."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enerjini kalori və ya kilocoulla göstərir. Yalnız görünüş dəyişir; qeydlərin və hədəflərin eyni qalır. 1 kkal təxminən 4,2 kC-dur."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zobrazuje energii v kaloriích nebo kilojoulech. Mění se jen zobrazení, záznamy a cíle zůstávají stejné. 1 kcal je asi 4,2 kJ."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeigt Energie in Kalorien oder Kilojoule an. Nur die Anzeige ändert sich, deine Einträge und Ziele bleiben gleich. 1 kcal entspricht etwa 4,2 kJ."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muestra la energía en calorías o kilojulios. Solo cambia la visualización; tus registros y objetivos siguen igual. 1 kcal son unos 4,2 kJ."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Affiche l’énergie en calories ou en kilojoules. Seul l’affichage change ; ton journal et tes objectifs restent les mêmes. 1 kcal vaut environ 4,2 kJ."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ऊर्जा को कैलोरी या किलोजूल में दिखाता है। सिर्फ़ दिखाने का तरीका बदलता है; आपके रिकॉर्ड और लक्ष्य वही रहते हैं। 1 kcal लगभग 4.2 kJ के बराबर है।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra l’energia in calorie o kilojoule. Cambia solo la visualizzazione; registri e obiettivi restano uguali. 1 kcal equivale a circa 4,2 kJ."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "エネルギーをカロリーまたはキロジュールで表示します。変わるのは表示だけで、記録や目標はそのままです。1 kcalは約4.2 kJです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "에너지를 칼로리나 킬로줄로 표시해요. 표시만 바뀌고 기록과 목표는 그대로예요. 1 kcal은 약 4.2 kJ이에요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toont energie in calorieën of kilojoule. Alleen de weergave verandert; je logboek en doelen blijven gelijk. 1 kcal is ongeveer 4,2 kJ."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokazuje energię w kaloriach lub kilodżulach. Zmienia się tylko sposób wyświetlania; wpisy i cele pozostają takie same. 1 kcal to około 4,2 kJ."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra a energia em calorias ou quilojoules. Só a exibição muda; seus registros e metas continuam iguais. 1 kcal equivale a cerca de 4,2 kJ."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afișează energia în calorii sau kilojouli. Se schimbă doar afișarea; înregistrările și obiectivele rămân la fel. 1 kcal înseamnă aproximativ 4,2 kJ."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показывает энергию в калориях или килоджоулях. Меняется только отображение, записи и цели остаются прежними. 1 ккал — это около 4,2 кДж."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enerjiyi kalori veya kilojul olarak gösterir. Yalnızca gösterim değişir; kayıtların ve hedeflerin aynı kalır. 1 kcal yaklaşık 4,2 kJ’dir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показує енергію в калоріях або кілоджоулях. Змінюється лише відображення, записи й цілі лишаються тими самими. 1 ккал — це близько 4,2 кДж."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以卡路里或千焦显示能量。只改变显示方式，你的记录和目标不变。1 千卡约等于 4.2 千焦。"
+          }
+        }
+      }
+    },
+    "Shows what you’ve eaten today and how much of your goal is left." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يعرض ما أكلته اليوم وما تبقى من هدفك."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu gün nə qədər yediyini və hədəfindən nə qədər qaldığını göstərir."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukáže, co jsi dnes snědl/a a kolik zbývá z tvého cíle."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeigt, was du heute gegessen hast und wie viel von deinem Ziel noch übrig ist."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muestra lo que has comido hoy y cuánto te queda de tu objetivo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Montre ce que tu as mangé aujourd’hui et ce qu’il reste de ton objectif."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "दिखाता है कि आज आपने कितना खाया और लक्ष्य में कितना बचा है।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra cosa hai mangiato oggi e quanto resta del tuo obiettivo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日食べた量と、目標までの残りを表示します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘 먹은 양과 목표까지 남은 양을 보여줘요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laat zien wat je vandaag hebt gegeten en hoeveel er van je doel over is."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokazuje, ile dziś zjedzono i ile zostało z Twojego celu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra o que você comeu hoje e quanto falta da sua meta."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arată ce ai mâncat azi și cât a mai rămas din obiectiv."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показывает, сколько вы сегодня съели и сколько осталось до цели."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bugün ne kadar yediğini ve hedefinden ne kadar kaldığını gösterir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показує, скільки ви сьогодні з’їли і скільки лишилося до цілі."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "显示你今天吃了多少，以及目标还剩多少。"
+          }
+        }
+      }
+    },
+    "Small vibrations when you tap or change something in Fud AI. Other apps aren’t affected." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اهتزازات خفيفة عند الضغط على شيء أو تغييره في Fud AI. لا تتأثر التطبيقات الأخرى."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fud AI-da nəyəsə toxunanda və ya nəyisə dəyişəndə kiçik titrəyişlər. Digər tətbiqlərə təsir etmir."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drobné vibrace, když ve Fud AI na něco klepneš nebo něco změníš. Ostatních aplikací se to netýká."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kleine Vibrationen, wenn du in Fud AI etwas antippst oder änderst. Andere Apps sind nicht betroffen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pequeñas vibraciones al tocar o cambiar algo en Fud AI. No afecta a otras apps."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De petites vibrations quand tu touches ou modifies quelque chose dans Fud AI. Les autres apps ne sont pas concernées."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fud AI में कुछ टैप करने या बदलने पर हल्के कंपन। दूसरे ऐप पर असर नहीं पड़ता।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Piccole vibrazioni quando tocchi o cambi qualcosa in Fud AI. Le altre app non sono interessate."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fud AIでタップしたり変更したりしたときの小さな振動です。ほかのアプリには影響しません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fud AI에서 무언가를 탭하거나 바꿀 때 나는 작은 진동이에요. 다른 앱에는 영향이 없어요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kleine trillingen wanneer je in Fud AI iets aantikt of wijzigt. Andere apps merken er niets van."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drobne wibracje, gdy czegoś dotykasz lub coś zmieniasz w Fud AI. Nie wpływa to na inne aplikacje."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pequenas vibrações quando você toca ou muda algo no Fud AI. Outros apps não são afetados."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vibrații mici când atingi sau schimbi ceva în Fud AI. Celelalte aplicații nu sunt afectate."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Лёгкая вибрация, когда вы нажимаете или меняете что-то в Fud AI. На другие приложения не влияет."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fud AI’da bir şeye dokunduğunda veya bir şeyi değiştirdiğinde küçük titreşimler. Diğer uygulamalar etkilenmez."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Легка вібрація, коли ви торкаєтеся чи змінюєте щось у Fud AI. На інші застосунки не впливає."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 Fud AI 中点按或更改内容时的轻微振动。不影响其他 App。"
+          }
+        }
+      }
+    },
+    "The AI model for typed food, Coach, voice transcripts and Adaptive Goals. The backup is used when the primary one fails." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نموذج الذكاء الاصطناعي للطعام المكتوب والمدرب ونصوص الصوت والأهداف التكيفية. يُستخدم الاحتياطي عند فشل الأساسي."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yazılan qidalar, Məşqçi, səs transkriptləri və adaptiv hədəflər üçün süni intellekt modeli. Əsas model işləməyəndə ehtiyat istifadə olunur."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Model AI pro psané jídlo, Kouče, hlasové přepisy a adaptivní cíle. Záložní se použije, když primární selže."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das KI-Modell für getipptes Essen, Coach, Sprachtranskripte und adaptive Ziele. Der Ersatz springt ein, wenn das primäre Modell ausfällt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El modelo de IA para la comida escrita, Coach, las transcripciones de voz y los objetivos adaptativos. El de respaldo se usa cuando falla el principal."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le modèle d’IA pour les repas saisis au clavier, Coach, les transcriptions vocales et les objectifs adaptatifs. Le modèle de secours sert quand le principal échoue."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "टाइप किए गए खाने, कोच, वॉइस ट्रांसक्रिप्ट और अनुकूली लक्ष्यों के लिए AI मॉडल। मुख्य मॉडल के विफल होने पर बैकअप काम आता है।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il modello IA per i pasti scritti, Coach, le trascrizioni vocali e gli obiettivi adattivi. Quello di riserva si usa quando il principale non funziona."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "入力した食事、コーチ、音声の文字起こし、適応型目標に使うAIモデルです。メインが失敗したときは予備が使われます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "직접 입력한 음식, 코치, 음성 기록, 적응형 목표에 쓰는 AI 모델이에요. 주요 모델이 실패하면 예비 모델을 사용해요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het AI-model voor getypt eten, Coach, spraaktranscripties en adaptieve doelen. De reserve wordt gebruikt als het primaire model uitvalt."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Model AI do wpisywanego jedzenia, Trenera, transkrypcji głosu i celów adaptacyjnych. Zapasowy działa, gdy główny zawiedzie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O modelo de IA para comida digitada, Coach, transcrições de voz e metas adaptativas. O reserva é usado quando o principal falha."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modelul AI pentru mâncarea scrisă, Antrenor, transcrierile vocale și obiectivele adaptive. Rezerva se folosește când modelul principal dă greș."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Модель ИИ для еды, введённой текстом, «Тренера», расшифровок голоса и адаптивных целей. Резервная используется, если основная не сработала."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yazılan yiyecekler, Koç, ses dökümleri ve Uyarlanabilir Hedefler için yapay zekâ modeli. Birincil model başarısız olunca yedek kullanılır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Модель ШІ для їжі, введеної текстом, «Тренера», розшифровок голосу й адаптивних цілей. Резервна використовується, якщо основна не спрацювала."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用于文字输入的食物、教练、语音转写和自适应目标的 AI 模型。主要模型失败时使用备用模型。"
+          }
+        }
+      }
+    },
+    "The AI model that reads your food photos and nutrition labels. The backup is used when the primary one fails." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نموذج الذكاء الاصطناعي الذي يقرأ صور طعامك وملصقات القيم الغذائية. يُستخدم الاحتياطي عند فشل الأساسي."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yemək fotolarını və qida etiketlərini oxuyan süni intellekt modeli. Əsas model işləməyəndə ehtiyat istifadə olunur."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Model AI, který čte fotky jídla a nutriční etikety. Záložní se použije, když primární selže."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das KI-Modell, das deine Essensfotos und Nährwerttabellen liest. Der Ersatz springt ein, wenn das primäre Modell ausfällt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El modelo de IA que lee tus fotos de comida y las etiquetas nutricionales. El de respaldo se usa cuando falla el principal."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le modèle d’IA qui lit tes photos de repas et les étiquettes nutritionnelles. Le modèle de secours sert quand le principal échoue."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वह AI मॉडल जो आपके खाने की फ़ोटो और पोषण लेबल पढ़ता है। मुख्य मॉडल के विफल होने पर बैकअप काम आता है।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il modello IA che legge le foto dei pasti e le etichette nutrizionali. Quello di riserva si usa quando il principale non funziona."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "食事の写真と栄養成分表示を読み取るAIモデルです。メインが失敗したときは予備が使われます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음식 사진과 영양 성분표를 읽는 AI 모델이에요. 주요 모델이 실패하면 예비 모델을 사용해요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het AI-model dat je eetfoto’s en voedingsetiketten leest. De reserve wordt gebruikt als het primaire model uitvalt."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Model AI, który odczytuje zdjęcia jedzenia i etykiety. Zapasowy działa, gdy główny zawiedzie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O modelo de IA que lê suas fotos de comida e rótulos nutricionais. O reserva é usado quando o principal falha."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modelul AI care citește fotografiile cu mâncare și etichetele nutriționale. Rezerva se folosește când modelul principal dă greș."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Модель ИИ, которая читает фото еды и этикетки. Резервная используется, если основная не сработала."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yemek fotoğraflarını ve besin etiketlerini okuyan yapay zekâ modeli. Birincil model başarısız olunca yedek kullanılır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Модель ШІ, яка читає фото їжі та етикетки. Резервна використовується, якщо основна не спрацювала."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "读取食物照片和营养标签的 AI 模型。主要模型失败时使用备用模型。"
+          }
+        }
+      }
+    },
+    "The body fat percentage you’re working toward. Progress and Coach use it. It doesn’t change your calories." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نسبة الدهون التي تسعى إليها. يستخدمها التقدم والمدرب، ولا تغيّر سعراتك."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çatmaq istədiyin bədən yağı faizi. Tərəqqi və Məşqçi ondan istifadə edir. Kalorilərini dəyişmir."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Procento tělesného tuku, ke kterému směřuješ. Používá ho Pokrok a Kouč. Tvé kalorie nemění."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Körperfettanteil, auf den du hinarbeitest. Fortschritt und Coach verwenden ihn. Deine Kalorien ändert er nicht."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El porcentaje de grasa corporal al que quieres llegar. Lo usan Progreso y Coach. No cambia tus calorías."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le pourcentage de graisse corporelle que tu vises. Progrès et Coach l’utilisent. Il ne change pas tes calories."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वह बॉडी फैट प्रतिशत जिस तक आप पहुँचना चाहते हैं। प्रगति और कोच इसका इस्तेमाल करते हैं। इससे आपकी कैलोरी नहीं बदलती।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La percentuale di grasso corporeo a cui punti. La usano Progressi e Coach. Non cambia le tue calorie."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目指している体脂肪率です。「進捗」と「コーチ」で使われます。カロリー目標は変わりません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "목표로 하는 체지방률이에요. 진행 상황과 코치에서 사용해요. 칼로리는 바뀌지 않아요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het vetpercentage waar je naartoe werkt. Voortgang en Coach gebruiken het. Je calorieën veranderen er niet door."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Procent tkanki tłuszczowej, do którego dążysz. Korzystają z niego Postęp i Trener. Nie zmienia Twoich kalorii."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O percentual de gordura corporal que você quer alcançar. Progresso e Coach usam esse valor. Ele não muda suas calorias."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Procentul de grăsime corporală la care vrei să ajungi. Îl folosesc Progres și Antrenor. Nu îți schimbă caloriile."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Процент жира, к которому вы стремитесь. Его используют «Прогресс» и «Тренер». На калории он не влияет."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ulaşmak istediğin vücut yağ oranı. İlerleme ve Koç bunu kullanır. Kalorilerini değiştirmez."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відсоток жиру, до якого ви прагнете. Його використовують «Прогрес» і «Тренер». На калорії він не впливає."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你想达到的体脂率。“进度”和“教练”会用到它。它不会改变你的热量目标。"
+          }
+        }
+      }
+    },
+    "The first day of the week in your diary and in weekly charts and summaries." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أول يوم في الأسبوع في يومياتك وفي الرسوم البيانية والملخصات الأسبوعية."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gündəlikdə, həftəlik qrafiklərdə və xülasələrdə həftənin ilk günü."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "První den týdne v deníku a v týdenních grafech a souhrnech."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der erste Tag der Woche in deinem Tagebuch sowie in Wochendiagrammen und Zusammenfassungen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El primer día de la semana en tu diario y en los gráficos y resúmenes semanales."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le premier jour de la semaine dans ton journal et dans les graphiques et résumés hebdomadaires."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपकी डायरी और साप्ताहिक चार्ट व सारांश में हफ़्ते का पहला दिन।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il primo giorno della settimana nel diario e nei grafici e riepiloghi settimanali."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "日記や週間グラフ、まとめで週の始まりになる曜日です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일기와 주간 차트, 요약에서 한 주가 시작되는 요일이에요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De eerste dag van de week in je dagboek en in weekgrafieken en -overzichten."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pierwszy dzień tygodnia w dzienniku oraz na tygodniowych wykresach i w podsumowaniach."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O primeiro dia da semana no seu diário e nos gráficos e resumos semanais."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prima zi a săptămânii în jurnal și în graficele și rezumatele săptămânale."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Первый день недели в дневнике, а также в недельных графиках и сводках."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Günlüğünde, haftalık grafiklerde ve özetlerde haftanın ilk günü."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перший день тижня в щоденнику, а також у тижневих графіках і підсумках."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "日记以及每周图表和总结中一周的第一天。"
+          }
+        }
+      }
+    },
+    "The longest answer the AI can write. Raise it if answers get cut off. Longer answers can cost more with your own key." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أطول رد يمكن للذكاء الاصطناعي كتابته. زِده إذا كانت الردود تنقطع. قد تكلف الردود الأطول أكثر مع مفتاحك الخاص."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Süni intellektin yaza biləcəyi ən uzun cavab. Cavablar yarımçıq kəsilirsə, artır. Öz açarınla daha uzun cavablar daha baha başa gələ bilər."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nejdelší odpověď, kterou může AI napsat. Zvyš, pokud jsou odpovědi useknuté. S vlastním klíčem mohou delší odpovědi stát víc."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die längste Antwort, die die KI schreiben kann. Erhöhe den Wert, wenn Antworten abgeschnitten werden. Längere Antworten können mit eigenem Schlüssel mehr kosten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La respuesta más larga que puede escribir la IA. Auméntalo si las respuestas se cortan. Con tu propia clave, las respuestas más largas pueden costar más."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La réponse la plus longue que l’IA peut écrire. Augmente cette valeur si les réponses sont coupées. Avec ta propre clé, des réponses plus longues peuvent coûter plus cher."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI ज़्यादा से ज़्यादा कितना लंबा जवाब लिख सकता है। जवाब बीच में कट जाएँ तो इसे बढ़ाएँ। अपनी कुंजी के साथ लंबे जवाब महँगे हो सकते हैं।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La risposta più lunga che l’IA può scrivere. Aumentala se le risposte vengono tagliate. Con la tua chiave, risposte più lunghe possono costare di più."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AIが書ける回答の最大の長さです。回答が途中で切れる場合は増やしてください。自分のキーでは、長い回答ほど料金が高くなることがあります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI가 쓸 수 있는 답변의 최대 길이예요. 답변이 중간에 끊기면 늘리세요. 내 키를 쓰면 긴 답변의 비용이 더 들 수 있어요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het langste antwoord dat de AI kan schrijven. Verhoog dit als antwoorden worden afgekapt. Langere antwoorden kunnen met je eigen sleutel meer kosten."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Najdłuższa odpowiedź, jaką może napisać AI. Zwiększ, jeśli odpowiedzi są ucinane. Przy własnym kluczu dłuższe odpowiedzi mogą kosztować więcej."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A resposta mais longa que a IA pode escrever. Aumente se as respostas forem cortadas. Com sua própria chave, respostas mais longas podem custar mais."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cel mai lung răspuns pe care îl poate scrie AI. Mărește valoarea dacă răspunsurile sunt tăiate. Cu propria cheie, răspunsurile mai lungi pot costa mai mult."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Самый длинный ответ, который может написать ИИ. Увеличьте, если ответы обрываются. Со своим ключом длинные ответы могут стоить дороже."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yapay zekânın yazabileceği en uzun yanıt. Yanıtlar yarıda kesiliyorsa artır. Kendi anahtarınla daha uzun yanıtlar daha pahalı olabilir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Найдовша відповідь, яку може написати ШІ. Збільште, якщо відповіді обриваються. Зі своїм ключем довші відповіді можуть коштувати більше."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI 能写出的最长回答。如果回答被截断，请调高。使用自己的密钥时，更长的回答可能花费更多。"
+          }
+        }
+      }
+    },
+    "The main switch for reminders. Turn it on, then choose the ones you want below." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المفتاح الرئيسي للتذكيرات. شغّله ثم اختر ما تريده في الأسفل."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xatırlatmaların əsas açarı. Onu yandır, sonra aşağıdan istədiklərini seç."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hlavní přepínač připomenutí. Zapni ho a níže vyber, která chceš."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Hauptschalter für Erinnerungen. Schalte ihn ein und wähle darunter aus, welche du möchtest."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El interruptor principal de los recordatorios. Actívalo y elige abajo los que quieras."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’interrupteur principal des rappels. Active-le, puis choisis ci-dessous ceux que tu veux."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रिमाइंडर का मुख्य स्विच। इसे चालू करें, फिर नीचे से अपनी पसंद के रिमाइंडर चुनें।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’interruttore principale dei promemoria. Attivalo, poi scegli qui sotto quelli che vuoi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リマインダー全体のスイッチです。オンにしてから、下で必要なものを選んでください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "알림의 기본 스위치예요. 켠 다음 아래에서 원하는 알림을 고르세요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De hoofdschakelaar voor herinneringen. Zet hem aan en kies hieronder welke je wilt."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Główny przełącznik przypomnień. Włącz go, a potem wybierz poniżej te, które chcesz."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A chave principal dos lembretes. Ative e escolha abaixo os que você quer."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comutatorul principal pentru mementouri. Activează-l, apoi alege mai jos ce vrei să primești."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Главный переключатель напоминаний. Включите его и выберите ниже нужные."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hatırlatmaların ana anahtarı. Aç, sonra aşağıdan istediklerini seç."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Головний перемикач нагадувань. Увімкніть його й виберіть нижче потрібні."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "提醒的总开关。打开后，在下方选择你需要的提醒。"
+          }
+        }
+      }
+    },
+    "The weight you want to reach. Fud AI uses it to forecast when you’ll get there, and updates the date when you log food or weigh in." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الوزن الذي تريد الوصول إليه. يستخدمه Fud AI لتوقع موعد وصولك، ويحدّث التاريخ عندما تسجل طعامًا أو وزنك."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çatmaq istədiyin çəki. Fud AI bununla ora nə vaxt çatacağını proqnozlaşdırır və qida və ya çəki qeyd edəndə tarixi yeniləyir."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Váha, které chceš dosáhnout. Fud AI podle ní předpovídá, kdy se tam dostaneš, a datum aktualizuje, když zapíšeš jídlo nebo váhu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Gewicht, das du erreichen möchtest. Fud AI sagt damit voraus, wann du dort ankommst, und aktualisiert das Datum, wenn du Essen oder dein Gewicht einträgst."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El peso al que quieres llegar. Fud AI lo usa para prever cuándo lo alcanzarás y actualiza la fecha cuando registras comida o te pesas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le poids que tu veux atteindre. Fud AI s’en sert pour prévoir quand tu y arriveras et met la date à jour quand tu notes un repas ou une pesée."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वह वज़न जिस तक आप पहुँचना चाहते हैं। Fud AI इससे अनुमान लगाता है कि आप वहाँ कब पहुँचेंगे, और खाना या वज़न लॉग करने पर तारीख़ अपडेट करता है।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il peso che vuoi raggiungere. Fud AI lo usa per prevedere quando ci arriverai e aggiorna la data quando registri cibo o ti pesi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "到達したい体重です。Fud AIはこれをもとに到達時期を予測し、食事や体重を記録すると日付を更新します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "도달하고 싶은 체중이에요. Fud AI가 이 값으로 도달 시점을 예측하고, 식사나 체중을 기록하면 날짜를 업데이트해요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het gewicht dat je wilt bereiken. Fud AI voorspelt hiermee wanneer je er bent en werkt de datum bij als je eten of je gewicht logt."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waga, którą chcesz osiągnąć. Fud AI przewiduje na jej podstawie, kiedy to nastąpi, i aktualizuje datę, gdy zapisujesz jedzenie lub wagę."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O peso que você quer alcançar. O Fud AI usa esse valor para prever quando você vai chegar lá e atualiza a data quando você registra comida ou se pesa."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Greutatea la care vrei să ajungi. Fud AI o folosește ca să prevadă când vei ajunge acolo și actualizează data când înregistrezi mâncare sau te cântărești."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вес, которого вы хотите достичь. По нему Fud AI прогнозирует, когда это случится, и обновляет дату, когда вы записываете еду или вес."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ulaşmak istediğin kilo. Fud AI bununla oraya ne zaman varacağını tahmin eder ve yiyecek ya da kilo kaydettiğinde tarihi günceller."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вага, якої ви хочете досягти. За нею Fud AI прогнозує, коли це станеться, і оновлює дату, коли ви записуєте їжу чи вагу."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你想达到的体重。Fud AI 用它预测你何时能达到，并在你记录饮食或体重时更新日期。"
+          }
+        }
+      }
+    },
+    "This number moves slowly, so one big meal or one weigh-in barely changes it. With Adaptive Goals on, it updates about once a week." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يتغير هذا الرقم ببطء، فوجبة كبيرة واحدة أو قياس وزن واحد بالكاد يؤثر فيه. عند تشغيل الأهداف التكيفية، يُحدَّث مرة في الأسبوع تقريبًا."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu rəqəm yavaş dəyişir, ona görə bir böyük yemək və ya bir çəkilmə onu demək olar ki, dəyişmir. Adaptiv hədəflər açıq olanda təxminən həftədə bir dəfə yenilənir."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toto číslo se mění pomalu, takže jedno velké jídlo nebo jedno vážení s ním skoro nehne. Se zapnutými adaptivními cíli se aktualizuje zhruba jednou týdně."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Zahl ändert sich langsam. Eine große Mahlzeit oder ein einzelnes Wiegen verändert sie kaum. Mit adaptiven Zielen wird sie etwa einmal pro Woche aktualisiert."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta cifra cambia despacio: una comida grande o un solo pesaje apenas la mueven. Con los objetivos adaptativos activados, se actualiza más o menos una vez por semana."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce chiffre évolue lentement : un gros repas ou une seule pesée le change à peine. Avec les objectifs adaptatifs, il est mis à jour environ une fois par semaine."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह संख्या धीरे-धीरे बदलती है, इसलिए एक बड़ा भोजन या एक बार वज़न लेने से यह मुश्किल से बदलती है। अनुकूली लक्ष्य चालू होने पर यह लगभग हफ़्ते में एक बार अपडेट होती है।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questo numero cambia lentamente: un pasto abbondante o una sola pesata lo spostano appena. Con gli obiettivi adattivi attivi si aggiorna circa una volta a settimana."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この数値はゆっくり変わるため、一度の食べすぎや1回の体重測定ではほとんど動きません。適応型目標がオンのときは、週に1回ほど更新されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 숫자는 천천히 바뀌기 때문에 한 번 많이 먹거나 한 번 체중을 재는 것으로는 거의 움직이지 않아요. 적응형 목표를 켜면 일주일에 한 번쯤 업데이트돼요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dit getal verandert langzaam: één grote maaltijd of één weging maakt nauwelijks verschil. Met adaptieve doelen aan wordt het ongeveer één keer per week bijgewerkt."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ta liczba zmienia się powoli, więc jeden duży posiłek lub jedno ważenie prawie na nią nie wpływa. Przy włączonych celach adaptacyjnych aktualizuje się mniej więcej raz w tygodniu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esse número muda devagar: uma refeição grande ou uma única pesagem quase não o altera. Com as metas adaptativas ativadas, ele é atualizado cerca de uma vez por semana."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acest număr se schimbă încet, așa că o masă mare sau o singură cântărire abia îl mișcă. Cu obiectivele adaptive activate, se actualizează cam o dată pe săptămână."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Это число меняется медленно: один плотный приём пищи или одно взвешивание почти не влияют. С адаптивными целями оно обновляется примерно раз в неделю."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu sayı yavaş değişir; tek bir büyük öğün veya tek bir tartılma onu pek oynatmaz. Uyarlanabilir Hedefler açıkken yaklaşık haftada bir güncellenir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Це число змінюється повільно: одна велика страва чи одне зважування майже не впливає. З адаптивними цілями воно оновлюється приблизно раз на тиждень."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这个数字变化很慢，一顿大餐或一次称重几乎不会影响它。开启自适应目标后，大约每周更新一次。"
+          }
+        }
+      }
+    },
+    "Turns what you say into text, which your Text & Chat model then reads. If you’ve already saved a key for this provider, it’s used here too unless you add a separate one." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يحوّل ما تقوله إلى نص يقرؤه بعد ذلك نموذج النص والمحادثة. إذا كان لديك مفتاح محفوظ لهذا المزوّد، فسيُستخدم هنا أيضًا ما لم تضف مفتاحًا منفصلًا."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dediklərini mətnə çevirir, sonra onu Mətn və söhbət modelin oxuyur. Bu provayder üçün açar artıq saxlanılıbsa, ayrıca açar əlavə etməyincə burada da istifadə olunur."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Převádí to, co řekneš, na text, který pak čte tvůj model Text a chat. Pokud už máš pro tohoto poskytovatele uložený klíč, použije se i tady, dokud nepřidáš samostatný."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wandelt das, was du sagst, in Text um, den dann dein Modell für Text & Chat liest. Hast du für diesen Anbieter schon einen Schlüssel gespeichert, wird er auch hier verwendet, sofern du keinen eigenen hinzufügst."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Convierte lo que dices en texto, que después lee tu modelo de Texto y chat. Si ya guardaste una clave de este proveedor, también se usa aquí, salvo que añadas otra aparte."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transforme ce que tu dis en texte, que ton modèle Texte et chat lit ensuite. Si tu as déjà enregistré une clé pour ce fournisseur, elle sert aussi ici, sauf si tu en ajoutes une autre."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपकी बोली को टेक्स्ट में बदलता है, जिसे फिर आपका टेक्स्ट और चैट मॉडल पढ़ता है। अगर इस प्रदाता की कुंजी पहले से सेव है, तो अलग कुंजी न जोड़ने तक यहाँ भी वही इस्तेमाल होती है।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trasforma ciò che dici in testo, che poi viene letto dal tuo modello Testo e chat. Se hai già salvato una chiave per questo fornitore, viene usata anche qui, a meno che tu non ne aggiunga una separata."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "話した内容を文字にし、それを「テキストとチャット」のモデルが読み取ります。このプロバイダのキーが保存済みなら、別のキーを追加しないかぎりここでも使われます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "말한 내용을 텍스트로 바꾸고, 텍스트 및 채팅 모델이 그것을 읽어요. 이 제공업체의 키를 이미 저장했다면 별도 키를 추가하지 않는 한 여기서도 사용돼요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zet wat je zegt om in tekst, die daarna door je model voor Tekst en chat wordt gelezen. Heb je al een sleutel voor deze aanbieder opgeslagen, dan wordt die ook hier gebruikt, tenzij je een aparte toevoegt."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zamienia to, co mówisz, na tekst, który potem czyta Twój model Tekst i czat. Jeśli masz już zapisany klucz tego dostawcy, zostanie użyty także tutaj, chyba że dodasz osobny."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transforma o que você fala em texto, que depois é lido pelo seu modelo de Texto e chat. Se você já salvou uma chave deste provedor, ela também é usada aqui, a menos que você adicione outra."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transformă ce spui în text, pe care îl citește apoi modelul tău Text și chat. Dacă ai deja o cheie salvată pentru acest furnizor, se folosește și aici, dacă nu adaugi una separată."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Превращает вашу речь в текст, который затем читает модель «Текст и чат». Если ключ этого провайдера уже сохранён, он используется и здесь, пока вы не добавите отдельный."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Söylediklerini metne çevirir; metni sonra Metin ve sohbet modelin okur. Bu sağlayıcı için kayıtlı bir anahtarın varsa, ayrı bir tane eklemediğin sürece burada da kullanılır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перетворює ваше мовлення на текст, який потім читає модель «Текст і чат». Якщо ключ цього провайдера вже збережено, він використовується й тут, доки ви не додасте окремий."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "把你说的话转成文字，再由你的“文本和聊天”模型读取。如果你已保存该服务商的密钥，这里也会使用它，除非你另外添加一个。"
+          }
+        }
+      }
+    },
+    "Used when the main speech provider fails. Your phone’s built-in speech recognition recovers on its own, so it needs no backup." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يُستخدم عند فشل مزوّد الصوت الأساسي. ميزة التعرف على الكلام المدمجة في هاتفك تتعافى تلقائيًا، فلا تحتاج إلى احتياطي."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Əsas nitq provayderi işləməyəndə istifadə olunur. Telefonunun daxili nitq tanıması özü bərpa olunur, ona görə ehtiyat lazım deyil."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Použije se, když selže hlavní poskytovatel převodu řeči. Vestavěné rozpoznávání řeči v telefonu se zotaví samo, takže zálohu nepotřebuje."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird verwendet, wenn der primäre Anbieter für Spracherkennung ausfällt. Die eingebaute Spracherkennung deines Telefons fängt Fehler selbst ab und braucht keinen Ersatz."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se usa cuando falla el proveedor de voz principal. El reconocimiento de voz integrado de tu teléfono se recupera solo, así que no necesita respaldo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sert quand le fournisseur vocal principal échoue. La reconnaissance vocale intégrée à ton téléphone se rétablit toute seule et n’a pas besoin de secours."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मुख्य स्पीच प्रदाता के विफल होने पर इस्तेमाल होता है। आपके फ़ोन की अपनी स्पीच पहचान खुद सँभल जाती है, इसलिए उसे बैकअप नहीं चाहिए।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si usa quando il fornitore vocale principale non funziona. Il riconoscimento vocale integrato del telefono si riprende da solo, quindi non serve una riserva."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "メインの音声プロバイダが失敗したときに使われます。スマートフォン内蔵の音声認識は自動で復旧するため、予備は不要です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "주요 음성 제공업체가 실패하면 사용해요. 휴대폰에 내장된 음성 인식은 스스로 복구하므로 예비가 필요 없어요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wordt gebruikt als de primaire spraakaanbieder uitvalt. De ingebouwde spraakherkenning van je telefoon herstelt zichzelf en heeft geen reserve nodig."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Używany, gdy główny dostawca rozpoznawania mowy zawiedzie. Wbudowane rozpoznawanie mowy w telefonie radzi sobie samo, więc nie potrzebuje zapasowego."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usado quando o provedor de voz principal falha. O reconhecimento de voz do próprio telefone se recupera sozinho, então não precisa de reserva."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se folosește când furnizorul vocal principal dă greș. Recunoașterea vocală a telefonului își revine singură, deci nu are nevoie de rezervă."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Используется, если основной провайдер распознавания речи не сработал. Встроенное распознавание речи телефона восстанавливается само, поэтому резерв ему не нужен."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ana konuşma sağlayıcısı başarısız olunca kullanılır. Telefonunun yerleşik konuşma tanıması kendi kendine toparlanır, yedek gerekmez."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Використовується, якщо основний провайдер розпізнавання мовлення не спрацював. Вбудоване розпізнавання мовлення телефону відновлюється саме, тож резерв йому не потрібен."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "主要语音服务商失败时使用。手机自带的语音识别会自行恢复，因此不需要备用。"
+          }
+        }
+      }
+    },
+    "Uses the calories your devices measured over the last 14 days, instead of a formula, to work out what you burn in a day. Needs Apple Health and at least 3 recent days of data. Turning it on or off recalculates your goals." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يحسب ما تحرقه يوميًا من السعرات التي قاستها أجهزتك خلال آخر 14 يومًا بدلًا من معادلة. يتطلب Apple Health وبيانات 3 أيام حديثة على الأقل. تشغيله أو إيقافه يعيد حساب أهدافك."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gündə nə qədər yandırdığını düstur əvəzinə cihazlarının son 14 gündə ölçdüyü kalorilərdən hesablayır. Apple Health və ən azı 3 son günün məlumatı lazımdır. Yandırıb-söndürmək hədəflərini yenidən hesablayır."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Počítá tvůj denní výdej z kalorií, které tvá zařízení naměřila za posledních 14 dní, místo ze vzorce. Vyžaduje Apple Health a data alespoň ze 3 posledních dnů. Zapnutím nebo vypnutím se cíle přepočítají."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berechnet deinen Tagesverbrauch aus den Kalorien, die deine Geräte in den letzten 14 Tagen gemessen haben, statt aus einer Formel. Benötigt Apple Health und Daten von mindestens 3 der letzten Tage. Beim Ein- oder Ausschalten werden deine Ziele neu berechnet."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calcula lo que quemas al día con las calorías que midieron tus dispositivos en los últimos 14 días, en lugar de una fórmula. Necesita Apple Health y al menos 3 días recientes con datos. Al activarlo o desactivarlo se recalculan tus objetivos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calcule ce que tu brûles par jour à partir des calories mesurées par tes appareils ces 14 derniers jours, au lieu d’une formule. Nécessite Apple Health et au moins 3 jours récents de données. L’activer ou le désactiver recalcule tes objectifs."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आप दिन में कितनी कैलोरी खर्च करते हैं, यह फ़ॉर्मूले के बजाय पिछले 14 दिनों में आपके डिवाइस से मापी गई कैलोरी से निकालता है। इसके लिए Apple Health और कम से कम 3 हालिया दिनों का डेटा चाहिए। इसे चालू या बंद करने पर आपके लक्ष्य फिर से गिने जाते हैं।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calcola quanto bruci al giorno dalle calorie misurate dai tuoi dispositivi negli ultimi 14 giorni, invece che da una formula. Richiede Apple Health e almeno 3 giorni recenti di dati. Attivandolo o disattivandolo i tuoi obiettivi vengono ricalcolati."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1日の消費カロリーを、計算式ではなく、過去14日間にデバイスが計測したカロリーから求めます。Apple Healthと、最近3日分以上のデータが必要です。オンまたはオフにすると目標が再計算されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "하루 소모 칼로리를 공식 대신 지난 14일 동안 기기가 측정한 칼로리로 계산해요. Apple Health 연결과 최근 3일 이상의 데이터가 필요해요. 켜거나 끄면 목표를 다시 계산해요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berekent wat je per dag verbrandt met de calorieën die je apparaten de afgelopen 14 dagen hebben gemeten, in plaats van met een formule. Vereist Apple Health en minstens 3 recente dagen met gegevens. Bij in- of uitschakelen worden je doelen opnieuw berekend."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oblicza, ile spalasz dziennie, z kalorii zmierzonych przez Twoje urządzenia w ostatnich 14 dniach, zamiast ze wzoru. Wymaga Apple Health i danych z co najmniej 3 ostatnich dni. Włączenie lub wyłączenie przelicza Twoje cele."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calcula o que você queima por dia com as calorias que seus dispositivos mediram nos últimos 14 dias, em vez de uma fórmula. Precisa do Apple Health e de pelo menos 3 dias recentes de dados. Ao ativar ou desativar, suas metas são recalculadas."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calculează cât arzi pe zi din caloriile măsurate de dispozitivele tale în ultimele 14 zile, nu dintr-o formulă. Necesită Apple Health și cel puțin 3 zile recente de date. Activarea sau dezactivarea îți recalculează obiectivele."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Считает дневной расход по калориям, которые ваши устройства измерили за последние 14 дней, а не по формуле. Нужны Apple Health и данные хотя бы за 3 последних дня. При включении или отключении цели пересчитываются."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Günlük yaktığın kaloriyi formül yerine cihazlarının son 14 günde ölçtüğü kalorilerden hesaplar. Apple Sağlık ve en az 3 yakın günün verisi gerekir. Açıp kapatmak hedeflerini yeniden hesaplar."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рахує денні витрати за калоріями, які ваші пристрої виміряли за останні 14 днів, а не за формулою. Потрібні Apple Health і дані щонайменше за 3 останні дні. Після ввімкнення чи вимкнення цілі перераховуються."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用你的设备过去 14 天测得的热量来计算每日消耗，而不是用公式。需要 Apple Health 和至少 3 天的近期数据。开启或关闭都会重新计算你的目标。"
+          }
+        }
+      }
+    },
+    "What to aim for each day. Tap a target to set your own number. It stays locked until you reset it, and the other targets adjust to fit. While Adaptive Goals is on, Fud AI sets them for you." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما ينبغي أن تستهدفه كل يوم. اضغط على هدف لتحديد رقمك الخاص. يبقى مقفلًا حتى تعيد ضبطه، وتتكيف معه بقية الأهداف. أثناء تشغيل الأهداف التكيفية، يحددها Fud AI نيابةً عنك."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hər gün nəyi hədəfləmək lazımdır. Öz rəqəmini təyin etmək üçün hədəfə toxun. Sıfırlayana qədər kilidli qalır, digər hədəflər isə ona uyğunlaşır. Adaptiv hədəflər açıq olanda onları Fud AI təyin edir."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na co každý den mířit. Klepnutím na cíl nastavíš vlastní hodnotu. Zůstane zamčená, dokud ji neobnovíš, a ostatní cíle se přizpůsobí. Když jsou zapnuté adaptivní cíle, nastavuje je Fud AI za tebe."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Richtwerte für jeden Tag. Tippe auf ein Ziel, um einen eigenen Wert festzulegen. Er bleibt gesperrt, bis du ihn zurücksetzt, und die anderen Ziele passen sich an. Solange adaptive Ziele aktiv sind, legt Fud AI sie für dich fest."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lo que conviene alcanzar cada día. Toca un objetivo para poner tu propia cifra. Queda bloqueada hasta que la restablezcas y los demás objetivos se ajustan. Con los objetivos adaptativos activados, Fud AI los fija por ti."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce qu’il faut viser chaque jour. Touche un objectif pour fixer ta propre valeur. Elle reste verrouillée jusqu’à ce que tu la réinitialises, et les autres objectifs s’ajustent. Quand les objectifs adaptatifs sont activés, Fud AI les fixe pour toi."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हर दिन किस चीज़ का लक्ष्य रखें। अपनी संख्या तय करने के लिए किसी लक्ष्य पर टैप करें। रीसेट करने तक वह लॉक रहती है और बाकी लक्ष्य उसी के हिसाब से बदलते हैं। अनुकूली लक्ष्य चालू होने पर Fud AI इन्हें आपके लिए तय करता है।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A cosa puntare ogni giorno. Tocca un obiettivo per impostare un tuo valore. Resta bloccato finché non lo ripristini e gli altri obiettivi si adeguano. Con gli obiettivi adattivi attivi, li imposta Fud AI per te."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "毎日の目安です。目標をタップすると自分の数値を設定できます。リセットするまで固定され、ほかの目標がそれに合わせて調整されます。適応型目標がオンの間は、Fud AIが設定します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "매일 목표로 삼을 값이에요. 목표를 탭하면 원하는 숫자로 정할 수 있어요. 초기화할 때까지 고정되고 다른 목표가 이에 맞춰 조정돼요. 적응형 목표가 켜져 있으면 Fud AI가 대신 정해요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waar je elke dag op mikt. Tik op een doel om je eigen waarde in te stellen. Die blijft vergrendeld tot je hem herstelt, en de andere doelen passen zich aan. Zolang adaptieve doelen aan staan, stelt Fud AI ze voor je in."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do czego dążyć każdego dnia. Dotknij celu, aby ustawić własną wartość. Pozostanie zablokowana, dopóki jej nie zresetujesz, a pozostałe cele się dopasują. Gdy cele adaptacyjne są włączone, Fud AI ustawia je za Ciebie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que buscar a cada dia. Toque em uma meta para definir seu próprio número. Ele fica bloqueado até você redefinir, e as outras metas se ajustam. Com as metas adaptativas ativadas, o Fud AI define tudo por você."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ce să țintești în fiecare zi. Atinge un obiectiv ca să setezi propria valoare. Rămâne blocată până o resetezi, iar celelalte obiective se ajustează. Cât timp obiectivele adaptive sunt activate, Fud AI le stabilește pentru tine."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "К чему стремиться каждый день. Нажмите на цель, чтобы задать своё значение. Оно останется закреплённым, пока вы его не сбросите, а остальные цели подстроятся. Когда включены адаптивные цели, их задаёт Fud AI."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Her gün hedeflemen gereken değerler. Kendi değerini belirlemek için bir hedefe dokun. Sıfırlayana kadar kilitli kalır ve diğer hedefler buna göre ayarlanır. Uyarlanabilir Hedefler açıkken bunları Fud AI belirler."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "До чого прагнути щодня. Торкніться цілі, щоб задати своє значення. Воно залишиться закріпленим, доки ви його не скинете, а решта цілей підлаштується. Коли ввімкнено адаптивні цілі, їх задає Fud AI."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每天的参考目标。点按某个目标即可设置自己的数值。它会一直锁定，直到你重置，其他目标会随之调整。开启自适应目标时，由 Fud AI 为你设置。"
+          }
+        }
+      }
+    },
+    "Your body fat percentage. When it’s set, Fud AI estimates your resting calories from your lean mass, not just your height, weight, age and gender." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نسبة الدهون في جسمك. عند إدخالها، يقدّر Fud AI سعراتك في الراحة من كتلتك الخالية من الدهون، وليس من الطول والوزن والعمر والجنس فقط."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bədən yağı faizin. Daxil edildikdə Fud AI istirahət kalorini yalnız boy, çəki, yaş və cinsə görə deyil, yağsız kütlənə görə hesablayır."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tvé procento tělesného tuku. Když ho vyplníš, Fud AI odhadne klidový výdej z tvé beztukové hmoty, nejen z výšky, váhy, věku a pohlaví."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Körperfettanteil. Ist er eingetragen, schätzt Fud AI deinen Ruheumsatz anhand deiner Magermasse und nicht nur anhand von Größe, Gewicht, Alter und Geschlecht."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu porcentaje de grasa corporal. Si lo indicas, Fud AI estima tus calorías en reposo a partir de tu masa magra, no solo de tu altura, peso, edad y género."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ton pourcentage de graisse corporelle. S’il est renseigné, Fud AI estime tes calories au repos à partir de ta masse maigre, et pas seulement de ta taille, ton poids, ton âge et ton sexe."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपका बॉडी फैट प्रतिशत। इसे भरने पर Fud AI आराम की स्थिति में खर्च होने वाली कैलोरी का अनुमान सिर्फ़ कद, वज़न, उम्र और लिंग से नहीं, बल्कि आपके लीन मास से लगाता है।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La tua percentuale di grasso corporeo. Se la inserisci, Fud AI stima le calorie a riposo dalla massa magra e non solo da altezza, peso, età e genere."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "あなたの体脂肪率です。設定すると、Fud AIは身長、体重、年齢、性別だけでなく、除脂肪量をもとに安静時の消費カロリーを推定します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내 체지방률이에요. 입력하면 Fud AI가 키, 몸무게, 나이, 성별뿐 아니라 제지방량을 바탕으로 휴식 시 소모 칼로리를 추정해요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je vetpercentage. Als je het invult, schat Fud AI je rustverbranding op basis van je vetvrije massa, niet alleen op basis van lengte, gewicht, leeftijd en geslacht."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twój procent tkanki tłuszczowej. Gdy go podasz, Fud AI szacuje kalorie spoczynkowe na podstawie beztłuszczowej masy ciała, a nie tylko wzrostu, wagi, wieku i płci."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seu percentual de gordura corporal. Quando informado, o Fud AI estima suas calorias em repouso pela massa magra, e não só por altura, peso, idade e gênero."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Procentul tău de grăsime corporală. Când îl completezi, Fud AI estimează caloriile în repaus din masa ta slabă, nu doar din înălțime, greutate, vârstă și gen."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваш процент жира. Если он указан, Fud AI оценивает расход в покое по сухой массе тела, а не только по росту, весу, возрасту и полу."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vücut yağ oranın. Girildiğinde Fud AI dinlenme kalorini yalnızca boy, kilo, yaş ve cinsiyetten değil, yağsız kütlenden tahmin eder."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваш відсоток жиру. Якщо його вказано, Fud AI оцінює витрати в спокої за сухою масою тіла, а не лише за зростом, вагою, віком і статтю."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的体脂率。填写后，Fud AI 会根据瘦体重估算静息热量，而不只是身高、体重、年龄和性别。"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

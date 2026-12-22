@@ -42,31 +42,64 @@ struct ProfileInfoRow: View {
     let icon: String
     let label: String
     let value: String
+    var help: SettingsHelp? = nil
     var action: (() -> Void)? = nil
 
     var body: some View {
-        Button {
-            action?()
-        } label: {
-            HStack {
-                Label {
-                    Text(LocalizedDisplayText.text(label))
-                } icon: {
-                    Image(systemName: icon)
-                        .foregroundStyle(AppColors.calorie)
+        if let help {
+            // The "i" sits between two halves of the row, since a button can't hold another one.
+            HStack(spacing: 8) {
+                Button {
+                    action?()
+                } label: {
+                    name.contentShape(.rect)
                 }
-                Spacer()
-                Text(value)
-                    .foregroundStyle(.secondary)
-                if action != nil {
-                    Image(systemName: "chevron.right")
-                        .font(.caption)
-                        .foregroundStyle(.tertiary)
+                .accessibilityHidden(true)
+                SettingsHelpButton(title: LocalizedDisplayText.text(label), help: help)
+                Button {
+                    action?()
+                } label: {
+                    valueHalf.contentShape(.rect)
+                }
+                .accessibilityLabel(LocalizedDisplayText.text(label))
+                .accessibilityValue(value)
+            }
+            .buttonStyle(.plain)
+            .disabled(action == nil)
+        } else {
+            Button {
+                action?()
+            } label: {
+                HStack {
+                    name
+                    valueHalf
                 }
             }
+            .buttonStyle(.plain)
+            .disabled(action == nil)
         }
-        .buttonStyle(.plain)
-        .disabled(action == nil)
+    }
+
+    private var name: some View {
+        Label {
+            Text(LocalizedDisplayText.text(label))
+        } icon: {
+            Image(systemName: icon)
+                .foregroundStyle(AppColors.calorie)
+        }
+    }
+
+    private var valueHalf: some View {
+        HStack {
+            Spacer()
+            Text(value)
+                .foregroundStyle(.secondary)
+            if action != nil {
+                Image(systemName: "chevron.right")
+                    .font(.caption)
+                    .foregroundStyle(.tertiary)
+            }
+        }
     }
 }
 
@@ -1141,16 +1174,11 @@ struct NotificationSettingsSections: View {
     var body: some View {
         // Master toggle
         Section {
-            Toggle(isOn: $notificationsEnabled) {
-                Label {
-                    Text("Notifications")
-                } icon: {
-                    Image(systemName: "bell.fill")
-                        .foregroundStyle(AppColors.calorie)
-                }
+            SettingsHelpRow(String(localized: "Notifications"), systemImage: "bell.fill", help: .notifications) { title in
+                Toggle(title, isOn: $notificationsEnabled)
+                    .tint(AppColors.calorie)
+                    .accessibilityIdentifier("settings.notifications.enabled")
             }
-            .tint(AppColors.calorie)
-            .accessibilityIdentifier("settings.notifications.enabled")
             .task {
                 await notificationManager.refreshAuthorizationStatus()
             }
@@ -1191,7 +1219,7 @@ struct NotificationSettingsSections: View {
 
         if notificationsEnabled {
             // Meal Reminders
-            Section("Meal Reminders") {
+            Section {
                 NotificationTimeRow(
                     label: "Breakfast",
                     icon: "sunrise.fill",
@@ -1224,6 +1252,8 @@ struct NotificationSettingsSections: View {
                 .onChange(of: dinnerEnabled) { _, _ in applyMealReminders() }
                 .onChange(of: dinnerHour) { _, _ in applyMealReminders() }
                 .onChange(of: dinnerMinute) { _, _ in applyMealReminders() }
+            } header: {
+                SettingsHelpHeader(title: String(localized: "Meal Reminders"), help: .mealReminders)
             }
             .listRowBackground(AppColors.appCard)
 
@@ -1266,7 +1296,8 @@ struct NotificationSettingsSections: View {
                     icon: "flame.fill",
                     isEnabled: $streakEnabled,
                     hour: $streakHour,
-                    minute: $streakMinute
+                    minute: $streakMinute,
+                    help: .streak
                 )
 
                 NotificationTimeRow(
@@ -1274,7 +1305,8 @@ struct NotificationSettingsSections: View {
                     icon: "chart.bar.fill",
                     isEnabled: $summaryEnabled,
                     hour: $summaryHour,
-                    minute: $summaryMinute
+                    minute: $summaryMinute,
+                    help: .dailySummary
                 )
 
                 NotificationTimeRow(
@@ -1282,7 +1314,8 @@ struct NotificationSettingsSections: View {
                     icon: "scalemass.fill",
                     isEnabled: $weightLogEnabled,
                     hour: $weightLogHour,
-                    minute: $weightLogMinute
+                    minute: $weightLogMinute,
+                    help: .logWeight
                 )
 
                 NotificationTimeRow(
@@ -1290,13 +1323,11 @@ struct NotificationSettingsSections: View {
                     icon: "percent",
                     isEnabled: $bodyFatLogEnabled,
                     hour: $bodyFatLogHour,
-                    minute: $bodyFatLogMinute
+                    minute: $bodyFatLogMinute,
+                    help: .logBodyFat
                 )
             } header: {
                 Text("Smart Notifications")
-            } footer: {
-                Text("All four reminders are smart — they skip firing on days you've already logged. Body fat default is off since most users don't measure daily.")
-                    .font(.system(.caption, design: .rounded))
             }
             .listRowBackground(AppColors.appCard)
 
@@ -1354,6 +1385,7 @@ struct NotificationTimeRow: View {
     @Binding var isEnabled: Bool
     @Binding var hour: Int
     @Binding var minute: Int
+    var help: SettingsHelp? = nil
 
     private var timeDate: Binding<Date> {
         Binding(
@@ -1370,15 +1402,22 @@ struct NotificationTimeRow: View {
 
     var body: some View {
         VStack(spacing: 8) {
-            Toggle(isOn: $isEnabled) {
-                Label {
-                    Text(LocalizedDisplayText.text(label))
-                } icon: {
-                    Image(systemName: icon)
-                        .foregroundStyle(AppColors.calorie)
+            if let help {
+                SettingsHelpRow(LocalizedDisplayText.text(label), systemImage: icon, help: help) { title in
+                    Toggle(title, isOn: $isEnabled)
+                        .tint(AppColors.calorie)
                 }
+            } else {
+                Toggle(isOn: $isEnabled) {
+                    Label {
+                        Text(LocalizedDisplayText.text(label))
+                    } icon: {
+                        Image(systemName: icon)
+                            .foregroundStyle(AppColors.calorie)
+                    }
+                }
+                .tint(AppColors.calorie)
             }
-            .tint(AppColors.calorie)
 
             if isEnabled {
                 DatePicker(

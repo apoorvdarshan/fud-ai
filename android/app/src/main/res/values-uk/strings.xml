@@ -35,7 +35,6 @@
     <string name="action_scan_label">Сканувати етикетку</string>
     <string name="action_done">Готово</string>
     <string name="action_ok">ОК</string>
-    <string name="action_info">Інформація</string>
     <string name="action_clear">Очистити</string>
     <string name="action_delete">Видалити</string>
     <string name="action_remove">Видалити</string>
@@ -798,9 +797,6 @@
     <string name="settings_model_low_ram_unsupported">Не підтримується на пристроях з малим обсягом оперативної пам\'яті</string>
     <string name="settings_model_processor_unsupported">Процесор цього пристрою не підтримується</string>
     <string name="settings_section_text_ai">Текстовий ШІ</string>
-    <string name="settings_info_about_format" translatable="false">Про %1$s</string>
-    <string name="settings_info_speech_to_text" translatable="false">Converts microphone audio into text only. Text &amp; Chat handles the transcript. Matching provider API keys are reused unless you save a separate STT key.</string>
-    <string name="settings_info_speech_fallback">Повторює транскрипцію, якщо обраний провайдер STT для записаного аудіо не спрацював. Він лише створює транскрипт; далі транскрипт проходить звичайний маршрут текстового ШІ. Вбудоване розпізнавання мовлення Android уже має власне відновлення.</string>
     <string name="settings_use_separate_text_provider">Окремий текстовий провайдер</string>
     <string name="settings_text_provider_footer">Коли увімкнено, запити без зображень — включно з введенням їжі, голосовими транскриптами, чатом Coach, цілями та порадами — використовують цього провайдера. Запити з фото як і раніше використовують основний ШІ вище. Ключі API спільні для кожного провайдера.</string>
     <string name="settings_section_text_fallback">Резервний текстовий ШІ</string>
@@ -810,11 +806,11 @@
     <string name="settings_speech_fallback_footer">Використовується лише коли обраний провайдер записаного аудіо не спрацював. Вбудоване розпізнавання мовлення вже повторює локальні та онлайн-режими.</string>
     <string name="settings_native_speech_fallback_footer">Вбудоване розпізнавання мовлення автоматично відновлюється між локальним, онлайн- і автоматичним режимами Android. Оберіть віддаленого провайдера мовлення вище, щоб налаштувати окремий резервний варіант.</string>
     <string name="settings_section_workout">Тренування</string>
-    <string name="settings_training_split" translatable="false">Спліт тренувань</string>
-    <string name="settings_rpe_scale" translatable="false">Шкала RPE</string>
-    <string name="settings_rpe_guide" translatable="false">Strength 1–10: 1 is very easy and 10 is maximum effort.\nCR10 0–10: perceived exertion with decimals allowed.\nBorg 6–20: classic whole-number exertion scale.</string>
-    <string name="settings_workout_health_access" translatable="false">Workout Burn Sync</string>
-    <string name="settings_grant_permission" translatable="false">Grant permission</string>
+    <string name="settings_training_split">Спліт тренувань</string>
+    <string name="settings_rpe_scale">Шкала RPE</string>
+    <string name="settings_rpe_guide">Сила 1–10: зусилля під час підйому залежно від того, скільки повторень у вас залишалося в запасі.\nCR10 0–10: загальне навантаження від спокою до максимуму.\nБорг 6–20: навантаження на витривалість, пов’язане з диханням і пульсом.</string>
+    <string name="settings_workout_health_access">Синхронізація витрат на тренуваннях</string>
+    <string name="settings_grant_permission">Дозволити</string>
     <string name="settings_section_health">Здоров\'я та дані</string>
     <string name="settings_section_data_management">Керування даними</string>
 
@@ -887,8 +883,10 @@
     <string name="settings_metric_units">Метрична система</string>
     <string name="settings_height_unit">Одиниці зросту</string>
     <string name="settings_weight_unit">Одиниці ваги</string>
+    <string name="settings_hide_voice_shortcut">Приховати кнопку голосового асистента</string>
+    <string name="settings_hide_barcode_photo">Приховувати фото товарів за штрихкодом</string>
+    <string name="settings_gemini_timeout">Час очікування запиту Gemini</string>
     <string name="settings_default_to_grams">Грами за замовчуванням</string>
-    <string name="settings_default_to_grams_info">Нові сторінки перегляду страв відкриватимуться з одразу вибраними грамами. Ви завжди зможете змінити їх на порцію, скибочку, чашку або будь-яку іншу розпізнану одиницю перед записом.</string>
     <string name="settings_save_photos_to_gallery">Зберігати в Фото</string>
     <string name="settings_save_photos_to_gallery_subtitle">Також зберігати фото їжі в галерею під час запису</string>
     <string name="settings_week_starts">Тиждень починається з</string>
@@ -994,9 +992,7 @@
     <string name="settings_permissions">Дозволи</string>
     <string name="settings_energy_goals">Цілі спалювання енергії</string>
     <string name="settings_needs_health_connect">Потрібен Health Connect</string>
-    <string name="settings_energy_goals_info">Якщо ввімкнено, Fud AI використовує виміряні спалені калорії з Health Connect — 14-денне середнє значення активної + базової енергії — як основу для розрахунку цілей замість оцінки за формулою. ШІ не використовується для зчитування ваших спалених калорій. Потрібен Health Connect. Працює з кнопкою «Перерахувати цілі» та з Адаптивними цілями.</string>
     <string name="settings_adaptive_goals">Адаптивні цілі</string>
-    <string name="settings_adaptive_goals_info">Коли ви відкриєте застосунок через 7 днів, ШІ разом оновить калорії для підтримки ваги, цільові калорії, макро- й інші нутрієнти. Якщо ШІ недоступний, діють локальні формули. Власні цілі щодо нутрієнтів зберігаються. Вимкнення відновлює попередній план. Це не медична порада.</string>
     <string name="plan_maintenance_info">Калорії для підтримки ваги — оцінка витрат за повну добу. План враховує профіль, динаміку харчування й ваги та виміряні витрати енергії, якщо їх увімкнено.</string>
     <string name="goal_formula_fallback">ШІ був недоступний. Калорії для підтримки ваги, цільові калорії й макронутрієнти розраховано на пристрої. Решта цілей не змінилася.</string>
     <string name="settings_refresh_energy_goals">Оновити цілі спалювання енергії</string>

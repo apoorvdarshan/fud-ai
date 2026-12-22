@@ -35,7 +35,6 @@
     <string name="action_scan_label">Etiketi skan et</string>
     <string name="action_done">Hazır</string>
     <string name="action_ok">OK</string>
-    <string name="action_info">Məlumat</string>
     <string name="action_clear">Təmizlə</string>
     <string name="action_delete">Sil</string>
     <string name="action_remove">Sil</string>
@@ -851,8 +850,15 @@
     <string name="settings_metric_units">Metrik Vahidlər</string>
     <string name="settings_height_unit">Boy vahidi</string>
     <string name="settings_weight_unit">Çəki vahidi</string>
+    <string name="settings_hide_voice_shortcut">Tətbiqdaxili səs qısayolunu gizlət</string>
+    <string name="settings_hide_barcode_photo">Barkodlu məhsul fotolarını gizlət</string>
+    <string name="settings_gemini_timeout">Gemini sorğusunun vaxt limiti</string>
+    <string name="settings_workout_health_access">Məşq kalorisinin sinxronizasiyası</string>
+    <string name="settings_training_split">Məşq bölgüsü</string>
+    <string name="settings_rpe_scale">RPE şkalası</string>
+    <string name="settings_grant_permission">İcazə ver</string>
+    <string name="settings_rpe_guide">Güc 1–10: Neçə təkrar ehtiyatınız qaldığına əsaslanan qaldırma səyi.\nCR10 0–10: İstirahətdən maksimuma qədər ümumi səy.\nBorg 6–20: Nəfəs və ürək döyüntüsü ilə bağlı dözümlülük səyi.</string>
     <string name="settings_default_to_grams">Defolt olaraq qram</string>
-    <string name="settings_default_to_grams_info">Yeni qida yoxlama pəncərələri əvvəlcə qram seçilmiş halda açılır. Qeyd etməzdən əvvəl yenə də porsiya, dilim, fincan və ya digər aşkar edilmiş vahidə keçə bilərsiniz.</string>
     <string name="settings_week_starts">Həftənin Başlanğıc Günü</string>
     <string name="settings_energy_unit">Enerji Vahidi</string>
     <string name="settings_energy_unit_kcal">Kilokalori (kcal)</string>
@@ -1152,9 +1158,7 @@
     <string name="widget_all_metrics_label">Fud AI Bu gün</string>
     <string name="widget_all_metrics_description">Bu günün kalorilərini, zülalını, karbohidratını və yağını bir vidcetdə görün.</string>
     <string name="settings_needs_health_connect">Health Connect tələb olunur</string>
-    <string name="settings_energy_goals_info">Aktiv olduqda Fud AI hədəfləri hesablayarkən düstur təxmini əvəzinə Health Connect-də son ölçülmüş enerji məlumatları dövrünü saxlama istinadı kimi istifadə edir: kifayət qədər gün olduqda ölçülmüş ümumi enerji, əks halda ölçülmüş aktiv enerjinin ortalaması + düsturla hesablanan BMR. Sərfiyyatınızı oxumaq üçün Sİ istifadə olunmur. Health Connect tələb olunur. Yenidən Hesabla düyməsi və Adaptive Goals ilə işləyir.</string>
     <string name="settings_adaptive_goals">Adaptiv hədəflər</string>
-    <string name="settings_adaptive_goals_info">7 gün sonra tətbiqi açanda süni intellekt çəki saxlama kalorilərini, kalori hədəfini, makroları və digər qida maddələrini birlikdə yeniləyir. O, əlçatan olmadıqda yerli düsturlar işləyir. Fərdi qida hədəfləri saxlanılır. Söndürəndə əvvəlki plan bərpa olunur. Bu, tibbi məsləhət deyil.</string>
     <string name="plan_maintenance_info">Çəki saxlama kaloriləri tam gün ərzində sərf etdiyiniz enerjinin təxminidir. Plan profilinizə, qidalanma və çəki tendensiyalarına, aktivdirsə, ölçülmüş enerjiyə əsaslanır.</string>
     <string name="goal_formula_fallback">Süni intellekt əlçatan deyildi. Çəki saxlama kaloriləri, kalori hədəfi və makrolar yerli düsturlarla hesablandı. Digər qida hədəfləri dəyişmədi.</string>
     <string name="settings_refresh_energy_goals">Enerji sərfi hədəflərini yenilə</string>
@@ -1412,7 +1416,6 @@
     <string name="settings_local_model_downloading_format">Endirilir · %1$d%%</string>
     <string name="settings_local_model_installed">Quraşdırılıb · Oflayn istifadəyə hazırdır</string>
     <string name="settings_view_model_license">Modelin lisenziyasına bax</string>
-    <string name="settings_info_speech_fallback">Seçilmiş yazılmış audio STT təminatçısı uğursuz olduqda transkripsiyanı yenidən sınayır. O, yalnız transkript yaradır; həmin transkript yenə də adi mətn süni intellekti marşrutu ilə davam edir. Android-in daxili nitq tanıması artıq öz bərpa mexanizminə malikdir.</string>
     <string name="settings_use_separate_text_provider">Mətn üçün ayrıca təminatçıdan istifadə et</string>
     <string name="settings_text_provider_footer">Aktiv olduqda şəkilsiz sorğular — yazılmış qida, səs transkriptləri, Məşqçi söhbəti, hədəflər və məsləhətlər daxil olmaqla — bu təminatçıdan istifadə edir. Foto sorğuları yuxarıdakı AI Təminatçısından istifadə etməyə davam edir. API açarları hər təminatçı üzrə paylaşılır.</string>
     <string name="settings_section_text_fallback">Mətn AI ehtiyat variantı</string>

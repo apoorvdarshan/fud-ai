@@ -35,7 +35,6 @@
     <string name="action_scan_label">مسح الملصق</string>
     <string name="action_done">تم</string>
     <string name="action_ok">حسنًا</string>
-    <string name="action_info">معلومات</string>
     <string name="action_clear">مسح</string>
     <string name="action_delete">حذف</string>
     <string name="action_remove">إزالة</string>
@@ -883,8 +882,15 @@
     <string name="settings_metric_units">وحدات متريّة</string>
     <string name="settings_height_unit">وحدة الطول</string>
     <string name="settings_weight_unit">وحدة الوزن</string>
+    <string name="settings_hide_voice_shortcut">إخفاء اختصار الصوت داخل التطبيق</string>
+    <string name="settings_hide_barcode_photo">إخفاء صور المنتجات الممسوحة</string>
+    <string name="settings_gemini_timeout">مهلة طلب Gemini</string>
+    <string name="settings_workout_health_access">مزامنة سعرات التمارين</string>
+    <string name="settings_training_split">تقسيم التمارين</string>
+    <string name="settings_rpe_scale">مقياس RPE</string>
+    <string name="settings_grant_permission">منح الإذن</string>
+    <string name="settings_rpe_guide">القوة 1–10: جهد رفع الأثقال بناءً على عدد التكرارات المتبقية لديك.\nCR10 0–10: الجهد العام من الراحة حتى الحد الأقصى.\nBorg 6–20: جهد التحمل المرتبط بالتنفس ومعدل ضربات القلب.</string>
     <string name="settings_default_to_grams">استخدام الغرامات افتراضيًا</string>
-    <string name="settings_default_to_grams_info">تُفتح أوراق مراجعة الطعام الجديدة مع تحديد الغرامات أولًا. لا يزال بإمكانك التبديل إلى الحصة أو الشريحة أو الكوب أو أي وحدة أخرى مكتشفة قبل التسجيل.</string>
     <string name="settings_week_starts">يبدأ الأسبوع يوم</string>
     <string name="settings_energy_unit">وحدة الطاقة</string>
     <string name="settings_energy_unit_kcal">كيلو سعرة حرارية (kcal)</string>
@@ -1192,9 +1198,7 @@
     <string name="widget_all_metrics_label">Fud AI اليوم</string>
     <string name="widget_all_metrics_description">شاهد سعرات اليوم والبروتين والكربوهيدرات والدهون في أداة واحدة.</string>
     <string name="settings_needs_health_connect">يتطلب Health Connect</string>
-    <string name="settings_energy_goals_info">عند التفعيل، يستخدم Fud AI نافذة بيانات الطاقة المقاسة الحديثة من Health Connect كمرجع لسعرات الحفاظ عند حساب الأهداف بدلًا من تقدير المعادلة: إجمالي الطاقة المقاس عند توفر أيام كافية، وإلا فمتوسط الطاقة النشطة المقاسة + BMR المحسوب بالمعادلة. لا يُستخدم الذكاء الاصطناعي لقراءة بيانات الحرق. يتطلب Health Connect. يعمل مع زر إعادة الحساب ومع Adaptive Goals.</string>
     <string name="settings_adaptive_goals">الأهداف التكيفية</string>
-    <string name="settings_adaptive_goals_info">عند فتح التطبيق بعد 7 أيام، يحدّث الذكاء الاصطناعي سعرات الثبات والسعرات المستهدفة والمغذيات الكبرى وبقية المغذيات معًا. عند تعذّره تُستخدم معادلات محلية. تبقى أهداف المغذيات المخصصة كما هي. يعيد إيقاف الميزة خطتك السابقة. هذه ليست نصيحة طبية.</string>
     <string name="plan_maintenance_info">سعرات الثبات هي تقدير لما تحرقه في يوم كامل. تعتمد خطتك على ملفك واتجاهات الأكل والوزن والطاقة المقاسة عند تفعيلها.</string>
     <string name="goal_formula_fallback">تعذّر استخدام الذكاء الاصطناعي. حُسبت سعرات الثبات والسعرات المستهدفة والمغذيات الكبرى محليًا. لم تتغير أهداف المغذيات الأخرى.</string>
     <string name="settings_refresh_energy_goals">تحديث أهداف حرق الطاقة</string>
@@ -1456,7 +1460,6 @@
     <string name="settings_local_model_downloading_format">جارٍ التنزيل · %1$d%%</string>
     <string name="settings_local_model_installed">مثبّت · جاهز بلا اتصال</string>
     <string name="settings_view_model_license">عرض ترخيص النموذج</string>
-    <string name="settings_info_speech_fallback">يعيد محاولة النسخ عند فشل موفر تحويل الكلام إلى نص للصوت المسجّل المحدد. ولا ينتج سوى نص منسوخ؛ ويظل هذا النص يتبع مسار الذكاء الاصطناعي النصي المعتاد. تتضمن ميزة الكلام الأصلية في Android آلية استرداد خاصة بها بالفعل.</string>
     <string name="settings_use_separate_text_provider">استخدام مزود منفصل للنص</string>
     <string name="settings_text_provider_footer">عند التفعيل، تستخدم الطلبات التي لا تحتوي على صور — بما فيها الطعام المكتوب والنصوص الصوتية ومحادثة المدرب والأهداف والنصائح — هذا المزود. تواصل طلبات الصور استخدام مزود الذكاء الاصطناعي أعلاه. تُشارك مفاتيح API لكل مزود.</string>
     <string name="settings_section_text_fallback">بديل الذكاء الاصطناعي للنص</string>

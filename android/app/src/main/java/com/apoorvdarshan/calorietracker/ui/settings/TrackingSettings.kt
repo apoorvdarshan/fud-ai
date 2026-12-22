@@ -51,6 +51,7 @@ internal fun TrackingSettings(
             ui.waterTrackingEnabled,
             icon = Icons.Filled.WaterDrop,
             switchModifier = Modifier.testTag("settings.water.enabled"),
+            help = R.string.settings_help_water_tracking,
             onChange = vm::setWaterTrackingEnabled
         )
         if (ui.waterTrackingEnabled) {
@@ -78,6 +79,7 @@ internal fun TrackingSettings(
             stringResource(R.string.settings_fasting_tracking),
             ui.fastingTrackingEnabled,
             icon = Icons.Outlined.Timer,
+            help = R.string.settings_help_fasting_tracking,
             onChange = vm::setFastingTrackingEnabled
         )
         if (ui.fastingTrackingEnabled) {
@@ -96,6 +98,7 @@ internal fun TrackingSettings(
             ui.notificationsEnabled,
             icon = Icons.Outlined.Notifications,
             switchModifier = Modifier.testTag("settings.notifications.enabled"),
+            help = R.string.settings_help_notifications,
             onChange = onNotificationsToggle
         )
         if (ui.notificationsEnabled) {
@@ -109,7 +112,8 @@ internal fun TrackingSettings(
             SettingRow(
                 stringResource(R.string.settings_battery_opt),
                 stringResource(R.string.settings_battery_opt_value),
-                icon = Icons.Outlined.BatteryAlert
+                icon = Icons.Outlined.BatteryAlert,
+                help = R.string.settings_help_battery
             ) { openBatteryOptimizationSettings() }
         }
     }
@@ -131,6 +135,7 @@ private fun NotificationTypeRows(
         stringResource(R.string.settings_notif_food_reminders),
         ui.streakReminderEnabled,
         icon = Icons.Outlined.LocalDining,
+        help = R.string.settings_help_food_reminders,
         onChange = vm::setStreakReminderEnabled
     )
     HorizontalDivider()
@@ -138,6 +143,7 @@ private fun NotificationTypeRows(
         stringResource(R.string.settings_notif_daily_summary),
         ui.dailySummaryEnabled,
         icon = Icons.Outlined.GraphicEq,
+        help = R.string.settings_help_daily_summary,
         onChange = onDailySummaryChange
     )
     HorizontalDivider()
@@ -145,6 +151,7 @@ private fun NotificationTypeRows(
         stringResource(R.string.settings_notif_weight_reminder),
         ui.weightReminderEnabled,
         icon = Icons.Outlined.MonitorWeight,
+        help = R.string.settings_help_weight_reminder,
         onChange = vm::setWeightReminderEnabled
     )
     HorizontalDivider()
@@ -152,6 +159,7 @@ private fun NotificationTypeRows(
         stringResource(R.string.settings_notif_body_fat_reminder),
         ui.bodyFatReminderEnabled,
         icon = Icons.Outlined.Percent,
+        help = R.string.settings_help_body_fat_reminder,
         onChange = vm::setBodyFatReminderEnabled
     )
     if (ui.waterTrackingEnabled) {
@@ -160,6 +168,7 @@ private fun NotificationTypeRows(
             stringResource(R.string.settings_notif_water_reminder),
             ui.waterReminderEnabled,
             icon = Icons.Filled.WaterDrop,
+            help = R.string.settings_help_water_reminder,
             onChange = vm::setWaterReminderEnabled
         )
         if (ui.waterReminderEnabled) WaterReminderRepeatRows(vm)
@@ -170,6 +179,7 @@ private fun NotificationTypeRows(
             stringResource(R.string.settings_notif_fasting_goal),
             ui.fastingGoalNotificationEnabled,
             icon = Icons.Outlined.Timer,
+            help = R.string.settings_help_fasting_goal,
             onChange = vm::setFastingGoalNotificationEnabled
         )
     }
@@ -178,6 +188,7 @@ private fun NotificationTypeRows(
         stringResource(R.string.settings_notif_goal_alerts),
         ui.goalReachedNotificationsEnabled,
         icon = Icons.Outlined.TrackChanges,
+        help = R.string.settings_help_goal_alerts,
         onChange = vm::setGoalReachedNotificationsEnabled
     )
     HorizontalDivider()
@@ -185,6 +196,7 @@ private fun NotificationTypeRows(
         stringResource(R.string.settings_notif_app_updates),
         ui.appUpdateNotificationsEnabled,
         icon = Icons.Outlined.SystemUpdate,
+        help = R.string.settings_help_app_updates,
         onChange = vm::setAppUpdateNotificationsEnabled
     )
     val noneSelected = !ui.streakReminderEnabled &&

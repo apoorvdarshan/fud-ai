@@ -35,7 +35,6 @@
     <string name="action_scan_label">Scansiona etichetta</string>
     <string name="action_done">Fine</string>
     <string name="action_ok">OK</string>
-    <string name="action_info">Info</string>
     <string name="action_clear">Cancella</string>
     <string name="action_delete">Elimina</string>
     <string name="action_remove">Rimuovi</string>
@@ -852,8 +851,15 @@
     <string name="settings_metric_units">Unità metriche</string>
     <string name="settings_height_unit">Unità di altezza</string>
     <string name="settings_weight_unit">Unità di peso</string>
+    <string name="settings_hide_voice_shortcut">Nascondi la scorciatoia vocale nell’app</string>
+    <string name="settings_hide_barcode_photo">Nascondi le foto dei prodotti scansionati</string>
+    <string name="settings_gemini_timeout">Timeout richieste Gemini</string>
+    <string name="settings_workout_health_access">Sincronizza calorie degli allenamenti</string>
+    <string name="settings_training_split">Split di allenamento</string>
+    <string name="settings_rpe_scale">Scala RPE</string>
+    <string name="settings_grant_permission">Concedi autorizzazione</string>
+    <string name="settings_rpe_guide">Forza 1–10: sforzo di sollevamento in base a quante ripetizioni ti restavano.\nCR10 0–10: sforzo generale dal riposo al massimo.\nBorg 6–20: sforzo di resistenza legato a respirazione e frequenza cardiaca.</string>
     <string name="settings_default_to_grams">Grammi come predefiniti</string>
-    <string name="settings_default_to_grams_info">Le nuove schede di revisione degli alimenti si aprono con i grammi selezionati. Puoi comunque passare a porzione, fetta, tazza o qualsiasi altra unità rilevata prima di registrare.</string>
     <string name="settings_week_starts">La settimana inizia il</string>
     <string name="settings_energy_unit">Unità di energia</string>
     <string name="settings_energy_unit_kcal">Chilocalorie (kcal)</string>
@@ -1154,9 +1160,7 @@
     <string name="widget_all_metrics_label">Fud AI Oggi</string>
     <string name="widget_all_metrics_description">Vedi calorie, proteine, carboidrati e grassi di oggi in un solo widget.</string>
     <string name="settings_needs_health_connect">Richiede Health Connect</string>
-    <string name="settings_energy_goals_info">Quando è attivo, Fud AI usa la finestra recente dei dati energetici misurati da Health Connect come riferimento di mantenimento nel calcolo degli obiettivi, invece della stima con formula: energia totale misurata quando sono disponibili abbastanza giorni; altrimenti, media dell’energia attiva misurata + BMR calcolato con la formula. Nessuna IA viene usata per leggere il tuo consumo. Richiede Health Connect. Funziona con il pulsante Ricalcola e con Adaptive Goals.</string>
     <string name="settings_adaptive_goals">Obiettivi adattivi</string>
-    <string name="settings_adaptive_goals_info">Quando apri l’app dopo 7 giorni, l’IA aggiorna insieme mantenimento, calorie, macro e altri nutrienti. Se non è disponibile, si usano formule locali. Gli obiettivi personalizzati dei nutrienti restano invariati. Disattivando la funzione ripristini il piano precedente. Non è un consiglio medico.</string>
     <string name="plan_maintenance_info">Il mantenimento stima il consumo di un’intera giornata. Il piano usa il tuo profilo, l’andamento di alimentazione e peso e, se attivo, il dispendio misurato.</string>
     <string name="goal_formula_fallback">IA non disponibile. Mantenimento, calorie e macro sono stati calcolati localmente. Gli altri obiettivi nutrizionali sono rimasti invariati.</string>
     <string name="settings_refresh_energy_goals">Aggiorna obiettivi di consumo energetico</string>
@@ -1415,7 +1419,6 @@
     <string name="settings_local_model_downloading_format">Download in corso · %1$d%%</string>
     <string name="settings_local_model_installed">Installato · Pronto offline</string>
     <string name="settings_view_model_license">Visualizza licenza del modello</string>
-    <string name="settings_info_speech_fallback">Riprova la trascrizione quando il provider STT per l’audio registrato selezionato non riesce. Produce solo una trascrizione, che continua a seguire il normale percorso dell’IA testuale. Il riconoscimento vocale nativo di Android dispone già di un proprio sistema di recupero.</string>
     <string name="settings_use_separate_text_provider">Usa un fornitore separato per il testo</string>
     <string name="settings_text_provider_footer">Se attivo, le richieste senza immagini, inclusi alimenti digitati, trascrizioni vocali, chat con il Coach, obiettivi e consigli, usano questo fornitore. Le richieste con foto continuano a usare il fornitore IA qui sopra. Le chiavi API sono condivise per fornitore.</string>
     <string name="settings_section_text_fallback">Fallback IA per il testo</string>

@@ -55,7 +55,6 @@
     <string name="action_scan_label">Skenovat etiketu</string>
     <string name="action_done">Hotovo</string>
     <string name="action_ok">OK</string>
-    <string name="action_info">Info</string>
     <string name="action_clear">Vymazat</string>
     <string name="action_delete">Smazat</string>
     <string name="action_remove">Odebrat</string>
@@ -811,7 +810,6 @@
     <string name="settings_model_low_ram_unsupported">Nepodporováno na zařízeních s malou pamětí RAM</string>
     <string name="settings_model_processor_unsupported">Procesor tohoto zařízení není podporován</string>
     <string name="settings_section_text_ai">AI pro text</string>
-    <string name="settings_info_speech_fallback">Zopakuje přepis, když selže zvolený poskytovatel STT pro nahraný zvuk. Vytvoří jen přepis; ten pak dál prochází běžnou textovou trasou AI. Nativní řeč Androidu má vlastní obnovu rozpoznávání.</string>
     <string name="settings_use_separate_text_provider">Použít samostatného poskytovatele pro text</string>
     <string name="settings_text_provider_footer">Když je zapnuto, požadavky bez obrázků — včetně napsaného jídla, hlasových přepisů, chatu s Koučem, cílů a rad — používají tohoto poskytovatele. Požadavky s fotkami dál používají AI poskytovatele výše. API klíče se sdílejí podle poskytovatele.</string>
     <string name="settings_section_text_fallback">Záložní AI pro text</string>
@@ -893,8 +891,15 @@
     <string name="settings_metric_units">Metrické jednotky</string>
     <string name="settings_height_unit">Jednotka výšky</string>
     <string name="settings_weight_unit">Jednotka váhy</string>
+    <string name="settings_hide_voice_shortcut">Skrýt hlasovou zkratku v aplikaci</string>
+    <string name="settings_hide_barcode_photo">Skrýt fotky skenovaných produktů</string>
+    <string name="settings_gemini_timeout">Časový limit požadavku Gemini</string>
+    <string name="settings_workout_health_access">Synchronizace spálených kalorií</string>
+    <string name="settings_training_split">Tréninkové rozdělení</string>
+    <string name="settings_rpe_scale">Škála RPE</string>
+    <string name="settings_grant_permission">Udělit oprávnění</string>
+    <string name="settings_rpe_guide">Síla 1–10: Námaha při zvedání podle toho, kolik opakování ti zbývalo.\nCR10 0–10: Celková námaha od klidu po maximum.\nBorg 6–20: Vytrvalostní námaha podle dechu a tepové frekvence.</string>
     <string name="settings_default_to_grams">Gramy jako výchozí</string>
-    <string name="settings_default_to_grams_info">Nové okno kontroly jídla se otevře s předvybranými gramy. Před zapsáním můžeš stále přepnout na porci, plátek, hrnek nebo jinou rozpoznanou jednotku.</string>
     <string name="settings_save_photos_to_gallery">Ukládat do galerie</string>
     <string name="settings_save_photos_to_gallery_subtitle">Při zápisu ukládat fotky jídel také do galerie</string>
     <string name="settings_week_starts">Týden začíná</string>
@@ -960,9 +965,7 @@
     <string name="settings_permissions">Oprávnění</string>
     <string name="settings_energy_goals">Cíle podle spálené energie</string>
     <string name="settings_needs_health_connect">Vyžaduje Health Connect</string>
-    <string name="settings_energy_goals_info">Když je zapnuto, použije Fud AI při výpočtu cílů jako základ udržovacího příjmu nedávné naměřené hodnoty spálené energie z Health Connect místo odhadu ze vzorce: naměřenou celkovou energii, pokud je k dispozici dost dní, jinak průměrnou naměřenou aktivní energii + BMR ze vzorce. Ke čtení spálené energie se nepoužívá žádná AI. Vyžaduje Health Connect. Funguje s tlačítkem Přepočítat i s Adaptivními cíli.</string>
     <string name="settings_adaptive_goals">Adaptivní cíle</string>
-    <string name="settings_adaptive_goals_info">Když po 7 dnech otevřete aplikaci, AI společně upraví udržovací příjem, kalorie, makroživiny a další živiny. Pokud AI není dostupná, použijí se místní vzorce. Vlastní cíle živin zůstanou zachované. Vypnutím obnovíte předchozí plán. Nejde o lékařskou radu.</string>
     <string name="plan_maintenance_info">Udržovací příjem je odhad výdeje za celý den. Plán vychází z profilu, vývoje příjmu a váhy a při zapnutém měření také z naměřeného výdeje.</string>
     <string name="goal_formula_fallback">AI nebyla dostupná. Udržovací příjem, kalorie a makroživiny se vypočítaly místně. Ostatní cíle živin se nezměnily.</string>
     <string name="adaptive_goals_updated_format">Aktualizováno na %1$s podle tvých posledních dat.</string>

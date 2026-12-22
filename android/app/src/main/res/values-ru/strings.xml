@@ -1023,8 +1023,6 @@
     <string name="widget_all_metrics_label">Fud AI Сегодня</string>
     <string name="widget_all_metrics_description">Смотрите калории, белки, углеводы и жиры за сегодня в одном виджете.</string>
     <string name="settings_needs_health_connect">Требуется Health Connect</string>
-    <string name="settings_energy_goals_info">Когда функция включена, Fud AI использует данные об энергии из Health Connect за недавний период как ориентир поддержания при расчёте целей вместо оценки по формуле: измеренный общий расход энергии, если доступно достаточно дней; иначе среднее измеренной активной энергии + BMR по формуле. ИИ не используется для чтения данных о расходе. Требуется Health Connect. Работает с кнопкой «Пересчитать» и с Adaptive Goals.</string>
-    <string name="settings_adaptive_goals_info">Когда вы откроете приложение через 7 дней, ИИ обновит калории для поддержания веса, целевые калории, БЖУ и другие нутриенты вместе. Если ИИ недоступен, используются локальные формулы. Ваши собственные цели по нутриентам сохраняются. Отключение вернёт предыдущий план. Это не медицинская рекомендация.</string>
     <string name="plan_maintenance_info">Калории для поддержания веса — оценка расхода за полные сутки. План учитывает профиль, динамику питания и веса, а также измеренный расход энергии, если он включён.</string>
     <string name="goal_formula_fallback">ИИ был недоступен. Калории для поддержания веса, целевые калории и БЖУ рассчитаны на устройстве. Остальные цели по нутриентам не изменились.</string>
     <string name="ad_label">Реклама</string>
@@ -1066,7 +1064,6 @@
     <string name="cloud_backup_error_not_backup">Это не резервная копия Fud AI.</string>
     <string name="cloud_backup_error_needs_newer_app">Для этой резервной копии нужна более новая версия Fud AI.</string>
     <string name="cloud_backup_restore_no_space">Недостаточно свободного места, чтобы восстановить эту резервную копию. Освободите место и повторите попытку.</string>
-    <string name="action_info">Инфо</string>
     <string name="action_what_if">А что если?</string>
     <string name="speech_provider_gemini">Gemini Audio</string>
     <string name="speech_key_placeholder_gemini">Вставьте ключ API Gemini</string>
@@ -1101,8 +1098,15 @@
     <string name="theme_color_graphite">Графитовый</string>
     <string name="theme_color_baby_pink">Нежно-розовый</string>
     <string name="theme_color_lime">Лаймовый</string>
+    <string name="settings_hide_voice_shortcut">Скрыть кнопку голосового ассистента</string>
+    <string name="settings_hide_barcode_photo">Скрывать фото товаров по штрихкоду</string>
+    <string name="settings_gemini_timeout">Тайм-аут запроса Gemini</string>
+    <string name="settings_workout_health_access">Синхронизация расхода на тренировках</string>
+    <string name="settings_training_split">Сплит тренировок</string>
+    <string name="settings_rpe_scale">Шкала RPE</string>
+    <string name="settings_grant_permission">Разрешить</string>
+    <string name="settings_rpe_guide">Сила 1–10: усилие при подъёме по тому, сколько повторений у вас оставалось в запасе.\nCR10 0–10: общая нагрузка от покоя до максимума.\nБорг 6–20: нагрузка на выносливость, связанная с дыханием и пульсом.</string>
     <string name="settings_default_to_grams">Граммы по умолчанию</string>
-    <string name="settings_default_to_grams_info">Новые карточки проверки еды открываются с граммами. Перед записью можно переключиться на порцию, ломтик, чашку или другую распознанную единицу.</string>
     <string name="settings_speech_language">Язык</string>
     <string name="settings_energy_goals">Цели по сжиганию энергии</string>
     <string name="settings_adaptive_goals">Адаптивные цели</string>
@@ -1545,7 +1549,6 @@
     <string name="settings_local_model_downloading_format">Загрузка · %1$d%%</string>
     <string name="settings_local_model_installed">Установлено · Готово к работе офлайн</string>
     <string name="settings_view_model_license">Просмотреть лицензию модели</string>
-    <string name="settings_info_speech_fallback">Повторяет транскрипцию при сбое выбранного поставщика STT для записанного аудио. Он создаёт только транскрипт, который затем следует обычному маршруту текстового ИИ. Встроенное распознавание речи Android уже имеет собственный механизм восстановления.</string>
     <string name="settings_use_separate_text_provider">Отдельный провайдер для текста</string>
     <string name="settings_text_provider_footer">Если включено, запросы без изображений — включая введённую еду, расшифровки голоса, чат с Тренером, цели и советы — используют этого провайдера. Запросы с фото по-прежнему используют провайдера ИИ выше. Ключи API общие для каждого провайдера.</string>
     <string name="settings_section_text_fallback">Резервный ИИ для текста</string>

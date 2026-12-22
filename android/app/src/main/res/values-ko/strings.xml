@@ -35,7 +35,6 @@
     <string name="action_scan_label">라벨 스캔</string>
     <string name="action_done">완료</string>
     <string name="action_ok">확인</string>
-    <string name="action_info">정보</string>
     <string name="action_clear">지우기</string>
     <string name="action_delete">삭제</string>
     <string name="action_remove">제거</string>
@@ -845,8 +844,15 @@
     <string name="settings_metric_units">미터 단위</string>
     <string name="settings_height_unit">키 단위</string>
     <string name="settings_weight_unit">체중 단위</string>
+    <string name="settings_hide_voice_shortcut">앱 내 음성 단축 버튼 숨기기</string>
+    <string name="settings_hide_barcode_photo">바코드 제품 사진 숨기기</string>
+    <string name="settings_gemini_timeout">Gemini 요청 제한 시간</string>
+    <string name="settings_workout_health_access">운동 소모 칼로리 동기화</string>
+    <string name="settings_training_split">운동 분할</string>
+    <string name="settings_rpe_scale">RPE 척도</string>
+    <string name="settings_grant_permission">권한 허용</string>
+    <string name="settings_rpe_guide">근력 1–10: 남은 반복 횟수를 기준으로 한 리프팅 강도.\nCR10 0–10: 휴식부터 최대까지의 전반적인 운동 강도.\nBorg 6–20: 호흡과 심박수에 연관된 지구력 운동 강도.</string>
     <string name="settings_default_to_grams">기본 단위 그램</string>
-    <string name="settings_default_to_grams_info">새 음식 확인 화면은 그램이 먼저 선택된 상태로 열립니다. 기록하기 전에 1회분, 조각, 컵 등 감지된 다른 단위로 바꿀 수도 있습니다.</string>
     <string name="settings_week_starts">주 시작 요일</string>
     <string name="settings_energy_unit">에너지 단위</string>
     <string name="settings_energy_unit_kcal">킬로칼로리 (kcal)</string>
@@ -1145,9 +1151,7 @@
     <string name="widget_all_metrics_label">Fud AI 오늘</string>
     <string name="widget_all_metrics_description">오늘의 칼로리, 단백질, 탄수화물, 지방을 위젯 하나로 확인하세요.</string>
     <string name="settings_needs_health_connect">Health Connect 필요</string>
-    <string name="settings_energy_goals_info">켜면 Fud AI가 목표를 계산할 때 공식 추정치 대신 Health Connect의 최근 측정 에너지 구간을 유지 칼로리 기준으로 사용합니다. 충분한 날짜가 있으면 측정된 총에너지를, 그렇지 않으면 측정된 활동 에너지 평균 + 공식 BMR을 사용합니다. 소모 데이터를 읽는 데 AI는 사용되지 않습니다. Health Connect가 필요합니다. 다시 계산 버튼 및 Adaptive Goals와 함께 작동합니다.</string>
     <string name="settings_adaptive_goals">적응형 목표</string>
-    <string name="settings_adaptive_goals_info">7일 후 앱을 열면 AI가 유지 칼로리, 목표 칼로리, 주요 영양소와 기타 영양소를 함께 업데이트합니다. AI를 사용할 수 없으면 기기에서 공식으로 계산합니다. 직접 설정한 영양소 목표는 유지됩니다. 끄면 이전 계획으로 돌아갑니다. 의학적 조언이 아닙니다.</string>
     <string name="plan_maintenance_info">유지 칼로리는 하루 전체의 예상 소모량입니다. 계획에는 프로필, 식사와 체중 추세, 활성화한 경우 측정한 에너지 소모량이 반영됩니다.</string>
     <string name="goal_formula_fallback">AI를 사용할 수 없어 유지 칼로리, 목표 칼로리와 주요 영양소를 기기에서 계산했습니다. 기타 영양소 목표는 그대로입니다.</string>
     <string name="settings_refresh_energy_goals">에너지 소모 목표 새로 고침</string>
@@ -1404,7 +1408,6 @@
     <string name="settings_local_model_downloading_format">다운로드 중 · %1$d%%</string>
     <string name="settings_local_model_installed">설치됨 · 오프라인 사용 가능</string>
     <string name="settings_view_model_license">모델 라이선스 보기</string>
-    <string name="settings_info_speech_fallback">선택한 녹음 오디오용 STT 제공업체가 실패하면 전사를 다시 시도합니다. 생성하는 것은 전사문뿐이며, 해당 전사문은 계속 일반 텍스트 AI 경로를 따릅니다. Android 기본 음성 인식에는 자체 복구 기능이 이미 있습니다.</string>
     <string name="settings_use_separate_text_provider">텍스트용 제공자 따로 사용</string>
     <string name="settings_text_provider_footer">켜면 이미지가 없는 요청(입력한 음식, 음성 받아쓰기, 코치 채팅, 목표, 조언 포함)은 이 제공자를 사용합니다. 사진 요청은 계속 위의 AI 제공자를 사용합니다. API 키는 제공자별로 공유됩니다.</string>
     <string name="settings_section_text_fallback">텍스트 AI 대체</string>

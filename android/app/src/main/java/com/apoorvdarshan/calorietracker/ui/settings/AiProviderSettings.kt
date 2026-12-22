@@ -108,13 +108,9 @@ internal fun AiProviderSettings(
     }
     for (primary in listOf(ModelSlot.PHOTO, ModelSlot.TEXT)) {
         SectionCard(target = if (primary.photo) null else SettingsTarget.TEXT) {
-            Row(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                Icon(if (primary.photo) Icons.Outlined.Photo else Icons.Outlined.ChatBubbleOutline,
-                    null, Modifier.size(19.dp), tint = AppColors.Calorie)
-                Spacer(Modifier.width(10.dp))
-                Text(stringResource(primary.group).uppercase(), style = MaterialTheme.typography.labelLarge,
-                    color = AppColors.Calorie, fontWeight = FontWeight.Bold)
-            }
+            SettingsSubsectionHeader(stringResource(primary.group),
+                if (primary.photo) Icons.Outlined.Photo else Icons.Outlined.ChatBubbleOutline,
+                stringResource(if (primary.photo) R.string.settings_help_photo_models else R.string.settings_help_text_models))
             ModelSlot.entries.filter { it.photo == primary.photo }.forEach { target ->
                 HorizontalDivider()
                 ModelControls(target, ui, vm, activeServers)
@@ -137,19 +133,20 @@ internal fun AiProviderSettings(
         SettingRow(stringResource(R.string.model_advanced), "", Icons.Outlined.Tune, expanded = advanced) { advanced = !advanced }
         if (advanced) {
             SettingRow(stringResource(R.string.settings_request_timeout),
-                stringResource(R.string.settings_seconds_format, ui.aiRequestTimeoutSeconds), Icons.Outlined.Schedule
+                stringResource(R.string.settings_seconds_format, ui.aiRequestTimeoutSeconds), Icons.Outlined.Schedule,
+                help = R.string.settings_help_request_timeout
             ) { onSheet(SettingsSheet.REQUEST_TIMEOUT) }
             SettingChoiceRow(stringResource(R.string.settings_gemini_timeout), geminiTimeout, listOf(0, 120, 180, 300, 600),
                 Icons.Outlined.Schedule, optionLabel = {
                     if (it == 0) stringResource(R.string.settings_app_language_system)
                     else stringResource(R.string.settings_seconds_format, it)
-                }, onSelect = vm::setGeminiTimeoutSeconds)
+                }, help = R.string.settings_help_gemini_timeout, onSelect = vm::setGeminiTimeoutSeconds)
             SettingChoiceRow(stringResource(R.string.settings_reasoning_effort), ui.openRouterReasoningEffort,
                 OpenRouterReasoningEffort.entries, Icons.Outlined.Tune, optionLabel = { stringResource(it.labelRes) },
                 onSelect = vm::setOpenRouterReasoningEffort)
             Note(R.string.settings_reasoning_effort_help)
             SettingRow(stringResource(R.string.settings_max_tokens), ui.maxResponseTokens.toString(),
-                Icons.Outlined.Numbers) { onSheet(SettingsSheet.MAX_TOKENS) }
+                Icons.Outlined.Numbers, help = R.string.settings_help_max_tokens) { onSheet(SettingsSheet.MAX_TOKENS) }
         }
         HorizontalDivider()
         SettingRow(stringResource(R.string.settings_section_custom_instructions), "", Icons.Outlined.Edit, expanded = instructions) { instructions = !instructions }

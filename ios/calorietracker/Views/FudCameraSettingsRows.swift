@@ -16,26 +16,18 @@ struct FudCameraSettingsRows: View {
 
     var body: some View {
         if arSupported {
-            Toggle(isOn: $arEnabled) {
-                Label {
-                    Text("AR portion mode", tableName: "FudCamera")
-                } icon: {
-                    Image(systemName: "arkit")
-                        .foregroundStyle(AppColors.calorie)
-                }
-            }
-            .tint(AppColors.calorie)
-            .accessibilityIdentifier("settings.camera.ar")
-        }
-        Toggle(isOn: $autoDetectBarcodes) {
-            Label {
-                Text("Auto-detect barcodes", tableName: "FudCamera")
-            } icon: {
-                Image(systemName: "barcode.viewfinder")
-                    .foregroundStyle(AppColors.calorie)
+            SettingsHelpRow(String(localized: "AR portion mode", table: "FudCamera"), systemImage: "arkit", help: .arPortion) { title in
+                Toggle(title, isOn: $arEnabled)
+                    .tint(AppColors.calorie)
+                    .accessibilityIdentifier("settings.camera.ar")
             }
         }
-        .tint(AppColors.calorie)
-        .accessibilityIdentifier("settings.camera.autoDetectBarcodes")
+        SettingsHelpRow(
+            String(localized: "Auto-detect barcodes", table: "FudCamera"), systemImage: "barcode.viewfinder", help: .autoBarcodes
+        ) { title in
+            Toggle(title, isOn: $autoDetectBarcodes)
+                .tint(AppColors.calorie)
+                .accessibilityIdentifier("settings.camera.autoDetectBarcodes")
+        }
     }
 }

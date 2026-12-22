@@ -23,14 +23,14 @@ import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 internal fun SpeechProviderSettings(ui: SettingsUiState, vm: SettingsViewModel) {
     SectionCard {
         SettingsSubsectionHeader(stringResource(R.string.settings_section_speech), Icons.Outlined.Mic,
-            stringResource(R.string.settings_info_speech_to_text))
+            stringResource(R.string.settings_help_speech_to_text))
         SpeechRows(ui, vm, backup = false)
     }
     Text(stringResource(ui.selectedSpeech.descriptionRes), style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 12.dp))
     SectionCard(target = SettingsTarget.FALLBACK) {
         SettingsSubsectionHeader(stringResource(R.string.model_backup), Icons.Outlined.Refresh,
-            stringResource(R.string.settings_info_speech_fallback))
+            stringResource(R.string.settings_help_speech_backup))
         if (ui.selectedSpeech == SpeechProvider.NATIVE) {
             SettingRow(stringResource(R.string.settings_ai_provider), stringResource(R.string.voice_provider_automatic),
                 Icons.Outlined.Refresh, wrapValue = true, onClick = null)

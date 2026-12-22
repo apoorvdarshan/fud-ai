@@ -1,0 +1,46 @@
+<resources>
+    <!-- What the "i" buttons in Settings say. Shares its words with the iOS app's SettingsHelp.xcstrings. -->
+    <string name="settings_help_about">About %1$s</string>
+    <string name="settings_help_body_fat">Your body fat percentage. When it’s set, Fud AI estimates your resting calories from your lean mass, not just your height, weight, age and gender.</string>
+    <string name="settings_help_goal_body_fat">The body fat percentage you’re working toward. Progress and Coach use it. It doesn’t change your calories.</string>
+    <string name="settings_help_activity_level">How active you are in a normal week, workouts included. It sets the first estimate of what you burn. Once you’ve logged enough food and weight, your own logs count too.</string>
+    <string name="settings_help_weekly_change">How fast you want to lose or gain weight. A faster pace needs a bigger calorie deficit or surplus every day, so it’s harder to keep up. After changing it, tap Recalculate Goals.</string>
+    <string name="settings_help_goal_weight">The weight you want to reach. Fud AI uses it to forecast when you’ll get there, and updates the date when you log food or weigh in.</string>
+    <string name="settings_help_adaptive_goals">About once a week, when you open the app, AI updates your maintenance, calories, macros and other nutrients from your recent food and weight logs. If AI isn’t available, formulas do it instead. Nutrient goals you set yourself are kept. Turning this off brings back your previous plan. This is not medical advice.</string>
+    <string name="settings_help_energy_burn">Uses the calories your devices measured over the last 14 days, instead of a formula, to work out what you burn in a day. Needs Health Connect and at least 3 recent days of data. Turning it on or off recalculates your goals.</string>
+    <string name="settings_help_maintenance_timing">This number moves slowly, so one big meal or one weigh-in barely changes it. With Adaptive Goals on, it updates about once a week.</string>
+    <string name="settings_help_daily_targets">What to aim for each day. Tap a target to set your own number. It stays locked until you reset it, and the other targets adjust to fit. While Adaptive Goals is on, Fud AI sets them for you.</string>
+    <string name="settings_help_hide_voice">Hides the voice assistant button on Home and Workouts. You can still open the assistant with the shortcuts listed in its own settings.</string>
+    <string name="settings_help_hide_barcode_photo">Foods you scan by barcode are saved without the product’s photo. The nutrition stays the same.</string>
+    <string name="settings_help_haptics">Small vibrations when you tap or change something in Fud AI. Other apps aren’t affected.</string>
+    <string name="settings_help_auto_barcodes">In Photo mode, the camera also looks for barcodes, so you can scan a product without switching to Barcode. The Photo / Barcode switch is hidden while this is on.</string>
+    <string name="settings_help_default_grams">New foods open with grams selected, even if the AI found cups, slices or servings. You can still change the unit for each food.</string>
+    <string name="settings_help_energy_unit">Shows energy in calories or kilojoules. Only the display changes; your logs and goals stay the same. 1 kcal is about 4.2 kJ.</string>
+    <string name="settings_help_week_start">The first day of the week in your diary and in weekly charts and summaries.</string>
+    <string name="settings_help_water_tracking">Adds water to Home and the + menu, with a daily goal. Turning it off hides water but keeps what you’ve logged.</string>
+    <string name="settings_help_fasting_tracking">Adds a fasting timer to Home and the + menu. Food can’t be logged during a fast. Turning this off ends a running fast and keeps your past ones.</string>
+    <string name="settings_help_notifications">The main switch for reminders. Turn it on, then choose the ones you want below.</string>
+    <string name="settings_help_water_reminder">Reminds you to drink water once a day, or every few hours between the times you choose.</string>
+    <string name="settings_help_photo_models">The AI model that reads your food photos and nutrition labels. The backup is used when the primary one fails.</string>
+    <string name="settings_help_text_models">The AI model for typed food, Coach, voice transcripts and Adaptive Goals. The backup is used when the primary one fails.</string>
+    <string name="settings_help_request_timeout">How long to wait for Ollama or your own server before giving up, from 30 to 600 seconds. Raise it if a slow server often fails.</string>
+    <string name="settings_help_gemini_timeout">How long to wait for Gemini when you use your own key. Raise it if large photos often fail.</string>
+    <string name="settings_help_max_tokens">The longest answer the AI can write. Raise it if answers get cut off. Longer answers can cost more with your own key.</string>
+    <string name="settings_help_speech_to_text">Turns what you say into text, which your Text &amp; Chat model then reads. If you’ve already saved a key for this provider, it’s used here too unless you add a separate one.</string>
+    <string name="settings_help_speech_backup">Used when the main speech provider fails. Your phone’s built-in speech recognition recovers on its own, so it needs no backup.</string>
+    <string name="settings_help_training_split">How you divide your training, such as push, pull and legs. It sets the groups you pick exercises from. Past workouts stay the same.</string>
+    <string name="settings_help_export_diary">Saves your food diary as a file to keep or share. Choose JSON if you want to import it again later.</string>
+    <string name="settings_help_import_diary">Reads a JSON file exported from Fud AI. You see what’s in it first, then choose to add it to your diary or replace the same dates.</string>
+    <string name="settings_help_food_reminders">Reminds you in the evening if you haven’t logged any food that day.</string>
+    <string name="settings_help_daily_summary">Sums up your day in the evening. With Health Connect access, it compares what you ate with what you burned.</string>
+    <string name="settings_help_weight_reminder">Reminds you to weigh in every morning at about 8:00.</string>
+    <string name="settings_help_body_fat_reminder">Reminds you to log your body fat every morning at about 8:00. It’s only sent if your body fat is set in your profile.</string>
+    <string name="settings_help_goal_alerts">Tells you when a weigh-in reaches your goal weight.</string>
+    <string name="settings_help_app_updates">Tells you when a new version of Fud AI is on Google Play.</string>
+    <string name="settings_help_battery">Some phones stop apps in the background to save battery, which can delay or block reminders. If yours don’t arrive, allow Fud AI here.</string>
+    <string name="settings_help_health_connect">Shares your weight, body fat and nutrition with Health Connect, and reads weight, steps, energy and workouts from your other apps. You choose what to allow.</string>
+    <string name="settings_help_burn_sync">Lets Fud AI save the calories burned in your logged workouts to Health Connect, so other apps can see them.</string>
+    <string name="settings_help_other_workouts">Shows workouts from apps like Strava or Garmin Connect in Workouts and Progress. Fud AI only reads them.</string>
+    <string name="settings_help_older_weighins">Health Connect only shows Fud AI weigh-ins from about 30 days before you connected. Allow this to bring in older ones too.</string>
+    <string name="settings_help_fasting_goal">Notifies you once when the active fast reaches its goal. The timer continues until you end it.</string>
+</resources>

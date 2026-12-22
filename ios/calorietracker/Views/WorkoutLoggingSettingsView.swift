@@ -37,13 +37,13 @@ struct WorkoutLoggingSettingsSection: View {
         .listRowBackground(AppColors.appCard)
         Section {
             WorkoutSplitPickerRow(
-                title: "Training Split",
+                title: String(localized: "Training Split"),
                 systemImage: "square.grid.2x2.fill",
                 selection: $draft.split
             )
 
             WorkoutRPEScalePickerRow(
-                title: "RPE Scale",
+                title: String(localized: "RPE Scale"),
                 systemImage: "gauge.with.dots.needle.50percent",
                 selection: $draft.rpeScale
             )

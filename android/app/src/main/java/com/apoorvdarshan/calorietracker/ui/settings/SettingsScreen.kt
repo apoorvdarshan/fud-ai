@@ -95,7 +95,6 @@ import com.apoorvdarshan.calorietracker.ui.about.AboutSettingsRows
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialog
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialogActions
 import com.apoorvdarshan.calorietracker.ui.components.FudIconBubble
-import com.apoorvdarshan.calorietracker.ui.components.energyText
 import com.apoorvdarshan.calorietracker.ui.navigation.BottomNavScrollPadding
 import com.apoorvdarshan.calorietracker.ui.navigation.FudAIRoutes
 import com.apoorvdarshan.calorietracker.ui.scale.bluetoothScaleSummary
@@ -148,10 +147,6 @@ fun SettingsScreen(
     var showAdaptiveLockHint by remember { mutableStateOf(false) }
     var permissionDialog by remember { mutableStateOf<PermissionDialogState?>(null) }
     var showHealthPermissionHelp by remember { mutableStateOf(false) }
-    var showDefaultGramsInfo by remember { mutableStateOf(false) }
-    var showHealthEnergyGoalsInfo by remember { mutableStateOf(false) }
-    var showAdaptiveGoalsInfo by remember { mutableStateOf(false) }
-    var showMaintenanceInfo by remember { mutableStateOf(false) }
     // Older profiles use local estimates until their first complete plan.
     val maintenanceFoods by container.foodRepository.entries.collectAsState(initial = emptyList())
     val maintenanceWeights by container.weightRepository.entries.collectAsState(initial = emptyList())
@@ -581,9 +576,6 @@ fun SettingsScreen(
                     ui, vm, nav, learnedMaintenance,
                     onHealthEnergyGoalsToggle = ::onHealthEnergyGoalsToggle,
                     onAdaptiveLockHint = { showAdaptiveLockHint = true },
-                    onHealthEnergyGoalsInfo = { showHealthEnergyGoalsInfo = true },
-                    onAdaptiveGoalsInfo = { showAdaptiveGoalsInfo = true },
-                    onMaintenanceInfo = { showMaintenanceInfo = true },
                     onSheet = { sheet = it }
                 )
             }
@@ -594,7 +586,6 @@ fun SettingsScreen(
                     hideVoiceShortcut = hideVoiceShortcut,
                     hapticsEnabled = hapticsEnabled,
                     hideBarcodePhoto = hideBarcodePhoto,
-                    onDefaultGramsInfo = { showDefaultGramsInfo = true },
                     onSavePhotosToGalleryChanged = ::onSavePhotosToGalleryChanged
                 )
             }
@@ -638,7 +629,8 @@ fun SettingsScreen(
             // Section 6 — Health & Data (matches iOS Section "Health & Data")
             if (selectedCategory == SettingsCategory.HEALTH_DATA) {
             SectionCard {
-                ToggleRow(stringResource(R.string.settings_health_connect), ui.healthConnectEnabled, icon = Icons.Outlined.Favorite, onChange = ::onHealthConnectToggle)
+                ToggleRow(stringResource(R.string.settings_health_connect), ui.healthConnectEnabled, icon = Icons.Outlined.Favorite,
+                    help = R.string.settings_help_health_connect, onChange = ::onHealthConnectToggle)
                 HorizontalDivider()
                 // Available before the main connection: a user who only wants water
                 // sharing must not first have to grant an unrelated permission.
@@ -674,7 +666,8 @@ fun SettingsScreen(
                     SettingRow(
                         stringResource(R.string.settings_workout_health_access),
                         stringResource(R.string.settings_grant_permission),
-                        icon = Icons.Outlined.LocalFireDepartment
+                        icon = Icons.Outlined.LocalFireDepartment,
+                        help = R.string.settings_help_burn_sync
                     ) {
                         pendingHealthPermissionAction = HealthConnectPermissionAction.SYNC
                         healthConnectLauncher.launch(container.health.connectPermissions)
@@ -687,7 +680,8 @@ fun SettingsScreen(
                     SettingRow(
                         stringResource(R.string.settings_health_exercise_access),
                         stringResource(R.string.settings_grant_permission),
-                        icon = Icons.Outlined.FitnessCenter
+                        icon = Icons.Outlined.FitnessCenter,
+                        help = R.string.settings_help_other_workouts
                     ) {
                         pendingHealthPermissionAction = HealthConnectPermissionAction.SYNC
                         healthConnectLauncher.launch(container.health.exerciseImportPermissions)
@@ -700,7 +694,8 @@ fun SettingsScreen(
                     SettingRow(
                         stringResource(R.string.settings_health_history_access),
                         stringResource(R.string.settings_grant_permission),
-                        icon = Icons.Outlined.MonitorWeight
+                        icon = Icons.Outlined.MonitorWeight,
+                        help = R.string.settings_help_older_weighins
                     ) {
                         pendingHealthPermissionAction = HealthConnectPermissionAction.SYNC
                         healthConnectLauncher.launch(container.health.connectPermissions)
@@ -873,15 +868,12 @@ fun SettingsScreen(
                     Modifier
                         .fillMaxWidth()
                         .clickable { showExportSheet = true }
-                        .padding(horizontal = 16.dp, vertical = 13.dp),
+                        .padding(horizontal = 16.dp, vertical = 7.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     FudIconBubble(icon = Icons.Outlined.IosShare, size = 22.dp, iconSize = 14.dp, tint = AppColors.Calorie)
                     Spacer(Modifier.width(14.dp))
-                    Text(
-                        stringResource(R.string.export_diary_title),
-                        style = MaterialTheme.typography.bodyLarge
-                    )
+                    SettingLabel(stringResource(R.string.export_diary_title), R.string.settings_help_export_diary)
                 }
                 HorizontalDivider()
                 Row(
@@ -890,15 +882,12 @@ fun SettingsScreen(
                         .clickable {
                             importFileLauncher.launch(arrayOf("application/json", "text/plain"))
                         }
-                        .padding(horizontal = 16.dp, vertical = 13.dp),
+                        .padding(horizontal = 16.dp, vertical = 7.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     FudIconBubble(icon = Icons.Outlined.Download, size = 22.dp, iconSize = 14.dp, tint = AppColors.Calorie)
                     Spacer(Modifier.width(14.dp))
-                    Text(
-                        stringResource(R.string.import_diary_title),
-                        style = MaterialTheme.typography.bodyLarge
-                    )
+                    SettingLabel(stringResource(R.string.import_diary_title), R.string.settings_help_import_diary)
                 }
             }
             SectionCard(target = SettingsTarget.DELETION) {
@@ -1186,72 +1175,6 @@ fun SettingsScreen(
             FudGlassDialogActions(
                 primaryText = stringResource(R.string.action_ok),
                 onPrimary = { showAdaptiveLockHint = false }
-            )
-        }
-    }
-
-    if (showDefaultGramsInfo) {
-        FudGlassDialog(onDismissRequest = { showDefaultGramsInfo = false }) {
-            Text(stringResource(R.string.settings_default_to_grams), fontSize = 21.sp, fontWeight = FontWeight.Bold)
-            Text(
-                stringResource(R.string.settings_default_to_grams_info),
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.68f)
-            )
-            FudGlassDialogActions(
-                primaryText = stringResource(R.string.action_ok),
-                onPrimary = { showDefaultGramsInfo = false }
-            )
-        }
-    }
-
-    if (showHealthEnergyGoalsInfo) {
-        FudGlassDialog(onDismissRequest = { showHealthEnergyGoalsInfo = false }) {
-            Text(stringResource(R.string.settings_energy_goals), fontSize = 21.sp, fontWeight = FontWeight.Bold)
-            Text(
-                stringResource(R.string.settings_energy_goals_info),
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.68f)
-            )
-            FudGlassDialogActions(
-                primaryText = stringResource(R.string.action_ok),
-                onPrimary = { showHealthEnergyGoalsInfo = false }
-            )
-        }
-    }
-
-    if (showMaintenanceInfo) {
-        FudGlassDialog(onDismissRequest = { showMaintenanceInfo = false }) {
-            Text(stringResource(R.string.settings_estimated_maintenance), fontSize = 21.sp, fontWeight = FontWeight.Bold)
-            val learned = learnedMaintenance
-            Text(
-                if (ui.profile?.planMaintenance != null) {
-                    stringResource(R.string.plan_maintenance_info)
-                } else if (learned != null) {
-                    stringResource(
-                        R.string.settings_estimated_maintenance_learned_info,
-                        learned.windowDays, energyText(ui.profile?.tdee?.toInt() ?: 0)
-                    )
-                } else {
-                    stringResource(R.string.settings_estimated_maintenance_info)
-                },
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.68f)
-            )
-            FudGlassDialogActions(
-                primaryText = stringResource(R.string.action_ok),
-                onPrimary = { showMaintenanceInfo = false }
-            )
-        }
-    }
-
-    if (showAdaptiveGoalsInfo) {
-        FudGlassDialog(onDismissRequest = { showAdaptiveGoalsInfo = false }) {
-            Text(stringResource(R.string.settings_adaptive_goals), fontSize = 21.sp, fontWeight = FontWeight.Bold)
-            Text(
-                stringResource(R.string.settings_adaptive_goals_info),
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.68f)
-            )
-            FudGlassDialogActions(
-                primaryText = stringResource(R.string.action_ok),
-                onPrimary = { showAdaptiveGoalsInfo = false }
             )
         }
     }

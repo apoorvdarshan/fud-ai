@@ -35,7 +35,6 @@
     <string name="action_scan_label">ラベルをスキャン</string>
     <string name="action_done">完了</string>
     <string name="action_ok">OK</string>
-    <string name="action_info">情報</string>
     <string name="action_clear">消去</string>
     <string name="action_delete">削除</string>
     <string name="action_remove">削除</string>
@@ -845,8 +844,15 @@
     <string name="settings_metric_units">メートル単位</string>
     <string name="settings_height_unit">身長の単位</string>
     <string name="settings_weight_unit">体重の単位</string>
+    <string name="settings_hide_voice_shortcut">アプリ内の音声ショートカットを隠す</string>
+    <string name="settings_hide_barcode_photo">バーコード商品の写真を隠す</string>
+    <string name="settings_gemini_timeout">Geminiリクエストのタイムアウト</string>
+    <string name="settings_workout_health_access">ワークアウト消費カロリーの同期</string>
+    <string name="settings_training_split">トレーニング分割</string>
+    <string name="settings_rpe_scale">RPEスケール</string>
+    <string name="settings_grant_permission">許可する</string>
+    <string name="settings_rpe_guide">筋力 1–10： あと何回できたかに基づく挙上の負荷。\nCR10 0–10： 安静から最大までの全般的な負荷。\nBorg 6–20： 呼吸と心拍数に基づく持久系の負荷。</string>
     <string name="settings_default_to_grams">デフォルトでグラム</string>
-    <string name="settings_default_to_grams_info">新しい食品の確認画面は、最初にグラムが選択された状態で開きます。記録する前に、サービング、スライス、カップなど検出された他の単位に切り替えることもできます。</string>
     <string name="settings_week_starts">週の始まり</string>
     <string name="settings_energy_unit">エネルギーの単位</string>
     <string name="settings_energy_unit_kcal">キロカロリー (kcal)</string>
@@ -1145,9 +1151,7 @@
     <string name="widget_all_metrics_label">Fud AI 今日</string>
     <string name="widget_all_metrics_description">今日のカロリー・タンパク質・炭水化物・脂質を1つのウィジェットで確認。</string>
     <string name="settings_needs_health_connect">Health Connectが必要</string>
-    <string name="settings_energy_goals_info">オンにすると、Fud AIは目標計算で、式による推定値の代わりにHealth Connectの最近の実測エネルギーデータ期間を維持カロリーの基準として使います。十分な日数がある場合は実測の総エネルギー、そうでない場合は実測アクティブエネルギーの平均＋式で求めたBMRを使います。消費データの読み取りにAIは使いません。Health Connectが必要です。「再計算」ボタンおよびAdaptive Goalsと連動します。</string>
     <string name="settings_adaptive_goals">適応型目標</string>
-    <string name="settings_adaptive_goals_info">7日後にアプリを開くと、AIが維持カロリー、目標カロリー、三大栄養素、その他の栄養素をまとめて更新します。AIが使えない場合は端末で計算します。手動で設定した栄養素の目標は維持されます。オフにすると以前のプランに戻ります。医療上の助言ではありません。</string>
     <string name="plan_maintenance_info">維持カロリーは1日の推定消費量です。プロフィール、食事と体重の傾向、有効な場合は実測の消費エネルギーを使います。</string>
     <string name="goal_formula_fallback">AIが使えなかったため、維持カロリー、目標カロリー、三大栄養素を端末で計算しました。その他の栄養素の目標は変更していません。</string>
     <string name="settings_refresh_energy_goals">消費エネルギーの目標を更新</string>
@@ -1404,7 +1408,6 @@
     <string name="settings_local_model_downloading_format">ダウンロード中 · %1$d%%</string>
     <string name="settings_local_model_installed">インストール済み · オフラインで使用可能</string>
     <string name="settings_view_model_license">モデルのライセンスを表示</string>
-    <string name="settings_info_speech_fallback">選択した録音音声用 STT プロバイダでエラーが発生した場合に、文字起こしを再試行します。生成されるのは文字起こしのみで、その後も通常のテキスト AI 経路が使用されます。Android の標準音声認識には独自の復旧機能があります。</string>
     <string name="settings_use_separate_text_provider">テキスト用に別のプロバイダを使用</string>
     <string name="settings_text_provider_footer">オンにすると、画像を含まないリクエスト（入力した食品、音声の文字起こし、コーチとのチャット、目標、アドバイスなど）はこのプロバイダを使用します。写真のリクエストは引き続き上のAIプロバイダを使用します。APIキーはプロバイダごとに共有されます。</string>
     <string name="settings_section_text_fallback">テキストAIのフォールバック</string>

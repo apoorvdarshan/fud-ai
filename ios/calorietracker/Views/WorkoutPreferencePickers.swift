@@ -9,9 +9,10 @@ struct WorkoutPreferenceMenuRow<Option: Hashable>: View {
     @Binding var selection: Option
     let options: [Option]
     let label: (Option) -> String
+    var help: SettingsHelp? = nil
 
     var body: some View {
-        WorkoutPreferenceFieldRow(title: title, systemImage: systemImage) {
+        WorkoutPreferenceFieldRow(title: title, systemImage: systemImage, help: help) {
             Menu {
                 ForEach(options, id: \.self) { option in
                     Button {
@@ -124,6 +125,7 @@ private struct WorkoutPreferenceFieldRow<Content: View>: View {
     let title: String
     let systemImage: String
     let tint: Color
+    let help: SettingsHelp?
     let content: Content
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
@@ -131,18 +133,27 @@ private struct WorkoutPreferenceFieldRow<Content: View>: View {
         title: String,
         systemImage: String,
         tint: Color = .workoutAccent,
+        help: SettingsHelp? = nil,
         @ViewBuilder content: () -> Content
     ) {
         self.title = title
         self.systemImage = systemImage
         self.tint = tint
+        self.help = help
         self.content = content()
+    }
+
+    private var name: some View {
+        HStack(spacing: 8) {
+            WorkoutPreferenceFieldLabel(title: title, systemImage: systemImage, tint: tint)
+            if let help { SettingsHelpButton(title: title, help: help) }
+        }
     }
 
     var body: some View {
         if dynamicTypeSize.isAccessibilitySize {
             VStack(alignment: .leading, spacing: 10) {
-                WorkoutPreferenceFieldLabel(title: title, systemImage: systemImage, tint: tint)
+                name
                 content
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
@@ -150,7 +161,7 @@ private struct WorkoutPreferenceFieldRow<Content: View>: View {
             .contentShape(Rectangle())
         } else {
             HStack(alignment: .center, spacing: 12) {
-                WorkoutPreferenceFieldLabel(title: title, systemImage: systemImage, tint: tint)
+                name
                     .layoutPriority(2)
 
                 Spacer(minLength: 12)
@@ -646,7 +657,8 @@ struct WorkoutSplitPickerRow: View {
             systemImage: systemImage,
             selection: $selection,
             options: StrengthWorkoutSplit.selectableCases,
-            label: \.title
+            label: \.title,
+            help: .trainingSplit
         )
     }
 }

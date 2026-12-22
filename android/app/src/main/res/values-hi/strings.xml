@@ -35,7 +35,6 @@
     <string name="action_scan_label">लेबल स्कैन करें</string>
     <string name="action_done">पूर्ण</string>
     <string name="action_ok">ठीक है</string>
-    <string name="action_info">जानकारी</string>
     <string name="action_clear">साफ़ करें</string>
     <string name="action_delete">हटाएं</string>
     <string name="action_remove">हटाएं</string>
@@ -851,8 +850,15 @@
     <string name="settings_metric_units">मीट्रिक इकाइयाँ</string>
     <string name="settings_height_unit">ऊंचाई की इकाई</string>
     <string name="settings_weight_unit">वज़न की इकाई</string>
+    <string name="settings_hide_voice_shortcut">ऐप में वॉइस शॉर्टकट छिपाएँ</string>
+    <string name="settings_hide_barcode_photo">बारकोड उत्पाद की फ़ोटो छिपाएँ</string>
+    <string name="settings_gemini_timeout">Gemini अनुरोध टाइमआउट</string>
+    <string name="settings_workout_health_access">वर्कआउट कैलोरी सिंक</string>
+    <string name="settings_training_split">ट्रेनिंग स्प्लिट</string>
+    <string name="settings_rpe_scale">RPE स्केल</string>
+    <string name="settings_grant_permission">अनुमति दें</string>
+    <string name="settings_rpe_guide">स्ट्रेंथ 1–10: आपके पास कितने रेप्स बचे थे, उसके आधार पर लिफ़्टिंग प्रयास।\nCR10 0–10: आराम से अधिकतम तक सामान्य प्रयास।\nBorg 6–20: साँस और हृदय गति से जुड़ा सहनशक्ति प्रयास।</string>
     <string name="settings_default_to_grams">डिफ़ॉल्ट रूप से ग्राम</string>
-    <string name="settings_default_to_grams_info">नई भोजन समीक्षा शीट पहले ग्राम चुने हुए खुलती हैं। लॉग करने से पहले आप अब भी सर्विंग, स्लाइस, कप या किसी दूसरी पहचानी गई इकाई पर स्विच कर सकते हैं।</string>
     <string name="settings_week_starts">सप्ताह शुरू होता है</string>
     <string name="settings_energy_unit">ऊर्जा इकाई</string>
     <string name="settings_energy_unit_kcal">किलोकैलोरी (kcal)</string>
@@ -1152,9 +1158,7 @@
     <string name="widget_all_metrics_label">Fud AI आज</string>
     <string name="widget_all_metrics_description">आज की कैलोरी, प्रोटीन, कार्ब्स और फैट एक ही विजेट में देखें।</string>
     <string name="settings_needs_health_connect">Health Connect ज़रूरी है</string>
-    <string name="settings_energy_goals_info">चालू होने पर, Fud AI लक्ष्य कैलकुलेट करते समय फ़ॉर्मूला अनुमान की जगह Health Connect के हाल में मापे गए ऊर्जा डेटा की अवधि को मेंटेनेंस आधार के रूप में इस्तेमाल करता है: पर्याप्त दिनों का डेटा होने पर मापी गई कुल ऊर्जा; अन्यथा, मापी गई सक्रिय ऊर्जा का औसत + फ़ॉर्मूला BMR। बर्न पढ़ने के लिए कोई AI इस्तेमाल नहीं होता। Health Connect ज़रूरी है। पुनः गणना करें बटन और Adaptive Goals के साथ काम करता है।</string>
     <string name="settings_adaptive_goals">अनुकूली लक्ष्य</string>
-    <string name="settings_adaptive_goals_info">7 दिन बाद ऐप खोलने पर AI वज़न बनाए रखने की कैलोरी, कैलोरी लक्ष्य, मैक्रो और अन्य पोषक तत्वों को एक साथ अपडेट करता है। AI उपलब्ध न होने पर स्थानीय फ़ॉर्मूले इस्तेमाल होते हैं। आपके तय किए पोषक लक्ष्य बने रहते हैं। इसे बंद करने पर पिछला प्लान लौट आता है। यह चिकित्सा सलाह नहीं है।</string>
     <string name="plan_maintenance_info">मेंटेनेंस पूरे दिन में खर्च होने वाली कैलोरी का अनुमान है। आपका प्लान प्रोफ़ाइल, खानपान और वज़न के रुझान और विकल्प चालू होने पर मापी गई ऊर्जा पर आधारित है।</string>
     <string name="goal_formula_fallback">AI उपलब्ध नहीं था। मेंटेनेंस, कैलोरी और मैक्रो की गणना स्थानीय फ़ॉर्मूलों से हुई। अन्य पोषक लक्ष्यों में बदलाव नहीं हुआ।</string>
     <string name="settings_refresh_energy_goals">एनर्जी बर्न लक्ष्य रीफ़्रेश करें</string>
@@ -1412,7 +1416,6 @@
     <string name="settings_local_model_downloading_format">डाउनलोड हो रहा है · %1$d%%</string>
     <string name="settings_local_model_installed">इंस्टॉल किया गया · ऑफ़लाइन उपयोग के लिए तैयार</string>
     <string name="settings_view_model_license">मॉडल लाइसेंस देखें</string>
-    <string name="settings_info_speech_fallback">चुना गया रिकॉर्डेड-ऑडियो STT प्रोवाइडर विफल होने पर ट्रांसक्रिप्शन का फिर से प्रयास करता है। यह केवल ट्रांसक्रिप्ट बनाता है; वह ट्रांसक्रिप्ट फिर भी सामान्य टेक्स्ट AI मार्ग का अनुसरण करता है। Android की मूल स्पीच सुविधा में पहले से अपनी रिकवरी व्यवस्था है।</string>
     <string name="settings_use_separate_text_provider">टेक्स्ट के लिए अलग प्रदाता का उपयोग करें</string>
     <string name="settings_text_provider_footer">चालू होने पर, बिना छवि वाले अनुरोध — टाइप किया गया भोजन, वॉइस ट्रांसक्रिप्ट, कोच चैट, लक्ष्य और सलाह सहित — इस प्रदाता का उपयोग करते हैं। फ़ोटो वाले अनुरोध ऊपर वाले AI प्रदाता का ही उपयोग करते रहते हैं। API कुंजियाँ प्रति प्रदाता साझा होती हैं।</string>
     <string name="settings_section_text_fallback">टेक्स्ट AI फ़ॉलबैक</string>

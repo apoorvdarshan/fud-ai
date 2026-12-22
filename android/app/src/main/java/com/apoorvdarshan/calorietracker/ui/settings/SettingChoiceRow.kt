@@ -1,6 +1,7 @@
 package com.apoorvdarshan.calorietracker.ui.settings
 
 import com.apoorvdarshan.calorietracker.ui.components.GlassDropdownMenu
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
@@ -19,12 +20,13 @@ import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 internal fun InlinePicker(
     label: String, value: String, icon: @Composable () -> Unit,
     modifier: Modifier = Modifier,
+    @StringRes help: Int? = null,
     options: @Composable ColumnScope.(close: () -> Unit) -> Unit
 ) {
     var open by remember { mutableStateOf(false) }
     Box {
         SettingRow(label, value, leadingContent = icon, inlineMenu = true, wrapValue = true,
-            modifier = modifier) { open = true }
+            modifier = modifier, help = help) { open = true }
         Box(Modifier.align(Alignment.BottomEnd)) {
             GlassDropdownMenu(open, { open = false }, Modifier.heightIn(max = 420.dp)) {
                 options { open = false }
@@ -63,11 +65,12 @@ internal fun <T> SettingChoiceRow(
     optionLabel: @Composable (T) -> String,
     subtitle: (@Composable (T) -> String?)? = null,
     optionIcon: ((T) -> ImageVector)? = null,
+    @StringRes help: Int? = null,
     onSelect: (T) -> Unit
 ) {
     InlinePicker(label, optionLabel(selection), {
         Icon(icon, null, Modifier.size(20.dp), tint = AppColors.Calorie)
-    }, modifier) { close ->
+    }, modifier, help) { close ->
         for (option in options) {
             MenuOption(optionLabel(option), option == selection, subtitle = subtitle?.invoke(option),
                 leading = optionIcon?.let { { Icon(it(option), null, tint = AppColors.Calorie) } }) {

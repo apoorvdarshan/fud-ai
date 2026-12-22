@@ -7,7 +7,7 @@ private enum ModelSlot: String {
     var backup: Bool { self == .photoBackup || self == .textBackup }
     var photoInput: Bool { self == .photo || self == .photoBackup }
     var title: LocalizedStringKey { backup ? "Backup" : "Primary" }
-    var group: LocalizedStringKey { photoInput ? "Photos & Images" : "Text & Chat" }
+    var group: String { photoInput ? String(localized: "Photos & Images") : String(localized: "Text & Chat") }
     var emptyTitle: LocalizedStringKey { backup ? "None" : "Same as photo primary" }
     var selection: ModelChoice? {
         switch self {
@@ -155,11 +155,8 @@ struct AIProviderSettingsSections: View {
 
     private func routes(_ primary: ModelSlot, _ backup: ModelSlot, icon: String) -> some View {
         Section {
-            Label(primary.group, systemImage: icon)
-                .font(.system(.subheadline, design: .rounded, weight: .bold))
-                .textCase(.uppercase)
-                .foregroundStyle(AppColors.calorie)
-                .accessibilityAddTraits(.isHeader)
+            AISettingsSubsectionHeader(title: primary.group, systemImage: icon,
+                                       help: primary.photoInput ? .photoModels : .textModels)
                 .id(primary == .text ? SettingsTarget.text : .top)
             ModelControls(slot: primary, revision: revision) { revision += 1 }
             ModelControls(slot: backup, revision: revision) { revision += 1 }
@@ -487,16 +484,16 @@ private struct ModelOptions: View {
     var body: some View {
         Section {
             DisclosureGroup(isExpanded: $advanced) {
-                HStack {
-                    Text("Request Timeout")
-                    Spacer()
+                SettingsHelpRow(String(localized: "Request Timeout"), help: .requestTimeout, readsNameAloud: true) { _ in
                     requestTimeoutInput
                     Text("sec")
                 }
-                Picker("Gemini request timeout", selection: $geminiTimeoutSeconds) {
-                    Text("System default").tag(0)
-                    ForEach([120, 180, 300, 600], id: \.self) { seconds in
-                        Text(verbatim: Duration.seconds(seconds).formatted(.units(allowed: [.minutes]))).tag(seconds)
+                SettingsHelpRow(String(localized: "Gemini request timeout"), help: .geminiTimeout) { title in
+                    Picker(title, selection: $geminiTimeoutSeconds) {
+                        Text("System default").tag(0)
+                        ForEach([120, 180, 300, 600], id: \.self) { seconds in
+                            Text(verbatim: Duration.seconds(seconds).formatted(.units(allowed: [.minutes]))).tag(seconds)
+                        }
                     }
                 }
                 Picker("OpenRouter Reasoning Effort", selection: $openRouterReasoningEffort) {
@@ -507,14 +504,9 @@ private struct ModelOptions: View {
                 Text("Applies to all OpenRouter requests. Supported levels vary by model. Higher effort may take longer and cost more. Auto keeps the model default; incomplete responses retry with Low.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
-                HStack {
-                    Label {
-                        Text("Max Response Tokens")
-                    } icon: {
-                        Image(systemName: "text.append")
-                            .foregroundStyle(AppColors.calorie)
-                    }
-                    Spacer()
+                SettingsHelpRow(
+                    String(localized: "Max Response Tokens"), systemImage: "text.append", help: .maxTokens, readsNameAloud: true
+                ) { _ in
                     maxResponseTokensInput
                 }
             } label: {

@@ -35,7 +35,6 @@
     <string name="action_scan_label">Etiket scannen</string>
     <string name="action_done">Klaar</string>
     <string name="action_ok">OK</string>
-    <string name="action_info">Info</string>
     <string name="action_clear">Wissen</string>
     <string name="action_delete">Verwijder</string>
     <string name="action_remove">Verwijder</string>
@@ -851,8 +850,15 @@
     <string name="settings_metric_units">Metrische eenheden</string>
     <string name="settings_height_unit">Lengte-eenheid</string>
     <string name="settings_weight_unit">Gewichtseenheid</string>
+    <string name="settings_hide_voice_shortcut">Spraakknop in de app verbergen</string>
+    <string name="settings_hide_barcode_photo">Productfoto’s van barcodes verbergen</string>
+    <string name="settings_gemini_timeout">Time-out van Gemini-verzoek</string>
+    <string name="settings_workout_health_access">Trainingsverbranding synchroniseren</string>
+    <string name="settings_training_split">Trainingsschema</string>
+    <string name="settings_rpe_scale">RPE-schaal</string>
+    <string name="settings_grant_permission">Toestemming geven</string>
+    <string name="settings_rpe_guide">Kracht 1–10: tilinspanning op basis van hoeveel herhalingen je nog over had.\nCR10 0–10: algemene inspanning van rust tot maximaal.\nBorg 6–20: duurinspanning gekoppeld aan ademhaling en hartslag.</string>
     <string name="settings_default_to_grams">Standaard gram</string>
-    <string name="settings_default_to_grams_info">Nieuwe controlevensters voor voeding openen met gram geselecteerd. Je kunt vóór het loggen nog steeds overschakelen naar portie, plak, kopje of een andere herkende eenheid.</string>
     <string name="settings_week_starts">Week begint op</string>
     <string name="settings_energy_unit">Energie-eenheid</string>
     <string name="settings_energy_unit_kcal">Kilocalorieën (kcal)</string>
@@ -1152,9 +1158,7 @@
     <string name="widget_all_metrics_label">Fud AI Vandaag</string>
     <string name="widget_all_metrics_description">Bekijk de calorieën, eiwitten, koolhydraten en vetten van vandaag in één widget.</string>
     <string name="settings_needs_health_connect">Vereist Health Connect</string>
-    <string name="settings_energy_goals_info">Wanneer ingeschakeld gebruikt Fud AI het recente meetvenster voor energie uit Health Connect als onderhoudsbasis bij het berekenen van doelen, in plaats van de formuleschatting: gemeten totale energie wanneer er genoeg dagen beschikbaar zijn; anders de gemiddelde gemeten actieve energie + de formule-BMR. Er wordt geen AI gebruikt om je verbruik te lezen. Vereist Health Connect. Werkt met de knop Opnieuw berekenen en met Adaptive Goals.</string>
     <string name="settings_adaptive_goals">Adaptieve doelen</string>
-    <string name="settings_adaptive_goals_info">Als je de app na 7 dagen opent, werkt AI je onderhoud, calorieën, macro’s en andere voedingsstoffen tegelijk bij. Zonder AI gebruikt de app lokale formules. Eigen voedingsstofdoelen blijven behouden. Uitschakelen herstelt je vorige plan. Dit is geen medisch advies.</string>
     <string name="plan_maintenance_info">Onderhoud is een schatting van wat je in een hele dag verbrandt. Je plan gebruikt je profiel, trends in voeding en gewicht en, indien ingeschakeld, je gemeten energieverbruik.</string>
     <string name="goal_formula_fallback">AI was niet beschikbaar. Onderhoud, calorieën en macro’s zijn lokaal berekend. De andere voedingsstofdoelen zijn gelijk gebleven.</string>
     <string name="settings_refresh_energy_goals">Doelen voor energieverbruik vernieuwen</string>
@@ -1412,7 +1416,6 @@
     <string name="settings_local_model_downloading_format">Wordt gedownload · %1$d%%</string>
     <string name="settings_local_model_installed">Geïnstalleerd · Offline gereed</string>
     <string name="settings_view_model_license">Modellicentie bekijken</string>
-    <string name="settings_info_speech_fallback">Probeert de transcriptie opnieuw als de geselecteerde STT-provider voor opgenomen audio mislukt. Deze maakt alleen een transcript; dat transcript blijft de normale tekst-AI-route volgen. De systeemeigen spraakherkenning van Android heeft al een eigen herstelmechanisme.</string>
     <string name="settings_use_separate_text_provider">Aparte tekstprovider gebruiken</string>
     <string name="settings_text_provider_footer">Indien ingeschakeld, gebruiken verzoeken zonder afbeeldingen — waaronder getypt eten, spraaktranscripties, Coach-chat, doelen en advies — deze provider. Fotoverzoeken blijven de AI-provider hierboven gebruiken. API-sleutels worden per provider gedeeld.</string>
     <string name="settings_section_text_fallback">Terugval voor tekst-AI</string>

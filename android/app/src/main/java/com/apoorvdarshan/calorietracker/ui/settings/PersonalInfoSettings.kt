@@ -58,7 +58,7 @@ internal fun PersonalInfoSettings(
             SettingRow(
                 stringResource(R.string.settings_body_fat),
                 p.bodyFatPercentage?.let { bodyFatPercentLabel(it) } ?: stringResource(R.string.settings_not_set),
-                icon = Icons.Outlined.Percent
+                icon = Icons.Outlined.Percent, help = R.string.settings_help_body_fat
             ) { onSheet(SettingsSheet.BODY_FAT) }
 
             // Goal Body Fat only renders when the user actually has a body
@@ -70,7 +70,7 @@ internal fun PersonalInfoSettings(
                 SettingRow(
                     stringResource(R.string.settings_goal_body_fat),
                     p.goalBodyFatPercentage?.let { bodyFatPercentLabel(it) } ?: stringResource(R.string.settings_not_set),
-                    icon = Icons.Outlined.TrackChanges
+                    icon = Icons.Outlined.TrackChanges, help = R.string.settings_help_goal_body_fat
                 ) { onSheet(SettingsSheet.GOAL_BODY_FAT) }
             }
         }

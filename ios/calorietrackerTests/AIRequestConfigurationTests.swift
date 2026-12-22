@@ -329,15 +329,19 @@ struct AIRequestConfigurationTests {
         #expect(text?.model == "System Language Model")
     }
 
-    @Test func speechSettingsInfoExplainsTranscription() {
-        let expectedPhrases: [(AISettingsInfoTopic, String)] = [
-            (.speechToText, "Converts microphone audio into text only"),
-            (.speechFallback, "only produces a transcript"),
-        ]
-
-        for (topic, phrase) in expectedPhrases {
-            #expect(!topic.title.isEmpty)
-            #expect(topic.message.localizedCaseInsensitiveContains(phrase))
+    @Test func settingsHelpIsTranslatedInEveryLanguage() throws {
+        let missing = "\u{0}missing"
+        // English is the key, so a text without translations would come back unchanged.
+        let texts = SettingsHelp.allCases.map(\.message)
+        #expect(Set(texts).count == SettingsHelp.allCases.count)
+        guard Bundle.main.preferredLocalizations.first == "en" else { return }
+        for language in Bundle.main.localizations where !["en", "Base"].contains(language) {
+            let path = try #require(Bundle.main.path(forResource: language, ofType: "lproj"), "\(language)")
+            let bundle = try #require(Bundle(path: path))
+            for text in texts {
+                let value = bundle.localizedString(forKey: text, value: missing, table: SettingsHelp.table)
+                #expect(value != missing && value != text && !value.isEmpty, "\(language): \(text)")
+            }
         }
     }
 

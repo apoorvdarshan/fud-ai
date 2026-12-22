@@ -1,16 +1,10 @@
 package com.apoorvdarshan.calorietracker.ui.settings
 
 import com.apoorvdarshan.calorietracker.ui.components.GlassDropdownMenu
-import com.apoorvdarshan.calorietracker.ui.components.GlassSwitch
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
@@ -19,7 +13,6 @@ import androidx.compose.material.icons.outlined.Bolt
 import androidx.compose.material.icons.outlined.Brightness6
 import androidx.compose.material.icons.outlined.CalendarToday
 import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Link
 import androidx.compose.material.icons.outlined.LocalDining
 import androidx.compose.material.icons.outlined.LocalFireDepartment
@@ -32,8 +25,6 @@ import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -44,7 +35,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -54,7 +44,6 @@ import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.AppLanguage
 import com.apoorvdarshan.calorietracker.models.EnergyUnit
 import com.apoorvdarshan.calorietracker.models.MealShareLinkStyle
-import com.apoorvdarshan.calorietracker.ui.components.FudIconBubble
 import com.apoorvdarshan.calorietracker.ui.navigation.FudAIRoutes
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import com.apoorvdarshan.calorietracker.ui.theme.AppThemeColor
@@ -71,20 +60,22 @@ internal fun AppPreferenceSettings(
     hideVoiceShortcut: Boolean,
     hapticsEnabled: Boolean,
     hideBarcodePhoto: Boolean,
-    onDefaultGramsInfo: () -> Unit,
     onSavePhotosToGalleryChanged: (Boolean) -> Unit
 ) {
     SectionCard {
         ToggleRow(stringResource(R.string.settings_hide_voice_shortcut), hideVoiceShortcut,
-            icon = Icons.Outlined.Mic, onChange = { settingsScope.launch { container.prefs.setHideVoiceShortcut(it) } })
+            icon = Icons.Outlined.Mic, help = R.string.settings_help_hide_voice,
+            onChange = { settingsScope.launch { container.prefs.setHideVoiceShortcut(it) } })
         HorizontalDivider()
         ToggleRow(stringResource(R.string.settings_hide_barcode_photo), hideBarcodePhoto,
-            icon = Icons.Outlined.Tune, onChange = { settingsScope.launch { container.prefs.setHideBarcodePhoto(it) } })
+            icon = Icons.Outlined.Tune, help = R.string.settings_help_hide_barcode_photo,
+            onChange = { settingsScope.launch { container.prefs.setHideBarcodePhoto(it) } })
         HorizontalDivider()
         ToggleRow(
             stringResource(R.string.settings_haptics),
             hapticsEnabled,
             switchModifier = Modifier.testTag("settings.haptics"),
+            help = R.string.settings_help_haptics,
             onChange = { settingsScope.launch { container.prefs.setHapticsEnabled(it) } }
         )
         HorizontalDivider()
@@ -147,11 +138,11 @@ internal fun AppPreferenceSettings(
         }
     }
     SectionCard(target = SettingsTarget.LOGGING) {
-        ToggleRowWithInfo(
+        ToggleRow(
             label = stringResource(R.string.settings_default_to_grams),
             checked = ui.preferGramsByDefault,
             icon = Icons.Outlined.LocalDining,
-            onInfo = { onDefaultGramsInfo() },
+            help = R.string.settings_help_default_grams,
             onChange = vm::setPreferGramsByDefault
         )
         HorizontalDivider()
@@ -167,6 +158,7 @@ internal fun AppPreferenceSettings(
             label = stringResource(R.string.settings_auto_detect_barcodes),
             checked = ui.autoDetectBarcodes,
             icon = Icons.Outlined.QrCodeScanner,
+            help = R.string.settings_help_auto_barcodes,
             onChange = vm::setAutoDetectBarcodes
         )
     }
@@ -174,11 +166,11 @@ internal fun AppPreferenceSettings(
         SettingChoiceRow(stringResource(R.string.settings_week_starts), ui.weekStartsOnMonday, listOf(false, true),
             Icons.Outlined.CalendarToday, optionLabel = {
                 stringResource(if (it) R.string.settings_week_monday else R.string.settings_week_sunday)
-            }, onSelect = vm::setWeekStartsOnMonday)
+            }, help = R.string.settings_help_week_start, onSelect = vm::setWeekStartsOnMonday)
         HorizontalDivider()
         SettingChoiceRow(stringResource(R.string.settings_energy_unit), ui.energyUnit, EnergyUnit.entries,
             Icons.Outlined.LocalFireDepartment, optionLabel = { stringResource(energyUnitTitleRes(it)) },
-            onSelect = vm::setEnergyUnit)
+            help = R.string.settings_help_energy_unit, onSelect = vm::setEnergyUnit)
         HorizontalDivider()
         SettingChoiceRow(stringResource(R.string.share_links_title), ui.mealShareLinkStyle, MealShareLinkStyle.entries,
             Icons.Outlined.Link, optionLabel = { stringResource(it.titleRes) }, subtitle = { stringResource(it.detailRes) },
@@ -218,38 +210,4 @@ private fun ThemeColorSwatch(themeColor: AppThemeColor, modifier: Modifier = Mod
             .clip(CircleShape)
             .background(Brush.linearGradient(listOf(themeColor.start, themeColor.end)))
     )
-}
-
-@Composable
-private fun ToggleRowWithInfo(
-    label: String,
-    checked: Boolean,
-    icon: ImageVector? = null,
-    onInfo: () -> Unit,
-    onChange: (Boolean) -> Unit,
-    enabled: Boolean = true
-) {
-    Row(
-        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        if (icon != null) {
-            FudIconBubble(icon = icon, size = 22.dp, iconSize = 14.dp)
-            Spacer(Modifier.width(14.dp))
-        }
-        Text(
-            label,
-            modifier = Modifier.weight(1f),
-            style = MaterialTheme.typography.bodyLarge
-        )
-        IconButton(onClick = onInfo, modifier = Modifier.size(36.dp)) {
-            Icon(
-                Icons.Outlined.Info,
-                contentDescription = stringResource(R.string.action_info),
-                tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.62f),
-                modifier = Modifier.size(18.dp)
-            )
-        }
-        GlassSwitch(checked = checked, onCheckedChange = onChange, enabled = enabled)
-    }
 }

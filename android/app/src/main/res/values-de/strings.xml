@@ -35,7 +35,6 @@
     <string name="action_scan_label">Etikett scannen</string>
     <string name="action_done">Fertig</string>
     <string name="action_ok">OK</string>
-    <string name="action_info">Info</string>
     <string name="action_clear">Leeren</string>
     <string name="action_delete">Löschen</string>
     <string name="action_remove">Entfernen</string>
@@ -862,8 +861,15 @@
     <string name="settings_metric_units">Metrische Einheiten</string>
     <string name="settings_height_unit">Größeneinheit</string>
     <string name="settings_weight_unit">Gewichtseinheit</string>
+    <string name="settings_hide_voice_shortcut">Sprachassistent-Taste in der App ausblenden</string>
+    <string name="settings_hide_barcode_photo">Produktfotos bei Barcodes ausblenden</string>
+    <string name="settings_gemini_timeout">Gemini-Anfrage-Timeout</string>
+    <string name="settings_workout_health_access">Trainingsverbrauch synchronisieren</string>
+    <string name="settings_training_split">Trainingssplit</string>
+    <string name="settings_rpe_scale">RPE-Skala</string>
+    <string name="settings_grant_permission">Berechtigung erteilen</string>
+    <string name="settings_rpe_guide">Kraft 1–10: Anstrengung beim Heben, gemessen daran, wie viele Wiederholungen noch drin gewesen wären.\nCR10 0–10: Allgemeine Anstrengung von Ruhe bis Maximum.\nBorg 6–20: Ausdaueranstrengung, gekoppelt an Atmung und Herzfrequenz.</string>
     <string name="settings_default_to_grams">Standardmäßig Gramm</string>
-    <string name="settings_default_to_grams_info">Neue Lebensmittel-Prüfansichten öffnen sich zuerst mit Gramm. Du kannst vor dem Eintragen trotzdem zu Portion, Scheibe, Tasse oder jeder anderen erkannten Einheit wechseln.</string>
     <string name="settings_week_starts">Wochenbeginn</string>
     <string name="settings_energy_unit">Energieeinheit</string>
     <string name="settings_energy_unit_kcal">Kilokalorien (kcal)</string>
@@ -1163,9 +1169,7 @@
     <string name="widget_all_metrics_label">Fud AI Heute</string>
     <string name="widget_all_metrics_description">Sieh Kalorien, Protein, Kohlenhydrate und Fett von heute in einem Widget.</string>
     <string name="settings_needs_health_connect">Benötigt Health Connect</string>
-    <string name="settings_energy_goals_info">Wenn aktiviert, verwendet Fud AI das jüngste Messfenster für Energiedaten aus Health Connect als Erhaltungsanker bei der Zielberechnung anstelle der Formelschätzung: den gemessenen Gesamtenergieverbrauch, wenn genügend Tage verfügbar sind, andernfalls den durchschnittlichen gemessenen aktiven Energieverbrauch + den Formel-BMR. Zum Auslesen deines Verbrauchs wird keine KI verwendet. Erfordert Health Connect. Funktioniert mit der Schaltfläche „Neu berechnen“ und mit Adaptive Goals.</string>
     <string name="settings_adaptive_goals">Adaptive Ziele</string>
-    <string name="settings_adaptive_goals_info">Wenn du die App nach 7 Tagen öffnest, aktualisiert die KI Erhaltungsbedarf, Kalorien, Makros und weitere Nährstoffe gemeinsam. Ist die KI nicht verfügbar, greifen lokale Formeln. Eigene Nährstoffziele bleiben erhalten. Beim Ausschalten wird dein vorheriger Plan wiederhergestellt. Dies ist keine medizinische Beratung.</string>
     <string name="plan_maintenance_info">Der Erhaltungsbedarf schätzt deinen Verbrauch für einen ganzen Tag. Dein Plan berücksichtigt dein Profil, Ernährungs- und Gewichtstrends und bei aktivierter Messung deinen Energieverbrauch.</string>
     <string name="goal_formula_fallback">Die KI war nicht verfügbar. Erhaltungsbedarf, Kalorien und Makros wurden lokal berechnet. Die übrigen Nährstoffziele blieben gleich.</string>
     <string name="settings_refresh_energy_goals">Energieverbrauchsziele aktualisieren</string>
@@ -1423,7 +1427,6 @@
     <string name="settings_local_model_downloading_format">Wird heruntergeladen · %1$d%%</string>
     <string name="settings_local_model_installed">Installiert · Offline bereit</string>
     <string name="settings_view_model_license">Modelllizenz anzeigen</string>
-    <string name="settings_info_speech_fallback">Wiederholt die Transkription, wenn der ausgewählte STT-Anbieter für Audioaufnahmen fehlschlägt. Er erzeugt lediglich ein Transkript; dieses folgt weiterhin dem normalen Text-KI-Pfad. Die native Android-Spracherkennung verfügt bereits über eine eigene Wiederherstellung.</string>
     <string name="settings_use_separate_text_provider">Separaten Textanbieter verwenden</string>
     <string name="settings_text_provider_footer">Wenn aktiviert, nutzen Anfragen ohne Bilder – darunter getipptes Essen, Sprachtranskripte, Coach-Chat, Ziele und Ratschläge – diesen Anbieter. Fotoanfragen nutzen weiterhin den KI-Anbieter oben. API-Schlüssel werden pro Anbieter geteilt.</string>
     <string name="settings_section_text_fallback">Text-KI-Fallback</string>

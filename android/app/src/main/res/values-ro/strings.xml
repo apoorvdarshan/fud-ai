@@ -35,7 +35,6 @@
     <string name="action_scan_label">Scanează eticheta</string>
     <string name="action_done">Gata</string>
     <string name="action_ok">OK</string>
-    <string name="action_info">Informații</string>
     <string name="action_clear">Șterge</string>
     <string name="action_delete">Șterge</string>
     <string name="action_remove">Elimină</string>
@@ -859,8 +858,15 @@
     <string name="settings_metric_units">Unități metrice</string>
     <string name="settings_height_unit">Unitate de înălțime</string>
     <string name="settings_weight_unit">Unitate de greutate</string>
+    <string name="settings_hide_voice_shortcut">Ascunde scurtătura vocală din aplicație</string>
+    <string name="settings_hide_barcode_photo">Ascunde fotografiile produselor scanate</string>
+    <string name="settings_gemini_timeout">Limită de timp pentru Gemini</string>
+    <string name="settings_workout_health_access">Sincronizarea caloriilor arse</string>
+    <string name="settings_training_split">Împărțirea antrenamentului</string>
+    <string name="settings_rpe_scale">Scala RPE</string>
+    <string name="settings_grant_permission">Acordă permisiunea</string>
+    <string name="settings_rpe_guide">Forță 1–10: efortul la ridicare, în funcție de câte repetări mai puteai face.\nCR10 0–10: efort general, de la repaus la maximum.\nBorg 6–20: efort de anduranță legat de respirație și ritmul cardiac.</string>
     <string name="settings_default_to_grams">Grame implicit</string>
-    <string name="settings_default_to_grams_info">Fișele noi de verificare a alimentelor se deschid cu gramele selectate. Poți trece în continuare la porție, felie, cană sau orice altă unitate detectată înainte de înregistrare.</string>
     <string name="settings_week_starts">Săptămâna începe în</string>
     <string name="settings_energy_unit">Unitate de energie</string>
     <string name="settings_energy_unit_kcal">Kilocalorii (kcal)</string>
@@ -1162,9 +1168,7 @@
     <string name="widget_all_metrics_label">Fud AI Astăzi</string>
     <string name="widget_all_metrics_description">Vezi caloriile, proteinele, carbohidrații și grăsimile de azi într-un singur widget.</string>
     <string name="settings_needs_health_connect">Necesită Health Connect</string>
-    <string name="settings_energy_goals_info">Când este activat, Fud AI folosește intervalul recent de energie măsurată din Health Connect ca bază de menținere la calcularea obiectivelor, în locul estimării prin formulă: energia totală măsurată când sunt disponibile suficiente zile; altfel, media energiei active măsurate + BMR calculat prin formulă. Nu se folosește IA pentru citirea consumului. Necesită Health Connect. Funcționează cu butonul Recalculează și cu Adaptive Goals.</string>
     <string name="settings_adaptive_goals">Obiective adaptive</string>
-    <string name="settings_adaptive_goals_info">Când deschizi aplicația după 7 zile, IA actualizează împreună menținerea, caloriile, macronutrienții și ceilalți nutrienți. Dacă IA nu este disponibilă, se folosesc formule locale. Obiectivele personalizate pentru nutrienți se păstrează. Dezactivarea restabilește planul anterior. Acesta nu este un sfat medical.</string>
     <string name="plan_maintenance_info">Menținerea estimează consumul unei zile întregi. Planul folosește profilul, tendințele alimentare și de greutate și, dacă este activat, consumul măsurat.</string>
     <string name="goal_formula_fallback">IA nu a fost disponibilă. Menținerea, caloriile și macronutrienții au fost calculate local. Celelalte obiective nutriționale au rămas neschimbate.</string>
     <string name="settings_refresh_energy_goals">Actualizează obiectivele de ardere de energie</string>
@@ -1423,7 +1427,6 @@
     <string name="settings_local_model_downloading_format">Se descarcă · %1$d%%</string>
     <string name="settings_local_model_installed">Instalat · Gata offline</string>
     <string name="settings_view_model_license">Vizualizați licența modelului</string>
-    <string name="settings_info_speech_fallback">Reîncearcă transcrierea atunci când furnizorul STT selectat pentru înregistrări audio eșuează. Acesta produce doar o transcriere; transcrierea urmează în continuare traseul normal al IA pentru text. Recunoașterea vocală nativă Android are deja propriul mecanism de recuperare.</string>
     <string name="settings_use_separate_text_provider">Folosește un furnizor separat pentru text</string>
     <string name="settings_text_provider_footer">Când este activat, solicitările fără imagini — inclusiv alimentele scrise, transcrierile vocale, chatul cu Antrenorul, obiectivele și sfaturile — folosesc acest furnizor. Solicitările cu fotografii folosesc în continuare furnizorul AI de mai sus. Cheile API sunt partajate pe furnizor.</string>
     <string name="settings_section_text_fallback">Rezervă AI pentru text</string>

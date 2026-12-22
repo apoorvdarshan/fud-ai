@@ -59,7 +59,6 @@
     <string name="action_scan_label">Scan Label</string>
     <string name="action_done">Done</string>
     <string name="action_ok">OK</string>
-    <string name="action_info">Info</string>
     <string name="action_clear">Clear</string>
     <string name="action_delete">Delete</string>
     <string name="action_remove">Remove</string>
@@ -867,9 +866,6 @@
     <string name="settings_model_low_ram_unsupported">Not supported on low-RAM devices</string>
     <string name="settings_model_processor_unsupported">This device’s processor is not supported</string>
     <string name="settings_section_text_ai">Text AI</string>
-    <string name="settings_info_about_format" translatable="false">About %1$s</string>
-    <string name="settings_info_speech_to_text" translatable="false">Converts microphone audio into text only. Text &amp; Chat handles the transcript. Matching provider API keys are reused unless you save a separate STT key.</string>
-    <string name="settings_info_speech_fallback">Retries transcription when the selected recorded-audio STT provider fails. It only produces a transcript; that transcript still follows the normal text AI route. Native Android speech already has its own recognition recovery.</string>
     <string name="settings_use_separate_text_provider">Use Separate Text Provider</string>
     <string name="settings_text_provider_footer">When enabled, requests without images—including typed food, voice transcripts, Coach chat, goals, and advice—use this provider. Photo requests keep using the AI Provider above. API keys are shared per provider.</string>
     <string name="settings_section_text_fallback">Text AI Fallback</string>
@@ -879,11 +875,11 @@
     <string name="settings_speech_fallback_footer">Used only when the selected recorded-audio speech provider fails. Native speech already retries its on-device and online recognition modes.</string>
     <string name="settings_native_speech_fallback_footer">Native speech already recovers automatically across Android’s on-device, online, and automatic recognition modes. Choose a remote speech provider above to configure a separate provider fallback.</string>
     <string name="settings_section_workout">Workout</string>
-    <string name="settings_training_split" translatable="false">Training Split</string>
-    <string name="settings_rpe_scale" translatable="false">RPE Scale</string>
-    <string name="settings_rpe_guide" translatable="false">Strength 1–10: 1 is very easy and 10 is maximum effort.\nCR10 0–10: perceived exertion with decimals allowed.\nBorg 6–20: classic whole-number exertion scale.</string>
-    <string name="settings_workout_health_access" translatable="false">Workout Burn Sync</string>
-    <string name="settings_grant_permission" translatable="false">Grant permission</string>
+    <string name="settings_training_split">Training Split</string>
+    <string name="settings_rpe_scale">RPE Scale</string>
+    <string name="settings_rpe_guide">Strength 1–10: Lifting effort based on how many reps you had left.\nCR10 0–10: General effort from rest to maximum.\nBorg 6–20: Endurance effort linked to breathing and heart rate.</string>
+    <string name="settings_workout_health_access">Workout Burn Sync</string>
+    <string name="settings_grant_permission">Grant permission</string>
     <string name="settings_section_health">Health &amp; Data</string>
     <string name="settings_section_data_management">Data Management</string>
 
@@ -957,7 +953,6 @@
     <string name="settings_height_unit">Height Unit</string>
     <string name="settings_weight_unit">Weight Unit</string>
     <string name="settings_default_to_grams">Default to Grams</string>
-    <string name="settings_default_to_grams_info">New food review sheets open with grams selected first. You can still switch to serving, slice, cup, or any other detected unit before logging.</string>
     <string name="settings_save_photos_to_gallery">Save to Photos</string>
     <string name="settings_save_photos_to_gallery_subtitle">Also save meal photos to your gallery when logging</string>
     <string name="settings_week_starts">Week Starts On</string>
@@ -1063,9 +1058,7 @@
     <string name="settings_permissions">Permissions</string>
     <string name="settings_energy_goals">Energy Burn Goals</string>
     <string name="settings_needs_health_connect">Needs Health Connect</string>
-    <string name="settings_energy_goals_info">When on, Fud AI uses Health Connect\'s recent measured-energy window as your maintenance anchor when calculating goals instead of the formula estimate: measured total energy when enough days are available; otherwise, average measured active energy + formula BMR. No AI is used to read your burn. Requires Health Connect. Works with the Recalculate button and with Adaptive Goals.</string>
     <string name="settings_adaptive_goals">Adaptive Goals</string>
-    <string name="settings_adaptive_goals_info">When you open the app after 7 days, AI updates maintenance, calories, macros and other nutrients together. Local formulas take over if AI is unavailable. Custom nutrient goals are kept. Turning this off restores your previous plan. This is not medical advice.</string>
     <string name="plan_maintenance_info">Maintenance estimates what you burn in a full day. Your plan uses your profile, food and weight trends, and measured energy when enabled.</string>
     <string name="goal_formula_fallback">AI was unavailable. Local formulas set maintenance, calories and macros. Other nutrient goals stayed the same.</string>
     <string name="adaptive_goals_updated_format">Updated to %1$s from your latest data.</string>

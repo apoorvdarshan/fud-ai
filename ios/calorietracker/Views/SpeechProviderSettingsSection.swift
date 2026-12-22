@@ -39,7 +39,7 @@ struct SpeechProviderSettingsSection: View {
     var body: some View {
         Section {
             AISettingsSubsectionHeader(title: String(localized: "Speech-to-Text"),
-                                       systemImage: "waveform", infoTopic: .speechToText)
+                                       systemImage: "waveform", help: .speechToText)
             SpeechProviderMenu(title: "Primary", value: primary.displayName,
                                selection: Binding(get: { primary }, set: choosePrimary)) {
                 SpeechProviderBrandIcon(provider: primary)
@@ -58,7 +58,7 @@ struct SpeechProviderSettingsSection: View {
 
         Section {
             AISettingsSubsectionHeader(title: String(localized: "Backup"),
-                                       systemImage: "waveform.badge.plus", infoTopic: .speechFallback)
+                                       systemImage: "waveform.badge.plus", help: .speechBackup)
                 .id(SettingsTarget.fallback)
             if primary == .nativeIOS {
                 LabeledContent("Provider") { Text("Automatic") }

@@ -35,7 +35,6 @@
     <string name="action_scan_label">Skanuj etykietę</string>
     <string name="action_done">Gotowe</string>
     <string name="action_ok">OK</string>
-    <string name="action_info">Informacje</string>
     <string name="action_clear">Wyczyść</string>
     <string name="action_delete">Usuń</string>
     <string name="action_remove">Usuń</string>
@@ -869,8 +868,15 @@
     <string name="settings_metric_units">Jednostki metryczne</string>
     <string name="settings_height_unit">Jednostka wzrostu</string>
     <string name="settings_weight_unit">Jednostka wagi</string>
+    <string name="settings_hide_voice_shortcut">Ukryj skrót głosowy w aplikacji</string>
+    <string name="settings_hide_barcode_photo">Ukryj zdjęcia skanowanych produktów</string>
+    <string name="settings_gemini_timeout">Limit czasu żądania Gemini</string>
+    <string name="settings_workout_health_access">Synchronizacja spalonych kalorii</string>
+    <string name="settings_training_split">Podział treningowy</string>
+    <string name="settings_rpe_scale">Skala RPE</string>
+    <string name="settings_grant_permission">Zezwól</string>
+    <string name="settings_rpe_guide">Siła 1–10: wysiłek przy podnoszeniu na podstawie liczby powtórzeń, które jeszcze mogłeś zrobić.\nCR10 0–10: ogólny wysiłek od spoczynku do maksimum.\nBorg 6–20: wysiłek wytrzymałościowy powiązany z oddechem i tętnem.</string>
     <string name="settings_default_to_grams">Domyślnie gramy</string>
-    <string name="settings_default_to_grams_info">Nowe arkusze przeglądu jedzenia otwierają się z wybranymi gramami. Przed zapisaniem nadal możesz przełączyć na porcję, plaster, kubek lub inną wykrytą jednostkę.</string>
     <string name="settings_week_starts">Tydzień zaczyna się od</string>
     <string name="settings_energy_unit">Jednostka energii</string>
     <string name="settings_energy_unit_kcal">Kilokalorie (kcal)</string>
@@ -1174,9 +1180,7 @@
     <string name="widget_all_metrics_label">Fud AI Dziś</string>
     <string name="widget_all_metrics_description">Zobacz dzisiejsze kalorie, białko, węglowodany i tłuszcz w jednym widżecie.</string>
     <string name="settings_needs_health_connect">Wymaga Health Connect</string>
-    <string name="settings_energy_goals_info">Gdy włączone, Fud AI używa niedawnego okna zmierzonej energii z Health Connect jako kotwicy utrzymania przy obliczaniu celów zamiast szacunku ze wzoru: zmierzona całkowita energia, gdy jest wystarczająco dni; w przeciwnym razie średnia zmierzona energia aktywna + BMR ze wzoru. AI nie odczytuje Twojego spalania. Wymaga Health Connect. Działa z przyciskiem Przelicz oraz z Celami adaptacyjnymi.</string>
     <string name="settings_adaptive_goals">Cele adaptacyjne</string>
-    <string name="settings_adaptive_goals_info">Po otwarciu aplikacji po 7 dniach AI aktualizuje jednocześnie zapotrzebowanie na utrzymanie wagi, kalorie, makroskładniki i inne składniki odżywcze. Gdy AI jest niedostępna, działają lokalne wzory. Własne cele składników pozostają bez zmian. Wyłączenie przywraca poprzedni plan. To nie jest porada medyczna.</string>
     <string name="plan_maintenance_info">Zapotrzebowanie na utrzymanie wagi szacuje wydatek energii przez całą dobę. Plan uwzględnia profil, trendy diety i wagi oraz pomiar wydatku energii, jeśli go włączono.</string>
     <string name="goal_formula_fallback">AI była niedostępna. Zapotrzebowanie, kalorie i makroskładniki obliczono lokalnie. Pozostałe cele żywieniowe nie zmieniły się.</string>
     <string name="settings_refresh_energy_goals">Odśwież cele spalania energii</string>
@@ -1453,7 +1457,6 @@
     <string name="settings_local_model_downloading_format">Pobieranie · %1$d%%</string>
     <string name="settings_local_model_installed">Zainstalowano · Gotowe offline</string>
     <string name="settings_view_model_license">Zobacz licencję modelu</string>
-    <string name="settings_info_speech_fallback">Ponawia transkrypcję, gdy wybrany dostawca STT dla nagranego audio zawiedzie. Tworzy tylko transkrypt; ten transkrypt nadal idzie zwykłą ścieżką tekstowego AI. Natywna mowa Androida ma własny mechanizm odzyskiwania rozpoznawania.</string>
     <string name="settings_use_separate_text_provider">Użyj osobnego dostawcy tekstu</string>
     <string name="settings_text_provider_footer">Gdy włączone, żądania bez obrazów — w tym wpisane jedzenie, transkrypcje głosowe, czat z Trenerem, cele i porady — korzystają z tego dostawcy. Żądania ze zdjęciami nadal korzystają z dostawcy AI powyżej. Klucze API są współdzielone dla każdego dostawcy.</string>
     <string name="settings_section_text_fallback">Zapasowe AI do tekstu</string>

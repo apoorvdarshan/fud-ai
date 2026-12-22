@@ -35,7 +35,6 @@
     <string name="action_scan_label">扫描标签</string>
     <string name="action_done">完成</string>
     <string name="action_ok">好</string>
-    <string name="action_info">信息</string>
     <string name="action_clear">清除</string>
     <string name="action_delete">删除</string>
     <string name="action_remove">移除</string>
@@ -845,8 +844,15 @@
     <string name="settings_metric_units">公制单位</string>
     <string name="settings_height_unit">身高单位</string>
     <string name="settings_weight_unit">体重单位</string>
+    <string name="settings_hide_voice_shortcut">隐藏应用内语音快捷按钮</string>
+    <string name="settings_hide_barcode_photo">隐藏条形码商品照片</string>
+    <string name="settings_gemini_timeout">Gemini 请求超时</string>
+    <string name="settings_workout_health_access">同步锻炼消耗</string>
+    <string name="settings_training_split">训练分化</string>
+    <string name="settings_rpe_scale">RPE 量表</string>
+    <string name="settings_grant_permission">授予权限</string>
+    <string name="settings_rpe_guide">力量 1–10： 根据你还能再做几次来衡量举重用力程度。\nCR10 0–10： 从静息到最大的整体用力程度。\nBorg 6–20： 与呼吸和心率相关的耐力强度。</string>
     <string name="settings_default_to_grams">默认使用克</string>
-    <string name="settings_default_to_grams_info">新的食物确认页会先选中“克”。记录前，你仍可切换到份、片、杯或其他识别出的单位。</string>
     <string name="settings_week_starts">每周起始日</string>
     <string name="settings_energy_unit">能量单位</string>
     <string name="settings_energy_unit_kcal">千卡 (kcal)</string>
@@ -1145,9 +1151,7 @@
     <string name="widget_all_metrics_label">Fud AI 今天</string>
     <string name="widget_all_metrics_description">在一个小部件中查看今天的卡路里、蛋白质、碳水和脂肪。</string>
     <string name="settings_needs_health_connect">需要 Health Connect</string>
-    <string name="settings_energy_goals_info">开启后，Fud AI 会在计算目标时使用 Health Connect 的近期实测能量窗口作为维持热量基准，而不是公式估算：有足够天数时使用实测总能量，否则使用实测活动能量平均值 + 公式 BMR。读取消耗数据不使用 AI。需要 Health Connect。与“重新计算”按钮及 Adaptive Goals 配合使用。</string>
     <string name="settings_adaptive_goals">自适应目标</string>
-    <string name="settings_adaptive_goals_info">7 天后打开应用时，AI 会一起更新维持热量、目标热量、宏量营养素及其他营养素。AI 不可用时会使用本地公式。自定义营养素目标会保留。关闭后将恢复之前的计划。这不是医疗建议。</string>
     <string name="plan_maintenance_info">维持热量是你一整天的预计消耗量。计划会参考你的个人资料、饮食和体重趋势，以及启用后的实测能量消耗。</string>
     <string name="goal_formula_fallback">AI 不可用，已在本地计算维持热量、目标热量及宏量营养素。其他营养素目标保持不变。</string>
     <string name="settings_refresh_energy_goals">刷新能量消耗目标</string>
@@ -1404,7 +1408,6 @@
     <string name="settings_local_model_downloading_format">正在下载 · %1$d%%</string>
     <string name="settings_local_model_installed">已安装 · 可离线使用</string>
     <string name="settings_view_model_license">查看模型许可证</string>
-    <string name="settings_info_speech_fallback">当所选录音 STT 提供商失败时重试转写。它只生成转写文本；该文本仍会遵循正常的文本 AI 路径。Android 原生语音识别已有自己的恢复机制。</string>
     <string name="settings_use_separate_text_provider">为文本使用单独的提供商</string>
     <string name="settings_text_provider_footer">开启后，不含图片的请求（包括输入的食物、语音转写、教练聊天、目标和建议）将使用此提供商。含照片的请求仍使用上方的 AI 提供商。API 密钥按提供商共享。</string>
     <string name="settings_section_text_fallback">文本 AI 备用</string>

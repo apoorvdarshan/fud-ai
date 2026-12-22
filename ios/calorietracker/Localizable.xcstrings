@@ -245,11 +245,344 @@
         }
       }
     },
-    "Hide in-app voice shortcut": {},
-    "Hide barcode product photos": {},
+    "Hide in-app voice shortcut": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إخفاء اختصار الصوت داخل التطبيق"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tətbiqdaxili səs qısayolunu gizlət"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skrýt hlasovou zkratku v aplikaci"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprachassistent-Taste in der App ausblenden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocultar el acceso de voz en la app"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masquer le raccourci vocal dans l’app"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ऐप में वॉइस शॉर्टकट छिपाएँ"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nascondi la scorciatoia vocale nell’app"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリ内の音声ショートカットを隠す"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앱 내 음성 단축 버튼 숨기기"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spraakknop in de app verbergen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ukryj skrót głosowy w aplikacji"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocultar atalho de voz no app"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ascunde scurtătura vocală din aplicație"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скрыть кнопку голосового ассистента"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulama içi ses kısayolunu gizle"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Приховати кнопку голосового асистента"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隐藏应用内语音快捷按钮"
+          }
+        }
+      }
+    },
+    "Hide barcode product photos": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إخفاء صور المنتجات الممسوحة"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barkodlu məhsul fotolarını gizlət"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skrýt fotky skenovaných produktů"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Produktfotos bei Barcodes ausblenden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocultar fotos de productos con código de barras"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masquer les photos des produits scannés"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बारकोड उत्पाद की फ़ोटो छिपाएँ"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nascondi le foto dei prodotti scansionati"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バーコード商品の写真を隠す"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "바코드 제품 사진 숨기기"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Productfoto’s van barcodes verbergen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ukryj zdjęcia skanowanych produktów"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocultar fotos de produtos escaneados"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ascunde fotografiile produselor scanate"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скрывать фото товаров по штрихкоду"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barkodlu ürün fotoğraflarını gizle"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Приховувати фото товарів за штрихкодом"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隐藏条形码商品照片"
+          }
+        }
+      }
+    },
     "Create a JSON file of your food and water logs for the selected dates. Fud AI does not upload the file.": {},
     "Export food diary from %@ to %@": {},
-    "Gemini request timeout": {},
+    "Gemini request timeout": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مهلة طلب Gemini"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemini sorğusunun vaxt limiti"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Časový limit požadavku Gemini"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemini-Anfrage-Timeout"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiempo de espera de Gemini"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Délai de requête Gemini"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemini अनुरोध टाइमआउट"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timeout richieste Gemini"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geminiリクエストのタイムアウト"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemini 요청 제한 시간"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time-out van Gemini-verzoek"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limit czasu żądania Gemini"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempo limite do Gemini"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limită de timp pentru Gemini"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тайм-аут запроса Gemini"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemini istek zaman aşımı"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Час очікування запиту Gemini"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemini 请求超时"
+          }
+        }
+      }
+    },
     "Share Links": {
       "comment": "Settings row (App Settings) choosing which link a meal share sends.",
       "localizations": {
@@ -12990,495 +13323,6 @@
         }
       }
     },
-    "About Adaptive Goals": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Acerca de los objetivos adaptativos"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Info su Obiettivi adattivi"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O Celach adaptacyjnych"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "О адаптивных целях"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Про адаптивні цілі"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O Adaptivních cílech"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uyarlanabilir Hedefler Hakkında"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "حول الأهداف التكيفية"
-          }
-        },
-        "az": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Adaptiv hədəflər haqqında"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Über adaptive Ziele"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "À propos des objectifs adaptatifs"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "अनुकूली लक्ष्यों के बारे में"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "適応型目標について"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "적응형 목표 정보"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Over adaptieve doelen"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sobre metas adaptativas"
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Despre obiectivele adaptive"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "关于自适应目标"
-          }
-        }
-      }
-    },
-    "About Default to Grams": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Acerca de usar gramos por defecto"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Info su Grammi predefiniti"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O domyślnych gramach"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "О настройке «Граммы по умолчанию»"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Про «Грами за замовчуванням»"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O funkci Výchozí gramy"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Varsayılan Birim Olarak Gram Hakkında"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "حول استخدام الغرامات افتراضيًا"
-          }
-        },
-        "az": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Defolt olaraq qram haqqında"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Über „Standardmäßig Gramm“"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "À propos de « Grammes par défaut »"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "डिफ़ॉल्ट रूप से ग्राम के बारे में"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "「デフォルトでグラム」について"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "'기본 단위 그램' 정보"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Over ‘Standaard gram’"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sobre Gramas por padrão"
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Despre „Grame implicit”"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "关于“默认使用克”"
-          }
-        }
-      }
-    },
-    "About Energy Burn": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "حول حرق الطاقة"
-          }
-        },
-        "az": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enerji sərfi haqqında"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Über Energieverbrauch"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Acerca de la quema de energía"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "À propos des calories brûlées"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "एनर्जी बर्न के बारे में"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Informazioni sul consumo energetico"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "消費エネルギーについて"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "에너지 소모 정보"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Over energieverbruik"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O spalaniu energii"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sobre a queima de energia"
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Despre arderea de energie"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "О сжигании энергии"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Про спалювання енергії"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "关于能量消耗"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O Spálené energii"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enerji Harcaması Hakkında"
-          }
-        }
-      }
-    },
-    "About Energy Burn Goals": {
-      "extractionState": "stale",
-      "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Info su Obiettivi consumo energetico"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O Celach spalania energii"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "О цели расхода калорий"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Про цілі витрати енергії"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O cílech podle spálené energie"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enerji Harcaması Hedefleri Hakkında"
-          }
-        }
-      }
-    },
-    "When you open the app after 7 days, AI updates maintenance, calories, macros and other nutrients together. Local formulas take over if AI is unavailable. Custom nutrient goals are kept. Turning this off restores your previous plan. This is not medical advice.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "عند فتح التطبيق بعد 7 أيام، يحدّث الذكاء الاصطناعي سعرات الثبات والسعرات المستهدفة والمغذيات الكبرى وبقية المغذيات معًا. عند تعذّره تُستخدم معادلات محلية. تبقى أهداف المغذيات المخصصة كما هي. يعيد إيقاف الميزة خطتك السابقة. هذه ليست نصيحة طبية."
-          }
-        },
-        "az": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "7 gün sonra tətbiqi açanda süni intellekt çəki saxlama kalorilərini, kalori hədəfini, makroları və digər qida maddələrini birlikdə yeniləyir. O, əlçatan olmadıqda yerli düsturlar işləyir. Fərdi qida hədəfləri saxlanılır. Söndürəndə əvvəlki plan bərpa olunur. Bu, tibbi məsləhət deyil."
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Když po 7 dnech otevřete aplikaci, AI společně upraví udržovací příjem, kalorie, makroživiny a další živiny. Pokud AI není dostupná, použijí se místní vzorce. Vlastní cíle živin zůstanou zachované. Vypnutím obnovíte předchozí plán. Nejde o lékařskou radu."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wenn du die App nach 7 Tagen öffnest, aktualisiert die KI Erhaltungsbedarf, Kalorien, Makros und weitere Nährstoffe gemeinsam. Ist die KI nicht verfügbar, greifen lokale Formeln. Eigene Nährstoffziele bleiben erhalten. Beim Ausschalten wird dein vorheriger Plan wiederhergestellt. Dies ist keine medizinische Beratung."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Al abrir la app tras 7 días, la IA actualiza a la vez el mantenimiento, las calorías, los macros y los demás nutrientes. Si no está disponible, se usan fórmulas locales. Se conservan tus objetivos personalizados de nutrientes. Al desactivar la opción, se restaura el plan anterior. Esto no es consejo médico."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "À l’ouverture de l’app après 7 jours, l’IA ajuste ensemble le maintien, les calories, les macros et les autres nutriments. Si elle est indisponible, des formules locales prennent le relais. Les objectifs nutritionnels personnalisés sont conservés. La désactivation rétablit le plan précédent. Ceci ne constitue pas un avis médical."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "7 दिन बाद ऐप खोलने पर AI वज़न बनाए रखने की कैलोरी, कैलोरी लक्ष्य, मैक्रो और अन्य पोषक तत्वों को एक साथ अपडेट करता है। AI उपलब्ध न होने पर स्थानीय फ़ॉर्मूले इस्तेमाल होते हैं। आपके तय किए पोषक लक्ष्य बने रहते हैं। इसे बंद करने पर पिछला प्लान लौट आता है। यह चिकित्सा सलाह नहीं है।"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quando apri l’app dopo 7 giorni, l’IA aggiorna insieme mantenimento, calorie, macro e altri nutrienti. Se non è disponibile, si usano formule locali. Gli obiettivi personalizzati dei nutrienti restano invariati. Disattivando la funzione ripristini il piano precedente. Non è un consiglio medico."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "7日後にアプリを開くと、AIが維持カロリー、目標カロリー、三大栄養素、その他の栄養素をまとめて更新します。AIが使えない場合は端末で計算します。手動で設定した栄養素の目標は維持されます。オフにすると以前のプランに戻ります。医療上の助言ではありません。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "7일 후 앱을 열면 AI가 유지 칼로리, 목표 칼로리, 주요 영양소와 기타 영양소를 함께 업데이트합니다. AI를 사용할 수 없으면 기기에서 공식으로 계산합니다. 직접 설정한 영양소 목표는 유지됩니다. 끄면 이전 계획으로 돌아갑니다. 의학적 조언이 아닙니다."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Als je de app na 7 dagen opent, werkt AI je onderhoud, calorieën, macro’s en andere voedingsstoffen tegelijk bij. Zonder AI gebruikt de app lokale formules. Eigen voedingsstofdoelen blijven behouden. Uitschakelen herstelt je vorige plan. Dit is geen medisch advies."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Po otwarciu aplikacji po 7 dniach AI aktualizuje jednocześnie zapotrzebowanie na utrzymanie wagi, kalorie, makroskładniki i inne składniki odżywcze. Gdy AI jest niedostępna, działają lokalne wzory. Własne cele składników pozostają bez zmian. Wyłączenie przywraca poprzedni plan. To nie jest porada medyczna."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ao abrir o app após 7 dias, a IA atualiza a manutenção, as calorias, os macros e os outros nutrientes juntos. Se a IA estiver indisponível, o app usa fórmulas locais. Metas personalizadas de nutrientes são mantidas. Desativar restaura o plano anterior. Isto não é orientação médica."
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Când deschizi aplicația după 7 zile, IA actualizează împreună menținerea, caloriile, macronutrienții și ceilalți nutrienți. Dacă IA nu este disponibilă, se folosesc formule locale. Obiectivele personalizate pentru nutrienți se păstrează. Dezactivarea restabilește planul anterior. Acesta nu este un sfat medical."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Когда вы откроете приложение через 7 дней, ИИ обновит калории для поддержания веса, целевые калории, БЖУ и другие нутриенты вместе. Если ИИ недоступен, используются локальные формулы. Ваши собственные цели по нутриентам сохраняются. Отключение вернёт предыдущий план. Это не медицинская рекомендация."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "7 gün sonra uygulamayı açtığınızda yapay zekâ koruma kalorisini, kalori hedefini, makroları ve diğer besin öğelerini birlikte günceller. Kullanılamıyorsa yerel formüller devreye girer. Özel besin hedefleriniz korunur. Kapatınca önceki planınız geri yüklenir. Bu tıbbi tavsiye değildir."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Коли ви відкриєте застосунок через 7 днів, ШІ разом оновить калорії для підтримки ваги, цільові калорії, макро- й інші нутрієнти. Якщо ШІ недоступний, діють локальні формули. Власні цілі щодо нутрієнтів зберігаються. Вимкнення відновлює попередній план. Це не медична порада."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "7 天后打开应用时，AI 会一起更新维持热量、目标热量、宏量营养素及其他营养素。AI 不可用时会使用本地公式。自定义营养素目标会保留。关闭后将恢复之前的计划。这不是医疗建议。"
-          }
-        }
-      }
-    },
     "Maintenance estimates what you burn in a full day. Your plan uses your profile, food and weight trends, and measured energy when enabled.": {
       "localizations": {
         "ar": {
@@ -17372,120 +17216,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yapay Zekâ Önerisi Alınamadı"
-          }
-        }
-      }
-    },
-    "All four reminders are smart — they skip firing on days you've already logged. Body fat default is off since most users don't measure daily.": {
-      "comment": "A description of the smart notification settings.",
-      "isCommentAutoGenerated": true,
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Los cuatro recordatorios son inteligentes: no se envían los días en que ya registraste. El de grasa corporal está desactivado por defecto, ya que la mayoría no la mide a diario."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tutti e quattro i promemoria sono intelligenti: non si attivano nei giorni in cui hai già registrato i dati. Quello per il grasso corporeo è disattivato di default poiché la maggior parte degli utenti non lo misura ogni giorno."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wszystkie cztery przypomnienia są inteligentne — nie uruchamiają się w dniach, w których masz już wpis. Domyślnie tkanka tłuszczowa jest wyłączona, bo większość użytkowników nie mierzy jej codziennie."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Все четыре напоминания умные — они не срабатывают в дни, когда вы уже внесли данные. Напоминание о жире отключено по умолчанию, так как большинство пользователей не измеряет его каждый день."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Усі чотири нагадування розумні — вони не спрацьовують у дні, коли ви вже внесли дані. Нагадування про відсоток жиру вимкнено за замовчуванням, бо більшість користувачів не вимірює його щодня."
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Všechna čtyři připomenutí jsou chytrá — ve dnech, kdy už máš zapsáno, se neozvou. Tělesný tuk je ve výchozím stavu vypnutý, protože ho většina lidí neměří denně."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dört hatırlatmanın tümü akıllıdır; o gün zaten kayıt girdiyseniz bildirim göndermez. Çoğu kullanıcı her gün ölçüm yapmadığından vücut yağı hatırlatması varsayılan olarak kapalıdır."
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "جميع التذكيرات الأربعة ذكية — فهي لا تُرسل في الأيام التي سجّلت فيها بالفعل. تذكير نسبة الدهون متوقف افتراضيًا لأن معظم المستخدمين لا يقيسونها يوميًا."
-          }
-        },
-        "az": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dörd xatırlatmanın hamısı ağıllıdır — artıq qeyd etdiyiniz günlərdə göndərilmir. Bədən yağı xatırlatması defolt olaraq söndürülüb, çünki əksər istifadəçilər onu hər gün ölçmür."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alle vier Erinnerungen sind smart – an Tagen, an denen du schon etwas eingetragen hast, entfallen sie. Die Körperfett-Erinnerung ist standardmäßig aus, da die meisten nicht täglich messen."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Les quatre rappels sont intelligents : ils ne se déclenchent pas les jours où vous avez déjà enregistré. Le rappel de masse grasse est désactivé par défaut, car la plupart des utilisateurs ne la mesurent pas chaque jour."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "चारों रिमाइंडर स्मार्ट हैं — जिन दिनों आप पहले ही लॉग कर चुके हैं, उन दिनों ये नहीं आते। बॉडी फैट रिमाइंडर डिफ़ॉल्ट रूप से बंद है, क्योंकि ज़्यादातर उपयोगकर्ता इसे रोज़ नहीं मापते।"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "4つのリマインダーはすべてスマートで、すでに記録した日には通知されません。体脂肪のリマインダーは、ほとんどのユーザーが毎日測定しないため、デフォルトでオフになっています。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "네 가지 알림 모두 스마트 알림입니다. 이미 기록한 날에는 울리지 않습니다. 체지방 알림은 대부분의 사용자가 매일 측정하지 않으므로 기본적으로 꺼져 있습니다."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alle vier herinneringen zijn slim: ze worden overgeslagen op dagen dat je al iets hebt gelogd. De herinnering voor vetpercentage staat standaard uit, omdat de meeste gebruikers dat niet dagelijks meten."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Os quatro lembretes são inteligentes — não disparam nos dias em que você já registrou. O lembrete de gordura corporal vem desativado, pois a maioria das pessoas não mede todos os dias."
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toate cele patru mementouri sunt inteligente — nu apar în zilele în care ai înregistrat deja. Mementoul pentru grăsimea corporală este dezactivat implicit, deoarece majoritatea utilizatorilor nu o măsoară zilnic."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "四个提醒都很智能——在你已经记录过的日子不会触发。体脂提醒默认关闭，因为大多数用户不会每天测量。"
           }
         }
       }
@@ -85188,230 +84918,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "新功能"
-          }
-        }
-      }
-    },
-    "When enabled, new food results open with grams selected even if the AI detects cups, portions, or servings. You can still switch units for each food.": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Si está activado, los nuevos resultados de alimentos se abren con gramos seleccionados aunque la IA detecte tazas, porciones o raciones. Aun así puedes cambiar la unidad de cada alimento."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Se abilitato, i nuovi risultati degli alimenti si apriranno con i grammi selezionati anche se l'IA rileva tazze, porzioni o porzionature. Puoi comunque cambiare unità per ciascun alimento."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Po włączeniu nowe wyniki jedzenia otwierają się z wybranymi gramami, nawet jeśli AI wykryje kubki, porcje lub serwowania. Nadal możesz zmienić jednostkę dla każdego produktu."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "При включении новые результаты открываются с граммами по умолчанию, даже если ИИ определяет порции. Вы всегда можете переключить единицы для каждого продукта."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Коли ввімкнено, нові результати відкриваються з грамами, навіть якщо ШІ визначає чашки, порції чи сервінги. Ви все одно можете змінити одиницю для кожного продукту."
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Když je zapnuto, nové výsledky jídla se otevřou s vybranými gramy, i když AI rozpozná hrnky, porce nebo kusy. Jednotky můžeš u každého jídla stále přepnout."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Etkinleştirildiğinde, yapay zekâ bardak, porsiyon veya servis algılasa bile yeni yiyecek sonuçlarında gram seçili olur. Her yiyecek için birimi yine değiştirebilirsiniz."
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "عند التفعيل، تُفتح نتائج الطعام الجديدة على الغرامات حتى لو اكتشف الذكاء الاصطناعي أكوابًا أو حصصًا. لا يزال بإمكانك تبديل الوحدات لكل طعام."
-          }
-        },
-        "az": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aktiv olduqda yeni qida nəticələri, AI fincan, porsiya və ya pay aşkarlasa belə, qramla açılır. Hər qida üçün vahidi yenə də dəyişə bilərsiniz."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wenn aktiviert, öffnen sich neue Ergebnisse mit Gramm, auch wenn die KI Tassen, Portionen oder Servings erkennt. Du kannst die Einheit für jedes Lebensmittel trotzdem ändern."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lorsque cette option est activée, les nouveaux résultats s’ouvrent en grammes, même si l’IA détecte des tasses, des portions ou des parts. Vous pouvez toujours changer d’unité pour chaque aliment."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "चालू होने पर, नए भोजन परिणाम ग्राम चुने हुए खुलते हैं, भले ही AI कप, हिस्से या सर्विंग पहचाने। आप हर भोजन के लिए इकाई अब भी बदल सकते हैं।"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "オンにすると、AIがカップや人前、サービングを検出した場合でも、新しい食品の結果はグラムで開きます。食品ごとに単位を切り替えることもできます。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "켜면 AI가 컵, 인분, 제공량을 감지하더라도 새 음식 결과가 그램으로 열립니다. 음식마다 단위를 바꿀 수도 있습니다."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Indien ingeschakeld, openen nieuwe resultaten met gram geselecteerd, ook als de AI kopjes, porties of servings herkent. Je kunt de eenheid per voedingsmiddel nog steeds wijzigen."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quando ativado, novos resultados abrem com gramas selecionados, mesmo que a IA detecte xícaras, porções ou unidades. Você ainda pode trocar a unidade de cada alimento."
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Când este activat, rezultatele noi se deschid cu grame selectate, chiar dacă AI detectează căni, porții sau unități. Poți schimba în continuare unitatea pentru fiecare aliment."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "开启后，即使 AI 识别出杯、份或份量，新食物结果也会默认以克打开。你仍可以为每种食物切换单位。"
-          }
-        }
-      }
-    },
-    "When on, Fud AI uses Apple Health’s recent measured-energy window as your maintenance anchor when calculating goals instead of the formula estimate: measured total energy when enough days are available; otherwise, average measured active energy + formula BMR. No AI is used to read your burn. Requires Apple Health. Works with the Recalculate button and with Adaptive Goals.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "عند التفعيل، يستخدم Fud AI نافذة بيانات الطاقة المقاسة الحديثة من Apple Health كمرجع لسعرات الحفاظ عند حساب الأهداف بدلًا من تقدير المعادلة: إجمالي الطاقة المقاس عند توفر أيام كافية، وإلا فمتوسط الطاقة النشطة المقاسة + BMR المحسوب بالمعادلة. لا يُستخدم الذكاء الاصطناعي لقراءة بيانات الحرق. يتطلب Apple Health. يعمل مع زر إعادة الحساب ومع Adaptive Goals."
-          }
-        },
-        "az": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aktiv olduqda Fud AI hədəfləri hesablayarkən düstur təxmini əvəzinə Apple Health-də son ölçülmüş enerji məlumatları dövrünü saxlama istinadı kimi istifadə edir: kifayət qədər gün olduqda ölçülmüş ümumi enerji, əks halda ölçülmüş aktiv enerjinin ortalaması + düsturla hesablanan BMR. Sərfiyyatınızı oxumaq üçün Sİ istifadə olunmur. Apple Health tələb olunur. Yenidən Hesabla düyməsi və Adaptive Goals ilə işləyir."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wenn aktiviert, verwendet Fud AI das jüngste Messfenster für Energiedaten aus Apple Health als Erhaltungsanker bei der Zielberechnung anstelle der Formelschätzung: den gemessenen Gesamtenergieverbrauch, wenn genügend Tage verfügbar sind, andernfalls den durchschnittlichen gemessenen aktiven Energieverbrauch + den Formel-BMR. Zum Auslesen deines Verbrauchs wird keine KI verwendet. Erfordert Apple Health. Funktioniert mit der Schaltfläche „Neu berechnen“ und mit Adaptive Goals."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cuando está activado, Fud AI usa la ventana reciente de energía medida de Apple Health como referencia de mantenimiento al calcular objetivos, en lugar de la estimación de la fórmula: energía total medida cuando hay suficientes días; de lo contrario, energía activa medida promedio + BMR de la fórmula. No se usa IA para leer tu gasto. Requiere Apple Health. Funciona con el botón Recalcular y con Adaptive Goals."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lorsqu’il est activé, Fud AI utilise la fenêtre récente de données énergétiques mesurées de Apple Health comme référence de maintenance lors du calcul des objectifs, au lieu de l’estimation par formule : dépense énergétique totale mesurée lorsque suffisamment de jours sont disponibles ; sinon, moyenne de l’énergie active mesurée + BMR calculé par la formule. Aucune IA n’est utilisée pour lire votre dépense. Nécessite Apple Health. Fonctionne avec le bouton Recalculer et avec Adaptive Goals."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "चालू होने पर, Fud AI लक्ष्य कैलकुलेट करते समय फ़ॉर्मूला अनुमान की जगह Apple Health के हाल में मापे गए ऊर्जा डेटा की अवधि को मेंटेनेंस आधार के रूप में इस्तेमाल करता है: पर्याप्त दिनों का डेटा होने पर मापी गई कुल ऊर्जा; अन्यथा, मापी गई सक्रिय ऊर्जा का औसत + फ़ॉर्मूला BMR। बर्न पढ़ने के लिए कोई AI इस्तेमाल नहीं होता। Apple Health ज़रूरी है। पुनः गणना करें बटन और Adaptive Goals के साथ काम करता है।"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quando è attivo, Fud AI usa la finestra recente dei dati energetici misurati da Apple Health come riferimento di mantenimento nel calcolo degli obiettivi, invece della stima con formula: energia totale misurata quando sono disponibili abbastanza giorni; altrimenti, media dell’energia attiva misurata + BMR calcolato con la formula. Nessuna IA viene usata per leggere il tuo consumo. Richiede Apple Health. Funziona con il pulsante Ricalcola e con Adaptive Goals."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "オンにすると、Fud AIは目標計算で、式による推定値の代わりにApple Healthの最近の実測エネルギーデータ期間を維持カロリーの基準として使います。十分な日数がある場合は実測の総エネルギー、そうでない場合は実測アクティブエネルギーの平均＋式で求めたBMRを使います。消費データの読み取りにAIは使いません。Apple Healthが必要です。「再計算」ボタンおよびAdaptive Goalsと連動します。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "켜면 Fud AI가 목표를 계산할 때 공식 추정치 대신 Apple Health의 최근 측정 에너지 구간을 유지 칼로리 기준으로 사용합니다. 충분한 날짜가 있으면 측정된 총에너지를, 그렇지 않으면 측정된 활동 에너지 평균 + 공식 BMR을 사용합니다. 소모 데이터를 읽는 데 AI는 사용되지 않습니다. Apple Health가 필요합니다. 다시 계산 버튼 및 Adaptive Goals와 함께 작동합니다."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wanneer ingeschakeld gebruikt Fud AI het recente meetvenster voor energie uit Apple Health als onderhoudsbasis bij het berekenen van doelen, in plaats van de formuleschatting: gemeten totale energie wanneer er genoeg dagen beschikbaar zijn; anders de gemiddelde gemeten actieve energie + de formule-BMR. Er wordt geen AI gebruikt om je verbruik te lezen. Vereist Apple Health. Werkt met de knop Opnieuw berekenen en met Adaptive Goals."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Po włączeniu Fud AI używa ostatniego okna zmierzonych danych energii z Apple Health jako podstawy zapotrzebowania na utrzymanie podczas obliczania celów zamiast oszacowania ze wzoru: gdy dostępna jest wystarczająca liczba dni, używa zmierzonej energii całkowitej; w przeciwnym razie średniej zmierzonej energii aktywnej + BMR ze wzoru. AI nie jest używane do odczytywania spalania. Wymaga Apple Health. Działa z przyciskiem Przelicz oraz z Celami adaptacyjnymi."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quando ativado, o Fud AI usa a janela recente de energia medida do Apple Health como referência de manutenção ao calcular metas, em vez da estimativa por fórmula: energia total medida quando houver dias suficientes; caso contrário, média da energia ativa medida + BMR da fórmula. Nenhuma IA é usada para ler seu gasto. Requer Apple Health. Funciona com o botão Recalcular e com o Adaptive Goals."
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Când este activat, Fud AI folosește intervalul recent de energie măsurată din Apple Health ca bază de menținere la calcularea obiectivelor, în locul estimării prin formulă: energia totală măsurată când sunt disponibile suficiente zile; altfel, media energiei active măsurate + BMR calculat prin formulă. Nu se folosește IA pentru citirea consumului. Necesită Apple Health. Funcționează cu butonul Recalculează și cu Adaptive Goals."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Когда функция включена, Fud AI использует данные об энергии из Apple Health за недавний период как ориентир поддержания при расчёте целей вместо оценки по формуле: измеренный общий расход энергии, если доступно достаточно дней; иначе среднее измеренной активной энергии + BMR по формуле. ИИ не используется для чтения данных о расходе. Требуется Apple Health. Работает с кнопкой «Пересчитать» и с Adaptive Goals."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Коли увімкнено, Fud AI під час розрахунку цілей замість оцінки за формулою використовує як основу підтримання нещодавні виміряні дані про енергію з Apple Health: загальну виміряну енергію, якщо днів достатньо; інакше — середню виміряну активну енергію + BMR за формулою. ШІ не використовується для зчитування витрат. Потрібен Apple Health. Працює з кнопкою «Перерахувати» та з адаптивними цілями."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "开启后，Fud AI 会在计算目标时使用 Apple Health 的近期实测能量窗口作为维持热量基准，而不是公式估算：有足够天数时使用实测总能量，否则使用实测活动能量平均值 + 公式 BMR。读取消耗数据不使用 AI。需要 Apple Health。与“重新计算”按钮及 Adaptive Goals 配合使用。"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Açık olduğunda Fud AI, hedefleri hesaplarken formül tahmini yerine Apple Health’in yakın tarihli ölçülen enerji aralığını koruma kalorisi referansı olarak kullanır: yeterli gün varsa ölçülen toplam enerji; yoksa ortalama ölçülen aktif enerji + formülle hesaplanan BMR. Yakılan kalorileri okumak için yapay zekâ kullanılmaz. Apple Health gereklidir. Yeniden Hesapla düğmesi ve Uyarlanabilir Hedefler ile çalışır."
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Když je zapnuto, Fud AI při výpočtu cílů místo odhadu podle vzorce použije jako základ udržovacího příjmu nedávné naměřené hodnoty energie z Apple Health: celkovou naměřenou energii, pokud je k dispozici dost dní, jinak průměrnou naměřenou aktivní energii + BMR podle vzorce. Ke čtení výdeje se nepoužívá žádná AI. Vyžaduje Apple Health. Funguje s tlačítkem Přepočítat i s adaptivními cíli."
           }
         }
       }
@@ -154938,118 +154444,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "组数"
-          }
-        }
-      }
-    },
-    "Shows how this provider is used": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Muestra cómo se usa este proveedor"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يعرض كيفية استخدام هذا المزود"
-          }
-        },
-        "az": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu təminatçının necə istifadə edildiyini göstərir"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ukáže, jak se tento poskytovatel používá"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zeigt, wie dieser Anbieter verwendet wird"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Montre comment ce fournisseur est utilisé"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "दिखाता है कि यह प्रदाता कैसे उपयोग होता है"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mostra come viene usato questo fornitore"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "このプロバイダの使われ方を表示します"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "이 제공자가 어떻게 사용되는지 보여 줍니다"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toont hoe deze provider wordt gebruikt"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pokazuje, jak używany jest ten dostawca"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mostra como este provedor é usado"
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Arată cum este folosit acest furnizor"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Показывает, как используется этот провайдер"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu sağlayıcının nasıl kullanıldığını gösterir"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Показує, як використовується цей провайдер"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "显示此提供商的用途"
           }
         }
       }

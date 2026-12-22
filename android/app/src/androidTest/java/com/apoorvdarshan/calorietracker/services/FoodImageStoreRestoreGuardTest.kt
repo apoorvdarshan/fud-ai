@@ -64,4 +64,29 @@ class FoodImageStoreRestoreGuardTest {
             root.deleteRecursively()
         }
     }
+
+    @Test
+    fun startupPruneKeepsPhotosStoredSinceTheAppOpened() {
+        val folder = File(InstrumentationRegistry.getInstrumentation().targetContext.cacheDir, "prune-${UUID.randomUUID()}")
+        try {
+            val store = FoodImageStore.forTests(folder)
+            val launchedAt = 1_700_000_000_000L
+            fun photo(name: String, storedAt: Long) = store.file(name).apply {
+                writeBytes(byteArrayOf(1))
+                assertTrue(setLastModified(storedAt))
+            }
+            val orphan = photo("orphan.jpg", launchedAt - 60_000)
+            val owned = photo("owned.jpg", launchedAt - 60_000)
+            // Taken right after opening the app; its meal is not saved yet.
+            val justTaken = photo("just-taken.jpg", launchedAt)
+
+            store.pruneUnreferenced(setOf("owned.jpg"), storedBefore = launchedAt)
+
+            assertFalse(orphan.exists())
+            assertTrue(owned.exists())
+            assertTrue(justTaken.exists())
+        } finally {
+            folder.deleteRecursively()
+        }
+    }
 }

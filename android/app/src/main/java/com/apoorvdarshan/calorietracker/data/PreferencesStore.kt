@@ -290,7 +290,7 @@ class PreferencesStore(
     ): List<T> {
         var result: List<T> = emptyList()
         ds.edit { prefs ->
-            val decoded = decodeList(prefs[key], serializer, key.name)
+            val decoded = cachedList(key, serializer, prefs[key])
             preserveIfUnreadable(prefs, key, decoded)
             result = transform(prefs, decoded.itemsOrEmpty)
             prefs[key] = json.encodeToString(ListSerializer(serializer), result)

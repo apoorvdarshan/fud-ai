@@ -660,6 +660,9 @@ class FastingBootReceiver : BroadcastReceiver() {
                         ProductHuntLaunchReminder.Plan.Skip -> Unit
                     }
                 }
+                // The other reminders too: at startup the app re-arms them only after a few seconds,
+                // and Android may close it before that when nothing but this receiver runs.
+                app.container.rescheduleReminders()
                 // Alarms don't survive a reboot: re-arm "Your Wrapped is ready" if it is due.
                 com.apoorvdarshan.calorietracker.ui.wrapped.WrappedNotifications.refresh(context, app.container)
             } finally {

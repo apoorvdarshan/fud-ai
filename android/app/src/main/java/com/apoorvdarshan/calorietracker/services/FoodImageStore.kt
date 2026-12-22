@@ -66,6 +66,9 @@ class FoodImageStore private constructor(
         thumbnailCacheKb = thumbnailCacheKbFor(context)
     )
 
+    /** Frees the thumbnails held in memory; they are read from disk again when shown. */
+    fun clearMemory() = thumbnailCache.evictAll()
+
     /** One-time cleanup of the pre-v2 thumbnail cache directory. Safe to call repeatedly. */
     fun cleanupLegacyThumbnailDirectory() {
         // Legacy thumbnails lost EXIF orientation during compression. Rebuild them
@@ -434,20 +437,29 @@ class FoodImageStore private constructor(
      * Pass the [restoreGeneration] read before collecting [referencedFilenames]:
      * if a Drive restore started since, those references describe the photos it
      * replaced, and nothing is pruned.
+     *
+     * Files written at or after [storedBefore] (epoch milliseconds) are kept: a photo is stored
+     * before the meal or draft that will own it.
      */
-    fun pruneUnreferenced(referencedFilenames: Set<String>, generationAtRead: Long = restoreGeneration()) {
+    fun pruneUnreferenced(
+        referencedFilenames: Set<String>,
+        generationAtRead: Long = restoreGeneration(),
+        storedBefore: Long = Long.MAX_VALUE
+    ) {
         restoreLock.read {
             if (restoresRunning > 0 || generationAtRead != generation) return
             val referenced = referencedFilenames.mapTo(mutableSetOf()) { File(it).name }
+            fun unused(file: File) =
+                file.isFile && file.name !in referenced && file.lastModified() < storedBefore
 
             dir.listFiles()
-                ?.filter { it.isFile && it.name !in referenced }
+                ?.filter(::unused)
                 ?.forEach { deleteFiles(it.name) }
 
             // A crash can leave a thumbnail without its full-size image. Clean those
             // independently while preserving every thumbnail still referenced.
             thumbnailDir.listFiles()
-                ?.filter { it.isFile && it.name !in referenced }
+                ?.filter(::unused)
                 ?.forEach { file ->
                     runCatching { file.delete() }
                     evictThumbnails(file.name)

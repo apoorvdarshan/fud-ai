@@ -88,6 +88,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.collect
@@ -135,12 +136,9 @@ open class FudAIApp : Application() {
         // Re-apply the AndroidX per-app locale list on API 32 and below, where
         // AppCompat stores it. Empty list = follow the system language.
         AppCompatDelegate.setApplicationLocales(AppCompatDelegate.getApplicationLocales())
-        appScope.launch(Dispatchers.IO) {
-            val locale = AppCompatDelegate.getApplicationLocales()[0] ?: resources.configuration.locales[0]
-            WaitingFactFeed.prepare(this@FudAIApp, WaitingFactCatalog.language(locale))
-        }
         if (!backgroundServicesEnabled) {
             container = AppContainer(this)
+            appScope.launch(Dispatchers.IO) { prepareWaitingFacts() }
             ExerciseRepository.warm(this)
             return
         }
@@ -171,8 +169,6 @@ open class FudAIApp : Application() {
         container.notifications.createChannels()
         // A direct upgrade to 9.0 must not leave an old Live Voice announcement visible.
         container.notifications.cancelWhatsNew()
-        WidgetRefreshScheduler.onAppStarted(this)
-        container.widgetSnapshotWriter.observe().launchIn(appScope)
         // The voice widget shows the picked mascot in its colour. Redraw it when either changes,
         // from Settings or a restored backup; name and personality edits do not change it.
         container.prefs.voiceMascotPreferences
@@ -181,41 +177,17 @@ open class FudAIApp : Application() {
             .drop(1)
             .onEach { runCatching { VoiceAssistantAppWidget().updateAll(this@FudAIApp) } }
             .launchIn(appScope)
-        // Warm exercise catalog off the main thread before the first Workouts tab open.
-        ExerciseRepository.warm(this)
         appScope.launch {
             container.prefs.reconcileLocalModelSelections()
             container.prefs.migrateAIModelSelections()
             container.prefs.migrateMatchingSpeechProviderIfNeeded()
             container.prefs.migrateFallbackBaseUrls()
-            // Warm EncryptedSharedPreferences + OkHttp after migrations so the first food scan
-            // does not pay keystore/TLS setup cost while the analyzing overlay is up.
-            runCatching {
-                val provider = container.prefs.selectedAIProvider.first()
-                container.keyStore.apiKey(provider)
-                FoodAnalysisService.defaultClient
-            }
         }
-        // Older Android builds removed food rows without removing their JPEGs.
-        // Prune only unreferenced files; logged foods, saved meals, and pending
-        // analysis drafts remain untouched.
-        appScope.launch { container.imageStore.cleanupLegacyThumbnailDirectory() }
-        // A Drive restore the system killed leaves its staged photos behind.
-        appScope.launch { container.imageStore.discardAbandonedStaging() }
-        appScope.launch(Dispatchers.IO) {
-            RetiredOfflineVoiceFiles.cleanUp(noBackupFilesDir, cacheDir)
-            container.prefs.removeRetiredOfflineVoicePreferences()
-        }
-        appScope.launch { container.foodRepository.pruneOrphanedImages() }
-        appScope.launch { container.weeklyChallengeRepository.retryPendingRemoteDeletion() }
         container.prefs.mealSchedule
             .onEach { CurrentMealSchedule.value = it }
             .launchIn(appScope)
-        // Re-arm the daily weight-log alarm on every cold start. AlarmManager
-        // drops scheduled alarms on device reboot and (sometimes) on app
-        // updates — without this, a user who enabled Notifications once would
-        // silently stop receiving the reminder after the next reboot.
-        appScope.launch { container.rescheduleReminders() }
+        val launchedAt = System.currentTimeMillis()
+        appScope.launch { runAfterFirstScreen(launchedAt) }
         // "Your Wrapped is ready" during its season (shared/wrapped/README.md).
         // It reads the whole diary, so it waits for the first screen to be drawn (or 30 s when
         // no screen opens) instead of decoding it alongside Home during startup.
@@ -226,6 +198,64 @@ open class FudAIApp : Application() {
         if (BuildConfig.DEBUG) {
             Log.d("FudStartup", "Application: onCreate=${SystemClock.elapsedRealtime() - processStart}ms")
         }
+    }
+
+    /**
+     * Startup work the first screen doesn't need. It waits until that screen is up and its rings
+     * have filled, then runs one step at a time: all at once, it kept every core of a slow phone
+     * busy while Home was trying to appear. With no screen (a widget, a reboot) it starts after
+     * [NO_SCREEN_WAIT_MS]. A step that fails is logged by [appScope] and doesn't stop the next.
+     */
+    private suspend fun runAfterFirstScreen(launchedAt: Long) {
+        withTimeoutOrNull(NO_SCREEN_WAIT_MS) {
+            FirstFrame.drawn.first { it }
+            delay(FIRST_SCREEN_SETTLE_MS)
+        }
+        // Re-arm the daily weight-log alarm on every cold start. AlarmManager
+        // drops scheduled alarms on device reboot and (sometimes) on app
+        // updates — without this, a user who enabled Notifications once would
+        // silently stop receiving the reminder after the next reboot.
+        appScope.launch { container.rescheduleReminders() }.join()
+        // Open the encrypted key storage and set up the network client now, so the first food
+        // scan does not pay for it while the analyzing overlay is up.
+        appScope.launch {
+            val provider = container.prefs.selectedAIProvider.first()
+            container.keyStore.apiKey(provider)
+            FoodAnalysisService.defaultClient
+        }.join()
+        appScope.launch(Dispatchers.IO) { prepareWaitingFacts() }.join()
+        // Before the first Workouts tab open, which loads it itself if it comes sooner.
+        ExerciseRepository.warm(this)
+        appScope.launch { WidgetRefreshScheduler.onAppStarted(this@FudAIApp) }.join()
+        container.widgetSnapshotWriter.observe().launchIn(appScope)
+        // Older Android builds removed food rows without removing their JPEGs.
+        // Prune only unreferenced files; logged foods, saved meals, and pending
+        // analysis drafts remain untouched.
+        appScope.launch { container.imageStore.cleanupLegacyThumbnailDirectory() }.join()
+        // A Drive restore the system killed leaves its staged photos behind.
+        appScope.launch { container.imageStore.discardAbandonedStaging() }.join()
+        appScope.launch(Dispatchers.IO) {
+            RetiredOfflineVoiceFiles.cleanUp(noBackupFilesDir, cacheDir)
+            container.prefs.removeRetiredOfflineVoicePreferences()
+        }.join()
+        appScope.launch { container.foodRepository.pruneOrphanedImages(storedBefore = launchedAt) }.join()
+        appScope.launch { container.weeklyChallengeRepository.retryPendingRemoteDeletion() }
+    }
+
+    /** Gives memory back while the app is in the background, so a phone short of it closes it later. */
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        if (level >= TRIM_MEMORY_BACKGROUND && ::container.isInitialized) container.imageStore.clearMemory()
+    }
+
+    private fun prepareWaitingFacts() {
+        val locale = AppCompatDelegate.getApplicationLocales()[0] ?: resources.configuration.locales[0]
+        WaitingFactFeed.prepare(this, WaitingFactCatalog.language(locale))
+    }
+
+    private companion object {
+        const val NO_SCREEN_WAIT_MS = 5_000L
+        const val FIRST_SCREEN_SETTLE_MS = 1_500L
     }
 }
 

@@ -48,6 +48,7 @@ import com.google.android.play.core.review.ReviewManagerFactory
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -168,6 +169,8 @@ open class MainActivity : AppCompatActivity() {
             // Adaptive Goals auto-runs the full goal calculation about once a week (Energy Burn,
             // when on, supplies the measured-burn anchor it consumes — separate toggle).
             val container = (application as FudAIApp).container
+            // None of this is needed to show the first screen.
+            FirstFrame.drawn.first { it }
             // Keep the Hosted AI plan current (renewals, cancellations, pending purchases)
             // before Adaptive Goals, which may run through Hosted AI. The quota refresh
             // runs alongside so it does not hold up the work below.

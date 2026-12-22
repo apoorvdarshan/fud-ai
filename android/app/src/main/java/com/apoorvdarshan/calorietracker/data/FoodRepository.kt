@@ -366,9 +366,10 @@ class FoodRepository(
     /**
      * Repairs image files orphaned by older Android builds. Food-log entries,
      * saved meals, and a recoverable in-progress analysis draft are all owners;
-     * only filenames absent from every owner are removed.
+     * only filenames absent from every owner are removed, and none written since
+     * [storedBefore], whose meal may not be saved yet.
      */
-    suspend fun pruneOrphanedImages() {
+    suspend fun pruneOrphanedImages(storedBefore: Long = Long.MAX_VALUE) {
         val store = imageStore ?: return
         // Read before the references: a Drive restore that replaces the photos
         // meanwhile makes this prune skip instead of deleting restored files.
@@ -376,7 +377,7 @@ class FoodRepository(
         // Preserve legacy saved meals before deciding which files are unused.
         ensureFavoritesMigrated()
         val referenced = prefs.foodImageReferenceFilenames() ?: return
-        store.pruneUnreferenced(referenced, generation)
+        store.pruneUnreferenced(referenced, generation, storedBefore)
     }
 
     // -- Restore from Health Connect --------------------------------------

@@ -2,7 +2,6 @@ package com.apoorvdarshan.calorietracker.ui.components
 
 import androidx.compose.material3.TextButton
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
@@ -29,10 +28,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -47,18 +44,17 @@ import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 @Composable
 fun FudGlassSurface(
     modifier: Modifier = Modifier,
-    cornerRadius: Dp = 24.dp,
+    cornerRadius: Dp = AppLayout.CardCorner,
     padding: Dp = 16.dp,
     contentAlignment: Alignment = Alignment.TopStart,
     content: @Composable BoxScope.() -> Unit
 ) {
     val shape = RoundedCornerShape(cornerRadius)
-    // The iPhone app's card: the palette's own card color and a hairline in the accent color.
+    // AppCard's look, for the places that need a Box.
     Box(
         modifier = modifier
             .clip(shape)
             .background(MaterialTheme.colorScheme.surface)
-            .border(0.75.dp, AppColors.Calorie.copy(alpha = 0.09f), shape)
             .padding(padding),
         contentAlignment = contentAlignment,
         content = content
@@ -68,7 +64,7 @@ fun FudGlassSurface(
 @Composable
 fun FudGlassColumn(
     modifier: Modifier = Modifier,
-    cornerRadius: Dp = 24.dp,
+    cornerRadius: Dp = AppLayout.CardCorner,
     padding: Dp = 16.dp,
     content: @Composable ColumnScope.() -> Unit
 ) {
@@ -121,26 +117,7 @@ fun FudGlassTextField(
         fontWeight = FontWeight.Medium
     )
 ) {
-    val shape = RoundedCornerShape(18.dp)
-    val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
-    val fieldFill = if (isDark) {
-        MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.38f)
-    } else {
-        Color(0xFFEDE3DD).copy(alpha = 0.72f)
-    }
-    val fieldSheen = Brush.verticalGradient(
-        listOf(
-            Color.White.copy(alpha = if (isDark) 0.09f else 0.24f),
-            Color.White.copy(alpha = if (isDark) 0.02f else 0.06f),
-            AppColors.Calorie.copy(alpha = if (isDark) 0.025f else 0.040f)
-        )
-    )
-    val fieldBorder = Brush.linearGradient(
-        listOf(
-            Color.White.copy(alpha = if (isDark) 0.16f else 0.62f),
-            AppColors.Calorie.copy(alpha = if (isDark) 0.09f else 0.14f)
-        )
-    )
+    val shape = RoundedCornerShape(AppLayout.FieldCorner)
     BasicTextField(
         value = value,
         onValueChange = onValueChange,
@@ -156,9 +133,7 @@ fun FudGlassTextField(
             .fillMaxWidth()
             .heightIn(min = if (singleLine) 52.dp else 118.dp)
             .clip(shape)
-            .background(fieldFill)
-            .background(fieldSheen)
-            .border(0.7.dp, fieldBorder, shape)
+            .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
             .padding(horizontal = 16.dp, vertical = 14.dp),
         decorationBox = { inner ->
             Box(
@@ -209,24 +184,16 @@ fun FudGlassPrimaryButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier.fillMaxWidth(),
     enabled: Boolean = true,
-    height: Dp = 50.dp,
+    height: Dp = 54.dp,
     content: (@Composable RowScope.() -> Unit)? = null
 ) {
-    val brush = if (enabled) {
-        Brush.linearGradient(listOf(AppColors.CalorieStart, AppColors.CalorieEnd))
-    } else {
-        Brush.linearGradient(
-            listOf(
-                AppColors.Calorie.copy(alpha = 0.35f),
-                AppColors.Calorie.copy(alpha = 0.35f)
-            )
-        )
-    }
+    val fill = if (enabled) AppColors.Calorie else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f)
+    val textColor = if (enabled) AppColors.OnCalorie else MaterialTheme.colorScheme.onSurfaceVariant
     Row(
         modifier
             .height(height)
-            .clip(RoundedCornerShape(16.dp))
-            .background(brush)
+            .clip(RoundedCornerShape(AppLayout.ButtonCorner))
+            .background(fill)
             .clickable(enabled = enabled, onClick = onClick)
             .padding(horizontal = 18.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -235,7 +202,7 @@ fun FudGlassPrimaryButton(
         if (content != null) {
             content()
         } else {
-            Text(text, color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
+            Text(text, color = textColor, fontWeight = FontWeight.SemiBold, fontSize = 17.sp)
         }
     }
 }
@@ -248,24 +215,12 @@ fun FudGlassTextButton(
     color: Color = AppColors.Calorie,
     enabled: Boolean = true
 ) {
-    val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
-    val shape = RoundedCornerShape(14.dp)
-    val fill = if (isDark) {
-        Color.White.copy(alpha = 0.035f)
-    } else {
-        Color(0xFFEDE3DD).copy(alpha = 0.42f)
-    }
-    val border = if (isDark) {
-        Color.White.copy(alpha = 0.08f)
-    } else {
-        Color.White.copy(alpha = 0.38f)
-    }
+    val shape = RoundedCornerShape(AppLayout.FieldCorner)
     Box(
         modifier
             .heightIn(min = 48.dp)
             .clip(shape)
-            .background(fill)
-            .border(0.6.dp, border, shape)
+            .background(color.copy(alpha = if (enabled) 0.12f else 0.06f))
             .clickable(enabled = enabled, onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 10.dp),
         contentAlignment = Alignment.Center

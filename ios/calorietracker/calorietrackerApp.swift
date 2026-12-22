@@ -415,6 +415,7 @@ struct calorietrackerApp: App {
                 HostedPaywallView()
             }
             .tint(AppColors.calorie)
+            .background(WindowTint(color: AppThemeColor.color(for: appThemeColorRaw).color))
             .preferredColorScheme(colorScheme)
             .onChange(of: appearanceMode, initial: true) { _, mode in
                 AppAppearancePalette.shared.usesGray = mode == "darkGray"
@@ -978,6 +979,30 @@ struct calorietrackerApp: App {
                 return
             }
         }
+    }
+}
+
+/// Alerts and confirmation dialogs take their button colour from the window, not from `.tint`.
+private struct WindowTint: UIViewRepresentable {
+    let color: Color
+
+    final class TintView: UIView {
+        var windowTint: UIColor? { didSet { window?.tintColor = windowTint } }
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            window?.tintColor = windowTint
+        }
+    }
+
+    func makeUIView(context: Context) -> TintView {
+        let view = TintView()
+        view.isUserInteractionEnabled = false
+        return view
+    }
+
+    func updateUIView(_ view: TintView, context: Context) {
+        view.windowTint = UIColor(color)
     }
 }
 

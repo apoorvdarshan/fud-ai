@@ -27,39 +27,11 @@ struct OnboardingPrimaryButton: View {
             Text(title)
                 .opacity(isBusy ? 0 : 1)
                 .overlay {
-                    if isBusy { ProgressView().tint(.white) }
+                    if isBusy { ProgressView().tint(AppColors.onCalorie) }
                 }
         }
-        .buttonStyle(OnboardingPrimaryButtonStyle(isBusy: isBusy))
+        .buttonStyle(AppPrimaryButtonStyle(isBusy: isBusy))
         .accessibilityLabel(Text(title))
-    }
-}
-
-/// The same look for a button that isn't a plain title.
-struct OnboardingPrimaryButtonStyle: ButtonStyle {
-    /// Keeps the full colour behind the spinner while the button is disabled for its own work.
-    var isBusy = false
-    @Environment(\.isEnabled) private var isEnabled
-
-    private var isActive: Bool { isEnabled || isBusy }
-
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .font(.system(.body, design: .rounded, weight: .semibold))
-            .multilineTextAlignment(.center)
-            // Faded white on faded pink can't be read, so a disabled button turns grey instead.
-            .foregroundStyle(isActive ? Color.white : Color.secondary)
-            .padding(.horizontal, 16)
-            .padding(.vertical, 8)
-            .frame(maxWidth: .infinity, minHeight: 54)
-            .background(
-                isActive ? AppColors.calorie : Color.primary.opacity(0.1),
-                in: RoundedRectangle(cornerRadius: 16, style: .continuous)
-            )
-            .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-            .opacity(configuration.isPressed ? 0.8 : 1)
-            .animation(.easeOut(duration: 0.15), value: configuration.isPressed)
-            .animation(.easeOut(duration: 0.2), value: isEnabled)
     }
 }
 

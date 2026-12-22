@@ -34,7 +34,6 @@ import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material.icons.outlined.RadioButtonUnchecked
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -70,6 +69,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.R
+import com.apoorvdarshan.calorietracker.ui.components.AppPrimaryButton
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 
 /** Sizes every onboarding page shares. */
@@ -109,39 +109,7 @@ internal fun OnboardingPrimaryButton(
     enabled: Boolean = true,
     /** Shows a spinner instead of the text and ignores taps. */
     busy: Boolean = false
-) {
-    // Faded white on faded pink can't be read, so a disabled button turns grey instead.
-    val active = enabled || busy
-    Button(
-        onClick = onClick,
-        enabled = enabled && !busy,
-        shape = RoundedCornerShape(16.dp),
-        colors = ButtonDefaults.buttonColors(
-            containerColor = AppColors.Calorie,
-            contentColor = Color.White,
-            disabledContainerColor = if (active) AppColors.Calorie else MaterialTheme.colorScheme.onBackground.copy(alpha = 0.1f),
-            disabledContentColor = if (active) Color.White else secondaryColor()
-        ),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-        modifier = modifier
-            .fillMaxWidth()
-            .heightIn(min = 54.dp)
-    ) {
-        Box(contentAlignment = Alignment.Center) {
-            Text(
-                text,
-                fontSize = 17.sp,
-                lineHeight = 22.sp,
-                fontWeight = FontWeight.SemiBold,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.alpha(if (busy) 0f else 1f)
-            )
-            if (busy) {
-                CircularProgressIndicator(Modifier.size(22.dp), color = Color.White, strokeWidth = 2.5.dp)
-            }
-        }
-    }
-}
+) = AppPrimaryButton(text, onClick, modifier, enabled, busy)
 
 /** The text button under the main one. */
 @Composable

@@ -33,8 +33,8 @@ extension View {
         }
     }
 
-    func flashPanel(lineWidth: CGFloat = 1) -> some View {
-        background(AppColors.appCard, in: RoundedRectangle(cornerRadius: 16))
+    func flashPanel() -> some View {
+        background(AppColors.appCard, in: RoundedRectangle(cornerRadius: AppLayout.cardCorner, style: .continuous))
     }
 
     func flashScreenSurface() -> some View {
@@ -59,11 +59,6 @@ extension View {
         font(.headline)
             .foregroundStyle(Color.primary)
             .accessibilityAddTraits(.isHeader)
-    }
-
-    func flashActionFill() -> some View {
-        foregroundStyle(Color.white)
-            .background(AppColors.calorie, in: Capsule())
     }
 
     private func flashPresentation() -> some View {
@@ -111,21 +106,6 @@ struct FlashModelLinkStyle: ButtonStyle {
     }
 }
 
-struct FlashActionButtonStyle: ButtonStyle {
-    @Environment(\.isEnabled) private var isEnabled
-
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .font(.headline)
-            .padding(.horizontal, 14)
-            .padding(.vertical, 8)
-            .frame(minHeight: 44)
-            .foregroundStyle(isEnabled ? Color.white : Color.secondary)
-            .background(isEnabled ? AppColors.calorie : AppColors.appCard, in: Capsule())
-            .opacity(configuration.isPressed ? 0.8 : 1)
-    }
-}
-
 /// A scrollable panel keeps the wheel and its action reachable at larger
 /// text sizes. The navigation toolbar remains native.
 struct FlashGoalPickerBody<Wheel: View>: View {
@@ -155,7 +135,7 @@ struct FlashGoalPickerBody<Wheel: View>: View {
                     }
                     .frame(maxWidth: .infinity)
                 }
-                .buttonStyle(FlashActionButtonStyle())
+                .buttonStyle(AppPrimaryButtonStyle())
             }
             .frame(maxWidth: 520)
             .padding(16)

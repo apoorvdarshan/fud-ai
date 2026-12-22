@@ -1516,7 +1516,7 @@ private fun straightAreaPath(points: List<Offset>, baseY: Float): Path = straigh
     }
 }
 
-private fun smoothTrendPath(points: List<Offset>): Path {
+internal fun smoothTrendPath(points: List<Offset>): Path {
     val path = Path()
     if (points.isEmpty()) return path
     path.moveTo(points.first().x, points.first().y)
@@ -1585,7 +1585,7 @@ private fun niceAxisTicks(min: Double, max: Double, count: Int, coverBounds: Boo
     return out
 }
 
-private fun formatTick(value: Double): String =
+internal fun formatTick(value: Double): String =
     if (kotlin.math.abs(value) >= 1000) String.format(Locale.US, "%,d", value.toInt())
     else if (value == value.toInt().toDouble()) value.toInt().toString()
     else String.format(Locale.US, "%.1f", value)

@@ -4,6 +4,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -19,9 +20,11 @@ import androidx.compose.material.icons.filled.Restaurant
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material.icons.filled.ShowChart
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -31,14 +34,18 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.R
@@ -50,6 +57,7 @@ import com.apoorvdarshan.calorietracker.ui.util.monthDayFormatter
 import java.text.NumberFormat
 import java.time.LocalDate
 import java.time.ZoneId
+import java.time.temporal.ChronoUnit
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
@@ -91,15 +99,18 @@ fun WeightForecastCard(
     useMetric: Boolean,
 ) {
     val format = remember(useMetric) { WeightForecastFormat(usesPounds = !useMetric) }
-    Column(Modifier.fillMaxWidth().testTag("progress.weightForecast"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Filled.ShowChart, null, tint = AppColors.Calorie, modifier = Modifier.size(20.dp))
-            Spacer8()
-            Text(stringResource(R.string.weight_forecast_title), fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
-        }
-        when (val result = summary.result) {
-            is WeightPrediction.Result.Locked -> Locked(result)
-            is WeightPrediction.Result.Ready -> Ready(result.forecast, summary.goalShiftDays, pastWeights, goalKg, format)
+    // Each size's own line height; the theme's is made for body text and spreads small lines apart.
+    CompositionLocalProvider(LocalTextStyle provides LocalTextStyle.current.copy(lineHeight = TextUnit.Unspecified)) {
+        Column(Modifier.fillMaxWidth().testTag("progress.weightForecast"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Filled.ShowChart, null, tint = AppColors.Calorie, modifier = Modifier.size(20.dp))
+                Spacer8()
+                Text(stringResource(R.string.weight_forecast_title), fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+            }
+            when (val result = summary.result) {
+                is WeightPrediction.Result.Locked -> Locked(result)
+                is WeightPrediction.Result.Ready -> Ready(result.forecast, summary.goalShiftDays, pastWeights, goalKg, format)
+            }
         }
     }
 }
@@ -171,7 +182,8 @@ private fun habitColor(forecast: WeightPrediction.Forecast) = if (forecast.habit
 /** Which line is which: the calorie goal, and the last three weeks' average. */
 @Composable
 private fun Legend(forecast: WeightPrediction.Forecast) {
-    Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
+    // Wraps to a second line on narrow phones and in longer languages.
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         LegendItem(AppColors.Calorie, stringResource(R.string.weight_forecast_legend_plan, kcal(forecast.habit.plannedCalories)))
         LegendItem(habitColor(forecast), stringResource(R.string.weight_forecast_legend_habit, kcal(forecast.habit.intake)))
     }
@@ -379,7 +391,7 @@ private fun ForecastChart(
     val past = remember(pastWeights, format) {
         pastWeights.groupBy { it.date.atZone(zone).toLocalDate() }
             .mapNotNull { (day, readings) ->
-                val ago = java.time.temporal.ChronoUnit.DAYS.between(day, format.today)
+                val ago = ChronoUnit.DAYS.between(day, format.today)
                 if (ago !in 0..WeightPrediction.WEIGHT_WINDOW_DAYS.toLong()) null
                 else -ago.toDouble() to shown(readings.map { it.weightKg }.average())
             }
@@ -404,75 +416,92 @@ private fun ForecastChart(
         habitFuture.map { it.second } + listOfNotNull(goal)
     val low = values.minOrNull() ?: 0.0
     val high = values.maxOrNull() ?: 1.0
-    val pad = max((high - low) * 0.12, 1.0)
-    val yMin = low - pad
-    val yMax = high + pad
+    val pad = max((high - low) * 0.06, 0.5)
+    val ticks = remember(low, high) { weightAxisTicks(low - pad, high + pad) }
+    val yMin = ticks.first()
+    val yMax = ticks.last()
     val xMin = min(past.firstOrNull()?.first ?: 0.0, -7.0)
     val xMax = horizonDays.toDouble()
+    val dayMarks = remember(xMin, horizonDays, format) { forecastDayMarks(format.today, xMin.roundToInt(), horizonDays) }
     val gridColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.10f)
-    val todayColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.18f)
+    val todayColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f)
     val surface = MaterialTheme.colorScheme.surface
-    val labels = listOf(xMin, xMax).map { format.date(it.roundToInt()) }
-    val axisLabelColor = secondary()
+    val measurer = rememberTextMeasurer()
+    val labelStyle = LocalTextStyle.current.copy(fontSize = 11.sp, lineHeight = 14.sp, color = secondary())
+    val yLabels = ticks.map { measurer.measure(formatTick(it), labelStyle, maxLines = 1) }
+    val xLabels = dayMarks.map { it to measurer.measure(format.date(it), labelStyle, maxLines = 1) }
 
-    Column(Modifier.clearAndSetSemantics { contentDescription = "" }) {
-        Canvas(
-            Modifier
-                .fillMaxWidth()
-                .height(160.dp)
-                .clip(RoundedCornerShape(10.dp))
-                .background(AppColors.Calorie.copy(alpha = 0.025f))
-        ) {
-            fun x(day: Double) = ((day - xMin) / (xMax - xMin) * size.width).toFloat()
-            fun y(value: Double) = ((yMax - value) / (yMax - yMin) * size.height).toFloat()
-            for (i in 1..3) {
-                val gy = size.height * i / 4f
-                drawLine(gridColor, Offset(0f, gy), Offset(size.width, gy), strokeWidth = 1f)
-            }
-            // Range band.
-            val band = Path().apply {
-                future.forEachIndexed { i, (day, _, range) -> if (i == 0) moveTo(x(day), y(range.second)) else lineTo(x(day), y(range.second)) }
-                future.asReversed().forEach { (day, _, range) -> lineTo(x(day), y(range.first)) }
-                close()
-            }
-            drawPath(band, AppColors.Calorie.copy(alpha = 0.12f))
-            drawLine(todayColor, Offset(x(0.0), 0f), Offset(x(0.0), size.height), strokeWidth = 2f,
-                pathEffect = PathEffect.dashPathEffect(floatArrayOf(4f, 6f)))
-            goal?.let {
-                drawLine(GoalGreen.copy(alpha = 0.7f), Offset(0f, y(it)), Offset(size.width, y(it)), strokeWidth = 3f,
-                    pathEffect = PathEffect.dashPathEffect(floatArrayOf(12f, 8f)))
-            }
-            if (past.size >= 2) {
-                val line = Path().apply {
-                    past.forEachIndexed { i, (day, value) -> if (i == 0) moveTo(x(day), y(value)) else lineTo(x(day), y(value)) }
-                }
-                drawPath(line, AppColors.Calorie, style = Stroke(width = 4f, cap = StrokeCap.Round))
-            }
-            past.forEach { (day, value) -> drawCircle(AppColors.Calorie, 5f, Offset(x(day), y(value))) }
-            val habitPath = Path().apply {
-                habitFuture.forEachIndexed { i, (day, value) -> if (i == 0) moveTo(x(day), y(value)) else lineTo(x(day), y(value)) }
-            }
-            drawPath(habitPath, habitLineColor, style = Stroke(width = 4f, cap = StrokeCap.Round,
-                pathEffect = PathEffect.dashPathEffect(floatArrayOf(4f, 10f))))
-            val dashed = Path().apply {
-                future.forEachIndexed { i, (day, value, _) -> if (i == 0) moveTo(x(day), y(value)) else lineTo(x(day), y(value)) }
-            }
-            drawPath(dashed, AppColors.Calorie, style = Stroke(width = 4f, cap = StrokeCap.Round,
-                pathEffect = PathEffect.dashPathEffect(floatArrayOf(14f, 10f))))
-            next?.let { (day, value) ->
-                drawCircle(surface, 11f, Offset(x(day), y(value)))
-                drawCircle(AppColors.Calorie, 7f, Offset(x(day), y(value)))
+    Canvas(
+        Modifier
+            .fillMaxWidth()
+            .height(190.dp)
+            .clearAndSetSemantics { contentDescription = "" }
+    ) {
+        // Weights down the right side and dates along the bottom, outside the plot.
+        val gutter = 8.dp.toPx()
+        val top = yLabels.first().size.height / 2f
+        val plotWidth = size.width - yLabels.maxOf { it.size.width } - gutter
+        val bottom = size.height - (xLabels.maxOfOrNull { it.second.size.height } ?: 0) - gutter
+        fun x(day: Double) = ((day - xMin) / (xMax - xMin) * plotWidth).toFloat()
+        fun y(value: Double) = (top + (yMax - value) / (yMax - yMin) * (bottom - top)).toFloat()
+        val lineWidth = 2.dp.toPx()
+        fun dash(on: Float, off: Float) = PathEffect.dashPathEffect(floatArrayOf(on.dp.toPx(), off.dp.toPx()))
+        fun line(points: List<Pair<Double, Double>>) = Path().apply {
+            points.forEachIndexed { i, (day, value) -> if (i == 0) moveTo(x(day), y(value)) else lineTo(x(day), y(value)) }
+        }
+
+        ticks.zip(yLabels).forEach { (tick, label) ->
+            drawLine(gridColor, Offset(0f, y(tick)), Offset(plotWidth, y(tick)), strokeWidth = 1f)
+            drawText(label, topLeft = Offset(plotWidth + gutter, y(tick) - label.size.height / 2f))
+        }
+        var labelEnd = Float.NEGATIVE_INFINITY
+        xLabels.forEach { (day, label) ->
+            val at = x(day.toDouble())
+            drawLine(gridColor, Offset(at, top), Offset(at, bottom), strokeWidth = 1f, pathEffect = dash(3f, 4f))
+            val left = (at - label.size.width / 2f).coerceAtLeast(0f)
+            if (left > labelEnd && left + label.size.width <= size.width) {
+                drawText(label, topLeft = Offset(left, bottom + gutter))
+                labelEnd = left + label.size.width + gutter
             }
         }
-        Row(Modifier.fillMaxWidth().padding(top = 4.dp)) {
-            labels.forEachIndexed { i, label ->
-                Text(
-                    label, fontSize = 11.sp, color = axisLabelColor, maxLines = 1,
-                    modifier = Modifier.weight(1f),
-                    textAlign = if (i == 0) androidx.compose.ui.text.style.TextAlign.Start
-                        else androidx.compose.ui.text.style.TextAlign.End
-                )
-            }
+
+        // The forecast's range.
+        val band = Path().apply {
+            future.forEachIndexed { i, (day, _, range) -> if (i == 0) moveTo(x(day), y(range.second)) else lineTo(x(day), y(range.second)) }
+            future.asReversed().forEach { (day, _, range) -> lineTo(x(day), y(range.first)) }
+            close()
+        }
+        drawPath(band, AppColors.Calorie.copy(alpha = 0.12f))
+        drawLine(todayColor, Offset(x(0.0), top), Offset(x(0.0), bottom), strokeWidth = 1.dp.toPx(), pathEffect = dash(2f, 3f))
+        goal?.let {
+            drawLine(GoalGreen.copy(alpha = 0.7f), Offset(0f, y(it)), Offset(plotWidth, y(it)), strokeWidth = 1.5.dp.toPx(), pathEffect = dash(6f, 4f))
+        }
+
+        if (past.size >= 2) {
+            drawPath(smoothTrendPath(past.map { (day, value) -> Offset(x(day), y(value)) }), AppColors.Calorie,
+                style = Stroke(width = lineWidth, cap = StrokeCap.Round, join = StrokeJoin.Round))
+        }
+        past.forEach { (day, value) -> drawCircle(AppColors.Calorie, 2.6.dp.toPx(), Offset(x(day), y(value))) }
+        drawPath(line(habitFuture), habitLineColor, style = Stroke(width = lineWidth, cap = StrokeCap.Round, pathEffect = dash(2f, 4f)))
+        drawPath(line(future.map { it.first to it.second }), AppColors.Calorie,
+            style = Stroke(width = lineWidth, cap = StrokeCap.Round, pathEffect = dash(5f, 4f)))
+        next?.let { (day, value) ->
+            drawCircle(surface, 5.5.dp.toPx(), Offset(x(day), y(value)))
+            drawCircle(AppColors.Calorie, 3.6.dp.toPx(), Offset(x(day), y(value)))
         }
     }
+}
+
+/** Days from today to mark under the chart: the first of each month, every few months on a long
+ *  range, or every week or two on a short one. */
+internal fun forecastDayMarks(today: LocalDate, first: Int, last: Int): List<Int> {
+    val span = last - first
+    if (span < 90) return (first..last step if (span < 45) 7 else 14).toList()
+    val start = today.plusDays(first.toLong())
+    val months = generateSequence(start.withDayOfMonth(1).let { if (it < start) it.plusMonths(1) else it }) { it.plusMonths(1) }
+        .map { ChronoUnit.DAYS.between(today, it).toInt() }
+        .takeWhile { it <= last }
+        .toList()
+    val step = (months.size + 4) / 5
+    return months.filterIndexed { i, _ -> i % step == 0 }
 }

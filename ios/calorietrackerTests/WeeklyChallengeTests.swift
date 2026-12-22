@@ -12,7 +12,8 @@ struct WeeklyChallengeTests {
                 rank: 1, participantId: "fixture", displayName: name,
                 socialPlatform: .instagram, socialHandle: handle, score: 5, overallPoints: 5,
                 activityDays: 1, nutritionDays: 1, consistencyDays: 2, hydrationDays: 1,
-                activityKcal: 0, updatedAt: nil, isViewer: true
+                activityKcal: 0, updatedAt: nil, isViewer: true,
+                points: .init(activity: 25, nutrition: 38, consistency: 40, hydration: 15), totalPoints: 118
             )
             let row = WeeklyChallengeParticipantRow(
                 participant: participant, category: .overall, isViewer: true, onReport: {}, onBlock: {}
@@ -130,7 +131,8 @@ struct WeeklyChallengeTests {
 
     @Test("Local aggregation uses Monday weeks, qualifying days, and daily activity cap")
     func aggregateWeeklyScore() {
-        let score = WeeklyChallengeAggregator.score(
+        let score = WeeklyChallengeAggregator.week(
+            .containing(date("2026-08-26T12:00:00Z"), calendar: utcCalendar),
             now: date("2026-08-26T12:00:00Z"),
             calendar: utcCalendar,
             foods: [
@@ -151,10 +153,8 @@ struct WeeklyChallengeTests {
                 .init(date: date("2026-08-25T18:00:00Z"), calories: 0),
                 .init(date: date("2026-08-26T08:00:00Z"), calories: 500),
             ],
-            calorieGoal: 2_000,
-            hydrationEnabled: true,
-            hydrationGoalMilliliters: 2_000
-        )
+            goals: .init(calories: 2_000, protein: 100, waterMilliliters: 2_000)
+        ).score
 
         #expect(score.weekStart == "2026-08-24")
         #expect(score.activityDays == 2)
@@ -167,19 +167,20 @@ struct WeeklyChallengeTests {
 
     @Test("Hydration points stay disabled when hydration tracking is off")
     func disabledHydrationDoesNotScore() {
-        let score = WeeklyChallengeAggregator.score(
+        let score = WeeklyChallengeAggregator.week(
+            .containing(date("2026-08-24T12:00:00Z"), calendar: utcCalendar),
             now: date("2026-08-24T12:00:00Z"),
             calendar: utcCalendar,
             foods: [],
             water: [.init(date: date("2026-08-24T08:00:00Z"), milliliters: 4_000)],
             activities: [],
-            calorieGoal: 2_000,
-            hydrationEnabled: false,
-            hydrationGoalMilliliters: 2_000
-        )
+            goals: .init(calories: 2_000, protein: 100, waterMilliliters: 0)
+        ).score
 
         #expect(score.hydrationDays == 0)
         #expect(score.overallPoints == 0)
+        #expect(score.points?.total == 0)
+        #expect(score.isEmpty)
     }
 
     @Test("Profile validation matches public-name and social-handle contract")
@@ -245,7 +246,8 @@ struct WeeklyChallengeTests {
             nutritionDays: 2,
             consistencyDays: 3,
             hydrationDays: 4,
-            activityKcal: 20_000
+            activityKcal: 20_000,
+            points: .init(activity: 175, nutrition: 90, consistency: 60, hydration: 64)
         )
         let object = try #require(
             JSONSerialization.jsonObject(with: JSONEncoder().encode(score)) as? [String: Any]
@@ -253,8 +255,11 @@ struct WeeklyChallengeTests {
 
         #expect(Set(object.keys) == Set([
             "weekStart", "overallPoints", "activityDays", "nutritionDays",
-            "consistencyDays", "hydrationDays", "activityKcal",
+            "consistencyDays", "hydrationDays", "activityKcal", "points",
         ]))
+        #expect(object["points"] as? [String: Int] == [
+            "activity": 175, "nutrition": 90, "consistency": 60, "hydration": 64,
+        ])
         #expect(object["activityDays"] as? Int == 7)
         #expect(object["activityKcal"] as? Int == 14_000)
         #expect(object["overallPoints"] as? Int == 16)

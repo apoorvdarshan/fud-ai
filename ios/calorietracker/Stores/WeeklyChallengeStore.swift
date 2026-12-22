@@ -11,6 +11,12 @@ enum WeeklyChallengeSessionPolicy {
         return statusCode == 401
     }
 
+    /// The server read the request and won't take it, so sending the same again is pointless.
+    static func isRejected(_ error: Error) -> Bool {
+        guard case WeeklyChallengeAPIError.server(let statusCode, _, _) = error else { return false }
+        return statusCode == 400 || statusCode == 422
+    }
+
     static func deletionIsComplete(statusCode: Int) -> Bool {
         statusCode == 401 || statusCode == 404
     }
@@ -83,28 +89,46 @@ struct WeeklyChallengeLeaderboardCache: Codable, Equatable {
     }
 }
 
+/// Where the challenge's credential is kept: the Keychain, or memory in tests and sample pictures.
+struct WeeklyChallengeVault {
+    var load: (String) -> String?
+    var save: (String, String) -> Void
+    var delete: (String) -> Void
+
+    static let keychain = WeeklyChallengeVault(
+        load: { KeychainHelper.load(key: $0) },
+        save: { KeychainHelper.save(key: $0, value: $1) },
+        delete: { KeychainHelper.delete(key: $0) }
+    )
+}
+
 @Observable
 @MainActor
 final class WeeklyChallengeStore {
-    private struct CachedLeaderboard: Codable {
-        let response: WeeklyChallengeLeaderboardResponse
-        let savedAt: Date
+    /// What the server has, so totals that haven't changed aren't sent again.
+    private struct SentScores: Codable {
+        var byWeek: [String: WeeklyChallengeScore] = [:]
+        /// The finished week whose final totals are in. They are sent once.
+        var settledWeek: String?
     }
 
-    private static let tokenKey = "weeklyChallenge.bearerToken.v1"
-    private static let participantIDKey = "weeklyChallenge.participantID.v1"
+    static let tokenKey = "weeklyChallenge.bearerToken.v1"
+    static let participantIDKey = "weeklyChallenge.participantID.v1"
     private static let publicProfileKey = "weeklyChallenge.publicProfile.v1"
-    private static let cachedLeaderboardKey = "weeklyChallenge.cachedLeaderboard.v1"
-    private static let pendingScoreKey = "weeklyChallenge.pendingScore.v1"
-    private static let pendingDeletionKey = "weeklyChallenge.pendingDeletion.v1"
+    static let cachedLeaderboardKey = "weeklyChallenge.cachedLeaderboard.points.v1"
+    nonisolated static let sentScoresKey = "weeklyChallenge.sentScores.v1"
+    nonisolated static let countsHealthWorkoutsKey = "weeklyChallenge.countsHealthWorkouts.v1"
+    /// Boards and totals of versions that ranked day counts.
+    private static let retiredKeys = ["weeklyChallenge.cachedLeaderboard.v1", "weeklyChallenge.pendingScore.v1"]
+    /// At most one send this often while the Challenge page is closed.
+    static let quietSyncInterval: TimeInterval = 3 * 60
+    static let pendingDeletionKey = "weeklyChallenge.pendingDeletion.v1"
     private static let blockedParticipantIDsKey = "weeklyChallenge.blockedParticipantIDs.v1"
     private static let enabledPeriodsKey = "challenge.periodConsent.v1"
     private static let sharedMembershipKey = "challenge.sharedMembershipParticipant.v1"
 
-    private(set) var leaderboard: WeeklyChallengeLeaderboardResponse?
     private(set) var publicProfile: WeeklyChallengePublicProfile?
     private(set) var participantID: String?
-    private(set) var lastUpdated: Date?
     private(set) var isRefreshing = false
     private(set) var isProfileMutationInProgress = false
     private(set) var isSubmittingReport = false
@@ -115,10 +139,18 @@ final class WeeklyChallengeStore {
     private(set) var enabledPeriods: Set<ChallengePeriod> = []
     private(set) var busyPeriod: ChallengePeriod?
     private(set) var refreshingPeriod: ChallengePeriod?
+    /// "Count workouts from Apple Health": off until the person turns it on, and off again after leaving.
+    var countsHealthWorkouts: Bool {
+        didSet { defaults.set(countsHealthWorkouts, forKey: Self.countsHealthWorkoutsKey) }
+    }
 
+    /// The clock, which tests and sample pictures set.
+    @ObservationIgnored let now: () -> Date
     private let defaults: UserDefaults
     private let api: WeeklyChallengeAPIClient
-    private var pendingScore: WeeklyChallengeScore?
+    private let vault: WeeklyChallengeVault
+    @ObservationIgnored private var sentScores: SentScores
+    @ObservationIgnored private var lastQuietSync: Date?
     private var leaderboardCache = WeeklyChallengeLeaderboardCache()
     private var refreshGeneration = 0
     private var publishedPeriodScores: [ChallengePeriod: ChallengePeriodScore] = [:]
@@ -127,20 +159,24 @@ final class WeeklyChallengeStore {
 
     init(
         defaults: UserDefaults = .standard,
-        api: WeeklyChallengeAPIClient = WeeklyChallengeAPIClient()
+        api: WeeklyChallengeAPIClient = WeeklyChallengeAPIClient(),
+        vault: WeeklyChallengeVault? = nil,
+        now: @escaping () -> Date = Date.init
     ) {
         self.defaults = defaults
         self.api = api
+        let vault = vault ?? .keychain
+        self.vault = vault
+        self.now = now
+        Self.retiredKeys.forEach(defaults.removeObject)
+        countsHealthWorkouts = defaults.bool(forKey: Self.countsHealthWorkoutsKey)
+        sentScores = Self.decode(SentScores.self, from: defaults.data(forKey: Self.sentScoresKey)) ?? SentScores()
         participantID = defaults.string(forKey: Self.participantIDKey)
         publicProfile = Self.decode(
             WeeklyChallengePublicProfile.self,
             from: defaults.data(forKey: Self.publicProfileKey)
         )
-        pendingScore = Self.decode(
-            WeeklyChallengeScore.self,
-            from: defaults.data(forKey: Self.pendingScoreKey)
-        )
-        hasPendingDeletion = KeychainHelper.load(key: Self.pendingDeletionKey) == "1"
+        hasPendingDeletion = vault.load(Self.pendingDeletionKey) == "1"
         blockedParticipantIDs = Set(
             defaults.stringArray(forKey: Self.blockedParticipantIDsKey) ?? []
         )
@@ -150,18 +186,6 @@ final class WeeklyChallengeStore {
             from: defaults.data(forKey: Self.cachedLeaderboardKey)
         ) {
             leaderboardCache = cache
-            if let newest = cache.newestEntry {
-                leaderboard = newest.response
-                lastUpdated = Self.serverDate(newest.response.updatedAt) ?? newest.savedAt
-            }
-        } else if let legacy = Self.decode(
-            CachedLeaderboard.self,
-            from: defaults.data(forKey: Self.cachedLeaderboardKey)
-        ) {
-            leaderboardCache.insert(legacy.response, savedAt: legacy.savedAt)
-            leaderboard = legacy.response
-            lastUpdated = Self.serverDate(legacy.response.updatedAt) ?? legacy.savedAt
-            persist(leaderboardCache, key: Self.cachedLeaderboardKey)
         }
 
         // A public id without its private bearer cannot update or delete the
@@ -169,14 +193,14 @@ final class WeeklyChallengeStore {
         // as a recoverable account.
         if hasPendingDeletion {
             if bearerToken == nil {
-                KeychainHelper.delete(key: Self.pendingDeletionKey)
+                vault.delete(Self.pendingDeletionKey)
                 hasPendingDeletion = false
                 clearLocalIdentity(deleteCredential: false)
             }
         } else if participantID != nil, bearerToken == nil {
             clearLocalIdentity()
         } else if participantID == nil, bearerToken != nil {
-            KeychainHelper.delete(key: Self.tokenKey)
+            vault.delete(Self.tokenKey)
         }
     }
 
@@ -184,18 +208,10 @@ final class WeeklyChallengeStore {
         !hasPendingDeletion && participantID != nil && bearerToken != nil
     }
 
-    var viewer: WeeklyChallengeParticipant? {
-        if let viewer = leaderboard?.viewer { return viewer }
-        guard let participantID else { return nil }
-        return leaderboard?.rankings.first {
-            $0.participantId == participantID || $0.isViewer
-        }
-    }
-
     var knownParticipants: [WeeklyChallengeParticipant] {
         leaderboardCache.knownParticipants
     }
-    var supportsExpandedPeriods: Bool { leaderboard?.period == .weekly }
+    var supportsExpandedPeriods: Bool { leaderboardCache.newestEntry?.response.period == .weekly }
 
     func leaderboardFor(
         category: WeeklyChallengeCategory,
@@ -203,14 +219,7 @@ final class WeeklyChallengeStore {
         offset: Int = 0,
         period: ChallengePeriod = .weekly
     ) -> WeeklyChallengeLeaderboardResponse? {
-        if let leaderboard,
-           offset == 0,
-           period == .weekly,
-           leaderboard.category == category,
-           leaderboard.weekStart == weekStart {
-            return leaderboard
-        }
-        return leaderboardCache.entry(category: category, weekStart: weekStart, offset: offset, period: period)?.response
+        leaderboardCache.entry(category: category, weekStart: weekStart, offset: offset, period: period)?.response
     }
 
     /// Paging only reads the public board; it never reuploads a score.
@@ -340,38 +349,25 @@ final class WeeklyChallengeStore {
         defaults.set(enabledPeriods.map(\.rawValue).sorted(), forKey: Self.enabledPeriodsKey)
     }
 
-    func viewerFor(
-        category: WeeklyChallengeCategory,
-        weekStart: String
-    ) -> WeeklyChallengeParticipant? {
-        guard let response = leaderboardFor(category: category, weekStart: weekStart) else {
-            return nil
-        }
-        if let viewer = response.viewer { return viewer }
-        guard let participantID else { return nil }
-        return response.rankings.first {
-            $0.participantId == participantID || $0.isViewer
-        }
-    }
-
     func lastUpdatedFor(
         category: WeeklyChallengeCategory,
         weekStart: String
     ) -> Date? {
-        if let leaderboard,
-           leaderboard.category == category,
-           leaderboard.weekStart == weekStart {
-            return lastUpdated
-        }
         guard let entry = leaderboardCache.entry(category: category, weekStart: weekStart) else {
             return nil
         }
         return Self.serverDate(entry.response.updatedAt) ?? entry.savedAt
     }
 
+    /// Sends the week's totals and reads the board again, while the Challenge page is open.
+    /// - Parameters:
+    ///   - weekStart: the week on screen, this one unless given.
+    ///   - lastWeek: the finished week's totals, sent once.
     func refresh(
         category: WeeklyChallengeCategory,
-        score: WeeklyChallengeScore
+        weekStart: String? = nil,
+        score: WeeklyChallengeScore,
+        lastWeek: WeeklyChallengeScore? = nil
     ) async {
         guard isJoined, let token = bearerToken else {
             isRefreshing = false
@@ -380,46 +376,107 @@ final class WeeklyChallengeStore {
         refreshGeneration += 1
         let generation = refreshGeneration
         isRefreshing = true
-
-        queueLatest(score)
-        await syncPendingScore()
-        guard isJoined else {
+        defer {
             if generation == refreshGeneration { isRefreshing = false }
-            return
         }
 
+        if let lastWeek { await settle(lastWeek) }
         do {
-            let response = try await api.leaderboard(
-                category: category,
-                weekStart: score.weekStart,
-                token: token
+            try await send(score)
+        } catch is CancellationError {
+            return
+        } catch {
+            handle(
+                error,
+                fallback: WeeklyChallengeL10n.text("Your latest weekly totals are saved on this device and will retry automatically.")
             )
-            guard generation == refreshGeneration else { return }
-            leaderboard = response
-            lastUpdated = Self.serverDate(response.updatedAt) ?? .now
+        }
+        guard isJoined else { return }
+
+        do {
+            // The person's own place always comes from the overall board.
+            for board in category == .overall ? [.overall] : [category, .overall] {
+                let response = try await api.leaderboard(
+                    category: board,
+                    weekStart: weekStart ?? score.weekStart,
+                    token: token
+                )
+                guard generation == refreshGeneration, isJoined else { return }
+                persistLeaderboard(response)
+            }
             isOffline = false
             errorMessage = nil
-            persistLeaderboard(response)
         } catch is CancellationError {
             return
         } catch {
             guard generation == refreshGeneration else { return }
-            if WeeklyChallengeSessionPolicy.shouldClearLocalIdentity(after: error) {
-                // The server may have removed an inactive profile. Discard an
-                // unusable local enrollment so the person can opt in again.
-                clearLocalIdentity()
-                isOffline = false
-            } else {
-                record(
-                    error,
-                    fallback: WeeklyChallengeL10n.text("The leaderboard could not be updated. Pull down to try again.")
-                )
+            // The server may have removed an inactive profile. That discards the unusable
+            // local enrollment so the person can opt in again.
+            handle(
+                error,
+                fallback: WeeklyChallengeL10n.text("The leaderboard could not be updated. Pull down to try again.")
+            )
+        }
+    }
+
+    /// Keeps the person's place right while the Challenge page is closed: called when the app
+    /// comes to the front and when it leaves it. A failure says nothing, and the next call tries again.
+    func syncQuietly(thisWeek: WeeklyChallengeScore, lastWeek: WeeklyChallengeScore) async {
+        guard isJoined, needsSending(thisWeek) || needsSettling(lastWeek) else { return }
+        let time = now()
+        if let lastQuietSync, abs(time.timeIntervalSince(lastQuietSync)) < Self.quietSyncInterval { return }
+        lastQuietSync = time
+
+        await settle(lastWeek)
+        guard needsSending(thisWeek) else { return }
+        do {
+            try await send(thisWeek)
+        } catch {
+            if WeeklyChallengeSessionPolicy.shouldClearLocalIdentity(after: error) { clearLocalIdentity() }
+        }
+    }
+
+    private func needsSending(_ score: WeeklyChallengeScore) -> Bool {
+        guard let sent = sentScores.byWeek[score.weekStart] else { return !score.isEmpty }
+        return sent != score
+    }
+
+    private func needsSettling(_ lastWeek: WeeklyChallengeScore) -> Bool {
+        sentScores.settledWeek != lastWeek.weekStart && needsSending(lastWeek) && !joinedThisWeek
+    }
+
+    /// A week that ended before the person joined stays without them.
+    private var joinedThisWeek: Bool {
+        guard let joined = publicProfile?.createdAt.flatMap(Self.serverDate) else { return false }
+        return joined >= WeeklyChallengeWeek.containing(now()).start
+    }
+
+    /// Sends a finished week's final totals, once: goals changed later must not move its places.
+    private func settle(_ lastWeek: WeeklyChallengeScore) async {
+        guard isJoined, sentScores.settledWeek != lastWeek.weekStart else { return }
+        if needsSettling(lastWeek) {
+            do {
+                try await send(lastWeek)
+            } catch {
+                if WeeklyChallengeSessionPolicy.shouldClearLocalIdentity(after: error) { clearLocalIdentity() }
+                // Tried again next time, unless the server says these totals are not acceptable.
+                guard WeeklyChallengeSessionPolicy.isRejected(error) else { return }
             }
         }
+        guard isJoined else { return }
+        sentScores.settledWeek = lastWeek.weekStart
+        persist(sentScores, key: Self.sentScoresKey)
+    }
 
-        if generation == refreshGeneration {
-            isRefreshing = false
-        }
+    private func send(_ score: WeeklyChallengeScore) async throws {
+        guard isJoined, let token = bearerToken else { return }
+        _ = try await api.putWeeklyScore(score, token: token)
+        guard isJoined, bearerToken == token else { return }
+        isOffline = false
+        sentScores.byWeek[score.weekStart] = score
+        // This week and the last one are all that can still change.
+        for old in sentScores.byWeek.keys.sorted().dropLast(2) { sentScores.byWeek[old] = nil }
+        persist(sentScores, key: Self.sentScoresKey)
     }
 
     @discardableResult
@@ -455,10 +512,9 @@ final class WeeklyChallengeStore {
             participantID = response.participantId
             publicProfile = response.profile
             defaults.set(response.participantId, forKey: Self.participantIDKey)
-            KeychainHelper.save(key: Self.tokenKey, value: response.bearerToken)
+            vault.save(Self.tokenKey, response.bearerToken)
             persistPublicProfile(response.profile)
-            // `refresh` queues and uploads the latest aggregate before fetching
-            // rankings, so joining performs a single idempotent score PUT.
+            // `refresh` sends the totals before it reads the board.
             await refresh(category: category, score: score)
             if isJoined { return true }
             errorMessage = WeeklyChallengeL10n.text("Fud AI could not join the challenge. Try again.")
@@ -631,41 +687,11 @@ final class WeeklyChallengeStore {
     }
 
     private var bearerToken: String? {
-        KeychainHelper.load(key: Self.tokenKey)
-    }
-
-    private func queueLatest(_ score: WeeklyChallengeScore) {
-        guard isJoined else { return }
-        pendingScore = score
-        persist(score, key: Self.pendingScoreKey)
-    }
-
-    private func syncPendingScore() async {
-        guard let token = bearerToken, let pendingScore else { return }
-        do {
-            _ = try await api.putWeeklyScore(pendingScore, token: token)
-            if self.pendingScore == pendingScore {
-                self.pendingScore = nil
-                defaults.removeObject(forKey: Self.pendingScoreKey)
-            }
-            isOffline = false
-        } catch is CancellationError {
-            return
-        } catch {
-            if WeeklyChallengeSessionPolicy.shouldClearLocalIdentity(after: error) {
-                clearLocalIdentity()
-                isOffline = false
-            } else {
-                record(
-                    error,
-                    fallback: WeeklyChallengeL10n.text("Your latest weekly totals are saved on this device and will retry automatically.")
-                )
-            }
-        }
+        vault.load(Self.tokenKey)
     }
 
     private func markDeletionPending() {
-        KeychainHelper.save(key: Self.pendingDeletionKey, value: "1")
+        vault.save(Self.pendingDeletionKey, "1")
         hasPendingDeletion = true
     }
 
@@ -684,21 +710,22 @@ final class WeeklyChallengeStore {
     private func clearLocalIdentity(deleteCredential: Bool = true) {
         participantID = nil
         publicProfile = nil
-        pendingScore = nil
-        leaderboard = nil
-        lastUpdated = nil
+        sentScores = SentScores()
+        lastQuietSync = nil
+        countsHealthWorkouts = false
         leaderboardCache = WeeklyChallengeLeaderboardCache()
         enabledPeriods.removeAll()
         publishedPeriodScores.removeAll()
         defaults.removeObject(forKey: Self.participantIDKey)
         defaults.removeObject(forKey: Self.publicProfileKey)
-        defaults.removeObject(forKey: Self.pendingScoreKey)
+        defaults.removeObject(forKey: Self.sentScoresKey)
+        defaults.removeObject(forKey: Self.countsHealthWorkoutsKey)
         defaults.removeObject(forKey: Self.cachedLeaderboardKey)
         defaults.removeObject(forKey: Self.enabledPeriodsKey)
         defaults.removeObject(forKey: Self.sharedMembershipKey)
         if deleteCredential {
-            KeychainHelper.delete(key: Self.tokenKey)
-            KeychainHelper.delete(key: Self.pendingDeletionKey)
+            vault.delete(Self.tokenKey)
+            vault.delete(Self.pendingDeletionKey)
             hasPendingDeletion = false
         }
     }
@@ -715,6 +742,16 @@ final class WeeklyChallengeStore {
     private func persist<Value: Encodable>(_ value: Value, key: String) {
         guard let data = try? JSONEncoder().encode(value) else { return }
         defaults.set(data, forKey: key)
+    }
+
+    /// Forgets a sign-in the server no longer knows, and shows anything else.
+    private func handle(_ error: Error, fallback: String) {
+        if WeeklyChallengeSessionPolicy.shouldClearLocalIdentity(after: error) {
+            clearLocalIdentity()
+            isOffline = false
+        } else {
+            record(error, fallback: fallback)
+        }
     }
 
     private func record(_ error: Error, fallback: String) {

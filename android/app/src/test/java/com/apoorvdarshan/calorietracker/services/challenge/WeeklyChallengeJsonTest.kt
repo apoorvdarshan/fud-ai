@@ -5,6 +5,7 @@ import com.apoorvdarshan.calorietracker.data.isExpiredSessionResponse
 import com.apoorvdarshan.calorietracker.models.WeeklyChallengeAggregate
 import com.apoorvdarshan.calorietracker.models.WeeklyChallengeCreateProfileRequest
 import com.apoorvdarshan.calorietracker.models.WeeklyChallengeLeaderboard
+import com.apoorvdarshan.calorietracker.models.WeeklyChallengePoints
 import com.apoorvdarshan.calorietracker.models.WeeklyChallengeProfileRequest
 import com.apoorvdarshan.calorietracker.models.WeeklyChallengeProfileValidator
 import com.apoorvdarshan.calorietracker.models.WeeklyChallengeReportValidator
@@ -146,7 +147,8 @@ class WeeklyChallengeJsonTest {
                     nutritionDays = 2,
                     consistencyDays = 4,
                     hydrationDays = 1,
-                    activityKcal = 2_450
+                    activityKcal = 2_450,
+                    points = WeeklyChallengePoints(75, 90, 80, 40)
                 )
             )
         ).jsonObject
@@ -159,7 +161,8 @@ class WeeklyChallengeJsonTest {
                 "nutritionDays",
                 "consistencyDays",
                 "hydrationDays",
-                "activityKcal"
+                "activityKcal",
+                "points"
             ),
             encoded.keys
         )

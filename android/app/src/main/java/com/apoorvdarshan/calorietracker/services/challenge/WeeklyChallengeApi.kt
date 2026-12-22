@@ -172,7 +172,11 @@ internal class WeeklyChallengeApi(
             .addQueryParameter("limit", limit.toString())
             .apply {
                 if (offset > 0) addQueryParameter("offset", offset.toString())
-                if (period != ChallengePeriod.WEEKLY) addQueryParameter("period", period.wire)
+                if (period == ChallengePeriod.WEEKLY) {
+                    addQueryParameter("scoring", WeeklyChallengeLeaderboard.POINTS)
+                } else {
+                    addQueryParameter("period", period.wire)
+                }
             }
             .build()
         val builder = Request.Builder()
@@ -181,10 +185,11 @@ internal class WeeklyChallengeApi(
             .header("Accept", JSON_MEDIA_TYPE.toString())
         builder.header("Authorization", "Bearer $bearerToken")
         val page = execute(builder.build(), WeeklyChallengeLeaderboard.serializer())
-        return if (period == ChallengePeriod.WEEKLY && offset == 0 && limit < 100 &&
-            page.totalCount == null && page.rankings.size == limit) {
-            leaderboard(category, weekStart, bearerToken, limit = 100)
-        } else page
+        // A board that counts days must never be shown as points.
+        if (period == ChallengePeriod.WEEKLY && page.scoring != WeeklyChallengeLeaderboard.POINTS) {
+            throw WeeklyChallengeApiException(errorCode = "invalid_response", statusCode = 200)
+        }
+        return page
     }
 
     @Serializable

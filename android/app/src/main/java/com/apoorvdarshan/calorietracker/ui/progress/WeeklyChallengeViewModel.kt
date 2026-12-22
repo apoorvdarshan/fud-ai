@@ -7,9 +7,7 @@ import com.apoorvdarshan.calorietracker.AppContainer
 import com.apoorvdarshan.calorietracker.data.WeeklyChallengeFailureKind
 import com.apoorvdarshan.calorietracker.data.WeeklyChallengeRepository
 import com.apoorvdarshan.calorietracker.data.WeeklyChallengeResult
-import com.apoorvdarshan.calorietracker.models.FoodEntry
-import com.apoorvdarshan.calorietracker.models.UserProfile
-import com.apoorvdarshan.calorietracker.models.WaterEntry
+import com.apoorvdarshan.calorietracker.data.WeeklyChallengeStoredState
 import com.apoorvdarshan.calorietracker.models.WeeklyChallengeAggregate
 import com.apoorvdarshan.calorietracker.models.WeeklyChallengeCategory
 import com.apoorvdarshan.calorietracker.models.WeeklyChallengeLeaderboard
@@ -22,23 +20,24 @@ import com.apoorvdarshan.calorietracker.models.WeeklyChallengeReportRequest
 import com.apoorvdarshan.calorietracker.models.WeeklyChallengeReportValidator
 import com.apoorvdarshan.calorietracker.models.WeeklyChallengeSocialPlatform
 import com.apoorvdarshan.calorietracker.models.WeeklyChallengeWeek
-import com.apoorvdarshan.calorietracker.models.WorkoutSession
-import com.apoorvdarshan.calorietracker.services.challenge.WeeklyChallengeAggregationInput
-import com.apoorvdarshan.calorietracker.services.challenge.WeeklyChallengeAggregator
+import com.apoorvdarshan.calorietracker.services.challenge.WeeklyChallengeDayScore
+import com.apoorvdarshan.calorietracker.services.challenge.WeeklyChallengeInputs
+import com.apoorvdarshan.calorietracker.services.challenge.WeeklyChallengeWeekScore
+import com.apoorvdarshan.calorietracker.services.challenge.weeklyChallengeInputs
 import java.time.LocalDate
 import java.time.ZoneId
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 
 enum class WeeklyChallengeUiError {
     NETWORK,
@@ -48,13 +47,26 @@ enum class WeeklyChallengeUiError {
 }
 
 data class WeeklyChallengeUiState(
+    /** False until the saved challenge state has been read, so nothing flashes by first. */
+    val loaded: Boolean = false,
+    val today: LocalDate = LocalDate.now(),
+    val showsLastWeek: Boolean = false,
     val category: WeeklyChallengeCategory = WeeklyChallengeCategory.OVERALL,
-    val weekStart: LocalDate = WeeklyChallengeWeek.startFor(LocalDate.now()),
-    val aggregate: WeeklyChallengeAggregate =
-        WeeklyChallengeAggregate.empty(WeeklyChallengeWeek.startFor(LocalDate.now())),
+    /** What the diary says on this device; the goals and units go with it. */
+    val inputs: WeeklyChallengeInputs = WeeklyChallengeInputs(),
+    val thisWeek: WeeklyChallengeWeekScore = WeeklyChallengeWeekScore.empty(WeeklyChallengeWeek.startFor(today)),
+    val lastWeek: WeeklyChallengeWeekScore =
+        WeeklyChallengeWeekScore.empty(WeeklyChallengeWeek.startFor(today).minusWeeks(1)),
     val profile: WeeklyChallengePublicProfile? = null,
-    val leaderboard: WeeklyChallengeLeaderboard? = null,
+    /** The overall board, for the person's own place, whatever [category] the rankings show. */
+    val overall: WeeklyChallengeLeaderboard? = null,
+    /** The first page of the chosen category, and the page being looked at (the same on page 0). */
+    val firstPage: WeeklyChallengeLeaderboard? = null,
+    val board: WeeklyChallengeLeaderboard? = null,
+    val page: Int = 0,
+    val pageFailed: Boolean = false,
     val blockedParticipants: Map<String, String> = emptyMap(),
+    val explainsPoints: Boolean = false,
     val lastUpdatedEpochMillis: Long? = null,
     val isRefreshing: Boolean = false,
     val isMutating: Boolean = false,
@@ -64,16 +76,13 @@ data class WeeklyChallengeUiState(
     val reportConfirmationName: String? = null
 ) {
     val isJoined: Boolean get() = profile != null && !pendingRemoteDeletion
-}
+    val weekStart: LocalDate
+        get() = WeeklyChallengeWeek.startFor(today).let { if (showsLastWeek) it.minusWeeks(1) else it }
 
-private data class WeeklyChallengeLocalInputs(
-    val profile: UserProfile?,
-    val foods: List<FoodEntry>,
-    val water: List<WaterEntry>,
-    val workoutBurns: List<WorkoutSession>,
-    val waterTrackingEnabled: Boolean,
-    val waterGoalMl: Int
-)
+    /** The local days of the week being looked at. */
+    val week: WeeklyChallengeWeekScore get() = if (showsLastWeek) lastWeek else thisWeek
+    val todayScore: WeeklyChallengeDayScore? get() = thisWeek.days.firstOrNull { it.date == today }
+}
 
 class WeeklyChallengeViewModel(private val container: AppContainer) : ViewModel() {
     private val repository: WeeklyChallengeRepository = container.weeklyChallengeRepository
@@ -82,7 +91,8 @@ class WeeklyChallengeViewModel(private val container: AppContainer) : ViewModel(
     private val refreshMutex = Mutex()
     private var visibleRefreshJob: Job? = null
     private var screenVisible: Boolean = false
-    private var latestInputs: WeeklyChallengeLocalInputs? = null
+    private var stored = WeeklyChallengeStoredState()
+    private var latestInputs: WeeklyChallengeInputs? = null
     private var lastQueuedAggregate: WeeklyChallengeAggregate? = null
 
     init {
@@ -91,60 +101,34 @@ class WeeklyChallengeViewModel(private val container: AppContainer) : ViewModel(
             repository.clearStaleSessionIfNeeded()
         }
         viewModelScope.launch {
-            repository.state.collect { stored ->
-                val current = _ui.value
-                val joined = stored.profile != null && repository.hasBearerToken() &&
-                    !stored.pendingRemoteDeletion
+            repository.state.collect { next ->
+                val hasToken = withContext(Dispatchers.Default) { repository.hasBearerToken() }
+                stored = next
+                val before = _ui.value
+                val joined = next.profile != null && hasToken && !next.pendingRemoteDeletion
                 _ui.update {
                     it.copy(
-                        profile = if (joined) stored.profile else null,
-                        leaderboard = if (joined) {
-                            stored.cached(current.category, current.weekStart.toString())
-                        } else {
-                            null
-                        },
-                        blockedParticipants = stored.blockedParticipants,
-                        lastUpdatedEpochMillis = if (joined) {
-                            stored.refreshedAt(current.category, current.weekStart.toString())
-                        } else {
-                            null
-                        },
-                        pendingRemoteDeletion = stored.pendingRemoteDeletion
-                    )
+                        loaded = true,
+                        profile = if (joined) next.profile else null,
+                        blockedParticipants = next.blockedParticipants,
+                        // Open on the first visit; later it opens with a tap.
+                        explainsPoints = if (joined && !before.isJoined) !next.pointsExplained else it.explainsPoints,
+                        pendingRemoteDeletion = next.pendingRemoteDeletion
+                    ).withSavedBoards()
                 }
-                if (screenVisible && joined && !current.isJoined) {
+                if (joined && !next.pointsExplained) repository.setPointsExplained()
+                if (screenVisible && joined && !before.isJoined) {
                     viewModelScope.launch { refreshInternal(showSpinner = true) }
                 }
             }
         }
-
-        val waterPreferences = combine(
-            container.prefs.waterTrackingEnabled,
-            container.prefs.waterDailyGoalMl
-        ) { enabled, goal -> enabled to goal }
         viewModelScope.launch {
-            combine(
-                container.profileRepository.profile,
-                container.foodRepository.entries,
-                container.waterRepository.entries,
-                container.workoutRepository.burnSessions
-            ) { profile, foods, water, workouts ->
-                WeeklyChallengeLocalInputs(
-                    profile = profile,
-                    foods = foods,
-                    water = water,
-                    workoutBurns = workouts,
-                    waterTrackingEnabled = false,
-                    waterGoalMl = 0
-                )
-            }.combine(waterPreferences) { inputs, waterPrefs ->
-                inputs.copy(
-                    waterTrackingEnabled = waterPrefs.first,
-                    waterGoalMl = waterPrefs.second
-                )
-            }.distinctUntilChanged().collect { inputs ->
+            container.weeklyChallengeInputs().collect { inputs ->
                 latestInputs = inputs
-                recomputeAndQueueIfNeeded()
+                if (recompute() && _ui.value.isJoined) {
+                    // While the page is open, the new points and the place they bring show at once.
+                    if (screenVisible) refreshInternal(showSpinner = false) else queueLatest()
+                }
             }
         }
     }
@@ -166,24 +150,72 @@ class WeeklyChallengeViewModel(private val container: AppContainer) : ViewModel(
         }
     }
 
+    fun showLastWeek(lastWeek: Boolean) {
+        if (lastWeek == _ui.value.showsLastWeek) return
+        showBoard { it.copy(showsLastWeek = lastWeek) }
+    }
+
     fun selectCategory(category: WeeklyChallengeCategory) {
         if (category == _ui.value.category) return
-        _ui.update { it.copy(category = category, error = null, isOffline = false) }
-        viewModelScope.launch {
-            val stored = repository.stateSnapshot()
-            val current = _ui.value
-            _ui.update {
-                it.copy(
-                    leaderboard = if (current.isJoined) {
-                        stored.cached(category, current.weekStart.toString())
-                    } else null,
-                    lastUpdatedEpochMillis = if (current.isJoined) {
-                        stored.refreshedAt(category, current.weekStart.toString())
-                    } else null
-                )
-            }
-            refreshInternal(showSpinner = true)
+        showBoard { it.copy(category = category) }
+    }
+
+    /** Shows what is saved of another board at once, then asks for it. */
+    private fun showBoard(change: (WeeklyChallengeUiState) -> WeeklyChallengeUiState) {
+        _ui.update {
+            change(it).copy(page = 0, pageFailed = false, error = null, isOffline = false).withSavedBoards()
         }
+        viewModelScope.launch { refreshInternal(showSpinner = true) }
+    }
+
+    fun selectPage(page: Int) {
+        _ui.update { it.copy(page = page.coerceAtLeast(0), pageFailed = false).withSavedBoards() }
+        if (page > 0) viewModelScope.launch { loadPage(force = false) }
+    }
+
+    fun retryPage() {
+        _ui.update { it.copy(pageFailed = false) }
+        viewModelScope.launch { loadPage(force = true) }
+    }
+
+    private suspend fun loadPage(force: Boolean) {
+        val asked = _ui.value
+        if (!asked.isJoined || asked.page == 0) return
+        val result = repository.leaderboardPage(
+            asked.category, asked.weekStart.toString(), asked.page * WEEKLY_CHALLENGE_PAGE_SIZE, force
+        )
+        _ui.update {
+            val still = it.page == asked.page && it.category == asked.category && it.weekStart == asked.weekStart
+            if (!still) it else it.copy(pageFailed = result is WeeklyChallengeResult.Failure).withSavedBoards()
+        }
+    }
+
+    private fun WeeklyChallengeUiState.withSavedBoards(): WeeklyChallengeUiState {
+        val week = weekStart.toString()
+        // `stored` moves on right after a refresh saved its boards.
+        fun saved(category: WeeklyChallengeCategory, page: Int) =
+            if (isJoined) stored.cached(category, week, page * WEEKLY_CHALLENGE_PAGE_SIZE) else null
+        return copy(
+            overall = saved(WeeklyChallengeCategory.OVERALL, 0),
+            firstPage = saved(category, 0),
+            board = saved(category, page),
+            lastUpdatedEpochMillis = if (isJoined) stored.refreshedAt(category, week) else null
+        )
+    }
+
+    fun togglePointsExplanation() = _ui.update { it.copy(explainsPoints = !it.explainsPoints) }
+
+    fun setCountHealthWorkouts(count: Boolean) {
+        viewModelScope.launch { repository.setCountHealthWorkouts(count) }
+    }
+
+    /** After Exercise access was granted: brings the workouts in, so they count straight away. */
+    fun importHealthWorkouts() {
+        viewModelScope.launch { container.syncHealthConnectReads() }
+    }
+
+    fun turnOnWaterTracking() {
+        viewModelScope.launch { container.prefs.setWaterTrackingEnabled(true) }
     }
 
     fun refresh() {
@@ -210,7 +242,7 @@ class WeeklyChallengeViewModel(private val container: AppContainer) : ViewModel(
         }
         viewModelScope.launch {
             _ui.update { it.copy(isMutating = true, error = null) }
-            when (val result = repository.createProfile(request, _ui.value.aggregate)) {
+            when (val result = repository.createProfile(request, _ui.value.thisWeek.aggregate)) {
                 is WeeklyChallengeResult.Success -> {
                     _ui.update { it.copy(isMutating = false, profile = result.value) }
                     onSuccess()
@@ -256,14 +288,7 @@ class WeeklyChallengeViewModel(private val container: AppContainer) : ViewModel(
             _ui.update { it.copy(isMutating = true, error = null) }
             when (val result = repository.leaveAndDelete()) {
                 is WeeklyChallengeResult.Success ->
-                    _ui.update {
-                        it.copy(
-                            isMutating = false,
-                            profile = null,
-                            leaderboard = null,
-                            lastUpdatedEpochMillis = null
-                        )
-                    }
+                    _ui.update { it.copy(isMutating = false, profile = null).withSavedBoards() }
                 is WeeklyChallengeResult.Failure ->
                     _ui.update { it.copy(isMutating = false, error = result.toUiError()) }
             }
@@ -328,17 +353,7 @@ class WeeklyChallengeViewModel(private val container: AppContainer) : ViewModel(
     fun block(row: WeeklyChallengeLeaderboardRow) {
         if (row.isViewer) return
         _ui.update {
-            it.copy(
-                blockedParticipants = it.blockedParticipants + (row.participantId to row.displayName),
-                leaderboard = it.leaderboard?.copy(
-                    rankings = it.leaderboard.rankings.filterNot { participant ->
-                        participant.participantId == row.participantId
-                    },
-                    viewer = it.leaderboard.viewer?.takeUnless { participant ->
-                        participant.participantId == row.participantId
-                    }
-                )
-            )
+            it.copy(blockedParticipants = it.blockedParticipants + (row.participantId to row.displayName))
         }
         viewModelScope.launch { repository.block(row.participantId, row.displayName) }
     }
@@ -359,71 +374,51 @@ class WeeklyChallengeViewModel(private val container: AppContainer) : ViewModel(
         _ui.update { it.copy(reportConfirmationName = null) }
     }
 
-    private suspend fun recomputeAndQueueIfNeeded() {
-        val inputs = latestInputs ?: return
+    /** Works the two weeks out again; true when this week's totals haven't been queued yet. */
+    private suspend fun recompute(): Boolean {
+        val inputs = latestInputs ?: return false
         val today = LocalDate.now()
-        val weekStart = WeeklyChallengeWeek.startFor(today)
-        val aggregate = WeeklyChallengeAggregator.aggregate(
-            WeeklyChallengeAggregationInput(
-                foods = inputs.foods,
-                water = inputs.water,
-                workoutBurns = inputs.workoutBurns,
-                calorieGoal = inputs.profile?.effectiveCalories ?: 0,
-                waterTrackingEnabled = inputs.waterTrackingEnabled,
-                waterGoalMl = inputs.waterGoalMl,
-                weekStart = weekStart,
-                today = today,
-                zoneId = ZoneId.systemDefault()
-            )
-        )
-        val oldWeek = _ui.value.weekStart
+        val (thisWeek, lastWeek) = withContext(Dispatchers.Default) { inputs.weeks(today, ZoneId.systemDefault()) }
         _ui.update {
-            it.copy(
-                weekStart = weekStart,
-                aggregate = aggregate,
-                leaderboard = if (oldWeek == weekStart) it.leaderboard else null,
-                lastUpdatedEpochMillis = if (oldWeek == weekStart) it.lastUpdatedEpochMillis else null
-            )
+            it.copy(today = today, inputs = inputs, thisWeek = thisWeek, lastWeek = lastWeek).withSavedBoards()
         }
-        if (_ui.value.isJoined && aggregate != lastQueuedAggregate) {
-            lastQueuedAggregate = aggregate
-            repository.queueLatestAggregate(aggregate)
-        }
+        return thisWeek.aggregate != lastQueuedAggregate
+    }
+
+    private suspend fun queueLatest() {
+        val aggregate = _ui.value.thisWeek.aggregate
+        lastQueuedAggregate = aggregate
+        repository.queueLatestAggregate(aggregate)
     }
 
     private suspend fun refreshInternal(showSpinner: Boolean) {
         refreshMutex.withLock {
-            recomputeAndQueueIfNeeded()
+            recompute()
             val current = _ui.value
             if (!current.isJoined) return
             if (showSpinner) _ui.update { it.copy(isRefreshing = true, error = null) }
-            when (
-                val result = repository.refresh(
-                    category = current.category,
-                    weekStart = current.weekStart.toString(),
-                    aggregate = current.aggregate.takeIf { latestInputs != null }
-                )
-            ) {
-                is WeeklyChallengeResult.Success ->
-                    _ui.update {
-                        it.copy(
-                            leaderboard = result.value.leaderboard,
-                            lastUpdatedEpochMillis = result.value.refreshedAtEpochMillis,
-                            isRefreshing = false,
-                            isOffline = false,
-                            error = null
-                        )
-                    }
-                is WeeklyChallengeResult.Failure ->
-                    _ui.update {
-                        it.copy(
-                            isRefreshing = false,
-                            isOffline = result.kind == WeeklyChallengeFailureKind.NETWORK,
-                            error = if (showSpinner) result.toUiError() else it.error
-                        )
-                    }
+            val aggregate = current.thisWeek.aggregate.takeIf { latestInputs != null }
+            aggregate?.let { lastQueuedAggregate = it }
+            val week = current.weekStart.toString()
+            // The overall board always, for the person's own place at the top.
+            var result = repository.refresh(WeeklyChallengeCategory.OVERALL, week, aggregate)
+            if (result is WeeklyChallengeResult.Success && current.category != WeeklyChallengeCategory.OVERALL) {
+                result = repository.refresh(current.category, week, aggregate = null)
+            }
+            if (result is WeeklyChallengeResult.Success) stored = repository.stateSnapshot()
+            _ui.update {
+                when (val outcome = result) {
+                    is WeeklyChallengeResult.Success ->
+                        it.copy(isRefreshing = false, isOffline = false, error = null).withSavedBoards()
+                    is WeeklyChallengeResult.Failure -> it.copy(
+                        isRefreshing = false,
+                        isOffline = outcome.kind == WeeklyChallengeFailureKind.NETWORK,
+                        error = if (showSpinner) outcome.toUiError() else it.error
+                    )
+                }
             }
         }
+        if (_ui.value.page > 0) loadPage(force = false)
     }
 
     private fun WeeklyChallengeResult.Failure.toUiError(): WeeklyChallengeUiError = when (kind) {
@@ -451,3 +446,6 @@ class WeeklyChallengeViewModel(private val container: AppContainer) : ViewModel(
         const val VISIBLE_REFRESH_INTERVAL_MS = 60_000L
     }
 }
+
+/** Places on one page of the rankings, as the server sends them. */
+internal const val WEEKLY_CHALLENGE_PAGE_SIZE = 20

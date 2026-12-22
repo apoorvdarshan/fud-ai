@@ -213,6 +213,8 @@ enum ScreenshotMode {
         • Chicken stir-fry with vegetables: about 520 kcal, 46 g protein
         • Add a Greek yogurt for dessert for 17 g more
         """, timestamp: at(0, 17, 4)))
+
+        WeeklyChallengeSample.current?.seed(food: food, water: water, strength: strength, profile: person)
     }
 
     // MARK: - Screens

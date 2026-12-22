@@ -182,6 +182,8 @@ open class MainActivity : AppCompatActivity() {
             // Pull any new external weight / body-fat readings (e.g. a Withings scale)
             // from Health Connect into the app on every foreground (issue #91).
             container.syncHealthConnectReads()
+            // After that sync, so a workout it brought in counts.
+            container.sendChallengeScoreInBackground()
         }
     }
 
@@ -202,6 +204,7 @@ open class MainActivity : AppCompatActivity() {
         lifecycleScope.launch {
             runCatching { (application as FudAIApp).container.cloudBackup.autoBackupIfNeeded() }
         }
+        if (!isChangingConfigurations) (application as FudAIApp).container.sendChallengeScoreInBackground()
         // Going to the background re-arms (or cancels) "Your Wrapped is ready".
         lifecycleScope.launch {
             com.apoorvdarshan.calorietracker.ui.wrapped.WrappedNotifications.refresh(applicationContext, (application as FudAIApp).container)

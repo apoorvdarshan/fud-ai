@@ -5,22 +5,27 @@ import com.apoorvdarshan.calorietracker.models.ChallengePeriodScore
 import com.apoorvdarshan.calorietracker.models.FoodEntry
 import com.apoorvdarshan.calorietracker.models.WaterEntry
 import com.apoorvdarshan.calorietracker.models.WeeklyChallengeAggregate
+import com.apoorvdarshan.calorietracker.models.WeeklyChallengePoints
 import com.apoorvdarshan.calorietracker.models.WeeklyChallengeWeek
 import com.apoorvdarshan.calorietracker.models.WorkoutSession
 import java.time.LocalDate
 import java.time.ZoneId
-import java.time.temporal.ChronoUnit
+import kotlin.math.abs
+import kotlin.math.floor
 
 data class WeeklyChallengeAggregationInput(
     val foods: List<FoodEntry>,
     val water: List<WaterEntry>,
     val workoutBurns: List<WorkoutSession>,
     val calorieGoal: Int,
+    val proteinGoal: Int = 0,
     val waterTrackingEnabled: Boolean,
     val waterGoalMl: Int,
     val weekStart: LocalDate,
     val today: LocalDate,
-    val zoneId: ZoneId
+    val zoneId: ZoneId,
+    /** Days with a workout from Health Connect; empty unless the person counts those. */
+    val healthWorkoutDays: Set<LocalDate> = emptySet()
 )
 
 /** Pure, deterministic conversion from local diary data to the public aggregate contract. */
@@ -65,62 +70,124 @@ object WeeklyChallengeAggregator {
         return ChallengePeriodScore(period, start.toString(), activity, nutrition, consistency, hydration, balanced, longest, acceptedRules = true)
     }
 
-    fun aggregate(input: WeeklyChallengeAggregationInput): WeeklyChallengeAggregate {
-        val weekEnd = WeeklyChallengeWeek.endFor(input.weekStart)
-        val effectiveEnd = minOf(weekEnd, input.today)
-        if (effectiveEnd.isBefore(input.weekStart)) return WeeklyChallengeAggregate.empty(input.weekStart)
-        val dayCount = ChronoUnit.DAYS.between(input.weekStart, effectiveEnd).toInt()
-        val validDates = (0..dayCount).map { input.weekStart.plusDays(it.toLong()) }.toSet()
+    /** Points for one day; see shared/challenge/README.md. Water that isn't tracked has goal 0. */
+    fun dayPoints(
+        foodsLogged: Int,
+        calories: Long,
+        calorieGoal: Int,
+        protein: Long,
+        proteinGoal: Int,
+        workedOut: Boolean,
+        waterMl: Long,
+        waterGoalMl: Int
+    ): WeeklyChallengePoints {
+        val logged = foodsLogged > 0
+        return WeeklyChallengePoints(
+            activity = if (workedOut) ACTIVITY_POINTS else 0,
+            nutrition = if (logged) caloriePoints(calories, calorieGoal) + share(protein, proteinGoal, PROTEIN_POINTS) else 0,
+            consistency = if (logged) CONSISTENCY_POINTS else 0,
+            hydration = share(waterMl, waterGoalMl, HYDRATION_POINTS)
+        )
+    }
 
-        val foodsByDay = input.foods.groupBy {
-            it.timestamp.atZone(input.zoneId).toLocalDate()
-        }.filterKeys { it in validDates }
-        val consistencyDays = foodsByDay.keys.size.coerceIn(0, 7)
-        val nutritionDays = if (input.calorieGoal > 0) {
-            val lower = input.calorieGoal * 0.85
-            val upper = input.calorieGoal * 1.15
-            foodsByDay.values.count { entries ->
-                entries.sumOf { it.calories.toLong() }.toDouble() in lower..upper
-            }.coerceIn(0, 7)
-        } else {
-            0
-        }
+    private fun caloriePoints(eaten: Long, goal: Int): Int {
+        if (goal <= 0 || eaten <= 0) return 0
+        return Math.floorDiv(127L * goal - 500L * abs(eaten - goal), 4L * goal).coerceIn(0L, CALORIE_POINTS.toLong()).toInt()
+    }
 
-        val hydrationDays = if (input.waterTrackingEnabled && input.waterGoalMl > 0) {
-            input.water
-                .groupBy { it.date.atZone(input.zoneId).toLocalDate() }
-                .filterKeys { it in validDates }
-                .count { (_, entries) ->
-                    entries.sumOf { it.milliliters.toLong() } >= input.waterGoalMl.toLong()
-                }
-                .coerceIn(0, 7)
-        } else {
-            0
-        }
+    private fun share(amount: Long, goal: Int, full: Int): Int {
+        if (goal <= 0 || amount <= 0) return 0
+        return ((2L * full * amount + goal) / (2L * goal)).coerceAtMost(full.toLong()).toInt()
+    }
 
-        val burnByDay = input.workoutBurns
+    /** The seven days of a week with what was logged and what it is worth. Days after today are empty. */
+    fun week(input: WeeklyChallengeAggregationInput): WeeklyChallengeWeekScore {
+        val end = minOf(WeeklyChallengeWeek.endFor(input.weekStart), input.today)
+        fun counts(day: LocalDate) = !day.isBefore(input.weekStart) && !day.isAfter(end)
+
+        val foods = input.foods.groupBy { it.timestamp.atZone(input.zoneId).toLocalDate() }.filterKeys(::counts)
+        val waterGoal = if (input.waterTrackingEnabled) input.waterGoalMl else 0
+        val water = input.water.groupBy { it.date.atZone(input.zoneId).toLocalDate() }.filterKeys(::counts)
+        val burns = input.workoutBurns
             .mapNotNull { session ->
-                val date = runCatching { LocalDate.parse(session.diaryDateKey) }.getOrNull()
-                    ?: return@mapNotNull null
                 val calories = session.caloriesBurned?.takeIf { it > 0 } ?: return@mapNotNull null
-                if (date !in validDates) null else date to calories
+                val day = runCatching { LocalDate.parse(session.diaryDateKey) }.getOrNull() ?: return@mapNotNull null
+                if (counts(day)) day to calories.toLong() else null
             }
             .groupBy({ it.first }, { it.second })
-        val activityDays = burnByDay.keys.size.coerceIn(0, 7)
-        val activityKcal = burnByDay.values.sumOf { dayCalories ->
-            dayCalories.sumOf { it.toLong() }
-                .coerceAtMost(DAILY_ACTIVITY_KCAL_CAP.toLong())
-        }.coerceIn(0, 14_000)
 
-        val overall = (activityDays + nutritionDays + consistencyDays + hydrationDays).coerceIn(0, 28)
-        return WeeklyChallengeAggregate(
-            weekStart = input.weekStart.toString(),
-            overallPoints = overall,
-            activityDays = activityDays,
-            nutritionDays = nutritionDays,
-            consistencyDays = consistencyDays,
-            hydrationDays = hydrationDays,
-            activityKcal = activityKcal.toInt()
+        val days = (0L..6L).map { offset ->
+            val date = input.weekStart.plusDays(offset)
+            val eaten = foods[date].orEmpty()
+            val calories = eaten.sumOf { it.calories.toLong() }
+            val protein = floor(eaten.sumOf { it.protein } + 0.5).toLong()
+            val drunk = water[date].orEmpty().sumOf { it.milliliters.toLong() }
+            val workedOut = date in burns || (counts(date) && date in input.healthWorkoutDays)
+            WeeklyChallengeDayScore(
+                date = date,
+                foodsLogged = eaten.size,
+                calories = calories,
+                protein = protein,
+                workedOut = workedOut,
+                waterMl = drunk,
+                points = dayPoints(
+                    eaten.size, calories, input.calorieGoal, protein, input.proteinGoal, workedOut, drunk, waterGoal
+                )
+            )
+        }
+
+        val activityDays = days.count { it.workedOut }
+        val nutritionDays = days.count { day ->
+            day.foodsLogged > 0 && input.calorieGoal > 0 &&
+                day.calories.toDouble() in input.calorieGoal * 0.85..input.calorieGoal * 1.15
+        }
+        val consistencyDays = days.count { it.foodsLogged > 0 }
+        val hydrationDays = days.count { waterGoal > 0 && it.waterMl >= waterGoal }
+        return WeeklyChallengeWeekScore(
+            days = days,
+            aggregate = WeeklyChallengeAggregate(
+                weekStart = input.weekStart.toString(),
+                overallPoints = activityDays + nutritionDays + consistencyDays + hydrationDays,
+                activityDays = activityDays,
+                nutritionDays = nutritionDays,
+                consistencyDays = consistencyDays,
+                hydrationDays = hydrationDays,
+                // Fud AI's own workouts only: Health Connect ones count as a day, never with their calories.
+                activityKcal = burns.values.sumOf { it.sum().coerceAtMost(DAILY_ACTIVITY_KCAL_CAP.toLong()) }.toInt(),
+                points = days.fold(WeeklyChallengePoints()) { sum, day -> sum + day.points }
+            )
+        )
+    }
+
+    fun aggregate(input: WeeklyChallengeAggregationInput): WeeklyChallengeAggregate = week(input).aggregate
+
+    const val CONSISTENCY_POINTS = 20
+    private const val CALORIE_POINTS = 25
+    private const val PROTEIN_POINTS = 15
+    const val NUTRITION_POINTS = CALORIE_POINTS + PROTEIN_POINTS
+    const val ACTIVITY_POINTS = 25
+    const val HYDRATION_POINTS = 15
+    const val DAY_POINTS = CONSISTENCY_POINTS + NUTRITION_POINTS + ACTIVITY_POINTS + HYDRATION_POINTS
+}
+
+/** One day as the Challenge page shows it. */
+data class WeeklyChallengeDayScore(
+    val date: LocalDate,
+    val foodsLogged: Int = 0,
+    val calories: Long = 0,
+    /** The day's sum in whole grams, rounded half up. */
+    val protein: Long = 0,
+    val workedOut: Boolean = false,
+    val waterMl: Long = 0,
+    val points: WeeklyChallengePoints = WeeklyChallengePoints()
+)
+
+data class WeeklyChallengeWeekScore(val days: List<WeeklyChallengeDayScore>, val aggregate: WeeklyChallengeAggregate) {
+    val points: WeeklyChallengePoints get() = aggregate.points ?: WeeklyChallengePoints()
+
+    companion object {
+        fun empty(weekStart: LocalDate) = WeeklyChallengeWeekScore(
+            (0L..6L).map { WeeklyChallengeDayScore(weekStart.plusDays(it)) }, WeeklyChallengeAggregate.empty(weekStart)
         )
     }
 }

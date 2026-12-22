@@ -1,5 +1,7 @@
 package com.apoorvdarshan.calorietracker.models
 
+import kotlinx.serialization.EncodeDefault
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import java.text.Normalizer
@@ -90,11 +92,37 @@ data class WeeklyChallengePublicProfile(
     val updatedAt: String = ""
 )
 
+/** Points per habit, for a day (up to 100) or a week (up to 700). See shared/challenge/README.md. */
+@Serializable
+data class WeeklyChallengePoints(
+    val activity: Int = 0,
+    val nutrition: Int = 0,
+    val consistency: Int = 0,
+    val hydration: Int = 0
+) {
+    val total: Int get() = activity + nutrition + consistency + hydration
+
+    operator fun plus(other: WeeklyChallengePoints) = WeeklyChallengePoints(
+        activity + other.activity, nutrition + other.nutrition,
+        consistency + other.consistency, hydration + other.hydration
+    )
+
+    fun of(category: WeeklyChallengeCategory): Int = when (category) {
+        WeeklyChallengeCategory.OVERALL -> total
+        WeeklyChallengeCategory.ACTIVITY -> activity
+        WeeklyChallengeCategory.NUTRITION -> nutrition
+        WeeklyChallengeCategory.CONSISTENCY -> consistency
+        WeeklyChallengeCategory.HYDRATION -> hydration
+    }
+}
+
 /**
  * The complete and only health-related payload uploaded for a challenge week.
  * It intentionally contains no food names, meals, weights, workout details, or
- * individual Health Connect records.
+ * individual Health Connect records. The day counts are what app versions before
+ * points still read.
  */
+@OptIn(ExperimentalSerializationApi::class)
 @Serializable
 data class WeeklyChallengeAggregate(
     val weekStart: String,
@@ -103,16 +131,11 @@ data class WeeklyChallengeAggregate(
     val nutritionDays: Int,
     val consistencyDays: Int,
     val hydrationDays: Int,
-    val activityKcal: Int
+    val activityKcal: Int,
+    /** Null only for totals an older version left waiting; left out of the body then. */
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val points: WeeklyChallengePoints? = null
 ) {
-    fun scoreFor(category: WeeklyChallengeCategory): Int = when (category) {
-        WeeklyChallengeCategory.OVERALL -> overallPoints
-        WeeklyChallengeCategory.ACTIVITY -> activityDays
-        WeeklyChallengeCategory.NUTRITION -> nutritionDays
-        WeeklyChallengeCategory.CONSISTENCY -> consistencyDays
-        WeeklyChallengeCategory.HYDRATION -> hydrationDays
-    }
-
     companion object {
         fun empty(weekStart: LocalDate): WeeklyChallengeAggregate = WeeklyChallengeAggregate(
             weekStart = weekStart.toString(),
@@ -121,7 +144,8 @@ data class WeeklyChallengeAggregate(
             nutritionDays = 0,
             consistencyDays = 0,
             hydrationDays = 0,
-            activityKcal = 0
+            activityKcal = 0,
+            points = WeeklyChallengePoints()
         )
     }
 }
@@ -143,8 +167,15 @@ data class WeeklyChallengeLeaderboardRow(
     val updatedAt: String = "",
     val isViewer: Boolean = false,
     val balancedDays: Int? = null,
-    val longestStreak: Int? = null
-)
+    val longestStreak: Int? = null,
+    val points: WeeklyChallengePoints? = null,
+    val totalPoints: Int? = null,
+    /** Yesterday's overall place; only on the overall board. */
+    val previousRank: Int? = null
+) {
+    /** Places gained since yesterday, negative when lost, null when there is nothing to compare. */
+    val placesGained: Int? get() = if (rank == null || previousRank == null) null else previousRank - rank
+}
 
 @Serializable
 data class WeeklyChallengeLeaderboard(
@@ -156,8 +187,17 @@ data class WeeklyChallengeLeaderboard(
     val viewer: WeeklyChallengeLeaderboardRow? = null,
     val offset: Int? = null,
     val totalCount: Int? = null,
-    val period: ChallengePeriod? = null
-)
+    val period: ChallengePeriod? = null,
+    /** [POINTS] when the scores are points out of 700; older servers counted days. */
+    val scoring: String? = null,
+    /** The people right above and below the viewer. */
+    val ahead: WeeklyChallengeLeaderboardRow? = null,
+    val behind: WeeklyChallengeLeaderboardRow? = null
+) {
+    companion object {
+        const val POINTS = "points"
+    }
+}
 
 @Serializable
 enum class WeeklyChallengeReportReason(val apiValue: String) {

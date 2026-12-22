@@ -13,6 +13,8 @@ import com.apoorvdarshan.calorietracker.models.WeeklyChallengeReportRequest
 import com.apoorvdarshan.calorietracker.services.challenge.WeeklyChallengeApi
 import com.apoorvdarshan.calorietracker.services.challenge.WeeklyChallengeApiException
 import com.apoorvdarshan.calorietracker.services.challenge.WeeklyChallengeNetworkException
+import java.io.IOException
+import java.time.ZoneId
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -38,13 +40,30 @@ data class WeeklyChallengeRefresh(
     val refreshedAtEpochMillis: Long
 )
 
+/** The participant's secret; the encrypted [KeyStore] in the app. */
+internal interface WeeklyChallengeTokens {
+    fun weeklyChallengeBearerToken(): String?
+    fun setWeeklyChallengeBearerToken(token: String)
+    fun clearWeeklyChallengeBearerToken()
+}
+
 class WeeklyChallengeRepository internal constructor(
-    context: Context,
-    private val keyStore: KeyStore,
-    private val api: WeeklyChallengeApi = WeeklyChallengeApi(),
-    private val store: WeeklyChallengeStore = WeeklyChallengeStore(context)
+    private val keyStore: WeeklyChallengeTokens,
+    private val api: WeeklyChallengeApi,
+    private val store: WeeklyChallengeStore
 ) {
+    constructor(context: Context, keyStore: KeyStore) : this(
+        object : WeeklyChallengeTokens {
+            override fun weeklyChallengeBearerToken() = keyStore.weeklyChallengeBearerToken()
+            override fun setWeeklyChallengeBearerToken(token: String) = keyStore.setWeeklyChallengeBearerToken(token)
+            override fun clearWeeklyChallengeBearerToken() = keyStore.clearWeeklyChallengeBearerToken()
+        },
+        WeeklyChallengeApi(),
+        WeeklyChallengeStore(context)
+    )
+
     private val mutationMutex = Mutex()
+    private var lastQuietSendAt: Long? = null
     private val publishedPeriodScores = mutableMapOf<ChallengePeriod, ChallengePeriodScore>()
 
     val state: Flow<WeeklyChallengeStoredState> = store.state
@@ -187,6 +206,44 @@ class WeeklyChallengeRepository internal constructor(
             }
         }
 
+    /** Whether [sendIfChanged] could send now, so the diary isn't read for nothing. */
+    suspend fun wantsQuietSend(now: Long = System.currentTimeMillis()): Boolean {
+        if (lastQuietSendAt?.let { now - it in 0 until QUIET_SEND_INTERVAL_MS } == true) return false
+        val state = store.snapshot()
+        return state.profile != null && !state.pendingRemoteDeletion && hasBearerToken()
+    }
+
+    /**
+     * Sends the totals that changed while the Challenge page isn't open: this week's, and last
+     * week's final ones once. Quiet: a failure is left for the next time the app opens or closes,
+     * and an expired session for the page, which tells the person about it.
+     */
+    suspend fun sendIfChanged(
+        thisWeek: WeeklyChallengeAggregate,
+        lastWeek: WeeklyChallengeAggregate,
+        zone: ZoneId = ZoneId.systemDefault(),
+        now: Long = System.currentTimeMillis()
+    ) = mutationMutex.withLock {
+        if (!wantsQuietSend(now)) return@withLock
+        val token = keyStore.weeklyChallengeBearerToken() ?: return@withLock
+        try {
+            val (final, current) = store.snapshot().scoresToSend(thisWeek, lastWeek, zone)
+                .partition { it.weekStart == lastWeek.weekStart }
+            final.forEach { putScore(token, it) }
+            store.update { if (it.finalWeek == lastWeek.weekStart) it else it.copy(finalWeek = lastWeek.weekStart) }
+            current.forEach { putScore(token, it) }
+            if (final.isNotEmpty() || current.isNotEmpty()) lastQuietSendAt = now
+        } catch (error: IOException) {
+            // Offline, or the store could not be written.
+        } catch (error: WeeklyChallengeApiException) {
+            lastQuietSendAt = now
+        }
+    }
+
+    suspend fun setCountHealthWorkouts(count: Boolean) = store.update { it.copy(countHealthWorkouts = count) }
+
+    suspend fun setPointsExplained() = store.update { if (it.pointsExplained) it else it.copy(pointsExplained = true) }
+
     suspend fun refresh(
         category: WeeklyChallengeCategory,
         weekStart: String,
@@ -326,7 +383,9 @@ class WeeklyChallengeRepository internal constructor(
                 pendingAggregate = null,
                 cachedLeaderboards = emptyMap(),
                 lastRefreshEpochMillis = emptyMap(),
-                enabledPeriods = emptySet()
+                enabledPeriods = emptySet(),
+                sentScores = emptyMap(),
+                finalWeek = null
             )
         }
     }
@@ -336,18 +395,34 @@ class WeeklyChallengeRepository internal constructor(
     }
 
     private suspend fun clearLocalEnrollment(preserveBlockedParticipants: Boolean = true) {
-        val blocked = if (preserveBlockedParticipants) store.snapshot().blockedParticipants else emptyMap()
+        val old = store.snapshot()
         keyStore.clearWeeklyChallengeBearerToken()
         publishedPeriodScores.clear()
-        store.replace(WeeklyChallengeStoredState(blockedParticipants = blocked))
+        // After an expired session the person joins again; after leaving, nothing stays.
+        store.replace(
+            if (preserveBlockedParticipants) {
+                WeeklyChallengeStoredState(
+                    blockedParticipants = old.blockedParticipants,
+                    countHealthWorkouts = old.countHealthWorkouts,
+                    pointsExplained = old.pointsExplained
+                )
+            } else WeeklyChallengeStoredState()
+        )
     }
 
     private suspend fun retryPendingLocked(token: String) {
-        val pending = store.snapshot().pendingAggregate ?: return
-        api.putWeeklyScore(token, pending)
-        store.update { current ->
-            if (current.pendingAggregate == pending) current.copy(pendingAggregate = null) else current
-        }
+        putScore(token, store.snapshot().pendingAggregate ?: return)
+    }
+
+    /** Caller holds [mutationMutex]. */
+    private suspend fun putScore(token: String, score: WeeklyChallengeAggregate) {
+        api.putWeeklyScore(token, score)
+        store.update { it.sent(score) }
+    }
+
+    private companion object {
+        /** "At most once every few minutes" for [sendIfChanged]. */
+        const val QUIET_SEND_INTERVAL_MS = 3 * 60_000L
     }
 
     private fun Exception.asChallengeFailure(): WeeklyChallengeResult.Failure = when (this) {

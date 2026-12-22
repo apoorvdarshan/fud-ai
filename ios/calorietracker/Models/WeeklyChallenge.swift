@@ -13,17 +13,6 @@ enum WeeklyChallengeL10n {
         )
         return String(format: localizedFormat, locale: .current, arguments: arguments)
     }
-
-    /// "N / 7 days" over the week's activity burn, shown in the energy unit in use.
-    /// The aggregate itself stays kcal (it is what the challenge server ranks).
-    static func activityDays(_ days: Int, burnKcal: Int, energyUnit: EnergyUnit) -> String {
-        switch energyUnit {
-        case .kcal:
-            format("%1$@ / 7 days\n%2$@ kcal", days.formatted(), burnKcal.formatted())
-        case .kj:
-            format("%1$@ / 7 days\n%2$@ kJ", days.formatted(), energyUnit.number(kcal: burnKcal))
-        }
-    }
 }
 
 enum ProgressOverviewMode: String, CaseIterable, Identifiable {
@@ -61,19 +50,19 @@ enum WeeklyChallengeCategory: String, Codable, CaseIterable, Identifiable, Hasha
     var title: String {
         switch self {
         case .overall: WeeklyChallengeL10n.text("Overall")
-        case .activity: WeeklyChallengeL10n.text("Activity")
-        case .nutrition: WeeklyChallengeL10n.text("Nutrition")
-        case .consistency: WeeklyChallengeL10n.text("Consistency")
-        case .hydration: WeeklyChallengeL10n.text("Hydration")
+        case .activity: WeeklyChallengeL10n.text("Workout")
+        case .nutrition: WeeklyChallengeL10n.text("Calories and protein")
+        case .consistency: WeeklyChallengeL10n.text("Food logged")
+        case .hydration: WeeklyChallengeL10n.text("Water")
         }
     }
 
     var systemImage: String {
         switch self {
         case .overall: "trophy.fill"
-        case .activity: "flame.fill"
-        case .nutrition: "fork.knife"
-        case .consistency: "calendar.badge.checkmark"
+        case .activity: "dumbbell.fill"
+        case .nutrition: "target"
+        case .consistency: "fork.knife"
         case .hydration: "drop.fill"
         }
     }
@@ -332,6 +321,16 @@ struct WeeklyChallengeWeek: Equatable {
     let end: Date
     let key: String
 
+    /// The week before this one.
+    func previous(calendar: Calendar = .current) -> WeeklyChallengeWeek {
+        Self.containing(calendar.date(byAdding: .day, value: -7, to: start) ?? start, calendar: calendar)
+    }
+
+    /// Days left after `date`, 0 on Sunday.
+    func daysLeft(after date: Date, calendar: Calendar = .current) -> Int {
+        max(calendar.dateComponents([.day], from: calendar.startOfDay(for: date), to: end).day ?? 0, 0)
+    }
+
     static func containing(_ date: Date, calendar sourceCalendar: Calendar = .current) -> WeeklyChallengeWeek {
         var calendar = sourceCalendar
         calendar.firstWeekday = 2
@@ -340,7 +339,10 @@ struct WeeklyChallengeWeek: Equatable {
         let daysFromMonday = (weekday - calendar.firstWeekday + 7) % 7
         let start = calendar.date(byAdding: .day, value: -daysFromMonday, to: day) ?? day
         let end = calendar.date(byAdding: .day, value: 6, to: start) ?? start
-        return WeeklyChallengeWeek(start: start, end: end, key: dayKey(for: start, calendar: calendar))
+        // The server reads Gregorian dates, whatever calendar the phone is set to.
+        var gregorian = Calendar(identifier: .gregorian)
+        gregorian.timeZone = calendar.timeZone
+        return WeeklyChallengeWeek(start: start, end: end, key: dayKey(for: start, calendar: gregorian))
     }
 
     static func dayKey(for date: Date, calendar: Calendar = .current) -> String {
@@ -354,21 +356,7 @@ struct WeeklyChallengeWeek: Equatable {
     }
 }
 
-struct WeeklyChallengeFoodSample: Equatable {
-    let date: Date
-    let calories: Int
-}
-
-struct WeeklyChallengeWaterSample: Equatable {
-    let date: Date
-    let milliliters: Int
-}
-
-struct WeeklyChallengeActivitySample: Equatable {
-    let date: Date
-    let calories: Int?
-}
-
+/// The week's totals, as they are sent. The day counts are what app versions before points read.
 struct WeeklyChallengeScore: Codable, Equatable, Hashable {
     let weekStart: String
     let overallPoints: Int
@@ -377,6 +365,7 @@ struct WeeklyChallengeScore: Codable, Equatable, Hashable {
     let consistencyDays: Int
     let hydrationDays: Int
     let activityKcal: Int
+    let points: WeeklyChallengePoints?
 
     init(
         weekStart: String,
@@ -384,7 +373,8 @@ struct WeeklyChallengeScore: Codable, Equatable, Hashable {
         nutritionDays: Int,
         consistencyDays: Int,
         hydrationDays: Int,
-        activityKcal: Int
+        activityKcal: Int,
+        points: WeeklyChallengePoints? = nil
     ) {
         self.weekStart = weekStart
         self.activityDays = min(max(activityDays, 0), 7)
@@ -396,86 +386,11 @@ struct WeeklyChallengeScore: Codable, Equatable, Hashable {
             28
         )
         self.activityKcal = min(max(activityKcal, 0), 14_000)
+        self.points = points
     }
-}
 
-enum WeeklyChallengeAggregator {
-    static func score(
-        now: Date = .now,
-        calendar sourceCalendar: Calendar = .current,
-        foods: [WeeklyChallengeFoodSample],
-        water: [WeeklyChallengeWaterSample],
-        activities: [WeeklyChallengeActivitySample],
-        calorieGoal: Int,
-        hydrationEnabled: Bool,
-        hydrationGoalMilliliters: Int
-    ) -> WeeklyChallengeScore {
-        var calendar = sourceCalendar
-        calendar.firstWeekday = 2
-        let week = WeeklyChallengeWeek.containing(now, calendar: calendar)
-        let today = calendar.startOfDay(for: now)
-        let nextWeek = calendar.date(byAdding: .day, value: 7, to: week.start)
-            ?? week.end.addingTimeInterval(86_400)
-
-        func includedDay(for date: Date) -> Date? {
-            let day = calendar.startOfDay(for: date)
-            guard day >= week.start, day < nextWeek, day <= today else { return nil }
-            return day
-        }
-
-        var caloriesByDay: [Date: Int] = [:]
-        var foodDays: Set<Date> = []
-        for sample in foods {
-            guard let day = includedDay(for: sample.date) else { continue }
-            foodDays.insert(day)
-            caloriesByDay[day, default: 0] += sample.calories
-        }
-
-        var waterByDay: [Date: Int] = [:]
-        for sample in water {
-            guard let day = includedDay(for: sample.date) else { continue }
-            waterByDay[day, default: 0] += max(0, sample.milliliters)
-        }
-
-        var activityDays: Set<Date> = []
-        var caloriesByActivityDay: [Date: Int] = [:]
-        for sample in activities {
-            guard let day = includedDay(for: sample.date),
-                  let calories = sample.calories,
-                  calories > 0
-            else { continue }
-            activityDays.insert(day)
-            caloriesByActivityDay[day, default: 0] += calories
-        }
-
-        let nutritionDays: Int
-        if calorieGoal > 0 {
-            let minimum = Double(calorieGoal) * 0.85
-            let maximum = Double(calorieGoal) * 1.15
-            nutritionDays = foodDays.filter { day in
-                guard let calories = caloriesByDay[day] else { return false }
-                return minimum...maximum ~= Double(calories)
-            }.count
-        } else {
-            nutritionDays = 0
-        }
-
-        let hydrationDays = hydrationEnabled && hydrationGoalMilliliters > 0
-            ? waterByDay.values.filter { $0 >= hydrationGoalMilliliters }.count
-            : 0
-        let activityKcal = caloriesByActivityDay.values.reduce(0) { total, calories in
-            total + min(calories, 2_000)
-        }
-
-        return WeeklyChallengeScore(
-            weekStart: week.key,
-            activityDays: activityDays.count,
-            nutritionDays: nutritionDays,
-            consistencyDays: foodDays.count,
-            hydrationDays: hydrationDays,
-            activityKcal: activityKcal
-        )
-    }
+    /// Nothing logged yet, so there is nothing to put on the board.
+    var isEmpty: Bool { overallPoints == 0 && (points?.total ?? 0) == 0 }
 }
 
 struct WeeklyChallengePublicProfile: Codable, Equatable {
@@ -504,8 +419,19 @@ struct WeeklyChallengeParticipant: Codable, Identifiable, Equatable {
     let isViewer: Bool
     var balancedDays: Int?
     var longestStreak: Int?
+    var points: WeeklyChallengePoints?
+    var totalPoints: Int?
+    /// Yesterday's place on the overall board.
+    var previousRank: Int?
 
     var id: String { participantId }
+
+    func points(in category: WeeklyChallengeCategory) -> Int {
+        category == .overall ? totalPoints ?? points?.total ?? 0 : points?[category] ?? 0
+    }
+
+    /// Places gained since yesterday, negative when lost.
+    var placesGained: Int? { previousRank.map { $0 - rank } }
 }
 
 struct WeeklyChallengeLeaderboardResponse: Codable, Equatable {
@@ -517,6 +443,20 @@ struct WeeklyChallengeLeaderboardResponse: Codable, Equatable {
     var offset: Int?
     var totalCount: Int?
     var period: ChallengePeriod?
+    /// "points" on the 100-a-day board. Boards saved by older versions have none.
+    var scoring: String?
+    /// The people directly above and below the viewer.
+    var ahead: WeeklyChallengeParticipant?
+    var behind: WeeklyChallengeParticipant?
+
+    /// The nearest person above or below the viewer, past anyone they blocked.
+    func neighbour(above: Bool, blocked: Set<String>) -> WeeklyChallengeParticipant? {
+        guard let viewer else { return nil }
+        let others = ([above ? ahead : behind].compactMap { $0 } + rankings).filter {
+            !blocked.contains($0.participantId) && (above ? $0.rank < viewer.rank : $0.rank > viewer.rank)
+        }
+        return above ? others.max { $0.rank < $1.rank } : others.min { $0.rank < $1.rank }
+    }
 }
 
 struct WeeklyChallengeCreateProfileResponse: Decodable {

@@ -1,6 +1,8 @@
 package com.apoorvdarshan.calorietracker.data
 
 import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
@@ -11,6 +13,9 @@ import com.apoorvdarshan.calorietracker.models.WeeklyChallengeCategory
 import com.apoorvdarshan.calorietracker.models.WeeklyChallengeLeaderboard
 import com.apoorvdarshan.calorietracker.models.WeeklyChallengePublicProfile
 import java.io.IOException
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.first
@@ -33,8 +38,48 @@ data class WeeklyChallengeStoredState(
     /** Keeps the deletion credential alive across a local Delete Everything while offline. */
     val pendingRemoteDeletion: Boolean = false,
     val enabledPeriods: Set<ChallengePeriod> = emptySet(),
-    val sharedMembershipInitialized: Boolean = false
+    val sharedMembershipInitialized: Boolean = false,
+    /** "Count workouts from Health Connect": off until the person turns it on, and again after leaving. */
+    val countHealthWorkouts: Boolean = false,
+    /** Whether "How points work" has been shown open once. */
+    val pointsExplained: Boolean = false,
+    /** What was last sent for this week and last week, by week start. */
+    val sentScores: Map<String, WeeklyChallengeAggregate> = emptyMap(),
+    /** The latest week whose final totals are settled, so they go out only once. */
+    val finalWeek: String? = null
 ) {
+    /**
+     * What to send without the Challenge page open: last week's final totals once, and this
+     * week's, each only when it differs from what was last sent. A week nothing was sent for
+     * counts as empty.
+     */
+    fun scoresToSend(
+        thisWeek: WeeklyChallengeAggregate,
+        lastWeek: WeeklyChallengeAggregate,
+        zone: ZoneId
+    ): List<WeeklyChallengeAggregate> = buildList {
+        if (finalWeek != lastWeek.weekStart && tookPartIn(lastWeek.weekStart, thisWeek.weekStart, zone) && isNew(lastWeek)) {
+            add(lastWeek)
+        }
+        if (isNew(thisWeek)) add(thisWeek)
+    }
+
+    private fun isNew(score: WeeklyChallengeAggregate): Boolean =
+        score != (sentScores[score.weekStart] ?: WeeklyChallengeAggregate.empty(LocalDate.parse(score.weekStart)))
+
+    /** Someone who joined this week isn't put on last week's board. */
+    private fun tookPartIn(lastWeekStart: String, thisWeekStart: String, zone: ZoneId): Boolean {
+        if (lastWeekStart in sentScores) return true
+        val joined = runCatching { Instant.parse(profile?.createdAt.orEmpty()).atZone(zone).toLocalDate() }.getOrNull()
+        return joined != null && joined.isBefore(LocalDate.parse(thisWeekStart))
+    }
+
+    fun sent(score: WeeklyChallengeAggregate): WeeklyChallengeStoredState = copy(
+        sentScores = (sentScores + (score.weekStart to score)).toSortedMap().entries.toList().takeLast(2)
+            .associate { it.key to it.value },
+        pendingAggregate = pendingAggregate?.takeIf { it.weekStart != score.weekStart }
+    )
+
     fun cached(category: WeeklyChallengeCategory, weekStart: String, offset: Int = 0,
         period: ChallengePeriod = ChallengePeriod.WEEKLY): WeeklyChallengeLeaderboard? =
         cachedLeaderboards[cacheKey(category, weekStart, offset, period)]
@@ -70,16 +115,18 @@ data class WeeklyChallengeStoredState(
     companion object {
         fun cacheKey(category: WeeklyChallengeCategory, weekStart: String, offset: Int = 0,
             period: ChallengePeriod = ChallengePeriod.WEEKLY): String {
-            val mode = if (period == ChallengePeriod.WEEKLY) "" else "${period.wire}|"
+            // Weekly boards from before points had no prefix; this one keeps them from being read as points.
+            val mode = if (period == ChallengePeriod.WEEKLY) "points|" else "${period.wire}|"
             val prefix = "$mode$weekStart|${category.apiValue}"
             return if (offset == 0) prefix else "$prefix|$offset"
         }
     }
 }
 
-class WeeklyChallengeStore(private val context: Context) {
+class WeeklyChallengeStore internal constructor(private val dataStore: DataStore<Preferences>) {
+    constructor(context: Context) : this(context.weeklyChallengeDataStore)
+
     private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true; explicitNulls = true }
-    private val dataStore get() = context.weeklyChallengeDataStore
 
     val state: Flow<WeeklyChallengeStoredState> = dataStore.data
         .catch { error ->
@@ -102,7 +149,7 @@ class WeeklyChallengeStore(private val context: Context) {
         }
     }
 
-    private fun decode(preferences: androidx.datastore.preferences.core.Preferences): WeeklyChallengeStoredState =
+    private fun decode(preferences: Preferences): WeeklyChallengeStoredState =
         preferences[STATE]?.let { raw ->
             runCatching { json.decodeFromString(WeeklyChallengeStoredState.serializer(), raw) }.getOrNull()
         } ?: WeeklyChallengeStoredState()

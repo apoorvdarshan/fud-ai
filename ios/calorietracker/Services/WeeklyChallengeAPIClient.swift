@@ -31,17 +31,20 @@ private struct WeeklyChallengeAPIErrorEnvelope: Decodable {
 struct WeeklyChallengeAPIClient {
     static let productionBaseURL = URL(string: "https://fud-ai.app/api/challenge/v1")!
 
+    /// How requests go out. Tests and sample pictures answer them on the device.
+    typealias Transport = (URLRequest) async throws -> (Data, URLResponse)
+
     private let baseURL: URL
-    private let session: URLSession
+    private let transport: Transport
     private let encoder: JSONEncoder
     private let decoder: JSONDecoder
 
     init(
         baseURL: URL = WeeklyChallengeAPIClient.productionBaseURL,
-        session: URLSession = .shared
+        transport: @escaping Transport = { try await URLSession.shared.data(for: $0) }
     ) {
         self.baseURL = baseURL
-        self.session = session
+        self.transport = transport
         encoder = JSONEncoder()
         encoder.outputFormatting = [.sortedKeys]
         decoder = JSONDecoder()
@@ -114,15 +117,15 @@ struct WeeklyChallengeAPIClient {
             URLQueryItem(name: "limit", value: String(min(max(limit, 1), 100))),
         ]
         if offset > 0 { components.queryItems?.append(URLQueryItem(name: "offset", value: String(offset))) }
-        if period != .weekly { components.queryItems?.append(URLQueryItem(name: "period", value: period.rawValue)) }
+        components.queryItems?.append(
+            period == .weekly ? URLQueryItem(name: "scoring", value: "points") : URLQueryItem(name: "period", value: period.rawValue)
+        )
         guard let url = components.url else { throw WeeklyChallengeAPIError.invalidRequest }
         var request = request(url: url, method: "GET", token: token)
         request.cachePolicy = .reloadIgnoringLocalCacheData
         let response = try await perform(request, response: WeeklyChallengeLeaderboardResponse.self)
-        // Older Workers return a fixed top 100 with no server paging metadata.
-        if period == .weekly, offset == 0, limit < 100, response.totalCount == nil, response.rankings.count == limit {
-            return try await leaderboard(category: category, weekStart: weekStart, limit: 100, token: token)
-        }
+        // Day counts must never be shown as points.
+        guard period != .weekly || response.scoring == "points" else { throw WeeklyChallengeAPIError.invalidResponse }
         return response
     }
 
@@ -206,7 +209,10 @@ struct WeeklyChallengeAPIClient {
         let data: Data
         let urlResponse: URLResponse
         do {
-            (data, urlResponse) = try await session.data(for: request)
+            (data, urlResponse) = try await transport(request)
+        } catch let error as URLError where error.code == .cancelled {
+            // The page was closed or asked for something newer: not an error to show.
+            throw CancellationError()
         } catch let error as URLError {
             throw WeeklyChallengeAPIError.transport(error)
         }

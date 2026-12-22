@@ -18,6 +18,9 @@ enum CloudBackupPolicy {
         "healthKitAuthVersion",
         "lastNotifiedAppUpdateVersion",
         "weeklyChallengeBearerToken",
+        // Chosen on this phone, and what this phone has already sent.
+        WeeklyChallengeStore.countsHealthWorkoutsKey,
+        WeeklyChallengeStore.sentScoresKey,
         // Local analysis timing history (#635). It is measured on this device only and
         // must not leave it, so it is never part of a cloud backup.
         "aiAnalysisDurations",

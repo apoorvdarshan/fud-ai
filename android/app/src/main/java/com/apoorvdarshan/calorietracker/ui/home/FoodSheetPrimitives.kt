@@ -86,8 +86,8 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 // Shared visual primitives for the food review/edit sheets. Names are
-// `Sheet*`-prefixed so they don't collide with the look-alike privates in
-// HomeScreen.kt and NutritionDetailSheet.kt.
+// `Sheet*`-prefixed so they don't collide with the look-alikes used by the
+// Home screen and NutritionDetailSheet.kt.
 
 @Composable
 internal fun SheetReviewToolbar(

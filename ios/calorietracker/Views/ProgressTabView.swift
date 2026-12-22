@@ -53,6 +53,13 @@ struct ProgressTabView: View {
     }
     @State private var foodRangeStats: ProgressFoodRangeStats?
     @State private var weightForecast: WeightPrediction.Summary?
+    @State private var navigator = VoiceAssistantNavigator.shared
+    private static let weightForecastID = "weightForecast"
+
+    /// Home's forecast row asked for the card, and everything on the page is laid out.
+    private var canScrollToForecast: Bool {
+        navigator.weightForecastRequested && weightForecast != nil && foodRangeStats != nil && !isLoadingFoodRangeStats
+    }
     @State private var healthAgeReport: HealthAgeReport?
     @State private var isLoadingFoodRangeStats = false
     /// Daily steps for the selected window; nil while loading.
@@ -270,6 +277,7 @@ struct ProgressTabView: View {
                 .padding(.bottom, 4)
 
                 if progressOverviewMode == .myProgress {
+                    ScrollViewReader { scroller in
                     ScrollView {
                         VStack(spacing: 18) {
                     if showsWrappedBanner {
@@ -362,6 +370,10 @@ struct ProgressTabView: View {
                             goalKg: userProfile.goal == .maintain ? nil : userProfile.goalWeightKg
                         )
                         .padding(.horizontal)
+                        // Leaves a little space above the card when Home's forecast row scrolls to it.
+                        .padding(.top, 10)
+                        .id(Self.weightForecastID)
+                        .padding(.top, -10)
                     }
 
                     // Calorie / macro / nutrient stats load asynchronously so the
@@ -423,6 +435,18 @@ struct ProgressTabView: View {
                         .padding(.vertical)
                     }
                     .background(AppColors.appBackground)
+                    .task(id: canScrollToForecast) {
+                        guard canScrollToForecast else { return }
+                        // Opening the tab reloads the cards below; a reload cancels this until it is done.
+                        try? await Task.sleep(for: .milliseconds(150))
+                        guard !Task.isCancelled else { return }
+                        withAnimation(.easeInOut(duration: 0.45)) {
+                            scroller.scrollTo(Self.weightForecastID, anchor: .top)
+                        }
+                        navigator.clearWeightForecastRequest()
+                    }
+                    .onDisappear { navigator.clearWeightForecastRequest() }
+                    }
                 } else if progressOverviewMode == .health {
                     ScrollView {
                         VStack(spacing: 18) {

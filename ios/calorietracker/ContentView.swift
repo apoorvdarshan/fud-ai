@@ -159,9 +159,11 @@ struct ContentView: View {
 
     /// The voice assistant moves between tabs like the user would.
     private func applyAssistantScreenRequest() {
-        guard let screen = assistantNavigator.takeScreenRequest(),
-              TabBarSettings.hiddenTab(for: screen, in: hiddenTabs) == nil
-        else { return }
+        guard let screen = assistantNavigator.takeScreenRequest() else { return }
+        guard TabBarSettings.hiddenTab(for: screen, in: hiddenTabs) == nil else {
+            assistantNavigator.clearWeightForecastRequest()
+            return
+        }
         switch screen {
         case .weeklyChallenge: progressOverviewMode = .weeklyChallenge
         case .progress: progressOverviewMode = .myProgress

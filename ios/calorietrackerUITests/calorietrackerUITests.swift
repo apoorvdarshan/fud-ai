@@ -285,11 +285,11 @@ final class calorietrackerUITests: XCTestCase {
             line.tap()
             let next = app.descendants(matching: .any)["progress.weightForecast.next"].firstMatch
             XCTAssertTrue(next.waitForExistence(timeout: 10))
-            for _ in 0..<8 where next.frame.maxY > app.frame.maxY - 140 {
-                let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.72))
-                start.press(forDuration: 0.05, thenDragTo: start.withOffset(CGVector(dx: 0, dy: -260)))
-            }
-            XCTAssertTrue(next.exists && next.frame.maxY < app.frame.maxY, "The forecast card must scroll into view: \(next.frame)")
+            // Progress scrolls to the card by itself.
+            let deadline = Date.now.addingTimeInterval(10)
+            while next.frame.maxY > app.frame.maxY - 100, Date.now < deadline { usleep(200_000) }
+            usleep(800_000)
+            XCTAssertTrue(next.frame.minY > 0 && next.frame.maxY < app.frame.maxY - 100, "The forecast card must scroll into view: \(next.frame)")
             XCTAssertTrue(app.descendants(matching: .any)["progress.weightForecast.goal"].firstMatch.exists)
             let progress = XCTAttachment(screenshot: app.screenshot())
             progress.name = "Progress forecast - \(appearance)"

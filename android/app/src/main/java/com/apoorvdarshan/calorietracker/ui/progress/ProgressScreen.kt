@@ -11,6 +11,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -29,7 +30,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -79,6 +82,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
@@ -246,6 +250,18 @@ fun ProgressScreen(container: AppContainer, showChallengesInitially: Boolean = f
             }
         }
     }
+}
+
+private const val WEIGHT_FORECAST_KEY = "weightForecast"
+
+/** Scrolls down until the item with [key] is at the top. Items further down aren't laid out yet,
+ *  so it steps through the list to find one. */
+private suspend fun LazyListState.animateScrollToKey(key: Any) {
+    while (layoutInfo.visibleItemsInfo.none { it.key == key }) {
+        val step = layoutInfo.viewportSize.height * 0.6f
+        if (!canScrollForward || animateScrollBy(step) == 0f) return
+    }
+    layoutInfo.visibleItemsInfo.firstOrNull { it.key == key }?.let { animateScrollToItem(it.index) }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -458,8 +474,25 @@ private fun MyProgressContent(container: AppContainer, healthOnly: Boolean = fal
         isLoadingFoodRangeStats = false
     }
 
+    // Home's forecast row opens Progress at the forecast card, once the cards around it have loaded.
+    val listState = rememberLazyListState()
+    val forecastRequested by container.navigator.weightForecastRequested.collectAsState()
+    val canScrollToForecast = !healthOnly && forecastRequested && ui.weightForecast != null &&
+        foodRangeStats != null && !isLoadingFoodRangeStats
+    LaunchedEffect(canScrollToForecast) {
+        if (!canScrollToForecast) return@LaunchedEffect
+        // Preferences still arriving can reload the cards; a reload cancels this until it is done.
+        delay(150)
+        listState.animateScrollToKey(WEIGHT_FORECAST_KEY)
+        container.navigator.weightForecastRequested.value = false
+    }
+    if (!healthOnly) DisposableEffect(Unit) {
+        onDispose { container.navigator.weightForecastRequested.value = false }
+    }
+
     Scaffold(containerColor = MaterialTheme.colorScheme.background) { padding ->
         LazyColumn(
+            state = listState,
             modifier = Modifier.fillMaxSize().padding(padding).testTag("progress.list"),
             contentPadding = androidx.compose.foundation.layout.PaddingValues(
                 start = 16.dp,
@@ -617,7 +650,7 @@ private fun MyProgressContent(container: AppContainer, healthOnly: Boolean = fal
                 }
 
                 ui.weightForecast?.let { forecast ->
-                    item(key = "weightForecast") {
+                    item(key = WEIGHT_FORECAST_KEY) {
                         CardSection {
                             WeightForecastCard(
                                 summary = forecast,

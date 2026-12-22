@@ -48,6 +48,8 @@ final class VoiceAssistantNavigator {
     private(set) var diaryDateRequest: VoiceAssistantNavigationRequest<Date>?
     private(set) var workoutDateRequest: VoiceAssistantNavigationRequest<Date>?
     private(set) var foodEntryRequest: VoiceAssistantNavigationRequest<UUID>?
+    /// Progress should scroll to the Weight Forecast card once it has loaded.
+    private(set) var weightForecastRequested = false
 
     init(clock: @escaping () -> Date = Date.init, calendar: Calendar = .autoupdatingCurrent) {
         let now = clock()
@@ -85,12 +87,22 @@ final class VoiceAssistantNavigator {
 
     func show(_ screen: VoiceAssistantScreen, settingsSection: ProfileSettingsCategory? = nil) {
         screenRequest = VoiceAssistantNavigationRequest(value: screen)
+        weightForecastRequested = false
         let target: ProfileSettingsCategory? = switch screen {
         case .support: .support
         case .about: settingsSection ?? .appUpdates
         default: settingsSection
         }
         settingsRequest = VoiceAssistantNavigationRequest(value: target)
+    }
+
+    func showWeightForecast() {
+        show(.progress)
+        weightForecastRequested = true
+    }
+
+    func clearWeightForecastRequest() {
+        weightForecastRequested = false
     }
 
     func showDiary(on day: Date) {

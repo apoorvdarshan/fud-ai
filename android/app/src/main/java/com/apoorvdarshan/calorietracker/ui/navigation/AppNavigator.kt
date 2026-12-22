@@ -78,10 +78,14 @@ class AppNavigator(private val today: () -> LocalDate = { LocalDate.now() }) {
     }
 
     val requestedNestedScreen = MutableStateFlow<String?>(null)
+
+    /** Progress should scroll to the Weight Forecast card once it has loaded. */
+    val weightForecastRequested = MutableStateFlow(false)
     val progressScreen = MutableStateFlow(FudAIRoutes.PROGRESS)
     val workoutScreen = MutableStateFlow(FudAIRoutes.WORKOUTS)
 
     fun showTab(route: String) {
+        weightForecastRequested.value = false
         if (FudAIRoutes.isHiddenTab(route, hiddenTabs.value)) return
         requestedNestedScreen.value = when (route) {
             FudAIRoutes.PROGRESS, FudAIRoutes.WEEKLY_CHALLENGE,
@@ -89,6 +93,12 @@ class AppNavigator(private val today: () -> LocalDate = { LocalDate.now() }) {
             else -> null
         }
         _requests.tryEmit(NavRequest.Tab(route))
+    }
+
+    fun showWeightForecast() {
+        if (FudAIRoutes.isHiddenTab(FudAIRoutes.PROGRESS, hiddenTabs.value)) return
+        showTab(FudAIRoutes.PROGRESS)
+        weightForecastRequested.value = true
     }
 
     fun showSettings(section: VoiceSettingsSection?) {

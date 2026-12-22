@@ -809,7 +809,7 @@ struct HomeView: View {
                             steps: dailySteps,
                             launchFillEpoch: launchFillEpoch,
                             forecast: isToday ? weightForecast : nil,
-                            onForecastTap: { assistantNavigator.show(.progress) }
+                            onForecastTap: { assistantNavigator.showWeightForecast() }
                         )
                             .frame(maxWidth: .infinity)
                             .contentShape(Rectangle())

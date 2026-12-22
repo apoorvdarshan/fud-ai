@@ -758,7 +758,7 @@ DisposableEffect(lifecycleOwner, vm) {
                             val format = WeightForecastFormat(usesPounds = !ui.weightMetric)
                             next.days?.let { format.weight(next.kg) to format.date(it) }
                         },
-                        onForecastTap = { container.navigator.showTab(FudAIRoutes.PROGRESS) }
+                        onForecastTap = { container.navigator.showWeightForecast() }
                     )
                     Spacer(Modifier.height(summaryGap.coerceAtMost(18.dp)))
                     // Two nutrients a row, each a slanted-segment loading bar.

@@ -558,14 +558,21 @@ class AppFlowsTest {
             prefs.setEnergyUnit(EnergyUnit.KJ)
             prefs.updateUserProfile { it.copy(customCalories = target) }
         }
-        val goal = hasText(string(R.string.home_kj_left_format, EnergyUnit.KJ.displayValue(target).formattedWholeNumber()))
+        val shown = EnergyUnit.KJ.displayValue(target).formattedWholeNumber()
+        // The dial's numbers carry no unit, so its heading has to name the saved one.
+        val unit = hasText(string(R.string.home_kilojoules), ignoreCase = true)
+        // One line holds both: "Goal 8,941 · 8,941 left".
+        val goal = hasText("${string(R.string.progress_stat_goal)} $shown", substring = true) and
+            hasText(string(R.string.home_kj_left_format, shown), substring = true)
         launchActivity()
         waitForHome()
         waitFor(goal)
         compose.onNode(goal).assertIsDisplayed()
+        compose.onNode(unit).assertIsDisplayed()
         recreateActivity()
         waitForHome()
         compose.onNode(goal).assertIsDisplayed()
+        compose.onNode(unit).assertIsDisplayed()
     }
 
     @Test
@@ -1290,15 +1297,19 @@ class AppFlowsTest {
     private fun showDiaryRow(matcher: SemanticsMatcher) {
         waitFor(hasTestTag("home.diary"))
         compose.onNodeWithTag("home.diary").performScrollToNode(matcher)
-        scrollAboveTabs(matcher)
+        // The diary also runs behind the assistant and Log Food buttons. A swipe that starts on
+        // one of them never reaches the row, and which rows they cover depends on the screen.
+        scrollAbove(matcher, hasTestTag("voiceAssistantButton") or hasTestTag("home.add"))
     }
 
-    // Compose considers an item underneath the floating tabs visible. Move the entire
-    // target above the dock before sending a real touch or swipe to it.
-    private fun scrollAboveTabs(matcher: SemanticsMatcher) {
+    private fun scrollAboveTabs(matcher: SemanticsMatcher) = scrollAbove(matcher, hasTestTag("nav.home"))
+
+    // Compose considers an item underneath floating controls visible. Move the entire
+    // target above them before sending a real touch or swipe to it.
+    private fun scrollAbove(matcher: SemanticsMatcher, controls: SemanticsMatcher) {
         val target = compose.onNode(matcher)
-        val dockTop = compose.onNodeWithTag("nav.home").fetchSemanticsNode().boundsInRoot.top
-        val overlap = target.fetchSemanticsNode().boundsInRoot.bottom - dockTop
+        val controlsTop = compose.onAllNodes(controls).fetchSemanticsNodes().minOf { it.boundsInRoot.top }
+        val overlap = target.fetchSemanticsNode().boundsInRoot.bottom - controlsTop
         if (overlap > 0f) {
             compose.onNode(hasScrollAction() and hasAnyDescendant(matcher))
                 .performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, overlap + 1f) }

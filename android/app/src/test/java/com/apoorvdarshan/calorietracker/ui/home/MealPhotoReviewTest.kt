@@ -7,6 +7,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class MealPhotoReviewTest {
+    private val groqPhotoLimit = checkNotNull(AIProvider.requestImageLimit(AIProvider.GROQ, null))
+
     /**
      * A hosted set over the limit (a restored draft, say) waits in the review until photos are
      * removed, rather than being cleared and failing; with the user's own key an over-limit set
@@ -25,7 +27,7 @@ class MealPhotoReviewTest {
         assertTrue(canAnalyzeMealPhotos(plan, plan, hostedLimit = true))
         assertFalse(canAnalyzeMealPhotos(plan + 1, plan, hostedLimit = true))
 
-        assertTrue(canAnalyzeMealPhotos(5, AIProvider.GROQ_REQUEST_IMAGE_LIMIT, hostedLimit = false))
+        assertTrue(canAnalyzeMealPhotos(5, groqPhotoLimit, hostedLimit = false))
         assertTrue(
             canAnalyzeMealPhotos(AIProvider.DEFAULT_MEAL_PHOTO_LIMIT, AIProvider.DEFAULT_MEAL_PHOTO_LIMIT, hostedLimit = false)
         )
@@ -44,6 +46,6 @@ class MealPhotoReviewTest {
         assertTrue(namesHostedFreeScanLimit(hostedLimit = true, limit = HostedAiConstants.FREE_SCAN_MAX_IMAGES))
         assertFalse(namesHostedFreeScanLimit(hostedLimit = true, limit = HostedAiConstants.PLAN_MAX_IMAGES))
         // Groq's three on the user's own key is their setup's limit, not hosted AI's.
-        assertFalse(namesHostedFreeScanLimit(hostedLimit = false, limit = AIProvider.GROQ_REQUEST_IMAGE_LIMIT))
+        assertFalse(namesHostedFreeScanLimit(hostedLimit = false, limit = groqPhotoLimit))
     }
 }

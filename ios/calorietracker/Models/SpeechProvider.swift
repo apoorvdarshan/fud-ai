@@ -120,29 +120,10 @@ enum SpeechProvider: String, CaseIterable, Codable, Identifiable {
         }
     }
 
-    /// Default model name for the provider's STT API. Fixed per provider — user doesn't pick.
-    var defaultModel: String {
-        switch self {
-        case .nativeIOS, .appleSpeechAnalyzer: ""
-        case .whisperBase: "base"
-        case .parakeetV3: "parakeet-tdt-0.6b-v3"
-        case .qwen3ASR: "qwen3-asr-0.6b"
-        case .gemini: "gemini-3.5-transcribe"
-        case .openai: "gpt-transcribe"
-        case .groq: "whisper-large-v3"
-        case .mistral: "voxtral-mini-transcribe-3-0"
-        case .deepgram: "nova-3"
-        case .assemblyai: "assemblyai-stt-3-7"
-        }
-    }
+    /// The models offered for recorded speech, default first; empty for Apple's own recognizers.
+    var recordedModelChoices: [String] { AIProviderCatalog.shared.speech[rawValue]?.models ?? [] }
 
-    var recordedModelChoices: [String] {
-        switch self {
-        case .groq: [defaultModel, "whisper-large-v3-turbo"]
-        case .mistral: [defaultModel, "voxtral-small-transcribe-3-0"]
-        default: [defaultModel]
-        }
-    }
+    var defaultModel: String { recordedModelChoices.first ?? "" }
 
     func recordedModelOrDefault(_ value: String?) -> String {
         guard let value, recordedModelChoices.contains(value) else { return defaultModel }

@@ -1,3 +1,4 @@
+import groovy.json.JsonOutput
 import groovy.json.JsonSlurper
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
@@ -51,6 +52,13 @@ val revenueCatGoogleApiKey = revenueCatKey(
 )
 val revenueCatTestStoreApiKey = revenueCatKey("revenuecat.test.store.api.key", "REVENUECAT_TEST_STORE_API_KEY")
 
+// The AI provider and model catalog both apps share, compiled in as a constant: AIProvider is
+// used without a Context and in plain JVM tests, so it can't wait for assets. Parsing it here
+// also fails the build on malformed JSON or a checkout without the file.
+val aiProviderCatalog: String = providers.fileContents(
+    rootProject.layout.projectDirectory.file("../ios/calorietracker/Resources/SharedAI/ai_provider_catalog.json")
+).asText.map { JsonOutput.toJson(JsonSlurper().parseText(it)) }.get()
+
 android {
     namespace = "com.apoorvdarshan.calorietracker"
     compileSdk {
@@ -76,6 +84,7 @@ android {
         // RevenueCat public Google Play SDK key (goog_…). Public by design, like the
         // iOS appl_ key. Empty disables billing: Hosted AI plans stay hidden.
         buildConfigField("String", "REVENUECAT_API_KEY", "\"$revenueCatGoogleApiKey\"")
+        buildConfigField("String", "AI_PROVIDER_CATALOG", JsonOutput.toJson(aiProviderCatalog))
     }
 
     signingConfigs {

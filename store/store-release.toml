@@ -122,6 +122,7 @@ checkout = [
   "/ios/calorietracker/Resources/ExerciseLabels/",
   "/ios/calorietracker/Resources/WaitingFactsData/",
   "/ios/calorietracker/Resources/ReferenceFoods/",
+  "/ios/calorietracker/Resources/SharedAI/",
   "/local-models/legal/",
   "/shared/workout-vectors/",
   "!/shared/workout-vectors/*_v2_*.png",

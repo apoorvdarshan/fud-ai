@@ -312,7 +312,7 @@ ios/
     ├── ContentView.swift             # 5-tab layout (Home, Progress, Coach, Settings, Workouts)
     ├── Localizable.xcstrings         # String Catalog, 19 languages
     ├── Models/
-    │   ├── AIProvider.swift          # 13 LLM providers, model lists, settings
+    │   ├── AIProvider.swift          # LLM providers and settings; models are in Resources/SharedAI
     │   ├── SpeechProvider.swift      # 6 STT options + Keychain settings
     │   ├── ChatMessage.swift         # Coach chat message model
     │   ├── UserProfile.swift         # BMR/TDEE/macro calculations

@@ -158,14 +158,12 @@ object OpenAICompatibleClient {
      * Qwen's hybrid models think by default, which slows replies and is refused for
      * non-streaming requests, so their requests turn it off. Mirrors iOS.
      */
-    fun providerOptions(provider: AIProvider, model: String = ""): Map<String, Any> = when {
-        provider == AIProvider.QWEN -> mapOf("enable_thinking" to false)
-        provider == AIProvider.DEEPSEEK -> mapOf("thinking" to JSONObject().put("type", "disabled"))
-        provider == AIProvider.MISTRAL && model == "mistral-large-4-0" -> mapOf("reasoning_effort" to "low")
-        provider == AIProvider.XAI && model == "grok-4.7" -> mapOf("reasoning_effort" to "low")
-        provider == AIProvider.OPENAI && model == "gpt-6-luna" -> mapOf("reasoning_effort" to "none")
-        provider == AIProvider.OPENAI && provider.needsResponsesForTools(model) -> mapOf("reasoning_effort" to "low")
-        else -> emptyMap()
+    fun providerOptions(provider: AIProvider, model: String = ""): Map<String, Any> = when (provider) {
+        AIProvider.QWEN -> mapOf("enable_thinking" to false)
+        AIProvider.DEEPSEEK -> mapOf("thinking" to JSONObject().put("type", "disabled"))
+        else -> (provider.catalog.reasoningEffort[model] ?: "low".takeIf { provider.needsResponsesForTools(model) })
+            ?.let { mapOf("reasoning_effort" to it) }
+            .orEmpty()
     }
 
     fun applyProviderOptions(body: JSONObject, provider: AIProvider, model: String = ""): JSONObject {
@@ -175,11 +173,7 @@ object OpenAICompatibleClient {
 
     internal fun encodedBody(body: JSONObject, provider: AIProvider): String {
         val encoded = body.toString()
-        val limit = when (provider) {
-            AIProvider.CEREBRAS -> 10 * 1024 * 1024
-            AIProvider.DEEPSEEK -> 48 * 1024 * 1024
-            else -> return encoded
-        }
+        val limit = provider.catalog.maxRequestBytes ?: return encoded
         if (encoded.toByteArray(Charsets.UTF_8).size > limit) {
             throw AiError.Api("The AI request is too large for this provider. Try fewer or smaller photos.")
         }
@@ -211,7 +205,7 @@ object OpenAICompatibleClient {
     fun toolReasoningEffort(provider: AIProvider, model: String): String? {
         if (provider != AIProvider.OPENAI && provider != AIProvider.CUSTOM_OPENAI) return null
         val normalized = normalizedOpenAIModel(model)
-        return if (listOf("gpt-6-sol", "gpt-6-luna").any {
+        return if (AIProvider.OPENAI.catalog.toolsWithoutReasoning.any {
             normalized == it || normalized.startsWith("$it-")
         }) "none" else null
     }
@@ -219,15 +213,8 @@ object OpenAICompatibleClient {
     private fun normalizedOpenAIModel(model: String): String =
         model.trim().lowercase(Locale.US).substringAfterLast("/")
 
-    private fun usesOpenAICompletionTokenLimit(model: String): Boolean {
-        val normalized = normalizedOpenAIModel(model)
-
-        return normalized.startsWith("gpt-5") ||
-            normalized.startsWith("gpt-6") ||
-            normalized.startsWith("o1") ||
-            normalized.startsWith("o3") ||
-            normalized.startsWith("o4")
-    }
+    private fun usesOpenAICompletionTokenLimit(model: String): Boolean =
+        AIProvider.OPENAI.catalog.completionTokenPrefixes.any(normalizedOpenAIModel(model)::startsWith)
 }
 
 internal data class OpenAITextResponse(

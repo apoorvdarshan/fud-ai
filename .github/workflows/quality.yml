@@ -44,6 +44,7 @@ jobs:
             /ios/calorietracker/Resources/ExerciseLabels/
             /ios/calorietracker/Resources/WaitingFactsData/
             /ios/calorietracker/Resources/ReferenceFoods/
+            /ios/calorietracker/Resources/SharedAI/
             /local-models/legal/
             /scripts/ci/
             /scripts/check_voice_assistant_tools.py
@@ -132,6 +133,7 @@ jobs:
             /ios/calorietracker/Resources/ExerciseLabels/
             /ios/calorietracker/Resources/WaitingFactsData/
             /ios/calorietracker/Resources/ReferenceFoods/
+            /ios/calorietracker/Resources/SharedAI/
             /local-models/legal/
             /scripts/ci/
             /shared/workout-vectors/

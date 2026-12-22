@@ -167,18 +167,18 @@ Or pick from [the issue chooser](https://github.com/apoorvdarshan/fud-ai/issues/
 The app already supports 16 providers (counting Ollama and custom endpoints) across 3 API dialects. Add it to **both clients** to keep parity:
 
 **iOS:**
-1. Add a case to `AIProvider` in `ios/calorietracker/Models/AIProvider.swift`
-2. Set `baseURL`, `models`, `apiFormat`, `apiKeyPlaceholder`
+1. Add a case to `AIProvider` in `ios/calorietracker/Models/AIProvider.swift` and set its `apiFormat` and `logoAssetName`
+2. Add its models, base URL and limits to `ios/calorietracker/Resources/SharedAI/ai_provider_catalog.json`, which both apps read ([fields](docs/ai-provider-refresh.md#the-shared-catalog))
 3. **If `apiFormat == .openaiCompatible`** → done; `GeminiService` + `ChatService` route automatically
 4. **Custom shape** → add a branch in both `GeminiService.callAI` and `ChatService.sendMessage`; keep the 1s/2s/4s exponential-backoff loop for 503/529/429
 
-**Android:** mirror the same enum case in `android/.../models/AIProvider.kt` with matching `baseUrl`/`models`/`apiFormat`. Custom shapes need a new client in `services/ai/` and a branch in both `FoodAnalysisService` + `ChatService`. `RetryPolicy` already handles backoff — just route through it.
+**Android:** mirror the same enum case in `android/.../models/AIProvider.kt`, with the iOS raw value as its `@SerialName`, and set its `apiFormat`. Custom shapes need a new client in `services/ai/` and a branch in both `FoodAnalysisService` + `ChatService`. `RetryPolicy` already handles backoff — just route through it.
 
 Include vision-capable model IDs since the app needs vision for food photo analysis.
 
 ## Adding a Speech-to-Text Provider
 
-**iOS:** extend `SpeechProvider` in `ios/calorietracker/Models/SpeechProvider.swift` and add the handler in `SpeechService.transcribe`. **Android:** extend `models/SpeechProvider.kt` and add a client in `services/speech/`. Follow the pattern from the existing providers (OpenAI, Groq, Deepgram, AssemblyAI).
+**iOS:** extend `SpeechProvider` in `ios/calorietracker/Models/SpeechProvider.swift` and add the handler in `SpeechService.transcribe`. **Android:** extend `models/SpeechProvider.kt` and add a client in `services/speech/`. Its models go in the shared `ai_provider_catalog.json`. Follow the pattern from the existing providers (OpenAI, Groq, Deepgram, AssemblyAI).
 
 ## Localization
 

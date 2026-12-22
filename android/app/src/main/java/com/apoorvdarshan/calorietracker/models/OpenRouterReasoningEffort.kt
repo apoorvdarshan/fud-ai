@@ -32,10 +32,6 @@ enum class OpenRouterReasoningEffort(val value: String, @StringRes val labelRes:
         // assume that arbitrary/mandatory reasoning models accept the override.
         private fun canDisableAnalysisReasoning(model: String): Boolean =
             model == "openrouter/free" ||
-                model.substringBefore(':') in setOf(
-                    "deepseek/deepseek-v4.1-flash",
-                    "deepseek/deepseek-v4.1-flash-1017",
-                    "nvidia/nemotron-3-ultra-550b-a55b"
-                )
+                model.substringBefore(':') in AIProvider.OPENROUTER.catalog.optionalReasoningModels
     }
 }

@@ -4,140 +4,12 @@ import Testing
 
 @MainActor
 struct AIModelRegistryTests {
-    @Test func modelPresetsAndDefaultsMatchTheApprovedRegistryOrder() {
-        var registries: [(provider: AIProvider, models: [String])] = [
-            (.gemini, [
-                "gemini-3.5-flash-lite",
-                "gemini-3.8-flash",
-                "gemini-3.6-flash",
-                "gemini-4-hydrogen", "gemini-4-neon", "gemini-4-argon", "gemini-4-carbon",
-                "gemini-helium",
-                "gemini-flash-latest",
-                "gemini-flash-lite-latest",
-                "gemini-3.1-pro-preview",
-            ]),
-            (.openai, [
-                "gpt-5.4-mini",
-                "gpt-6-luna",
-                "gpt-6-sol",
-                "gpt-6.1-terra", "gpt-6.2-sol", "gpt-6.2-astra",
-                "gpt-6.3-astra",
-                "gpt-5.6-sol",
-                "gpt-5.6-terra",
-                "gpt-5.6-luna",
-                "gpt-5.5",
-            ]),
-            (.anthropic, [
-                "claude-sonnet-5",
-                "claude-sonnet-5-5", "claude-haiku-5-5", "claude-opus-5-5",
-                "claude-opus-5",
-                "claude-fable-5",
-                "claude-fable-5-2",
-                "claude-fable-5-1",
-                "claude-opus-4-8",
-                "claude-haiku-4-5",
-            ]),
-            (.xai, [
-                "grok-4.6",
-                "grok-4.3",
-                "grok-4.7",
-            ]),
-            (.openrouter, [
-                "openrouter/free",
-                "openai/gpt-6.3-astra",
-                "google/gemini-4-neon",
-                "qwen/qwen4-35b-a3b",
-                "deepseek/deepseek-v4.1-flash-1214",
-                "google/gemini-3.5-flash-lite",
-                "google/gemini-3.8-flash",
-                "google/gemini-3.7-flash",
-                "openai/gpt-5.6-luna",
-                "qwen/qwen3.8-27b",
-                "openai/gpt-5-mini",
-                "anthropic/claude-sonnet-5",
-                "qwen/qwen3-vl-8b-instruct", "deepseek/deepseek-v4.1-flash",
-            ]),
-            (.togetherai, [
-                "Qwen/Qwen3.5-9B",
-                "moonshotai/Kimi-K3",
-                "moonshotai/Kimi-K3.1-Pro",
-            ]),
-            (.groq, [
-                "qwen/qwen3.8-27b",
-            ]),
-            (.huggingface, [
-                "google/gemma-4-31B-it",
-                "Qwen/Qwen4-35B-A3B",
-                "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-                "moonshotai/Kimi-K3.1-Pro",
-                "Qwen/Qwen3.8-27B",
-                "moonshotai/Kimi-K3",
-                "google/gemma-3-27b-it",
-                "Qwen/Qwen3.5-9B",
-            ]),
-            (.fireworks, [
-                "accounts/fireworks/models/kimi-k3",
-                "accounts/fireworks/models/minimax-m3p1-flash",
-                "accounts/fireworks/models/deepseek-v4p1-flash-1214",
-                "accounts/fireworks/models/kimi-k3p1-pro",
-            ]),
-            (.deepinfra, [
-                "google/gemma-3-27b-it",
-                "Qwen/Qwen3.8-27B",
-                "MiniMaxAI/MiniMax-M3",
-                "Qwen/Qwen4-35B-A3B",
-                "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-                "google/gemma-4-31B-it",
-                "google/gemma-4-26B-A4B-it",
-            ]),
-            (.mistral, [
-                "mistral-small-2603",
-                "mistral-large-4-0",
-                "ministral-14b-2512", "ministral-8b-2512",
-                "ministral-3b-2512",
-                "deepseek-v4-1-flash-1017",
-            ]),
-            (.deepseek, ["deepseek-flash"]),
-            (.qwen, [
-                "qwen3.7-plus",
-                "qwen3.8-flash",
-                "qwen3.8-max",
-                "qwen3-vl-plus", "qwen4-max",
-            ]),
-            (.cerebras, ["qwen-3.8-27b"]),
-            (.ollama, [
-                "qwen3-vl",
-                "qwen4",
-                "qwen3.8",
-                "gemma4",
-                "gemma4:e2b", "qwen3-vl:2b",
-                "llama3.2-vision",
-                "llava",
-                "moondream",
-            ]),
-            (.customOpenAI, []),
-        ]
-
-        var visionInsertIndex = 0
-        if #available(iOS 27.0, *) {
-            if AIProvider.appleIntelligence.supportsVision {
-                registries.insert((.appleIntelligence, ["System Language Model"]), at: visionInsertIndex)
-                visionInsertIndex += 1
-            }
-        }
-        if Gemma4LocalModelManager.isCurrentDeviceSelectable {
-            registries.insert((.gemma4Local, [Gemma4LocalModelManager.modelID]), at: visionInsertIndex)
-            visionInsertIndex += 1
-        }
-        if Gemma4LocalModelManager.isCurrentDeviceSelectable(.e4b) {
-            registries.insert((.gemma4E4BLocal, ["gemma-4-E4B-it"]), at: visionInsertIndex)
-        }
-
-        #expect(registries.map(\.provider) == AIProvider.visionProviders)
-        for registry in registries {
-            #expect(registry.provider.models == registry.models)
-            #expect(registry.provider.defaultModel == (registry.models.first ?? ""))
-        }
+    @Test func everyProviderThisDeviceCanRunAcceptsPhotos() {
+        var expected = AIProvider.allCases
+        if #unavailable(iOS 27.0) { expected.removeAll { $0 == .appleIntelligence } }
+        if !Gemma4LocalModelManager.isCurrentDeviceSelectable { expected.removeAll { $0 == .gemma4Local } }
+        if !Gemma4LocalModelManager.isCurrentDeviceSelectable(.e4b) { expected.removeAll { $0 == .gemma4E4BLocal } }
+        #expect(AIProvider.visionProviders == expected)
     }
 
     @Test func providersLimitPhotoSupportToDocumentedModels() {
@@ -307,27 +179,6 @@ struct AIModelRegistryTests {
 
         #expect(AIProvider.openrouter.openAICompatibleTokenLimitKey(for: "openai/gpt-5.6-luna") == "max_tokens")
         #expect(AIProvider.customOpenAI.openAICompatibleTokenLimitKey(for: "company/private-model") == "max_tokens")
-    }
-
-    @Test func speechProviderDefaultsMatchTheApprovedModels() {
-        let defaults: [(provider: SpeechProvider, model: String)] = [
-            (.nativeIOS, ""),
-            (.appleSpeechAnalyzer, ""),
-            (.whisperBase, "base"),
-            (.parakeetV3, "parakeet-tdt-0.6b-v3"),
-            (.qwen3ASR, "qwen3-asr-0.6b"),
-            (.gemini, "gemini-3.5-transcribe"),
-            (.openai, "gpt-transcribe"),
-            (.groq, "whisper-large-v3"),
-            (.mistral, "voxtral-mini-transcribe-3-0"),
-            (.deepgram, "nova-3"),
-            (.assemblyai, "assemblyai-stt-3-7"),
-        ]
-
-        #expect(defaults.map(\.provider) == SpeechProvider.allCases)
-        for entry in defaults {
-            #expect(entry.provider.defaultModel == entry.model)
-        }
     }
 
     @Test func optionalRecordedModelsDoNotChangeExistingDefaults() {

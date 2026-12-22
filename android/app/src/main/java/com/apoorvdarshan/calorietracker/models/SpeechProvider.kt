@@ -64,25 +64,10 @@ enum class SpeechProvider {
         ASSEMBLY_AI -> R.string.speech_key_placeholder_assemblyai
     }
 
-    val defaultModel: String get() = when (this) {
-        NATIVE -> ""
-        LOCAL_WHISPER -> "ggml-base"
-        LOCAL_PARAKEET -> "parakeet-tdt-0.6b-v3"
-        LOCAL_QWEN3_ASR -> "qwen3-asr-0.6b"
-        GEMINI -> "gemini-3.5-transcribe"
-        OPENAI -> "gpt-transcribe"
-        GROQ -> "whisper-large-v3"
-        MISTRAL -> "voxtral-mini-transcribe-3-0"
-        DEEPGRAM -> "nova-3"
-        ASSEMBLY_AI -> "assemblyai-stt-3-7"
-    }
+    /** The models offered for recorded speech; empty for the phone's own recognizer. */
+    val recordedModelChoices: List<String> get() = AiProviderCatalog.speech(this).models
 
-    val recordedModelChoices: List<String>
-        get() = when (this) {
-            GROQ -> listOf(defaultModel, "whisper-large-v3-turbo")
-            MISTRAL -> listOf(defaultModel, "voxtral-small-transcribe-3-0")
-            else -> listOf(defaultModel)
-        }
+    val defaultModel: String get() = recordedModelChoices.firstOrNull().orEmpty()
 
     fun recordedModelOrDefault(raw: String?): String = raw?.takeIf { it in recordedModelChoices } ?: defaultModel
 

@@ -26,19 +26,17 @@ enum AIProvider: String, CaseIterable, Codable, Identifiable {
     /// The app's normal multi-photo meal limit.
     static let defaultMealPhotoLimit = 10
 
-    /// Groq's Qwen vision models accept at most three images per request (#712).
-    static let groqRequestImageLimit = 3
+    /// This provider's entry in the catalog both apps share.
+    var catalog: AIProviderCatalog.Chat? { AIProviderCatalog.shared.chat[rawValue] }
 
-    /// The OpenRouter catalog marks both Nemotron variants as text-only.
+    /// Matches every variant of a model, such as OpenRouter's `:free`.
     static func isKnownTextOnlyModel(provider: AIProvider, model: String) -> Bool {
-        provider == .openrouter && model.prefix(while: { $0 != ":" }) == "nvidia/nemotron-3-ultra-550b-a55b"
+        provider.catalog?.textOnlyModels?.contains(String(model.prefix(while: { $0 != ":" }))) ?? false
     }
 
     /// Photos one request to this model accepts; nil takes the full selection.
     static func requestImageLimit(provider: AIProvider, model: String) -> Int? {
-        if provider == .groq { return groqRequestImageLimit }
-        if provider == .cerebras, model == "qwen-3.8-27b" { return 2 }
-        return nil
+        provider.catalog?.maxPhotosByModel?[model] ?? provider.catalog?.maxPhotos
     }
 
     var displayName: String {
@@ -81,28 +79,7 @@ enum AIProvider: String, CaseIterable, Codable, Identifiable {
         }
     }
 
-    var baseURL: String {
-        switch self {
-        case .appleIntelligence, .gemma4Local, .gemma4E4BLocal: ""
-        case .gemini: "https://generativelanguage.googleapis.com/v1beta"
-        case .openai: "https://api.openai.com/v1"
-        case .anthropic: "https://api.anthropic.com/v1"
-        case .xai: "https://api.x.ai/v1"
-        case .openrouter: "https://openrouter.ai/api/v1"
-        case .togetherai: "https://api.together.xyz/v1"
-        case .groq: "https://api.groq.com/openai/v1"
-        case .huggingface: "https://router.huggingface.co/v1"
-        case .fireworks: "https://api.fireworks.ai/inference/v1"
-        case .deepinfra: "https://api.deepinfra.com/v1/openai"
-        case .mistral: "https://api.mistral.ai/v1"
-        case .deepseek: "https://api.deepseek.com"
-        // Model Studio's public international (Singapore) endpoint.
-        case .qwen: "https://dashscope-intl.aliyuncs.com/compatible-mode/v1"
-        case .cerebras: "https://api.cerebras.ai/v1"
-        case .ollama: "http://localhost:11434/v1"
-        case .customOpenAI: ""  // user must supply
-        }
-    }
+    var baseURL: String { catalog?.baseURL ?? "" }
 
     var defaultModel: String {
         models.first ?? ""
@@ -162,60 +139,16 @@ enum AIProvider: String, CaseIterable, Codable, Identifiable {
     /// models after the migration has run.
     static func upgradedLegacyGeminiModel(_ model: String?) -> String? {
         guard let model else { return nil }
-        switch normalizedModelID(model) {
-        case "gemini-2.5-pro":
-            return "gemini-3.8-flash"
-        case "gemini-2.5-flash", "gemini-3.1-flash-lite":
-            return "gemini-3.5-flash-lite"
-        default:
-            return nil
-        }
+        let normalized = normalizedModelID(model)
+        guard ["gemini-2.5-pro", "gemini-2.5-flash", "gemini-3.1-flash-lite"].contains(normalized) else { return nil }
+        return AIProvider.gemini.catalog?.replacement(for: normalized, text: false)
     }
 
     /// Provider-scoped replacements for presets removed from the current registry.
     /// Don't rewrite manually entered router or custom endpoint model IDs.
     static func upgradedLegacyModel(for provider: AIProvider, model: String?, text: Bool = false) -> String? {
         guard let model else { return nil }
-        let normalized = normalizedModelID(model)
-
-        switch (provider, normalized) {
-        case (.gemini, "gemini-3.7-flash"): return "gemini-3.8-flash"
-        case (.gemini, "gemini-3.5-flash"): return "gemini-3.6-flash"
-        case (.gemini, _): return upgradedLegacyGeminiModel(normalized)
-        case (.openai, "gpt-4.1"), (.openai, "gpt-4.1-mini"),
-             (.openai, "gpt-4o-mini"), (.openai, "gpt-5.4-nano"):
-            return "gpt-6-luna"
-        case (.mistral, "mistral-medium-2604"), (.mistral, "mistral-medium-3-5"), (.mistral, "mistral-large-2512"):
-            return "mistral-large-4-0"
-        case (.anthropic, "claude-sonnet-4-6"):
-            return "claude-sonnet-5"
-        case (.anthropic, "claude-opus-4-7"):
-            return "claude-opus-5"
-        case (.groq, "qwen/qwen3.6-27b"): return "qwen/qwen3.8-27b"
-        case (.groq, "llama-3.1-8b-instant") where text: return "openai/gpt-oss-20b"
-        case (.groq, "llama-3.3-70b-versatile") where text: return "openai/gpt-oss-120b"
-        case (.togetherai, "MiniMaxAI/MiniMax-M2.7"), (.togetherai, "Qwen/Qwen3.5-397B-A17B"),
-             (.togetherai, "zai-org/GLM-5"), (.togetherai, "zai-org/GLM-5.1"),
-             (.togetherai, "Qwen/Qwen3.8-2.4T-A95B"), (.togetherai, "google/gemma-4-31B-it"),
-             (.togetherai, "MiniMaxAI/MiniMax-M3"):
-            return "Qwen/Qwen3.5-9B"
-        case (.togetherai, "moonshotai/Kimi-K2.6"): return "moonshotai/Kimi-K3"
-        case (.togetherai, "Qwen/Qwen3.7-Max"), (.togetherai, "Qwen/Qwen3.6-Plus"),
-             (.togetherai, "openai/gpt-oss-20b"), (.togetherai, "openai/gpt-oss-120b"):
-            return "Qwen/Qwen3.5-9B"
-        case (.togetherai, "deepseek-ai/DeepSeek-V4-Pro"), (.togetherai, "deepseek-ai/DeepSeek-V4-Pro-0813"):
-            return text ? "deepseek-ai/DeepSeek-V4.1-Flash-1214" : "Qwen/Qwen3.5-9B"
-        case (.fireworks, "accounts/fireworks/models/qwen3p7-plus"),
-             (.fireworks, "accounts/fireworks/models/muse-glimmer-30b"),
-             (.fireworks, "accounts/fireworks/models/kimi-k2p6"):
-            return "accounts/fireworks/models/kimi-k3"
-        case (.fireworks, "accounts/fireworks/models/minimax-m3") where !text:
-            return "accounts/fireworks/models/minimax-m3p1-flash"
-        case (.deepseek, "deepseek-v4-flash"), (.deepseek, "deepseek-v4-flash-vision-exp"): return "deepseek-flash"
-        case (.cerebras, "gemma-4-31b"): return "qwen-3.8-27b"
-        default:
-            return nil
-        }
+        return provider.catalog?.replacement(for: normalizedModelID(model), text: text)
     }
 
     func supportedModelOrDefault(_ model: String?) -> String {
@@ -238,178 +171,14 @@ enum AIProvider: String, CaseIterable, Codable, Identifiable {
 
     /// Public vision presets for food photos and labels, not dedicated deployments.
     var models: [String] {
-        switch self {
-        case .appleIntelligence:
-            if #available(iOS 27.0, *) {
-                ["System Language Model"]
-            } else {
-                [String]()
-            }
-        case .gemma4Local: [Gemma4LocalModelManager.modelID]
-        case .gemma4E4BLocal: [Gemma4LocalModelManager.Variant.e4b.modelID]
-        case .gemini: [
-            "gemini-3.5-flash-lite",         // vision, cheapest current stable model (default)
-            "gemini-3.8-flash",              // vision, latest Flash model (GA 2026-09-02)
-            "gemini-3.6-flash",              // vision, prior stable Flash model
-            "gemini-4-hydrogen",
-            "gemini-4-neon",
-            "gemini-4-argon",
-            "gemini-4-carbon",
-            "gemini-helium",
-            "gemini-flash-latest",           // vision, Google's alias for the newest Flash (#358)
-            "gemini-flash-lite-latest",      // vision, Google's alias for the newest Flash-Lite (#358)
-            "gemini-3.1-pro-preview",
-        ]
-        case .openai: [
-            "gpt-5.4-mini",              // vision, best price/perf
-            // GPT-6 presets verified 2026-10-17; Coach uses reasoning_effort=none.
-            "gpt-6-luna",                // vision, efficient GPT-6 model
-            "gpt-6-sol",                 // vision, capable GPT-6 model
-            "gpt-6.1-terra",
-            "gpt-6.2-sol",
-            "gpt-6.2-astra",
-            "gpt-6.3-astra",
-            "gpt-5.6-sol",               // vision, previous Sol model
-            "gpt-5.6-terra",             // vision, balanced
-            "gpt-5.6-luna",              // vision, lowest-cost 5.6 model
-            "gpt-5.5",                   // vision, previous generation
-        ]
-        case .anthropic: [
-            "claude-sonnet-5",             // vision, current Sonnet (default)
-            "claude-sonnet-5-5",
-            "claude-haiku-5-5",
-            "claude-opus-5-5",
-            "claude-opus-5",               // vision, latest flagship
-            "claude-fable-5",
-            "claude-fable-5-2",
-            "claude-fable-5-1",
-            "claude-opus-4-8",             // vision, prior flagship
-            "claude-haiku-4-5",            // vision, current Haiku, fastest
-        ]
-        case .xai: [
-            "grok-4.6",
-            "grok-4.3",
-            "grok-4.7",
-        ]
-        case .openrouter: [
-            "openrouter/free",           // availability depends on routing and capacity
-            "openai/gpt-6.3-astra",
-            "google/gemini-4-neon",
-            "qwen/qwen4-35b-a3b",
-            "deepseek/deepseek-v4.1-flash-1214",
-            "google/gemini-3.5-flash-lite",
-            "google/gemini-3.8-flash",
-            "google/gemini-3.7-flash",
-            "openai/gpt-5.6-luna",
-            "qwen/qwen3.8-27b",
-            "openai/gpt-5-mini",
-            "anthropic/claude-sonnet-5",
-            "qwen/qwen3-vl-8b-instruct",
-            "deepseek/deepseek-v4.1-flash",
-        ]
-        case .togetherai: [
-            "Qwen/Qwen3.5-9B",                                    // vision
-            "moonshotai/Kimi-K3",                                 // vision
-            "moonshotai/Kimi-K3.1-Pro",
-        ]
-        case .groq: [
-            "qwen/qwen3.8-27b",                                   // vision
-        ]
-        case .huggingface: [
-            "google/gemma-4-31B-it",
-            "Qwen/Qwen4-35B-A3B",
-            "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-            "moonshotai/Kimi-K3.1-Pro",
-            "Qwen/Qwen3.8-27B",                                   // vision, tool calling
-            "moonshotai/Kimi-K3",                                 // vision, tool calling
-            "google/gemma-3-27b-it",                              // vision, open-weight Gemma 3
-            "Qwen/Qwen3.5-9B",                                    // vision, open-weight Qwen
-        ]
-        case .fireworks: [
-            "accounts/fireworks/models/kimi-k3",                  // vision, serverless
-            "accounts/fireworks/models/minimax-m3p1-flash",
-            "accounts/fireworks/models/deepseek-v4p1-flash-1214",
-            "accounts/fireworks/models/kimi-k3p1-pro",
-        ]
-        case .deepinfra: [
-            "google/gemma-3-27b-it",
-            "Qwen/Qwen3.8-27B",                                   // vision
-            "MiniMaxAI/MiniMax-M3",                               // vision
-            "Qwen/Qwen4-35B-A3B",
-            "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-            "google/gemma-4-31B-it",                              // vision
-            "google/gemma-4-26B-A4B-it",                          // vision
-        ]
-        case .mistral: [
-            "mistral-small-2603",                                 // vision, best value (Pixtral line retired)
-            "mistral-large-4-0",
-            "ministral-14b-2512",                                 // vision, small
-            "ministral-8b-2512",
-            "ministral-3b-2512",
-            "deepseek-v4-1-flash-1017",
-        ]
-        case .ollama: [
-            "qwen3-vl",
-            "qwen4",
-            "qwen3.8",
-            "gemma4",
-            "gemma4:e2b",
-            "qwen3-vl:2b",
-            "llama3.2-vision",
-            "llava",
-            "moondream",
-        ]
-        case .qwen: [
-            "qwen3.7-plus",                                       // vision, balanced
-            "qwen3.8-flash",
-            "qwen3.8-max",                                        // vision, flagship
-            "qwen3-vl-plus",                                      // vision-specific
-            "qwen4-max",
-        ]
-        case .deepseek: ["deepseek-flash"]
-        case .cerebras: ["qwen-3.8-27b"]
-        case .customOpenAI: []  // user types model name in Settings
-        }
+        if self == .appleIntelligence, !supportsVision { return [] }
+        return catalog?.photoModels ?? []
     }
 
     /// Text-capable presets. Existing image models remain valid for text, while
     /// providers with broader text catalogs expose those additional choices here.
     var textModels: [String] {
-        switch self {
-        case .appleIntelligence:
-            return ["System Language Model"]
-        case .groq:
-            return [
-                "openai/gpt-oss-20b",
-                "openai/gpt-oss-120b",
-                "qwen/qwen3.8-27b",
-            ]
-        case .togetherai:
-            return [
-                "Qwen/Qwen3.5-9B",
-                "moonshotai/Kimi-K3",
-                "moonshotai/Kimi-K3.1-Pro",
-                "MiniMaxAI/MiniMax-M3.1-Flash",
-                "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-                "zai-org/GLM-5.3",
-                "zai-org/GLM-5.3-Flash",
-            ]
-        case .fireworks:
-            return models + ["accounts/fireworks/models/minimax-m3", "accounts/fireworks/models/glm-5p3"]
-        case .deepseek:
-            return ["deepseek-flash", "deepseek-v4-pro"]
-        case .qwen:
-            return ["qwen3.8-flash", "qwen3.7-plus", "qwen3.8-max", "qwen4-max"]
-        case .cerebras:
-            return ["gpt-oss-120b", "qwen-3.8-27b"]
-        case .ollama:
-            let preferred = ["qwen3.8", "gemma4", "llama3.2", "qwen3", "mistral-small3.2"]
-            return preferred + models.filter { !preferred.contains($0) }
-        case .customOpenAI:
-            return []
-        default:
-            return models
-        }
+        catalog?.textModels ?? catalog?.photoModels ?? []
     }
 
     var requiresAPIKey: Bool {
@@ -467,26 +236,7 @@ enum AIProvider: String, CaseIterable, Codable, Identifiable {
     }
 
     /// Short name used in “Paste X API key” hints (not the full picker label).
-    var apiKeyBrandName: String {
-        switch self {
-        case .gemini: "Gemini"
-        case .openai: "OpenAI"
-        case .anthropic: "Claude"
-        case .xai: "Grok"
-        case .openrouter: "OpenRouter"
-        case .togetherai: "Together AI"
-        case .groq: "Groq"
-        case .huggingface: "Hugging Face"
-        case .fireworks: "Fireworks"
-        case .deepinfra: "DeepInfra"
-        case .mistral: "Mistral"
-        case .deepseek: "DeepSeek"
-        case .qwen: "Qwen"
-        case .cerebras: "Cerebras"
-        case .customOpenAI: "API"
-        case .appleIntelligence, .gemma4Local, .gemma4E4BLocal, .ollama: "API"
-        }
-    }
+    var apiKeyBrandName: String { catalog?.keyName ?? "API" }
 
     var apiKeyPlaceholder: String {
         switch self {
@@ -499,7 +249,7 @@ enum AIProvider: String, CaseIterable, Codable, Identifiable {
 
 extension AIProvider {
     func needsResponsesForTools(_ model: String) -> Bool {
-        self == .openai && (model.hasPrefix("gpt-6.1-") || model.hasPrefix("gpt-6.2-") || model.hasPrefix("gpt-6.3-"))
+        catalog?.responsesForToolsPrefixes?.contains(where: model.hasPrefix) ?? false
     }
     /// Qwen's hybrid models think by default, which slows replies and is refused
     /// for non-streaming requests, so their requests turn it off.
@@ -512,21 +262,13 @@ extension AIProvider {
         if self == .deepseek || (self == .customOpenAI && endpoint?.host?.lowercased() == "api.deepseek.com") {
             return ["thinking": ["type": "disabled"]]
         }
-        if (self == .mistral && model == "mistral-large-4-0") || (self == .xai && model == "grok-4.7")
-            || needsResponsesForTools(model) {
-            return ["reasoning_effort": "low"]
+        if let effort = catalog?.reasoningEffort?[model] ?? (needsResponsesForTools(model) ? "low" : nil) {
+            return ["reasoning_effort": effort]
         }
-        if self == .openai, model == "gpt-6-luna" { return ["reasoning_effort": "none"] }
         return openAICompatibleExtraBody
     }
 
-    var compatibleRequestByteLimit: Int? {
-        switch self {
-        case .cerebras: 10 * 1024 * 1024
-        case .deepseek: 48 * 1024 * 1024
-        default: nil
-        }
-    }
+    var compatibleRequestByteLimit: Int? { catalog?.maxRequestBytes }
 
     func openAICompatibleTokenLimitKey(for model: String) -> String {
         if self == .openai || (self == .customOpenAI && Self.usesOpenAICompletionTokenLimit(model: model)) {
@@ -539,7 +281,8 @@ extension AIProvider {
     func openAICompatibleToolReasoningEffort(for model: String) -> String? {
         guard self == .openai || self == .customOpenAI else { return nil }
         let normalized = Self.normalizedOpenAIModel(model)
-        return ["gpt-6-sol", "gpt-6-luna"].contains {
+        let withoutReasoning = AIProvider.openai.catalog?.toolsWithoutReasoning ?? []
+        return withoutReasoning.contains {
             normalized == $0 || normalized.hasPrefix("\($0)-")
         } ? "none" : nil
     }
@@ -554,13 +297,8 @@ extension AIProvider {
     }
 
     private static func usesOpenAICompletionTokenLimit(model: String) -> Bool {
-        let normalized = normalizedOpenAIModel(model)
-
-        return normalized.hasPrefix("gpt-5")
-            || normalized.hasPrefix("gpt-6")
-            || normalized.hasPrefix("o1")
-            || normalized.hasPrefix("o3")
-            || normalized.hasPrefix("o4")
+        let prefixes = AIProvider.openai.catalog?.completionTokenPrefixes ?? []
+        return prefixes.contains(where: normalizedOpenAIModel(model).hasPrefix)
     }
 }
 
@@ -594,9 +332,8 @@ enum OpenRouterReasoningEffort: String, CaseIterable, Identifiable {
     }
 
     private static func canDisableAnalysisReasoning(_ model: String) -> Bool {
-        model == "openrouter/free" || [
-            "deepseek/deepseek-v4.1-flash", "deepseek/deepseek-v4.1-flash-1017", "nvidia/nemotron-3-ultra-550b-a55b"
-        ].contains(String(model.prefix(while: { $0 != ":" })))
+        model == "openrouter/free" || AIProvider.openrouter.catalog?.optionalReasoningModels?
+            .contains(String(model.prefix(while: { $0 != ":" }))) ?? false
     }
 }
 
@@ -664,6 +401,7 @@ struct AIProviderSettings {
 
     static var selectedProvider: AIProvider {
         get {
+            guard AIProviderCatalog.bundled != nil else { return .gemini }
             guard let raw = UserDefaults.standard.string(forKey: providerKey),
                   let provider = AIProvider(rawValue: raw),
                   AIProvider.visionProviders.contains(provider) else {
@@ -701,6 +439,7 @@ struct AIProviderSettings {
 
     static var selectedTextProvider: AIProvider {
         get {
+            guard AIProviderCatalog.bundled != nil else { return .gemini }
             guard let raw = UserDefaults.standard.string(forKey: textProviderKey),
                   let provider = AIProvider(rawValue: raw),
                   AIProvider.textProviders.contains(provider) else {
@@ -930,6 +669,7 @@ struct AIProviderSettings {
 
     static var selectedFallbackProvider: AIProvider {
         get {
+            guard AIProviderCatalog.bundled != nil else { return .gemini }
             guard let raw = UserDefaults.standard.string(forKey: fallbackProviderKey),
                   let provider = AIProvider(rawValue: raw),
                   AIProvider.visionProviders.contains(provider) else {
@@ -968,6 +708,7 @@ struct AIProviderSettings {
 
     static var selectedTextFallbackProvider: AIProvider {
         get {
+            guard AIProviderCatalog.bundled != nil else { return .gemini }
             guard let raw = UserDefaults.standard.string(forKey: textFallbackProviderKey),
                   let provider = AIProvider(rawValue: raw),
                   AIProvider.textProviders.contains(provider) else {

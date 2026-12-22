@@ -1,5 +1,47 @@
 # AI provider refresh: review and rollout
 
+## The shared catalog
+
+Both apps read their providers' models and settings from one file,
+[`ai_provider_catalog.json`](../ios/calorietracker/Resources/SharedAI/ai_provider_catalog.json).
+Refresh the lists there; neither app keeps its own copy. iOS bundles the file and
+reads it on first use. The Android build compiles it into `BuildConfig`, because
+`AIProvider` is used without a `Context` and in plain JVM tests, so a malformed or
+missing file fails the build instead of the app.
+
+`chat` holds the AI providers and `speech` the recorded speech providers. `id` is the
+name each app stores for the provider, so never change it. Everything but `id` and the
+photo or speech models is optional:
+
+| Field | Meaning |
+| --- | --- |
+| `platforms` | `["ios"]` or `["android"]` for an entry only that app has. Without it the entry is for both. |
+| `keyName` | Short name in "Paste X API key" hints. |
+| `baseURL` | Default endpoint. Qwen uses Model Studio's public international (Singapore) one. |
+| `photoModels`, `textModels`, `models` | Presets in picker order. The first is the default. Without `textModels`, text uses the photo models. |
+| `retiring` | Offered models that get the end date note. The date itself is app text. |
+| `maxPhotos`, `maxPhotosByModel` | Photos one request accepts. Groq's Qwen models take three (#712); Cerebras gets two because a key may be on its most restrictive tier. |
+| `maxRequestBytes` | Largest encoded request. |
+| `textOnlyModels` | Models users type in themselves that are known to refuse photos. Matches every `:variant`. |
+| `reasoningEffort` | `reasoning_effort` sent for a model. |
+| `optionalReasoningModels` | OpenRouter models confirmed to accept reasoning effort `none`. Never assume it for others. Matches every `:variant`. |
+| `toolsWithoutReasoning` | OpenAI models that take Coach's tools only with reasoning off. |
+| `responsesForToolsPrefixes` | OpenAI models that take Coach's tools only through the Responses API. |
+| `completionTokenPrefixes` | OpenAI models that need `max_completion_tokens` on a custom endpoint. |
+| `replacements`, `photoReplacements`, `textReplacements` | Removed presets and what a saved choice becomes, for both roles or for one. |
+
+When a refresh removes a preset, add its replacement and raise the registry migration
+version in both apps (`currentModelRegistryMigrationVersion` in `AIProvider.swift`,
+`migrateAIModelSelections` in `PreferencesStore.kt`) so saved choices are rewritten once.
+Provider cases, picker order, names, icons, request code, Live Voice models and
+AssemblyAI's Universal-2 fallback stay in each app.
+
+`AIProviderCatalogTests` and `AiProviderCatalogTest` check that every provider has one
+entry, lists have no duplicates, and replacements lead to offered models. Android refuses
+unknown fields, which catches typos.
+
+## The last refresh
+
 No production configuration changes are needed to review this proposal. The
 local-model lineup and offline OCR are unchanged. Provider keys, base URLs,
 entitlements and fallback choices are preserved except where a removed preset

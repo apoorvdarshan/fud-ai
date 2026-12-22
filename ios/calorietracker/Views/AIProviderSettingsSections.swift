@@ -97,7 +97,7 @@ private struct ModelChoice: Hashable {
     func endpoint(backup: Bool) -> String {
         (backup ? Settings.fallbackCustomBaseURL(for: provider) : Settings.customBaseURL(for: provider)) ?? provider.baseURL
     }
-    var retiring: Bool { provider == .openrouter && model == "google/gemini-3.7-flash" }
+    var retiring: Bool { provider.catalog?.retiring?.contains(model) ?? false }
     var available: Bool {
         if provider == .appleIntelligence {
             #if canImport(FoundationModels)

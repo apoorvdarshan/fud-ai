@@ -146,6 +146,8 @@ final class VoiceAssistantToolExecutor {
         let analysis: GeminiService.FoodAnalysis
         let images: [UIImage]
         let source: FoodSource
+        /// False for the label saved for a barcode, which keeps its serving unit (#843).
+        let isNewFood: Bool
     }
 
     struct WorkoutDraft {
@@ -621,7 +623,10 @@ final class VoiceAssistantToolExecutor {
             guard !isCancelled else { return Self.failure(.cancelled, "Cancelled.") }
             do {
                 let lookup = try await analyzer.lookUpBarcode(code, savedLabelEntries: stores.food.entries)
-                var result = foodDraft(lookup.analysis, images: lookup.image.map { [$0] } ?? [], source: lookup.source)
+                var result = foodDraft(
+                    lookup.analysis, images: lookup.image.map { [$0] } ?? [], source: lookup.source,
+                    isNewFood: lookup.source != .nutritionLabel
+                )
                 result["barcode"] = code
                 return result
             } catch let error as OpenFoodFactsService.LookupError {
@@ -661,13 +666,15 @@ final class VoiceAssistantToolExecutor {
         }
     }
 
-    private func foodDraft(_ analysis: GeminiService.FoodAnalysis, images: [UIImage], source: FoodSource) -> [String: Any] {
+    private func foodDraft(
+        _ analysis: GeminiService.FoodAnalysis, images: [UIImage], source: FoodSource, isNewFood: Bool = true
+    ) -> [String: Any] {
         // An analyzer may finish after cancellation even if its transport does
         // not cooperate. It must never add cards to a later conversation.
         guard !isCancelled else { return Self.failure(.cancelled, "Cancelled.") }
         draftCounter += 1
         let id = "d\(draftCounter)"
-        foodDrafts[id] = FoodDraft(id: id, analysis: analysis, images: images, source: source)
+        foodDrafts[id] = FoodDraft(id: id, analysis: analysis, images: images, source: source, isNewFood: isNewFood)
         let items = VoiceAssistantFoodBuilder.items(for: analysis)
         let totals = VoiceAssistantFoodBuilder.totals(for: analysis)
         let base = analysis.withIngredientMacroTotals()
@@ -826,7 +833,7 @@ final class VoiceAssistantToolExecutor {
                 return Self.failure(.notFound, "No food draft has that draft_id in this session.")
             }
             entry = VoiceAssistantFoodBuilder.entry(
-                from: draft.analysis, images: draft.images, source: draft.source,
+                from: draft.analysis, images: draft.images, source: draft.source, isNewFood: draft.isNewFood,
                 servings: servings, timestamp: timestamp, mealType: meal
             )
             loggedDraftID = draftID

@@ -1111,6 +1111,52 @@ final class calorietrackerUITests: XCTestCase {
         XCTAssertTrue(app.buttons["home.add"].waitForExistence(timeout: 5))
     }
 
+    /// #843: a food can be logged as "1 yogurt", and keeps that unit with Default to Grams on.
+    @MainActor
+    func testAFoodKeepsAUnitTheUserAdds() {
+        let app = makeApp(defaults: [
+            "--screenshot-demo", "-screenshotScene", "food", "-foodMeasurementPreferGramsByDefault", "YES",
+        ])
+        app.launch()
+        let editor = app.navigationBars["Edit Food"]
+        XCTAssertTrue(editor.waitForExistence(timeout: 15))
+        func attach(_ name: String) {
+            let screenshot = XCTAttachment(screenshot: app.screenshot())
+            screenshot.name = name
+            screenshot.lifetime = .keepAlways
+            add(screenshot)
+        }
+
+        let unit = app.buttons["food.unit"]
+        reveal(unit, in: app)
+        unit.tap()
+        XCTAssertTrue(app.buttons["Add Unit"].waitForExistence(timeout: 5))
+        attach("Unit menu")
+        app.buttons["Add Unit"].tap()
+
+        let name = app.textFields["food.unit.name"]
+        XCTAssertTrue(name.waitForExistence(timeout: 5))
+        XCTAssertEqual(app.textFields["food.unit.weight"].value as? String, "330")
+        XCTAssertFalse(app.navigationBars["Add Unit"].buttons["Add"].isEnabled)
+        type("yogurt", into: name, app: app)
+        attach("Add Unit")
+        app.navigationBars["Add Unit"].buttons["Add"].tap()
+
+        XCTAssertTrue(unit.waitForExistence(timeout: 5))
+        XCTAssertTrue(unit.label.contains("yogurt"), unit.label)
+        XCTAssertTrue(app.staticTexts["~330 g"].exists)
+        attach("Added unit")
+        editor.buttons["Save"].tap()
+
+        let row = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "1 yogurt")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 10))
+        attach("Diary")
+        row.tap()
+        XCTAssertTrue(editor.waitForExistence(timeout: 10))
+        reveal(unit, in: app)
+        XCTAssertTrue(unit.label.contains("yogurt"), unit.label)
+    }
+
     @MainActor
     func testWaterLogPersistsAfterRelaunchAndDeletionPersists() throws {
         let app = makeApp(defaults: ["-waterTrackingEnabled", "YES"])

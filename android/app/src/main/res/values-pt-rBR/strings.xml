@@ -1321,6 +1321,9 @@
     <string name="copy_meal_format">Copiar %1$s</string>
     <string name="ingredients_title">Ingredientes</string>
     <string name="ingredients_empty">Ainda sem detalhamento de ingredientes</string>
+    <string name="serving_unit_add">Adicionar unidade</string>
+    <string name="serving_unit_weight">Peso de uma</string>
+    <string name="serving_unit_help">Por exemplo, “iogurte”, “lata” ou “tigela”. O peso total e as calorias não mudam.</string>
     <string name="ingredients_add">Adicionar ingrediente</string>
     <string name="ingredients_edit">Editar ingrediente</string>
     <string name="ingredients_remove">Remover</string>

@@ -1318,6 +1318,9 @@
     <string name="copy_meal_format">%1$s कॉपी करें</string>
     <string name="ingredients_title">सामग्री</string>
     <string name="ingredients_empty">अभी तक सामग्री का ब्रेकडाउन नहीं</string>
+    <string name="serving_unit_add">इकाई जोड़ें</string>
+    <string name="serving_unit_weight">एक का वजन</string>
+    <string name="serving_unit_help">जैसे “दही”, “कैन” या “कटोरी”। कुल वजन और कैलोरी वही रहेंगी।</string>
     <string name="ingredients_add">सामग्री जोड़ें</string>
     <string name="ingredients_edit">सामग्री संपादित करें</string>
     <string name="ingredients_remove">हटाएं</string>

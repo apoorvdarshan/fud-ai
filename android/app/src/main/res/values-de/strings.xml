@@ -1329,6 +1329,9 @@
     <string name="copy_meal_format">%1$s kopieren</string>
     <string name="ingredients_title">Zutaten</string>
     <string name="ingredients_empty">Noch keine Aufschlüsselung der Zutaten</string>
+    <string name="serving_unit_add">Einheit hinzufügen</string>
+    <string name="serving_unit_weight">Gewicht pro Stück</string>
+    <string name="serving_unit_help">Zum Beispiel „Joghurt“, „Dose“ oder „Schüssel“. Gesamtgewicht und Kalorien bleiben gleich.</string>
     <string name="ingredients_add">Zutat hinzufügen</string>
     <string name="ingredients_edit">Zutat bearbeiten</string>
     <string name="ingredients_remove">Entfernen</string>

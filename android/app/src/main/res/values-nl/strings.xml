@@ -1318,6 +1318,9 @@
     <string name="copy_meal_format">%1$s kopiëren</string>
     <string name="ingredients_title">Ingrediënten</string>
     <string name="ingredients_empty">Nog geen uitsplitsing van ingrediënten</string>
+    <string name="serving_unit_add">Eenheid toevoegen</string>
+    <string name="serving_unit_weight">Gewicht per stuk</string>
+    <string name="serving_unit_help">Bijvoorbeeld ‘yoghurt’, ‘blikje’ of ‘kom’. Het totale gewicht en de calorieën blijven gelijk.</string>
     <string name="ingredients_add">Ingrediënt toevoegen</string>
     <string name="ingredients_edit">Ingrediënt bewerken</string>
     <string name="ingredients_remove">Verwijder</string>

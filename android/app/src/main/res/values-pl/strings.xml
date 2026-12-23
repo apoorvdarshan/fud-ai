@@ -1351,6 +1351,9 @@
     <string name="copy_meal_format">Kopiuj %1$s</string>
     <string name="ingredients_title">Składniki</string>
     <string name="ingredients_empty">Brak jeszcze rozbicia na składniki</string>
+    <string name="serving_unit_add">Dodaj jednostkę</string>
+    <string name="serving_unit_weight">Waga jednej sztuki</string>
+    <string name="serving_unit_help">Na przykład „jogurt”, „puszka” lub „miska”. Łączna waga i kalorie się nie zmienią.</string>
     <string name="ingredients_add">Dodaj składnik</string>
     <string name="ingredients_edit">Edytuj składnik</string>
     <string name="ingredients_remove">Usuń</string>

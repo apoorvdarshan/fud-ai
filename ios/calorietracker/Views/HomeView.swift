@@ -217,6 +217,8 @@ struct HomeView: View {
     /// The review re-logs an entry that already holds one portion of a split
     /// recipe, so it hides "Servings in recipe" (#458).
     @State private var currentFoodResultIsLoggedPortion = false
+    /// False for a food that was logged or saved before, which keeps its serving unit (#843).
+    @State private var currentFoodResultIsNewFood = true
     @State private var showNutritionDetail = false
     @State private var showCustomWaterLog = false
     @State private var showFastingStart = false
@@ -1303,6 +1305,7 @@ struct HomeView: View {
                             aiAllergens: result.aiAllergens,
                             referenceFood: result.referenceFood,
                             usesSavedBarcodeLabel: currentFoodResultUsesSavedLabel,
+                            isNewFood: currentFoodResultIsNewFood,
                             allowsRecipeServings: !currentFoodResultIsLoggedPortion,
                             servingSizeGrams: result.servingSizeGrams,
                             sugar: result.sugar,
@@ -1379,6 +1382,7 @@ struct HomeView: View {
                         currentFoodResult = entry.reviewAnalysis
                         currentFoodResultUsesSavedLabel = false
                         currentFoodResultIsLoggedPortion = RecipeServings.isLoggedPortion(options: entry.servingUnitOptions)
+                        currentFoodResultIsNewFood = false
                         foodLogPhase = .result
                         activeSheet = .foodResult
                     }
@@ -1904,6 +1908,7 @@ struct HomeView: View {
         currentFoodResult = result
         currentFoodResultUsesSavedLabel = usesSavedBarcodeLabel
         currentFoodResultIsLoggedPortion = isLoggedPortion
+        currentFoodResultIsNewFood = !usesSavedBarcodeLabel
         foodLogPhase = .result
         activeSheet = .foodResult
     }

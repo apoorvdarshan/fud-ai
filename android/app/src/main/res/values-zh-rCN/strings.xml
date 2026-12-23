@@ -1310,6 +1310,9 @@
     <string name="copy_meal_format">复制%1$s</string>
     <string name="ingredients_title">配料</string>
     <string name="ingredients_empty">暂无配料明细</string>
+    <string name="serving_unit_add">添加单位</string>
+    <string name="serving_unit_weight">每份重量</string>
+    <string name="serving_unit_help">例如“酸奶”“罐”或“碗”。总重量和卡路里保持不变。</string>
     <string name="ingredients_add">添加配料</string>
     <string name="ingredients_edit">编辑配料</string>
     <string name="ingredients_remove">移除</string>

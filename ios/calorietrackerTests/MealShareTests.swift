@@ -46,7 +46,7 @@ struct MealShareTests {
             zinc: 2.1, vitaminA: 120, vitaminC: 9.5, vitaminD: 2.5, vitaminB12: 0.9, vitaminE: 3.2,
             vitaminK: 14, folate: 60, omega3: 1.2,
             servingSizeGrams: 135,
-            servingUnitOptions: [ServingUnitOption(unit: "cup", gramsPerUnit: 90, quantity: 1.5), ServingUnitOption(unit: "g", gramsPerUnit: 1, quantity: nil)],
+            servingUnitOptions: [ServingUnitOption(unit: "cup", gramsPerUnit: 90, quantity: 1.5), ServingUnitOption(unit: "jar", gramsPerUnit: 45, custom: true), ServingUnitOption(unit: "g", gramsPerUnit: 1, quantity: nil)],
             selectedServingUnit: "cup", selectedServingQuantity: 1.5,
             customNote: "with oat milk", progressiveMeal: true,
             ingredients: [
@@ -77,14 +77,14 @@ struct MealShareTests {
 
     /// The exact keys Android writes, so a link made on either platform imports on the other.
     @Test func readsTheSharedPayloadKeys() throws {
-        let payload = #"{"v":1,"meals":[{"name":"Toast","calories":180,"protein":6,"carbs":30,"fat":3,"mealType":"lunch","servingSizeGrams":60,"servingUnitOptions":[{"unit":"slice","gramsPerUnit":30,"quantity":2}],"selectedServingUnit":"slice","selectedServingQuantity":2,"ingredients":[{"name":"Bread","grams":60,"calories":180,"protein":6,"carbs":30,"fat":3,"emoji":"🍞"}],"productMetadata":{"barcode":"123","allergens":["en:gluten"],"novaGroup":4,"imageUrl":"https://x.test/i.jpg"}}]}"#
+        let payload = #"{"v":1,"meals":[{"name":"Toast","calories":180,"protein":6,"carbs":30,"fat":3,"mealType":"lunch","servingSizeGrams":60,"servingUnitOptions":[{"unit":"slice","gramsPerUnit":30,"quantity":2},{"unit":"crust","gramsPerUnit":15,"custom":true}],"selectedServingUnit":"slice","selectedServingQuantity":2,"ingredients":[{"name":"Bread","grams":60,"calories":180,"protein":6,"carbs":30,"fat":3,"emoji":"🍞"}],"productMetadata":{"barcode":"123","allergens":["en:gluten"],"novaGroup":4,"imageUrl":"https://x.test/i.jpg"}}]}"#
         let d = Data(payload.utf8).base64EncodedString()
             .replacingOccurrences(of: "+", with: "-").replacingOccurrences(of: "/", with: "_").replacingOccurrences(of: "=", with: "")
         let url = try #require(URL(string: "fudai://add-meal?d=\(d)"))
         let toast = try #require(MealShare.meals(from: url)?.first)
         #expect(toast.mealType == .lunch)
         #expect(toast.servingSizeGrams == 60)
-        #expect(toast.servingUnitOptions == [ServingUnitOption(unit: "slice", gramsPerUnit: 30, quantity: 2)])
+        #expect(toast.servingUnitOptions == [ServingUnitOption(unit: "slice", gramsPerUnit: 30, quantity: 2), ServingUnitOption(unit: "crust", gramsPerUnit: 15, custom: true)])
         #expect(toast.selectedServingUnit == "slice")
         #expect(toast.selectedServingQuantity == 2)
         #expect(toast.ingredients.first?.emoji == "🍞")

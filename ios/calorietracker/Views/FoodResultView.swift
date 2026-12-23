@@ -153,6 +153,7 @@ struct FoodResultView: View {
         aiAllergens: [String] = [],
         referenceFood: String? = nil,
         usesSavedBarcodeLabel: Bool = false,
+        isNewFood: Bool = true,
         allowsRecipeServings: Bool = true,
         servingSizeGrams: Double = 100,
         sugar: Double? = nil,
@@ -192,13 +193,11 @@ struct FoodResultView: View {
         let normalizedServingUnitOptions = servingSizeIsKnown
             ? ServingUnitOption.normalizedOptions(servingUnitOptions, totalGrams: servingSizeGrams)
             : [.loggedServing(quantity: servingSizeGrams)]
-        let preferredServingUnit = servingSizeIsKnown
-            ? (FoodMeasurementSettings.preferGramsByDefault ? nil : selectedServingUnit)
-            : "serving"
-        let initialServingUnitID = ServingUnitOption.initialUnitID(
-            preferredUnit: preferredServingUnit,
+        let initialServingUnitID = ServingUnitOption.openingUnitID(
+            selected: servingSizeIsKnown ? selectedServingUnit : "serving",
             options: normalizedServingUnitOptions,
-            defaultToGrams: servingSizeIsKnown && FoodMeasurementSettings.preferGramsByDefault
+            prefersGrams: servingSizeIsKnown && FoodMeasurementSettings.preferGramsByDefault,
+            isNewFood: isNewFood
         )
         let headerCalories: Int
         let headerProtein: Double
@@ -536,7 +535,7 @@ struct FoodResultView: View {
                             quantityText: $servingSizeText,
                             servingSizeGrams: $servingSizeGrams,
                             selectedUnitID: $selectedServingUnitID,
-                            unitOptions: servingUnitOptions,
+                            unitOptions: $servingUnitOptions,
                             allowsGramUnit: servingSizeIsKnown,
                             focusRequest: quantityFocusRequest,
                             onEditingChanged: { editing in

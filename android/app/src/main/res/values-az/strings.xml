@@ -1318,6 +1318,9 @@
     <string name="copy_meal_format">%1$s kopyala</string>
     <string name="ingredients_title">Tərkib hissələri</string>
     <string name="ingredients_empty">Hələ tərkib hissələrinin bölgüsü yoxdur</string>
+    <string name="serving_unit_add">Vahid əlavə et</string>
+    <string name="serving_unit_weight">Birinin çəkisi</string>
+    <string name="serving_unit_help">Məsələn, “yoqurt”, “banka” və ya “kasa”. Ümumi çəki və kalorilər dəyişmir.</string>
     <string name="ingredients_add">Tərkib hissəsi əlavə et</string>
     <string name="ingredients_edit">Tərkib hissəsini redaktə et</string>
     <string name="ingredients_remove">Sil</string>

@@ -1461,6 +1461,9 @@
     <string name="copy_meal_format">Копіювати %1$s</string>
     <string name="ingredients_title">Інгредієнти</string>
     <string name="ingredients_empty">Розбивки на інгредієнти ще немає</string>
+    <string name="serving_unit_add">Додати одиницю</string>
+    <string name="serving_unit_weight">Вага однієї штуки</string>
+    <string name="serving_unit_help">Наприклад, «йогурт», «банка» або «миска». Загальна вага й калорії не зміняться.</string>
     <string name="ingredients_add">Додати інгредієнт</string>
     <string name="ingredients_edit">Редагувати інгредієнт</string>
     <string name="ingredients_remove">Видалити</string>

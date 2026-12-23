@@ -1518,6 +1518,9 @@
     <string name="nutrient_custom_upper_warning">Nad obecnou horní hranicí příjmu pro dospělé. Používej jen na doporučení lékaře nebo odborníka.</string>
     <string name="ingredients_title">Ingredience</string>
     <string name="ingredients_empty">Zatím žádný rozpis ingrediencí</string>
+    <string name="serving_unit_add">Přidat jednotku</string>
+    <string name="serving_unit_weight">Váha jednoho kusu</string>
+    <string name="serving_unit_help">Třeba „jogurt“, „plechovka“ nebo „miska“. Celková váha a kalorie zůstanou stejné.</string>
     <string name="ingredients_add">Přidat ingredienci</string>
     <string name="ingredients_edit">Upravit ingredienci</string>
     <string name="ingredients_remove">Odebrat</string>

@@ -131,10 +131,11 @@ struct EditFoodEntryView: View {
         let normalizedServingUnitOptions = entry.hasKnownServingSize
             ? ServingUnitOption.normalizedOptions(entry.servingUnitOptions, totalGrams: serving)
             : entry.reviewServingUnitOptions
-        let initialServingUnitID = ServingUnitOption.initialUnitID(
-            preferredUnit: entry.reviewSelectedServingUnit,
+        let initialServingUnitID = ServingUnitOption.openingUnitID(
+            selected: entry.reviewSelectedServingUnit,
             options: normalizedServingUnitOptions,
-            defaultToGrams: entry.hasKnownServingSize && FoodMeasurementSettings.preferGramsByDefault
+            prefersGrams: entry.hasKnownServingSize && FoodMeasurementSettings.preferGramsByDefault,
+            isNewFood: false
         )
         self._baseCalories = State(initialValue: entry.calories)
         self._baseProtein = State(initialValue: entry.protein)
@@ -372,7 +373,7 @@ struct EditFoodEntryView: View {
                             quantityText: $servingSizeText,
                             servingSizeGrams: $servingSizeGrams,
                             selectedUnitID: $selectedServingUnitID,
-                            unitOptions: servingUnitOptions,
+                            unitOptions: $servingUnitOptions,
                             allowsGramUnit: servingSizeIsKnown,
                             focusRequest: quantityFocusRequest,
                             onEditingChanged: { editing in
@@ -688,12 +689,13 @@ struct EditFoodEntryView: View {
                         totalGrams: newAnalysis.servingSizeGrams
                     )
                     : [.loggedServing(quantity: newAnalysis.selectedServingQuantity ?? 1)]
-                let initialServingUnitID = ServingUnitOption.initialUnitID(
-                    preferredUnit: newAnalysis.servingSizeIsKnown
+                let initialServingUnitID = ServingUnitOption.openingUnitID(
+                    selected: newAnalysis.servingSizeIsKnown
                         ? newAnalysis.selectedServingUnit
                         : "serving",
                     options: servingUnitOptions,
-                    defaultToGrams: newAnalysis.servingSizeIsKnown && FoodMeasurementSettings.preferGramsByDefault
+                    prefersGrams: newAnalysis.servingSizeIsKnown && FoodMeasurementSettings.preferGramsByDefault,
+                    isNewFood: true
                 )
                 selectedServingUnitID = initialServingUnitID
                 recipeServings = 1

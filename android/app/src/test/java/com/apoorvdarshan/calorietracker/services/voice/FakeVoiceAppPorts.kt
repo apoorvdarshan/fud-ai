@@ -23,6 +23,9 @@ import java.util.UUID
 
 /** An in-memory app for the voice tools. */
 class FakeVoiceAppPorts : VoiceAppPorts {
+    var prefersGrams = false
+    override suspend fun preferGramsByDefault(): Boolean = prefersGrams
+
     val coachMessages = mutableListOf<ChatMessage>()
     override suspend fun recentCoachMessages(): List<ChatMessage> = coachMessages
 

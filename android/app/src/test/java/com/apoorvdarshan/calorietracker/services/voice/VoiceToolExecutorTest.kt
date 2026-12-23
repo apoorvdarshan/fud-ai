@@ -790,6 +790,34 @@ class VoiceToolExecutorTest {
         assertEquals(FoodSource.NUTRITION_LABEL, ports.foods.single().source)
     }
 
+    /** #843: "Default to Grams" is for new foods; a saved label keeps the unit it was logged with. */
+    @Test
+    fun defaultToGramsLeavesSavedLabelsInTheirUnit() {
+        val executor = executor(confirmSaves = false)
+        ports.prefersGrams = true
+        val yogurt = ports.analysis.copy(
+            servingSizeGrams = 300.0,
+            servingUnitOptions = listOf(ServingUnitOption("yogurt", 150.0, custom = true)),
+            selectedServingUnit = "yogurt",
+            selectedServingQuantity = 2.0
+        )
+        fun logged(source: FoodSource): FoodEntry {
+            ports.barcodeProduct = BarcodeProduct(yogurt, null, source)
+            val draftId = executor.call("scan_barcode")["draft_id"]!!.jsonPrimitive.content
+            val id = executor.call("log_food", args("draft_id" to draftId))["entry_ids"]!!.jsonArray.single().jsonPrimitive.content
+            return ports.foods.single { it.id.toString() == id }
+        }
+
+        val label = logged(FoodSource.NUTRITION_LABEL)
+        assertEquals("yogurt", label.selectedServingUnit)
+        assertEquals(2.0, label.selectedServingQuantity!!, 0.0)
+
+        val product = logged(FoodSource.BARCODE)
+        assertEquals("g", product.selectedServingUnit)
+        assertEquals(300.0, product.selectedServingQuantity!!, 0.0)
+        assertEquals(yogurt.servingUnitOptions, product.servingUnitOptions)
+    }
+
     @Test
     fun savedLabelsOfUnknownWeightKeepTheirServingCount() {
         val executor = executor(confirmSaves = false)

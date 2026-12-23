@@ -396,7 +396,7 @@ internal fun MealIngredientEditorDialog(
 
 /** One line of the editor. The label is part of the field, so a tap anywhere on it starts typing. */
 @Composable
-private fun IngredientField(
+internal fun IngredientField(
     label: String,
     value: String,
     onValueChange: (String) -> Unit,

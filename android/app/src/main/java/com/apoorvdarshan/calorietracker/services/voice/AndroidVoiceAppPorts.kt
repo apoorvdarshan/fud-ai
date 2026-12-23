@@ -251,6 +251,8 @@ class AndroidVoiceAppPorts(
         )
     )
 
+    override suspend fun preferGramsByDefault(): Boolean = prefs.preferGramsByDefault.first()
+
     // MARK: - Water, fasting and body
 
     override suspend fun trackingPrefs(): TrackingPrefs = TrackingPrefs(

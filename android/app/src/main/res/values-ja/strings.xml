@@ -1310,6 +1310,9 @@
     <string name="copy_meal_format">%1$sをコピー</string>
     <string name="ingredients_title">材料</string>
     <string name="ingredients_empty">材料の内訳はまだありません</string>
+    <string name="serving_unit_add">単位を追加</string>
+    <string name="serving_unit_weight">1つの重さ</string>
+    <string name="serving_unit_help">「ヨーグルト」「缶」「ボウル」など。合計の重さとカロリーは変わりません。</string>
     <string name="ingredients_add">材料を追加</string>
     <string name="ingredients_edit">材料を編集</string>
     <string name="ingredients_remove">削除</string>

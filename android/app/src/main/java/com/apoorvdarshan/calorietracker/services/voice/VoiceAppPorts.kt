@@ -214,6 +214,8 @@ interface VoiceAppPorts {
     suspend fun analyzeFoodPhotos(images: List<ByteArray>, note: String?): FoodAnalysis
     suspend fun analyzeFoodText(description: String): FoodAnalysis
     suspend fun lookupBarcode(barcode: String): BarcodeProduct
+    /** Settings → Default to Grams. */
+    suspend fun preferGramsByDefault(): Boolean = false
 
     // Water, fasting and body
     suspend fun trackingPrefs(): TrackingPrefs

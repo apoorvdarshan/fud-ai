@@ -134,15 +134,15 @@ fun EditFoodEntrySheet(
     }
     var recipeServings by remember(currentBaseEntry) { mutableStateOf(keptRecipeSplit?.servings ?: 1) }
     var name by remember(currentBaseEntry) { mutableStateOf(currentBaseEntry.name) }
-    val initialServingUnit = if (servingSizeIsKnown && preferGramsByDefault) {
-        ServingUnitOption.grams.unit
-    } else {
-        currentBaseEntry.reviewSelectedServingUnit
-    }
     var selectedServingUnitId by remember(currentBaseEntry, entryServingUnitOptions, preferGramsByDefault) {
         mutableStateOf(
             keptRecipeSplit?.selectedUnitId
-                ?: ServingUnitOption.initialUnitId(initialServingUnit, entryServingUnitOptions)
+                ?: ServingUnitOption.openingUnitId(
+                    selected = currentBaseEntry.reviewSelectedServingUnit,
+                    options = entryServingUnitOptions,
+                    prefersGrams = servingSizeIsKnown && preferGramsByDefault,
+                    isNewFood = false
+                )
         )
     }
     var servingGrams by remember(currentBaseEntry, baseServing) { mutableStateOf(keptRecipeSplit?.servingGrams ?: baseServing) }
@@ -303,7 +303,12 @@ fun EditFoodEntrySheet(
                         emptyList()
                     },
                     selectedServingUnit = if (newAnalysis.servingSizeIsKnown) {
-                        newAnalysis.selectedServingUnit
+                        ServingUnitOption.openingUnitId(
+                            selected = newAnalysis.selectedServingUnit,
+                            options = newAnalysis.servingUnitOptions,
+                            prefersGrams = preferGramsByDefault,
+                            isNewFood = true
+                        )
                     } else {
                         "serving"
                     },
@@ -482,8 +487,8 @@ fun EditFoodEntrySheet(
                     quantityText = servingQuantityText,
                     onQuantityChange = { newValue ->
                         servingQuantityText = newValue
-                        ServingAmountExpression.evaluate(newValue)?.takeIf { it > 0 }?.let {
-                            servingGrams = it * selectedServingOption.gramsPerUnit
+                        ServingUnitOption.gramsFor(newValue, selectedServingOption, servingGrams)?.let {
+                            servingGrams = it
                         }
                     },
                     selectedUnitId = selectedServingUnitId,
@@ -499,6 +504,11 @@ fun EditFoodEntrySheet(
                     showGramTotal = servingSizeIsKnown,
                     menuExpanded = servingMenuExpanded,
                     onMenuExpandedChange = { servingMenuExpanded = it },
+                    onAddUnit = { unit ->
+                        servingUnitOptions = ServingUnitOption.adding(unit, servingUnitOptions)
+                        selectedServingUnitId = unit.id
+                        servingQuantityText = ServingUnitOption.formatQuantity(servingGrams / unit.gramsPerUnit)
+                    },
                     gramUnit = stringResource(R.string.unit_g)
                 )
             }

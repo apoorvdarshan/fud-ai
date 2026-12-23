@@ -119,6 +119,7 @@ enum MealShare {
                     "gramsPerUnit": option.gramsPerUnit,
                 ]
                 if let quantity = option.quantity { value["quantity"] = quantity }
+                if option.custom == true { value["custom"] = true }
                 return value
             }
         }
@@ -216,7 +217,8 @@ enum MealShare {
             return ServingUnitOption(
                 unit: unit,
                 gramsPerUnit: gramsPerUnit,
-                quantity: (item["quantity"] as? NSNumber)?.doubleValue
+                quantity: (item["quantity"] as? NSNumber)?.doubleValue,
+                custom: (item["custom"] as? Bool) == true ? true : nil
             )
         }
         return FoodEntry(

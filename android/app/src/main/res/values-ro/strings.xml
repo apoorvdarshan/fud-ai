@@ -1329,6 +1329,9 @@
     <string name="copy_meal_format">Copiază %1$s</string>
     <string name="ingredients_title">Ingrediente</string>
     <string name="ingredients_empty">Încă nu există detalierea ingredientelor</string>
+    <string name="serving_unit_add">Adaugă unitate</string>
+    <string name="serving_unit_weight">Greutatea unei bucăți</string>
+    <string name="serving_unit_help">De exemplu „iaurt”, „doză” sau „bol”. Greutatea totală și caloriile rămân la fel.</string>
     <string name="ingredients_add">Adaugă ingredient</string>
     <string name="ingredients_edit">Editează ingredientul</string>
     <string name="ingredients_remove">Elimină</string>

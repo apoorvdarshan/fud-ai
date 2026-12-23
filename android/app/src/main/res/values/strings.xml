@@ -1543,6 +1543,9 @@
     <string name="copy_meal_format">Copy %1$s</string>
     <string name="ingredients_title">Ingredients</string>
     <string name="ingredients_empty">No ingredient breakdown yet</string>
+    <string name="serving_unit_add">Add Unit</string>
+    <string name="serving_unit_weight">Weight of One</string>
+    <string name="serving_unit_help">Like “yogurt”, “can” or “bowl”. The total weight and calories stay the same.</string>
     <string name="ingredients_add">Add Ingredient</string>
     <string name="ingredients_edit">Edit Ingredient</string>
     <string name="ingredients_remove">Remove</string>

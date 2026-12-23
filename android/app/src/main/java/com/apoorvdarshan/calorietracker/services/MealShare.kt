@@ -152,7 +152,10 @@ object MealShare {
                         .put("unit", option.unit)
                         .put("gramsPerUnit", option.gramsPerUnit)
                         // An explicit receiver: a bare put() here is the meal-level helper above.
-                        .also { json -> option.quantity?.let { json.put("quantity", it) } })
+                        .also { json ->
+                            option.quantity?.let { json.put("quantity", it) }
+                            if (option.custom == true) json.put("custom", true)
+                        })
                 }
             })
         }
@@ -255,7 +258,8 @@ object MealShare {
                         ServingUnitOption(
                             unit = unit,
                             gramsPerUnit = gramsPerUnit,
-                            quantity = dblFrom(item, "quantity")
+                            quantity = dblFrom(item, "quantity"),
+                            custom = true.takeIf { item.optBoolean("custom") }
                         )
                     )
                 }

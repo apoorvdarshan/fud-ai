@@ -9,6 +9,7 @@ enum VoiceAssistantFoodBuilder {
         from analysis: GeminiService.FoodAnalysis,
         images: [UIImage],
         source: FoodSource,
+        isNewFood: Bool = true,
         servings: Double,
         timestamp: Date,
         mealType: MealType
@@ -23,11 +24,11 @@ enum VoiceAssistantFoodBuilder {
         let known = base.servingSizeIsKnown
         let grams = base.servingSizeGrams
         let options = known ? ServingUnitOption.normalizedOptions(base.servingUnitOptions, totalGrams: grams) : []
-        let preferGrams = known && FoodMeasurementSettings.preferGramsByDefault
-        let unitID = ServingUnitOption.initialUnitID(
-            preferredUnit: preferGrams ? nil : base.selectedServingUnit,
+        let unitID = ServingUnitOption.openingUnitID(
+            selected: base.selectedServingUnit,
             options: options,
-            defaultToGrams: preferGrams
+            prefersGrams: known && FoodMeasurementSettings.preferGramsByDefault,
+            isNewFood: isNewFood
         )
         let option = ServingUnitOption.option(matching: unitID, in: options)
         let quantity: Double = {

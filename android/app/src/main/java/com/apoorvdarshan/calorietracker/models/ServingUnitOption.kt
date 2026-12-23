@@ -8,7 +8,9 @@ import java.util.Locale
 data class ServingUnitOption(
     val unit: String,
     val gramsPerUnit: Double,
-    val quantity: Double? = null
+    val quantity: Double? = null,
+    /** True for a unit the user typed (#843). The AI and the food databases name theirs in English. */
+    val custom: Boolean? = null
 ) {
     val id: String get() = normalizedUnit
 
@@ -26,17 +28,61 @@ data class ServingUnitOption(
         return if (gramsPerUnit > 0) totalGrams / gramsPerUnit else totalGrams
     }
 
-    fun displayUnit(quantity: Double?): String {
+    /**
+     * The unit for [quantity], with an English plural. A unit the user typed stays as typed when
+     * the app isn't in English, because "2 Bechers" is wrong.
+     */
+    fun displayUnit(quantity: Double?, appIsEnglish: Boolean = Locale.getDefault().language == "en"): String {
         if (quantity == null || kotlin.math.abs(quantity - 1.0) <= 0.0001) return unit
-        return when (normalizedUnit) {
-            "g", "gram", "grams", "kg", "mg", "ml", "l", "oz", "fl oz", "tbsp", "tsp" -> unit
-            "piece" -> "pieces"
-            else -> if (unit.endsWith("s")) unit else "${unit}s"
+        if (custom == true && !appIsEnglish) return unit
+        val name = normalizedUnit
+        return when {
+            name in setOf("g", "gram", "grams", "kg", "mg", "ml", "l", "oz", "fl oz", "tbsp", "tsp") -> unit
+            listOf("ss", "x", "ch", "sh").any(name::endsWith) -> "${unit}es"
+            name.endsWith("s") -> unit
+            name.endsWith("y") && listOf("ay", "ey", "oy", "uy").none(name::endsWith) -> "${unit.dropLast(1)}ies"
+            else -> "${unit}s"
         }
     }
 
     companion object {
+        const val MAX_NAME_LENGTH = 24
+
         val grams = ServingUnitOption(unit = "g", gramsPerUnit = 1.0)
+
+        /** A unit the user typed, or null when the name or weight can't be one. Grams are always there. */
+        fun customUnit(name: String, grams: Double): ServingUnitOption? =
+            ServingUnitOption(unit = name.trim().take(MAX_NAME_LENGTH), gramsPerUnit = grams, custom = true)
+                .takeIf { it.isValid && !it.isGramUnit && grams.isFinite() }
+
+        /** [options] with [unit] first, so it survives the four that are kept. It replaces one of the same name. */
+        fun adding(unit: ServingUnitOption, options: List<ServingUnitOption>): List<ServingUnitOption> =
+            listOf(unit) + options.filter { it.id != unit.id }
+
+        /**
+         * The unit a food opens with. "Default to Grams" is for new foods: one that was logged or
+         * saved before keeps its unit (#843).
+         */
+        fun openingUnitId(
+            selected: String?,
+            options: List<ServingUnitOption>,
+            prefersGrams: Boolean,
+            isNewFood: Boolean
+        ): String = initialUnitId(
+            preferredUnit = selected.takeUnless { prefersGrams && isNewFood },
+            options = options,
+            defaultToGrams = prefersGrams
+        )
+
+        /**
+         * The weight of a typed amount; null when it isn't one. Text that only shows [current]
+         * rounded ("0.67" of a 150 g unit is 100 g) keeps the exact weight.
+         */
+        fun gramsFor(typed: String, unit: ServingUnitOption, current: Double): Double? {
+            val quantity = ServingAmountExpression.evaluate(typed)?.takeIf { it > 0 } ?: return null
+            if (unit.gramsPerUnit > 0 && typed == formatQuantity(current / unit.gramsPerUnit)) return current
+            return quantity * unit.gramsPerUnit
+        }
 
         /**
          * Internal unit for a system-health restore whose nutrition totals are
@@ -75,11 +121,13 @@ data class ServingUnitOption(
 
         fun initialUnitId(
             preferredUnit: String?,
-            options: List<ServingUnitOption>
+            options: List<ServingUnitOption>,
+            defaultToGrams: Boolean = false
         ): String {
             val pickerOptions = pickerOptions(options)
             val preferredId = preferredUnit?.trim()?.lowercase(Locale.US)
             if (preferredId != null && pickerOptions.any { it.id == preferredId }) return preferredId
+            if (defaultToGrams) return grams.id
             return options.firstOrNull()?.id ?: grams.id
         }
 

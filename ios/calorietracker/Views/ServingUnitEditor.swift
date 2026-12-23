@@ -1,17 +1,20 @@
 import SwiftUI
 
-/// How much was eaten: the amount in a field, and its unit.
+/// How much was eaten: the amount in a field, and its unit. The unit menu can add one the user
+/// names, such as "yogurt" (#843).
 struct ServingUnitEditor: View {
     @Binding var quantityText: String
     @Binding var servingSizeGrams: Double
     @Binding var selectedUnitID: String
 
-    let unitOptions: [ServingUnitOption]
+    @Binding var unitOptions: [ServingUnitOption]
+    /// False when the food's weight is unknown. A new unit needs that weight too.
     var allowsGramUnit = true
     let focusRequest: Int
     var onEditingChanged: (Bool) -> Void
     var onClear: () -> Void
     @Environment(\.dynamicTypeSize) private var typeSize
+    @State private var isAddingUnit = false
 
     private var pickerOptions: [ServingUnitOption] {
         let options = ServingUnitOption.pickerOptions(for: unitOptions)
@@ -43,6 +46,13 @@ struct ServingUnitEditor: View {
                 unitControl
             }
         }
+        .sheet(isPresented: $isAddingUnit) {
+            AddServingUnitSheet(
+                // One of what is chosen now, or all of it when that is in grams.
+                weight: selectedOption.isGramUnit ? servingSizeGrams : selectedOption.gramsPerUnit,
+                onAdd: addUnit
+            )
+        }
     }
 
     private var quantityField: some View {
@@ -60,8 +70,8 @@ struct ServingUnitEditor: View {
             )
             .frame(minWidth: 56, maxWidth: typeSize.isAccessibilitySize ? .infinity : 104)
             .onChange(of: quantityText) { _, newValue in
-                guard let parsed = ServingAmountExpression.evaluate(newValue), parsed > 0 else { return }
-                servingSizeGrams = parsed * selectedOption.gramsPerUnit
+                guard let grams = Self.grams(typed: newValue, unit: selectedOption, current: servingSizeGrams) else { return }
+                servingSizeGrams = grams
             }
             .onChange(of: selectedUnitID) { _, _ in
                 syncQuantityTextToSelectedUnit()
@@ -91,13 +101,21 @@ struct ServingUnitEditor: View {
     /// Ends at the row's right edge, whatever the unit is.
     @ViewBuilder
     private var unitControl: some View {
-        if pickerOptions.count > 1 {
+        if pickerOptions.count > 1 || allowsGramUnit {
             Menu {
                 ForEach(pickerOptions) { option in
                     Button {
                         selectedUnitID = option.id
                     } label: {
                         Text(displayUnit(for: option, quantity: option.id == selectedUnitID ? selectedQuantity : nil))
+                    }
+                }
+                if allowsGramUnit {
+                    Divider()
+                    Button {
+                        isAddingUnit = true
+                    } label: {
+                        Label("Add Unit", systemImage: "plus")
                     }
                 }
             } label: {
@@ -116,6 +134,7 @@ struct ServingUnitEditor: View {
             }
             .buttonStyle(.plain)
             .fixedSize(horizontal: true, vertical: false)
+            .accessibilityIdentifier("food.unit")
         } else {
             Text(selectedUnitLabel)
                 .foregroundStyle(.secondary)
@@ -129,6 +148,13 @@ struct ServingUnitEditor: View {
         return option.displayUnit(for: quantity)
     }
 
+    /// Shows the same amount in the new unit.
+    private func addUnit(_ unit: ServingUnitOption) {
+        unitOptions = ServingUnitOption.adding(unit, to: unitOptions)
+        selectedUnitID = unit.id
+        quantityText = Self.formatQuantity(servingSizeGrams / unit.gramsPerUnit)
+    }
+
     private func syncQuantityTextToSelectedUnit() {
         let option = selectedOption
         let quantity = option.gramsPerUnit > 0 ? servingSizeGrams / option.gramsPerUnit : servingSizeGrams
@@ -138,12 +164,21 @@ struct ServingUnitEditor: View {
     private func finalizeQuantityExpression() {
         let trimmed = quantityText.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
-        guard let quantity = ServingAmountExpression.evaluate(trimmed), quantity > 0 else {
+        guard let quantity = ServingAmountExpression.evaluate(trimmed), quantity > 0,
+              let grams = Self.grams(typed: trimmed, unit: selectedOption, current: servingSizeGrams) else {
             syncQuantityTextToSelectedUnit()
             return
         }
         quantityText = Self.formatQuantity(quantity)
-        servingSizeGrams = quantity * selectedOption.gramsPerUnit
+        servingSizeGrams = grams
+    }
+
+    /// The weight of a typed amount; nil when it isn't one. Text that only shows `current` rounded
+    /// ("0.67" of a 150 g unit is 100 g) keeps the exact weight.
+    static func grams(typed text: String, unit: ServingUnitOption, current: Double) -> Double? {
+        guard let quantity = ServingAmountExpression.evaluate(text), quantity > 0 else { return nil }
+        if unit.gramsPerUnit > 0, text == formatQuantity(current / unit.gramsPerUnit) { return current }
+        return quantity * unit.gramsPerUnit
     }
 
     static func formatQuantity(_ value: Double) -> String {
@@ -182,6 +217,67 @@ struct ServingUnitEditor: View {
     }
 }
 
+/// Names a unit and says what one weighs.
+private struct AddServingUnitSheet: View {
+    let onAdd: (ServingUnitOption) -> Void
+
+    @Environment(\.dismiss) private var dismiss
+    @State private var name = ""
+    @State private var weight: String
+    @FocusState private var nameIsFocused: Bool
+
+    init(weight: Double, onAdd: @escaping (ServingUnitOption) -> Void) {
+        self.onAdd = onAdd
+        _weight = State(initialValue: ServingUnitEditor.formatQuantity(weight))
+    }
+
+    private var unit: ServingUnitOption? {
+        ServingUnitEditor.parseDecimal(weight).flatMap { ServingUnitOption.custom(named: name, grams: $0) }
+    }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    TextField("Name", text: $name)
+                        .textInputAutocapitalization(.never)
+                        .focused($nameIsFocused)
+                        .accessibilityIdentifier("food.unit.name")
+                    FoodNutrientRow(label: "Weight of One", unit: "g") {
+                        TextField("0", text: $weight)
+                            .keyboardType(.decimalPad)
+                            .multilineTextAlignment(.trailing)
+                            .frame(maxWidth: 110)
+                            .accessibilityIdentifier("food.unit.weight")
+                    }
+                } footer: {
+                    Text("Like “yogurt”, “can” or “bowl”. The total weight and calories stay the same.")
+                }
+                .listRowBackground(AppColors.appCard)
+            }
+            .settingsList()
+            .navigationTitle("Add Unit")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { dismiss() }
+                }
+                FoodBarTitle(title: String(localized: "Add Unit"))
+                ToolbarItem(placement: .confirmationAction) {
+                    FoodMainActionButton("Add") {
+                        guard let unit else { return }
+                        onAdd(unit)
+                        dismiss()
+                    }
+                    .disabled(unit == nil)
+                }
+            }
+            .onAppear { nameIsFocused = true }
+        }
+        .presentationDetents([.medium, .large])
+    }
+}
+
 private extension String {
     func trimmingTrailingZeros() -> String {
         var value = self
@@ -196,6 +292,35 @@ private extension String {
 }
 
 extension ServingUnitOption {
+    static let maximumNameLength = 24
+
+    /// A unit the user typed, or nil when the name or weight can't be one. Grams are always there.
+    static func custom(named name: String, grams: Double) -> ServingUnitOption? {
+        let name = String(name.trimmingCharacters(in: .whitespacesAndNewlines).prefix(maximumNameLength))
+        let unit = ServingUnitOption(unit: name, gramsPerUnit: grams, custom: true)
+        return unit.isValid && !unit.isGramUnit && grams.isFinite ? unit : nil
+    }
+
+    /// `options` with `unit` first, so it survives the four that are kept. It replaces one of the same name.
+    static func adding(_ unit: ServingUnitOption, to options: [ServingUnitOption]) -> [ServingUnitOption] {
+        [unit] + options.filter { $0.id != unit.id }
+    }
+
+    /// The unit a food opens with. "Default to Grams" is for new foods: one that was logged or saved
+    /// before keeps its unit (#843).
+    static func openingUnitID(
+        selected: String?,
+        options: [ServingUnitOption],
+        prefersGrams: Bool,
+        isNewFood: Bool
+    ) -> String {
+        initialUnitID(
+            preferredUnit: prefersGrams && isNewFood ? nil : selected,
+            options: options,
+            defaultToGrams: prefersGrams
+        )
+    }
+
     static func normalizedOptions(_ options: [ServingUnitOption], totalGrams: Double) -> [ServingUnitOption] {
         var seen = Set<String>()
         var normalized: [ServingUnitOption] = []

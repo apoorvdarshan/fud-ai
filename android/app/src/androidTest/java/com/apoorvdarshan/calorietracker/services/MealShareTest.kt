@@ -38,7 +38,9 @@ class MealShareTest {
             zinc = 2.1, vitaminA = 120.0, vitaminC = 9.5, vitaminD = 2.5, vitaminB12 = 0.9, vitaminE = 3.2,
             vitaminK = 14.0, folate = 60.0, omega3 = 1.2,
             servingSizeGrams = 135.0,
-            servingUnitOptions = listOf(ServingUnitOption("cup", 90.0, 1.5), ServingUnitOption("g", 1.0)),
+            servingUnitOptions = listOf(
+                ServingUnitOption("cup", 90.0, 1.5), ServingUnitOption("jar", 45.0, custom = true), ServingUnitOption("g", 1.0)
+            ),
             selectedServingUnit = "cup", selectedServingQuantity = 1.5,
             customNote = "with oat milk", progressiveMeal = true,
             ingredients = listOf(
@@ -61,7 +63,7 @@ class MealShareTest {
     /** The exact keys iOS writes, so a link made on either platform imports on the other. */
     @Test fun readsTheSharedPayloadKeys() {
         val payload = """{"v":1,"meals":[{"name":"Toast","calories":180,"protein":6,"carbs":30,"fat":3,
-            "mealType":"lunch","servingSizeGrams":60,"servingUnitOptions":[{"unit":"slice","gramsPerUnit":30,"quantity":2}],
+            "mealType":"lunch","servingSizeGrams":60,"servingUnitOptions":[{"unit":"slice","gramsPerUnit":30,"quantity":2},{"unit":"crust","gramsPerUnit":15,"custom":true}],
             "selectedServingUnit":"slice","selectedServingQuantity":2,
             "ingredients":[{"name":"Bread","grams":60,"calories":180,"protein":6,"carbs":30,"fat":3,"emoji":"🍞"}],
             "productMetadata":{"barcode":"123","allergens":["en:gluten"],"novaGroup":4,"imageUrl":"https://x.test/i.jpg"}}]}"""
@@ -69,7 +71,10 @@ class MealShareTest {
         val toast = MealShare.meals(Uri.parse("fudai://add-meal?d=$d"))!!.single()
         assertEquals(MealType.LUNCH, toast.mealType)
         assertEquals(60.0, toast.servingSizeGrams!!, 0.0)
-        assertEquals(listOf(ServingUnitOption("slice", 30.0, 2.0)), toast.servingUnitOptions)
+        assertEquals(
+            listOf(ServingUnitOption("slice", 30.0, 2.0), ServingUnitOption("crust", 15.0, custom = true)),
+            toast.servingUnitOptions
+        )
         assertEquals("slice", toast.selectedServingUnit)
         assertEquals(2.0, toast.selectedServingQuantity!!, 0.0)
         assertEquals("🍞", toast.ingredients.single().emoji)

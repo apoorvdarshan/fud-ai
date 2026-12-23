@@ -1382,6 +1382,9 @@
     <string name="copy_meal_format">Копировать: %1$s</string>
     <string name="ingredients_title">Ингредиенты</string>
     <string name="ingredients_empty">Разбивки по ингредиентам пока нет</string>
+    <string name="serving_unit_add">Добавить единицу</string>
+    <string name="serving_unit_weight">Вес одной штуки</string>
+    <string name="serving_unit_help">Например, «йогурт», «банка» или «миска». Общий вес и калории не изменятся.</string>
     <string name="ingredients_add">Добавить ингредиент</string>
     <string name="ingredients_edit">Изменить ингредиент</string>
     <string name="ingredients_remove">Убрать</string>

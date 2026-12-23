@@ -182,6 +182,8 @@ nonisolated struct ServingUnitOption: Codable, Hashable, Identifiable {
     var unit: String
     var gramsPerUnit: Double
     var quantity: Double?
+    /// True for a unit the user typed (#843). The AI and the food databases name theirs in English.
+    var custom: Bool?
 
     var id: String { normalizedUnit }
 
@@ -214,17 +216,27 @@ nonisolated struct ServingUnitOption: Codable, Hashable, Identifiable {
         return totalGrams / gramsPerUnit
     }
 
-    func displayUnit(for quantity: Double?) -> String {
+    /// The unit for `quantity`, with an English plural. A unit the user typed stays as typed when
+    /// the app isn't in English, because "2 Bechers" is wrong.
+    func displayUnit(for quantity: Double?, appIsEnglish: Bool = Self.appIsEnglish) -> String {
         guard let quantity, abs(quantity - 1) > 0.0001 else { return unit }
-        switch normalizedUnit {
+        if custom == true, !appIsEnglish { return unit }
+        let name = normalizedUnit
+        switch name {
         case "g", "gram", "grams", "kg", "mg", "ml", "l", "oz", "fl oz", "tbsp", "tsp":
             return unit
-        case "piece":
-            return "pieces"
+        case _ where ["ss", "x", "ch", "sh"].contains(where: name.hasSuffix):
+            return "\(unit)es"
+        case _ where name.hasSuffix("s"):
+            return unit
+        case _ where name.hasSuffix("y") && !["ay", "ey", "oy", "uy"].contains(where: name.hasSuffix):
+            return "\(unit.dropLast())ies"
         default:
-            return unit.hasSuffix("s") ? unit : "\(unit)s"
+            return "\(unit)s"
         }
     }
+
+    private static let appIsEnglish = Bundle.main.preferredLocalizations.first?.hasPrefix("en") ?? true
 }
 
 struct FoodMeasurementSettings {

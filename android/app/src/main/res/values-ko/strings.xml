@@ -1310,6 +1310,9 @@
     <string name="copy_meal_format">%1$s 복사</string>
     <string name="ingredients_title">재료</string>
     <string name="ingredients_empty">아직 재료 구성이 없습니다</string>
+    <string name="serving_unit_add">단위 추가</string>
+    <string name="serving_unit_weight">한 개의 무게</string>
+    <string name="serving_unit_help">“요거트”, “캔”, “그릇”처럼 입력하세요. 총 무게와 칼로리는 그대로예요.</string>
     <string name="ingredients_add">재료 추가</string>
     <string name="ingredients_edit">재료 편집</string>
     <string name="ingredients_remove">제거</string>

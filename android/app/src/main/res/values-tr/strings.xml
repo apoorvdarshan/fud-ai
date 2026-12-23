@@ -1441,6 +1441,9 @@
     <string name="copy_meal_format">%1$s Kopyala</string>
     <string name="ingredients_title">Malzemeler</string>
     <string name="ingredients_empty">Henüz malzeme dökümü yok</string>
+    <string name="serving_unit_add">Birim Ekle</string>
+    <string name="serving_unit_weight">Bir Tanesinin Ağırlığı</string>
+    <string name="serving_unit_help">Örneğin “yoğurt”, “kutu” veya “kâse”. Toplam ağırlık ve kalori aynı kalır.</string>
     <string name="ingredients_add">Malzeme Ekle</string>
     <string name="ingredients_edit">Malzemeyi Düzenle</string>
     <string name="ingredients_remove">Kaldır</string>

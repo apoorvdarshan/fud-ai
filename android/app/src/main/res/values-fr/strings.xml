@@ -1321,6 +1321,9 @@
     <string name="copy_meal_format">Copier %1$s</string>
     <string name="ingredients_title">Ingrédients</string>
     <string name="ingredients_empty">Pas encore de détail des ingrédients</string>
+    <string name="serving_unit_add">Ajouter une unité</string>
+    <string name="serving_unit_weight">Poids d’une unité</string>
+    <string name="serving_unit_help">Par exemple « yaourt », « canette » ou « bol ». Le poids total et les calories ne changent pas.</string>
     <string name="ingredients_add">Ajouter un ingrédient</string>
     <string name="ingredients_edit">Modifier l’ingrédient</string>
     <string name="ingredients_remove">Retirer</string>

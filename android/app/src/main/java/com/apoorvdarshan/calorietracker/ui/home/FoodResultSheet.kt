@@ -96,6 +96,8 @@ fun FoodResultSheet(
     analysis: FoodAnalysis,
     imageBytesList: List<ByteArray> = emptyList(),
     preferGramsByDefault: Boolean = false,
+    /** False for a food that was logged or saved before, which keeps its serving unit (#843). */
+    isNewFood: Boolean = true,
     /** Opt-in amino acid estimates (#491) add their rows to More Nutrition. */
     aminoAcidsEnabled: Boolean = false,
     profile: UserProfile? = null,
@@ -151,13 +153,15 @@ fun FoodResultSheet(
             }
         )
     }
-    val initialServingUnit = if (servingSizeIsKnown && preferGramsByDefault) {
-        ServingUnitOption.grams.unit
-    } else {
-        analysis.selectedServingUnit
-    }
     var selectedServingUnitId by rememberSaveable(analysis, preferGramsByDefault) {
-        mutableStateOf(ServingUnitOption.initialUnitId(initialServingUnit, servingUnitOptions))
+        mutableStateOf(
+            ServingUnitOption.openingUnitId(
+                selected = analysis.selectedServingUnit,
+                options = servingUnitOptions,
+                prefersGrams = servingSizeIsKnown && preferGramsByDefault,
+                isNewFood = isNewFood
+            )
+        )
     }
     var baseServingGrams by rememberSaveable(analysis) { mutableStateOf(analysis.servingSizeGrams) }
     var servingGrams by rememberSaveable(analysis) { mutableStateOf(analysis.servingSizeGrams) }
@@ -568,8 +572,8 @@ fun FoodResultSheet(
                     quantityText = servingQuantityText,
                     onQuantityChange = { newValue ->
                         servingQuantityText = newValue
-                        ServingAmountExpression.evaluate(newValue)?.takeIf { it > 0 }?.let {
-                            servingGrams = it * selectedServingOption.gramsPerUnit
+                        ServingUnitOption.gramsFor(newValue, selectedServingOption, servingGrams)?.let {
+                            servingGrams = it
                         }
                     },
                     selectedUnitId = selectedServingUnitId,
@@ -585,6 +589,11 @@ fun FoodResultSheet(
                     showGramTotal = servingSizeIsKnown,
                     menuExpanded = servingMenuExpanded,
                     onMenuExpandedChange = { servingMenuExpanded = it },
+                    onAddUnit = { unit ->
+                        servingUnitOptions = ServingUnitOption.adding(unit, servingUnitOptions)
+                        selectedServingUnitId = unit.id
+                        servingQuantityText = ServingUnitOption.formatQuantity(servingGrams / unit.gramsPerUnit)
+                    },
                     gramUnit = stringResource(R.string.unit_g)
                 )
             }

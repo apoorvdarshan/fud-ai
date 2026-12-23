@@ -6,6 +6,7 @@ import com.apoorvdarshan.calorietracker.models.FoodEntry
 import com.apoorvdarshan.calorietracker.models.FoodPlanning
 import com.apoorvdarshan.calorietracker.models.FoodSource
 import com.apoorvdarshan.calorietracker.models.MealType
+import com.apoorvdarshan.calorietracker.models.ServingUnitOption
 import com.apoorvdarshan.calorietracker.models.WaterEntry
 import com.apoorvdarshan.calorietracker.models.WeightEntry
 import com.apoorvdarshan.calorietracker.models.WorkoutClarification
@@ -825,7 +826,9 @@ class VoiceToolExecutor(
             discard = { ports.discardFoodImages(it.allImageFilenames) }
         ) { id, timestamp, meal ->
             val filenames = if (draft.images.isEmpty()) emptyList() else ports.storeFoodImages(draft.images)
-            foodEntryFromAnalysis(analysis, id, timestamp, meal, servings, draft.source, filenames)
+            // The label saved for a barcode is not a new food, so it keeps its unit (#843).
+            val prefersGrams = draft.source != FoodSource.NUTRITION_LABEL && ports.preferGramsByDefault()
+            foodEntryFromAnalysis(analysis, id, timestamp, meal, servings, draft.source, filenames, prefersGrams)
         }
     }
 
@@ -1444,9 +1447,12 @@ class VoiceToolExecutor(
             meal: MealType,
             servings: Double,
             source: FoodSource,
-            imageFilenames: List<String>
+            imageFilenames: List<String>,
+            /** "Default to Grams" for a new food, as on the review sheet. */
+            prefersGrams: Boolean = false
         ): FoodEntry {
             fun s(value: Double?) = value?.let { it * servings }
+            val inGrams = prefersGrams && analysis.servingSizeIsKnown
             return FoodEntry(
                 id = id,
                 name = analysis.name,
@@ -1491,12 +1497,14 @@ class VoiceToolExecutor(
                     emptyList()
                 },
                 selectedServingUnit = if (analysis.servingSizeIsKnown) {
-                    analysis.selectedServingUnit?.takeIf { analysis.servingUnitOptions.isNotEmpty() }
+                    (if (inGrams) ServingUnitOption.grams.unit else analysis.selectedServingUnit)
+                        ?.takeIf { analysis.servingUnitOptions.isNotEmpty() }
                 } else {
                     "serving"
                 },
                 selectedServingQuantity = if (analysis.servingSizeIsKnown) {
-                    analysis.selectedServingQuantity?.takeIf { analysis.servingUnitOptions.isNotEmpty() }?.times(servings)
+                    (if (inGrams) analysis.servingSizeGrams else analysis.selectedServingQuantity)
+                        ?.takeIf { analysis.servingUnitOptions.isNotEmpty() }?.times(servings)
                 } else {
                     // Without a known mass the analysis amount is a count of logged servings (a
                     // saved label can hold two), so [servings] multiplies it instead of replacing it.

@@ -4,6 +4,80 @@ import Testing
 
 struct ServingUnitEditorTests {
 
+    // MARK: - Units (#843). Android's ServingUnitOptionTest checks the same cases.
+
+    private let container = ServingUnitOption(unit: "container", gramsPerUnit: 170, quantity: 1)
+    private let yogurt = ServingUnitOption(unit: "yogurt", gramsPerUnit: 150, custom: true)
+
+    @Test func defaultToGramsIsOnlyForNewFoods() {
+        func opens(_ selected: String?, prefersGrams: Bool, isNewFood: Bool) -> String {
+            ServingUnitOption.openingUnitID(
+                selected: selected, options: [container], prefersGrams: prefersGrams, isNewFood: isNewFood
+            )
+        }
+        #expect(opens("container", prefersGrams: false, isNewFood: true) == "container")
+        #expect(opens("container", prefersGrams: true, isNewFood: true) == "g")
+        #expect(opens("container", prefersGrams: true, isNewFood: false) == "container")
+        #expect(opens("g", prefersGrams: false, isNewFood: false) == "g")
+        // Without a chosen unit the setting still decides.
+        #expect(opens(nil, prefersGrams: true, isNewFood: false) == "g")
+        #expect(opens(nil, prefersGrams: false, isNewFood: false) == "container")
+    }
+
+    @Test func aTypedUnitNeedsANameAndAWeight() {
+        #expect(ServingUnitOption.custom(named: "  yogurt ", grams: 150) == yogurt)
+        for name in ["", "  ", "g", "Grams"] {
+            #expect(ServingUnitOption.custom(named: name, grams: 150) == nil)
+        }
+        for grams in [0, -1, Double.nan, .infinity] {
+            #expect(ServingUnitOption.custom(named: "yogurt", grams: grams) == nil)
+        }
+        #expect(ServingUnitOption.custom(named: String(repeating: "a", count: 60), grams: 1)?.unit.count == 24)
+    }
+
+    @Test func aTypedUnitIsKeptWhenTheFoodOpensAgain() {
+        let four = ["cup", "slice", "bowl", "container"].map { ServingUnitOption(unit: $0, gramsPerUnit: 100) }
+        let options = ServingUnitOption.adding(yogurt, to: four)
+        #expect(options.map(\.unit) == ["yogurt", "cup", "slice", "bowl", "container"])
+        let reopened = ServingUnitOption.normalizedOptions(options, totalGrams: 300)
+        #expect(reopened.map(\.unit) == ["yogurt", "cup", "slice", "bowl"])
+        #expect(reopened.first == ServingUnitOption(unit: "yogurt", gramsPerUnit: 150, quantity: 2, custom: true))
+
+        // The same name replaces the unit instead of listing it twice.
+        let heavier = ServingUnitOption(unit: "Container", gramsPerUnit: 180, custom: true)
+        #expect(ServingUnitOption.adding(heavier, to: [container]) == [heavier])
+    }
+
+    @Test func changingTheUnitKeepsTheExactWeight() {
+        #expect(ServingUnitEditor.formatQuantity(100.0 / 150) == "0.67")
+        #expect(ServingUnitEditor.grams(typed: "0.67", unit: yogurt, current: 100) == 100)
+        #expect(ServingUnitEditor.grams(typed: "2", unit: yogurt, current: 100) == 300)
+        #expect(ServingUnitEditor.grams(typed: "1+0.5", unit: yogurt, current: 100) == 225)
+        for text in ["", "0", "abc"] {
+            #expect(ServingUnitEditor.grams(typed: text, unit: yogurt, current: 100) == nil)
+        }
+    }
+
+    @Test func pluralsAreEnglishAndTypedUnitsStayAsTypedElsewhere() {
+        func two(_ unit: String, custom: Bool? = nil, english: Bool = true) -> String {
+            ServingUnitOption(unit: unit, gramsPerUnit: 100, custom: custom).displayUnit(for: 2, appIsEnglish: english)
+        }
+        let plurals = [
+            "yogurt": "yogurts", "piece": "pieces", "box": "boxes", "glass": "glasses", "pouch": "pouches",
+            "dish": "dishes", "berry": "berries", "tray": "trays", "chips": "chips", "ml": "ml", "fl oz": "fl oz",
+        ]
+        for (unit, plural) in plurals { #expect(two(unit, custom: true) == plural) }
+        #expect(two("Becher", custom: true, english: false) == "Becher")
+        #expect(two("slice", english: false) == "slices")
+        #expect(yogurt.displayUnit(for: 1) == "yogurt")
+    }
+
+    @Test func unitsSavedBeforeStillLoad() throws {
+        let old = Data(#"{"unit":"container","gramsPerUnit":170,"quantity":1}"#.utf8)
+        #expect(try JSONDecoder().decode(ServingUnitOption.self, from: old) == container)
+        #expect(try JSONDecoder().decode(ServingUnitOption.self, from: JSONEncoder().encode(yogurt)) == yogurt)
+    }
+
     // MARK: - Serving calculator
 
     @Test func calculatorEvaluatesCommonServingAdjustments() {

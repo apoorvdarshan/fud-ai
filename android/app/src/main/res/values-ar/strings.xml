@@ -1362,6 +1362,9 @@
     <string name="copy_meal_format">نسخ %1$s</string>
     <string name="ingredients_title">المكوّنات</string>
     <string name="ingredients_empty">لا يوجد تفصيل للمكوّنات بعد</string>
+    <string name="serving_unit_add">إضافة وحدة</string>
+    <string name="serving_unit_weight">وزن الواحدة</string>
+    <string name="serving_unit_help">مثل «زبادي» أو «علبة» أو «وعاء». يبقى الوزن الإجمالي والسعرات الحرارية كما هما.</string>
     <string name="ingredients_add">إضافة مكوّن</string>
     <string name="ingredients_edit">تعديل المكوّن</string>
     <string name="ingredients_remove">إزالة</string>

@@ -51,6 +51,10 @@
       "how": "Tap the food on Home to change its amount, nutrients, meal, date or photos. Swipe it left to delete it or make it a favorite. Press and hold to select several."
     },
     {
+      "topic": "Log food by pieces, cups or your own unit instead of grams",
+      "how": "On the review screen, or after tapping a logged food, tap the unit next to Quantity. Add Unit there makes a new one, such as “yogurt”, from its name and the weight of one. The food keeps that unit when it is logged again. Settings → App Settings → Default to Grams opens new foods in grams."
+    },
+    {
       "topic": "Food that repeats",
       "how": "Tap a logged food on Home, then Repeat…, and choose the days and time. It then logs itself. Pause, change or stop it in + → Reuse Meal → Recent, under Repeating."
     },
@@ -145,6 +149,10 @@
       "topic": "Talking to the app live",
       "ios": "Tap the assistant button on Home. Settings → Voice Assistant has the provider, voice, language, mascot, saving conversations to Coach, and Open It Faster for Siri, Control Center and the Action button.",
       "android": "Tap the assistant button on Home. Settings → Voice Assistant has the provider, voice, language, mascot, saving conversations to Coach, and Open It Faster for the Quick Settings tile and Home Screen widget."
+    },
+    {
+      "topic": "Hide the assistant button on Home and Workouts",
+      "how": "Turn on Settings → App Settings → Hide in-app voice shortcut."
     },
     {
       "topic": "Voice typing",

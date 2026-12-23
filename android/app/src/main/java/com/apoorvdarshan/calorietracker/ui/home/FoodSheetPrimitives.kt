@@ -35,6 +35,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Bedtime
 import androidx.compose.material.icons.filled.Cancel
 import androidx.compose.material.icons.filled.Check
@@ -81,6 +82,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -108,6 +110,7 @@ import com.apoorvdarshan.calorietracker.ui.components.DateWheelPicker
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialog
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialogActions
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassTextField
+import com.apoorvdarshan.calorietracker.ui.components.GlassAlertDialog
 import com.apoorvdarshan.calorietracker.ui.components.GlassDropdownMenu
 import com.apoorvdarshan.calorietracker.ui.components.LocalEnergyUnit
 import com.apoorvdarshan.calorietracker.ui.components.OnCalorie
@@ -785,8 +788,11 @@ internal fun ServingQuantityCard(
     showGramTotal: Boolean = true,
     menuExpanded: Boolean,
     onMenuExpandedChange: (Boolean) -> Unit,
+    /** Adds a unit the user names, such as "yogurt" (#843). It needs the food's weight, like grams. */
+    onAddUnit: (ServingUnitOption) -> Unit,
     gramUnit: String
 ) {
+    var addingUnit by rememberSaveable { mutableStateOf(false) }
     val allPickerOptions = ServingUnitOption.pickerOptions(unitOptions)
     val pickerOptions = if (allowGramUnit) allPickerOptions else allPickerOptions.filterNot { it.isGramUnit }
     val selectedOption = pickerOptions.firstOrNull { it.id == selectedUnitId }
@@ -905,10 +911,11 @@ internal fun ServingQuantityCard(
                 }
             }
             Spacer(Modifier.width(10.dp))
-            if (pickerOptions.size > 1) {
+            if (pickerOptions.size > 1 || allowGramUnit) {
                 Box {
                     Row(
                         modifier = Modifier
+                            .testTag("food.unit")
                             .clip(SheetFieldShape)
                             .clickable {
                                 dismissKeyboard()
@@ -937,7 +944,7 @@ internal fun ServingQuantityCard(
                     SheetGlassDropdownMenu(
                         expanded = menuExpanded,
                         onDismissRequest = { onMenuExpandedChange(false) },
-                        menuWidth = 150.dp
+                        menuWidth = 180.dp
                     ) {
                         for (option in pickerOptions) {
                             val optionLabel = displayUnit(
@@ -951,6 +958,16 @@ internal fun ServingQuantityCard(
                                 onClick = {
                                     onSelectedUnitChange(option.id)
                                     onMenuExpandedChange(false)
+                                }
+                            )
+                        }
+                        if (allowGramUnit) {
+                            SheetGlassDropdownMenuItem(
+                                label = stringResource(R.string.serving_unit_add),
+                                leadingIcon = Icons.Filled.Add,
+                                onClick = {
+                                    onMenuExpandedChange(false)
+                                    addingUnit = true
                                 }
                             )
                         }
@@ -1012,6 +1029,55 @@ internal fun ServingQuantityCard(
             }
         }
     }
+
+    if (addingUnit) {
+        AddServingUnitDialog(
+            // One of what is chosen now, or all of it when that is in grams.
+            weight = if (selectedOption.isGramUnit) servingSizeGrams else selectedOption.gramsPerUnit,
+            gramUnit = gramUnit,
+            onAdd = onAddUnit,
+            onDismiss = { addingUnit = false }
+        )
+    }
+}
+
+/** Names a unit and says what one weighs. */
+@Composable
+private fun AddServingUnitDialog(
+    weight: Double,
+    gramUnit: String,
+    onAdd: (ServingUnitOption) -> Unit,
+    onDismiss: () -> Unit
+) {
+    var name by rememberSaveable { mutableStateOf("") }
+    var weightText by rememberSaveable { mutableStateOf(ServingUnitOption.formatQuantity(weight)) }
+    val unit = ServingUnitOption.parseQuantity(weightText)?.let { ServingUnitOption.customUnit(name, it) }
+    GlassAlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.serving_unit_add)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                IngredientField(stringResource(R.string.sheet_name), name, { name = it })
+                IngredientField(stringResource(R.string.serving_unit_weight), weightText, { weightText = it }, gramUnit)
+                Text(
+                    stringResource(R.string.serving_unit_help),
+                    fontSize = 13.sp,
+                    lineHeight = 17.sp,
+                    color = sheetGrey,
+                    modifier = Modifier.padding(horizontal = 4.dp)
+                )
+            }
+        },
+        confirmButton = {
+            TextButton(enabled = unit != null, onClick = {
+                unit?.let(onAdd)
+                onDismiss()
+            }) { Text(stringResource(R.string.coach_proposal_add)) }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
+        }
+    )
 }
 
 @Composable

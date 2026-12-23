@@ -1321,6 +1321,9 @@
     <string name="copy_meal_format">Copiar %1$s</string>
     <string name="ingredients_title">Ingredientes</string>
     <string name="ingredients_empty">Aún no hay desglose de ingredientes</string>
+    <string name="serving_unit_add">Añadir unidad</string>
+    <string name="serving_unit_weight">Peso de una</string>
+    <string name="serving_unit_help">Por ejemplo, «yogur», «lata» o «bol». El peso total y las calorías no cambian.</string>
     <string name="ingredients_add">Añadir ingrediente</string>
     <string name="ingredients_edit">Editar ingrediente</string>
     <string name="ingredients_remove">Quitar</string>

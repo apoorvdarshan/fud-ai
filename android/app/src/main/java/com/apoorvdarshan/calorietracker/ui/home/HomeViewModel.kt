@@ -176,6 +176,9 @@ data class HomeUiState(
             pendingUsesSavedBarcodeLabel -> RecipeServings.isLoggedPortion(pendingAnalysis?.servingUnitOptions.orEmpty())
             else -> false
         }
+    /** False for Saved Meals and a saved barcode label, which keep their serving unit (#843). */
+    val pendingReviewIsNewFood: Boolean
+        get() = pendingReviewSource == null && !pendingUsesSavedBarcodeLabel
     val activeFast: FastingSession? get() = fastingSessions.lastOrNull { it.isActive }
     fun isFavorite(entry: FoodEntry): Boolean = entry.favoriteKey in favoriteKeys
 }

@@ -1279,6 +1279,7 @@ DisposableEffect(lifecycleOwner, vm) {
             analysis = analysis,
             imageBytesList = ui.pendingImageBytesList,
             preferGramsByDefault = ui.preferGramsByDefault,
+            isNewFood = ui.pendingReviewIsNewFood,
             aminoAcidsEnabled = ui.aminoAcidEstimatesEnabled,
             profile = ui.profile,
             dayEntries = ui.todayEntries,

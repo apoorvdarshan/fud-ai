@@ -27,7 +27,7 @@
   "activity_factors": "Zittend: 1,2 · Licht: 1,375 · Gemiddeld: 1,465 · Actief: 1,55 · Zeer actief: 1,725 · Extreem actief: 1,9",
   "sec_target": "Caloriedoel voor je doel",
   "target_name": "Doel en tempo",
-  "target_body": "Je weektempo wordt een dagelijks verschil met je onderhoud: eronder om af te vallen, erboven om aan te komen. Berekende doelen blijven tussen 800 en 6.000 kcal, dus het kan langzamer gaan dan het tempo dat je koos. AI kan de cijfers verfijnen, maar je telefoon weigert een antwoord dat niet klopt of te ver van de formules afwijkt.",
+  "target_body": "Je weektempo wordt een dagelijks verschil met je onderhoud: eronder om af te vallen, erboven om aan te komen. Berekende doelen blijven tussen 800 en 6.000 kcal, dus het kan langzamer gaan dan het tempo dat je koos. AI kan de cijfers verfijnen, maar alleen een beetje: je telefoon houdt ze dicht bij je logs, ‘Energieverbruik’ of de formule en weigert een antwoord dat niet klopt.",
   "target_formula": "Dagelijks verschil = weektempo(kg) × 7.700 ÷ 7\n1 kg ≈ 7.700 kcal · 1 lb ≈ 3.500 kcal",
   "forecast_name": "Gewichtsvoorspelling",
   "forecast_body": "Laat zien wanneer je je streefgewicht zou kunnen bereiken als je je vanaf morgen aan je caloriedoel houdt, en waar je recente tempo naartoe leidt. Daarvoor zijn 7 volledig gelogde dagen in de laatste 3 weken en 2 wegingen nodig. Een lichter lichaam heeft minder energie nodig en een zwaarder lichaam meer, dus het gaat na verloop van tijd langzamer. Het datumbereik laat zien hoe onzeker de voorspelling is.",

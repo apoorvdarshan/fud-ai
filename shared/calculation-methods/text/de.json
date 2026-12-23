@@ -27,7 +27,7 @@
   "activity_factors": "Sitzend: 1,2 · Leicht: 1,375 · Mittel: 1,465 · Aktiv: 1,55 · Sehr aktiv: 1,725 · Extrem aktiv: 1,9",
   "sec_target": "Kalorienziel für dein Ziel",
   "target_name": "Ziel und Tempo",
-  "target_body": "Aus deinem Wochentempo wird ein täglicher Abstand zum Erhaltungsbedarf: darunter zum Abnehmen, darüber zum Zunehmen. Berechnete Ziele bleiben zwischen 800 und 6.000 kcal, daher kann es langsamer vorangehen als im gewählten Tempo. Die KI kann die Werte verfeinern, aber dein Telefon lehnt Antworten ab, die nicht aufgehen oder zu weit von den Formeln abweichen.",
+  "target_body": "Aus deinem Wochentempo wird ein täglicher Abstand zum Erhaltungsbedarf: darunter zum Abnehmen, darüber zum Zunehmen. Berechnete Ziele bleiben zwischen 800 und 6.000 kcal, daher kann es langsamer vorangehen als im gewählten Tempo. Die KI kann die Werte verfeinern, aber nur ein wenig: Dein Telefon hält sie nah an deinen Einträgen, am „Energieverbrauch“ oder an der Formel und lehnt Antworten ab, die nicht aufgehen.",
   "target_formula": "Täglicher Abstand = Wochentempo(kg) × 7.700 ÷ 7\n1 kg ≈ 7.700 kcal · 1 lb ≈ 3.500 kcal",
   "forecast_name": "Gewichtsprognose",
   "forecast_body": "Zeigt, wann du dein Zielgewicht erreichen könntest, wenn du ab morgen dein Kalorienziel einhältst, und wohin dein Tempo der letzten Zeit führt. Nötig sind 7 vollständig erfasste Tage in den letzten 3 Wochen und 2 Gewichtseinträge. Ein leichterer Körper braucht weniger Energie, ein schwererer mehr. Deshalb wird der Fortschritt mit der Zeit langsamer. Der Datumsbereich zeigt, wie unsicher die Prognose ist.",

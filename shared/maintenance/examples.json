@@ -294,5 +294,268 @@
       "expected": {"points": [], "total": 0, "equivalentKg": 0.0, "maintenance": 2200, "remainingToGoal": 38500},
       "nearest": [["2026-03-07", null]]
     }
+  ],
+  "aiAnswers": [
+    {
+      "name": "formula, inside 12%",
+      "person": {"gender": "male", "age": 30, "heightCm": 176, "weightKg": 75.2, "activityLevel": "moderate", "goal": "maintain", "weeklyChangeKg": null, "trainsOutsideApp": false},
+      "energyBurn": null,
+      "logs": null,
+      "answer": {"maintenance": 2600, "calories": 2600, "protein": 120, "carbs": 428, "fat": 45},
+      "appMaintenance": 2500,
+      "expected": {"maintenance": 2600, "calories": 2600, "protein": 120, "carbs": 431, "fat": 44, "keepsReason": true}
+    },
+    {
+      "name": "formula, far below",
+      "person": {"gender": "male", "age": 30, "heightCm": 176, "weightKg": 75.2, "activityLevel": "moderate", "goal": "maintain", "weeklyChangeKg": null, "trainsOutsideApp": false},
+      "energyBurn": null,
+      "logs": null,
+      "answer": {"maintenance": 1300, "calories": 1300, "protein": 120, "carbs": 103, "fat": 45},
+      "appMaintenance": 2500,
+      "expected": {"maintenance": 2200, "calories": 2200, "protein": 120, "carbs": 331, "fat": 44, "keepsReason": false}
+    },
+    {
+      "name": "formula, far above",
+      "person": {"gender": "male", "age": 30, "heightCm": 176, "weightKg": 75.2, "activityLevel": "moderate", "goal": "maintain", "weeklyChangeKg": null, "trainsOutsideApp": false},
+      "energyBurn": null,
+      "logs": null,
+      "answer": {"maintenance": 4200, "calories": 4200, "protein": 120, "carbs": 828, "fat": 45},
+      "appMaintenance": 2500,
+      "expected": {"maintenance": 2800, "calories": 2800, "protein": 120, "carbs": 481, "fat": 44, "keepsReason": false}
+    },
+    {
+      "name": "formula, on the lower edge",
+      "person": {"gender": "male", "age": 30, "heightCm": 176, "weightKg": 75.2, "activityLevel": "moderate", "goal": "maintain", "weeklyChangeKg": null, "trainsOutsideApp": false},
+      "energyBurn": null,
+      "logs": null,
+      "answer": {"maintenance": 2200, "calories": 2200, "protein": 120, "carbs": 328, "fat": 45},
+      "appMaintenance": 2500,
+      "expected": {"maintenance": 2200, "calories": 2200, "protein": 120, "carbs": 331, "fat": 44, "keepsReason": true}
+    },
+    {
+      "name": "formula, on the upper edge",
+      "person": {"gender": "male", "age": 30, "heightCm": 176, "weightKg": 75.2, "activityLevel": "moderate", "goal": "maintain", "weeklyChangeKg": null, "trainsOutsideApp": false},
+      "energyBurn": null,
+      "logs": null,
+      "answer": {"maintenance": 2800, "calories": 2800, "protein": 120, "carbs": 478, "fat": 45},
+      "appMaintenance": 2500,
+      "expected": {"maintenance": 2800, "calories": 2800, "protein": 120, "carbs": 481, "fat": 44, "keepsReason": true}
+    },
+    {
+      "name": "formula, one past the edge",
+      "person": {"gender": "male", "age": 30, "heightCm": 176, "weightKg": 75.2, "activityLevel": "moderate", "goal": "maintain", "weeklyChangeKg": null, "trainsOutsideApp": false},
+      "energyBurn": null,
+      "logs": null,
+      "answer": {"maintenance": 2801, "calories": 2801, "protein": 120, "carbs": 479, "fat": 45},
+      "appMaintenance": 2500,
+      "expected": {"maintenance": 2800, "calories": 2800, "protein": 120, "carbs": 481, "fat": 44, "keepsReason": false}
+    },
+    {
+      "name": "losing, far below",
+      "person": {"gender": "male", "age": 30, "heightCm": 176, "weightKg": 75.2, "activityLevel": "moderate", "goal": "lose", "weeklyChangeKg": 0.5, "trainsOutsideApp": false},
+      "energyBurn": null,
+      "logs": null,
+      "answer": {"maintenance": 1500, "calories": 950, "protein": 135, "carbs": 1, "fat": 45},
+      "appMaintenance": 2500,
+      "expected": {"maintenance": 2200, "calories": 1650, "protein": 135, "carbs": 174, "fat": 46, "keepsReason": false}
+    },
+    {
+      "name": "gaining, far above",
+      "person": {"gender": "male", "age": 30, "heightCm": 176, "weightKg": 75.2, "activityLevel": "moderate", "goal": "gain", "weeklyChangeKg": 0.5, "trainsOutsideApp": false},
+      "energyBurn": null,
+      "logs": null,
+      "answer": {"maintenance": 4200, "calories": 4750, "protein": 120, "carbs": 966, "fat": 45},
+      "appMaintenance": 2500,
+      "expected": {"maintenance": 2800, "calories": 3350, "protein": 120, "carbs": 614, "fat": 46, "keepsReason": false}
+    },
+    {
+      "name": "Energy Burn, far above",
+      "person": {"gender": "male", "age": 30, "heightCm": 176, "weightKg": 75.2, "activityLevel": "moderate", "goal": "maintain", "weeklyChangeKg": null, "trainsOutsideApp": false},
+      "energyBurn": 2100,
+      "logs": null,
+      "answer": {"maintenance": 2600, "calories": 2600, "protein": 120, "carbs": 428, "fat": 45},
+      "appMaintenance": 2100,
+      "expected": {"maintenance": 2352, "calories": 2352, "protein": 120, "carbs": 369, "fat": 44, "keepsReason": false}
+    },
+    {
+      "name": "Energy Burn, inside its 12% but not the formula's",
+      "person": {"gender": "male", "age": 30, "heightCm": 176, "weightKg": 75.2, "activityLevel": "moderate", "goal": "maintain", "weeklyChangeKg": null, "trainsOutsideApp": false},
+      "energyBurn": 2100,
+      "logs": null,
+      "answer": {"maintenance": 1900, "calories": 1900, "protein": 120, "carbs": 253, "fat": 45},
+      "appMaintenance": 2100,
+      "expected": {"maintenance": 1900, "calories": 1900, "protein": 120, "carbs": 256, "fat": 44, "keepsReason": true}
+    },
+    {
+      "name": "a low Energy Burn of someone who trains outside the app",
+      "person": {"gender": "male", "age": 30, "heightCm": 176, "weightKg": 75.2, "activityLevel": "moderate", "goal": "maintain", "weeklyChangeKg": null, "trainsOutsideApp": true},
+      "energyBurn": 2100,
+      "logs": null,
+      "answer": {"maintenance": 1900, "calories": 1900, "protein": 120, "carbs": 253, "fat": 45},
+      "appMaintenance": 2500,
+      "expected": {"maintenance": 2200, "calories": 2200, "protein": 120, "carbs": 331, "fat": 44, "keepsReason": false}
+    },
+    {
+      "name": "a high Energy Burn of someone who trains outside the app",
+      "person": {"gender": "male", "age": 30, "heightCm": 176, "weightKg": 75.2, "activityLevel": "moderate", "goal": "maintain", "weeklyChangeKg": null, "trainsOutsideApp": true},
+      "energyBurn": 3000,
+      "logs": null,
+      "answer": {"maintenance": 2500, "calories": 2500, "protein": 120, "carbs": 403, "fat": 45},
+      "appMaintenance": 3000,
+      "expected": {"maintenance": 2640, "calories": 2640, "protein": 120, "carbs": 441, "fat": 44, "keepsReason": false}
+    },
+    {
+      "name": "Energy Burn under 800",
+      "person": {"gender": "male", "age": 30, "heightCm": 176, "weightKg": 75.2, "activityLevel": "moderate", "goal": "maintain", "weeklyChangeKg": null, "trainsOutsideApp": false},
+      "energyBurn": 700,
+      "logs": null,
+      "answer": {"maintenance": 1500, "calories": 1500, "protein": 120, "carbs": 153, "fat": 45},
+      "appMaintenance": 2500,
+      "expected": {"maintenance": 2200, "calories": 2200, "protein": 120, "carbs": 331, "fat": 44, "keepsReason": false}
+    },
+    {
+      "name": "Energy Burn far under the formula",
+      "person": {"gender": "male", "age": 30, "heightCm": 176, "weightKg": 75.2, "activityLevel": "moderate", "goal": "maintain", "weeklyChangeKg": null, "trainsOutsideApp": false},
+      "energyBurn": 1200,
+      "logs": null,
+      "answer": {"maintenance": 2400, "calories": 2400, "protein": 120, "carbs": 378, "fat": 45},
+      "appMaintenance": 1200,
+      "expected": {"maintenance": 1344, "calories": 1344, "protein": 120, "carbs": 117, "fat": 44, "keepsReason": false}
+    },
+    {
+      "name": "Energy Burn too far under the formula for any answer",
+      "person": {"gender": "male", "age": 30, "heightCm": 176, "weightKg": 75.2, "activityLevel": "moderate", "goal": "maintain", "weeklyChangeKg": null, "trainsOutsideApp": false},
+      "energyBurn": 1000,
+      "logs": null,
+      "answer": {"maintenance": 2400, "calories": 2400, "protein": 120, "carbs": 378, "fat": 45},
+      "appMaintenance": 1000,
+      "expected": null
+    },
+    {
+      "name": "Energy Burn far over the formula",
+      "person": {"gender": "male", "age": 30, "heightCm": 176, "weightKg": 75.2, "activityLevel": "moderate", "goal": "maintain", "weeklyChangeKg": null, "trainsOutsideApp": false},
+      "energyBurn": 4000,
+      "logs": null,
+      "answer": {"maintenance": 2600, "calories": 2600, "protein": 120, "carbs": 428, "fat": 45},
+      "appMaintenance": 4000,
+      "expected": {"maintenance": 3520, "calories": 3520, "protein": 120, "carbs": 661, "fat": 44, "keepsReason": false}
+    },
+    {
+      "name": "Energy Burn too far over the formula for this answer",
+      "person": {"gender": "male", "age": 30, "heightCm": 176, "weightKg": 75.2, "activityLevel": "moderate", "goal": "maintain", "weeklyChangeKg": null, "trainsOutsideApp": false},
+      "energyBurn": 6000,
+      "logs": null,
+      "answer": {"maintenance": 2600, "calories": 2600, "protein": 120, "carbs": 428, "fat": 45},
+      "appMaintenance": 6000,
+      "expected": null
+    },
+    {
+      "name": "a low goal, pulled down to 800",
+      "person": {"gender": "female", "age": 60, "heightCm": 150, "weightKg": 45, "activityLevel": "sedentary", "goal": "lose", "weeklyChangeKg": 0.5, "trainsOutsideApp": false},
+      "energyBurn": null,
+      "logs": null,
+      "answer": {"maintenance": 1700, "calories": 1150, "protein": 45, "carbs": 181, "fat": 27},
+      "appMaintenance": 1111,
+      "expected": {"maintenance": 1244, "calories": 800, "protein": 45, "carbs": 92, "fat": 28, "keepsReason": false}
+    },
+    {
+      "name": "a low goal, 800 before and after",
+      "person": {"gender": "female", "age": 60, "heightCm": 150, "weightKg": 45, "activityLevel": "sedentary", "goal": "lose", "weeklyChangeKg": 0.5, "trainsOutsideApp": false},
+      "energyBurn": null,
+      "logs": null,
+      "answer": {"maintenance": 1300, "calories": 800, "protein": 45, "carbs": 94, "fat": 27},
+      "appMaintenance": 1111,
+      "expected": {"maintenance": 1244, "calories": 800, "protein": 45, "carbs": 92, "fat": 28, "keepsReason": false}
+    },
+    {
+      "name": "a formula under 800",
+      "person": {"gender": "female", "age": 90, "heightCm": 140, "weightKg": 30, "activityLevel": "sedentary", "goal": "maintain", "weeklyChangeKg": null, "trainsOutsideApp": false},
+      "energyBurn": null,
+      "logs": null,
+      "answer": {"maintenance": 1300, "calories": 1300, "protein": 24, "carbs": 260, "fat": 18},
+      "appMaintenance": 800,
+      "expected": {"maintenance": 896, "calories": 896, "protein": 24, "carbs": 164, "fat": 16, "keepsReason": false}
+    },
+    {
+      "name": "logs, inside their margin",
+      "person": {"gender": "male", "age": 30, "heightCm": 176, "weightKg": 75.2, "activityLevel": "moderate", "goal": "maintain", "weeklyChangeKg": null, "trainsOutsideApp": false},
+      "energyBurn": 1500,
+      "logs": {"calories": 2400, "margin": 100},
+      "answer": {"maintenance": 2450, "calories": 2450, "protein": 120, "carbs": 391, "fat": 45},
+      "appMaintenance": 2400,
+      "expected": {"maintenance": 2450, "calories": 2450, "protein": 120, "carbs": 389, "fat": 46, "keepsReason": true}
+    },
+    {
+      "name": "logs, outside their margin",
+      "person": {"gender": "male", "age": 30, "heightCm": 176, "weightKg": 75.2, "activityLevel": "moderate", "goal": "maintain", "weeklyChangeKg": null, "trainsOutsideApp": false},
+      "energyBurn": 1500,
+      "logs": {"calories": 2400, "margin": 100},
+      "answer": {"maintenance": 2600, "calories": 2600, "protein": 120, "carbs": 428, "fat": 45},
+      "appMaintenance": 2400,
+      "expected": {"maintenance": 2500, "calories": 2500, "protein": 120, "carbs": 406, "fat": 44, "keepsReason": false}
+    },
+    {
+      "name": "logs far from the formula",
+      "person": {"gender": "male", "age": 30, "heightCm": 176, "weightKg": 75.2, "activityLevel": "moderate", "goal": "maintain", "weeklyChangeKg": null, "trainsOutsideApp": false},
+      "energyBurn": null,
+      "logs": {"calories": 1900, "margin": 60},
+      "answer": {"maintenance": 1900, "calories": 1900, "protein": 120, "carbs": 253, "fat": 45},
+      "appMaintenance": 1900,
+      "expected": {"maintenance": 1900, "calories": 1900, "protein": 120, "carbs": 256, "fat": 44, "keepsReason": true}
+    },
+    {
+      "name": "under half the formula",
+      "person": {"gender": "male", "age": 30, "heightCm": 176, "weightKg": 75.2, "activityLevel": "moderate", "goal": "maintain", "weeklyChangeKg": null, "trainsOutsideApp": false},
+      "energyBurn": null,
+      "logs": null,
+      "answer": {"maintenance": 1200, "calories": 1200, "protein": 120, "carbs": 78, "fat": 45},
+      "appMaintenance": 2500,
+      "expected": null
+    },
+    {
+      "name": "over twice the formula",
+      "person": {"gender": "male", "age": 30, "heightCm": 176, "weightKg": 75.2, "activityLevel": "moderate", "goal": "maintain", "weeklyChangeKg": null, "trainsOutsideApp": false},
+      "energyBurn": null,
+      "logs": null,
+      "answer": {"maintenance": 5100, "calories": 5100, "protein": 120, "carbs": 1053, "fat": 45},
+      "appMaintenance": 2500,
+      "expected": null
+    },
+    {
+      "name": "calories that don't follow from the maintenance",
+      "person": {"gender": "male", "age": 30, "heightCm": 176, "weightKg": 75.2, "activityLevel": "moderate", "goal": "maintain", "weeklyChangeKg": null, "trainsOutsideApp": false},
+      "energyBurn": null,
+      "logs": null,
+      "answer": {"maintenance": 1300, "calories": 2500, "protein": 120, "carbs": 103, "fat": 45},
+      "appMaintenance": 2500,
+      "expected": null
+    },
+    {
+      "name": "a goal that forgets the adjustment",
+      "person": {"gender": "male", "age": 30, "heightCm": 176, "weightKg": 75.2, "activityLevel": "moderate", "goal": "lose", "weeklyChangeKg": 0.5, "trainsOutsideApp": false},
+      "energyBurn": null,
+      "logs": null,
+      "answer": {"maintenance": 2500, "calories": 2500, "protein": 135, "carbs": 251, "fat": 45},
+      "appMaintenance": 2500,
+      "expected": null
+    },
+    {
+      "name": "macros that don't add up",
+      "person": {"gender": "male", "age": 30, "heightCm": 176, "weightKg": 75.2, "activityLevel": "moderate", "goal": "maintain", "weeklyChangeKg": null, "trainsOutsideApp": false},
+      "energyBurn": null,
+      "logs": null,
+      "answer": {"maintenance": 1300, "calories": 1300, "protein": 120, "carbs": 400, "fat": 45},
+      "appMaintenance": 2500,
+      "expected": null
+    },
+    {
+      "name": "far too much protein",
+      "person": {"gender": "male", "age": 30, "heightCm": 176, "weightKg": 75.2, "activityLevel": "moderate", "goal": "maintain", "weeklyChangeKg": null, "trainsOutsideApp": false},
+      "energyBurn": null,
+      "logs": null,
+      "answer": {"maintenance": 1300, "calories": 1300, "protein": 200, "carbs": 23, "fat": 45},
+      "appMaintenance": 2500,
+      "expected": null
+    }
   ]
 }

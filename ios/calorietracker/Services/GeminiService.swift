@@ -153,9 +153,13 @@ struct GeminiService {
         var fromLogs = false
 
         /// Enough logs beat everything else. Until then, Energy Burn, then the profile formula.
-        static func local(profile: UserProfile, measured: Int?, learned: Int?) -> Self {
-            let maintenance = [learned, profile.startingEnergyBurn(measured), Int(profile.tdee)].compactMap { $0 }
+        static func ownMaintenance(profile: UserProfile, measured: Int?, learned: Int? = nil) -> Int {
+            [learned, profile.startingEnergyBurn(measured), Int(profile.tdee)].compactMap { $0 }
                 .first { (800...6000).contains($0) } ?? min(6000, max(800, Int(profile.tdee)))
+        }
+
+        static func local(profile: UserProfile, measured: Int?, learned: Int?) -> Self {
+            let maintenance = ownMaintenance(profile: profile, measured: measured, learned: learned)
             let calories = min(6000, max(800, maintenance + profile.calorieAdjustment))
             // Match the 4/4/9 sum exactly, including when a low target leaves little room.
             let minimumFat = 10 + (calories - 10) % 4
@@ -632,9 +636,9 @@ struct GeminiService {
         )
 
         let text = try await callAI(prompt: prompt, images: [], validatePrimary: {
-            _ = try parseGoalCalculation(from: $0, profile: profile, combined: true, learned: learned)
+            _ = try parseGoalCalculation(from: $0, profile: profile, combined: true, learned: learned, measuredTdee: measuredTdee)
         })
-        return try parseGoalCalculation(from: text, profile: profile, combined: true, learned: learned)
+        return try parseGoalCalculation(from: text, profile: profile, combined: true, learned: learned, measuredTdee: measuredTdee)
         }
 
         do {
@@ -1889,10 +1893,14 @@ struct GeminiService {
         )
     }
 
-    /// - Parameter learned: maintenance from the user's own logs, when there is enough of them. The
-    ///   AI may place it within the margin, but not override it.
+    /// - Parameters:
+    ///   - learned: maintenance from the user's own logs, when there is enough of them. The
+    ///     AI may place it within the margin, but not override it.
+    ///   - measuredTdee: Energy Burn. Without enough logs the AI stays within 12% of it, or of the
+    ///     profile formula when it can't be used (shared/nutrition-goals).
     static func parseGoalCalculation(
-        from text: String, profile: UserProfile? = nil, combined: Bool = false, learned: EmpiricalMaintenance? = nil
+        from text: String, profile: UserProfile? = nil, combined: Bool = false, learned: EmpiricalMaintenance? = nil,
+        measuredTdee: Int? = nil
     ) throws -> GoalCalculation {
         let jsonString = extractJSON(from: text)
         guard let data = jsonString.data(using: .utf8),
@@ -1904,6 +1912,7 @@ struct GeminiService {
         else { throw AnalysisError.invalidResponse }
 
         var maintenance: Int?
+        var pulledIn = false
         var nutrients: OptionalNutrientGoals?
         var calories = Int(min(6000, max(800, rawCalories)).rounded())
         if combined {
@@ -1914,8 +1923,11 @@ struct GeminiService {
             let stated = Int(value.rounded())
             let statedCalories = min(6000, max(800, stated + profile.calorieAdjustment))
             guard abs(Double(statedCalories) - rawCalories) <= 10 else { throw AnalysisError.invalidResponse }
-            let settled = learned.map { min($0.calories + $0.margin, max($0.calories - $0.margin, stated)) } ?? stated
+            let anchor = learned?.calories ?? GoalCalculation.ownMaintenance(profile: profile, measured: measuredTdee)
+            let margin = learned?.margin ?? Int((Double(anchor) * EmpiricalMaintenance.formulaSpread).rounded())
+            let settled = min(anchor + margin, max(anchor - margin, stated))
             maintenance = settled
+            pulledIn = settled != stated
             calories = min(6000, max(800, settled + profile.calorieAdjustment))
             var goals = OptionalNutrientGoals.defaults
             for nutrient in OptionalNutrient.allCases {
@@ -1983,7 +1995,8 @@ struct GeminiService {
             // Do not apply a lower independent cap: that would break 4/4/9 equality.
             carbs: carbs,
             fat: fat,
-            reason: json["reason"] as? String,
+            // It may name the AI's own number, which is no longer the goal.
+            reason: pulledIn ? nil : json["reason"] as? String,
             maintenance: maintenance, nutrients: nutrients, fromLogs: learned != nil
         )
     }

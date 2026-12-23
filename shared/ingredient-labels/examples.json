@@ -262,6 +262,7 @@
     {"name": "traces of crustaceans may be shrimp", "sensitivities": ["shrimp"], "traces": ["en:crustaceans"], "result": "possible", "matched": ["shrimp"], "source": "Trace warning"},
     {"name": "wheat contains gluten", "sensitivities": ["gluten"], "allergens": ["en:wheat"], "result": "declared", "matched": ["gluten"], "source": "Declared product allergens"},
     {"name": "oats on the label, for gluten", "sensitivities": ["gluten"], "label": "Rolled oats, sugar", "result": "possible", "matched": ["gluten"], "source": "Ingredient label"},
+    {"name": "ß is ss", "sensitivities": ["Haselnuß"], "label": "Zucker, HASELNUSS", "result": "possible", "matched": ["Haselnuß"], "source": "Ingredient label"},
     {"name": "a name of two words on the label", "sensitivities": ["sulfur dioxide"], "label": "Grapes, preservative (sulfur dioxide)", "result": "possible", "matched": ["sulfur dioxide"], "source": "Ingredient label"},
     {"name": "the model's allergens, listed in Chinese", "sensitivities": ["芝麻"], "modelAllergens": ["sesame", "invented"], "result": "possible", "matched": ["芝麻"], "source": "Possible allergen"},
     {"name": "the model's allergens of an ingredient", "sensitivities": ["egg"], "ingredients": [["Sauce", ["egg"]]], "result": "possible", "matched": ["egg"], "source": "Possible allergen"},

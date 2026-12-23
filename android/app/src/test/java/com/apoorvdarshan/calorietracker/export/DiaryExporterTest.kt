@@ -49,6 +49,16 @@ class DiaryExporterTest {
         assertEquals(kcal.drop(1), kj.drop(1))
     }
 
+    @Test fun thisWeekStartsOnTheChosenDay() {
+        val sunday = LocalDate.of(2026, 12, 20)
+        fun start(today: LocalDate, monday: Boolean) =
+            DiaryExporter.resolveRange(DiaryRange.THIS_WEEK, today, today, emptyList(), weekStartsOnMonday = monday, today = today).first
+        assertEquals(sunday.minusDays(6), start(sunday, monday = true))
+        assertEquals(sunday, start(sunday, monday = false))
+        assertEquals(sunday.plusDays(1), start(sunday.plusDays(3), monday = true))
+        assertEquals(sunday, start(sunday.plusDays(3), monday = false))
+    }
+
     @Test fun waterOnlyDaysRoundTripAndExportWithoutCalories() {
         val day = LocalDate.of(2026, 9, 1)
         val water = com.apoorvdarshan.calorietracker.models.WaterEntry(

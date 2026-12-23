@@ -60,6 +60,7 @@
     { "name": "scale of zero", "portion": [["Rice", 100, 130, 3, 28, 0.3], ["Beans", 50, 60, 4, 10, 0.2]], "scale": 0, "servings": 2, "units": [], "selected": "g", "expected": null },
     { "name": "ingredients without a weight", "portion": [["Rice", 0, 130, 3, 28, 0.3], ["Beans", 0, 60, 4, 10, 0.2]], "scale": 0.5, "servings": 2, "units": [], "selected": "g", "expected": null }
   ],
+  "shown": [[1, "1"], [0.5, "0.5"], [0.125, "0.13"], [2.675, "2.68"], [0.333333, "0.33"], [12.25, "12.3"], [150.04, "150"], [1500000, "1500000"]],
   "portions": [
     { "from": [100, 130, 2.7, 28, 0.3], "grams": 150, "expected": [150, 195, 4.05, 42, 0.45] },
     { "from": [30, 100, 1, 2, 3], "grams": 10, "expected": [10, 33.3333333, 0.3333333, 0.6666667, 1] },

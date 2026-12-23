@@ -35,8 +35,8 @@ coffee). Otherwise it would keep the user waiting for nothing.
    recalculated to the portion on screen.
 4. Without a split (1 serving), a valid scale or a weight, nothing is kept.
 
-An amount is shown with up to 2 decimals below 10 and 1 from there on, without
-trailing zeros.
+An amount is shown with up to 2 decimals below 10 and 1 from there on, halves up,
+without trailing zeros (`shown`).
 
 ## A new weight for an ingredient (`portions`)
 

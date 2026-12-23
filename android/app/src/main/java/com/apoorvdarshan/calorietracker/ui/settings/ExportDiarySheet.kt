@@ -125,7 +125,10 @@ fun ExportDiarySheet(
                     val entries = container.foodRepository.entries.first()
                     val water = container.waterRepository.entries.first()
                     val weight = container.weightRepository.entries.first()
-                    val (lo, hi) = DiaryExporter.resolveRange(range, customStart, customEnd, entries, water, weight)
+                    val (lo, hi) = DiaryExporter.resolveRange(
+                        range, customStart, customEnd, entries, water, weight,
+                        weekStartsOnMonday = container.prefs.weekStartsOnMonday.first(),
+                    )
                     val result = DiaryExporter.build(
                         entries = entries, start = lo, end = hi, format = format,
                         waterEntries = water, weightEntries = weight, profile = profile, mealDisplay = { mealNames[it] ?: it.name },

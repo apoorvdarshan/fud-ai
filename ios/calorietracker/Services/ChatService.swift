@@ -500,7 +500,7 @@ struct ChatService {
                     "tool_choice": "auto",
                 ]
                 body[provider.openAICompatibleTokenLimitKey(for: model)] = AIProviderSettings.maxResponseTokens
-                body.merge(provider.openAICompatibleExtraBody(model: model)) { current, _ in current }
+                body.merge(provider.openAICompatibleExtraBody(model: model, endpoint: url)) { current, _ in current }
                 if let effort = provider.openAICompatibleToolReasoningEffort(for: model) {
                     body["reasoning_effort"] = effort
                 }

@@ -61,7 +61,7 @@ doesn't use, is left out: no zeros, no "you didn't log". The order is fixed.
 6. **Beyond food**: only the parts the person actually uses, each a small tile:
    - Water: only when water tracking is on now AND water was logged in 2026: total (the app's water unit) and
      days the daily goal was reached.
-   - Weight: only with at least 2 weigh-ins in 2026: change towards the goal ("You moved X towards your
+   - Weight: only with at least 2 weigh-ins above 0 kg in 2026: change towards the goal ("You moved X towards your
      goal", X = the difference between the first and last weigh-in) when it went that way, otherwise just
      "N weigh-ins logged" (never a number going the wrong way). Towards the goal means: with a goal weight
      at least 0.05 kg from the first weigh-in, the last weigh-in is at least 0.05 kg closer to it than the

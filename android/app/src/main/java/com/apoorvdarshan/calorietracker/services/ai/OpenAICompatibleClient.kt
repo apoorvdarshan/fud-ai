@@ -11,6 +11,7 @@ import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -74,7 +75,7 @@ object OpenAICompatibleClient {
                         .put("model", model)
                         .put("messages", JSONArray().put(JSONObject().put("role", "user").put("content", content)))
                         .put(tokenLimitParameter(provider, model), maxTokens)
-                    applyProviderOptions(body, provider, model)
+                    applyProviderOptions(body, provider, model, url)
                     if (provider == AIProvider.OPENROUTER) {
                         body.put(
                             "reasoning",
@@ -135,7 +136,7 @@ object OpenAICompatibleClient {
             .put("model", model)
             .put("messages", messages)
             .put(tokenLimitParameter(provider, model), maxTokens)
-        applyProviderOptions(body, provider, model)
+        applyProviderOptions(body, provider, model, url)
 
         val builder = Request.Builder()
             .url(url)
@@ -156,18 +157,21 @@ object OpenAICompatibleClient {
 
     /**
      * Qwen's hybrid models think by default, which slows replies and is refused for
-     * non-streaming requests, so their requests turn it off. Mirrors iOS.
+     * non-streaming requests, so their requests turn it off. DeepSeek's thinking is off too,
+     * also when it is added as a custom connection. Mirrors iOS.
      */
-    fun providerOptions(provider: AIProvider, model: String = ""): Map<String, Any> = when (provider) {
-        AIProvider.QWEN -> mapOf("enable_thinking" to false)
-        AIProvider.DEEPSEEK -> mapOf("thinking" to JSONObject().put("type", "disabled"))
+    fun providerOptions(provider: AIProvider, model: String = "", url: String? = null): Map<String, Any> = when {
+        provider == AIProvider.QWEN -> mapOf("enable_thinking" to false)
+        provider == AIProvider.DEEPSEEK ||
+            (provider == AIProvider.CUSTOM_OPENAI && url?.toHttpUrlOrNull()?.host == "api.deepseek.com") ->
+            mapOf("thinking" to JSONObject().put("type", "disabled"))
         else -> (provider.catalog.reasoningEffort[model] ?: "low".takeIf { provider.needsResponsesForTools(model) })
             ?.let { mapOf("reasoning_effort" to it) }
             .orEmpty()
     }
 
-    fun applyProviderOptions(body: JSONObject, provider: AIProvider, model: String = ""): JSONObject {
-        providerOptions(provider, model).forEach { (key, value) -> body.put(key, value) }
+    fun applyProviderOptions(body: JSONObject, provider: AIProvider, model: String, url: String): JSONObject {
+        providerOptions(provider, model, url).forEach { (key, value) -> body.put(key, value) }
         return body
     }
 

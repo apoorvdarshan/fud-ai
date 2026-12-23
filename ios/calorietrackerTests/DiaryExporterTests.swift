@@ -66,6 +66,13 @@ struct DiaryExporterTests {
         #expect(range.0 == Calendar.current.startOfDay(for: previous))
     }
 
+    @Test(arguments: [true, false])
+    func thisWeekStartsOnTheChosenDay(monday: Bool) {
+        let store = FoodStore(observesExternalChanges: false, defaults: UserDefaults(suiteName: "DiaryWeekTests-\(UUID())")!)
+        let start = DiaryExporter.resolve(.thisWeek, customStart: .now, customEnd: .now, foodStore: store, weekStartsOnMonday: monday).0
+        #expect(Calendar.current.component(.weekday, from: start) == (monday ? 2 : 1))
+    }
+
     private let nutrientFields = [
         "sugar_g", "added_sugar_g", "fiber_g", "saturated_fat_g",
         "monounsaturated_fat_g", "polyunsaturated_fat_g", "cholesterol_mg",

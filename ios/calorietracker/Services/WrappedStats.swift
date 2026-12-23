@@ -475,7 +475,9 @@ enum WrappedStats {
     }
 
     static func weightSummary(_ input: WrappedInput, year: ClosedRange<Date>) -> WrappedReport.WeightSummary? {
-        let weights = input.weights.filter { year.contains($0.date) }.sorted { $0.date < $1.date }
+        let weights = input.weights
+            .filter { year.contains($0.date) && $0.kilograms.isFinite && $0.kilograms > 0 }
+            .sorted { $0.date < $1.date }
         guard weights.count >= 2, let first = weights.first, let last = weights.last else { return nil }
         return WrappedReport.WeightSummary(
             firstKg: first.kilograms,

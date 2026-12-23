@@ -5,7 +5,8 @@
     {"id": "a1b2c3d4-0000-4000-8000-00000000000a", "at": "2026-08-05T12:30", "meal": "lunch", "name": "Rice bowl", "manual": false, "grams": 250, "kcal": 500, "protein": 20.25, "carbs": 70, "fat": 12.04, "nutrients": {"sugar_g": 3.14, "added_sugar_g": 1.25, "fiber_g": 4.5, "saturated_fat_g": 2.06, "monounsaturated_fat_g": 1.5, "polyunsaturated_fat_g": 0.75, "cholesterol_mg": 65.04, "caffeine_mg": 12.5, "sodium_mg": 640, "potassium_mg": 410.26, "trans_fat_g": 0.05, "calcium_mg": 82.5, "iron_mg": 2.26, "magnesium_mg": 54, "zinc_mg": 1.75, "vitamin_a_mcg": 120, "vitamin_c_mg": 18.5, "vitamin_d_mcg": 0.25, "vitamin_b12_mcg": 1.15, "vitamin_e_mg": 2.5, "vitamin_k_mcg": 31.5, "folate_mcg": 95, "omega3_g": 0.36}, "supplemental": {"leucine": 1.2346, "creatine": 2.55}, "note": "Half the sauce\r\nand soy", "ingredients": [["Rice", 180.5, 234, 4.86, 50.4, 0.54], ["Beans | black", 69.5, 266, 15.39, 19.6, 11.5]]},
     {"id": "a1b2c3d4-0000-4000-8000-00000000000b", "at": "2026-08-05T07:05", "meal": "breakfast", "name": "Coffee, black", "manual": true, "grams": null, "kcal": 2, "protein": 0.25, "carbs": 0, "fat": 0, "nutrients": {}, "supplemental": {}, "note": null, "ingredients": []},
     {"id": "a1b2c3d4-0000-4000-8000-00000000000c", "at": "2026-08-07T19:00", "meal": "dinner", "name": "寿司 \"🍣\"", "manual": false, "grams": 320, "kcal": 2100, "protein": 130, "carbs": 90, "fat": 61.5, "nutrients": {"sodium_mg": 0}, "supplemental": {}, "note": null, "ingredients": []},
-    {"id": "a1b2c3d4-0000-4000-8000-00000000000d", "at": "2026-08-09T08:00", "meal": "snack", "name": "After the range", "manual": true, "grams": 10, "kcal": 10, "protein": 1, "carbs": 1, "fat": 1, "nutrients": {}, "supplemental": {}, "note": null, "ingredients": []}
+    {"id": "a1b2c3d4-0000-4000-8000-00000000000d", "at": "2026-08-09T08:00", "meal": "snack", "name": "After the range", "manual": true, "grams": 10, "kcal": 10, "protein": 1, "carbs": 1, "fat": 1, "nutrients": {}, "supplemental": {}, "note": null, "ingredients": []},
+    {"id": "a1b2c3d4-0000-4000-8000-00000000001a", "at": "2026-08-07T18:00", "meal": "dinner", "name": "Tea", "manual": true, "grams": null, "kcal": 0, "protein": 0, "carbs": 0, "fat": 0, "nutrients": {}, "supplemental": {}, "note": null, "ingredients": []}
   ],
   "water": [
     ["a1b2c3d4-0000-4000-8000-00000000000e", "2026-08-06T21:00", 300],
@@ -33,6 +34,7 @@
         {"date": "2026-08-07", "totals": {"calories": 2100, "protein_g": 130.0, "carbs_g": 90.0, "fat_g": 61.5}, "targets": {"calories": 2000, "protein_g": 120, "carbs_g": 200, "fat_g": 60}, "remaining": {"calories": 0, "protein_g": 0.0, "carbs_g": 110.0, "fat_g": 0.0}, "water_entries": [], "water_total_ml": 0, "weight_entries": [],
           "meals": [
             {"type": "dinner", "items": [
+              {"entry_id": "A1B2C3D4-0000-4000-8000-00000000001A", "name": "Tea", "calories": 0, "protein_g": 0.0, "carbs_g": 0.0, "fat_g": 0.0, "supplemental_nutrients_g": {}, "time": "18:00", "source": "manually_edited", "ingredients": []},
               {"entry_id": "A1B2C3D4-0000-4000-8000-00000000000C", "name": "寿司 \"🍣\"", "quantity_g": 320.0, "calories": 2100, "protein_g": 130.0, "carbs_g": 90.0, "fat_g": 61.5, "sodium_mg": 0.0, "supplemental_nutrients_g": {}, "time": "19:00", "source": "ai_estimated", "ingredients": []}
             ]}]}
       ]
@@ -53,6 +55,7 @@
         {"date": "2026-08-07", "totals": {"calories": 2100, "protein_g": 130.0, "carbs_g": 90.0, "fat_g": 61.5}, "targets": {"calories": 2000, "protein_g": 120, "carbs_g": 200, "fat_g": 60}, "remaining": {"calories": 0, "protein_g": 0.0, "carbs_g": 110.0, "fat_g": 0.0}, "water_entries": [], "water_total_ml": 0, "weight_entries": [],
           "meals": [
             {"type": "dinner", "items": [
+              {"entry_id": "a1b2c3d4-0000-4000-8000-00000000001a", "name": "Tea", "quantity_g": null, "calories": 0, "protein_g": 0.0, "carbs_g": 0.0, "fat_g": 0.0, "sugar_g": null, "added_sugar_g": null, "fiber_g": null, "saturated_fat_g": null, "monounsaturated_fat_g": null, "polyunsaturated_fat_g": null, "cholesterol_mg": null, "caffeine_mg": null, "sodium_mg": null, "potassium_mg": null, "trans_fat_g": null, "calcium_mg": null, "iron_mg": null, "magnesium_mg": null, "zinc_mg": null, "vitamin_a_mcg": null, "vitamin_c_mg": null, "vitamin_d_mcg": null, "vitamin_b12_mcg": null, "vitamin_e_mg": null, "vitamin_k_mcg": null, "folate_mcg": null, "omega3_g": null, "supplemental_nutrients_g": {}, "time": "18:00", "source": "manually_edited", "note": null, "ingredients": []},
               {"entry_id": "a1b2c3d4-0000-4000-8000-00000000000c", "name": "寿司 \"🍣\"", "quantity_g": 320.0, "calories": 2100, "protein_g": 130.0, "carbs_g": 90.0, "fat_g": 61.5, "sugar_g": null, "added_sugar_g": null, "fiber_g": null, "saturated_fat_g": null, "monounsaturated_fat_g": null, "polyunsaturated_fat_g": null, "cholesterol_mg": null, "caffeine_mg": null, "sodium_mg": 0.0, "potassium_mg": null, "trans_fat_g": null, "calcium_mg": null, "iron_mg": null, "magnesium_mg": null, "zinc_mg": null, "vitamin_a_mcg": null, "vitamin_c_mg": null, "vitamin_d_mcg": null, "vitamin_b12_mcg": null, "vitamin_e_mg": null, "vitamin_k_mcg": null, "folate_mcg": null, "omega3_g": null, "supplemental_nutrients_g": {}, "time": "19:00", "source": "ai_estimated", "note": null, "ingredients": []}
             ]}]}
       ]
@@ -82,18 +85,24 @@
     {"name": "29 February", "zone": "Europe/Berlin", "edits": [["2026-08-05", "2028-02-29"]], "expected": {"range": ["2028-02-29", "2028-02-29"], "entries": [["Rice", 500, "lunch", "2028-02-29T11:30:00Z", false]], "water": null}},
     {"name": "29 February of a common year", "zone": "Europe/Berlin", "edits": [["2026-08-05", "2026-02-29"]], "expected": null},
     {"name": "31 February", "zone": "Europe/Berlin", "edits": [["2026-08-05", "2026-02-31"]], "expected": null},
+    {"name": "a date without zeros", "zone": "Europe/Berlin", "edits": [["2026-08-05", "2026-8-5"]], "expected": {"range": ["2026-08-05", "2026-08-05"], "entries": [["Rice", 500, "lunch", "2026-08-05T10:30:00Z", false]], "water": null}},
     {"name": "month 13", "zone": "Europe/Berlin", "edits": [["2026-08-05", "2026-13-05"]], "expected": null},
     {"name": "a day that is no date", "zone": "Europe/Berlin", "edits": [["2026-08-05", "yesterday"]], "expected": null},
     {"name": "the first minute", "zone": "Europe/Berlin", "edits": [["12:30", "00:00"]], "expected": {"range": ["2026-08-05", "2026-08-05"], "entries": [["Rice", 500, "lunch", "2026-08-04T22:00:00Z", false]], "water": null}},
     {"name": "the last minute", "zone": "Europe/Berlin", "edits": [["12:30", "23:59"]], "expected": {"range": ["2026-08-05", "2026-08-05"], "entries": [["Rice", 500, "lunch", "2026-08-05T21:59:00Z", false]], "water": null}},
     {"name": "24:00", "zone": "Europe/Berlin", "edits": [["12:30", "24:00"]], "expected": null},
     {"name": "minute 60", "zone": "Europe/Berlin", "edits": [["12:30", "12:60"]], "expected": null},
+    {"name": "a time with seconds", "zone": "Europe/Berlin", "edits": [["12:30", "12:30:45.5"]], "expected": {"range": ["2026-08-05", "2026-08-05"], "entries": [["Rice", 500, "lunch", "2026-08-05T10:30:45Z", false]], "water": null}},
+    {"name": "an hour of one digit", "zone": "Europe/Berlin", "edits": [["12:30", "7:05"]], "expected": {"range": ["2026-08-05", "2026-08-05"], "entries": [["Rice", 500, "lunch", "2026-08-05T05:05:00Z", false]], "water": null}},
+    {"name": "a minute of one digit", "zone": "Europe/Berlin", "edits": [["12:30", "12:3"]], "expected": null},
+    {"name": "second 60", "zone": "Europe/Berlin", "edits": [["12:30", "12:30:60"]], "expected": null},
     {"name": "no time", "zone": "Europe/Berlin", "edits": [["12:30", "noon"]], "expected": null},
     {"name": "a time the clocks skipped moves on an hour", "zone": "Europe/Berlin", "edits": [["2026-08-05", "2026-03-29"], ["12:30", "02:30"]], "expected": {"range": ["2026-03-29", "2026-03-29"], "entries": [["Rice", 500, "lunch", "2026-03-29T01:30:00Z", false]], "water": null}},
     {"name": "a time that came twice is the first", "zone": "Europe/Berlin", "edits": [["2026-08-05", "2026-10-25"], ["12:30", "02:30"]], "expected": {"range": ["2026-10-25", "2026-10-25"], "entries": [["Rice", 500, "lunch", "2026-10-25T00:30:00Z", false]], "water": null}},
     {"name": "a meal in capitals", "zone": "Europe/Berlin", "edits": [["'lunch'", "'LUNCH'"]], "expected": {"range": ["2026-08-05", "2026-08-05"], "entries": [["Rice", 500, "lunch", "2026-08-05T10:30:00Z", false]], "water": null}},
     {"name": "a meal nobody knows", "zone": "Europe/Berlin", "edits": [["'lunch'", "'brunch'"]], "expected": null},
     {"name": "edited by hand", "zone": "Europe/Berlin", "edits": [["'ai_estimated'", "'manually_edited'"]], "expected": {"range": ["2026-08-05", "2026-08-05"], "entries": [["Rice", 500, "lunch", "2026-08-05T10:30:00Z", true]], "water": null}},
+    {"name": "a food without a real id", "zone": "Europe/Berlin", "edits": [["'name': 'Rice'", "'entry_id': 'rice', 'name': 'Rice'"]], "expected": {"range": ["2026-08-05", "2026-08-05"], "entries": [["Rice", 500, "lunch", "2026-08-05T10:30:00Z", false]], "water": null}},
     {"name": "spaces around the name", "zone": "Europe/Berlin", "edits": [["'Rice'", "'  Rice '"]], "expected": {"range": ["2026-08-05", "2026-08-05"], "entries": [["Rice", 500, "lunch", "2026-08-05T10:30:00Z", false]], "water": null}},
     {"name": "a blank name", "zone": "Europe/Berlin", "edits": [["'Rice'", "'  '"]], "expected": null},
     {"name": "calories written with a decimal", "zone": "Europe/Berlin", "edits": [["500", "500.0"]], "expected": {"range": ["2026-08-05", "2026-08-05"], "entries": [["Rice", 500, "lunch", "2026-08-05T10:30:00Z", false]], "water": null}},
@@ -116,7 +125,7 @@
     {"name": "water at a time the clocks skipped", "zone": "Europe/Berlin", "edits": [["2026-08-05", "2026-03-29"], ["'meals'", "'water_entries': [{'entry_id': 'a1b2c3d4-0000-4000-8000-00000000000e', 'time': '02:30', 'milliliters': 250}], 'meals'"]], "expected": {"range": ["2026-03-29", "2026-03-29"], "entries": [["Rice", 500, "lunch", "2026-03-29T10:30:00Z", false]], "water": [[250, "2026-03-29T01:30:00Z"]]}},
     {"name": "no water in the glass", "zone": "Europe/Berlin", "edits": [["'meals'", "'water_entries': [{'entry_id': 'a1b2c3d4-0000-4000-8000-00000000000e', 'time': '08:05', 'milliliters': 0}], 'meals'"]], "expected": null},
     {"name": "water without a real id", "zone": "Europe/Berlin", "edits": [["'meals'", "'water_entries': [{'entry_id': 'glass', 'time': '08:05', 'milliliters': 250}], 'meals'"]], "expected": null},
-    {"name": "water at 8:05", "zone": "Europe/Berlin", "edits": [["'meals'", "'water_entries': [{'entry_id': 'a1b2c3d4-0000-4000-8000-00000000000e', 'time': '8:05', 'milliliters': 250}], 'meals'"]], "expected": null},
+    {"name": "water at 8:05", "zone": "Europe/Berlin", "edits": [["'meals'", "'water_entries': [{'entry_id': 'a1b2c3d4-0000-4000-8000-00000000000e', 'time': '8:05', 'milliliters': 250}], 'meals'"]], "expected": {"range": ["2026-08-05", "2026-08-05"], "entries": [["Rice", 500, "lunch", "2026-08-05T10:30:00Z", false]], "water": [[250, "2026-08-05T06:05:00Z"]]}},
     {"name": "nothing in it", "zone": "Europe/Berlin", "edits": [["[{'type'", "[], 'was': [{'type'"]], "expected": null}
   ],
   "merges": [

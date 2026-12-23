@@ -6,7 +6,8 @@ these rules, and their tests read `examples.json`.
 ## Exporting (`foods`, `water`, `weights`, `goals`, `range`, `exports`)
 
 1. A file covers whole local days, both ends included, and lists the days that have
-   something logged, with the meals in the diary's order and water by time.
+   something logged, with the meals in the diary's order, and the foods of a meal
+   and water by time, earliest first. "This week" starts on the day chosen in Settings.
 2. Amounts are rounded to 0.1, halves up, amino acids to 0.001. Unrounded amounts are
    added up first. What remains of a goal is never below 0.
 3. `exports.ios` and `exports.android` are the files each app writes for this diary.
@@ -27,10 +28,12 @@ nothing is imported.
 1. The app has to be "Fud AI", in any case, and the format 1.x. Unknown fields are
    ignored, and `null` is the same as leaving an optional field out.
 2. Dates are Gregorian (`2026-08-05`) and times are the phone's (`12:30`), in its
-   `zone`. A day outside the file's range, or a date or time that doesn't exist, is an
+   `zone`. A month, a day or an hour may have one digit (`2026-8-5`), and a time may
+   have seconds. A day outside the file's range, or a date or time that doesn't exist, is an
    error. A time the clocks skipped moves on by as much as they did, and one that came
    twice is the first.
 3. A food needs a name, calories, macros, a time and a source. Nothing may be negative.
+   A food id that isn't a UUID is replaced by a new one; water has to have a real one.
    Calories and millilitres are whole numbers, however they are written.
 4. `entries` are `[name, kcal, meal, instant, edited by hand]`, `water` is
    `[ml, instant]`, null when the file has none at all.

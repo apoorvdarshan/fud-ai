@@ -16,6 +16,7 @@ import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import java.time.temporal.TemporalAdjusters
 import kotlin.math.max
 import kotlin.math.roundToInt
 import kotlin.math.roundToLong
@@ -55,11 +56,13 @@ object DiaryExporter {
         entries: List<FoodEntry>,
         waterEntries: List<WaterEntry> = emptyList(),
         weightEntries: List<WeightEntry> = emptyList(),
+        weekStartsOnMonday: Boolean = true,
+        today: LocalDate = LocalDate.now(),
     ): Pair<LocalDate, LocalDate> {
-        val today = LocalDate.now()
         return when (range) {
             DiaryRange.TODAY -> today to today
-            DiaryRange.THIS_WEEK -> today.with(DayOfWeek.MONDAY) to today
+            DiaryRange.THIS_WEEK ->
+                today.with(TemporalAdjusters.previousOrSame(if (weekStartsOnMonday) DayOfWeek.MONDAY else DayOfWeek.SUNDAY)) to today
             DiaryRange.THIS_MONTH -> today.withDayOfMonth(1) to today
             DiaryRange.ALL_TIME -> {
                 val logged = entries.map { it.timestamp } + waterEntries.map { it.date } + weightEntries.map { it.date }

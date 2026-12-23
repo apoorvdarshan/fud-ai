@@ -58,6 +58,20 @@ class AIRequestConfigurationTest {
         assertEquals(null, AIProvider.requestImageLimit(AIProvider.CEREBRAS, "gpt-oss-120b"))
     }
 
+    /** As on iOS (OpenAITokenLimitTests). */
+    @Test
+    fun customDeepSeekMatchesTheBuiltInProviderOnlyOnTheOfficialHost() {
+        fun thinking(provider: AIProvider, url: String?) = "${OpenAICompatibleClient.providerOptions(provider, "deepseek-flash", url)["thinking"]}"
+        val off = thinking(AIProvider.DEEPSEEK, null)
+        assertEquals("""{"type":"disabled"}""", off)
+        for (url in listOf("https://api.deepseek.com/chat/completions", "https://API.DEEPSEEK.COM/v1/chat/completions")) {
+            assertEquals(off, thinking(AIProvider.CUSTOM_OPENAI, url))
+        }
+        for (url in listOf("https://api.deepseek.com.example.org", "https://example.org/api.deepseek.com", null)) {
+            assertEquals("null", thinking(AIProvider.CUSTOM_OPENAI, url))
+        }
+    }
+
     @Test
     fun removedPresetsHaveProviderScopedReplacements() {
         for (id in listOf("Qwen/Qwen3.7-Max", "Qwen/Qwen3.6-Plus", "deepseek-ai/DeepSeek-V4-Pro-0813", "openai/gpt-oss-120b")) {

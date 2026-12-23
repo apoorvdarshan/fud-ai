@@ -359,7 +359,7 @@ class ChatService(
                     put("tools", toolsArr)
                     put("tool_choice", "auto")
                     put(OpenAICompatibleClient.tokenLimitParameter(provider, model), maxTokens)
-                    OpenAICompatibleClient.applyProviderOptions(this, provider, model)
+                    OpenAICompatibleClient.applyProviderOptions(this, provider, model, url)
                     OpenAICompatibleClient.toolReasoningEffort(provider, model)?.let {
                         put("reasoning_effort", it)
                     }

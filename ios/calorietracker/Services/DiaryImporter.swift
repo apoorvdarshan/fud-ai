@@ -184,9 +184,6 @@ enum DiaryImporter {
                       let id = UUID(uuidString: water.entry_id) else {
                     throw DiaryImportError.invalidWaterEntry
                 }
-                guard water.time.range(of: "^[0-9]{2}:[0-9]{2}$", options: .regularExpression) != nil else {
-                    throw DiaryImportError.invalidDate("\(day.date) \(water.time)")
-                }
                 let timestamp = try parseTimestamp(day: day.date, time: water.time, calendar: calendar)
                 waterEntries.append(WaterEntry(id: id, date: timestamp, milliliters: water.milliliters))
             }
@@ -411,25 +408,26 @@ enum DiaryImporter {
     }
 
     private static func parseDay(_ value: String, calendar: Calendar) throws -> Date {
-        let parts = value.split(separator: "-").compactMap { Int($0) }
-        guard parts.count == 3,
-              let date = calendar.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2])),
+        guard let match = value.wholeMatch(of: #/([0-9]{4})-([0-9]{1,2})-([0-9]{1,2})/#)?.output,
+              let year = Int(match.1), let month = Int(match.2), let day = Int(match.3),
+              let date = calendar.date(from: DateComponents(year: year, month: month, day: day)),
               // Calendar turns 31 February into 3 March instead of refusing it.
-              calendar.component(.month, from: date) == parts[1], calendar.component(.day, from: date) == parts[2] else {
+              calendar.component(.month, from: date) == month, calendar.component(.day, from: date) == day else {
             throw DiaryImportError.invalidDate(value)
         }
         return calendar.startOfDay(for: date)
     }
 
+    /// The time may have seconds, whose fraction is dropped.
     private static func parseTimestamp(day: String, time: String, calendar: Calendar) throws -> Date {
-        let dayParts = day.split(separator: "-").compactMap { Int($0) }
-        let timeParts = time.split(separator: ":").compactMap { Int($0) }
-        guard dayParts.count == 3, timeParts.count == 2,
-              (0..<24).contains(timeParts[0]), (0..<60).contains(timeParts[1]),
-              let date = calendar.date(from: DateComponents(
-                year: dayParts[0], month: dayParts[1], day: dayParts[2],
-                hour: timeParts[0], minute: timeParts[1]
-              )) else {
+        var components = calendar.dateComponents([.year, .month, .day], from: try parseDay(day, calendar: calendar))
+        guard let match = time.wholeMatch(of: #/([0-9]{1,2}):([0-9]{2})(?::([0-9]{2})(?:\.[0-9]+)?)?/#)?.output,
+              let hour = Int(match.1), let minute = Int(match.2), let second = Int(match.3 ?? "0"),
+              hour < 24, minute < 60, second < 60 else {
+            throw DiaryImportError.invalidDate("\(day) \(time)")
+        }
+        (components.hour, components.minute, components.second) = (hour, minute, second)
+        guard let date = calendar.date(from: components) else {
             throw DiaryImportError.invalidDate("\(day) \(time)")
         }
         return date

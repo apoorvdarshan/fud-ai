@@ -32,7 +32,7 @@ is used.
 
 1. `[name, allergen]`: a whole name in any of the app's languages stands for one of 15
    allergens. Case, accents, vowel marks and a language prefix (`en:milk`) don't
-   matter. A name with more words in it is not a match.
+   matter, and `ß` is `ss`. A name with more words in it is not a match.
 2. From the AI model only the 15 English names count, once each.
 
 ## Does this food contain it? (`checks`)

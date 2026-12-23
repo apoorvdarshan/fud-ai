@@ -9,6 +9,7 @@ struct ExportDiaryView: View {
     @Environment(WeightStore.self) private var weightStore
     @Environment(ProfileStore.self) private var profileStore
     @Environment(\.dismiss) private var dismiss
+    @AppStorage("weekStartsOnMonday") private var weekStartsOnMonday = true
 
     @State private var range: DiaryExportRange = .thisWeek
     @State private var format: DiaryExportFormat = .json
@@ -77,7 +78,7 @@ struct ExportDiaryView: View {
     private func exportNow() {
         let (start, end) = DiaryExporter.resolve(
             range, customStart: customStart, customEnd: customEnd, foodStore: foodStore,
-            waterEntries: waterStore.entries, weightEntries: weightStore.entries
+            waterEntries: waterStore.entries, weightEntries: weightStore.entries, weekStartsOnMonday: weekStartsOnMonday
         )
         guard let (name, data) = DiaryExporter.build(
             from: start, to: end, format: format, foodStore: foodStore, profile: profileStore.profile,

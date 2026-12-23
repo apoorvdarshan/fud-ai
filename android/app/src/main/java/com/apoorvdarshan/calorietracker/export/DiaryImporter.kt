@@ -17,11 +17,11 @@ import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
 import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 import kotlinx.serialization.json.Json
+import java.time.DateTimeException
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.ZoneId
-import java.time.format.DateTimeParseException
 import java.util.UUID
 
 enum class DiaryImportMode { REPLACE_DATE_RANGE, ADD_AS_NEW }
@@ -160,9 +160,8 @@ object DiaryImporter {
                 day.water_entries.orEmpty().forEach { water ->
                     if (water.milliliters <= 0) throw DiaryImportException(R.string.import_error_invalid_water)
                     val entry = runCatching {
-                        require(water.time.matches(Regex("[0-9]{2}:[0-9]{2}")))
                         WaterEntry(id = UUID.fromString(water.entry_id),
-                            date = LocalDateTime.of(date, LocalTime.parse(water.time)).atZone(zone).toInstant(),
+                            date = LocalDateTime.of(date, parseTime(water.time)).atZone(zone).toInstant(),
                             milliliters = water.milliliters)
                     }.getOrElse { throw DiaryImportException(R.string.import_error_invalid_water) }
                     waterEntries += entry
@@ -173,14 +172,11 @@ object DiaryImporter {
                     meal.items.forEach { item ->
                         validate(item)
                         val timestamp = try {
-                            LocalDateTime.of(date, LocalTime.parse(item.time)).atZone(zone).toInstant()
-                        } catch (_: DateTimeParseException) {
+                            LocalDateTime.of(date, parseTime(item.time)).atZone(zone).toInstant()
+                        } catch (_: DateTimeException) {
                             throw DiaryImportException(R.string.import_error_invalid_date, item.time)
                         }
-                        val id = item.entry_id?.let { raw ->
-                            runCatching { UUID.fromString(raw) }
-                                .getOrElse { throw DiaryImportException(R.string.import_error_invalid_entry, item.name) }
-                        } ?: UUID.randomUUID()
+                        val id = item.entry_id?.let { runCatching { UUID.fromString(it) }.getOrNull() } ?: UUID.randomUUID()
                         add(FoodEntry(
                             id = id,
                             name = item.name.trim(),
@@ -348,10 +344,20 @@ object DiaryImporter {
         }
     }
 
+    private val datePattern = Regex("([0-9]{4})-([0-9]{1,2})-([0-9]{1,2})")
+    private val timePattern = Regex("([0-9]{1,2}):([0-9]{2})(?::([0-9]{2})(?:\\.[0-9]+)?)?")
+
     private fun parseDate(value: String): LocalDate = try {
-        LocalDate.parse(value)
-    } catch (_: DateTimeParseException) {
+        val (year, month, day) = datePattern.matchEntire(value)?.destructured ?: throw DateTimeException(value)
+        LocalDate.of(year.toInt(), month.toInt(), day.toInt())
+    } catch (_: DateTimeException) {
         throw DiaryImportException(R.string.import_error_invalid_date, value)
+    }
+
+    /** The time may have seconds, whose fraction is dropped. */
+    private fun parseTime(value: String): LocalTime {
+        val (hour, minute, second) = timePattern.matchEntire(value)?.destructured ?: throw DateTimeException(value)
+        return LocalTime.of(hour.toInt(), minute.toInt(), second.ifEmpty { "0" }.toInt())
     }
 
     private fun matchKey(entry: FoodEntry): String {

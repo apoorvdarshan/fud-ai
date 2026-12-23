@@ -20,6 +20,14 @@ struct ServingAmountParityTests {
         }
     }
 
+    @Test func shownAmountsMatchSharedExamples() throws {
+        let shared = try SharedExample.load("serving-amounts")
+        try #require(!shared.shown.list.isEmpty)
+        for row in shared.shown.list {
+            #expect(ServingUnitEditor.formatQuantity(row[0].double!) == row[1].string)
+        }
+    }
+
     @Test func unitRepairsMatchSharedExamples() throws {
         for row in try SharedExample.load("serving-amounts").repairs.list {
             #expect(ServingUnitRepairPolicy.shouldRepair(

@@ -86,6 +86,7 @@ data class AllergenAnalysis(
             val folded = Normalizer.normalize(value, Normalizer.Form.NFD)
                 .replace("\\p{Mn}+".toRegex(), "")
                 .lowercase(Locale.ROOT)
+                .replace("ß", "ss")
             return folded
                 .replace("^[a-z]{2}:".toRegex(), "")
                 .replace("[^\\p{L}\\p{N}]+".toRegex(), " ")

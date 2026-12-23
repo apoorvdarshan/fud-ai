@@ -26,6 +26,11 @@ class ServingAmountParityTest {
     }
 
     @Test
+    fun shownAmountsMatchSharedExamples() {
+        for (row in shared.rows("shown")) assertEquals(row[1].string, ServingUnitOption.formatQuantity(row[0].double))
+    }
+
+    @Test
     fun unitRepairsMatchSharedExamples() {
         for (row in shared.rows("repairs")) {
             val result = ServingUnitRepairPolicy.shouldRepair(

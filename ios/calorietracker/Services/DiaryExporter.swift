@@ -85,7 +85,7 @@ enum DiaryExporter {
         let loggedDays = Set(foodsByDay.keys).union(waterByDay.keys).union(weightByDay.keys)
             .filter { $0 >= start && $0 <= end }.sorted()
         let days = loggedDays.map { day in
-            let dayEntries = (foodsByDay[day] ?? []).sorted { $0.timestamp > $1.timestamp }
+            let dayEntries = (foodsByDay[day] ?? []).sorted { $0.timestamp < $1.timestamp }
             let water = (waterByDay[day] ?? []).sorted { $0.date < $1.date }
             let weight = (weightByDay[day] ?? []).sorted { $0.date < $1.date }
             let groups = MealType.allCases.compactMap { meal -> FoodLogMealGroup? in
@@ -124,9 +124,10 @@ enum DiaryExporter {
         customEnd: Date,
         foodStore: FoodStore,
         waterEntries: [WaterEntry] = [],
-        weightEntries: [WeightEntry] = []
+        weightEntries: [WeightEntry] = [],
+        weekStartsOnMonday: Bool = true
     ) -> (Date, Date) {
-        let cal = Calendar.current
+        let cal = WeeklyRecap.calendar(weekStartsOnMonday: weekStartsOnMonday)
         let today = cal.startOfDay(for: .now)
         switch range {
         case .today:

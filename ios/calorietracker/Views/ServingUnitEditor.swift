@@ -150,10 +150,14 @@ struct ServingUnitEditor: View {
         if value == value.rounded(), value >= Double(Int.min), value <= Double(Int.max) {
             return String(Int(value))
         }
-        if abs(value) < 10 {
-            return String(format: "%.2f", value).trimmingTrailingZeros()
+        let places = abs(value) < 10 ? 2 : 1
+        // Halves go up, as on Android: String(format:) alone writes 0.125 as 0.12.
+        guard var exact = Decimal(string: "\(value)", locale: Locale(identifier: "en_US_POSIX")) else {
+            return String(format: "%.\(places)f", value).trimmingTrailingZeros()
         }
-        return String(format: "%.1f", value).trimmingTrailingZeros()
+        var rounded = Decimal()
+        NSDecimalRound(&rounded, &exact, places, .plain)
+        return String(format: "%.\(places)f", NSDecimalNumber(decimal: rounded).doubleValue).trimmingTrailingZeros()
     }
 
     /// Parse a decimal string — accepts both "." (C locale) and "," (user locale).

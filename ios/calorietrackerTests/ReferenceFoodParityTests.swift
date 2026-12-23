@@ -36,6 +36,13 @@ struct ReferenceFoodParityTests {
         ("folate", \.folate), ("omega_3", \.omega3),
     ]
 
+    /// Column in the catalog and the examples, and key in `supplementalNutrients`.
+    private static let supplementalNutrients = [
+        ("thiamin", "thiamin"), ("riboflavin", "riboflavin"), ("niacin", "niacin"),
+        ("pantothenic_acid", "pantothenicAcid"), ("vitamin_b6", "vitaminB6"), ("choline", "choline"),
+        ("phosphorus", "phosphorus"), ("selenium", "selenium"), ("copper", "copper"), ("manganese", "manganese"),
+    ]
+
     @Test func tokensMatchSharedExamples() throws {
         for example in try Self.examples("tokens") {
             let text = try #require(example["text"] as? String)
@@ -67,6 +74,7 @@ struct ReferenceFoodParityTests {
 
     @Test func parsedResponsesMatchSharedExamples() throws {
         let catalog = try Self.catalog()
+        var replaced: Set<String> = []
         for example in try Self.examples("responses") {
             let name = try #require(example["name"] as? String)
             let response = try #require(example["response"])
@@ -98,11 +106,51 @@ struct ReferenceFoodParityTests {
                 let value = try #require(analysis[keyPath: nutrient.value], "\(name): \(nutrient.key)")
                 #expect(abs(value - wanted) < 1e-6, "\(name): \(nutrient.key)")
             }
+            for (column, key) in Self.supplementalNutrients {
+                let wanted = try #require(nutrients[column], "\(name): \(column)")
+                let value = analysis.supplementalNutrients[key]
+                if let wanted = Self.number(wanted) {
+                    #expect(abs(try #require(value, "\(name): \(column)") - wanted) < 1e-6, "\(name): \(column)")
+                    replaced.insert(key)
+                } else {
+                    #expect(value == nil, "\(name): \(column)")
+                }
+            }
+            #expect(nutrients.count == Self.nutrients.count + Self.supplementalNutrients.count, "\(name): nutrients")
             // Never taken from the database: cooking salt and added sugar stay the model's.
             let model = try #require(response as? [String: Any])
             #expect(analysis.sodium == Self.number(model["sodium"]), "\(name): sodium")
             #expect(analysis.addedSugar == Self.number(model["added_sugar"]), "\(name): added sugar")
         }
+        #expect(replaced == Set(Self.supplementalNutrients.map(\.1)))
+    }
+
+    @Test func supplementalNutrientsAreReplacedOnlyWhenEveryFoodListsThem() throws {
+        let catalog = try Self.catalog()
+        // USDA lists no choline for tempeh.
+        func analysis(_ second: String) throws -> GeminiService.FoodAnalysis {
+            let text = """
+            {"name":"Plate","calories":410,"protein":25.0,"carbs":53.0,"fat":12.0,"serving_size_grams":280.0,"creatine":0.4,"leucine":1.8,
+             "ingredients":[{"name":"Brown rice","grams":180.0,"calories":215,"protein":4.5,"carbs":45.0,"fat":1.6,"usda":"Rice, brown, long-grain, cooked"},
+                            {"name":"Second","grams":100.0,"calories":195,"protein":20.0,"carbs":8.0,"fat":11.0,"usda":"\(second)"}],
+             "unit_options":[]}
+            """
+            var model = try GeminiService.parseFoodAnalysis(from: text, referenceFoods: nil)
+            model.supplementalNutrients.merge(["choline": 61.5, "vitaminB6": 9, "biotin": 4]) { $1 }
+            let json = try #require(JSONSerialization.jsonObject(with: Data(text.utf8)) as? [String: Any])
+            return GeminiService.applyingReferenceFoods(catalog, to: model, json: json, servingSizeGrams: 280)
+        }
+
+        let matched = try analysis("Tempeh").supplementalNutrients
+        #expect(matched["vitaminB6"] == 0.436)
+        #expect(matched["pantothenicAcid"] == 0.962)
+        #expect(matched["choline"] == 61.5)
+        #expect(matched["creatine"] == 0.4)
+        #expect(matched["leucine"] == 1.8)
+        #expect(matched["biotin"] == 4)
+
+        let partly = try analysis("").supplementalNutrients
+        #expect(partly == ["choline": 61.5, "vitaminB6": 9, "biotin": 4, "creatine": 0.4, "leucine": 1.8])
     }
 
     @Test func settingOffLeavesPromptAndResultUnchanged() throws {

@@ -64,6 +64,7 @@ class ReferenceFoodCatalogTest {
         // "0" is a real value; an empty cell means USDA lists none.
         assertEquals(0.0, biscuits.nutrient("cholesterol")!!, TOLERANCE)
         assertNull(biscuits.nutrient("monounsaturated_fat"))
+        assertNull(biscuits.nutrient("choline"))
         assertNull(biscuits.nutrient("sodium"))
     }
 
@@ -168,7 +169,41 @@ class ReferenceFoodCatalogTest {
         "vitamin_k" -> analysis.vitaminK
         "folate" -> analysis.folate
         "omega_3" -> analysis.omega3
+        "thiamin", "riboflavin", "niacin", "choline", "phosphorus", "selenium", "copper", "manganese" ->
+            analysis.supplementalNutrients[column]
+        "pantothenic_acid" -> analysis.supplementalNutrients["pantothenicAcid"]
+        "vitamin_b6" -> analysis.supplementalNutrients["vitaminB6"]
         else -> error("Unknown nutrient column $column")
+    }
+
+    @Test
+    fun supplementalNutrientsAreReplacedOnlyWhenEveryFoodListsThem() {
+        fun response(second: String) =
+            """{"name":"Plate","calories":410,"protein":25.0,"carbs":53.0,"fat":12.0,"serving_size_grams":280.0,"creatine":0.4,"leucine":1.8,"ingredients":[{"name":"Brown rice","grams":180.0,"calories":215,"protein":4.5,"carbs":45.0,"fat":1.6,"usda":"Rice, brown, long-grain, cooked"},{"name":"Second","grams":100.0,"calories":195,"protein":20.0,"carbs":8.0,"fat":11.0,"usda":"$second"}],"unit_options":[]}"""
+
+        // USDA lists no choline for tempeh.
+        val matched = FoodJsonParser.parseFoodResponse(response("Tempeh"), catalog).analysis.supplementalNutrients
+        assertEquals(0.436, matched["vitaminB6"]!!, TOLERANCE)
+        assertEquals(0.962, matched["pantothenicAcid"]!!, TOLERANCE)
+        assertNull(matched["choline"])
+        assertEquals(0.4, matched["creatine"]!!, TOLERANCE)
+        assertEquals(1.8, matched["leucine"]!!, TOLERANCE)
+
+        // One food without a USDA name leaves all of them the model's.
+        val partly = FoodJsonParser.parseFoodResponse(response(""), catalog).analysis.supplementalNutrients
+        assertEquals(mapOf("creatine" to 0.4, "leucine" to 1.8), partly)
+
+        // The model's own value goes when USDA has one, and stays when it does not.
+        val foods = listOf("Rice, brown, long-grain, cooked" to 180.0, "Tempeh" to 100.0)
+        val totals = catalog.nutrients(foods.map { (name, grams) -> ReferencePortion(catalog.match(name)!!, grams) })
+        val model = FoodJsonParser.parseFood(response("Tempeh"))
+            .copy(supplementalNutrients = mapOf("choline" to 61.5, "vitaminB6" to 9.0, "biotin" to 4.0, "creatine" to 0.4))
+        val applied = model.withReferenceSupplementalNutrients(totals).supplementalNutrients
+        assertEquals(0.436, applied["vitaminB6"]!!, TOLERANCE)
+        assertEquals(61.5, applied["choline"]!!, TOLERANCE)
+        assertEquals(4.0, applied["biotin"]!!, TOLERANCE)
+        assertEquals(0.4, applied["creatine"]!!, TOLERANCE)
+        assertEquals(model, model.withReferenceSupplementalNutrients(emptyMap()))
     }
 
     /** The same response as the model would give with the setting off: no "usda" keys at all. */

@@ -59,7 +59,9 @@ nonisolated struct ReferenceFoodCatalog: Sendable {
     static let nutrientColumns = [
         "fiber", "sugar", "saturated_fat", "monounsaturated_fat", "polyunsaturated_fat", "trans_fat",
         "cholesterol", "caffeine", "potassium", "calcium", "iron", "magnesium", "zinc",
-        "vitamin_a", "vitamin_c", "vitamin_d", "vitamin_b12", "vitamin_e", "vitamin_k", "folate", "omega_3",
+        "vitamin_a", "vitamin_c", "vitamin_d", "vitamin_b12", "vitamin_e", "vitamin_k", "folate",
+        "thiamin", "riboflavin", "niacin", "pantothenic_acid", "vitamin_b6", "choline",
+        "phosphorus", "selenium", "copper", "manganese", "omega_3",
     ]
 
     let foods: [Food]
@@ -97,7 +99,8 @@ nonisolated struct ReferenceFoodCatalog: Sendable {
         var foods: [Food] = []
         foods.reserveCapacity(lines.count)
         for line in lines {
-            let cells = line.split(separator: "\t", omittingEmptySubsequences: false)
+            // Splitting the bytes is faster than walking the line character by character.
+            let cells = line.utf8.split(separator: UInt8(ascii: "\t"), omittingEmptySubsequences: false).map(Substring.init)
             guard cells.count == header.count, let fdcID = Int(cells[idColumn]) else { return nil }
             let macros = macroIndexes.compactMap { Double(cells[$0]) }
             guard macros.count == macroIndexes.count else { return nil }
@@ -257,6 +260,10 @@ nonisolated struct ReferenceFoodCatalog: Sendable {
 
     static func roundedTenth(_ value: Double) -> Double {
         (value * 10 + 0.5).rounded(.down) / 10
+    }
+
+    static func roundedThousandth(_ value: Double) -> Double {
+        (value * 1000 + 0.5).rounded(.down) / 1000
     }
 
     static func roundedWhole(_ value: Double) -> Int {

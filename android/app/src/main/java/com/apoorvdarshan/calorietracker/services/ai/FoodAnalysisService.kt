@@ -16,6 +16,8 @@ import com.apoorvdarshan.calorietracker.services.hosted.AiAccessMode
 import com.apoorvdarshan.calorietracker.services.hosted.HostedAiAccess
 import com.apoorvdarshan.calorietracker.services.hosted.HostedAiClient
 import com.apoorvdarshan.calorietracker.services.ondevice.LocalGemmaRuntime
+import com.apoorvdarshan.calorietracker.services.signin.AiSignIn
+import com.apoorvdarshan.calorietracker.services.signin.requestWithKey
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
@@ -87,7 +89,8 @@ class FoodAnalysisService(
     /** The bundled USDA catalog (#762); null leaves every analysis the model's own. */
     private val referenceFoods: ReferenceFoodCatalogLoader? = null,
     /** The language the app is shown in, which food names are written in. */
-    private val appLanguage: () -> String = { "en" }
+    private val appLanguage: () -> String = { "en" },
+    private val signIn: AiSignIn? = null
 ) {
 
     suspend fun analyzeWorkout(
@@ -816,11 +819,12 @@ class FoodAnalysisService(
                 )
             AIProvider.ApiFormat.ANTHROPIC ->
                 AnthropicClient.analyze(requestClient, baseUrl, model, apiKey!!, prompt, imageBytesList, maxTokens)
-            AIProvider.ApiFormat.OPENAI_COMPATIBLE ->
+            AIProvider.ApiFormat.OPENAI_COMPATIBLE -> signIn.requestWithKey(provider, apiKey) { key ->
                 OpenAICompatibleClient.analyze(
-                    requestClient, baseUrl, model, apiKey, prompt, imageBytesList, provider, maxTokens,
+                    requestClient, baseUrl, model, key, prompt, imageBytesList, provider, maxTokens,
                     openRouterReasoningEffort, structuredOutput = jsonResponse
                 )
+            }
             AIProvider.ApiFormat.LOCAL -> error("Local inference must be dispatched before network setup.")
         }
     }

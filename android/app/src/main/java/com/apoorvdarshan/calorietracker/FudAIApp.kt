@@ -77,6 +77,8 @@ import com.apoorvdarshan.calorietracker.services.scale.ScaleJournal
 import com.apoorvdarshan.calorietracker.models.BodyFatEntry
 import com.apoorvdarshan.calorietracker.models.Gender
 import com.apoorvdarshan.calorietracker.services.scale.ScaleSettings
+import com.apoorvdarshan.calorietracker.services.signin.AiSignIn
+import com.apoorvdarshan.calorietracker.services.signin.AiSignInClient
 import com.apoorvdarshan.calorietracker.services.speech.SpeechService
 import com.apoorvdarshan.calorietracker.services.voice.VoiceAssistantController
 import com.apoorvdarshan.calorietracker.services.voice.createVoicePreviewController
@@ -231,6 +233,7 @@ open class FudAIApp : Application() {
         appScope.launch {
             val provider = container.prefs.selectedAIProvider.first()
             container.keyStore.apiKey(provider)
+            container.aiSignIn.dropOldAttempt()
             FoodAnalysisService.defaultClient
         }.join()
         appScope.launch(Dispatchers.IO) { prepareWaitingFacts() }.join()
@@ -374,7 +377,12 @@ class AppContainer(app: FudAIApp) {
 
     // Keystore initialization can perform disk I/O and wait for the system
     // service. Home doesn't need it; existing background warmup still primes it.
-    val keyStore by lazy { KeyStore(app) }
+    val keyStore: KeyStore by lazy { KeyStore(app).also { it.onSessionEnded = { old -> aiSignIn.revoke(old) } } }
+
+    /** Sign In with OpenRouter and Hugging Face, instead of pasting a key. */
+    val aiSignIn: AiSignIn by lazy {
+        AiSignIn({ keyStore }, AiSignInClient(), CoroutineScope(SupervisorJob() + Dispatchers.IO))
+    }
     val imageStore = FoodImageStore(app)
     val notifications = NotificationService(app)
     val health = HealthConnectManager(app)
@@ -596,10 +604,10 @@ class AppContainer(app: FudAIApp) {
     val foodAnalysis by lazy {
         FoodAnalysisService(
             prefs, keyStore, localGemma = localGemma, hosted = hostedAccess,
-            referenceFoods = referenceFoods, appLanguage = ::shownAppLanguage
+            referenceFoods = referenceFoods, appLanguage = ::shownAppLanguage, signIn = aiSignIn
         )
     }
-    val chatService by lazy { ChatService(prefs, keyStore, localGemma = localGemma, hosted = hostedAccess) }
+    val chatService by lazy { ChatService(prefs, keyStore, localGemma = localGemma, hosted = hostedAccess, signIn = aiSignIn) }
     val speechService by lazy {
         SpeechService(prefs, keyStore, localWhisper = localWhisper, hosted = hostedAccess, localSpeech = localSpeech)
     }

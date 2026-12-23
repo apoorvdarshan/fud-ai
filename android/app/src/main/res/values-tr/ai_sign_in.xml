@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_sign_in_button">%1$s ile oturum aç</string>
+    <string name="ai_sign_in_or_paste">veya bir anahtar yapıştırın</string>
+    <string name="ai_sign_in_note_openrouter">Kendi OpenRouter hesabınızı ve kredinizi kullanır. Bazı modeller ücretsizdir.</string>
+    <string name="ai_sign_in_note_hugging_face">Kendi Hugging Face hesabınızı kullanır. Orada ücretli kredi gerekir. Pro her ay küçük bir miktar içerir.</string>
+    <string name="ai_sign_in_needed">Önce %1$s ile oturum açın veya bir anahtar yapıştırın.</string>
+    <string name="ai_sign_in_signed_in">Oturum açık</string>
+    <string name="ai_sign_in_replace_key_title">Kayıtlı anahtarınız değiştirilsin mi?</string>
+    <string name="ai_sign_in_replace_key_message">Oturum açmak, kaydettiğiniz %1$s anahtarının yerine geçer.</string>
+    <string name="ai_sign_in_replace_sign_in_title">Oturumunuz değiştirilsin mi?</string>
+    <string name="ai_sign_in_replace_sign_in_message">Bir anahtar kaydederseniz Fud AI’da %1$s oturumunuz kapanır.</string>
+    <string name="ai_sign_in_replace">Değiştir</string>
+    <string name="ai_sign_in_key_left_title">Oturum kapatıldı</string>
+    <string name="ai_sign_in_key_left_message">Anahtar bu telefondan silindi, ancak OpenRouter hesabınızda hâlâ duruyor. Oradan silebilirsiniz.</string>
+    <string name="ai_sign_in_key_left_open">OpenRouter’ı aç</string>
+    <string name="ai_sign_in_done">%1$s ile oturum açıldı.</string>
+    <string name="ai_sign_in_cancelled">Oturum açma iptal edildi. Hiçbir şey değişmedi.</string>
+    <string name="ai_sign_in_refused">%1$s oturum açmaya izin vermedi. Hiçbir şey değişmedi.</string>
+    <string name="ai_sign_in_expired">Bu oturum açma işleminin süresi doldu. Tekrar deneyin.</string>
+    <string name="ai_sign_in_offline">%1$s sunucusuna ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin.</string>
+    <string name="ai_sign_in_failed">%1$s ile oturum açılamadı. Tekrar deneyin.</string>
+    <string name="ai_error_sign_in_hugging_face">Ayarlar → Yapay zekâ modelleri bölümünde Hugging Face oturumunu yeniden açın.</string>
+    <string name="ai_error_sign_in_openrouter">Ayarlar → Yapay zekâ modelleri bölümünde OpenRouter oturumunu yeniden açın.</string>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_sign_in_button">Inloggen met %1$s</string>
+    <string name="ai_sign_in_or_paste">of plak een sleutel</string>
+    <string name="ai_sign_in_note_openrouter">Gebruikt je eigen OpenRouter-account en tegoed. Sommige modellen zijn gratis.</string>
+    <string name="ai_sign_in_note_hugging_face">Gebruikt je eigen Hugging Face-account. Je hebt daar betaald tegoed nodig. Bij Pro zit elke maand een klein bedrag.</string>
+    <string name="ai_sign_in_needed">Log eerst in met %1$s of plak een sleutel.</string>
+    <string name="ai_sign_in_signed_in">Ingelogd</string>
+    <string name="ai_sign_in_replace_key_title">Opgeslagen sleutel vervangen?</string>
+    <string name="ai_sign_in_replace_key_message">Inloggen vervangt je opgeslagen sleutel voor %1$s.</string>
+    <string name="ai_sign_in_replace_sign_in_title">Aanmelding vervangen?</string>
+    <string name="ai_sign_in_replace_sign_in_message">Als je een sleutel opslaat, word je in Fud AI uitgelogd bij %1$s.</string>
+    <string name="ai_sign_in_replace">Vervangen</string>
+    <string name="ai_sign_in_key_left_title">Uitgelogd</string>
+    <string name="ai_sign_in_key_left_message">De sleutel staat niet meer op deze telefoon, maar bestaat nog in je OpenRouter-account. Je kunt hem daar verwijderen.</string>
+    <string name="ai_sign_in_key_left_open">OpenRouter openen</string>
+    <string name="ai_sign_in_done">Ingelogd met %1$s.</string>
+    <string name="ai_sign_in_cancelled">Inloggen geannuleerd. Er is niets gewijzigd.</string>
+    <string name="ai_sign_in_refused">%1$s stond het inloggen niet toe. Er is niets gewijzigd.</string>
+    <string name="ai_sign_in_expired">Deze aanmelding is verlopen. Probeer het opnieuw.</string>
+    <string name="ai_sign_in_offline">%1$s is niet bereikbaar. Controleer je verbinding en probeer het opnieuw.</string>
+    <string name="ai_sign_in_failed">Inloggen met %1$s is mislukt. Probeer het opnieuw.</string>
+    <string name="ai_error_sign_in_hugging_face">Log opnieuw in bij Hugging Face via Instellingen → AI-modellen.</string>
+    <string name="ai_error_sign_in_openrouter">Log opnieuw in bij OpenRouter via Instellingen → AI-modellen.</string>
+</resources>

@@ -125,10 +125,10 @@ Pick a provider for food analysis, meal what-if suggestions, optional nutrient-g
 | Anthropic Claude | Messages API | Sonnet 5 (default), Haiku 5.5, Sonnet and Opus 5.6 | Yes |
 | xAI Grok | OpenAI-compatible | Grok 4.6, 4.3 and 4.7 | Yes |
 | Meta Muse | OpenAI-compatible | Muse Ember 1.1 (default), Muse Spark 1.3, Muse Wonder 1.0; not available in every country | Yes |
-| OpenRouter | OpenAI-compatible | Presets and free-form IDs; free routing depends on capacity and region | Yes |
+| OpenRouter | OpenAI-compatible | Presets and free-form IDs; free routing depends on capacity and region | Yes, or sign in |
 | Together AI | OpenAI-compatible | Qwen 3.5 9B, Kimi K3.1 Pro, MiniMax M3.1 Flash (text) | Yes |
 | Groq | OpenAI-compatible | Qwen 3.8 27B (text and images), GPT-OSS (text) | Yes |
-| Hugging Face | OpenAI-compatible | Gemma 4 / 3 and Qwen 3.5 / 2.5 VL (open-weight router, free-form IDs) | Yes |
+| Hugging Face | OpenAI-compatible | Gemma 4 / 3 and Qwen 3.5 / 2.5 VL (open-weight router, free-form IDs) | Yes, or sign in |
 | Fireworks AI | OpenAI-compatible | Kimi K3, MiniMax M3.1 Flash, GLM 5.3 Flash | Yes |
 | DeepInfra | OpenAI-compatible | Gemma 4 / 3 vision models, GLM 5.3 Flash | Yes |
 | Mistral | OpenAI-compatible | Mistral Small and Large 4, Mistral 5 Flash and Nano, Ministral 14B | Yes |
@@ -157,7 +157,9 @@ Pick how voice input is transcribed. System Speech Recognition shows live partia
 
 For Android phones where native speech is inconsistent, Groq (Whisper) or Deepgram are recommended alternatives; the developer currently uses Groq.
 
-API keys are stored encrypted on-device: **iOS Keychain** on iOS and **EncryptedSharedPreferences backed by Android Keystore** on Android.
+OpenRouter and Hugging Face also work without a key to paste: tap **Sign In with OpenRouter** or **Sign In with Hugging Face** and use your own account there. [How it works](docs/ai-sign-in.md).
+
+API keys and sign-ins are stored encrypted on-device: **iOS Keychain** on iOS and **EncryptedSharedPreferences backed by Android Keystore** on Android.
 
 [Release notes and upgrade changes](RELEASE_NOTES.md)
 

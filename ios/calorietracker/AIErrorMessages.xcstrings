@@ -1,6 +1,54 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "ai.error.sign_in_openrouter": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": { "stringUnit": { "state": "translated", "value": "سجّل الدخول إلى OpenRouter مرة أخرى في الإعدادات ← نماذج الذكاء الاصطناعي." } },
+        "az": { "stringUnit": { "state": "translated", "value": "Parametrlər → Süni intellekt modelləri bölməsində OpenRouter hesabına yenidən daxil olun." } },
+        "cs": { "stringUnit": { "state": "translated", "value": "Přihlas se znovu k OpenRouter v Nastavení → Modely AI." } },
+        "de": { "stringUnit": { "state": "translated", "value": "Melde dich unter Einstellungen → KI-Modelle erneut bei OpenRouter an." } },
+        "en": { "stringUnit": { "state": "translated", "value": "Sign in to OpenRouter again in Settings → AI Models." } },
+        "es": { "stringUnit": { "state": "translated", "value": "Vuelve a iniciar sesión en OpenRouter en Ajustes → Modelos de IA." } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Reconnectez-vous à OpenRouter dans Réglages → Modèles d’IA." } },
+        "hi": { "stringUnit": { "state": "translated", "value": "सेटिंग्स → AI मॉडल में OpenRouter में फिर से साइन इन करें।" } },
+        "it": { "stringUnit": { "state": "translated", "value": "Accedi di nuovo a OpenRouter in Impostazioni → Modelli IA." } },
+        "ja": { "stringUnit": { "state": "translated", "value": "設定 → AIモデルで、OpenRouterにもう一度サインインしてください。" } },
+        "ko": { "stringUnit": { "state": "translated", "value": "설정 → AI 모델에서 OpenRouter에 다시 로그인하세요." } },
+        "nl": { "stringUnit": { "state": "translated", "value": "Log opnieuw in bij OpenRouter via Instellingen → AI-modellen." } },
+        "pl": { "stringUnit": { "state": "translated", "value": "Zaloguj się ponownie do OpenRouter w Ustawienia → Modele AI." } },
+        "pt-BR": { "stringUnit": { "state": "translated", "value": "Entre novamente no OpenRouter em Ajustes → Modelos de IA." } },
+        "ro": { "stringUnit": { "state": "translated", "value": "Conectează-te din nou la OpenRouter în Setări → Modele AI." } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Снова войдите в OpenRouter в разделе «Настройки» → «Модели ИИ»." } },
+        "tr": { "stringUnit": { "state": "translated", "value": "Ayarlar → Yapay zekâ modelleri bölümünde OpenRouter oturumunu yeniden açın." } },
+        "uk": { "stringUnit": { "state": "translated", "value": "Знову увійдіть у OpenRouter у розділі «Налаштування» → «Моделі ШІ»." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "请在“设置 → AI 模型”中重新登录 OpenRouter。" } }
+      }
+    },
+    "ai.error.sign_in_hugging_face": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": { "stringUnit": { "state": "translated", "value": "سجّل الدخول إلى Hugging Face مرة أخرى في الإعدادات ← نماذج الذكاء الاصطناعي." } },
+        "az": { "stringUnit": { "state": "translated", "value": "Parametrlər → Süni intellekt modelləri bölməsində Hugging Face hesabına yenidən daxil olun." } },
+        "cs": { "stringUnit": { "state": "translated", "value": "Přihlas se znovu k Hugging Face v Nastavení → Modely AI." } },
+        "de": { "stringUnit": { "state": "translated", "value": "Melde dich unter Einstellungen → KI-Modelle erneut bei Hugging Face an." } },
+        "en": { "stringUnit": { "state": "translated", "value": "Sign in to Hugging Face again in Settings → AI Models." } },
+        "es": { "stringUnit": { "state": "translated", "value": "Vuelve a iniciar sesión en Hugging Face en Ajustes → Modelos de IA." } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Reconnectez-vous à Hugging Face dans Réglages → Modèles d’IA." } },
+        "hi": { "stringUnit": { "state": "translated", "value": "सेटिंग्स → AI मॉडल में Hugging Face में फिर से साइन इन करें।" } },
+        "it": { "stringUnit": { "state": "translated", "value": "Accedi di nuovo a Hugging Face in Impostazioni → Modelli IA." } },
+        "ja": { "stringUnit": { "state": "translated", "value": "設定 → AIモデルで、Hugging Faceにもう一度サインインしてください。" } },
+        "ko": { "stringUnit": { "state": "translated", "value": "설정 → AI 모델에서 Hugging Face에 다시 로그인하세요." } },
+        "nl": { "stringUnit": { "state": "translated", "value": "Log opnieuw in bij Hugging Face via Instellingen → AI-modellen." } },
+        "pl": { "stringUnit": { "state": "translated", "value": "Zaloguj się ponownie do Hugging Face w Ustawienia → Modele AI." } },
+        "pt-BR": { "stringUnit": { "state": "translated", "value": "Entre novamente no Hugging Face em Ajustes → Modelos de IA." } },
+        "ro": { "stringUnit": { "state": "translated", "value": "Conectează-te din nou la Hugging Face în Setări → Modele AI." } },
+        "ru": { "stringUnit": { "state": "translated", "value": "Снова войдите в Hugging Face в разделе «Настройки» → «Модели ИИ»." } },
+        "tr": { "stringUnit": { "state": "translated", "value": "Ayarlar → Yapay zekâ modelleri bölümünde Hugging Face oturumunu yeniden açın." } },
+        "uk": { "stringUnit": { "state": "translated", "value": "Знову увійдіть у Hugging Face у розділі «Налаштування» → «Моделі ШІ»." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "请在“设置 → AI 模型”中重新登录 Hugging Face。" } }
+      }
+    },
     "ai.error.model_text_only": {
       "extractionState": "manual",
       "localizations": {

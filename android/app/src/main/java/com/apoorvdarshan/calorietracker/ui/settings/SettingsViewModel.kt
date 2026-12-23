@@ -44,6 +44,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -178,6 +179,7 @@ class SettingsViewModel(val container: AppContainer) : ViewModel() {
         lastRecalcSignature != null && profile != null && lastRecalcSignature != profile.goalInputSignature
 
     init {
+        viewModelScope.launch { container.aiSignIn.revision.drop(1).collect { showProviderKeys() } }
         viewModelScope.launch {
             container.localModels.states.collect { states ->
                 _ui.value = _ui.value.copy(localModelStates = states)
@@ -575,8 +577,13 @@ class SettingsViewModel(val container: AppContainer) : ViewModel() {
     }
 
     fun saveProviderKey(provider: AIProvider, value: String?) {
+        container.keyStore.setApiKey(provider, value)
+        showProviderKeys()
+    }
+
+    /** Reads the saved keys again, after one changed here or through a sign-in. */
+    private fun showProviderKeys() {
         val store = container.keyStore
-        store.setApiKey(provider, value)
         val state = _ui.value
         _ui.value = state.copy(
             providerKeyRevision = state.providerKeyRevision + 1,

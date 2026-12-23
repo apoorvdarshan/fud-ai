@@ -27,13 +27,16 @@ import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.core.view.WindowCompat
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.apoorvdarshan.calorietracker.data.StartupPreferences
 import com.apoorvdarshan.calorietracker.models.FoodEntry
 import com.apoorvdarshan.calorietracker.models.QuickActionRequest
 import com.apoorvdarshan.calorietracker.services.MealShare
 import com.apoorvdarshan.calorietracker.services.QuickActionShortcutManager
 import com.apoorvdarshan.calorietracker.services.ReviewPrompter
+import com.apoorvdarshan.calorietracker.services.signin.AiSignInReturnActivity
 import com.apoorvdarshan.calorietracker.services.update.AndroidUpdateChecker
 import com.apoorvdarshan.calorietracker.services.voice.VoiceEntryPoints
 import com.apoorvdarshan.calorietracker.ui.components.LocalEnergyUnit
@@ -41,6 +44,7 @@ import com.apoorvdarshan.calorietracker.ui.components.MascotCafeIntro
 import com.apoorvdarshan.calorietracker.ui.components.PostUpdatePromptRules
 import com.apoorvdarshan.calorietracker.ui.home.ImportSharedMealSheet
 import com.apoorvdarshan.calorietracker.ui.navigation.FudAINavHost
+import com.apoorvdarshan.calorietracker.ui.settings.message
 import com.apoorvdarshan.calorietracker.ui.theme.AppThemeColor
 import com.apoorvdarshan.calorietracker.ui.theme.FudAITheme
 import com.google.android.play.core.ktx.launchReview
@@ -89,6 +93,12 @@ open class MainActivity : AppCompatActivity() {
         VoiceEntryPoints.consume(intent)
     }
 
+    private fun handleSignInReturn(intent: Intent?) {
+        if (intent?.getBooleanExtra(AiSignInReturnActivity.EXTRA_RETURNED, false) != true) return
+        intent.removeExtra(AiSignInReturnActivity.EXTRA_RETURNED)
+        launchState.taskLaunch = true
+    }
+
     private fun handlePlayStoreIntent(intent: Intent?) {
         if (intent?.action != AndroidUpdateChecker.ACTION_OPEN_PLAY_STORE) return
         AndroidUpdateChecker.openPlayStore(this)
@@ -100,6 +110,7 @@ open class MainActivity : AppCompatActivity() {
         setIntent(intent)
         handleShareIntent(intent)
         handleQuickActionIntent(intent)
+        handleSignInReturn(intent)
         handlePlayStoreIntent(intent)
         handleWrappedDebugIntent(intent)
         com.apoorvdarshan.calorietracker.ui.wrapped.WrappedNotifications.handleIntent(intent)
@@ -192,6 +203,7 @@ open class MainActivity : AppCompatActivity() {
         if (returningFromBackground) {
             returningFromBackground = false
             launchState.newLaunch()
+            (application as FudAIApp).container.aiSignIn.cameBack()
         }
     }
 
@@ -240,12 +252,22 @@ open class MainActivity : AppCompatActivity() {
         }
 
         val container = (application as FudAIApp).container
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                container.aiSignIn.status.collect { status ->
+                    val message = status.message(this@MainActivity) ?: return@collect
+                    Toast.makeText(this@MainActivity, message, Toast.LENGTH_LONG).show()
+                    container.aiSignIn.clearStatus()
+                }
+            }
+        }
         // Consume the explicit developer flag before starting the async read.
         val resetOnboarding = intent?.getBooleanExtra("reset_onboarding", false) == true
         if (resetOnboarding) intent?.removeExtra("reset_onboarding")
         // A fudai://add-meal link may have cold-launched us.
         handleShareIntent(intent)
         handleQuickActionIntent(intent)
+        handleSignInReturn(intent)
         handlePlayStoreIntent(intent)
         handleWrappedDebugIntent(intent)
         com.apoorvdarshan.calorietracker.ui.wrapped.WrappedNotifications.handleIntent(intent)

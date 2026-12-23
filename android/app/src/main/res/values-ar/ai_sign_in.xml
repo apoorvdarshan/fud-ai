@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_sign_in_button">تسجيل الدخول باستخدام %1$s</string>
+    <string name="ai_sign_in_or_paste">أو الصق مفتاحًا</string>
+    <string name="ai_sign_in_note_openrouter">يستخدم حسابك ورصيدك على OpenRouter. بعض النماذج مجانية.</string>
+    <string name="ai_sign_in_note_hugging_face">يستخدم حسابك على Hugging Face. تحتاج هناك إلى رصيد مدفوع. يشمل اشتراك Pro مقدارًا صغيرًا كل شهر.</string>
+    <string name="ai_sign_in_needed">سجّل الدخول باستخدام %1$s أو الصق مفتاحًا أولًا.</string>
+    <string name="ai_sign_in_signed_in">تم تسجيل الدخول</string>
+    <string name="ai_sign_in_replace_key_title">هل تريد استبدال مفتاحك المحفوظ؟</string>
+    <string name="ai_sign_in_replace_key_message">تسجيل الدخول يستبدل مفتاح %1$s الذي حفظته.</string>
+    <string name="ai_sign_in_replace_sign_in_title">هل تريد استبدال تسجيل دخولك؟</string>
+    <string name="ai_sign_in_replace_sign_in_message">حفظ مفتاح يسجّل خروجك من %1$s في Fud AI.</string>
+    <string name="ai_sign_in_replace">استبدال</string>
+    <string name="ai_sign_in_key_left_title">تم تسجيل الخروج</string>
+    <string name="ai_sign_in_key_left_message">حُذف المفتاح من هذا الهاتف، لكنه لا يزال موجودًا في حسابك على OpenRouter. يمكنك حذفه هناك.</string>
+    <string name="ai_sign_in_key_left_open">فتح OpenRouter</string>
+    <string name="ai_sign_in_done">تم تسجيل الدخول باستخدام %1$s.</string>
+    <string name="ai_sign_in_cancelled">أُلغي تسجيل الدخول. لم يتغير شيء.</string>
+    <string name="ai_sign_in_refused">لم يسمح %1$s بتسجيل الدخول. لم يتغير شيء.</string>
+    <string name="ai_sign_in_expired">انتهت صلاحية تسجيل الدخول هذا. حاول مرة أخرى.</string>
+    <string name="ai_sign_in_offline">تعذّر الوصول إلى %1$s. تحقق من اتصالك وحاول مرة أخرى.</string>
+    <string name="ai_sign_in_failed">تعذّر تسجيل الدخول باستخدام %1$s. حاول مرة أخرى.</string>
+    <string name="ai_error_sign_in_hugging_face">سجّل الدخول إلى Hugging Face مرة أخرى في الإعدادات ← نماذج الذكاء الاصطناعي.</string>
+    <string name="ai_error_sign_in_openrouter">سجّل الدخول إلى OpenRouter مرة أخرى في الإعدادات ← نماذج الذكاء الاصطناعي.</string>
+</resources>

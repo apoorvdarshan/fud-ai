@@ -15,6 +15,8 @@ enum AIErrorKind: String, CaseIterable {
     case modelUnavailable = "ai.error.model"
     case rateLimited = "ai.error.rate_limit"
     case keyRejected = "ai.error.key_rejected"
+    case signInHuggingFace = "ai.error.sign_in_hugging_face"
+    case signInOpenRouter = "ai.error.sign_in_openrouter"
     case overloaded = "ai.error.overloaded"
     case generic = "ai.error.generic"
     case localUnavailable = "ai.error.local_unavailable"
@@ -38,6 +40,8 @@ enum AIErrorKind: String, CaseIterable {
         case .modelUnavailable: "The selected model or API endpoint is unavailable. Check the model and API URL in Settings → AI Models."
         case .rateLimited: "Rate limit hit on your API key. Wait a minute, or switch provider in Settings → AI Models. If you use a free tier, check whether its daily quota is used up."
         case .keyRejected: "Your API key was rejected. Open Settings → AI Models and re-paste a valid key."
+        case .signInHuggingFace: "Sign in to Hugging Face again in Settings → AI Models."
+        case .signInOpenRouter: "Sign in to OpenRouter again in Settings → AI Models."
         case .overloaded: "The AI provider is overloaded right now. We retried a few times — try again in a minute, or switch provider/model in Settings → AI Models."
         case .generic: "The AI request failed. Try again, or switch provider in Settings → AI Models."
         case .localUnavailable: "The on-device AI runtime is unavailable. Check the downloaded model in Settings → AI Models."
@@ -54,6 +58,8 @@ enum AIErrorKind: String, CaseIterable {
     static func classify(status: Int, raw: String) -> AIErrorKind {
         let text = raw.lowercased()
         func has(_ markers: String...) -> Bool { markers.contains { text.contains($0) } }
+        // OpenRouter's 403 for a spending limit the person set on the key.
+        if has("key limit exceeded") { return has("daily") ? .dailyQuota : .quota }
         if status == 401 || status == 403 || (status == 400 && has("api key not valid", "api_key_invalid", "api key expired", "api_key_expired")) { return .keyRejected }
         if status == 402 || has("insufficient credits", "insufficient credit", "credit balance is too low", "out of credits", "insufficient balance", "billing_hard_limit_reached") { return .credits }
         if has("quota", "limit", "resource_exhausted") && has("daily", "per day", "per_day", "perday", "requestsperday") { return .dailyQuota }

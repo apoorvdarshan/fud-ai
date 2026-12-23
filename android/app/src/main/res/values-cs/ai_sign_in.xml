@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_sign_in_button">Přihlásit se přes %1$s</string>
+    <string name="ai_sign_in_or_paste">nebo vlož klíč</string>
+    <string name="ai_sign_in_note_openrouter">Používá tvůj vlastní účet a kredit na OpenRouteru. Některé modely jsou zdarma.</string>
+    <string name="ai_sign_in_note_hugging_face">Používá tvůj vlastní účet na Hugging Face. Potřebuješ tam placený kredit. Pro obsahuje každý měsíc malou částku.</string>
+    <string name="ai_sign_in_needed">Nejdřív se přihlas přes %1$s nebo vlož klíč.</string>
+    <string name="ai_sign_in_signed_in">Přihlášeno</string>
+    <string name="ai_sign_in_replace_key_title">Nahradit uložený klíč?</string>
+    <string name="ai_sign_in_replace_key_message">Přihlášení nahradí tvůj uložený klíč pro %1$s.</string>
+    <string name="ai_sign_in_replace_sign_in_title">Nahradit přihlášení?</string>
+    <string name="ai_sign_in_replace_sign_in_message">Uložením klíče se ve Fud AI odhlásíš z %1$s.</string>
+    <string name="ai_sign_in_replace">Nahradit</string>
+    <string name="ai_sign_in_key_left_title">Odhlášeno</string>
+    <string name="ai_sign_in_key_left_message">Klíč už v tomto telefonu není, ale na tvém účtu OpenRouter stále existuje. Můžeš ho tam smazat.</string>
+    <string name="ai_sign_in_key_left_open">Otevřít OpenRouter</string>
+    <string name="ai_sign_in_done">Přihlášeno přes %1$s.</string>
+    <string name="ai_sign_in_cancelled">Přihlášení zrušeno. Nic se nezměnilo.</string>
+    <string name="ai_sign_in_refused">%1$s přihlášení nepovolil. Nic se nezměnilo.</string>
+    <string name="ai_sign_in_expired">Platnost tohoto přihlášení vypršela. Zkus to znovu.</string>
+    <string name="ai_sign_in_offline">Nepodařilo se spojit s %1$s. Zkontroluj připojení a zkus to znovu.</string>
+    <string name="ai_sign_in_failed">Přihlášení přes %1$s se nezdařilo. Zkus to znovu.</string>
+    <string name="ai_error_sign_in_hugging_face">Přihlas se znovu k Hugging Face v Nastavení → Modely AI.</string>
+    <string name="ai_error_sign_in_openrouter">Přihlas se znovu k OpenRouter v Nastavení → Modely AI.</string>
+</resources>

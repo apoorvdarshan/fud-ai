@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_sign_in_button">Conectează-te cu %1$s</string>
+    <string name="ai_sign_in_or_paste">sau lipește o cheie</string>
+    <string name="ai_sign_in_note_openrouter">Folosește propriul tău cont OpenRouter și creditul de acolo. Unele modele sunt gratuite.</string>
+    <string name="ai_sign_in_note_hugging_face">Folosește propriul tău cont Hugging Face. Ai nevoie acolo de credit plătit. Pro include o sumă mică în fiecare lună.</string>
+    <string name="ai_sign_in_needed">Mai întâi conectează-te cu %1$s sau lipește o cheie.</string>
+    <string name="ai_sign_in_signed_in">Conectat</string>
+    <string name="ai_sign_in_replace_key_title">Înlocuiești cheia salvată?</string>
+    <string name="ai_sign_in_replace_key_message">Conectarea înlocuiește cheia %1$s pe care ai salvat-o.</string>
+    <string name="ai_sign_in_replace_sign_in_title">Înlocuiești conectarea?</string>
+    <string name="ai_sign_in_replace_sign_in_message">Dacă salvezi o cheie, vei fi deconectat de la %1$s în Fud AI.</string>
+    <string name="ai_sign_in_replace">Înlocuiește</string>
+    <string name="ai_sign_in_key_left_title">Deconectat</string>
+    <string name="ai_sign_in_key_left_message">Cheia nu mai este pe acest telefon, dar există încă în contul tău OpenRouter. O poți șterge acolo.</string>
+    <string name="ai_sign_in_key_left_open">Deschide OpenRouter</string>
+    <string name="ai_sign_in_done">Te-ai conectat cu %1$s.</string>
+    <string name="ai_sign_in_cancelled">Conectare anulată. Nu s-a schimbat nimic.</string>
+    <string name="ai_sign_in_refused">%1$s nu a permis conectarea. Nu s-a schimbat nimic.</string>
+    <string name="ai_sign_in_expired">Această conectare a expirat. Încearcă din nou.</string>
+    <string name="ai_sign_in_offline">Nu s-a putut contacta %1$s. Verifică-ți conexiunea și încearcă din nou.</string>
+    <string name="ai_sign_in_failed">Nu s-a putut realiza conectarea cu %1$s. Încearcă din nou.</string>
+    <string name="ai_error_sign_in_hugging_face">Conectează-te din nou la Hugging Face în Setări → Modele AI.</string>
+    <string name="ai_error_sign_in_openrouter">Conectează-te din nou la OpenRouter în Setări → Modele AI.</string>
+</resources>

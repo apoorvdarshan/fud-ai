@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_sign_in_button">Войти через %1$s</string>
+    <string name="ai_sign_in_or_paste">или вставьте ключ</string>
+    <string name="ai_sign_in_note_openrouter">Использует ваш аккаунт и баланс OpenRouter. Некоторые модели бесплатны.</string>
+    <string name="ai_sign_in_note_hugging_face">Использует ваш аккаунт Hugging Face. Там нужен платный баланс. В Pro каждый месяц входит небольшая сумма.</string>
+    <string name="ai_sign_in_needed">Сначала войдите через %1$s или вставьте ключ.</string>
+    <string name="ai_sign_in_signed_in">Вход выполнен</string>
+    <string name="ai_sign_in_replace_key_title">Заменить сохранённый ключ?</string>
+    <string name="ai_sign_in_replace_key_message">Вход заменит сохранённый ключ %1$s.</string>
+    <string name="ai_sign_in_replace_sign_in_title">Заменить вход?</string>
+    <string name="ai_sign_in_replace_sign_in_message">Если сохранить ключ, вы выйдете из %1$s в Fud AI.</string>
+    <string name="ai_sign_in_replace">Заменить</string>
+    <string name="ai_sign_in_key_left_title">Вы вышли</string>
+    <string name="ai_sign_in_key_left_message">Ключ удалён с этого телефона, но всё ещё есть в вашем аккаунте OpenRouter. Его можно удалить там.</string>
+    <string name="ai_sign_in_key_left_open">Открыть OpenRouter</string>
+    <string name="ai_sign_in_done">Вы вошли через %1$s.</string>
+    <string name="ai_sign_in_cancelled">Вход отменён. Ничего не изменилось.</string>
+    <string name="ai_sign_in_refused">%1$s не разрешил вход. Ничего не изменилось.</string>
+    <string name="ai_sign_in_expired">Срок этого входа истёк. Попробуйте ещё раз.</string>
+    <string name="ai_sign_in_offline">Не удалось связаться с %1$s. Проверьте подключение и попробуйте ещё раз.</string>
+    <string name="ai_sign_in_failed">Не удалось войти через %1$s. Попробуйте ещё раз.</string>
+    <string name="ai_error_sign_in_hugging_face">Снова войдите в Hugging Face в разделе «Настройки» → «Модели ИИ».</string>
+    <string name="ai_error_sign_in_openrouter">Снова войдите в OpenRouter в разделе «Настройки» → «Модели ИИ».</string>
+</resources>

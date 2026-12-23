@@ -374,7 +374,6 @@ struct AIProviderSettings {
     private static let separateTextProviderEnabledKey = "separateTextProviderEnabled"
     private static let textProviderKey = "selectedTextAIProvider"
     private static let textModelKey = "selectedTextAIModel"
-    private static let apiKeyKeychainPrefix = "apikey_"
     private static let baseURLKey = "customBaseURL_"
     private static let userContextKey = "aiUserContext"
     private static let fallbackEnabledKey = "aiFallbackEnabled"
@@ -583,17 +582,12 @@ struct AIProviderSettings {
     }
 
     static func apiKey(for provider: AIProvider) -> String? {
-        KeychainHelper.load(key: apiKeyKeychainPrefix + provider.rawValue)
+        AISignIn.shared.key(for: provider)
     }
 
     @discardableResult
     static func setAPIKey(_ key: String?, for provider: AIProvider) -> Bool {
-        let keychainKey = apiKeyKeychainPrefix + provider.rawValue
-        if let key, !key.isEmpty {
-            return KeychainHelper.save(key: keychainKey, value: key)
-        } else {
-            return KeychainHelper.delete(key: keychainKey)
-        }
+        AISignIn.shared.setKey(key, for: provider)
     }
 
     static func customBaseURL(for provider: AIProvider) -> String? {

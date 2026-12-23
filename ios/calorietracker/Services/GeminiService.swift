@@ -1201,7 +1201,9 @@ struct GeminiService {
             guard let key = apiKey else { throw AnalysisError.noAPIKey }
             return try await callGemini(baseURL: baseURL, model: model, apiKey: key, prompt: prompt, imageDataList: imageDataList, jsonResponse: jsonResponse, userContext: instructions)
         case .openaiCompatible:
-            return try await callOpenAICompatible(baseURL: baseURL, model: model, apiKey: apiKey, provider: provider, prompt: prompt, imageDataList: imageDataList, structuredOutput: jsonResponse, userContext: instructions)
+            return try await AISignIn.shared.withKey(for: provider, saved: apiKey, failure: AnalysisError.self) { key in
+                try await callOpenAICompatible(baseURL: baseURL, model: model, apiKey: key, provider: provider, prompt: prompt, imageDataList: imageDataList, structuredOutput: jsonResponse, userContext: instructions)
+            }
         case .anthropic:
             guard let key = apiKey else { throw AnalysisError.noAPIKey }
             return try await callAnthropic(baseURL: baseURL, model: model, apiKey: key, prompt: prompt, imageDataList: imageDataList, userContext: instructions)

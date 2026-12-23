@@ -218,7 +218,8 @@ struct OnboardingAIPage: View {
                         VStack(spacing: 10) {
                             if pinsTerms { termsCard }
                             if hasAcceptedTerms, !fieldsReady {
-                                Text("Paste your \(provider.apiKeyBrandName) API key in the field above. The hint text is not a key.")
+                                (signInNeeded.map { Text(verbatim: $0) }
+                                    ?? Text("Paste your \(provider.apiKeyBrandName) API key in the field above. The hint text is not a key."))
                                     .font(.system(.footnote, design: .rounded, weight: .medium))
                                     .foregroundStyle(.secondary)
                                     .fixedSize(horizontal: false, vertical: true)
@@ -230,11 +231,21 @@ struct OnboardingAIPage: View {
                 )
             }
         }
-        .alert("Paste your \(provider.apiKeyBrandName) API key", isPresented: $showMissingAPIKeyAlert) {
+        .alert(
+            signInNeeded ?? String(localized: "Paste your \(provider.apiKeyBrandName) API key"),
+            isPresented: $showMissingAPIKeyAlert
+        ) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text("Accept & Continue needs a real key in the API Key field. The grey hint is not a key — paste your \(provider.apiKeyBrandName) key.")
+            if signInNeeded == nil {
+                Text("Accept & Continue needs a real key in the API Key field. The grey hint is not a key — paste your \(provider.apiKeyBrandName) key.")
+            }
         }
+    }
+
+    /// Says what is missing where people can also sign in instead of pasting a key.
+    private var signInNeeded: String? {
+        AISignInProvider(provider).map { String(localized: "Sign in with \($0.name) or paste a key first.", table: "AISignIn") }
     }
 
     /// What must be set before leaving with an own key. The terms alone enable the button, and
@@ -297,7 +308,13 @@ struct OnboardingAIPage: View {
                 }
             }
 
-            if provider.requiresAPIKey {
+            if AISignInProvider(provider) != nil {
+                Divider()
+                AISignInRows(provider: provider) { apiKey = AIProviderSettings.apiKey(for: provider) ?? "" }
+                    .padding(.vertical, 12)
+            }
+
+            if provider.requiresAPIKey, !AISignIn.shared.isSignedIn(provider) {
                 Divider()
                 row("key.fill", Text("API Key")) {
                     Group {

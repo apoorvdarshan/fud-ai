@@ -15,6 +15,9 @@ class AiErrorTest {
         }
         assertEquals(AiErrorKind.KEY_REJECTED, AiErrorKind.fromResponse(401, ""))
         assertEquals(AiErrorKind.KEY_REJECTED, AiErrorKind.fromResponse(403, ""))
+        // A spending limit the person set on their OpenRouter key.
+        assertEquals(AiErrorKind.QUOTA, AiErrorKind.fromResponse(403, "Key limit exceeded (total limit)."))
+        assertEquals(AiErrorKind.DAILY_QUOTA, AiErrorKind.fromResponse(403, "Key limit exceeded (daily limit)."))
         assertEquals(AiErrorKind.CREDITS, AiErrorKind.fromResponse(402, ""))
         assertEquals(AiErrorKind.CREDITS, AiErrorKind.fromResponse(400, "Credit balance is too low"))
         assertEquals(AiErrorKind.CREDITS, AiErrorKind.fromResponse(400, "INSUFFICIENT CREDITS"))

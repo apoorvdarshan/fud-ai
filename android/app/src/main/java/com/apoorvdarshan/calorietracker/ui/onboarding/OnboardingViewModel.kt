@@ -27,6 +27,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -206,7 +207,7 @@ internal val WEIGHT_ROWS_LB = 60..500
 
 internal val GoalCalculation.values: PlanValues get() = PlanValues(calories, protein, carbs, fat)
 
-class OnboardingViewModel(private val container: AppContainer) : ViewModel() {
+class OnboardingViewModel(internal val container: AppContainer) : ViewModel() {
     private val _ui = MutableStateFlow(OnboardingState())
     val ui: StateFlow<OnboardingState> = _ui.asStateFlow()
 
@@ -220,6 +221,11 @@ class OnboardingViewModel(private val container: AppContainer) : ViewModel() {
             val heightMetric = container.prefs.heightUnit.first() == "cm"
             val weightMetric = container.prefs.weightUnit.first() == "kg"
             _ui.value = _ui.value.copy(heightMetric = heightMetric, weightMetric = weightMetric)
+        }
+        viewModelScope.launch {
+            container.aiSignIn.revision.drop(1).collect {
+                _ui.value = _ui.value.copy(apiKey = container.keyStore.apiKey(_ui.value.aiProvider).orEmpty())
+            }
         }
         viewModelScope.launch {
             container.billing.entitlement.collect { entitlement ->
@@ -703,7 +709,8 @@ class OnboardingViewModel(private val container: AppContainer) : ViewModel() {
             container.prefs.setAiAccessMode(state.accessMode)
             container.prefs.setSelectedAIProvider(state.aiProvider)
             container.prefs.setSelectedAIModel(state.aiModel)
-            if (state.apiKey.isNotBlank()) {
+            // A sign-in is saved already, and its token may have been renewed since.
+            if (state.apiKey.isNotBlank() && !container.keyStore.isSignedIn(state.aiProvider)) {
                 container.keyStore.setApiKey(state.aiProvider, state.apiKey.trim())
             }
             // With their own key, voice logging starts on the speech provider that matches it.

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_sign_in_button">Zaloguj się przez %1$s</string>
+    <string name="ai_sign_in_or_paste">albo wklej klucz</string>
+    <string name="ai_sign_in_note_openrouter">Korzysta z Twojego konta i środków na OpenRouter. Niektóre modele są bezpłatne.</string>
+    <string name="ai_sign_in_note_hugging_face">Korzysta z Twojego konta Hugging Face. Potrzebujesz tam płatnych środków. Pro obejmuje co miesiąc niewielką kwotę.</string>
+    <string name="ai_sign_in_needed">Najpierw zaloguj się przez %1$s albo wklej klucz.</string>
+    <string name="ai_sign_in_signed_in">Zalogowano</string>
+    <string name="ai_sign_in_replace_key_title">Zastąpić zapisany klucz?</string>
+    <string name="ai_sign_in_replace_key_message">Logowanie zastąpi zapisany klucz %1$s.</string>
+    <string name="ai_sign_in_replace_sign_in_title">Zastąpić logowanie?</string>
+    <string name="ai_sign_in_replace_sign_in_message">Zapisanie klucza wyloguje Cię z %1$s w Fud AI.</string>
+    <string name="ai_sign_in_replace">Zastąp</string>
+    <string name="ai_sign_in_key_left_title">Wylogowano</string>
+    <string name="ai_sign_in_key_left_message">Klucza nie ma już na tym telefonie, ale nadal istnieje na Twoim koncie OpenRouter. Możesz go tam usunąć.</string>
+    <string name="ai_sign_in_key_left_open">Otwórz OpenRouter</string>
+    <string name="ai_sign_in_done">Zalogowano przez %1$s.</string>
+    <string name="ai_sign_in_cancelled">Anulowano logowanie. Nic się nie zmieniło.</string>
+    <string name="ai_sign_in_refused">%1$s nie zezwolił na logowanie. Nic się nie zmieniło.</string>
+    <string name="ai_sign_in_expired">To logowanie wygasło. Spróbuj ponownie.</string>
+    <string name="ai_sign_in_offline">Nie udało się połączyć z %1$s. Sprawdź połączenie i spróbuj ponownie.</string>
+    <string name="ai_sign_in_failed">Nie udało się zalogować przez %1$s. Spróbuj ponownie.</string>
+    <string name="ai_error_sign_in_hugging_face">Zaloguj się ponownie do Hugging Face w Ustawienia → Modele AI.</string>
+    <string name="ai_error_sign_in_openrouter">Zaloguj się ponownie do OpenRouter w Ustawienia → Modele AI.</string>
+</resources>

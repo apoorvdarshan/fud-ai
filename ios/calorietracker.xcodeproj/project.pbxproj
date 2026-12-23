@@ -329,6 +329,7 @@
 				BA8E0E2C2F33F198007DD537 /* Embed Foundation Extensions */,
 				F00D10000000000000000005 /* Embed Watch Content */,
 				F00D60000000000000000014 /* Verify Workout Frames */,
+				F00D60000000000000000015 /* Set App Name */,
 			);
 			buildRules = (
 			);
@@ -674,6 +675,27 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "# Final leak check after extensions and Watch content are embedded: no authored workout frame may be in the bundle (Debug: only the sample pack in workout-vectors/).\n/bin/sh \"${SRCROOT}/scripts/verify_workout_frames.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		F00D60000000000000000015 /* Set App Name */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(TARGET_BUILD_DIR)/$(INFOPLIST_PATH)",
+			);
+			name = "Set App Name";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# iOS names the app by CFBundleName when it asks to sign in on a website. Xcode always generates it as the product name (calorietracker).\n/usr/bin/plutil -replace CFBundleName -string \"${APP_DISPLAY_NAME}\" \"${TARGET_BUILD_DIR}/${INFOPLIST_PATH}\"\n";
 			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */

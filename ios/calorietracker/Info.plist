@@ -17,8 +17,6 @@
 	<string>Fud AI uses Bluetooth to read your weight from your smart scale while the app is open.</string>
 	<key>CFBundleDisplayName</key>
 	<string>$(APP_DISPLAY_NAME)</string>
-	<key>CFBundleName</key>
-	<string>$(APP_DISPLAY_NAME)</string>
 	<key>NSHealthShareUsageDescription</key>
 	<string>Read your weight, height, body composition, nutrition, workouts, and Fud AI workout calories to keep your history in sync.</string>
 	<key>NSHealthUpdateUsageDescription</key>

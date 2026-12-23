@@ -150,7 +150,7 @@ struct ModelEditor: View {
     let saved: () -> Void
     @State private var choice: ModelChoice?
     @State private var server: String
-    @State private var key = ""
+    @State private var key = KeyDraft()
     @State private var failed = false
     @State private var downloads = 0
     @Environment(\.dismiss) private var dismiss
@@ -188,7 +188,7 @@ struct ModelEditor: View {
     var body: some View {
         let draft = choice.map { ModelChoice($0.provider, $0.model.trimmingCharacters(in: .whitespacesAndNewlines)) }
         let endpoint = AIBackupPlan.Candidate.plain(server)
-        let typedKey = key.trimmingCharacters(in: .whitespacesAndNewlines)
+        let typedKey = key.value
         let issue = draft.flatMap { $0.issue(photos: group == .photos, server: endpoint) ?? duplicate($0, endpoint) }
         let ready = draft.map { issue == nil && (!$0.needsKey || !typedKey.isEmpty) } ?? false
         NavigationStack {
@@ -231,11 +231,12 @@ struct ModelEditor: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
+                    Button("Cancel") { $key.empty { dismiss() } }
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(isEditing || subject.role == .primary ? "Save" : "Add") {
-                        if let draft { save(draft, endpoint, typedKey) }
+                        let typed = key
+                        if let draft { $key.empty { save(draft, endpoint, typed) } }
                     }
                     .disabled(!ready)
                     .accessibilityIdentifier("\(identifier).save")
@@ -246,7 +247,7 @@ struct ModelEditor: View {
 
     private func selectProvider(_ provider: AIProvider) {
         guard provider != choice?.provider else { return }
-        key = ""
+        key = KeyDraft()
         failed = false
         let models = group.models(for: provider).map { ModelChoice(provider, $0) }
         let first = models.first ?? ModelChoice(provider, "")
@@ -268,8 +269,9 @@ struct ModelEditor: View {
         return [.sameAsPrimary, .repeated].contains(skip) ? "Choose a different backup" : nil
     }
 
-    private func save(_ draft: ModelChoice, _ endpoint: String, _ typedKey: String) {
-        guard Settings.saveMissingKey(typedKey, for: draft.provider) else {
+    private func save(_ draft: ModelChoice, _ endpoint: String, _ typed: KeyDraft) {
+        guard Settings.saveMissingKey(typed.value, for: draft.provider) else {
+            key = typed
             failed = true
             return
         }

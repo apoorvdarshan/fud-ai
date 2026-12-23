@@ -166,10 +166,15 @@ enum UnitPreferenceMigration {
     /// height/weight unit preferences. Runs before any view reads the new keys,
     /// so existing users see zero change (metric -> cm + kg, imperial -> ftin + lbs).
     /// The legacy key is left in storage untouched.
-    nonisolated static func runIfNeeded() {
-        let defaults = UserDefaults.standard
+    /// Someone new starts with the units of the phone's region: pounds and feet in the US,
+    /// kilograms and centimetres elsewhere. Same rule as Android's `UnitRegion`.
+    nonisolated static func runIfNeeded(
+        defaults: UserDefaults = .standard,
+        measurementSystem: Locale.MeasurementSystem = Locale.current.measurementSystem
+    ) {
         guard defaults.string(forKey: HeightUnit.storageKey) == nil else { return }
-        let useMetric = defaults.bool(forKey: "useMetric")
+        let isNew = defaults.object(forKey: "useMetric") == nil && !defaults.bool(forKey: "hasCompletedOnboarding")
+        let useMetric = isNew ? measurementSystem != .us : defaults.bool(forKey: "useMetric")
         defaults.set((useMetric ? HeightUnit.cm : HeightUnit.ftin).rawValue, forKey: HeightUnit.storageKey)
         defaults.set((useMetric ? WeightUnit.kg : WeightUnit.lbs).rawValue, forKey: WeightUnit.storageKey)
     }

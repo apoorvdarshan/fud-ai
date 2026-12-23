@@ -995,6 +995,16 @@ class PreferencesStore(
     }
     suspend fun setWeightUnit(v: String) { ds.edit { it[Keys.WEIGHT_UNIT] = v } }
 
+    /** Units for someone new. Does nothing once units were chosen or onboarding was finished. */
+    suspend fun setInitialUnits(metric: Boolean) {
+        ds.edit {
+            val chosen = it[Keys.USE_METRIC] != null || it[Keys.HEIGHT_UNIT] != null || it[Keys.WEIGHT_UNIT] != null
+            if (chosen || it[Keys.ONBOARDING_COMPLETED] == true) return@edit
+            it[Keys.HEIGHT_UNIT] = if (metric) "cm" else "ftin"
+            it[Keys.WEIGHT_UNIT] = if (metric) "kg" else "lbs"
+        }
+    }
+
     val preferGramsByDefault: Flow<Boolean> = ds.data.map { it[Keys.PREFER_GRAMS_BY_DEFAULT] ?: false }
     suspend fun setPreferGramsByDefault(v: Boolean) { ds.edit { it[Keys.PREFER_GRAMS_BY_DEFAULT] = v } }
 

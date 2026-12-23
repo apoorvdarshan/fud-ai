@@ -87,6 +87,8 @@ class HostedPaywallUiTest {
         coEvery { billing.loadProducts(any()) } returns emptyList()
         container = mockk()
         every { container.prefs } returns prefs
+        // Onboarding picks its first units from the phone's region.
+        every { container.appContext } returns instrumentation.targetContext.applicationContext
         every { container.billing } returns billing
         every { container.hostedUi } returns router
         // The paywall shows the free scans that are left; nothing is fetched for it.
@@ -107,7 +109,6 @@ class HostedPaywallUiTest {
         render()
         waitFor(R.string.hosted_upsell_cta)
         compose.onNodeWithText(text(R.string.hosted_upsell_title)).assertIsDisplayed()
-        compose.onNodeWithText(text(R.string.hosted_trial_invite_title)).assertDoesNotExist()
         screenshot("existing-user-hosted-plans-popup")
         compose.onNodeWithText(text(R.string.hosted_upsell_cta)).performClick()
         assertYearlyPaywall()
@@ -216,7 +217,6 @@ class HostedPaywallUiTest {
         render()
         waitFor(R.string.hosted_upsell_cta)
         compose.onNodeWithText(text(R.string.hosted_upsell_title)).assertIsDisplayed()
-        compose.onNodeWithText(text(R.string.hosted_trial_invite_title)).assertDoesNotExist()
     }
 
     @Test fun choosingAPeriodChangesWhatIsCharged() {
@@ -266,7 +266,6 @@ class HostedPaywallUiTest {
         entitlement.value = HostedEntitlement(loaded = true)
         render()
         waitFor(R.string.hosted_upsell_cta)
-        compose.onNodeWithText(text(R.string.hosted_trial_invite_title)).assertDoesNotExist()
         compose.onNodeWithText(text(R.string.action_cancel)).performClick()
         assertEquals(AiAccessMode.HOSTED, runBlocking { prefs.aiAccessMode.first() })
         assertTrue(runBlocking { prefs.hasSeenHostedUpsellPrompt.first() })

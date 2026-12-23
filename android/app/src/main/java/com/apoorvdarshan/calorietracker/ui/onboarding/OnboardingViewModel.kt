@@ -11,6 +11,7 @@ import com.apoorvdarshan.calorietracker.backup.DriveCloudBackupClient
 import com.apoorvdarshan.calorietracker.models.ActivityLevel
 import com.apoorvdarshan.calorietracker.models.AIProvider
 import com.apoorvdarshan.calorietracker.models.Gender
+import com.apoorvdarshan.calorietracker.models.UnitRegion
 import com.apoorvdarshan.calorietracker.models.UserProfile
 import com.apoorvdarshan.calorietracker.models.WeightGoal
 import com.apoorvdarshan.calorietracker.services.AndroidAppIconManager
@@ -78,8 +79,7 @@ data class OnboardingState(
     val goalWeightKg: Double = 70.0,
     /** 0.25 (slow), 0.5 (moderate), 1.0 (fast) kg/week */
     val weeklyChangeKg: Double = 0.5,
-    /** iOS defaults onboarding to Imperial; match that. Seeded from the persisted
-     *  heightUnit/weightUnit prefs in init, and the single Imperial|Metric toggle
+    /** Seeded in init from the saved units, which start with the phone's region, and the single Imperial|Metric toggle
      *  writes both together so they stay coherent during onboarding. */
     val heightMetric: Boolean = false,
     val weightMetric: Boolean = false,
@@ -216,6 +216,7 @@ class OnboardingViewModel(private val container: AppContainer) : ViewModel() {
 
     init {
         viewModelScope.launch {
+            container.prefs.setInitialUnits(UnitRegion.usesMetric(UnitRegion.country(container.appContext)))
             val heightMetric = container.prefs.heightUnit.first() == "cm"
             val weightMetric = container.prefs.weightUnit.first() == "kg"
             _ui.value = _ui.value.copy(heightMetric = heightMetric, weightMetric = weightMetric)

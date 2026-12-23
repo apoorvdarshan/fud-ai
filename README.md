@@ -54,6 +54,7 @@ Its Dun & Bradstreet D-U-N-S Number is **311099925**, issued on **28 October 202
 - **Multi-photo library import** — select up to 10 existing images, add an optional note, and analyze them together
 - **Text input** — type food descriptions
 - **Voice input** — speak your meals hands-free (6 STT options with per-provider language selection, see below)
+- **From ChatGPT, Claude and other AI chats** — optional: tell your AI chat what you ate and it gives you a link that opens the meal in Fud AI to confirm. Connect it with `https://mcp.fud-ai.app/mcp`, no account needed ([how to connect](https://www.fud-ai.app/guides/log-food-from-ai-chat), [source](mcp))
 - **iOS Siri Shortcuts** — say phrases like "Log food in Fud AI", "Calories today in Fud AI", or "Log my weight in Fud AI"; the phrase guide lives under + → Describe Meal → Siri Phrases. Shortcuts actions also log water, read a day's diary, edit or delete an entry, and export the diary as JSON or CSV
 - **Manual Entry** — log known calories and macros without AI
 - **Smart serving units** — AI can show slices, pieces, cups, ml, or other visible serving units while grams stay the source of truth
@@ -297,6 +298,8 @@ fud-ai/
 ├── ios/          # SwiftUI iOS app (v8.0 build 40)
 ├── android/      # Kotlin + Jetpack Compose app (Android 8.0+, 9.0 / versionCode 50)
 ├── web/          # Marketing site — https://fud-ai.app (static HTML/CSS, Cloudflare Workers)
+├── mcp/          # Connector for ChatGPT, Claude and other AI chats — https://mcp.fud-ai.app/mcp
+├── skills/       # The same as a skill, for AI tools that support them
 ├── APPSTORE.md   # App Store Connect listing copy (iOS)
 ├── PLAYSTORE.md  # Google Play Console listing copy (Android)
 └── README, LICENSE, CONTRIBUTING, SECURITY, .github/

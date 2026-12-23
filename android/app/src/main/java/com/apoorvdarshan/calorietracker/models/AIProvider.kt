@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.models
 
+import com.apoorvdarshan.calorietracker.services.ai.GeminiClient
 import com.apoorvdarshan.calorietracker.services.ondevice.LocalModelId
 
 import androidx.annotation.StringRes
@@ -28,6 +29,7 @@ enum class AIProvider {
     @SerialName("OpenAI") OPENAI,
     @SerialName("Anthropic Claude") ANTHROPIC,
     @SerialName("xAI Grok") XAI,
+    @SerialName("Meta Muse") META,
     @SerialName("OpenRouter") OPENROUTER,
     @SerialName("Together AI") TOGETHER_AI,
     @SerialName("Groq") GROQ,
@@ -37,6 +39,7 @@ enum class AIProvider {
     @SerialName("Mistral") MISTRAL,
     @SerialName("DeepSeek") DEEPSEEK,
     @SerialName("Alibaba Qwen") QWEN,
+    @SerialName("Z.ai GLM") Z_AI,
     @SerialName("Cerebras") CEREBRAS,
     @SerialName("Gemma 4 E2B (On-Device)") LOCAL_GEMMA,
     @SerialName("Gemma 4 E4B (On-Device)") LOCAL_GEMMA_E4B,
@@ -49,6 +52,7 @@ enum class AIProvider {
         OPENAI -> R.string.ai_provider_openai
         ANTHROPIC -> R.string.ai_provider_anthropic
         XAI -> R.string.ai_provider_xai
+        META -> R.string.ai_provider_meta
         OPENROUTER -> R.string.ai_provider_openrouter
         TOGETHER_AI -> R.string.ai_provider_together
         GROQ -> R.string.ai_provider_groq
@@ -58,6 +62,7 @@ enum class AIProvider {
         MISTRAL -> R.string.ai_provider_mistral
         DEEPSEEK -> R.string.ai_provider_deepseek
         QWEN -> R.string.ai_provider_qwen
+        Z_AI -> R.string.ai_provider_zai
         CEREBRAS -> R.string.ai_provider_cerebras
         LOCAL_GEMMA -> R.string.ai_provider_local_gemma
         LOCAL_GEMMA_E4B -> R.string.ai_provider_local_gemma_e4b
@@ -146,9 +151,16 @@ enum class AIProvider {
         GEMINI -> ApiFormat.GEMINI
         ANTHROPIC -> ApiFormat.ANTHROPIC
         LOCAL_GEMMA, LOCAL_GEMMA_E4B -> ApiFormat.LOCAL
-        OPENAI, XAI, OPENROUTER, TOGETHER_AI, GROQ, HUGGING_FACE,
-        FIREWORKS, DEEP_INFRA, MISTRAL, DEEPSEEK, QWEN, CEREBRAS, OLLAMA, CUSTOM_OPENAI -> ApiFormat.OPENAI_COMPATIBLE
+        OPENAI, XAI, META, OPENROUTER, TOGETHER_AI, GROQ, HUGGING_FACE,
+        FIREWORKS, DEEP_INFRA, MISTRAL, DEEPSEEK, QWEN, Z_AI, CEREBRAS, OLLAMA, CUSTOM_OPENAI -> ApiFormat.OPENAI_COMPATIBLE
     }
+
+    /**
+     * The token limit to send. Models that always think count it against the limit, so they
+     * get the same extra room as Gemini on top of the answer.
+     */
+    fun outputTokenLimit(model: String, answerTokens: Int): Int =
+        if (model in catalog.thinkingModels) answerTokens + GeminiClient.THINKING_HEADROOM_TOKENS else answerTokens
 
     /** Short name used in “Paste X API key” hints (not the full picker label). */
     val apiKeyBrandName: String get() = catalog.keyName
@@ -159,6 +171,7 @@ enum class AIProvider {
         OPENAI -> R.string.ai_key_placeholder_openai
         ANTHROPIC -> R.string.ai_key_placeholder_anthropic
         XAI -> R.string.ai_key_placeholder_xai
+        META -> R.string.ai_key_placeholder_meta
         OPENROUTER -> R.string.ai_key_placeholder_openrouter
         TOGETHER_AI -> R.string.ai_key_placeholder_together
         GROQ -> R.string.ai_key_placeholder_groq
@@ -168,6 +181,7 @@ enum class AIProvider {
         MISTRAL -> R.string.ai_key_placeholder_mistral
         DEEPSEEK -> R.string.ai_key_placeholder_deepseek
         QWEN -> R.string.ai_key_placeholder_qwen
+        Z_AI -> R.string.ai_key_placeholder_zai
         CEREBRAS -> R.string.ai_key_placeholder_cerebras
         LOCAL_GEMMA, LOCAL_GEMMA_E4B -> R.string.ai_key_placeholder_local
         OLLAMA -> R.string.ai_key_placeholder_ollama

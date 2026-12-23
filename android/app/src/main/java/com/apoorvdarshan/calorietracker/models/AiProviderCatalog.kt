@@ -28,6 +28,7 @@ internal object AiProviderCatalog {
         val maxPhotosByModel: Map<String, Int> = emptyMap(),
         val maxRequestBytes: Int? = null,
         val textOnlyModels: Set<String> = emptySet(),
+        val thinkingModels: Set<String> = emptySet(),
         val reasoningEffort: Map<String, String> = emptyMap(),
         val optionalReasoningModels: Set<String> = emptySet(),
         val toolsWithoutReasoning: Set<String> = emptySet(),

@@ -155,6 +155,7 @@
     <string name="ai_provider_openai">OpenAI</string>
     <string name="ai_provider_anthropic">Anthropic Claude</string>
     <string name="ai_provider_xai">xAI Grok</string>
+    <string name="ai_provider_meta">Meta Muse</string>
     <string name="ai_provider_openrouter">OpenRouter</string>
     <string name="ai_provider_together">Together AI</string>
     <string name="ai_provider_groq">Groq</string>
@@ -164,6 +165,7 @@
     <string name="ai_provider_mistral">Mistral</string>
     <string name="ai_provider_deepseek">DeepSeek</string>
     <string name="ai_provider_qwen">Alibaba Qwen</string>
+    <string name="ai_provider_zai">Z.ai GLM</string>
     <string name="ai_provider_cerebras">Cerebras</string>
     <string name="ai_provider_ollama">Ollama (локально)</string>
     <string name="ai_provider_custom">Пользовательский (OpenAI-совместимый)</string>
@@ -173,6 +175,7 @@
     <string name="ai_key_placeholder_openai">Вставьте ключ API OpenAI</string>
     <string name="ai_key_placeholder_anthropic">Вставьте ключ API Claude</string>
     <string name="ai_key_placeholder_xai">Вставьте ключ API Grok</string>
+    <string name="ai_key_placeholder_meta">Вставьте ключ API Meta</string>
     <string name="ai_key_placeholder_openrouter">Вставьте ключ API OpenRouter</string>
     <string name="ai_key_placeholder_together">Вставьте ключ API Together AI</string>
     <string name="ai_key_placeholder_groq">Вставьте ключ API Groq</string>
@@ -182,6 +185,7 @@
     <string name="ai_key_placeholder_mistral">Вставьте ключ API Mistral</string>
     <string name="ai_key_placeholder_deepseek">Вставьте ключ API DeepSeek</string>
     <string name="ai_key_placeholder_qwen">Вставьте ключ API Qwen</string>
+    <string name="ai_key_placeholder_zai">Вставьте ключ API Z.ai</string>
     <string name="ai_key_placeholder_cerebras">Вставьте ключ API Cerebras</string>
     <string name="ai_key_placeholder_ollama">Ключ не нужен</string>
     <string name="ai_key_placeholder_custom">Ключ API (или что угодно, если эндпоинт его не требует)</string>
@@ -319,7 +323,7 @@
     <string name="onboarding_provider_recommended_subtitle">Доступен бесплатный тариф, быстро и точно</string>
     <string name="onboarding_provider_step_1">Получите бесплатный ключ на aistudio.google.com/apikey</string>
     <string name="onboarding_provider_step_2">Выбери провайдера и вставь ключ ниже</string>
-    <string name="onboarding_provider_footer">Поддерживается 13 провайдеров. Ваш ключ остаётся\nна устройстве в зашифрованном виде.</string>
+    <string name="onboarding_provider_footer">Поддерживается 18 провайдеров. Ваш ключ остаётся\nна устройстве в зашифрованном виде.</string>
     <string name="onboarding_paste_api_key_helper">Вставьте свой ключ API %1$s в поле выше. Текст подсказки — не ключ.</string>
     <string name="onboarding_missing_api_key_title">Вставьте свой ключ API %1$s</string>
     <string name="onboarding_missing_api_key_message">Для продолжения нужен настоящий ключ в поле «Ключ API». Текст подсказки — не ключ: вставьте свой ключ %1$s.</string>

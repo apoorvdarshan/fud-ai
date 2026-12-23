@@ -38,3 +38,9 @@ Source: https://github.com/simple-icons/simple-icons
 The Android, Google Gemini, and Deepgram silhouettes are distributed by Simple
 Icons under CC0 1.0 Universal:
 https://creativecommons.org/publicdomain/zero/1.0/
+
+### Meta and Z.ai
+
+The Meta symbol is the one in the logo on https://dev.meta.ai/ and the Z.ai mark is
+the one in the logo on https://docs.z.ai/, both made single-color to match the
+other provider logos. They belong to Meta Platforms, Inc. and to Z.ai.

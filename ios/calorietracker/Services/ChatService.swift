@@ -450,7 +450,7 @@ struct ChatService {
         return ["", AIPrompts.text("coach.user_context", ["user_context": userContext])]
     }
 
-    // MARK: - OpenAI-compatible (/chat/completions) — covers 10 of 13 providers
+    // MARK: - OpenAI-compatible (/chat/completions)
 
     /// OpenAI-style tool schema: each tool is `{"type":"function","function":{name, description, parameters}}`.
     private static func openAIToolsArray(for tools: CoachTools) -> [[String: Any]] {
@@ -466,7 +466,7 @@ struct ChatService {
         }
     }
 
-    private static func callOpenAICompatible(baseURL: String, model: String, apiKey: String?, systemPrompt: String, history: [ChatMessage], newUserMessage: String, imageData: Data?, provider: AIProvider, tools: CoachTools) async throws -> String {
+    static func callOpenAICompatible(baseURL: String, model: String, apiKey: String?, systemPrompt: String, history: [ChatMessage], newUserMessage: String, imageData: Data?, provider: AIProvider, tools: CoachTools) async throws -> String {
         if provider.needsResponsesForTools(model) {
             guard let apiKey else { throw ChatError.invalidResponse }
             return try await callOpenAIResponses(
@@ -507,13 +507,13 @@ struct ChatService {
                     "tools": toolsArray,
                     "tool_choice": "auto",
                 ]
-                body[provider.openAICompatibleTokenLimitKey(for: model)] = AIProviderSettings.maxResponseTokens
+                body[provider.openAICompatibleTokenLimitKey(for: model)] = provider.outputTokenLimit(for: model)
                 body.merge(provider.openAICompatibleExtraBody(model: model, endpoint: url)) { current, _ in current }
                 if let effort = provider.openAICompatibleToolReasoningEffort(for: model) {
                     body["reasoning_effort"] = effort
                 }
                 if provider == .openrouter {
-                    body["reasoning"] = AIProviderSettings.openRouterReasoningEffort.requestOptions(compactRetry: compactRetry, exclude: false)
+                    body["reasoning"] = AIProviderSettings.openRouterReasoningEffort.requestOptions(compactRetry: compactRetry, exclude: false, autoEffort: provider.catalog?.reasoningEffort?[model])
                 }
                 let data = try await send(url: url, headers: headers, body: body, provider: provider)
                 guard let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any]
@@ -681,13 +681,14 @@ struct ChatService {
         ]
 
         for _ in 0..<maxToolRounds {
-            let body: [String: Any] = [
+            var body: [String: Any] = [
                 "model": model,
-                "max_tokens": AIProviderSettings.maxResponseTokens,
+                "max_tokens": AIProvider.anthropic.outputTokenLimit(for: model),
                 "system": systemPrompt,
                 "tools": toolsArray,
                 "messages": messages,
             ]
+            body.merge(AIProvider.anthropicExtraBody(model: model)) { current, _ in current }
             let data = try await send(url: url, headers: headers, body: body, provider: .anthropic)
             guard let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
                   let contentArray = json["content"] as? [[String: Any]]
@@ -1093,7 +1094,8 @@ struct ChatService {
         case 503, 529:
             return .requestFailed(.overloaded)
         case 429:
-            return .requestFailed(.rateLimited)
+            // Z.ai also answers 429 when the account has no balance left.
+            return .requestFailed(AIErrorKind.classify(status: status, raw: raw) == .credits ? .credits : .rateLimited)
         case 400 where hasKeyInvalidMarker:
             return .requestFailed(.keyRejected)
         case 401, 403:

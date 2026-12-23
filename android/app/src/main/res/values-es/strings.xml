@@ -192,6 +192,7 @@
     <string name="ai_provider_openai">OpenAI</string>
     <string name="ai_provider_anthropic">Anthropic Claude</string>
     <string name="ai_provider_xai">xAI Grok</string>
+    <string name="ai_provider_meta">Meta Muse</string>
     <string name="ai_provider_openrouter">OpenRouter</string>
     <string name="ai_provider_together">Together AI</string>
     <string name="ai_provider_groq">Groq</string>
@@ -201,6 +202,7 @@
     <string name="ai_provider_mistral">Mistral</string>
     <string name="ai_provider_deepseek">DeepSeek</string>
     <string name="ai_provider_qwen">Alibaba Qwen</string>
+    <string name="ai_provider_zai">Z.ai GLM</string>
     <string name="ai_provider_cerebras">Cerebras</string>
     <string name="ai_provider_ollama">Ollama (local)</string>
     <string name="ai_provider_custom">Personalizado (compatible con OpenAI)</string>
@@ -210,6 +212,7 @@
     <string name="ai_key_placeholder_openai">Pega la clave API de OpenAI</string>
     <string name="ai_key_placeholder_anthropic">Pega la clave API de Claude</string>
     <string name="ai_key_placeholder_xai">Pega la clave API de Grok</string>
+    <string name="ai_key_placeholder_meta">Pega la clave API de Meta</string>
     <string name="ai_key_placeholder_openrouter">Pega la clave API de OpenRouter</string>
     <string name="ai_key_placeholder_together">Pega la clave API de Together AI</string>
     <string name="ai_key_placeholder_groq">Pega la clave API de Groq</string>
@@ -219,6 +222,7 @@
     <string name="ai_key_placeholder_mistral">Pega la clave API de Mistral</string>
     <string name="ai_key_placeholder_deepseek">Pega la clave API de DeepSeek</string>
     <string name="ai_key_placeholder_qwen">Pega la clave API de Qwen</string>
+    <string name="ai_key_placeholder_zai">Pega la clave API de Z.ai</string>
     <string name="ai_key_placeholder_cerebras">Pega la clave API de Cerebras</string>
     <string name="ai_key_placeholder_ollama">No se necesita clave</string>
     <string name="ai_key_placeholder_custom">Clave API (o cualquier cosa si el endpoint no la necesita)</string>
@@ -362,7 +366,7 @@
     <string name="onboarding_provider_recommended_subtitle">Versión gratuita disponible, rápida y precisa</string>
     <string name="onboarding_provider_step_1">Obtén una clave gratis en aistudio.google.com/apikey</string>
     <string name="onboarding_provider_step_2">Elige un proveedor y pega tu clave abajo</string>
-    <string name="onboarding_provider_footer">13 proveedores compatibles. Tu clave se queda\nen este dispositivo, cifrada.</string>
+    <string name="onboarding_provider_footer">18 proveedores compatibles. Tu clave se queda\nen este dispositivo, cifrada.</string>
     <string name="onboarding_paste_api_key_helper">Pega tu clave API de %1$s en el campo de arriba. El texto de ayuda no es una clave.</string>
     <string name="onboarding_missing_api_key_title">Pega tu clave API de %1$s</string>
     <string name="onboarding_missing_api_key_message">Para continuar necesitas una clave real en el campo Clave API. El texto de ayuda no es una clave: pega tu clave de %1$s.</string>

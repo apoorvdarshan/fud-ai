@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.services.ai
 
+import com.apoorvdarshan.calorietracker.models.AIProvider
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -59,8 +60,9 @@ object AnthropicClient {
 
                     val body = JSONObject()
                         .put("model", model)
-                        .put("max_tokens", maxTokens)
+                        .put("max_tokens", AIProvider.ANTHROPIC.outputTokenLimit(model, maxTokens))
                         .put("messages", JSONArray().put(JSONObject().put("role", "user").put("content", content)))
+                    applyEffort(body, model)
 
                     client.newCall(
                         Request.Builder()
@@ -106,9 +108,10 @@ object AnthropicClient {
 
         val body = JSONObject()
             .put("model", model)
-            .put("max_tokens", maxTokens)
+            .put("max_tokens", AIProvider.ANTHROPIC.outputTokenLimit(model, maxTokens))
             .put("system", systemPrompt)
             .put("messages", messages)
+        applyEffort(body, model)
 
         val bodyStr = RetryPolicy.execute {
             client.newCall(
@@ -122,6 +125,14 @@ object AnthropicClient {
             )
         }
         return AnthropicResponseParser.parse(bodyStr).text ?: throw AiError.InvalidResponse
+    }
+
+    /** Claude's own field for the catalog's reasoning effort. */
+    fun applyEffort(body: JSONObject, model: String): JSONObject {
+        AIProvider.ANTHROPIC.catalog.reasoningEffort[model]?.let {
+            body.put("output_config", JSONObject().put("effort", it))
+        }
+        return body
     }
 
     private fun compactRetryPrompt(prompt: String, maxTokens: Int): String =

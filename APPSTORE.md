@@ -46,7 +46,7 @@ LOG MEALS
 Use Camera or Photos (up to 10 images and a note), Barcode, Voice, Text, Manual Entry, Saved Meals, Copy from Day, Siri, or the Log Food widget. Choose which food actions appear in Home +.
 
 AI ACCESS
-Bring Your Own Key supports Gemini, OpenAI, Claude, Grok, Groq, OpenRouter, Together AI, Hugging Face, Fireworks AI, DeepInfra, Mistral, Alibaba Qwen, Ollama, or any OpenAI-compatible endpoint. Keys stay in iOS Keychain. Or start with up to 3 free AI scans, then optional Plus, with no key.
+Bring Your Own Key supports Gemini, OpenAI, Claude, Grok, Meta Muse, Groq, OpenRouter, Together AI, Hugging Face, Fireworks AI, DeepInfra, Mistral, Alibaba Qwen, Z.ai GLM, Ollama, or any OpenAI-compatible endpoint. Keys stay in iOS Keychain. Or start with up to 3 free AI scans, then optional Plus, with no key.
 
 6 SPEECH-TO-TEXT OPTIONS
 Native iOS, Gemini Audio, OpenAI Whisper, Groq, Deepgram, and AssemblyAI, with selectable language handling.

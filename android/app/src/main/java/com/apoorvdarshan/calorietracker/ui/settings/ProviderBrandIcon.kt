@@ -59,6 +59,7 @@ private val AIProvider.logoDrawableRes: Int?
         AIProvider.OPENAI -> R.drawable.provider_openai
         AIProvider.ANTHROPIC -> R.drawable.provider_anthropic
         AIProvider.XAI -> R.drawable.provider_xai
+        AIProvider.META -> R.drawable.provider_meta
         AIProvider.OPENROUTER -> R.drawable.provider_openrouter
         AIProvider.TOGETHER_AI -> R.drawable.provider_together
         AIProvider.GROQ -> R.drawable.provider_groq
@@ -68,6 +69,7 @@ private val AIProvider.logoDrawableRes: Int?
         AIProvider.MISTRAL -> R.drawable.provider_mistral
         AIProvider.DEEPSEEK -> R.drawable.provider_deepseek
         AIProvider.QWEN -> R.drawable.provider_qwen
+        AIProvider.Z_AI -> R.drawable.provider_zai
         AIProvider.CEREBRAS -> R.drawable.provider_cerebras
         AIProvider.LOCAL_GEMMA, AIProvider.LOCAL_GEMMA_E4B -> null
         AIProvider.OLLAMA -> R.drawable.provider_ollama

@@ -192,6 +192,7 @@
     <string name="ai_provider_openai">OpenAI</string>
     <string name="ai_provider_anthropic">Anthropic Claude</string>
     <string name="ai_provider_xai">xAI Grok</string>
+    <string name="ai_provider_meta">Meta Muse</string>
     <string name="ai_provider_openrouter">OpenRouter</string>
     <string name="ai_provider_together">Together AI</string>
     <string name="ai_provider_groq">Groq</string>
@@ -201,6 +202,7 @@
     <string name="ai_provider_mistral">Mistral</string>
     <string name="ai_provider_deepseek">DeepSeek</string>
     <string name="ai_provider_qwen">Alibaba Qwen</string>
+    <string name="ai_provider_zai">Z.ai GLM</string>
     <string name="ai_provider_cerebras">Cerebras</string>
     <string name="ai_provider_ollama">Ollama (lokaal)</string>
     <string name="ai_provider_custom">Aangepast (OpenAI-compatibel)</string>
@@ -210,6 +212,7 @@
     <string name="ai_key_placeholder_openai">Plak de OpenAI-API-sleutel</string>
     <string name="ai_key_placeholder_anthropic">Plak de Claude-API-sleutel</string>
     <string name="ai_key_placeholder_xai">Plak de Grok-API-sleutel</string>
+    <string name="ai_key_placeholder_meta">Plak de Meta-API-sleutel</string>
     <string name="ai_key_placeholder_openrouter">Plak de OpenRouter-API-sleutel</string>
     <string name="ai_key_placeholder_together">Plak de Together AI-API-sleutel</string>
     <string name="ai_key_placeholder_groq">Plak de Groq-API-sleutel</string>
@@ -219,6 +222,7 @@
     <string name="ai_key_placeholder_mistral">Plak de Mistral-API-sleutel</string>
     <string name="ai_key_placeholder_deepseek">Plak de DeepSeek-API-sleutel</string>
     <string name="ai_key_placeholder_qwen">Plak de Qwen-API-sleutel</string>
+    <string name="ai_key_placeholder_zai">Plak de Z.ai-API-sleutel</string>
     <string name="ai_key_placeholder_cerebras">Plak de Cerebras-API-sleutel</string>
     <string name="ai_key_placeholder_ollama">Geen sleutel nodig</string>
     <string name="ai_key_placeholder_custom">API-sleutel (of wat dan ook als endpoint er geen nodig heeft)</string>
@@ -361,7 +365,7 @@
     <string name="onboarding_provider_recommended_subtitle">Gratis abonnement beschikbaar, snel &amp; nauwkeurig</string>
     <string name="onboarding_provider_step_1">Haal een gratis sleutel op bij aistudio.google.com/apikey</string>
     <string name="onboarding_provider_step_2">Kies een provider en plak je sleutel hieronder</string>
-    <string name="onboarding_provider_footer">13 providers ondersteund. Je sleutel blijft op\ndit apparaat, versleuteld.</string>
+    <string name="onboarding_provider_footer">18 providers ondersteund. Je sleutel blijft op\ndit apparaat, versleuteld.</string>
     <string name="onboarding_paste_api_key_helper">Plak je %1$s-API-sleutel in het veld hierboven. De hinttekst is geen sleutel.</string>
     <string name="onboarding_missing_api_key_title">Plak je %1$s-API-sleutel</string>
     <string name="onboarding_missing_api_key_message">Voor ‘Doorgaan’ is een echte sleutel nodig in het veld API-sleutel. De hinttekst is geen sleutel — plak je %1$s-sleutel.</string>

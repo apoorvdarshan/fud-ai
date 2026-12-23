@@ -55,7 +55,7 @@ enum AIErrorKind: String, CaseIterable {
         let text = raw.lowercased()
         func has(_ markers: String...) -> Bool { markers.contains { text.contains($0) } }
         if status == 401 || status == 403 || (status == 400 && has("api key not valid", "api_key_invalid", "api key expired", "api_key_expired")) { return .keyRejected }
-        if status == 402 || has("insufficient credits", "insufficient credit", "credit balance is too low", "out of credits", "billing_hard_limit_reached") { return .credits }
+        if status == 402 || has("insufficient credits", "insufficient credit", "credit balance is too low", "out of credits", "insufficient balance", "billing_hard_limit_reached") { return .credits }
         if has("quota", "limit", "resource_exhausted") && has("daily", "per day", "per_day", "perday", "requestsperday") { return .dailyQuota }
         if has("quota exceeded", "quota_exceeded", "exceeded your current quota", "insufficient_quota") { return .quota }
         if status == 404 { return .modelUnavailable }

@@ -18,7 +18,7 @@ ar, hi, ro, ru, uk | weigh-ins
 pl, ru, uk | {1} steps a day
 
 # On Android this only follows "in" ("in 30 days"), which changes the word's form; iOS also uses it for streaks.
-ar, hi, pl, ru, uk | {1} days
+ar, pl, ru, uk | {1} days
 
 # Spacing and unit letters follow how each app writes grams elsewhere.
 ar, az, de, es, hi, it, nl, pl, pt-BR, ro, tr, zh-Hans | {1} {2}g

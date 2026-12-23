@@ -1425,14 +1425,14 @@ struct GeminiService {
                 "model": model,
                 "messages": messages,
             ]
-            body[provider.openAICompatibleTokenLimitKey(for: model)] = AIProviderSettings.maxResponseTokens
+            body[provider.openAICompatibleTokenLimitKey(for: model)] = provider.outputTokenLimit(for: model)
             body.merge(provider.openAICompatibleExtraBody(model: model, endpoint: url)) { current, _ in current }
             if let limit = provider.compatibleRequestByteLimit,
                try JSONSerialization.data(withJSONObject: body).count > limit {
                 throw AnalysisError.apiError(String(localized: "The AI request is too large. Try fewer or smaller photos."))
             }
             if provider == .openrouter {
-                body["reasoning"] = AIProviderSettings.openRouterReasoningEffort.requestOptions(compactRetry: compactRetry, exclude: true, structuredModel: structuredOutput ? model : nil)
+                body["reasoning"] = AIProviderSettings.openRouterReasoningEffort.requestOptions(compactRetry: compactRetry, exclude: true, structuredModel: structuredOutput ? model : nil, autoEffort: provider.catalog?.reasoningEffort?[model])
             }
             let data = try await makeRequest(url: url, headers: headers, body: body, provider: provider)
             return try parseOpenAITextResponse(from: data)
@@ -1509,9 +1509,10 @@ struct GeminiService {
 
             var body: [String: Any] = [
                 "model": model,
-                "max_tokens": AIProviderSettings.maxResponseTokens,
+                "max_tokens": AIProvider.anthropic.outputTokenLimit(for: model),
                 "messages": [["role": "user", "content": content]],
             ]
+            body.merge(AIProvider.anthropicExtraBody(model: model)) { current, _ in current }
             if let userContext {
                 body["system"] = userContext
             }

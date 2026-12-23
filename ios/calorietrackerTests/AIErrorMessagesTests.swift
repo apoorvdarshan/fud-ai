@@ -12,6 +12,8 @@ struct AIErrorMessagesTests {
         #expect(AIErrorKind.classify(status: 402, raw: "") == .credits)
         #expect(AIErrorKind.classify(status: 400, raw: "Credit balance is too low") == .credits)
         #expect(AIErrorKind.classify(status: 400, raw: "INSUFFICIENT CREDITS") == .credits)
+        // Z.ai answers 429 when the account has no balance left.
+        #expect(AIErrorKind.classify(status: 429, raw: "Insufficient balance or no resource package. Please recharge.") == .credits)
         #expect(AIErrorKind.classify(status: 404, raw: "unknown endpoint") == .modelUnavailable)
         #expect(AIErrorKind.classify(status: 429, raw: "too many requests") == .rateLimited)
         for status in [503, 529] { #expect(AIErrorKind.classify(status: status, raw: "") == .overloaded) }

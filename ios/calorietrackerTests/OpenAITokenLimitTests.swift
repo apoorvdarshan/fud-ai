@@ -28,7 +28,7 @@ struct OpenAITokenLimitTests {
 
     @Test func existingTokenLimitsStayProviderScoped() {
         for provider in AIProvider.allCases {
-            let expected = provider == .openai || provider == .customOpenAI ? "max_completion_tokens" : "max_tokens"
+            let expected = [.openai, .meta, .customOpenAI].contains(provider) ? "max_completion_tokens" : "max_tokens"
             #expect(provider.openAICompatibleTokenLimitKey(for: "openai/gpt-6-luna") == expected)
         }
         for model in ["gpt-5.6-sol", "openai/o1-mini", "o3", "o4-mini"] {

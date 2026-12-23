@@ -192,6 +192,7 @@
     <string name="ai_provider_openai">OpenAI</string>
     <string name="ai_provider_anthropic">Anthropic Claude</string>
     <string name="ai_provider_xai">xAI Grok</string>
+    <string name="ai_provider_meta">Meta Muse</string>
     <string name="ai_provider_openrouter">OpenRouter</string>
     <string name="ai_provider_together">Together AI</string>
     <string name="ai_provider_groq">Groq</string>
@@ -201,6 +202,7 @@
     <string name="ai_provider_mistral">Mistral</string>
     <string name="ai_provider_deepseek">DeepSeek</string>
     <string name="ai_provider_qwen">Alibaba Qwen</string>
+    <string name="ai_provider_zai">Z.ai GLM</string>
     <string name="ai_provider_cerebras">Cerebras</string>
     <string name="ai_provider_ollama">Ollama（本地）</string>
     <string name="ai_provider_custom">自定义（兼容 OpenAI）</string>
@@ -210,6 +212,7 @@
     <string name="ai_key_placeholder_openai">粘贴 OpenAI API 密钥</string>
     <string name="ai_key_placeholder_anthropic">粘贴 Claude API 密钥</string>
     <string name="ai_key_placeholder_xai">粘贴 Grok API 密钥</string>
+    <string name="ai_key_placeholder_meta">粘贴 Meta API 密钥</string>
     <string name="ai_key_placeholder_openrouter">粘贴 OpenRouter API 密钥</string>
     <string name="ai_key_placeholder_together">粘贴 Together AI API 密钥</string>
     <string name="ai_key_placeholder_groq">粘贴 Groq API 密钥</string>
@@ -219,6 +222,7 @@
     <string name="ai_key_placeholder_mistral">粘贴 Mistral API 密钥</string>
     <string name="ai_key_placeholder_deepseek">粘贴 DeepSeek API 密钥</string>
     <string name="ai_key_placeholder_qwen">粘贴 Qwen API 密钥</string>
+    <string name="ai_key_placeholder_zai">粘贴 Z.ai API 密钥</string>
     <string name="ai_key_placeholder_cerebras">粘贴 Cerebras API 密钥</string>
     <string name="ai_key_placeholder_ollama">无需密钥</string>
     <string name="ai_key_placeholder_custom">API 密钥（如端点不需要可填任意内容）</string>
@@ -360,7 +364,7 @@
     <string name="onboarding_provider_recommended_subtitle">提供免费套餐，快速且准确</string>
     <string name="onboarding_provider_step_1">在 aistudio.google.com/apikey 获取免费密钥</string>
     <string name="onboarding_provider_step_2">选择提供商并在下方粘贴密钥</string>
-    <string name="onboarding_provider_footer">支持 13 个提供商。你的密钥仅保留在\n本设备上，并经过加密。</string>
+    <string name="onboarding_provider_footer">支持 18 个提供商。你的密钥仅保留在\n本设备上，并经过加密。</string>
     <string name="onboarding_paste_api_key_helper">请将你的 %1$s API 密钥粘贴到上方栏中。提示文字不是密钥。</string>
     <string name="onboarding_missing_api_key_title">粘贴你的 %1$s API 密钥</string>
     <string name="onboarding_missing_api_key_message">“继续”需要在 API 密钥栏中填写真实密钥。提示文字不是密钥——请粘贴你的 %1$s 密钥。</string>

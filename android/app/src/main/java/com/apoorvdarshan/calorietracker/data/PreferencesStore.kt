@@ -1365,7 +1365,7 @@ class PreferencesStore(
                 prefs[Keys.GEMINI_MODEL_MIGRATION_VERSION] = 1
             }
 
-            if ((prefs[Keys.AI_MODEL_REGISTRY_MIGRATION_VERSION] ?: 0) < 4) {
+            if ((prefs[Keys.AI_MODEL_REGISTRY_MIGRATION_VERSION] ?: 0) < 5) {
                 for ((providerKey, modelKey, text) in listOf(
                     Triple(Keys.SELECTED_AI_PROVIDER, Keys.SELECTED_AI_MODEL, false),
                     Triple(Keys.FALLBACK_PROVIDER, Keys.FALLBACK_MODEL, false),
@@ -1380,7 +1380,7 @@ class PreferencesStore(
                     }
                 }
 
-                prefs[Keys.AI_MODEL_REGISTRY_MIGRATION_VERSION] = 4
+                prefs[Keys.AI_MODEL_REGISTRY_MIGRATION_VERSION] = 5
             }
         }
     }

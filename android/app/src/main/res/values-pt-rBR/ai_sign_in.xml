@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_sign_in_button">Entrar com %1$s</string>
+    <string name="ai_sign_in_or_paste">ou cole uma chave</string>
+    <string name="ai_sign_in_note_openrouter">Usa sua própria conta e seus créditos no OpenRouter. Alguns modelos são gratuitos.</string>
+    <string name="ai_sign_in_note_hugging_face">Usa sua própria conta do Hugging Face. Você precisa de créditos pagos lá. O Pro inclui uma pequena quantia por mês.</string>
+    <string name="ai_sign_in_needed">Primeiro, entre com %1$s ou cole uma chave.</string>
+    <string name="ai_sign_in_signed_in">Conectado</string>
+    <string name="ai_sign_in_replace_key_title">Substituir sua chave salva?</string>
+    <string name="ai_sign_in_replace_key_message">Ao entrar, a chave do %1$s que você salvou é substituída.</string>
+    <string name="ai_sign_in_replace_sign_in_title">Substituir seu login?</string>
+    <string name="ai_sign_in_replace_sign_in_message">Ao salvar uma chave, você sai do %1$s no Fud AI.</string>
+    <string name="ai_sign_in_replace">Substituir</string>
+    <string name="ai_sign_in_key_left_title">Você saiu</string>
+    <string name="ai_sign_in_key_left_message">A chave saiu deste telefone, mas ainda existe na sua conta do OpenRouter. Você pode excluí-la lá.</string>
+    <string name="ai_sign_in_key_left_open">Abrir o OpenRouter</string>
+    <string name="ai_sign_in_done">Você entrou com %1$s.</string>
+    <string name="ai_sign_in_cancelled">Login cancelado. Nada mudou.</string>
+    <string name="ai_sign_in_refused">O %1$s não permitiu o login. Nada mudou.</string>
+    <string name="ai_sign_in_expired">Esse login expirou. Tente novamente.</string>
+    <string name="ai_sign_in_offline">Não foi possível acessar o %1$s. Verifique sua conexão e tente novamente.</string>
+    <string name="ai_sign_in_failed">Não foi possível entrar com %1$s. Tente novamente.</string>
+    <string name="ai_error_sign_in_hugging_face">Entre novamente no Hugging Face em Ajustes → Modelos de IA.</string>
+    <string name="ai_error_sign_in_openrouter">Entre novamente no OpenRouter em Ajustes → Modelos de IA.</string>
+</resources>

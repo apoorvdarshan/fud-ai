@@ -2,6 +2,7 @@ import { runDiscordModeration } from "./discord-moderation.mjs";
 export { DiscordModeration } from "./discord-moderation.mjs";
 import { GITHUB_ISSUES_WEBHOOK_PATH, handleGitHubIssueClosure, retryDiscordIssueClosures } from "./discord-issue-closures";
 import { MEAL_SHARE_API, handleMealShareRequest } from "./meal-shares";
+import { handleAISignInReturn, isAISignInReturn } from "./ai-sign-in-return";
 import {
   CHALLENGE_API_PREFIX,
   cleanupChallengeData,
@@ -51,6 +52,10 @@ export default {
 
     if (url.pathname === MEAL_SHARE_API || url.pathname.startsWith("/m/")) {
       return handleMealShareRequest(request, env);
+    }
+
+    if (isAISignInReturn(url.pathname)) {
+      return handleAISignInReturn(request, env);
     }
 
     if (

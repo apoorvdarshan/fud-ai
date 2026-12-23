@@ -7,14 +7,19 @@ import androidx.security.crypto.EncryptedSharedPreferences
 import androidx.security.crypto.MasterKey
 import com.apoorvdarshan.calorietracker.models.AIProvider
 import com.apoorvdarshan.calorietracker.models.SpeechProvider
+import com.apoorvdarshan.calorietracker.services.signin.HuggingFaceSession
+import com.apoorvdarshan.calorietracker.services.signin.PendingAiSignIn
+import com.apoorvdarshan.calorietracker.services.signin.Pkce
 import com.apoorvdarshan.calorietracker.services.voice.LiveProvider
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 
 /**
  * Encrypted per-provider API key storage — the Android equivalent of iOS Keychain.
  * Backed by EncryptedSharedPreferences (AES-256).
  */
-class KeyStore(context: Context) {
-    private val prefs: SharedPreferences = openOrRecover(context)
+class KeyStore internal constructor(private val prefs: SharedPreferences) {
+    constructor(context: Context) : this(openOrRecover(context))
 
     fun save(key: String, value: String) {
         prefs.edit().putString(key, value).apply()
@@ -27,11 +32,85 @@ class KeyStore(context: Context) {
     }
 
     // AI providers
-    fun apiKey(provider: AIProvider): String? = load(AI_PREFIX + provider.name)
+    /**
+     * The saved key. After a Hugging Face sign-in it is the last access token, which may have
+     * expired: `AiSignIn.requestKey` gives the one to send.
+     */
+    fun apiKey(provider: AIProvider): String? =
+        (if (provider == AIProvider.HUGGING_FACE) huggingFaceSession()?.accessToken else null)
+            ?: load(AI_PREFIX + provider.name)
+
+    /**
+     * Saves a pasted key, or removes it with null. Either way it takes the place of a sign-in,
+     * unless a screen only saves the key it was given again.
+     */
+    @Synchronized
     fun setApiKey(provider: AIProvider, key: String?) {
+        if (!key.isNullOrEmpty() && key == apiKey(provider)) return
         val storageKey = AI_PREFIX + provider.name
         if (key.isNullOrEmpty()) delete(storageKey) else save(storageKey, key)
+        when (provider) {
+            AIProvider.OPENROUTER -> delete(OPENROUTER_SIGN_IN)
+            AIProvider.HUGGING_FACE -> huggingFaceSession()?.let {
+                delete(HUGGING_FACE_SIGN_IN)
+                onSessionEnded(it)
+            }
+            else -> Unit
+        }
     }
+
+    // Sign In with OpenRouter or Hugging Face (docs/ai-sign-in.md). These wait for the disk and
+    // say whether it worked: a token that is used but not saved would be lost.
+
+    /** Told about a Hugging Face sign-in that something else took the place of. */
+    @Volatile
+    var onSessionEnded: (HuggingFaceSession) -> Unit = {}
+
+    fun isSignedIn(provider: AIProvider): Boolean = when (provider) {
+        AIProvider.OPENROUTER -> load(OPENROUTER_SIGN_IN)?.let { it == apiKey(provider)?.let(Pkce::hexHash) } == true
+        AIProvider.HUGGING_FACE -> huggingFaceSession() != null
+        else -> false
+    }
+
+    @Synchronized
+    fun saveOpenRouterSignIn(key: String): Boolean = prefs.edit()
+        .putString(AI_PREFIX + AIProvider.OPENROUTER.name, key)
+        .putString(OPENROUTER_SIGN_IN, Pkce.hexHash(key))
+        .commit()
+
+    fun huggingFaceSession(): HuggingFaceSession? = json(HUGGING_FACE_SIGN_IN)
+
+    @Synchronized
+    fun saveHuggingFaceSignIn(session: HuggingFaceSession): Boolean {
+        val old = huggingFaceSession()
+        val saved = prefs.edit()
+            .putString(HUGGING_FACE_SIGN_IN, Json.encodeToString(session))
+            .remove(AI_PREFIX + AIProvider.HUGGING_FACE.name)
+            .commit()
+        if (saved && old != null) onSessionEnded(old)
+        return saved
+    }
+
+    /** Swaps [old] for its renewed tokens, or removes it with null, unless something else is saved by now. */
+    @Synchronized
+    fun replaceHuggingFaceSession(old: HuggingFaceSession, new: HuggingFaceSession?): Boolean {
+        if (huggingFaceSession() != old) return false
+        return prefs.edit().run {
+            if (new == null) remove(HUGGING_FACE_SIGN_IN) else putString(HUGGING_FACE_SIGN_IN, Json.encodeToString(new))
+        }.commit()
+    }
+
+    fun pendingSignIn(): PendingAiSignIn? = json(PENDING_SIGN_IN)
+
+    fun savePendingSignIn(pending: PendingAiSignIn): Boolean =
+        prefs.edit().putString(PENDING_SIGN_IN, Json.encodeToString(pending)).commit()
+
+    fun clearPendingSignIn() {
+        prefs.edit().remove(PENDING_SIGN_IN).commit()
+    }
+
+    private inline fun <reified T> json(key: String): T? =
+        load(key)?.let { runCatching { Json.decodeFromString<T>(it) }.getOrNull() }
 
     fun liveApiKey(provider: LiveProvider): String? =
         if (provider == LiveProvider.QWEN) load(QWEN_LIVE_KEY) else provider.aiProvider?.let(::apiKey)
@@ -78,7 +157,9 @@ class KeyStore(context: Context) {
         if (token.isNullOrBlank()) delete(CLOUD_BACKUP_ACCESS_TOKEN) else save(CLOUD_BACKUP_ACCESS_TOKEN, token)
     }
 
+    @Synchronized
     fun clearAll(preserveWeeklyChallengeToken: Boolean = false) {
+        huggingFaceSession()?.let(onSessionEnded)
         val challengeToken = if (preserveWeeklyChallengeToken) weeklyChallengeBearerToken() else null
         prefs.edit().clear().apply {
             if (challengeToken != null) {
@@ -89,8 +170,13 @@ class KeyStore(context: Context) {
 
     companion object {
         private const val TAG = "FudAIKeyStore"
-        private const val FILE_NAME = "fudai_keychain"
+        /** Left out of Android's own backup in data_extraction_rules.xml and backup_rules.xml. */
+        internal const val FILE_NAME = "fudai_keychain"
         private const val AI_PREFIX = "apikey_"
+        private const val HUGGING_FACE_SIGN_IN = "ai_sign_in_huggingface"
+        /** A hash of the key that came from the sign-in, so a key pasted later doesn't count as one. */
+        private const val OPENROUTER_SIGN_IN = "ai_sign_in_openrouter"
+        private const val PENDING_SIGN_IN = "ai_sign_in_pending"
         private const val STT_PREFIX = "speechApiKey_"
         private const val QWEN_LIVE_KEY = "qwen_live_api_key"
         private const val USDA_FDC_API_KEY = "usdaFoodDataCentralApiKey"

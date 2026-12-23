@@ -195,7 +195,7 @@ internal fun ModelEditorSheet(
         saving = true
         scope.launch {
             try {
-                if (primary != null) vm.savePrimaryModel(group, primary, AiBackupPlan.plainServer(server), newKey.trim())
+                if (primary != null) vm.savePrimaryModel(group, primary, AiBackupPlan.plainServer(server), if (keyFor != null) newKey.trim() else "")
                 else {
                     if (keyFor != null && newKey.isNotBlank()) vm.saveProviderKey(keyFor, newKey.trim())
                     vm.container.prefs.saveAiBackups(group, list)
@@ -241,7 +241,7 @@ internal fun ModelEditorSheet(
                 })
                 if (shown.provider.usesConfigurableRequestTimeout) ServerRow(server) { if (!saving) server = it }
                 if (missing) {
-                    MissingKeyRow(shown.provider, newKey) { if (!saving) newKey = it }
+                    MissingKeyRow(shown.provider, newKey, vm) { if (!saving) newKey = it }
                     edit.option?.let { FreeKeyLink(it, Modifier.padding(start = 8.dp, bottom = 4.dp)) }
                 }
                 if (problem != null) ProblemNotice(problem, shown.provider, ui, vm)
@@ -289,7 +289,7 @@ private fun FreeOptionsSheet(ui: SettingsUiState, vm: SettingsViewModel, models:
         SectionCard {
             options.forEachIndexed { index, option ->
                 if (index > 0) SettingsDivider()
-                FreeOptionRow(option, isUsed = models.uses(option)) { isPrimary ->
+                FreeOptionRow(option, isUsed = models.uses(option), ui, vm) { isPrimary ->
                     editing = ModelEdit(AiModelGroup.PHOTOS, isPrimary = isPrimary, option = option)
                 }
             }
@@ -309,7 +309,9 @@ private fun AiModelSettings.uses(option: FreeAiOptions.Option): Boolean {
 }
 
 @Composable
-private fun FreeOptionRow(option: FreeAiOptions.Option, isUsed: Boolean, use: (isPrimary: Boolean) -> Unit) = Column {
+private fun FreeOptionRow(
+    option: FreeAiOptions.Option, isUsed: Boolean, ui: SettingsUiState, vm: SettingsViewModel, use: (isPrimary: Boolean) -> Unit
+) = Column {
     SettingRowFrame(
         stringResource(option.provider.displayNameRes), subtitle = option.model,
         leadingContent = { AIProviderBrandIcon(option.provider, Modifier.size(19.dp)) }
@@ -329,6 +331,11 @@ private fun FreeOptionRow(option: FreeAiOptions.Option, isUsed: Boolean, use: (i
             }
             FreeKeyLink(option)
         }
+        val offersSignIn = remember(option, ui.providerKeyRevision) {
+            val keys = vm.container.keyStore
+            keys.apiKey(option.provider).isNullOrBlank() || keys.isSignedIn(option.provider)
+        }
+        if (offersSignIn) AiSignInRows(option.provider, vm.container, isAboveKeyField = false)
     }
 }
 

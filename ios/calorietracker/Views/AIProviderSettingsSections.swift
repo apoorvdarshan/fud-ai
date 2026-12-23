@@ -289,6 +289,8 @@ struct MissingKeyRow: View {
     @Binding var key: String
     /// Where to get a key, when the person came from Free Options.
     var link: URL?
+    /// The person signed in instead, or tried to.
+    var signedIn: () -> Void = {}
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -302,6 +304,7 @@ struct MissingKeyRow: View {
                     )
                 }
             }
+            AISignInRows(provider: provider, changed: signedIn)
             SecureField(provider.apiKeyPlaceholder, text: $key)
                 .accessibilityLabel("API Key")
                 .textFieldStyle(.plain).textInputAutocapitalization(.never).autocorrectionDisabled()
@@ -344,7 +347,7 @@ private struct PrimaryModelRows: View {
         if provider.usesConfigurableRequestTimeout {
             ServerRow(url: Binding(get: { url }, set: { server = $0 }), identifier: group.identifier)
         }
-        if missing { MissingKeyRow(provider: provider, key: $key) }
+        if missing { MissingKeyRow(provider: provider, key: $key, signedIn: useSignIn) }
         if let issue {
             SettingsNotice(text: Text(issue))
             if provider.localGemmaVariant != nil && !provider.runsOnThisPhoneNow {
@@ -373,6 +376,13 @@ private struct PrimaryModelRows: View {
         reset()
         guard provider != group.primary.provider else { return }
         select(group.initialPrimary(for: provider))
+    }
+
+    /// The key was the last thing missing, so the model is used right away like any other preset.
+    private func useSignIn() {
+        guard !(pending ?? group.primary).needsKey else { return }
+        key = ""
+        if let pending { select(pending) }
     }
 
     private func select(_ draft: ModelChoice) {
@@ -535,26 +545,33 @@ private struct KeyEditor: View {
     @State private var key = ""
     @State private var failed = false
     @State private var confirm = false
+    @State private var asksToReplace = false
+    private var typed: String { key.trimmingCharacters(in: .whitespacesAndNewlines) }
+
     var body: some View {
+        let signedIn = AISignIn.shared.isSignedIn(provider)
+        let pasted = saved && !signedIn
         VStack(alignment: .leading, spacing: 8) {
-            SecureField(saved ? "••••••••" : provider.apiKeyPlaceholder, text: $key)
+            AISignInRows(provider: provider, changed: finish)
+            SecureField(pasted ? "••••••••" : provider.apiKeyPlaceholder, text: $key)
                 .accessibilityLabel("API Key")
                 .textInputAutocapitalization(.never).autocorrectionDisabled()
                 .keepsKeyOutOfPasswords()
                 .appField()
             HStack {
-                if saved {
+                if pasted {
                     AppStatusTag(text: String(localized: "Saved"), systemImage: "checkmark.circle.fill")
                 }
                 Spacer()
-                if saved {
+                if pasted {
                     Button("Delete", role: .destructive) { confirm = true }
                         .confirmationDialog("Delete", isPresented: $confirm) {
                             Button("Delete", role: .destructive) { write(nil) }
                         } message: { Text("All models from this provider share one API key.") }
                 }
-                Button("Save") { write(key.trimmingCharacters(in: .whitespacesAndNewlines)) }
-                    .disabled(key.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                Button("Save") { if signedIn { asksToReplace = true } else { write(typed) } }
+                    .disabled(typed.isEmpty)
+                    .replaceSignInAlert(for: provider, isPresented: $asksToReplace) { write(typed) }
             }
             .buttonStyle(SettingsPillButtonStyle())
             if failed { SettingsNotice(text: Text("Couldn't save this change. Try again."), color: .red) }

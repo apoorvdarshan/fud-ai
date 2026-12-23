@@ -139,6 +139,22 @@
             </intent-filter>
         </activity>
 
+        <!-- Back from Sign In with OpenRouter or Hugging Face: fudai://ai-sign-in/<provider>?… -->
+        <activity
+            android:name=".services.signin.AiSignInReturnActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="fudai" android:host="ai-sign-in" />
+            </intent-filter>
+        </activity>
+
         <!-- Health Connect opens this privacy-policy entry point on Android 13 and below.
              Without it, the standalone Health Connect app cannot reliably discover Fud AI
              as a permission-capable app. -->

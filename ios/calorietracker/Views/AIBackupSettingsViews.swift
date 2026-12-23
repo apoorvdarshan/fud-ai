@@ -201,7 +201,7 @@ struct ModelEditor: View {
                             pick: { self.choice = ModelChoice(choice.provider, $0) }
                         )
                         if choice.provider.usesConfigurableRequestTimeout { ServerRow(url: $server, identifier: identifier) }
-                        if draft.needsKey { MissingKeyRow(provider: draft.provider, key: $key, link: subject.option?.keyLink) }
+                        if draft.needsKey { MissingKeyRow(provider: draft.provider, key: $key, link: subject.option?.keyLink) { if !draft.needsKey { key = "" } } }
                         if let issue {
                             SettingsNotice(text: Text(issue))
                             if draft.provider.localGemmaVariant != nil && !draft.provider.runsOnThisPhoneNow {
@@ -431,6 +431,9 @@ private struct FreeOptionsView: View {
                         .accessibilityIdentifier("settings.ai.free.\(provider.rawValue)")
                     }
                     if let link = option.keyLink { FreeKeyLink(url: link) }
+                }
+                if Settings.apiKey(for: provider) == nil || AISignIn.shared.isSignedIn(provider) {
+                    AISignInRows(provider: provider, isAboveKeyField: false) { revision += 1 }
                 }
             }
             .settingsDetail()

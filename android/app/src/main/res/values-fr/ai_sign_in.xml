@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_sign_in_button">Se connecter avec %1$s</string>
+    <string name="ai_sign_in_or_paste">ou coller une clé</string>
+    <string name="ai_sign_in_note_openrouter">Utilise votre propre compte OpenRouter et ses crédits. Certains modèles sont gratuits.</string>
+    <string name="ai_sign_in_note_hugging_face">Utilise votre propre compte Hugging Face. Il vous faut des crédits payants. Pro en inclut un peu chaque mois.</string>
+    <string name="ai_sign_in_needed">Connectez-vous d’abord avec %1$s ou collez une clé.</string>
+    <string name="ai_sign_in_signed_in">Connecté</string>
+    <string name="ai_sign_in_replace_key_title">Remplacer votre clé enregistrée ?</string>
+    <string name="ai_sign_in_replace_key_message">La connexion remplace la clé %1$s que vous avez enregistrée.</string>
+    <string name="ai_sign_in_replace_sign_in_title">Remplacer votre connexion ?</string>
+    <string name="ai_sign_in_replace_sign_in_message">Enregistrer une clé vous déconnecte de %1$s dans Fud AI.</string>
+    <string name="ai_sign_in_replace">Remplacer</string>
+    <string name="ai_sign_in_key_left_title">Déconnecté</string>
+    <string name="ai_sign_in_key_left_message">La clé n’est plus sur ce téléphone, mais elle existe encore dans votre compte OpenRouter. Vous pouvez l’y supprimer.</string>
+    <string name="ai_sign_in_key_left_open">Ouvrir OpenRouter</string>
+    <string name="ai_sign_in_done">Connecté avec %1$s.</string>
+    <string name="ai_sign_in_cancelled">Connexion annulée. Rien n’a changé.</string>
+    <string name="ai_sign_in_refused">%1$s n’a pas autorisé la connexion. Rien n’a changé.</string>
+    <string name="ai_sign_in_expired">Cette connexion a expiré. Veuillez réessayer.</string>
+    <string name="ai_sign_in_offline">Impossible de joindre %1$s. Vérifiez votre connexion et réessayez.</string>
+    <string name="ai_sign_in_failed">Impossible de se connecter avec %1$s. Veuillez réessayer.</string>
+    <string name="ai_error_sign_in_hugging_face">Reconnectez-vous à Hugging Face dans Réglages → Modèles d’IA.</string>
+    <string name="ai_error_sign_in_openrouter">Reconnectez-vous à OpenRouter dans Réglages → Modèles d’IA.</string>
+</resources>

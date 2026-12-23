@@ -23,6 +23,8 @@ import com.apoorvdarshan.calorietracker.services.hosted.AiAccessMode
 import com.apoorvdarshan.calorietracker.services.hosted.HostedAiAccess
 import com.apoorvdarshan.calorietracker.services.hosted.HostedAiConstants
 import com.apoorvdarshan.calorietracker.services.ondevice.LocalGemmaRuntime
+import com.apoorvdarshan.calorietracker.services.signin.AiSignIn
+import com.apoorvdarshan.calorietracker.services.signin.requestWithKey
 import kotlinx.coroutines.flow.first
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -54,7 +56,8 @@ class ChatService(
     private val keyStore: KeyStore,
     private val okHttp: OkHttpClient = FoodAnalysisService.defaultClient,
     private val localGemma: LocalGemmaRuntime? = null,
-    private val hosted: HostedAiAccess? = null
+    private val hosted: HostedAiAccess? = null,
+    private val signIn: AiSignIn? = null
 ) {
 
     suspend fun sendMessage(
@@ -209,10 +212,12 @@ class ChatService(
                 if (provider.needsResponsesForTools(model)) runOpenAIResponsesToolLoop(
                     requestClient, baseUrl, model, checkNotNull(apiKey), systemPrompt, history,
                     newUserMessage, tools, imageBytes, maxTokens
-                ) else runOpenAIToolLoop(
-                    requestClient, baseUrl, model, apiKey, systemPrompt, history,
-                    newUserMessage, provider, tools, imageBytes, maxTokens
-                )
+                ) else signIn.requestWithKey(provider, apiKey) { key ->
+                    runOpenAIToolLoop(
+                        requestClient, baseUrl, model, key, systemPrompt, history,
+                        newUserMessage, provider, tools, imageBytes, maxTokens
+                    )
+                }
             AIProvider.ApiFormat.LOCAL -> error("Local inference must be dispatched before network setup.")
         }
     }

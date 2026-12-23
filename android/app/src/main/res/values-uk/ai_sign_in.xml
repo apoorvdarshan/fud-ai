@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_sign_in_button">Увійти через %1$s</string>
+    <string name="ai_sign_in_or_paste">або вставте ключ</string>
+    <string name="ai_sign_in_note_openrouter">Використовує ваш обліковий запис і кредити OpenRouter. Деякі моделі безкоштовні.</string>
+    <string name="ai_sign_in_note_hugging_face">Використовує ваш обліковий запис Hugging Face. Там потрібні платні кредити. Pro щомісяця містить невелику суму.</string>
+    <string name="ai_sign_in_needed">Спершу увійдіть через %1$s або вставте ключ.</string>
+    <string name="ai_sign_in_signed_in">Вхід виконано</string>
+    <string name="ai_sign_in_replace_key_title">Замінити збережений ключ?</string>
+    <string name="ai_sign_in_replace_key_message">Вхід замінить збережений ключ %1$s.</string>
+    <string name="ai_sign_in_replace_sign_in_title">Замінити вхід?</string>
+    <string name="ai_sign_in_replace_sign_in_message">Якщо зберегти ключ, ви вийдете з %1$s у Fud AI.</string>
+    <string name="ai_sign_in_replace">Замінити</string>
+    <string name="ai_sign_in_key_left_title">Ви вийшли</string>
+    <string name="ai_sign_in_key_left_message">Ключ видалено з цього телефона, але він ще є у вашому обліковому записі OpenRouter. Його можна видалити там.</string>
+    <string name="ai_sign_in_key_left_open">Відкрити OpenRouter</string>
+    <string name="ai_sign_in_done">Ви увійшли через %1$s.</string>
+    <string name="ai_sign_in_cancelled">Вхід скасовано. Нічого не змінилося.</string>
+    <string name="ai_sign_in_refused">%1$s не дозволив вхід. Нічого не змінилося.</string>
+    <string name="ai_sign_in_expired">Термін цього входу минув. Спробуйте ще раз.</string>
+    <string name="ai_sign_in_offline">Не вдалося зв’язатися з %1$s. Перевірте з’єднання та спробуйте ще раз.</string>
+    <string name="ai_sign_in_failed">Не вдалося увійти через %1$s. Спробуйте ще раз.</string>
+    <string name="ai_error_sign_in_hugging_face">Знову увійдіть у Hugging Face у розділі «Налаштування» → «Моделі ШІ».</string>
+    <string name="ai_error_sign_in_openrouter">Знову увійдіть у OpenRouter у розділі «Налаштування» → «Моделі ШІ».</string>
+</resources>

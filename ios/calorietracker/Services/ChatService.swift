@@ -182,7 +182,9 @@ struct ChatService {
             case .anthropic:
                 return try await callAnthropic(baseURL: baseURL, model: model, apiKey: apiKey, systemPrompt: systemPrompt, history: history, newUserMessage: newUserMessage, imageData: imageData, tools: tools)
             case .openaiCompatible:
-                return try await callOpenAICompatible(baseURL: baseURL, model: model, apiKey: apiKey, systemPrompt: systemPrompt, history: history, newUserMessage: newUserMessage, imageData: imageData, provider: provider, tools: tools)
+                return try await AISignIn.shared.withKey(for: provider, saved: apiKey, failure: ChatError.self) { key in
+                    try await callOpenAICompatible(baseURL: baseURL, model: model, apiKey: key, systemPrompt: systemPrompt, history: history, newUserMessage: newUserMessage, imageData: imageData, provider: provider, tools: tools)
+                }
             }
         }
 
@@ -1078,7 +1080,7 @@ struct ChatService {
         case 400 where hasKeyInvalidMarker:
             return .requestFailed(.keyRejected)
         case 401, 403:
-            return .requestFailed(.keyRejected)
+            return .requestFailed(AIErrorKind.classify(status: status, raw: raw))
         default:
             return .apiError(raw)
         }

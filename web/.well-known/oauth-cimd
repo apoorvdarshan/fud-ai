@@ -1,0 +1,8 @@
+{
+  "client_id": "https://www.fud-ai.app/.well-known/oauth-cimd",
+  "client_name": "Fud AI",
+  "client_uri": "https://www.fud-ai.app",
+  "logo_uri": "https://www.fud-ai.app/assets/fud-app-icon-180.png",
+  "redirect_uris": ["https://www.fud-ai.app/ai-sign-in/huggingface"],
+  "token_endpoint_auth_method": "none"
+}

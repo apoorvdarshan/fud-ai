@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_sign_in_button">%1$s से साइन इन करें</string>
+    <string name="ai_sign_in_or_paste">या कुंजी पेस्ट करें</string>
+    <string name="ai_sign_in_note_openrouter">यह आपके अपने OpenRouter खाते और क्रेडिट का उपयोग करता है। कुछ मॉडल मुफ़्त हैं।</string>
+    <string name="ai_sign_in_note_hugging_face">यह आपके अपने Hugging Face खाते का उपयोग करता है। वहाँ पेड क्रेडिट चाहिए। Pro में हर महीने थोड़ा क्रेडिट शामिल है।</string>
+    <string name="ai_sign_in_needed">पहले %1$s से साइन इन करें या कुंजी पेस्ट करें।</string>
+    <string name="ai_sign_in_signed_in">साइन इन है</string>
+    <string name="ai_sign_in_replace_key_title">सहेजी गई कुंजी बदलें?</string>
+    <string name="ai_sign_in_replace_key_message">साइन इन करने पर आपकी सहेजी गई %1$s कुंजी बदल जाएगी।</string>
+    <string name="ai_sign_in_replace_sign_in_title">साइन इन को बदलें?</string>
+    <string name="ai_sign_in_replace_sign_in_message">कुंजी सहेजने पर आप Fud AI में %1$s से साइन आउट हो जाएँगे।</string>
+    <string name="ai_sign_in_replace">बदलें</string>
+    <string name="ai_sign_in_key_left_title">साइन आउट हो गया</string>
+    <string name="ai_sign_in_key_left_message">कुंजी इस फ़ोन से हट गई है, लेकिन आपके OpenRouter खाते में अब भी मौजूद है। आप उसे वहाँ मिटा सकते हैं।</string>
+    <string name="ai_sign_in_key_left_open">OpenRouter खोलें</string>
+    <string name="ai_sign_in_done">%1$s से साइन इन हो गया।</string>
+    <string name="ai_sign_in_cancelled">साइन इन रद्द हुआ। कुछ नहीं बदला।</string>
+    <string name="ai_sign_in_refused">%1$s ने साइन इन की अनुमति नहीं दी। कुछ नहीं बदला।</string>
+    <string name="ai_sign_in_expired">इस साइन इन का समय समाप्त हो गया। फिर से कोशिश करें।</string>
+    <string name="ai_sign_in_offline">%1$s से संपर्क नहीं हो सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।</string>
+    <string name="ai_sign_in_failed">%1$s से साइन इन नहीं हो सका। फिर से कोशिश करें।</string>
+    <string name="ai_error_sign_in_hugging_face">सेटिंग्स → AI मॉडल में Hugging Face में फिर से साइन इन करें।</string>
+    <string name="ai_error_sign_in_openrouter">सेटिंग्स → AI मॉडल में OpenRouter में फिर से साइन इन करें।</string>
+</resources>

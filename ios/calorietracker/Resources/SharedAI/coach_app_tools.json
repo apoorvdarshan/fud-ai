@@ -139,7 +139,7 @@
     },
     {
       "topic": "AI: own key or a plan",
-      "how": "Settings → AI Access chooses between your own API key and a Fud AI plan, and has plans, credits and restore purchases. Settings → AI Models has the main model and any number of backups in the order they are tried, for photos and, if wanted, other ones for text and chat; also Free Options (models with a free daily limit), API keys, on-device models and Custom AI Instructions."
+      "how": "Settings → AI Access chooses between your own API key and a Fud AI plan, and has plans, credits and restore purchases. Settings → AI Models has the main model and any number of backups in the order they are tried, for photos and, if wanted, other ones for text and chat; also Free Options (models with a free daily limit), API keys (OpenRouter and Hugging Face can also be signed in to instead of pasting a key; Hugging Face needs paid credits there), on-device models and Custom AI Instructions."
     },
     {
       "topic": "Coach",

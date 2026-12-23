@@ -13,6 +13,11 @@
   Content-Type: application/json; charset=utf-8
   Cache-Control: public, max-age=3600
 
+# The client ID Hugging Face reads for Sign In with Hugging Face.
+/.well-known/oauth-cimd
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=3600
+
 # Shared meals travel in this page's URL, so Cloudflare Web Analytics stays off it.
 # no-transform stops Cloudflare adding its script, and the second policy (enforced
 # together with the one above) blocks third-party scripts and connections anyway.
@@ -25,3 +30,11 @@
   Referrer-Policy: no-referrer
   Cache-Control: public, max-age=0, must-revalidate, no-transform
   Content-Security-Policy: script-src 'self' 'unsafe-inline'; connect-src 'self'
+
+# OpenRouter and Hugging Face send people back here with a one-time code in the URL
+# (worker.ts serves this page for /ai-sign-in/<provider>). Nothing third-party runs on it.
+/ai-sign-in
+  Referrer-Policy: no-referrer
+  Cache-Control: no-store, no-transform
+  X-Robots-Tag: noindex
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_sign_in_button">%1$s ilə daxil ol</string>
+    <string name="ai_sign_in_or_paste">və ya açar yapışdırın</string>
+    <string name="ai_sign_in_note_openrouter">Öz OpenRouter hesabınızdan və kreditinizdən istifadə edir. Bəzi modellər pulsuzdur.</string>
+    <string name="ai_sign_in_note_hugging_face">Öz Hugging Face hesabınızdan istifadə edir. Orada ödənişli kredit lazımdır. Pro hər ay az miqdarda kredit verir.</string>
+    <string name="ai_sign_in_needed">Əvvəlcə %1$s ilə daxil olun və ya açar yapışdırın.</string>
+    <string name="ai_sign_in_signed_in">Daxil olunub</string>
+    <string name="ai_sign_in_replace_key_title">Yadda saxlanmış açar əvəz edilsin?</string>
+    <string name="ai_sign_in_replace_key_message">Daxil olmaq saxladığınız %1$s açarını əvəz edir.</string>
+    <string name="ai_sign_in_replace_sign_in_title">Girişiniz əvəz edilsin?</string>
+    <string name="ai_sign_in_replace_sign_in_message">Açarı yadda saxlasanız, Fud AI-da %1$s hesabından çıxacaqsınız.</string>
+    <string name="ai_sign_in_replace">Əvəz et</string>
+    <string name="ai_sign_in_key_left_title">Çıxış edildi</string>
+    <string name="ai_sign_in_key_left_message">Açar bu telefondan silindi, amma OpenRouter hesabınızda hələ qalır. Onu orada silə bilərsiniz.</string>
+    <string name="ai_sign_in_key_left_open">OpenRouter-i aç</string>
+    <string name="ai_sign_in_done">%1$s ilə daxil oldunuz.</string>
+    <string name="ai_sign_in_cancelled">Giriş ləğv edildi. Heç nə dəyişmədi.</string>
+    <string name="ai_sign_in_refused">%1$s girişə icazə vermədi. Heç nə dəyişmədi.</string>
+    <string name="ai_sign_in_expired">Bu girişin vaxtı bitib. Yenidən cəhd edin.</string>
+    <string name="ai_sign_in_offline">%1$s ilə əlaqə yaratmaq mümkün olmadı. Bağlantınızı yoxlayıb yenidən cəhd edin.</string>
+    <string name="ai_sign_in_failed">%1$s ilə daxil olmaq mümkün olmadı. Yenidən cəhd edin.</string>
+    <string name="ai_error_sign_in_hugging_face">Parametrlər → Süni intellekt modelləri bölməsində Hugging Face hesabına yenidən daxil olun.</string>
+    <string name="ai_error_sign_in_openrouter">Parametrlər → Süni intellekt modelləri bölməsində OpenRouter hesabına yenidən daxil olun.</string>
+</resources>

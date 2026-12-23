@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_sign_in_button">%1$s(으)로 로그인</string>
+    <string name="ai_sign_in_or_paste">또는 키 붙여넣기</string>
+    <string name="ai_sign_in_note_openrouter">본인의 OpenRouter 계정과 크레딧을 사용합니다. 일부 모델은 무료입니다.</string>
+    <string name="ai_sign_in_note_hugging_face">본인의 Hugging Face 계정을 사용합니다. 유료 크레딧이 필요합니다. Pro에는 매달 소량이 포함됩니다.</string>
+    <string name="ai_sign_in_needed">먼저 %1$s(으)로 로그인하거나 키를 붙여넣으세요.</string>
+    <string name="ai_sign_in_signed_in">로그인됨</string>
+    <string name="ai_sign_in_replace_key_title">저장된 키를 바꿀까요?</string>
+    <string name="ai_sign_in_replace_key_message">로그인하면 저장한 %1$s 키가 바뀝니다.</string>
+    <string name="ai_sign_in_replace_sign_in_title">로그인을 바꿀까요?</string>
+    <string name="ai_sign_in_replace_sign_in_message">키를 저장하면 Fud AI에서 %1$s 로그아웃됩니다.</string>
+    <string name="ai_sign_in_replace">바꾸기</string>
+    <string name="ai_sign_in_key_left_title">로그아웃됨</string>
+    <string name="ai_sign_in_key_left_message">이 휴대폰에서 키를 지웠지만 OpenRouter 계정에는 아직 남아 있습니다. 그곳에서 삭제할 수 있습니다.</string>
+    <string name="ai_sign_in_key_left_open">OpenRouter 열기</string>
+    <string name="ai_sign_in_done">%1$s(으)로 로그인했습니다.</string>
+    <string name="ai_sign_in_cancelled">로그인이 취소되었습니다. 바뀐 것은 없습니다.</string>
+    <string name="ai_sign_in_refused">%1$s에서 로그인을 허용하지 않았습니다. 바뀐 것은 없습니다.</string>
+    <string name="ai_sign_in_expired">로그인 시간이 만료되었습니다. 다시 시도하세요.</string>
+    <string name="ai_sign_in_offline">%1$s에 연결할 수 없습니다. 연결을 확인하고 다시 시도하세요.</string>
+    <string name="ai_sign_in_failed">%1$s(으)로 로그인하지 못했습니다. 다시 시도하세요.</string>
+    <string name="ai_error_sign_in_hugging_face">설정 → AI 모델에서 Hugging Face에 다시 로그인하세요.</string>
+    <string name="ai_error_sign_in_openrouter">설정 → AI 모델에서 OpenRouter에 다시 로그인하세요.</string>
+</resources>

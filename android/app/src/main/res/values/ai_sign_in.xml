@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sign In with OpenRouter and Hugging Face, instead of pasting a key. -->
+    <string name="ai_sign_in_button">Sign In with %1$s</string>
+    <string name="ai_sign_in_or_paste">or paste a key</string>
+    <string name="ai_sign_in_note_openrouter">Uses your own OpenRouter account and credits. Some models are free.</string>
+    <string name="ai_sign_in_note_hugging_face">Uses your own Hugging Face account. You need paid credits there. Pro includes a small amount each month.</string>
+    <string name="ai_sign_in_needed">Sign in with %1$s or paste a key first.</string>
+    <string name="ai_sign_in_signed_in">Signed in</string>
+    <string name="ai_sign_in_replace_key_title">Replace your saved key?</string>
+    <string name="ai_sign_in_replace_key_message">Signing in replaces the %1$s key you saved.</string>
+    <string name="ai_sign_in_replace_sign_in_title">Replace your sign-in?</string>
+    <string name="ai_sign_in_replace_sign_in_message">Saving a key signs you out of %1$s in Fud AI.</string>
+    <string name="ai_sign_in_replace">Replace</string>
+    <string name="ai_sign_in_key_left_title">Signed out</string>
+    <string name="ai_sign_in_key_left_message">The key is off this phone, but it still exists in your OpenRouter account. You can delete it there.</string>
+    <string name="ai_sign_in_key_left_open">Open OpenRouter</string>
+    <string name="ai_sign_in_done">Signed in with %1$s.</string>
+    <string name="ai_sign_in_cancelled">Sign-in cancelled. Nothing changed.</string>
+    <string name="ai_sign_in_refused">%1$s did not allow the sign-in. Nothing changed.</string>
+    <string name="ai_sign_in_expired">That sign-in has expired. Please try again.</string>
+    <string name="ai_sign_in_offline">Could not reach %1$s. Check your connection and try again.</string>
+    <string name="ai_sign_in_failed">Could not sign in with %1$s. Please try again.</string>
+    <string name="ai_error_sign_in_hugging_face">Sign in to Hugging Face again in Settings → AI Models.</string>
+    <string name="ai_error_sign_in_openrouter">Sign in to OpenRouter again in Settings → AI Models.</string>
+</resources>

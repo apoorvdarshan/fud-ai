@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_sign_in_button">%1$sでサインイン</string>
+    <string name="ai_sign_in_or_paste">またはキーを貼り付け</string>
+    <string name="ai_sign_in_note_openrouter">ご自身のOpenRouterアカウントとクレジットを使います。無料のモデルもあります。</string>
+    <string name="ai_sign_in_note_hugging_face">ご自身のHugging Faceアカウントを使います。有料クレジットが必要です。Proには毎月少額が含まれます。</string>
+    <string name="ai_sign_in_needed">先に%1$sでサインインするか、キーを貼り付けてください。</string>
+    <string name="ai_sign_in_signed_in">サインイン済み</string>
+    <string name="ai_sign_in_replace_key_title">保存済みのキーを置き換えますか？</string>
+    <string name="ai_sign_in_replace_key_message">サインインすると、保存した%1$sのキーが置き換えられます。</string>
+    <string name="ai_sign_in_replace_sign_in_title">サインインを置き換えますか？</string>
+    <string name="ai_sign_in_replace_sign_in_message">キーを保存すると、Fud AIで%1$sからサインアウトします。</string>
+    <string name="ai_sign_in_replace">置き換える</string>
+    <string name="ai_sign_in_key_left_title">サインアウトしました</string>
+    <string name="ai_sign_in_key_left_message">キーはこのスマートフォンから削除されましたが、OpenRouterのアカウントには残っています。そちらで削除できます。</string>
+    <string name="ai_sign_in_key_left_open">OpenRouterを開く</string>
+    <string name="ai_sign_in_done">%1$sでサインインしました。</string>
+    <string name="ai_sign_in_cancelled">サインインをキャンセルしました。変更はありません。</string>
+    <string name="ai_sign_in_refused">%1$sでサインインが許可されませんでした。変更はありません。</string>
+    <string name="ai_sign_in_expired">このサインインは期限切れです。もう一度お試しください。</string>
+    <string name="ai_sign_in_offline">%1$sに接続できませんでした。接続を確認してもう一度お試しください。</string>
+    <string name="ai_sign_in_failed">%1$sでサインインできませんでした。もう一度お試しください。</string>
+    <string name="ai_error_sign_in_hugging_face">設定 → AIモデルで、Hugging Faceにもう一度サインインしてください。</string>
+    <string name="ai_error_sign_in_openrouter">設定 → AIモデルで、OpenRouterにもう一度サインインしてください。</string>
+</resources>

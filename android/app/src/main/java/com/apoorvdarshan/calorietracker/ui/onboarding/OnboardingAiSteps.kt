@@ -35,6 +35,7 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -57,8 +58,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.AIProvider
+import com.apoorvdarshan.calorietracker.services.signin.AiSignInProvider
 import com.apoorvdarshan.calorietracker.ui.components.GlassAlertDialog
 import com.apoorvdarshan.calorietracker.ui.components.OptionPickerSheet
+import com.apoorvdarshan.calorietracker.ui.settings.AiSignInRows
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 
 /** Start free, or bring an own key. Each way has its own page behind the choice. */
@@ -214,6 +217,9 @@ private fun ByokPage(state: OnboardingState, vm: OnboardingViewModel) {
     var showMissingKey by remember { mutableStateOf(false) }
     // The terms alone enable the button; without a key it then says what is missing.
     val waitingForKey = state.acceptedTerms && !state.byokSetupComplete
+    val signInNeeded = AiSignInProvider.of(provider)?.let {
+        stringResource(R.string.ai_sign_in_needed, stringResource(provider.displayNameRes))
+    }
     OnboardingPage(
         title = stringResource(R.string.onboarding_ai_choice_title),
         subtitle = stringResource(R.string.onboarding_ai_byok_subtitle),
@@ -225,7 +231,7 @@ private fun ByokPage(state: OnboardingState, vm: OnboardingViewModel) {
                 accessory = if (waitingForKey) {
                     {
                         Text(
-                            stringResource(R.string.onboarding_paste_api_key_helper, provider.apiKeyBrandName),
+                            signInNeeded ?: stringResource(R.string.onboarding_paste_api_key_helper, provider.apiKeyBrandName),
                             fontSize = 13.sp,
                             lineHeight = 18.sp,
                             color = secondaryColor(),
@@ -268,8 +274,11 @@ private fun ByokPage(state: OnboardingState, vm: OnboardingViewModel) {
                 value = state.aiModel.ifEmpty { stringResource(R.string.settings_ai_model_unset) },
                 onClick = { sheet = ProviderSelectorSheet.MODEL }
             )
-            if (provider.requiresApiKey) {
-                RowDivider()
+            val signIns by vm.container.aiSignIn.revision.collectAsState()
+            val signedIn = remember(provider, signIns) { vm.container.keyStore.isSignedIn(provider) }
+            if (provider.requiresApiKey) RowDivider()
+            AiSignInRows(provider, vm.container, Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp))
+            if (provider.requiresApiKey && !signedIn) {
                 OutlinedTextField(
                     value = state.apiKey,
                     onValueChange = vm::setApiKey,
@@ -329,8 +338,10 @@ private fun ByokPage(state: OnboardingState, vm: OnboardingViewModel) {
     if (showMissingKey) {
         GlassAlertDialog(
             onDismissRequest = { showMissingKey = false },
-            title = { Text(stringResource(R.string.onboarding_missing_api_key_title, provider.apiKeyBrandName)) },
-            text = { Text(stringResource(R.string.onboarding_missing_api_key_message, provider.apiKeyBrandName)) },
+            title = { Text(signInNeeded ?: stringResource(R.string.onboarding_missing_api_key_title, provider.apiKeyBrandName)) },
+            text = if (signInNeeded == null) {
+                { Text(stringResource(R.string.onboarding_missing_api_key_message, provider.apiKeyBrandName)) }
+            } else null,
             confirmButton = {
                 TextButton(onClick = { showMissingKey = false }) {
                     Text(stringResource(R.string.action_ok), color = AppColors.Calorie)

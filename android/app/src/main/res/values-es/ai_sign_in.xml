@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_sign_in_button">Iniciar sesión con %1$s</string>
+    <string name="ai_sign_in_or_paste">o pega una clave</string>
+    <string name="ai_sign_in_note_openrouter">Usa tu propia cuenta y tu saldo de OpenRouter. Algunos modelos son gratis.</string>
+    <string name="ai_sign_in_note_hugging_face">Usa tu propia cuenta de Hugging Face. Allí necesitas saldo de pago. Pro incluye una pequeña cantidad cada mes.</string>
+    <string name="ai_sign_in_needed">Primero inicia sesión con %1$s o pega una clave.</string>
+    <string name="ai_sign_in_signed_in">Sesión iniciada</string>
+    <string name="ai_sign_in_replace_key_title">¿Reemplazar tu clave guardada?</string>
+    <string name="ai_sign_in_replace_key_message">Al iniciar sesión se reemplaza la clave de %1$s que guardaste.</string>
+    <string name="ai_sign_in_replace_sign_in_title">¿Reemplazar tu inicio de sesión?</string>
+    <string name="ai_sign_in_replace_sign_in_message">Al guardar una clave se cierra tu sesión de %1$s en Fud AI.</string>
+    <string name="ai_sign_in_replace">Reemplazar</string>
+    <string name="ai_sign_in_key_left_title">Sesión cerrada</string>
+    <string name="ai_sign_in_key_left_message">La clave ya no está en este teléfono, pero sigue existiendo en tu cuenta de OpenRouter. Puedes borrarla allí.</string>
+    <string name="ai_sign_in_key_left_open">Abrir OpenRouter</string>
+    <string name="ai_sign_in_done">Has iniciado sesión con %1$s.</string>
+    <string name="ai_sign_in_cancelled">Inicio de sesión cancelado. No ha cambiado nada.</string>
+    <string name="ai_sign_in_refused">%1$s no permitió iniciar sesión. No ha cambiado nada.</string>
+    <string name="ai_sign_in_expired">Ese inicio de sesión ha caducado. Inténtalo de nuevo.</string>
+    <string name="ai_sign_in_offline">No se pudo conectar con %1$s. Comprueba tu conexión e inténtalo de nuevo.</string>
+    <string name="ai_sign_in_failed">No se pudo iniciar sesión con %1$s. Inténtalo de nuevo.</string>
+    <string name="ai_error_sign_in_hugging_face">Vuelve a iniciar sesión en Hugging Face en Ajustes → Modelos de IA.</string>
+    <string name="ai_error_sign_in_openrouter">Vuelve a iniciar sesión en OpenRouter en Ajustes → Modelos de IA.</string>
+</resources>

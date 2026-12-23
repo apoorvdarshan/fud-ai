@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_sign_in_button">Mit %1$s anmelden</string>
+    <string name="ai_sign_in_or_paste">oder einen Schlüssel einfügen</string>
+    <string name="ai_sign_in_note_openrouter">Nutzt dein eigenes OpenRouter-Konto und dein Guthaben dort. Einige Modelle sind kostenlos.</string>
+    <string name="ai_sign_in_note_hugging_face">Nutzt dein eigenes Hugging Face-Konto. Du brauchst dort bezahltes Guthaben. Bei Pro ist jeden Monat ein kleiner Betrag dabei.</string>
+    <string name="ai_sign_in_needed">Melde dich zuerst mit %1$s an oder füge einen Schlüssel ein.</string>
+    <string name="ai_sign_in_signed_in">Angemeldet</string>
+    <string name="ai_sign_in_replace_key_title">Gespeicherten Schlüssel ersetzen?</string>
+    <string name="ai_sign_in_replace_key_message">Die Anmeldung ersetzt deinen gespeicherten Schlüssel für %1$s.</string>
+    <string name="ai_sign_in_replace_sign_in_title">Anmeldung ersetzen?</string>
+    <string name="ai_sign_in_replace_sign_in_message">Wenn du einen Schlüssel speicherst, wirst du in Fud AI von %1$s abgemeldet.</string>
+    <string name="ai_sign_in_replace">Ersetzen</string>
+    <string name="ai_sign_in_key_left_title">Abgemeldet</string>
+    <string name="ai_sign_in_key_left_message">Der Schlüssel ist von diesem Handy gelöscht, besteht aber noch in deinem OpenRouter-Konto. Dort kannst du ihn löschen.</string>
+    <string name="ai_sign_in_key_left_open">OpenRouter öffnen</string>
+    <string name="ai_sign_in_done">Mit %1$s angemeldet.</string>
+    <string name="ai_sign_in_cancelled">Anmeldung abgebrochen. Nichts wurde geändert.</string>
+    <string name="ai_sign_in_refused">%1$s hat die Anmeldung nicht zugelassen. Nichts wurde geändert.</string>
+    <string name="ai_sign_in_expired">Diese Anmeldung ist abgelaufen. Bitte versuche es erneut.</string>
+    <string name="ai_sign_in_offline">%1$s ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.</string>
+    <string name="ai_sign_in_failed">Anmeldung mit %1$s fehlgeschlagen. Bitte versuche es erneut.</string>
+    <string name="ai_error_sign_in_hugging_face">Melde dich unter Einstellungen → KI-Modelle erneut bei Hugging Face an.</string>
+    <string name="ai_error_sign_in_openrouter">Melde dich unter Einstellungen → KI-Modelle erneut bei OpenRouter an.</string>
+</resources>

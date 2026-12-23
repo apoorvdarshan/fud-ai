@@ -21,6 +21,8 @@ struct LocalizationCatalogTests {
         "Don't Break Your %lld-Day Streak!", "Log something before the day ends.",
         "Daily Summary", "You ate %lld of %lld kcal today. %lld remaining!",
         "You ate %lld of %lld kJ today. %lld remaining!",
+        "You ate %lld of %lld kcal today. %lld kcal and %lld g protein left.",
+        "You ate %lld of %lld kJ today. %lld kJ and %lld g protein left.",
         "Time to Weigh In", "Log today's weight to keep your progress chart accurate.",
         "Body Fat Check-In", "Log today's body fat % to track your composition trend.",
         "Update Available", "Fud AI %@ is ready. Tap to update.",

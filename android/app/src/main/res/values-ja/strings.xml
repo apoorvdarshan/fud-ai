@@ -1036,6 +1036,18 @@
     <string name="notif_summary_deficit_kj">摂取 %1$d kJ · 消費 %2$d kJ · 推定不足 %3$d kJ</string>
     <string name="notif_summary_surplus_kj">摂取 %1$d kJ · 消費 %2$d kJ · 推定余剰 %3$d kJ</string>
     <string name="notif_summary_balanced_kj">摂取 %1$d kJ · 消費 %2$d kJ · 推定バランス</string>
+    <string name="notif_summary_protein_left">今日は%2$,d kcal中%1$,d kcalを摂取しました。残りは%3$,d kcalとたんぱく質%4$,d gです。</string>
+    <plurals name="notif_summary_remaining">
+        <item quantity="other">今日は%2$,d kcal中%1$,d kcalを摂取しました。残り%3$,d kcalです！</item>
+    </plurals>
+    <string name="notif_summary_line_protein_left">残り %1$d kcal、たんぱく質 %2$d g</string>
+    <string name="notif_summary_line_left">残り %1$d kcal</string>
+    <string name="notif_summary_protein_left_kj">今日は%2$,d kJ中%1$,d kJを摂取しました。残りは%3$,d kJとたんぱく質%4$,d gです。</string>
+    <plurals name="notif_summary_remaining_kj">
+        <item quantity="other">今日は%2$,d kJ中%1$,d kJを摂取しました。残り%3$,d kJです！</item>
+    </plurals>
+    <string name="notif_summary_line_protein_left_kj">残り %1$d kJ、たんぱく質 %2$d g</string>
+    <string name="notif_summary_line_left_kj">残り %1$d kJ</string>
 
     <string name="onboarding_goal_optional">目標(任意)</string>
     <string name="onboarding_goal_set_later">後で設定から変更できます。</string>

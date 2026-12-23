@@ -1521,6 +1521,24 @@
     <string name="notif_summary_deficit_kj">Snědeno %1$d kJ · spáleno %2$d kJ · odhadovaný deficit %3$d kJ</string>
     <string name="notif_summary_surplus_kj">Snědeno %1$d kJ · spáleno %2$d kJ · odhadovaný přebytek %3$d kJ</string>
     <string name="notif_summary_balanced_kj">Snědeno %1$d kJ · spáleno %2$d kJ · odhadem vyrovnáno</string>
+    <string name="notif_summary_protein_left">Dnešní příjem: %1$,d z %2$,d kcal. Zbývá: %3$,d kcal a %4$,d g bílkovin.</string>
+    <plurals name="notif_summary_remaining">
+        <item quantity="one">Dnešní příjem: %1$,d z %2$,d kcal. Zbývá %3$,d kcal!</item>
+        <item quantity="few">Dnešní příjem: %1$,d z %2$,d kcal. Zbývají %3$,d kcal!</item>
+        <item quantity="many">Dnešní příjem: %1$,d z %2$,d kcal. Zbývá %3$,d kcal!</item>
+        <item quantity="other">Dnešní příjem: %1$,d z %2$,d kcal. Zbývá %3$,d kcal!</item>
+    </plurals>
+    <string name="notif_summary_line_protein_left">Zbývá: %1$d kcal a %2$d g bílkovin</string>
+    <string name="notif_summary_line_left">Zbývá: %1$d kcal</string>
+    <string name="notif_summary_protein_left_kj">Dnešní příjem: %1$,d z %2$,d kJ. Zbývá: %3$,d kJ a %4$,d g bílkovin.</string>
+    <plurals name="notif_summary_remaining_kj">
+        <item quantity="one">Dnešní příjem: %1$,d z %2$,d kJ. Zbývá %3$,d kJ!</item>
+        <item quantity="few">Dnešní příjem: %1$,d z %2$,d kJ. Zbývají %3$,d kJ!</item>
+        <item quantity="many">Dnešní příjem: %1$,d z %2$,d kJ. Zbývá %3$,d kJ!</item>
+        <item quantity="other">Dnešní příjem: %1$,d z %2$,d kJ. Zbývá %3$,d kJ!</item>
+    </plurals>
+    <string name="notif_summary_line_protein_left_kj">Zbývá: %1$d kJ a %2$d g bílkovin</string>
+    <string name="notif_summary_line_left_kj">Zbývá: %1$d kJ</string>
     <string name="import_diary_title">Import deníku jídel</string>
     <string name="import_entries">Záznamy jídel</string>
     <string name="import_date_range">Období</string>

@@ -1042,6 +1042,20 @@
     <string name="notif_summary_deficit_kj">%1$d kJ qəbul edildi · %2$d kJ yandırıldı · təxmini kəsir %3$d kJ</string>
     <string name="notif_summary_surplus_kj">%1$d kJ qəbul edildi · %2$d kJ yandırıldı · təxmini artıq %3$d kJ</string>
     <string name="notif_summary_balanced_kj">%1$d kJ qəbul edildi · %2$d kJ yandırıldı · təxmini balans</string>
+    <string name="notif_summary_protein_left">Bu gün %1$,d / %2$,d kcal qəbul etdiniz. %3$,d kcal və %4$,d q protein qaldı.</string>
+    <plurals name="notif_summary_remaining">
+        <item quantity="one">Bu gün %1$,d / %2$,d kcal qəbul etdiniz. %3$,d kcal qaldı!</item>
+        <item quantity="other">Bu gün %1$,d / %2$,d kcal qəbul etdiniz. %3$,d kcal qaldı!</item>
+    </plurals>
+    <string name="notif_summary_line_protein_left">%1$d kkal və %2$d q protein qaldı</string>
+    <string name="notif_summary_line_left">%1$d kkal qaldı</string>
+    <string name="notif_summary_protein_left_kj">Bu gün %1$,d / %2$,d kJ qəbul etdiniz. %3$,d kJ və %4$,d q protein qaldı.</string>
+    <plurals name="notif_summary_remaining_kj">
+        <item quantity="one">Bu gün %1$,d / %2$,d kJ qəbul etdiniz. %3$,d kJ qaldı!</item>
+        <item quantity="other">Bu gün %1$,d / %2$,d kJ qəbul etdiniz. %3$,d kJ qaldı!</item>
+    </plurals>
+    <string name="notif_summary_line_protein_left_kj">%1$d kJ və %2$d q protein qaldı</string>
+    <string name="notif_summary_line_left_kj">%1$d kJ qaldı</string>
 
     <string name="onboarding_goal_optional">Hədəf (isteğe bağlı)</string>
     <string name="onboarding_goal_set_later">Bunu sonra Parametrlərdə təyin edə bilərsiniz.</string>

@@ -1042,6 +1042,20 @@
     <string name="notif_summary_deficit_kj">%1$d kJ खाया · %2$d kJ बर्न · अनुमानित घाटा %3$d kJ</string>
     <string name="notif_summary_surplus_kj">%1$d kJ खाया · %2$d kJ बर्न · अनुमानित अधिशेष %3$d kJ</string>
     <string name="notif_summary_balanced_kj">%1$d kJ खाया · %2$d kJ बर्न · अनुमानित संतुलन</string>
+    <string name="notif_summary_protein_left">आज आपने %2$,d में से %1$,d kcal लीं। %3$,d kcal और %4$,d g प्रोटीन बाकी हैं।</string>
+    <plurals name="notif_summary_remaining">
+        <item quantity="one">आज आपने %2$,d में से %1$,d kcal लीं। %3$,d kcal बाकी!</item>
+        <item quantity="other">आज आपने %2$,d में से %1$,d kcal लीं। %3$,d kcal बाकी!</item>
+    </plurals>
+    <string name="notif_summary_line_protein_left">%1$d kcal और %2$d g प्रोटीन बाकी</string>
+    <string name="notif_summary_line_left">%1$d kcal बाकी</string>
+    <string name="notif_summary_protein_left_kj">आज आपने %2$,d में से %1$,d kJ लिए। %3$,d kJ और %4$,d g प्रोटीन बाकी हैं।</string>
+    <plurals name="notif_summary_remaining_kj">
+        <item quantity="one">आज आपने %2$,d में से %1$,d kJ लिए। %3$,d kJ बाकी!</item>
+        <item quantity="other">आज आपने %2$,d में से %1$,d kJ लिए। %3$,d kJ बाकी!</item>
+    </plurals>
+    <string name="notif_summary_line_protein_left_kj">%1$d kJ और %2$d g प्रोटीन बाकी</string>
+    <string name="notif_summary_line_left_kj">%1$d kJ बाकी</string>
 
     <string name="onboarding_goal_optional">लक्ष्य (वैकल्पिक)</string>
     <string name="onboarding_goal_set_later">आप इसे बाद में सेटिंग्स में सेट कर सकते हैं।</string>

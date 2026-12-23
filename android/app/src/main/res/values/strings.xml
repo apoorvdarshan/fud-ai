@@ -1202,6 +1202,20 @@
     <string name="notif_summary_deficit_kj">%1$d kJ eaten · %2$d kJ burned · %3$d kJ estimated deficit</string>
     <string name="notif_summary_surplus_kj">%1$d kJ eaten · %2$d kJ burned · %3$d kJ estimated surplus</string>
     <string name="notif_summary_balanced_kj">%1$d kJ eaten · %2$d kJ burned · estimated balance</string>
+    <string name="notif_summary_protein_left">You ate %1$,d of %2$,d kcal today. %3$,d kcal and %4$,d g protein left.</string>
+    <plurals name="notif_summary_remaining">
+        <item quantity="one">You ate %1$,d of %2$,d kcal today. %3$,d remaining!</item>
+        <item quantity="other">You ate %1$,d of %2$,d kcal today. %3$,d remaining!</item>
+    </plurals>
+    <string name="notif_summary_line_protein_left">%1$d kcal and %2$d g protein left</string>
+    <string name="notif_summary_line_left">%1$d kcal left</string>
+    <string name="notif_summary_protein_left_kj">You ate %1$,d of %2$,d kJ today. %3$,d kJ and %4$,d g protein left.</string>
+    <plurals name="notif_summary_remaining_kj">
+        <item quantity="one">You ate %1$,d of %2$,d kJ today. %3$,d remaining!</item>
+        <item quantity="other">You ate %1$,d of %2$,d kJ today. %3$,d remaining!</item>
+    </plurals>
+    <string name="notif_summary_line_protein_left_kj">%1$d kJ and %2$d g protein left</string>
+    <string name="notif_summary_line_left_kj">%1$d kJ left</string>
 
     <string name="widget_all_metrics_label">Fud AI Today</string>
     <string name="widget_all_metrics_description">See today\'s calories, protein, carbs, and fat in one widget.</string>

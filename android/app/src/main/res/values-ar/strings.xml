@@ -1074,6 +1074,28 @@
     <string name="notif_summary_deficit_kj">تم تناول %1$d kJ · حُرق %2$d kJ · عجز تقديري %3$d kJ</string>
     <string name="notif_summary_surplus_kj">تم تناول %1$d kJ · حُرق %2$d kJ · فائض تقديري %3$d kJ</string>
     <string name="notif_summary_balanced_kj">تم تناول %1$d kJ · حُرق %2$d kJ · توازن تقديري</string>
+    <string name="notif_summary_protein_left">تناولت اليوم %1$,d من %2$,d kcal. المتبقي: %3$,d kcal و%4$,d غ بروتين.</string>
+    <plurals name="notif_summary_remaining">
+        <item quantity="zero">تناولت اليوم %1$,d من %2$,d kcal. المتبقي: %3$,d!</item>
+        <item quantity="one">تناولت اليوم %1$,d من %2$,d kcal. المتبقي: %3$,d!</item>
+        <item quantity="two">تناولت اليوم %1$,d من %2$,d kcal. المتبقي: %3$,d!</item>
+        <item quantity="few">تناولت اليوم %1$,d من %2$,d kcal. المتبقي: %3$,d!</item>
+        <item quantity="many">تناولت اليوم %1$,d من %2$,d kcal. المتبقي: %3$,d!</item>
+        <item quantity="other">تناولت اليوم %1$,d من %2$,d kcal. المتبقي: %3$,d!</item>
+    </plurals>
+    <string name="notif_summary_line_protein_left">المتبقي: %1$d سعرة و%2$d غ بروتين</string>
+    <string name="notif_summary_line_left">المتبقي: %1$d سعرة</string>
+    <string name="notif_summary_protein_left_kj">تناولت اليوم %1$,d من %2$,d kJ. المتبقي: %3$,d kJ و%4$,d غ بروتين.</string>
+    <plurals name="notif_summary_remaining_kj">
+        <item quantity="zero">تناولت اليوم %1$,d من %2$,d kJ. المتبقي: %3$,d!</item>
+        <item quantity="one">تناولت اليوم %1$,d من %2$,d kJ. المتبقي: %3$,d!</item>
+        <item quantity="two">تناولت اليوم %1$,d من %2$,d kJ. المتبقي: %3$,d!</item>
+        <item quantity="few">تناولت اليوم %1$,d من %2$,d kJ. المتبقي: %3$,d!</item>
+        <item quantity="many">تناولت اليوم %1$,d من %2$,d kJ. المتبقي: %3$,d!</item>
+        <item quantity="other">تناولت اليوم %1$,d من %2$,d kJ. المتبقي: %3$,d!</item>
+    </plurals>
+    <string name="notif_summary_line_protein_left_kj">المتبقي: %1$d kJ و%2$d غ بروتين</string>
+    <string name="notif_summary_line_left_kj">المتبقي: %1$d kJ</string>
 
     <string name="onboarding_goal_optional">الهدف (اختياري)</string>
     <string name="onboarding_goal_set_later">يمكنك ضبط هذا لاحقاً في الإعدادات.</string>

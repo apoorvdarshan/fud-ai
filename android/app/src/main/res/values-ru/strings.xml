@@ -940,6 +940,24 @@
     <string name="notif_summary_deficit_kj">Съедено %1$d кДж · сожжено %2$d кДж · расчётный дефицит %3$d кДж</string>
     <string name="notif_summary_surplus_kj">Съедено %1$d кДж · сожжено %2$d кДж · расчётный профицит %3$d кДж</string>
     <string name="notif_summary_balanced_kj">Съедено %1$d кДж · сожжено %2$d кДж · расчётный баланс</string>
+    <string name="notif_summary_protein_left">Сегодня вы съели %1$,d из %2$,d ккал. Осталось: %3$,d ккал и %4$,d г белка.</string>
+    <plurals name="notif_summary_remaining">
+        <item quantity="one">Сегодня вы съели %1$,d из %2$,d ккал. Осталась %3$,d ккал!</item>
+        <item quantity="few">Сегодня вы съели %1$,d из %2$,d ккал. Осталось %3$,d ккал!</item>
+        <item quantity="many">Сегодня вы съели %1$,d из %2$,d ккал. Осталось %3$,d ккал!</item>
+        <item quantity="other">Сегодня вы съели %1$,d из %2$,d ккал. Осталось %3$,d ккал!</item>
+    </plurals>
+    <string name="notif_summary_line_protein_left">Осталось: %1$d ккал и %2$d г белка</string>
+    <string name="notif_summary_line_left">Осталось: %1$d ккал</string>
+    <string name="notif_summary_protein_left_kj">Сегодня вы съели %1$,d из %2$,d кДж. Осталось: %3$,d кДж и %4$,d г белка.</string>
+    <plurals name="notif_summary_remaining_kj">
+        <item quantity="one">Сегодня вы съели %1$,d из %2$,d кДж. Остался %3$,d кДж!</item>
+        <item quantity="few">Сегодня вы съели %1$,d из %2$,d кДж. Осталось %3$,d кДж!</item>
+        <item quantity="many">Сегодня вы съели %1$,d из %2$,d кДж. Осталось %3$,d кДж!</item>
+        <item quantity="other">Сегодня вы съели %1$,d из %2$,d кДж. Осталось %3$,d кДж!</item>
+    </plurals>
+    <string name="notif_summary_line_protein_left_kj">Осталось: %1$d кДж и %2$d г белка</string>
+    <string name="notif_summary_line_left_kj">Осталось: %1$d кДж</string>
 
     <string name="onboarding_goal_optional">Цель (необязательно)</string>
     <string name="onboarding_goal_set_later">Можно настроить позже в Настройках.</string>

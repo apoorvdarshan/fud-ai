@@ -314,6 +314,8 @@ class NotificationManager {
         minute: Int,
         todayCalories: Int,
         calorieGoal: Int,
+        todayProtein: Double,
+        proteinGoal: Int,
         energyUnit: EnergyUnit = .current
     ) {
         PendingNotificationRequests.remove(["smart.summary"])
@@ -328,7 +330,13 @@ class NotificationManager {
 
         let content = UNMutableNotificationContent()
         content.title = String(localized: "Daily Summary", comment: "Title of the evening daily summary notification.")
-        content.body = Self.dailySummaryBody(todayCalories: todayCalories, calorieGoal: calorieGoal, energyUnit: energyUnit)
+        content.body = Self.dailySummaryBody(
+            DailySummaryPolicy.left(
+                eatenCalories: todayCalories, calorieGoal: calorieGoal,
+                eatenProtein: todayProtein, proteinGoal: proteinGoal, energyUnit: energyUnit
+            ),
+            energyUnit: energyUnit
+        )
         content.sound = .default
 
         var dateComponents = DateComponents()
@@ -340,20 +348,29 @@ class NotificationManager {
         PendingNotificationRequests.add(request)
     }
 
-    /// Daily summary text in the user's energy unit. kJ has its own sentence so
+    /// Daily summary text in the user's energy unit. kJ has its own sentences so
     /// languages keep their plural agreement for the remaining amount.
-    nonisolated static func dailySummaryBody(todayCalories: Int, calorieGoal: Int, energyUnit: EnergyUnit) -> String {
-        switch energyUnit {
-        case .kcal:
-            let remaining = max(0, calorieGoal - todayCalories)
+    nonisolated static func dailySummaryBody(_ left: DailySummaryLeft, energyUnit: EnergyUnit) -> String {
+        let eaten = left.eatenEnergy
+        let goal = left.energyGoal
+        let remaining = left.energyLeft
+        switch (energyUnit, left.proteinLeft) {
+        case (.kcal, let protein?):
             return String(
-                localized: "You ate \(todayCalories) of \(calorieGoal) kcal today. \(remaining) remaining!",
+                localized: "You ate \(eaten) of \(goal) kcal today. \(remaining) kcal and \(protein) g protein left.",
+                comment: "Body of the daily summary notification while both calories and protein are left: calories eaten, the daily goal, then calories and grams of protein left. kcal and g are abbreviations that do not change with the number."
+            )
+        case (.kj, let protein?):
+            return String(
+                localized: "You ate \(eaten) of \(goal) kJ today. \(remaining) kJ and \(protein) g protein left.",
+                comment: "Body of the daily summary notification while both calories and protein are left: kJ eaten, the daily goal, then kJ and grams of protein left. kJ and g are abbreviations that do not change with the number."
+            )
+        case (.kcal, nil):
+            return String(
+                localized: "You ate \(eaten) of \(goal) kcal today. \(remaining) remaining!",
                 comment: "Body of the daily summary notification: calories eaten, the daily calorie goal, and calories left. kcal is an abbreviation that does not change with the number; vary the remaining count by plural where the language needs it."
             )
-        case .kj:
-            let eaten = energyUnit.displayValue(kcal: todayCalories)
-            let goal = energyUnit.displayValue(kcal: calorieGoal)
-            let remaining = max(0, goal - eaten)
+        case (.kj, nil):
             return String(
                 localized: "You ate \(eaten) of \(goal) kJ today. \(remaining) remaining!",
                 comment: "Body of the daily summary notification for users who track energy in kilojoules: kJ eaten, the daily kJ goal, and kJ left. kJ is an abbreviation that does not change with the number; vary the remaining count by plural where the language needs it."
@@ -463,7 +480,9 @@ class NotificationManager {
             enabled: summaryEnabled,
             hour: summaryHour, minute: summaryMinute,
             todayCalories: foodStore.todayCalories,
-            calorieGoal: profile.effectiveCalories
+            calorieGoal: profile.effectiveCalories,
+            todayProtein: foodStore.todayProtein,
+            proteinGoal: profile.effectiveProtein
         )
 
         scheduleWeightLogReminder(

@@ -1036,6 +1036,18 @@
     <string name="notif_summary_deficit_kj">섭취 %1$d kJ · 소모 %2$d kJ · 예상 적자 %3$d kJ</string>
     <string name="notif_summary_surplus_kj">섭취 %1$d kJ · 소모 %2$d kJ · 예상 잉여 %3$d kJ</string>
     <string name="notif_summary_balanced_kj">섭취 %1$d kJ · 소모 %2$d kJ · 예상 균형</string>
+    <string name="notif_summary_protein_left">오늘 %2$,d kcal 중 %1$,d kcal를 섭취했습니다. %3$,d kcal와 단백질 %4$,d g이 남았습니다.</string>
+    <plurals name="notif_summary_remaining">
+        <item quantity="other">오늘 %2$,d kcal 중 %1$,d kcal를 섭취했습니다. %3$,d kcal 남았습니다!</item>
+    </plurals>
+    <string name="notif_summary_line_protein_left">%1$d kcal, 단백질 %2$d g 남음</string>
+    <string name="notif_summary_line_left">%1$d kcal 남음</string>
+    <string name="notif_summary_protein_left_kj">오늘 %2$,d kJ 중 %1$,d kJ을 섭취했습니다. %3$,d kJ과 단백질 %4$,d g이 남았습니다.</string>
+    <plurals name="notif_summary_remaining_kj">
+        <item quantity="other">오늘 %2$,d kJ 중 %1$,d kJ을 섭취했습니다. %3$,d kJ 남았습니다!</item>
+    </plurals>
+    <string name="notif_summary_line_protein_left_kj">%1$d kJ, 단백질 %2$d g 남음</string>
+    <string name="notif_summary_line_left_kj">%1$d kJ 남음</string>
 
     <string name="onboarding_goal_optional">목표(선택)</string>
     <string name="onboarding_goal_set_later">나중에 설정에서 설정할 수 있습니다.</string>

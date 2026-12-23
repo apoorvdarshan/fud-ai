@@ -1050,6 +1050,22 @@
     <string name="notif_summary_deficit_kj">Consumat: %1$d kJ · Ars: %2$d kJ · Deficit estimat: %3$d kJ</string>
     <string name="notif_summary_surplus_kj">Consumat: %1$d kJ · Ars: %2$d kJ · Surplus estimat: %3$d kJ</string>
     <string name="notif_summary_balanced_kj">Consumat: %1$d kJ · Ars: %2$d kJ · Echilibru estimat</string>
+    <string name="notif_summary_protein_left">Azi ai mâncat %1$,d din %2$,d kcal. Mai ai %3$,d kcal și %4$,d g de proteine.</string>
+    <plurals name="notif_summary_remaining">
+        <item quantity="one">Azi ai mâncat %1$,d din %2$,d kcal. Mai ai %3$,d kcal!</item>
+        <item quantity="few">Azi ai mâncat %1$,d din %2$,d kcal. Mai ai %3$,d kcal!</item>
+        <item quantity="other">Azi ai mâncat %1$,d din %2$,d kcal. Mai ai %3$,d kcal!</item>
+    </plurals>
+    <string name="notif_summary_line_protein_left">Rămân: %1$d kcal și %2$d g de proteine</string>
+    <string name="notif_summary_line_left">Rămân: %1$d kcal</string>
+    <string name="notif_summary_protein_left_kj">Azi ai mâncat %1$,d din %2$,d kJ. Mai ai %3$,d kJ și %4$,d g de proteine.</string>
+    <plurals name="notif_summary_remaining_kj">
+        <item quantity="one">Azi ai mâncat %1$,d din %2$,d kJ. Mai ai %3$,d kJ!</item>
+        <item quantity="few">Azi ai mâncat %1$,d din %2$,d kJ. Mai ai %3$,d kJ!</item>
+        <item quantity="other">Azi ai mâncat %1$,d din %2$,d kJ. Mai ai %3$,d kJ!</item>
+    </plurals>
+    <string name="notif_summary_line_protein_left_kj">Rămân: %1$d kJ și %2$d g de proteine</string>
+    <string name="notif_summary_line_left_kj">Rămân: %1$d kJ</string>
 
     <string name="onboarding_goal_optional">Țintă (opțional)</string>
     <string name="onboarding_goal_set_later">Poți seta asta mai târziu în Setări.</string>

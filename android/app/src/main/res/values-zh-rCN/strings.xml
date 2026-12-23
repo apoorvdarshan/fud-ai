@@ -1036,6 +1036,18 @@
     <string name="notif_summary_deficit_kj">已摄入 %1$d kJ · 已消耗 %2$d kJ · 预计缺口 %3$d kJ</string>
     <string name="notif_summary_surplus_kj">已摄入 %1$d kJ · 已消耗 %2$d kJ · 预计盈余 %3$d kJ</string>
     <string name="notif_summary_balanced_kj">已摄入 %1$d kJ · 已消耗 %2$d kJ · 预计平衡</string>
+    <string name="notif_summary_protein_left">你今天摄入了 %1$,d / %2$,d kcal，还剩 %3$,d kcal 和 %4$,d 克蛋白质。</string>
+    <plurals name="notif_summary_remaining">
+        <item quantity="other">你今天摄入了 %1$,d / %2$,d kcal，还剩 %3$,d kcal！</item>
+    </plurals>
+    <string name="notif_summary_line_protein_left">还剩 %1$d 千卡和 %2$d 克蛋白质</string>
+    <string name="notif_summary_line_left">还剩 %1$d 千卡</string>
+    <string name="notif_summary_protein_left_kj">你今天摄入了 %1$,d / %2$,d kJ，还剩 %3$,d kJ 和 %4$,d 克蛋白质。</string>
+    <plurals name="notif_summary_remaining_kj">
+        <item quantity="other">你今天摄入了 %1$,d / %2$,d kJ，还剩 %3$,d kJ！</item>
+    </plurals>
+    <string name="notif_summary_line_protein_left_kj">还剩 %1$d kJ 和 %2$d 克蛋白质</string>
+    <string name="notif_summary_line_left_kj">还剩 %1$d kJ</string>
 
     <string name="onboarding_goal_optional">目标(可选)</string>
     <string name="onboarding_goal_set_later">稍后可以在设置中设置。</string>

@@ -1052,6 +1052,20 @@
     <string name="notif_summary_deficit_kj">%1$d kJ gegessen · %2$d kJ verbrannt · geschätztes Defizit %3$d kJ</string>
     <string name="notif_summary_surplus_kj">%1$d kJ gegessen · %2$d kJ verbrannt · geschätzter Überschuss %3$d kJ</string>
     <string name="notif_summary_balanced_kj">%1$d kJ gegessen · %2$d kJ verbrannt · geschätzt ausgeglichen</string>
+    <string name="notif_summary_protein_left">Du hast heute %1$,d von %2$,d kcal gegessen. Noch %3$,d kcal und %4$,d g Protein übrig.</string>
+    <plurals name="notif_summary_remaining">
+        <item quantity="one">Du hast heute %1$,d von %2$,d kcal gegessen. Noch %3$,d übrig!</item>
+        <item quantity="other">Du hast heute %1$,d von %2$,d kcal gegessen. Noch %3$,d übrig!</item>
+    </plurals>
+    <string name="notif_summary_line_protein_left">Noch %1$d kcal und %2$d g Protein übrig</string>
+    <string name="notif_summary_line_left">Noch %1$d kcal übrig</string>
+    <string name="notif_summary_protein_left_kj">Du hast heute %1$,d von %2$,d kJ gegessen. Noch %3$,d kJ und %4$,d g Protein übrig.</string>
+    <plurals name="notif_summary_remaining_kj">
+        <item quantity="one">Du hast heute %1$,d von %2$,d kJ gegessen. Noch %3$,d übrig!</item>
+        <item quantity="other">Du hast heute %1$,d von %2$,d kJ gegessen. Noch %3$,d übrig!</item>
+    </plurals>
+    <string name="notif_summary_line_protein_left_kj">Noch %1$d kJ und %2$d g Protein übrig</string>
+    <string name="notif_summary_line_left_kj">Noch %1$d kJ übrig</string>
 
     <string name="onboarding_goal_optional">Ziel (optional)</string>
     <string name="onboarding_goal_set_later">Du kannst dies später in den Einstellungen festlegen.</string>

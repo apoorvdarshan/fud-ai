@@ -1043,6 +1043,22 @@
     <string name="notif_summary_deficit_kj">Consommé : %1$d kJ · Dépensé : %2$d kJ · Déficit estimé : %3$d kJ</string>
     <string name="notif_summary_surplus_kj">Consommé : %1$d kJ · Dépensé : %2$d kJ · Surplus estimé : %3$d kJ</string>
     <string name="notif_summary_balanced_kj">Consommé : %1$d kJ · Dépensé : %2$d kJ · Équilibre estimé</string>
+    <string name="notif_summary_protein_left">Tu as mangé %1$,d sur %2$,d kcal aujourd’hui. Il te reste %3$,d kcal et %4$,d g de protéines.</string>
+    <plurals name="notif_summary_remaining">
+        <item quantity="one">Tu as mangé %1$,d sur %2$,d kcal aujourd’hui. Il te reste %3$,d kcal !</item>
+        <item quantity="many">Tu as mangé %1$,d sur %2$,d kcal aujourd’hui. Il te reste %3$,d kcal !</item>
+        <item quantity="other">Tu as mangé %1$,d sur %2$,d kcal aujourd’hui. Il te reste %3$,d kcal !</item>
+    </plurals>
+    <string name="notif_summary_line_protein_left">Reste : %1$d kcal et %2$d g de protéines</string>
+    <string name="notif_summary_line_left">Reste : %1$d kcal</string>
+    <string name="notif_summary_protein_left_kj">Tu as mangé %1$,d sur %2$,d kJ aujourd’hui. Il te reste %3$,d kJ et %4$,d g de protéines.</string>
+    <plurals name="notif_summary_remaining_kj">
+        <item quantity="one">Tu as mangé %1$,d sur %2$,d kJ aujourd’hui. Il te reste %3$,d kJ !</item>
+        <item quantity="many">Tu as mangé %1$,d sur %2$,d kJ aujourd’hui. Il te reste %3$,d kJ !</item>
+        <item quantity="other">Tu as mangé %1$,d sur %2$,d kJ aujourd’hui. Il te reste %3$,d kJ !</item>
+    </plurals>
+    <string name="notif_summary_line_protein_left_kj">Reste : %1$d kJ et %2$d g de protéines</string>
+    <string name="notif_summary_line_left_kj">Reste : %1$d kJ</string>
 
     <string name="onboarding_goal_optional">Objectif (facultatif)</string>
     <string name="onboarding_goal_set_later">Vous pouvez définir cela plus tard dans les Réglages.</string>

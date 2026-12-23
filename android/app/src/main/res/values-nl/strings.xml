@@ -1042,6 +1042,20 @@
     <string name="notif_summary_deficit_kj">%1$d kJ gegeten · %2$d kJ verbrand · geschat tekort %3$d kJ</string>
     <string name="notif_summary_surplus_kj">%1$d kJ gegeten · %2$d kJ verbrand · geschat overschot %3$d kJ</string>
     <string name="notif_summary_balanced_kj">%1$d kJ gegeten · %2$d kJ verbrand · geschat in balans</string>
+    <string name="notif_summary_protein_left">Je hebt vandaag %1$,d van %2$,d kcal gegeten. Nog %3$,d kcal en %4$,d g eiwit over.</string>
+    <plurals name="notif_summary_remaining">
+        <item quantity="one">Je hebt vandaag %1$,d van %2$,d kcal gegeten. Nog %3$,d over!</item>
+        <item quantity="other">Je hebt vandaag %1$,d van %2$,d kcal gegeten. Nog %3$,d over!</item>
+    </plurals>
+    <string name="notif_summary_line_protein_left">Nog %1$d kcal en %2$d g eiwit over</string>
+    <string name="notif_summary_line_left">Nog %1$d kcal over</string>
+    <string name="notif_summary_protein_left_kj">Je hebt vandaag %1$,d van %2$,d kJ gegeten. Nog %3$,d kJ en %4$,d g eiwit over.</string>
+    <plurals name="notif_summary_remaining_kj">
+        <item quantity="one">Je hebt vandaag %1$,d van %2$,d kJ gegeten. Nog %3$,d over!</item>
+        <item quantity="other">Je hebt vandaag %1$,d van %2$,d kJ gegeten. Nog %3$,d over!</item>
+    </plurals>
+    <string name="notif_summary_line_protein_left_kj">Nog %1$d kJ en %2$d g eiwit over</string>
+    <string name="notif_summary_line_left_kj">Nog %1$d kJ over</string>
 
     <string name="onboarding_goal_optional">Doel (optioneel)</string>
     <string name="onboarding_goal_set_later">Je kunt dit later in Instellingen instellen.</string>

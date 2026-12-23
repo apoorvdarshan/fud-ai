@@ -12,6 +12,7 @@ import android.content.ComponentName
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.util.Log
+import com.apoorvdarshan.calorietracker.AppContainer
 import com.apoorvdarshan.calorietracker.FudAIApp
 import com.apoorvdarshan.calorietracker.data.PreferencesStore
 import com.apoorvdarshan.calorietracker.models.FudAILinks
@@ -22,7 +23,9 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.apoorvdarshan.calorietracker.MainActivity
 import com.apoorvdarshan.calorietracker.R
+import com.apoorvdarshan.calorietracker.models.EnergyUnit
 import com.apoorvdarshan.calorietracker.models.FastingSession
+import com.apoorvdarshan.calorietracker.models.UserProfile
 import com.apoorvdarshan.calorietracker.models.WaterReminderSchedule
 import com.apoorvdarshan.calorietracker.models.formatFastingDuration
 import kotlinx.coroutines.CoroutineScope
@@ -770,24 +773,84 @@ class ReminderReceiver : BroadcastReceiver() {
         }
     }
 
+    /** Null when there is neither a calorie goal nor burned energy to compare today's food with. */
     private suspend fun dailySummaryText(context: Context): String? {
         val app = context.applicationContext as? FudAIApp ?: return null
         val container = app.container
+        val today = LocalDate.now()
+        val profile = container.profileRepository.current()
+        val entries = container.foodRepository.entriesForDate(today).first()
+        val eaten = entries.sumOf { it.calories }
+        val energyUnit = container.prefs.energyUnit.first()
+        val left = profile?.takeIf { it.effectiveCalories > 0 }?.let {
+            DailySummaryPolicy.left(
+                eatenCalories = eaten,
+                calorieGoal = it.effectiveCalories,
+                eatenProtein = entries.sumOf { entry -> entry.protein },
+                proteinGoal = it.effectiveProtein,
+                energyUnit = energyUnit
+            )
+        }
+        val burned = runCatching { burnedCalories(container, today, profile) }
+            .onFailure { Log.w(TAG, "Unable to read today's burned energy", it) }
+            .getOrNull()
+            ?: return left?.let { eatenOfGoalText(context, it, energyUnit) }
+
+        val balance = DailySummaryPolicy.balance(eatenCalories = eaten, burnedCalories = burned)
+        return listOfNotNull(
+            balanceText(context, balance, energyUnit),
+            left?.let { leftLine(context, it, energyUnit) }
+        ).joinToString("\n")
+    }
+
+    /** Today's burned kcal, or null without Health Connect access or data. */
+    private suspend fun burnedCalories(container: AppContainer, today: LocalDate, profile: UserProfile?): Int? {
         if (!container.prefs.healthConnectEnabled.first()) return null
         if (!container.health.hasEnergyRead() || !container.health.hasBackgroundRead()) return null
-
-        val today = LocalDate.now()
         val energy = container.health.readEnergyForDay(today) ?: return null
-        val profileBmr = container.profileRepository.current()?.bmr?.roundToInt()
-        val burned = DailySummaryPolicy.resolveBurnedCalories(
+        return DailySummaryPolicy.resolveBurnedCalories(
             measuredTotalCalories = energy.totalCalories,
             externalActiveCalories = energy.activeCalories,
-            profileBmrCalories = profileBmr
-        ) ?: return null
-        val eaten = container.foodRepository.entriesForDate(today).first().sumOf { it.calories }
-        val balance = DailySummaryPolicy.balance(eatenCalories = eaten, burnedCalories = burned)
+            profileBmrCalories = profile?.bmr?.roundToInt()
+        )
+    }
+
+    /** The whole summary without burned energy, worded as on iOS. */
+    private fun eatenOfGoalText(context: Context, left: DailySummaryLeft, energyUnit: EnergyUnit): String =
+        if (left.proteinLeft != null) {
+            context.getString(
+                energyUnit.pick(R.string.notif_summary_protein_left, R.string.notif_summary_protein_left_kj),
+                left.eatenEnergy,
+                left.energyGoal,
+                left.energyLeft,
+                left.proteinLeft
+            )
+        } else {
+            context.resources.getQuantityString(
+                energyUnit.pick(R.plurals.notif_summary_remaining, R.plurals.notif_summary_remaining_kj),
+                left.energyLeft,
+                left.eatenEnergy,
+                left.energyGoal,
+                left.energyLeft
+            )
+        }
+
+    /** What is left, as a second line under eaten and burned; null once the calories are used up. */
+    private fun leftLine(context: Context, left: DailySummaryLeft, energyUnit: EnergyUnit): String? = when {
+        left.energyLeft == 0 -> null
+        left.proteinLeft != null -> context.getString(
+            energyUnit.pick(R.string.notif_summary_line_protein_left, R.string.notif_summary_line_protein_left_kj),
+            left.energyLeft,
+            left.proteinLeft
+        )
+        else -> context.getString(
+            energyUnit.pick(R.string.notif_summary_line_left, R.string.notif_summary_line_left_kj),
+            left.energyLeft
+        )
+    }
+
+    private fun balanceText(context: Context, balance: DailyCalorieBalance, energyUnit: EnergyUnit): String {
         // The balance is decided in kcal; only the numbers shown convert.
-        val energyUnit = container.prefs.energyUnit.first()
         val shownEaten = energyUnit.displayValue(balance.eatenCalories)
         val shownBurned = energyUnit.displayValue(balance.burnedCalories)
         val shownDifference = energyUnit.displayValue(balance.differenceCalories)

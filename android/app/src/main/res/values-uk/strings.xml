@@ -1137,6 +1137,24 @@
     <string name="notif_summary_deficit_kj">Спожито %1$d кДж · Спалено %2$d кДж · Розрахунковий дефіцит %3$d кДж</string>
     <string name="notif_summary_surplus_kj">Спожито %1$d кДж · Спалено %2$d кДж · Розрахунковий профіцит %3$d кДж</string>
     <string name="notif_summary_balanced_kj">Спожито %1$d кДж · Спалено %2$d кДж · Розрахунковий баланс</string>
+    <string name="notif_summary_protein_left">Сьогодні ви з’їли %1$,d із %2$,d ккал. Залишилося: %3$,d ккал і %4$,d г білка.</string>
+    <plurals name="notif_summary_remaining">
+        <item quantity="one">Сьогодні ви з’їли %1$,d із %2$,d ккал. Залишилася %3$,d ккал!</item>
+        <item quantity="few">Сьогодні ви з’їли %1$,d із %2$,d ккал. Залишилося %3$,d ккал!</item>
+        <item quantity="many">Сьогодні ви з’їли %1$,d із %2$,d ккал. Залишилося %3$,d ккал!</item>
+        <item quantity="other">Сьогодні ви з’їли %1$,d із %2$,d ккал. Залишилося %3$,d ккал!</item>
+    </plurals>
+    <string name="notif_summary_line_protein_left">Залишилося: %1$d ккал і %2$d г білка</string>
+    <string name="notif_summary_line_left">Залишилося: %1$d ккал</string>
+    <string name="notif_summary_protein_left_kj">Сьогодні ви з’їли %1$,d із %2$,d кДж. Залишилося: %3$,d кДж і %4$,d г білка.</string>
+    <plurals name="notif_summary_remaining_kj">
+        <item quantity="one">Сьогодні ви з’їли %1$,d із %2$,d кДж. Залишився %3$,d кДж!</item>
+        <item quantity="few">Сьогодні ви з’їли %1$,d із %2$,d кДж. Залишилося %3$,d кДж!</item>
+        <item quantity="many">Сьогодні ви з’їли %1$,d із %2$,d кДж. Залишилося %3$,d кДж!</item>
+        <item quantity="other">Сьогодні ви з’їли %1$,d із %2$,d кДж. Залишилося %3$,d кДж!</item>
+    </plurals>
+    <string name="notif_summary_line_protein_left_kj">Залишилося: %1$d кДж і %2$d г білка</string>
+    <string name="notif_summary_line_left_kj">Залишилося: %1$d кДж</string>
 
     <string name="widget_all_metrics_label">Fud AI Сьогодні</string>
     <string name="widget_all_metrics_description">Переглядайте сьогоднішні калорії, білки, вуглеводи та жири в одному віджеті.</string>

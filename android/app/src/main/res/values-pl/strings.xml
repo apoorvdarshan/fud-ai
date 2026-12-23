@@ -1060,6 +1060,24 @@
     <string name="notif_summary_deficit_kj">Zjedzono %1$d kJ · spalono %2$d kJ · szacowany deficyt %3$d kJ</string>
     <string name="notif_summary_surplus_kj">Zjedzono %1$d kJ · spalono %2$d kJ · szacowana nadwyżka %3$d kJ</string>
     <string name="notif_summary_balanced_kj">Zjedzono %1$d kJ · spalono %2$d kJ · szacunkowo w równowadze</string>
+    <string name="notif_summary_protein_left">Dziś zjedzono %1$,d z %2$,d kcal. Pozostało: %3$,d kcal i %4$,d g białka.</string>
+    <plurals name="notif_summary_remaining">
+        <item quantity="one">Dziś zjedzono %1$,d z %2$,d kcal. Została %3$,d kcal!</item>
+        <item quantity="few">Dziś zjedzono %1$,d z %2$,d kcal. Zostały %3$,d kcal!</item>
+        <item quantity="many">Dziś zjedzono %1$,d z %2$,d kcal. Zostało %3$,d kcal!</item>
+        <item quantity="other">Dziś zjedzono %1$,d z %2$,d kcal. Zostało %3$,d kcal!</item>
+    </plurals>
+    <string name="notif_summary_line_protein_left">Pozostało: %1$d kcal i %2$d g białka</string>
+    <string name="notif_summary_line_left">Pozostało: %1$d kcal</string>
+    <string name="notif_summary_protein_left_kj">Dziś zjedzono %1$,d z %2$,d kJ. Pozostało: %3$,d kJ i %4$,d g białka.</string>
+    <plurals name="notif_summary_remaining_kj">
+        <item quantity="one">Dziś zjedzono %1$,d z %2$,d kJ. Został %3$,d kJ!</item>
+        <item quantity="few">Dziś zjedzono %1$,d z %2$,d kJ. Zostały %3$,d kJ!</item>
+        <item quantity="many">Dziś zjedzono %1$,d z %2$,d kJ. Zostało %3$,d kJ!</item>
+        <item quantity="other">Dziś zjedzono %1$,d z %2$,d kJ. Zostało %3$,d kJ!</item>
+    </plurals>
+    <string name="notif_summary_line_protein_left_kj">Pozostało: %1$d kJ i %2$d g białka</string>
+    <string name="notif_summary_line_left_kj">Pozostało: %1$d kJ</string>
 
     <string name="onboarding_goal_optional">Cel (opcjonalnie)</string>
     <string name="onboarding_goal_set_later">Możesz ustawić to później w Ustawieniach.</string>

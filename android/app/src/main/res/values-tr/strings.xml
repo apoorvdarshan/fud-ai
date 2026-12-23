@@ -1121,6 +1121,20 @@
     <string name="notif_summary_deficit_kj">%1$d kJ yenildi · %2$d kJ yakıldı · %3$d kJ tahmini açık</string>
     <string name="notif_summary_surplus_kj">%1$d kJ yenildi · %2$d kJ yakıldı · %3$d kJ tahmini fazla</string>
     <string name="notif_summary_balanced_kj">%1$d kJ yenildi · %2$d kJ yakıldı · tahmini denge</string>
+    <string name="notif_summary_protein_left">Bugün %1$,d / %2$,d kcal yediniz. %3$,d kcal ve %4$,d g protein kaldı.</string>
+    <plurals name="notif_summary_remaining">
+        <item quantity="one">Bugün %1$,d / %2$,d kcal yediniz. %3$,d kcal kaldı!</item>
+        <item quantity="other">Bugün %1$,d / %2$,d kcal yediniz. %3$,d kcal kaldı!</item>
+    </plurals>
+    <string name="notif_summary_line_protein_left">%1$d kcal ve %2$d g protein kaldı</string>
+    <string name="notif_summary_line_left">%1$d kcal kaldı</string>
+    <string name="notif_summary_protein_left_kj">Bugün %1$,d / %2$,d kJ yediniz. %3$,d kJ ve %4$,d g protein kaldı.</string>
+    <plurals name="notif_summary_remaining_kj">
+        <item quantity="one">Bugün %1$,d / %2$,d kJ yediniz. %3$,d kJ kaldı!</item>
+        <item quantity="other">Bugün %1$,d / %2$,d kJ yediniz. %3$,d kJ kaldı!</item>
+    </plurals>
+    <string name="notif_summary_line_protein_left_kj">%1$d kJ ve %2$d g protein kaldı</string>
+    <string name="notif_summary_line_left_kj">%1$d kJ kaldı</string>
 
     <string name="widget_all_metrics_label">Fud AI Bugün</string>
     <string name="widget_all_metrics_description">Bugünün kalori, protein, karbonhidrat ve yağını tek widget\'ta görün.</string>

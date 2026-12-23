@@ -180477,6 +180477,119 @@
         }
       }
     },
+    "You ate %lld of %lld kcal today. %lld kcal and %lld g protein left.": {
+      "comment": "Body of the daily summary notification while both calories and protein are left: calories eaten, the daily goal, then calories and grams of protein left. kcal and g are abbreviations that do not change with the number.",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تناولت اليوم %1$lld من %2$lld kcal. المتبقي: %3$lld kcal و%4$lld غ بروتين."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu gün %1$lld / %2$lld kcal qəbul etdiniz. %3$lld kcal və %4$lld q protein qaldı."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dnešní příjem: %1$lld z %2$lld kcal. Zbývá: %3$lld kcal a %4$lld g bílkovin."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hast heute %1$lld von %2$lld kcal gegessen. Noch %3$lld kcal und %4$lld g Protein übrig."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoy has comido %1$lld de %2$lld kcal. Te quedan %3$lld kcal y %4$lld g de proteína."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu as mangé %1$lld sur %2$lld kcal aujourd’hui. Il te reste %3$lld kcal et %4$lld g de protéines."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आज आपने %2$lld में से %1$lld kcal लीं। %3$lld kcal और %4$lld g प्रोटीन बाकी हैं।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oggi hai mangiato %1$lld di %2$lld kcal. Ti restano %3$lld kcal e %4$lld g di proteine."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日は%2$lld kcal中%1$lld kcalを摂取しました。残りは%3$lld kcalとたんぱく質%4$lld gです。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오늘 %2$lld kcal 중 %1$lld kcal를 섭취했습니다. %3$lld kcal와 단백질 %4$lld g이 남았습니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je hebt vandaag %1$lld van %2$lld kcal gegeten. Nog %3$lld kcal en %4$lld g eiwit over."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dziś zjedzono %1$lld z %2$lld kcal. Pozostało: %3$lld kcal i %4$lld g białka."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você comeu %1$lld de %2$lld kcal hoje. Restam %3$lld kcal e %4$lld g de proteína."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Azi ai mâncat %1$lld din %2$lld kcal. Mai ai %3$lld kcal și %4$lld g de proteine."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сегодня вы съели %1$lld из %2$lld ккал. Осталось: %3$lld ккал и %4$lld г белка."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bugün %1$lld / %2$lld kcal yediniz. %3$lld kcal ve %4$lld g protein kaldı."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сьогодні ви з’їли %1$lld із %2$lld ккал. Залишилося: %3$lld ккал і %4$lld г білка."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你今天摄入了 %1$lld / %2$lld kcal，还剩 %3$lld kcal 和 %4$lld 克蛋白质。"
+          }
+        }
+      }
+    },
     "You ate %lld of %lld kcal today. %lld remaining!": {
       "comment": "Body of the daily summary notification: calories eaten, the daily calorie goal, and calories left. kcal is an abbreviation that does not change with the number; vary the remaining count by plural where the language needs it.",
       "localizations": {
@@ -180788,6 +180901,119 @@
           "stringUnit": {
             "state": "translated",
             "value": "你今天摄入了 %1$lld / %2$lld kcal，还剩 %3$lld kcal！"
+          }
+        }
+      }
+    },
+    "You ate %lld of %lld kJ today. %lld kJ and %lld g protein left.": {
+      "comment": "Body of the daily summary notification while both calories and protein are left: kJ eaten, the daily goal, then kJ and grams of protein left. kJ and g are abbreviations that do not change with the number.",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تناولت اليوم %1$lld من %2$lld kJ. المتبقي: %3$lld kJ و%4$lld غ بروتين."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu gün %1$lld / %2$lld kJ qəbul etdiniz. %3$lld kJ və %4$lld q protein qaldı."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dnešní příjem: %1$lld z %2$lld kJ. Zbývá: %3$lld kJ a %4$lld g bílkovin."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hast heute %1$lld von %2$lld kJ gegessen. Noch %3$lld kJ und %4$lld g Protein übrig."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoy has comido %1$lld de %2$lld kJ. Te quedan %3$lld kJ y %4$lld g de proteína."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu as mangé %1$lld sur %2$lld kJ aujourd’hui. Il te reste %3$lld kJ et %4$lld g de protéines."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आज आपने %2$lld में से %1$lld kJ लिए। %3$lld kJ और %4$lld g प्रोटीन बाकी हैं।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oggi hai mangiato %1$lld di %2$lld kJ. Ti restano %3$lld kJ e %4$lld g di proteine."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日は%2$lld kJ中%1$lld kJを摂取しました。残りは%3$lld kJとたんぱく質%4$lld gです。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오늘 %2$lld kJ 중 %1$lld kJ을 섭취했습니다. %3$lld kJ과 단백질 %4$lld g이 남았습니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je hebt vandaag %1$lld van %2$lld kJ gegeten. Nog %3$lld kJ en %4$lld g eiwit over."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dziś zjedzono %1$lld z %2$lld kJ. Pozostało: %3$lld kJ i %4$lld g białka."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você comeu %1$lld de %2$lld kJ hoje. Restam %3$lld kJ e %4$lld g de proteína."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Azi ai mâncat %1$lld din %2$lld kJ. Mai ai %3$lld kJ și %4$lld g de proteine."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сегодня вы съели %1$lld из %2$lld кДж. Осталось: %3$lld кДж и %4$lld г белка."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bugün %1$lld / %2$lld kJ yediniz. %3$lld kJ ve %4$lld g protein kaldı."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сьогодні ви з’їли %1$lld із %2$lld кДж. Залишилося: %3$lld кДж і %4$lld г білка."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你今天摄入了 %1$lld / %2$lld kJ，还剩 %3$lld kJ 和 %4$lld 克蛋白质。"
           }
         }
       }

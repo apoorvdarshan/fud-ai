@@ -89,10 +89,16 @@ struct EnergyUnitTests {
     }
 
     @Test func dailySummaryUsesTheChosenUnit() {
-        let kcal = NotificationManager.dailySummaryBody(todayCalories: 900, calorieGoal: 2_000, energyUnit: .kcal)
+        func body(_ unit: EnergyUnit) -> String {
+            let left = DailySummaryPolicy.left(
+                eatenCalories: 900, calorieGoal: 2_000, eatenProtein: 150, proteinGoal: 150, energyUnit: unit
+            )
+            return NotificationManager.dailySummaryBody(left, energyUnit: unit)
+        }
+        let kcal = body(.kcal)
         #expect(kcal.contains("kcal"))
         #expect(!kcal.contains("kJ"))
-        let kj = NotificationManager.dailySummaryBody(todayCalories: 900, calorieGoal: 2_000, energyUnit: .kj)
+        let kj = body(.kj)
         #expect(kj.contains("kJ"))
         #expect(!kj.contains("kcal"))
         #expect(kj.contains("8") && kj.contains("3"))

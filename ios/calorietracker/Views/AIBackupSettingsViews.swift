@@ -54,6 +54,7 @@ struct BackupRows: View {
             SettingsLabel(Text("Add Backup").foregroundStyle(AppColors.calorie), systemImage: "plus")
         }
         .accessibilityIdentifier("\(group.identifier).backup.add")
+        .id(group.backupsTarget)
         .sheet(item: $editing) { ModelEditor(subject: $0, saved: changed) }
     }
 

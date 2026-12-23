@@ -26,6 +26,7 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.apoorvdarshan.calorietracker.R.string as S
 import com.apoorvdarshan.calorietracker.models.AIProvider
@@ -43,7 +44,8 @@ import java.text.Normalizer
 
 internal enum class SettingsTarget(val route: String? = null) {
     TOP, TARGETS, WATER, FASTING, NOTIFICATIONS, LOGGING, UNITS, TRANSFER, DELETION, STORAGE,
-    PROVIDER, VOICE, BEHAVIOR, MINUTES, LAUNCH, MASCOT, FALLBACK, DOWNLOADS, TEXT, KEYS, FREE_OPTIONS, ADVANCED, INSTRUCTIONS,
+    PROVIDER, VOICE, BEHAVIOR, MINUTES, LAUNCH, MASCOT, FALLBACK, DOWNLOADS, TEXT, KEYS, PHOTO_BACKUPS, TEXT_BACKUPS,
+    FREE_OPTIONS, ADVANCED, INSTRUCTIONS,
     MEASUREMENTS(FudAIRoutes.BODY_MEASUREMENTS), ALLERGENS(FudAIRoutes.ALLERGEN_SENSITIVITIES),
     NUTRIENTS(FudAIRoutes.OPTIONAL_NUTRIENT_GOALS), METHODS(FudAIRoutes.CALCULATION_METHODS),
     PRODUCTS(FudAIRoutes.PRODUCT_INFO), QUICK_ACTIONS(FudAIRoutes.QUICK_ACTIONS), ADD_MENU(FudAIRoutes.ADD_MENU),
@@ -52,16 +54,17 @@ internal enum class SettingsTarget(val route: String? = null) {
 
 internal val LocalSettingsTarget = compositionLocalOf { SettingsTarget.TOP }
 
+/** @param below the room to leave under it, so nothing hides behind the floating tabs. */
 @Composable
-internal fun Modifier.settingsAnchor(target: SettingsTarget?): Modifier {
+internal fun Modifier.settingsAnchor(target: SettingsTarget?, below: Dp = BottomNavScrollPadding): Modifier {
     if (target == null || target != LocalSettingsTarget.current) return this
     val requester = remember { BringIntoViewRequester() }
     var size by remember { mutableStateOf(IntSize.Zero) }
-    val tabs = with(LocalDensity.current) { BottomNavScrollPadding.toPx() }
+    val room = with(LocalDensity.current) { below.toPx() }
     LaunchedEffect(target) {
         withFrameNanos { }
         // The page runs on under the floating tabs, so ask for the room above them too.
-        requester.bringIntoView(Rect(0f, 0f, size.width.toFloat(), size.height + tabs))
+        requester.bringIntoView(Rect(0f, 0f, size.width.toFloat(), size.height + room))
     }
     return onSizeChanged { size = it }.bringIntoViewRequester(requester)
 }

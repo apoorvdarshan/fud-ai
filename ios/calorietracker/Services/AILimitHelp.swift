@@ -18,7 +18,7 @@ struct AILimitHelp: Equatable {
 
     static func ways(for error: Error, group: AIModelGroup, isHosted: Bool, hasPlan: Bool, canBuyPlans: Bool) -> AILimitHelp? {
         guard !isHosted, AIErrorKind(error)?.isLimit == true else { return nil }
-        return AILimitHelp(target: group == .text ? .text : .top, hosted: hasPlan ? .access : canBuyPlans ? .plans : nil)
+        return AILimitHelp(target: group.backupsTarget, hosted: hasPlan ? .access : canBuyPlans ? .plans : nil)
     }
 
     static func current(for error: Error, photos: Int) async -> AILimitHelp? {

@@ -984,6 +984,53 @@ final class calorietrackerUITests: XCTestCase {
         XCTAssertFalse(app.staticTexts["Connection failed"].exists)
     }
 
+    /// With several backups the row that adds one is far down the page, so the message opens the page there.
+    @MainActor
+    func testAddABackupInTheLimitMessageShowsTheRowThatAddsOne() throws {
+        let server = try LimitedAIServer()
+        defer { server.stop() }
+        let address = "http://127.0.0.1:\(server.port)"
+        let backups = (1...7).map { #"{"provider":"Ollama (Local)","model":"qwen3-vl","server":"\#(address)/\#($0)/v1"}"# }
+        // Launch arguments are read as property lists, so the list has to be a quoted string.
+        let list = "[\(backups.joined(separator: ","))]".replacingOccurrences(of: "\"", with: "\\\"")
+        let app = makeApp(defaults: [
+            "-selectedAIProvider", "Ollama (Local)", "-selectedAIModel", "qwen3-vl",
+            "-customBaseURL_Ollama (Local)", "\(address)/v1", "-photoAIBackups", "\"\(list)\"",
+        ])
+        app.launch()
+
+        // Opened from Settings, the page starts at the top.
+        openSettingsCategory("aiProviders", in: app)
+        XCTAssertTrue(app.buttons["settings.ai.photo"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["settings.ai.photo"].isHittable)
+        let add = app.buttons["settings.ai.photo.backup.add"]
+        XCTAssertFalse(add.exists && add.isHittable, "with this many backups the row starts out of view")
+
+        app.tabBars.buttons["Home"].tap()
+        app.buttons["home.add"].tap()
+        let describe = app.buttons["Describe Meal"]
+        XCTAssertTrue(describe.waitForExistence(timeout: 5))
+        describe.tap()
+        let text = app.buttons["Text Input"].firstMatch
+        XCTAssertTrue(text.waitForExistence(timeout: 5))
+        text.tap()
+        let description = app.descendants(matching: .any)["food.description"].firstMatch
+        XCTAssertTrue(description.waitForExistence(timeout: 5))
+        description.tap()
+        description.typeText("Rice")
+        app.buttons["Analyze"].firstMatch.tap()
+
+        let offer = app.alerts.buttons["Add a Backup"]
+        XCTAssertTrue(offer.waitForExistence(timeout: 40))
+        offer.tap()
+        XCTAssertTrue(add.waitForExistence(timeout: 10))
+        let isShown = XCTNSPredicateExpectation(predicate: NSPredicate(format: "isHittable == true"), object: add)
+        XCTAssertEqual(XCTWaiter.wait(for: [isShown], timeout: 5), .completed)
+        XCTAssertGreaterThan(add.frame.midY, app.frame.height * 0.25)
+        XCTAssertLessThan(add.frame.midY, app.frame.height * 0.65)
+        XCTAssertTrue(app.buttons["settings.ai.free"].isHittable, "Free Options fits below it")
+    }
+
     @MainActor
     func testAppleIntelligenceAppearsAsTextProvider() {
         let app = makeApp()

@@ -119,7 +119,7 @@ fun OnboardingScreen(container: AppContainer, onComplete: () -> Unit) {
             exit = slideOutVertically(tween(250)) { it } + fadeOut(tween(250))
         ) {
             BackHandler { showsMethods = false }
-            CalculationMethodsScreen(onBack = { showsMethods = false })
+            CalculationMethodsScreen(stringResource(R.string.back)) { showsMethods = false }
         }
     }
 }

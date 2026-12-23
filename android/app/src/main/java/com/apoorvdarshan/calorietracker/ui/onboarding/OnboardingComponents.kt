@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
@@ -66,6 +67,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.R
@@ -421,19 +423,35 @@ internal fun OnboardingTile(
                 modifier = Modifier.size(iconSize)
             )
             Spacer(Modifier.height(8.dp))
-            Text(
-                title,
-                fontSize = if (detail == null) 17.sp else 14.sp,
-                lineHeight = if (detail == null) 22.sp else 18.sp,
-                fontWeight = FontWeight.SemiBold,
-                textAlign = TextAlign.Center
-            )
-            if (detail != null) {
+            if (detail == null) {
+                Text(title, fontSize = 17.sp, lineHeight = 22.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
+            } else {
+                OnboardingFittedLabel(title, maxSize = 14.sp, fontWeight = FontWeight.SemiBold)
                 Spacer(Modifier.height(2.dp))
                 Text(detail, fontSize = 13.sp, lineHeight = 18.sp, color = secondaryColor(), textAlign = TextAlign.Center)
             }
         }
     }
+}
+
+/** The name in a narrow column. It gets smaller before a long one, such as "Kohlenhydrate",
+ *  would break inside the word. */
+@Composable
+internal fun OnboardingFittedLabel(
+    text: String,
+    maxSize: TextUnit,
+    fontWeight: FontWeight = FontWeight.Normal,
+    color: Color = Color.Unspecified
+) {
+    Text(
+        text,
+        autoSize = TextAutoSize.StepBased(8.sp, maxSize, 0.5.sp),
+        lineHeight = 18.sp,
+        fontWeight = fontWeight,
+        color = color,
+        textAlign = TextAlign.Center,
+        maxLines = 1
+    )
 }
 
 // -- Rows and notes ---------------------------------------------------------------------

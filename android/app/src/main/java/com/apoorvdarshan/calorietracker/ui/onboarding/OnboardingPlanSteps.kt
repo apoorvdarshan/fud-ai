@@ -61,7 +61,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.R
@@ -323,13 +322,7 @@ private fun MacroCard(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-            Text(
-                stringResource(field.labelRes),
-                fontSize = 13.sp,
-                lineHeight = 18.sp,
-                color = secondaryColor(),
-                textAlign = TextAlign.Center
-            )
+            OnboardingFittedLabel(stringResource(field.labelRes), maxSize = 13.sp, color = secondaryColor())
             Text(
                 "${field.value(plan).formattedWholeNumber()} ${stringResource(field.unitRes)}",
                 fontSize = 20.sp,

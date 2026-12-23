@@ -31,7 +31,7 @@ data class FoodEntry(
     val polyunsaturatedFat: Double? = null,
     val cholesterol: Double? = null,
     val caffeine: Double? = null,
-    /** Optional sports-nutrition compounds, stored in grams by SupplementalNutrient.storageKey. */
+    /** Every nutrient without a field of its own, and more; [SupplementalNutrients] knows what each key holds. */
     val supplementalNutrients: Map<String, Double> = emptyMap(),
     val sodium: Double? = null,
     val potassium: Double? = null,

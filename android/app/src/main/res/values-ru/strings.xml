@@ -434,15 +434,7 @@
     <string name="sheet_review_food">Проверить еду</string>
     <string name="sheet_edit_food">Изменить еду</string>
 
-    <string name="sheet_micro_sugar">Сахар</string>
-    <string name="sheet_micro_added_sugar">Добавленный сахар</string>
     <string name="sheet_micro_fiber">Клетчатка</string>
-    <string name="sheet_micro_saturated_fat">Насыщенные жиры</string>
-    <string name="sheet_micro_mono_fat">Мононенасыщ. жиры</string>
-    <string name="sheet_micro_poly_fat">Полиненасыщ. жиры</string>
-    <string name="sheet_micro_cholesterol">Холестерин</string>
-    <string name="sheet_micro_sodium">Натрий</string>
-    <string name="sheet_micro_potassium">Калий</string>
 
     <!-- Context note sheet -->
     <string name="context_note_title">Добавить заметку</string>
@@ -1265,6 +1257,28 @@
     <string name="nutrition_label_vitamin_k">Витамин K</string>
     <string name="nutrition_label_folate">Фолат</string>
     <string name="nutrition_label_omega3">Омега-3</string>
+    <string name="nutrition_label_vitamin_b1">Витамин B1</string>
+    <string name="nutrition_label_vitamin_b2">Витамин B2</string>
+    <string name="nutrition_label_vitamin_b3">Витамин B3</string>
+    <string name="nutrition_label_vitamin_b5">Витамин B5</string>
+    <string name="nutrition_label_vitamin_b6">Витамин B6</string>
+    <string name="nutrition_label_biotin">Биотин</string>
+    <string name="nutrition_label_choline">Холин</string>
+    <string name="nutrition_label_phosphorus">Фосфор</string>
+    <string name="nutrition_label_selenium">Селен</string>
+    <string name="nutrition_label_copper">Медь</string>
+    <string name="nutrition_label_manganese">Марганец</string>
+    <string name="nutrition_label_iodine">Йод</string>
+    <string name="nutrition_section_vitamins">Витамины</string>
+    <string name="nutrition_section_minerals">Минералы</string>
+    <string name="nutrition_section_supplements">Добавки</string>
+    <string name="nutrition_section_label_extras">Также на этикетке</string>
+    <string name="nutrition_estimate_missing">Оценить недостающие нутриенты</string>
+    <string name="nutrition_estimating">Оценка…</string>
+    <string name="nutrition_estimated">Оценка ИИ</string>
+    <string name="nutrition_estimate_caption">ИИ оценивает то, чего нет на этикетке или в данных по штрихкоду.</string>
+    <string name="nutrition_estimate_uses_scan">Будет использовано одно ИИ-сканирование.</string>
+    <string name="nutrition_estimate_failed">Не удалось оценить недостающие нутриенты. Попробуйте ещё раз.</string>
     <string name="nutrition_section_home_cards">Карточки на главной</string>
     <string name="home_nutrients_pick_four">Выберите от одного до четырёх нутриентов для сводки на главном экране.</string>
     <string name="home_nutrients_pick_three_water">Выберите от одного до четырёх нутриентов. При включённом учёте воды вода отображается после них.</string>
@@ -1373,6 +1387,11 @@
     <string name="nutrient_short_vit_a">Вит. A</string>
     <string name="nutrient_short_vit_c">Вит. C</string>
     <string name="nutrient_short_vit_d">Вит. D</string>
+    <string name="nutrient_short_b1">B1</string>
+    <string name="nutrient_short_b2">B2</string>
+    <string name="nutrient_short_b3">B3</string>
+    <string name="nutrient_short_b5">B5</string>
+    <string name="nutrient_short_b6">B6</string>
     <string name="nutrient_short_b12">B12</string>
     <string name="nutrient_short_vit_e">Вит. E</string>
     <string name="nutrient_short_vit_k">Вит. K</string>
@@ -1461,6 +1480,7 @@
     <string name="nutrient_custom_amount">Своё количество</string>
     <string name="nutrient_use_preset_wheel">Использовать колесо готовых значений</string>
     <string name="nutrient_custom_invalid">Введите целое число от 0 до 999 999.</string>
+    <string name="nutrient_custom_invalid_tenths">Введите число от 0 до 99 999,9.</string>
     <string name="nutrient_custom_upper_warning">Выше общего верхнего допустимого уровня потребления для взрослых. Используйте, только если это рекомендовал медицинский специалист.</string>
     <string name="water_add">Добавить воду</string>
     <string name="water_progress">%1$d / %2$d мл</string>

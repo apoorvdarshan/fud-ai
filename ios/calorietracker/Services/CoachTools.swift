@@ -413,33 +413,18 @@ struct CoachTools {
         ])
     }
 
-    /// What is known about a food beyond its macros, named with the unit: "fiber_g".
+    /// What is known about a food beyond its macros, named with the unit: "fiber_g", "chromium_mcg".
     static func nutrients(of entry: FoodEntry) -> [String: Double] {
         var nutrients: [String: Double] = [:]
-        nutrients["sugar_g"] = entry.sugar
-        nutrients["added_sugar_g"] = entry.addedSugar
-        nutrients["fiber_g"] = entry.fiber
-        nutrients["saturated_fat_g"] = entry.saturatedFat
-        nutrients["monounsaturated_fat_g"] = entry.monounsaturatedFat
-        nutrients["polyunsaturated_fat_g"] = entry.polyunsaturatedFat
-        nutrients["cholesterol_mg"] = entry.cholesterol
-        nutrients["caffeine_mg"] = entry.caffeine
-        nutrients["sodium_mg"] = entry.sodium
-        nutrients["potassium_mg"] = entry.potassium
-        nutrients["trans_fat_g"] = entry.transFat
-        nutrients["calcium_mg"] = entry.calcium
-        nutrients["iron_mg"] = entry.iron
-        nutrients["magnesium_mg"] = entry.magnesium
-        nutrients["zinc_mg"] = entry.zinc
-        nutrients["vitamin_a_mcg"] = entry.vitaminA
-        nutrients["vitamin_c_mg"] = entry.vitaminC
-        nutrients["vitamin_d_mcg"] = entry.vitaminD
-        nutrients["vitamin_b12_mcg"] = entry.vitaminB12
-        nutrients["vitamin_e_mg"] = entry.vitaminE
-        nutrients["vitamin_k_mcg"] = entry.vitaminK
-        nutrients["folate_mcg"] = entry.folate
-        nutrients["omega_3_g"] = entry.omega3
-        for (key, value) in entry.supplementalNutrients { nutrients["\(key)_g"] = value }
+        for label in entry.labelNutrients {
+            nutrients["\(label.name.replacing(" ", with: "_"))_\(label.unit.rawValue)".lowercased()] = label.amount
+        }
+        for acid in AminoAcid.allCases {
+            nutrients["\(acid.storageKey)_g"] = entry.supplementalNutrients[acid.storageKey]
+        }
+        for nutrient in FoodNutrient.allCases where entry[nutrient] != nil {
+            nutrients[nutrient.exportKey] = entry[nutrient]
+        }
         return nutrients
     }
 

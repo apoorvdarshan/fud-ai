@@ -3,6 +3,7 @@ package com.apoorvdarshan.calorietracker.services
 import com.apoorvdarshan.calorietracker.BuildConfig
 import com.apoorvdarshan.calorietracker.models.ServingUnitOption
 import com.apoorvdarshan.calorietracker.models.SupplementalNutrient
+import com.apoorvdarshan.calorietracker.models.FoodNutrient
 import com.apoorvdarshan.calorietracker.models.FoodProductMetadata
 import com.apoorvdarshan.calorietracker.models.IngredientLabelParser
 import com.apoorvdarshan.calorietracker.services.ai.FoodAnalysis
@@ -36,6 +37,22 @@ object OpenFoodFactsService {
         "categories_tags", "image_front_url", "ingredients_text_with_allergens"
     ).joinToString(",")
     private val API_BASE_URL = "https://world.openfoodfacts.org/".toHttpUrl()
+
+    /** Open Food Facts' names for [FoodNutrient.traces]; all amounts there are in grams. */
+    private val TRACE_NAMES = mapOf(
+        FoodNutrient.THIAMIN to "vitamin-b1",
+        FoodNutrient.RIBOFLAVIN to "vitamin-b2",
+        FoodNutrient.NIACIN to "vitamin-pp",
+        FoodNutrient.PANTOTHENIC_ACID to "pantothenic-acid",
+        FoodNutrient.VITAMIN_B6 to "vitamin-b6",
+        FoodNutrient.BIOTIN to "biotin",
+        FoodNutrient.CHOLINE to "choline",
+        FoodNutrient.PHOSPHORUS to "phosphorus",
+        FoodNutrient.SELENIUM to "selenium",
+        FoodNutrient.COPPER to "copper",
+        FoodNutrient.MANGANESE to "manganese",
+        FoodNutrient.IODINE to "iodine"
+    )
 
     data class LookupResult(
         val analysis: FoodAnalysis,
@@ -212,7 +229,9 @@ object OpenFoodFactsService {
                 servingValue(nutrient.apiKey.replace('_', '-'))?.let { value ->
                     rounded(value)?.let { nutrient.storageKey to it }
                 }
-            }.toMap(),
+            }.toMap() + TRACE_NAMES.mapNotNull { (nutrient, name) ->
+                servingValue(name)?.takeIf { it >= 0 }?.let { nutrient.storageKey to nutrient.fromGrams(it) }
+            },
             sodium = milligrams(servingValue("sodium")),
             potassium = milligrams(servingValue("potassium")),
             transFat = rounded(servingValue("trans-fat")),

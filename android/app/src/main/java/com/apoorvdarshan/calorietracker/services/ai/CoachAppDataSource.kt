@@ -71,7 +71,7 @@ class CoachAppDataSource(private val container: AppContainer) : CoachAppDataRead
             carbs = profile?.effectiveCarbs ?: 0,
             fat = profile?.effectiveFat ?: 0,
             goals = OptionalNutrient.entries.map {
-                CoachAppData.Nutrition.Goal(goalKey(it), goals.valueFor(it), isLimit = it in LIMITS)
+                CoachAppData.Nutrition.Goal(goalKey(it), goals.goalFor(it), isLimit = it in LIMITS)
             },
             days = nutritionDays(container.foodRepository.loggedEntries.first(), days, zone)
         )
@@ -340,10 +340,7 @@ class CoachAppDataSource(private val container: AppContainer) : CoachAppDataRead
         )
 
         /** "fiber_g", as [CoachTools.nutrients] names what a food has. */
-        internal fun goalKey(nutrient: OptionalNutrient): String {
-            val name = if (nutrient == OptionalNutrient.OMEGA3) "omega_3" else nutrient.name.lowercase(Locale.ROOT)
-            return "${name}_${nutrient.unit}"
-        }
+        internal fun goalKey(nutrient: OptionalNutrient): String = nutrient.food.exportKey
 
         internal fun nutritionDays(
             foods: List<FoodEntry>,

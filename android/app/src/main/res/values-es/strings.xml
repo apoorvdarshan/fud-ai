@@ -482,15 +482,7 @@
     <string name="nutrition_unlock_editing">Desbloquear edición de nutrición</string>
     <string name="nutrition_lock_editing">Bloquear edición de nutrición</string>
 
-    <string name="sheet_micro_sugar">Azúcar</string>
-    <string name="sheet_micro_added_sugar">Azúcar añadido</string>
     <string name="sheet_micro_fiber">Fibra</string>
-    <string name="sheet_micro_saturated_fat">Grasa saturada</string>
-    <string name="sheet_micro_mono_fat">Grasa mono</string>
-    <string name="sheet_micro_poly_fat">Grasa poli</string>
-    <string name="sheet_micro_cholesterol">Colesterol</string>
-    <string name="sheet_micro_sodium">Sodio</string>
-    <string name="sheet_micro_potassium">Potasio</string>
 
     <!-- Context note sheet -->
     <string name="context_note_title">Añadir nota</string>
@@ -1251,6 +1243,7 @@
     <string name="nutrient_custom_amount">Cantidad personalizada</string>
     <string name="nutrient_use_preset_wheel">Usar rueda predefinida</string>
     <string name="nutrient_custom_invalid">Introduce un número entero de 0 a 999.999.</string>
+    <string name="nutrient_custom_invalid_tenths">Introduce un número de 0 a 99.999,9.</string>
     <string name="nutrient_custom_upper_warning">Supera el nivel máximo de ingesta general para adultos. Úsalo solo si te lo recomienda un profesional de la salud.</string>
     <string name="water_add">Añadir agua</string>
     <string name="water_progress">%1$d / %2$d ml</string>
@@ -1312,6 +1305,11 @@
     <string name="nutrient_short_vit_a">Vit. A</string>
     <string name="nutrient_short_vit_c">Vit. C</string>
     <string name="nutrient_short_vit_d">Vit. D</string>
+    <string name="nutrient_short_b1">B1</string>
+    <string name="nutrient_short_b2">B2</string>
+    <string name="nutrient_short_b3">B3</string>
+    <string name="nutrient_short_b5">B5</string>
+    <string name="nutrient_short_b6">B6</string>
     <string name="nutrient_short_b12">B12</string>
     <string name="nutrient_short_vit_e">Vit. E</string>
     <string name="nutrient_short_vit_k">Vit. K</string>
@@ -1432,6 +1430,28 @@
     <string name="nutrition_label_vitamin_k">Vitamina K</string>
     <string name="nutrition_label_folate">Folato</string>
     <string name="nutrition_label_omega3">Omega-3</string>
+    <string name="nutrition_label_vitamin_b1">Vitamina B1</string>
+    <string name="nutrition_label_vitamin_b2">Vitamina B2</string>
+    <string name="nutrition_label_vitamin_b3">Vitamina B3</string>
+    <string name="nutrition_label_vitamin_b5">Vitamina B5</string>
+    <string name="nutrition_label_vitamin_b6">Vitamina B6</string>
+    <string name="nutrition_label_biotin">Biotina</string>
+    <string name="nutrition_label_choline">Colina</string>
+    <string name="nutrition_label_phosphorus">Fósforo</string>
+    <string name="nutrition_label_selenium">Selenio</string>
+    <string name="nutrition_label_copper">Cobre</string>
+    <string name="nutrition_label_manganese">Manganeso</string>
+    <string name="nutrition_label_iodine">Yodo</string>
+    <string name="nutrition_section_vitamins">Vitaminas</string>
+    <string name="nutrition_section_minerals">Minerales</string>
+    <string name="nutrition_section_supplements">Suplementos</string>
+    <string name="nutrition_section_label_extras">También en la etiqueta</string>
+    <string name="nutrition_estimate_missing">Estimar los nutrientes que faltan</string>
+    <string name="nutrition_estimating">Estimando…</string>
+    <string name="nutrition_estimated">Valor estimado</string>
+    <string name="nutrition_estimate_caption">La IA estima lo que no indica la etiqueta o el código de barras.</string>
+    <string name="nutrition_estimate_uses_scan">Se usará un escaneo de IA.</string>
+    <string name="nutrition_estimate_failed">No se pudieron estimar los nutrientes que faltan. Inténtalo de nuevo.</string>
     <string name="nutrition_section_home_cards">Tarjetas de Inicio</string>
     <string name="home_nutrients_pick_four">Elige de uno a cuatro nutrientes para la fila de resumen de Inicio.</string>
     <string name="home_nutrients_pick_three_water">Elige de uno a cuatro nutrientes. El agua se muestra después de ellos mientras el seguimiento esté activado.</string>

@@ -119,7 +119,7 @@ enum AminoAcidEstimates {
         let limit = limitGrams.flatMap { $0.isFinite && $0 > 0 ? min($0, maxGrams) : nil } ?? maxGrams
         var result: [String: Double] = [:]
         for aminoAcid in AminoAcid.allCases {
-            guard let value = number(json[aminoAcid.jsonKey + keySuffix]),
+            guard let value = NutrientMap.number(json[aminoAcid.jsonKey + keySuffix]),
                   value >= 0, value <= limit
             else { continue }
             result[aminoAcid.storageKey] = value
@@ -144,36 +144,8 @@ enum AminoAcidEstimates {
     /// `FoodEntry.supplementalNutrients` keys that hold amino acid estimates.
     nonisolated static let storageKeys = Set(AminoAcid.allCases.map(\.storageKey))
 
-    /// Scales and rounds `FoodEntry.supplementalNutrients` wherever they are reviewed, edited,
-    /// scaled from a label, logged by voice or exported. The other extras keep 0.1 g, but one
-    /// food often has only a few hundredths of a gram of an amino acid (a banana has about
-    /// 0.01 g tryptophan), so amino acid estimates keep milligrams instead of rounding to 0.
-    nonisolated static func roundedSupplementalNutrients(
-        _ values: [String: Double],
-        scaledBy factor: Double = 1
-    ) -> [String: Double] {
-        Dictionary(uniqueKeysWithValues: values.map { key, value in
-            let steps = storageKeys.contains(key) ? 1_000.0 : 10.0
-            return (key, (value * factor * steps).rounded() / steps)
-        })
-    }
-
     /// Small amino acid amounts (tryptophan references are a few tenths of a gram) keep two decimals.
     nonisolated static func formattedGrams(_ grams: Double) -> String {
         String(format: grams < 1 ? "%.2f" : "%.1f", grams)
-    }
-
-    /// JSON numbers or numeric strings; booleans and non-finite values are not numbers.
-    private nonisolated static func number(_ value: Any?) -> Double? {
-        let number: Double?
-        if let string = value as? String {
-            number = Double(string.trimmingCharacters(in: .whitespacesAndNewlines))
-        } else if let value = value as? NSNumber, CFGetTypeID(value) != CFBooleanGetTypeID() {
-            number = value.doubleValue
-        } else {
-            number = nil
-        }
-        guard let number, number.isFinite else { return nil }
-        return number
     }
 }

@@ -480,15 +480,7 @@
     <string name="nutrition_unlock_editing">영양 정보 편집 잠금 해제</string>
     <string name="nutrition_lock_editing">영양 정보 편집 잠금</string>
 
-    <string name="sheet_micro_sugar">당류</string>
-    <string name="sheet_micro_added_sugar">첨가당</string>
     <string name="sheet_micro_fiber">식이섬유</string>
-    <string name="sheet_micro_saturated_fat">포화지방</string>
-    <string name="sheet_micro_mono_fat">단일불포화지방</string>
-    <string name="sheet_micro_poly_fat">다중불포화지방</string>
-    <string name="sheet_micro_cholesterol">콜레스테롤</string>
-    <string name="sheet_micro_sodium">나트륨</string>
-    <string name="sheet_micro_potassium">칼륨</string>
 
     <!-- Context note sheet -->
     <string name="context_note_title">메모 추가</string>
@@ -1242,6 +1234,7 @@
     <string name="nutrient_custom_amount">사용자 지정 양</string>
     <string name="nutrient_use_preset_wheel">미리 설정된 휠 사용</string>
     <string name="nutrient_custom_invalid">0에서 999,999 사이의 정수를 입력하세요.</string>
+    <string name="nutrient_custom_invalid_tenths">0에서 99,999.9 사이의 숫자를 입력하세요.</string>
     <string name="nutrient_custom_upper_warning">성인 일반 상한 섭취량을 초과합니다. 의료 전문가가 권장한 경우에만 사용하세요.</string>
     <string name="water_add">물 추가</string>
     <string name="water_progress">%1$d / %2$dml</string>
@@ -1301,6 +1294,11 @@
     <string name="nutrient_short_vit_a">비타민 A</string>
     <string name="nutrient_short_vit_c">비타민 C</string>
     <string name="nutrient_short_vit_d">비타민 D</string>
+    <string name="nutrient_short_b1">B1</string>
+    <string name="nutrient_short_b2">B2</string>
+    <string name="nutrient_short_b3">B3</string>
+    <string name="nutrient_short_b5">B5</string>
+    <string name="nutrient_short_b6">B6</string>
     <string name="nutrient_short_b12">B12</string>
     <string name="nutrient_short_vit_e">비타민 E</string>
     <string name="nutrient_short_vit_k">비타민 K</string>
@@ -1419,6 +1417,28 @@
     <string name="nutrition_label_vitamin_k">비타민 K</string>
     <string name="nutrition_label_folate">엽산</string>
     <string name="nutrition_label_omega3">오메가-3</string>
+    <string name="nutrition_label_vitamin_b1">비타민 B1</string>
+    <string name="nutrition_label_vitamin_b2">비타민 B2</string>
+    <string name="nutrition_label_vitamin_b3">비타민 B3</string>
+    <string name="nutrition_label_vitamin_b5">비타민 B5</string>
+    <string name="nutrition_label_vitamin_b6">비타민 B6</string>
+    <string name="nutrition_label_biotin">비오틴</string>
+    <string name="nutrition_label_choline">콜린</string>
+    <string name="nutrition_label_phosphorus">인</string>
+    <string name="nutrition_label_selenium">셀레늄</string>
+    <string name="nutrition_label_copper">구리</string>
+    <string name="nutrition_label_manganese">망간</string>
+    <string name="nutrition_label_iodine">요오드</string>
+    <string name="nutrition_section_vitamins">비타민</string>
+    <string name="nutrition_section_minerals">미네랄</string>
+    <string name="nutrition_section_supplements">보충제</string>
+    <string name="nutrition_section_label_extras">라벨의 기타 영양소</string>
+    <string name="nutrition_estimate_missing">누락된 영양소 추정</string>
+    <string name="nutrition_estimating">추정 중…</string>
+    <string name="nutrition_estimated">추정치</string>
+    <string name="nutrition_estimate_caption">라벨이나 바코드에 없는 영양소를 AI가 추정합니다.</string>
+    <string name="nutrition_estimate_uses_scan">AI 스캔 1회를 사용합니다.</string>
+    <string name="nutrition_estimate_failed">누락된 영양소를 추정하지 못했습니다. 다시 시도하세요.</string>
     <string name="nutrition_section_home_cards">홈 카드</string>
     <string name="home_nutrients_pick_four">홈 요약 줄에 표시할 영양소를 1~4개 선택하세요.</string>
     <string name="home_nutrients_pick_three_water">영양소를 1~4개 선택하세요. 기록이 켜져 있으면 그 뒤에 물이 표시됩니다.</string>

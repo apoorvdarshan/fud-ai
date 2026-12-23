@@ -454,15 +454,7 @@
     <string name="nutrition_unlock_editing">Odemknout úpravy nutričních hodnot</string>
     <string name="nutrition_lock_editing">Zamknout úpravy nutričních hodnot</string>
 
-    <string name="sheet_micro_sugar">Cukr</string>
-    <string name="sheet_micro_added_sugar">Přidaný cukr</string>
     <string name="sheet_micro_fiber">Vláknina</string>
-    <string name="sheet_micro_saturated_fat">Nasycené tuky</string>
-    <string name="sheet_micro_mono_fat">Mono tuky</string>
-    <string name="sheet_micro_poly_fat">Poly tuky</string>
-    <string name="sheet_micro_cholesterol">Cholesterol</string>
-    <string name="sheet_micro_sodium">Sodík</string>
-    <string name="sheet_micro_potassium">Draslík</string>
 
     <!-- Context note sheet -->
     <string name="context_note_title">Přidat poznámku</string>
@@ -1298,6 +1290,28 @@
     <string name="nutrition_label_vitamin_k">Vitamín K</string>
     <string name="nutrition_label_folate">Kyselina listová</string>
     <string name="nutrition_label_omega3">Omega-3</string>
+    <string name="nutrition_label_vitamin_b1">Vitamín B1</string>
+    <string name="nutrition_label_vitamin_b2">Vitamín B2</string>
+    <string name="nutrition_label_vitamin_b3">Vitamín B3</string>
+    <string name="nutrition_label_vitamin_b5">Vitamín B5</string>
+    <string name="nutrition_label_vitamin_b6">Vitamín B6</string>
+    <string name="nutrition_label_biotin">Biotin</string>
+    <string name="nutrition_label_choline">Cholin</string>
+    <string name="nutrition_label_phosphorus">Fosfor</string>
+    <string name="nutrition_label_selenium">Selen</string>
+    <string name="nutrition_label_copper">Měď</string>
+    <string name="nutrition_label_manganese">Mangan</string>
+    <string name="nutrition_label_iodine">Jód</string>
+    <string name="nutrition_section_vitamins">Vitamíny</string>
+    <string name="nutrition_section_minerals">Minerály</string>
+    <string name="nutrition_section_supplements">Doplňky stravy</string>
+    <string name="nutrition_section_label_extras">Další živiny na etiketě</string>
+    <string name="nutrition_estimate_missing">Odhadnout chybějící živiny</string>
+    <string name="nutrition_estimating">Odhaduji…</string>
+    <string name="nutrition_estimated">Odhad</string>
+    <string name="nutrition_estimate_caption">AI odhadne, co etiketa nebo čárový kód neuvádí.</string>
+    <string name="nutrition_estimate_uses_scan">Spotřebuje jeden AI sken.</string>
+    <string name="nutrition_estimate_failed">Chybějící živiny se nepodařilo odhadnout. Zkus to znovu.</string>
     <string name="nutrition_section_home_cards">Karty na Domů</string>
     <string name="home_nutrients_pick_four">Vyber jednu až čtyři živiny pro souhrnný řádek na Domů.</string>
     <string name="home_nutrients_pick_three_water">Vyber jednu až čtyři živiny. Pokud je sledování zapnuté, za nimi se zobrazí voda.</string>
@@ -1417,6 +1431,11 @@
     <string name="nutrient_short_vit_a">Vit. A</string>
     <string name="nutrient_short_vit_c">Vit. C</string>
     <string name="nutrient_short_vit_d">Vit. D</string>
+    <string name="nutrient_short_b1">B1</string>
+    <string name="nutrient_short_b2">B2</string>
+    <string name="nutrient_short_b3">B3</string>
+    <string name="nutrient_short_b5">B5</string>
+    <string name="nutrient_short_b6">B6</string>
     <string name="nutrient_short_b12">B12</string>
     <string name="nutrient_short_vit_e">Vit. E</string>
     <string name="nutrient_short_vit_k">Vit. K</string>
@@ -1515,6 +1534,7 @@
     <string name="nutrient_custom_amount">Vlastní množství</string>
     <string name="nutrient_use_preset_wheel">Použít přednastavené hodnoty</string>
     <string name="nutrient_custom_invalid">Zadej celé číslo od 0 do 999 999.</string>
+    <string name="nutrient_custom_invalid_tenths">Zadej číslo od 0 do 99 999,9.</string>
     <string name="nutrient_custom_upper_warning">Nad obecnou horní hranicí příjmu pro dospělé. Používej jen na doporučení lékaře nebo odborníka.</string>
     <string name="ingredients_title">Ingredience</string>
     <string name="ingredients_empty">Zatím žádný rozpis ingrediencí</string>

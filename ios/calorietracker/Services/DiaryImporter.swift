@@ -130,10 +130,51 @@ enum DiaryImporter {
         let vitamin_k_mcg: Double?
         let folate_mcg: Double?
         let omega3_g: Double?
+        let thiamin_mg: Double?
+        let riboflavin_mg: Double?
+        let niacin_mg: Double?
+        let pantothenic_acid_mg: Double?
+        let vitamin_b6_mg: Double?
+        let biotin_mcg: Double?
+        let choline_mg: Double?
+        let phosphorus_mg: Double?
+        let selenium_mcg: Double?
+        let copper_mg: Double?
+        let manganese_mg: Double?
+        let iodine_mcg: Double?
+        let label_nutrients: [Label]?
+        let estimated_nutrients: [String]?
         let time: String
         let source: String
         let note: String?
         let ingredients: [Ingredient]?
+
+        /// The food's map again. A label unit or an estimate the app doesn't know is left out.
+        var nutrientMap: [String: Double] {
+            var map = supplemental_nutrients_g ?? [:]
+            let mapped: [(FoodNutrient, Double?)] = [
+                (.thiamin, thiamin_mg), (.riboflavin, riboflavin_mg), (.niacin, niacin_mg),
+                (.pantothenicAcid, pantothenic_acid_mg), (.vitaminB6, vitamin_b6_mg), (.biotin, biotin_mcg),
+                (.choline, choline_mg), (.phosphorus, phosphorus_mg), (.selenium, selenium_mcg),
+                (.copper, copper_mg), (.manganese, manganese_mg), (.iodine, iodine_mcg),
+            ]
+            for (nutrient, amount) in mapped { map[nutrient.rawValue] = amount }
+            for label in label_nutrients ?? [] {
+                let name = label.name.trimmingCharacters(in: .whitespacesAndNewlines)
+                guard let unit = LabelNutrient.Unit(rawValue: label.unit), !name.isEmpty else { continue }
+                map[LabelNutrient(name: name, amount: label.amount, unit: unit).key] = label.amount
+            }
+            for nutrient in (estimated_nutrients ?? []).compactMap(FoodNutrient.init(jsonKey:)) {
+                map[NutrientMap.estimateMark(for: nutrient)] = 1
+            }
+            return map
+        }
+    }
+
+    private struct Label: Decodable {
+        let name: String
+        let amount: Double
+        let unit: String
     }
 
     private struct Ingredient: Decodable {
@@ -227,7 +268,7 @@ enum DiaryImporter {
                         polyunsaturatedFat: item.polyunsaturated_fat_g,
                         cholesterol: item.cholesterol_mg,
                         caffeine: item.caffeine_mg,
-                        supplementalNutrients: item.supplemental_nutrients_g ?? [:],
+                        supplementalNutrients: item.nutrientMap,
                         sodium: item.sodium_mg,
                         potassium: item.potassium_mg,
                         transFat: item.trans_fat_g,
@@ -396,9 +437,8 @@ enum DiaryImporter {
             item.vitamin_b12_mcg, item.vitamin_e_mg, item.vitamin_k_mcg,
             item.folate_mcg, item.omega3_g
         ].compactMap { $0 }
-        let supplements = item.supplemental_nutrients_g?.values ?? Dictionary<String, Double>().values
         guard !name.isEmpty, item.calories >= 0, required.allSatisfy(isNonNegative),
-              optional.allSatisfy(isNonNegative), supplements.allSatisfy(isNonNegative) else {
+              optional.allSatisfy(isNonNegative), item.nutrientMap.values.allSatisfy(isNonNegative) else {
             throw DiaryImportError.invalidEntry(name.isEmpty ? String(localized: "Unnamed food") : name)
         }
     }

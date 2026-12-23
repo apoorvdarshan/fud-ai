@@ -78,10 +78,11 @@ class DiaryExporterTest {
         val csv = export(DiaryFormat.CSV).trimEnd().lines().map { it.split(',') }
         assertEquals(3, csv.size)
         assertTrue(csv.all { it.size == csv[0].size })
-        assertEquals("water", csv[1][35])
-        assertEquals("250", csv[1][36])
-        assertEquals("water_total", csv[2][35])
-        assertEquals("250", csv[2][37])
+        fun column(name: String) = csv[0].indexOf(name)
+        assertEquals("water", csv[1][column("entry_type")])
+        assertEquals("250", csv[1][column("water_ml")])
+        assertEquals("water_total", csv[2][column("entry_type")])
+        assertEquals("250", csv[2][column("water_total_ml")])
         assertEquals(listOf(water), DiaryImporter.applyingWater(preview, listOf(water), DiaryImportMode.REPLACE_DATE_RANGE))
         assertTrue(DiaryImporter.applyingWater(preview.copy(waterEntries = emptyList()), listOf(water), DiaryImportMode.REPLACE_DATE_RANGE).isEmpty())
         val added = DiaryImporter.applyingWater(preview, listOf(water), DiaryImportMode.ADD_AS_NEW)
@@ -112,8 +113,9 @@ class DiaryExporterTest {
         val csv = export(DiaryFormat.CSV).trimEnd().lines().map { it.split(',') }
         assertTrue(csv.all { it.size == csv[0].size })
         assertEquals("body_weight_kg", csv[0].last())
-        assertEquals(listOf("2026-09-03", "07:05", "Body weight", "weight", "72.57"), listOf(0, 2, 3, 35, 38).map { csv[1][it] })
-        assertEquals("water_total", csv[2][35])
+        val columns = listOf("date", "time", "food", "entry_type", "body_weight_kg").map { csv[0].indexOf(it) }
+        assertEquals(listOf("2026-09-03", "07:05", "Body weight", "weight", "72.57"), columns.map { csv[1][it] })
+        assertEquals("water_total", csv[2][csv[0].indexOf("entry_type")])
         assertEquals(day.minusDays(1), DiaryExporter.resolveRange(DiaryRange.ALL_TIME, day, day, emptyList(), weightEntries = listOf(weight, outside)).first)
     }
 
@@ -138,6 +140,8 @@ class DiaryExporterTest {
         "magnesium_mg", "zinc_mg", "vitamin_a_mcg", "vitamin_c_mg",
         "vitamin_d_mcg", "vitamin_b12_mcg", "vitamin_e_mg", "vitamin_k_mcg",
         "folate_mcg", "omega3_g",
+        "thiamin_mg", "riboflavin_mg", "niacin_mg", "pantothenic_acid_mg", "vitamin_b6_mg", "biotin_mcg",
+        "choline_mg", "phosphorus_mg", "selenium_mcg", "copper_mg", "manganese_mg", "iodine_mcg",
     )
 
     @Test
@@ -146,7 +150,7 @@ class DiaryExporterTest {
         val date = entry.timestamp.atZone(ZoneId.systemDefault()).toLocalDate()
         val (_, json) = requireNotNull(build(entry, date, DiaryFormat.JSON))
         val root = JsonParser.parseString(json).asJsonObject
-        assertEquals("1.6", root["export"].asJsonObject["format_version"].asString)
+        assertEquals("1.7", root["export"].asJsonObject["format_version"].asString)
         val item = root["days"].asJsonArray[0].asJsonObject["meals"].asJsonArray[0]
             .asJsonObject["items"].asJsonArray[0].asJsonObject
 
@@ -180,12 +184,13 @@ class DiaryExporterTest {
         val headers = lines[0].split(',')
         val values = lines[1].split(',')
         assertEquals(headers.size, values.size)
-        nutrientFields.forEach { field -> assertTrue("Missing CSV nutrient column: $field", headers.contains(field)) }
+        // The nutrients stand together, the later ones right after omega-3.
+        assertEquals(nutrientFields, headers.subList(headers.indexOf("sugar_g"), headers.indexOf("source")))
         assertEquals("3.3", values[headers.indexOf("fiber_g")])
         assertTrue(csv.contains("Rice"))
 
         val (_, markdown) = requireNotNull(build(entry, date, DiaryFormat.MARKDOWN))
-        listOf("Fiber (g)", "Sodium (mg)", "Vitamin A (mcg)", "Vitamin B12 (mcg)", "Omega-3 (g)")
+        listOf("Fiber (g)", "Sodium (mg)", "Vitamin A (mcg)", "Vitamin B12 (mcg)", "Omega-3 (g)", "Vitamin B1 (mg)", "Iodine (mcg)")
             .forEach { heading -> assertTrue("Missing Markdown nutrient heading: $heading", markdown.contains(heading)) }
         assertTrue(markdown.contains("Rice"))
     }

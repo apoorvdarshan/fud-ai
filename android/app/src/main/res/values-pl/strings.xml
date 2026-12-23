@@ -487,15 +487,7 @@
     <string name="nutrition_unlock_editing">Odblokuj edycję wartości odżywczych</string>
     <string name="nutrition_lock_editing">Zablokuj edycję wartości odżywczych</string>
 
-    <string name="sheet_micro_sugar">Cukier</string>
-    <string name="sheet_micro_added_sugar">Cukier dodany</string>
     <string name="sheet_micro_fiber">Błonnik</string>
-    <string name="sheet_micro_saturated_fat">Tłuszcze nasycone</string>
-    <string name="sheet_micro_mono_fat">Tłuszcze mono</string>
-    <string name="sheet_micro_poly_fat">Tłuszcze poli</string>
-    <string name="sheet_micro_cholesterol">Cholesterol</string>
-    <string name="sheet_micro_sodium">Sód</string>
-    <string name="sheet_micro_potassium">Potas</string>
 
     <!-- Context note sheet -->
     <string name="context_note_title">Dodaj notatkę</string>
@@ -1280,6 +1272,7 @@
     <string name="nutrient_custom_amount">Własna ilość</string>
     <string name="nutrient_use_preset_wheel">Użyj kółka z wartościami</string>
     <string name="nutrient_custom_invalid">Wpisz liczbę całkowitą od 0 do 999 999.</string>
+    <string name="nutrient_custom_invalid_tenths">Wpisz liczbę od 0 do 99 999,9.</string>
     <string name="nutrient_custom_upper_warning">Powyżej ogólnego górnego poziomu spożycia dla dorosłych. Używaj tylko na zalecenie pracownika ochrony zdrowia.</string>
     <string name="water_add">Dodaj wodę</string>
     <string name="water_progress">%1$d / %2$d ml</string>
@@ -1342,6 +1335,11 @@
     <string name="nutrient_short_vit_a">Wit. A</string>
     <string name="nutrient_short_vit_c">Wit. C</string>
     <string name="nutrient_short_vit_d">Wit. D</string>
+    <string name="nutrient_short_b1">B1</string>
+    <string name="nutrient_short_b2">B2</string>
+    <string name="nutrient_short_b3">B3</string>
+    <string name="nutrient_short_b5">B5</string>
+    <string name="nutrient_short_b6">B6</string>
     <string name="nutrient_short_b12">B12</string>
     <string name="nutrient_short_vit_e">Wit. E</string>
     <string name="nutrient_short_vit_k">Wit. K</string>
@@ -1463,6 +1461,28 @@
     <string name="nutrition_label_vitamin_k">Witamina K</string>
     <string name="nutrition_label_folate">Foliany</string>
     <string name="nutrition_label_omega3">Omega-3</string>
+    <string name="nutrition_label_vitamin_b1">Witamina B1</string>
+    <string name="nutrition_label_vitamin_b2">Witamina B2</string>
+    <string name="nutrition_label_vitamin_b3">Witamina B3</string>
+    <string name="nutrition_label_vitamin_b5">Witamina B5</string>
+    <string name="nutrition_label_vitamin_b6">Witamina B6</string>
+    <string name="nutrition_label_biotin">Biotyna</string>
+    <string name="nutrition_label_choline">Cholina</string>
+    <string name="nutrition_label_phosphorus">Fosfor</string>
+    <string name="nutrition_label_selenium">Selen</string>
+    <string name="nutrition_label_copper">Miedź</string>
+    <string name="nutrition_label_manganese">Mangan</string>
+    <string name="nutrition_label_iodine">Jod</string>
+    <string name="nutrition_section_vitamins">Witaminy</string>
+    <string name="nutrition_section_minerals">Składniki mineralne</string>
+    <string name="nutrition_section_supplements">Suplementy</string>
+    <string name="nutrition_section_label_extras">Także na etykiecie</string>
+    <string name="nutrition_estimate_missing">Oszacuj brakujące składniki odżywcze</string>
+    <string name="nutrition_estimating">Szacowanie…</string>
+    <string name="nutrition_estimated">Wartość szacunkowa</string>
+    <string name="nutrition_estimate_caption">AI szacuje to, czego nie podaje etykieta ani kod kreskowy.</string>
+    <string name="nutrition_estimate_uses_scan">Zużywa jeden skan AI.</string>
+    <string name="nutrition_estimate_failed">Nie udało się oszacować brakujących składników odżywczych. Spróbuj ponownie.</string>
     <string name="nutrition_section_home_cards">Karty na ekranie głównym</string>
     <string name="home_nutrients_pick_four">Wybierz od jednego do czterech składników odżywczych do wiersza podsumowania na ekranie głównym.</string>
     <string name="home_nutrients_pick_three_water">Wybierz od jednego do czterech składników. Gdy śledzenie jest włączone, po nich pokazuje się woda.</string>

@@ -189,6 +189,31 @@ class OpenFoodFactsServiceTest {
     }
 
     @Test
+    fun vitaminsAndMineralsGivenInGramsGetTheirOwnUnit() = runBlocking {
+        // Per 100 g, for a 50 g serving.
+        val amounts = listOf(
+            "vitamin-b1" to "0.0011", "vitamin-b2" to "0.0014", "vitamin-pp" to "0.016", "pantothenic-acid" to "0.006",
+            "vitamin-b6" to "0.0014", "biotin" to "0.00005", "choline" to "0.055", "phosphorus" to "0.7",
+            "selenium" to "0.000055", "copper" to "0", "manganese" to "0.002",
+        ).joinToString(",") { (name, grams) -> "\"${name}_100g\":$grams" }
+        val client = responseClient(
+            code = 200,
+            body = """{"status":1,"product":{"product_name":"Cereal","serving_quantity":50,"nutriments":{
+                "energy-kcal_100g":380,"proteins_100g":8,"carbohydrates_100g":80,"fat_100g":2,"iodine_100g":-1,$amounts}}}"""
+        )
+
+        val result = OpenFoodFactsService.lookup(barcode = "3017620422003", client = client, baseUrl = TEST_BASE_URL)
+
+        assertEquals(
+            mapOf(
+                "thiamin" to 0.55, "riboflavin" to 0.7, "niacin" to 8.0, "pantothenicAcid" to 3.0, "vitaminB6" to 0.7,
+                "biotin" to 25.0, "choline" to 27.5, "phosphorus" to 350.0, "selenium" to 27.5, "copper" to 0.0, "manganese" to 1.0
+            ),
+            result.supplementalNutrients
+        )
+    }
+
+    @Test
     fun lookupWithImageDownloadsTrustedProductPhoto() = runBlocking {
         val expectedImage = byteArrayOf(0xFF.toByte(), 0xD8.toByte(), 0xFF.toByte(), 0xD9.toByte())
         val client = OkHttpClient.Builder()

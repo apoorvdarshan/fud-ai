@@ -269,6 +269,7 @@ struct HomeView: View {
         let goal: Double
         let unit: String
         let color: Color
+        var isPrecise = false
     }
 
     /// The nutrients chosen for Home, then water when it is tracked.
@@ -278,7 +279,7 @@ struct HomeView: View {
                 id: nutrient.id, label: nutrient.displayName,
                 current: nutrient.value(from: foodStore, on: selectedDate),
                 goal: nutrient.goal(for: userProfile, optionalGoals: optionalNutrientGoals),
-                unit: nutrient.unit, color: AppColors.calorie
+                unit: nutrient.unit, color: AppColors.calorie, isPrecise: nutrient.isPrecise
             )
         }
         if waterTrackingEnabled, !isPlannedDay {
@@ -870,7 +871,8 @@ struct HomeView: View {
                                     ForEach(bars[start..<min(start + perRow, bars.count)]) { bar in
                                         MacroLoadingBar(
                                             label: bar.label, current: bar.current, goal: bar.goal,
-                                            unit: bar.unit, color: bar.color, isWide: isAlone || perRow == 1,
+                                            unit: bar.unit, color: bar.color, isPrecise: bar.isPrecise,
+                                            isWide: isAlone || perRow == 1,
                                             launchFillEpoch: launchFillEpoch
                                         )
                                         .gridCellColumns(isAlone ? perRow : 1)
@@ -1308,30 +1310,7 @@ struct HomeView: View {
                             isNewFood: currentFoodResultIsNewFood,
                             allowsRecipeServings: !currentFoodResultIsLoggedPortion,
                             servingSizeGrams: result.servingSizeGrams,
-                            sugar: result.sugar,
-                            addedSugar: result.addedSugar,
-                            fiber: result.fiber,
-                            saturatedFat: result.saturatedFat,
-                            monounsaturatedFat: result.monounsaturatedFat,
-                            polyunsaturatedFat: result.polyunsaturatedFat,
-                            cholesterol: result.cholesterol,
-                            caffeine: result.caffeine,
-                            supplementalNutrients: result.supplementalNutrients,
-                            sodium: result.sodium,
-                            potassium: result.potassium,
-                            transFat: result.transFat,
-                            calcium: result.calcium,
-                            iron: result.iron,
-                            magnesium: result.magnesium,
-                            zinc: result.zinc,
-                            vitaminA: result.vitaminA,
-                            vitaminC: result.vitaminC,
-                            vitaminD: result.vitaminD,
-                            vitaminB12: result.vitaminB12,
-                            vitaminE: result.vitaminE,
-                            vitaminK: result.vitaminK,
-                            folate: result.folate,
-                            omega3: result.omega3,
+                            nutrients: MealMicronutrientSnapshot(from: result),
                             servingUnitOptions: result.servingUnitOptions,
                             selectedServingUnit: result.selectedServingUnit,
                             selectedServingQuantity: result.selectedServingQuantity,

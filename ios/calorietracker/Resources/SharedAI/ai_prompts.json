@@ -61,7 +61,7 @@
       "{{> food.photo_measurements}}"
     ],
     "food.fields": [
-      "\"calories\":0,\"protein\":0.0,\"carbs\":0.0,\"fat\":0.0,\"serving_size_grams\":0.0,\"sugar\":0.0,\"added_sugar\":0.0,\"fiber\":0.0,\"saturated_fat\":0.0,\"monounsaturated_fat\":0.0,\"polyunsaturated_fat\":0.0,\"trans_fat\":0.0,\"cholesterol\":0.0,\"caffeine\":0.0,\"creatine\":0.0,\"beta_alanine\":0.0,\"l_citrulline\":0.0,\"l_carnitine\":0.0,\"l_arginine\":0.0,\"taurine\":0.0,\"betaine\":0.0,\"hmb\":0.0,\"sodium\":0.0,\"potassium\":0.0,\"calcium\":0.0,\"iron\":0.0,\"magnesium\":0.0,\"zinc\":0.0,\"vitamin_a\":0.0,\"vitamin_c\":0.0,\"vitamin_d\":0.0,\"vitamin_b12\":0.0,\"vitamin_e\":0.0,\"vitamin_k\":0.0,\"folate\":0.0,\"omega_3\":0.0,\"ingredients\":[],\"unit_options\":[]}"
+      "\"calories\":0,\"protein\":0.0,\"carbs\":0.0,\"fat\":0.0,\"serving_size_grams\":0.0,\"sugar\":0.0,\"added_sugar\":0.0,\"fiber\":0.0,\"saturated_fat\":0.0,\"monounsaturated_fat\":0.0,\"polyunsaturated_fat\":0.0,\"trans_fat\":0.0,\"cholesterol\":0.0,\"caffeine\":0.0,\"creatine\":0.0,\"beta_alanine\":0.0,\"l_citrulline\":0.0,\"l_carnitine\":0.0,\"l_arginine\":0.0,\"taurine\":0.0,\"betaine\":0.0,\"hmb\":0.0,\"sodium\":0.0,\"potassium\":0.0,\"calcium\":0.0,\"iron\":0.0,\"magnesium\":0.0,\"zinc\":0.0,\"vitamin_a\":0.0,\"vitamin_c\":0.0,\"vitamin_d\":0.0,\"vitamin_b12\":0.0,\"vitamin_e\":0.0,\"vitamin_k\":0.0,\"folate\":0.0,\"thiamin\":0.0,\"riboflavin\":0.0,\"niacin\":0.0,\"pantothenic_acid\":0.0,\"vitamin_b6\":0.0,\"biotin\":null,\"choline\":0.0,\"phosphorus\":0.0,\"selenium\":0.0,\"copper\":0.0,\"manganese\":0.0,\"iodine\":null,\"omega_3\":0.0,\"other_nutrients\":[],\"ingredients\":[],\"unit_options\":[]}"
     ],
     "food.rules": [
       "{{> food.amounts}}",
@@ -74,10 +74,14 @@
       "Calories are integers. Protein/carbs/fat are decimal gram values when needed. serving_size_grams is the estimated total weight in grams of the analyzed amount."
     ],
     "food.nutrients": [
-      "{{> food.nutrient_units}} Use null for any nutrient you cannot estimate. Only report sports-nutrition compounds (creatine through hmb) when explicitly present in a label or description; otherwise use 0."
+      "{{> food.nutrient_units}} Always give your best estimate for every nutrient, worked out from what the food and its ingredients typically contain. Use 0 when the food has practically none, and null only when there is nothing to base an estimate on. When the answer comes from a nutrition label, keep the printed values and use null for nutrients the label does not list. Only report biotin, iodine and sports-nutrition compounds (creatine through hmb) when explicitly present in a label or description; otherwise use null for biotin and iodine, and 0 for the compounds.",
+      "{{> food.other_nutrients}}"
+    ],
+    "food.other_nutrients": [
+      "other_nutrients lists the vitamins, minerals and other nutrients printed on a visible nutrition label that have no key above, each as {\"name\":\"Chromium\",\"amount\":35.0,\"unit\":\"mcg\"}: the printed name, its amount in the whole analyzed portion, and g, mg, mcg or IU. Never estimate them, never repeat a nutrient that has a key, and leave out energy, salt and percentages. Use [] when there are none."
     ],
     "food.nutrient_units": [
-      "Nutrients are numbers: sugar/added_sugar/fiber/fats/omega_3/creatine/beta_alanine/l_citrulline/l_carnitine/l_arginine/taurine/betaine/hmb in grams; cholesterol/caffeine/sodium/potassium/calcium/iron/magnesium/zinc/vitamin_c/vitamin_e in milligrams; vitamin_a/vitamin_d/vitamin_b12/vitamin_k/folate in micrograms."
+      "Nutrients are numbers: sugar/added_sugar/fiber/fats/omega_3/creatine/beta_alanine/l_citrulline/l_carnitine/l_arginine/taurine/betaine/hmb in grams; cholesterol/caffeine/sodium/potassium/calcium/iron/magnesium/zinc/phosphorus/copper/manganese/choline/vitamin_c/vitamin_e/thiamin/riboflavin/niacin/pantothenic_acid/vitamin_b6 in milligrams; vitamin_a/vitamin_d/vitamin_b12/vitamin_k/folate/biotin/selenium/iodine in micrograms."
     ],
     "food.unit_options": [
       "unit_options is required. It must be [] or a JSON array of complete objects, never an array of strings. Every object must have this exact shape (the values are schema examples only; never copy them):",
@@ -135,6 +139,18 @@
     "food.serving_units_repair_context": [
       "User context: {{description}}"
     ],
+    "food.missing_nutrients": [
+      "Estimate the nutrients that are missing for this food.",
+      "",
+      "Food: {{name}}",
+      "Amount: {{amount}}, with {{calories}} kcal, {{macros}}",
+      "Already known for this amount: {{known}}",
+      "",
+      "{{> json_only}}",
+      "{{missing_keys}}",
+      "",
+      "{{> food.nutrient_units}} Every number is for the whole amount above, not per 100g. Work it out from the typical composition of this product or its ingredients, including usual fortification, and keep it consistent with the known values. Use 0 when the food has practically none, and null only when there is nothing to base an estimate on. Return only these keys."
+    ],
     "label.per_100g": [
       "Read this nutrition facts label. Extract the nutritional values per 100g (or per 100ml).",
       "If the label only shows per-serving values, convert them to per-100g using the serving size listed on the label.",
@@ -145,11 +161,12 @@
       "{{> label.fields}}",
       "",
       "{{> food.nutrient_units}} If the serving size or any nutrient is not on the label, use null. Never report a sports-nutrition compound that is not printed on the label.",
+      "other_nutrients_per_100g lists the vitamins, minerals and other nutrients printed on the nutrition label that have no key above, each as {\"name\":\"Chromium\",\"amount\":35.0,\"unit\":\"mcg\"}: the printed name, the amount per 100g, and g, mg, mcg or IU. Never estimate them, never repeat a nutrient that has a key, and leave out energy, salt and percentages. Use [] when there are none.",
       "{{> food.unit_options}}",
       "Only include a label serving unit such as slice, piece, tbsp, cup, ml, fl oz, can, or packet when its quantity is actually printed or otherwise visible on the label."
     ],
     "label.fields": [
-      "{\"name\":\"Product Name\",\"calories_per_100g\":0.0,\"protein_per_100g\":0.0,\"carbs_per_100g\":0.0,\"fat_per_100g\":0.0,\"serving_size_grams\":0.0,\"sugar_per_100g\":0.0,\"added_sugar_per_100g\":0.0,\"fiber_per_100g\":0.0,\"saturated_fat_per_100g\":0.0,\"monounsaturated_fat_per_100g\":0.0,\"polyunsaturated_fat_per_100g\":0.0,\"trans_fat_per_100g\":0.0,\"cholesterol_per_100g\":0.0,\"caffeine_per_100g\":0.0,\"creatine_per_100g\":0.0,\"beta_alanine_per_100g\":0.0,\"l_citrulline_per_100g\":0.0,\"l_carnitine_per_100g\":0.0,\"l_arginine_per_100g\":0.0,\"taurine_per_100g\":0.0,\"betaine_per_100g\":0.0,\"hmb_per_100g\":0.0,\"sodium_per_100g\":0.0,\"potassium_per_100g\":0.0,\"calcium_per_100g\":0.0,\"iron_per_100g\":0.0,\"magnesium_per_100g\":0.0,\"zinc_per_100g\":0.0,\"vitamin_a_per_100g\":0.0,\"vitamin_c_per_100g\":0.0,\"vitamin_d_per_100g\":0.0,\"vitamin_b12_per_100g\":0.0,\"vitamin_e_per_100g\":0.0,\"vitamin_k_per_100g\":0.0,\"folate_per_100g\":0.0,\"omega_3_per_100g\":0.0,\"unit_options\":[]}"
+      "{\"name\":\"Product Name\",\"calories_per_100g\":0.0,\"protein_per_100g\":0.0,\"carbs_per_100g\":0.0,\"fat_per_100g\":0.0,\"serving_size_grams\":0.0,\"sugar_per_100g\":0.0,\"added_sugar_per_100g\":0.0,\"fiber_per_100g\":0.0,\"saturated_fat_per_100g\":0.0,\"monounsaturated_fat_per_100g\":0.0,\"polyunsaturated_fat_per_100g\":0.0,\"trans_fat_per_100g\":0.0,\"cholesterol_per_100g\":0.0,\"caffeine_per_100g\":0.0,\"creatine_per_100g\":0.0,\"beta_alanine_per_100g\":0.0,\"l_citrulline_per_100g\":0.0,\"l_carnitine_per_100g\":0.0,\"l_arginine_per_100g\":0.0,\"taurine_per_100g\":0.0,\"betaine_per_100g\":0.0,\"hmb_per_100g\":0.0,\"sodium_per_100g\":0.0,\"potassium_per_100g\":0.0,\"calcium_per_100g\":0.0,\"iron_per_100g\":0.0,\"magnesium_per_100g\":0.0,\"zinc_per_100g\":0.0,\"vitamin_a_per_100g\":0.0,\"vitamin_c_per_100g\":0.0,\"vitamin_d_per_100g\":0.0,\"vitamin_b12_per_100g\":0.0,\"vitamin_e_per_100g\":0.0,\"vitamin_k_per_100g\":0.0,\"folate_per_100g\":0.0,\"thiamin_per_100g\":0.0,\"riboflavin_per_100g\":0.0,\"niacin_per_100g\":0.0,\"pantothenic_acid_per_100g\":0.0,\"vitamin_b6_per_100g\":0.0,\"biotin_per_100g\":0.0,\"choline_per_100g\":0.0,\"phosphorus_per_100g\":0.0,\"selenium_per_100g\":0.0,\"copper_per_100g\":0.0,\"manganese_per_100g\":0.0,\"iodine_per_100g\":0.0,\"omega_3_per_100g\":0.0,\"other_nutrients_per_100g\":[],\"unit_options\":[]}"
     ],
     "label.amino_acids": [
       "Also include these keys in the same JSON object: {{amino_acid_keys}}. They are the grams of each essential amino acid per 100g: use printed values when the label lists them, otherwise estimate them from the product's protein sources. Use null for any amino acid you cannot estimate."

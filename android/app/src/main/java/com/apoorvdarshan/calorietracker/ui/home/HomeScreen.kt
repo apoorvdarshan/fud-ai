@@ -29,6 +29,8 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.awaitHorizontalDragOrCancellation
 import androidx.compose.foundation.gestures.awaitHorizontalTouchSlopOrCancellation
+import com.apoorvdarshan.calorietracker.ui.components.amountText
+import com.apoorvdarshan.calorietracker.ui.components.homeNumber
 import java.util.UUID
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -660,8 +662,9 @@ DisposableEffect(lifecycleOwner, vm) {
                         HomeNutrientBar(
                             label = stringResource(nutrient.displayNameRes),
                             current = nutrient.current(ui.todayEntries),
-                            goal = nutrient.goal(ui.profile, ui.optionalNutrientGoals).toDouble(),
+                            goal = nutrient.goal(ui.profile, ui.optionalNutrientGoals),
                             unit = nutrient.unit,
+                            amountText = { nutrient.food?.amountText(it) ?: homeNumber(it) },
                         )
                     } + listOfNotNull(
                         if (ui.waterTrackingEnabled && !isPlanned) HomeNutrientBar(
@@ -682,7 +685,7 @@ DisposableEffect(lifecycleOwner, vm) {
                                 pair.forEach { bar ->
                                     MacroLoadingBar(
                                         bar.label, bar.current, bar.goal, bar.unit, Modifier.weight(1f),
-                                        color = bar.color, wide = pair.size == 1
+                                        color = bar.color, wide = pair.size == 1, amountText = bar.amountText
                                     )
                                 }
                             }
@@ -1418,5 +1421,6 @@ private data class HomeNutrientBar(
     val current: Double,
     val goal: Double,
     val unit: String,
-    val color: Color = AppColors.Calorie
+    val color: Color = AppColors.Calorie,
+    val amountText: (Double) -> String = ::homeNumber
 )

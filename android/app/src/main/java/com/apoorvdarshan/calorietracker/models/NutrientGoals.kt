@@ -42,7 +42,22 @@ enum class HomeTopNutrient(
     L_ARGININE("lArginine", "L-Arginine", "g", R.string.nutrition_label_l_arginine, R.string.unit_g),
     TAURINE("taurine", "Taurine", "g", R.string.nutrition_label_taurine, R.string.unit_g),
     BETAINE("betaine", "Betaine", "g", R.string.nutrition_label_betaine, R.string.unit_g),
-    HMB("hmb", "HMB", "g", R.string.nutrition_label_hmb, R.string.unit_g);
+    HMB("hmb", "HMB", "g", R.string.nutrition_label_hmb, R.string.unit_g),
+    THIAMIN("thiamin", "B1", "mg", R.string.nutrient_short_b1, R.string.unit_mg),
+    RIBOFLAVIN("riboflavin", "B2", "mg", R.string.nutrient_short_b2, R.string.unit_mg),
+    NIACIN("niacin", "B3", "mg", R.string.nutrient_short_b3, R.string.unit_mg),
+    PANTOTHENIC_ACID("pantothenicAcid", "B5", "mg", R.string.nutrient_short_b5, R.string.unit_mg),
+    VITAMIN_B6("vitaminB6", "B6", "mg", R.string.nutrient_short_b6, R.string.unit_mg),
+    BIOTIN("biotin", "Biotin", "mcg", R.string.nutrition_label_biotin, R.string.unit_mcg),
+    CHOLINE("choline", "Choline", "mg", R.string.nutrition_label_choline, R.string.unit_mg),
+    PHOSPHORUS("phosphorus", "Phosphorus", "mg", R.string.nutrition_label_phosphorus, R.string.unit_mg),
+    SELENIUM("selenium", "Selenium", "mcg", R.string.nutrition_label_selenium, R.string.unit_mcg),
+    COPPER("copper", "Copper", "mg", R.string.nutrition_label_copper, R.string.unit_mg),
+    MANGANESE("manganese", "Manganese", "mg", R.string.nutrition_label_manganese, R.string.unit_mg),
+    IODINE("iodine", "Iodine", "mcg", R.string.nutrition_label_iodine, R.string.unit_mcg);
+
+    /** The same nutrient on a food; null for the three macros. */
+    val food: FoodNutrient? get() = FoodNutrient.entries.firstOrNull { it.name == name }
 
     fun current(entries: List<FoodEntry>): Double = when (this) {
         PROTEIN -> entries.sumOf { it.protein }
@@ -54,14 +69,6 @@ enum class HomeTopNutrient(
         SATURATED_FAT -> entries.sumOf { it.saturatedFat ?: 0.0 }
         CHOLESTEROL -> entries.sumOf { it.cholesterol ?: 0.0 }
         CAFFEINE -> entries.sumOf { it.caffeine ?: 0.0 }
-        CREATINE -> entries.sumOf { it.supplementalNutrients[SupplementalNutrient.CREATINE.storageKey] ?: 0.0 }
-        BETA_ALANINE -> entries.sumOf { it.supplementalNutrients[SupplementalNutrient.BETA_ALANINE.storageKey] ?: 0.0 }
-        L_CITRULLINE -> entries.sumOf { it.supplementalNutrients[SupplementalNutrient.L_CITRULLINE.storageKey] ?: 0.0 }
-        L_CARNITINE -> entries.sumOf { it.supplementalNutrients[SupplementalNutrient.L_CARNITINE.storageKey] ?: 0.0 }
-        L_ARGININE -> entries.sumOf { it.supplementalNutrients[SupplementalNutrient.L_ARGININE.storageKey] ?: 0.0 }
-        TAURINE -> entries.sumOf { it.supplementalNutrients[SupplementalNutrient.TAURINE.storageKey] ?: 0.0 }
-        BETAINE -> entries.sumOf { it.supplementalNutrients[SupplementalNutrient.BETAINE.storageKey] ?: 0.0 }
-        HMB -> entries.sumOf { it.supplementalNutrients[SupplementalNutrient.HMB.storageKey] ?: 0.0 }
         SODIUM -> entries.sumOf { it.sodium ?: 0.0 }
         POTASSIUM -> entries.sumOf { it.potassium ?: 0.0 }
         TRANS_FAT -> entries.sumOf { it.transFat ?: 0.0 }
@@ -77,44 +84,23 @@ enum class HomeTopNutrient(
         VITAMIN_K -> entries.sumOf { it.vitaminK ?: 0.0 }
         FOLATE -> entries.sumOf { it.folate ?: 0.0 }
         OMEGA3 -> entries.sumOf { it.omega3 ?: 0.0 }
+        else -> entries.sumOf { it.supplementalNutrients[storageKey] ?: 0.0 }
     }
 
-    fun goal(profile: UserProfile?, optionalGoals: OptionalNutrientGoals): Int = when (this) {
-        PROTEIN -> profile?.effectiveProtein ?: 150
-        CARBS -> profile?.effectiveCarbs ?: 220
-        FAT -> profile?.effectiveFat ?: 70
-        FIBER -> optionalGoals.fiber
-        SUGAR -> optionalGoals.sugar
-        ADDED_SUGAR -> optionalGoals.addedSugar
-        SATURATED_FAT -> optionalGoals.saturatedFat
-        CHOLESTEROL -> optionalGoals.cholesterol
-        CAFFEINE -> optionalGoals.caffeine
-        CREATINE -> optionalGoals.valueFor(OptionalNutrient.CREATINE)
-        BETA_ALANINE -> optionalGoals.valueFor(OptionalNutrient.BETA_ALANINE)
-        L_CITRULLINE -> optionalGoals.valueFor(OptionalNutrient.L_CITRULLINE)
-        L_CARNITINE -> optionalGoals.valueFor(OptionalNutrient.L_CARNITINE)
-        L_ARGININE -> optionalGoals.valueFor(OptionalNutrient.L_ARGININE)
-        TAURINE -> optionalGoals.valueFor(OptionalNutrient.TAURINE)
-        BETAINE -> optionalGoals.valueFor(OptionalNutrient.BETAINE)
-        HMB -> optionalGoals.valueFor(OptionalNutrient.HMB)
-        SODIUM -> optionalGoals.sodium
-        POTASSIUM -> optionalGoals.potassium
-        TRANS_FAT -> optionalGoals.transFat
-        CALCIUM -> optionalGoals.calcium
-        IRON -> optionalGoals.iron
-        MAGNESIUM -> optionalGoals.magnesium
-        ZINC -> optionalGoals.zinc
-        VITAMIN_A -> optionalGoals.vitaminA
-        VITAMIN_C -> optionalGoals.vitaminC
-        VITAMIN_D -> optionalGoals.vitaminD
-        VITAMIN_B12 -> optionalGoals.vitaminB12
-        VITAMIN_E -> optionalGoals.vitaminE
-        VITAMIN_K -> optionalGoals.vitaminK
-        FOLATE -> optionalGoals.folate
-        OMEGA3 -> optionalGoals.omega3
+    fun goal(profile: UserProfile?, optionalGoals: OptionalNutrientGoals): Double = when (this) {
+        PROTEIN -> (profile?.effectiveProtein ?: 150).toDouble()
+        CARBS -> (profile?.effectiveCarbs ?: 220).toDouble()
+        FAT -> (profile?.effectiveFat ?: 70).toDouble()
+        else -> optionalGoals.goalFor(OptionalNutrient.valueOf(name))
     }
 
     companion object {
+        /** All of them the way lists show them: the macros (null), then each group. */
+        val sections: List<Pair<NutrientGroup?, List<HomeTopNutrient>>> =
+            entries.groupBy { it.food?.group }.toList()
+                .sortedBy { (group, _) -> group?.ordinal ?: -1 }
+                .map { (group, nutrients) -> group to nutrients.sortedBy { it.food?.ordinal ?: -1 } }
+
         val DefaultSelection = listOf(PROTEIN, CARBS, FAT, FIBER)
         val DefaultStorageValue = DefaultSelection.joinToString(",") { it.storageKey }
 
@@ -146,7 +132,9 @@ enum class OptionalNutrient(
     val unit: String,
     val defaultGoal: Int,
     val displayNameRes: Int,
-    val unitRes: Int
+    val unitRes: Int,
+    /** Goals are saved as whole numbers; one that needs tenths is saved times 10. */
+    val goalScale: Int = 1
 ) {
     SUGAR("Sugar", "g", 50, R.string.nutrition_label_sugar, R.string.unit_g),
     ADDED_SUGAR("Added Sugar", "g", 25, R.string.nutrition_label_added_sugar, R.string.unit_g),
@@ -176,7 +164,29 @@ enum class OptionalNutrient(
     L_ARGININE("L-Arginine", "g", 0, R.string.nutrition_label_l_arginine, R.string.unit_g),
     TAURINE("Taurine", "g", 0, R.string.nutrition_label_taurine, R.string.unit_g),
     BETAINE("Betaine", "g", 0, R.string.nutrition_label_betaine, R.string.unit_g),
-    HMB("HMB", "g", 0, R.string.nutrition_label_hmb, R.string.unit_g)
+    HMB("HMB", "g", 0, R.string.nutrition_label_hmb, R.string.unit_g),
+    THIAMIN("Vitamin B1", "mg", 12, R.string.nutrition_label_vitamin_b1, R.string.unit_mg, goalScale = 10),
+    RIBOFLAVIN("Vitamin B2", "mg", 13, R.string.nutrition_label_vitamin_b2, R.string.unit_mg, goalScale = 10),
+    NIACIN("Vitamin B3", "mg", 16, R.string.nutrition_label_vitamin_b3, R.string.unit_mg),
+    PANTOTHENIC_ACID("Vitamin B5", "mg", 5, R.string.nutrition_label_vitamin_b5, R.string.unit_mg),
+    VITAMIN_B6("Vitamin B6", "mg", 17, R.string.nutrition_label_vitamin_b6, R.string.unit_mg, goalScale = 10),
+    BIOTIN("Biotin", "mcg", 30, R.string.nutrition_label_biotin, R.string.unit_mcg),
+    CHOLINE("Choline", "mg", 550, R.string.nutrition_label_choline, R.string.unit_mg),
+    PHOSPHORUS("Phosphorus", "mg", 1250, R.string.nutrition_label_phosphorus, R.string.unit_mg),
+    SELENIUM("Selenium", "mcg", 55, R.string.nutrition_label_selenium, R.string.unit_mcg),
+    COPPER("Copper", "mg", 9, R.string.nutrition_label_copper, R.string.unit_mg, goalScale = 10),
+    MANGANESE("Manganese", "mg", 23, R.string.nutrition_label_manganese, R.string.unit_mg, goalScale = 10),
+    IODINE("Iodine", "mcg", 150, R.string.nutrition_label_iodine, R.string.unit_mcg);
+
+    val food: FoodNutrient get() = FoodNutrient.valueOf(name)
+
+    /** The AI works out goals for the first nutrients only; the later ones keep the user's. */
+    val isInGoalCalculation: Boolean get() = !food.isTrace
+
+    /** A saved goal as the real amount: 12 is 1.2 mg. */
+    fun goalAmount(saved: Int): Double = saved / goalScale.toDouble()
+
+    fun goalText(saved: Int): String = NutrientAmount.text(goalAmount(saved))
 }
 
 @Serializable
@@ -230,14 +240,6 @@ data class OptionalNutrientGoals(
         OptionalNutrient.SATURATED_FAT -> saturatedFat
         OptionalNutrient.CHOLESTEROL -> cholesterol
         OptionalNutrient.CAFFEINE -> caffeine
-        OptionalNutrient.CREATINE -> supplementalNutrients[SupplementalNutrient.CREATINE.storageKey] ?: nutrient.defaultGoal
-        OptionalNutrient.BETA_ALANINE -> supplementalNutrients[SupplementalNutrient.BETA_ALANINE.storageKey] ?: nutrient.defaultGoal
-        OptionalNutrient.L_CITRULLINE -> supplementalNutrients[SupplementalNutrient.L_CITRULLINE.storageKey] ?: nutrient.defaultGoal
-        OptionalNutrient.L_CARNITINE -> supplementalNutrients[SupplementalNutrient.L_CARNITINE.storageKey] ?: nutrient.defaultGoal
-        OptionalNutrient.L_ARGININE -> supplementalNutrients[SupplementalNutrient.L_ARGININE.storageKey] ?: nutrient.defaultGoal
-        OptionalNutrient.TAURINE -> supplementalNutrients[SupplementalNutrient.TAURINE.storageKey] ?: nutrient.defaultGoal
-        OptionalNutrient.BETAINE -> supplementalNutrients[SupplementalNutrient.BETAINE.storageKey] ?: nutrient.defaultGoal
-        OptionalNutrient.HMB -> supplementalNutrients[SupplementalNutrient.HMB.storageKey] ?: nutrient.defaultGoal
         OptionalNutrient.SODIUM -> sodium
         OptionalNutrient.POTASSIUM -> potassium
         OptionalNutrient.TRANS_FAT -> transFat
@@ -253,7 +255,11 @@ data class OptionalNutrientGoals(
         OptionalNutrient.VITAMIN_K -> vitaminK
         OptionalNutrient.FOLATE -> folate
         OptionalNutrient.OMEGA3 -> omega3
+        else -> supplementalNutrients[nutrient.food.storageKey] ?: nutrient.defaultGoal
     }
+
+    /** The goal in the nutrient's own unit. */
+    fun goalFor(nutrient: OptionalNutrient): Double = nutrient.goalAmount(valueFor(nutrient))
 
     fun withValue(nutrient: OptionalNutrient, value: Int): OptionalNutrientGoals {
         val safe = value.coerceIn(0, MaximumCustomGoal)
@@ -264,14 +270,6 @@ data class OptionalNutrientGoals(
             OptionalNutrient.SATURATED_FAT -> copy(saturatedFat = safe)
             OptionalNutrient.CHOLESTEROL -> copy(cholesterol = safe)
             OptionalNutrient.CAFFEINE -> copy(caffeine = safe)
-            OptionalNutrient.CREATINE -> copy(supplementalNutrients = supplementalNutrients + (SupplementalNutrient.CREATINE.storageKey to safe))
-            OptionalNutrient.BETA_ALANINE -> copy(supplementalNutrients = supplementalNutrients + (SupplementalNutrient.BETA_ALANINE.storageKey to safe))
-            OptionalNutrient.L_CITRULLINE -> copy(supplementalNutrients = supplementalNutrients + (SupplementalNutrient.L_CITRULLINE.storageKey to safe))
-            OptionalNutrient.L_CARNITINE -> copy(supplementalNutrients = supplementalNutrients + (SupplementalNutrient.L_CARNITINE.storageKey to safe))
-            OptionalNutrient.L_ARGININE -> copy(supplementalNutrients = supplementalNutrients + (SupplementalNutrient.L_ARGININE.storageKey to safe))
-            OptionalNutrient.TAURINE -> copy(supplementalNutrients = supplementalNutrients + (SupplementalNutrient.TAURINE.storageKey to safe))
-            OptionalNutrient.BETAINE -> copy(supplementalNutrients = supplementalNutrients + (SupplementalNutrient.BETAINE.storageKey to safe))
-            OptionalNutrient.HMB -> copy(supplementalNutrients = supplementalNutrients + (SupplementalNutrient.HMB.storageKey to safe))
             OptionalNutrient.SODIUM -> copy(sodium = safe)
             OptionalNutrient.POTASSIUM -> copy(potassium = safe)
             OptionalNutrient.TRANS_FAT -> copy(transFat = safe)
@@ -287,6 +285,7 @@ data class OptionalNutrientGoals(
             OptionalNutrient.VITAMIN_K -> copy(vitaminK = safe)
             OptionalNutrient.FOLATE -> copy(folate = safe)
             OptionalNutrient.OMEGA3 -> copy(omega3 = safe)
+            else -> copy(supplementalNutrients = supplementalNutrients + (nutrient.food.storageKey to safe))
         }
     }
 

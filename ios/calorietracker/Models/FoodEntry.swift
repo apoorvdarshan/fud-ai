@@ -384,7 +384,7 @@ struct FoodEntry: Identifiable, nonisolated Codable {
     var polyunsaturatedFat: Double? // grams
     var cholesterol: Double?    // milligrams
     var caffeine: Double?       // milligrams
-    /// Optional sports-nutrition compounds in grams, keyed by SupplementalNutrient.rawValue.
+    /// Every nutrient without a field of its own; see `NutrientMap` for the keys and their units.
     var supplementalNutrients: [String: Double]
     var sodium: Double?         // milligrams
     var potassium: Double?      // milligrams
@@ -939,7 +939,7 @@ enum CombinedMeal {
         let latest = entries.max(by: { $0.timestamp < $1.timestamp }) ?? entries[0]
         var seen = Set<String>()
         let filenames = entries.flatMap(\.allImageFilenames).filter { seen.insert($0).inserted }
-        return FoodEntry(
+        var meal = FoodEntry(
             name: combinedName(for: entries),
             calories: totals.calories,
             protein: totals.protein,
@@ -954,5 +954,7 @@ enum CombinedMeal {
             servingSizeGrams: totals.grams > 0 ? totals.grams : nil,
             ingredients: ingredients
         )
+        meal.setNutrients(addingUp: entries)
+        return meal
     }
 }

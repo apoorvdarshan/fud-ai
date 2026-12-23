@@ -648,7 +648,7 @@ private struct ModelOptions: View {
             focusRequest: 0,
             onEditingChanged: { _ in },
             keyboardType: .numberPad,
-            placeholder: "1024",
+            placeholder: "2048",
             accessibilityLabel: "Max Response Tokens"
         )
             .frame(width: 90)

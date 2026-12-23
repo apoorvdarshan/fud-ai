@@ -10,23 +10,30 @@ struct WidgetNutrientValue: Codable, Equatable, Identifiable {
     let iconName: String
     let value: Double
     let goal: Double
+    /// The amounts are small enough to need decimals, such as 0.46 mg. Nil in older snapshots.
+    var showsFractions: Bool? = nil
 
     var progress: Double {
         guard goal > 0 else { return 0 }
         return min(1.0, value / goal)
     }
 
-    var displayValue: String { Self.format(value) }
-    var displayGoal: String { Self.format(goal) }
+    var displayValue: String { format(value) }
+    var displayGoal: String { format(goal) }
 
     func zeroedForToday() -> WidgetNutrientValue {
         WidgetNutrientValue(
             id: id, label: label, shortLabel: shortLabel, unit: unit,
-            iconName: iconName, value: 0, goal: goal
+            iconName: iconName, value: 0, goal: goal, showsFractions: showsFractions
         )
     }
 
-    private static func format(_ value: Double) -> String {
+    private func format(_ value: Double) -> String {
+        if showsFractions == true {
+            return value.formatted(
+                .number.precision(.fractionLength(0...(value < 1 ? 2 : 1))).rounded(rule: .toNearestOrAwayFromZero)
+            )
+        }
         if abs(value.rounded() - value) < 0.0001 {
             return "\(Int(value.rounded()))"
         }

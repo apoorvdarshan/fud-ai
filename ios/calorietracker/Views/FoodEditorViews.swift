@@ -243,6 +243,7 @@ struct FoodNumberText: View {
     let editValue: String
     let isUnlocked: Bool
     var alignment: TextAlignment = .trailing
+    var placeholder = "0"
     let onEdit: (String) -> Void
 
     @State private var draft = ""
@@ -250,9 +251,11 @@ struct FoodNumberText: View {
 
     var body: some View {
         if isUnlocked {
-            TextField("0", text: Binding(
+            TextField(placeholder, text: Binding(
                 get: { isFocused ? draft : editValue },
                 set: { newValue in
+                    // A field also reports its old text when typing starts or ends.
+                    guard newValue != (isFocused ? draft : editValue) else { return }
                     draft = newValue
                     onEdit(newValue)
                 }
@@ -281,19 +284,38 @@ struct FoodNumberText: View {
 struct FoodNutrientRow<Value: View>: View {
     let label: String
     let unit: String
+    /// Off for a name that comes from the food's label.
+    var localizesLabel = true
+    var isEstimated = false
     @ViewBuilder let value: Value
     @ScaledMetric(relativeTo: .body) private var unitWidth: CGFloat = 34
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 6) {
-            Text(LocalizedDisplayText.text(label))
-            Spacer(minLength: 8)
-            value
-                .fontWeight(.semibold)
-                .monospacedDigit()
-            Text(unit)
-                .foregroundStyle(.secondary)
-                .frame(width: unitWidth, alignment: .leading)
+        // Names would break inside words next to a number in the largest text sizes.
+        let isLarge = typeSize.isAccessibilitySize
+        let layout = isLarge
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 6))
+        layout {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(localizesLabel ? LocalizedDisplayText.text(label) : label)
+                if isEstimated {
+                    Text("Estimated")
+                        .font(.system(.footnote, design: .rounded))
+                        .foregroundStyle(.secondary)
+                }
+            }
+            if !isLarge { Spacer(minLength: 8) }
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                value
+                    .fontWeight(.semibold)
+                    .monospacedDigit()
+                Text(unit)
+                    .foregroundStyle(.secondary)
+                    .fixedSize()
+                    .frame(width: isLarge ? nil : unitWidth, alignment: .leading)
+            }
         }
     }
 }

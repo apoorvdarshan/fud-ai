@@ -21,13 +21,13 @@ struct MealMicronutrientStretchTests {
     }
 
     @Test func scaleStretchesSupplementalMapAndKeepsEmptyMaps() {
-        let scaled = MealMicronutrientStretch.scale(
+        let scaled = NutrientMap.scaled(
             ["creatine": 5, "beta_alanine": 3.2],
             by: 2
         )
         #expect(scaled["creatine"] == 10)
         #expect(scaled["beta_alanine"] == 6.4)
-        #expect(MealMicronutrientStretch.scale([:], by: 2).isEmpty)
+        #expect(NutrientMap.scaled([:], by: 2).isEmpty)
     }
 
     @Test func snapshotStretchesPresentMicrosAndLeavesNils() {

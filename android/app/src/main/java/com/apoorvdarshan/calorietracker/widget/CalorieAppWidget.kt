@@ -40,7 +40,6 @@ import com.apoorvdarshan.calorietracker.MainActivity
 import com.apoorvdarshan.calorietracker.ui.util.valueWithUnit
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.data.PreferencesStore
-import com.apoorvdarshan.calorietracker.models.MacroValueFormatter
 import com.apoorvdarshan.calorietracker.models.WidgetNutrient
 import com.apoorvdarshan.calorietracker.models.WidgetSnapshot
 import kotlinx.coroutines.flow.first
@@ -354,7 +353,7 @@ internal fun NutrientLoadingBarCell(
                 modifier = GlanceModifier.defaultWeight()
             )
             Text(
-                text = MacroValueFormatter.display(nutrient.value),
+                text = nutrient.amountText(nutrient.value),
                 style = TextStyle(
                     color = WidgetTheme.themeTextProvider(startHex),
                     fontWeight = FontWeight.Bold,
@@ -363,7 +362,7 @@ internal fun NutrientLoadingBarCell(
                 maxLines = 1
             )
             Text(
-                text = "/" + LocalContext.current.valueWithUnit(MacroValueFormatter.display(nutrient.goal), nutrient.unit),
+                text = "/" + LocalContext.current.valueWithUnit(nutrient.amountText(nutrient.goal), nutrient.unit),
                 style = TextStyle(
                     color = WidgetTheme.secondaryTextProvider,
                     fontSize = (valueFontSp - 3).coerceAtLeast(9).sp

@@ -51,7 +51,8 @@ class HealthNutritionImportTest {
         polyunsaturatedFat = 1.0, transFat = 0.0, cholesterol = 30.0, caffeine = 15.0,
         sodium = 500.0, potassium = 200.0, calcium = 100.0, iron = 2.0, magnesium = 20.0,
         zinc = 1.0, vitaminA = 40.0, vitaminC = 10.0, vitaminD = 5.0, vitaminB12 = 3.0,
-        vitaminE = 2.0, vitaminK = 8.0, folate = 60.0, clientRecordId = "source-1",
+        vitaminE = 2.0, vitaminK = 8.0, folate = 60.0,
+        supplementalNutrients = mapOf("thiamin" to 0.4, "selenium" to 12.5), clientRecordId = "source-1",
         recordId = id, originPackage = origin
     )
 
@@ -66,6 +67,7 @@ class HealthNutritionImportTest {
         assertEquals(r.vitaminA, e.vitaminA)
         assertEquals(r.vitaminD, e.vitaminD)
         assertEquals(r.folate, e.folate)
+        assertEquals(r.supplementalNutrients, e.supplementalNutrients)
         assertEquals(r.originPackage, e.healthConnectOrigin)
         assertEquals(r.recordId, e.healthConnectRecordId)
         assertNull(e.servingSizeGrams)

@@ -5,9 +5,12 @@ import androidx.annotation.StringRes
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.WaterEntry
 import com.apoorvdarshan.calorietracker.models.FoodEntry
+import com.apoorvdarshan.calorietracker.models.FoodNutrient
 import com.apoorvdarshan.calorietracker.models.FoodSource
+import com.apoorvdarshan.calorietracker.models.LabelNutrient
 import com.apoorvdarshan.calorietracker.models.MealIngredient
 import com.apoorvdarshan.calorietracker.models.MealType
+import com.apoorvdarshan.calorietracker.models.SupplementalNutrients
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -103,11 +106,43 @@ object DiaryImporter {
         val vitamin_k_mcg: Double? = null,
         val folate_mcg: Double? = null,
         val omega3_g: Double? = null,
+        val thiamin_mg: Double? = null,
+        val riboflavin_mg: Double? = null,
+        val niacin_mg: Double? = null,
+        val pantothenic_acid_mg: Double? = null,
+        val vitamin_b6_mg: Double? = null,
+        val biotin_mcg: Double? = null,
+        val choline_mg: Double? = null,
+        val phosphorus_mg: Double? = null,
+        val selenium_mcg: Double? = null,
+        val copper_mg: Double? = null,
+        val manganese_mg: Double? = null,
+        val iodine_mcg: Double? = null,
+        val label_nutrients: List<LabelItem>? = null,
+        val estimated_nutrients: List<String>? = null,
         val time: String,
         val source: String,
         val note: String? = null,
         val ingredients: List<Ingredient>? = null,
-    )
+    ) {
+        val traces: Map<FoodNutrient, Double> get() = listOf(
+            FoodNutrient.THIAMIN to thiamin_mg,
+            FoodNutrient.RIBOFLAVIN to riboflavin_mg,
+            FoodNutrient.NIACIN to niacin_mg,
+            FoodNutrient.PANTOTHENIC_ACID to pantothenic_acid_mg,
+            FoodNutrient.VITAMIN_B6 to vitamin_b6_mg,
+            FoodNutrient.BIOTIN to biotin_mcg,
+            FoodNutrient.CHOLINE to choline_mg,
+            FoodNutrient.PHOSPHORUS to phosphorus_mg,
+            FoodNutrient.SELENIUM to selenium_mcg,
+            FoodNutrient.COPPER to copper_mg,
+            FoodNutrient.MANGANESE to manganese_mg,
+            FoodNutrient.IODINE to iodine_mcg
+        ).mapNotNull { (nutrient, amount) -> amount?.let { nutrient to it } }.toMap()
+    }
+
+    @Serializable
+    private data class LabelItem(val name: String, val amount: Double, val unit: String)
 
     @Serializable
     private data class Ingredient(
@@ -195,7 +230,7 @@ object DiaryImporter {
                             polyunsaturatedFat = item.polyunsaturated_fat_g,
                             cholesterol = item.cholesterol_mg,
                             caffeine = item.caffeine_mg,
-                            supplementalNutrients = item.supplemental_nutrients_g.orEmpty(),
+                            supplementalNutrients = supplementalNutrients(item),
                             sodium = item.sodium_mg,
                             potassium = item.potassium_mg,
                             transFat = item.trans_fat_g,
@@ -323,6 +358,16 @@ object DiaryImporter {
         ingredients = imported.ingredients,
     )
 
+    /** The food's map again. Label units and estimates the app doesn't know are left out. */
+    private fun supplementalNutrients(item: Item): Map<String, Double> {
+        val label = item.label_nutrients.orEmpty()
+            .filter { it.unit in LabelNutrient.UNITS && it.name.isNotBlank() }
+            .associate { LabelNutrient(it.name.trim(), it.unit).storageKey to it.amount }
+        val estimated = FoodNutrient.entries.filter { it.jsonKey in item.estimated_nutrients.orEmpty() }
+            .associate { SupplementalNutrients.estimatedKey(it) to 1.0 }
+        return item.supplemental_nutrients_g.orEmpty() + item.traces.mapKeys { it.key.storageKey } + label + estimated
+    }
+
     private fun validate(item: Item) {
         val values = listOfNotNull(
             item.quantity_g, item.protein_g, item.carbs_g, item.fat_g, item.sugar_g, item.added_sugar_g,
@@ -331,7 +376,7 @@ object DiaryImporter {
             item.calcium_mg, item.iron_mg, item.magnesium_mg, item.zinc_mg, item.vitamin_a_mcg,
             item.vitamin_c_mg, item.vitamin_d_mcg, item.vitamin_b12_mcg, item.vitamin_e_mg,
             item.vitamin_k_mcg, item.folate_mcg, item.omega3_g,
-        ) + item.supplemental_nutrients_g.orEmpty().values
+        ) + item.supplemental_nutrients_g.orEmpty().values + item.traces.values + item.label_nutrients.orEmpty().map { it.amount }
         if (item.name.isBlank() || item.calories < 0 || values.any { !it.isFinite() || it < 0 }) {
             throw DiaryImportException(R.string.import_error_invalid_entry, item.name.ifBlank { "—" })
         }

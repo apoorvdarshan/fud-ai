@@ -1,6 +1,7 @@
 package com.apoorvdarshan.calorietracker.services
 
 import com.apoorvdarshan.calorietracker.models.BarcodeLabelMemory
+import com.apoorvdarshan.calorietracker.models.FoodNutrient
 import com.apoorvdarshan.calorietracker.models.FoodProductMetadata
 import com.apoorvdarshan.calorietracker.models.IngredientLabelParser
 import com.apoorvdarshan.calorietracker.models.ServingUnitOption
@@ -162,6 +163,22 @@ object FoodDataCentralService {
         data object HundredGrams : Amount
     }
 
+    /** FoodData Central's nutrient ids for [FoodNutrient.traces]. */
+    private val TRACE_IDS = mapOf(
+        FoodNutrient.THIAMIN to 1165,
+        FoodNutrient.RIBOFLAVIN to 1166,
+        FoodNutrient.NIACIN to 1167,
+        FoodNutrient.PANTOTHENIC_ACID to 1170,
+        FoodNutrient.VITAMIN_B6 to 1175,
+        FoodNutrient.BIOTIN to 1176,
+        FoodNutrient.CHOLINE to 1180,
+        FoodNutrient.PHOSPHORUS to 1091,
+        FoodNutrient.SELENIUM to 1103,
+        FoodNutrient.COPPER to 1098,
+        FoodNutrient.MANGANESE to 1101,
+        FoodNutrient.IODINE to 1100
+    )
+
     private fun analysis(food: JsonObject, barcode: String): FoodAnalysis? {
         val entries = food["foodNutrients"] as? JsonArray ?: JsonArray(emptyList())
         val label = food["labelNutrients"] as? JsonObject ?: JsonObject(emptyMap())
@@ -252,6 +269,9 @@ object FoodDataCentralService {
             vitaminE = milligrams(nutrients.grams(listOf(1109))),
             vitaminK = micrograms(nutrients.grams(listOf(1185))),
             folate = micrograms(nutrients.grams(listOf(1190, 1177))),
+            supplementalNutrients = TRACE_IDS.mapNotNull { (nutrient, id) ->
+                nutrients.grams(listOf(id))?.let { nutrient.storageKey to nutrient.fromGrams(it) }
+            }.toMap(),
             servingUnitOptions = servingUnitOptions,
             selectedServingUnit = selectedServingUnit,
             selectedServingQuantity = selectedServingQuantity,

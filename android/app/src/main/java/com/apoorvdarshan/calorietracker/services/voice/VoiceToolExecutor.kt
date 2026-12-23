@@ -7,6 +7,7 @@ import com.apoorvdarshan.calorietracker.models.FoodPlanning
 import com.apoorvdarshan.calorietracker.models.FoodSource
 import com.apoorvdarshan.calorietracker.models.MealType
 import com.apoorvdarshan.calorietracker.models.ServingUnitOption
+import com.apoorvdarshan.calorietracker.models.SupplementalNutrients
 import com.apoorvdarshan.calorietracker.models.WaterEntry
 import com.apoorvdarshan.calorietracker.models.WeightEntry
 import com.apoorvdarshan.calorietracker.models.WorkoutClarification
@@ -1474,7 +1475,7 @@ class VoiceToolExecutor(
                 polyunsaturatedFat = s(analysis.polyunsaturatedFat),
                 cholesterol = s(analysis.cholesterol),
                 caffeine = s(analysis.caffeine),
-                supplementalNutrients = analysis.supplementalNutrients.mapValues { (_, value) -> value * servings },
+                supplementalNutrients = SupplementalNutrients.scaled(analysis.supplementalNutrients, servings),
                 sodium = s(analysis.sodium),
                 potassium = s(analysis.potassium),
                 transFat = s(analysis.transFat),
@@ -1537,7 +1538,7 @@ internal fun FoodEntry.scaledBy(factor: Double): FoodEntry {
         polyunsaturatedFat = s(polyunsaturatedFat),
         cholesterol = s(cholesterol),
         caffeine = s(caffeine),
-        supplementalNutrients = supplementalNutrients.mapValues { (_, value) -> value * factor },
+        supplementalNutrients = SupplementalNutrients.scaled(supplementalNutrients, factor),
         sodium = s(sodium),
         potassium = s(potassium),
         transFat = s(transFat),

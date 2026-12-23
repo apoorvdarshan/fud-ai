@@ -146,6 +146,7 @@ enum HostedAIAction: Equatable {
     case ingredientAI
     case reprocessMeal
     case whatIf
+    case missingNutrients
     case allergensLab
     case siriFood
     case coachMessage

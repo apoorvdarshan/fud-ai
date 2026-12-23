@@ -498,15 +498,7 @@
     <string name="nutrition_unlock_editing">Unlock nutrition editing</string>
     <string name="nutrition_lock_editing">Lock nutrition editing</string>
 
-    <string name="sheet_micro_sugar">Sugar</string>
-    <string name="sheet_micro_added_sugar">Added Sugar</string>
     <string name="sheet_micro_fiber">Fiber</string>
-    <string name="sheet_micro_saturated_fat">Saturated Fat</string>
-    <string name="sheet_micro_mono_fat">Mono Fat</string>
-    <string name="sheet_micro_poly_fat">Poly Fat</string>
-    <string name="sheet_micro_cholesterol">Cholesterol</string>
-    <string name="sheet_micro_sodium">Sodium</string>
-    <string name="sheet_micro_potassium">Potassium</string>
 
     <!-- Context note sheet -->
     <string name="context_note_title">Add Note</string>
@@ -1406,6 +1398,28 @@
     <string name="nutrition_label_vitamin_k">Vitamin K</string>
     <string name="nutrition_label_folate">Folate</string>
     <string name="nutrition_label_omega3">Omega-3</string>
+    <string name="nutrition_label_vitamin_b1">Vitamin B1</string>
+    <string name="nutrition_label_vitamin_b2">Vitamin B2</string>
+    <string name="nutrition_label_vitamin_b3">Vitamin B3</string>
+    <string name="nutrition_label_vitamin_b5">Vitamin B5</string>
+    <string name="nutrition_label_vitamin_b6">Vitamin B6</string>
+    <string name="nutrition_label_biotin">Biotin</string>
+    <string name="nutrition_label_choline">Choline</string>
+    <string name="nutrition_label_phosphorus">Phosphorus</string>
+    <string name="nutrition_label_selenium">Selenium</string>
+    <string name="nutrition_label_copper">Copper</string>
+    <string name="nutrition_label_manganese">Manganese</string>
+    <string name="nutrition_label_iodine">Iodine</string>
+    <string name="nutrition_section_vitamins">Vitamins</string>
+    <string name="nutrition_section_minerals">Minerals</string>
+    <string name="nutrition_section_supplements">Supplements</string>
+    <string name="nutrition_section_label_extras">Also on the Label</string>
+    <string name="nutrition_estimate_missing">Estimate Missing Nutrients</string>
+    <string name="nutrition_estimating">Estimating…</string>
+    <string name="nutrition_estimated">Estimated</string>
+    <string name="nutrition_estimate_caption">AI estimates what the label or barcode doesn\'t list.</string>
+    <string name="nutrition_estimate_uses_scan">Uses one AI scan.</string>
+    <string name="nutrition_estimate_failed">Couldn\'t estimate the missing nutrients. Try again.</string>
     <string name="nutrition_section_home_cards">Home Cards</string>
     <string name="home_nutrients_pick_four">Pick one to four nutrients for the Home summary row.</string>
     <string name="home_nutrients_pick_three_water">Pick one to four nutrients. Water is shown after them while tracking is enabled.</string>
@@ -1500,6 +1514,7 @@
     <string name="nutrient_custom_amount">Custom amount</string>
     <string name="nutrient_use_preset_wheel">Use preset wheel</string>
     <string name="nutrient_custom_invalid">Enter a whole number from 0 to 999,999.</string>
+    <string name="nutrient_custom_invalid_tenths">Enter a number from 0 to 99,999.9.</string>
     <string name="nutrient_custom_upper_warning">Above the general adult upper intake level. Use only if recommended by a healthcare professional.</string>
     <string name="water_add">Add Water</string>
     <string name="water_progress">%1$d / %2$d ml</string>
@@ -1534,6 +1549,11 @@
     <string name="nutrient_short_vit_a">Vit A</string>
     <string name="nutrient_short_vit_c">Vit C</string>
     <string name="nutrient_short_vit_d">Vit D</string>
+    <string name="nutrient_short_b1">B1</string>
+    <string name="nutrient_short_b2">B2</string>
+    <string name="nutrient_short_b3">B3</string>
+    <string name="nutrient_short_b5">B5</string>
+    <string name="nutrient_short_b6">B6</string>
     <string name="nutrient_short_b12">B12</string>
     <string name="nutrient_short_vit_e">Vit E</string>
     <string name="nutrient_short_vit_k">Vit K</string>

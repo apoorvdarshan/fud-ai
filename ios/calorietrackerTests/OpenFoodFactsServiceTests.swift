@@ -62,6 +62,36 @@ struct OpenFoodFactsServiceTests {
         #expect(result.productMetadata?.categories == ["Cereals"])
     }
 
+    @Test func vitaminsAndMineralsAreConvertedFromGrams() async throws {
+        let session = makeSession { request in
+            response(for: request, statusCode: 200, json: #"""
+                {"status":1,"product":{"product_name":"Cereal","serving_quantity":30,"nutriments":{
+                    "energy-kcal_100g":380,"proteins_100g":8,"carbohydrates_100g":80,"fat_100g":3,
+                    "vitamin-b1_100g":0.00091,"vitamin-b2_100g":0.0012,"vitamin-pp_100g":0.0133,
+                    "pantothenic-acid_100g":0.005,"vitamin-b6_100g":0.0014,"biotin_100g":0.0000415,
+                    "phosphorus_100g":0.35,"selenium_100g":0.00002,"copper_100g":0,"manganese_100g":-1,
+                    "iodine_serving":0.0000451
+                }}}
+                """#)
+        }
+        defer { finish(session) }
+
+        let result = try await OpenFoodFactsService.lookup(barcode: "0012345678901", session: session)
+
+        #expect(result[.thiamin] == 0.273)
+        #expect(result[.riboflavin] == 0.36)
+        #expect(result[.niacin] == 3.99)
+        #expect(result[.pantothenicAcid] == 1.5)
+        #expect(result[.vitaminB6] == 0.42)
+        #expect(result[.biotin] == 12.45)
+        #expect(result[.phosphorus] == 105)
+        #expect(result[.selenium] == 6)
+        #expect(result[.copper] == 0)
+        #expect(result[.iodine] == 45.1)
+        #expect(result[.manganese] == nil)
+        #expect(result[.choline] == nil)
+    }
+
     @Test func lookupWithImageDownloadsTrustedProductPhoto() async throws {
         let expectedImage = Data([0xFF, 0xD8, 0xFF, 0xD9])
         let session = makeSession { request in

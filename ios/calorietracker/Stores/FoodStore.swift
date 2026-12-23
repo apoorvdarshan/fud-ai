@@ -265,106 +265,12 @@ class FoodStore {
 
     // MARK: - Micronutrient aggregation
 
-    func sugar(for date: Date) -> Double {
-        entries(for: date).reduce(0) { $0 + ($1.sugar ?? 0) }
-    }
-
-    func addedSugar(for date: Date) -> Double {
-        entries(for: date).reduce(0) { $0 + ($1.addedSugar ?? 0) }
-    }
-
-    func fiber(for date: Date) -> Double {
-        entries(for: date).reduce(0) { $0 + ($1.fiber ?? 0) }
-    }
-
-    func saturatedFat(for date: Date) -> Double {
-        entries(for: date).reduce(0) { $0 + ($1.saturatedFat ?? 0) }
-    }
-
-    func monounsaturatedFat(for date: Date) -> Double {
-        entries(for: date).reduce(0) { $0 + ($1.monounsaturatedFat ?? 0) }
-    }
-
-    func polyunsaturatedFat(for date: Date) -> Double {
-        entries(for: date).reduce(0) { $0 + ($1.polyunsaturatedFat ?? 0) }
-    }
-
-    func cholesterol(for date: Date) -> Double {
-        entries(for: date).reduce(0) { $0 + ($1.cholesterol ?? 0) }
-    }
-
-    func caffeine(for date: Date) -> Double {
-        entries(for: date).reduce(0) { $0 + ($1.caffeine ?? 0) }
-    }
-
-    func supplementalNutrient(_ nutrient: SupplementalNutrient, for date: Date) -> Double {
-        entries(for: date).reduce(0) { total, entry in
-            total + (entry.supplementalNutrients[nutrient.rawValue] ?? 0)
-        }
+    func nutrients(for date: Date) -> DayNutrients {
+        DayNutrients(entries(for: date))
     }
 
     func aminoAcidTotals(for date: Date) -> [AminoAcid: Double] {
         AminoAcidEstimates.dailyTotals(entries(for: date))
-    }
-
-    func sodium(for date: Date) -> Double {
-        entries(for: date).reduce(0) { $0 + ($1.sodium ?? 0) }
-    }
-
-    func potassium(for date: Date) -> Double {
-        entries(for: date).reduce(0) { $0 + ($1.potassium ?? 0) }
-    }
-
-    func transFat(for date: Date) -> Double {
-        entries(for: date).reduce(0) { $0 + ($1.transFat ?? 0) }
-    }
-
-    func calcium(for date: Date) -> Double {
-        entries(for: date).reduce(0) { $0 + ($1.calcium ?? 0) }
-    }
-
-    func iron(for date: Date) -> Double {
-        entries(for: date).reduce(0) { $0 + ($1.iron ?? 0) }
-    }
-
-    func magnesium(for date: Date) -> Double {
-        entries(for: date).reduce(0) { $0 + ($1.magnesium ?? 0) }
-    }
-
-    func zinc(for date: Date) -> Double {
-        entries(for: date).reduce(0) { $0 + ($1.zinc ?? 0) }
-    }
-
-    func vitaminA(for date: Date) -> Double {
-        entries(for: date).reduce(0) { $0 + ($1.vitaminA ?? 0) }
-    }
-
-    func vitaminC(for date: Date) -> Double {
-        entries(for: date).reduce(0) { $0 + ($1.vitaminC ?? 0) }
-    }
-
-    func vitaminD(for date: Date) -> Double {
-        entries(for: date).reduce(0) { $0 + ($1.vitaminD ?? 0) }
-    }
-
-    func vitaminB12(for date: Date) -> Double {
-        entries(for: date).reduce(0) { $0 + ($1.vitaminB12 ?? 0) }
-    }
-
-    func vitaminE(for date: Date) -> Double {
-        entries(for: date).reduce(0) { $0 + ($1.vitaminE ?? 0) }
-    }
-
-    func vitaminK(for date: Date) -> Double {
-        entries(for: date).reduce(0) { $0 + ($1.vitaminK ?? 0) }
-    }
-
-    func folate(for date: Date) -> Double {
-        entries(for: date).reduce(0) { $0 + ($1.folate ?? 0) }
-    }
-
-    func omega3(for date: Date) -> Double {
-        entries(for: date).reduce(0) { $0 + ($1.omega3 ?? 0) }
     }
 
     // MARK: - Recents / Frequent

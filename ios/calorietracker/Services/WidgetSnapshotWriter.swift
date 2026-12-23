@@ -78,73 +78,17 @@ enum WidgetSnapshotWriter {
             shortLabel: shortLabel(for: nutrient),
             unit: nutrient.unit,
             iconName: nutrient.iconName,
-            value: currentValue(for: nutrient, foods: foods),
-            goal: nutrient.goal(for: profile, optionalGoals: optionalGoals)
+            value: nutrient.total(in: foods),
+            goal: nutrient.goal(for: profile, optionalGoals: optionalGoals),
+            showsFractions: nutrient.isPrecise ? true : nil
         )
     }
 
-    private static func currentValue(for nutrient: HomeTopNutrient, foods: [FoodEntry]) -> Double {
-        switch nutrient {
-        case .protein:
-            return Double(foods.reduce(0) { $0 + $1.protein })
-        case .carbs:
-            return Double(foods.reduce(0) { $0 + $1.carbs })
-        case .fat:
-            return Double(foods.reduce(0) { $0 + $1.fat })
-        case .fiber:
-            return sum(foods, \.fiber)
-        case .sugar:
-            return sum(foods, \.sugar)
-        case .addedSugar:
-            return sum(foods, \.addedSugar)
-        case .saturatedFat:
-            return sum(foods, \.saturatedFat)
-        case .cholesterol:
-            return sum(foods, \.cholesterol)
-        case .caffeine:
-            return sum(foods, \.caffeine)
-        case .creatine, .betaAlanine, .lCitrulline, .lCarnitine, .lArginine, .taurine, .betaine, .hmb:
-            return foods.reduce(0) { total, food in
-                total + (food.supplementalNutrients[nutrient.rawValue] ?? 0)
-            }
-        case .sodium:
-            return sum(foods, \.sodium)
-        case .potassium:
-            return sum(foods, \.potassium)
-        case .transFat:
-            return sum(foods, \.transFat)
-        case .calcium:
-            return sum(foods, \.calcium)
-        case .iron:
-            return sum(foods, \.iron)
-        case .magnesium:
-            return sum(foods, \.magnesium)
-        case .zinc:
-            return sum(foods, \.zinc)
-        case .vitaminA:
-            return sum(foods, \.vitaminA)
-        case .vitaminC:
-            return sum(foods, \.vitaminC)
-        case .vitaminD:
-            return sum(foods, \.vitaminD)
-        case .vitaminB12:
-            return sum(foods, \.vitaminB12)
-        case .vitaminE:
-            return sum(foods, \.vitaminE)
-        case .vitaminK:
-            return sum(foods, \.vitaminK)
-        case .folate:
-            return sum(foods, \.folate)
-        case .omega3:
-            return sum(foods, \.omega3)
-        }
-    }
-
-    private static func sum(_ foods: [FoodEntry], _ keyPath: KeyPath<FoodEntry, Double?>) -> Double {
-        foods.reduce(0) { $0 + ($1[keyPath: keyPath] ?? 0) }
-    }
-
     private static func shortLabel(for nutrient: HomeTopNutrient) -> String {
-        String(nutrient.displayName.prefix(1)).uppercased()
+        switch nutrient {
+        // Their first letter would be a B for each of them.
+        case .thiamin, .riboflavin, .niacin, .pantothenicAcid, .vitaminB6, .vitaminB12: nutrient.displayName
+        default: String(nutrient.displayName.prefix(1)).uppercased()
+        }
     }
 }

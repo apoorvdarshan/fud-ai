@@ -1498,8 +1498,6 @@ class PreferencesStore(
         }
     }
 
-    /** AI output-token cap sent with every request. Default 1024; raise it for local
-     *  models whose replies get truncated. */
     val openRouterReasoningEffort: Flow<OpenRouterReasoningEffort> = ds.data.map {
         OpenRouterReasoningEffort.fromValue(it[Keys.OPENROUTER_REASONING_EFFORT])
     }
@@ -1507,7 +1505,9 @@ class PreferencesStore(
         ds.edit { it[Keys.OPENROUTER_REASONING_EFFORT] = value.value }
     }
 
-    val maxResponseTokens: Flow<Int> = ds.data.map { it[Keys.MAX_RESPONSE_TOKENS] ?: 1024 }
+    /** AI output-token cap sent with every request; raise it for local models whose replies get
+     *  truncated. */
+    val maxResponseTokens: Flow<Int> = ds.data.map { it[Keys.MAX_RESPONSE_TOKENS] ?: DEFAULT_MAX_RESPONSE_TOKENS }
     suspend fun setMaxResponseTokens(v: Int) { ds.edit { it[Keys.MAX_RESPONSE_TOKENS] = v.coerceAtLeast(1) } }
 
     /** Timeout for local/custom AI endpoints. Cloud providers retain the standard client timeout. */
@@ -1640,7 +1640,7 @@ class PreferencesStore(
             provider = primary,
             model = model,
             baseUrl = custom ?: primary.baseUrl,
-            maxTokens = prefs[Keys.MAX_RESPONSE_TOKENS] ?: 1024,
+            maxTokens = prefs[Keys.MAX_RESPONSE_TOKENS] ?: DEFAULT_MAX_RESPONSE_TOKENS,
             requestTimeoutSeconds = AIProvider.normalizedRequestTimeoutSeconds(
                 prefs[Keys.AI_REQUEST_TIMEOUT_SECONDS] ?: AIProvider.DEFAULT_REQUEST_TIMEOUT_SECONDS
             ),
@@ -2472,6 +2472,9 @@ class PreferencesStore(
     }
 
     companion object {
+        /** A meal with many ingredients and every nutrient takes more than 1024. */
+        const val DEFAULT_MAX_RESPONSE_TOKENS = 2_048
+
         internal fun clearRetiredOfflineVoicePreferences(prefs: MutablePreferences) {
             when (prefs[Keys.VOICE_PROVIDER]) {
                 "lfm3_offline", "lfm3_connected" -> prefs.remove(Keys.VOICE_PROVIDER)

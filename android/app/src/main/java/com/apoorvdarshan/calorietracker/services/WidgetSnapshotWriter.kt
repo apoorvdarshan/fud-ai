@@ -113,7 +113,7 @@ class WidgetSnapshotWriter(
                         label = context.getString(nutrient.displayNameRes),
                         unit = context.getString(nutrient.unitRes),
                         value = nutrient.current(todaysEntries),
-                        goal = nutrient.goal(profile, optionalGoals).toDouble()
+                        goal = nutrient.goal(profile, optionalGoals)
                     )
                 },
                 themeStartHex = theme.start.toArgb() and 0xFFFFFF,

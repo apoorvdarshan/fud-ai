@@ -93,21 +93,35 @@ enum ScreenshotMode {
                 name: "Greek Yogurt with Blueberries, Granola, and Honey",
                 calories: 375, protein: 17, carbs: 52, fat: 11,
                 timestamp: at(0, 8, 12), imageData: photo("yogurt"), source: .snapFood, mealType: .breakfast,
-                sugar: 31, fiber: 4, saturatedFat: 4.8, cholesterol: 15, sodium: 95, potassium: 420,
-                calcium: 260, iron: 1.4, magnesium: 52, vitaminC: 9, vitaminD: 0.1,
+                sugar: 31, addedSugar: 9, fiber: 4, saturatedFat: 4.8, monounsaturatedFat: 3.1, polyunsaturatedFat: 1.9,
+                cholesterol: 15,
+                supplementalNutrients: [
+                    "thiamin": 0.18, "riboflavin": 0.46, "niacin": 1.3, "pantothenicAcid": 1.1, "vitaminB6": 0.21,
+                    "choline": 42, "phosphorus": 310, "selenium": 18.5, "copper": 0.18, "manganese": 1.1,
+                ],
+                sodium: 95, potassium: 420, transFat: 0,
+                calcium: 260, iron: 1.4, magnesium: 52, zinc: 1.9, vitaminA: 45, vitaminC: 9, vitaminD: 0.1,
+                vitaminB12: 1.1, vitaminE: 1.6, vitaminK: 16, folate: 34, omega3: 0.2,
                 servingSizeGrams: 330
             ),
             FoodEntry(
                 name: "Café Latte", calories: 134, protein: 7, carbs: 11, fat: 7,
                 timestamp: at(0, 8, 20), emoji: "☕️", source: .textInput, mealType: .breakfast,
-                sugar: 11, saturatedFat: 4.3, cholesterol: 24, caffeine: 128, sodium: 105, calcium: 270,
+                sugar: 11, saturatedFat: 4.3, cholesterol: 24, caffeine: 128,
+                supplementalNutrients: ["riboflavin": 0.42, "vitaminB6": 0.09, "phosphorus": 205],
+                sodium: 105, calcium: 270, vitaminB12: 1.1,
                 servingSizeGrams: 245
             ),
             FoodEntry(
                 name: "Roasted Turkey Breast with Asparagus and Butter",
                 calories: 430, protein: 48, carbs: 6, fat: 23,
                 timestamp: at(0, 13, 5), imageData: photo("turkey"), source: .snapFood, mealType: .lunch,
-                sugar: 2, fiber: 3, saturatedFat: 11, cholesterol: 145, sodium: 410, potassium: 690,
+                sugar: 2, fiber: 3, saturatedFat: 11, cholesterol: 145,
+                supplementalNutrients: [
+                    "thiamin": 0.21, "riboflavin": 0.39, "niacin": 13.6, "pantothenicAcid": 1.6, "vitaminB6": 1.12,
+                    "choline": 128, "phosphorus": 415, "selenium": 41, "copper": 0.27, "manganese": 0.2,
+                ],
+                sodium: 410, potassium: 690,
                 iron: 3.1, zinc: 3.6, vitaminA: 120, vitaminK: 48, folate: 75,
                 servingSizeGrams: 330
             ),

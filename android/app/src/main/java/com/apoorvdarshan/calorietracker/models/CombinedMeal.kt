@@ -86,7 +86,7 @@ object CombinedMeal {
             mealType = latest.mealType,
             servingSizeGrams = totals.grams.takeIf { it > 0 },
             ingredients = ingredients
-        )
+        ).withMicros(MealMicronutrientSnapshot.sum(entries.map { MealMicronutrientSnapshot.from(it) }))
     }
 }
 

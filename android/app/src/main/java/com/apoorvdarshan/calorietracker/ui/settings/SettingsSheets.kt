@@ -34,6 +34,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.core.os.LocaleListCompat
 import com.apoorvdarshan.calorietracker.R
+import com.apoorvdarshan.calorietracker.data.PreferencesStore
 import com.apoorvdarshan.calorietracker.models.AIProvider
 import com.apoorvdarshan.calorietracker.models.ActivityLevel
 import com.apoorvdarshan.calorietracker.models.AppLanguage
@@ -100,7 +101,7 @@ internal fun SettingsSheets(
                     TextFieldSheet(
                         title = stringResource(R.string.settings_max_tokens),
                         initial = ui.maxResponseTokens.toString(),
-                        placeholder = "1024",
+                        placeholder = PreferencesStore.DEFAULT_MAX_RESPONSE_TOKENS.toString(),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         onSave = { it.trim().toIntOrNull()?.let(vm::setMaxResponseTokens); onDismiss() }
                     )

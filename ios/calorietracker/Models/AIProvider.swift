@@ -374,12 +374,13 @@ struct AIProviderSettings {
     static let geminiTimeoutSecondsKey = "byokGeminiRequestTimeoutSeconds"
 
     /// The AI output-token cap sent with every request (`max_tokens` /
-    /// `max_completion_tokens` / Gemini `maxOutputTokens`). Default 1024; raise it for
-    /// local models whose replies get truncated.
+    /// `max_completion_tokens` / Gemini `maxOutputTokens`). Default 2048: a meal with many
+    /// ingredients and every nutrient takes more than 1024. Raise it for local models whose
+    /// replies get truncated.
     static var maxResponseTokens: Int {
         get {
             let v = UserDefaults.standard.integer(forKey: maxResponseTokensKey)
-            return v > 0 ? v : 1024 // 0 == unset -> default
+            return v > 0 ? v : 2048 // 0 == unset -> default
         }
         set { UserDefaults.standard.set(max(1, newValue), forKey: maxResponseTokensKey) }
     }

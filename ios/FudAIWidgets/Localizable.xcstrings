@@ -225,114 +225,114 @@
         }
       }
     },
-    "%lld%@ left" : {
+    "%@%@ left" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld%2$@ متبقية"
+            "value" : "%1$@%2$@ متبقية"
           }
         },
         "az" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld%2$@ qaldı"
+            "value" : "%1$@%2$@ qaldı"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "zbývá %1$lld%2$@"
+            "value" : "zbývá %1$@%2$@"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld%2$@ übrig"
+            "value" : "%1$@%2$@ übrig"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld%2$@ restantes"
+            "value" : "%1$@%2$@ restantes"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld%2$@ restants"
+            "value" : "%1$@%2$@ restants"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld%2$@ बाकी"
+            "value" : "%1$@%2$@ बाकी"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld%2$@ rimanenti"
+            "value" : "%1$@%2$@ rimanenti"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "残り%1$lld%2$@"
+            "value" : "残り%1$@%2$@"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld%2$@ 남음"
+            "value" : "%1$@%2$@ 남음"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld%2$@ over"
+            "value" : "%1$@%2$@ over"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "pozostało %1$lld%2$@"
+            "value" : "pozostało %1$@%2$@"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld%2$@ restantes"
+            "value" : "%1$@%2$@ restantes"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld%2$@ rămase"
+            "value" : "%1$@%2$@ rămase"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld%2$@ осталось"
+            "value" : "%1$@%2$@ осталось"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld%@ kaldı"
+            "value" : "%@%@ kaldı"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld%2$@ залишилось"
+            "value" : "%1$@%2$@ залишилось"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "剩余 %1$lld%2$@"
+            "value" : "剩余 %1$@%2$@"
           }
         }
       }

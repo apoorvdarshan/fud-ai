@@ -1,6 +1,7 @@
 package com.apoorvdarshan.calorietracker.ui.settings
 
 import com.apoorvdarshan.calorietracker.AppLocalization
+import com.apoorvdarshan.calorietracker.data.PreferencesStore
 import com.apoorvdarshan.calorietracker.services.ai.AiError
 import com.apoorvdarshan.calorietracker.models.OpenRouterReasoningEffort
 import com.apoorvdarshan.calorietracker.models.MealShareLinkStyle
@@ -57,7 +58,7 @@ data class SettingsUiState(
     val selectedTextModel: String = AIProvider.GEMINI.defaultTextModel,
     val textApiKeyMasked: String = "",
     val openRouterReasoningEffort: OpenRouterReasoningEffort = OpenRouterReasoningEffort.AUTO,
-    val maxResponseTokens: Int = 1024,
+    val maxResponseTokens: Int = PreferencesStore.DEFAULT_MAX_RESPONSE_TOKENS,
     val aiRequestTimeoutSeconds: Int = AIProvider.DEFAULT_REQUEST_TIMEOUT_SECONDS,
     val selectedSpeech: SpeechProvider = SpeechProvider.NATIVE,
     val selectedSpeechLanguage: SpeechLanguage = SpeechLanguage.defaultFor(SpeechProvider.NATIVE),

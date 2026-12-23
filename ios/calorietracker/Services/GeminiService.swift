@@ -116,7 +116,7 @@ struct GeminiService {
                 polyunsaturatedFat: polyunsaturatedFatPer100g.map { round($0 * scale * 10) / 10 },
                 cholesterol: cholesterolPer100g.map { round($0 * scale * 10) / 10 },
                 caffeine: caffeinePer100g.map { round($0 * scale * 10) / 10 },
-                supplementalNutrients: AminoAcidEstimates.roundedSupplementalNutrients(supplementalNutrientsPer100g, scaledBy: scale),
+                supplementalNutrients: NutrientMap.rounded(supplementalNutrientsPer100g, scaledBy: scale),
                 sodium: sodiumPer100g.map { round($0 * scale * 10) / 10 },
                 potassium: potassiumPer100g.map { round($0 * scale * 10) / 10 },
                 transFat: transFatPer100g.map { round($0 * scale * 10) / 10 },
@@ -498,6 +498,21 @@ struct GeminiService {
             let text = try await callAI(prompt: prompt, image: image)
             let analysis = try parseNutritionLabel(from: text)
             return await addingFallbackServingUnits(to: analysis, image: image)
+        }
+    }
+
+    /// Estimates the nutrients that `food` lacks, for the portion it describes.
+    static func estimateMissingNutrients(_ food: MissingNutrients) async throws -> [FoodNutrient: Double] {
+        func parse(_ text: String) throws -> [FoodNutrient: Double] {
+            guard let data = extractJSON(from: text).data(using: .utf8),
+                  let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any]
+            else { throw AnalysisError.invalidResponse }
+            let estimates = food.estimates(from: json)
+            guard !estimates.isEmpty else { throw AnalysisError.invalidResponse }
+            return estimates
+        }
+        return try await runWithHostedQuota(.missingNutrients) {
+            try parse(await callAI(prompt: food.prompt, images: [], validatePrimary: { _ = try parse($0) }))
         }
     }
 
@@ -1652,12 +1667,6 @@ struct GeminiService {
         func double(_ key: String) -> Double? {
             (json[key] as? NSNumber)?.doubleValue
         }
-        let supplementalNutrients = Dictionary(uniqueKeysWithValues: SupplementalNutrient.allCases.compactMap { nutrient in
-            double(nutrient.jsonKey).map { (nutrient.rawValue, $0) }
-        }).merging(
-            AminoAcidEstimates.parse(json, limitGrams: responseServingSizeGrams),
-            uniquingKeysWith: { current, _ in current }
-        )
         let ingredients = parseIngredientBreakdown(
             json["ingredients"],
             mealCalories: calories,
@@ -1675,7 +1684,7 @@ struct GeminiService {
             polyunsaturatedFat: double("polyunsaturated_fat"),
             cholesterol: double("cholesterol"),
             caffeine: double("caffeine"),
-            supplementalNutrients: supplementalNutrients,
+            supplementalNutrients: nutrientMap(from: json, limitGrams: responseServingSizeGrams),
             sodium: double("sodium"),
             potassium: double("potassium"),
             transFat: double("trans_fat"),
@@ -1706,6 +1715,21 @@ struct GeminiService {
             json: json,
             servingSizeGrams: responseServingSizeGrams
         ).withIngredientMacroTotals()
+    }
+
+    /// Every nutrient of the answer without a field of its own, for `supplementalNutrients`.
+    private static func nutrientMap(
+        from json: [String: Any], keySuffix: String = "", limitGrams: Double?
+    ) -> [String: Double] {
+        var map = LabelNutrient.parse(json["other_nutrients" + keySuffix])
+        for nutrient in SupplementalNutrient.allCases {
+            map[nutrient.rawValue] = (json[nutrient.jsonKey + keySuffix] as? NSNumber)?.doubleValue
+        }
+        for nutrients in [NutrientMap.parse(json, keySuffix: keySuffix),
+                          AminoAcidEstimates.parse(json, keySuffix: keySuffix, limitGrams: limitGrams)] {
+            map.merge(nutrients) { current, _ in current }
+        }
+        return map
     }
 
     /// The prompts ask for at most this many entries; a longer list is dropped, never truncated.
@@ -1790,18 +1814,9 @@ struct GeminiService {
     }
 
     /// Ingredient numbers as JSON numbers or numeric strings ("156"), like Android's jsonNumber,
-    /// so one quoted value does not drop the whole breakdown. Booleans and non-finite values are not numbers.
+    /// so one quoted value does not drop the whole breakdown.
     static func ingredientNumber(_ value: Any?) -> Double? {
-        let number: Double?
-        if let string = value as? String {
-            number = Double(string.trimmingCharacters(in: .whitespacesAndNewlines))
-        } else if let value = value as? NSNumber, CFGetTypeID(value) != CFBooleanGetTypeID() {
-            number = value.doubleValue
-        } else {
-            number = nil
-        }
-        guard let number, number.isFinite else { return nil }
-        return number
+        NutrientMap.number(value)
     }
 
     private static func allergenIDs(from value: Any?) -> [String] {
@@ -1849,12 +1864,6 @@ struct GeminiService {
         func double(_ key: String) -> Double? {
             (json[key] as? NSNumber)?.doubleValue
         }
-        let supplementalNutrientsPer100g = Dictionary(uniqueKeysWithValues: SupplementalNutrient.allCases.compactMap { nutrient in
-            double("\(nutrient.jsonKey)_per_100g").map { (nutrient.rawValue, $0) }
-        }).merging(
-            AminoAcidEstimates.parse(json, keySuffix: "_per_100g", limitGrams: 100),
-            uniquingKeysWith: { current, _ in current }
-        )
         return NutritionLabelAnalysis(
             name: name, caloriesPer100g: caloriesPer100g, proteinPer100g: proteinPer100g,
             carbsPer100g: carbsPer100g, fatPer100g: fatPer100g,
@@ -1867,7 +1876,7 @@ struct GeminiService {
             polyunsaturatedFatPer100g: double("polyunsaturated_fat_per_100g"),
             cholesterolPer100g: double("cholesterol_per_100g"),
             caffeinePer100g: double("caffeine_per_100g"),
-            supplementalNutrientsPer100g: supplementalNutrientsPer100g,
+            supplementalNutrientsPer100g: nutrientMap(from: json, keySuffix: "_per_100g", limitGrams: 100),
             sodiumPer100g: double("sodium_per_100g"),
             potassiumPer100g: double("potassium_per_100g"),
             transFatPer100g: double("trans_fat_per_100g"),
@@ -1918,7 +1927,7 @@ struct GeminiService {
             maintenance = settled
             calories = min(6000, max(800, settled + profile.calorieAdjustment))
             var goals = OptionalNutrientGoals.defaults
-            for nutrient in OptionalNutrient.allCases {
+            for nutrient in OptionalNutrient.allCases where nutrient.hasAIGoal {
                 let lower: Double = switch nutrient {
                 case .sugar, .addedSugar, .caffeine, .saturatedFat, .cholesterol: 0
                 default: Double(nutrient.defaultGoal) * 0.25

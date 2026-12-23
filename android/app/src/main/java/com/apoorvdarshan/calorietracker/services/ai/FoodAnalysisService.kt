@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.services.ai
 
+import com.apoorvdarshan.calorietracker.models.FoodNutrient
 import com.apoorvdarshan.calorietracker.services.SecureHttpClient
 import com.apoorvdarshan.calorietracker.data.AnalysisDurationEstimate
 import com.apoorvdarshan.calorietracker.data.KeyStore
@@ -767,6 +768,13 @@ class FoodAnalysisService(
             servingSizeGrams
         )
     }
+
+    /**
+     * Fills in what a food's label or barcode doesn't list, for the amount [food] describes. It
+     * goes through the same access and quota checks as any other request the user starts.
+     */
+    suspend fun estimateMissingNutrients(food: MissingNutrients): Map<FoodNutrient, Double> =
+        food.parse(callAi(food.prompt(), emptyList(), validatePrimary = { food.parse(it) }))
 
     /** A direct, user-initiated probe. Never include user context, diary data or a fallback. */
     suspend fun testConnection(provider: AIProvider, model: String, baseUrl: String, key: String?, photo: Boolean) {

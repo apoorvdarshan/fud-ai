@@ -77,6 +77,8 @@ class FoodDataCentralServiceTest {
         assertNull(result.vitaminA)
         assertEquals(1.5, result.vitaminB12!!, 0.0)
         assertEquals(100.0, result.folate!!, 0.0)
+        // Per 100 g: 2 mg thiamin, 3 mg vitamin B6 and 750 mg phosphorus. The rest isn't listed.
+        assertEquals(mapOf("thiamin" to 0.4, "vitaminB6" to 0.6, "phosphorus" to 150.0), result.supplementalNutrients)
 
         val metadata = result.productMetadata!!
         assertEquals("016000275287", metadata.barcode)

@@ -8,6 +8,8 @@ struct WidgetNutrientValue: Codable, Equatable, Identifiable {
     let iconName: String
     let value: Double
     let goal: Double
+    /// The amounts are small enough to need decimals, such as 0.46 mg. Nil in older snapshots.
+    var showsFractions: Bool? = nil
 
     var progress: Double {
         guard goal > 0 else { return 0 }
@@ -29,7 +31,8 @@ struct WidgetNutrientValue: Codable, Equatable, Identifiable {
             unit: unit,
             iconName: iconName,
             value: 0,
-            goal: goal
+            goal: goal,
+            showsFractions: showsFractions
         )
     }
 

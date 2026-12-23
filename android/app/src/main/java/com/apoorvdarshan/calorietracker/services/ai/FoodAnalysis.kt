@@ -2,6 +2,7 @@ package com.apoorvdarshan.calorietracker.services.ai
 
 import com.apoorvdarshan.calorietracker.models.AminoAcidEstimates
 import com.apoorvdarshan.calorietracker.models.CanonicalFoodAllergens
+import com.apoorvdarshan.calorietracker.models.FoodNutrient
 import com.apoorvdarshan.calorietracker.models.ServingUnitOption
 import com.apoorvdarshan.calorietracker.models.OptionalNutrientGoals
 import com.apoorvdarshan.calorietracker.models.OptionalNutrient
@@ -9,6 +10,7 @@ import com.apoorvdarshan.calorietracker.models.MealIngredient
 import com.apoorvdarshan.calorietracker.models.FoodProductMetadata
 import com.apoorvdarshan.calorietracker.models.totals
 import com.apoorvdarshan.calorietracker.models.SupplementalNutrient
+import com.apoorvdarshan.calorietracker.models.SupplementalNutrients
 import com.apoorvdarshan.calorietracker.models.UserProfile
 import com.apoorvdarshan.calorietracker.services.EmpiricalMaintenance
 import kotlinx.serialization.Serializable
@@ -141,7 +143,7 @@ data class NutritionLabelAnalysis(
             polyunsaturatedFat = s(polyunsaturatedFatPer100g),
             cholesterol = s(cholesterolPer100g),
             caffeine = s(caffeinePer100g),
-            supplementalNutrients = AminoAcidEstimates.roundedSupplementalNutrients(supplementalNutrientsPer100g, scale),
+            supplementalNutrients = SupplementalNutrients.rounded(supplementalNutrientsPer100g, scale),
             sodium = s(sodiumPer100g),
             potassium = s(potassiumPer100g),
             transFat = s(transFatPer100g),
@@ -343,7 +345,9 @@ internal object FoodJsonParser {
             caffeine = nutrient("caffeine"),
             supplementalNutrients = SupplementalNutrient.values().mapNotNull { nutrient ->
                 optDouble(nutrient.apiKey)?.let { nutrient.storageKey to it }
-            }.toMap() + AminoAcidEstimates.parse(extractedJson, limitGrams = responseServingSizeGrams),
+            }.toMap() + traces { nutrient(it) } +
+                AminoAcidEstimates.parse(extractedJson, limitGrams = responseServingSizeGrams) +
+                LabelNutrients.parse(extractedJson, "other_nutrients"),
             sodium = optDouble("sodium"),
             potassium = nutrient("potassium"),
             transFat = nutrient("trans_fat"),
@@ -521,7 +525,9 @@ internal object FoodJsonParser {
             caffeinePer100g = optDouble("caffeine_per_100g"),
             supplementalNutrientsPer100g = SupplementalNutrient.values().mapNotNull { nutrient ->
                 optDouble("${nutrient.apiKey}_per_100g")?.let { nutrient.storageKey to it }
-            }.toMap() + AminoAcidEstimates.parse(extractedJson, keySuffix = "_per_100g", limitGrams = 100.0),
+            }.toMap() + traces { optDouble("${it}_per_100g") } +
+                AminoAcidEstimates.parse(extractedJson, keySuffix = "_per_100g", limitGrams = 100.0) +
+                LabelNutrients.parse(extractedJson, "other_nutrients_per_100g"),
             sodiumPer100g = optDouble("sodium_per_100g"),
             potassiumPer100g = optDouble("potassium_per_100g"),
             transFatPer100g = optDouble("trans_fat_per_100g"),
@@ -545,6 +551,12 @@ internal object FoodJsonParser {
             shouldRequestServingUnitFallback = unitOptionsResult.shouldRequestFallback
         )
     }
+
+    /** The [FoodNutrient.traces] with an amount of 0 or more, read by their JSON key. */
+    private fun traces(amount: (String) -> Double?): Map<String, Double> =
+        FoodNutrient.traces.mapNotNull { nutrient ->
+            amount(nutrient.jsonKey)?.takeIf { it >= 0 }?.let { nutrient.storageKey to it }
+        }.toMap()
 
     fun parseServingUnitOptions(text: String, servingSizeGrams: Double?): List<ServingUnitOption> {
         return parseServingUnitOptionsResult(text, servingSizeGrams).options
@@ -662,7 +674,7 @@ internal object FoodJsonParser {
             maintenance = learned?.let { stated.coerceIn(it.calories - it.margin, it.calories + it.margin) } ?: stated
             calories = (maintenance + profile.calorieAdjustment).coerceIn(800, 6000)
             val targets = json["nutrients"] as? JsonObject ?: throw AiError.InvalidResponse
-            nutrients = OptionalNutrient.values().fold(OptionalNutrientGoals.Default) { goals, nutrient ->
+            nutrients = OptionalNutrient.values().filter { it.isInGoalCalculation }.fold(OptionalNutrientGoals.Default) { goals, nutrient ->
                 val key = if (nutrient == OptionalNutrient.OMEGA3) "omega_3" else nutrient.name.lowercase()
                 val number = (targets[key] as? JsonPrimitive)?.takeUnless { it.isString }
                     ?.content?.toDoubleOrNull() ?: throw AiError.InvalidResponse

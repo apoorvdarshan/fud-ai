@@ -61,6 +61,32 @@ struct FoodDataCentralNetworkTests {
             #expect(metadata.imageURL == nil)
         }
 
+        @Test func vitaminsAndMineralsAreReadByTheirIDs() async throws {
+            let session = makeSession { request in
+                json(request, 200, """
+                {"foods":[{"description":"Cereal","gtinUpc":"016000275287","servingSize":20,"servingSizeUnit":"g","foodNutrients":[
+                    {"nutrientId":1008,"unitName":"KCAL","value":360},{"nutrientId":1003,"unitName":"G","value":12},
+                    {"nutrientId":1005,"unitName":"G","value":74},{"nutrientId":1004,"unitName":"G","value":6},
+                    {"nutrientId":1165,"unitName":"MG","value":0.91},{"nutrientId":1166,"unitName":"MG","value":1.2},
+                    {"nutrientId":1167,"unitName":"MG","value":13.3},{"nutrientId":1170,"unitName":"MG","value":5},
+                    {"nutrientId":1175,"unitName":"MG","value":1.4},{"nutrientId":1176,"unitName":"UG","value":41.5},
+                    {"nutrientId":1180,"unitName":"MG","value":33},{"nutrientId":1091,"unitName":"MG","value":350},
+                    {"nutrientId":1103,"unitName":"UG","value":20},{"nutrientId":1098,"unitName":"MG","value":0.4},
+                    {"nutrientId":1101,"unitName":"MG","value":3.6}
+                ]}]}
+                """)
+            }
+            defer { finish(session) }
+
+            let found = try await FoodDataCentralService.lookup(barcode: "016000275287", apiKey: Self.key, session: session)
+            let result = try #require(found)
+            let expected: [FoodNutrient: Double] = [
+                .thiamin: 0.182, .riboflavin: 0.24, .niacin: 2.66, .pantothenicAcid: 1, .vitaminB6: 0.28, .biotin: 8.3,
+                .choline: 6.6, .phosphorus: 70, .selenium: 4, .copper: 0.08, .manganese: 0.72,
+            ]
+            for nutrient in FoodNutrient.mapped { #expect(result[nutrient] == expected[nutrient], "\(nutrient)") }
+        }
+
         @Test func keyIsSentOnlyInTheHeader() async throws {
             var captured: URLRequest?
             let session = makeSession { request in

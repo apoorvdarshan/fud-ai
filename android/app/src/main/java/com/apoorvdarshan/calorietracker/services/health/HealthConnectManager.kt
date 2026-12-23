@@ -33,6 +33,7 @@ import androidx.health.connect.client.units.Mass
 import androidx.health.connect.client.units.Percentage
 import com.apoorvdarshan.calorietracker.models.BodyFatEntry
 import com.apoorvdarshan.calorietracker.models.FoodEntry
+import com.apoorvdarshan.calorietracker.models.FoodNutrient
 import com.apoorvdarshan.calorietracker.models.WeightEntry
 import java.time.Instant
 import java.time.LocalDate
@@ -543,6 +544,9 @@ class HealthConnectManager(
         // Keep the same version across retries so an older in-flight write
         // cannot overwrite a later edit that has already reached Health Connect.
         val version = writeVersions.next()
+        // Health Connect has no choline.
+        fun trace(nutrient: FoodNutrient): Mass? = entry.supplementalNutrients[nutrient.storageKey]
+            ?.let { if (nutrient.unit == "mcg") Mass.micrograms(it) else Mass.milligrams(it) }
         return writeWithRetry("nutrition", entry.id) {
             val record = NutritionRecord(
                 startTime = start,
@@ -576,6 +580,17 @@ class HealthConnectManager(
                 vitaminE = entry.vitaminE?.let { Mass.milligrams(it) },
                 vitaminK = entry.vitaminK?.let { Mass.micrograms(it) },
                 folate = entry.folate?.let { Mass.micrograms(it) },
+                thiamin = trace(FoodNutrient.THIAMIN),
+                riboflavin = trace(FoodNutrient.RIBOFLAVIN),
+                niacin = trace(FoodNutrient.NIACIN),
+                pantothenicAcid = trace(FoodNutrient.PANTOTHENIC_ACID),
+                vitaminB6 = trace(FoodNutrient.VITAMIN_B6),
+                biotin = trace(FoodNutrient.BIOTIN),
+                phosphorus = trace(FoodNutrient.PHOSPHORUS),
+                selenium = trace(FoodNutrient.SELENIUM),
+                copper = trace(FoodNutrient.COPPER),
+                manganese = trace(FoodNutrient.MANGANESE),
+                iodine = trace(FoodNutrient.IODINE),
                 metadata = Metadata.manualEntry(
                     clientRecordId = tag(entry.id),
                     clientRecordVersion = version
@@ -652,6 +667,19 @@ class HealthConnectManager(
                         vitaminE = it.vitaminE?.inMilligrams,
                         vitaminK = it.vitaminK?.inMicrograms,
                         folate = it.folate?.inMicrograms,
+                        supplementalNutrients = listOf(
+                            FoodNutrient.THIAMIN to it.thiamin?.inMilligrams,
+                            FoodNutrient.RIBOFLAVIN to it.riboflavin?.inMilligrams,
+                            FoodNutrient.NIACIN to it.niacin?.inMilligrams,
+                            FoodNutrient.PANTOTHENIC_ACID to it.pantothenicAcid?.inMilligrams,
+                            FoodNutrient.VITAMIN_B6 to it.vitaminB6?.inMilligrams,
+                            FoodNutrient.BIOTIN to it.biotin?.inMicrograms,
+                            FoodNutrient.PHOSPHORUS to it.phosphorus?.inMilligrams,
+                            FoodNutrient.SELENIUM to it.selenium?.inMicrograms,
+                            FoodNutrient.COPPER to it.copper?.inMilligrams,
+                            FoodNutrient.MANGANESE to it.manganese?.inMilligrams,
+                            FoodNutrient.IODINE to it.iodine?.inMicrograms
+                        ).mapNotNull { (nutrient, amount) -> amount?.let { nutrient.storageKey to it } }.toMap(),
                         clientRecordId = it.metadata.clientRecordId,
                         recordId = it.metadata.id,
                         originPackage = it.metadata.dataOrigin.packageName
@@ -1263,6 +1291,8 @@ data class ExternalNutrition(
     val vitaminE: Double?,
     val vitaminK: Double?,
     val folate: Double?,
+    /** The nutrients [FoodEntry.supplementalNutrients] keeps, by the same keys. */
+    val supplementalNutrients: Map<String, Double> = emptyMap(),
     val clientRecordId: String?,
     val recordId: String = "",
     val originPackage: String = ""

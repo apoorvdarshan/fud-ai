@@ -272,9 +272,9 @@ class FoodAnalysisService(
         )
         return try {
             val text = callAi(prompt, emptyList(), automatic = automatic, validatePrimary = {
-                FoodJsonParser.parseGoalCalculation(it, profile, combined = true, learned = learned)
+                FoodJsonParser.parseGoalCalculation(it, profile, combined = true, learned = learned, measuredTdee = measuredTdee)
             })
-            FoodJsonParser.parseGoalCalculation(text, profile, combined = true, learned = learned)
+            FoodJsonParser.parseGoalCalculation(text, profile, combined = true, learned = learned, measuredTdee = measuredTdee)
         } catch (cancelled: kotlinx.coroutines.CancellationException) {
             throw cancelled
         } catch (_: Exception) {

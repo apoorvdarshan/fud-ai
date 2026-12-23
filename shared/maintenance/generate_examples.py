@@ -161,6 +161,104 @@ BALANCES = [
 ]
 
 
+FACTORS = {"sedentary": (1.2, 0.8), "moderate": (1.465, 1.6)}
+
+
+def person(gender, age, height, weight, activity, goal="maintain", weekly_change=None, trains_outside=False):
+    return {"gender": gender, "age": age, "heightCm": height, "weightKg": weight, "activityLevel": activity,
+            "goal": goal, "weeklyChangeKg": weekly_change, "trainsOutsideApp": trains_outside}
+
+
+def targets(who):
+    """(formula maintenance, daily adjustment, protein, fat), by the rules in shared/nutrition-goals."""
+    factor, protein = FACTORS[who["activityLevel"]]
+    bmr = 10 * who["weightKg"] + 6.25 * who["heightCm"] - 5 * who["age"] + (5 if who["gender"] == "male" else -161)
+    gap = int((who["weeklyChangeKg"] or 0) * KCAL_PER_KG / 7)
+    adjustment = {"maintain": 0, "lose": -gap, "gain": gap}[who["goal"]]
+    protein += 0.2 if who["goal"] == "lose" else 0
+    return bmr * factor, adjustment, int(protein * who["weightKg"]), int(0.6 * who["weightKg"])
+
+
+def clamp(value, low=800, high=6000):
+    return max(low, min(high, value))
+
+
+def app_maintenance(who, burn, logs):
+    formula = int(targets(who)[0])
+    if burn is not None and who["trainsOutsideApp"] and burn < formula:
+        burn = None
+    return next((kcal for kcal in (logs and logs["calories"], burn, formula) if kcal and 800 <= kcal <= 6000), clamp(formula))
+
+
+def settle(who, burn, logs, answer):
+    """The plan an AI answer ends up as, or None when it is refused."""
+    formula, adjustment, protein_goal, fat_goal = targets(who)
+    stated, kcal, protein, carbs, fat = (answer[key] for key in ("maintenance", "calories", "protein", "carbs", "fat"))
+    if not 800 <= stated <= 6000 or not 0.5 <= stated / formula <= 2 or abs(clamp(stated + adjustment) - kcal) > 10:
+        return None
+    if abs(protein * 4 + carbs * 4 + fat * 9 - kcal) > max(100, kcal * 0.15):
+        return None
+    own = app_maintenance(who, burn, logs)
+    margin = logs["margin"] if logs else rounded(own * 0.12)
+    maintenance = clamp(stated, own - margin, own + margin)
+    calories = clamp(maintenance + adjustment)
+    # Fat takes the grams nearest the answer's that leave carbs a whole number.
+    fat = min(range(calories % 4, (calories - protein * 4) // 9 + 1, 4), key=lambda grams: (abs(grams - fat), grams))
+    usual = clamp(int(formula) + adjustment)
+    if not (0.7 <= protein / protein_goal <= 1.3 and 0.5 <= fat / fat_goal <= 1.5 and 0.5 <= calories / usual <= 2):
+        return None
+    return {"maintenance": maintenance, "calories": calories, "protein": protein, "carbs": (calories - protein * 4 - fat * 9) // 4,
+            "fat": fat, "keepsReason": maintenance == stated}
+
+
+def ai_answer(who, maintenance, **wrong):
+    _, adjustment, protein, fat = targets(who)
+    kcal = clamp(maintenance + adjustment)
+    return {"maintenance": maintenance, "calories": kcal, "protein": protein, "carbs": (kcal - protein * 4 - fat * 9) // 4, "fat": fat, **wrong}
+
+
+# The formula gives KEEP 2,500, so 12% is 300.
+KEEP = person("male", 30, 176, 75.2, "moderate")
+LOSE = {**KEEP, "goal": "lose", "weeklyChangeKg": 0.5}
+GAIN = {**KEEP, "goal": "gain", "weeklyChangeKg": 0.5}
+TRAINS = {**KEEP, "trainsOutsideApp": True}
+SMALL = person("female", 60, 150, 45, "sedentary", "lose", 0.5)
+TINY = person("female", 90, 140, 30, "sedentary")
+LOGS = {"calories": 2400, "margin": 100}
+# name, person, Energy Burn, logs, the AI's answer
+AI_ANSWERS = [
+    ("formula, inside 12%", KEEP, None, None, ai_answer(KEEP, 2600)),
+    ("formula, far below", KEEP, None, None, ai_answer(KEEP, 1300)),
+    ("formula, far above", KEEP, None, None, ai_answer(KEEP, 4200)),
+    ("formula, on the lower edge", KEEP, None, None, ai_answer(KEEP, 2200)),
+    ("formula, on the upper edge", KEEP, None, None, ai_answer(KEEP, 2800)),
+    ("formula, one past the edge", KEEP, None, None, ai_answer(KEEP, 2801)),
+    ("losing, far below", LOSE, None, None, ai_answer(LOSE, 1500)),
+    ("gaining, far above", GAIN, None, None, ai_answer(GAIN, 4200)),
+    ("Energy Burn, far above", KEEP, 2100, None, ai_answer(KEEP, 2600)),
+    ("Energy Burn, inside its 12% but not the formula's", KEEP, 2100, None, ai_answer(KEEP, 1900)),
+    ("a low Energy Burn of someone who trains outside the app", TRAINS, 2100, None, ai_answer(TRAINS, 1900)),
+    ("a high Energy Burn of someone who trains outside the app", TRAINS, 3000, None, ai_answer(TRAINS, 2500)),
+    ("Energy Burn under 800", KEEP, 700, None, ai_answer(KEEP, 1500)),
+    ("Energy Burn far under the formula", KEEP, 1200, None, ai_answer(KEEP, 2400)),
+    ("Energy Burn too far under the formula for any answer", KEEP, 1000, None, ai_answer(KEEP, 2400)),
+    ("Energy Burn far over the formula", KEEP, 4000, None, ai_answer(KEEP, 2600)),
+    ("Energy Burn too far over the formula for this answer", KEEP, 6000, None, ai_answer(KEEP, 2600)),
+    ("a low goal, pulled down to 800", SMALL, None, None, ai_answer(SMALL, 1700)),
+    ("a low goal, 800 before and after", SMALL, None, None, ai_answer(SMALL, 1300)),
+    ("a formula under 800", TINY, None, None, ai_answer(TINY, 1300)),
+    ("logs, inside their margin", KEEP, 1500, LOGS, ai_answer(KEEP, 2450)),
+    ("logs, outside their margin", KEEP, 1500, LOGS, ai_answer(KEEP, 2600)),
+    ("logs far from the formula", KEEP, None, {"calories": 1900, "margin": 60}, ai_answer(KEEP, 1900)),
+    ("under half the formula", KEEP, None, None, ai_answer(KEEP, 1200)),
+    ("over twice the formula", KEEP, None, None, ai_answer(KEEP, 5100)),
+    ("calories that don't follow from the maintenance", KEEP, None, None, ai_answer(KEEP, 1300, calories=2500)),
+    ("a goal that forgets the adjustment", LOSE, None, None, ai_answer(LOSE, 2500, calories=2500)),
+    ("macros that don't add up", KEEP, None, None, ai_answer(KEEP, 1300, carbs=400)),
+    ("far too much protein", KEEP, None, None, ai_answer(KEEP, 1300, protein=200, carbs=23)),
+]
+
+
 def main():
     estimates = [
         {"name": name, "formula": formula, "intake": intake, "weighIns": weigh_ins, "expected": estimate(intake, weigh_ins, formula)}
@@ -174,11 +272,16 @@ def main():
             "goal": goal, "currentKg": current, "goalKg": target, "expected": expected,
             "nearest": [[day, nearest(expected["points"], day)] for day in asked],
         })
+    ai_answers = [
+        {"name": name, "person": who, "energyBurn": burn, "logs": logs, "answer": answer,
+         "appMaintenance": app_maintenance(who, burn, logs), "expected": settle(who, burn, logs, answer)}
+        for name, who, burn, logs, answer in AI_ANSWERS
+    ]
     # One value per line, so a changed rule shows up as a readable diff.
     lines = lambda items: ",\n".join(
         "    {\n" + ",\n".join(f"      {json.dumps(key)}: {json.dumps(value)}" for key, value in item.items()) + "\n    }" for item in items
     )
-    OUTPUT.write_text('{\n  "estimates": [\n' + lines(estimates) + '\n  ],\n  "balances": [\n' + lines(balances) + "\n  ]\n}\n")
+    OUTPUT.write_text('{\n  "estimates": [\n' + lines(estimates) + '\n  ],\n  "balances": [\n' + lines(balances) + '\n  ],\n  "aiAnswers": [\n' + lines(ai_answers) + "\n  ]\n}\n")
 
 
 if __name__ == "__main__":

@@ -27,7 +27,7 @@
     <string name="calc_activity_factors" formatted="false">Sedentary: 1.2 · Light: 1.375 · Moderate: 1.465 · Active: 1.55 · Very Active: 1.725 · Extra Active: 1.9</string>
     <string name="calc_sec_target" formatted="false">Calorie target for goal</string>
     <string name="calc_target_name" formatted="false">Goal and pace</string>
-    <string name="calc_target_body" formatted="false">Your weekly pace becomes a daily gap below maintenance to lose weight, or above it to gain. Calculated goals stay between 800 and 6,000 kcal, so progress can be slower than the pace you chose. AI may refine the numbers, but your phone rejects an answer that doesn’t add up or strays too far from the formulas.</string>
+    <string name="calc_target_body" formatted="false">Your weekly pace becomes a daily gap below maintenance to lose weight, or above it to gain. Calculated goals stay between 800 and 6,000 kcal, so progress can be slower than the pace you chose. AI may refine the numbers, but only a little: your phone keeps them close to your logs, Energy Burn or the formula, and rejects an answer that doesn’t add up.</string>
     <string name="calc_target_formula" formatted="false">Daily gap = weekly pace(kg) × 7,700 ÷ 7\n1 kg ≈ 7,700 kcal · 1 lb ≈ 3,500 kcal</string>
     <string name="calc_forecast_name" formatted="false">Weight forecast</string>
     <string name="calc_forecast_body" formatted="false">Shows when you could reach your goal weight if you eat your calorie goal from tomorrow, and where your recent pace leads. It needs 7 fully logged days in the last 3 weeks and 2 weigh-ins. A lighter body needs less energy and a heavier one needs more, so progress slows over time. The date range shows how uncertain it is.</string>

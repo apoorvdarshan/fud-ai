@@ -39,3 +39,5 @@ For example, at 80 kg, 20% body fat and sedentary activity, BMR is 1752.4
 and TDEE is 2102.88. Maintenance yields 2102 kcal, 64 g protein, 48 g fat
 and 353 g carbs. The first fixture checks this calculation. The tests allow
 a tolerance of 0.000001 for BMR and TDEE and require exact integer targets.
+
+How far AI may move these targets is in [shared/maintenance](../maintenance/README.md#an-ai-answer).

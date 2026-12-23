@@ -27,7 +27,7 @@
   "activity_factors": "Sedentario: 1,2 · Leggero: 1,375 · Moderato: 1,465 · Attivo: 1,55 · Molto attivo: 1,725 · Estremamente attivo: 1,9",
   "sec_target": "Obiettivo calorico per il traguardo",
   "target_name": "Obiettivo e ritmo",
-  "target_body": "Il ritmo settimanale diventa una differenza giornaliera: sotto il mantenimento per perdere peso, sopra per aumentarlo. Gli obiettivi calcolati restano tra 800 e 6.000 kcal, quindi i progressi possono essere più lenti del ritmo che hai scelto. L’IA può affinare i numeri, ma il telefono rifiuta una risposta che non torna o che si allontana troppo dalle formule.",
+  "target_body": "Il ritmo settimanale diventa una differenza giornaliera: sotto il mantenimento per perdere peso, sopra per aumentarlo. Gli obiettivi calcolati restano tra 800 e 6.000 kcal, quindi i progressi possono essere più lenti del ritmo che hai scelto. L’IA può affinare i numeri, ma solo di poco: il telefono li tiene vicini ai dati che registri, a Consumo energetico o alla formula, e rifiuta una risposta che non torna.",
   "target_formula": "Differenza giornaliera = ritmo settimanale(kg) × 7.700 ÷ 7\n1 kg ≈ 7.700 kcal · 1 lb ≈ 3.500 kcal",
   "forecast_name": "Previsione del peso",
   "forecast_body": "Mostra quando potresti raggiungere il peso obiettivo se da domani rispetti il tuo obiettivo calorico, e dove ti porta il ritmo recente. Servono 7 giorni registrati per intero nelle ultime 3 settimane e 2 pesate. Un corpo più leggero ha bisogno di meno energia e uno più pesante di più, quindi i progressi rallentano nel tempo. L’intervallo di date mostra quanto è incerta la previsione.",

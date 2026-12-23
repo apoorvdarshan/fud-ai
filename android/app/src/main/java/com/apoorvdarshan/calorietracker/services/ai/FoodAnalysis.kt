@@ -192,9 +192,12 @@ data class GoalCalculation(
 
     companion object {
         /** Enough logs beat everything else. Until then, Energy Burn, then the profile formula. */
-        fun local(profile: UserProfile, measured: Int?, learned: Int?): GoalCalculation {
-            val maintenance = listOfNotNull(learned, profile.startingEnergyBurn(measured), profile.tdee.toInt())
+        fun ownMaintenance(profile: UserProfile, measured: Int?, learned: Int? = null): Int =
+            listOfNotNull(learned, profile.startingEnergyBurn(measured), profile.tdee.toInt())
                 .firstOrNull { it in 800..6000 } ?: profile.tdee.toInt().coerceIn(800, 6000)
+
+        fun local(profile: UserProfile, measured: Int?, learned: Int?): GoalCalculation {
+            val maintenance = ownMaintenance(profile, measured, learned)
             val calories = (maintenance + profile.calorieAdjustment).coerceIn(800, 6000)
             // Match the 4/4/9 sum exactly, including when a low target leaves little room.
             val minimumFat = 10 + (calories - 10) % 4
@@ -642,12 +645,15 @@ internal object FoodJsonParser {
     /**
      * @param learned maintenance from the user's own logs, when there is enough of them. The AI may
      *   place it within the margin, but not override it.
+     * @param measuredTdee Energy Burn. Without enough logs the AI stays within 12% of it, or of the
+     *   profile formula when it can't be used (shared/nutrition-goals).
      */
     fun parseGoalCalculation(
         text: String,
         profile: UserProfile? = null,
         combined: Boolean = false,
-        learned: EmpiricalMaintenance? = null
+        learned: EmpiricalMaintenance? = null,
+        measuredTdee: Int? = null
     ): GoalCalculation {
         val json = runCatching { Json.parseToJsonElement(extractJson(text)) as? JsonObject }
             .getOrNull() ?: throw AiError.InvalidResponse
@@ -661,6 +667,7 @@ internal object FoodJsonParser {
         val rawCarbs = numberOf("carbs") ?: throw AiError.InvalidResponse
         val rawFat = numberOf("fat") ?: throw AiError.InvalidResponse
         var maintenance: Int? = null
+        var pulledIn = false
         var nutrients: OptionalNutrientGoals? = null
         var calories = rawCalories.roundToInt()
         if (combined) {
@@ -671,7 +678,10 @@ internal object FoodJsonParser {
             val stated = value.roundToInt()
             val statedCalories = (stated + profile.calorieAdjustment).coerceIn(800, 6000)
             if (abs(statedCalories - rawCalories) > 10) throw AiError.InvalidResponse
-            maintenance = learned?.let { stated.coerceIn(it.calories - it.margin, it.calories + it.margin) } ?: stated
+            val anchor = learned?.calories ?: GoalCalculation.ownMaintenance(profile, measuredTdee)
+            val margin = learned?.margin ?: (anchor * EmpiricalMaintenance.FORMULA_SPREAD).roundToInt()
+            maintenance = stated.coerceIn(anchor - margin, anchor + margin)
+            pulledIn = maintenance != stated
             calories = (maintenance + profile.calorieAdjustment).coerceIn(800, 6000)
             val targets = json["nutrients"] as? JsonObject ?: throw AiError.InvalidResponse
             nutrients = OptionalNutrient.values().filter { it.isInGoalCalculation }.fold(OptionalNutrientGoals.Default) { goals, nutrient ->
@@ -734,8 +744,9 @@ internal object FoodJsonParser {
             carbs = carbs.coerceIn(0, 1500),
             maintenance = maintenance, nutrients = nutrients, fromLogs = learned != null,
             fat = fat,
+            // It may name the AI's own number, which is no longer the goal.
             reason = (json["reason"] as? JsonPrimitive)
-                ?.takeIf { it.isString }
+                ?.takeIf { it.isString && !pulledIn }
                 ?.content
                 ?.takeIf { it.isNotBlank() }
         )

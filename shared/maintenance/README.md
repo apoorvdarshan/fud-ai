@@ -1,9 +1,10 @@
 # Maintenance from food and weigh-ins
 
 Both apps work out maintenance calories from what was eaten and what the scale
-did over the same weeks, and add up the deficit or surplus of a period day by
-day. Their tests read `examples.json`. To change a rule, change
-`generate_examples.py`, run it from the repository root, and update both apps.
+did over the same weeks, add up the deficit or surplus of a period day by day,
+and keep an AI answer close to the maintenance they know. Their tests read
+`examples.json`. To change a rule, change `generate_examples.py`, run it from the
+repository root, and update both apps.
 
 Days are local calendar days, counted as whole days even when the clocks change.
 Energy is in kcal, weight in kg, and 1 kg of body weight is 7,700 kcal.
@@ -47,3 +48,26 @@ Energy is in kcal, weight in kg, and 1 kg of body weight is 7,700 kcal.
    maintaining, or once the goal is reached.
 5. A date reads the nearest counted day, the earlier one when it is exactly
    between two.
+
+## An AI answer
+
+AI may refine the daily goals, but it can't move them far.
+
+1. The app's own maintenance is the estimate from the logs, then Energy Burn, then
+   the truncated profile formula: the first of them within 800 to 6,000. Energy
+   Burn under the formula is skipped for someone who trains outside the app. If
+   none is in range, it is the formula clamped to it.
+2. An answer is refused when its maintenance is outside 800 to 6,000 or 0.5 to 2
+   times the formula, when its calories are over 10 from that maintenance plus the
+   person's daily adjustment, or when its macros or nutrients are missing, don't
+   add up or are out of range. The next model is asked, and after the last one the
+   app's own calculation is used.
+3. The maintenance of an accepted answer is pulled into the margin around the logs,
+   or without enough logs to within 12% of the app's own, rounded to whole kcal. Both
+   ends are allowed.
+4. Calories are that maintenance plus the adjustment, clamped to 800 to 6,000. Fat
+   and carbs are fitted so that 4/4/9 adds up exactly. When the result no longer
+   suits the profile, as with an Energy Burn very far from the formula, the answer
+   is refused too.
+5. The reason the AI gave is dropped when its maintenance was pulled: it may name a
+   number that is no longer the goal.

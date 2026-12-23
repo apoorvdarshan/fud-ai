@@ -30,7 +30,7 @@
 
   "sec_target": "Məqsəd üçün kalori hədəfi",
   "target_name": "Məqsəd və temp",
-  "target_body": "Həftəlik tempiniz gündəlik fərqə çevrilir: arıqlamaq üçün saxlama kalorisindən aşağı, çəki artırmaq üçün yuxarı. Hesablanan hədəflər 800 ilə 6 000 kkal arasında qalır, ona görə irəliləyiş seçdiyiniz tempdən yavaş ola bilər. AI rəqəmləri dəqiqləşdirə bilər, amma telefonunuz hesabı düz gəlməyən və ya düsturlardan çox uzaqlaşan cavabı rədd edir.",
+  "target_body": "Həftəlik tempiniz gündəlik fərqə çevrilir: arıqlamaq üçün saxlama kalorisindən aşağı, çəki artırmaq üçün yuxarı. Hesablanan hədəflər 800 ilə 6 000 kkal arasında qalır, ona görə irəliləyiş seçdiyiniz tempdən yavaş ola bilər. AI rəqəmləri dəqiqləşdirə bilər, amma yalnız bir az: telefonunuz onları qeydlərinizə, Enerji sərfinə və ya düstura yaxın saxlayır və hesabı düz gəlməyən cavabı rədd edir.",
   "target_formula": "Gündəlik fərq = həftəlik temp(kq) × 7 700 ÷ 7\n1 kq ≈ 7 700 kkal · 1 funt ≈ 3 500 kkal",
   "forecast_name": "Çəki proqnozu",
   "forecast_body": "Sabahdan kalori hədəfinizə əməl etsəniz, hədəf çəkinizə nə vaxt çata biləcəyinizi və son vaxtlardakı tempinizin sizi hara apardığını göstərir. Son 3 həftədə tam qeyd olunmuş 7 gün və əlavə olaraq 2 çəkilmə lazımdır. Daha yüngül bədənə daha az, daha ağır bədənə daha çox enerji lazımdır, ona görə irəliləyiş getdikcə yavaşlayır. Tarix aralığı proqnozun nə qədər qeyri-müəyyən olduğunu göstərir.",

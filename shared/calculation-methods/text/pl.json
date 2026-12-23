@@ -27,7 +27,7 @@
   "activity_factors": "Siedzący: 1,2 · Lekki: 1,375 · Umiarkowany: 1,465 · Aktywny: 1,55 · Bardzo aktywny: 1,725 · Extra aktywny: 1,9",
   "sec_target": "Cel kalorii dla celu",
   "target_name": "Cel i tempo",
-  "target_body": "Tygodniowe tempo zamienia się w dzienną różnicę: poniżej kalorii na utrzymanie, aby schudnąć, lub powyżej, aby przytyć. Obliczone cele mieszczą się zawsze między 800 a 6 000 kcal, więc postępy mogą być wolniejsze niż wybrane tempo. AI może doprecyzować liczby, ale telefon odrzuci odpowiedź, w której się nie zgadzają lub zbytnio odbiegają od wzorów.",
+  "target_body": "Tygodniowe tempo zamienia się w dzienną różnicę: poniżej kalorii na utrzymanie, aby schudnąć, lub powyżej, aby przytyć. Obliczone cele mieszczą się zawsze między 800 a 6 000 kcal, więc postępy mogą być wolniejsze niż wybrane tempo. AI może doprecyzować liczby, ale tylko trochę: telefon trzyma je blisko Twoich wpisów, opcji „Spalanie energii” lub wzoru i odrzuca odpowiedź, w której się nie zgadzają.",
   "target_formula": "Dzienna różnica = tygodniowe tempo(kg) × 7 700 ÷ 7\n1 kg ≈ 7 700 kcal · 1 lb ≈ 3 500 kcal",
   "forecast_name": "Prognoza wagi",
   "forecast_body": "Pokazuje, kiedy możesz osiągnąć wagę docelową, jeśli od jutra będziesz jeść zgodnie z celem kalorii, i dokąd prowadzi Twoje ostatnie tempo. Potrzeba 7 dni z pełnymi wpisami jedzenia z ostatnich 3 tygodni i 2 ważeń. Lżejsze ciało potrzebuje mniej energii, a cięższe więcej, więc z czasem postępy zwalniają. Zakres dat pokazuje, jak niepewna jest prognoza.",

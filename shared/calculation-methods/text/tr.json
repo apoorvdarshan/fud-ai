@@ -30,7 +30,7 @@
 
   "sec_target": "Hedefe yönelik kalori hedefi",
   "target_name": "Hedef ve tempo",
-  "target_body": "Haftalık temponuz günlük bir farka dönüşür: kilo vermek için koruma kalorisinin altında, kilo almak için üstünde. Hesaplanan hedefler 800 ile 6.000 kcal arasında kalır; bu yüzden ilerleme seçtiğiniz tempodan yavaş olabilir. Yapay zekâ sayılara ince ayar yapabilir, ama telefonunuz hesabı tutmayan veya formüllerden çok uzaklaşan bir yanıtı reddeder.",
+  "target_body": "Haftalık temponuz günlük bir farka dönüşür: kilo vermek için koruma kalorisinin altında, kilo almak için üstünde. Hesaplanan hedefler 800 ile 6.000 kcal arasında kalır; bu yüzden ilerleme seçtiğiniz tempodan yavaş olabilir. Yapay zekâ sayılara ince ayar yapabilir, ama yalnızca biraz: telefonunuz onları kayıtlarınıza, Enerji Yakımı’na veya formüle yakın tutar ve hesabı tutmayan bir yanıtı reddeder.",
   "target_formula": "Günlük fark = haftalık tempo(kg) × 7.700 ÷ 7\n1 kg ≈ 7.700 kcal · 1 lb ≈ 3.500 kcal",
   "forecast_name": "Kilo tahmini",
   "forecast_body": "Yarından itibaren kalori hedefinize uyarsanız hedef kilonuza ne zaman ulaşabileceğinizi ve son dönemdeki temponuzun sizi nereye götürdüğünü gösterir. Son 3 haftada eksiksiz kaydedilmiş 7 gün ve ayrıca 2 tartılma gerekir. Daha hafif bir vücut daha az, daha ağır bir vücut daha çok enerji ister; bu yüzden ilerleme zamanla yavaşlar. Tarih aralığı, tahminin ne kadar belirsiz olduğunu gösterir.",

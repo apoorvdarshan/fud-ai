@@ -16,7 +16,10 @@ import java.io.File
 internal object SharedAiPrompts {
     val file: File get() = RepoFiles.find("../../ios/calorietracker/Resources/SharedAI/${AiPrompts.ASSET_NAME}")
 
-    fun install() = AiPrompts.install { file.readText() }
+    fun install() {
+        AiPrompts.install { file.readText() }
+        CoachAppData.install { File(file.parentFile, CoachAppData.ASSET_NAME).readText() }
+    }
 }
 
 /** iOS's AIPromptsTests compares the same templates with the same examples. */

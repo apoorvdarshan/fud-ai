@@ -53,6 +53,7 @@ enum VoiceAssistantInstructions {
         lines += [
             "- Briefly announce visible app actions, then perform them. For data lookups, call the tool without a preamble and answer after you have the result.",
             "- Use the tools for anything in the app (logging, editing, deleting, opening screens, changing settings) instead of telling the user to tap.",
+            "- If the user asks how to do something in the app, where a setting is, or what the app can do, call get_app_guide instead of guessing. If a tool can do it, offer to do it for them.",
             "- Never invent numbers. Use get_app_state and the data tools when you need facts about the user's day or history.",
             "- When logging, omit the date unless the user specifies one. Use today or yesterday when the tool accepts relative dates; get_app_state reports the current local date, which can change during the session.",
             "- Ask one question at a time.",

@@ -13,6 +13,9 @@ struct ContentView: View {
     @Environment(ProfileStore.self) private var profileStore
     @Environment(ChatStore.self) private var chatStore
     @Environment(BodyMeasurementStore.self) private var bodyMeasurementStore
+    @Environment(ImportedHealthWorkoutStore.self) private var importedHealthWorkoutStore
+    @Environment(WeeklyChallengeStore.self) private var weeklyChallengeStore
+    @Environment(HealthKitManager.self) private var healthKitManager
     @Environment(\.scenePhase) private var scenePhase
     @State private var voiceAssistant = VoiceAssistantController.shared
     @State private var assistantNavigator = VoiceAssistantNavigator.shared
@@ -139,6 +142,24 @@ struct ContentView: View {
             }
     }
 
+    /// What Coach and the voice assistant can look up beyond the logs.
+    private var coachAppData: CoachAppDataSource {
+        let profileStore = profileStore, healthKitManager = healthKitManager
+        return CoachAppDataSource(
+            food: foodStore,
+            water: waterStore,
+            weight: weightStore,
+            bodyFat: bodyFatStore,
+            workouts: strengthWorkoutStore,
+            measurements: bodyMeasurementStore,
+            healthWorkouts: importedHealthWorkoutStore,
+            repeating: repeatingFoodStore,
+            challenge: weeklyChallengeStore,
+            profile: { profileStore.profile },
+            dailySteps: { await healthKitManager.fetchDailySteps(from: $0, through: $1) }
+        )
+    }
+
     /// Hands the app's stores to the voice assistant.
     private func attachVoiceAssistant() {
         let profileStore = profileStore
@@ -151,7 +172,8 @@ struct ContentView: View {
                 bodyFat: bodyFatStore,
                 workouts: strengthWorkoutStore,
                 profile: { profileStore.profile },
-                saveProfile: { $0.save() }
+                saveProfile: { $0.save() },
+                appData: coachAppData
             ),
             chat: chatStore,
             bodyMeasurements: bodyMeasurementStore
@@ -221,7 +243,7 @@ struct ContentView: View {
             }
 
             if !hiddenTabs.contains(.coach) {
-                ChatView()
+                ChatView(appData: coachAppData)
                     .tag(AppTab.coach)
                     .tabItem {
                         Image(systemName: "bubble.left.and.bubble.right.fill")

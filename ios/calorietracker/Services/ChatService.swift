@@ -70,7 +70,8 @@ struct ChatService {
         workoutPreferences: StrengthWorkoutPreferences? = nil,
         workoutAccessEnabled: Bool = false,
         exerciseLibrary: [ExerciseLibraryItem] = [],
-        proposals: CoachExerciseProposalCollector? = nil
+        proposals: CoachExerciseProposalCollector? = nil,
+        appData: CoachAppDataSource? = nil
     ) async throws -> String {
         if AIModeSettings.isHosted {
             return try await hostedCoachMessage(
@@ -90,7 +91,8 @@ struct ChatService {
                 workoutPreferences: workoutPreferences,
                 workoutAccessEnabled: workoutAccessEnabled,
                 exerciseLibrary: exerciseLibrary,
-                proposals: proposals
+                proposals: proposals,
+                appData: appData
             )
         }
 
@@ -127,7 +129,8 @@ struct ChatService {
             workoutPlanWeightUnit: weightMetric ? .kg : .lbs,
             workoutAccessEnabled: workoutAccessEnabled,
             exerciseLibrary: exerciseLibrary,
-            proposals: proposals
+            proposals: proposals,
+            appData: appData
         )
 
         let config = AIProviderSettings.currentConfig(requiresVision: imageData != nil)
@@ -390,6 +393,11 @@ struct ChatService {
         lines.append("## Formulas in use")
         lines.append("- BMR: \(bmrFormula). Current BMR ≈ \(Int(profile.bmr)) kcal/day")
         lines.append("- TDEE: BMR × activity multiplier ≈ \(Int(profile.tdee)) kcal/day")
+        let maintenance = CoachAppDataSource.maintenance(profile: profile, foods: foods, weights: weights)
+        lines.append(AIPrompts.text("coach.maintenance", [
+            "calories": "\(maintenance.calories)",
+            "basis": maintenance.isFromLogs ? "from their food and weight logs" : "a starting estimate from their profile",
+        ]))
         lines.append("- Calorie goal: \(profile.effectiveCalories) kcal/day")
         lines.append("- Macro targets: \(profile.effectiveProtein)g protein, \(profile.effectiveCarbs)g carbs, \(profile.effectiveFat)g fat")
         lines.append("")
@@ -451,7 +459,7 @@ struct ChatService {
                 "type": "function",
                 "function": [
                     "name": name,
-                    "description": CoachTools.toolDescriptions[name] ?? "",
+                    "description": CoachTools.toolDescription(for: name),
                     "parameters": CoachTools.parameterSchema(for: name),
                 ],
             ]
@@ -547,7 +555,7 @@ struct ChatService {
                           let id = call["id"] as? String else { continue }
                     let argsString = function["arguments"] as? String ?? "{}"
                     let args = (try? JSONSerialization.jsonObject(with: Data(argsString.utf8))) as? [String: Any] ?? [:]
-                    let result = tools.execute(name: name, arguments: args)
+                    let result = await tools.run(name: name, arguments: args)
                     messages.append([
                         "role": "tool",
                         "tool_call_id": id,
@@ -618,7 +626,7 @@ struct ChatService {
             }
             for (call, arguments) in validated {
                 input.append(OpenAIResponsesWire.toolOutput(
-                    callID: call.id, result: tools.execute(name: call.name, arguments: arguments)
+                    callID: call.id, result: await tools.run(name: call.name, arguments: arguments)
                 ))
             }
         }
@@ -644,7 +652,7 @@ struct ChatService {
         tools.availableToolNames.map { name -> [String: Any] in
             [
                 "name": name,
-                "description": CoachTools.toolDescriptions[name] ?? "",
+                "description": CoachTools.toolDescription(for: name),
                 "input_schema": CoachTools.parameterSchema(for: name),
             ]
         }
@@ -699,7 +707,7 @@ struct ChatService {
                 for use in toolUses {
                     guard let id = use["id"] as? String, let name = use["name"] as? String else { continue }
                     let input = (use["input"] as? [String: Any]) ?? [:]
-                    let result = tools.execute(name: name, arguments: input)
+                    let result = await tools.run(name: name, arguments: input)
                     toolResults.append([
                         "type": "tool_result",
                         "tool_use_id": id,
@@ -742,7 +750,7 @@ struct ChatService {
         let declarations: [[String: Any]] = tools.availableToolNames.map { name in
             [
                 "name": name,
-                "description": CoachTools.toolDescriptions[name] ?? "",
+                "description": CoachTools.toolDescription(for: name),
                 "parameters": CoachTools.parameterSchema(for: name),
             ]
         }
@@ -817,7 +825,7 @@ struct ChatService {
                 for call in functionCalls {
                     guard let name = call["name"] as? String else { continue }
                     let args = (call["args"] as? [String: Any]) ?? [:]
-                    let resultString = tools.execute(name: name, arguments: args)
+                    let resultString = await tools.run(name: name, arguments: args)
                     let resultObj = (try? JSONSerialization.jsonObject(with: Data(resultString.utf8))) ?? [:]
                     if let responsePart = geminiFunctionResponsePart(for: call, result: resultObj) {
                         responseParts.append(responsePart)
@@ -854,7 +862,8 @@ struct ChatService {
         workoutPreferences: StrengthWorkoutPreferences?,
         workoutAccessEnabled: Bool,
         exerciseLibrary: [ExerciseLibraryItem],
-        proposals: CoachExerciseProposalCollector?
+        proposals: CoachExerciseProposalCollector?,
+        appData: CoachAppDataSource?
     ) async throws -> String {
         try await AIGate.runWithHostedQuota(.coachMessage) {
             try await hostedCoachReply(
@@ -874,7 +883,8 @@ struct ChatService {
                 workoutPreferences: workoutPreferences,
                 workoutAccessEnabled: workoutAccessEnabled,
                 exerciseLibrary: exerciseLibrary,
-                proposals: proposals
+                proposals: proposals,
+                appData: appData
             )
         }
     }
@@ -896,7 +906,8 @@ struct ChatService {
         workoutPreferences: StrengthWorkoutPreferences?,
         workoutAccessEnabled: Bool,
         exerciseLibrary: [ExerciseLibraryItem],
-        proposals: CoachExerciseProposalCollector?
+        proposals: CoachExerciseProposalCollector?,
+        appData: CoachAppDataSource?
     ) async throws -> String {
         proposals?.reset()
         let systemPrompt = buildSystemPrompt(
@@ -924,7 +935,8 @@ struct ChatService {
             workoutPlanWeightUnit: weightMetric ? .kg : .lbs,
             workoutAccessEnabled: workoutAccessEnabled,
             exerciseLibrary: exerciseLibrary,
-            proposals: proposals
+            proposals: proposals,
+            appData: appData
         )
         return try await callHostedGemini(
             systemPrompt: systemPrompt,
@@ -974,7 +986,7 @@ struct ChatService {
                 for call in functionCalls {
                     guard let name = call["name"] as? String else { continue }
                     let args = (call["args"] as? [String: Any]) ?? [:]
-                    let resultString = tools.execute(name: name, arguments: args)
+                    let resultString = CoachToolResultLimiter.fit(await tools.run(name: name, arguments: args))
                     let resultObj = (try? JSONSerialization.jsonObject(with: Data(resultString.utf8))) ?? [:]
                     if let responsePart = geminiFunctionResponsePart(for: call, result: resultObj) {
                         responseParts.append(responsePart)

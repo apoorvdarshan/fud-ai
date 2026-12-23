@@ -50,12 +50,25 @@ class CoachTools(
      * Without it the proposal tools are not offered.
      */
     private val proposals: CoachProposalCollector? = null,
+    /**
+     * Water, steps, watch workouts, insights and the rest of [CoachAppData]. Without it those
+     * tools are not offered.
+     */
+    private val appData: CoachAppDataReader? = null,
     private val clock: Clock = Clock.systemDefaultZone()
 ) {
 
     /** The tools this instance offers: the data tools, plus the proposal tools for Coach chat. */
     val availableToolNames: List<String>
-        get() = TOOL_NAMES + if (proposals != null) PROPOSAL_TOOL_NAMES else emptyList()
+        get() = TOOL_NAMES + (if (appData != null) CoachAppData.toolNames else emptyList()) +
+            if (proposals != null) PROPOSAL_TOOL_NAMES else emptyList()
+
+    /** Any tool offered to the model. [execute] has the ones that need no waiting. */
+    suspend fun run(name: String, args: JSONObject): String =
+        appData?.answer(name, args.opt("from") as? String, args.opt("to") as? String)?.let(::json) ?: execute(name, args)
+
+    suspend fun run(name: String, args: Map<String, Any?>): String =
+        appData?.answer(name, args["from"] as? String, args["to"] as? String)?.let(::json) ?: execute(name, args)
 
     /** Android provider loops already deal in [JSONObject], so keep this adapter at the edge. */
     fun execute(name: String, args: JSONObject): String = execute(
@@ -227,32 +240,7 @@ class CoachTools(
                 "has_photo" to food.allImageFilenames.isNotEmpty()
             ).apply {
                 putIfPresent("serving_size_g", food.servingSizeGrams)
-                putIfPresent("sugar_g", food.sugar)
-                putIfPresent("added_sugar_g", food.addedSugar)
-                putIfPresent("fiber_g", food.fiber)
-                putIfPresent("saturated_fat_g", food.saturatedFat)
-                putIfPresent("monounsaturated_fat_g", food.monounsaturatedFat)
-                putIfPresent("polyunsaturated_fat_g", food.polyunsaturatedFat)
-                putIfPresent("cholesterol_mg", food.cholesterol)
-                putIfPresent("caffeine_mg", food.caffeine)
-                food.supplementalNutrients.forEach { (key, value) ->
-                    put("${key}_g", value)
-                }
-                putIfPresent("sodium_mg", food.sodium)
-                putIfPresent("potassium_mg", food.potassium)
-                putIfPresent("trans_fat_g", food.transFat)
-                putIfPresent("calcium_mg", food.calcium)
-                putIfPresent("iron_mg", food.iron)
-                putIfPresent("magnesium_mg", food.magnesium)
-                putIfPresent("zinc_mg", food.zinc)
-                putIfPresent("vitamin_a_mcg", food.vitaminA)
-                putIfPresent("vitamin_c_mg", food.vitaminC)
-                putIfPresent("vitamin_d_mcg", food.vitaminD)
-                putIfPresent("vitamin_b12_mcg", food.vitaminB12)
-                putIfPresent("vitamin_e_mg", food.vitaminE)
-                putIfPresent("vitamin_k_mcg", food.vitaminK)
-                putIfPresent("folate_mcg", food.folate)
-                putIfPresent("omega_3_g", food.omega3)
+                putAll(nutrients(food))
             }
         }
         return json(
@@ -939,6 +927,36 @@ class CoachTools(
     private data class RpeAggregate(var total: Double = 0.0, var count: Int = 0)
 
     companion object {
+        /** What is known about a food beyond its macros, named with the unit: "fiber_g". */
+        internal fun nutrients(food: FoodEntry): Map<String, Double> = buildMap {
+            listOf(
+                "sugar_g" to food.sugar,
+                "added_sugar_g" to food.addedSugar,
+                "fiber_g" to food.fiber,
+                "saturated_fat_g" to food.saturatedFat,
+                "monounsaturated_fat_g" to food.monounsaturatedFat,
+                "polyunsaturated_fat_g" to food.polyunsaturatedFat,
+                "cholesterol_mg" to food.cholesterol,
+                "caffeine_mg" to food.caffeine,
+                "sodium_mg" to food.sodium,
+                "potassium_mg" to food.potassium,
+                "trans_fat_g" to food.transFat,
+                "calcium_mg" to food.calcium,
+                "iron_mg" to food.iron,
+                "magnesium_mg" to food.magnesium,
+                "zinc_mg" to food.zinc,
+                "vitamin_a_mcg" to food.vitaminA,
+                "vitamin_c_mg" to food.vitaminC,
+                "vitamin_d_mcg" to food.vitaminD,
+                "vitamin_b12_mcg" to food.vitaminB12,
+                "vitamin_e_mg" to food.vitaminE,
+                "vitamin_k_mcg" to food.vitaminK,
+                "folate_mcg" to food.folate,
+                "omega_3_g" to food.omega3
+            ).forEach { (key, value) -> value?.takeIf { it.isFinite() }?.let { put(key, it) } }
+            food.supplementalNutrients.forEach { (key, value) -> put("${key}_g", value) }
+        }
+
         val NUTRITION_TOOL_NAMES = listOf(
             "get_data_summary",
             "get_weight_history",
@@ -974,6 +992,8 @@ class CoachTools(
             "name", "category", "equipment", "primary_muscles", "secondary_muscles", "instructions",
             "catalog_id", "date", "sets", "reps", "duration_minutes"
         )
+
+        fun toolDescription(name: String): String = CoachAppData.description(name) ?: TOOL_DESCRIPTIONS[name].orEmpty()
 
         val TOOL_DESCRIPTIONS: Map<String, String> = mapOf(
             "get_data_summary" to "Get a quick summary of the user's available data: total counts and earliest/latest dates for weights, body-fat readings, and food entries. Call this first when the user asks anything about their history range or data spanning more than 14 days.",
@@ -1013,6 +1033,7 @@ class CoachTools(
 
         /** One schema source is wrapped for Gemini, Anthropic, and OpenAI by [ChatService]. */
         fun parameterSchemaFor(toolName: String): Map<String, Any> {
+            CoachAppData.parameterSchema(toolName)?.let { return it }
             if (toolName == "get_data_summary" || toolName == "get_workout_preferences") {
                 return linkedMapOf("type" to "object", "properties" to emptyMap<String, Any>())
             }

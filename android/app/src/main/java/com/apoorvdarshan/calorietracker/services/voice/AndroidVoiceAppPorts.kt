@@ -23,6 +23,7 @@ import com.apoorvdarshan.calorietracker.models.WorkoutWeightUnit
 import com.apoorvdarshan.calorietracker.services.AndroidAppIconManager
 import com.apoorvdarshan.calorietracker.services.BarcodeProductLookup
 import com.apoorvdarshan.calorietracker.services.ai.CoachContext
+import com.apoorvdarshan.calorietracker.services.ai.CoachAppDataSource
 import com.apoorvdarshan.calorietracker.services.ai.CoachTools
 import com.apoorvdarshan.calorietracker.services.ai.FoodAnalysis
 import com.apoorvdarshan.calorietracker.ui.components.autoSaveMealPhotoIfEnabled
@@ -522,7 +523,8 @@ class AndroidVoiceAppPorts(
                 ExerciseRepository.get(container.appContext)
                     .includingActivities(workouts.customActivities + workouts.userExercises)
                     .exercises
-            }
+            },
+            appData = CoachAppDataSource(container)
         )
     }
 

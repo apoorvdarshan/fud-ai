@@ -1,6 +1,7 @@
 package com.apoorvdarshan.calorietracker.services.voice
 
 import android.content.Context
+import com.apoorvdarshan.calorietracker.services.ai.CoachAppData
 import com.apoorvdarshan.calorietracker.services.ai.CoachTools
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -90,10 +91,10 @@ object VoiceToolCatalog {
     }
 
     /** Coach's data tools, read-only, sharing Coach's descriptions and schemas. */
-    fun coachDataTools(): List<VoiceToolSpec> = CoachTools.TOOL_NAMES.map { name ->
+    fun coachDataTools(): List<VoiceToolSpec> = (CoachTools.TOOL_NAMES + CoachAppData.toolNames).map { name ->
         VoiceToolSpec(
             name = name,
-            description = CoachTools.TOOL_DESCRIPTIONS[name].orEmpty(),
+            description = CoachTools.toolDescription(name),
             parameters = toJsonElement(CoachTools.parameterSchemaFor(name)).jsonObject,
             effect = ToolEffect.READ,
             confirm = ToolConfirm.NEVER,

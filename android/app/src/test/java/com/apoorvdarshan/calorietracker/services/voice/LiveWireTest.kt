@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.services.voice
 
+import com.apoorvdarshan.calorietracker.services.ai.SharedAiPrompts
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.boolean
@@ -16,6 +17,10 @@ import org.junit.Test
 import java.util.Base64
 
 class LiveWireTest {
+    init {
+        SharedAiPrompts.install()
+    }
+
     private val tools = VoiceToolCatalog.declared(RepoFiles.catalog, workoutDiaryEnabled = true)
 
     private fun config(provider: LiveProvider) = LiveSessionConfig(

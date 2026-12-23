@@ -64,7 +64,7 @@ Its Dun & Bradstreet D-U-N-S Number is **311099925**, issued on **28 October 202
 - **Retryable analysis** — failed image analysis offers Retry and Cancel without limiting the number of retries
 
 ### Intelligence
-- **AI Coach tab** — multi-turn chat with memory. Coach can retrieve relevant profile, weight, body-fat, nutrition, workout, and explicitly logged fasting context, then answer questions like "what's my expected weight in 30 days?" or "how did my training go this week?". It never treats a missing meal log as proof that you fasted. Camera/photo attachments work on both platforms. Memory persists across launches; Reset starts a fresh conversation. Long-press any reply to copy.
+- **AI Coach tab** — multi-turn chat with memory. Coach can look up your weight, body fat, measurements, nutrients against your goals, water, steps, workouts (from the app or a watch), logged fasts, saved and planned foods, diet quality and health age, then answer questions like "what's my expected weight in 30 days?", "am I getting enough fiber?" or "how did my training go this week?". It also knows where everything is in the app, so you can ask how to do something. It never treats a missing meal log as proof that you fasted. Camera/photo attachments work on both platforms. Memory persists across launches; Reset starts a fresh conversation. Long-press any reply to copy.
 - **AI Access** — free Bring Your Own Key: pick provider, model, fallback, custom instructions, and speech language directly on device. (The optional Fud AI Premium proxy from earlier iOS versions has been discontinued.)
 - **Apple Intelligence fallback** — on supported iPhones, food-description analysis for text, voice-transcribed, and Siri food logs can use Apple Intelligence on-device as the final fallback after BYOK provider/fallback attempts fail.
 - **AI optional nutrient goals** — estimate detailed nutrient goals from profile data without changing calorie/protein/carbs/fat formulas.
@@ -180,7 +180,7 @@ Photo(s) / Text / Voice
   FoodStore.addEntry()  ──▶  UserDefaults (local) + Apple Health (optional)
 ```
 
-For the Coach chat, every turn builds a slim system prompt from your live profile, BMR formula in use, computed forecast, today's date/timezone, and a one-line snapshot of available data. Coach then pulls relevant ranges of weight, body fat, calorie totals, food entries, workouts, or explicitly logged fasting sessions on demand via tool calling — ask "what was my weight in March?" or "how did my completed fasts line up with training this week?" and it fetches only the slice it needs. Coach never infers fasting from gaps in the food log.
+For the Coach chat, every turn builds a slim system prompt from your live profile, BMR formula in use, computed forecast, today's date/timezone, and a one-line snapshot of available data. Coach then pulls relevant ranges of weight, body fat, measurements, nutrient totals, food entries, water, steps, workouts, or explicitly logged fasting sessions on demand via tool calling — ask "what was my weight in March?" or "how did my completed fasts line up with training this week?" and it fetches only the slice it needs. Coach never infers fasting from gaps in the food log.
 
 ## Screenshots
 

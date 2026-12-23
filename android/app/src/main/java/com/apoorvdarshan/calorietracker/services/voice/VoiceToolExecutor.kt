@@ -1293,7 +1293,7 @@ class VoiceToolExecutor(
     // MARK: - Coach data tools
 
     private suspend fun coachData(name: String, args: ToolArgs): JsonObject {
-        val raw = ports.coachTools().execute(name, plainArguments(args.raw))
+        val raw = ports.coachTools().run(name, plainArguments(args.raw))
         val fitted = ToolResultLimiter.fit(raw, MAX_TOOL_RESULT_CHARS)
         val payload = runCatching { Json.parseToJsonElement(fitted).jsonObject }.getOrNull()
             ?: return ToolResults.error(ToolError.ANALYSIS_FAILED, "The data could not be read.")

@@ -1,0 +1,245 @@
+{
+  "today": "2026-12-23",
+  "ranges": [
+    { "about": "both days given", "from": "2026-12-01", "to": "2026-12-07", "result": ["2026-12-01", "2026-12-07"] },
+    { "about": "swapped", "from": "2026-12-07", "to": "2026-12-01", "result": ["2026-12-01", "2026-12-07"] },
+    { "about": "later than today", "from": "2026-12-20", "to": "2027-01-05", "result": ["2026-12-20", "2026-12-23"] },
+    { "about": "all of it later than today", "from": "2027-01-01", "to": "2027-01-05", "result": ["2026-12-23", "2026-12-23"] },
+    { "about": "nothing given: the last 30 days", "from": null, "to": null, "result": ["2026-11-24", "2026-12-23"] },
+    { "about": "only the end", "from": null, "to": "2026-06-30", "result": ["2026-06-01", "2026-06-30"] },
+    { "about": "not dates", "from": "last week", "to": "yesterday", "result": ["2026-11-24", "2026-12-23"] },
+    { "about": "with a time", "from": "2026-12-01T08:00:00Z", "to": "2026-12-02T08:00:00Z", "result": ["2026-12-01", "2026-12-02"] },
+    { "about": "a year at most", "from": "2020-01-01", "to": "2026-12-23", "result": ["2025-12-23", "2026-12-23"] }
+  ],
+  "answers": [
+    {
+      "about": "Goals, days and an average that leaves out today",
+      "tool": "get_nutrition_totals", "from": "2026-12-21", "to": "2026-12-23",
+      "input": {
+        "calories": 2000, "protein": 150, "carbs": 200, "fat": 60,
+        "goals": [
+          { "key": "fiber_g", "amount": 30, "isLimit": false },
+          { "key": "trans_fat_g", "amount": 0, "isLimit": true },
+          { "key": "creatine_g", "amount": 0, "isLimit": false }
+        ],
+        "days": [
+          { "day": "2026-12-23", "calories": 400, "protein": 30, "carbs": 40, "fat": 10, "nutrients": {} },
+          { "day": "2026-12-22", "calories": 2101, "protein": 140.26, "carbs": 210, "fat": 70, "nutrients": { "fiber_g": 25.55 } },
+          { "day": "2026-12-21", "calories": 1900, "protein": 120, "carbs": 190, "fat": 65, "nutrients": {} },
+          { "day": "2026-12-20", "calories": 5000, "protein": 10, "carbs": 10, "fat": 10, "nutrients": {} }
+        ]
+      },
+      "answer": {
+        "from": "2026-12-21", "to": "2026-12-23",
+        "current_goals": {
+          "calories": 2000, "protein_g": 150, "carbs_g": 200, "fat_g": 60,
+          "nutrients": { "fiber_g": { "amount": 30, "type": "target" }, "trans_fat_g": { "amount": 0, "type": "limit" } }
+        },
+        "days_with_food": 3,
+        "average_per_day_with_food": { "calories": 2001, "protein_g": 130.1, "carbs_g": 200, "fat_g": 67.5, "fiber_g": 12.8 },
+        "average_leaves_out_today": true,
+        "days": [
+          { "date": "2026-12-21", "calories": 1900, "protein_g": 120, "carbs_g": 190, "fat_g": 65 },
+          { "date": "2026-12-22", "calories": 2101, "protein_g": 140.3, "carbs_g": 210, "fat_g": 70, "fiber_g": 25.6 },
+          { "date": "2026-12-23", "calories": 400, "protein_g": 30, "carbs_g": 40, "fat_g": 10 }
+        ]
+      }
+    },
+    {
+      "about": "Longer than 31 days: other nutrients only as averages",
+      "tool": "get_nutrition_totals", "from": "2026-11-01", "to": "2026-12-02",
+      "input": {
+        "calories": 2000, "protein": 150, "carbs": 200, "fat": 60, "goals": [],
+        "days": [{ "day": "2026-11-05", "calories": 1800, "protein": 100, "carbs": 200, "fat": 60, "nutrients": { "sodium_mg": 2200 } }]
+      },
+      "answer": {
+        "from": "2026-11-01", "to": "2026-12-02",
+        "current_goals": { "calories": 2000, "protein_g": 150, "carbs_g": 200, "fat_g": 60, "nutrients": {} },
+        "days_with_food": 1,
+        "average_per_day_with_food": { "calories": 1800, "protein_g": 100, "carbs_g": 200, "fat_g": 60, "sodium_mg": 2200 },
+        "average_leaves_out_today": false,
+        "days": [{ "date": "2026-11-05", "calories": 1800, "protein_g": 100, "carbs_g": 200, "fat_g": 60 }]
+      }
+    },
+    {
+      "about": "No food in the range",
+      "tool": "get_nutrition_totals", "from": "2026-12-01", "to": "2026-12-02",
+      "input": { "calories": 2000, "protein": 150, "carbs": 200, "fat": 60, "goals": [], "days": [] },
+      "answer": {
+        "from": "2026-12-01", "to": "2026-12-02",
+        "current_goals": { "calories": 2000, "protein_g": 150, "carbs_g": 200, "fat_g": 60, "nutrients": {} },
+        "days_with_food": 0, "days": []
+      }
+    },
+    {
+      "about": "Water, with only today logged",
+      "tool": "get_water_history", "from": "2026-12-22", "to": "2026-12-23",
+      "input": { "isTracked": true, "goalMl": 2000, "days": [{ "day": "2026-12-23", "amount": 750 }] },
+      "answer": {
+        "from": "2026-12-22", "to": "2026-12-23", "tracking_on": true, "goal_ml": 2000,
+        "days_with_water": 1, "days_goal_reached": 0, "average_ml": 750, "average_leaves_out_today": false,
+        "days": [{ "date": "2026-12-23", "ml": 750, "goal_reached": false }]
+      }
+    },
+    {
+      "about": "Water over days, in order, the goal exactly reached counts",
+      "tool": "get_water_history", "from": "2026-12-20", "to": "2026-12-23",
+      "input": {
+        "isTracked": false, "goalMl": 2000,
+        "days": [{ "day": "2026-12-22", "amount": 2000 }, { "day": "2026-12-20", "amount": 1001 }, { "day": "2026-12-23", "amount": 250 }]
+      },
+      "answer": {
+        "from": "2026-12-20", "to": "2026-12-23", "tracking_on": false, "goal_ml": 2000,
+        "days_with_water": 3, "days_goal_reached": 1, "average_ml": 1501, "average_leaves_out_today": true,
+        "days": [
+          { "date": "2026-12-20", "ml": 1001, "goal_reached": false },
+          { "date": "2026-12-22", "ml": 2000, "goal_reached": true },
+          { "date": "2026-12-23", "ml": 250, "goal_reached": false }
+        ]
+      }
+    },
+    {
+      "about": "Steps",
+      "tool": "get_steps", "from": "2026-12-21", "to": "2026-12-23",
+      "input": { "isConnected": true, "days": [{ "day": "2026-12-21", "amount": 8000 }, { "day": "2026-12-22", "amount": 10001 }, { "day": "2026-12-23", "amount": 900 }] },
+      "answer": {
+        "from": "2026-12-21", "to": "2026-12-23", "connected": true, "days_with_steps": 3,
+        "average_steps": 9001, "average_leaves_out_today": true,
+        "days": [{ "date": "2026-12-21", "steps": 8000 }, { "date": "2026-12-22", "steps": 10001 }, { "date": "2026-12-23", "steps": 900 }]
+      }
+    },
+    {
+      "about": "Steps without health access",
+      "tool": "get_steps", "from": "2026-12-21", "to": "2026-12-23",
+      "input": { "isConnected": false, "days": [] },
+      "answer": {
+        "from": "2026-12-21", "to": "2026-12-23", "connected": false,
+        "note": "Health data is not connected. The user can turn it on in Settings → Health & Data.",
+        "days_with_steps": 0, "days": []
+      }
+    },
+    {
+      "about": "Workouts from a watch, in the order they were done",
+      "tool": "get_health_workouts", "from": "2026-12-20", "to": "2026-12-23",
+      "input": {
+        "isConnected": true,
+        "workouts": [
+          { "day": "2026-12-22", "time": "18:05", "activity": "Swimming", "minutes": 40, "calories": null, "distanceMeters": null, "source": null },
+          { "day": "2026-12-22", "time": "07:30", "activity": "Running", "minutes": 31, "calories": 320, "distanceMeters": 5234.6, "source": "Garmin Connect" },
+          { "day": "2026-12-10", "time": "07:30", "activity": "Running", "minutes": 20, "calories": 200, "distanceMeters": null, "source": null }
+        ]
+      },
+      "answer": {
+        "from": "2026-12-20", "to": "2026-12-23", "connected": true, "count": 2, "total_minutes": 71,
+        "workouts": [
+          { "date": "2026-12-22", "time": "07:30", "activity": "Running", "minutes": 31, "calories": 320, "distance_km": 5.23, "source": "Garmin Connect" },
+          { "date": "2026-12-22", "time": "18:05", "activity": "Swimming", "minutes": 40 }
+        ]
+      }
+    },
+    {
+      "about": "Every measurement when no days are given",
+      "tool": "get_body_measurements", "from": null, "to": null,
+      "input": [
+        { "day": "2026-12-01", "values": { "waist_cm": 84.5, "waist_to_height": 0.4801136 }, "frame": null },
+        { "day": "2024-01-15", "values": { "waist_cm": 92, "wrist_cm": 17 }, "frame": "medium" }
+      ],
+      "answer": {
+        "count": 2,
+        "measurements": [
+          { "date": "2024-01-15", "waist_cm": 92, "wrist_cm": 17, "frame": "medium" },
+          { "date": "2026-12-01", "waist_cm": 84.5, "waist_to_height": 0.48 }
+        ]
+      }
+    },
+    {
+      "about": "Measurements of some days",
+      "tool": "get_body_measurements", "from": "2026-11-01", "to": "2026-12-23",
+      "input": [
+        { "day": "2026-12-01", "values": { "waist_cm": 84.5 }, "frame": null },
+        { "day": "2024-01-15", "values": { "waist_cm": 92 }, "frame": null }
+      ],
+      "answer": { "from": "2026-11-01", "to": "2026-12-23", "count": 1, "measurements": [{ "date": "2026-12-01", "waist_cm": 84.5 }] }
+    },
+    {
+      "about": "Favorites, repeating and planned food",
+      "tool": "get_saved_foods", "from": null, "to": null,
+      "input": {
+        "favorites": [{ "name": "Overnight oats", "calories": 380, "protein": 22.04, "carbs": 48, "fat": 11, "serving": "250 g" }],
+        "repeating": [
+          { "food": { "name": "Vitamin D", "calories": 0, "protein": 0, "carbs": 0, "fat": 0, "serving": null }, "meal": "breakfast", "weekdays": [1, 2, 3, 4, 5, 6, 7], "minuteOfDay": 450, "isPaused": false },
+          { "food": { "name": "Protein shake", "calories": 160, "protein": 30, "carbs": 5, "fat": 2, "serving": null }, "meal": "snack", "weekdays": [5, 1], "minuteOfDay": 1080, "isPaused": true }
+        ],
+        "planned": [
+          { "food": { "name": "Lasagna", "calories": 700, "protein": 35, "carbs": 60, "fat": 34, "serving": null }, "meal": "dinner", "day": "2026-12-26" },
+          { "food": { "name": "Salad", "calories": 250, "protein": 8, "carbs": 20, "fat": 15, "serving": null }, "meal": "lunch", "day": "2026-12-24" }
+        ]
+      },
+      "answer": {
+        "favorites_count": 1,
+        "favorites": [{ "name": "Overnight oats", "calories": 380, "protein_g": 22, "carbs_g": 48, "fat_g": 11, "serving": "250 g" }],
+        "repeating": [
+          { "name": "Vitamin D", "calories": 0, "protein_g": 0, "carbs_g": 0, "fat_g": 0, "meal": "breakfast", "days": "every day", "time": "07:30", "paused": false },
+          { "name": "Protein shake", "calories": 160, "protein_g": 30, "carbs_g": 5, "fat_g": 2, "meal": "snack", "days": "Mon, Fri", "time": "18:00", "paused": true }
+        ],
+        "planned": [
+          { "name": "Salad", "calories": 250, "protein_g": 8, "carbs_g": 20, "fat_g": 15, "meal": "lunch", "date": "2026-12-24" },
+          { "name": "Lasagna", "calories": 700, "protein_g": 35, "carbs_g": 60, "fat_g": 34, "meal": "dinner", "date": "2026-12-26" }
+        ]
+      }
+    },
+    {
+      "about": "Insights with everything known but water",
+      "tool": "get_insights", "from": null, "to": null,
+      "input": {
+        "streakDays": 12, "hasLoggedToday": true, "maintenance": 2450, "maintenanceFromLogs": true, "calorieGoal": 2000,
+        "isDietShown": true,
+        "dietLast7Days": { "score": 72, "grade": "good", "scoredDays": 6, "weakest": "fiber" },
+        "dietLast28Days": null,
+        "isHealthAgeShown": true,
+        "healthAge": {
+          "years": 29, "age": 31,
+          "factors": [{ "name": "weight", "years": -1.04, "isKnown": true }, { "name": "water", "years": 0, "isKnown": false }]
+        },
+        "challenge": {
+          "isJoined": false, "weekStart": "2026-12-21",
+          "points": { "workouts": 25, "nutrition": 60, "logging": 40, "water": 15 }, "lastWeekTotal": 410
+        }
+      },
+      "answer": {
+        "logging_streak_days": 12, "food_logged_today": true,
+        "energy": { "estimated_maintenance_calories": 2450, "based_on": "food and weight logs", "calorie_goal": 2000, "goal_minus_maintenance": -450 },
+        "diet_quality": {
+          "last_7_days": { "score_of_100": 72, "grade": "good", "days_scored": 6, "weakest_part": "fiber" },
+          "last_28_days": { "not_enough_data": true }
+        },
+        "health_age": { "health_age": 29, "real_age": 31, "years_added_by": { "weight": -1 }, "not_enough_data_for": ["water"] },
+        "challenge": {
+          "joined": false, "week_start": "2026-12-21", "points_this_week": 140, "most_points_in_a_week": 700,
+          "points_by_habit": { "workouts": 25, "calories_and_protein": 60, "logging_food": 40, "water": 15 },
+          "points_last_week": 410
+        }
+      }
+    },
+    {
+      "about": "Insights turned off, and a new user",
+      "tool": "get_insights", "from": null, "to": null,
+      "input": {
+        "streakDays": 0, "hasLoggedToday": false, "maintenance": 2300, "maintenanceFromLogs": false, "calorieGoal": 2500,
+        "isDietShown": false, "dietLast7Days": null, "dietLast28Days": null, "isHealthAgeShown": false, "healthAge": null,
+        "challenge": { "isJoined": true, "weekStart": "2026-12-21", "points": { "workouts": 0, "nutrition": 0, "logging": 0, "water": 0 }, "lastWeekTotal": 0 }
+      },
+      "answer": {
+        "logging_streak_days": 0, "food_logged_today": false,
+        "energy": { "estimated_maintenance_calories": 2300, "based_on": "profile details", "calorie_goal": 2500, "goal_minus_maintenance": 200 },
+        "diet_quality": { "turned_off_in_settings": true },
+        "health_age": { "turned_off_in_settings": true },
+        "challenge": {
+          "joined": true, "week_start": "2026-12-21", "points_this_week": 0, "most_points_in_a_week": 700,
+          "points_by_habit": { "workouts": 0, "calories_and_protein": 0, "logging_food": 0, "water": 0 },
+          "points_last_week": 0
+        }
+      }
+    }
+  ]
+}

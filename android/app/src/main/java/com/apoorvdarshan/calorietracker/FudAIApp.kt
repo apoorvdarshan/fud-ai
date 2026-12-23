@@ -45,6 +45,7 @@ import com.apoorvdarshan.calorietracker.models.CurrentMealSchedule
 import com.apoorvdarshan.calorietracker.models.WorkoutRestTimer
 import com.apoorvdarshan.calorietracker.models.WorkoutSession
 import com.apoorvdarshan.calorietracker.services.ai.AiPrompts
+import com.apoorvdarshan.calorietracker.services.ai.CoachAppData
 import com.apoorvdarshan.calorietracker.services.ai.ChatService
 import com.apoorvdarshan.calorietracker.services.ai.AnalysisProgressReporter
 import com.apoorvdarshan.calorietracker.services.ai.FoodAnalysis
@@ -356,6 +357,7 @@ class AppContainer(app: FudAIApp) {
     init {
         // Before anything that can write a prompt; the file itself is read on first use.
         AiPrompts.install { assetText(AiPrompts.ASSET_NAME) }
+        CoachAppData.install { assetText(CoachAppData.ASSET_NAME) }
     }
 
     val localModels = LocalModelManager(app, FoodAnalysisService.defaultClient)

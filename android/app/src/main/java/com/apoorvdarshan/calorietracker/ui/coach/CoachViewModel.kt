@@ -13,6 +13,7 @@ import com.apoorvdarshan.calorietracker.models.ChatMessage
 import com.apoorvdarshan.calorietracker.models.CoachProposalCollector
 import com.apoorvdarshan.calorietracker.models.WeightGoal
 import com.apoorvdarshan.calorietracker.models.WorkoutWeightUnit
+import com.apoorvdarshan.calorietracker.services.ai.CoachAppDataSource
 import com.apoorvdarshan.calorietracker.services.ai.AiError
 import com.apoorvdarshan.calorietracker.services.ai.CoachProposalApplier
 import kotlinx.coroutines.Dispatchers
@@ -152,7 +153,8 @@ class CoachViewModel(private val container: AppContainer) : ViewModel() {
                     workoutPlanWeightUnit = if (weightMetric) WorkoutWeightUnit.KG else WorkoutWeightUnit.LBS,
                     exerciseLibrary = exerciseLibrary,
                     // No cards that add exercises to a diary they have hidden.
-                    proposals = proposals.takeUnless { profile.trainsOutsideApp }
+                    proposals = proposals.takeUnless { profile.trainsOutsideApp },
+                    appData = CoachAppDataSource(container)
                 )
                 container.chatRepository.append(
                     ChatMessage(role = ChatMessage.Role.ASSISTANT, content = reply.trim(), proposals = proposals.proposals),

@@ -1,5 +1,7 @@
 package com.apoorvdarshan.calorietracker.services.voice
 
+import com.apoorvdarshan.calorietracker.services.ai.SharedAiPrompts
+import com.apoorvdarshan.calorietracker.services.ai.CoachAppData
 import com.apoorvdarshan.calorietracker.services.ai.CoachTools
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
@@ -27,6 +29,10 @@ internal object RepoFiles {
 }
 
 class VoiceToolCatalogTest {
+    init {
+        SharedAiPrompts.install()
+    }
+
     private val catalog = RepoFiles.catalog
 
     private fun executor() = VoiceToolExecutor(
@@ -68,8 +74,9 @@ class VoiceToolCatalogTest {
     @Test
     fun everyCoachDataToolIsDeclaredAndHandled() {
         val declared = VoiceToolCatalog.declared(catalog, workoutDiaryEnabled = true).map { it.name }
-        assertTrue(declared.containsAll(CoachTools.TOOL_NAMES))
-        assertTrue(executor().handledToolNames.containsAll(CoachTools.TOOL_NAMES))
+        val names = CoachTools.TOOL_NAMES + CoachAppData.toolNames
+        assertTrue(declared.containsAll(names))
+        assertTrue(executor().handledToolNames.containsAll(names))
         assertEquals(declared.size, declared.toSet().size)
     }
 

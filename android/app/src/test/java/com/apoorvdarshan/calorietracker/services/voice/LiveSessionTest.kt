@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.services.voice
 
+import com.apoorvdarshan.calorietracker.services.ai.SharedAiPrompts
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
@@ -22,6 +23,10 @@ import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.TimeUnit
 
 class LiveSessionTest {
+    init {
+        SharedAiPrompts.install()
+    }
+
     private val server = MockWebServer()
     private val client = OkHttpClient.Builder().readTimeout(0, TimeUnit.MILLISECONDS).build()
     private val userId = "\$RCAnonymousID:0123456789abcdef0123456789abcdef"

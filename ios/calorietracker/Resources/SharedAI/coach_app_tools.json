@@ -1,0 +1,189 @@
+{
+  "tools": [
+    {
+      "name": "get_nutrition_totals",
+      "description": "Daily totals of calories, protein, carbs and fat between two dates, with the user's calorie, macro and nutrient goals and the averages of the days with food. Ranges of up to 31 days also give each day's fiber, sugar, sodium, vitamins, minerals and other tracked nutrients; longer ranges give those as averages only. A nutrient missing from a day was not known for that food, it is not zero. Use for questions about hitting goals, protein, fiber, sodium or any other nutrient over days or weeks. Food planned for later days is not included.",
+      "range": "required"
+    },
+    {
+      "name": "get_water_history",
+      "description": "Water the user logged per day between two dates, in ml, with the daily goal and whether it was reached. Also says whether water tracking is on. A day without an entry had no water logged, which does not mean the user drank nothing.",
+      "range": "required"
+    },
+    {
+      "name": "get_steps",
+      "description": "Daily step counts between two dates from Apple Health or Health Connect, with the average. Says when step access is off. Steps are already part of the user's activity level, so never add calories for them.",
+      "range": "required"
+    },
+    {
+      "name": "get_health_workouts",
+      "description": "Workouts recorded by a watch or another app (runs, rides, swims, gym sessions) and shared through Apple Health or Health Connect, between two dates: day, start time, activity, minutes, and the calories, distance and source app when known. These are separate from the workouts logged in Fud AI, so check both when the user asks about their training. The same session can be in both; do not count it twice.",
+      "range": "required"
+    },
+    {
+      "name": "get_body_measurements",
+      "description": "Tape measurements over time in cm (neck, waist, hips, chest, upper arm, thigh, calf, wrist) with waist-to-hip, waist-to-height and a US-Navy body-fat estimate. Without dates it returns all of them. Use to see how a measurement has changed.",
+      "range": "optional"
+    },
+    {
+      "name": "get_saved_foods",
+      "description": "The user's favorite foods, the foods that log themselves on a schedule with their days and time, and the food already planned for the coming days. Use for meal ideas from food they like, and for questions about their plan or repeating foods.",
+      "range": "none"
+    },
+    {
+      "name": "get_insights",
+      "description": "What the app has worked out about the user: how many days in a row they have logged food, estimated maintenance calories with the daily deficit or surplus of their goal, the diet quality score of the last 7 and 28 days with its weakest part, health age with what moves it, and their own Challenge points this week. Use when the user asks about any of these, or how they are doing overall. Health age is an estimate, not a medical result.",
+      "range": "none"
+    },
+    {
+      "name": "get_app_guide",
+      "description": "Where everything is in the Fud AI app and how to do it, plus the user's current app settings such as units, reminders, water and fasting tracking and connected health data. Call this whenever the user asks how to do something in the app, where a setting is, what the app can do, or why they are not getting a reminder. Never guess where something is.",
+      "range": "none"
+    }
+  ],
+  "guide": [
+    {
+      "topic": "Log food",
+      "how": "On Home, tap + for Photo & Scan (Camera, Photos), Describe Meal (Text Input, Voice, Manual Entry) or Reuse Meal (Recent, Frequent, Favorites, Copy from Day). Camera and Voice also have their own buttons beside +. The camera reads barcodes too, and up to 10 photos can go into one meal. The + menu can be rearranged in Settings → App Settings → + Menu."
+    },
+    {
+      "topic": "Change or delete logged food",
+      "how": "Tap the food on Home to change its amount, nutrients, meal, date or photos. Swipe it left to delete it or make it a favorite. Press and hold to select several."
+    },
+    {
+      "topic": "Food that repeats",
+      "how": "Tap a logged food on Home, then Repeat…, and choose the days and time. It then logs itself. Pause, change or stop it in + → Reuse Meal → Recent, under Repeating."
+    },
+    {
+      "topic": "Plan food ahead",
+      "how": "On Home, open a later day, up to 14 days ahead, and add food as usual. It counts once that day comes."
+    },
+    {
+      "topic": "See what a meal does to the day before logging it",
+      "how": "On the review screen after a photo, text or barcode, tap What if?"
+    },
+    {
+      "topic": "Water",
+      "how": "Turn on Settings → Tracking & Notifications → Water Tracking, where the daily goal, unit and quick amounts also are. Then log it with + → Water on Home."
+    },
+    {
+      "topic": "Fasting",
+      "how": "Turn on Settings → Tracking & Notifications → Fasting Tracking. Then + → Start Fast on Home, and + → Fasting to end it."
+    },
+    {
+      "topic": "Calorie and macro goals",
+      "how": "Settings → Goals & Nutrition has the weight goal, goal weight, weekly change, activity level, Adaptive Goals and energy burn goals. Under Daily Targets, tap Calories, Protein, Carbs or Fat to set and lock it. Recalculate Goals works them out again. Calculation Methods explains the formulas."
+    },
+    {
+      "topic": "Goals for fiber, sodium, vitamins and other nutrients",
+      "ios": "Settings → Goals & Nutrition → Other Nutrients.",
+      "android": "Settings → Goals & Nutrition → Other Nutrient Goals."
+    },
+    {
+      "topic": "Choose the nutrients shown on Home",
+      "how": "On Home, tap View More, then Home Nutrient Cards."
+    },
+    {
+      "topic": "Log weight or body fat",
+      "how": "Progress → Log Weight or Log Body Fat. Old entries are in Weight History and Body Fat History on the same screen."
+    },
+    {
+      "topic": "Body measurements such as waist and hips",
+      "how": "Settings → Personal Info → Body Measurements."
+    },
+    {
+      "topic": "Sex, birthday, height, weight and allergies",
+      "how": "Settings → Personal Info. Allergen sensitivities there can also be read from a lab report."
+    },
+    {
+      "topic": "Charts, weekly recap and weight forecast",
+      "how": "Progress tab → Progress. Choose 1W to All or a custom range. Weight, body fat, workouts and steps have their own charts."
+    },
+    {
+      "topic": "Health age and diet quality",
+      "how": "Progress tab → Health. Each can be switched off in Settings → App Settings."
+    },
+    {
+      "topic": "Challenge",
+      "how": "Progress tab → Challenge. Points come from workouts, calories and protein, logging food, and water. Joining is optional and shows a public name on the leaderboard."
+    },
+    {
+      "topic": "Fud AI Wrapped, the year in review",
+      "how": "When it is ready, a banner at the top of the Progress tab opens it. Settings → Tracking & Notifications → Fud AI Wrapped switches it off or on."
+    },
+    {
+      "topic": "Workouts",
+      "how": "Workouts tab: plan exercises by day, log sets, reps, weight and RPE, calculate the calories burned, and switch to the exercise library. Training split, RPE scale, rest timer and the Walk & Run buttons are in Settings → Workout. Someone who trains elsewhere can turn on Settings → Goals & Nutrition → I work out outside Fud AI."
+    },
+    {
+      "topic": "Watch workouts, steps and health data",
+      "ios": "Settings → Health & Data → Apple Health. Workouts from Apple Watch, Garmin, Strava and other apps then show in Workouts and Progress, and steps in Progress.",
+      "android": "Settings → Health & Data → Health Connect. Workouts from a watch, Garmin, Strava, Samsung Health and other apps then show in Workouts and Progress, and steps in Progress."
+    },
+    {
+      "topic": "Bluetooth scale",
+      "how": "Settings → Health & Data → Bluetooth Scale. After that, step on the scale with Fud AI open."
+    },
+    {
+      "topic": "Reminders and notifications",
+      "ios": "Settings → Tracking & Notifications → Notifications: meals, water, daily summary, logging streak, weight, body fat, fasting goal, goal reached and app updates.",
+      "android": "Settings → Tracking & Notifications → Notifications: food log reminders, water, daily summary, weight, body fat, fasting goal, goal reached and app updates."
+    },
+    {
+      "topic": "When breakfast, lunch, dinner and snacks start",
+      "how": "Settings → Tracking & Notifications → Meal Times."
+    },
+    {
+      "topic": "AI: own key or a plan",
+      "how": "Settings → AI Access chooses between your own API key and a Fud AI plan, and has plans, credits and restore purchases. Settings → AI Models has the provider, model, backup, API keys, on-device models and Custom AI Instructions."
+    },
+    {
+      "topic": "Coach",
+      "how": "Coach tab: ask by typing, by voice or with a photo. The reset button at the top clears the chat. Custom AI Instructions in Settings → AI Models apply to Coach too."
+    },
+    {
+      "topic": "Talking to the app live",
+      "ios": "Tap the assistant button on Home. Settings → Voice Assistant has the provider, voice, language, mascot, saving conversations to Coach, and Open It Faster for Siri, Control Center and the Action button.",
+      "android": "Tap the assistant button on Home. Settings → Voice Assistant has the provider, voice, language, mascot, saving conversations to Coach, and Open It Faster for the Quick Settings tile and Home Screen widget."
+    },
+    {
+      "topic": "Voice typing",
+      "how": "Settings → Speech-to-Text has the provider, language, model, backup and offline models."
+    },
+    {
+      "topic": "Units",
+      "how": "Weight and height units are in Settings → Personal Info, water in Settings → Tracking & Notifications, calories or kilojoules and the first day of the week in Settings → App Settings."
+    },
+    {
+      "topic": "Language",
+      "ios": "iPhone Settings → Apps → Fud AI → Language. If Language is not there, first add a second language in iPhone Settings → General → Language & Region.",
+      "android": "Settings → App Settings → Language."
+    },
+    {
+      "topic": "Look and layout",
+      "how": "Settings → App Settings has Appearance, Theme Color, Haptics, Quick Actions, + Menu, Home Shortcuts and Tab Bar."
+    },
+    {
+      "topic": "USDA values and barcode product details",
+      "how": "Settings → App Settings → Product Information."
+    },
+    {
+      "topic": "Backup",
+      "ios": "Settings → Data Management → iCloud Backup. It is off until turned on.",
+      "android": "Settings → Data Management → Google Drive Backup. It is off until turned on."
+    },
+    {
+      "topic": "Export, import, delete data and free up space",
+      "how": "Settings → Data Management: Export Food Diary, Import Food Diary, Delete Food by Date, Clear Food Log, Delete All Data and Storage."
+    },
+    {
+      "topic": "Widgets, watch and shortcuts",
+      "ios": "Add the Fud AI, Fud AI Protein, Fud AI Water and Log Food widgets from the Home Screen's widget gallery. There is an Apple Watch app. Siri phrases are in + → Describe Meal → Siri Phrases.",
+      "android": "Add the Fud AI Calories, Fud AI Protein, Fud AI Today and Fud AI Water widgets from the Home Screen's widget list."
+    },
+    {
+      "topic": "Report a problem, ask for a feature or get help",
+      "how": "Settings → Help & Feedback has GitHub, Discord and email. Settings → Community has Discord and social pages."
+    }
+  ]
+}

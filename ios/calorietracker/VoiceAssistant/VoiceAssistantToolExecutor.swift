@@ -14,6 +14,8 @@ struct VoiceAssistantStores {
     /// The current profile and a way to save it (goal edits).
     let profile: () -> UserProfile
     let saveProfile: (UserProfile) -> Void
+    /// Water, steps, watch workouts, insights and the other lookups Coach has too.
+    var appData: CoachAppDataSource? = nil
 }
 
 /// The outcome of waiting for the user (photo picker, barcode scanner).
@@ -247,8 +249,8 @@ final class VoiceAssistantToolExecutor {
 
     func execute(name: String, arguments: [String: Any]) async -> [String: Any] {
         guard !isCancelled else { return Self.failure(.cancelled, "Cancelled.") }
-        if CoachTools.nutritionToolNames.contains(name) || CoachTools.workoutToolNames.contains(name) {
-            return coachTool(name, arguments: arguments)
+        if VoiceAssistantToolCatalog.coachToolNames(workoutDiaryEnabled: true).contains(name) {
+            return await coachTool(name, arguments: arguments)
         }
         let spec = specs.first { $0.name == name }
         if spec?.requiresWorkoutDiary == true, !workoutDiaryEnabled {
@@ -1692,7 +1694,7 @@ final class VoiceAssistantToolExecutor {
 
     // MARK: - Coach data tools
 
-    private func coachTool(_ name: String, arguments: [String: Any]) -> [String: Any] {
+    private func coachTool(_ name: String, arguments: [String: Any]) async -> [String: Any] {
         if CoachTools.workoutToolNames.contains(name), !workoutDiaryEnabled {
             return Self.failure(.workoutDiaryOff, "The workout diary is turned off.")
         }
@@ -1706,9 +1708,10 @@ final class VoiceAssistantToolExecutor {
             workoutPreferences: stores.workouts.preferences,
             workoutPlanWeightUnit: currentWeightUnit,
             workoutAccessEnabled: workoutDiaryEnabled,
-            exerciseLibrary: workoutDiaryEnabled ? stores.workouts.exerciseLibrary.exercises : []
+            exerciseLibrary: workoutDiaryEnabled ? stores.workouts.exerciseLibrary.exercises : [],
+            appData: stores.appData
         )
-        let output = LiveJSON.object(tools.execute(name: name, arguments: arguments)) ?? [:]
+        let output = LiveJSON.object(CoachToolResultLimiter.fit(await tools.run(name: name, arguments: arguments))) ?? [:]
         if let error = output["error"] as? String {
             return Self.failure(.invalidArguments, error)
         }

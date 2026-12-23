@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.services.voice
 
+import com.apoorvdarshan.calorietracker.services.ai.SharedAiPrompts
 import com.apoorvdarshan.calorietracker.models.ChatMessage
 import com.apoorvdarshan.calorietracker.models.FastingSession
 import com.apoorvdarshan.calorietracker.models.FoodEntry
@@ -41,6 +42,10 @@ import java.time.ZoneOffset
 import java.util.UUID
 
 class VoiceToolExecutorTest {
+    init {
+        SharedAiPrompts.install()
+    }
+
     private val ports = FakeVoiceAppPorts()
     private var nowMillis = 1_000_000L
 

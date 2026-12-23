@@ -336,7 +336,8 @@ private extension HealthAgeFactor {
     }
 }
 
-private extension HealthAgeReason {
+extension HealthAgeReason {
+    /// Nothing logged to judge it by yet.
     var isMissingData: Bool {
         switch self {
         case .dietNotEnoughDays, .waterTrackingOff, .waterNotEnoughLogs: true

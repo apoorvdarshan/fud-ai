@@ -79,7 +79,7 @@ enum VoiceAssistantToolCatalog {
 
     /// Coach's data tools offered to the assistant, honoring the workout gate.
     static func coachToolNames(workoutDiaryEnabled: Bool) -> [String] {
-        CoachTools.nutritionToolNames + (workoutDiaryEnabled ? CoachTools.workoutToolNames : [])
+        CoachTools.nutritionToolNames + CoachAppData.toolNames + (workoutDiaryEnabled ? CoachTools.workoutToolNames : [])
     }
 
     /// Every declaration for a session: catalog tools (without the workout ones
@@ -94,7 +94,7 @@ enum VoiceAssistantToolCatalog {
         let data = coachToolNames(workoutDiaryEnabled: workoutDiaryEnabled).map { name in
             LiveToolDeclaration(
                 name: name,
-                description: CoachTools.toolDescriptions[name] ?? "",
+                description: CoachTools.toolDescription(for: name),
                 parametersJSON: LiveJSON.string(CoachTools.parameterSchema(for: name))
             )
         }

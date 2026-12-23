@@ -41,9 +41,9 @@ struct VoiceAssistantToolTests {
         let onNames = on.map(\.name)
         let offNames = off.map(\.name)
 
-        #expect(onNames.count == specs.count + CoachTools.nutritionToolNames.count + CoachTools.workoutToolNames.count)
+        #expect(onNames.count == specs.count + CoachTools.nutritionToolNames.count + CoachAppData.toolNames.count + CoachTools.workoutToolNames.count)
         #expect(Set(onNames).count == onNames.count)
-        for name in CoachTools.nutritionToolNames { #expect(offNames.contains(name)) }
+        for name in CoachTools.nutritionToolNames + CoachAppData.toolNames { #expect(offNames.contains(name)) }
         for name in CoachTools.workoutToolNames { #expect(!offNames.contains(name)) }
         for spec in specs where spec.requiresWorkoutDiary { #expect(!offNames.contains(spec.name)) }
         #expect(Set(specs.filter(\.requiresWorkoutDiary).map(\.name)) == ["describe_workout", "log_workout", "log_cardio"])

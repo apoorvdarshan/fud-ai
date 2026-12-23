@@ -72,6 +72,14 @@ object CoachContext {
         lines.add("## Formulas in use")
         lines.add("- BMR: $bmrFormula. Current BMR ≈ ${profile.bmr.toInt()} kcal/day")
         lines.add("- TDEE: BMR × activity multiplier ≈ ${profile.tdee.toInt()} kcal/day")
+        val maintenance = CoachAppDataSource.maintenance(profile, foods, weights)
+        lines.add(
+            AiPrompts.text(
+                "coach.maintenance",
+                "calories" to maintenance.calories,
+                "basis" to if (maintenance.isFromLogs) "from their food and weight logs" else "a starting estimate from their profile"
+            )
+        )
         lines.add("- Calorie goal: ${profile.effectiveCalories} kcal/day")
         lines.add("- Macro targets: ${profile.effectiveProtein}g protein, ${profile.effectiveCarbs}g carbs, ${profile.effectiveFat}g fat")
         lines.add("")

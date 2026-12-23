@@ -29,6 +29,9 @@ struct CoachTools {
     /// Set only by Coach chat, which shows each proposal as a card the user must confirm.
     /// Without it the proposal tools are not offered.
     var proposals: CoachExerciseProposalCollector? = nil
+    /// Water, steps, watch workouts, insights and the rest of `CoachAppData`. Without it those
+    /// tools are not offered.
+    var appData: CoachAppDataSource? = nil
 
     static let nutritionToolNames: [String] = [
         "get_data_summary",
@@ -58,8 +61,9 @@ struct CoachTools {
     /// The provider schemas are built from this instance value, preventing any
     /// workout tool from being disclosed when the user has the diary disabled.
     var availableToolNames: [String] {
-        guard workoutAccessEnabled else { return Self.nutritionToolNames }
-        return Self.nutritionToolNames + Self.workoutToolNames + (proposals == nil ? [] : Self.proposalToolNames)
+        let data = Self.nutritionToolNames + (appData == nil ? [] : CoachAppData.toolNames)
+        guard workoutAccessEnabled else { return data }
+        return data + Self.workoutToolNames + (proposals == nil ? [] : Self.proposalToolNames)
     }
 
     /// Timer-era builds could store several completed sessions for one diary
@@ -84,6 +88,10 @@ struct CoachTools {
 
     /// Per-provider tool descriptions kept in one place so all three formats
     /// see the same human-readable text.
+    static func toolDescription(for name: String) -> String {
+        CoachAppData.descriptions[name] ?? toolDescriptions[name] ?? ""
+    }
+
     static let toolDescriptions: [String: String] = [
         "get_data_summary": "Get a quick summary of the user's available data: total counts and earliest/latest dates for weights, body-fat readings, and food entries. Call this first when the user asks anything about their history range or data spanning more than 14 days.",
         "get_weight_history": "Fetch weight entries between two dates (inclusive). Returns date + weight (kg + lbs). Use this when the user asks about specific past dates or weight trends older than the last 10 entries.",
@@ -122,6 +130,7 @@ struct CoachTools {
     /// ChatService, so no-argument workout tools never accidentally inherit a
     /// required date range.
     static func parameterSchema(for toolName: String) -> [String: Any] {
+        if let schema = CoachAppData.parameterSchema(for: toolName) { return schema }
         if ["get_data_summary", "get_workout_preferences"].contains(toolName) {
             return ["type": "object", "properties": [:]]
         }
@@ -207,6 +216,12 @@ struct CoachTools {
     }
 
     // MARK: - Execution
+
+    /// Any tool offered to the model. `execute` has the ones that need no waiting.
+    func run(name: String, arguments: [String: Any]) async -> String {
+        if let appData, let answer = await appData.answer(name: name, arguments: arguments) { return jsonString(answer) }
+        return execute(name: name, arguments: arguments)
+    }
 
     /// Turn a tool call into a JSON-encoded result string. Unknown tool names
     /// return a JSON error so the LLM can correct course rather than silently
@@ -386,38 +401,8 @@ struct CoachTools {
                 "source": entry.source.rawValue,
                 "has_photo": !entry.allImageFilenames.isEmpty || entry.imageData != nil || !entry.additionalImageData.isEmpty,
             ]
-            func add(_ key: String, _ value: Double?) {
-                if let value {
-                    payload[key] = value
-                }
-            }
-            add("serving_size_g", entry.servingSizeGrams)
-            add("sugar_g", entry.sugar)
-            add("added_sugar_g", entry.addedSugar)
-            add("fiber_g", entry.fiber)
-            add("saturated_fat_g", entry.saturatedFat)
-            add("monounsaturated_fat_g", entry.monounsaturatedFat)
-            add("polyunsaturated_fat_g", entry.polyunsaturatedFat)
-            add("cholesterol_mg", entry.cholesterol)
-            add("caffeine_mg", entry.caffeine)
-            for (key, value) in entry.supplementalNutrients {
-                payload["\(key)_g"] = value
-            }
-            add("sodium_mg", entry.sodium)
-            add("potassium_mg", entry.potassium)
-            add("trans_fat_g", entry.transFat)
-            add("calcium_mg", entry.calcium)
-            add("iron_mg", entry.iron)
-            add("magnesium_mg", entry.magnesium)
-            add("zinc_mg", entry.zinc)
-            add("vitamin_a_mcg", entry.vitaminA)
-            add("vitamin_c_mg", entry.vitaminC)
-            add("vitamin_d_mcg", entry.vitaminD)
-            add("vitamin_b12_mcg", entry.vitaminB12)
-            add("vitamin_e_mg", entry.vitaminE)
-            add("vitamin_k_mcg", entry.vitaminK)
-            add("folate_mcg", entry.folate)
-            add("omega_3_g", entry.omega3)
+            payload["serving_size_g"] = entry.servingSizeGrams
+            payload.merge(Self.nutrients(of: entry)) { current, _ in current }
             return payload
         }
         return jsonString([
@@ -426,6 +411,36 @@ struct CoachTools {
             "count": entries.count,
             "foods": entries,
         ])
+    }
+
+    /// What is known about a food beyond its macros, named with the unit: "fiber_g".
+    static func nutrients(of entry: FoodEntry) -> [String: Double] {
+        var nutrients: [String: Double] = [:]
+        nutrients["sugar_g"] = entry.sugar
+        nutrients["added_sugar_g"] = entry.addedSugar
+        nutrients["fiber_g"] = entry.fiber
+        nutrients["saturated_fat_g"] = entry.saturatedFat
+        nutrients["monounsaturated_fat_g"] = entry.monounsaturatedFat
+        nutrients["polyunsaturated_fat_g"] = entry.polyunsaturatedFat
+        nutrients["cholesterol_mg"] = entry.cholesterol
+        nutrients["caffeine_mg"] = entry.caffeine
+        nutrients["sodium_mg"] = entry.sodium
+        nutrients["potassium_mg"] = entry.potassium
+        nutrients["trans_fat_g"] = entry.transFat
+        nutrients["calcium_mg"] = entry.calcium
+        nutrients["iron_mg"] = entry.iron
+        nutrients["magnesium_mg"] = entry.magnesium
+        nutrients["zinc_mg"] = entry.zinc
+        nutrients["vitamin_a_mcg"] = entry.vitaminA
+        nutrients["vitamin_c_mg"] = entry.vitaminC
+        nutrients["vitamin_d_mcg"] = entry.vitaminD
+        nutrients["vitamin_b12_mcg"] = entry.vitaminB12
+        nutrients["vitamin_e_mg"] = entry.vitaminE
+        nutrients["vitamin_k_mcg"] = entry.vitaminK
+        nutrients["folate_mcg"] = entry.folate
+        nutrients["omega_3_g"] = entry.omega3
+        for (key, value) in entry.supplementalNutrients { nutrients["\(key)_g"] = value }
+        return nutrients
     }
 
     private func getFastingHistory(arguments: [String: Any]) -> String {

@@ -72,7 +72,8 @@ class ChatService(
         workoutPreferences: WorkoutPreferences = WorkoutPreferences(),
         workoutPlanWeightUnit: WorkoutWeightUnit = WorkoutWeightUnit.LBS,
         exerciseLibrary: List<ExerciseItem> = emptyList(),
-        proposals: CoachProposalCollector? = null
+        proposals: CoachProposalCollector? = null,
+        appData: CoachAppDataReader? = null
     ): String {
         val energyUnit = prefs.energyUnit.first()
         val userContext = prefs.userContext.first()
@@ -110,7 +111,8 @@ class ChatService(
             workoutPreferences = workoutPreferences,
             workoutPlanWeightUnit = workoutPlanWeightUnit,
             exerciseLibrary = exerciseLibrary,
-            proposals = proposals
+            proposals = proposals,
+            appData = appData
         )
 
         if (hosted != null && prefs.aiAccessMode.first() == AiAccessMode.HOSTED) {
@@ -334,7 +336,7 @@ class ChatService(
                 put("type", "function")
                 put("function", JSONObject().apply {
                     put("name", name)
-                    put("description", CoachTools.TOOL_DESCRIPTIONS[name] ?: "")
+                    put("description", CoachTools.toolDescription(name))
                     put("parameters", JSONObject(CoachTools.parameterSchemaFor(name)))
                 })
             })
@@ -417,7 +419,7 @@ class ChatService(
                     val id = call.optString("id").takeIf { it.isNotEmpty() } ?: continue
                     val argsString = function.optString("arguments", "{}")
                     val args = runCatching { JSONObject(argsString) }.getOrNull() ?: JSONObject()
-                    val result = tools.execute(name, args)
+                    val result = tools.run(name, args)
                     messages.put(JSONObject().apply {
                         put("role", "tool")
                         put("tool_call_id", id)
@@ -458,7 +460,7 @@ class ChatService(
         val declarations = JSONArray()
         tools.availableToolNames.forEach { name ->
             declarations.put(JSONObject().put("type", "function").put("name", name)
-                .put("description", CoachTools.TOOL_DESCRIPTIONS[name].orEmpty())
+                .put("description", CoachTools.toolDescription(name))
                 .put("strict", false).put("parameters", JSONObject(CoachTools.parameterSchemaFor(name))))
         }
         val turnInput = Json.parseToJsonElement(input.toString()).jsonArray.toMutableList()
@@ -476,7 +478,7 @@ class ChatService(
             if (turn.calls.any { !seenCalls.add(it.id) }) throw AiError.InvalidResponse
             turnInput.addAll(turn.items)
             for (call in turn.calls) {
-                turnInput.add(OpenAIResponsesWire.toolOutput(call.id, tools.execute(call.name, JSONObject(call.arguments.toString()))))
+                turnInput.add(OpenAIResponsesWire.toolOutput(call.id, tools.run(call.name, JSONObject(call.arguments.toString()))))
             }
         }
         throw AiError.Api("Coach exceeded the tool-call round limit. Try rephrasing your question.")
@@ -502,7 +504,7 @@ class ChatService(
         for (name in tools.availableToolNames) {
             toolsArr.put(JSONObject().apply {
                 put("name", name)
-                put("description", CoachTools.TOOL_DESCRIPTIONS[name] ?: "")
+                put("description", CoachTools.toolDescription(name))
                 put("input_schema", JSONObject(CoachTools.parameterSchemaFor(name)))
             })
         }
@@ -551,7 +553,7 @@ class ChatService(
                     val id = use.optString("id").takeIf { it.isNotEmpty() } ?: continue
                     val name = use.optString("name").takeIf { it.isNotEmpty() } ?: continue
                     val input = use.optJSONObject("input") ?: JSONObject()
-                    val result = tools.execute(name, input)
+                    val result = tools.run(name, input)
                     toolResults.put(JSONObject().apply {
                         put("type", "tool_result")
                         put("tool_use_id", id)
@@ -594,7 +596,7 @@ class ChatService(
         for (name in tools.availableToolNames) {
             declarations.put(JSONObject().apply {
                 put("name", name)
-                put("description", CoachTools.TOOL_DESCRIPTIONS[name] ?: "")
+                put("description", CoachTools.toolDescription(name))
                 put("parameters", JSONObject(CoachTools.parameterSchemaFor(name)))
             })
         }
@@ -640,7 +642,7 @@ class ChatService(
                 for (call in functionCalls) {
                     val name = call.optString("name").takeIf { it.isNotEmpty() } ?: continue
                     val args = call.optJSONObject("args") ?: JSONObject()
-                    val resultStr = tools.execute(name, args).let { result ->
+                    val resultStr = tools.run(name, args).let { result ->
                         maxToolResultChars?.let { ToolResultLimiter.fit(result, it) } ?: result
                     }
                     val resultObj = runCatching { JSONObject(resultStr) }.getOrNull() ?: JSONObject()

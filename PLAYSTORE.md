@@ -174,8 +174,10 @@ Fud AI reads daily steps from Health Connect, with the user's
 permission, to show today's step count on the Home screen and to
 support clearer burn and deficit context for nutrition and fitness
 tracking. Steps are used only for optional user-facing progress
-display and goal-related estimates inside Fud AI. This data is not
-used for diagnosis, treatment, clinical decisions, or medical advice.
+display, goal-related estimates, and AI Coach context when the user
+asks Coach or the voice assistant about their activity. This data is
+not used for diagnosis, treatment, clinical decisions, or medical
+advice.
 ```
 
 #### Activity — Exercise
@@ -188,8 +190,10 @@ Health, or Fitbit) appear as read-only history in the Workouts diary
 and Progress tab: activity type, time, duration, distance when
 available, active calories, and the recording app. Sessions written
 by Fud AI itself are skipped, so calories are never counted twice.
-Imported sessions stay on the device, are never written back, and do
-not change calorie goals. This data is not used for diagnosis,
+Imported sessions are stored only on the device, are never written
+back, and do not change calorie goals. They are also AI Coach context
+when the user asks Coach or the voice assistant about their training.
+This data is not used for diagnosis,
 treatment, clinical decisions, or medical advice.
 ```
 

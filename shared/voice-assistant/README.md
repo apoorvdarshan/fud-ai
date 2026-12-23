@@ -86,8 +86,9 @@ latest frame with each user turn and before capture decisions); xAI and GPT-Live
   in a second `session.update` and its input transcription
   (`qwen3-asr-flash-realtime`) in a third; Qwen reads only audio-transcript
   deltas as captions and drops camera frames until audio has been sent. The declared set is `tools.json`
-  plus the Coach data tools; tools marked `"workout": true` and the Coach
-  workout tools are left out when the workout diary is turned off.
+  plus the Coach data tools (the logs, and the lookups of
+  [`shared/coach-data`](../coach-data/README.md)); tools marked `"workout": true`
+  and the Coach workout tools are left out when the workout diary is turned off.
 
 ### GPT-Live
 
@@ -115,7 +116,8 @@ so opening the microphone does not wait for diary reads or forecast calculations
 Rules given to the model: briefly announce visible app actions, then do
 them; perform read-only lookups without a preamble; use tools for anything
 in the app instead of telling the user to tap;
-never invent numbers (use the data tools); one question at a time; after a
+never invent numbers (use the data tools); look up where things are in the app
+with `get_app_guide` instead of guessing; one question at a time; after a
 draft, read back the main items and total calories; never call a tool with
 `user_confirmed: true` unless the user agreed to that exact change.
 

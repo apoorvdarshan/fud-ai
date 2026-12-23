@@ -6,6 +6,9 @@ import UIKit
 /// weight history, food log, computed forecast, and workout diary. Handles multi-turn
 /// chat with memory, a reset button, and prompt chips.
 struct ChatView: View {
+    /// What Coach can look up beyond the logs below.
+    let appData: CoachAppDataSource
+
     @Environment(ChatStore.self) private var chatStore
     @Environment(ProfileStore.self) private var profileStore
     @Environment(WeightStore.self) private var weightStore
@@ -603,7 +606,8 @@ struct ChatView: View {
                     workoutAccessEnabled: true,
                     exerciseLibrary: strengthWorkoutStore.exerciseLibrary.exercises,
                     // No cards that add exercises to a diary they have hidden.
-                    proposals: userProfile.trainsOutsideApp ? nil : proposals
+                    proposals: userProfile.trainsOutsideApp ? nil : proposals,
+                    appData: appData
                 )
                 guard resetRevision == chatStore.resetRevision else { return }
                 chatStore.append(ChatMessage(

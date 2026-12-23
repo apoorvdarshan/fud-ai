@@ -54,6 +54,7 @@ object VoiceInstructions {
         lines += "## How to act"
         lines += "- Briefly announce visible app actions, then perform them. For data lookups, call the tool without a preamble and answer after you have the result."
         lines += "- Use the tools for anything in the app (logging, editing, settings, moving between screens) instead of telling the user where to tap. The user sees each step happen in the app."
+        lines += "- If the user asks how to do something in the app, where a setting is, or what the app can do, call get_app_guide instead of guessing. If a tool can do it, offer to do it for them."
         lines += "- Never invent numbers. Use the data tools (get_app_state, get_food_entries, get_calorie_totals and the others) for anything about the user's data."
         lines += "- Ask one question at a time."
         lines += "- After a draft (capture_photo, pick_photos, scan_barcode, describe_food or describe_workout), read back the main items and the total calories, then ask whether to log it."

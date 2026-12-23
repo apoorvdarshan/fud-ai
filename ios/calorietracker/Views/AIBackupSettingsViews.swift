@@ -198,7 +198,7 @@ struct ModelEditor: View {
                     if let choice, let draft {
                         ModelNameRow(
                             group: group, choice: choice, identifier: identifier,
-                            edit: { self.choice = ModelChoice(choice.provider, $0) },
+                            name: Binding(get: { self.choice?.model ?? "" }, set: { self.choice = ModelChoice(choice.provider, $0) }),
                             pick: { self.choice = ModelChoice(choice.provider, $0) }
                         )
                         if choice.provider.usesConfigurableRequestTimeout { ServerRow(url: $server, identifier: identifier) }

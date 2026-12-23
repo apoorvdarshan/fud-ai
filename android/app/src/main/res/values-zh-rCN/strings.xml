@@ -726,7 +726,6 @@
     <string name="model_photos">照片和图像</string>
     <string name="model_text">文本和聊天</string>
     <string name="model_backup">备用</string>
-    <string name="model_same">与照片主模型相同</string>
     <string name="model_no_matches">没有匹配的模型</string>
     <string name="model_keys">API 密钥</string>
     <string name="model_advanced">高级设置</string>
@@ -1613,7 +1612,6 @@
     <string name="analysis_stage_requesting">正在等待 AI 提供商…</string>
     <string name="analysis_stage_responding">正在读取响应…</string>
     <string name="analysis_stage_validating">正在检查营养数据…</string>
-    <string name="analysis_stage_fallback_attempt">正在尝试备用模型（第 %1$d 次）…</string>
     <string name="analysis_elapsed_seconds">已用时 %1$d 秒</string>
     <string name="coach_analyze_image_default">分析这张图片。</string>
     <string name="delete_food_preview">预览</string>

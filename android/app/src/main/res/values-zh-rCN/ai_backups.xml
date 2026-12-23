@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings > AI Models: the backups of Photos & Images and Text & Chat -->
+    <string name="model_same_as_photos">与“照片和图像”相同</string>
+    <string name="model_backup_number">备用 %1$d</string>
+    <string name="model_add_backup">添加备用模型</string>
+    <string name="model_remove_backup">移除备用模型</string>
+    <string name="model_choose">选择</string>
+    <string name="model_order_note">上一个模型失败或达到限额时，从上到下依次尝试。</string>
+    <string name="model_repeated">上方已使用，因此会跳过</string>
+
+    <!-- Settings > AI Models > Free Options -->
+    <string name="free_options_title">免费选项</string>
+    <string name="free_options_gemini">每日免费限额比 Gemini Flash 高得多，最适合入门。</string>
+    <string name="free_options_groq">限额与 Gemini 分开计算，适合作为备用。每次扫描最多 3 张照片。</string>
+    <string name="free_options_openrouter">每日免费限额较少，适合作为最后的备用。</string>
+    <string name="free_options_use">使用此模型</string>
+    <string name="free_options_use_primary">设为主要模型</string>
+    <string name="free_options_use_backup">添加为备用</string>
+    <string name="free_options_order">每个模型都有各自的限额，按顺序多添加几个，免费扫描就能用得更久。</string>
+    <string name="free_options_limits">限额会变动，请向提供商确认当前限额。</string>
+    <string name="free_options_google">使用免费层级时，Google 可能会用你发送的内容改进其产品。</string>
+
+    <!-- While another model is tried, and when all of them failed -->
+    <string name="analysis_stage_trying">正在尝试 %1$s…</string>
+    <string name="ai_error_all_failed">%1$s 和所有备用模型均失败。%2$s</string>
+    <string name="ai_limit_add_backup">添加备用模型</string>
+    <string name="ai_limit_hosted">让 Fud AI 运行 AI</string>
+    <string name="ai_limit_meal_kept">你的餐食仍在这里</string>
+</resources>

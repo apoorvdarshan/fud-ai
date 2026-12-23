@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings > AI Models: the backups of Photos & Images and Text & Chat -->
+    <string name="model_same_as_photos">مثل الصور واللقطات</string>
+    <string name="model_backup_number">الاحتياطي %1$d</string>
+    <string name="model_add_backup">إضافة نموذج احتياطي</string>
+    <string name="model_remove_backup">إزالة النموذج الاحتياطي</string>
+    <string name="model_choose">اختيار</string>
+    <string name="model_order_note">تُجرَّب من الأعلى إلى الأسفل عندما يفشل النموذج السابق أو يبلغ حدّه.</string>
+    <string name="model_repeated">مستخدم أعلاه، لذلك يُتخطّى</string>
+
+    <!-- Settings > AI Models > Free Options -->
+    <string name="free_options_title">خيارات مجانية</string>
+    <string name="free_options_gemini">حدّه اليومي المجاني أعلى بكثير من Gemini Flash. الأفضل للبدء.</string>
+    <string name="free_options_groq">حدّه منفصل عن حدّ Gemini، لذلك هو احتياطي جيد. حتى 3 صور لكل عملية مسح.</string>
+    <string name="free_options_openrouter">حدّ يومي مجاني صغير. احتياطي أخير جيد.</string>
+    <string name="free_options_use">استخدام هذا النموذج</string>
+    <string name="free_options_use_primary">استخدام كنموذج أساسي</string>
+    <string name="free_options_use_backup">إضافة كنموذج احتياطي</string>
+    <string name="free_options_order">لكل نموذج حدّه الخاص، لذلك تدوم عمليات المسح المجانية أطول عند إضافة عدة نماذج بالترتيب.</string>
+    <string name="free_options_limits">تتغير الحدود. تحقق من الحدود الحالية لدى المزود.</string>
+    <string name="free_options_google">في الفئة المجانية، قد تستخدم Google ما ترسله لتحسين منتجاتها.</string>
+
+    <!-- While another model is tried, and when all of them failed -->
+    <string name="analysis_stage_trying">جارٍ تجربة %1$s…</string>
+    <string name="ai_error_all_failed">فشل %1$s وكل النماذج الاحتياطية. %2$s</string>
+    <string name="ai_limit_add_backup">إضافة نموذج احتياطي</string>
+    <string name="ai_limit_hosted">دع Fud AI يشغّل الذكاء الاصطناعي</string>
+    <string name="ai_limit_meal_kept">وجبتك ما زالت هنا</string>
+</resources>

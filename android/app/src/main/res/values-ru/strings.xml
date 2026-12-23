@@ -695,7 +695,6 @@
     <string name="model_photos">Фото и изображения</string>
     <string name="model_text">Текст и чат</string>
     <string name="model_backup">Резервная</string>
-    <string name="model_same">Как основная для фото</string>
     <string name="model_no_matches">Подходящих моделей нет</string>
     <string name="model_keys">Ключи API</string>
     <string name="model_advanced">Расширенные настройки</string>
@@ -1659,7 +1658,6 @@
     <string name="analysis_stage_requesting">Ожидание ответа ИИ-провайдера…</string>
     <string name="analysis_stage_responding">Чтение ответа…</string>
     <string name="analysis_stage_validating">Проверка данных о питании…</string>
-    <string name="analysis_stage_fallback_attempt">Пробуем резервную модель (попытка %1$d)…</string>
     <string name="analysis_elapsed_seconds">Прошло %1$d с</string>
     <string name="coach_analyze_image_default">Проанализируй это изображение.</string>
     <string name="delete_food_preview">Предпросмотр</string>

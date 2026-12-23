@@ -750,7 +750,6 @@
     <string name="model_photos">Zdjęcia i obrazy</string>
     <string name="model_text">Tekst i czat</string>
     <string name="model_backup">Zapasowy</string>
-    <string name="model_same">Jak główny model zdjęć</string>
     <string name="model_no_matches">Brak pasujących modeli</string>
     <string name="model_keys">Klucze API</string>
     <string name="model_advanced">Ustawienia zaawansowane</string>
@@ -1660,7 +1659,6 @@
     <string name="analysis_stage_requesting">Oczekiwanie na dostawcę AI…</string>
     <string name="analysis_stage_responding">Odczytywanie odpowiedzi…</string>
     <string name="analysis_stage_validating">Sprawdzanie wartości odżywczych…</string>
-    <string name="analysis_stage_fallback_attempt">Przełączanie na model zapasowy (próba %1$d)…</string>
     <string name="analysis_elapsed_seconds">Minęło %1$d s</string>
     <string name="coach_analyze_image_default">Przeanalizuj to zdjęcie.</string>
     <string name="delete_food_preview">Podgląd</string>

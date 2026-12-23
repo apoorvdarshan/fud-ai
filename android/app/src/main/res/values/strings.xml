@@ -448,7 +448,6 @@
     <string name="analysis_stage_on_device">Running on your device…</string>
     <string name="analysis_stage_responding">Reading the response…</string>
     <string name="analysis_stage_validating">Checking the nutrition data…</string>
-    <string name="analysis_stage_fallback_attempt">Trying the backup model (attempt %1$d)…</string>
     <string name="analysis_stage_barcode">Looking up the barcode…</string>
     <string name="analysis_elapsed_seconds">%1$d s elapsed</string>
     <string name="analysis_estimate_range">Usually takes about %1$d–%2$d s</string>
@@ -796,7 +795,6 @@
     <string name="model_photos">Photos &amp; Images</string>
     <string name="model_text">Text &amp; Chat</string>
     <string name="model_backup">Backup</string>
-    <string name="model_same">Same as photo primary</string>
     <string name="model_no_matches">No matching models</string>
     <string name="model_keys">API Keys</string>
     <string name="model_advanced">Advanced Settings</string>

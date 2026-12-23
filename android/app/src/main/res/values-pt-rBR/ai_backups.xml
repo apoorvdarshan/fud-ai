@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings > AI Models: the backups of Photos & Images and Text & Chat -->
+    <string name="model_same_as_photos">Igual a Fotos e imagens</string>
+    <string name="model_backup_number">Reserva %1$d</string>
+    <string name="model_add_backup">Adicionar reserva</string>
+    <string name="model_remove_backup">Remover reserva</string>
+    <string name="model_choose">Escolher</string>
+    <string name="model_order_note">São tentados de cima para baixo quando o anterior falha ou atinge o limite.</string>
+    <string name="model_repeated">Já usado acima, então é ignorado</string>
+
+    <!-- Settings > AI Models > Free Options -->
+    <string name="free_options_title">Opções gratuitas</string>
+    <string name="free_options_gemini">Um limite diário gratuito bem maior que o do Gemini Flash. O melhor para começar.</string>
+    <string name="free_options_groq">O limite é separado do Gemini, então é uma boa reserva. Até 3 fotos por scan.</string>
+    <string name="free_options_openrouter">Um limite diário gratuito pequeno. Uma boa última reserva.</string>
+    <string name="free_options_use">Usar este modelo</string>
+    <string name="free_options_use_primary">Usar como principal</string>
+    <string name="free_options_use_backup">Adicionar como reserva</string>
+    <string name="free_options_order">Cada modelo tem seu próprio limite, então com alguns em ordem os scans grátis duram mais.</string>
+    <string name="free_options_limits">Os limites mudam. Confira os atuais com o provedor.</string>
+    <string name="free_options_google">No nível gratuito, o Google pode usar o que você envia para melhorar os produtos dele.</string>
+
+    <!-- While another model is tried, and when all of them failed -->
+    <string name="analysis_stage_trying">Tentando %1$s…</string>
+    <string name="ai_error_all_failed">%1$s e todas as reservas falharam. %2$s</string>
+    <string name="ai_limit_add_backup">Adicionar reserva</string>
+    <string name="ai_limit_hosted">Deixar a IA com o Fud AI</string>
+    <string name="ai_limit_meal_kept">Sua refeição ainda está aqui</string>
+</resources>

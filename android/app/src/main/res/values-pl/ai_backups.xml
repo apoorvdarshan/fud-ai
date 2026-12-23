@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings > AI Models: the backups of Photos & Images and Text & Chat -->
+    <string name="model_same_as_photos">Takie same jak Zdjęcia i obrazy</string>
+    <string name="model_backup_number">Zapasowy %1$d</string>
+    <string name="model_add_backup">Dodaj model zapasowy</string>
+    <string name="model_remove_backup">Usuń model zapasowy</string>
+    <string name="model_choose">Wybierz</string>
+    <string name="model_order_note">Wypróbowywane od góry do dołu, gdy poprzedni zawiedzie lub wyczerpie limit.</string>
+    <string name="model_repeated">Jest już wyżej, więc zostanie pominięty</string>
+
+    <!-- Settings > AI Models > Free Options -->
+    <string name="free_options_title">Bezpłatne opcje</string>
+    <string name="free_options_gemini">Znacznie wyższy bezpłatny limit dzienny niż Gemini Flash. Najlepszy na początek.</string>
+    <string name="free_options_groq">Ma osobny limit niż Gemini, więc dobrze sprawdza się jako zapasowy. Do 3 zdjęć na skan.</string>
+    <string name="free_options_openrouter">Niewielki bezpłatny limit dzienny. Dobry jako ostatni zapasowy.</string>
+    <string name="free_options_use">Użyj tego modelu</string>
+    <string name="free_options_use_primary">Użyj jako głównego</string>
+    <string name="free_options_use_backup">Dodaj jako zapasowy</string>
+    <string name="free_options_order">Każdy model ma własny limit, więc z kilkoma po kolei darmowe skany wystarczą na dłużej.</string>
+    <string name="free_options_limits">Limity się zmieniają. Aktualne sprawdzisz u dostawcy.</string>
+    <string name="free_options_google">Na bezpłatnym poziomie Google może wykorzystywać to, co wysyłasz, do ulepszania swoich produktów.</string>
+
+    <!-- While another model is tried, and when all of them failed -->
+    <string name="analysis_stage_trying">Wypróbowywanie: %1$s…</string>
+    <string name="ai_error_all_failed">%1$s i wszystkie modele zapasowe zawiodły. %2$s</string>
+    <string name="ai_limit_add_backup">Dodaj model zapasowy</string>
+    <string name="ai_limit_hosted">Powierz AI aplikacji Fud AI</string>
+    <string name="ai_limit_meal_kept">Twój posiłek nadal tu jest</string>
+</resources>

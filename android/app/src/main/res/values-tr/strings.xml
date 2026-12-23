@@ -723,7 +723,6 @@
     <string name="model_photos">Fotoğraflar ve görseller</string>
     <string name="model_text">Metin ve sohbet</string>
     <string name="model_backup">Yedek</string>
-    <string name="model_same">Fotoğrafların birincil modeliyle aynı</string>
     <string name="model_no_matches">Eşleşen model yok</string>
     <string name="model_keys">API anahtarları</string>
     <string name="model_advanced">Gelişmiş ayarlar</string>
@@ -1639,7 +1638,6 @@
     <string name="analysis_stage_requesting">Yapay zekâ sağlayıcısı bekleniyor…</string>
     <string name="analysis_stage_responding">Yanıt okunuyor…</string>
     <string name="analysis_stage_validating">Besin değerleri kontrol ediliyor…</string>
-    <string name="analysis_stage_fallback_attempt">Yedek model deneniyor (%1$d. deneme)…</string>
     <string name="analysis_elapsed_seconds">%1$d sn geçti</string>
     <string name="coach_analyze_image_default">Bu görseli analiz et.</string>
     <string name="delete_food_preview">Önizleme</string>

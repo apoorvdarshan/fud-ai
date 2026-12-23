@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings > AI Models: the backups of Photos & Images and Text & Chat -->
+    <string name="model_same_as_photos">Igual que Fotos e imágenes</string>
+    <string name="model_backup_number">Respaldo %1$d</string>
+    <string name="model_add_backup">Añadir respaldo</string>
+    <string name="model_remove_backup">Quitar respaldo</string>
+    <string name="model_choose">Elegir</string>
+    <string name="model_order_note">Se prueban de arriba abajo cuando el anterior falla o llega a su límite.</string>
+    <string name="model_repeated">Ya está más arriba, así que se omite</string>
+
+    <!-- Settings > AI Models > Free Options -->
+    <string name="free_options_title">Opciones gratuitas</string>
+    <string name="free_options_gemini">Un límite diario gratuito mucho mayor que el de Gemini Flash. Lo mejor para empezar.</string>
+    <string name="free_options_groq">Su límite es independiente del de Gemini, así que es un buen respaldo. Hasta 3 fotos por escaneo.</string>
+    <string name="free_options_openrouter">Un límite diario gratuito pequeño. Un buen último respaldo.</string>
+    <string name="free_options_use">Usar este modelo</string>
+    <string name="free_options_use_primary">Usar como principal</string>
+    <string name="free_options_use_backup">Añadir como respaldo</string>
+    <string name="free_options_order">Cada modelo tiene su propio límite, así que con varios en orden los escaneos gratis duran más.</string>
+    <string name="free_options_limits">Los límites cambian. Consulta los actuales con el proveedor.</string>
+    <string name="free_options_google">En su nivel gratuito, Google puede usar lo que envías para mejorar sus productos.</string>
+
+    <!-- While another model is tried, and when all of them failed -->
+    <string name="analysis_stage_trying">Probando %1$s…</string>
+    <string name="ai_error_all_failed">Fallaron %1$s y todos los respaldos. %2$s</string>
+    <string name="ai_limit_add_backup">Añadir respaldo</string>
+    <string name="ai_limit_hosted">Dejar la IA a Fud AI</string>
+    <string name="ai_limit_meal_kept">Tu comida sigue aquí</string>
+</resources>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings > AI Models: the backups of Photos & Images and Text & Chat -->
+    <string name="model_same_as_photos">La fel ca Fotografii și imagini</string>
+    <string name="model_backup_number">Rezerva %1$d</string>
+    <string name="model_add_backup">Adaugă o rezervă</string>
+    <string name="model_remove_backup">Elimină rezerva</string>
+    <string name="model_choose">Alege</string>
+    <string name="model_order_note">Se încearcă de sus în jos când cel dinainte dă greș sau își atinge limita.</string>
+    <string name="model_repeated">Folosit deja mai sus, deci este sărit</string>
+
+    <!-- Settings > AI Models > Free Options -->
+    <string name="free_options_title">Opțiuni gratuite</string>
+    <string name="free_options_gemini">O limită zilnică gratuită mult mai mare decât Gemini Flash. Cel mai bun pentru început.</string>
+    <string name="free_options_groq">Limita este separată de cea a Gemini, deci e o rezervă bună. Până la 3 fotografii pe scanare.</string>
+    <string name="free_options_openrouter">O limită zilnică gratuită mică. O bună ultimă rezervă.</string>
+    <string name="free_options_use">Folosește acest model</string>
+    <string name="free_options_use_primary">Folosește ca principal</string>
+    <string name="free_options_use_backup">Adaugă ca rezervă</string>
+    <string name="free_options_order">Fiecare model are propria limită, așa că, dacă adaugi câteva în ordine, scanările gratuite țin mai mult.</string>
+    <string name="free_options_limits">Limitele se schimbă. Verifică-le pe cele actuale la furnizor.</string>
+    <string name="free_options_google">La nivelul gratuit, Google poate folosi ce trimiți pentru a-și îmbunătăți produsele.</string>
+
+    <!-- While another model is tried, and when all of them failed -->
+    <string name="analysis_stage_trying">Se încearcă %1$s…</string>
+    <string name="ai_error_all_failed">%1$s și toate rezervele au eșuat. %2$s</string>
+    <string name="ai_limit_add_backup">Adaugă o rezervă</string>
+    <string name="ai_limit_hosted">Lasă AI-ul în seama Fud AI</string>
+    <string name="ai_limit_meal_kept">Masa ta este încă aici</string>
+</resources>

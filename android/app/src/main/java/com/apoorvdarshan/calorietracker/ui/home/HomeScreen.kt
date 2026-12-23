@@ -19,6 +19,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.apoorvdarshan.calorietracker.models.AIProvider
+import com.apoorvdarshan.calorietracker.services.ai.openBackups
+import com.apoorvdarshan.calorietracker.services.ai.openHostedAi
 import com.apoorvdarshan.calorietracker.services.hosted.AiAccessMode
 import com.apoorvdarshan.calorietracker.services.hosted.HostedPrompt
 import androidx.compose.foundation.background
@@ -120,6 +122,7 @@ import com.apoorvdarshan.calorietracker.ui.components.MacroBarStyle
 import com.apoorvdarshan.calorietracker.ui.components.MacroLoadingBar
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialog
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialogActions
+import com.apoorvdarshan.calorietracker.ui.components.FudGlassTextButton
 import com.apoorvdarshan.calorietracker.ui.components.WeekEnergyStrip
 import com.apoorvdarshan.calorietracker.ui.navigation.BottomNavDockedControlPadding
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
@@ -376,11 +379,12 @@ DisposableEffect(lifecycleOwner, vm) {
         quickActionRequest?.id,
         ui.analyzing,
         ui.pendingAnalysis,
-        ui.error
+        ui.error,
+        ui.mealIsWaiting
     ) {
         val request = quickActionRequest ?: return@LaunchedEffect
         pendingCaptureMethod = null
-        if (ui.analyzing || ui.pendingAnalysis != null || ui.error != null) return@LaunchedEffect
+        if (ui.analyzing || ui.pendingAnalysis != null || ui.error != null || ui.mealIsWaiting) return@LaunchedEffect
 
         showText = false
         showVoice = false
@@ -1339,6 +1343,18 @@ DisposableEffect(lifecycleOwner, vm) {
                 fontWeight = FontWeight.Bold
             )
             Text(err, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.68f))
+            ui.limitHelp?.let { help ->
+                FudGlassTextButton(stringResource(R.string.ai_limit_add_backup), {
+                    vm.leaveForLimitHelp()
+                    container.openBackups(help)
+                }, Modifier.fillMaxWidth())
+                help.hosted?.let { hosted ->
+                    FudGlassTextButton(stringResource(R.string.ai_limit_hosted), {
+                        vm.leaveForLimitHelp()
+                        container.openHostedAi(hosted)
+                    }, Modifier.fillMaxWidth())
+                }
+            }
             if (ui.canSaveFailedMeal) {
                 TextButton(enabled = !ui.failedMealDraftBusy, onClick = vm::saveFailedMealForLater) {
                     Text(stringResource(if (ui.hasFailedMealDraft) R.string.failed_meal_draft_replace else R.string.failed_meal_draft_save))
@@ -1361,6 +1377,18 @@ DisposableEffect(lifecycleOwner, vm) {
                 },
                 dismissText = stringResource(R.string.action_cancel),
                 onDismiss = { vm.dismissPending() }
+            )
+        }
+    }
+    LaunchedEffect(Unit) { vm.offerWaitingMeal() }
+    if (ui.mealIsWaiting) {
+        FudGlassDialog(onDismissRequest = vm::dismissPending) {
+            Text(stringResource(R.string.ai_limit_meal_kept), fontSize = 21.sp, fontWeight = FontWeight.Bold)
+            FudGlassDialogActions(
+                primaryText = stringResource(R.string.action_retry),
+                onPrimary = vm::retryPendingAnalysis,
+                dismissText = stringResource(R.string.action_cancel),
+                onDismiss = vm::dismissPending
             )
         }
     }

@@ -2,6 +2,9 @@ package com.apoorvdarshan.calorietracker.ui.coach
 
 import com.apoorvdarshan.calorietracker.AppLocalization
 import android.util.Log
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -15,6 +18,7 @@ import com.apoorvdarshan.calorietracker.models.WeightGoal
 import com.apoorvdarshan.calorietracker.models.WorkoutWeightUnit
 import com.apoorvdarshan.calorietracker.services.ai.CoachAppDataSource
 import com.apoorvdarshan.calorietracker.services.ai.AiError
+import com.apoorvdarshan.calorietracker.services.ai.AiLimitHelp
 import com.apoorvdarshan.calorietracker.services.ai.CoachProposalApplier
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
@@ -46,6 +50,8 @@ data class CoachUiState(
     val sending: Boolean = false,
     val error: String? = null,
     val errorRes: Int? = null,
+    /** What to offer under [error] when the person's own AI ran out of its limit. */
+    val limitHelp: AiLimitHelp? = null,
     val suggestions: List<Int> = emptyList(),
     /** Proposal cards whose Add or Dismiss is being saved; their buttons are disabled meanwhile. */
     val resolvingProposalIds: Set<String> = emptySet()
@@ -54,6 +60,10 @@ data class CoachUiState(
 class CoachViewModel(private val container: AppContainer) : ViewModel() {
     private val _ui = MutableStateFlow(CoachUiState())
     val ui: StateFlow<CoachUiState> = _ui.asStateFlow()
+
+    // The message being written is kept here, so it is still there after a visit to Settings.
+    var draft by mutableStateOf("")
+    var draftImage by mutableStateOf<ByteArray?>(null)
 
     init {
         container.chatRepository.messages
@@ -114,7 +124,7 @@ class CoachViewModel(private val container: AppContainer) : ViewModel() {
                 attachmentImageBase64 = thumbnailBytes?.let { Base64.getEncoder().encodeToString(it) }
             )
             container.chatRepository.append(userMsg, unlessResetSince = resetRevision)
-            _ui.value = _ui.value.copy(sending = true, error = null, errorRes = null)
+            _ui.value = _ui.value.copy(sending = true, error = null, errorRes = null, limitHelp = null)
             try {
                 val history = container.chatRepository.contextMessages(limit = 20).dropLast(1) // exclude the just-appended user msg — it's passed separately
                 val profile = container.profileRepository.current()
@@ -165,7 +175,16 @@ class CoachViewModel(private val container: AppContainer) : ViewModel() {
                 logFailure(e)
                 // Hosted quota / no-plan errors open the paywall flow; others show localized text.
                 val routed = container.hostedUi.handle(e)
-                _ui.value = _ui.value.copy(sending = false, error = if (routed) null else e.userMessage(container.appContext))
+                val help = AiLimitHelp.current(container, e, photos = if (imageBytes == null) 0 else 1)
+                // They may leave to set something up, so the message waits in the text field.
+                if (help != null && draft.isEmpty() && draftImage == null) {
+                    container.chatRepository.remove(userMsg.id)
+                    draft = trimmed
+                    draftImage = imageBytes
+                }
+                _ui.value = _ui.value.copy(
+                    sending = false, error = if (routed) null else e.userMessage(container.appContext), limitHelp = help
+                )
             } catch (e: Throwable) {
                 // Leaving the screen cancels the send; that is not a chat failure.
                 ensureActive()
@@ -202,7 +221,7 @@ class CoachViewModel(private val container: AppContainer) : ViewModel() {
                 }
             }
         }
-        failure?.let { _ui.value = _ui.value.copy(error = null, errorRes = it) }
+        failure?.let { _ui.value = _ui.value.copy(error = null, errorRes = it, limitHelp = null) }
     }
 
     fun dismissProposal(messageId: UUID, proposalId: String) = resolveProposal(proposalId) {
@@ -211,7 +230,7 @@ class CoachViewModel(private val container: AppContainer) : ViewModel() {
 
     private fun resolveProposal(proposalId: String, work: suspend () -> Unit) {
         if (proposalId in _ui.value.resolvingProposalIds) return
-        _ui.value = _ui.value.copy(resolvingProposalIds = _ui.value.resolvingProposalIds + proposalId, error = null, errorRes = null)
+        _ui.value = _ui.value.copy(resolvingProposalIds = _ui.value.resolvingProposalIds + proposalId, error = null, errorRes = null, limitHelp = null)
         viewModelScope.launch {
             try {
                 work()
@@ -239,7 +258,7 @@ class CoachViewModel(private val container: AppContainer) : ViewModel() {
         viewModelScope.launch { container.chatRepository.clear() }
     }
 
-    fun dismissError() { _ui.value = _ui.value.copy(error = null, errorRes = null) }
+    fun dismissError() { _ui.value = _ui.value.copy(error = null, errorRes = null, limitHelp = null) }
 
     private fun logFailure(error: Throwable) {
         // Log is a stub in JVM unit tests; logging must never change the send's outcome.

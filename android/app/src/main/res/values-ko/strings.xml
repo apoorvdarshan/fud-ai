@@ -726,7 +726,6 @@
     <string name="model_photos">사진 및 이미지</string>
     <string name="model_text">텍스트 및 채팅</string>
     <string name="model_backup">예비</string>
-    <string name="model_same">사진 기본 모델과 동일</string>
     <string name="model_no_matches">일치하는 모델 없음</string>
     <string name="model_keys">API 키</string>
     <string name="model_advanced">고급 설정</string>
@@ -1613,7 +1612,6 @@
     <string name="analysis_stage_requesting">AI 제공자의 응답을 기다리는 중…</string>
     <string name="analysis_stage_responding">응답을 읽는 중…</string>
     <string name="analysis_stage_validating">영양 데이터 확인 중…</string>
-    <string name="analysis_stage_fallback_attempt">예비 모델로 시도하는 중(%1$d번째)…</string>
     <string name="analysis_elapsed_seconds">%1$d초 경과</string>
     <string name="coach_analyze_image_default">이 이미지를 분석해 주세요.</string>
     <string name="delete_food_preview">미리보기</string>

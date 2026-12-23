@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings > AI Models: the backups of Photos & Images and Text & Chat -->
+    <string name="model_same_as_photos">Stejné jako Fotky a obrázky</string>
+    <string name="model_backup_number">Záložní %1$d</string>
+    <string name="model_add_backup">Přidat záložní model</string>
+    <string name="model_remove_backup">Odebrat záložní model</string>
+    <string name="model_choose">Vybrat</string>
+    <string name="model_order_note">Zkoušejí se shora dolů, když předchozí selže nebo vyčerpá limit.</string>
+    <string name="model_repeated">Už je výše, proto se přeskočí</string>
+
+    <!-- Settings > AI Models > Free Options -->
+    <string name="free_options_title">Bezplatné možnosti</string>
+    <string name="free_options_gemini">Mnohem vyšší bezplatný denní limit než Gemini Flash. Nejlepší pro začátek.</string>
+    <string name="free_options_groq">Má jiný limit než Gemini, takže je dobrý jako záložní. Až 3 fotky na sken.</string>
+    <string name="free_options_openrouter">Malý bezplatný denní limit. Dobrý jako poslední záloha.</string>
+    <string name="free_options_use">Použít tento model</string>
+    <string name="free_options_use_primary">Použít jako primární</string>
+    <string name="free_options_use_backup">Přidat jako záložní</string>
+    <string name="free_options_order">Každý model má vlastní limit, takže s několika modely za sebou vydrží bezplatné skeny déle.</string>
+    <string name="free_options_limits">Limity se mění. Aktuální najdeš u poskytovatele.</string>
+    <string name="free_options_google">V bezplatné verzi může Google používat to, co odešleš, ke zlepšování svých produktů.</string>
+
+    <!-- While another model is tried, and when all of them failed -->
+    <string name="analysis_stage_trying">Zkouší se %1$s…</string>
+    <string name="ai_error_all_failed">Selhal %1$s i všechny záložní modely. %2$s</string>
+    <string name="ai_limit_add_backup">Přidat záložní model</string>
+    <string name="ai_limit_hosted">Nechat AI na Fud AI</string>
+    <string name="ai_limit_meal_kept">Tvoje jídlo tu pořád je</string>
+</resources>

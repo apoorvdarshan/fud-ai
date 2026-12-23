@@ -7,19 +7,8 @@ import com.apoorvdarshan.calorietracker.R
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
-enum class ModelSlot(val photo: Boolean, val backup: Boolean) {
-    PHOTO(true, false), PHOTO_BACKUP(true, true), TEXT(false, false), TEXT_BACKUP(false, true)
-}
-
 data class ModelChoice(val provider: AIProvider, val model: String) {
     val retiring get() = model in provider.catalog.retiring
-}
-
-data class ModelServers(
-    val urls: Map<Pair<AIProvider, Boolean>, String> = emptyMap(),
-    val lastCustomModel: String = ""
-) {
-    fun endpoint(provider: AIProvider, backup: Boolean) = urls[provider to backup] ?: provider.baseUrl
 }
 
 @Serializable
@@ -104,7 +93,8 @@ enum class AIProvider {
         return when {
             normalized.isNullOrBlank() -> defaultTextModel
             supportsCustomModelName -> normalized
-            textModels.contains(normalized) -> normalized
+            // A photo model answers text too, and an own text setup starts as a copy of the photo one.
+            textModels.contains(normalized) || models.contains(normalized) -> normalized
             else -> defaultTextModel
         }
     }
@@ -202,10 +192,6 @@ enum class AIProvider {
          */
         fun requestImageLimit(provider: AIProvider, model: String?): Int? =
             model?.let { provider.catalog.maxPhotosByModel[it] } ?: provider.catalog.maxPhotos
-
-        /** The smallest photo cap of the primary provider and the image fallback. */
-        fun mealPhotoLimit(primaryLimit: Int?, fallbackLimit: Int?): Int =
-            listOfNotNull(primaryLimit, fallbackLimit).minOrNull() ?: DEFAULT_MEAL_PHOTO_LIMIT
 
         fun normalizeModelId(model: String): String =
             when (model.trim()) {

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings > AI Models: the backups of Photos & Images and Text & Chat -->
+    <string name="model_same_as_photos">Same as Photos &amp; Images</string>
+    <string name="model_backup_number">Backup %1$d</string>
+    <string name="model_add_backup">Add Backup</string>
+    <string name="model_remove_backup">Remove Backup</string>
+    <string name="model_choose">Choose</string>
+    <string name="model_order_note">Tried from top to bottom when the one before fails or hits its limit.</string>
+    <string name="model_repeated">Already used above, so it’s skipped</string>
+
+    <!-- Settings > AI Models > Free Options -->
+    <string name="free_options_title">Free Options</string>
+    <string name="free_options_gemini">A much higher free daily limit than Gemini Flash. Best to start with.</string>
+    <string name="free_options_groq">Its limit is separate from Gemini’s, so it’s a good backup. Up to 3 photos per scan.</string>
+    <string name="free_options_openrouter">A small free daily limit. A good last backup.</string>
+    <string name="free_options_use">Use This Model</string>
+    <string name="free_options_use_primary">Use as Primary</string>
+    <string name="free_options_use_backup">Add as Backup</string>
+    <string name="free_options_order">Each model has its own limit, so adding a few in order makes free scans last longer.</string>
+    <string name="free_options_limits">Limits change. Check the current ones with the provider.</string>
+    <string name="free_options_google">On its free tier, Google may use what you send to improve its products.</string>
+
+    <!-- While another model is tried, and when all of them failed -->
+    <string name="analysis_stage_trying">Trying %1$s…</string>
+    <string name="ai_error_all_failed">%1$s and all backups failed. %2$s</string>
+    <string name="ai_limit_add_backup">Add a Backup</string>
+    <string name="ai_limit_hosted">Let Fud AI Run the AI</string>
+    <string name="ai_limit_meal_kept">Your meal is still here</string>
+</resources>

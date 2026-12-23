@@ -732,7 +732,6 @@
     <string name="model_photos">फ़ोटो और इमेज</string>
     <string name="model_text">टेक्स्ट और चैट</string>
     <string name="model_backup">बैकअप</string>
-    <string name="model_same">फ़ोटो के मुख्य मॉडल जैसा</string>
     <string name="model_no_matches">कोई मॉडल नहीं मिला</string>
     <string name="model_keys">API कुंजियाँ</string>
     <string name="model_advanced">उन्नत सेटिंग्स</string>
@@ -1626,7 +1625,6 @@
     <string name="analysis_stage_requesting">AI प्रदाता के जवाब का इंतज़ार है…</string>
     <string name="analysis_stage_responding">जवाब पढ़ा जा रहा है…</string>
     <string name="analysis_stage_validating">पोषण डेटा जाँचा जा रहा है…</string>
-    <string name="analysis_stage_fallback_attempt">बैकअप मॉडल आज़माया जा रहा है (प्रयास %1$d)…</string>
     <string name="analysis_elapsed_seconds">%1$d सेकंड बीते</string>
     <string name="coach_analyze_image_default">इस इमेज का विश्लेषण करें।</string>
     <string name="delete_food_preview">पूर्वावलोकन</string>

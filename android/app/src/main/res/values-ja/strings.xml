@@ -726,7 +726,6 @@
     <string name="model_photos">写真と画像</string>
     <string name="model_text">テキストとチャット</string>
     <string name="model_backup">予備</string>
-    <string name="model_same">写真のメインモデルと同じ</string>
     <string name="model_no_matches">一致するモデルがありません</string>
     <string name="model_keys">APIキー</string>
     <string name="model_advanced">詳細設定</string>
@@ -1613,7 +1612,6 @@
     <string name="analysis_stage_requesting">AIプロバイダの応答を待っています…</string>
     <string name="analysis_stage_responding">応答を読み取り中…</string>
     <string name="analysis_stage_validating">栄養データを確認中…</string>
-    <string name="analysis_stage_fallback_attempt">予備のモデルで試しています（%1$d回目）…</string>
     <string name="analysis_elapsed_seconds">%1$d秒経過</string>
     <string name="coach_analyze_image_default">この画像を分析してください。</string>
     <string name="delete_food_preview">プレビュー</string>

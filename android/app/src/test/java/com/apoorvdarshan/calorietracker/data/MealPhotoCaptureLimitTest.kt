@@ -1,13 +1,21 @@
 package com.apoorvdarshan.calorietracker.data
 
 import com.apoorvdarshan.calorietracker.models.AIProvider
-import com.apoorvdarshan.calorietracker.services.hosted.AiAccessMode
+import com.apoorvdarshan.calorietracker.models.AiBackup
+import com.apoorvdarshan.calorietracker.models.ModelChoice
 import com.apoorvdarshan.calorietracker.services.hosted.HostedAiConstants
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class MealPhotoCaptureLimitTest {
-    private val groqPhotoLimit = checkNotNull(AIProvider.requestImageLimit(AIProvider.GROQ, null))
+    private val gemini = ModelChoice(AIProvider.GEMINI, "gemini-3.5-flash-lite")
+    private val groq = ModelChoice(AIProvider.GROQ, "qwen/qwen3.8-27b")
+    private val openRouter = ModelChoice(AIProvider.OPENROUTER, "openrouter/free")
+
+    private fun limit(primary: ModelChoice, vararg backups: ModelChoice, hasKeys: Boolean = true) = AiModelSettings(
+        primary, primary, textUsesPhotoModels = true,
+        mapOf(AiModelGroup.PHOTOS to backups.map { AiBackup(it.provider.name, it.model) })
+    ).photoLimit({ hasKeys }, { true })
 
     /** Hosted AI takes 3 photos per request on the free scans and 10 with Plus or Pro (#801). */
     @Test
@@ -18,24 +26,14 @@ class MealPhotoCaptureLimitTest {
         assertEquals(AIProvider.DEFAULT_MEAL_PHOTO_LIMIT, HostedAiConstants.PLAN_MAX_IMAGES)
     }
 
-    /** The Worker rejects more than the plan's limit, so hosted capture stops there (#801). */
+    /** The limit of the primary, or the largest one among the usable backups if that is smaller (#712). */
     @Test
-    fun hostedCaptureStopsAtThePlansPhotoLimit() {
-        assertEquals(3, mealPhotoCaptureLimitFor(AiAccessMode.HOSTED, hasHostedPlan = false, null, null))
-        assertEquals(10, mealPhotoCaptureLimitFor(AiAccessMode.HOSTED, hasHostedPlan = true, null, null))
-        // A BYOK setup's own limits don't apply to hosted requests, in either direction.
-        assertEquals(3, mealPhotoCaptureLimitFor(AiAccessMode.HOSTED, hasHostedPlan = false, 10, 10))
-        assertEquals(10, mealPhotoCaptureLimitFor(AiAccessMode.HOSTED, hasHostedPlan = true, 2, null))
-        assertEquals(10, mealPhotoCaptureLimitFor(AiAccessMode.HOSTED, hasHostedPlan = true, null, groqPhotoLimit))
-    }
-
-    @Test
-    fun ownKeyCaptureKeepsTheProviderLimits() {
-        // A plan doesn't change the user's own providers.
-        for (hasHostedPlan in listOf(false, true)) {
-            assertEquals(AIProvider.DEFAULT_MEAL_PHOTO_LIMIT, mealPhotoCaptureLimitFor(AiAccessMode.BYOK, hasHostedPlan, null, null))
-            assertEquals(3, mealPhotoCaptureLimitFor(AiAccessMode.BYOK, hasHostedPlan, groqPhotoLimit, null))
-            assertEquals(3, mealPhotoCaptureLimitFor(AiAccessMode.BYOK, hasHostedPlan, null, groqPhotoLimit))
-        }
+    fun ownKeyCaptureFollowsThePrimaryAndItsUsableBackups() {
+        assertEquals(AIProvider.DEFAULT_MEAL_PHOTO_LIMIT, limit(gemini))
+        assertEquals(3, limit(groq))
+        assertEquals(3, limit(gemini, groq))
+        assertEquals(3, limit(groq, gemini))
+        assertEquals("another backup takes them all", 10, limit(gemini, groq, openRouter))
+        assertEquals("a backup without a key never answers", 10, limit(gemini, groq, hasKeys = false))
     }
 }

@@ -83,16 +83,14 @@ class AnalysisProgressLabelTest {
         )
     }
 
+    /** Every backup is named, so each move to another model can be seen. */
     @Test
-    fun theBackupModelIsCalledAttemptTwo() {
-        assertEquals(
-            R.string.analysis_stage_fallback_attempt,
-            analysisStageLabelRes(state(stage = AnalysisStage.FALLBACK, attempt = 2))
-        )
-        // The attempt is always named, so the user knows a second try is running.
-        assertEquals(
-            R.string.analysis_stage_fallback_attempt,
-            analysisStageLabelRes(state(stage = AnalysisStage.FALLBACK, attempt = 1))
-        )
+    fun aBackupIsNamed() {
+        for (attempt in 1..4) {
+            assertEquals(
+                R.string.analysis_stage_trying,
+                analysisStageLabelRes(state(stage = AnalysisStage.FALLBACK, attempt = attempt))
+            )
+        }
     }
 }

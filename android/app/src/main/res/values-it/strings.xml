@@ -733,7 +733,6 @@
     <string name="model_photos">Foto e immagini</string>
     <string name="model_text">Testo e chat</string>
     <string name="model_backup">Riserva</string>
-    <string name="model_same">Come il principale per le foto</string>
     <string name="model_no_matches">Nessun modello corrispondente</string>
     <string name="model_keys">Chiavi API</string>
     <string name="model_advanced">Impostazioni avanzate</string>
@@ -1634,7 +1633,6 @@
     <string name="analysis_stage_requesting">In attesa del fornitore IA…</string>
     <string name="analysis_stage_responding">Lettura della risposta…</string>
     <string name="analysis_stage_validating">Controllo dei dati nutrizionali…</string>
-    <string name="analysis_stage_fallback_attempt">Provo il modello di riserva (tentativo %1$d)…</string>
     <string name="analysis_elapsed_seconds">Tempo trascorso: %1$d s</string>
     <string name="coach_analyze_image_default">Analizza questa immagine.</string>
     <string name="delete_food_preview">Anteprima</string>

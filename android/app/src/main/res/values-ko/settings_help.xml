@@ -22,8 +22,8 @@
     <string name="settings_help_fasting_tracking">홈과 + 메뉴에 단식 타이머를 추가해요. 단식 중에는 음식을 기록할 수 없어요. 끄면 진행 중인 단식이 끝나고 지난 기록은 유지돼요.</string>
     <string name="settings_help_notifications">알림의 기본 스위치예요. 켠 다음 아래에서 원하는 알림을 고르세요.</string>
     <string name="settings_help_water_reminder">하루에 한 번, 또는 선택한 시간 사이에 몇 시간마다 물 마시기를 알려줘요.</string>
-    <string name="settings_help_photo_models">음식 사진과 영양 성분표를 읽는 AI 모델이에요. 주요 모델이 실패하면 예비 모델을 사용해요.</string>
-    <string name="settings_help_text_models">직접 입력한 음식, 코치, 음성 기록, 적응형 목표에 쓰는 AI 모델이에요. 주요 모델이 실패하면 예비 모델을 사용해요.</string>
+    <string name="settings_help_photo_models">음식 사진과 영양 성분표를 읽는 AI 모델이에요. 실패하거나 한도에 도달하면 예비 모델을 차례로 시도해요.</string>
+    <string name="settings_help_text_models">직접 입력한 음식, 코치, 음성 기록, 적응형 목표에 쓰는 AI 모델이에요. 사진과 같은 모델을 쓰거나 다른 모델을 고를 수 있어요.</string>
     <string name="settings_help_request_timeout">Ollama나 내 서버의 응답을 기다리는 시간이에요(30~600초). 느린 서버가 자주 실패하면 늘리세요.</string>
     <string name="settings_help_gemini_timeout">내 키를 사용할 때 Gemini의 응답을 기다리는 시간이에요. 큰 사진이 자주 실패하면 늘리세요.</string>
     <string name="settings_help_max_tokens">AI가 쓸 수 있는 답변의 최대 길이예요. 답변이 중간에 끊기면 늘리세요. 내 키를 쓰면 긴 답변의 비용이 더 들 수 있어요.</string>

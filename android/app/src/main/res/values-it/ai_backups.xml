@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings > AI Models: the backups of Photos & Images and Text & Chat -->
+    <string name="model_same_as_photos">Come Foto e immagini</string>
+    <string name="model_backup_number">Riserva %1$d</string>
+    <string name="model_add_backup">Aggiungi riserva</string>
+    <string name="model_remove_backup">Rimuovi riserva</string>
+    <string name="model_choose">Scegli</string>
+    <string name="model_order_note">Vengono provati dall’alto in basso quando il precedente non funziona o raggiunge il limite.</string>
+    <string name="model_repeated">Già usato sopra, quindi viene saltato</string>
+
+    <!-- Settings > AI Models > Free Options -->
+    <string name="free_options_title">Opzioni gratuite</string>
+    <string name="free_options_gemini">Un limite giornaliero gratuito molto più alto di Gemini Flash. Il migliore per iniziare.</string>
+    <string name="free_options_groq">Il suo limite è separato da quello di Gemini, quindi è una buona riserva. Fino a 3 foto per scansione.</string>
+    <string name="free_options_openrouter">Un piccolo limite giornaliero gratuito. Una buona ultima riserva.</string>
+    <string name="free_options_use">Usa questo modello</string>
+    <string name="free_options_use_primary">Usa come principale</string>
+    <string name="free_options_use_backup">Aggiungi come riserva</string>
+    <string name="free_options_order">Ogni modello ha il proprio limite, quindi aggiungendone alcuni in ordine le scansioni gratuite durano di più.</string>
+    <string name="free_options_limits">I limiti cambiano. Controlla quelli attuali presso il fornitore.</string>
+    <string name="free_options_google">Con il livello gratuito, Google può usare ciò che invii per migliorare i suoi prodotti.</string>
+
+    <!-- While another model is tried, and when all of them failed -->
+    <string name="analysis_stage_trying">Provo %1$s…</string>
+    <string name="ai_error_all_failed">%1$s e tutte le riserve non sono riusciti. %2$s</string>
+    <string name="ai_limit_add_backup">Aggiungi riserva</string>
+    <string name="ai_limit_hosted">Lascia l’IA a Fud AI</string>
+    <string name="ai_limit_meal_kept">Il tuo pasto è ancora qui</string>
+</resources>

@@ -22,8 +22,8 @@
     <string name="settings_help_fasting_tracking">在“主页”和“+”菜单中加入禁食计时器。禁食期间无法记录食物。关闭后会结束正在进行的禁食，并保留以往记录。</string>
     <string name="settings_help_notifications">提醒的总开关。打开后，在下方选择你需要的提醒。</string>
     <string name="settings_help_water_reminder">每天提醒你喝水一次，或在你选择的时间段内每隔几小时提醒一次。</string>
-    <string name="settings_help_photo_models">读取食物照片和营养标签的 AI 模型。主要模型失败时使用备用模型。</string>
-    <string name="settings_help_text_models">用于文字输入的食物、教练、语音转写和自适应目标的 AI 模型。主要模型失败时使用备用模型。</string>
+    <string name="settings_help_photo_models">读取食物照片和营养标签的 AI 模型。失败或达到限额时，会依次尝试备用模型。</string>
+    <string name="settings_help_text_models">用于文字输入的食物、教练、语音转写和自适应目标的 AI 模型。可使用与照片相同的模型，也可另选模型。</string>
     <string name="settings_help_request_timeout">等待 Ollama 或你自己的服务器响应的时间，30 到 600 秒。如果较慢的服务器经常失败，请调高。</string>
     <string name="settings_help_gemini_timeout">使用自己的密钥时等待 Gemini 响应的时间。如果大照片经常失败，请调高。</string>
     <string name="settings_help_max_tokens">AI 能写出的最长回答。如果回答被截断，请调高。使用自己的密钥时，更长的回答可能花费更多。</string>

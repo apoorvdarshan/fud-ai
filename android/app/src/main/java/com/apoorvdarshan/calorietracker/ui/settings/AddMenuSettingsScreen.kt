@@ -393,11 +393,11 @@ private fun MethodRow(
 }
 
 @Composable
-private fun MoveUp(onClick: () -> Unit) =
+internal fun MoveUp(onClick: () -> Unit) =
     SmallAction(Icons.Filled.ArrowUpward, stringResource(R.string.cd_move_up), settingsGrey, onClick = onClick)
 
 @Composable
-private fun MoveDown(onClick: () -> Unit) =
+internal fun MoveDown(onClick: () -> Unit) =
     SmallAction(Icons.Filled.ArrowDownward, stringResource(R.string.cd_move_down), settingsGrey, onClick = onClick)
 
 /** A small round icon button at the end of a row. */

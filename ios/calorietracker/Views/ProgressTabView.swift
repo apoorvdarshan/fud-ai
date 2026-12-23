@@ -53,6 +53,7 @@ struct ProgressTabView: View {
     }
     @State private var foodRangeStats: ProgressFoodRangeStats?
     @State private var weightForecast: WeightPrediction.Summary?
+    @State private var weightJump: WeightJump?
     @State private var navigator = VoiceAssistantNavigator.shared
     private static let weightForecastID = "weightForecast"
 
@@ -306,6 +307,8 @@ struct ProgressTabView: View {
                         case .weight:
                             WeightChartSection(
                                 weightEntries: filteredWeightEntries,
+                                allEntries: weightStore.entries,
+                                jump: weightJump,
                                 goalWeightKg: userProfile.goalWeightKg,
                                 currentWeightKg: weightStore.latestEntry?.weightKg,
                                 onLogWeight: { showLogWeight = true }
@@ -530,8 +533,10 @@ struct ProgressTabView: View {
                     foods: foodStore.loggedEntries, weights: weightStore.entries,
                     profile: userProfile, usesPounds: weightUnitRaw != "kg"
                 )
+                let jump = WeightJump.make(foods: foodStore.loggedEntries, weights: weightStore.entries, profile: userProfile)
                 guard !Task.isCancelled else { return }
                 weightForecast = summary
+                weightJump = jump
             }
             .task(id: stepsTaskKey) {
                 // Steps come from Apple Health on demand, only while the Steps

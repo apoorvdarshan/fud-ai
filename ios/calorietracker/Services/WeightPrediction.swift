@@ -387,14 +387,24 @@ extension WeightPrediction {
         return Summary(result: result, goalShiftDays: days + 7 - earlierDays)
     }
 
-    static func make(
+    /// The diary, the weigh-ins and maintenance as the forecast reads them.
+    struct Basis {
+        /// Days before today.
+        let days: [EmpiricalMaintenance.Day]
+        let weighIns: [EmpiricalMaintenance.WeighIn]
+        let maintenance: Double
+        let margin: Double
+        /// Maintenance is worked out from the user's own logs, not from the profile.
+        let isFromLogs: Bool
+    }
+
+    static func basis(
         foods: [FoodEntry],
         weights: [WeightEntry],
         profile: UserProfile,
-        usesPounds: Bool,
         now: Date = .now,
         calendar: Calendar = .current
-    ) -> Result {
+    ) -> Basis {
         let today = calendar.startOfDay(for: now)
         let tomorrow = calendar.date(byAdding: .day, value: 1, to: today) ?? now
         let evidence = GoalEvidence.build(
@@ -405,23 +415,34 @@ extension WeightPrediction {
             EmpiricalMaintenance.Day(date: $0.date, calories: $0.calories, isComplete: $0.coverage == .likelyComplete)
         }
         let weighIns = weights.filter { $0.date < tomorrow }.map { EmpiricalMaintenance.WeighIn(date: $0.date, kg: $0.weightKg) }
-        let todayCalories = foods.filter { $0.timestamp >= today && $0.timestamp < tomorrow }.reduce(0) { $0 + $1.calories }
-        let maintenance: Double
-        let margin: Double
         if let measured = EmpiricalMaintenance.estimate(
             days: days, weighIns: weighIns, formulaCalories: profile.tdee, now: now, calendar: calendar
         ) {
-            maintenance = Double(measured.calories)
-            margin = Double(measured.margin)
-        } else {
-            maintenance = Double(profile.planMaintenance ?? Int(profile.tdee))
-            margin = maintenance * formulaSpread
+            return Basis(days: days, weighIns: weighIns, maintenance: Double(measured.calories),
+                         margin: Double(measured.margin), isFromLogs: true)
         }
+        let maintenance = Double(profile.planMaintenance ?? Int(profile.tdee))
+        return Basis(days: days, weighIns: weighIns, maintenance: maintenance,
+                     margin: maintenance * formulaSpread, isFromLogs: false)
+    }
+
+    static func make(
+        foods: [FoodEntry],
+        weights: [WeightEntry],
+        profile: UserProfile,
+        usesPounds: Bool,
+        now: Date = .now,
+        calendar: Calendar = .current
+    ) -> Result {
+        let today = calendar.startOfDay(for: now)
+        let tomorrow = calendar.date(byAdding: .day, value: 1, to: today) ?? now
+        let todayCalories = foods.filter { $0.timestamp >= today && $0.timestamp < tomorrow }.reduce(0) { $0 + $1.calories }
+        let basis = Self.basis(foods: foods, weights: weights, profile: profile, now: now, calendar: calendar)
         return compute(Inputs(
-            days: days,
-            weighIns: weighIns,
-            maintenance: maintenance,
-            maintenanceMargin: margin,
+            days: basis.days,
+            weighIns: basis.weighIns,
+            maintenance: basis.maintenance,
+            maintenanceMargin: basis.margin,
             activityFactor: profile.activityLevel.multiplier,
             plannedCalories: Double(profile.effectiveCalories),
             todayCalories: Double(todayCalories),

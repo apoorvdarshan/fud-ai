@@ -26,4 +26,13 @@
     <string name="weight_forecast_today_extra">Today\'s extra %1$s kcal moves %2$s from %3$s to %4$s.</string>
     <string name="weight_forecast_habit_over">Lately you\'ve averaged %1$s kcal a day, over your %2$s kcal goal.</string>
     <string name="weight_forecast_habit_under">Lately you\'ve averaged %1$s kcal a day, under your %2$s kcal goal.</string>
+    <string name="weight_jump_up_yesterday">Up %1$s since yesterday</string>
+    <string name="weight_jump_up">Up %1$s since your last weigh-in</string>
+    <string name="weight_jump_down_yesterday">Down %1$s since yesterday</string>
+    <string name="weight_jump_down">Down %1$s since your last weigh-in</string>
+    <string name="weight_jump_ate_less">You ate less than you burn, so this is probably water, not fat. Salt, carbs and hard training can hold water for a few days.</string>
+    <string name="weight_jump_ate_more">You ate more than you burn, so this is probably water, not fat.</string>
+    <string name="weight_jump_mostly_water">That\'s more than your food explains. Most of it is probably water, not fat.</string>
+    <string name="weight_chart_trend">Trend</string>
+    <string name="weight_chart_weigh_ins">Weigh-ins</string>
 </resources>

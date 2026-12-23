@@ -11,8 +11,6 @@ import com.apoorvdarshan.calorietracker.models.WeightEntry
 import com.apoorvdarshan.calorietracker.models.WeightGoal
 import com.apoorvdarshan.calorietracker.models.WorkoutDayPlan
 import com.apoorvdarshan.calorietracker.models.WorkoutSession
-import com.apoorvdarshan.calorietracker.services.WeightAnalysisService
-import com.apoorvdarshan.calorietracker.services.WeightForecast
 import java.util.Locale
 
 /**
@@ -36,15 +34,9 @@ object CoachContext {
         workoutAccess: Boolean = true,
         energyUnit: EnergyUnit = EnergyUnit.Default
     ): List<String> {
-        val forecast: WeightForecast = WeightAnalysisService.compute(weights, foods, profile)
-
         fun wUnit(kg: Double): String =
             if (weightMetric) String.format(Locale.US, "%.1f kg", kg)
             else String.format(Locale.US, "%.1f lbs", kg * 2.20462)
-
-        fun weekly(kg: Double): String =
-            if (weightMetric) String.format(Locale.US, "%+.2f kg/week", kg)
-            else String.format(Locale.US, "%+.2f lbs/week", kg * 2.20462)
 
         val bmrFormula = when {
             profile.usesBodyFatForBMR -> "Katch-McArdle (uses body fat %)"
@@ -83,25 +75,7 @@ object CoachContext {
         lines.add("- Calorie goal: ${profile.effectiveCalories} kcal/day")
         lines.add("- Macro targets: ${profile.effectiveProtein}g protein, ${profile.effectiveCarbs}g carbs, ${profile.effectiveFat}g fat")
         lines.add("")
-        lines.add("## Computed forecast (from their logged data)")
-        if (forecast.hasEnoughData) {
-            lines.add("- Days of food logged (last 90d): ${forecast.daysOfFoodData}")
-            lines.add("- Weight entries available: ${forecast.weightEntriesUsed}")
-            lines.add("- Avg daily intake: ${forecast.avgDailyCalories} kcal")
-            val balanceSign = if (forecast.dailyEnergyBalance >= 0) "+" else ""
-            lines.add("- Daily energy balance: ${balanceSign}${forecast.dailyEnergyBalance} kcal")
-            lines.add("- Predicted change (from diet): ${weekly(forecast.predictedWeeklyChangeKg)}")
-            forecast.observedWeeklyChangeKg?.let { lines.add("- Observed change (from scale): ${weekly(it)}") }
-            lines.add("- Expected weight in 30 days: ${wUnit(forecast.predictedWeight30dKg)}")
-            lines.add("- Expected weight in 60 days: ${wUnit(forecast.predictedWeight60dKg)}")
-            lines.add("- Expected weight in 90 days: ${wUnit(forecast.predictedWeight90dKg)}")
-            forecast.daysToGoal?.let { lines.add("- Days to goal at current pace: ~$it days") }
-            if (forecast.trendsDisagree) {
-                lines.add(AiPrompts.text("coach.trends_disagree"))
-            }
-        } else {
-            lines.add(AiPrompts.text("coach.not_enough_data"))
-        }
+        lines.addAll(CoachForecast.lines(profile, foods, weights, weightMetric))
         lines.add("")
         lines.add(
             AiPrompts.text(

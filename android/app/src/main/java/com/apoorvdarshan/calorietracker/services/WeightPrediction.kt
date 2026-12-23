@@ -364,6 +364,36 @@ object WeightPrediction {
         return Summary(result, days + 7 - earlierDays)
     }
 
+    /** The diary, the weigh-ins and maintenance as the forecast reads them. */
+    class Basis(
+        /** Days before today. */
+        val days: List<EmpiricalMaintenance.Day>,
+        val weighIns: List<EmpiricalMaintenance.WeighIn>,
+        val maintenance: Double,
+        val margin: Double,
+        /** Maintenance is worked out from the user's own logs, not from the profile. */
+        val isFromLogs: Boolean,
+    )
+
+    fun basis(
+        profile: UserProfile,
+        foods: List<FoodEntry>,
+        weights: List<WeightEntry>,
+        today: LocalDate = LocalDate.now(),
+        zone: ZoneId = ZoneId.systemDefault(),
+    ): Basis {
+        val evidence = GoalEvidenceBuilder.build(profile, foods, emptyList(), emptyList(), emptyList(), emptyList(), emptyList(), today, zone)
+        val days = evidence.nutritionDays.map {
+            EmpiricalMaintenance.Day(it.date, it.calories, it.completeness == NutritionDayCompleteness.LIKELY_COMPLETE)
+        }
+        val weighIns = weights.map { EmpiricalMaintenance.WeighIn(it.date.atZone(zone).toLocalDate(), it.weightKg) }
+            .filter { !it.date.isAfter(today) }
+        val measured = EmpiricalMaintenance.estimate(days, weighIns, profile.tdee, today)
+        val maintenance = measured?.calories?.toDouble() ?: (profile.planMaintenance ?: profile.tdee.toInt()).toDouble()
+        val margin = measured?.margin?.toDouble() ?: (maintenance * EmpiricalMaintenance.FORMULA_SPREAD)
+        return Basis(days, weighIns, maintenance, margin, isFromLogs = measured != null)
+    }
+
     fun make(
         profile: UserProfile,
         foods: List<FoodEntry>,
@@ -372,22 +402,14 @@ object WeightPrediction {
         today: LocalDate = LocalDate.now(),
         zone: ZoneId = ZoneId.systemDefault(),
     ): Result {
-        val evidence = GoalEvidenceBuilder.build(profile, foods, emptyList(), emptyList(), emptyList(), emptyList(), emptyList(), today, zone)
-        val days = evidence.nutritionDays.map {
-            EmpiricalMaintenance.Day(it.date, it.calories, it.completeness == NutritionDayCompleteness.LIKELY_COMPLETE)
-        }
-        val weighIns = weights.map { EmpiricalMaintenance.WeighIn(it.date.atZone(zone).toLocalDate(), it.weightKg) }
-            .filter { !it.date.isAfter(today) }
+        val basis = basis(profile, foods, weights, today, zone)
         val todayCalories = foods.filter { it.timestamp.atZone(zone).toLocalDate() == today }.sumOf { it.calories }
-        val measured = EmpiricalMaintenance.estimate(days, weighIns, profile.tdee, today)
-        val maintenance = measured?.calories?.toDouble() ?: (profile.planMaintenance ?: profile.tdee.toInt()).toDouble()
-        val margin = measured?.margin?.toDouble() ?: (maintenance * EmpiricalMaintenance.FORMULA_SPREAD)
         return compute(
             Inputs(
-                days = days,
-                weighIns = weighIns,
-                maintenance = maintenance,
-                maintenanceMargin = margin,
+                days = basis.days,
+                weighIns = basis.weighIns,
+                maintenance = basis.maintenance,
+                maintenanceMargin = basis.margin,
                 activityFactor = profile.activityLevel.multiplier,
                 plannedCalories = profile.effectiveCalories.toDouble(),
                 todayCalories = todayCalories.toDouble(),

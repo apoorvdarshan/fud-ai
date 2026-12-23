@@ -26,4 +26,13 @@
     <string name="weight_forecast_today_extra">오늘 초과한 %1$s kcal로 %2$s 도달일이 %3$s에서 %4$s(으)로 늦어졌어요.</string>
     <string name="weight_forecast_habit_over">최근 하루 평균 %1$s kcal를 드셔서 목표 %2$s kcal보다 많아요.</string>
     <string name="weight_forecast_habit_under">최근 하루 평균 %1$s kcal를 드셔서 목표 %2$s kcal보다 적어요.</string>
+    <string name="weight_jump_up_yesterday">어제보다 %1$s 늘었어요</string>
+    <string name="weight_jump_up">마지막 체중 측정보다 %1$s 늘었어요</string>
+    <string name="weight_jump_down_yesterday">어제보다 %1$s 줄었어요</string>
+    <string name="weight_jump_down">마지막 체중 측정보다 %1$s 줄었어요</string>
+    <string name="weight_jump_ate_less">소모한 것보다 적게 먹었으니 지방이 아니라 수분일 가능성이 높아요. 염분, 탄수화물, 격한 운동은 며칠 동안 몸에 수분을 붙잡아 둘 수 있어요.</string>
+    <string name="weight_jump_ate_more">소모한 것보다 많이 먹었으니 지방이 아니라 수분일 가능성이 높아요.</string>
+    <string name="weight_jump_mostly_water">먹은 음식으로 설명되는 것보다 큰 변화예요. 대부분 지방이 아니라 수분일 거예요.</string>
+    <string name="weight_chart_trend">추세</string>
+    <string name="weight_chart_weigh_ins">체중 측정</string>
 </resources>

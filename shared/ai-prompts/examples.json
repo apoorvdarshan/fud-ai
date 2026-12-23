@@ -47,7 +47,6 @@
     "measurements": "Waist 82 cm, hips 98 cm",
     "evidence": "GOAL EVIDENCE\n- Confidence: medium",
     "weight_unit": "kg",
-    "trend": "Projection:\n- Expected weight in 30 days: 78.4 kg",
     "description_json": "\"bench 3x10 \\/ 60 kg\"",
     "today": "2026-12-22",
     "selected_date": "2026-12-21",
@@ -68,7 +67,16 @@
     "amount": "35 g",
     "macros": "2 g protein, 20 g carbs, 9.5 g fat",
     "known": "sodium 120 mg, vitamin_c 0.5 mg",
-    "missing_keys": "{\"potassium\":0.0,\"vitamin_b6\":0.0}"
+    "missing_keys": "{\"potassium\":0.0,\"vitamin_b6\":0.0}",
+    "food_days": "18",
+    "weight_today": "81.4 kg",
+    "plan_calories": "1900",
+    "plan_balance": "-550",
+    "plan": "81.0 kg around 2026-12-30; goal weight 75.0 kg around 2027-04-10 (in 107 days, 2027-03-18 at the earliest, 2027-05-16 at the latest); 79.4 kg in 30 days; 77.6 kg in 60 days; 75.9 kg in 90 days",
+    "recent_calories": "2150",
+    "recent_balance": "-300",
+    "recent": "81.0 kg around 2027-01-04; 80.3 kg in 30 days; 79.3 kg in 60 days; 78.4 kg in 90 days",
+    "change": "+0.8 kg"
   },
   "cases": [
     {
@@ -672,23 +680,6 @@
       ]
     },
     {
-      "template": "weight_trend.insight",
-      "values": {
-        "weight_unit": "kg",
-        "trend": "Projection:\n- Expected weight in 30 days: 78.4 kg"
-      },
-      "expected": [
-        "You are a nutrition coach analyzing a user's weight trend. Write 3–4 short sentences (plain English, no bullets, no markdown, no bold) that:",
-        "1. State the predicted weight in kg 30 days out and whether they're on track for their goal.",
-        "2. Give one or two specific, actionable suggestions (e.g. calorie target, protein amount, activity change) grounded in the numbers below.",
-        "3. If predicted and observed trends disagree, mention possible under-logging briefly.",
-        "Be direct, factual, and encouraging. Do not exceed 100 words.",
-        "",
-        "Projection:",
-        "- Expected weight in 30 days: 78.4 kg"
-      ]
-    },
-    {
       "template": "workout.search",
       "values": {
         "description_json": "\"bench 3x10 \\/ 60 kg\""
@@ -964,10 +955,44 @@
       ]
     },
     {
-      "template": "coach.not_enough_data",
-      "values": {},
+      "template": "coach.forecast_locked",
+      "values": {
+        "weigh_in_days": "9",
+        "food_days": "18"
+      },
       "expected": [
-        "- Not enough data yet (need ≥2 days food + ≥2 weights). Encourage the user to log more."
+        "## Weight forecast",
+        "- Not enough data yet: 18 of 7 fully logged days in the last 3 weeks, and 9 of 2 days with a weigh-in in the last 60. Give no date or future weight; encourage the user to log more."
+      ]
+    },
+    {
+      "template": "coach.forecast",
+      "values": {
+        "weigh_in_days": "9",
+        "food_days": "18",
+        "weight_today": "81.4 kg",
+        "plan_calories": "1900",
+        "plan_balance": "-550",
+        "plan": "81.0 kg around 2026-12-30; goal weight 75.0 kg around 2027-04-10 (in 107 days, 2027-03-18 at the earliest, 2027-05-16 at the latest); 79.4 kg in 30 days; 77.6 kg in 60 days; 75.9 kg in 90 days",
+        "recent_calories": "2150",
+        "recent_balance": "-300",
+        "recent": "81.0 kg around 2027-01-04; 80.3 kg in 30 days; 79.3 kg in 60 days; 78.4 kg in 90 days"
+      },
+      "expected": [
+        "## Weight forecast (the same one the app shows in Progress)",
+        "- Based on 18 fully logged days in the last 3 weeks and 9 days with a weigh-in in the last 60. Estimated weight today: 81.4 kg.",
+        "- If they eat their calorie goal (1900 kcal) every day from tomorrow, -550 kcal/day: 81.0 kg around 2026-12-30; goal weight 75.0 kg around 2027-04-10 (in 107 days, 2027-03-18 at the earliest, 2027-05-16 at the latest); 79.4 kg in 30 days; 77.6 kg in 60 days; 75.9 kg in 90 days.",
+        "- If they keep eating like in the last 3 weeks (2150 kcal on average), -300 kcal/day: 81.0 kg around 2027-01-04; 80.3 kg in 30 days; 79.3 kg in 60 days; 78.4 kg in 90 days.",
+        "- When they ask when they will reach a weight or what they will weigh, give these dates and weights and call them estimates; never work out your own. Lead with their calorie goal, and add the recent pace when it says something else."
+      ]
+    },
+    {
+      "template": "coach.weight_jump",
+      "values": {
+        "change": "+0.8 kg"
+      },
+      "expected": [
+        "- Today's weigh-in is +0.8 kg from the last one, and the food logged since then explains at most half of it. The rest is probably water, not fat. If they worry about it, say so and tell them to watch the trend, not one day."
       ]
     },
     {

@@ -26,4 +26,13 @@
     <string name="weight_forecast_today_extra">السعرات الزائدة اليوم (%1$s سعرة) تؤخر %2$s من %3$s إلى %4$s.</string>
     <string name="weight_forecast_habit_over">متوسطك مؤخرًا %1$s سعرة يوميًا، أعلى من هدفك البالغ %2$s سعرة.</string>
     <string name="weight_forecast_habit_under">متوسطك مؤخرًا %1$s سعرة يوميًا، أقل من هدفك البالغ %2$s سعرة.</string>
+    <string name="weight_jump_up_yesterday">زاد وزنك %1$s منذ أمس</string>
+    <string name="weight_jump_up">زاد وزنك %1$s منذ آخر وزن لك</string>
+    <string name="weight_jump_down_yesterday">نقص وزنك %1$s منذ أمس</string>
+    <string name="weight_jump_down">نقص وزنك %1$s منذ آخر وزن لك</string>
+    <string name="weight_jump_ate_less">أكلت أقل مما تحرق، لذا فهذا على الأرجح ماء وليس دهونًا. الملح والكربوهيدرات والتمرين الشاق قد تحبس الماء في الجسم بضعة أيام.</string>
+    <string name="weight_jump_ate_more">أكلت أكثر مما تحرق، لذا فهذا على الأرجح ماء وليس دهونًا.</string>
+    <string name="weight_jump_mostly_water">هذا أكثر مما يفسّره طعامك. معظمه على الأرجح ماء وليس دهونًا.</string>
+    <string name="weight_chart_trend">الاتجاه</string>
+    <string name="weight_chart_weigh_ins">مرات الوزن</string>
 </resources>

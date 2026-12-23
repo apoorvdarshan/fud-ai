@@ -26,4 +26,13 @@
     <string name="weight_forecast_today_extra">Deine %1$s kcal zu viel heute verschieben %2$s vom %3$s auf den %4$s.</string>
     <string name="weight_forecast_habit_over">Zuletzt hast du im Schnitt %1$s kcal am Tag gegessen, mehr als dein Ziel von %2$s kcal.</string>
     <string name="weight_forecast_habit_under">Zuletzt hast du im Schnitt %1$s kcal am Tag gegessen, weniger als dein Ziel von %2$s kcal.</string>
+    <string name="weight_jump_up_yesterday">%1$s mehr als gestern</string>
+    <string name="weight_jump_up">%1$s mehr als bei deiner letzten Wiegung</string>
+    <string name="weight_jump_down_yesterday">%1$s weniger als gestern</string>
+    <string name="weight_jump_down">%1$s weniger als bei deiner letzten Wiegung</string>
+    <string name="weight_jump_ate_less">Du hast weniger gegessen, als du verbrennst. Das ist also wahrscheinlich Wasser, kein Fett. Salz, Kohlenhydrate und hartes Training können ein paar Tage lang Wasser binden.</string>
+    <string name="weight_jump_ate_more">Du hast mehr gegessen, als du verbrennst. Das ist also wahrscheinlich Wasser, kein Fett.</string>
+    <string name="weight_jump_mostly_water">Das ist mehr, als dein Essen erklärt. Das meiste ist wahrscheinlich Wasser, kein Fett.</string>
+    <string name="weight_chart_trend">Trend</string>
+    <string name="weight_chart_weigh_ins">Wiegungen</string>
 </resources>

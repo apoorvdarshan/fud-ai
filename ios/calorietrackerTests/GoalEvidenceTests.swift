@@ -313,35 +313,6 @@ struct GoalEvidenceTests {
         #expect(week.averageTotalCalories == nil)
     }
 
-    @Test func empiricalForecastExcludesTodaysIncompleteDiary() throws {
-        let calendar = utcCalendar
-        let now = try #require(calendar.date(from: DateComponents(year: 2026, month: 8, day: 31, hour: 12)))
-        let yesterday = try #require(calendar.date(byAdding: .day, value: -1, to: now))
-        let twoDaysAgo = try #require(calendar.date(byAdding: .day, value: -2, to: now))
-        var profile = UserProfile.default
-        profile.customCalories = 2_000
-        let forecast = WeightAnalysisService.compute(
-            weights: [
-                WeightEntry(date: twoDaysAgo, weightKg: 70.5),
-                WeightEntry(date: yesterday, weightKg: 70.4),
-                WeightEntry(date: now, weightKg: 70.3),
-            ],
-            foods: [
-                food(name: "day one", note: nil, calories: 1_400, fiber: nil, at: twoDaysAgo),
-                food(name: "day two", note: nil, calories: 1_600, fiber: nil, at: yesterday),
-                food(name: "today partial", note: nil, calories: 300, fiber: nil, at: now),
-            ],
-            profile: profile,
-            now: now,
-            calendar: calendar
-        )
-
-        #expect(forecast.avgDailyCalories == 1_500)
-        #expect(forecast.daysOfFoodData == 2)
-        #expect(forecast.weightEntriesUsed == 3)
-        #expect(forecast.hasEnoughData)
-    }
-
     @Test func formulaAndHealthEnergyAggregationStayConsistent() {
         var profile = UserProfile.default
         profile.goal = .lose

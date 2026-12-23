@@ -26,4 +26,13 @@
     <string name="weight_forecast_today_extra">Las %1$s kcal de más de hoy mueven %2$s del %3$s al %4$s.</string>
     <string name="weight_forecast_habit_over">Últimamente has comido una media de %1$s kcal al día, por encima de tu objetivo de %2$s kcal.</string>
     <string name="weight_forecast_habit_under">Últimamente has comido una media de %1$s kcal al día, por debajo de tu objetivo de %2$s kcal.</string>
+    <string name="weight_jump_up_yesterday">%1$s más que ayer</string>
+    <string name="weight_jump_up">%1$s más que en tu último pesaje</string>
+    <string name="weight_jump_down_yesterday">%1$s menos que ayer</string>
+    <string name="weight_jump_down">%1$s menos que en tu último pesaje</string>
+    <string name="weight_jump_ate_less">Comiste menos de lo que quemas, así que probablemente es agua, no grasa. La sal, los carbohidratos y el entrenamiento intenso pueden retener agua unos días.</string>
+    <string name="weight_jump_ate_more">Comiste más de lo que quemas, así que probablemente es agua, no grasa.</string>
+    <string name="weight_jump_mostly_water">Es más de lo que explica tu comida. La mayor parte es probablemente agua, no grasa.</string>
+    <string name="weight_chart_trend">Tendencia</string>
+    <string name="weight_chart_weigh_ins">Pesajes</string>
 </resources>

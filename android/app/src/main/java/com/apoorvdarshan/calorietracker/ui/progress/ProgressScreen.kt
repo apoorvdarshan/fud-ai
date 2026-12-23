@@ -542,6 +542,8 @@ private fun MyProgressContent(container: AppContainer, healthOnly: Boolean = fal
                         AppCard {
                             WeightSection(
                                 entries = filteredWeights,
+                                allEntries = ui.entries,
+                                jump = ui.weightJump,
                                 latest = ui.entries.maxByOrNull { it.date },
                                 goalKg = ui.profile?.goalWeightKg,
                                 useMetric = weightMetric,

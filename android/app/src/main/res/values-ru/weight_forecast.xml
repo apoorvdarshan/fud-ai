@@ -26,4 +26,13 @@
     <string name="weight_forecast_today_extra">Сегодняшние лишние %1$s ккал сдвигают %2$s с %3$s на %4$s.</string>
     <string name="weight_forecast_habit_over">В последнее время вы съедаете в среднем %1$s ккал в день — больше вашей цели в %2$s ккал.</string>
     <string name="weight_forecast_habit_under">В последнее время вы съедаете в среднем %1$s ккал в день — меньше вашей цели в %2$s ккал.</string>
+    <string name="weight_jump_up_yesterday">На %1$s больше, чем вчера</string>
+    <string name="weight_jump_up">На %1$s больше, чем при последнем взвешивании</string>
+    <string name="weight_jump_down_yesterday">На %1$s меньше, чем вчера</string>
+    <string name="weight_jump_down">На %1$s меньше, чем при последнем взвешивании</string>
+    <string name="weight_jump_ate_less">Вы ели меньше, чем сжигаете, так что это, скорее всего, вода, а не жир. Соль, углеводы и тяжёлые тренировки могут задерживать воду на несколько дней.</string>
+    <string name="weight_jump_ate_more">Вы ели больше, чем сжигаете, так что это, скорее всего, вода, а не жир.</string>
+    <string name="weight_jump_mostly_water">Это больше, чем объясняет ваша еда. Скорее всего, это в основном вода, а не жир.</string>
+    <string name="weight_chart_trend">Тренд</string>
+    <string name="weight_chart_weigh_ins">Взвешивания</string>
 </resources>

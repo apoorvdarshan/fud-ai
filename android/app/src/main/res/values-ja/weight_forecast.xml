@@ -26,4 +26,13 @@
     <string name="weight_forecast_today_extra">今日の超過分 %1$s kcal で、%2$s の予定日が %3$s から %4$s に延びました。</string>
     <string name="weight_forecast_habit_over">最近の平均は1日 %1$s kcal で、目標の %2$s kcal を上回っています。</string>
     <string name="weight_forecast_habit_under">最近の平均は1日 %1$s kcal で、目標の %2$s kcal を下回っています。</string>
+    <string name="weight_jump_up_yesterday">昨日から%1$s増えました</string>
+    <string name="weight_jump_up">前回の体重測定から%1$s増えました</string>
+    <string name="weight_jump_down_yesterday">昨日から%1$s減りました</string>
+    <string name="weight_jump_down">前回の体重測定から%1$s減りました</string>
+    <string name="weight_jump_ate_less">消費カロリーより少なく食べているので、これはおそらく脂肪ではなく水分です。塩分や炭水化物、激しい運動で、数日間体に水分がたまることがあります。</string>
+    <string name="weight_jump_ate_more">消費カロリーより多く食べているので、これはおそらく脂肪ではなく水分です。</string>
+    <string name="weight_jump_mostly_water">食べた量では説明できない変化です。ほとんどは脂肪ではなく水分でしょう。</string>
+    <string name="weight_chart_trend">傾向</string>
+    <string name="weight_chart_weigh_ins">体重測定</string>
 </resources>

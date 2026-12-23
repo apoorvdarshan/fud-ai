@@ -26,4 +26,13 @@
     <string name="weight_forecast_today_extra">Je %1$s kcal extra van vandaag schuiven %2$s op van %3$s naar %4$s.</string>
     <string name="weight_forecast_habit_over">De laatste tijd eet je gemiddeld %1$s kcal per dag, boven je doel van %2$s kcal.</string>
     <string name="weight_forecast_habit_under">De laatste tijd eet je gemiddeld %1$s kcal per dag, onder je doel van %2$s kcal.</string>
+    <string name="weight_jump_up_yesterday">%1$s meer dan gisteren</string>
+    <string name="weight_jump_up">%1$s meer dan bij je laatste weging</string>
+    <string name="weight_jump_down_yesterday">%1$s minder dan gisteren</string>
+    <string name="weight_jump_down">%1$s minder dan bij je laatste weging</string>
+    <string name="weight_jump_ate_less">Je at minder dan je verbrandt, dus dit is waarschijnlijk water en geen vet. Zout, koolhydraten en zware training kunnen een paar dagen vocht vasthouden.</string>
+    <string name="weight_jump_ate_more">Je at meer dan je verbrandt, dus dit is waarschijnlijk water en geen vet.</string>
+    <string name="weight_jump_mostly_water">Dat is meer dan je eten verklaart. Het meeste is waarschijnlijk water en geen vet.</string>
+    <string name="weight_chart_trend">Trend</string>
+    <string name="weight_chart_weigh_ins">Wegingen</string>
 </resources>

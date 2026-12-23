@@ -114,6 +114,232 @@
         }
       }
     },
+    "Down %@ since yesterday" : {
+      "comment" : "Progress weight card: today's weigh-in is this much under yesterday's, like 0.8 kg.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نقص وزنك %@ منذ أمس"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dünəndən bəri %@ azalıb"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Od včerejška dolů o %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ weniger als gestern"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ menos que ayer"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ de moins qu’hier"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कल से %@ कम"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ in meno rispetto a ieri"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "昨日から%@減りました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "어제보다 %@ 줄었어요"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ minder dan gisteren"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O %@ mniej niż wczoraj"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ a menos que ontem"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cu %@ mai puțin decât ieri"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На %@ меньше, чем вчера"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dünden bu yana %@ azaldı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На %@ менше, ніж учора"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "比昨天轻了 %@"
+          }
+        }
+      }
+    },
+    "Down %@ since your last weigh-in" : {
+      "comment" : "Progress weight card: today's weigh-in is this much under the one a few days ago, like 0.8 kg.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نقص وزنك %@ منذ آخر وزن لك"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son çəkilmədən bəri %@ azalıb"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Od posledního vážení dolů o %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ weniger als bei deiner letzten Wiegung"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ menos que en tu último pesaje"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ de moins qu’à votre dernière pesée"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पिछले वज़न से %@ कम"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ in meno rispetto all’ultima pesata"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前回の体重測定から%@減りました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "마지막 체중 측정보다 %@ 줄었어요"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ minder dan bij je laatste weging"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O %@ mniej niż przy ostatnim ważeniu"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ a menos que na sua última pesagem"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cu %@ mai puțin decât la ultima cântărire"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На %@ меньше, чем при последнем взвешивании"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son tartılmandan bu yana %@ azaldı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На %@ менше, ніж під час останнього зважування"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "比上次称重时轻了 %@"
+          }
+        }
+      }
+    },
     "Food logs %lld/7 · Weigh-ins %lld/2" : {
       "comment" : "Weight forecast: progress toward the data it needs.",
       "localizations" : {
@@ -2487,6 +2713,119 @@
         }
       }
     },
+    "That's more than your food explains. Most of it is probably water, not fat." : {
+      "comment" : "Progress weight card, under a sudden change: the food logged since the last weigh-in explains less than half of it.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هذا أكثر مما يفسّره طعامك. معظمه على الأرجح ماء وليس دهونًا."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu, yediyin yeməyin izah etdiyindən çoxdur. Çoxu, ehtimal ki, yağ deyil, sudur."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To je víc, než vysvětluje tvoje jídlo. Většina je nejspíš voda, ne tuk."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das ist mehr, als dein Essen erklärt. Das meiste ist wahrscheinlich Wasser, kein Fett."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es más de lo que explica tu comida. La mayor parte es probablemente agua, no grasa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "C’est plus que ce que vos repas expliquent. C’est probablement surtout de l’eau, pas de la graisse."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह आपके खाने से जितना होना चाहिए उससे ज़्यादा है। इसमें ज़्यादातर शायद पानी है, फ़ैट नहीं।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "È più di quanto spieghi il cibo che hai mangiato. Probabilmente è soprattutto acqua, non grasso."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "食べた量では説明できない変化です。ほとんどは脂肪ではなく水分でしょう。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "먹은 음식으로 설명되는 것보다 큰 변화예요. 대부분 지방이 아니라 수분일 거예요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dat is meer dan je eten verklaart. Het meeste is waarschijnlijk water en geen vet."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To więcej, niż wynika z Twojego jedzenia. Większość to prawdopodobnie woda, a nie tłuszcz."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "É mais do que a sua comida explica. A maior parte provavelmente é água, não gordura."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E mai mult decât explică mâncarea ta. Cea mai mare parte este probabil apă, nu grăsime."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Это больше, чем объясняет ваша еда. Скорее всего, это в основном вода, а не жир."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu, yediklerinin açıkladığından fazla. Çoğu büyük ihtimalle yağ değil, su."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Це більше, ніж пояснює ваша їжа. Найімовірніше, це здебільшого вода, а не жир."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这超出了饮食能解释的变化，其中大部分很可能是水分，不是脂肪。"
+          }
+        }
+      }
+    },
     "Today's extra %@ kcal moves %@ from %@ to %@." : {
       "comment" : "Weight forecast: today's food is over the calorie goal. The calories, the weight, the date without the extra, the date with it.",
       "localizations" : {
@@ -2600,6 +2939,458 @@
         }
       }
     },
+    "Trend" : {
+      "comment" : "Progress weight chart legend: the smooth line that evens out daily ups and downs.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاتجاه"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trend"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trend"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trend"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tendencia"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tendance"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ट्रेंड"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tendenza"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "傾向"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "추세"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trend"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trend"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tendência"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tendință"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тренд"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eğilim"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тренд"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "趋势"
+          }
+        }
+      }
+    },
+    "Up %@ since yesterday" : {
+      "comment" : "Progress weight card: today's weigh-in is this much over yesterday's, like 0.8 kg.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "زاد وزنك %@ منذ أمس"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dünəndən bəri %@ artıb"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Od včerejška nahoru o %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ mehr als gestern"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ más que ayer"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ de plus qu’hier"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कल से %@ ज़्यादा"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ in più rispetto a ieri"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "昨日から%@増えました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "어제보다 %@ 늘었어요"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ meer dan gisteren"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O %@ więcej niż wczoraj"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ a mais que ontem"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cu %@ mai mult decât ieri"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На %@ больше, чем вчера"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dünden bu yana %@ arttı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На %@ більше, ніж учора"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "比昨天重了 %@"
+          }
+        }
+      }
+    },
+    "Up %@ since your last weigh-in" : {
+      "comment" : "Progress weight card: today's weigh-in is this much over the one a few days ago, like 0.8 kg.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "زاد وزنك %@ منذ آخر وزن لك"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son çəkilmədən bəri %@ artıb"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Od posledního vážení nahoru o %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ mehr als bei deiner letzten Wiegung"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ más que en tu último pesaje"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ de plus qu’à votre dernière pesée"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पिछले वज़न से %@ ज़्यादा"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ in più rispetto all’ultima pesata"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前回の体重測定から%@増えました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "마지막 체중 측정보다 %@ 늘었어요"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ meer dan bij je laatste weging"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O %@ więcej niż przy ostatnim ważeniu"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ a mais que na sua última pesagem"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cu %@ mai mult decât la ultima cântărire"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На %@ больше, чем при последнем взвешивании"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son tartılmandan bu yana %@ arttı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На %@ більше, ніж під час останнього зважування"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "比上次称重时重了 %@"
+          }
+        }
+      }
+    },
+    "Weigh-ins" : {
+      "comment" : "Progress weight chart legend: the pale line through the readings themselves.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مرات الوزن"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çəkilmələr"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vážení"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiegungen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pesajes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pesées"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वज़न"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pesate"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "体重測定"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "체중 측정"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wegingen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ważenia"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pesagens"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cântăriri"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Взвешивания"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tartılmalar"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зважування"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "称重"
+          }
+        }
+      }
+    },
     "Weight Forecast" : {
       "comment" : "Progress: title of the card predicting future weight.",
       "localizations" : {
@@ -2709,6 +3500,232 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "体重预测"
+          }
+        }
+      }
+    },
+    "You ate less than you burn, so this is probably water, not fat. Salt, carbs and hard training can hold water for a few days." : {
+      "comment" : "Progress weight card, under a sudden gain: the food logged since the last weigh-in was under maintenance.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أكلت أقل مما تحرق، لذا فهذا على الأرجح ماء وليس دهونًا. الملح والكربوهيدرات والتمرين الشاق قد تحبس الماء في الجسم بضعة أيام."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yandırdığından az yemisən, ona görə bu, çox güman ki, yağ deyil, sudur. Duz, karbohidratlar və ağır məşq bədəndə bir neçə gün su saxlaya bilər."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jíš méně, než spálíš, takže jde nejspíš o vodu, ne o tuk. Sůl, sacharidy a náročný trénink můžou v těle pár dní zadržovat vodu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du hast weniger gegessen, als du verbrennst. Das ist also wahrscheinlich Wasser, kein Fett. Salz, Kohlenhydrate und hartes Training können ein paar Tage lang Wasser binden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comiste menos de lo que quemas, así que probablemente es agua, no grasa. La sal, los carbohidratos y el entrenamiento intenso pueden retener agua unos días."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous avez mangé moins que ce que vous brûlez : c’est donc probablement de l’eau, pas de la graisse. Le sel, les glucides et un entraînement intense peuvent retenir l’eau quelques jours."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपने जितना बर्न करते हैं उससे कम खाया, इसलिए यह शायद पानी है, फ़ैट नहीं। नमक, कार्ब्स और कड़ी ट्रेनिंग से शरीर में कुछ दिन पानी रुक सकता है।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hai mangiato meno di quanto bruci, quindi probabilmente è acqua, non grasso. Sale, carboidrati e allenamenti intensi possono trattenere acqua per qualche giorno."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "消費カロリーより少なく食べているので、これはおそらく脂肪ではなく水分です。塩分や炭水化物、激しい運動で、数日間体に水分がたまることがあります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "소모한 것보다 적게 먹었으니 지방이 아니라 수분일 가능성이 높아요. 염분, 탄수화물, 격한 운동은 며칠 동안 몸에 수분을 붙잡아 둘 수 있어요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je at minder dan je verbrandt, dus dit is waarschijnlijk water en geen vet. Zout, koolhydraten en zware training kunnen een paar dagen vocht vasthouden."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jesz mniej, niż spalasz, więc to prawdopodobnie woda, a nie tłuszcz. Sól, węglowodany i ciężki trening mogą zatrzymywać wodę przez kilka dni."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você comeu menos do que queima, então isso provavelmente é água, não gordura. Sal, carboidratos e treino pesado podem reter água por alguns dias."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ai mâncat mai puțin decât arzi, deci probabil este apă, nu grăsime. Sarea, carbohidrații și antrenamentele grele pot reține apa câteva zile."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы ели меньше, чем сжигаете, так что это, скорее всего, вода, а не жир. Соль, углеводы и тяжёлые тренировки могут задерживать воду на несколько дней."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yaktığından az yedin, yani bu büyük ihtimalle yağ değil, su. Tuz, karbonhidrat ve ağır antrenman vücutta birkaç gün su tutabilir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ви їли менше, ніж спалюєте, тож це, найімовірніше, вода, а не жир. Сіль, вуглеводи й важкі тренування можуть затримувати воду на кілька днів."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你吃的比消耗的少，所以这很可能是水分，不是脂肪。盐分、碳水和高强度训练可能让身体储水几天。"
+          }
+        }
+      }
+    },
+    "You ate more than you burn, so this is probably water, not fat." : {
+      "comment" : "Progress weight card, under a sudden loss: the food logged since the last weigh-in was over maintenance.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أكلت أكثر مما تحرق، لذا فهذا على الأرجح ماء وليس دهونًا."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yandırdığından çox yemisən, ona görə bu, çox güman ki, yağ deyil, sudur."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jíš víc, než spálíš, takže jde nejspíš o vodu, ne o tuk."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du hast mehr gegessen, als du verbrennst. Das ist also wahrscheinlich Wasser, kein Fett."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comiste más de lo que quemas, así que probablemente es agua, no grasa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous avez mangé plus que ce que vous brûlez : c’est donc probablement de l’eau, pas de la graisse."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपने जितना बर्न करते हैं उससे ज़्यादा खाया, इसलिए यह शायद पानी है, फ़ैट नहीं।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hai mangiato più di quanto bruci, quindi probabilmente è acqua, non grasso."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "消費カロリーより多く食べているので、これはおそらく脂肪ではなく水分です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "소모한 것보다 많이 먹었으니 지방이 아니라 수분일 가능성이 높아요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je at meer dan je verbrandt, dus dit is waarschijnlijk water en geen vet."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jesz więcej, niż spalasz, więc to prawdopodobnie woda, a nie tłuszcz."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você comeu mais do que queima, então isso provavelmente é água, não gordura."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ai mâncat mai mult decât arzi, deci probabil este apă, nu grăsime."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы ели больше, чем сжигаете, так что это, скорее всего, вода, а не жир."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yaktığından fazla yedin, yani bu büyük ihtimalle yağ değil, su."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ви їли більше, ніж спалюєте, тож це, найімовірніше, вода, а не жир."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你吃的比消耗的多，所以这很可能是水分，不是脂肪。"
           }
         }
       }

@@ -26,4 +26,13 @@
     <string name="weight_forecast_today_extra">Cele %1$s kcal în plus de azi mută %2$s de pe %3$s pe %4$s.</string>
     <string name="weight_forecast_habit_over">În ultima vreme ai mâncat în medie %1$s kcal pe zi, peste obiectivul tău de %2$s kcal.</string>
     <string name="weight_forecast_habit_under">În ultima vreme ai mâncat în medie %1$s kcal pe zi, sub obiectivul tău de %2$s kcal.</string>
+    <string name="weight_jump_up_yesterday">Cu %1$s mai mult decât ieri</string>
+    <string name="weight_jump_up">Cu %1$s mai mult decât la ultima cântărire</string>
+    <string name="weight_jump_down_yesterday">Cu %1$s mai puțin decât ieri</string>
+    <string name="weight_jump_down">Cu %1$s mai puțin decât la ultima cântărire</string>
+    <string name="weight_jump_ate_less">Ai mâncat mai puțin decât arzi, deci probabil este apă, nu grăsime. Sarea, carbohidrații și antrenamentele grele pot reține apa câteva zile.</string>
+    <string name="weight_jump_ate_more">Ai mâncat mai mult decât arzi, deci probabil este apă, nu grăsime.</string>
+    <string name="weight_jump_mostly_water">E mai mult decât explică mâncarea ta. Cea mai mare parte este probabil apă, nu grăsime.</string>
+    <string name="weight_chart_trend">Tendință</string>
+    <string name="weight_chart_weigh_ins">Cântăriri</string>
 </resources>

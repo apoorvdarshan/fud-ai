@@ -329,15 +329,9 @@ struct ChatService {
         workoutAccessEnabled: Bool = false,
         energyUnit: EnergyUnit = .current
     ) -> [String] {
-        let forecast = WeightAnalysisService.compute(weights: weights, foods: foods, profile: profile)
-
         let wUnit: (Double) -> String = { kg in
             weightMetric ? String(format: "%.1f kg", kg) : String(format: "%.1f lbs", kg * 2.20462)
         }
-        let weekly: (Double) -> String = { kg in
-            weightMetric ? String(format: "%+.2f kg/week", kg) : String(format: "%+.2f lbs/week", kg * 2.20462)
-        }
-
         let bmrFormula: String
         if profile.usesBodyFatForBMR {
             bmrFormula = "Katch-McArdle (uses body fat %)"
@@ -380,28 +374,7 @@ struct ChatService {
         lines.append("- Calorie goal: \(profile.effectiveCalories) kcal/day")
         lines.append("- Macro targets: \(profile.effectiveProtein)g protein, \(profile.effectiveCarbs)g carbs, \(profile.effectiveFat)g fat")
         lines.append("")
-        lines.append("## Computed forecast (from their logged data)")
-        if forecast.hasEnoughData {
-            lines.append("- Days of food logged (last 90d): \(forecast.daysOfFoodData)")
-            lines.append("- Weight entries available: \(forecast.weightEntriesUsed)")
-            lines.append("- Avg daily intake: \(forecast.avgDailyCalories) kcal")
-            lines.append("- Daily energy balance: \(forecast.dailyEnergyBalance >= 0 ? "+" : "")\(forecast.dailyEnergyBalance) kcal")
-            lines.append("- Predicted change (from diet): \(weekly(forecast.predictedWeeklyChangeKg))")
-            if let observed = forecast.observedWeeklyChangeKg {
-                lines.append("- Observed change (from scale): \(weekly(observed))")
-            }
-            lines.append("- Expected weight in 30 days: \(wUnit(forecast.predictedWeight30dKg))")
-            lines.append("- Expected weight in 60 days: \(wUnit(forecast.predictedWeight60dKg))")
-            lines.append("- Expected weight in 90 days: \(wUnit(forecast.predictedWeight90dKg))")
-            if let days = forecast.daysToGoal {
-                lines.append("- Days to goal at current pace: ~\(days) days")
-            }
-            if forecast.trendsDisagree {
-                lines.append(AIPrompts.text("coach.trends_disagree"))
-            }
-        } else {
-            lines.append(AIPrompts.text("coach.not_enough_data"))
-        }
+        lines += CoachForecast.lines(foods: foods, weights: weights, profile: profile, weightMetric: weightMetric)
         lines.append("")
         lines.append(AIPrompts.text("coach.data_available", [
             "weight_count": "\(weights.count)",

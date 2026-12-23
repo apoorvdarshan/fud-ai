@@ -1396,7 +1396,7 @@ class HealthKitManager {
     /// query as `fetchRecentEnergySummary`, including the predicate that removes every
     /// Fud-AI-tagged workout estimate. Returned days are oldest-first and contain no zero rows.
     func fetchRecentEnergyHistory(days requestedDays: Int = 14) async -> [HealthEnergyDay] {
-        let days = min(max(1, requestedDays), WeightForecast.maxLookbackDays)
+        let days = min(max(1, requestedDays), GoalEvidence.maxLookbackDays)
         async let activeByDay = fetchDailyEnergy(.activeEnergyBurned, days: days)
         async let basalByDay = fetchDailyEnergy(.basalEnergyBurned, days: days)
 

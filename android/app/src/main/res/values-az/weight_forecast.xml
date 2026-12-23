@@ -26,4 +26,13 @@
     <string name="weight_forecast_today_extra">Bu günkü əlavə %1$s kkal %2$s tarixini %3$s-dən %4$s-ə keçirir.</string>
     <string name="weight_forecast_habit_over">Son vaxtlar gündə orta hesabla %1$s kkal yeyirsən, %2$s kkal hədəfindən çox.</string>
     <string name="weight_forecast_habit_under">Son vaxtlar gündə orta hesabla %1$s kkal yeyirsən, %2$s kkal hədəfindən az.</string>
+    <string name="weight_jump_up_yesterday">Dünəndən bəri %1$s artıb</string>
+    <string name="weight_jump_up">Son çəkilmədən bəri %1$s artıb</string>
+    <string name="weight_jump_down_yesterday">Dünəndən bəri %1$s azalıb</string>
+    <string name="weight_jump_down">Son çəkilmədən bəri %1$s azalıb</string>
+    <string name="weight_jump_ate_less">Yandırdığından az yemisən, ona görə bu, çox güman ki, yağ deyil, sudur. Duz, karbohidratlar və ağır məşq bədəndə bir neçə gün su saxlaya bilər.</string>
+    <string name="weight_jump_ate_more">Yandırdığından çox yemisən, ona görə bu, çox güman ki, yağ deyil, sudur.</string>
+    <string name="weight_jump_mostly_water">Bu, yediyin yeməyin izah etdiyindən çoxdur. Çoxu, ehtimal ki, yağ deyil, sudur.</string>
+    <string name="weight_chart_trend">Trend</string>
+    <string name="weight_chart_weigh_ins">Çəkilmələr</string>
 </resources>

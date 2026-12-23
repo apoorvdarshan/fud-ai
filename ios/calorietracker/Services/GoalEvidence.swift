@@ -97,6 +97,9 @@ struct GoalEvidence: Equatable {
     let confidence: Confidence
     let timeZone: TimeZone
 
+    /// Older data says too little about today.
+    static let maxLookbackDays = 90
+
     static func build(
         foods: [FoodEntry],
         weights: [WeightEntry],
@@ -107,9 +110,9 @@ struct GoalEvidence: Equatable {
         profile: UserProfile,
         now: Date = .now,
         calendar: Calendar = .current,
-        lookbackDays: Int = WeightForecast.maxLookbackDays
+        lookbackDays: Int = maxLookbackDays
     ) -> GoalEvidence {
-        let safeLookback = min(max(1, lookbackDays), WeightForecast.maxLookbackDays)
+        let safeLookback = min(max(1, lookbackDays), maxLookbackDays)
         let today = calendar.startOfDay(for: now)
         // Goal evidence uses completed calendar days only. Today's diary is still
         // in progress and would systematically look like under-eating.

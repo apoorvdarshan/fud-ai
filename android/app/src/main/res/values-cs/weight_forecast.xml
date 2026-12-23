@@ -26,4 +26,13 @@
     <string name="weight_forecast_today_extra">Dnešních %1$s kcal navíc posouvá %2$s z %3$s na %4$s.</string>
     <string name="weight_forecast_habit_over">V poslední době jíte v průměru %1$s kcal denně, víc než váš cíl %2$s kcal.</string>
     <string name="weight_forecast_habit_under">V poslední době jíte v průměru %1$s kcal denně, méně než váš cíl %2$s kcal.</string>
+    <string name="weight_jump_up_yesterday">Od včerejška nahoru o %1$s</string>
+    <string name="weight_jump_up">Od posledního vážení nahoru o %1$s</string>
+    <string name="weight_jump_down_yesterday">Od včerejška dolů o %1$s</string>
+    <string name="weight_jump_down">Od posledního vážení dolů o %1$s</string>
+    <string name="weight_jump_ate_less">Jíš méně, než spálíš, takže jde nejspíš o vodu, ne o tuk. Sůl, sacharidy a náročný trénink můžou v těle pár dní zadržovat vodu.</string>
+    <string name="weight_jump_ate_more">Jíš víc, než spálíš, takže jde nejspíš o vodu, ne o tuk.</string>
+    <string name="weight_jump_mostly_water">To je víc, než vysvětluje tvoje jídlo. Většina je nejspíš voda, ne tuk.</string>
+    <string name="weight_chart_trend">Trend</string>
+    <string name="weight_chart_weigh_ins">Vážení</string>
 </resources>

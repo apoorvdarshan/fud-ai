@@ -9,6 +9,7 @@ import com.apoorvdarshan.calorietracker.models.BodyMeasurement
 import com.apoorvdarshan.calorietracker.models.UserProfile
 import com.apoorvdarshan.calorietracker.models.WeightEntry
 import com.apoorvdarshan.calorietracker.models.WorkoutSession
+import com.apoorvdarshan.calorietracker.services.WeightJump
 import com.apoorvdarshan.calorietracker.services.WeightPrediction
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.flowOn
@@ -32,7 +33,8 @@ data class ProgressUiState(
     val workoutBurnSessions: List<WorkoutSession> = emptyList(),
     val profile: UserProfile? = null,
     val goalReached: Boolean = false,
-    val weightForecast: WeightPrediction.Summary? = null
+    val weightForecast: WeightPrediction.Summary? = null,
+    val weightJump: WeightJump? = null
 )
 
 class ProgressViewModel(private val container: AppContainer) : ViewModel() {
@@ -64,10 +66,12 @@ class ProgressViewModel(private val container: AppContainer) : ViewModel() {
             container.prefs.weightUnit,
             container.navigator.currentDay
         ) { profile, foods, weights, unit, _ ->
-            profile?.let { WeightPrediction.summary(it, foods, weights, usesPounds = unit != "kg") }
+            profile?.let {
+                WeightPrediction.summary(it, foods, weights, usesPounds = unit != "kg") to WeightJump.make(it, foods, weights)
+            }
         }
             .flowOn(Dispatchers.Default)
-            .onEach { _ui.value = _ui.value.copy(weightForecast = it) }
+            .onEach { _ui.value = _ui.value.copy(weightForecast = it?.first, weightJump = it?.second) }
             .launchIn(viewModelScope)
     }
 

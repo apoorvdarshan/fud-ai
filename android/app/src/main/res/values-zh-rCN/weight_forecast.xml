@@ -26,4 +26,13 @@
     <string name="weight_forecast_today_extra">今天多吃的 %1$s 千卡让 %2$s 从 %3$s 推迟到 %4$s。</string>
     <string name="weight_forecast_habit_over">你最近平均每天摄入 %1$s 千卡，高于 %2$s 千卡的目标。</string>
     <string name="weight_forecast_habit_under">你最近平均每天摄入 %1$s 千卡，低于 %2$s 千卡的目标。</string>
+    <string name="weight_jump_up_yesterday">比昨天重了 %1$s</string>
+    <string name="weight_jump_up">比上次称重时重了 %1$s</string>
+    <string name="weight_jump_down_yesterday">比昨天轻了 %1$s</string>
+    <string name="weight_jump_down">比上次称重时轻了 %1$s</string>
+    <string name="weight_jump_ate_less">你吃的比消耗的少，所以这很可能是水分，不是脂肪。盐分、碳水和高强度训练可能让身体储水几天。</string>
+    <string name="weight_jump_ate_more">你吃的比消耗的多，所以这很可能是水分，不是脂肪。</string>
+    <string name="weight_jump_mostly_water">这超出了饮食能解释的变化，其中大部分很可能是水分，不是脂肪。</string>
+    <string name="weight_chart_trend">趋势</string>
+    <string name="weight_chart_weigh_ins">称重</string>
 </resources>

@@ -26,4 +26,13 @@
     <string name="weight_forecast_today_extra">आज की अतिरिक्त %1$s kcal से %2$s %3$s से खिसककर %4$s हो गया है।</string>
     <string name="weight_forecast_habit_over">हाल में आपने औसतन रोज़ %1$s kcal खाईं, जो आपके %2$s kcal लक्ष्य से ज़्यादा है।</string>
     <string name="weight_forecast_habit_under">हाल में आपने औसतन रोज़ %1$s kcal खाईं, जो आपके %2$s kcal लक्ष्य से कम है।</string>
+    <string name="weight_jump_up_yesterday">कल से %1$s ज़्यादा</string>
+    <string name="weight_jump_up">पिछले वज़न से %1$s ज़्यादा</string>
+    <string name="weight_jump_down_yesterday">कल से %1$s कम</string>
+    <string name="weight_jump_down">पिछले वज़न से %1$s कम</string>
+    <string name="weight_jump_ate_less">आपने जितना बर्न करते हैं उससे कम खाया, इसलिए यह शायद पानी है, फ़ैट नहीं। नमक, कार्ब्स और कड़ी ट्रेनिंग से शरीर में कुछ दिन पानी रुक सकता है।</string>
+    <string name="weight_jump_ate_more">आपने जितना बर्न करते हैं उससे ज़्यादा खाया, इसलिए यह शायद पानी है, फ़ैट नहीं।</string>
+    <string name="weight_jump_mostly_water">यह आपके खाने से जितना होना चाहिए उससे ज़्यादा है। इसमें ज़्यादातर शायद पानी है, फ़ैट नहीं।</string>
+    <string name="weight_chart_trend">ट्रेंड</string>
+    <string name="weight_chart_weigh_ins">वज़न</string>
 </resources>

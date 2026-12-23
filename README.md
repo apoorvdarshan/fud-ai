@@ -69,7 +69,7 @@ Its Dun & Bradstreet D-U-N-S Number is **311099925**, issued on **28 October 202
 - **Apple Intelligence** — on supported iPhones, choose it as your model or as one of your backups. It runs on the phone and needs no key. Reading food photos with it needs iOS 27.
 - **AI optional nutrient goals** — estimate detailed nutrient goals from profile data without changing calorie/protein/carbs/fat formulas.
 - **Goal-aware prompt chips** — suggested questions change based on whether your goal is Lose / Gain / Maintain
-- **Thermodynamic weight forecast** — expected weight at 30/60/90 days, predicted vs observed weekly change, days-to-goal, under-logging detection. Surfaced through Coach as live context on every turn.
+- **Weight forecast and trend** — when you could reach your goal weight, on your calorie goal and at your recent pace. A smooth trend line evens out daily ups and downs, and a note tells you when a sudden jump on the scale is probably water. Coach uses the same dates.
 - **Resilient requests** — transient provider overloads (503 / 529 / 429) auto-retry with 1s / 2s / 4s exponential backoff across both food analysis and Coach chat, so short spikes resolve invisibly
 
 ### Tracking
@@ -183,7 +183,7 @@ Photo(s) / Text / Voice
   FoodStore.addEntry()  ──▶  UserDefaults (local) + Apple Health (optional)
 ```
 
-For the Coach chat, every turn builds a slim system prompt from your live profile, BMR formula in use, computed forecast, today's date/timezone, and a one-line snapshot of available data. Coach then pulls relevant ranges of weight, body fat, measurements, nutrient totals, food entries, water, steps, workouts, or explicitly logged fasting sessions on demand via tool calling — ask "what was my weight in March?" or "how did my completed fasts line up with training this week?" and it fetches only the slice it needs. Coach never infers fasting from gaps in the food log.
+For the Coach chat, every turn builds a slim system prompt from your live profile, BMR formula in use, weight forecast, today's date/timezone, and a one-line snapshot of available data. Coach then pulls relevant ranges of weight, body fat, measurements, nutrient totals, food entries, water, steps, workouts, or explicitly logged fasting sessions on demand via tool calling — ask "what was my weight in March?" or "how did my completed fasts line up with training this week?" and it fetches only the slice it needs. Coach never infers fasting from gaps in the food log.
 
 ## Screenshots
 
@@ -336,7 +336,8 @@ ios/
     │   ├── GeminiService.swift       # Food/label analysis, routes 18 providers
     │   ├── ChatService.swift         # Multi-turn Coach chat, routes 18 providers
     │   ├── SpeechService.swift       # Remote STT router (Gemini / OpenAI / Groq / Deepgram / AssemblyAI)
-    │   ├── WeightAnalysisService.swift # Thermodynamic weight-forecast math
+    │   ├── WeightPrediction.swift    # Weight forecast, shared by Progress, Home and Coach
+    │   ├── WeightTrend.swift         # Trend line on the weight chart, note about water weight
     │   ├── KeychainHelper.swift      # iOS Keychain wrapper
     │   └── Scale/
     │       ├── ScaleDecoder.swift            # Byte formats of the Bluetooth scale families

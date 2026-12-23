@@ -53,6 +53,8 @@ private func downsampled(_ points: [TrendPoint], maxPoints: Int = 60) -> [TrendP
 private struct TrendChart: View {
     /// Date-sorted readings in the unit shown.
     let readings: [TrendPoint]
+    /// The smooth line over the readings, which are then drawn paler; empty for none.
+    var trend: [TrendPoint] = []
     let goal: Double?
     /// The least room above and below the line.
     let margin: Double
@@ -72,6 +74,8 @@ private struct TrendChart: View {
         // What actually gets drawn: every entry for short ranges, bucket averages for dense
         // ones. Dots only render while there is air between them.
         let points = downsampled(readings)
+        let trend = downsampled(trend)
+        let readingColor = AppColors.calorie.opacity(trend.isEmpty ? 1 : 0.38)
         let domain = domain
 
         Chart {
@@ -92,20 +96,33 @@ private struct TrendChart: View {
 
                 LineMark(
                     x: .value("Date", point.date, unit: .day),
-                    y: .value(name, point.value)
+                    y: .value(name, point.value),
+                    series: .value("Line", "Readings")
                 )
-                .foregroundStyle(AppColors.calorie)
+                .foregroundStyle(readingColor)
                 .interpolationMethod(.catmullRom)
-                .lineStyle(StrokeStyle(lineWidth: 2.5, lineCap: .round, lineJoin: .round))
+                .lineStyle(StrokeStyle(lineWidth: trend.isEmpty ? 2.5 : 1.5, lineCap: .round, lineJoin: .round))
 
                 if points.count <= 14 {
                     PointMark(
                         x: .value("Date", point.date, unit: .day),
                         y: .value(name, point.value)
                     )
-                    .foregroundStyle(AppColors.calorie)
-                    .symbolSize(38)
+                    .foregroundStyle(readingColor)
+                    .symbolSize(trend.isEmpty ? 38 : 24)
                 }
+            }
+
+            ForEach(trend) { point in
+                LineMark(
+                    x: .value("Date", point.date, unit: .day),
+                    y: .value(name, point.value),
+                    series: .value("Line", "Trend")
+                )
+                .foregroundStyle(AppColors.calorie)
+                .interpolationMethod(.catmullRom)
+                .lineStyle(StrokeStyle(lineWidth: 3, lineCap: .round, lineJoin: .round))
+                .accessibilityHidden(true)
             }
 
             if let goal {
@@ -254,7 +271,12 @@ private struct TrendCardHeader: View {
 // MARK: - Weight
 
 struct WeightChartSection: View {
+    /// The weigh-ins in the range shown.
     let weightEntries: [WeightEntry]
+    /// All weigh-ins: the trend at the edge of the range counts those just outside it.
+    let allEntries: [WeightEntry]
+    /// Today's weigh-in went the wrong way, and it is probably water.
+    let jump: WeightJump?
     let goalWeightKg: Double?
     let currentWeightKg: Double?
     let onLogWeight: () -> Void
@@ -290,10 +312,88 @@ struct WeightChartSection: View {
                 let goal = goalWeightKg.map(displayWeight)
 
                 StatColumns(trendStats(readings, current: currentWeightKg.map(displayWeight), goal: goal, text: text))
-                TrendChart(readings: readings, goal: goal, margin: 2, name: "Weight", text: text)
+                if let jump { jumpNote(jump) }
+
+                let trend = trend(readings)
+                TrendChart(readings: readings, trend: trend, goal: goal, margin: 2, name: "Weight", text: text)
+                if !trend.isEmpty { legend }
             }
         }
         .appCard()
+    }
+
+    /// The trend line on the days shown; none for a single one.
+    private func trend(_ readings: [TrendPoint]) -> [TrendPoint] {
+        guard let first = readings.first?.date, let last = readings.last?.date else { return [] }
+        let line = WeightTrendLine.line(allEntries).filter { $0.date >= first && $0.date <= last }
+        return line.count < 2 ? [] : line.map { TrendPoint(date: $0.date, value: displayWeight($0.kg)) }
+    }
+
+    private var legend: some View {
+        HStack(spacing: 14) {
+            legendItem(width: 3, opacity: 1, Text("Trend", tableName: WeightForecastText.table,
+                                                  comment: "Progress weight chart legend: the smooth line that evens out daily ups and downs."))
+            legendItem(width: 1.5, opacity: 0.38, Text("Weigh-ins", tableName: WeightForecastText.table,
+                                                       comment: "Progress weight chart legend: the pale line through the readings themselves."))
+        }
+        .font(.system(.caption, design: .rounded))
+        .foregroundStyle(.secondary)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("progress.weight.legend")
+    }
+
+    private func legendItem(width: CGFloat, opacity: Double, _ text: Text) -> some View {
+        HStack(spacing: 5) {
+            Capsule().fill(AppColors.calorie.opacity(opacity)).frame(width: 14, height: width).accessibilityHidden(true)
+            text
+        }
+    }
+
+    /// Why the scale jumped although the food doesn't explain it.
+    private func jumpNote(_ jump: WeightJump) -> some View {
+        let change = text(displayWeight(abs(jump.changeKg)))
+        let isUp = jump.changeKg > 0
+        return HStack(alignment: .top, spacing: 12) {
+            AppIconTile("drop.fill", color: AppColors.water)
+            VStack(alignment: .leading, spacing: 3) {
+                Group {
+                    switch (isUp, jump.days == 1) {
+                    case (true, true):
+                        Text("Up \(change) since yesterday", tableName: WeightForecastText.table,
+                             comment: "Progress weight card: today's weigh-in is this much over yesterday's, like 0.8 kg.")
+                    case (true, false):
+                        Text("Up \(change) since your last weigh-in", tableName: WeightForecastText.table,
+                             comment: "Progress weight card: today's weigh-in is this much over the one a few days ago, like 0.8 kg.")
+                    case (false, true):
+                        Text("Down \(change) since yesterday", tableName: WeightForecastText.table,
+                             comment: "Progress weight card: today's weigh-in is this much under yesterday's, like 0.8 kg.")
+                    case (false, false):
+                        Text("Down \(change) since your last weigh-in", tableName: WeightForecastText.table,
+                             comment: "Progress weight card: today's weigh-in is this much under the one a few days ago, like 0.8 kg.")
+                    }
+                }
+                .font(.system(.subheadline, design: .rounded, weight: .semibold))
+                Group {
+                    if !jump.foodOpposes {
+                        Text("That's more than your food explains. Most of it is probably water, not fat.", tableName: WeightForecastText.table,
+                             comment: "Progress weight card, under a sudden change: the food logged since the last weigh-in explains less than half of it.")
+                    } else if isUp {
+                        Text("You ate less than you burn, so this is probably water, not fat. Salt, carbs and hard training can hold water for a few days.",
+                             tableName: WeightForecastText.table,
+                             comment: "Progress weight card, under a sudden gain: the food logged since the last weigh-in was under maintenance.")
+                    } else {
+                        Text("You ate more than you burn, so this is probably water, not fat.", tableName: WeightForecastText.table,
+                             comment: "Progress weight card, under a sudden loss: the food logged since the last weigh-in was over maintenance.")
+                    }
+                }
+                .font(.system(.footnote, design: .rounded))
+                .foregroundStyle(.secondary)
+            }
+            .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("progress.weight.jump")
     }
 }
 

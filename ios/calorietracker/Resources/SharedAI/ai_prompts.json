@@ -276,15 +276,6 @@
       "{{evidence}}",
       "Use the confidence and completeness labels explicitly. Prefer likely-complete days and measured trends; never interpret missing or likely-partial days as true low intake."
     ],
-    "weight_trend.insight": [
-      "You are a nutrition coach analyzing a user's weight trend. Write 3–4 short sentences (plain English, no bullets, no markdown, no bold) that:",
-      "1. State the predicted weight in {{weight_unit}} 30 days out and whether they're on track for their goal.",
-      "2. Give one or two specific, actionable suggestions (e.g. calorie target, protein amount, activity change) grounded in the numbers below.",
-      "3. If predicted and observed trends disagree, mention possible under-logging briefly.",
-      "Be direct, factual, and encouraging. Do not exceed 100 words.",
-      "",
-      "{{trend}}"
-    ],
     "workout.search": [
       "Understand the completed workout description and produce exercise-library search queries.",
       "Input may contain original_workout and follow_ups; combine the original with all answers, with later corrections taking precedence.",
@@ -414,8 +405,19 @@
     "coach.maintenance": [
       "- Maintenance the app shows: {{calories}} kcal/day, {{basis}}. Use this figure, not TDEE, when you talk about maintenance, a deficit or a surplus."
     ],
-    "coach.not_enough_data": [
-      "- Not enough data yet (need ≥2 days food + ≥2 weights). Encourage the user to log more."
+    "coach.forecast_locked": [
+      "## Weight forecast",
+      "- Not enough data yet: {{food_days}} of 7 fully logged days in the last 3 weeks, and {{weigh_in_days}} of 2 days with a weigh-in in the last 60. Give no date or future weight; encourage the user to log more."
+    ],
+    "coach.forecast": [
+      "## Weight forecast (the same one the app shows in Progress)",
+      "- Based on {{food_days}} fully logged days in the last 3 weeks and {{weigh_in_days}} days with a weigh-in in the last 60. Estimated weight today: {{weight_today}}.",
+      "- If they eat their calorie goal ({{plan_calories}} kcal) every day from tomorrow, {{plan_balance}} kcal/day: {{plan}}.",
+      "- If they keep eating like in the last 3 weeks ({{recent_calories}} kcal on average), {{recent_balance}} kcal/day: {{recent}}.",
+      "- When they ask when they will reach a weight or what they will weigh, give these dates and weights and call them estimates; never work out your own. Lead with their calorie goal, and add the recent pace when it says something else."
+    ],
+    "coach.weight_jump": [
+      "- Today's weigh-in is {{change}} from the last one, and the food logged since then explains at most half of it. The rest is probably water, not fat. If they worry about it, say so and tell them to watch the trend, not one day."
     ],
     "coach.data_available": [
       "## Data available",

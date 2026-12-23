@@ -26,4 +26,13 @@
     <string name="weight_forecast_today_extra">Bugünkü fazladan %1$s kcal, %2$s tarihini %3$s yerine %4$s yapıyor.</string>
     <string name="weight_forecast_habit_over">Son zamanlarda günde ortalama %1$s kcal yiyorsun, %2$s kcal hedefinin üzerinde.</string>
     <string name="weight_forecast_habit_under">Son zamanlarda günde ortalama %1$s kcal yiyorsun, %2$s kcal hedefinin altında.</string>
+    <string name="weight_jump_up_yesterday">Dünden bu yana %1$s arttı</string>
+    <string name="weight_jump_up">Son tartılmandan bu yana %1$s arttı</string>
+    <string name="weight_jump_down_yesterday">Dünden bu yana %1$s azaldı</string>
+    <string name="weight_jump_down">Son tartılmandan bu yana %1$s azaldı</string>
+    <string name="weight_jump_ate_less">Yaktığından az yedin, yani bu büyük ihtimalle yağ değil, su. Tuz, karbonhidrat ve ağır antrenman vücutta birkaç gün su tutabilir.</string>
+    <string name="weight_jump_ate_more">Yaktığından fazla yedin, yani bu büyük ihtimalle yağ değil, su.</string>
+    <string name="weight_jump_mostly_water">Bu, yediklerinin açıkladığından fazla. Çoğu büyük ihtimalle yağ değil, su.</string>
+    <string name="weight_chart_trend">Eğilim</string>
+    <string name="weight_chart_weigh_ins">Tartılmalar</string>
 </resources>

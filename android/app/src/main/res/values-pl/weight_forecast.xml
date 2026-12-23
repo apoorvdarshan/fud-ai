@@ -26,4 +26,13 @@
     <string name="weight_forecast_today_extra">Dzisiejsze dodatkowe %1$s kcal przesuwa %2$s z %3$s na %4$s.</string>
     <string name="weight_forecast_habit_over">Ostatnio jesz średnio %1$s kcal dziennie, więcej niż Twój cel %2$s kcal.</string>
     <string name="weight_forecast_habit_under">Ostatnio jesz średnio %1$s kcal dziennie, mniej niż Twój cel %2$s kcal.</string>
+    <string name="weight_jump_up_yesterday">O %1$s więcej niż wczoraj</string>
+    <string name="weight_jump_up">O %1$s więcej niż przy ostatnim ważeniu</string>
+    <string name="weight_jump_down_yesterday">O %1$s mniej niż wczoraj</string>
+    <string name="weight_jump_down">O %1$s mniej niż przy ostatnim ważeniu</string>
+    <string name="weight_jump_ate_less">Jesz mniej, niż spalasz, więc to prawdopodobnie woda, a nie tłuszcz. Sól, węglowodany i ciężki trening mogą zatrzymywać wodę przez kilka dni.</string>
+    <string name="weight_jump_ate_more">Jesz więcej, niż spalasz, więc to prawdopodobnie woda, a nie tłuszcz.</string>
+    <string name="weight_jump_mostly_water">To więcej, niż wynika z Twojego jedzenia. Większość to prawdopodobnie woda, a nie tłuszcz.</string>
+    <string name="weight_chart_trend">Trend</string>
+    <string name="weight_chart_weigh_ins">Ważenia</string>
 </resources>

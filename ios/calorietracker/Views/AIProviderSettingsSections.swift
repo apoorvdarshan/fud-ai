@@ -214,8 +214,8 @@ struct ModelNameRow: View {
     let group: AIModelGroup
     let choice: ModelChoice
     let identifier: String
-    /// While a name is being typed.
-    let edit: (String) -> Void
+    /// The name while it is typed. It has to read the latest text, or letters typed quickly get lost.
+    @Binding var name: String
     /// A name picked from the menu.
     let pick: (String) -> Void
 
@@ -240,7 +240,7 @@ struct ModelNameRow: View {
                         .accessibilityLabel("Model")
                     }
                 }
-                TextField("Model", text: Binding(get: { choice.model }, set: edit))
+                TextField("Model", text: $name)
                     .textInputAutocapitalization(.never).autocorrectionDisabled()
                     .appField()
                     .accessibilityIdentifier("\(identifier).model")
@@ -352,7 +352,7 @@ private struct PrimaryModelRows: View {
         ProviderMenu(title: "Primary", group: group, provider: selected.provider, identifier: group.identifier, select: selectProvider)
         ModelNameRow(
             group: group, choice: selected, identifier: group.identifier,
-            edit: { pending = ModelChoice(selected.provider, $0) },
+            name: Binding(get: { (pending ?? group.primary).model }, set: { pending = ModelChoice(selected.provider, $0) }),
             pick: { select(ModelChoice(selected.provider, $0)) }
         )
         configuration(selected)
@@ -366,7 +366,10 @@ private struct PrimaryModelRows: View {
         let issue = draft.issue(photos: group == .photos, server: endpoint)
         let missing = draft.needsKey
         if provider.usesConfigurableRequestTimeout {
-            ServerRow(url: Binding(get: { url }, set: { server = $0 }), identifier: group.identifier)
+            ServerRow(
+                url: Binding(get: { server ?? (pending ?? group.primary).savedServer }, set: { server = $0 }),
+                identifier: group.identifier
+            )
         }
         if missing { MissingKeyRow(provider: provider, key: $key, signedIn: useSignIn) }
         if let issue {

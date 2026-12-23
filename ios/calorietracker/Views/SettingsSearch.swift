@@ -10,10 +10,10 @@ enum SettingsTarget: Hashable {
     /// The rows that add a backup model.
     case photoBackups, textBackups
 
-    /// Where on the screen it goes when a page opens at it. A single row goes near the middle,
+    /// Where on the screen it goes when a page opens at it. A single row goes in the middle,
     /// with the rows above it still in view.
     var anchor: UnitPoint {
-        self == .photoBackups || self == .textBackups ? UnitPoint(x: 0.5, y: 0.3) : .top
+        self == .photoBackups || self == .textBackups ? .center : .top
     }
 }
 

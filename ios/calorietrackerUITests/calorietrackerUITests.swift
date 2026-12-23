@@ -1028,7 +1028,6 @@ final class calorietrackerUITests: XCTestCase {
         XCTAssertEqual(XCTWaiter.wait(for: [isShown], timeout: 5), .completed)
         XCTAssertGreaterThan(add.frame.midY, app.frame.height * 0.25)
         XCTAssertLessThan(add.frame.midY, app.frame.height * 0.65)
-        XCTAssertTrue(app.buttons["settings.ai.free"].isHittable, "Free Options fits below it")
     }
 
     @MainActor

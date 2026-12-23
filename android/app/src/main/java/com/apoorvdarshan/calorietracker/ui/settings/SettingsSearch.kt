@@ -150,7 +150,7 @@ private class SettingsIndex(res: Resources) {
                 target = SettingsTarget.TEXT, aliases = "coach fallback custom " + AIProvider.textProviders.joinToString(" ") {
                     res.getString(it.displayNameRes) + " " + it.textModels.joinToString(" ")
                 })
-            add(S.model_keys, target = SettingsTarget.KEYS, aliases = "credentials BYOK")
+            add(S.model_keys, target = SettingsTarget.KEYS, aliases = "credentials BYOK sign in log in OpenRouter Hugging Face")
             add(S.free_options_title, target = SettingsTarget.FREE_OPTIONS, aliases = "free tier limit API key")
             add(S.settings_on_device_models, target = SettingsTarget.DOWNLOADS, aliases = "Gemma offline local downloads")
             add(S.model_advanced, S.settings_request_timeout, S.settings_gemini_timeout, S.settings_reasoning_effort,

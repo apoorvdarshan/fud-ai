@@ -1,10 +1,16 @@
 package com.apoorvdarshan.calorietracker.services.signin
 
 import android.content.SharedPreferences
+import com.apoorvdarshan.calorietracker.data.AiModelConfig
+import com.apoorvdarshan.calorietracker.data.AiModelGroup
+import com.apoorvdarshan.calorietracker.data.AiModelSettings
 import com.apoorvdarshan.calorietracker.data.KeyStore
 import com.apoorvdarshan.calorietracker.export.DiaryExporter
 import com.apoorvdarshan.calorietracker.export.DiaryFormat
 import com.apoorvdarshan.calorietracker.models.AIProvider
+import com.apoorvdarshan.calorietracker.models.AiBackup
+import com.apoorvdarshan.calorietracker.models.AiBackupPlan
+import com.apoorvdarshan.calorietracker.models.ModelChoice
 import com.apoorvdarshan.calorietracker.models.UserProfile
 import com.apoorvdarshan.calorietracker.models.WaterEntry
 import com.apoorvdarshan.calorietracker.services.ai.AiError
@@ -327,6 +333,34 @@ class AiSignInTest {
         // Still set up, so the request fails like any other and a backup takes over.
         assertTrue(keys.isSignedIn(AIProvider.HUGGING_FACE))
         assertEquals("access-old", keys.apiKey(AIProvider.HUGGING_FACE))
+    }
+
+    @Test
+    fun `a backup takes over when the renewal is refused`() = runBlocking {
+        keys.saveHuggingFaceSignIn(session("old", expiresIn = 0))
+        keys.setApiKey(AIProvider.GROQ, "groq-key")
+        reply(400, """{"error":"invalid_grant"}""")
+        fun models(vararg backups: AIProvider): List<AiModelConfig> {
+            val primary = ModelChoice(AIProvider.HUGGING_FACE, AIProvider.HUGGING_FACE.models.first())
+            val list = backups.map { AiBackup(it.name, it.models.first()) }
+            return AiModelSettings(primary, primary, true, mapOf(AiModelGroup.PHOTOS to list)).requestModels(1, keys::apiKey) { false }
+        }
+        val asked = mutableListOf<String?>()
+        suspend fun ask(models: List<AiModelConfig>) = AiBackupPlan.run(models) { _, config ->
+            signIn.requestWithKey(config.provider, config.apiKey) { asked += it; config.provider }
+        }
+        // The second time it is known without asking Hugging Face.
+        repeat(2) { assertEquals(AIProvider.GROQ, ask(models(AIProvider.GROQ))) }
+        assertEquals(listOf("groq-key", "groq-key"), asked)
+        assertEquals(1, server.requestCount)
+        // Without a backup the person reads what to do.
+        try {
+            ask(models())
+            fail("Expected an error")
+        } catch (failed: AiBackupPlan.AllFailed) {
+            val shown = AiError.afterAll(failed.errors, listOf(AIProvider.HUGGING_FACE))
+            assertEquals(AiErrorKind.SIGN_IN_HUGGING_FACE, (shown as AiError).kind)
+        }
     }
 
     @Test

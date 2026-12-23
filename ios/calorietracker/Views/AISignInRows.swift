@@ -5,17 +5,19 @@ import SwiftUI
 /// out. Shows nothing for other providers.
 struct AISignInRows: View {
     let provider: AIProvider
+    var isAboveKeyField = true
     /// The saved key is another one now, or gone.
     var changed: () -> Void = {}
 
     var body: some View {
         if let target = AISignInProvider(provider) {
-            Rows(target: target, changed: changed).id(target)
+            Rows(target: target, isAboveKeyField: isAboveKeyField, changed: changed).id(target)
         }
     }
 
     private struct Rows: View {
         let target: AISignInProvider
+        let isAboveKeyField: Bool
         let changed: () -> Void
         @State private var signIn = AISignIn.shared
         @State private var problem: AISignInProblem?
@@ -67,7 +69,7 @@ struct AISignInRows: View {
                         case .huggingFace:
                             Text("Uses your own Hugging Face account. You need paid credits there. Pro includes a small amount each month.", tableName: "AISignIn")
                         }
-                        Text("or paste a key", tableName: "AISignIn")
+                        if isAboveKeyField { Text("or paste a key", tableName: "AISignIn") }
                     }
                     .font(.system(.footnote, design: .rounded))
                     .foregroundStyle(.secondary)

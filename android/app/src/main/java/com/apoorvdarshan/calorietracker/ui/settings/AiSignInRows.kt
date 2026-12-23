@@ -46,7 +46,9 @@ import kotlinx.coroutines.launch
  * may have started the app again while the browser was open.
  */
 @Composable
-internal fun AiSignInRows(provider: AIProvider, container: AppContainer, modifier: Modifier = Modifier) {
+internal fun AiSignInRows(
+    provider: AIProvider, container: AppContainer, modifier: Modifier = Modifier, isAboveKeyField: Boolean = true
+) {
     val target = AiSignInProvider.of(provider) ?: return
     val signIn = container.aiSignIn
     val status by signIn.status.collectAsState()
@@ -91,7 +93,7 @@ internal fun AiSignInRows(provider: AIProvider, container: AppContainer, modifie
                 icon = ImageVector.vectorResource(target.iconRes)
             )
             Hint(target.noteRes)
-            Hint(R.string.ai_sign_in_or_paste)
+            if (isAboveKeyField) Hint(R.string.ai_sign_in_or_paste)
         }
     }
 

@@ -288,6 +288,40 @@ struct AISignInTests {
         #expect(signIn.key(for: .huggingface) == "access-old")
     }
 
+    @Test func aBackupTakesOverWhenTheRenewalIsRefused() async throws {
+        try world.save(world.session("old", expiresIn: 0))
+        world.replies = [(400, #"{"error":"invalid_grant"}"#)]
+        #expect(signIn.setKey("groq-key", for: .groq))
+        let models = [AIProvider.huggingface, .groq].map { provider in
+            AIProviderSettings.RequestConfig(
+                provider: provider, model: provider.models[0], baseURL: provider.baseURL, apiKey: signIn.key(for: provider)
+            )
+        }
+        let candidates = models.map { $0.candidate(in: .photos) }
+        #expect(AIBackupPlan.tries(primary: candidates[0], backups: [candidates[1]], photos: 1) == [0, 1])
+        var asked: [String?] = []
+        func ask(_ models: [AIProviderSettings.RequestConfig]) async throws -> AIProvider {
+            try await AIBackupPlan.run(models) { _, config in
+                try await signIn.withKey(for: config.provider, saved: config.apiKey, failure: GeminiService.AnalysisError.self) {
+                    asked.append($0)
+                    return config.provider
+                }
+            }
+        }
+        // The second time it is known without asking Hugging Face.
+        for _ in 0..<2 { #expect(try await ask(models) == .groq) }
+        #expect(asked == ["groq-key", "groq-key"])
+        #expect(world.requests.count == 1)
+        // Without a backup the person reads what to do.
+        do {
+            _ = try await ask([models[0]])
+            Issue.record("Expected an error")
+        } catch let failed as AIBackupPlan.AllFailed {
+            let shown = AIRequestErrorPolicy.errorToSurface(failed.errors, providers: [.huggingface])
+            #expect(AIErrorKind(shown) == .signInHuggingFace)
+        }
+    }
+
     @Test func noNetworkWhileRenewingDoesNotSignAnyoneOut() async throws {
         let old = world.session("old", expiresIn: 60)
         try world.save(old)

@@ -31,6 +31,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -60,6 +61,7 @@ import com.apoorvdarshan.calorietracker.services.ai.AiError
 import com.apoorvdarshan.calorietracker.services.ai.AiErrorKind
 import com.apoorvdarshan.calorietracker.services.hosted.AiAccessMode
 import com.apoorvdarshan.calorietracker.services.ondevice.LocalModelId
+import com.apoorvdarshan.calorietracker.services.signin.AiSignInProvider
 import com.apoorvdarshan.calorietracker.ui.components.AppLayout
 import com.apoorvdarshan.calorietracker.ui.components.AppMeaning
 import com.apoorvdarshan.calorietracker.ui.components.AppSecondaryButton
@@ -250,10 +252,13 @@ internal fun ServerRow(server: String, edit: (String) -> Unit) = SettingsFieldRo
 
 /** Asks for the key of a provider that has none yet. */
 @Composable
-internal fun MissingKeyRow(provider: AIProvider, key: String, edit: (String) -> Unit) = SettingsFieldRow(
+internal fun MissingKeyRow(provider: AIProvider, key: String, vm: SettingsViewModel, edit: (String) -> Unit) = SettingsFieldRow(
     stringResource(R.string.settings_api_key), Icons.Outlined.Key, { if (key.isEmpty()) MissingKeyTag() }
 ) {
-    SecretField(key, provider, edit)
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        AiSignInRows(provider, vm.container)
+        SecretField(key, provider, edit)
+    }
 }
 
 /** The primary model of one group, changed in place. */
@@ -318,7 +323,14 @@ private fun PrimaryModel(group: AiModelGroup, ui: SettingsUiState, vm: SettingsV
     val url = server ?: models.server(provider)
     if (provider.usesConfigurableRequestTimeout) ServerRow(url) { if (!saving) server = it }
     val missing = isMissingKey(provider)
-    if (missing) MissingKeyRow(provider, newKey) { if (!saving) newKey = it }
+    if (missing) MissingKeyRow(provider, newKey, vm) { if (!saving) newKey = it }
+    // After a sign-in the key was the last thing missing, so the model is used right away like any other preset.
+    LaunchedEffect(provider, missing) {
+        if (!missing && !saving && AiSignInProvider.of(provider) != null) {
+            newKey = ""
+            pending?.let(::select)
+        }
+    }
     val endpoint = AiBackupPlan.plainServer(url)
     val draft = choice.copy(model = choice.model.trim())
     val problem = ui.problem(group, draft, endpoint)
@@ -432,7 +444,9 @@ private fun ProviderKeys(vm: SettingsViewModel, revision: Int, primary: AIProvid
     var value by remember(provider) { mutableStateOf("") }
     var confirm by remember(provider) { mutableStateOf(false) }
     var failed by remember(provider) { mutableStateOf(false) }
-    val saved = remember(provider, revision) { vm.container.keyStore.apiKey(provider) != null }
+    var asksToReplace by remember(provider) { mutableStateOf(false) }
+    val signedIn = remember(provider, revision) { vm.container.keyStore.isSignedIn(provider) }
+    val pasted = remember(provider, revision) { vm.container.keyStore.apiKey(provider) != null } && !signedIn
     fun save(key: String?) {
         try {
             vm.saveProviderKey(provider, key)
@@ -450,6 +464,7 @@ private fun ProviderKeys(vm: SettingsViewModel, revision: Int, primary: AIProvid
         Modifier.padding(horizontal = AppLayout.CardPadding).padding(bottom = 8.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
+        AiSignInRows(provider, vm.container)
         SecretField(value, provider) { value = it }
         if (failed) SettingsNotice(stringResource(R.string.coach_proposal_save_failed), color = MaterialTheme.colorScheme.error)
         FlowRow(
@@ -457,14 +472,18 @@ private fun ProviderKeys(vm: SettingsViewModel, revision: Int, primary: AIProvid
             horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
             itemVerticalAlignment = Alignment.CenterVertically
         ) {
-            if (saved) {
+            if (pasted) {
                 AppStatusTag(stringResource(R.string.settings_saved), icon = Icons.Filled.CheckCircle)
                 SettingsPillButton(stringResource(R.string.settings_clear_key), { confirm = true }, color = MaterialTheme.colorScheme.error)
             }
-            SettingsPillButton(stringResource(R.string.action_save), { save(value.trim()) }, enabled = value.isNotBlank())
+            SettingsPillButton(
+                stringResource(R.string.action_save), { if (signedIn) asksToReplace = true else save(value.trim()) },
+                enabled = value.isNotBlank()
+            )
         }
     }
     Note(R.string.model_shared_key)
+    if (asksToReplace) ReplaceSignInDialog(provider, onDismiss = { asksToReplace = false }) { save(value.trim()) }
     if (confirm) GlassAlertDialog(
         onDismissRequest = { confirm = false },
         title = { Text(stringResource(R.string.settings_clear_key)) },

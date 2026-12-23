@@ -192,6 +192,7 @@
     <string name="ai_provider_openai">OpenAI</string>
     <string name="ai_provider_anthropic">Anthropic Claude</string>
     <string name="ai_provider_xai">xAI Grok</string>
+    <string name="ai_provider_meta">Meta Muse</string>
     <string name="ai_provider_openrouter">OpenRouter</string>
     <string name="ai_provider_together">Together AI</string>
     <string name="ai_provider_groq">Groq</string>
@@ -201,6 +202,7 @@
     <string name="ai_provider_mistral">Mistral</string>
     <string name="ai_provider_deepseek">DeepSeek</string>
     <string name="ai_provider_qwen">Alibaba Qwen</string>
+    <string name="ai_provider_zai">Z.ai GLM</string>
     <string name="ai_provider_cerebras">Cerebras</string>
     <string name="ai_provider_ollama">Ollama (ローカル)</string>
     <string name="ai_provider_custom">カスタム (OpenAI互換)</string>
@@ -210,6 +212,7 @@
     <string name="ai_key_placeholder_openai">OpenAI APIキーを貼り付け</string>
     <string name="ai_key_placeholder_anthropic">Claude APIキーを貼り付け</string>
     <string name="ai_key_placeholder_xai">Grok APIキーを貼り付け</string>
+    <string name="ai_key_placeholder_meta">Meta APIキーを貼り付け</string>
     <string name="ai_key_placeholder_openrouter">OpenRouter APIキーを貼り付け</string>
     <string name="ai_key_placeholder_together">Together AI APIキーを貼り付け</string>
     <string name="ai_key_placeholder_groq">Groq APIキーを貼り付け</string>
@@ -219,6 +222,7 @@
     <string name="ai_key_placeholder_mistral">Mistral APIキーを貼り付け</string>
     <string name="ai_key_placeholder_deepseek">DeepSeek APIキーを貼り付け</string>
     <string name="ai_key_placeholder_qwen">Qwen APIキーを貼り付け</string>
+    <string name="ai_key_placeholder_zai">Z.ai APIキーを貼り付け</string>
     <string name="ai_key_placeholder_cerebras">Cerebras APIキーを貼り付け</string>
     <string name="ai_key_placeholder_ollama">キーは不要</string>
     <string name="ai_key_placeholder_custom">APIキー（エンドポイントが不要なら任意の文字列）</string>
@@ -360,7 +364,7 @@
     <string name="onboarding_provider_recommended_subtitle">無料プランあり、高速で正確</string>
     <string name="onboarding_provider_step_1">aistudio.google.com/apikey で無料キーを取得</string>
     <string name="onboarding_provider_step_2">プロバイダーを選び、下にキーを貼り付け</string>
-    <string name="onboarding_provider_footer">13のプロバイダに対応。キーはこの端末に\n暗号化して保存されます。</string>
+    <string name="onboarding_provider_footer">18のプロバイダに対応。キーはこの端末に\n暗号化して保存されます。</string>
     <string name="onboarding_paste_api_key_helper">%1$sのAPIキーを上の欄に貼り付けてください。ヒントの文字はキーではありません。</string>
     <string name="onboarding_missing_api_key_title">%1$sのAPIキーを貼り付けてください</string>
     <string name="onboarding_missing_api_key_message">続行するには、APIキー欄に実際のキーが必要です。ヒントの文字はキーではありません。%1$sのキーを貼り付けてください。</string>

@@ -13,7 +13,13 @@ enum class OpenRouterReasoningEffort(val value: String, @StringRes val labelRes:
     XHIGH("xhigh", R.string.reasoning_effort_xhigh),
     MAX("max", R.string.reasoning_effort_max);
 
-    fun requestOptions(compactRetry: Boolean, exclude: Boolean, structuredModel: String? = null): Map<String, Any>? {
+    /** [autoEffort] is the catalog's effort for models whose own default thinks for too long. */
+    fun requestOptions(
+        compactRetry: Boolean,
+        exclude: Boolean,
+        structuredModel: String? = null,
+        autoEffort: String? = null
+    ): Map<String, Any>? {
         val options = mutableMapOf<String, Any>()
         if (exclude || compactRetry) options["exclude"] = true
         // Excluding reasoning only hides it from the response; it still uses output tokens.
@@ -22,6 +28,7 @@ enum class OpenRouterReasoningEffort(val value: String, @StringRes val labelRes:
         }
         else if (compactRetry) options["effort"] = "low"
         else if (this != AUTO) options["effort"] = value
+        else if (autoEffort != null) options["effort"] = autoEffort
         return options.takeIf { it.isNotEmpty() }
     }
 

@@ -50,7 +50,7 @@ enum class AiErrorKind(val messageRes: Int, val defaultMessage: String) {
             fun has(vararg markers: String) = markers.any { it in text }
             return when {
                 status == 401 || status == 403 || (status == 400 && has("api key not valid", "api_key_invalid", "api key expired", "api_key_expired")) -> KEY_REJECTED
-                status == 402 || has("insufficient credits", "insufficient credit", "credit balance is too low", "out of credits", "billing_hard_limit_reached") -> CREDITS
+                status == 402 || has("insufficient credits", "insufficient credit", "credit balance is too low", "out of credits", "insufficient balance", "billing_hard_limit_reached") -> CREDITS
                 has("quota", "limit", "resource_exhausted") && has("daily", "per day", "per_day", "perday", "requestsperday") -> DAILY_QUOTA
                 has("quota exceeded", "quota_exceeded", "exceeded your current quota", "insufficient_quota") -> QUOTA
                 status == 404 -> MODEL

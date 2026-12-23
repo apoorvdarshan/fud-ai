@@ -35,7 +35,7 @@ struct AIModelRegistryTests {
         #expect(!AIProvider.gemma4E4BLocal.requiresAPIKey)
         #expect(AIProvider.deepseek.textModels == ["deepseek-flash", "deepseek-v4-pro"])
         #expect(AIProvider.cerebras.textModels == ["gpt-oss-120b", "qwen-3.8-27b"])
-        #expect(AIProvider.qwen.textModels == ["qwen3.8-flash", "qwen3.7-plus", "qwen3.8-max", "qwen4-max"])
+        #expect(AIProvider.qwen.textModels == ["qwen3.8-flash", "qwen3.7-plus", "qwen3.8-max", "qwen4-max", "qwen4-35b-a3b"])
         #expect(AIProvider.qwen.apiFormat == .openaiCompatible)
         #expect(AIProvider.qwen.baseURL == "https://dashscope-intl.aliyuncs.com/compatible-mode/v1")
         #expect(AIProvider.qwen.openAICompatibleExtraBody["enable_thinking"] as? Bool == false)
@@ -74,6 +74,8 @@ struct AIModelRegistryTests {
         let migrations: [(provider: AIProvider, old: String, new: String)] = [
             (.gemini, "gemini-3.1-flash-lite", "gemini-3.5-flash-lite"),
             (.gemini, "gemini-3.7-flash", "gemini-3.8-flash"),
+            (.gemini, "gemini-4-argon", "gemini-4-carbon"),
+            (.qwen, "qwen3-vl-plus", "qwen3.7-plus"),
             (.openai, "gpt-4.1-mini", "gpt-6-luna"),
             (.mistral, "mistral-medium-2604", "mistral-large-4-0"),
             (.anthropic, "claude-sonnet-4-6", "claude-sonnet-5"),
@@ -93,7 +95,7 @@ struct AIModelRegistryTests {
             defaults.set("llama-3.3-70b-versatile", forKey: "selectedTextAIModel")
             defaults.set(AIProvider.togetherai.rawValue, forKey: "selectedTextFallbackAIProvider")
             defaults.set("MiniMaxAI/MiniMax-M2.7", forKey: "selectedTextFallbackAIModel")
-            defaults.set(2, forKey: "aiModelRegistryMigrationVersion")
+            defaults.set(4, forKey: "aiModelRegistryMigrationVersion")
             defaults.set("preserved", forKey: "unrelatedUserData")
 
             AIProviderSettings.migrateModelRegistryIfNeeded(defaults: defaults)

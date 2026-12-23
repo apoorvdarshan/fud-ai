@@ -192,6 +192,7 @@
     <string name="ai_provider_openai">OpenAI</string>
     <string name="ai_provider_anthropic">Anthropic Claude</string>
     <string name="ai_provider_xai">xAI Grok</string>
+    <string name="ai_provider_meta">Meta Muse</string>
     <string name="ai_provider_openrouter">OpenRouter</string>
     <string name="ai_provider_together">Together AI</string>
     <string name="ai_provider_groq">Groq</string>
@@ -201,6 +202,7 @@
     <string name="ai_provider_mistral">Mistral</string>
     <string name="ai_provider_deepseek">DeepSeek</string>
     <string name="ai_provider_qwen">Alibaba Qwen</string>
+    <string name="ai_provider_zai">Z.ai GLM</string>
     <string name="ai_provider_cerebras">Cerebras</string>
     <string name="ai_provider_ollama">Ollama (로컬)</string>
     <string name="ai_provider_custom">사용자 지정 (OpenAI 호환)</string>
@@ -210,6 +212,7 @@
     <string name="ai_key_placeholder_openai">OpenAI API 키 붙여넣기</string>
     <string name="ai_key_placeholder_anthropic">Claude API 키 붙여넣기</string>
     <string name="ai_key_placeholder_xai">Grok API 키 붙여넣기</string>
+    <string name="ai_key_placeholder_meta">Meta API 키 붙여넣기</string>
     <string name="ai_key_placeholder_openrouter">OpenRouter API 키 붙여넣기</string>
     <string name="ai_key_placeholder_together">Together AI API 키 붙여넣기</string>
     <string name="ai_key_placeholder_groq">Groq API 키 붙여넣기</string>
@@ -219,6 +222,7 @@
     <string name="ai_key_placeholder_mistral">Mistral API 키 붙여넣기</string>
     <string name="ai_key_placeholder_deepseek">DeepSeek API 키 붙여넣기</string>
     <string name="ai_key_placeholder_qwen">Qwen API 키 붙여넣기</string>
+    <string name="ai_key_placeholder_zai">Z.ai API 키 붙여넣기</string>
     <string name="ai_key_placeholder_cerebras">Cerebras API 키 붙여넣기</string>
     <string name="ai_key_placeholder_ollama">키 필요 없음</string>
     <string name="ai_key_placeholder_custom">API 키 (엔드포인트가 키를 요구하지 않으면 아무 값)</string>
@@ -360,7 +364,7 @@
     <string name="onboarding_provider_recommended_subtitle">무료 등급 제공, 빠르고 정확함</string>
     <string name="onboarding_provider_step_1">aistudio.google.com/apikey 에서 무료 키 받기</string>
     <string name="onboarding_provider_step_2">제공업체를 선택하고 아래에 키를 붙여넣기</string>
-    <string name="onboarding_provider_footer">13개 제공자 지원. 키는 이 기기에\n암호화되어 저장됩니다.</string>
+    <string name="onboarding_provider_footer">18개 제공자 지원. 키는 이 기기에\n암호화되어 저장됩니다.</string>
     <string name="onboarding_paste_api_key_helper">위 필드에 %1$s API 키를 붙여넣으세요. 안내 문구는 키가 아닙니다.</string>
     <string name="onboarding_missing_api_key_title">%1$s API 키를 붙여넣으세요</string>
     <string name="onboarding_missing_api_key_message">계속하려면 API 키 필드에 실제 키가 필요합니다. 안내 문구는 키가 아닙니다. %1$s 키를 붙여넣으세요.</string>

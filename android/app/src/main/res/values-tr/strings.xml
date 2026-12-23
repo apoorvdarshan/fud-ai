@@ -157,6 +157,7 @@
     <string name="ai_provider_openai">OpenAI</string>
     <string name="ai_provider_anthropic">Anthropic Claude</string>
     <string name="ai_provider_xai">xAI Grok</string>
+    <string name="ai_provider_meta">Meta Muse</string>
     <string name="ai_provider_openrouter">OpenRouter</string>
     <string name="ai_provider_together">Together AI</string>
     <string name="ai_provider_groq">Groq</string>
@@ -166,6 +167,7 @@
     <string name="ai_provider_mistral">Mistral</string>
     <string name="ai_provider_deepseek">DeepSeek</string>
     <string name="ai_provider_qwen">Alibaba Qwen</string>
+    <string name="ai_provider_zai">Z.ai GLM</string>
     <string name="ai_provider_cerebras">Cerebras</string>
     <string name="ai_provider_local_gemma">Gemma 4 E2B (Cihaz Üzerinde)</string>
     <string name="ai_provider_ollama">Ollama (Yerel)</string>
@@ -176,6 +178,7 @@
     <string name="ai_key_placeholder_openai">sk-…</string>
     <string name="ai_key_placeholder_anthropic">sk-ant-…</string>
     <string name="ai_key_placeholder_xai">xai-…</string>
+    <string name="ai_key_placeholder_meta">Meta API anahtarını yapıştır</string>
     <string name="ai_key_placeholder_openrouter">sk-or-…</string>
     <string name="ai_key_placeholder_together">…</string>
     <string name="ai_key_placeholder_groq">gsk_…</string>
@@ -185,6 +188,7 @@
     <string name="ai_key_placeholder_mistral">…</string>
     <string name="ai_key_placeholder_deepseek">sk-…</string>
     <string name="ai_key_placeholder_qwen">sk-…</string>
+    <string name="ai_key_placeholder_zai">Z.ai API anahtarını yapıştır</string>
     <string name="ai_key_placeholder_cerebras">csk-…</string>
     <string name="ai_key_placeholder_local">Anahtar gerekmez</string>
     <string name="ai_key_placeholder_ollama">Anahtar gerekmez</string>
@@ -338,7 +342,7 @@
     <string name="onboarding_provider_recommended_subtitle">Ücretsiz katman mevcut, hızlı ve doğru</string>
     <string name="onboarding_provider_step_1">aistudio.google.com/apikey adresinden ücretsiz bir anahtar alın</string>
     <string name="onboarding_provider_step_2">Bir sağlayıcı seçin ve anahtarınızı aşağıya yapıştırın</string>
-    <string name="onboarding_provider_footer">13 sağlayıcı destekleniyor. Anahtarınız şifrelenmiş\nolarak bu cihazda kalır.</string>
+    <string name="onboarding_provider_footer">18 sağlayıcı destekleniyor. Anahtarınız şifrelenmiş\nolarak bu cihazda kalır.</string>
     <string name="onboarding_paste_api_key_helper">%1$s API anahtarınızı yukarıdaki alana yapıştırın. İpucu metni bir anahtar değildir.</string>
     <string name="onboarding_missing_api_key_title">%1$s API anahtarınızı yapıştırın</string>
     <string name="onboarding_missing_api_key_message">Devam etmek için API Anahtarı alanına gerçek bir anahtar girilmelidir. İpucu metni bir anahtar değildir; %1$s anahtarınızı yapıştırın.</string>

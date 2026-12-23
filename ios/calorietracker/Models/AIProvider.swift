@@ -8,6 +8,7 @@ enum AIProvider: String, CaseIterable, Codable, Identifiable {
     case openai = "OpenAI"
     case anthropic = "Anthropic Claude"
     case xai = "xAI Grok"
+    case meta = "Meta Muse"
     case openrouter = "OpenRouter"
     case togetherai = "Together AI"
     case groq = "Groq"
@@ -17,6 +18,7 @@ enum AIProvider: String, CaseIterable, Codable, Identifiable {
     case mistral = "Mistral"
     case deepseek = "DeepSeek"
     case qwen = "Alibaba Qwen"
+    case zai = "Z.ai GLM"
     case cerebras = "Cerebras"
     case ollama = "Ollama (Local)"
     case customOpenAI = "Custom (OpenAI-compatible)"
@@ -61,6 +63,7 @@ enum AIProvider: String, CaseIterable, Codable, Identifiable {
         case .openai: "provider_openai"
         case .anthropic: "provider_anthropic"
         case .xai: "provider_xai"
+        case .meta: "provider_meta"
         case .openrouter: "provider_openrouter"
         case .togetherai: "provider_together"
         case .groq: "provider_groq"
@@ -70,6 +73,7 @@ enum AIProvider: String, CaseIterable, Codable, Identifiable {
         case .mistral: "provider_mistral"
         case .deepseek: "provider_deepseek"
         case .qwen: "provider_qwen"
+        case .zai: "provider_zai"
         case .cerebras: "provider_cerebras"
         case .ollama: "provider_ollama"
         }
@@ -227,7 +231,7 @@ enum AIProvider: String, CaseIterable, Codable, Identifiable {
         case .gemma4Local, .gemma4E4BLocal: .liteRTLocal
         case .gemini: .gemini
         case .anthropic: .anthropic
-        case .openai, .xai, .openrouter, .togetherai, .groq, .huggingface, .fireworks, .deepinfra, .mistral, .deepseek, .qwen, .cerebras, .ollama, .customOpenAI: .openaiCompatible
+        case .openai, .xai, .meta, .openrouter, .togetherai, .groq, .huggingface, .fireworks, .deepinfra, .mistral, .deepseek, .qwen, .zai, .cerebras, .ollama, .customOpenAI: .openaiCompatible
         }
     }
 
@@ -267,16 +271,29 @@ extension AIProvider {
         if self == .deepseek || (self == .customOpenAI && endpoint?.host?.lowercased() == "api.deepseek.com") {
             return ["thinking": ["type": "disabled"]]
         }
-        if let effort = catalog?.reasoningEffort?[model] ?? (needsResponsesForTools(model) ? "low" : nil) {
+        // OpenRouter takes the effort in its own `reasoning` object.
+        if self != .openrouter, let effort = catalog?.reasoningEffort?[model] ?? (needsResponsesForTools(model) ? "low" : nil) {
             return ["reasoning_effort": effort]
         }
         return openAICompatibleExtraBody
     }
 
+    /// Claude's own field for the same setting.
+    static func anthropicExtraBody(model: String) -> [String: Any] {
+        AIProvider.anthropic.catalog?.reasoningEffort?[model].map { ["output_config": ["effort": $0]] } ?? [:]
+    }
+
+    /// The token limit to send. Models that always think count it against the limit, so they
+    /// get the same extra room as Gemini on top of the answer.
+    func outputTokenLimit(for model: String, answerTokens: Int = AIProviderSettings.maxResponseTokens) -> Int {
+        guard catalog?.thinkingModels?.contains(model) == true else { return answerTokens }
+        return answerTokens + GeminiRequestConfiguration.thinkingHeadroomTokens
+    }
+
     var compatibleRequestByteLimit: Int? { catalog?.maxRequestBytes }
 
     func openAICompatibleTokenLimitKey(for model: String) -> String {
-        if self == .openai || (self == .customOpenAI && Self.usesOpenAICompletionTokenLimit(model: model)) {
+        if self == .openai || self == .meta || (self == .customOpenAI && Self.usesOpenAICompletionTokenLimit(model: model)) {
             return "max_completion_tokens"
         }
         return "max_tokens"
@@ -324,7 +341,8 @@ enum OpenRouterReasoningEffort: String, CaseIterable, Identifiable {
         case .max: String(localized: "Max")
         }
     }
-    func requestOptions(compactRetry: Bool, exclude: Bool, structuredModel: String? = nil) -> [String: Any]? {
+    /// `autoEffort` is the catalog's effort for models whose own default thinks for too long.
+    func requestOptions(compactRetry: Bool, exclude: Bool, structuredModel: String? = nil, autoEffort: String? = nil) -> [String: Any]? {
         var options: [String: Any] = [:]
         if exclude || compactRetry { options["exclude"] = true }
         // Excluding reasoning only hides it from the response; it still uses output tokens.
@@ -333,6 +351,7 @@ enum OpenRouterReasoningEffort: String, CaseIterable, Identifiable {
         }
         else if compactRetry { options["effort"] = "low" }
         else if self != .auto { options["effort"] = rawValue }
+        else if let autoEffort { options["effort"] = autoEffort }
         return options.isEmpty ? nil : options
     }
 
@@ -368,7 +387,7 @@ struct AIProviderSettings {
     private static let fallbackBaseURLMigrationVersionKey = "fallbackBaseURLMigrationVersion"
     private static let geminiModelMigrationVersionKey = "geminiModelMigrationVersion"
     private static let modelRegistryMigrationVersionKey = "aiModelRegistryMigrationVersion"
-    private static let currentModelRegistryMigrationVersion = 4
+    private static let currentModelRegistryMigrationVersion = 5
     private static let maxResponseTokensKey = "aiMaxResponseTokens"
     private static let requestTimeoutSecondsKey = "aiRequestTimeoutSeconds"
     static let geminiTimeoutSecondsKey = "byokGeminiRequestTimeoutSeconds"

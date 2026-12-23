@@ -48,7 +48,7 @@ class OpenAITokenLimitParameterTest {
     fun gpt6DetectionDoesNotChangeOtherProviderTokenLimits() {
         AIProvider.values().forEach { provider ->
             listOf("gpt-6-sol", "openai/gpt-6-astra").forEach { model ->
-                val expected = if (provider == AIProvider.OPENAI || provider == AIProvider.CUSTOM_OPENAI) {
+                val expected = if (provider in setOf(AIProvider.OPENAI, AIProvider.META, AIProvider.CUSTOM_OPENAI)) {
                     "max_completion_tokens"
                 } else {
                     "max_tokens"

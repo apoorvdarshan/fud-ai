@@ -192,6 +192,7 @@
     <string name="ai_provider_openai">OpenAI</string>
     <string name="ai_provider_anthropic">Anthropic Claude</string>
     <string name="ai_provider_xai">xAI Grok</string>
+    <string name="ai_provider_meta">Meta Muse</string>
     <string name="ai_provider_openrouter">OpenRouter</string>
     <string name="ai_provider_together">Together AI</string>
     <string name="ai_provider_groq">Groq</string>
@@ -201,6 +202,7 @@
     <string name="ai_provider_mistral">Mistral</string>
     <string name="ai_provider_deepseek">DeepSeek</string>
     <string name="ai_provider_qwen">Alibaba Qwen</string>
+    <string name="ai_provider_zai">Z.ai GLM</string>
     <string name="ai_provider_cerebras">Cerebras</string>
     <string name="ai_provider_ollama">Ollama (محلي)</string>
     <string name="ai_provider_custom">مخصص (متوافق مع OpenAI)</string>
@@ -210,6 +212,7 @@
     <string name="ai_key_placeholder_openai">الصق مفتاح OpenAI API</string>
     <string name="ai_key_placeholder_anthropic">الصق مفتاح Claude API</string>
     <string name="ai_key_placeholder_xai">الصق مفتاح Grok API</string>
+    <string name="ai_key_placeholder_meta">الصق مفتاح Meta API</string>
     <string name="ai_key_placeholder_openrouter">الصق مفتاح OpenRouter API</string>
     <string name="ai_key_placeholder_together">الصق مفتاح Together AI API</string>
     <string name="ai_key_placeholder_groq">الصق مفتاح Groq API</string>
@@ -219,6 +222,7 @@
     <string name="ai_key_placeholder_mistral">الصق مفتاح Mistral API</string>
     <string name="ai_key_placeholder_deepseek">الصق مفتاح DeepSeek API</string>
     <string name="ai_key_placeholder_qwen">الصق مفتاح Qwen API</string>
+    <string name="ai_key_placeholder_zai">الصق مفتاح Z.ai API</string>
     <string name="ai_key_placeholder_cerebras">الصق مفتاح Cerebras API</string>
     <string name="ai_key_placeholder_ollama">لا حاجة لمفتاح</string>
     <string name="ai_key_placeholder_custom">مفتاح API (أو أي شيء إذا لم تكن نقطة النهاية بحاجة إلى مفتاح)</string>
@@ -365,7 +369,7 @@
     <string name="onboarding_provider_recommended_subtitle">طبقة مجانية متاحة، سريعة ودقيقة</string>
     <string name="onboarding_provider_step_1">احصل على مفتاح مجاني من aistudio.google.com/apikey</string>
     <string name="onboarding_provider_step_2">اختر مزودًا والصق مفتاحك أدناه</string>
-    <string name="onboarding_provider_footer">يدعم 13 مزودًا. يبقى مفتاحك على\nهذا الجهاز، مشفّرًا.</string>
+    <string name="onboarding_provider_footer">يدعم 18 مزودًا. يبقى مفتاحك على\nهذا الجهاز، مشفّرًا.</string>
     <string name="onboarding_paste_api_key_helper">الصق مفتاح API الخاص بـ %1$s في الحقل أعلاه. النص التوضيحي ليس مفتاحًا.</string>
     <string name="onboarding_missing_api_key_title">الصق مفتاح API الخاص بـ %1$s</string>
     <string name="onboarding_missing_api_key_message">يتطلب «متابعة» مفتاحًا حقيقيًا في حقل مفتاح API. النص التوضيحي ليس مفتاحًا — الصق مفتاح %1$s الخاص بك.</string>

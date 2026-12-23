@@ -11,6 +11,7 @@ import com.apoorvdarshan.calorietracker.models.ChatMessage
 import com.apoorvdarshan.calorietracker.models.CoachProposalCollector
 import com.apoorvdarshan.calorietracker.models.FoodEntry
 import com.apoorvdarshan.calorietracker.models.FastingSession
+import com.apoorvdarshan.calorietracker.models.OpenRouterReasoningEffort
 import com.apoorvdarshan.calorietracker.models.UserProfile
 import com.apoorvdarshan.calorietracker.models.WorkoutDayPlan
 import com.apoorvdarshan.calorietracker.models.WorkoutPreferences
@@ -312,7 +313,7 @@ class ChatService(
         )
     }
 
-    // MARK: - OpenAI-compatible tool loop (10 of 13 providers)
+    // MARK: - OpenAI-compatible tool loop
 
     private suspend fun runOpenAIToolLoop(
         requestClient: OkHttpClient,
@@ -353,24 +354,9 @@ class ChatService(
 
         repeat(MAX_TOOL_ROUNDS) {
             suspend fun request(compactRetry: Boolean): Pair<JSONObject, JSONObject> {
-                val body = JSONObject().apply {
-                    put("model", model)
-                    put("messages", messages)
-                    // Coach expects a complete JSON response, not SSE chunks.
-                    put("stream", false)
-                    put("tools", toolsArr)
-                    put("tool_choice", "auto")
-                    put(OpenAICompatibleClient.tokenLimitParameter(provider, model), maxTokens)
-                    OpenAICompatibleClient.applyProviderOptions(this, provider, model, url)
-                    OpenAICompatibleClient.toolReasoningEffort(provider, model)?.let {
-                        put("reasoning_effort", it)
-                    }
-                    if (provider == AIProvider.OPENROUTER) {
-                        reasoningEffort.requestOptions(compactRetry, exclude = false)?.let {
-                            put("reasoning", JSONObject(it))
-                        }
-                    }
-                }
+                val body = openAIToolRequestBody(
+                    provider, model, url, messages, toolsArr, maxTokens, reasoningEffort, compactRetry
+                )
                 val requestBody = OpenAICompatibleClient.encodedBody(body, provider)
                 val builder = Request.Builder()
                     .url(url)
@@ -520,10 +506,11 @@ class ChatService(
         repeat(MAX_TOOL_ROUNDS) {
             val body = JSONObject().apply {
                 put("model", model)
-                put("max_tokens", maxTokens)
+                put("max_tokens", AIProvider.ANTHROPIC.outputTokenLimit(model, maxTokens))
                 put("system", systemPrompt)
                 put("tools", toolsArr)
                 put("messages", messages)
+                AnthropicClient.applyEffort(this, model)
             }
             val raw = RetryPolicy.execute {
                 requestClient.newCall(
@@ -724,5 +711,35 @@ class ChatService(
     companion object {
         private val JSON_MEDIA = "application/json; charset=utf-8".toMediaType()
         private const val MAX_TOOL_ROUNDS = 6
+
+        internal fun openAIToolRequestBody(
+            provider: AIProvider,
+            model: String,
+            url: String,
+            messages: JSONArray,
+            tools: JSONArray,
+            maxTokens: Int,
+            reasoningEffort: OpenRouterReasoningEffort,
+            compactRetry: Boolean
+        ): JSONObject = JSONObject().apply {
+            put("model", model)
+            put("messages", messages)
+            // Coach expects a complete JSON response, not SSE chunks.
+            put("stream", false)
+            put("tools", tools)
+            put("tool_choice", "auto")
+            put(OpenAICompatibleClient.tokenLimitParameter(provider, model), provider.outputTokenLimit(model, maxTokens))
+            OpenAICompatibleClient.applyProviderOptions(this, provider, model, url)
+            OpenAICompatibleClient.toolReasoningEffort(provider, model)?.let {
+                put("reasoning_effort", it)
+            }
+            if (provider == AIProvider.OPENROUTER) {
+                reasoningEffort.requestOptions(
+                    compactRetry, exclude = false, autoEffort = provider.catalog.reasoningEffort[model]
+                )?.let {
+                    put("reasoning", JSONObject(it))
+                }
+            }
+        }
     }
 }

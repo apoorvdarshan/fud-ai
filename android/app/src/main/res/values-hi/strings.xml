@@ -192,6 +192,7 @@
     <string name="ai_provider_openai">OpenAI</string>
     <string name="ai_provider_anthropic">Anthropic Claude</string>
     <string name="ai_provider_xai">xAI Grok</string>
+    <string name="ai_provider_meta">Meta Muse</string>
     <string name="ai_provider_openrouter">OpenRouter</string>
     <string name="ai_provider_together">Together AI</string>
     <string name="ai_provider_groq">Groq</string>
@@ -201,6 +202,7 @@
     <string name="ai_provider_mistral">Mistral</string>
     <string name="ai_provider_deepseek">DeepSeek</string>
     <string name="ai_provider_qwen">Alibaba Qwen</string>
+    <string name="ai_provider_zai">Z.ai GLM</string>
     <string name="ai_provider_cerebras">Cerebras</string>
     <string name="ai_provider_ollama">Ollama (लोकल)</string>
     <string name="ai_provider_custom">कस्टम (OpenAI-संगत)</string>
@@ -210,6 +212,7 @@
     <string name="ai_key_placeholder_openai">OpenAI API कुंजी पेस्ट करें</string>
     <string name="ai_key_placeholder_anthropic">Claude API कुंजी पेस्ट करें</string>
     <string name="ai_key_placeholder_xai">Grok API कुंजी पेस्ट करें</string>
+    <string name="ai_key_placeholder_meta">Meta API कुंजी पेस्ट करें</string>
     <string name="ai_key_placeholder_openrouter">OpenRouter API कुंजी पेस्ट करें</string>
     <string name="ai_key_placeholder_together">Together AI API कुंजी पेस्ट करें</string>
     <string name="ai_key_placeholder_groq">Groq API कुंजी पेस्ट करें</string>
@@ -219,6 +222,7 @@
     <string name="ai_key_placeholder_mistral">Mistral API कुंजी पेस्ट करें</string>
     <string name="ai_key_placeholder_deepseek">DeepSeek API कुंजी पेस्ट करें</string>
     <string name="ai_key_placeholder_qwen">Qwen API कुंजी पेस्ट करें</string>
+    <string name="ai_key_placeholder_zai">Z.ai API कुंजी पेस्ट करें</string>
     <string name="ai_key_placeholder_cerebras">Cerebras API कुंजी पेस्ट करें</string>
     <string name="ai_key_placeholder_ollama">कुंजी की ज़रूरत नहीं</string>
     <string name="ai_key_placeholder_custom">API कुंजी (या कुछ भी, अगर एंडपॉइंट को ज़रूरत न हो)</string>
@@ -361,7 +365,7 @@
     <string name="onboarding_provider_recommended_subtitle">मुफ़्त टियर उपलब्ध, तेज़ और सटीक</string>
     <string name="onboarding_provider_step_1">aistudio.google.com/apikey पर मुफ़्त कुंजी पाएँ</string>
     <string name="onboarding_provider_step_2">प्रोवाइडर चुनें और नीचे अपनी कुंजी पेस्ट करें</string>
-    <string name="onboarding_provider_footer">13 प्रदाता समर्थित। आपकी कुंजी इसी डिवाइस पर,\nएन्क्रिप्टेड रहती है।</string>
+    <string name="onboarding_provider_footer">18 प्रदाता समर्थित। आपकी कुंजी इसी डिवाइस पर,\nएन्क्रिप्टेड रहती है।</string>
     <string name="onboarding_paste_api_key_helper">अपनी %1$s API कुंजी ऊपर वाले फ़ील्ड में पेस्ट करें। संकेत वाला टेक्स्ट कुंजी नहीं है।</string>
     <string name="onboarding_missing_api_key_title">अपनी %1$s API कुंजी पेस्ट करें</string>
     <string name="onboarding_missing_api_key_message">\"जारी रखें\" के लिए API कुंजी फ़ील्ड में असली कुंजी चाहिए। संकेत वाला टेक्स्ट कुंजी नहीं है — अपनी %1$s कुंजी पेस्ट करें।</string>

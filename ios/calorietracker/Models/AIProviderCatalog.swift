@@ -21,6 +21,7 @@ nonisolated struct AIProviderCatalog: Sendable {
         var maxPhotosByModel: [String: Int]?
         var maxRequestBytes: Int?
         var textOnlyModels: [String]?
+        var thinkingModels: [String]?
         var reasoningEffort: [String: String]?
         var optionalReasoningModels: [String]?
         var toolsWithoutReasoning: [String]?

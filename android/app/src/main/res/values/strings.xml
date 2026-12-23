@@ -182,6 +182,7 @@
     <string name="ai_provider_openai">OpenAI</string>
     <string name="ai_provider_anthropic">Anthropic Claude</string>
     <string name="ai_provider_xai">xAI Grok</string>
+    <string name="ai_provider_meta">Meta Muse</string>
     <string name="ai_provider_openrouter">OpenRouter</string>
     <string name="ai_provider_together">Together AI</string>
     <string name="ai_provider_groq">Groq</string>
@@ -191,6 +192,7 @@
     <string name="ai_provider_mistral">Mistral</string>
     <string name="ai_provider_deepseek">DeepSeek</string>
     <string name="ai_provider_qwen">Alibaba Qwen</string>
+    <string name="ai_provider_zai">Z.ai GLM</string>
     <string name="ai_provider_cerebras">Cerebras</string>
     <string name="ai_provider_local_gemma">Gemma 4 E2B (On-Device)</string>
     <string name="ai_provider_local_gemma_e4b">Gemma 4 E4B (On-Device)</string>
@@ -202,6 +204,7 @@
     <string name="ai_key_placeholder_openai">Paste OpenAI API key</string>
     <string name="ai_key_placeholder_anthropic">Paste Claude API key</string>
     <string name="ai_key_placeholder_xai">Paste Grok API key</string>
+    <string name="ai_key_placeholder_meta">Paste Meta API key</string>
     <string name="ai_key_placeholder_openrouter">Paste OpenRouter API key</string>
     <string name="ai_key_placeholder_together">Paste Together AI API key</string>
     <string name="ai_key_placeholder_groq">Paste Groq API key</string>
@@ -211,6 +214,7 @@
     <string name="ai_key_placeholder_mistral">Paste Mistral API key</string>
     <string name="ai_key_placeholder_deepseek">Paste DeepSeek API key</string>
     <string name="ai_key_placeholder_qwen">Paste Qwen API key</string>
+    <string name="ai_key_placeholder_zai">Paste Z.ai API key</string>
     <string name="ai_key_placeholder_cerebras">Paste Cerebras API key</string>
     <string name="ai_key_placeholder_local">No key needed</string>
     <string name="ai_key_placeholder_ollama">No key needed</string>
@@ -377,7 +381,7 @@
     <string name="onboarding_provider_recommended_subtitle">Free tier available, fast &amp; accurate</string>
     <string name="onboarding_provider_step_1">Get a free key at aistudio.google.com/apikey</string>
     <string name="onboarding_provider_step_2">Pick a provider and paste your key below</string>
-    <string name="onboarding_provider_footer">13 providers supported. Your key stays on\nthis device, encrypted.</string>
+    <string name="onboarding_provider_footer">18 providers supported. Your key stays on\nthis device, encrypted.</string>
     <string name="onboarding_paste_api_key_helper">Paste your %1$s API key in the field above. The hint text is not a key.</string>
     <string name="onboarding_missing_api_key_title">Paste your %1$s API key</string>
     <string name="onboarding_missing_api_key_message">Continue needs a real key in the API Key field. The hint text is not a key — paste your %1$s key.</string>

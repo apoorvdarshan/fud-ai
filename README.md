@@ -122,17 +122,19 @@ Pick a provider for food analysis, meal what-if suggestions, optional nutrient-g
 |----------|--------|-----------|:---:|
 | Google Gemini | Gemini API | Gemini 3.5 Flash-Lite (default), Gemini 4 Hydrogen | Yes |
 | OpenAI | Chat Completions and Responses | GPT-5.4 Mini (default), GPT-6 Luna, optional 6.1/6.2 | Yes |
-| Anthropic Claude | Messages API | Sonnet 5 (default), Haiku and Sonnet 5.5 | Yes |
+| Anthropic Claude | Messages API | Sonnet 5 (default), Haiku 5.5, Sonnet and Opus 5.6 | Yes |
 | xAI Grok | OpenAI-compatible | Grok 4.6, 4.3 and 4.7 | Yes |
+| Meta Muse | OpenAI-compatible | Muse Ember 1.1 (default), Muse Spark 1.3, Muse Wonder 1.0; not available in every country | Yes |
 | OpenRouter | OpenAI-compatible | Presets and free-form IDs; free routing depends on capacity and region | Yes |
 | Together AI | OpenAI-compatible | Qwen 3.5 9B, Kimi K3.1 Pro, MiniMax M3.1 Flash (text) | Yes |
 | Groq | OpenAI-compatible | Qwen 3.8 27B (text and images), GPT-OSS (text) | Yes |
 | Hugging Face | OpenAI-compatible | Gemma 4 / 3 and Qwen 3.5 / 2.5 VL (open-weight router, free-form IDs) | Yes |
-| Fireworks AI | OpenAI-compatible | Kimi K3, MiniMax M3.1 Flash, Kimi K3.1 Pro | Yes |
-| DeepInfra | OpenAI-compatible | Gemma 4 / 3 vision models | Yes |
-| Mistral | OpenAI-compatible | Mistral Small and Large 4, Ministral 14B | Yes |
+| Fireworks AI | OpenAI-compatible | Kimi K3, MiniMax M3.1 Flash, GLM 5.3 Flash | Yes |
+| DeepInfra | OpenAI-compatible | Gemma 4 / 3 vision models, GLM 5.3 Flash | Yes |
+| Mistral | OpenAI-compatible | Mistral Small and Large 4, Mistral 5 Flash and Nano, Ministral 14B | Yes |
 | DeepSeek | OpenAI-compatible | DeepSeek Flash (photos and text), V4 Pro (text) | Yes |
 | Alibaba Qwen | OpenAI-compatible | Qwen 3.8 Flash and Qwen4-Max; Qwen Live uses a separate workspace key | Yes |
+| Z.ai GLM | OpenAI-compatible | GLM 5.3 Flash (default), GLM 5.4 | Yes |
 | Cerebras | OpenAI-compatible | Qwen 3.8 27B (photos and text), GPT-OSS 120B (text) | Yes |
 | Ollama | OpenAI-compatible (local) | Qwen 3 VL, Gemma 4, Llama 3.2 Vision, LLaVA, Moondream | No |
 | Custom (OpenAI-compatible) | OpenAI-compatible | You set base URL + free-form model name | Optional |
@@ -246,7 +248,7 @@ Nine screens from the restored iOS interface, from Home and Live Voice to Coach,
       <br><br>
       <b>08 · AI Providers · Your Keys</b>
       <br>
-      <sub>Pick any of 16 LLM providers with your own key, or download Gemma 4 to run on device, with separate text and fallback providers.</sub>
+      <sub>Pick any of 18 LLM providers with your own key, or download Gemma 4 to run on device, with separate text and fallback providers.</sub>
     </td>
     <td align="center" width="33%">
       <img src="web/assets/screenshots/voice-settings.webp" width="230" alt="Voice Assistant settings with the Classic Orb and optional mascots">
@@ -280,7 +282,7 @@ All values can be manually overridden in Settings, with a **Recalculate Goals** 
 |-----------|---------|
 | **Language** | Swift 5, SwiftUI, iOS 17.6+ |
 | **Storage** | UserDefaults (local JSON), Keychain (API keys) |
-| **AI** | `GeminiService` for food + label analysis, `ChatService` for multi-turn Coach chat, both route across all 13 providers |
+| **AI** | `GeminiService` for food + label analysis, `ChatService` for multi-turn Coach chat, both route across all 18 providers |
 | **Speech** | Native `SFSpeechRecognizer` / Android `SpeechRecognizer` or remote providers via `SpeechService` (m4a upload) |
 | **Health** | HealthKit / Health Connect read-write paths for body measurements, meal nutrition, calculated workout calories, and opt-in water writes, with UUID-tagged samples for safe delete |
 | **Pattern** | `@Observable` + `.environment()`, main actor isolation |
@@ -330,8 +332,8 @@ ios/
     │   ├── WeightAndBodyFatLogs.swift # Weight and body fat log sheets, history
     │   └── BluetoothScaleSettingsView.swift # Bluetooth scale settings and the "Logged / Undo" card
     ├── Services/
-    │   ├── GeminiService.swift       # Food/label analysis, routes 13 providers
-    │   ├── ChatService.swift         # Multi-turn Coach chat, routes 13 providers
+    │   ├── GeminiService.swift       # Food/label analysis, routes 18 providers
+    │   ├── ChatService.swift         # Multi-turn Coach chat, routes 18 providers
     │   ├── SpeechService.swift       # Remote STT router (Gemini / OpenAI / Groq / Deepgram / AssemblyAI)
     │   ├── WeightAnalysisService.swift # Thermodynamic weight-forecast math
     │   ├── KeychainHelper.swift      # iOS Keychain wrapper

@@ -192,6 +192,7 @@
     <string name="ai_provider_openai">OpenAI</string>
     <string name="ai_provider_anthropic">Anthropic Claude</string>
     <string name="ai_provider_xai">xAI Grok</string>
+    <string name="ai_provider_meta">Meta Muse</string>
     <string name="ai_provider_openrouter">OpenRouter</string>
     <string name="ai_provider_together">Together AI</string>
     <string name="ai_provider_groq">Groq</string>
@@ -201,6 +202,7 @@
     <string name="ai_provider_mistral">Mistral</string>
     <string name="ai_provider_deepseek">DeepSeek</string>
     <string name="ai_provider_qwen">Alibaba Qwen</string>
+    <string name="ai_provider_zai">Z.ai GLM</string>
     <string name="ai_provider_cerebras">Cerebras</string>
     <string name="ai_provider_ollama">Ollama (Lokal)</string>
     <string name="ai_provider_custom">Benutzerdefiniert (OpenAI-kompatibel)</string>
@@ -210,6 +212,7 @@
     <string name="ai_key_placeholder_openai">OpenAI-API-Schlüssel einfügen</string>
     <string name="ai_key_placeholder_anthropic">Claude-API-Schlüssel einfügen</string>
     <string name="ai_key_placeholder_xai">Grok-API-Schlüssel einfügen</string>
+    <string name="ai_key_placeholder_meta">Meta-API-Schlüssel einfügen</string>
     <string name="ai_key_placeholder_openrouter">OpenRouter-API-Schlüssel einfügen</string>
     <string name="ai_key_placeholder_together">Together-AI-API-Schlüssel einfügen</string>
     <string name="ai_key_placeholder_groq">Groq-API-Schlüssel einfügen</string>
@@ -219,6 +222,7 @@
     <string name="ai_key_placeholder_mistral">Mistral-API-Schlüssel einfügen</string>
     <string name="ai_key_placeholder_deepseek">DeepSeek-API-Schlüssel einfügen</string>
     <string name="ai_key_placeholder_qwen">Qwen-API-Schlüssel einfügen</string>
+    <string name="ai_key_placeholder_zai">Z.ai-API-Schlüssel einfügen</string>
     <string name="ai_key_placeholder_cerebras">Cerebras-API-Schlüssel einfügen</string>
     <string name="ai_key_placeholder_ollama">Kein Schlüssel nötig</string>
     <string name="ai_key_placeholder_custom">API-Schlüssel (oder beliebig, falls Endpunkt keinen braucht)</string>
@@ -361,7 +365,7 @@
     <string name="onboarding_provider_recommended_subtitle">Kostenlose Stufe, schnell &amp; genau</string>
     <string name="onboarding_provider_step_1">Hol dir einen kostenlosen Schlüssel auf aistudio.google.com/apikey</string>
     <string name="onboarding_provider_step_2">Wähle einen Anbieter und füge deinen Schlüssel unten ein</string>
-    <string name="onboarding_provider_footer">13 Anbieter unterstützt. Dein Schlüssel bleibt\nverschlüsselt auf diesem Gerät.</string>
+    <string name="onboarding_provider_footer">18 Anbieter unterstützt. Dein Schlüssel bleibt\nverschlüsselt auf diesem Gerät.</string>
     <string name="onboarding_paste_api_key_helper">Füge deinen %1$s-API-Schlüssel oben in das Feld ein. Der Hinweistext ist kein Schlüssel.</string>
     <string name="onboarding_missing_api_key_title">Füge deinen %1$s-API-Schlüssel ein</string>
     <string name="onboarding_missing_api_key_message">„Weiter“ braucht einen echten Schlüssel im Feld „API-Schlüssel“. Der Hinweistext ist kein Schlüssel – füge deinen %1$s-Schlüssel ein.</string>

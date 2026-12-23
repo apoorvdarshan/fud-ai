@@ -44,7 +44,7 @@ class AIRequestConfigurationTest {
         assertEquals(listOf("qwen-3.8-27b"), AIProvider.CEREBRAS.models)
         assertEquals(listOf("deepseek-flash", "deepseek-v4-pro"), AIProvider.DEEPSEEK.textModels)
         assertEquals(listOf("gpt-oss-120b", "qwen-3.8-27b"), AIProvider.CEREBRAS.textModels)
-        assertEquals(listOf("qwen3.8-flash", "qwen3.7-plus", "qwen3.8-max", "qwen4-max"), AIProvider.QWEN.textModels)
+        assertEquals(listOf("qwen3.8-flash", "qwen3.7-plus", "qwen3.8-max", "qwen4-max", "qwen4-35b-a3b"), AIProvider.QWEN.textModels)
         assertEquals(AIProvider.ApiFormat.OPENAI_COMPATIBLE, AIProvider.QWEN.apiFormat)
         assertEquals("https://dashscope-intl.aliyuncs.com/compatible-mode/v1", AIProvider.QWEN.baseUrl)
         assertEquals(mapOf("enable_thinking" to false), OpenAICompatibleClient.providerOptions(AIProvider.QWEN))
@@ -110,6 +110,11 @@ class AIRequestConfigurationTest {
             "claude-opus-5",
             AIProvider.upgradedLegacyModel(AIProvider.ANTHROPIC, "claude-opus-4-7")
         )
+
+        assertEquals("gemini-4-carbon", AIProvider.upgradedLegacyModel(AIProvider.GEMINI, "gemini-4-argon"))
+        for (text in listOf(false, true)) {
+            assertEquals("qwen3.7-plus", AIProvider.upgradedLegacyModel(AIProvider.QWEN, "qwen3-vl-plus", text))
+        }
 
         assertNull(AIProvider.upgradedLegacyModel(AIProvider.OPENAI, "gpt-5.4-mini"))
         assertNull(AIProvider.upgradedLegacyModel(AIProvider.GEMINI, null))

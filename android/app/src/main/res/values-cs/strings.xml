@@ -159,6 +159,7 @@
     <string name="ai_provider_openai">OpenAI</string>
     <string name="ai_provider_anthropic">Anthropic Claude</string>
     <string name="ai_provider_xai">xAI Grok</string>
+    <string name="ai_provider_meta">Meta Muse</string>
     <string name="ai_provider_openrouter">OpenRouter</string>
     <string name="ai_provider_together">Together AI</string>
     <string name="ai_provider_groq">Groq</string>
@@ -168,6 +169,7 @@
     <string name="ai_provider_mistral">Mistral</string>
     <string name="ai_provider_deepseek">DeepSeek</string>
     <string name="ai_provider_qwen">Alibaba Qwen</string>
+    <string name="ai_provider_zai">Z.ai GLM</string>
     <string name="ai_provider_cerebras">Cerebras</string>
     <string name="ai_provider_local_gemma">Gemma 4 E2B (v zařízení)</string>
 
@@ -178,6 +180,7 @@
     <string name="ai_key_placeholder_openai">Vlož API klíč OpenAI</string>
     <string name="ai_key_placeholder_anthropic">Vlož API klíč Claude</string>
     <string name="ai_key_placeholder_xai">Vlož API klíč Grok</string>
+    <string name="ai_key_placeholder_meta">Vlož API klíč Meta</string>
     <string name="ai_key_placeholder_openrouter">Vlož API klíč OpenRouter</string>
     <string name="ai_key_placeholder_together">Vlož API klíč Together AI</string>
     <string name="ai_key_placeholder_groq">Vlož API klíč Groq</string>
@@ -187,6 +190,7 @@
     <string name="ai_key_placeholder_mistral">Vlož API klíč Mistral</string>
     <string name="ai_key_placeholder_deepseek">Vlož API klíč DeepSeek</string>
     <string name="ai_key_placeholder_qwen">Vlož API klíč Qwen</string>
+    <string name="ai_key_placeholder_zai">Vlož API klíč Z.ai</string>
     <string name="ai_key_placeholder_cerebras">Vlož API klíč Cerebras</string>
     <string name="ai_key_placeholder_local">Klíč není potřeba</string>
 
@@ -343,7 +347,7 @@
     <string name="onboarding_provider_recommended_subtitle">Bezplatná úroveň, rychlé a přesné</string>
     <string name="onboarding_provider_step_1">Získej klíč zdarma na aistudio.google.com/apikey</string>
     <string name="onboarding_provider_step_2">Vyber poskytovatele a vlož klíč níže</string>
-    <string name="onboarding_provider_footer">Podporujeme 13 poskytovatelů. Tvůj klíč zůstává\nv tomto zařízení, zašifrovaný.</string>
+    <string name="onboarding_provider_footer">Podporujeme 18 poskytovatelů. Tvůj klíč zůstává\nv tomto zařízení, zašifrovaný.</string>
     <string name="onboarding_paste_api_key_helper">Vlož svůj API klíč %1$s do pole výše. Text nápovědy není klíč.</string>
     <string name="onboarding_missing_api_key_title">Vlož svůj API klíč %1$s</string>
     <string name="onboarding_missing_api_key_message">Pro Pokračovat je potřeba skutečný klíč v poli API klíč. Text nápovědy není klíč — vlož svůj klíč %1$s.</string>

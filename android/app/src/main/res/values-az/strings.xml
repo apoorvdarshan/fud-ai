@@ -192,6 +192,7 @@
     <string name="ai_provider_openai">OpenAI</string>
     <string name="ai_provider_anthropic">Anthropic Claude</string>
     <string name="ai_provider_xai">xAI Grok</string>
+    <string name="ai_provider_meta">Meta Muse</string>
     <string name="ai_provider_openrouter">OpenRouter</string>
     <string name="ai_provider_together">Together AI</string>
     <string name="ai_provider_groq">Groq</string>
@@ -201,6 +202,7 @@
     <string name="ai_provider_mistral">Mistral</string>
     <string name="ai_provider_deepseek">DeepSeek</string>
     <string name="ai_provider_qwen">Alibaba Qwen</string>
+    <string name="ai_provider_zai">Z.ai GLM</string>
     <string name="ai_provider_cerebras">Cerebras</string>
     <string name="ai_provider_ollama">Ollama (Lokal)</string>
     <string name="ai_provider_custom">Fərdi (OpenAI uyğun)</string>
@@ -210,6 +212,7 @@
     <string name="ai_key_placeholder_openai">OpenAI API açarını yapışdırın</string>
     <string name="ai_key_placeholder_anthropic">Claude API açarını yapışdırın</string>
     <string name="ai_key_placeholder_xai">Grok API açarını yapışdırın</string>
+    <string name="ai_key_placeholder_meta">Meta API açarını yapışdırın</string>
     <string name="ai_key_placeholder_openrouter">OpenRouter API açarını yapışdırın</string>
     <string name="ai_key_placeholder_together">Together AI API açarını yapışdırın</string>
     <string name="ai_key_placeholder_groq">Groq API açarını yapışdırın</string>
@@ -219,6 +222,7 @@
     <string name="ai_key_placeholder_mistral">Mistral API açarını yapışdırın</string>
     <string name="ai_key_placeholder_deepseek">DeepSeek API açarını yapışdırın</string>
     <string name="ai_key_placeholder_qwen">Qwen API açarını yapışdırın</string>
+    <string name="ai_key_placeholder_zai">Z.ai API açarını yapışdırın</string>
     <string name="ai_key_placeholder_cerebras">Cerebras API açarını yapışdırın</string>
     <string name="ai_key_placeholder_ollama">Açar lazım deyil</string>
     <string name="ai_key_placeholder_custom">API açarı (və ya endpoint tələb etmirsə hər şey)</string>
@@ -361,7 +365,7 @@
     <string name="onboarding_provider_recommended_subtitle">Pulsuz paket mövcuddur, sürətli və dəqiq</string>
     <string name="onboarding_provider_step_1">aistudio.google.com/apikey-də pulsuz açar əldə edin</string>
     <string name="onboarding_provider_step_2">Provayder seçin və açarınızı aşağıya yapışdırın</string>
-    <string name="onboarding_provider_footer">13 təminatçı dəstəklənir. Açarınız bu cihazda\nşifrələnmiş şəkildə qalır.</string>
+    <string name="onboarding_provider_footer">18 təminatçı dəstəklənir. Açarınız bu cihazda\nşifrələnmiş şəkildə qalır.</string>
     <string name="onboarding_paste_api_key_helper">%1$s API açarınızı yuxarıdakı sahəyə yapışdırın. İpucu mətni açar deyil.</string>
     <string name="onboarding_missing_api_key_title">%1$s API açarınızı yapışdırın</string>
     <string name="onboarding_missing_api_key_message">\"Davam et\" üçün API açarı sahəsində həqiqi açar lazımdır. İpucu mətni açar deyil — %1$s açarınızı yapışdırın.</string>

@@ -23,7 +23,8 @@ photo or speech models is optional:
 | `maxPhotos`, `maxPhotosByModel` | Photos one request accepts. Groq's Qwen models take three (#712); Cerebras gets two because a key may be on its most restrictive tier. |
 | `maxRequestBytes` | Largest encoded request. |
 | `textOnlyModels` | Models users type in themselves that are known to refuse photos. Matches every `:variant`. |
-| `reasoningEffort` | `reasoning_effort` sent for a model. |
+| `thinkingModels` | Models that always think. Thinking counts toward the token limit, so they get the same extra room as Gemini (8,192 tokens) on top of the user's Max Response Tokens. |
+| `reasoningEffort` | Effort sent for a model: `reasoning_effort`, `output_config.effort` for Claude, or OpenRouter's `reasoning.effort` while the user's setting is Auto. |
 | `optionalReasoningModels` | OpenRouter models confirmed to accept reasoning effort `none`. Never assume it for others. Matches every `:variant`. |
 | `toolsWithoutReasoning` | OpenAI models that take Coach's tools only with reasoning off. |
 | `responsesForToolsPrefixes` | OpenAI models that take Coach's tools only through the Responses API. |
@@ -40,7 +41,25 @@ AssemblyAI's Universal-2 fallback stay in each app.
 entry, lists have no duplicates, and replacements lead to offered models. Android refuses
 unknown fields, which catches typos.
 
-## The last refresh
+## The last refresh (December 2026)
+
+Every provider keeps its default model, and every saved choice stays except the two
+retired presets below. All added models accept photos.
+
+| Provider | Change |
+| --- | --- |
+| Meta Muse (new) | `muse-ember-1.1` (default), `muse-spark-1.3`, `muse-wonder-1.0`. Sends `max_completion_tokens`; `max_tokens` is a deprecated alias there. `reasoning_effort` `none` is refused, and Ember and Wonder default to `max`. Only the standard models are offered, not the contributor ones Meta trains on. The API is not available in [every country](https://dev.meta.ai/legal/geographic-use-policy). |
+| Z.ai GLM (new) | `glm-5.3-flash` (default) and `glm-5.4`. Turning thinking off is refused; the effort is `low`, `high` or `max` (the default). Photos must be under 5 MB, which the app's 1,600 px JPEGs are. An empty balance answers 429 with "Insufficient balance", shown as out of credits. `glm-5.3-flashx` is the same model, faster at over twice the price, and is left out like the text-only GLM models. |
+| Claude | Add `claude-sonnet-5-6` and `claude-opus-5-6`. Both always think, so they get `output_config.effort` `low`. |
+| Mistral | Add `mistral-5-flash` and `mistral-5-nano` (public preview). Both always reason, according to their model card. |
+| Hugging Face, Fireworks, DeepInfra | Add GLM 5.3 Flash. |
+| OpenRouter | Add Muse Ember 1.1, GLM 5.3 Flash, Mistral 5 Nano and Claude Sonnet 5.6. |
+| Qwen | Add `qwen4-35b-a3b`. `qwen3-vl-plus` goes offline on March 1, 2027 and becomes `qwen3.7-plus`. |
+| Gemini | `gemini-4-argon` is deprecated and already answered by `gemini-4-carbon`, so it becomes that. |
+
+Nothing worth adding was found for OpenAI, xAI, Together, Groq, DeepSeek or Cerebras.
+
+## The refresh before it
 
 No production configuration changes are needed to review this proposal. The
 local-model lineup and offline OCR are unchanged. Provider keys, base URLs,

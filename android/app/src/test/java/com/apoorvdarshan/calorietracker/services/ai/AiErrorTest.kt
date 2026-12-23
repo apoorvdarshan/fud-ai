@@ -18,6 +18,9 @@ class AiErrorTest {
         assertEquals(AiErrorKind.CREDITS, AiErrorKind.fromResponse(402, ""))
         assertEquals(AiErrorKind.CREDITS, AiErrorKind.fromResponse(400, "Credit balance is too low"))
         assertEquals(AiErrorKind.CREDITS, AiErrorKind.fromResponse(400, "INSUFFICIENT CREDITS"))
+        // Z.ai answers 429 when the account has no balance left.
+        assertEquals(AiErrorKind.CREDITS, AiErrorKind.fromResponse(429,
+            """{"error":{"code":"1113","message":"Insufficient balance or no resource package. Please recharge."}}"""))
         assertEquals(AiErrorKind.MODEL, AiErrorKind.fromResponse(404, "unknown endpoint"))
         assertEquals(AiErrorKind.RATE_LIMIT, AiErrorKind.fromResponse(429, "too many requests"))
         for (status in listOf(503, 529)) assertEquals(AiErrorKind.OVERLOADED, AiErrorKind.fromResponse(status, ""))

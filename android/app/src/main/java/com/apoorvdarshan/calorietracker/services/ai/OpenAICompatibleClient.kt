@@ -23,7 +23,7 @@ import java.util.Locale
 
 /**
  * OpenAI-compatible format — used by OpenAI, xAI Grok, OpenRouter, Together AI,
- * Groq, Hugging Face, Fireworks AI, DeepInfra, Mistral, Ollama, and the
+ * Groq, Hugging Face, Fireworks AI, DeepInfra, Mistral, Meta, Z.ai, Ollama, and the
  * Custom (OpenAI-compatible) provider.
  *
  *   POST <base>/chat/completions
@@ -74,12 +74,17 @@ object OpenAICompatibleClient {
                     val body = JSONObject()
                         .put("model", model)
                         .put("messages", JSONArray().put(JSONObject().put("role", "user").put("content", content)))
-                        .put(tokenLimitParameter(provider, model), maxTokens)
+                        .put(tokenLimitParameter(provider, model), provider.outputTokenLimit(model, maxTokens))
                     applyProviderOptions(body, provider, model, url)
                     if (provider == AIProvider.OPENROUTER) {
                         body.put(
                             "reasoning",
-                            JSONObject(reasoningEffort.requestOptions(compactRetry, exclude = true, structuredModel = model.takeIf { structuredOutput }).orEmpty())
+                            JSONObject(
+                                reasoningEffort.requestOptions(
+                                    compactRetry, exclude = true, structuredModel = model.takeIf { structuredOutput },
+                                    autoEffort = provider.catalog.reasoningEffort[model]
+                                ).orEmpty()
+                            )
                         )
                     }
 
@@ -135,7 +140,7 @@ object OpenAICompatibleClient {
         val body = JSONObject()
             .put("model", model)
             .put("messages", messages)
-            .put(tokenLimitParameter(provider, model), maxTokens)
+            .put(tokenLimitParameter(provider, model), provider.outputTokenLimit(model, maxTokens))
         applyProviderOptions(body, provider, model, url)
 
         val builder = Request.Builder()
@@ -165,6 +170,8 @@ object OpenAICompatibleClient {
         provider == AIProvider.DEEPSEEK ||
             (provider == AIProvider.CUSTOM_OPENAI && url?.toHttpUrlOrNull()?.host == "api.deepseek.com") ->
             mapOf("thinking" to JSONObject().put("type", "disabled"))
+        // OpenRouter takes the effort in its own `reasoning` object.
+        provider == AIProvider.OPENROUTER -> emptyMap()
         else -> (provider.catalog.reasoningEffort[model] ?: "low".takeIf { provider.needsResponsesForTools(model) })
             ?.let { mapOf("reasoning_effort" to it) }
             .orEmpty()
@@ -197,6 +204,7 @@ object OpenAICompatibleClient {
     fun tokenLimitParameter(provider: AIProvider, model: String): String {
         return if (
             provider == AIProvider.OPENAI ||
+            provider == AIProvider.META ||
             (provider == AIProvider.CUSTOM_OPENAI && usesOpenAICompletionTokenLimit(model))
         ) {
             "max_completion_tokens"

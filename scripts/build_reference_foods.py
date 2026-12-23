@@ -52,10 +52,25 @@ NUTRIENTS = [
     ("vitamin_k", 1185),
     ("folate", 1177),
 ]
+# The apps keep these in `supplementalNutrients` rather than a field of their own, and
+# round them to three decimals: one food often has only hundredths of a milligram.
+MICRONUTRIENTS = [
+    ("thiamin", 1165),
+    ("riboflavin", 1166),
+    ("niacin", 1167),
+    ("pantothenic_acid", 1170),
+    ("vitamin_b6", 1175),
+    ("choline", 1180),
+    ("phosphorus", 1091),
+    ("selenium", 1103),
+    ("copper", 1098),
+    ("manganese", 1101),
+]
 # omega_3 = ALA + EPA + DHA (+ DPA when listed). SR Legacy lists ALA for a quarter
 # of its foods, so undifferentiated 18:3 stands in for it elsewhere.
 ALA, ALA_FALLBACK, EPA, DHA, DPA = 1404, 1270, 1278, 1272, 1280
-COLUMNS = ["fdc_id", "description"] + [n for n, _ in MACROS] + [n for n, _ in NUTRIENTS] + ["omega_3"]
+NUTRIENT_COLUMNS = [n for n, _ in NUTRIENTS + MICRONUTRIENTS] + ["omega_3"]
+COLUMNS = ["fdc_id", "description"] + [n for n, _ in MACROS] + NUTRIENT_COLUMNS
 
 STOPWORDS = {"and", "or", "of", "the", "a"}
 MAX_ENERGY_RATIO = 1.25
@@ -162,6 +177,10 @@ def round_tenth(value):
     return math.floor(value * 10 + 0.5) / 10
 
 
+def round_thousandth(value):
+    return math.floor(value * 1000 + 0.5) / 1000
+
+
 def round_whole(value):
     return int(math.floor(value + 0.5))
 
@@ -186,9 +205,9 @@ def matched_food(foods, query, grams, calories):
 
 def apply_reference(foods, response):
     """What the apps must return for a well-formed model response."""
-    nutrient_names = [n for n, _ in NUTRIENTS] + ["omega_3"]
+    fine = {n for n, _ in MICRONUTRIENTS}
     result = {"referenceFood": None, "ingredients": []}
-    nutrients = {n: response.get(n) for n in nutrient_names}
+    nutrients = {n: response.get(n) for n in NUTRIENT_COLUMNS}
     portions = []
     ingredients = response.get("ingredients") or []
     if ingredients:
@@ -225,9 +244,10 @@ def apply_reference(foods, response):
             for key in ("protein", "carbs", "fat"):
                 result[key] = round_tenth(food.values[key] * grams / 100)
     if complete:
-        for name in nutrient_names:
+        for name in NUTRIENT_COLUMNS:
             if all(food.values.get(name) is not None for food, _ in portions):
-                nutrients[name] = round_tenth(sequential_sum(food.values[name] * grams / 100 for food, grams in portions))
+                total = sequential_sum(food.values[name] * grams / 100 for food, grams in portions)
+                nutrients[name] = round_thousandth(total) if name in fine else round_tenth(total)
     result["nutrients"] = nutrients
     return result
 
@@ -248,7 +268,7 @@ def number(value):
 def build_rows(archive_path):
     if hashlib.sha256(archive_path.read_bytes()).hexdigest() != ARCHIVE_SHA:
         raise ValueError("Not the pinned USDA SR Legacy April 2018 ZIP")
-    wanted = {i for _, i in MACROS + NUTRIENTS} | {ALA, ALA_FALLBACK, EPA, DHA, DPA}
+    wanted = {i for _, i in MACROS + NUTRIENTS + MICRONUTRIENTS} | {ALA, ALA_FALLBACK, EPA, DHA, DPA}
     amounts = {}
     with zipfile.ZipFile(archive_path) as archive:
         for row in read_table(archive, "food_nutrient"):
@@ -267,7 +287,7 @@ def build_rows(archive_path):
         if "\t" in description or not tokens(description):
             raise ValueError(f"Unusable description for {food['fdc_id']}")
         values = [number(found[i]) for _, i in MACROS]
-        values += [number(found[i]) if i in found else "" for _, i in NUTRIENTS]
+        values += [number(found[i]) if i in found else "" for _, i in NUTRIENTS + MICRONUTRIENTS]
         ala = found.get(ALA, found.get(ALA_FALLBACK))
         if ala is not None and EPA in found and DHA in found:
             values.append(number(round(ala + found[EPA] + found[DHA] + found.get(DPA, 0.0), 4)))

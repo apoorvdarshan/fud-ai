@@ -28,6 +28,21 @@ extension GeminiService {
         ("omega_3", \.omega3),
     ]
 
+    /// Kept in `supplementalNutrients` under `key`, in the catalog's unit. They round to three
+    /// decimals: one food often has only hundredths of a milligram.
+    private static let referenceSupplementalNutrients: [(column: String, key: String)] = [
+        ("thiamin", "thiamin"),
+        ("riboflavin", "riboflavin"),
+        ("niacin", "niacin"),
+        ("pantothenic_acid", "pantothenicAcid"),
+        ("vitamin_b6", "vitaminB6"),
+        ("choline", "choline"),
+        ("phosphorus", "phosphorus"),
+        ("selenium", "selenium"),
+        ("copper", "copper"),
+        ("manganese", "manganese"),
+    ]
+
     /// `json` is the model's response and `analysis` what the parser kept of it. The
     /// ingredient list is either complete and in the response's order, or empty.
     static func applyingReferenceFoods(
@@ -77,17 +92,22 @@ extension GeminiService {
             guard portions.count == result.ingredients.count else { return result }
         }
 
-        for nutrient in referenceNutrients {
+        /// Nil when one of the foods does not list the nutrient.
+        func sum(_ column: String) -> Double? {
             var total = 0.0
-            var listed = true
             for portion in portions {
-                guard let per100g = portion.food.nutrient(nutrient.column) else {
-                    listed = false
-                    break
-                }
+                guard let per100g = portion.food.nutrient(column) else { return nil }
                 total += ReferenceFoodCatalog.amount(per100g: per100g, grams: portion.grams)
             }
-            if listed { result[keyPath: nutrient.value] = ReferenceFoodCatalog.roundedTenth(total) }
+            return total
+        }
+        for nutrient in referenceNutrients {
+            guard let total = sum(nutrient.column) else { continue }
+            result[keyPath: nutrient.value] = ReferenceFoodCatalog.roundedTenth(total)
+        }
+        for nutrient in referenceSupplementalNutrients {
+            guard let total = sum(nutrient.column) else { continue }
+            result.supplementalNutrients[nutrient.key] = ReferenceFoodCatalog.roundedThousandth(total)
         }
         return result
     }

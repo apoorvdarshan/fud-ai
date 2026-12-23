@@ -57,6 +57,33 @@ internal class ReferencePortion(val food: ReferenceFood, val grams: Double) {
 }
 
 /**
+ * The nutrients a food keeps in [FoodAnalysis.supplementalNutrients], by column, with their key
+ * there; the unit is the catalog's. They round to three decimals: one food often has only
+ * hundredths of a milligram.
+ */
+private val SUPPLEMENTAL_KEYS = mapOf(
+    "thiamin" to "thiamin",
+    "riboflavin" to "riboflavin",
+    "niacin" to "niacin",
+    "pantothenic_acid" to "pantothenicAcid",
+    "vitamin_b6" to "vitaminB6",
+    "choline" to "choline",
+    "phosphorus" to "phosphorus",
+    "selenium" to "selenium",
+    "copper" to "copper",
+    "manganese" to "manganese"
+)
+
+/**
+ * This analysis with [totals], what [ReferenceFoodCatalog.nutrients] returned, over the model's
+ * values in its map. A nutrient that is not in [totals] and every other key stay as they are.
+ */
+internal fun FoodAnalysis.withReferenceSupplementalNutrients(totals: Map<String, Double>): FoodAnalysis {
+    val replaced = SUPPLEMENTAL_KEYS.mapNotNull { (column, key) -> totals[column]?.let { key to it } }
+    return if (replaced.isEmpty()) this else copy(supplementalNutrients = supplementalNutrients + replaced)
+}
+
+/**
  * USDA SR Legacy foods bundled with the app, and the rules that decide whether a name the
  * model returned means exactly one of them (#762). The rules, the file format and the shared
  * examples are in `shared/reference-foods/README.md`; `scripts/build_reference_foods.py` is
@@ -118,7 +145,7 @@ internal class ReferenceFoodCatalog private constructor(
                 }
                 sum += amount(value, portion.grams)
             }
-            if (listed) totals[column] = roundedTenth(sum)
+            if (listed) totals[column] = if (column in SUPPLEMENTAL_KEYS) roundedThousandth(sum) else roundedTenth(sum)
         }
         return totals
     }
@@ -145,7 +172,9 @@ internal class ReferenceFoodCatalog private constructor(
         val NUTRIENT_COLUMNS = listOf(
             "fiber", "sugar", "saturated_fat", "monounsaturated_fat", "polyunsaturated_fat", "trans_fat",
             "cholesterol", "caffeine", "potassium", "calcium", "iron", "magnesium", "zinc",
-            "vitamin_a", "vitamin_c", "vitamin_d", "vitamin_b12", "vitamin_e", "vitamin_k", "folate", "omega_3"
+            "vitamin_a", "vitamin_c", "vitamin_d", "vitamin_b12", "vitamin_e", "vitamin_k", "folate",
+            "thiamin", "riboflavin", "niacin", "pantothenic_acid", "vitamin_b6", "choline",
+            "phosphorus", "selenium", "copper", "manganese", "omega_3"
         )
 
         private val STOPWORDS = setOf("and", "or", "of", "the", "a")
@@ -193,7 +222,9 @@ internal class ReferenceFoodCatalog private constructor(
                         // An empty cell means USDA lists no value; "0" is a real value.
                         nutrients = DoubleArray(nutrientIndexes.size) { cells[nutrientIndexes[it]].toDoubleOrNull() ?: Double.NaN },
                         core = core,
-                        aside = ids(description).filter { it !in core }.distinct().toIntArray(),
+                        // Most descriptions have no parentheses, so they are not read a second time.
+                        aside = if (plain.length == description.length) IntArray(0)
+                        else ids(description).filter { it !in core }.distinct().toIntArray(),
                         head = ids(plain.substringBefore(',')).distinct().toIntArray()
                     )
                 )
@@ -275,6 +306,8 @@ internal class ReferenceFoodCatalog private constructor(
         fun amount(per100g: Double, grams: Double): Double = per100g * grams / 100
 
         fun roundedTenth(value: Double): Double = floor(value * 10 + 0.5) / 10
+
+        fun roundedThousandth(value: Double): Double = floor(value * 1000 + 0.5) / 1000
 
         fun roundedWhole(value: Double): Int = floor(value + 0.5).toInt()
     }

@@ -33,11 +33,15 @@ USDA lists no value.
 | `potassium`, `calcium`, `iron`, `magnesium`, `zinc` | mg | 1092, 1087, 1089, 1090, 1095 |
 | `vitamin_a`, `vitamin_d`, `vitamin_b12`, `vitamin_k`, `folate` | µg | 1106, 1114, 1178, 1185, 1177 |
 | `vitamin_c`, `vitamin_e` | mg | 1162, 1109 |
+| `thiamin`, `riboflavin`, `niacin`, `pantothenic_acid`, `vitamin_b6` | mg | 1165, 1166, 1167, 1170, 1175 |
+| `choline`, `phosphorus`, `copper`, `manganese` | mg | 1180, 1091, 1098, 1101 |
+| `selenium` | µg | 1103 |
 | `omega_3` | g | ALA (1404, or undifferentiated 18:3, 1270, where ALA is not listed) + EPA 1278 + DHA 1272 + DPA 1280 |
 
 Sodium and added sugar are deliberately not taken from the database. Cooking
 salt is not something a database entry can know, and SR Legacy has no added
-sugar values, so both stay the model's estimate.
+sugar values, so both stay the model's estimate. Biotin and iodine have no
+column because SR Legacy lists them for no food.
 
 Rebuild or verify with the pinned USDA ZIP (6 MB), without any API key:
 
@@ -118,7 +122,9 @@ applied to a cooked portion (130 kcal).
 
 Amounts are `per100g × grams ÷ 100`. Calories are rounded to a whole number
 with `floor(x + 0.5)`; grams and nutrients to one decimal with
-`floor(x × 10 + 0.5) ÷ 10`.
+`floor(x × 10 + 0.5) ÷ 10`. The ten nutrients kept in `supplementalNutrients` (below)
+round to three decimals with `floor(x × 1000 + 0.5) ÷ 1000`, because one food often
+has only hundredths of a milligram of them.
 
 - **A meal with ingredients.** Each ingredient with a non-blank `usda` name and
   a weight above zero is matched on its own. The weight must be one the model
@@ -136,6 +142,11 @@ with `floor(x + 0.5)`; grams and nutrients to one decimal with
   sum of `per100g × grams ÷ 100` over the matched foods, rounded once at the
   end, and only if every one of those foods lists that nutrient. Otherwise it
   stays the model's value.
+- **Thiamin to manganese** (`thiamin`, `riboflavin`, `niacin`, `pantothenic_acid`,
+  `vitamin_b6`, `choline`, `phosphorus`, `selenium`, `copper`, `manganese`) follow the
+  same rule. The apps have no field for them: they go in the food's
+  `supplementalNutrients` map in the unit of the table, under the column's name, except
+  `pantothenicAcid` and `vitaminB6`. No other key of that map is touched.
 
 Sums add plain doubles from left to right, in the order of the ingredients,
 with no compensated summation, so a total that lands near a rounding boundary
@@ -156,5 +167,5 @@ bundled catalog:
 - `density`: `ai` and `reference` kcal per 100 g → `plausible`
 - `responses`: a model `response` → the `expected` meal calories and macros,
   each ingredient's values and `referenceFood`, the meal-level `referenceFood`
-  for a single food, and the `nutrients`. Compare numbers with a tolerance of
-  0.000001.
+  for a single food, and the `nutrients` by column name (`null` when neither the
+  model nor USDA gives one). Compare numbers with a tolerance of 0.000001.

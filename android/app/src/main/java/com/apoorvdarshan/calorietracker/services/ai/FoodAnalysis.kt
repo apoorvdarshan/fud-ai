@@ -370,7 +370,7 @@ internal object FoodJsonParser {
             servingSizeIsKnown = responseServingSizeGrams != null,
             aiAllergens = allergenIds(json.optJSONArray("allergens")),
             referenceFood = singleFood?.food?.description
-        ).withIngredientMacroTotals()
+        ).withIngredientMacroTotals().withReferenceSupplementalNutrients(referenceNutrients)
         return ParsedFoodResponse(
             analysis = analysis,
             shouldRequestServingUnitFallback = unitOptionsResult.shouldRequestFallback
